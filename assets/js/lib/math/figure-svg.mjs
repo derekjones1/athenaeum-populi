@@ -36,9 +36,16 @@
  * subscript, a superscript, or a bold run (`a_{N}`, `x^{n}`, `\mathbf{v}` —
  * label-markup.mjs), both renderers write it as its runs, `<tspan>`s inside
  * the one `<text>`; the flat list and the halo copy keep the string.
+ *
+ * A stacked fraction (`\frac{a}{b}`) is the one mark a single `<text>` cannot
+ * hold: the flat list keeps the label as one text element — what the fit
+ * pass, the placement and the overlap checker measure — and `figureNodes`
+ * writes it as its lines' `<text>`s and a filled `<rect>` for each bar, where
+ * text-metrics.mjs lays them out, in the drawing and in the halo alike.
  */
 
-import { labelSpans } from './label-markup.mjs'
+import { hasFraction, labelSpans } from './label-markup.mjs'
+import { fractionLayout } from './text-metrics.mjs'
 
 const SVGNS = 'http://www.w3.org/2000/svg'
 
@@ -78,13 +85,43 @@ function shadingNodes(shading, id) {
   ]
 }
 
+/** the nodes of one text element whose label holds a stacked fraction */
+function fractionNodes({ attrs, text }) {
+  const { x, y, fontSize, textAnchor, ...style } = attrs
+  const { width, pieces, bars } = fractionLayout(text, fontSize, { italic: attrs.fontStyle === 'italic', bold: attrs.fontWeight === 'bold' })
+  const x0 = Number(x) - (textAnchor === 'middle' ? width / 2 : textAnchor === 'end' ? width : 0)
+  const n = (v) => String(+v.toFixed(2))
+  const { fontStyle, fontWeight, ...paint } = style // a bar has no type style
+  void fontStyle; void fontWeight
+  return [
+    ...pieces.map((p) => ({
+      tag: 'text',
+      attrs: { x: n(x0 + p.x), y: n(Number(y) + p.y), fontSize: n(p.fontSize), ...style, ...(p.anchor === 'middle' ? { textAnchor: 'middle' } : {}) },
+      text: p.text,
+    })),
+    ...bars.map((b) => ({ tag: 'rect', attrs: { x: n(x0 + b.x), y: n(Number(y) + b.y), width: n(b.width), height: n(b.height), ...paint } })),
+  ]
+}
+const isFraction = (node) => node.tag === 'text' && node.text !== undefined && hasFraction(node.text)
+const holdsFraction = (node) => isFraction(node) || !!node.children?.some(isFraction)
+/** the same list, itself, when no label in it holds a fraction */
+function drawFractions(nodes) {
+  if (!nodes.some(holdsFraction)) return nodes
+  return nodes.flatMap((node) => (isFraction(node) ? fractionNodes(node)
+    : holdsFraction(node) ? [{ ...node, children: drawFractions(node.children) }] : [node]))
+}
+
 /**
  * The node tree for one built figure: `[{ tag, attrs, text?, children? }]`.
  * `knockoutId` names the mask; it must be unique within the HTML document,
  * since many figures share one page.
  */
 export function figureNodes(g, knockoutId) {
-  if (g.shading) return [...shadingNodes(g.shading, `${knockoutId}-shade`), ...figureNodes({ ...g, shading: null }, knockoutId)]
+  return drawFractions(structure(g, knockoutId))
+}
+
+function structure(g, knockoutId) {
+  if (g.shading) return [...shadingNodes(g.shading, `${knockoutId}-shade`), ...structure({ ...g, shading: null }, knockoutId)]
   const knockout = g.knockout
   if (!knockout) return g.els
   const texts = knockout.texts ?? []

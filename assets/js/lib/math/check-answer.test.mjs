@@ -12,6 +12,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import {
   ce, foldPrimes,
   acceptedKeys, ANSWER_FORM_TOKENS, bracketsAsParentheses, checkAnswer, checkFormAsGraded, describeAnswerForm,
@@ -503,6 +504,27 @@ test('a verdict does not depend on what was graded before it', async (t) => {
     assert.equal(checkAnswer("\\frac{3f'(x)}{g(x)+2}-\\frac{3f(x)g'(x)}{(g(x)+2)^{2}}",
       "\\frac{3f'(x)(g(x)+2)-3f(x)g'(x)}{(g(x)+2)^{2}}"), 'correct');
   });
+  // The engine's sampling fallback assigned a number to the operator Add
+  // itself while it graded the sum, and every later sum on the page was read
+  // with it: these two gave 'form' or 'incorrect' at random.
+  await t.test('after a response that made the engine assign to Add', () => {
+    const form = { form: 'single-term' };
+    for (let i = 0; i < 20; i += 1) {
+      checkAnswer('\\sum m_iy_i,', '(\\frac{2}{3},\\frac{2}{3})', { form: 'decimal-or-fraction' });
+      assert.equal(checkAnswer('28x - (-12x)', '40x', form), 'form');
+      assert.equal(checkAnswer('-27a + (-48a) + 27a', '-48a', form), 'form');
+    }
+  });
+  // A letter the engine declares itself keeps the type inferred for it too.
+  // In a process of its own: the first type inferred is the one that stays.
+  await t.test('after a response that made A a number', () => {
+    const verdict = execFileSync(process.execPath, ['--input-type=module', '-e', `
+      import { checkAnswer } from ${JSON.stringify(new URL('./check-answer.mjs', import.meta.url).href)};
+      checkAnswer('A^{-1}', ${JSON.stringify('\\frac1A')});
+      console.log(checkAnswer(${JSON.stringify('\\det(A)=\\begin{vmatrix}1&-3&7\\\\1&1&1\\\\1&-2&3\\end{vmatrix}')}, '-10', { form: 'decimal' }));
+    `], { encoding: 'utf8' }).trim();
+    assert.equal(verdict, 'incorrect'); // the cold verdict; it was 'invalid'
+  });
   // A shuffled mix of function-symbol and ordinary items, graded in two
   // orders: every verdict is the same both times.
   const mix = [
@@ -527,6 +549,25 @@ test('a verdict does not depend on what was graded before it', async (t) => {
       assert.equal(shuffled[i], forward[i]);
       assert.equal(backward[i], forward[i]);
     });
+  }
+});
+test('what the engine read before the first grading does not change a verdict', async (t) => {
+  // Each order runs in a process of its own: the leak needs an engine that
+  // has graded nothing yet, and this one has.
+  const verdictsAfter = (before) => JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', `
+    import { ce, checkAnswer, checkFormAsGraded } from ${JSON.stringify(new URL('./check-answer.mjs', import.meta.url).href)};
+    const V = ${JSON.stringify('V(x,y)=\\pi x^2y')};
+    ${before};
+    console.log(JSON.stringify(${JSON.stringify([
+      ['L=\\frac{V}{HW}', 'L=\\frac{V}{WH}', { form: 'solved:L' }],
+      ['\\frac{V}{HW}', '\\frac{V}{WH}', {}],
+      ['V=HWL', 'V=LWH', {}],
+    ])}.map((item) => checkAnswer(...item))));
+  `], { encoding: 'utf8' }));
+  const cold = verdictsAfter('');
+  assert.deepEqual(cold, ['correct', 'correct', 'correct']);
+  for (const before of ['checkAnswer(V, V)', "checkFormAsGraded(V, 'expanded', V)", 'ce.parse(V)']) {
+    await t.test(before, () => assert.deepEqual(verdictsAfter(before), cold));
   }
 });
 test('an unevaluated derivative or limit is told to carry it out', () => {
@@ -7474,3 +7515,347 @@ test('the zero vector by its name, and a bare 0 for it (Calculus Volume 3 chapte
   assert.equal(describeFormFeedback('0', undefined, Z3), VECTOR_FEEDBACK['component-form']);
 });
 
+
+// ---- partial derivatives, total differentials, unsolved level curves (Calculus Volume 3 chapter 4; December 22, 2026)
+import { TOTAL_DIFFERENTIAL_MISSING_FEEDBACK } from './check-answer.mjs';
+
+const gradeRows = (name, rows) => test(name, async (t) => {
+  for (const variables of [undefined, 'real']) {
+    for (const [typed, key, form, expected, mode] of rows) {
+      await t.test(`${typed}  vs  ${key} [${form}] (${variables ?? 'default'})`, () => assert.equal(
+        checkAnswer(typed, key, { ...(form ? { form } : {}), ...(mode ? { mode } : {}), ...(variables ? { variables } : {}) }), expected));
+    }
+  }
+});
+
+const FX = '8x+2y+3';
+gradeRows('the labels of partial and directional derivatives, differentials and increments are dropped', [
+  [R`\frac{\partial f}{\partial x}=8x+2y+3`, FX, '', 'correct'],
+  [R`\partial f/\partial x=8x+2y+3`, FX, '', 'correct'],
+  [R`\frac{\partial}{\partial x}f(x,y)=8x+2y+3`, FX, '', 'correct'],
+  [R`\frac{\partial\,f}{\partial\,x}=8x+2y+3`, FX, '', 'correct'],
+  [R`f_{x}\left(x,y\right)=8x+2y+3`, FX, '', 'correct'],
+  [R`\frac{\partial^2f}{\partial x^2}=6xy`, '6xy', '', 'correct'],
+  [R`\frac{\partial^{2}f}{\partial x\partial y}=6xy`, '6xy', '', 'correct'],
+  [R`\frac{\partial V}{\partial r}=2\pi rh`, R`2\pi rh`, '', 'correct'],
+  [R`f_x(2,-2)=\frac14`, R`\frac{1}{4}`, 'decimal-or-fraction', 'correct'],
+  [R`f_x\left(1,\frac{\pi}{2}\right)=6`, '6', 'decimal', 'correct'],
+  [R`\frac{\partial f}{\partial x}(2,-2)=\frac14`, R`\frac{1}{4}`, 'decimal-or-fraction', 'correct'],
+  [R`\left.\frac{\partial f}{\partial x}\right|_{(2,-2)}=\frac14`, R`\frac{1}{4}`, '', 'correct'],
+  [R`F_\theta=6`, '6', 'decimal', 'correct'],
+  [R`\frac{\partial F}{\partial\theta}=6`, '6', 'decimal', 'correct'],
+  ['dz=0.18', '0.18', 'decimal', 'correct'],
+  [R`\mathrm{d}V=16`, '16', 'decimal', 'correct'],
+  [R`\Delta z=0.180682`, '0.180682', 'decimal', 'correct'],
+  [R`\Delta z\approx0.18`, '0.18', 'decimal', 'correct'],
+  [R`D_uf=\frac{22}{25}`, R`\frac{22}{25}`, 'decimal-or-fraction', 'correct'],
+  [R`D_{u}f(3,4)=\frac{22}{25}`, R`\frac{22}{25}`, 'decimal-or-fraction', 'correct'],
+  [R`D_{\mathbf{u}}f(3,4)=\frac{22}{25}`, R`\frac{22}{25}`, 'decimal-or-fraction', 'correct'],
+  [R`f_x(x,y)=1,f_y(x,y)=2`, '1,2', 'decimal', 'correct'],
+  // what follows the label is graded as if typed alone
+  [R`\frac{\partial f}{\partial x}=8x+2y`, FX, '', 'incorrect'],
+  [R`f_x(2,-2)=\frac12`, R`\frac{1}{4}`, 'decimal-or-fraction', 'incorrect'],
+  [R`f_x(2,-2)=2+4`, '6', 'decimal', 'form'],
+  [R`F_\theta=5`, '6', 'decimal', 'incorrect'],
+  ['dz=0.17', '0.18', 'decimal', 'incorrect'],
+  [R`\Delta z\approx0.17`, '0.18', 'decimal', 'incorrect'],
+  [R`D_uf=\frac{21}{25}`, R`\frac{22}{25}`, 'decimal-or-fraction', 'incorrect'],
+  [R`f_x(x,y)=2,f_y(x,y)=1`, '1,2', 'decimal', 'incorrect'],
+  // the name is compared with nothing, as `f_y=` never was
+  ['f_y=8x+2y+3', FX, '', 'correct'],
+  [R`\frac{\partial f}{\partial y}=8x+2y+3`, FX, '', 'correct'],
+  [R`f_y(x,y)=2x-2y-2`, FX, '', 'incorrect'],
+  [R`\frac{\partial f}{\partial y}=2x-2y-2`, FX, '', 'incorrect'],
+  // no label: a product, a second `=`, a key with an `=` of its own, the name alone
+  ['f_x(x+2)=6x', '6x', '', 'incorrect'],
+  [R`f_x(2,-2)=0.25=\frac14`, R`\frac{1}{4}`, '', 'incorrect'],
+  ['2dz=16', '16', 'decimal', 'incorrect'],
+  ['dw=5', 'dz=5', '', 'incorrect'],
+  ['dz=5', 'dz=5', '', 'correct'],
+  [R`\frac{\partial f}{\partial x}`, FX, '', 'incorrect'],
+]);
+
+gradeRows('a partial derivative left standing is form', [
+  [R`\frac{\partial}{\partial x}(4x^2+2xy+3x)`, FX, '', 'form'],
+  [R`\frac{\partial^2}{\partial x\partial y}(x^2y)`, '2x', '', 'form'],
+  [R`\frac{\partial f}{\partial x}=\frac{\partial}{\partial x}(4x^2+2xy+3x)`, FX, '', 'form'],
+]);
+
+const DZ = R`2xydx+x^{2}dy`;
+gradeRows('dx and dy are independent in a total differential', [
+  [R`2xy\,dx+x^2\,dy`, DZ, '', 'correct'],
+  ['x^2dy+2xydx', DZ, '', 'correct'],
+  ['x(2ydx+xdy)', DZ, '', 'correct'],
+  ['dz=2xydx+x^2dy', DZ, '', 'correct'],
+  ['dz=2xydx+x^2dy', DZ, 'differential', 'correct'],
+  ['2xy+x^2', DZ, 'differential', 'form'],
+  ['2x+x^2', DZ, 'differential', 'incorrect'],
+  ['2xy+x^2', DZ, '', 'incorrect'],
+  ['3xydx', DZ, '', 'incorrect'],
+  ['3xydx', DZ, 'differential', 'incorrect'],
+  ['3x^2dy', DZ, '', 'incorrect'],
+  ['xydx+2x^2dy', DZ, '', 'incorrect'],
+  ['x^2dx+2xydy', DZ, '', 'incorrect'],
+  ['2xydx', DZ, '', 'incorrect'],
+  ['2xydt+x^2dy', DZ, '', 'incorrect'],
+  ['f_xdx+f_ydy', 'f_{x}dx+f_{y}dy', '', 'correct'],
+  ['f_ydx+f_xdy', 'f_{x}dx+f_{y}dy', '', 'incorrect'],
+  ['yzdx+xzdy+xydz', 'yzdx+xzdy+xydz', '', 'correct'],
+  ['yzdx+xydy+xzdz', 'yzdx+xzdy+xydz', '', 'incorrect'],
+  [R`\cos x\,dx-\sin y\,dy`, R`\cos xdx-\sin ydy`, '', 'correct'],
+  // a letter d is still a letter
+  ['d(a+b)', 'ad+bd', '', 'correct'],
+]);
+test('a total differential is a differential key, and its missing dx and dy are named', () => {
+  assert.equal(differentialKeyProblem(DZ, 'differential'), null);
+  assert.match(differentialKeyProblem(DZ, 'differential polynomial'), /beside it/);
+  assert.equal(describeFormFeedback('2xy+x^2', 'differential', DZ), TOTAL_DIFFERENTIAL_MISSING_FEEDBACK);
+});
+
+gradeRows('a fraction after a function name opens its bare argument', [
+  [R`\sin\frac{x}{3}e^y`, R`\sin(\frac{x}{3})e^{y}`, '', 'correct'],
+  [R`\sin\frac{x}{3}e^y`, R`\sin(\frac{x}{3}e^{y})`, '', 'incorrect'],
+  [R`\sin\frac x3\sin\frac y4e^{-t}`, R`\sin(\frac{x}{3})\sin(\frac{y}{4})e^{-t}`, '', 'correct'],
+  [R`\sin\frac12xe^y`, R`\sin(\frac{x}{2})e^{y}`, '', 'correct'],
+  [R`\sin^2\frac{x}{3}e^y`, R`\sin^2(\frac{x}{3})e^{y}`, '', 'correct'],
+  [R`4\sin\frac{\pi}{6}\cos\frac{\pi}{6}e^{\sqrt3}`, R`\sqrt{3}e^{\sqrt{3}}`, 'evaluated-trig exact', 'form'],
+  // unchanged readings
+  [R`\sin\frac12x`, R`\sin(\frac{x}{2})`, '', 'correct'],
+  [R`\sin\frac{x}{3}y`, R`\sin(\frac{xy}{3})`, '', 'correct'],
+  [R`\cos\frac{x}{3}(y+1)`, R`\cos(\frac{x(y+1)}{3})`, '', 'correct'],
+]);
+
+const CURVES = R`y=-\frac{\ln2}{x},y=\frac{\ln3}{x}`;
+gradeRows('level curves left behind a logarithm or an exponent are form under solved:y', [
+  [R`e^{xy}=\frac12,e^{xy}=3`, CURVES, 'solved:y', 'form', 'unordered'],
+  [R`e^{xy}=3,e^{xy}=\frac12`, CURVES, 'solved:y', 'form', 'unordered'],
+  [R`y=-\frac{\ln2}{x},e^{xy}=3`, CURVES, 'solved:y', 'form', 'unordered'],
+  [R`\ln(\frac{y}{x^2})=-2,\ln(\frac{y}{x^2})=0`, R`y=e^{-2}x^{2},y=x^{2}`, 'solved:y', 'form', 'unordered'],
+  [CURVES, CURVES, 'solved:y', 'correct', 'unordered'],
+  [R`e^{xy}=2,e^{xy}=3`, CURVES, 'solved:y', 'incorrect', 'unordered'],
+  [R`e^{xy}=3,e^{xy}=3`, CURVES, 'solved:y', 'incorrect', 'unordered'],
+  [R`e^{xy}=\frac12`, CURVES, 'solved:y', 'incorrect', 'unordered'],
+  [R`(e^{xy}-\frac12)(y-1)=0,e^{xy}=3`, CURVES, 'solved:y', 'incorrect', 'unordered'],
+  [R`e^{xy}=\frac12,e^{xy}=3`, CURVES, '', 'incorrect', 'unordered'],
+]);
+
+gradeRows('a relative error, and a value at a point before \\approx, are labels on a number or percent key', [
+  [String.raw`\frac{dV}{V}=13\%`, String.raw`13\%`, String.raw`percent`, String.raw`correct`],
+  [String.raw`\frac{dV}{V}\approx13\%`, String.raw`13\%`, String.raw`percent`, String.raw`correct`],
+  [String.raw`\approx13\%`, String.raw`13\%`, String.raw`percent`, String.raw`correct`],
+  [String.raw`dV=13\%`, String.raw`13\%`, String.raw`percent`, String.raw`correct`],
+  [String.raw`\frac{\Delta V}{V}=13\%`, String.raw`13\%`, String.raw`percent`, String.raw`correct`],
+  [String.raw`\frac{\Delta V}{V}\approx13\%`, String.raw`13\%`, String.raw`percent`, String.raw`correct`],
+  [String.raw`\frac{dT}{T}=0.3\%`, String.raw`0.3\%`, String.raw`percent`, String.raw`correct`],
+  [String.raw`dV/V=13\%`, String.raw`13\%`, String.raw`percent`, String.raw`correct`],
+  [String.raw`\Delta T/T=0.3\%`, String.raw`0.3\%`, String.raw`percent`, String.raw`correct`],
+  [String.raw`\frac{\mathrm{d}V}{V}=13\%`, String.raw`13\%`, String.raw`percent`, String.raw`correct`],
+  [String.raw`\left|\frac{dV}{V}\right|=13\%`, String.raw`13\%`, String.raw`percent`, String.raw`correct`],
+  [String.raw`\frac{|dV|}{V}=13\%`, String.raw`13\%`, String.raw`percent`, String.raw`correct`],
+  [String.raw`\frac{dV}{V}=12\%`, String.raw`13\%`, String.raw`percent`, String.raw`incorrect`],
+  [String.raw`\frac{dV}{V}\approx12\%`, String.raw`13\%`, String.raw`percent`, String.raw`incorrect`],
+  [String.raw`\approx12\%`, String.raw`13\%`, String.raw`percent`, String.raw`incorrect`],
+  [String.raw`\frac{dV}{V}=0.13`, String.raw`13\%`, String.raw`percent`, String.raw`form`],
+  [String.raw`\frac{dV}{V}=13`, String.raw`13\%`, String.raw`percent`, String.raw`form`],
+  [String.raw`0.13`, String.raw`13\%`, String.raw`percent`, String.raw`form`],
+  [String.raw`\frac{dT}{T}=3\%`, String.raw`0.3\%`, String.raw`percent`, String.raw`incorrect`],
+  [String.raw`\frac{dV}{V}=0.13`, String.raw`0.13`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`\frac{\Delta z}{z}=0.13`, String.raw`0.13`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`\frac{\Delta z}{z}\approx0.13`, String.raw`0.13`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`\frac{\Delta z}{z}\approx0.12`, String.raw`0.13`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`\frac{dV}{V}=\frac{13}{100}`, String.raw`0.13`, String.raw`decimal`, String.raw`form`],
+  [String.raw`dR=0.025`, String.raw`0.025`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`dR\approx0.025`, String.raw`0.025`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`\Delta R\approx0.025`, String.raw`0.025`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`\Delta V\approx16`, String.raw`16`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`dV\approx16\text{ cm}^3`, String.raw`16`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`dV=16.08`, String.raw`16`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`\Delta z\approx dz=0.18`, String.raw`0.18`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`\Delta z\approx dz=0.17`, String.raw`0.18`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`\Delta z=1.185422`, String.raw`1.185422`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`dz\approx1.108`, String.raw`1.108`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`\frac{dy}{dx}=3x^2`, String.raw`3x^2`, String.raw``, String.raw`correct`],
+  [String.raw`\frac{dy}{dx}=2x`, String.raw`3x^2`, String.raw``, String.raw`incorrect`],
+  [String.raw`\frac{dy}{dx}=13`, String.raw`13`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`\frac{dy}{y}=2x`, String.raw`2x`, String.raw``, String.raw`incorrect`],
+  [String.raw`\frac{dy}{x}=5`, String.raw`5`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`\frac{dV}{V}=13\%`, String.raw`\frac{dV}{V}=13\%`, String.raw``, String.raw`correct`],
+  [String.raw`L(x,y)=x+y`, String.raw`x+y`, String.raw``, String.raw`correct`],
+  [String.raw`L(4.1,0.9)=0.5`, String.raw`0.5`, String.raw`decimal-or-fraction`, String.raw`correct`],
+  [String.raw`f(4.1,0.9)\approx0.5`, String.raw`0.5`, String.raw`decimal-or-fraction`, String.raw`correct`],
+  [String.raw`f(4.1,0.9)\approx L(4.1,0.9)=0.5`, String.raw`0.5`, String.raw`decimal-or-fraction`, String.raw`incorrect`],
+  [String.raw`f(4.1,0.9)\approx0.6065`, String.raw`0.6065`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`f(4.1,0.9)=0.6065`, String.raw`0.6065`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`E(x,y)=-4(y-2)^2`, String.raw`-4(y-2)^2`, String.raw``, String.raw`correct`],
+  [String.raw`\mathbf{n}=\langle-3,-3\rangle`, String.raw`\langle-3,-3\rangle`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`\nabla F(-1,-1)=\langle-3,-3\rangle`, String.raw`\langle-3,-3\rangle`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`L(x,y,z)=\frac37x+\frac27y+\frac67z`, String.raw`\frac{3}{7}x+\frac{2}{7}y+\frac{6}{7}z`, String.raw``, String.raw`correct`],
+  [String.raw`c=12`, String.raw`12`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`f(4.1,0.9)\approx0.6`, String.raw`0.6065`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`\frac{dT}{T}\approx0.3\%`, String.raw`0.3\%`, String.raw`percent`, String.raw`correct`],
+  [String.raw`\frac{dy}{y}=x^2`, String.raw`x^2`, String.raw``, String.raw`incorrect`],
+]);
+
+gradeRows('the ohm and a micro prefix are units; an unworked volume is not the volume', [
+  [String.raw`0.025\ \Omega`, String.raw`0.025`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`0.025\Omega`, String.raw`0.025`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`0.025 ohms`, String.raw`0.025`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`0.025\text{ ohms}`, String.raw`0.025`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`0.025\ \text{k}\Omega`, String.raw`0.025`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`0.025k\Omega`, String.raw`0.025`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`0.025Ω`, String.raw`0.025`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`0.025\ \mathrm{K}`, String.raw`0.025`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`0.025K`, String.raw`0.025`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`25^\circ`, String.raw`25`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`25°`, String.raw`25`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`25^\circ C`, String.raw`25`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`25\text{ m/s}`, String.raw`25`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`25\ \mu\text{m}`, String.raw`25`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`0.03\ \Omega`, String.raw`0.025`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`\frac{1}{4}\Omega`, String.raw`\frac{1}{4}`, String.raw``, String.raw`unit`],
+  [String.raw`dR=0.025\ \Omega`, String.raw`0.025`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`\pi\cdot(\frac{40}{\pi})^{2}\cdot\frac{40}{\pi}`, String.raw`\frac{64000}{\pi}`, String.raw`no-like-terms`, String.raw`incorrect`],
+  [String.raw`\pi\cdot(\frac{40}{\pi})^{2}\cdot\frac{40}{\pi}`, String.raw`\frac{64000}{\pi^2}`, String.raw`no-like-terms`, String.raw`form`],
+  [String.raw`\pi\cdot(\frac{40}{\pi})^{2}\cdot\frac{40}{\pi}`, String.raw`\frac{64000}{\pi}`, String.raw``, String.raw`incorrect`],
+  [String.raw`\frac{64000}{\pi}`, String.raw`\frac{64000}{\pi}`, String.raw`no-like-terms`, String.raw`correct`],
+  [String.raw`\nabla f(x,y)=i+2j`, String.raw`i+2j`, String.raw`unit-vector-form`, String.raw`correct`],
+  [String.raw`1.6(10^{19})`, String.raw`1.6\times10^{19}`, String.raw`scientific-notation`, String.raw`form`],
+  [String.raw`0.025\ M\Omega`, String.raw`0.025`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`25\mu`, String.raw`25`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`0.03\text{ k}\Omega`, String.raw`0.025`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`<u,v>=<1,2>`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`correct`],
+  [String.raw`0.025\ k\Omega`, String.raw`0.025`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`0.025\ ohms`, String.raw`0.025`, String.raw`decimal`, String.raw`unit`],
+]);
+
+gradeRows('a vector named by its components, its gradient or its letter is a label', [
+  [String.raw`\langle u,v\rangle=\langle 1,2\rangle`, String.raw`\langle1,2\rangle`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`\left\langle u,v\right\rangle=\left\langle 1,2\right\rangle`, String.raw`\langle1,2\rangle`, String.raw`decimal`, String.raw`correct`],
+  [String.raw`\langle u,v\rangle=\langle 1,3\rangle`, String.raw`\langle1,2\rangle`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`\langle x,y,z\rangle=\langle1,2,3\rangle`, String.raw`\langle1,2,3\rangle`, String.raw``, String.raw`correct`],
+  [String.raw`\langle x,y,z\rangle=\langle1,2\rangle`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`correct`],
+  [String.raw`\langle u,v\rangle=i+2j`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`correct`],
+  [String.raw`\langle v,u\rangle=\langle1,2\rangle`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`correct`],
+  [String.raw`\langle1,2\rangle=\langle1,2\rangle`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`incorrect`],
+  [String.raw`\langle1,2\rangle=\langle u,v\rangle`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`incorrect`],
+  [String.raw`\langle u,v\rangle=\langle u,v\rangle`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`form`],
+  [String.raw`\langle f_x,f_y\rangle=\langle1,2\rangle`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`correct`],
+  [String.raw`\nabla f(x,y)=\langle1,2\rangle`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`correct`],
+  [String.raw`\nabla f=\langle1,2\rangle`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`correct`],
+  [String.raw`\nabla f(3,4)=\langle1,2\rangle`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`correct`],
+  [String.raw`\nabla f(x,y,z)=\langle1,2,3\rangle`, String.raw`\langle1,2,3\rangle`, String.raw``, String.raw`correct`],
+  [String.raw`\mathbf{u}=\langle1,2\rangle`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`correct`],
+  [String.raw`\vec{u}=\langle1,2\rangle`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`correct`],
+  [String.raw`\nabla f(x,y)=\langle1,3\rangle`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`incorrect`],
+  [String.raw`\overrightarrow{PQ}=\langle1,2\rangle`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`correct`],
+  [String.raw`\langle1,v\rangle=\langle1,2\rangle`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`incorrect`],
+  [String.raw`\langle u+1,v\rangle=\langle1,2\rangle`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`incorrect`],
+  [String.raw`\langle u,v\rangle=\langle1,2\rangle=\langle1,2\rangle`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`incorrect`],
+  [String.raw`\langle u,v\rangle=\nabla\varphi`, String.raw`\langle1,2\rangle`, String.raw``, String.raw`invalid`],
+]);
+
+gradeRows('a rate after a right number is a unit; a quotient is not', [
+  [String.raw`12 in²/min`, String.raw`12`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`12\text{ in}^2/\text{min}`, String.raw`12`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`12 in^2/min`, String.raw`12`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`12in^{2}/min`, String.raw`12`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`12\ \text{in}^2/\text{min}`, String.raw`12`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`12 ft/s`, String.raw`12`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`12 m/s`, String.raw`12`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`12m/s^2`, String.raw`12`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`12\text{ in}^2`, String.raw`12`, String.raw`decimal`, String.raw`unit`],
+  [String.raw`13 in^2/min`, String.raw`12`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`13 m/s`, String.raw`12`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`12x/y`, String.raw`12`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`12/x`, String.raw`12`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`12/min`, String.raw`12`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`12/4`, String.raw`12`, String.raw`decimal`, String.raw`incorrect`],
+  [String.raw`\frac{dA}{dt}=12\text{ in}^2/\text{min}`, String.raw`12`, String.raw`decimal`, String.raw`unit`],
+]);
+
+gradeRows('a unit after a constant, a flat derivative label, a list in one pair of parentheses', [
+  [String.raw`\frac{121\pi}{4}\approx95\text{ cm}^2`, String.raw`\frac{121\pi}{4}`, 'single-term', 'form'],
+  [String.raw`\frac{64000}{\pi}\text{ cm}^3`, String.raw`\frac{64000}{\pi}`, String.raw`no-like-terms`, String.raw`unit`, String.raw``],
+  [String.raw`\frac{64,000}{\pi}\text{ cm}^3`, String.raw`\frac{64000}{\pi}`, String.raw`single-fraction`, String.raw`unit`, String.raw``],
+  [String.raw`\frac{64000}{\pi}\text{ cm}^3`, String.raw`\frac{64000}{\pi}`, String.raw`single-fraction`, String.raw`unit`, String.raw``],
+  [String.raw`\frac{6400}{\pi}\text{ cm}^3`, String.raw`\frac{64000}{\pi}`, String.raw`single-fraction`, String.raw`incorrect`, String.raw``],
+  [String.raw`\frac{64000}{\pi} cm^3`, String.raw`\frac{64000}{\pi}`, String.raw`single-fraction`, String.raw`unit`, String.raw``],
+  [String.raw`V=\frac{64000}{\pi}\text{ cm}^3`, String.raw`\frac{64000}{\pi}`, String.raw`single-fraction`, String.raw`unit`, String.raw``],
+  [String.raw`\pi(\frac{40}{\pi})^{2}\cdot40\text{ cm}^3`, String.raw`\frac{64000}{\pi}`, String.raw`single-fraction`, String.raw`form`, String.raw``],
+  [String.raw`80\pi\text{ cm}^3/\text{s}`, String.raw`80\pi`, String.raw``, String.raw`unit`, String.raw``],
+  [String.raw`80\pi cm^3/s`, String.raw`80\pi`, String.raw``, String.raw`unit`, String.raw``],
+  [String.raw`80\pi\ \text{m}`, String.raw`80\pi`, String.raw`exact`, String.raw`unit`, String.raw``],
+  [String.raw`70\pi\text{ cm}^3`, String.raw`80\pi`, String.raw``, String.raw`incorrect`, String.raw``],
+  [String.raw`80\text{ cm}^3`, String.raw`80\pi`, String.raw``, String.raw`incorrect`, String.raw``],
+  [String.raw`2\sqrt{3}\text{ m}`, String.raw`2\sqrt{3}`, String.raw`simplified-radical`, String.raw`unit`, String.raw``],
+  [String.raw`3\sqrt{3}\text{ m}`, String.raw`2\sqrt{3}`, String.raw`simplified-radical`, String.raw`incorrect`, String.raw``],
+  [String.raw`2e\text{ m}`, String.raw`2e`, String.raw``, String.raw`unit`, String.raw``],
+  [String.raw`e^{2}\text{ m}`, String.raw`e^{2}`, String.raw``, String.raw`unit`, String.raw``],
+  [String.raw`80\pi x`, String.raw`80\pi`, String.raw``, String.raw`form`, String.raw``],
+  [String.raw`80\pi r^2`, String.raw`80\pi`, String.raw``, String.raw`form`, String.raw``],
+  [String.raw`80\pi`, String.raw`80\pi`, String.raw``, String.raw`correct`, String.raw``],
+  [String.raw`2\sqrt{3}m`, String.raw`2\sqrt{3}`, String.raw``, String.raw`form`, String.raw``],
+  [String.raw`\pi r^2h`, String.raw`80\pi`, String.raw``, String.raw`form`, String.raw``],
+  [String.raw`251.33\text{ cm}^3`, String.raw`80\pi`, String.raw``, String.raw`incorrect`, String.raw``],
+  [String.raw`\ln2\text{ hours}`, String.raw`\ln2`, String.raw``, String.raw`unit`, String.raw``],
+  [String.raw`2\pi\Omega`, String.raw`2\pi`, String.raw``, String.raw`unit`, String.raw``],
+  [String.raw`2x\text{ m}`, String.raw`2x`, String.raw``, String.raw`incorrect`, String.raw``],
+  [String.raw`45^\circ`, String.raw`\frac{\pi}{4}`, String.raw``, String.raw`correct`, String.raw``],
+  [String.raw`45^\circ`, String.raw`\frac{\pi}{4}`, String.raw`radians`, String.raw`form`, String.raw``],
+  [String.raw`dS/dt=12`, String.raw`12`, String.raw`decimal`, String.raw`correct`, String.raw``],
+  [String.raw`dz/dt=2t`, String.raw`2t`, String.raw``, String.raw`correct`, String.raw``],
+  [String.raw`d^2y/dx^2=6x`, String.raw`6x`, String.raw``, String.raw`correct`, String.raw``],
+  [String.raw`dy/dx=5`, String.raw`5`, String.raw`decimal`, String.raw`correct`, String.raw``],
+  [String.raw`dz/dt=3t`, String.raw`2t`, String.raw``, String.raw`incorrect`, String.raw``],
+  [String.raw`dy/dx=\frac{x}{y}`, String.raw`\frac{x}{y}`, String.raw``, String.raw`correct`, String.raw``],
+  [String.raw`dS/dt=12`, String.raw`dS/dt=12`, String.raw``, String.raw`correct`, String.raw``],
+  [String.raw`dy/dx=2x`, String.raw`\frac{dy}{dx}=2x`, String.raw``, String.raw`incorrect`, String.raw``],
+  [String.raw`(2,2,1)`, String.raw`1,2,2`, String.raw``, String.raw`correct`, String.raw`unordered`],
+  [String.raw`(1,2,2)`, String.raw`1,2,2`, String.raw``, String.raw`correct`, String.raw`unordered`],
+  [String.raw`\left(2,2,1\right)`, String.raw`1,2,2`, String.raw`decimal`, String.raw`correct`, String.raw`unordered`],
+  [String.raw`[2,2,1]`, String.raw`1,2,2`, String.raw``, String.raw`correct`, String.raw`unordered`],
+  [String.raw`\{2,2,1\}`, String.raw`1,2,2`, String.raw``, String.raw`invalid`, String.raw`unordered`],
+  [String.raw`(2,2,2)`, String.raw`1,2,2`, String.raw``, String.raw`incorrect`, String.raw`unordered`],
+  [String.raw`\langle2,2,1\rangle`, String.raw`1,2,2`, String.raw``, String.raw`invalid`, String.raw`unordered`],
+  [String.raw`(2,1)`, String.raw`1,2`, String.raw``, String.raw`form`, String.raw`unordered`],
+  [String.raw`(1,2)`, String.raw`1,2`, String.raw``, String.raw`form`, String.raw``],
+  [String.raw`(2,1)`, String.raw`1,2`, String.raw``, String.raw`incorrect`, String.raw``],
+  [String.raw`(1),(2)`, String.raw`1,2`, String.raw``, String.raw`correct`, String.raw`unordered`],
+  [String.raw`2,1`, String.raw`(1,2)`, String.raw``, String.raw`incorrect`, String.raw``],
+  [String.raw`1,2`, String.raw`(1,2)`, String.raw``, String.raw`correct`, String.raw``],
+  [String.raw`12\frac{\text{in}^2}{\text{min}}`, String.raw`12`, String.raw`decimal`, String.raw`unit`, String.raw``],
+  [String.raw`12\frac{in^2}{min}`, String.raw`12`, String.raw`decimal`, String.raw`unit`, String.raw``],
+  [String.raw`\frac{12in^2}{min}`, String.raw`12`, String.raw`decimal`, String.raw`unit`, String.raw``],
+  [String.raw`\frac{12\text{ in}^2}{\text{min}}`, String.raw`12`, String.raw`decimal`, String.raw`unit`, String.raw``],
+  [String.raw`\frac{25m}{s}`, String.raw`25`, String.raw`decimal`, String.raw`unit`, String.raw``],
+  [String.raw`\frac{13in^2}{min}`, String.raw`12`, String.raw`decimal`, String.raw`incorrect`, String.raw``],
+  [String.raw`\frac{12x}{y}`, String.raw`12`, String.raw`decimal`, String.raw`incorrect`, String.raw``],
+  [String.raw`\frac{1066\pi cm^3}{3 min}`, String.raw`\frac{1066\pi}{3}`, String.raw``, String.raw`form`, String.raw``],
+  [String.raw`\frac{1066\pi}{3}\text{ cm}^3/\text{min}`, String.raw`\frac{1066\pi}{3}`, String.raw``, String.raw`unit`, String.raw``],
+  [String.raw`\frac{1066\pi}{3}\frac{cm^3}{min}`, String.raw`\frac{1066\pi}{3}`, String.raw``, String.raw`unit`, String.raw``],
+  [String.raw`\frac{1742\pi}{3}\text{ cm}^3/\text{min}`, String.raw`\frac{1066\pi}{3}`, String.raw``, String.raw`incorrect`, String.raw``],
+  [String.raw`\frac{4\pi cm^3}{s}`, String.raw`4\pi`, String.raw``, String.raw`unit`, String.raw``],
+  [String.raw`4\pi\,cm^3`, String.raw`4\pi`, String.raw``, String.raw`unit`, String.raw``],
+  [String.raw`4\pi m`, String.raw`4\pi`, String.raw``, String.raw`form`, String.raw``],
+  [String.raw`2\pi rh`, String.raw`2\pi`, String.raw``, String.raw`form`, String.raw``],
+  [String.raw`\sin2`, String.raw`\sin2`, String.raw``, String.raw`correct`, String.raw``],
+  [String.raw`[1,2)`, String.raw`1,2`, String.raw``, String.raw`incorrect`, String.raw`unordered`],
+  [String.raw`(\sqrt{3},-1,\pi)`, String.raw`\pi,\sqrt{3},-1`, String.raw``, String.raw`correct`, String.raw`unordered`],
+  [String.raw`(3,2,1)`, String.raw`1,2,3`, String.raw``, String.raw`incorrect`, String.raw``],
+  [String.raw`(1,2,3)`, String.raw`1,2,3`, String.raw``, String.raw`correct`, String.raw``],
+  [String.raw`(2,2,2+(-1))`, String.raw`1,2,2`, String.raw`decimal`, String.raw`form`, String.raw`unordered`],
+  [String.raw`(1,2,3)`, String.raw`(1,2,3)`, String.raw``, String.raw`correct`, String.raw``],
+  [String.raw`(1,2,3)`, String.raw`\langle1,2,3\rangle`, String.raw``, String.raw`form`, String.raw``],
+  [String.raw`(1,2)`, String.raw`[1,2]`, String.raw``, String.raw`incorrect`, String.raw``],
+  [String.raw`(1,2)`, String.raw`x=1,x=2`, String.raw``, String.raw`incorrect`, String.raw`unordered`],
+  [String.raw`((0,0),(1,1))`, String.raw`(0,0),(1,1)`, String.raw``, String.raw`incorrect`, String.raw`unordered`],
+  [String.raw`(1,234)`, String.raw`1234`, String.raw``, String.raw`incorrect`, String.raw``],
+  [String.raw`12\text{ in}^2/\text{min}`, String.raw`12`, String.raw`decimal`, String.raw`unit`, String.raw``],
+  [String.raw`\frac{dA}{dt}=12\text{ in}^2/\text{min}`, String.raw`12`, String.raw`decimal`, String.raw`unit`, String.raw``],
+  [String.raw`\frac{dy}{dx}=3x^2`, String.raw`3x^2`, String.raw``, String.raw`correct`, String.raw``],
+]);
+test('the sentences of a constant with a unit and of a pair in parentheses', async () => {
+  const { WRAPPED_PAIR_FEEDBACK } = await import('./check-answer.mjs');
+  assert.equal(describeFormFeedback('(2,1)', undefined, '1,2'), WRAPPED_PAIR_FEEDBACK);
+  assert.notEqual(describeFormFeedback(R`\pi(\frac{40}{\pi})^2\cdot40\text{ cm}^3`, 'single-fraction', R`\frac{64000}{\pi}`), NUMBER_KEY_FEEDBACK);
+});

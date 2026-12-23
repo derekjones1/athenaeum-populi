@@ -13,9 +13,9 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildFigure, buildGraph, buildSpace, toSvgString } from '../../assets/js/lib/math/graph-core.mjs';
-import { appendFigure } from '../../assets/js/lib/math/figure-svg.mjs';
+import { appendFigure, figureNodes } from '../../assets/js/lib/math/figure-svg.mjs';
 import { fitTextBox, measureTextWidth } from '../../assets/js/lib/math/text-metrics.mjs';
-import { ITALIC_SUP_GAP, ITALIC_UPRIGHT_GAP, SCRIPT_SCALE, SUB_SHIFT, SUP_SHIFT, hasLabelMarkup, labelRuns, labelSpans, runGaps, scriptReach } from '../../assets/js/lib/math/label-markup.mjs';
+import { FRAC_AXIS, FRAC_BAR, FRAC_OVERHANG, FRAC_SCALE, FRAC_SIDE, ITALIC_LOW_SUP_GAP, ITALIC_RAISED_GAP, ITALIC_SUP_GAP, ITALIC_UPRIGHT_GAP, ITALIC_UPRIGHT_RAISED_GAP, SCRIPT_SCALE, SUB_SHIFT, SUP_SHIFT, fractionBaselines, hasLabelMarkup, labelRuns, labelSpans, runGaps, scriptReach, splitFractions } from '../../assets/js/lib/math/label-markup.mjs';
 import { textBox } from './svg-geometry.mjs';
 import { lintHugo } from '../lint/lints.mjs';
 
@@ -205,7 +205,7 @@ test('the italic correction: room between a leaning italic letter and a superscr
   assert.deepEqual(gaps(`${MATHBF('r')}(${MATHIT('t')}) = ${MATHIT('t')}^{2} ${MATHBF('i')}`), [0, 0, 0, ITALIC_UPRIGHT_GAP, 0, ITALIC_SUP_GAP, 0, 0]);
   assert.deepEqual(gaps(`${MATHIT('f')}(${MATHIT('x')})`), [0, ITALIC_UPRIGHT_GAP, 0, 0], 'f leans into its bracket; x does not');
   assert.deepEqual(gaps(`${MATHIT('m')}${MATHBF('g')}`), [0, 0], 'a letter no taller than an x leans into nothing');
-  assert.deepEqual(gaps(`${MATHIT('x')}^{2} + ${MATHIT('θ')}^{2}`), [0, 0, 0, 0, 0]);
+  assert.deepEqual(gaps(`${MATHIT('x')}^{2} + ${MATHIT('θ')}^{2}`), [0, ITALIC_LOW_SUP_GAP, 0, 0, ITALIC_LOW_SUP_GAP], 'a raised 2 meets a small letter too');
   assert.deepEqual(gaps(`${MATHIT('t')} = 2`), [0, 0], 'a space is room enough');
   assert.deepEqual(gaps(`${MATHIT('t')}_{0}`), [0, 0], 'a subscript sits under the lean');
   // an italic label: its letters are slanted without the mark, and a bold run is upright
@@ -224,6 +224,30 @@ test('the italic correction: room between a leaning italic letter and a superscr
   // both renderers pass the label's own style
   assert.match(toSvgString({ ...GRID, texts: [{ at: [2, 3], text: 't^{2}', italic: true, fontSize: 20 }] }), /font-style="italic">t<tspan font-size="15" dx="2" dy="-7\.6">2<\/tspan>/);
   assert.match(toSvgString({ ...GRID, texts: [{ at: [2, 3], text: 't^{2}', fontSize: 20 }] }), />t<tspan font-size="15" dy="-7\.6">2<\/tspan>/);
+});
+
+// Calculus Volume 3, 4.5: the 2 of an italic x² touched the x — by the mark, whose
+// correction left out the small letters, and as the character ², which had none.
+test('an exponent clears an italic letter: by the mark or as a character, by \\mathit or in an italic label', () => {
+  const S = 20;
+  for (const ch of ['x', 'y', 'v', 'r', 'θ', 'n', 'f', 'T', '2', ')']) {
+    const plain = measureTextWidth(ch, S), two = measureTextWidth('²', S), sup = SCRIPT_SCALE * measureTextWidth('2', S), end = 0.12 * S;
+    const gap = 'fT'.includes(ch) ? ITALIC_SUP_GAP : ITALIC_LOW_SUP_GAP;
+    close(measureTextWidth(`${MATHIT(ch)}^{2}`, S), plain + sup + gap * S, `${ch}^{2} by the run`);
+    close(measureTextWidth(`${ch}^{2}`, S, { italic: true }), plain + sup + gap * S + end, `${ch}^{2} in an italic label`);
+    close(measureTextWidth(`${ch}²`, S, { italic: true }), plain + two + ITALIC_RAISED_GAP * S + end, `${ch}² in an italic label`);
+    close(measureTextWidth(`${MATHIT(ch)}²`, S), plain + two + ITALIC_UPRIGHT_RAISED_GAP * S, `${ch}² after the run`);
+    close(measureTextWidth(MATHIT(`${ch}²`), S), plain + two + ITALIC_RAISED_GAP * S + end, `${ch}² inside the run`);
+  }
+  // drawn where it is measured
+  assert.deepEqual(labelSpans(`${MATHIT('x')}^{2} + 1`, S)[1], { text: '2', attrs: { fontSize: '15', dx: '2.6', dy: '-7.6' } });
+  assert.deepEqual(labelSpans('x² + y² = 1', S, { italic: true }), [{ text: 'x', attrs: null }, { text: '² + y', attrs: { dx: '1' } }, { text: '² = 1', attrs: { dx: '1' } }]);
+  assert.deepEqual(labelSpans(`${MATHIT('x')}² = 1`, S)[1], { text: '² = 1', attrs: { dx: '2.6' } });
+  // an upright label, a two-digit exponent, a power of nothing: as before
+  assert.equal(labelSpans('x² + 1', S), null);
+  assert.equal(labelSpans(' ²', S, { italic: true }), null);
+  assert.deepEqual(labelSpans('x¹²', S, { italic: true }), [{ text: 'x', attrs: null }, { text: '¹²', attrs: { dx: '1' } }]);
+  assert.deepEqual(runGaps(labelRuns(`${MATHIT('x')}_{0}`)), [0, 0]);
 });
 
 test('"italic": true on a texts entry of a figure prints italic and measures italic, as in a graph', () => {
@@ -270,6 +294,107 @@ test('the readability gate reads a marked label at its drawn width and reach', (
   const slant = (italic) => check({ ariaLabel: 'x.', xMin: 0, xMax: 4, yMin: 0, yMax: 4, unit: 100, maxWidth: 800, segments: [{ from: [2, 1], to: [2, 3] }], texts: [{ at: [2, 2], text: 'llllllllll', dx: -30, italic }] }, 'figure');
   assert.match(slant(false).out, /1 spec-first figure\(s\) checked: 1 clean/);
   assert.match(slant(true).out, /1 spec-first figure\(s\) checked: 0 clean, 0 with real overlaps, 1 with only/, 'the slant grazes the segment');
+});
+
+// A stacked fraction (December 22, 2026, Calculus Volume 3, 4.5's tree diagrams).
+const FRAC = (a, b) => `${BS}frac{${a}}{${b}}`;
+
+test('a fraction is cut out of its line, with the other marks left in its parts', () => {
+  assert.deepEqual(splitFractions(`z = ${FRAC('a_{1}', 'b')} + 1`), [{ text: 'z = ' }, { num: 'a_{1}', den: 'b' }, { text: ' + 1' }]);
+  assert.deepEqual(splitFractions(`${FRAC('∂z', '∂x')}${FRAC('dx', 'dt')}`), [{ num: '∂z', den: '∂x' }, { num: 'dx', den: 'dt' }]);
+  assert.deepEqual(splitFractions('a/b'), [{ text: 'a/b' }]);
+  assert.equal(hasLabelMarkup(FRAC('a', 'b')), true);
+  assert.equal(hasLabelMarkup(`${BS}frac12`), false, 'the braces are required');
+});
+
+test('a malformed fraction is refused by every builder, and a prefix still measures', () => {
+  const FIG = { ariaLabel: 'x.', xMin: 0, xMax: 4, yMin: 0, yMax: 4 };
+  for (const [text, why] of [
+    [`${BS}frac{a}`, /needs a denominator/], [`${BS}frac{a} {b}`, /needs a denominator/], [`${BS}frac{a}{b`, /never closed/], [`${BS}frac{a`, /never closed/],
+    [FRAC('', 'b'), /empty numerator or denominator/], [FRAC('a', ' '), /empty numerator or denominator/], [FRAC(FRAC('a', 'b'), 'c'), /does not nest/],
+    [`x_{${FRAC('a', 'b')}}`, /not inside a script/], [MATHBF(FRAC('a', 'b')), /not inside a script/], [FRAC('a_{}', 'b'), /empty/],
+  ]) {
+    assert.throws(() => buildFigure({ ...FIG, texts: [{ at: [1, 1], text }] }), why, text);
+    assert.throws(() => buildGraph({ ...GRID, texts: [{ at: [1, 1], text }] }), why, text);
+    assert.throws(() => buildSpace({ ariaLabel: 'x.', texts: [{ at: [1, 1, 1], text }] }), why, text);
+    assert.ok(Number.isFinite(measureTextWidth(text, 10)), text);
+  }
+  assert.throws(() => buildFigure({ ...FIG, texts: [{ at: [1, 1], text: FRAC('|a|', 'b') }] }), /inside a .frac is not drawn/);
+  assert.ok(buildFigure({ ...FIG, texts: [{ at: [1, 1], text: `|${FRAC('a', 'b')}|` }] }).els.filter((e) => e.tag === 'rect').length === 2, 'bars around one are');
+});
+
+test('a fraction is as wide as its wider part and reaches over and under its line, in every box', () => {
+  const S = 20, part = (t, opts) => measureTextWidth(t, S * FRAC_SCALE, opts);
+  const around = 2 * (FRAC_OVERHANG + FRAC_SIDE) * S;
+  close(measureTextWidth(FRAC('dx', 'dtt'), S), Math.max(part('dx'), part('dtt')) + around);
+  close(measureTextWidth(`a = ${FRAC('m', 'i')} b`, S), measureTextWidth('a = ', S) + part('m') + around + measureTextWidth(' b', S));
+  close(measureTextWidth(FRAC('m', 'i'), S, { bold: true }), part('m', { bold: true }) + around);
+  close(measureTextWidth(FRAC('m', 'i'), 3 * S), 3 * measureTextWidth(FRAC('m', 'i'), S), 'it scales with the label');
+  const [up, down] = scriptReach(FRAC('a', 'b'), 0.72, 0.2);
+  const [numY, denY] = fractionBaselines({ num: 'a', den: 'b' });
+  close(up, -numY + 0.72 * FRAC_SCALE); close(down, denY + 0.2 * FRAC_SCALE);
+  // the parts clear the bar, a script in one of them included
+  assert.ok(-numY - 0.2 * FRAC_SCALE > FRAC_AXIS + FRAC_BAR / 2 && denY - 0.72 * FRAC_SCALE > -FRAC_AXIS + FRAC_BAR / 2);
+  assert.ok(fractionBaselines({ num: 'a_{1}', den: 'b' })[0] < numY && fractionBaselines({ num: 'a', den: 'b^{2}' })[1] > denY);
+  const box = textBox({ text: FRAC('a', 'b'), size: S, x: 100, y: 50, anchor: 'end' });
+  close(box[1], 50 - up * S); close(box[3], 50 + down * S); close(box[0], 100 - measureTextWidth(FRAC('a', 'b'), S));
+  const fit = fitTextBox({ x: 100, y: 50, text: FRAC('a', 'b'), fontSize: S });
+  assert.ok(fit[1] < box[1] && fit[3] > box[3]);
+});
+
+test('a fraction is drawn as its two lines centred on a bar, in both renderers', () => {
+  const FIG = { ariaLabel: 'x.', xMin: 0, xMax: 4, yMin: 0, yMax: 4, unit: 40 };
+  const spec = { ...FIG, texts: [{ at: [2, 2], text: `z = ${FRAC('∂z', 'x_{0}')}${FRAC('dx', 'dt')}`, anchor: 'middle', italic: true }] };
+  const built = buildFigure(spec);
+  assert.equal(built.els.filter((e) => e.tag === 'text').length, 1, 'the flat list keeps one label');
+  const nodes = figureNodes(built, 'k');
+  const texts = nodes.filter((n) => n.tag === 'text'), bars = nodes.filter((n) => n.tag === 'rect');
+  assert.deepEqual(texts.map((t) => t.text), ['z =\u00a0', '∂z', 'x_{0}', 'dx', 'dt'], 'a space at an end is held');
+  assert.equal(bars.length, 2);
+  const size = Number(built.els.find((e) => e.tag === 'text').attrs.fontSize);
+  for (const k of [0, 1]) {
+    const [num, den] = texts.slice(1 + 2 * k, 3 + 2 * k), bar = bars[k].attrs;
+    assert.equal(num.attrs.x, den.attrs.x);
+    assert.equal(num.attrs.textAnchor, 'middle');
+    assert.equal(num.attrs.fontStyle, 'italic');
+    assert.equal(num.attrs.fontSize, String(+(size * FRAC_SCALE).toFixed(2)));
+    assert.ok(+num.attrs.y < +bar.y && +den.attrs.y > +bar.y + +bar.height);
+    const half = measureTextWidth(num.text, size * FRAC_SCALE) / 2;
+    assert.ok(+num.attrs.x - half > +bar.x && +num.attrs.x + half < +bar.x + +bar.width, 'the bar covers the part');
+  }
+  assert.ok(+bars[1].attrs.x > +bars[0].attrs.x + +bars[0].attrs.width, 'two fractions, two bars');
+  const svg = toSvgString(spec, { builder: buildFigure });
+  assert.doesNotMatch(svg, /frac/);
+  assert.equal((svg.match(/<rect/g) ?? []).length, 2);
+  // a figure with no fraction gets its own list back
+  const plain = buildFigure({ ...FIG, texts: [{ at: [2, 2], text: 'a_{N}' }] });
+  assert.equal(figureNodes(plain, 'k'), plain.els);
+  // a lettered tick on a knocked-out axis: the halo copy is a fraction too
+  const tick = toSvgString({ ...GRID, tickLabels: true, xMarks: [{ at: 1.5, label: FRAC('π', '2') }] });
+  assert.doesNotMatch(tick, /frac/);
+});
+
+test('a label the engine places clears its point with the fraction\'s own reach', () => {
+  const box = (el) => textBox({ text: el.text, size: Number(el.attrs.fontSize), x: +el.attrs.x, y: +el.attrs.y, anchor: el.attrs.textAnchor });
+  const at = (labelSide) => {
+    const els = buildGraph({ ...OFF, points: [{ at: [4, 3], label: FRAC('a', 'b'), labelSide }] }).els;
+    return [box(els.find((e) => e.text?.includes('frac'))), +els.find((e) => e.tag === 'circle').attrs.cy];
+  };
+  const [n, cn] = at('n'), [s, cs] = at('s');
+  assert.ok(n[3] < cn - 5, `above: ${n[3]} against ${cn}`);
+  assert.ok(s[1] > cs + 5, `below: ${s[1]} against ${cs}`);
+  // a lettered tick hangs under its axis
+  const g = buildGraph({ ...GRID, xMin: -1, yMin: -1, xMarks: [{ at: 2, label: FRAC('π', '2') }, { at: 4, label: '2', italic: false }] });
+  const tick = g.els.find((e) => e.text?.includes('frac')), plain = g.els.find((e) => e.text === '2');
+  assert.ok(Math.abs(box(tick)[1] - box(plain)[1]) < 0.05, 'the numerator starts where a plain tick label does');
+});
+
+test('the readability gate reads a fraction at its height and width', () => {
+  const FIG = { ariaLabel: 'x.', xMin: 0, xMax: 4, yMin: 0, yMax: 4, unit: 100, maxWidth: 800 };
+  // a stroke 12 px over the baseline of a 13px label: over "x", through a numerator
+  const over = (text) => check({ ...FIG, segments: [{ from: [1, 2.12], to: [3, 2.12] }], texts: [{ at: [2, 2], text }] }, 'figure');
+  assert.match(over('x').out, /1 clean/, over('x').out);
+  assert.doesNotMatch(over(FRAC('∂z', '∂x')).out, /1 spec-first figure\(s\) checked: 1 clean/);
 });
 
 test('the lints read a marked label: it is accepted, and a hand-set axis name is still refused', () => {

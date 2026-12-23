@@ -627,6 +627,53 @@ export const enDashSigns = (raw) => String(raw ?? '')
   .replace(/^(\s*)–/, '$1-')
   .replace(/(\^\s*\{?\s*)–/g, '$1-');
 
+/**
+ * A response as the answer field emits it, with the shortcuts MathLive takes
+ * from a learner's plain keystrokes read back as what was typed. Applied once
+ * to the raw response at each public door, so every reader below sees the
+ * writing the tests are written in. What the field emits is recorded in
+ * keyboard-writings.json (Calculus Volume 3 §§4.4 and 4.5, December 23, 2026).
+ *
+ * - `\differentialD` is the letter d: `(cosx-xsinx)dx`. A slash after `dy`
+ *   leaves the d outside, `\differentialD\frac{y}{\differentialD x}`; d times
+ *   a fraction is the fraction of d times its numerator, whatever was meant.
+ * - A unit's letters come as an operator: `12\operatorname{\mathrm{cm}}^3`,
+ *   `\frac{12in^2}{\min}`, `12\sec onds`, `80\pi\in^3`. `\min`, `\sec` and
+ *   `\in` are the unit only where no argument follows, and `\sec` not at all
+ *   against a key that has a secant.
+ * - `<u,v>=<1,2>` comes as `<u,v\ge<1,2>`: a bracket opened before a comma
+ *   and still open at the sign, with another opening after it.
+ * - `f_xx` comes as `f_{\times}`; `partial` stays letters; the `lt` of `delt`
+ *   is a less-than sign.
+ * - `inf` alone at an end of an interval is infinity, and a `U` between two
+ *   intervals the union, against a key that has one.
+ */
+const FIELD_UNIT = String.raw`(?=\s*(?:$|[}/]|\^\s*(?:\{\s*\d\s*\}|\d)\s*(?:$|[}/])))`;
+const FIELD_OPERATOR_UNIT = new RegExp(String.raw`\\(min|sec|in)(?![a-zA-Z])${FIELD_UNIT}`, 'g');
+export function readKeyboard(studentRaw, answerRaw) {
+  if (studentRaw == null) return studentRaw;
+  const typed = String(studentRaw);
+  const key = String(answerRaw ?? '');
+  let text = typed
+    .replace(/\\differentialD(?![a-zA-Z])\s*(\\[tdc]?frac\s*\{)\s*/g, '$1d')
+    .replace(/(\\[a-zA-Z]+)?\\differentialD(?![a-zA-Z])\s*/g, (match, command) => (command ? `${command} d` : 'd'))
+    .replace(/\\operatorname\s*\{\s*\\mathrm\s*\{\s*([a-zA-Z]+)\s*\}\s*\}/g, '\\mathrm{$1}')
+    .replace(/\\mathrm\{mi\}\s*\\nu\s*te(s?)(?![a-zA-Z])/g, '\\mathrm{minute$1}')
+    .replace(/\\mathrm\{(mi|inch)\}\s*(les?|es)(?![a-zA-Z])/g, '\\mathrm{$1$2}')
+    .replace(/\\sec\s*(onds?)(?![a-zA-Z])/g, '\\mathrm{sec$1}')
+    .replace(/^(\s*)(?:<|\\langle(?![a-zA-Z]))([^<>=]*,[^<>=]*)\\ge(?![a-zA-Z])\s*(?=<|\\langle(?![a-zA-Z]))/, '$1\\langle $2\\rangle=')
+    .replace(/_\{([a-zA-Z\s]*\\times[a-zA-Z\s]*)\}/g, (match, letters) => `_{${letters.replace(/\\times\s*/g, 'xx')}}`)
+    .replace(/(?<![\\a-zA-Z])de<(?=\s*\})/g, '\\partial t')
+    .replace(/(?<![\\a-zA-Z])partial(?=\s*[a-zA-Z\\^}])/g, '\\partial ')
+    // A space after `partial` leaves the fraction: `\frac{partialf}{partial}x`.
+    .replace(/\{\s*\\partial\s*\}\s*([a-zA-Z])(?=\s*(?:=|\(|\\left))/g, '{\\partial $1}')
+    .replace(/(?<![\\a-zA-Z])\\in\s*f(?=\s*$)/, '\\infty');
+  text = text.replace(FIELD_OPERATOR_UNIT, (match, unit) => (unit === 'sec' && /\\sec(?![a-zA-Z])/.test(key) ? match : ` \\mathrm{${unit}}`));
+  if (/\\infty(?![a-zA-Z])/.test(key)) text = text.replace(/(^|[=,([+\-]|\\lbrack|[<>])(\s*)inf(?=\s*(?:$|[,)\]]|\\right|\\rbrack))/g, '$1$2\\infty');
+  if (/\\cup(?![a-zA-Z])/.test(key)) text = text.replace(/([)\]]|\\rbrack)\s*U\s*(?=(?:\\left\s*)?(?:[([]|\\lbrack))/g, '$1\\cup');
+  return text === typed ? studentRaw : text;
+}
+
 export function preprocess(raw) {
   const despaced = stripGroupingCommas(foldPrimes(enDashSigns(raw)))
     .replace(/\\\\(?=[a-zA-Z])/g, '\\')
@@ -731,7 +778,12 @@ export function preprocess(raw) {
  * chapter 3 preparation, December 14, 2026). Such a run is wrapped in
  * parentheses; a run that ends any other way is left as written, and so is
  * a function-like argument right after the head (`\sin\sqrt{x}`,
- * `\sin\frac{x}{2}`, `\cos\ln x`, `\sin e^x`), which is the argument.
+ * `\sin\frac{x}{2}`, `\cos\ln x`, `\sin e^x`), which is the argument. A
+ * fraction there opens the run rather than ending it, so `\sin\frac{x}{3}e^y`
+ * is sin(x/3)·e^y, as `\cos xe^y` is cos(x)·e^y — the engine took the power
+ * into the sine (Calculus Volume 3 chapter 4, December 22, 2026) — and
+ * `\sin\frac12xe^y` is sin(x/2)·e^y; `\sin\frac{x}{3}y` and
+ * `\sin\frac{x}{3}(y+1)` keep the engine's reading.
  * Another trig head already ends a trig run in the engine (`\sin x\cos x`).
  * A bracketed group ends a run that holds a letter (`\cos x(x+\cos x)`,
  * `2\csc x(\csc^2x+\cot^2x)`); after numerals alone (`\sin 2(x+1)`) it is
@@ -760,6 +812,21 @@ function closeTrigArguments(text) {
     return at;
   };
   const commandAt = (at) => (text[at] === '\\' ? (text.slice(at + 1).match(/^[a-zA-Z]+/) ?? [null])[0] : null);
+  // The end of the `\frac` at `at` — two arguments, each a braced group, a
+  // command, or one character — or -1.
+  const afterFraction = (at) => {
+    let end = at + commandAt(at).length + 1;
+    for (let argument = 0; argument < 2; argument += 1) {
+      end = skipSpaces(end);
+      if (end >= text.length) return -1;
+      if (text[end] === '{') {
+        const close = groupEnd(text, end, '{}');
+        if (close < 0) return -1;
+        end = close + 1;
+      } else end += commandAt(end) ? commandAt(end).length + 1 : 1;
+    }
+    return end;
+  };
   let out = '';
   let copied = 0;
   for (const head of text.matchAll(BARE_ARGUMENT_HEAD)) {
@@ -828,6 +895,8 @@ function closeTrigArguments(text) {
         lettered = true;
       } else if (command && GREEK_ATOMS.has(command)) {
         at += command.length + 1;
+      } else if (command && atoms === 0 && /^[tdc]?frac$/.test(command) && afterFraction(at) > 0) {
+        at = afterFraction(at);
       } else {
         // A bracketed group closes a run that holds a letter (`\cos x(x+1)`
         // is cos(x)·(x+1)); after numerals alone it is the argument's
@@ -847,13 +916,13 @@ function closeTrigArguments(text) {
       // (`\ln^2 2(x+1)`), which is left as written.
       const next = text[at] === '(' || text[at] === '[' || commandAt(at) === 'left';
       if (atoms > 0 && (closed || !next)) {
-        out += `${liftedHead}(${text.slice(start, end).trim()})${liftedPower}`;
+        out += `${liftedHead}(${closeTrigArguments(text.slice(start, end).trim())})${liftedPower}`;
         copied = end;
       }
       continue;
     }
     if (!closed) continue;
-    out += `${text.slice(copied, headEnd).trimEnd()}(${text.slice(start, end).trim()})`;
+    out += `${text.slice(copied, headEnd).trimEnd()}(${closeTrigArguments(text.slice(start, end).trim())})`;
     copied = end;
   }
   return out + text.slice(copied);
@@ -8285,6 +8354,7 @@ function variableLeftInDenominator(studentRaw, spec, answerRaw) {
  * (THOUSAND_FEEDBACK).
  */
 export function describeIncorrectFeedback(studentRaw, spec, answerRaw) {
+  studentRaw = withoutDerivativeLabels(readKeyboard(studentRaw, answerRaw), answerRaw, spec);
   const charge = answerRaw === undefined ? null : chargeVerdict(studentRaw, answerRaw, spec);
   if (charge) return charge.verdict === 'incorrect' ? charge.message : '';
   const slipped = answerRaw === undefined ? '' : variableLeftInDenominator(studentRaw, spec, answerRaw);
@@ -8301,6 +8371,14 @@ export function describeIncorrectFeedback(studentRaw, spec, answerRaw) {
 }
 
 export function describeFormFeedback(studentRaw, spec, answerRaw) {
+  studentRaw = withoutDerivativeLabels(readKeyboard(studentRaw, answerRaw), answerRaw, spec);
+  // A unit after a constant is no part of what its form sentence is about.
+  studentRaw = (answerRaw === undefined ? null : constantWithUnit(studentRaw, answerRaw))?.value ?? studentRaw;
+  const list = answerRaw === undefined ? null : wrappedList(studentRaw, answerRaw);
+  if (list !== null) {
+    if (list.count === 2) return WRAPPED_PAIR_FEEDBACK;
+    studentRaw = list.inner;
+  }
   // A vector in the wrong writing is told which writing; a component left
   // unfinished gets the sentence of the per-component form it missed.
   const vector = answerRaw === undefined ? null : vectorVerdict(studentRaw, answerRaw, { form: spec });
@@ -9582,6 +9660,97 @@ const LEADING_VARIABLE_LABEL = new RegExp(String.raw`^\s*${SUBSCRIPTED_LETTER}\s
 const TRAILING_VARIABLE_LABEL = new RegExp(String.raw`(?<![=<>!])=\s*${SUBSCRIPTED_LETTER}\s*$`);
 
 /**
+ * The labels of the calculus of several variables, dropped before anything
+ * is graded: `\frac{\partial f}{\partial x}=…`, `\partial f/\partial x=…`,
+ * `\frac{\partial}{\partial x}f(x,y)=…`, `\frac{\partial^2f}{\partial x\partial y}=…`,
+ * each at a point too (`…(2,-2)=`, `…|_{(2,-2)}=`); `f_x(x,y)=…`,
+ * `f_x(2,-2)=…`, `F_\theta=…`; the differential and the increment, `dz=…`,
+ * `\Delta z=…`; `dS/dt=…` with its slash flat, as pasted text has it; the directional derivative, `D_uf=…`,
+ * `D_{\mathbf{u}}f(3,4)=…`. Each graded `incorrect`, `form` or `invalid`
+ * where `f_x=…` and `\frac{df}{dx}=…` were read (Calculus Volume 3 chapter
+ * 4, December 22, 2026).
+ *
+ * A label is what stands before the ONLY `=` of the response, or of one
+ * member of a list, against a key that writes no `=` of its own; what follows
+ * is graded as if typed alone. The name is not compared with anything, as
+ * `f_x=`'s never was: the key's value under the wrong derivative's name
+ * (`f_y=` for $f_x$) is `correct`, and another derivative's value is wrong
+ * under any name. `label\approx…` leaves the `\approx` for the rounded-key
+ * reading. A `differential` item reads its own `d<letter>=`
+ * (differentialVerdict), so its response is left alone.
+ */
+const DERIVATIVE_LABEL_RE = (() => {
+  // Matched against a head with its spaces and `\left`/`\right` removed.
+  const letter = LABEL_LETTER.replaceAll('(?![a-zA-Z])', '');
+  const greek = GREEK_LABEL_LETTER.replaceAll('(?![a-zA-Z])', '');
+  const power = String.raw`(?:\^(?:\{\d\}|\d))?`;
+  const group = String.raw`\((?:[^()]|\([^()]*\))+\)`;
+  const point = String.raw`(?:${group}|(?:\||\\vert)_(?:\{(?:[^{}]|\{[^{}]*\})+\}|${group}))`;
+  // A bracket holding a comma is an argument list, never a factor.
+  const list = String.raw`\((?=(?:[^(),]|\([^()]*\))*,)(?:[^()]|\([^()]*\))+\)`;
+  const fraction = String.raw`\\[tdc]?frac`;
+  const below = String.raw`\{(?:\\partial${letter}${power})+\}`;
+  const direction = String.raw`-?(?:\\(?:mathbf|vec|hat|boldsymbol|bm|overrightarrow)(?:\{(?:\\mathbf\{)?[a-zA-Z]{1,2}\}?\}|[a-zA-Z])|${letter})`;
+  return new RegExp(`^(?:${[
+    String.raw`${fraction}\{\\partial${power}${letter}(?:${list})?\}${below}${point}?`,
+    String.raw`${fraction}\{\\partial${power}\}${below}${letter}(?:${list})?`,
+    String.raw`\\partial${power}${letter}/(?:\\partial${letter}${power})+(?:${point})?`,
+    String.raw`${fraction}\{d${power}${letter}\}\{d${letter}${power}\}`,
+    String.raw`d${power}${letter}/d${letter}${power}`,
+    String.raw`${letter}_(?:\{${letter}+\}|${letter})${list}`,
+    String.raw`${letter}_(?:\{${letter}*${greek}${letter}*\}|${greek})(?:${list})?`,
+    String.raw`${greek}_(?:\{${letter}+\}|${letter})(?:${list})?`,
+    String.raw`(?:d|\\Delta)${letter}(?:${list})?`,
+    String.raw`D_(?:\{${direction}\}|${direction})${letter}(?:${list})?`,
+  ].join('|')})$`);
+})();
+/**
+ * Against a key that is a number or a percent, two more: a relative error,
+ * `\frac{dV}{V}=13\%`, `\frac{\Delta z}{z}\approx0.13`, `dV/V=…`, bars or
+ * none — the ratio of a quantity's change to that SAME quantity — and a value
+ * at a point before `\approx`, `f(4.1,0.9)\approx0.6065`, whose `=` was
+ * always read (Calculus Volume 3 §4.4, December 22, 2026). A key in letters
+ * keeps its reading of `\frac{dy}{y}=…`, a separated equation.
+ */
+const RELATIVE_CHANGE_LABEL_RE = (() => {
+  const letter = LABEL_LETTER.replaceAll('(?![a-zA-Z])', '');
+  const change = String.raw`\|?(?:d|\\Delta)`;
+  return new RegExp(String.raw`^\|?(?:\\[tdc]?frac\{${change}(${letter})\|?\}\{\|?\1\|?\}|${change}(${letter})\|?/\|?\2)\|?$`);
+})();
+const VALUE_AT_POINT_RE = /^[a-zA-Z]\((?=[^()]*,)[^()]+\)$/;
+const numberKey = (answerRaw) => !/[a-zA-Z]/.test(String(answerRaw).replace(/\\(?:[tdc]?frac|sqrt|pi|left|right|cdot)(?![a-zA-Z])/g, ' '));
+function afterDerivativeLabel(member, ofNumber) {
+  const at = /=|\\approx(?![a-zA-Z])|≈/.exec(member);
+  if (!at || at.index === 0) return null;
+  const rest = member.slice(at.index + (at[0] === '=' ? 1 : 0));
+  if (/[=<>]|\\(?:le|ge|ne|lt|gt)(?:q|qslant)?(?![a-zA-Z])/.test(rest) || !rest.replace(/^(?:\\approx|≈)/, '').trim()) return null;
+  const head = member.slice(0, at.index)
+    .replace(/∂/g, '\\partial ').replace(/[Δ∆]/g, '\\Delta ')
+    .replace(/\\left\s*\./g, '').replace(/\\(?:left|right|displaystyle|bigg?|Bigg?)(?![a-zA-Z])|\\[,;:! ]|[\s~]/g, '')
+    .replace(/\\(?:mathrm|operatorname)\{d\}/g, 'd');
+  if (DERIVATIVE_LABEL_RE.test(head)) return rest.trim();
+  return ofNumber && (RELATIVE_CHANGE_LABEL_RE.test(head.replace(/\\[lr]?vert(?![a-zA-Z])/g, '|'))
+    || (at[0] !== '=' && VALUE_AT_POINT_RE.test(head))) ? rest.trim() : null;
+}
+/** The response with the derivative labels of its members dropped — itself when it has none. */
+function withoutDerivativeLabels(studentRaw, answerRaw, spec) {
+  if (studentRaw == null || answerRaw == null || !/[=≈]|\\approx/.test(String(studentRaw))) return studentRaw;
+  if (String(answerRaw).includes('=') || DIFFERENTIAL_FORM.test(String(spec ?? ''))) return studentRaw;
+  // Without `differential`, a key that is one `<expression> d<variable>` keeps
+  // its label refused, as it was; a total differential's is read.
+  if (readDifferentialKey(answerRaw) !== null && totalDifferentialKey(answerRaw) === null) return studentRaw;
+  const ofNumber = numberKey(answerRaw);
+  let dropped = false;
+  const members = splitTopLevelCommas(String(studentRaw)).map((member) => {
+    const value = afterDerivativeLabel(member, ofNumber);
+    if (value === null) return member;
+    dropped = true;
+    return value;
+  });
+  return dropped ? members.join(',') : studentRaw;
+}
+
+/**
  * The value side of a one-letter LABEL, `x=13`, for a form that describes a
  * value. The value grader already reads `x=13` as 13, so a Solve item keyed
  * `13` with `decimal` declared graded the learner's natural `x=13` as `form`
@@ -9608,6 +9777,7 @@ function variableLabelValue(preprocessed, spec) {
 }
 
 export function checkFormAsGraded(raw, spec, answerRaw) {
+  raw = readKeyboard(raw, answerRaw);
   // A charge is read whole by `chargeVerdict`: every writing it grades — a
   // number then a sign, a sign then a number, a bare size — is one a learner
   // can submit, so the replay grades a printed "1+" rather than calling it a
@@ -9616,6 +9786,7 @@ export function checkFormAsGraded(raw, spec, answerRaw) {
   // A zero typed with decimals against a `whole-number` zero key is graded
   // (wholeNumeralVerdict), so a stem's printed "0.000" reaches the grader.
   if (answerRaw !== undefined && wholeNumeralVerdict(raw, answerRaw, { form: spec }) === 'correct') return true;
+  raw = withoutDerivativeLabels(raw, answerRaw, spec);
   return formAcceptedAsWritten(preprocess(raw ?? ''), spec, answerRaw);
 }
 
@@ -9710,8 +9881,14 @@ const BOUND_CURRENCY = /\\\$\s*(?=-?\s*(?:\d|\.\d))/g;
 // `74\mathrm{ft}`, `36ft^2`. Bare letters must run to two or more, so a
 // single trailing letter (`140x`) is never read as a unit. A degree mark
 // (`^\circ`, `°`, or MathLive's degree key `\degree`) counts too, with an optional `F`/`C` after it: `-6^\circ` or `96^\circ F`
-// on a temperature key is the right number labelled, not a wrong one.
-const UNIT_WORDS = String.raw`((?:\\(?:text|textrm|mathrm|operatorname)\s*\{[^{}]*\}|[A-Za-z]{2,}|\^\{?[23]\}?|(?:\^\s*\{?\s*\\circ\s*\}?|\\degree\b|°)(?:\s*[CF](?![A-Za-z]))?|\s)+)$`;
+// on a temperature key is the right number labelled, not a wrong one. So is
+// the ohm, `0.025\ \Omega`, with its prefix (`k\Omega`, `\text{k}\Omega`), and
+// a `\mu` before an upright unit (`\mu\text{m}`): neither is a word in letters,
+// and each graded `incorrect` (Calculus Volume 3 §4.4, December 22, 2026).
+// A rate is one too: a slash between units, `in^2/min`, `m/s`,
+// `\text{ in}^2/\text{min}` (§4.5, the same day). It must follow a unit, so
+// `12/x` and `12x/y` are the quotients they were.
+const UNIT_WORDS = String.raw`((?!\s*\/)(?:(?:[kM]\s*)?(?:\\Omega(?![a-zA-Z])|[ΩΩ])|\\mu(?=\s*\\(?:text|textrm|mathrm|operatorname)\s*\{)|\\(?:text|textrm|mathrm|operatorname)\s*\{[^{}]*\}|[A-Za-z]{2,}|\^\{?[23]\}?|(?:\^\s*\{?\s*\\circ\s*\}?|\\degree\b|°)(?:\s*[CF](?![A-Za-z]))?|m(?=\s*\/)|\/\s*(?:[A-Za-z]+|(?=\\(?:text|textrm|mathrm|operatorname)\s*\{))|\\ |\s)+)$`;
 const UNIT_TAIL = new RegExp(String.raw`^(-?(?:\d+(?:\.\d*)?|\.\d+))\s*${UNIT_WORDS}`);
 
 // The same unit words after a numeral fraction or mixed number, `\frac{1}{6}
@@ -9722,6 +9899,77 @@ const UNIT_TAIL = new RegExp(String.raw`^(-?(?:\d+(?:\.\d*)?|\.\d+))\s*${UNIT_WO
 // hours}` reported 'unit' (Elementary Algebra knowledge check 1–5, September
 // 27, 2026).
 const FRACTION_UNIT_TAIL = new RegExp(String.raw`^(-?\s*(?:\d+\s*)?\\[tdc]?frac\s*(?:\{\s*\d+\s*\}|\d)\s*(?:\{\s*\d+\s*\}|\d))\s*${UNIT_WORDS}`);
+
+/**
+ * A key that is one constant holding π, e, a root or a logarithm,
+ * `\frac{64000}{\pi}`: no letter, list, equation, percent or degree mark.
+ */
+const CONSTANT_COMMANDS = /\\(?:[tdc]?frac|sqrt|pi|cdot|times|left|right|exp|ln|log|sin|cos|tan|cot|sec|csc|arcsin|arccos|arctan)(?![a-zA-Z])/g;
+function constantKey(answerRaw) {
+  const key = String(answerRaw ?? '').trim();
+  if (!key || /[=<>%|]|\\[,;:! ]*(?:circ|degree|infty)/.test(key) || splitTopLevelCommas(stripGroupingCommas(key)).length > 1) return false;
+  if (/[a-df-zA-Z\\]/.test(key.replace(CONSTANT_COMMANDS, ' '))) return false;
+  const text = preprocess(key);
+  return !PLAIN_NUMBER_KEY.test(text) && asFraction(text) === null && asMixedNumber(text) === null;
+}
+
+/**
+ * The unit after such a constant, `80\pi\text{ cm}^3`: { value }, or null.
+ * The letter rule took every one for an unfinished formula — `form`, "still
+ * has a letter in it", right number or wrong (Calculus Volume 3 §§4.5 and
+ * 4.7, December 22, 2026). Upright words are a unit; bare letters only when
+ * they spell one, so `2\pi rh` and `80\pi r^2` are the formulas they were.
+ */
+const BARE_UNITS = '(?:cm|mm|km|nm|inch(?:es)?|in|feet|foot|ft|yd|miles?|mi|mph|mg|kg|mL|sec(?:onds?)?|min(?:utes?)?|hours?|hr|days?|years?|yr|ohms?|rad|Hz|lb|oz|gal|units?|meters?|liters?)(?![a-zA-Z])';
+const UPRIGHT_UNIT = String.raw`\\(?:text|textrm|mathrm|operatorname)\s*\{(?:[^{}]|\{[^{}]*\})*[a-zA-Z](?:[^{}]|\{[^{}]*\})*\}`;
+const ONE_UNIT = String.raw`(?:(?:${UPRIGHT_UNIT}\s*)*(?:${UPRIGHT_UNIT}|(?<![a-zA-Z])${BARE_UNITS}|(?:(?<![a-zA-Z])[kM])?\\Omega(?![a-zA-Z])|Ω)(?:\s*(?:\^\s*(?:\{\s*-?\d\s*\}|\d)|[²³]))?)`;
+const RATE_UNIT = String.raw`(?:${ONE_UNIT}|m|g|L|h|s)`;
+const CONSTANT_UNIT_TAIL = new RegExp(String.raw`^([\s\S]*?[\d})πe]|[\s\S]*\\pi)(?:\s|\\[,;:! ])*(?:${ONE_UNIT}(?:\s*(?:\/|\\cdot\s*)?\s*${RATE_UNIT}(?:\s*\^\s*(?:\{\s*-?\d\s*\}|\d))?)*)\s*$`);
+function constantWithUnit(studentRaw, answerRaw) {
+  // `\frac{121\pi}{4}\approx95\text{ cm}^2` is the value and its rounding: the unit is the rounding's.
+  if (studentRaw == null || /\\approx(?![a-zA-Z])|≈/.test(String(studentRaw)) || !constantKey(answerRaw)) return null;
+  const tail = CONSTANT_UNIT_TAIL.exec(flatRate(studentRaw));
+  return tail && !/\\(?:text|textrm|mathrm|operatorname)\s*$/.test(tail[1]) ? { value: tail[1] } : null;
+}
+
+/**
+ * A rate as the field stacks it when `/` is typed — `12\frac{in^2}{min}`, or
+ * `\frac{12in^2}{min}` with the number swept into the numerator — written
+ * flat, `12 in^2/min`; anything else as typed.
+ */
+const POWERED = String.raw`(?:\s*\^\s*(?:\{\s*\d\s*\}|\d))?`;
+const STACKED_RATE = new RegExp(String.raw`^([\s\S]*[\d})]|[\s\S]*\\pi)\s*\\[tdc]?frac\s*\{\s*(${RATE_UNIT}${POWERED})\s*\}\s*\{\s*(${RATE_UNIT}${POWERED})\s*\}\s*$`);
+const SWEPT_RATE = new RegExp(String.raw`^\s*((?:[\s\S]*=)?\s*)\\[tdc]?frac\s*\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*?(?:[\d})]|\\pi))((?:\s|\\[,;:! ])*${RATE_UNIT}${POWERED})\s*\}\s*\{\s*(${RATE_UNIT}${POWERED})\s*\}\s*$`);
+function flatRate(studentRaw) {
+  const text = String(studentRaw ?? '');
+  if (!/\\[tdc]?frac/.test(text)) return text;
+  const stacked = STACKED_RATE.exec(text);
+  if (stacked) return `${stacked[1]} ${stacked[2]}/${stacked[3]}`;
+  const swept = SWEPT_RATE.exec(text);
+  return swept ? `${swept[1]}${swept[2]} ${swept[3].trim()}/${swept[4]}` : text;
+}
+
+/**
+ * A list of numbers typed inside one pair of parentheses or brackets,
+ * `(2,2,1)` for the dimensions keyed `1,2,2`: { inner, count }, or null. Three
+ * numbers or more in one pair can only be the list, and are graded as it;
+ * two are also a point or an interval, which a pair of solutions is not, so
+ * the right pair is `form` (Calculus Volume 3 §4.8, December 22, 2026). Every
+ * key member is a constant, so a key of points, equations or expressions, a
+ * vector, a point and an interval keep their readings.
+ */
+function wrappedList(studentRaw, answerRaw) {
+  if (studentRaw == null || answerRaw == null) return null;
+  const members = splitTopLevelCommas(String(answerRaw));
+  if (members.length < 2 || commasAreAllGrouping(answerRaw)) return null;
+  if (members.some((member) => !member || /[=<>()[\]a-df-zA-Z\\]/.test(member.replace(CONSTANT_COMMANDS, ' ')))) return null;
+  const text = String(studentRaw).replace(/\\(?:left|right)(?![a-zA-Z])\s*/g, '').trim();
+  const closing = { '(': ')', '[': ']' }[text[0]];
+  if (!closing || text.at(-1) !== closing || groupEnd(text, 0, `${text[0]}${closing}`) !== text.length - 1) return null;
+  const inner = text.slice(1, -1);
+  return splitTopLevelCommas(inner).length > 1 ? { inner, count: members.length } : null;
+}
+export const WRAPPED_PAIR_FEEDBACK = 'Those are the right numbers — now enter them as a list, with a comma between them and no parentheses or brackets around them. A pair in parentheses names a point or an interval.';
 
 /**
  * A pair or interval of bare numbers with unit marks on its coordinates —
@@ -10369,7 +10617,8 @@ export function readingKeyProblem(answerRaw, spec, { mode } = {}) {
  * worked key (Calculus Volume 1 chapter 3 preparation, December 14, 2026).
  * When the KEY writes no such operator, a response that writes one is
  * `form`, with any answerForm or none: the derivative operator `\frac{d}{dx}`
- * (any variable, `\mathrm{d}`, `\frac{d^n}{dx^n}`), a prime on a bracketed
+ * (any variable, `\mathrm{d}`, `\frac{d^n}{dx^n}`) or the partial
+ * `\frac{\partial}{\partial x}`, a prime on a bracketed
  * expression (`(x^2+3x)'`, `[…]''`, `(…)^{\prime}`), the engine's `D(…, x)`,
  * or `\lim`. A prime on a function LETTER (`f'(x)`, `3f'(x)-2g'(x)`) is a
  * symbol, not an operator, and so is a primed variable (`x'`). The left side
@@ -10381,6 +10630,8 @@ export const UNEVALUATED_SERIES_FEEDBACK = 'That still asks for the sum of the s
 export const UNEVALUATED_LIMIT_FEEDBACK = 'That still asks for the limit — evaluate the limit and enter its value.';
 const DIFFERENTIAL_D = String.raw`(?:\\mathrm\s*\{\s*d\s*\}|d)`;
 const DERIVATIVE_OPERATOR_RE = new RegExp(String.raw`\\[tdc]?frac\s*\{\s*${DIFFERENTIAL_D}\s*(?:\^\s*(?:\{\s*\d+\s*\}|\d))?\s*\}\s*\{\s*${DIFFERENTIAL_D}\s*[a-zA-Z]\s*(?:\^\s*(?:\{\s*\d+\s*\}|\d))?\s*\}`);
+/** The partial operator with nothing in its numerator: `\frac{\partial}{\partial x}`, `\frac{\partial^2}{\partial x\partial y}`. */
+const PARTIAL_OPERATOR_RE = new RegExp(String.raw`\\[tdc]?frac\s*\{\s*(?:\\partial(?![a-zA-Z])|∂)\s*(?:\^\s*(?:\{\s*\d+\s*\}|\d))?\s*\}\s*\{\s*(?:\\partial(?![a-zA-Z])|∂)`);
 const BRACKET_PRIME_RE = /(?:\)|\]|\\right\s*[)\]])\s*(?:'|\^\s*\{?\s*\\prime)/;
 const LIMIT_RE = /\\lim(?![a-zA-Z])/;
 
@@ -10401,7 +10652,7 @@ function treeDifferentiates(json) {
 /** The operators a writing leaves standing: { derivative, limit }. */
 function writtenOperators(latex) {
   const text = String(latex ?? '');
-  let differentiates = DERIVATIVE_OPERATOR_RE.test(text) || BRACKET_PRIME_RE.test(text);
+  let differentiates = DERIVATIVE_OPERATOR_RE.test(text) || PARTIAL_OPERATOR_RE.test(text) || BRACKET_PRIME_RE.test(text);
   if (!differentiates && text.trim()) {
     try {
       differentiates = treeDifferentiates(ce.parse(spellLetterProducts(text, keyVariableLetters), { canonical: false }).json);
@@ -10603,6 +10854,56 @@ function readDifferentialKey(answerRaw) {
   return { coefficient, variable: shape[2] };
 }
 
+/** `written` with every `d<variable>` read as the one symbol `standIn`. */
+const standInFor = (written, variable, standIn) => written.replace(differentialMark(variable),
+  (match, at, text) => `${/(?:^|[{(+\-*=])\s*$/.test(text.slice(0, at)) ? '' : '\\cdot'}(${standIn})`);
+
+/**
+ * A TOTAL differential, `2xydx+x^{2}dy`: a key that is a sum, each term
+ * holding one `d<variable>` outside any bracket, over two letters or more.
+ * Read as products, `dx` and `dy` share the letter d — `2xydx+x^2dy` is
+ * `3x^2yd` — so `3xydx` and `xydx+2x^2dy` graded `correct` (Calculus Volume 3
+ * chapter 4, December 22, 2026). With or without `differential`, each
+ * `d<variable>` is its own symbol, in the key and the response alike. Never
+ * an integrand (`\iint…dxdy`), a Leibniz quotient, a list or an equation.
+ * { text, variables }, or null.
+ */
+function totalDifferentialKey(answerRaw) {
+  if (answerRaw == null || !/d[\s\S]*d/.test(String(answerRaw))) return null;
+  const text = differentialText(answerRaw).replace(DIFFERENTIAL_LABEL, '');
+  if (WRITTEN_INTEGRAL_RE.test(text) || /=|\}\s*\{\s*d\s*[a-zA-Z\\]/.test(text) || splitTopLevelCommas(text).length > 1) return null;
+  const terms = splitAtTopLevel(text, /^[+-]/).map((term) => term.trim()).filter(Boolean);
+  if (terms.length < 2) return null;
+  const variables = new Set();
+  for (const term of terms) {
+    const marks = [...term.matchAll(new RegExp(String.raw`(?<!\\[a-zA-Z]*|_\{?)d\s*(${DIFFERENTIAL_VARIABLE})`, 'g'))];
+    if (marks.length !== 1) return null;
+    const before = term.slice(0, marks[0].index);
+    if ((before.match(/[({]/g) ?? []).length !== (before.match(/[)}]/g) ?? []).length) return null;
+    variables.add(marks[0][1]);
+  }
+  return variables.size > 1 ? { text, variables: [...variables] } : null;
+}
+
+/** The reading of a response against a total differential: { verdict, reason? }, or null when the key is not one. */
+function totalDifferentialVerdict(studentRaw, answerRaw, options = {}) {
+  const key = totalDifferentialKey(answerRaw);
+  if (key === null) return null;
+  let written = differentialText(studentRaw);
+  if (!written) return { verdict: 'empty' };
+  if (written.includes('\\placeholder')) return { verdict: 'invalid' };
+  const label = DIFFERENTIAL_LABEL.exec(written);
+  if (label && !key.variables.includes(label[1])) written = written.slice(label[0].length);
+  const free = DIFFERENTIAL_STAND_INS.filter((letter) => !written.includes(letter) && !key.text.includes(letter));
+  if (free.length < key.variables.length) return { verdict: 'incorrect' };
+  const read = (text) => key.variables.reduce((so, variable, i) => standInFor(so, variable, free[i]), text);
+  const erase = (text) => key.variables.reduce((so, variable) => so.replace(differentialMark(variable), '(1)'), text);
+  const tokens = String(options.form ?? '').split(/\s+/).filter((token) => token && token !== 'differential').join(' ');
+  if (DIFFERENTIAL_FORM.test(String(options.form ?? '')) && read(written) === written
+    && checkAnswer(written, erase(key.text)) === 'correct') return { verdict: 'form', reason: 'missing-total' };
+  return { verdict: checkAnswer(read(written), read(key.text), tokens ? { form: tokens } : {}) };
+}
+
 /**
  * The differential reading of a response: { verdict, reason?, variable }, or
  * null when the item declares no `differential` or its key is not one (the
@@ -10610,6 +10911,7 @@ function readDifferentialKey(answerRaw) {
  */
 function differentialVerdict(studentRaw, answerRaw, options = {}) {
   if (!DIFFERENTIAL_FORM.test(String(options.form ?? '')) || answerRaw == null) return null;
+  if (totalDifferentialKey(answerRaw) !== null) return totalDifferentialVerdict(studentRaw, answerRaw, options);
   const key = readDifferentialKey(answerRaw);
   if (key === null) return null;
   const { variable } = key;
@@ -10630,7 +10932,7 @@ function differentialVerdict(studentRaw, answerRaw, options = {}) {
   // closes before a `\cdot` and would take a letter in (`\cos xQ`), and a
   // bracket after a control word or a decimal is read as its argument or its
   // repeating digits (`\pi(Q)`, `0.5(Q)`).
-  const read = written.replace(differentialMark(variable), (match, at, text) => `${/(?:^|[{(+\-*=])\s*$/.test(text.slice(0, at)) ? '' : '\\cdot'}(${standIn})`);
+  const read = standInFor(written, variable, standIn);
   const verdict = checkAnswer(read, `(${key.coefficient})\\cdot ${standIn}`);
   if (verdict === 'correct' || verdict === 'form') return { verdict, variable };
   const erased = written.replace(differentialMark(variable), '');
@@ -10640,7 +10942,9 @@ function differentialVerdict(studentRaw, answerRaw, options = {}) {
 
 export const differentialMissingFeedback = (variable) => `That expression is right — now write it as a differential: multiply it by $d${variable}$.`;
 export const differentialMisplacedFeedback = (variable) => `That expression is right — now multiply all of it by $d${variable}$: put it in parentheses before $d${variable}$, or write $d${variable}$ on every term.`;
+export const TOTAL_DIFFERENTIAL_MISSING_FEEDBACK = 'Now write it as a differential: multiply each partial derivative by the differential of its own variable, such as $dx$ or $dy$.';
 function differentialFeedback(differential) {
+  if (differential.reason === 'missing-total') return TOTAL_DIFFERENTIAL_MISSING_FEEDBACK;
   if (differential.reason === 'missing') return differentialMissingFeedback(differential.variable);
   if (differential.reason === 'misplaced') return differentialMisplacedFeedback(differential.variable);
   return '';
@@ -10657,6 +10961,7 @@ export function differentialKeyProblem(answerRaw, spec, { mode } = {}) {
   if (!tokens.includes('differential')) return null;
   if (tokens.length > 1) return `${DIFFERENTIAL_PROBLEM} — this item declares ${tokens.filter((token) => token !== 'differential').map((token) => `\`${token}\``).join(', ')} beside it`;
   if (mode === 'unordered') return `${DIFFERENTIAL_PROBLEM} — this item is an unordered list`;
+  if (totalDifferentialKey(answerRaw) !== null) return null;
   const key = readDifferentialKey(answerRaw);
   if (key === null) return `${DIFFERENTIAL_PROBLEM} — this key does not end in one`;
   if (splitTopLevelCommas(key.coefficient).length > 1) return `${DIFFERENTIAL_PROBLEM} — this key is a list`;
@@ -11405,26 +11710,29 @@ function letterAgainstNumberKey(studentRaw, answerRaw, options = {}) {
  * on one page, so a verdict may not depend on what was graded before it.
  * Before and after each outermost checkAnswer, every global declaration the
  * gradings added is removed, and the parse cache, whose boxes are bound to
- * those declarations, is emptied with them. The declarations a fresh page
- * holds at its first grading are kept.
+ * those declarations, is emptied with them. What a fresh page holds is
+ * recorded once, when this module loads. It used to be recorded at the first
+ * grading, so whatever the engine had read before that was kept for good:
+ * after a form check of `V(x,y)=\pi x^2y`, `V` stayed a function and
+ * `\frac{V}{HW}` graded `invalid` against `\frac{V}{WH}` (Calculus Volume 3
+ * chapter 4, December 22, 2026).
  * ------------------------------------------------------------------------ */
-let pageBindings = null;
-let pageUnsetSymbols = null;
+const pageBindings = new Set(ce.context?.lexicalScope?.bindings?.keys() ?? []);
+const pageUnsetSymbols = [];
+const pageLibrary = [];
+for (let scope = ce.context?.lexicalScope?.parent; scope; scope = scope.parent) {
+  for (const [name, binding] of scope.bindings ?? []) {
+    pageLibrary.push([binding, binding.operator, binding.value]);
+    const definition = binding.value;
+    if (/^[a-zA-Z]$/.test(name) && definition && definition._value === undefined && definition._isConstant === false) {
+      pageUnsetSymbols.push([definition, { type: definition._type, inferredType: definition.inferredType }]);
+    }
+  }
+}
 let gradingDepth = 0;
 function forgetGradedSymbols() {
   const bindings = ce.context?.lexicalScope?.bindings;
   if (!(bindings instanceof Map)) return;
-  if (pageBindings === null) {
-    pageBindings = new Set(bindings.keys());
-    pageUnsetSymbols = [];
-    for (let scope = ce.context.lexicalScope.parent; scope; scope = scope.parent) {
-      for (const [name, { value: definition }] of scope.bindings ?? []) {
-        if (/^[a-zA-Z]$/.test(name) && definition && definition._value === undefined && definition._isConstant === false) {
-          pageUnsetSymbols.push([definition, { type: definition._type, inferredType: definition.inferredType }]);
-        }
-      }
-    }
-  }
   let removed = false;
   for (const name of [...bindings.keys()]) {
     if (!pageBindings.has(name)) {
@@ -11440,14 +11748,31 @@ function forgetGradedSymbols() {
   // on about every other run, and `20000+C` stopped being a response with a
   // letter in it. A general antiderivative is written with that C on every
   // item of 4.10 and chapter 5, so each is put back as the fresh page had it
-  // (December 14, 2026).
-  for (const [definition, fresh] of pageUnsetSymbols ?? []) {
-    if (definition._value !== undefined) {
+  // (December 14, 2026). The type the engine infers for one of them stays
+  // too: once `A^{-1}` had made `A` a number, `\det(A)=…` was `invalid`
+  // (Precalculus 9.8, December 23, 2026).
+  for (const [definition, fresh] of pageUnsetSymbols) {
+    if (definition._value !== undefined || definition._type !== fresh.type || definition.inferredType !== fresh.inferredType) {
       definition._value = undefined;
       definition._type = fresh.type;
       definition.inferredType = fresh.inferredType;
       removed = true;
     }
+  }
+  // The same fallback assigns to an OPERATOR it lists among the unknowns, and
+  // the engine then replaces the operator's definition with the number. After
+  // the response `\sum m_iy_i,` was graded against a point key, `Add` was
+  // 370.35 for the rest of the page, and `28x - (-12x)` against `40x` gave
+  // `form` or `incorrect` from one call to the next. Every library definition
+  // is put back as the module loaded it (Calculus Volume 3 chapter 4,
+  // December 23, 2026).
+  for (const [binding, operator, value] of pageLibrary) {
+    if (binding.operator === operator && binding.value === value) continue;
+    if (operator === undefined) delete binding.operator;
+    else binding.operator = operator;
+    if (value === undefined) delete binding.value;
+    else binding.value = value;
+    removed = true;
   }
   if (removed) parseCache.clear();
 }
@@ -11462,7 +11787,7 @@ function forgetGradedSymbols() {
  *
  * - The component form is ONE bracketed list of two or more members, the
  *   whole answer after a label (`\mathbf{u}=`, `\vec{u}=`, `\overrightarrow{PQ}=`,
- *   `\mathbf{r}(t)=`, `u=`): `\langle a,b\rangle`, `\left\langle…\right\rangle`,
+ *   `\mathbf{r}(t)=`, `u=`, `\langle u,v\rangle=`): `\langle a,b\rangle`, `\left\langle…\right\rangle`,
  *   `\left<…\right>`, the unicode brackets, and the `<3,-4>` a learner types —
  *   MathLive emits the two keys as themselves. `2<x<5` and `x<3` are not one
  *   bracketed list and stay inequalities.
@@ -11494,6 +11819,11 @@ const VECTOR_FORM_TOKENS = new Set(['component-form', 'unit-vector-form']);
 const ZERO_VECTOR = /^\s*\\(?:mathbf|boldsymbol|bm|vec|overrightarrow|textbf)\s*(?:\{\s*(?:\\(?:mathbf|boldsymbol|bm)\s*)?\{?\s*0\s*\}?\s*\}|0)\s*$/;
 const VECTOR_MARK = /\\[lr]ang(?:le)?(?![a-zA-Z])|[\u27E8\u27E9\u3008\u3009\u2329\u232A<>]|\\[lg]t(?![a-zA-Z])/;
 const VECTOR_LABEL = /^(?:\\(?:mathbf|boldsymbol|bm|vec|overrightarrow|overline|text|textbf|mathrm|hat)\s*(?:\{(?:[^{}]|\{[^{}]*\})*\}|[A-Za-z])|[A-Za-z])(?:_(?:\{[^{}]*\}|[A-Za-z0-9]))?(?:'|\^\{?\\prime\}?)*(?:\(\s*[A-Za-z0-9]{1,2}\s*\))?\s*=(?!=)/;
+// The vector named by its components, `\langle u,v\rangle=` or `\langle f_x,f_y\rangle=`:
+// bare letters only, so a list with a number or a sum in it is no label. The
+// names are compared with nothing (Calculus Volume 3 §4.6, December 22, 2026).
+const VECTOR_NAME = String.raw`\s*(?:[A-Za-z]|\\[a-zA-Z]+)(?:_(?:\{\s*[A-Za-z0-9]+\s*\}|[A-Za-z0-9]))?(?:'|\^\{?\\prime\}?)*\s*`;
+const VECTOR_NAME_LIST_LABEL = new RegExp(String.raw`^[\u27E8<]${VECTOR_NAME}(?:,${VECTOR_NAME})+[\u27E9>]\s*=(?!=)`);
 export const VECTOR_FEEDBACK = Object.freeze({
   point: 'Those components are right — now write it as a vector, in angle brackets or with $\\mathbf{i}$, $\\mathbf{j}$, $\\mathbf{k}$. Parentheses name a point.',
   'point-key': 'Those coordinates are right — now write it as a point, in parentheses. Angle brackets name a vector.',
@@ -11516,7 +11846,7 @@ function vectorWriting(raw) {
     .replace(/\\[lg]t(?![a-zA-Z])\s*/g, (mark) => (mark[1] === 'l' ? '<' : '>'))
     .replace(/\\(?:[,;:! ]|q?quad(?![a-zA-Z]))/g, ' ')
     .trim();
-  const label = VECTOR_LABEL.exec(text);
+  const label = VECTOR_LABEL.exec(text) ?? VECTOR_NAME_LIST_LABEL.exec(text);
   if (label && !text.slice(label[0].length).includes('=')) text = text.slice(label[0].length).trim();
   else {
     // A compound label — `a+b=`, `2a=`, `PQ=`, `u\times v=`, `\text{proj}_u v=`,
@@ -12206,7 +12536,7 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
   }
   gradingDepth += 1;
   try {
-    return gradeWithAccepted(studentRaw, answerRaw, options);
+    return gradeWithAccepted(gradingDepth === 1 ? readKeyboard(studentRaw, answerRaw) : studentRaw, answerRaw, options);
   } finally {
     gradingDepth -= 1;
     if (gradingDepth === 0) {
@@ -12244,6 +12574,100 @@ function gradeWithAccepted(studentRaw, answerRaw, options) {
 }
 
 function gradeAnswer(studentRaw, answerRaw, options = {}) {
+  const unlabelled = withoutDerivativeLabels(studentRaw, answerRaw, options.form);
+  const constant = NUMBER_KEY_EXEMPT_FORM.test(String(options.form ?? '')) ? null : constantWithUnit(unlabelled, answerRaw);
+  if (constant !== null) {
+    const verdict = gradeAnswer(constant.value, answerRaw, options);
+    return verdict === 'correct' ? 'unit' : verdict;
+  }
+  const quantity = PLAIN_NUMBER_KEY.test(String(answerRaw ?? '').trim()) ? flatRate(unlabelled) : unlabelled;
+  const verdict = gradeUnlabelled(quantity, answerRaw, options);
+  if (verdict === 'incorrect' || verdict === 'invalid') {
+    const list = wrappedList(unlabelled, answerRaw);
+    if (list !== null) {
+      const inner = gradeUnlabelled(list.inner, answerRaw, options);
+      if (list.count > 2 && inner !== 'invalid') return inner;
+      if (inner === 'correct' || inner === 'form') return 'form';
+    }
+  }
+  return verdict === 'incorrect' && unsolvedBehindExponential(unlabelled, answerRaw, options) ? 'form' : verdict;
+}
+
+/**
+ * Under `solved:y`, a LIST of the right curves with `y` still inside a logarithm or an
+ * exponent: `e^{xy}=\frac12` for `y=-\frac{\ln2}{x}`. Every other unsolved
+ * equation of the key's curve is a constant multiple of the key once its
+ * denominators are cleared, compares equal, and is refused by the token as
+ * `form`; no multiple relates these two, so the source's own level curves
+ * graded `incorrect` (Calculus Volume 3 §4.1, December 22, 2026). The
+ * response's equation is that curve when, at sample values of the key's other
+ * letters, it holds at the key's `y`, changes sign there, and changes sign
+ * nowhere else along `y` — so a second branch (`(e^{xy}-3)(y-1)=0`) stays
+ * `incorrect`. Every key member takes its own response member. A key of one
+ * equation keeps the reading it had.
+ * Only an `incorrect` is ever raised, and never past `form`.
+ */
+function unsolvedBehindExponential(studentRaw, answerRaw, options) {
+  const { tokens, valid } = parseAnswerForm(options.form);
+  const token = valid ? tokens.find((entry) => SOLVED_TOKEN.test(entry)) : undefined;
+  if (!token || studentRaw == null || answerRaw == null || !/\\(?:ln|log|exp)(?![a-zA-Z])|\^/.test(String(studentRaw))) return false;
+  const variable = token.match(SOLVED_TOKEN)[1];
+  const written = splitTopLevelCommas(String(studentRaw));
+  const keys = splitTopLevelCommas(String(answerRaw)).map(parseValid);
+  if (keys.length < 2 || written.length !== keys.length || keys.some((key) => !key)) return false;
+  const solutions = keys.map(asVariableEquation);
+  if (solutions.some((key) => key === null || key.variable !== variable || key.value.unknowns.includes(variable))) return false;
+  const students = written.map(parseValid);
+  if (students.some((student) => !student)) return false;
+  const matches = (student, i) => equivalentAllowingVariableEquation(student, keys[i])
+    || holdsOnlyAlong(student, variable, solutions[i].value);
+  if (options.mode !== 'unordered' && options.unordered !== true) return students.every(matches);
+  const unused = [...students];
+  return keys.every((key, i) => {
+    const at = unused.findIndex((student) => matches(student, i));
+    if (at === -1) return false;
+    unused.splice(at, 1);
+    return true;
+  });
+}
+
+/** Is `equation`, with `variable` inside a logarithm or an exponent, satisfied by `variable` = `value` and by nothing else? */
+function holdsOnlyAlong(equation, variable, value) {
+  if (equation.operator !== 'Equal' || equation.ops?.length !== 2) return false;
+  if (!containsLogarithm(equation) && !equation.ops.some(variableExponent)) return false;
+  const letters = value.unknowns;
+  const unknowns = [...new Set(equation.ops.flatMap((side) => side.unknowns))];
+  if (!unknowns.includes(variable) || unknowns.some((name) => name !== variable && !letters.includes(name))) return false;
+  const relation = ce.box(['Subtract', equation.ops[0], equation.ops[1]]);
+  const real = (sample) => (Number.isFinite(sample?.re) && Math.abs(sample.im ?? 0) <= SAMPLE_TOLERANCE ? sample.re : null);
+  let agreed = 0;
+  try {
+    for (const sign of letters.length ? [1, -1] : [1]) {
+      for (let i = 0; i < SAMPLE_POINTS.length; i += 1) {
+        const assignment = {};
+        letters.forEach((name, j) => { assignment[name] = sign * SAMPLE_POINTS[(i + 2 * j) % SAMPLE_POINTS.length]; });
+        const on = real(sampleValue(value, assignment));
+        if (on === null) continue;
+        const along = (at) => real(sampleValue(relation, { ...assignment, [variable]: at }));
+        const here = along(on);
+        // A logarithm typed for the key's curve may be real on part of it.
+        if (here === null) continue;
+        const side = (direction) => ODD_ROOT_OFFSETS.flatMap((offset) => [offset, offset * Math.abs(on)])
+          .filter((offset) => offset > 0).map((offset) => along(on + direction * offset)).filter((sample) => sample !== null);
+        const [above, below] = [side(1), side(-1)];
+        if (above.length === 0 || below.length === 0 || Math.abs(here) > SAMPLE_TOLERANCE * Math.max(1, Math.abs(on))) return false;
+        const up = Math.sign(above[0]);
+        if (up === 0 || above.some((sample) => Math.sign(sample) !== up) || below.some((sample) => Math.sign(sample) !== -up)) return false;
+        agreed += 1;
+      }
+    }
+  } catch {
+    return false;
+  }
+  return agreed >= (letters.length ? SAMPLES_REQUIRED : 1);
+}
+
+function gradeUnlabelled(studentRaw, answerRaw, options = {}) {
   // A solution set of ONE member keyed `unordered` — "find all critical
   // points" where there is one — is that member: checkUnordered reads only
   // lists of two or more, so `2` graded `incorrect` against the key `2`
@@ -12280,7 +12704,7 @@ function gradeAnswer(studentRaw, answerRaw, options = {}) {
   if (afterEquals !== null) return gradeAnswer(afterEquals, answerRaw, options);
   if (notOneSigmaAgainstSeriesKey(studentRaw, answerRaw)) return 'form';
   if (letterAgainstNumberKey(studentRaw, answerRaw, options)) return 'form';
-  const differential = differentialVerdict(studentRaw, answerRaw, options);
+  const differential = differentialVerdict(studentRaw, answerRaw, options) ?? totalDifferentialVerdict(studentRaw, answerRaw, options);
   if (differential !== null) return differential.verdict;
   const constant = constantVerdict(studentRaw, answerRaw, options);
   if (constant !== null) return constant.verdict;
@@ -12314,6 +12738,8 @@ function gradeAnswer(studentRaw, answerRaw, options = {}) {
   }
   const percentKey = preprocess(answerRaw ?? '').match(PERCENT_KEY);
   if (percentKey && parseAnswerForm(options.form).tokens.includes('percent')) {
+    // `\approx13\%` is the rounded percent, as `\approx3.32` is the number.
+    studentRaw = String(studentRaw ?? '').replace(APPROX_PREFIX, (match, label) => (label ? `${label}=` : ''));
     // Under `percent`, `4.5` against `4.5\%` is the form the ask names with
     // the sign missing: 'form' ("as a percent, with the % sign"), never
     // 'incorrect'. Only when the typed number IS the key's number.

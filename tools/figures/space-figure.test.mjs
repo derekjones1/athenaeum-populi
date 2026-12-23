@@ -12,8 +12,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildSpace, toSvgString } from '../../assets/js/lib/math/graph-core.mjs';
+import { buildGraph, buildSpace, toSvgString } from '../../assets/js/lib/math/graph-core.mjs';
 import { figureNodes } from '../../assets/js/lib/math/figure-svg.mjs';
+import { measureTextWidth } from '../../assets/js/lib/math/text-metrics.mjs';
 import { flattenPath } from './svg-geometry.mjs';
 import { pageSpecs, renderSpec } from './figure-regression.mjs';
 import { lintHugo } from '../lint/lints.mjs';
@@ -348,6 +349,178 @@ test('boxes, planes, polygons, guides, curves and surfaces', () => {
   assert.equal(wave.shading.polys.length, 96);
   assert.ok(wave.els.some((e) => e.attrs.strokeWidth === '1.3'));
   assert.throws(() => draw({ surfaces: [{ x: 'u', y: 'v', z: 'ln(u)', u: [-1, 1], v: [0, 1] }] }), /surfaces\[0\]: the surface is undefined at u = -1, v = 0/);
+});
+
+// December 22, 2026 (Calculus Volume 3, 4.3): a stroke of a surface was hidden
+// by the surface's own facets wherever the surface was steep to the line of
+// sight — mesh and outline in crumbs. A facet's hit is now carried to the formulas.
+const HEAT = { unit: 3, projection: { x: [205, 60], y: [-23, 1], z: [90, 10] }, surfaces: [{ x: 'u', y: 'v', z: '12sin(pi*u)exp(-0.05v)', u: [0, 1], v: [0, 100], mesh: [10, 20] }] };
+const EGG = { unit: 8, projection: { x: [-23, 1], y: [40, 0.8], z: [90, 3] }, surfaces: [{ x: 'u', y: 'v', z: '2sin(u/3)cos(v/3)', u: [-20, 20], v: [-20, 20], mesh: [20, 20] }] };
+const inkOf = (out, wanted) => out.els.filter((e) => (e.tag === 'line' || e.tag === 'polyline') && (e.attrs.opacity === '0.5') === (wanted === 'mesh'))
+  .map((e) => (e.tag === 'line' ? [[+e.attrs.x1, +e.attrs.y1], [+e.attrs.x2, +e.attrs.y2]] : e.attrs.points.split(' ').map((p) => p.split(',').map(Number))));
+const toSegment = (p, a, b) => {
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy;
+  const t = L ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)) : 0;
+  return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+};
+const toInk = (p, ink) => Math.min(...ink.flatMap((pts) => pts.slice(1).map((q, i) => toSegment(p, pts[i], q))));
+
+test('a steep surface: every mesh curve and the outline are whole strokes, at any tessellation', () => {
+  for (const samples of [[48, 48], [24, 96], [160, 160]]) {
+    const out = draw({ ...HEAT, surfaces: [{ ...HEAT.surfaces[0], samples }] });
+    // 9 + 19 mesh curves, each whole or cut once at the fold (328 pieces and more before)
+    const mesh = inkOf(out, 'mesh');
+    assert.ok(mesh.length >= 28 && mesh.length <= 32, `${samples}: ${mesh.length} mesh strokes`);
+    const edges = inkOf(out, 'edge');
+    assert.ok(edges.length <= 6, `${samples}: ${edges.length} edge and outline strokes`);
+    // the outline: for each v, where the surface turns from the viewer (z_u in proportion to the line of sight)
+    const [dx, dy, dz] = out.toViewer;
+    let seen = 0;
+    for (let v = 2; v < 60; v += 0.5) {
+      const E = Math.exp(-0.05 * v);
+      const turn = (u) => -12 * Math.PI * Math.cos(Math.PI * u) * E * dx + 0.6 * Math.sin(Math.PI * u) * E * dy + dz;
+      let lo = 0, hi = 0.5;
+      if (turn(lo) * turn(hi) > 0) continue;
+      for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (turn(m) * turn(lo) > 0) lo = m; else hi = m; }
+      seen++;
+      const d = toInk(out.project([lo, v, 12 * Math.sin(Math.PI * lo) * E]), edges);
+      assert.ok(d < 0.1, `${samples}: the outline at v = ${v} is ${d.toFixed(2)} px from any stroke`);
+    }
+    assert.ok(seen > 40, `${seen} points of the outline looked at`);
+  }
+});
+
+test('a folded surface: a mesh curve is drawn where the surface does not hide it, and nowhere else', () => {
+  const out = draw(EGG);
+  const [dx, dy, dz] = out.toViewer;
+  const f = (x, y) => 2 * Math.sin(x / 3) * Math.cos(y / 3);
+  /** the least height of the line of sight over the surface, after it has left the point: under 0, hidden */
+  const clearance = (p) => {
+    let least = Infinity;
+    const smax = Math.min(...[[p[0], dx], [p[1], dy]].map(([c, d]) => Math.max((20 - c) / d, (-20 - c) / d)));
+    for (let k = 1; k <= 2000; k++) {
+      const s = (smax * k) / 2000;
+      if (s > 0.8) least = Math.min(least, p[2] + s * dz - f(p[0] + s * dx, p[1] + s * dy));
+    }
+    return least;
+  };
+  const ink = inkOf(out, 'mesh');
+  let shown = 0, hidden = 0;
+  for (const at of [-14, -6, 2, 10]) for (const alongX of [true, false]) {
+    for (let t = -19.5; t < 19.6; t += 0.25) {
+      const [x, y] = alongX ? [t, at] : [at, t];
+      const p = [x, y, f(x, y)];
+      // clear cases only: facing the viewer and clear by 2 px, or behind by 2 px
+      const n = [-(2 / 3) * Math.cos(x / 3) * Math.cos(y / 3), (2 / 3) * Math.sin(x / 3) * Math.sin(y / 3), 1];
+      const turned = (n[0] * dx + n[1] * dy + n[2] * dz) / Math.hypot(...n);
+      const c = clearance(p);
+      if (turned > 0.1 && c > 0.09) { shown++; const d = toInk(out.project(p), ink); assert.ok(d < 0.1, `(${x}, ${y}) is in view, ${d.toFixed(2)} px from its mesh curve`); }
+      if (c < -0.09) hidden++;
+    }
+  }
+  assert.ok(shown > 300 && hidden > 100, `${shown} in view, ${hidden} hidden`);
+  // nothing is drawn behind a fold: the mesh vertices, carried back to the surface, are all in view
+  const whole = draw({ ...EGG, surfaces: [{ ...EGG.surfaces[0], opaque: false }] });
+  const length = (o) => inkOf(o, 'mesh').reduce((s, pts) => s + pts.slice(1).reduce((q, b, i) => q + Math.hypot(b[0] - pts[i][0], b[1] - pts[i][1]), 0), 0);
+  const share = length(out) / length(whole);
+  assert.ok(share > 0.5 && share < 0.85, `${(100 * share).toFixed(0)}% of the mesh is in view`);
+  assert.ok(inkOf(out, 'mesh').length < 130, `${inkOf(out, 'mesh').length} mesh strokes (more than 250 before)`);
+});
+
+// Calculus Volume 3, 4.2: z = 2xy/(3x² + y²) has no value at the origin, and its
+// folds run into the z-axis at different heights. The cell around the origin
+// linked one to another — a heavy stroke down the axis that is no fold.
+test('a surface with no value at one point: the outline is its folds, never a stroke across the point', () => {
+  const spec = (n) => ({ unit: 64, projection: { x: [212, 0.8], y: [-17, 1], z: [90, 0.55] }, surfaces: [{ x: 'u', y: 'v', z: '2u*v/(3u^2+v^2)', u: [-2, 2], v: [-2, 2], samples: [n, n], mesh: [25, 25] }] });
+  for (const n of [25, 49, 75, 95]) {
+    const out = draw(spec(n));
+    const [dx, dy, dz] = out.toViewer;
+    // the true folds, from the derivatives: on each circle about the origin, where the normal is square to the line of sight
+    const facing = (x, y) => { const q = 3 * x * x + y * y; return -((2 * y * (y * y - 3 * x * x)) / (q * q)) * dx - ((2 * x * (3 * x * x - y * y)) / (q * q)) * dy + dz; };
+    const folds = [];
+    for (let r = 0.002; r < 2.9; r *= 1.02) {
+      for (let k = 0, a = 0; k < 1440; k++, a += Math.PI / 720) {
+        const b = a + Math.PI / 720;
+        if (facing(r * Math.cos(a), r * Math.sin(a)) * facing(r * Math.cos(b), r * Math.sin(b)) > 0) continue;
+        const x = r * Math.cos((a + b) / 2), y = r * Math.sin((a + b) / 2);
+        folds.push(out.project([x, y, (2 * x * y) / (3 * x * x + y * y)]));
+      }
+    }
+    const near0 = inkOf(out, 'edge').flatMap((pts) => pts.slice(1).flatMap((b, i) => [0, 0.25, 0.5, 0.75, 1].map((t) => [pts[i][0] + t * (b[0] - pts[i][0]), pts[i][1] + t * (b[1] - pts[i][1])]))).filter((p) => Math.hypot(...p) < 60);
+    assert.ok(near0.length > 20, 'the folds are drawn');
+    for (const p of near0) {
+      const d = Math.min(...folds.map((q) => Math.hypot(q[0] - p[0], q[1] - p[1])));
+      assert.ok(d < 1.5, `samples ${n}: a stroke at (${p.map((v) => v.toFixed(1))}) is ${d.toFixed(1)} px from every fold`);
+    }
+  }
+  // a sample ON the point is refused, and the message says what to do
+  assert.throws(() => draw(spec(48)), /undefined at u = 0, v = 0 — if that is one point with no value, choose samples and mesh so that no grid line passes through it/);
+});
+
+// Calculus Volume 3, 4.6: a plane tangent to a bowl, written as a second surface,
+// showed through the bowl in streaks; a polygon with rounded corners hid its own edges.
+test('a tangent plane given as a surface is painted behind the surface it touches, everywhere', () => {
+  const f = (x, y) => x * x - x * y + 3 * y * y;
+  const figure = (flat) => draw({
+    unit: 44, projection: { x: [-18.3, 1.01], y: [47.9, 0.78], z: [90, 0.0195] },
+    surfaces: [{ x: 'u', y: 'v', z: 'u^2-u*v+3v^2', u: [-3, 3], v: [-3, 3], samples: [14, 14] }, ...(flat.surfaces ?? [])], planes: flat.planes,
+  });
+  const paintedPlane = (out) => {
+    const polys = out.shading.polys.map((p) => [p.points.split(' ').map((q) => q.split(',').map(Number)), p.level]);
+    const holds = (q, p) => { let c = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) if ((q[i][1] > p[1]) !== (q[j][1] > p[1]) && p[0] < ((q[j][0] - q[i][0]) * (p[1] - q[i][1])) / (q[j][1] - q[i][1]) + q[i][0]) c = !c; return c; };
+    let n = 0;
+    // points of the bowl well inside its rim: the bowl is over the plane, so the last tint there is the bowl's
+    for (let x = -2.45; x < 2.5; x += 0.1) for (let y = -2.45; y < 2.5; y += 0.1) if (polys.findLast(([q]) => holds(q, out.project([x, y, f(x, y)])))?.[1] === 0.3) n++;
+    return n;
+  };
+  const formula = { x: 'u', y: 'v', z: '-4u+13v-15', u: [-3, 3], v: [-3, 3], samples: [14, 14], fill: 0.3 };
+  assert.equal(paintedPlane(figure({ surfaces: [formula] })), 0, 'as a surfaces entry');
+  assert.equal(paintedPlane(figure({ surfaces: [{ ...formula, samples: [9, 5] }] })), 0, 'on another grid');
+  assert.equal(paintedPlane(figure({ planes: [{ normal: [-4, 13, -1], d: 15, within: { x: [-3, 3], y: [-3, 3], z: [-70, 50] }, fill: 0.3 }] })), 0, 'as a planes entry');
+});
+
+test('a polygon whose corners are rounded does not hide its own outline', () => {
+  const corners = [[-14.346763, -11.485359, 60.615134], [6.782447, 13.882534, 60.871955], [7.911758, 11.866701, -6.548171], [-13.217452, -13.501191, -6.804991]];
+  const figure = (points, more) => draw({ unit: 20, projection: { x: [336.89, 0.47816], y: [46.21, 0.35603], z: [90, 0.117115] }, polygons: [{ points, fill: 0.2 }], ...more });
+  const edges = (out) => linesOf(out).filter((l) => l.width === '1.3');
+  const length = (out) => edges(out).reduce((s, { a, b }) => s + Math.hypot(a[0] - b[0], a[1] - b[1]), 0);
+  for (const points of [corners, [...corners].reverse()]) {
+    const out = figure(points);
+    const around = points.reduce((s, p, i) => { const a = out.project(p), b = out.project(points[(i + 1) % 4]); return s + Math.hypot(a[0] - b[0], a[1] - b[1]); }, 0);
+    assert.equal(edges(out).length, 4);
+    close(length(out), around, 0.1);
+  }
+  // it still hides what is behind it, close behind included
+  const { toViewer, project } = figure(corners);
+  const mid = [0, 1, 2].map((k) => corners.reduce((s, p) => s + p[k], 0) / 4);
+  const at = (gap) => corners.slice(0, 2).map((p) => [0, 1, 2].map((k) => mid[k] + 0.2 * (p[k] - mid[k]) - gap * toViewer[k]));
+  const dashes = (gap) => { const [from, to] = at(gap); return linesOf(figure(corners, { segments: [{ from, to }] })).filter((l) => l.dash).length; };
+  assert.ok(project(mid));
+  assert.equal(dashes(0.001), 1, 'a segment a thousandth behind is hidden');
+  assert.equal(dashes(-0.001), 0, 'and one as far in front is not');
+});
+
+// Calculus Volume 3, 4.7: z ticks 2000 and 4000 printed bare, where a graph prints 2,000.
+test('a tick of a thousand or more is grouped, on an axis and on a box edge, as a graph groups it', () => {
+  const ticks = (out) => out.els.filter((e) => e.tag === 'text' && /\d/.test(e.text)).map((e) => e.text);
+  const edge = (extra) => draw({ projection: { x: [212, 1], y: [-17, 1], z: [90, 0.02] }, boxes: [{ from: [0, 0, -4000], to: [2, 2, 12000], ticks: [{ edge: '00*', step: 4000, along: '-x', ...extra }] }] });
+  assert.deepEqual(ticks(edge()), ['−4,000', '0', '4,000', '8,000', '12,000']);
+  const axis = (from, to, tickStep, extra) => draw({ projection: { x: [212, 1], y: [-17, 1], z: [90, 200 / (to - from)] }, axes: { z: { from, to, tickStep, tickLabels: true, label: false, ...extra } } });
+  assert.deepEqual(ticks(axis(0, 2600, 500)), ['500', '1,000', '1,500', '2,000', '2,500']);
+  assert.deepEqual(ticks(axis(0, 2600, 1000, { tickLabelOffset: [-20, 4] })), ['1,000', '2,000'], 'with a stated offset too');
+  assert.deepEqual(ticks(axis(0, 2600, 1000.5)), ['1,000.5', '2,001'], 'decimals are left alone');
+  assert.deepEqual(ticks(axis(0, 0.0013, 0.0005)), ['0.0005', '0.001'], 'and so is a small number');
+  // the fit pass measures the comma: the digits end inside the viewBox
+  const out = edge();
+  for (const e of textsOf(out)) assert.ok(+e.attrs.x - measureTextWidth(e.text, +e.attrs.fontSize) >= out.box.x, `${e.text} fits`);
+  const graph = buildGraph({ ariaLabel: 'x.', xMin: 0, xMax: 4, yMin: 0, yMax: 4000, yUnit: 0.05, yTickStep: 2000, tickLabels: 'y' });
+  assert.ok(ticks(graph).includes('2,000'), 'the same text as a graph');
+});
+
+test('a surface at the largest tessellation builds, and one more is refused', () => {
+  const at = (n) => draw({ ...EGG, surfaces: [{ ...EGG.surfaces[0], samples: [n, n] }] });
+  assert.ok(at(160).els.length > 0);
+  assert.throws(() => at(161), /samples must be \[n, m\], 2 to 160 each/);
 });
 
 test('the output is the same every time, and has no page colour in it', () => {

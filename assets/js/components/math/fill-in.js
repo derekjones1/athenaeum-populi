@@ -176,7 +176,17 @@ class FillInElement extends HTMLElement {
 
       // MathLive has a shortcut for five of the six hyperbolic functions and
       // none for the cosecant: a typed `csch` became `\csc h`.
-      this.field.inlineShortcuts = { ...this.field.inlineShortcuts, csch: '\\operatorname{csch}' };
+      // It also reads a shortcut that straddles a function and its argument:
+      // `xsint` came out as x, s and an integral sign (`int`), `arcsint` the
+      // same, and `sinnt`, `tannt`, `lnnt` as an intersection (`nn`). Each
+      // function with that letter after it is a longer match, so it wins.
+      this.field.inlineShortcuts = {
+        ...this.field.inlineShortcuts,
+        csch: '\\operatorname{csch}',
+        sint: '\\sin t', sintheta: '\\sin\\theta', sinn: '\\sin n',
+        arcsint: '\\arcsin t', arcsintheta: '\\arcsin\\theta', arcsinn: '\\arcsin n',
+        tann: '\\tan n', arctann: '\\arctan n', lnn: '\\ln n',
+      };
 
       // Replace the interim label (raw TeX minus delimiters) with spoken
       // math now the serializer is here — BEFORE the Check button enables,

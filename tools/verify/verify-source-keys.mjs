@@ -3430,6 +3430,13 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 4944,
     reason: 'the source solution to printed exercise 73 sets v(t)·v(t) equal to the speed k; the dot product of a vector with itself is the square of its magnitude, so the page\'s model answer writes k², with a Source note after it',
   },
+  {
+    page: 'content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/04-tangent-planes-and-linear-approximations.md',
+    exercise: 'fs-id1167794046716',
+    kind: 'solution',
+    erratum: 5016,
+    reason: 'the source solution to printed exercise 193 stops at Δz = 2xΔx + 3Δy + (Δx)², short of the form its own question asks for, and never names ε₁ or ε₂; the page\'s model answer keeps the source\'s solution whole and adds one sentence that writes it in that form with ε₁ = Δx and ε₂ = 0',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */

@@ -1304,8 +1304,25 @@ const FUNCTION_CLASS_CHECKS = [
   checkStandardFormRewrite,
 ];
 
-/** Classify one fill-in and cross-check its answer. */
-export function analyzeFillin({ question = '', answer, answerMode }) {
+/**
+ * Classify one fill-in and cross-check its answer.
+ *
+ * Parsing declares symbols: the engine reads `V(x,y)` and records `V` as a
+ * function in its current scope, and every later `V=LWH` in the run then
+ * parses as an invalid use of that function. Each item therefore gets a scope
+ * of its own, dropped with whatever it declared, so a verdict never depends on
+ * the items verified before it.
+ */
+export function analyzeFillin(params) {
+  ce.pushScope();
+  try {
+    return classifyFillin(params);
+  } finally {
+    ce.popScope();
+  }
+}
+
+function classifyFillin({ question = '', answer, answerMode }) {
   if (answer == null) return skip('none', 'no authored answer');
   if (APPROXIMATION_RE.test(question)) return skip('none', 'rounding/approximation ask');
   let primary = null;

@@ -104,6 +104,12 @@ element the table does not cover; do not improvise one.
   `node tools/verify/probe-answer.mjs --page <your page> '[["<response>","<key>","<form or empty>"]]'`
   (JSON, so each LaTeX backslash is doubled). The key must print `correct`,
   the retype and the half-worked line `form` or `incorrect`.
+  A probe is not typing: the answer field turns `dx` into `\differentialD x`
+  and `min` into `\min`, and the probe never sees it. For a key whose shape is
+  new to the book (a differential, a new label, a new unit), look for its
+  keystrokes in `assets/js/lib/math/keyboard-writings.json`; if they are not
+  there, list the keystrokes, key, and verdict in your account, and the parent
+  adds them.
 - Hints: every item has one; it names the method or the place to look,
   never the result, the verdict of a true/false, a counterexample, or the
   worked example that answers the same question. A source hint is
@@ -136,6 +142,15 @@ element the table does not cover; do not improvise one.
   the key-print lint).
 - A key may be a Greek-letter expression ($\theta$ terms under
   `plus-constant`); the grader and the constant-key check take it.
+- `answerIndex` counts from 0 on every choice, a graph choice included: the
+  first option is `"0"`. Before you finish, read each `answerIndex` back
+  against the option it lands on, counting from zero (Volume 3's 4.1 keyed
+  two graph choices one option late; its ledger had them right).
+- Read every `answerDisplay` against the items that follow it: it is shown on
+  a right answer, so it shows its own item's answer only (`$-1$`, never
+  `$f(1,0)=-1$` above "enter the point where it occurs"; Volume 3's 4.7).
+  The lint refuses it (`displayLaterKey`), but does not read a key of one or
+  two characters.
 - Before you finish, read down the page's multiple choices: the key's
   position varies wherever the options have no natural order, and no option
   prints a neighbouring item's key.
@@ -162,6 +177,22 @@ finish. A word hyphen in a drawn label ("x‐axis", "Three‐dimensional") is
 typed as the Unicode hyphen U+2010: the engine prints every ASCII `-` as a
 minus sign (lint `figure-hyphen`). An axis the art dashes inside a solid is
 `xAxisDashed` / `yAxisDashed`, each span measured from the art.
+
+`render-page-figures.mjs` fails when several agents drive Chrome's default
+profile at once. Write a wrapper script of your own under `$SP/` that starts
+the system Chrome with its own `--user-data-dir`, and point
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` at it; never install a browser. Retry a
+failed shot once.
+
+A fault of the engine is reported, not drawn around. If a surface shows
+streaks, a stroke is missing, or a label will not set, keep the honest spec
+and name the figure in your account: the engine is fixed and the figure
+rendered again. Volume 3's 4.6 drew a tangent plane with a dip, polygon edges
+as extra segments, and a surface lowered to match the art; all three were
+refused.
+
+Open the PDF page of every figure and table you make, and say in your account
+which pages you opened (4.6 had opened four, and its checker had to be told).
 
 ## Finish
 

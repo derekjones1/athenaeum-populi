@@ -17,10 +17,15 @@
  *   \mathit{…}    an italic run in an upright label, the same way: a
  *                 variable among words and units (`\mathit{v} = 600 ft/sec`,
  *                 `\mathit{m}\mathbf{g}`)
+ *   \frac{…}{…}    a stacked fraction (4.5's tree diagrams label every branch
+ *                 ∂z/∂x): two small labels, each with the marks above, one
+ *                 over the other with a bar between them
  *
  * Every other character — an underscore before a space, a set's braces — is
- * itself, so a label with none of the three marks is drawn exactly as before.
- * A script does not nest: inside the braces `_` and `^` are characters.
+ * itself, so a label with none of these marks is drawn exactly as before.
+ * A script does not nest: inside the braces `_` and `^` are characters. Nor
+ * does a fraction: it stands on the label's own line, never inside a script,
+ * a bold or italic run, or another fraction (an error, never raw TeX).
  *
  * This module is a leaf (no metrics table): figure-svg.mjs draws the runs as
  * `<tspan>`s and text-metrics.mjs measures them, from the same three numbers.
@@ -34,14 +39,99 @@ export const SUP_SHIFT = -0.38
 /** Arial Bold's advances run about 5% wider than the regular cut's. */
 export const BOLD_WIDTH = 1.05
 
-const MARK = /_(?=[\p{L}\p{N}{])|\^(?=\{)|\\math(?:bf|it)\{/u
+/**
+ * A fraction's size and geometry. FRAC_SCALE is the size of the numerator and
+ * the denominator as a fraction of the label's: larger than a script's,
+ * because a derivative IS the label and must stay legible. The rest is in em
+ * of the LABEL's size: the bar's height over the baseline (the middle of `=`
+ * and `−`, so `z = \frac{a}{b}` lines up), its thickness, the clear space
+ * above and below it, how far it overhangs the wider part at each end, and
+ * the space outside it (two fractions side by side do not share a bar).
+ */
+export const FRAC_SCALE = 0.9
+export const FRAC_AXIS = 0.33
+export const FRAC_BAR = 0.06
+export const FRAC_GAP = 0.08
+export const FRAC_OVERHANG = 0.06
+export const FRAC_SIDE = 0.12
+// what a line of type inks over and under its baseline, in em: the parts are
+// set clear of the bar by these, whatever margins a caller measures with
+const INK_UP = 0.72, INK_DOWN = 0.2
+
+const FRAC = '\\frac{'
+const MARK = /_(?=[\p{L}\p{N}{])|\^(?=\{)|\\math(?:bf|it)\{|\\frac\{/u
 const ONE = /^[\p{L}\p{N}]$/u
 
 /** Does `text` hold a mark this module reads? */
 export const hasLabelMarkup = (text) => MARK.test(String(text))
 
+/** Does `text` hold a stacked fraction? */
+export const hasFraction = (text) => String(text).includes(FRAC)
+
 /**
- * The runs of a label, in order: `[{ text, script, bold, italic }]`, `script` 0 on
+ * A label cut at its fractions, in order: `[{ text } | { num, den }]`, each
+ * string a label with the other marks still in it. An unclosed brace runs to
+ * the end of the string; `strict` throws instead, and on an empty part, a
+ * missing denominator, or a fraction inside another mark.
+ */
+export function splitFractions(text, { strict = false } = {}) {
+  const s = String(text)
+  const parts = []
+  const fail = (why) => { if (strict) throw new Error(`label "${text}": ${why}`) }
+  /** the braced group opening at `i`: its inside and the index after it */
+  const group = (i) => {
+    let depth = 0
+    for (let j = i; j < s.length; j++) {
+      if (s[j] === '{') depth++
+      else if (s[j] === '}' && --depth === 0) return [s.slice(i + 1, j), j + 1]
+    }
+    fail('\\frac{ is never closed')
+    return [s.slice(i + 1), s.length]
+  }
+  let i = 0
+  for (;;) {
+    const k = s.indexOf(FRAC, i)
+    const line = s.slice(i, k < 0 ? s.length : k)
+    if (line) parts.push({ text: line })
+    if (k < 0) return parts
+    if (/(?:[_^]|\\math(?:bf|it))\{[^}]*$/.test(line)) fail('a \\frac stands on the label\'s own line, not inside a script or a \\mathbf or \\mathit run — mark the numerator and the denominator instead')
+    const [num, afterNum] = group(k + FRAC.length - 1)
+    let den = ''
+    i = afterNum
+    if (s[afterNum] === '{') [den, i] = group(afterNum)
+    else fail('\\frac{…} needs a denominator at once after it, \\frac{a}{b}')
+    if (!num.trim() || !den.trim()) fail('\\frac has an empty numerator or denominator')
+    if (hasFraction(num) || hasFraction(den)) fail('a \\frac does not nest')
+    parts.push({ num, den })
+  }
+}
+
+/**
+ * Where a fraction's two baselines stand, in em of the label's size, y DOWN
+ * from the label's own baseline: `[numerator, denominator]`. A script in
+ * either part moves that part away from the bar.
+ */
+export function fractionBaselines({ num, den }) {
+  const half = FRAC_BAR / 2 + FRAC_GAP
+  return [
+    -(FRAC_AXIS + half + FRAC_SCALE * scriptReach(num, INK_UP, INK_DOWN)[1]),
+    -FRAC_AXIS + half + FRAC_SCALE * scriptReach(den, INK_UP, INK_DOWN)[0],
+  ]
+}
+
+/**
+ * How far to move a label placed ABOVE a point (`dir` < 0) or BELOW one
+ * (`dir` > 0) so that its fraction clears the point as a plain line would,
+ * in em, y down. 0 for a label beside its point, and for one with no fraction.
+ */
+export function fractionShift(text, dir) {
+  if (!dir || !hasFraction(text)) return 0
+  const [up, down] = scriptReach(text, INK_UP, INK_DOWN)
+  return dir < 0 ? INK_DOWN - down : up - INK_UP
+}
+
+/**
+ * The runs of a label with no fraction in it (`splitFractions` cuts them out), in order: `[{ text, script, bold, italic }]`, `script` 0 on
  * the baseline, 1 for a subscript, -1 for a superscript. Neighbours of one
  * kind are one run. An unclosed brace runs to the end of the string, so a
  * prefix of a label measures as that much of it; `strict` throws instead,
@@ -96,17 +186,33 @@ export function labelRuns(text, { strict = false } = {}) {
 
 /** Throw on a label whose marks do not close or enclose nothing. */
 export function assertLabelMarkup(text) {
-  if (hasLabelMarkup(text)) labelRuns(text, { strict: true })
+  if (!hasLabelMarkup(text)) return
+  for (const part of splitFractions(text, { strict: true })) {
+    for (const line of part.num === undefined ? [part.text] : [part.num, part.den]) labelRuns(line, { strict: true })
+  }
 }
 
 /**
  * How far a label's scripts reach past its own line, as `[ascent, descent]`
  * in em of the label's size, given the plain line's two numbers. A label
- * with no script returns them unchanged.
+ * with no script or fraction returns them unchanged.
  */
 export function scriptReach(text, ascent, descent) {
   if (!hasLabelMarkup(text)) return [ascent, descent]
   let up = ascent, down = descent
+  if (hasFraction(text)) {
+    for (const part of splitFractions(text)) {
+      if (part.num === undefined) {
+        const [u, d] = scriptReach(part.text, ascent, descent)
+        up = Math.max(up, u); down = Math.max(down, d)
+      } else {
+        const [numY, denY] = fractionBaselines(part)
+        up = Math.max(up, -numY + FRAC_SCALE * scriptReach(part.num, ascent, descent)[0])
+        down = Math.max(down, denY + FRAC_SCALE * scriptReach(part.den, ascent, descent)[1])
+      }
+    }
+    return [up, down]
+  }
   for (const { script } of labelRuns(text)) {
     if (script === 1) down = Math.max(down, SUB_SHIFT + descent * SCRIPT_SCALE)
     if (script === -1) up = Math.max(up, -SUP_SHIFT + ascent * SCRIPT_SCALE)
@@ -115,17 +221,44 @@ export function scriptReach(text, ascent, descent) {
 }
 
 /**
- * The italic correction, in em of the label's size. A slanted letter with
- * ink at the top of its right side — a capital, d, f, i, j, k, l, t — leans
+ * The italic correction, in em of the label's size. A slanted letter leans
  * into what follows it: the raised 2 of an italic t² touched the t, and the
  * upright `)` after an italic t touched its crossbar (3.4's first figure).
- * So that much room is set before a superscript, and before an upright run
- * that starts at once on the same line. A letter no taller than an x (m, v,
- * x, θ) needs none, nor does a subscript, which sits below the lean.
+ * So room is set
+ *   - before a superscript, after ANY slanted letter, digit, or closing
+ *     bracket. A raised 2 starts 0.38 em up and an x reaches 0.52, so a small
+ *     letter meets it too: Helvetica's ink stands 0.006 em from an italic x
+ *     and 0.01 em inside a y (measured; 4.5's implicit curves). Until
+ *     December 22, 2026 only the leaning letters below had this;
+ *   - before a Unicode superscript (`x²`), which carries some room of its own
+ *     (0.05 em when slanted with its letter, next to none when upright, as in
+ *     `\mathit{x}²`) and gets the rest;
+ *   - before an upright run that starts at once on the same line, after a
+ *     letter with ink at the top of its right side: a capital, d, f, i, j, k,
+ *     l, t. A letter no taller than an x needs none there.
+ * A subscript sits below the lean and needs none.
  */
 export const ITALIC_SUP_GAP = 0.1
 export const ITALIC_UPRIGHT_GAP = 0.08
+/** The same before a superscript after a letter that does not lean: x, y, v, θ, a digit, a bracket. */
+export const ITALIC_LOW_SUP_GAP = 0.13
+/** Before a Unicode superscript after a slanted letter: a slanted one (`x²` in one run), and an upright one, which stands closer. */
+export const ITALIC_RAISED_GAP = 0.05
+export const ITALIC_UPRIGHT_RAISED_GAP = 0.13
 const LEANS = /[A-Zdfijklt]$/
+const TAKES_POWER = /[\p{L}\p{N})\]]$/u
+const RAISED = '⁰¹²³⁴-⁾ⁿ'
+const STARTS_RAISED = new RegExp(`^[${RAISED}]`)
+const POWER = new RegExp(`(?<=[\\p{L}\\p{N})\\]])(?<![${RAISED}])(?=[${RAISED}])`, 'u')
+
+/** Is `text` drawn as runs: does it hold a mark, or an italic label's `x²`? */
+export const hasLabelRuns = (text, italic = false) => hasLabelMarkup(text) || (italic && POWER.test(String(text)))
+
+/** `labelRuns`, with a slanted run cut before each Unicode superscript, where the correction goes. */
+export function styledRuns(text, italic = false) {
+  return labelRuns(text).flatMap((run) => (run.italic || (italic && !run.bold)
+    ? run.text.split(new RegExp(POWER, 'gu')).map((t) => ({ ...run, text: t })) : [run]))
+}
 
 /**
  * The gap before each run of `runs`, in em of the label's size (0 for most).
@@ -136,8 +269,10 @@ export function runGaps(runs, italic = false) {
   const slanted = (run) => run.italic || (italic && !run.bold)
   return runs.map((run, k) => {
     const prev = runs[k - 1]
-    if (!prev || !slanted(prev) || !LEANS.test(prev.text)) return 0
-    if (run.script === -1 && prev.script === 0) return ITALIC_SUP_GAP
+    if (!prev || !slanted(prev)) return 0
+    if (run.script === -1 && prev.script === 0) return LEANS.test(prev.text) ? ITALIC_SUP_GAP : TAKES_POWER.test(prev.text) ? ITALIC_LOW_SUP_GAP : 0
+    if (run.script === prev.script && TAKES_POWER.test(prev.text) && STARTS_RAISED.test(run.text)) return slanted(run) ? ITALIC_RAISED_GAP : ITALIC_UPRIGHT_RAISED_GAP
+    if (!LEANS.test(prev.text)) return 0
     if (run.script === prev.script && !slanted(run) && !/^[\s\u00a0]/.test(run.text)) return ITALIC_UPRIGHT_GAP
     return 0
   })
@@ -156,10 +291,10 @@ const num = (v) => String(+v.toFixed(2))
  * `null` for a label with no mark: the caller writes its text as before.
  */
 export function labelSpans(text, fontSize, { italic = false } = {}) {
-  if (!hasLabelMarkup(text)) return null
+  if (!hasLabelRuns(text, italic)) return null
   const size = Number(fontSize)
   let shift = 0
-  const runs = labelRuns(text), gaps = runGaps(runs, italic)
+  const runs = styledRuns(text, italic), gaps = runGaps(runs, italic)
   return runs.map((run, k) => {
     const target = run.script === 1 ? SUB_SHIFT : run.script === -1 ? SUP_SHIFT : 0
     const attrs = {}

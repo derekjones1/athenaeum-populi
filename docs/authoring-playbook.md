@@ -319,6 +319,14 @@ Learner-facing fields contain the exercise itself, not print UI:
   `Simplify $x^2$`, not `Simplify: (a) $x^2$`.
 - Split a genuine multipart task into separate components unless one combined
   response is pedagogically necessary and supported by the grader.
+- An `answerDisplay` shows its own item's answer only. One source question
+  asked as consecutive fill-ins (the minimum value, then the point where it
+  occurs) shows `$-1$` for the value, never `$f(1,0)=-1$`: that prints the
+  next item's key. The lint refuses a display that prints a later fill-in's
+  `answer` or `accept` member in the same run, unless the later question or
+  the earlier item's own `answer` prints it too. It does not read a key of
+  one or two characters, so check those by eye (`$f(2)=5$` before "Enter the
+  $x$-value").
 
 Keep each consecutive interactive practice set to **2–3 questions maximum**,
 counting fill-ins, multiple-choice questions, and graphing questions together.

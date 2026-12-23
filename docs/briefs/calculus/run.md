@@ -63,7 +63,15 @@ until the other session says its files are committed.
    key as typed, a second ordinary writing of it, the stem's expression
    retyped, and a wrong answer. A shape the grader cannot take is a grader
    change with its tests, or a ruling for a multiple choice — decided here,
-   never left to an author. `probe-answer.mjs --file <cases>` needs
+   never left to an author. **Then every new shape is TYPED, before the
+   wave.** A probe feeds the grader LaTeX the keyboard never produces: the
+   field turns `dx` into `\differentialD x` and `min` into `\min`, so in Volume
+   3's Chapter 4 typed differentials and a typed `in^2/min` failed behind
+   1,300 clean probes, on finished books too. Add the keystrokes, the key, and
+   the verdict to `assets/js/lib/math/keyboard-writings.json` and regenerate
+   (build, then `node tools/build/keyboard-writings.mjs --write`), or type
+   them in the chapter's browser spec (`math.md`, "The field does not emit
+   what was typed"). `probe-answer.mjs --file <cases>` needs
    `--runs <n>` beside it. A line in space keyed as symmetric
    equations, or as $x,y,z$ equations with no parameter, carries no
    `answerMode` and no `answerForm` (the grader compares it as a line,
@@ -226,7 +234,10 @@ directory and its answers compared one directory at a time (Volume 3's
 Chapter 2: three, divided by pages) —
 told that a figure is an `apfigure` JSON spec to be read from its objects,
 that an infinite limit is answered `\infty` or `-\infty`, and that a
-rounded table value is computed by script and rounded once. Then
+rounded table value is computed by script and rounded once. The solve can
+start page by page: a page the re-checker found clean, or whose last fix has
+landed, is emitted and sent to its solver at once, without waiting for the
+wave (Volume 3's Chapter 4: 4.5 and 4.6 went before 4.7 and 4.8). Then
 `npm run solve:compare -- $SP/solve/answers.json content --out
 $SP/solve/results`: the parent settles every disagreement and every
 "also defensible" flag against the CNXML, writes `adjudicated` on the
@@ -450,3 +461,22 @@ moment an author reports the workaround — and after it lands, grep the
 chapter's footers for a clause that excuses the old limit. After a label
 round that follows the solve, emit the page again and compare hashes
 before the merge (3.4: unchanged).
+
+Volume 3, Chapter 4, eight sections in two waves of four (December 22, 2026),
+each agent's figure as written to `PARENT-NOTES.md`: authors 300k, 204k,
+153k, 246k, 190k, 255k, 201k, and 153k across two to four rounds (16, 8, 7,
+8, 6, 7, 14, and 3 figures); checkers 93k, 361k, 143k, 287k, 151k, 111k,
+107k, and 365k; two re-checkers 300k and 262k; eight blind solvers, one a
+page, 81k, 76k, 89k, 82k, 87k, 89k, 89k, and 75k (319 items), and a second on
+one reworded item 68k; the errata Clerk 212k — about 4.83 million. The kit:
+the rulings drafter 300k, the engine agent 358k across five rounds, the
+grader agent about 457k across five, the lint agent 102k, a second tools
+agent 159k, the browser agent 186k, the prep Clerk 89k — about 1.65 million.
+With the close-out Clerk 72k and the documents agent 292k, about 6.85
+million. What the run adds to the recipe: the drafter's probe file grew with
+every grader round (1,135 cases to 1,609) and re-proved each one; a new
+shape is typed as well as probed (§1 step 3); the parent recomputes a
+"corrected key" and a "grader gap" itself before it passes either on (393's
+3366 and 357's unworked value were both wrong, and both came back from
+checkers); and a word problem's stem is read for a missing given before the
+solve (4.4's 197, the one item solved twice).

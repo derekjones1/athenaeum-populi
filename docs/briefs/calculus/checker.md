@@ -24,7 +24,10 @@ given and the rulings on item shapes); `$SP/run-facts.md` (this run's facts
 and rulings). The answer key's PDF pages are `$SP/pdf/chNN/ak-NNN.png`;
 a section's key can run onto the next section's first key page.
 Take the page's graded and self-check counts from
-`npm run verify-section -- <page>`, never by hand.
+`npm run verify-section -- <page>`, never by hand. If you did not read a part
+of a playbook named here, say which lines at the top of your report (Volume
+3's 4.7 checker did: `math.md` 561–1003 and 1226 to the end), so the parent
+knows which rules nobody read the page against.
 
 ## The six readings, in order
 
@@ -52,7 +55,9 @@ Take the page's graded and self-check counts from
    on: the key as a learner would type it, one other ordinary writing of
    the right answer (must be `correct` or `form` with a sensible form), the
    stem's own expression retyped (must not be `correct`), and one plausible
-   wrong answer. For an antiderivative key holding a logarithm or an
+   wrong answer. A probe is LaTeX the keyboard may never produce: name in your
+   report each key shape whose keystrokes are not in
+   `assets/js/lib/math/keyboard-writings.json`, so the parent has it typed. For an antiderivative key holding a logarithm or an
    inverse hyperbolic function, also probe it with the bars dropped, with
    a constant factor inside the logarithm dropped, and in its other
    writing (`\cosh^{-1}` for the logarithm and the reverse): one that is
@@ -95,7 +100,10 @@ Take the page's graded and self-check counts from
    (`node tools/figures/render-page-figures.mjs <page> --out $SP/check-<N.M>/`
    — if that flag differs, read the tool's usage; convert an SVG to PNG
    with `qlmanage -t -s 1200 -o <dir> <svg>` or `rsvg-convert` to look at
-   it) and compare each with its PDF page image: window, intercepts,
+   it; when several agents render at once, point
+   `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` at a wrapper of your own under
+   `$SP/` that starts the system Chrome with its own `--user-data-dir`, and
+   never install a browser) and compare each with its PDF page image: window, intercepts,
    asymptotes, open and closed endpoints, arrowheads, labels, shading,
    which pieces are dashed. Zoom on endpoints and curve tips. For a fitted
    curve or a drawing in space (`kind="space"`), overlay or set side by side with

@@ -325,7 +325,7 @@
 import { GEOMETRY_EPSILON } from './geometry-constants.mjs'
 import { fitTextBox, measureTextWidth } from './text-metrics.mjs'
 import { figureNodes, svgAttrName } from './figure-svg.mjs'
-import { assertLabelMarkup, labelSpans, scriptReach } from './label-markup.mjs'
+import { assertLabelMarkup, fractionShift, hasFraction, labelSpans, scriptReach, splitFractions } from './label-markup.mjs'
 import { compileFieldExpression, compileFunctionExpression, compileNumber, compileParameterExpression, sampleFunction, sampleParametric, traceSolution } from './slope-field.mjs'
 
 // Figures in three dimensions are their own module; every tool that reads
@@ -452,6 +452,9 @@ function drawLabelBars(els) {
   for (let i = 0; i < els.length; i++) {
     const el = els[i]
     if (el.tag !== 'text' || !String(el.text).includes('|') || el.attrs.fontStyle === 'italic') continue
+    if (hasFraction(el.text) && splitFractions(el.text).some((part) => `${part.num ?? ''}${part.den ?? ''}`.includes('|'))) {
+      throw new Error(`label "${el.text}": a | inside a \\frac is not drawn — set the bars around the fraction, or write the label another way`)
+    }
     const chars = Array.from(String(el.text).replaceAll('|', BAR_GAP))
     const bars = Array.from(String(el.text)).flatMap((ch, k) => (ch === '|' ? [k] : []))
     const size = Number(el.attrs.fontSize || FONT), bold = el.attrs.fontWeight === 'bold'
@@ -1430,7 +1433,7 @@ export function buildGraph(props) {
         const cx = px([at, 0])[0]
         add('line', segAttrs([cx, axisY - 3], [cx, axisY + 3], { strokeWidth: '1' }))
         if (label === undefined) return
-        const y = side === 'above' ? axisY - 4 - 0.2 * tickFS : axisY + 4 + tickFS + xTickOffset
+        const y = (side === 'above' ? axisY - 4 - 0.2 * tickFS : axisY + 4 + tickFS + xTickOffset) + tickFS * fractionShift(label, side === 'above' ? -1 : 1)
         el = { tag: 'text', attrs: { x: fmt(cx), y: fmt(y), fontSize: String(tickFS), fill: 'currentColor', textAnchor: 'middle', ...fontStyle }, text: mathMinus(label) }
       } else {
         const cy = px([0, at])[1]
@@ -2428,6 +2431,7 @@ export function buildGraph(props) {
     const w = measureTextWidth(text, FS)
     const x0 = anchorMode === 'start' ? anchorPt[0] : anchorMode === 'end' ? anchorPt[0] - w : anchorPt[0] - w / 2
     // text y is the baseline; box spans ~FS above it
+    if (hasFraction(text)) return tightBox(anchorPt[0], anchorPt[1], text, anchorMode, FS)
     return [x0, anchorPt[1] - FS + 2, x0 + w, anchorPt[1] + 3]
   }
   const boxPoints = (bb) => [
@@ -2482,7 +2486,7 @@ export function buildGraph(props) {
     let best = null
     for (const side of order) {
       const [dx, dy, anchor, vAdj] = SIDES[side]
-      const ap = [c[0] + OFF * dx + nx, c[1] + OFF * dy + vAdj * fsScale + ny]
+      const ap = [c[0] + OFF * dx + nx, c[1] + OFF * dy + vAdj * fsScale + ny + FS * fractionShift(text, dy)]
       const bb = labelBox(ap, text, anchor)
       const sc = scoreBox(bb)
       // An explicit labelSide is the author's call and is always honored:
@@ -2513,7 +2517,7 @@ export function buildGraph(props) {
     const n = [-dir[1], dir[0]] // unit normal
     const tryPlace = (t, sgn, dist) => {
       const base = [P0[0] + (P1[0] - P0[0]) * t, P0[1] + (P1[1] - P0[1]) * t]
-      const ap = [base[0] + sgn * dist * n[0], base[1] + sgn * dist * n[1] + 4 * fsScale]
+      const ap = [base[0] + sgn * dist * n[0], base[1] + sgn * dist * n[1] + 4 * fsScale + FS * Math.abs(n[1]) * fractionShift(l.label, sgn * n[1])]
       const anchor = Math.abs(n[0]) < 0.3 ? 'middle' : (sgn * n[0] > 0 ? 'start' : 'end')
       const bb = labelBox(ap, l.label, anchor)
       // small bias so tighter offsets and outer positions win ties
@@ -2581,7 +2585,7 @@ export function buildGraph(props) {
     if (!solidCrosses(grownBy(d.box, 1))) continue
     const moved = d.axis === 'y'
       ? { x: fmt(axisX + 6), textAnchor: 'start' }
-      : { y: fmt(axisY - 4 - 0.2 * tickFS) }
+      : { y: fmt(axisY - 4 - 0.2 * tickFS + tickFS * fractionShift(d.el.text, -1)) }
     const at = { ...d.el.attrs, ...moved }
     const cand = tightBox(+at.x, +at.y, d.el.text, at.textAnchor, tickFS, !!d.italic)
     if (inkCrosses(grownBy(cand, 1))) continue
@@ -3059,7 +3063,7 @@ export function buildNumberLine(props) {
     if (p.label) {
       const [dx, dy] = p.labelNudge || [0, 0]
       // below: under the tick digits (which end about yLine + 29)
-      const ly = (p.labelSide === 'below' ? yLine + 42 : yLine - 12) + dy
+      const ly = (p.labelSide === 'below' ? yLine + 42 : yLine - 12) + dy + 12 * fractionShift(p.label, p.labelSide === 'below' ? 1 : -1)
       const lx = px + dx
       add('text', { x: fmtN(lx), y: fmtN(ly), textAnchor: 'middle', fontSize: '12', fill: 'currentColor' }, mathMinus(p.label))
       if (p.leader) {
@@ -3336,7 +3340,7 @@ export function buildFigure(props) {
     const anchor = dx > 0.35 ? 'start' : dx < -0.35 ? 'end' : 'middle'
     const vAdj = dy > 0.35 ? 10 : dy < -0.35 ? -2 : 4
     add('text', {
-      x: fmtN(pos[0]), y: fmtN(pos[1] + vAdj), textAnchor: anchor,
+      x: fmtN(pos[0]), y: fmtN(pos[1] + vAdj + FS * Math.abs(dy) * fractionShift(text, dy)), textAnchor: anchor,
       fontSize: String(FS), fill: 'currentColor',
     }, mathMinus(text))
   }
@@ -3418,7 +3422,8 @@ export function buildFigure(props) {
     const w = measureTextWidth(String(t.text), size, { bold: !!t.bold, italic: !!t.italic })
     const x0 = c[0] + (t.dx || 0) - (t.anchor === 'middle' ? w / 2 : t.anchor === 'end' ? w : 0)
     const yBase = c[1] + (t.dy || 0)
-    return [x0, yBase - 0.8 * size, x0 + w, yBase + 0.2 * size]
+    const [up, down] = hasFraction(t.text) ? scriptReach(t.text, 0.8, 0.2) : [0.8, 0.2]
+    return [x0, yBase - up * size, x0 + w, yBase + down * size]
   })
 
   // ---- standalone segments (heights, braces…, mapping arrows)

@@ -358,7 +358,7 @@ import { checkText, closedForm, foldedForms, isOlderName, isPrefixName, normaliz
 // A textin whose answer is a chemical formula or equation is validated by the
 // grader that reads it, not by the word rules.
 import { chemKeyProblem } from '../../assets/js/lib/text/check-chem.mjs';
-import { CELL_CLOSING, CELL_CLOSING_LONG, CHARGE_CLOSING, CONFIGURATION_CLOSING, HYBRID_CLOSING, ORDERING_CLOSING, QUANTUM_CLOSING, equationMemberPrinted } from './lints-leaks.mjs';
+import { CELL_CLOSING, CELL_CLOSING_LONG, CHARGE_CLOSING, CONFIGURATION_CLOSING, HYBRID_CLOSING, ORDERING_CLOSING, QUANTUM_CLOSING, equationMemberPrinted, keyComparable, printsKey } from './lints-leaks.mjs';
 // The sentence an item asks in, read by the year exemption of digit grouping.
 import { closingOf } from './chemistry-display-sign.mjs';
 import { systematicName } from '../../assets/js/lib/text/older-names.mjs';
@@ -1782,6 +1782,31 @@ export function sourceNotesBeforeFigure(text) {
 const PART_LABEL_A = /(?<![A-Za-z}'])\(a\)/;
 const PART_LABEL_B = /(?<![A-Za-z}'])\(b\)/;
 
+/**
+ * The key of a LATER fill-in that an earlier one's `answerDisplay` prints;
+ * null when it prints none. One source question asked as several fill-ins in
+ * a row ("Enter the absolute minimum value.", then "Enter the point where it
+ * occurs.") showed `$f(1,0)=-1$` for the value, and so the next item's point
+ * (Calculus Volume 3, 4.7's Checkpoint 4.36, December 22, 2026).
+ *
+ * Not a leak: a key the later item's own question prints (it is given); a
+ * key the earlier item's own `answer` prints (its display has to); and a key
+ * of one or two characters, normalized. Measured the same day, all 15 short
+ * keys printed on the math pages beyond the display's own key were digits of
+ * the working (the $1$ in $\tfrac{e^x-1}{x}$), and no longer key was.
+ */
+export function displayLaterKey(earlier, later) {
+  // `printsKey` wants no letter before a key, and the leak's point stood
+  // inside `f(1,0)`: a bracket starts a key wherever it stands.
+  const prints = (text, key) => printsKey(String(text ?? '').replace(/(?=[([])/g, ' '), key) !== null;
+  for (const raw of [later.answer, ...String(later.accept ?? '').split('|')]) {
+    const key = String(raw ?? '').trim();
+    if (keyComparable(key).replace(/\s+/g, '').length < 3) continue;
+    if (prints(earlier.answerDisplay, key) && !prints(earlier.answer, key) && !prints(later.question, key)) return key;
+  }
+  return null;
+}
+
 export function lintHugo(src, filename = '', options = {}) {
   const errors = [];
   // Lazy and cached per call: only touch disk if a mediafigure shortcode is
@@ -2942,7 +2967,12 @@ export function lintHugo(src, filename = '', options = {}) {
   };
   const sharedStemOf = (question) => {
     const text = withoutFormClosing(String(question ?? '').split(/\s+/).filter(Boolean).join(' '));
-    const cut = Math.max(text.lastIndexOf('. ', text.length - 2), text.lastIndexOf('? ', text.length - 2));
+    // A sentence can end inside math, the period before the closing dollar
+    // ("…and $0\\le y\\le 3.$ Enter the minimum."): the stem then runs
+    // through the dollar (Calculus Volume 3, 4.7's Checkpoint 4.36).
+    const plain = Math.max(text.lastIndexOf('. ', text.length - 2), text.lastIndexOf('? ', text.length - 2));
+    const inMath = Math.max(text.lastIndexOf('.$ ', text.length - 3), text.lastIndexOf('?$ ', text.length - 3));
+    const cut = Math.max(plain, inMath === -1 ? -1 : inMath + 1);
     const stem = cut === -1 ? '' : text.slice(0, cut + 1);
     return stem.split(' ').length >= 8 ? stem : '';
   };
@@ -2999,6 +3029,24 @@ export function lintHugo(src, filename = '', options = {}) {
     previousLeadIn = leadIn;
     previousSharedStem = sharedStem;
     previousQuestion = params?.question ?? '';
+  }
+
+  // ---- an answerDisplay that prints the key of a later fill-in ------------
+  // Read over the same runs as the rule above: items with nothing but blank
+  // space between them. Every shelf.
+  let displayRun = [];
+  let displayRunEnd = -1;
+  for (const item of practiceQuestions) {
+    if (displayRunEnd < 0 || src.slice(displayRunEnd, item.index).trim() !== '') displayRun = [];
+    displayRunEnd = item.end;
+    if (!fillins.includes(item)) continue;
+    for (const earlier of displayRun) {
+      const key = displayLaterKey(earlier.params, item.params);
+      if (key) {
+        err(earlier.index, `fillin (${(earlier.params.question || '?').slice(0, 40)}…): its answerDisplay ${JSON.stringify(earlier.params.answerDisplay)} prints ${JSON.stringify(key)}, the key of the later fillin at L${lineOf(src, item.index)} — display only this item's own answer`);
+      }
+    }
+    displayRun.push(item);
   }
 
   // ---- fillin shortcode rules ----------------------------------------------

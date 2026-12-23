@@ -18,10 +18,10 @@
 
 ## Coverage
 
-- Mapped local sections: 996
-- Sections changed upstream: 131
-- Content-level changes: 78
-- Markup/metadata-only changes: 53
+- Mapped local sections: 1004
+- Sections changed upstream: 137
+- Content-level changes: 81
+- Markup/metadata-only changes: 56
 - Changed Try It records: 5
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
@@ -38,7 +38,7 @@
 - chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0`
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
-- calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 16 sections mapped
+- calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 24 sections mapped
 
 ## Changed mapped sections
 
@@ -459,6 +459,36 @@ Module `m53930`; content-changed. Changed lanes: tries.
   - Before solution: v(t)=(r)^(')(t)=4i+2tja(t)=(v)^(')(t)=2j(a)_(T)=(2t)/(sqrt((t)^(2)+4)),(a)_(N)=(4)/(sqrt(4+(t)^(2))) (a)_(T)(−3)=−(6sqrt(13))/(13),(a)_(N)(−3)=(2sqrt(13))/(13)
   - Current solution: v(t)=(r)^(')(t)=4i+2tja(t)=(v)^(')(t)=2j(a)_(T)=(2t)/(sqrt((t)^(2)+4)),(a)_(N)=(4)/(sqrt(4+(t)^(2))) (a)_(T)(−3)=−(6sqrt(13))/(13),(a)_(N)=(4sqrt(13))/(13)
   - Local: An object moves in a path defined by the vector-valued function $\mathbf{r}(t)=4t\mathbf{i}+t^2\mathbf{j},$ where $t$ measures time in seconds. Find $a_{\mathbf{T}}$ and $a_{\mathbf{N}}$ at time $t=-3.$ Enter the tangential component $a_{\mathbf{T}}.$ Enter the exact value.
+
+### calculus-volume-3 4.1 — [content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/01-functions-of-several-variables.md](../../content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/01-functions-of-several-variables.md)
+
+Module `m53946`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-3 4.2 — [content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/02-limits-and-continuity.md](../../content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/02-limits-and-continuity.md)
+
+Module `m53933`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-3 4.4 — [content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/04-tangent-planes-and-linear-approximations.md](../../content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/04-tangent-planes-and-linear-approximations.md)
+
+Module `m53937`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-3 4.5 — [content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/05-the-chain-rule.md](../../content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/05-the-chain-rule.md)
+
+Module `m53938`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-3 4.6 — [content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/06-directional-derivatives-and-the-gradient.md](../../content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/06-directional-derivatives-and-the-gradient.md)
+
+Module `m53940`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-3 4.8 — [content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/08-lagrange-multipliers.md](../../content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/08-lagrange-multipliers.md)
+
+Module `m53943`; content-changed. Changed lanes: instructionalText.
+
 
 ### elementary-algebra 1.2 — [content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md](../../content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md)
 

@@ -3934,3 +3934,263 @@ otherwise). Errata begin at 4976; rulings at 222. `kc-run.md` names the
 halves of Volumes 1 and 2 only; Volume 3's split (seven chapters) is
 Derek's to name before its first Knowledge Check — Chapters 1–4 and 5–7
 would follow Volume 2.
+
+## Calculus Volume 3, Chapter 4 — Differentiation of Functions of Several Variables, Sections 4.1 to 4.8 (December 22, 2026)
+
+Derek: "Author the next 2 chapters of calc 3, one at a time." This is the
+first of the two. Eight sections, so two waves by
+`docs/briefs/calculus/run.md` (4.1–4.4 through the solve, then 4.5–4.8 with
+its lessons), from commit 4fbdd6e0.
+
+| Section | Fill-ins | Multiple choice | Self-checks | Figures |
+|---|---|---|---|---|
+| 4.1 Functions of Several Variables | 24 | 10 | 0 | 16, and 8 graph-choice options |
+| 4.2 Limits and Continuity | 21 | 17 | 1 | 8 |
+| 4.3 Partial Derivatives | 46 | 3 | 0 | 7 |
+| 4.4 Tangent Planes and Linear Approximations | 35 | 1 | 1 | 8 |
+| 4.5 The Chain Rule | 32 | 2 | 0 | 6 |
+| 4.6 Directional Derivatives and the Gradient | 43 | 0 | 0 | 7 |
+| 4.7 Maxima/Minima Problems | 33 | 13 | 0 | 14 |
+| 4.8 Lagrange Multipliers | 39 | 0 | 0 | 3 |
+
+319 graded items (34, 38, 49, 36, 34, 43, 46, 39), two self-checks (4.2's
+Checkpoint 4.10 and 4.4's exercise 193), and 69 figures. The chapter's
+review exercises (394–420) are not on a page; they are the Knowledge
+Check's pool. 4.3's project (Lord Kelvin and the age of Earth) is on the
+page, ungraded.
+
+### The kit the chapter needed
+
+- **Partial derivatives and differentials on the grader.** The rulings
+  drafter's 1,135 probe cases found 37 wrong verdicts in seven kinds before
+  the wave, and all seven were closed. The source's own way to write an
+  answer was refused: `\frac{\partial f}{\partial x}=…`, `f_x(2,-2)=…`,
+  `dz=…`, and `D_uf=…` are now labels, dropped before the value; a standing
+  `\frac{\partial}{\partial x}(…)` is `form`; `\sin\frac{x}{3}e^y` is
+  $\sin(\frac x3)e^y$; level curves left behind a logarithm or an exponent
+  are `form`. One gap took wrong answers: against a key of two
+  differentials, `2xydx+x^{2}dy`, the grader accepted `3xydx`. $dx$ and $dy$
+  are independent now.
+- **Three later grader rounds**, from the checkers, the re-checkers, and the
+  authors: a relative error as a label (`\frac{dV}{V}=13\%`,
+  `f(4.1,0.9)\approx`, a bare `\approx`); the ohm and compound rates
+  (`12\text{ in}^2/\text{min}`) as `unit`; `\langle u,v\rangle=` before a
+  vector; and in the fourth, the unit rule for a key that holds $\pi$ (a
+  right `4\pi\text{ cm}^3` had been told to "evaluate it"), `dS/dt=` with a
+  flat slash, and a list of three constants or more typed inside one pair of
+  parentheses (a list of two is `form`, with a message).
+- **A fifth grader round, for typed input.** `readKeyboard()` cleans what the
+  answer field emits before anything is graded: `\differentialD` for a typed
+  `d`, `f_{\times}` for `f_xx`, `\ge` after a bracket label, `\min`, `\sec`,
+  and `\in` where they are units, `\operatorname{\mathrm{cm}}` and its kin,
+  `inf` and `U` in intervals. `assets/js/lib/math/keyboard-writings.json`
+  holds 286 keystroke strings with the LaTeX the field emits for each, and a
+  test beside it grades them without a browser. The field itself gained nine
+  shortcuts in `fill-in.js`: `sint`, `sintheta`, `arcsint`, and `arcsintheta`
+  had come out with an integral sign, and `sinn`, `arcsinn`, `tann`,
+  `arctann`, and `lnn` with an intersection sign.
+- **Three leaks of state between gradings**, found because this chapter's
+  pages made `baseline:update` refuse. (1) The verifier shares one engine
+  across pages: 4.1's `V(x,y)=\pi x^2y` declared $V$ a function, and two
+  "solve $V=LWH$" items in Elementary and Intermediate Algebra went from pass
+  to skip (3,218 verified fell to 3,216). `verify-answers.mjs` now gives each
+  item its own scope; graded forward and reversed over `content/math`, 14
+  verdicts differed before and none after. (2) The grader recorded its "fresh
+  page" state at the first grading, not at load. (3) One reached learners: see
+  "Finished pages". Every library definition and inferred type is now restored
+  around each grading; 60,734 printed writings graded forward and reversed
+  give no difference.
+- **The figure engine, five rounds.** The outline and mesh of a steep or
+  folded surface broke into crumbs, because a stroke was hidden by the
+  facets it lies on; a facet's hit is now confirmed on the formulas.
+  `samples: [160, 160]`, the documented maximum, crashed. A label reads
+  `\frac{a}{b}` as a stacked fraction (4.5's four tree diagrams). A false
+  outline stroke at an undefined point, streaks where a tangent plane
+  touches its surface, a polygon that hid its own edges, an exponent that
+  touched an italic letter, and ungrouped `space` ticks of 1,000 or more are
+  fixed. 310 figure tests.
+- **Two lints.** The consecutive-questions rule reads a shared stem that
+  ends inside math, so Checkpoint 4.36 keeps the source's words.
+  `displayLaterKey`, new and an error on every shelf, refuses an
+  `answerDisplay` that prints a later fill-in's key; it has no hit in 1,259
+  files.
+- **The body font.** Inter 4.1 has no `∇` (U+2207), which 4.6's figure labels
+  print; it is on the coverage test's `FALLS_THROUGH` list with its reason.
+- **Rulings 222 to 251** in `docs/subjects/calculus.md`, drafted and probed
+  before the wave and written there as the two waves amended them.
+
+### What the checks found
+
+- **Eight independent checkers**, before the solve. 4.1: two graph choices
+  (41 and 43) keyed one option late, because `answerIndex` counts from 0 and
+  the author had counted from 1; the ledger had them right. 4.7: an
+  `answerDisplay` that printed the next fill-in's key (Checkpoint 4.36). 4.8:
+  exercise 393's key, below. 4.5: a step of the source's proof that is false
+  for $t<t_0,$ kept as printed with a Source note. Every other key agreed.
+- **Two re-checkers.** The first found every key right and one fault in the
+  grader (`\frac{dV}{V}=13\%` refused on 4.4's 201 and 205), and that 4.1's
+  art of $x^2\sin y$ has its letters $x$ and $y$ interchanged, where the
+  footer had blamed left-handed axes. The second passed 4.5 and 4.6 clean and
+  found that 4.8's 381 refused its three dimensions typed in parentheses.
+- **The blind solve: 319 of 319 agree** (eight fresh solvers, one a page).
+  The flags were the same value in another writing, each probed on the live
+  item, but two. 4.4's exercise 197, the aluminum can, could be read as
+  leaving out one end, which gives 14 against the keyed 16: the stem now says
+  the aluminum is 0.04 cm thick "on the side, the top, and the bottom", and a
+  second fresh solver answered 16. On 4.7's $9-x^4y^4$ at the origin the
+  solver's other answer was `none of these`, because $D=0$; the point is a
+  maximum by the definition, and the key stands.
+- **The browser found what no probe could.** The chapter's browser spec,
+  `tests/differentiation-of-several-variables.spec.mjs`, types its answers
+  into the real field. It failed 2 of 14 tests on its first run: typed
+  differentials, and a typed `in^2/min`. Every shape had been probed, but a
+  probe feeds the grader LaTeX that the keyboard never produces. MathLive
+  turns `dx` into `\differentialD x` and `min` into `\min`, and a plainly
+  typed `12cm^3` came out `incorrect`, not `unit`. The fifth grader round
+  closed them, and the spec passes 14 of 14. From now on every new answer
+  shape is typed before the wave (`run.md` §1 step 3).
+- **90 source defects, errata 4976 to 5065**: 9 in 4.1, 10 in 4.2, 14 in 4.3,
+  13 in 4.4, 11 in 4.5, 13 in 4.6, 11 in 4.7, and 9 in 4.8. 80 reconciliation
+  decisions and one `DISCLOSED_DEVIATIONS` line (4.4's exercise 193, whose
+  model answer gains a sentence). Corrected keys: 4.2's 105b and c (radius
+  $9-c$ for $\sqrt{9-c^2}$), 4.3's 151 (a minus sign), 4.4's 169 (a second
+  tangent vector that is not tangent), and 4.5's 247 (two term signs). Among
+  the rest: 4.7's 319 and 325 call $(0,0)$ the only critical point where
+  every point of both axes is one; a critical value and an endpoint are
+  blank in 4.7's worked examples; 4.7's rectangle figure labels as local minimums two points
+  that are only the lowest of their edges; 4.8 says the golf-ball profit has
+  no maximum without a constraint, and the example before it finds 648.
+
+### Finished pages
+
+- No finished page was edited. Six figures of Volume 3's 2.6, Quadric
+  Surfaces (#4, #5, #23, #24, #28, #29, counted from 0), render differently
+  after the engine's first round: strokes only, the same or cleaner. The
+  parent viewed them before and after and accepted them. The other 2,953
+  finished figures are identical, and no later round changed one outside this
+  chapter.
+- **Printed writings regraded, old grader against new.** Through the second
+  round 19 changed verdict, every one from `incorrect`: 5 to `correct` (the
+  labels `\Delta y=` and `dy=` in Volume 1's 4.2), 6 to `form`, 3 to `unit`,
+  and 5 to `invalid`. Through the third and fourth together, 58,366 writings
+  on 11,687 finished fill-ins were graded and 154 changed: `form` to `unit`
+  117, `incorrect` to `unit` 27, `form` to `incorrect` 6 (five wrong values
+  with a unit, and one flake, below), `form` to `correct` 2, `incorrect` to
+  `correct` 1, and `incorrect` to `invalid` 1. The fifth round changed none.
+  The replay outside this chapter is unchanged: 14,696 replayed, 90
+  allowlisted, 14,136 refused on form.
+- **Typed input.** On Volume 1's 4.2 the key typed as printed,
+  `(cosx-xsinx)dx`, was `invalid`; it is `correct` now. The fix is in the
+  grader, so every book has it.
+- **A session a learner could spoil.** Grading `\sum m_iy_i,` against a point
+  key (Volume 1's 6.6) corrupted the engine's own addition for the rest of
+  the session; after it `28x-(-12x)` against `40x` graded `incorrect` about 60%
+  of the time, which was the flake above. Typing `A^{-1}` left `A` typed as a
+  number, so that `\det(A)=…` became `invalid` (Precalculus 9.8). Both are
+  fixed with the third leak.
+
+### What the parent got wrong
+
+1. **4.8's exercise 393.** The rulings drafter "corrected" the source's 3365
+   to 3366 and the parent accepted it into the run facts. The exact maximum
+   on the budget is 3365.87, and the most a budget allows rounds down, a rule
+   `math.md` already held. The checker showed that the source is right, and
+   the page was fixed before the solve. The run facts kept the stale 3366
+   until the errata Clerk found it.
+2. **Ruling 227** as first written had 4.1's exercise 49 ask the stem's own
+   expression, against ruling 33. The item was dropped and the ruling
+   amended.
+3. **Ruling 222** said a domain inequality carries no form;
+   `verify-section` demands one on four of them. Amended before wave 2.
+4. **4.7's exercise 357.** The parent passed on the author's claim of a
+   grader gap without recomputing it. The "unworked" expression was a
+   different value, so `incorrect` was right; the grader agent and the
+   checker both caught it. The true unworked line graded `correct` under
+   `no-like-terms`, so the item takes `single-fraction`.
+5. **Probing is not typing.** The parent probed every new shape before the
+   wave, as the recipe says, and none of the probes could see what the
+   keyboard emits. The recipe was wrong with it, and is corrected.
+
+### Applied
+
+- `check-answer.mjs` (five rounds, and the state restored around each
+  grading), the field's shortcuts in `fill-in.js`, `verify-answers.mjs`,
+  `label-markup.mjs`, `figure-svg.mjs`, `graph-core.mjs`,
+  `space-figure.mjs`, `text-metrics.mjs`, and the two lints, each with
+  tests; `math.md` and `authoring-playbook.md` §3 say what is read.
+- Rulings 222 to 251 and the figure rules in `calculus.md`. `math.md`'s
+  paragraph on exponents in a figure no longer says that a label cannot set
+  a fraction.
+- The briefs: an author reads each `answerIndex` and `answerDisplay` back,
+  reports an engine fault and never draws around it, says which PDF pages it
+  opened, and renders under a Chrome profile of its own; a checker says what
+  it did not read; both name each key shape whose keystrokes are not in the
+  keyboard fixture, and `run.md` has the parent type them before the wave;
+  `run.md` also lets the solve start page by page.
+- The baselines: 15,197 replayed (90 allowlisted, 14,603 refused on form),
+  24,531 exercises, 9,664 confirmed keys; 3,218 verified and 6,232 covered
+  are unchanged. The run's probe file holds 1,609 cases, none failing. The
+  upstream audit is regenerated (1,004 sections).
+- `npm test`: 16,374 tests, 16,371 pass, 0 fail, 3 todo. The build is clean
+  and its audit counts 8,831 of 20,000 files, 840.0 MiB.
+- The whole browser suite: 263 tests, 261 passed, 0 failed, 2 skipped (legacy
+  pasted figures). The chapter's 14 include its figures at the default width
+  and at 390 px, at device scales 1 and 2: the 57 stacked fractions of the
+  tree diagrams are whole, exponents clear their letters, ticks are grouped,
+  and nothing leaves a viewBox.
+- 4.8's sentence on the Cobb-Douglas function of three variables, which the
+  source calls the one "in the previous example" and no example has: it is
+  given as an example of its own, with a Source note (erratum 5061,
+  rewritten; found by the blind solver's page note, no item touched).
+
+### Costs
+
+Subagent tokens, each agent's last figure: authors 300k, 204k, 153k, 246k,
+190k, 255k, 201k, and 153k in two to four rounds; checkers 93k, 361k, 143k,
+287k, 151k, 111k, 107k, and 365k; two re-checkers 300k and 262k; eight blind
+solvers 81k, 76k, 89k, 82k, 87k, 89k, 89k, and 75k, and a second on one item
+68k; the errata Clerk 212k — about 4.83 million. The kit: the rulings drafter
+300k, the engine agent 358k, the grader agent about 457k across five rounds
+(313k, then 144k after its context was reset), the lint agent 102k, the
+second tools agent (the state leaks) 159k, the browser agent 186k, the prep
+Clerk 89k — about 1.65 million. The close-out Clerk 72k and the documents
+agent 292k (its last message not counted). About 6.85 million before the
+parent.
+
+### For Derek
+
+1. **The push.** The chapter is committed on `main` and not pushed; a push
+   deploys. Recommendation: look at the pages named below, then say push.
+2. **4.1, "Example: Finding Vertical Traces", the surface
+   $f(x,y)=\sin(e^x)\cos(\ln y)$**: its mesh lines are unevenly spaced where
+   the art's are even. Recommendation: leave it. The surface and its outline
+   are right, and an even mesh needs a parametrization that brought stray
+   strokes.
+3. **4.2, "Example: Limits That Fail to Exist", the surface figure**: the
+   heavy fold lines that run into the undefined origin are kept; they are the
+   surface's real folds. Recommendation: leave.
+4. **Exponents in figure labels.** The finished calculus books write them as
+   the character `²` (about 225 label lines), which prints a little smaller
+   and lower than the label mark `^{2}`. Both clear their letters now.
+   Compare 4.4's "Example: Finding a Tangent Plane" (`²`) with 4.5's
+   "Implicit Differentiation" (`^{2}`). Recommendation: leave; converting
+   book-wide is a small run of its own, if he wants one look.
+5. **4.7, Practice, "Examine critical points and boundary points…", exercise
+   353**: the stem keeps the source's sentence "Identify the point on the
+   plane." though only the point on the surface is collected.
+   Recommendation: leave. It is the source's wording, the stem says exactly
+   what to enter, and the blind solver was not misled.
+6. **Volume 3's Knowledge Check split** is his to name. Recommendation:
+   Chapters 1–4 and 5–7, as the Chapter 3 entry says.
+7. **Typed answers in the finished books.** The typed-input defects and the
+   spoiled session (above, "Finished pages") reached live books. They are
+   fixed in the grader and the field for every book at once, and the fixes
+   ship with the next push. Recommendation: nothing to do but know it; to see
+   it, type `(cosx-xsinx)dx` in Volume 1's 4.2.
+
+### Next
+
+Volume 3, Chapter 5, Multiple Integration (seven sections, two waves), the
+second chapter of Derek's request. Errata begin at 5066; rulings at 252.
+Chapter 4 closes the first half of the volume if Derek takes the split
+above, and its Knowledge Check would follow (`kc-run.md`).

@@ -20281,6 +20281,896 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4975,
       "rationale": "The source says the road’s force is perpendicular to the ground; the page says to the road, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/01-functions-of-several-variables.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53946",
+      "sourceElementIds": [
+        "fs-id1167794284852",
+        "fs-id1167794213478",
+        "fs-id1167793432433",
+        "CNX_Calc_Figure_14_01_012"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4976,
+      "rationale": "The source interchanges the two coordinate planes; the page names them correctly, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/01-functions-of-several-variables.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53946",
+      "sourceElementIds": [
+        "para-00001"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4978,
+      "rationale": "The source gives a domain without the ellipse and the range [0,4); the page corrects both, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/01-functions-of-several-variables.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53946",
+      "sourceElementIds": [
+        "fs-id1167794027058"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4979,
+      "rationale": "The source’s range omits the lower bound 0; the page adds it, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/01-functions-of-several-variables.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53946",
+      "sourceElementIds": [
+        "fs-id1167794178170"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4980,
+      "rationale": "The source omits the f; the page restores it, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/01-functions-of-several-variables.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53946",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_14_01_014"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4981,
+      "rationale": "The source caption misnames the surfaces; the page captions each one, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/01-functions-of-several-variables.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53946",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_14_01_012",
+        "CNX_Calc_Figure_14_01_013"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4982,
+      "rationale": "The source art interchanges the axis letters x and y; the page draws both surfaces from their formulas, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/01-functions-of-several-variables.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53946",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_14_01_013"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4983,
+      "rationale": "The source art labels a tick 5 for 2; the page numbers the axis at every unit, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/02-limits-and-continuity.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53933",
+      "sourceElementIds": [
+        "fs-id1167794172816"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4985,
+      "rationale": "The source’s radius and equation do not follow from the function; the page keys the right ones, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/02-limits-and-continuity.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53933",
+      "sourceElementIds": [
+        "fs-id1167794100520"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4986,
+      "rationale": "The source’s solution writes 16 for 26 under the radical; the page uses 26, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/02-limits-and-continuity.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53933",
+      "sourceElementIds": [
+        "fs-id1167794143678"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4987,
+      "rationale": "The source’s glossary says boundary point under interior point; the page corrects it, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/02-limits-and-continuity.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53933",
+      "sourceElementIds": [
+        "fs-id1167793363104"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4988,
+      "rationale": "The source writes f(a,b) for f(x0,y0); the page corrects it, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/02-limits-and-continuity.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53933",
+      "sourceElementIds": [
+        "fs-id1167793967002"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4989,
+      "rationale": "The source names the wrong variable; the page corrects it, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/02-limits-and-continuity.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53933",
+      "sourceElementIds": [
+        "fs-id1167793929799"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4990,
+      "rationale": "The source names the difference law for a sum; the page says sum law, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/02-limits-and-continuity.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53933",
+      "sourceElementIds": [
+        "fs-id1167793583326"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4991,
+      "rationale": "The source names the constant law; the page says constant multiple law, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/02-limits-and-continuity.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53933",
+      "sourceElementIds": [
+        "fs-id1167793370530"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4992,
+      "rationale": "The source’s words are out of order; the page puts them right, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/02-limits-and-continuity.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53933",
+      "sourceElementIds": [
+        "fs-id1167793915807"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4993,
+      "rationale": "The source drops an article; the page adds it, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/03-partial-derivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53934",
+      "sourceElementIds": [
+        "fs-id1167794201825"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4995,
+      "rationale": "The source prints h as the common factor; the page prints k, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/03-partial-derivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53934",
+      "sourceElementIds": [
+        "fs-id1167793973199"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4996,
+      "rationale": "The source writes x as the variable of h; the page writes y, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/03-partial-derivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53934",
+      "sourceElementIds": [
+        "fs-id1167793631601"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4997,
+      "rationale": "The source prints -3xh; the page prints -3hy, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/03-partial-derivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53934",
+      "sourceElementIds": [
+        "fs-id1167793267254"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4998,
+      "rationale": "The source labels derivatives of g with f; the page writes g, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/03-partial-derivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53934",
+      "sourceElementIds": [
+        "fs-id1167794200489"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4999,
+      "rationale": "The source prints straight d; the page prints the partial sign, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/03-partial-derivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53934",
+      "sourceElementIds": [
+        "fs-id1167793397561"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5000,
+      "rationale": "The source’s answer has a sign error; the page keys the right derivative, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/03-partial-derivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53934",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_14_03_004"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5001,
+      "rationale": "The source art’s scale contradicts the stated function; the page draws 0 to 1, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/03-partial-derivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53934",
+      "sourceElementIds": [
+        "fs-id1167794139867"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5002,
+      "rationale": "The source prints the wrong denominator; the page corrects it, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/03-partial-derivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53934",
+      "sourceElementIds": [
+        "fs-id1167794076109"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5003,
+      "rationale": "The source’s cross-reference points to the wrong equation; the page names the diffusion equation, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/03-partial-derivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53934",
+      "sourceElementIds": [
+        "fs-id1167793449011"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5004,
+      "rationale": "The source prints the wrong exponent; the page prints +λ²t, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/03-partial-derivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53934",
+      "sourceElementIds": [
+        "fs-id1167793392853",
+        "fs-id1167793875796",
+        "fs-id1167793507372"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5005,
+      "rationale": "The source’s series lack a factor 2 and misprint the exponent and the constant; the page corrects them, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/03-partial-derivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53934",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_14_03_SP2"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5006,
+      "rationale": "The source’s axis title names the radius for the surface; the page retitles it, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/03-partial-derivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53934",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_14_03_SP2"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5007,
+      "rationale": "The source’s two graphs disagree; the page says so in a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/03-partial-derivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53934",
+      "sourceElementIds": [
+        "fs-id1167794042324"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5008,
+      "rationale": "The source’s hint names the wrong method; the page names the chain rule, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/04-tangent-planes-and-linear-approximations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53937",
+      "sourceElementIds": [
+        "fs-id1167793639894"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5009,
+      "rationale": "The source says tangent line for tangent plane; the page corrects it, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/04-tangent-planes-and-linear-approximations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53937",
+      "sourceElementIds": [
+        "fs-id1167793642058"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5010,
+      "rationale": "The source puts f_x(0,0) inside the limit; the page writes f_x(x,y), with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/04-tangent-planes-and-linear-approximations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53937",
+      "sourceElementIds": [
+        "eip-546"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5011,
+      "rationale": "The source’s left side drops z; the page restores it, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/04-tangent-planes-and-linear-approximations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53937",
+      "sourceElementIds": [
+        "fs-id1167793383358"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5012,
+      "rationale": "The source’s entry opens with three variables; the page writes two, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/04-tangent-planes-and-linear-approximations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53937",
+      "sourceElementIds": [
+        "fs-id1167793251263"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5014,
+      "rationale": "The source prints a non-tangent vector; the page keys one component of the tangent vector, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/04-tangent-planes-and-linear-approximations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53937",
+      "sourceElementIds": [
+        "fs-id1167793929242"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5015,
+      "rationale": "The source’s solution proves nothing; the page asks for the linear approximation only, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/04-tangent-planes-and-linear-approximations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53937",
+      "sourceElementIds": [
+        "fs-id1167794046716"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5016,
+      "rationale": "The source’s solution never names the epsilons; the page’s model answer adds them, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/04-tangent-planes-and-linear-approximations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53937",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_14_04_005"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5017,
+      "rationale": "The source art’s label lacks f; the page’s figure has it, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/04-tangent-planes-and-linear-approximations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53937",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_14_04_006"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5018,
+      "rationale": "The source art’s axis letters contradict the function; the page reletters them, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/04-tangent-planes-and-linear-approximations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53937",
+      "sourceElementIds": [
+        "fs-id1167793369163"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5020,
+      "rationale": "The source uses m1 and m2 without defining them; the page keeps the sentence and defines them in a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/04-tangent-planes-and-linear-approximations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53937",
+      "sourceElementIds": [
+        "fs-id1167794076142"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5021,
+      "rationale": "The source’s stem leaves out where the thickness lies; the page states it, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/05-the-chain-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53938",
+      "sourceElementIds": [
+        "fs-id1167794074214"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5022,
+      "rationale": "One printed step of the proof fails for t<t0; the page keeps it and says so in a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/05-the-chain-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53938",
+      "sourceElementIds": [
+        "fs-id1167793991316"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5023,
+      "rationale": "The source’s last line is garbled; the page prints the factored line, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/05-the-chain-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53938",
+      "sourceElementIds": [
+        "eip-547"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5024,
+      "rationale": "The source writes ordinary derivatives; the page writes partial ones, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/05-the-chain-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53938",
+      "sourceElementIds": [
+        "eip-547"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5025,
+      "rationale": "The source repeats x1 in the second term; the page writes x2, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/05-the-chain-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53938",
+      "sourceElementIds": [
+        "fs-id1167794177140"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5026,
+      "rationale": "The source’s answer has two wrong signs; the page asks for dw/dt and keys the right expression, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/05-the-chain-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53938",
+      "sourceElementIds": [
+        "fs-id1167794213127"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5027,
+      "rationale": "The source omits t>0 and mislabels a sum; the page takes t>0 and asks for the degree, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/05-the-chain-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53938",
+      "sourceElementIds": [
+        "fs-id1167793503445"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5028,
+      "rationale": "The source’s stem does not fix the signs; the page says the dimensions increase, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/05-the-chain-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53938",
+      "sourceElementIds": [
+        "fs-id1167793373859",
+        "fs-id1167793372151",
+        "fs-id1167793629289"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5029,
+      "rationale": "The source mixes d and the partial sign; the page writes partial derivatives, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/05-the-chain-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53938",
+      "sourceElementIds": [
+        "fs-id1167794026716"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5030,
+      "rationale": "The source writes “we’ve see”; the page writes “we’ve seen”, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/05-the-chain-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53938",
+      "sourceElementIds": [
+        "fs-id1167793937318"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5032,
+      "rationale": "The source links the wrong formula; the page names the chain rule only, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/06-directional-derivatives-and-the-gradient.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53940",
+      "sourceElementIds": [
+        "fs-id1167793272041"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5033,
+      "rationale": "The source misprints two coefficients; the page corrects them, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/06-directional-derivatives-and-the-gradient.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53940",
+      "sourceElementIds": [
+        "eip-548"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5034,
+      "rationale": "The source writes f_x for f_z; the page corrects it, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/06-directional-derivatives-and-the-gradient.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53940",
+      "sourceElementIds": [
+        "fs-id1167794072547"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5035,
+      "rationale": "The source changes points between the sides; the page uses (x0,y0), with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/06-directional-derivatives-and-the-gradient.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53940",
+      "sourceElementIds": [
+        "fs-id1167794334787"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5036,
+      "rationale": "The source draws a false inference; the page uses the hypothesis, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/06-directional-derivatives-and-the-gradient.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53940",
+      "sourceElementIds": [
+        "fs-id1167793627911"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5037,
+      "rationale": "The source says gradient for directional derivative; the page corrects it, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/06-directional-derivatives-and-the-gradient.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53940",
+      "sourceElementIds": [
+        "fs-id1167793895979"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5038,
+      "rationale": "The source switches variables; the page writes (x,y), with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/06-directional-derivatives-and-the-gradient.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53940",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_14_06_006"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5039,
+      "rationale": "The source art’s letters and arrows contradict the function; the page corrects both, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/06-directional-derivatives-and-the-gradient.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53940",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_14_06_004"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5040,
+      "rationale": "The source caption names one shortened vector of two; the page names both, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/06-directional-derivatives-and-the-gradient.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53940",
+      "sourceElementIds": [
+        "fs-id1167793387139"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5044,
+      "rationale": "The source’s instruction and key disagree; the page asks for what the key answers, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/06-directional-derivatives-and-the-gradient.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53940",
+      "sourceElementIds": [
+        "fs-id1167793929056",
+        "fs-id1167794293188"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5045,
+      "rationale": "The source prints unnormalized directions; the page keys unit vectors, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/07-maxima-minima-problems.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53942",
+      "sourceElementIds": [
+        "fs-id1167793852236"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5046,
+      "rationale": "The source leaves a critical value blank; the page supplies t=4, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/07-maxima-minima-problems.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53942",
+      "sourceElementIds": [
+        "fs-id1167793449000"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5047,
+      "rationale": "The source leaves an endpoint blank; the page supplies (50,0), with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/07-maxima-minima-problems.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53942",
+      "sourceElementIds": [
+        "fs-id1167793619038"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5048,
+      "rationale": "The source drops a coefficient; the page restores it, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/07-maxima-minima-problems.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53942",
+      "sourceElementIds": [
+        "fs-id1167793543824"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5049,
+      "rationale": "The source says values of the function; the page says values of the variable, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/07-maxima-minima-problems.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53942",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_14_07_010"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5050,
+      "rationale": "The source art mislabels two points and an axis; the page relabels them, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/07-maxima-minima-problems.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53942",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_14_07_011"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5051,
+      "rationale": "The source art disagrees with the example; the page draws the example, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/07-maxima-minima-problems.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53942",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_14_07_007"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5052,
+      "rationale": "The source puts an article on a plural; the page drops it, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/07-maxima-minima-problems.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53942",
+      "sourceElementIds": [
+        "fs-id1167793852236"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5053,
+      "rationale": "The source’s verb does not agree; the page writes corresponds, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/07-maxima-minima-problems.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53942",
+      "sourceElementIds": [
+        "fs-id1167793420334"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5054,
+      "rationale": "The source’s solution misses critical points and misprints the discriminant; the page says so in a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/07-maxima-minima-problems.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53942",
+      "sourceElementIds": [
+        "fs-id1167793940679"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5056,
+      "rationale": "The source links the wrong theorem; the page names the test, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/08-lagrange-multipliers.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53943",
+      "sourceElementIds": [
+        "fs-id1167793896056"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5057,
+      "rationale": "The source denies a maximum that exists; the page names it, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/08-lagrange-multipliers.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53943",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_14_08_002"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5058,
+      "rationale": "The source caption gives levels other than the curves drawn; the page gives the drawn ones, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/08-lagrange-multipliers.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53943",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_14_08_003"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5059,
+      "rationale": "The source labels the tangent level curve 26; the page draws and labels 27, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/08-lagrange-multipliers.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53943",
+      "sourceElementIds": [
+        "fs-id1167794162841"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5060,
+      "rationale": "The source drops a term; the page restores it, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/08-lagrange-multipliers.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53943",
+      "sourceElementIds": [
+        "fs-id1167793603829"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5061,
+      "rationale": "The source points to a previous example that does not exist; the page says “a Cobb-Douglas function such as”, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/08-lagrange-multipliers.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53943",
+      "sourceElementIds": [
+        "fs-id1167793423565"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5062,
+      "rationale": "The source prints an exponent on the line; the page raises it, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/08-lagrange-multipliers.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53943",
+      "sourceElementIds": [
+        "fs-id1167793583906"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5063,
+      "rationale": "The source drops “which”; the page adds it, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/08-lagrange-multipliers.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53943",
+      "sourceElementIds": [
+        "fs-id1167793618062"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5064,
+      "rationale": "The source drops “of”; the page adds it, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/08-lagrange-multipliers.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53943",
+      "sourceElementIds": [
+        "fs-id1167793925849",
+        "fs-id1167793557001"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5065,
+      "rationale": "The source writes units of capital as money; the page says units, with a `*Source note:*`. Decided December 22, 2026."
     }
   ]
 }

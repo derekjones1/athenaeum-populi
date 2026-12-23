@@ -30,7 +30,8 @@
  * (a filled polygon, plane, box face, disc, surface or quadric) lies
  * between it and the viewer, found by casting the line of sight from points
  * of the stroke: against a quadric and a flat face in closed form, against
- * a `surfaces` entry on its tessellation. A hidden stretch is drawn per the
+ * a `surfaces` entry on its tessellation, each hit confirmed on the
+ * formulas (`inFront`). A hidden stretch is drawn per the
  * stroke's `hidden`: "dashed" (thin dashes — the default for axes,
  * segments, vectors, lines, curves, circles, angles), "omit" (the default
  * for a face's own outline, rims and mesh), or "show". On top of that the
@@ -39,7 +40,7 @@
  */
 
 import { fitTextBox } from './text-metrics.mjs'
-import { assertLabelMarkup } from './label-markup.mjs'
+import { assertLabelMarkup, fractionShift } from './label-markup.mjs'
 import { compileFieldExpression, compileNumber, compileParameterExpression } from './slope-field.mjs'
 
 const FONT = 13
@@ -53,6 +54,8 @@ const MAX_MESH = 64
 
 const mathMinus = (s) => String(s).replace(/-/g, '−')
 const fmt = (n) => String(+Number(n).toFixed(2))
+/** a tick's number as a graph's ticks print it: 2,000 — digit groups from a thousand up, the decimals as they are */
+const tickText = (v) => String(v).replace(/^-?\d{4,}(?=\.|$)/, (whole) => whole.replace(/\B(?=(\d{3})+$)/g, ','))
 
 const add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
 const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
@@ -380,8 +383,8 @@ export function buildSpace(props) {
     els.push({ tag: 'polygon', attrs: { points: tri.map((q) => `${fmt(q[0])},${fmt(q[1])}`).join(' '), fill: 'currentColor' } })
     for (const q of tri) eat(q)
   }
-  const addText = (at, text, { anchor = 'start', italic = false, bold = false, size = 'label', fontSize } = {}) => {
-    texts.push({ at, text: mathMinus(text), anchor, italic, bold, size, fontSize })
+  const addText = (at, text, { anchor = 'start', italic = false, bold = false, size = 'label', fontSize, lift = 0 } = {}) => {
+    texts.push({ at, text: mathMinus(text), anchor, italic, bold, size, fontSize, lift })
   }
   /** a label beside the px point `at`: [dx, dy] moves its anchor point; the anchor follows dx unless stated */
   const label = (at, text, off, entry, where, fallbackAnchor) => {
@@ -390,7 +393,9 @@ export function buildSpace(props) {
     const anchor = entry.labelAnchor === undefined
       ? (fallbackAnchor && entry.labelOffset === undefined ? fallbackAnchor : dx > 2 ? 'start' : dx < -2 ? 'end' : 'middle')
       : oneOf(entry.labelAnchor, ['start', 'middle', 'end'], `${where}.labelAnchor`)
-    addText([at[0] + dx, at[1] + dy], text, { anchor, italic: !!entry.italic, bold: !!entry.bold })
+    // a label the engine places over its object: a fraction's denominator clears the object too
+    const lift = entry.labelOffset === undefined && dy < -3 ? fractionShift(text, -1) : 0
+    addText([at[0] + dx, at[1] + dy], text, { anchor, italic: !!entry.italic, bold: !!entry.bold, lift })
   }
 
   // ---- faces: what tints, and what hides ----------------------------------
@@ -423,10 +428,14 @@ export function buildSpace(props) {
     const drop = [0, 1, 2].reduce((m, i) => (Math.abs(plane.n[i]) > Math.abs(plane.n[m]) ? i : m), 0)
     const [i, j] = [(drop + 1) % 3, (drop + 2) % 3]
     const flat = pts.map((p) => [p[i], p[j]])
+    // Corners written to six decimals lie a hair off the plane fitted to them
+    // (up to 1e-6 is accepted above), and a hair across the plane is more
+    // along the line of sight: without this the face hid its own edges.
+    const own = EPS + (1.01 * Math.max(...pts.map((p) => Math.abs(dot3(plane.n, p) - plane.c)))) / Math.abs(nd)
     occluders.push({
       hit(p) {
         const s = (plane.c - dot3(plane.n, p)) / nd
-        if (!(s > EPS)) return false
+        if (!(s > own)) return false
         const x = p[i] + s * D[i], y = p[j] + s * D[j]
         let inside = false
         for (let a = 0, b = flat.length - 1; a < flat.length; b = a++) {
@@ -700,8 +709,8 @@ export function buildSpace(props) {
             addLine([c[0] - 3 * tdir[0], c[1] - 3 * tdir[1]], [c[0] + 3 * tdir[0], c[1] + 3 * tdir[1]], { strokeWidth: '1' })
             const numbered = labelSet ? labelSet.some((w) => Math.abs(w - v) < 1e-9) : wantLabels && !bare.some((w) => Math.abs(w - v) < 1e-9)
             if (!numbered) continue
-            if (labelOff) addText([c[0] + labelOff[0], c[1] + labelOff[1]], String(v), { anchor: 'middle', size: 'tick' })
-            else texts.push({ at: c, text: mathMinus(String(v)), tickNormal: nrm, size: 'tick' })
+            if (labelOff) addText([c[0] + labelOff[0], c[1] + labelOff[1]], tickText(v), { anchor: 'middle', size: 'tick' })
+            else texts.push({ at: c, text: mathMinus(tickText(v)), tickNormal: nrm, size: 'tick' })
           }
         })
       }
@@ -900,8 +909,8 @@ export function buildSpace(props) {
           const end = [c[0] + out[0] * length, c[1] + out[1] * length]
           if (length > 0) addLine(c, end, { strokeWidth: '1' })
           if (t.labels === false) continue
-          if (off) addText([c[0] + off[0], c[1] + off[1]], String(v), { anchor: 'middle', size: 'tick' })
-          else texts.push({ at: end, text: mathMinus(String(v)), tickNormal: out, size: 'tick', gap: 3 })
+          if (off) addText([c[0] + off[0], c[1] + off[1]], tickText(v), { anchor: 'middle', size: 'tick' })
+          else texts.push({ at: end, text: mathMinus(tickText(v)), tickNormal: out, size: 'tick', gap: 3 })
         }
       })
       if (t.label !== undefined) {
@@ -918,12 +927,28 @@ export function buildSpace(props) {
   })
 
   // ---- curved faces: quadrics and parametric surfaces ---------------------
-  const quadFacets = (grid, levelOf) => {
+  /**
+   * The plane a whole grid of points lies in, or null. A flat surface — a
+   * tangent plane given by its formula — is painted as a flat face, in the
+   * order the BSP tree finds. As facets sorted by the depth of their centres,
+   * it came out in streaks through the surface it touches: there the two are
+   * so close that the centres of overlapping facets say nothing of which is
+   * in front.
+   */
+  const flatGrid = (grid) => {
+    const last = grid.length - 1
+    const ring = [...grid.map((row) => row[0]), ...grid[last].slice(1), ...grid.slice(0, last).reverse().map((row) => row.at(-1)), ...grid[0].slice(1, -1).reverse()]
+    const plane = planeOf(ring)
+    if (!plane) return null
+    return grid.every((row) => row.every((p) => Math.abs(dot3(plane.n, p) - plane.c) <= 1e-9 * (1 + len3(p)))) ? plane : null
+  }
+  const quadFacets = (grid, levelOf, plane = null) => {
     for (let i = 0; i + 1 < grid.length; i++) {
       for (let j = 0; j + 1 < grid[i].length; j++) {
         const pts = [grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]]
         const lvl = levelOf(i, j, pts)
-        if (lvl > 0) curved.push({ pts, level: lvl })
+        if (lvl > 0 && plane) planar.push({ pts, level: lvl, plane })
+        else if (lvl > 0) curved.push({ pts, level: lvl })
       }
     }
   }
@@ -981,10 +1006,16 @@ export function buildSpace(props) {
    * Between two chain points the point is put back ON the zero set (a secant
    * search across the chord), so a point of an outline is on the outline to
    * rounding error and is never taken for a point just behind the fold.
+   *
+   * `cut` (a `surfaces` entry, whose g is a cosine): the chain is cut where it
+   * leaves the zero set. A formula with no value at one point — 2xy/(3x² + y²)
+   * at the origin — has folds that run into that point at different heights,
+   * and the cell around it links one to another: a heavy stroke down the
+   * z-axis that is no part of the outline (Calculus Volume 3, 4.2).
    */
-  const strokeChain = (f, g, chain, [du, dv], options) => {
+  const strokeChain = (f, g, chain, [du, dv], options, cut = false) => {
     if (chain.length < 2) return
-    const pointAt = (t) => {
+    const paramsAt = (t) => {
       const i = Math.min(chain.length - 2, Math.floor(t)), s = t - i
       const a = chain[i], b = chain[i + 1]
       let u = a[0] + (b[0] - a[0]) * s, v = a[1] + (b[1] - a[1]) * s
@@ -1004,8 +1035,9 @@ export function buildSpace(props) {
           if (Math.abs(g1) <= Math.abs(g(u, v)) && Math.abs(l1) <= reach) [u, v] = step(l1)
         }
       }
-      return f(u, v)
+      return [u, v]
     }
+    const pointAt = (t) => f(...paramsAt(t))
     const span = chain.map((c) => project(f(c[0], c[1])))
     if (Math.max(...span.map((p) => dist2(p, span[0]))) < 0.05) return // a contour collapsed onto a pole
     const ts = []
@@ -1014,7 +1046,25 @@ export function buildSpace(props) {
       for (let k = 0; k < parts; k++) ts.push(i + k / parts)
     }
     ts.push(chain.length - 1)
-    stroke(pointAt, ts, options)
+    if (!cut) return stroke(pointAt, ts, options)
+    const at = (t) => project(pointAt(t))
+    /** do the points at a and b stay apart however closely the chain between them is looked at? */
+    const jumps = (a, b) => {
+      let p = at(a), q = at(b)
+      for (let k = 0; k < 30 && dist2(p, q) > 2; k++) {
+        const m = (a + b) / 2, c = at(m)
+        if (dist2(p, c) > dist2(c, q)) { b = m; q = c } else { a = m; p = c }
+      }
+      return dist2(p, q) > 2
+    }
+    let run = []
+    const finish = () => { if (run.length > 1) stroke(pointAt, run, options); run = [] }
+    for (const t of ts) {
+      if (Math.abs(g(...paramsAt(t))) > 0.05) { finish(); continue } // not on a fold at all
+      if (run.length && jumps(run.at(-1), t)) finish()
+      run.push(t)
+    }
+    finish()
   }
   const readMesh = (v, where) => {
     if (v === undefined || v === false) return null
@@ -1137,7 +1187,7 @@ export function buildSpace(props) {
     const [nu, nv] = samples
     const f = (u, v) => {
       const p = [fx(u, v), fy(u, v), fz(u, v)]
-      if (!p.every(Number.isFinite)) throw new Error(`${where}: the surface is undefined at ${vars[0]} = ${+u.toFixed(6)}, ${vars[1]} = ${+v.toFixed(6)}`)
+      if (!p.every(Number.isFinite)) throw new Error(`${where}: the surface is undefined at ${vars[0]} = ${+u.toFixed(6)}, ${vars[1]} = ${+v.toFixed(6)} — if that is one point with no value, choose samples and mesh so that no grid line passes through it (odd numbers, for the middle of a range); otherwise correct the ranges`)
       return p
     }
     const fill = level(g.fill, DEFAULT_FILL, `${where}.fill`)
@@ -1153,23 +1203,28 @@ export function buildSpace(props) {
     const facing = (u, v) => { const n = normal(u, v); const l = len3(n); return l < 1e-14 ? 0 : dot3(n, D) / l }
     const grid = Array.from({ length: nu + 1 }, (_, i) => Array.from({ length: nv + 1 }, (_, j) => f(uR[0] + ((uR[1] - uR[0]) * i) / nu, vR[0] + ((vR[1] - vR[0]) * j) / nv)))
     if (fill > 0 || inside > 0) {
-      quadFacets(grid, (i, j) => (inside === fill || facing(uR[0] + ((uR[1] - uR[0]) * (i + 0.5)) / nu, vR[0] + ((vR[1] - vR[0]) * (j + 0.5)) / nv) >= 0 ? fill : inside))
+      quadFacets(grid, (i, j) => (inside === fill || facing(uR[0] + ((uR[1] - uR[0]) * (i + 0.5)) / nu, vR[0] + ((vR[1] - vR[0]) * (j + 0.5)) / nv) >= 0 ? fill : inside), flatGrid(grid))
     }
     if (opaque) {
       // the tessellation, binned on screen
       const tris = []
       for (let i = 0; i < nu; i++) {
         for (let j = 0; j < nv; j++) {
-          for (const t of [[grid[i][j], grid[i + 1][j], grid[i + 1][j + 1]], [grid[i][j], grid[i + 1][j + 1], grid[i][j + 1]]]) {
+          for (const c of [[[i, j], [i + 1, j], [i + 1, j + 1]], [[i, j], [i + 1, j + 1], [i, j + 1]]]) {
+            const t = c.map(([a, b]) => grid[a][b])
             const s = t.map(project), w = t.map(depth)
             const det = (s[1][0] - s[0][0]) * (s[2][1] - s[0][1]) - (s[2][0] - s[0][0]) * (s[1][1] - s[0][1])
-            if (Math.abs(det) > 1e-9) tris.push({ s, w, det })
+            if (Math.abs(det) > 1e-9) tris.push({ s, w, det, c })
           }
         }
       }
-      const all = tris.flatMap((t) => t.s)
-      const x0 = Math.min(...all.map((p) => p[0])), y0 = Math.min(...all.map((p) => p[1]))
-      const x1 = Math.max(...all.map((p) => p[0])), y1 = Math.max(...all.map((p) => p[1]))
+      // a loop: 160 × 160 cells are 153,600 corners, too many to spread into one call
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
+      let w0 = Infinity, w1 = -Infinity
+      for (const { s, w } of tris) {
+        for (const [x, y] of s) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y) }
+        for (const d of w) { w0 = Math.min(w0, d); w1 = Math.max(w1, d) }
+      }
       const NB = 48, cw = (x1 - x0) / NB || 1, ch = (y1 - y0) / NB || 1
       const bins = new Map()
       for (const t of tris) {
@@ -1177,18 +1232,59 @@ export function buildSpace(props) {
         const iy0 = Math.floor((Math.min(...t.s.map((p) => p[1])) - y0) / ch), iy1 = Math.floor((Math.max(...t.s.map((p) => p[1])) - y0) / ch)
         for (let a = ix0; a <= ix1; a++) for (let b = iy0; b <= iy1; b++) { const key = a * 1000 + b; if (!bins.has(key)) bins.set(key, []); bins.get(key).push(t) }
       }
+      /**
+       * A facet in front of a point is not yet the SURFACE in front of it. A
+       * stroke of the surface (its mesh, edges, outline) or on it lies on the
+       * formulas, the facet on chords a fraction of a pixel away — and where
+       * the surface is steep to the line of sight that fraction is a long way
+       * in depth (100 times EPS_MESH and more on z = 12 sin(πx) e^(−t/20)), so
+       * the stroke's own facets hid it in crumbs, and no tolerance could tell
+       * them from a real fold. So the hit is carried to the surface: Newton's
+       * method, from the facet's own (u, v), for the point the line of sight
+       * through (x, y) meets. That point is either in front — hidden — or the
+       * stroke's own. Where the search does not settle (a pole, a facet that
+       * overhangs the true edge) the nearest point it found decides, and the
+       * facet itself if that is a pixel away.
+       */
+      const du = (uR[1] - uR[0]) / nu, dv = (vR[1] - vR[0]) / nv
+      const clampTo = (v, [lo, hi]) => Math.max(lo, Math.min(hi, v))
+      const near = 1e-4 * (w1 - w0) // the depth at which two points of the surface are one
+      const inFront = (u, v, x, y, w) => {
+        let best = null
+        for (let k = 0; k < 40; k++) {
+          const P = f(u, v), q = project(P)
+          const ex = x - q[0], ey = y - q[1], err = Math.hypot(ex, ey)
+          if (!best || err < best.err) best = { err, w: depth(P) }
+          if (err < 1e-7) break
+          // one-sided differences, turned inward at an edge: f may stop there
+          const su = u + hu > uR[1] ? -hu : hu, sv = v + hv > vR[1] ? -hv : hv
+          const a = project(f(u + su, v)), b = project(f(u, v + sv))
+          const xu = (a[0] - q[0]) / su, yu = (a[1] - q[1]) / su, xv = (b[0] - q[0]) / sv, yv = (b[1] - q[1]) / sv
+          const det = xu * yv - xv * yu
+          if (det === 0) break
+          const mu = (ex * yv - xv * ey) / det, mv = (xu * ey - ex * yu) / det
+          const over = Math.max(1, Math.abs(mu) / du, Math.abs(mv) / dv) // no more than one cell at a time
+          const u2 = clampTo(u + mu / over, uR), v2 = clampTo(v + mv / over, vR)
+          if (u2 === u && v2 === v) break
+          u = u2; v = v2
+        }
+        if (best.err > 1) return true
+        return best.w > w + (best.err < 1e-4 ? near : Math.max(near, EPS_MESH))
+      }
       occluders.push({
         hit(p) {
           const [x, y] = project(p)
           const cell = bins.get(Math.floor((x - x0) / cw) * 1000 + Math.floor((y - y0) / ch))
           if (!cell) return false
           const w = depth(p)
-          for (const { s, w: tw, det } of cell) {
+          for (const { s, w: tw, det, c } of cell) {
             const l1 = ((s[1][0] - x) * (s[2][1] - y) - (s[2][0] - x) * (s[1][1] - y)) / det
             const l2 = ((s[2][0] - x) * (s[0][1] - y) - (s[0][0] - x) * (s[2][1] - y)) / det
             const l3 = 1 - l1 - l2
             if (l1 < 0 || l2 < 0 || l3 < 0) continue
-            if (l1 * tw[0] + l2 * tw[1] + l3 * tw[2] > w + EPS_MESH) return true
+            if (!(l1 * tw[0] + l2 * tw[1] + l3 * tw[2] > w + EPS_MESH)) continue
+            const at = (m) => l1 * c[0][m] + l2 * c[1][m] + l3 * c[2][m]
+            if (inFront(uR[0] + at(0) * du, vR[0] + at(1) * dv, x, y, w)) return true
           }
           return false
         },
@@ -1217,7 +1313,7 @@ export function buildSpace(props) {
     }
     later(1, () => {
       const cells = [Math.min(2 * nu, 160), Math.min(2 * nv, 160)]
-      for (const chain of zeroContours(facing, uR, vR, ...cells)) strokeChain(f, facing, chain, [(uR[1] - uR[0]) / cells[0], (vR[1] - vR[0]) / cells[1]], outline)
+      for (const chain of zeroContours(facing, uR, vR, ...cells)) strokeChain(f, facing, chain, [(uR[1] - uR[0]) / cells[0], (vR[1] - vR[0]) / cells[1]], outline, true)
     })
   })
 
@@ -1527,6 +1623,7 @@ export function buildSpace(props) {
   for (const t of texts) {
     const size = t.fontSize ? (t.fontSize * FS) / FONT : t.size === 'tick' ? tickFS : FS
     let [x, y] = t.at
+    if (t.lift) y += t.lift * size
     let anchor = t.anchor ?? 'middle'
     if (t.tickNormal) { // a tick digit: beside its tick, on the side of the normal
       const [nx, ny] = t.tickNormal, gap = t.gap ?? 6

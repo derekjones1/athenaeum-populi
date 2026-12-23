@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import test from 'node:test';
 import { analyzeFillin, extractFillins } from './verify-answers.mjs';
 
@@ -554,4 +555,24 @@ test('a vector given by its components is not a variable, and `y=\\ldots` names 
     answer: 'y=(x+2)^2',
   });
   assert.equal(wrong.status, 'fail');
+});
+
+test('a verdict never depends on the items verified before it', () => {
+  const volume = {
+    question: 'The volume of a right circular cylinder is calculated by a function of two variables, $V(x,y)=\\pi x^2y,$ where $x$ is the radius of the right circular cylinder and $y$ represents the height of the cylinder. Evaluate $V(2,5).$ Enter the exact value.',
+    answer: '20\\pi',
+  };
+  const formula = { question: 'Solve the formula $V=LWH$ for $L$.', answer: 'L=\\frac{V}{WH}' };
+  // Each order runs in a process of its own. Inside this one the tests above
+  // have already parsed a V, and an engine that has read V as a number does
+  // not turn it into a function, which would hide the leak.
+  const verdicts = (items) => JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', `
+    import { analyzeFillin } from ${JSON.stringify(new URL('./verify-answers.mjs', import.meta.url).href)};
+    console.log(JSON.stringify(${JSON.stringify(items)}.map((item) => analyzeFillin(item))));
+  `], { encoding: 'utf8' }));
+  const [formulaAlone] = verdicts([formula]);
+  const [volumeAlone] = verdicts([volume]);
+  assert.equal(formulaAlone.status, 'pass');
+  assert.deepEqual(verdicts([volume, formula]), [volumeAlone, formulaAlone]);
+  assert.deepEqual(verdicts([formula, volume]), [formulaAlone, volumeAlone]);
 });

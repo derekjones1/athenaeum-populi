@@ -293,8 +293,8 @@
       "authoringStatus": "scaffolded",
       "upstreamChapters": 7,
       "upstreamSections": 43,
-      "localChapters": 3,
-      "mappedSections": 16
+      "localChapters": 4,
+      "mappedSections": 24
     }
   },
   "sections": [
@@ -5769,6 +5769,78 @@
       "moduleId": "m53930",
       "sourceTitle": "Motion in Space",
       "moduleSha256": "c0bea6181cd306409c4939eeeb0d3c1800956aa0efadecb35c1bfa2b5f3827dd"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/01-functions-of-several-variables.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "4.1",
+      "moduleId": "m53946",
+      "sourceTitle": "Functions of Several Variables",
+      "moduleSha256": "adc76a5eca96dec3f5b0a1c72924a3f1cceafcea8cc9eec70876035333f1d963"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/02-limits-and-continuity.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "4.2",
+      "moduleId": "m53933",
+      "sourceTitle": "Limits and Continuity",
+      "moduleSha256": "00604324e898dcc16aa5512c943b5652df8bfb6988a8eaa5d70b6304a2ccb217"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/03-partial-derivatives.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "4.3",
+      "moduleId": "m53934",
+      "sourceTitle": "Partial Derivatives",
+      "moduleSha256": "de8b65262ede5f5c3bafc6f2bd5e8c22df15162f1b06009816e6ce863cbb82a9"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/04-tangent-planes-and-linear-approximations.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "4.4",
+      "moduleId": "m53937",
+      "sourceTitle": "Tangent Planes and Linear Approximations",
+      "moduleSha256": "8560d85ea77b12def837923868a600bdea350b2595bf6417c60746f98700775e"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/05-the-chain-rule.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "4.5",
+      "moduleId": "m53938",
+      "sourceTitle": "The Chain Rule",
+      "moduleSha256": "1d8bf119a688636b62770c5e5376ec5a32b04c8b7346513acfa5d24d207e0397"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/06-directional-derivatives-and-the-gradient.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "4.6",
+      "moduleId": "m53940",
+      "sourceTitle": "Directional Derivatives and the Gradient",
+      "moduleSha256": "46cc5a8fe6b89d27303bc7f33de27e75850406f9d045d92399afb15736da0f40"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/07-maxima-minima-problems.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "4.7",
+      "moduleId": "m53942",
+      "sourceTitle": "Maxima/Minima Problems",
+      "moduleSha256": "2d99e383dee5b20253cfdca600674b01c2c8518103c838ea7d7046232c425fab"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/08-lagrange-multipliers.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "4.8",
+      "moduleId": "m53943",
+      "sourceTitle": "Lagrange Multipliers",
+      "moduleSha256": "0ba0af5b71b3feab52992e1bbec014a458e1f78525dea9480f9074fca09c16d6"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

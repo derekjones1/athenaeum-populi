@@ -120,6 +120,32 @@ test('an interactive practice set caps at three consecutive questions', () => {
   );
 });
 
+test("an answerDisplay does not print the key of a later fill-in in its run", () => {
+  const page = 'content/math/calculus-volume-3/04-chapter/07-section.md';
+  const stem = String.raw`Find the absolute extrema of $f(x,y)=4x^2-2xy+6y^2-8x+2y+3$ on the domain defined by $0\le x\le2$ and $-1\le y\le3.$`;
+  const item = (closing, answer, display, accept = '') => `{{< fillin question="${stem} ${closing}" answer="${answer}"${accept && ` accept="${accept}"`} answerForm="decimal" answerDisplay="${display}" hint="Compare the values." >}}`;
+  const value = (display) => item('Enter the absolute minimum value.', '-1', display);
+  const where = item('Enter the point where it occurs.', '(1,0)', '$(1,0)$');
+  const hits = (parts, file = page, gap = '\n\n') => lintHugo(parts.join(gap), file).errors
+    .filter((error) => error.includes('the key of the later fillin'));
+
+  const leak = hits([value('$f(1,0)=-1$'), where]);
+  assert.equal(leak.length, 1, 'Checkpoint 4.36: the value shown with its point');
+  assert.match(leak[0], /^L1: .*"\(1,0\)".*at L3 /);
+  assert.equal(hits([value(String.raw`$f\left(1,\,0\right)=-1$`), where]).length, 1, 'spacing and \\left/\\right are set aside');
+  assert.equal(hits([value(String.raw`$f(\tfrac{1}{2})=-1$`), item('Enter where.', String.raw`\frac{1}{2}`, 'x')]).length, 1, '\\tfrac reads as \\frac');
+  assert.equal(hits([value('$f(1,0)=-1$'), item('Enter the point.', 'P=(1,0)', 'x', '(1,0)')]).length, 1, 'an accept member is a key');
+  assert.equal(hits([value('$f(1,0)=-1$'), multiplechoice('Is it unique?'), where]).length, 1, 'another kind of item does not end the run');
+
+  assert.deepEqual(hits([value('$-1$'), where]), [], 'the fix');
+  assert.deepEqual(hits([where, value('$f(1,0)=-1$')]), [], 'an earlier key is already answered');
+  assert.deepEqual(hits([value('$f(1,0)=-1$'), item('Enter the point nearest $(1,0).$', '(1,0)', 'x')]), [], 'the later stem prints it');
+  assert.deepEqual(hits([value('$f(1,0)=-1$'), where], page, '\n\nNow the point.\n\n'), [], 'prose ends the run');
+  assert.deepEqual(hits([item('Enter the $x$-value.', '3', '$x=2+1=3$'), item('Enter the $y$-value.', '2', '$2$')]), [], 'a one-digit coincidence');
+  assert.deepEqual(hits([item('Enter the interval.', '(4.25,7)', '$(4.25,7)$'), item('Enter its left end.', '4.25', '$4.25$')]), [], 'the display must print its own key');
+  assert.equal(hits([value('$f(1,0)=-1$'), where], 'content/physical-sciences/chemistry/12-kinetics/03-rate-laws.md').length, 1, 'every shelf');
+});
+
 test('one source question asked in several units is one question, however many fill-ins it takes', () => {
   const stem = 'A typical barometric pressure in Kansas City is 740 torr. What is this pressure in atmospheres, in millimeters of mercury, in kilopascals, and in bar?';
   const asked = ['Enter the pressure in atmospheres.', 'Enter the pressure in millimeters of mercury.', 'Enter the pressure in kilopascals.', 'Enter the pressure in bar.'];
@@ -132,6 +158,18 @@ test('one source question asked in several units is one question, however many f
     'four questions that merely close alike are still four');
   assert.equal(consecutive(asked.map((closing) => fillin(`Convert it. ${closing}`)).join('\n\n')).length, 1,
     'a shared stem of a few words is no stem');
+});
+
+test('a shared stem that ends inside math is still one question (Calculus Volume 3, 4.7)', () => {
+  const stem = 'Use the problem-solving strategy to find the absolute extrema of $f(x,y)=4x^2-2xy+6y^2-8x+2y+3$ on the domain defined by $0\\le x\\le 2$ and $-1\\le y\\le 3.$';
+  const asked = ['Enter the absolute minimum value.', 'Enter the point where it occurs.', 'Enter the absolute maximum value.', 'Enter the point where the maximum occurs.'];
+  const page = 'content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/07-maxima-minima-problems.md';
+  const consecutive = (source) => lintHugo(source, page).errors
+    .filter((error) => error.includes('more than three consecutive interactive questions'));
+  assert.deepEqual(consecutive(asked.map((closing) => fillin(`${stem} ${closing}`)).join('\n\n')), [],
+    'four fill-ins under one stem whose last sentence closes inside math are parts of one question');
+  assert.equal(consecutive(asked.map((closing, n) => fillin(`Find the extrema of a function numbered ${n} on the domain $0\\le x\\le ${n + 2}.$ ${closing}`)).join('\n\n')).length, 1,
+    'four different stems that each end inside math are still four');
 });
 
 test('a form\'s required closing is set aside before the shared stem is read (20.1, December 10, 2026)', () => {

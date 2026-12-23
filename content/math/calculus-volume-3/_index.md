@@ -38,13 +38,13 @@ vector calculus, and second-order differential equations.
 - **Vector-Valued Functions** — vector-valued functions and space curves,
   the calculus of vector-valued functions, arc length and curvature, and
   motion in space.
-
-## Planned contents
-
 - **Differentiation of Functions of Several Variables** — functions of
   several variables, limits and continuity, partial derivatives, tangent
   planes and linear approximations, the chain rule, directional derivatives
   and the gradient, maxima/minima problems, and Lagrange multipliers.
+
+## Planned contents
+
 - **Multiple Integration** — double integrals over rectangular regions,
   double integrals over general regions, double integrals in polar
   coordinates, triple integrals, triple integrals in cylindrical and

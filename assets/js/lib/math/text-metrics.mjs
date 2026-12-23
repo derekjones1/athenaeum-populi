@@ -22,7 +22,7 @@
  *   more exotic.
  */
 
-import { BOLD_WIDTH, SCRIPT_SCALE, hasLabelMarkup, labelRuns, runGaps, scriptReach } from './label-markup.mjs'
+import { BOLD_WIDTH, FRAC_AXIS, FRAC_BAR, FRAC_OVERHANG, FRAC_SCALE, FRAC_SIDE, SCRIPT_SCALE, fractionBaselines, hasFraction, hasLabelRuns, runGaps, scriptReach, splitFractions, styledRuns } from './label-markup.mjs'
 
 const W = {
   ' ': 278, '!': 278, '"': 355, '#': 556, '$': 556, '%': 889, '&': 667,
@@ -45,6 +45,8 @@ const W = {
   '°': 400, '±': 549, '·': 333, '×': 584, '÷': 549,
   'Δ': 668, 'θ': 556, 'π': 690, '–': 556, '—': 1000, '…': 1000,
   '′': 188, '″': 354, '←': 1000, '→': 1000, '∈': 871, '−': 584,
+  // measured December 22, 2026, for 4.5's derivatives (the same in Arial)
+  '∂': 494, '∇': 612,
   '√': 549, '∞': 713, '∩': 719, '∪': 732, '≠': 549, '≤': 549, '≥': 549,
   // The superscript block, whole. A figure writes exponents as literal
   // superscript characters (`x⁶`, `f⁻¹(x)`) because the SVG label layer has
@@ -69,12 +71,15 @@ const FIT_SAFETY = 1.1
  * figure label (an inline SVG's own run) has no marks to read.
  */
 export function measureTextWidth(text, fontSize, { italic = false, bold = false, markup = true } = {}) {
+  if (markup && hasFraction(text)) {
+    return fractionLayout(text, fontSize, { italic, bold }).width + (italic ? 0.12 * fontSize : 0)
+  }
   let units = 0
-  if (markup && hasLabelMarkup(text)) {
+  if (markup && hasLabelRuns(text, italic)) {
     // A label with a subscript, a superscript, or a bold run (label-markup.mjs):
     // the marks themselves take no room, a script's characters are set at
     // SCRIPT_SCALE, and a bold run's at the bold cut's wider advances.
-    const runs = labelRuns(text)
+    const runs = styledRuns(text, italic)
     // the italic correction the renderers set between a slanted letter and what it leans into
     for (const gap of runGaps(runs, italic)) units += gap * 1000
     for (const run of runs) {
@@ -93,6 +98,41 @@ export function measureTextWidth(text, fontSize, { italic = false, bold = false,
   // hair wider and overhangs its last glyph, so reserve a small slant pad.
   if (italic) units += 120
   return (units / 1000) * fontSize
+}
+
+/**
+ * A label with a stacked fraction laid out on its line: `{ width, pieces,
+ * bars }`, in px from the label's left end (x) and its baseline (y, down).
+ * A piece `{ x, y, text, fontSize, anchor }` is a label of its own, marks and
+ * all: a stretch of the line set from its left end, or a numerator or
+ * denominator centred on the bar. `width` leaves out the slant pad an italic
+ * label carries at its end (`measureTextWidth` adds it).
+ */
+export function fractionLayout(text, fontSize, { italic = false, bold = false } = {}) {
+  const size = Number(fontSize)
+  const pad = italic ? 0.12 : 0
+  const advance = (t, s) => measureTextWidth(t, s, { italic, bold }) - pad * s
+  const pieces = [], bars = []
+  let x = 0
+  for (const part of splitFractions(text)) {
+    if (part.num === undefined) {
+      // white space at an end of a <text> is dropped by the browser: hold it
+      if (part.text.trim()) pieces.push({ x, y: 0, text: part.text.replace(/^ +| +$/g, (m) => '\u00a0'.repeat(m.length)), fontSize: size, anchor: 'start' })
+      x += advance(part.text, size)
+      continue
+    }
+    const s = FRAC_SCALE * size
+    const [numY, denY] = fractionBaselines(part)
+    const slant = italic ? 0.08 * size : 0 // the lean of a part's last letter
+    const w = Math.max(advance(part.num, s), advance(part.den, s)) + slant + 2 * FRAC_OVERHANG * size
+    x += FRAC_SIDE * size
+    const mid = x + (w - slant) / 2
+    pieces.push({ x: mid, y: numY * size, text: part.num, fontSize: s, anchor: 'middle' })
+    pieces.push({ x: mid, y: denY * size, text: part.den, fontSize: s, anchor: 'middle' })
+    bars.push({ x, y: -(FRAC_AXIS + FRAC_BAR / 2) * size, width: w, height: FRAC_BAR * size })
+    x += w + FRAC_SIDE * size
+  }
+  return { width: x, pieces, bars }
 }
 
 /** Conservative width for the viewBox fit pass. */

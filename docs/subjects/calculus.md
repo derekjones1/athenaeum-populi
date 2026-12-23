@@ -2572,6 +2572,425 @@ author writes nothing for it.
      - The perspective box plots beside exercises (3.2's 43, 55, 59–66,
        83–86; 3.3's 104, 119, 135; 3.4's 161, 187) are omitted: no item
        reads one.
+222. **The domain of a function of two or three variables** (Volume 3,
+     chapter 4; December 22, 2026) is ONE `fillin` keyed the inequality,
+     the stem ending "Enter the inequality that describes the domain.":
+     4.1's CP 4.1 `x^{2}+y^{2}\le4`, CP 4.4 `y\ge4x^{2}-4`, 7 `x<y^{2}`,
+     33 `\frac{x^{2}}{25}+\frac{y^{2}}{4}\le1`, 35
+     `\frac{x^{2}}{9}+\frac{y^{2}}{4}+\frac{z^{2}}{36}<1`; 4.2's 105e
+     `x^{2}+y^{2}\le9`. It carries `decimal` where `verify-section` asks
+     for a form (CP 4.1, 33, 35, 105e) and no `answerForm` elsewhere (CP
+     4.4, 7); under either, probe that a rearrangement is still `correct`.
+     Every positive multiple and rearrangement is right
+     (`36-9x^2-9y^2\ge0`); the wrong strictness, the wrong side, the
+     boundary equation, and the function retyped are `incorrect`. A disk
+     about the origin takes its radical writing in `accept`
+     (`\sqrt{x^{2}+y^{2}}\le2` for CP 4.1, `\le3` for 105e), which the
+     grader otherwise calls `incorrect`. Set-builder braces are not read
+     (`invalid` or `incorrect`), which is why the pin says "inequality";
+     the source's set notation goes in `answerDisplay`.
+223. **A domain that is everything, and a region with a line removed**, is
+     ONE `multiplechoice` among complete descriptions (ruling 27), because
+     `\ne` in two variables is not compared by equivalence (`x+y\ne0`
+     against `y\ne-x` is `incorrect`): 4.1's 5 and 9 (all of the plane; the
+     wrong options restrictions of the $y\ge0$ kind the formula suggests),
+     37 (all of space, a cube root; the wrong options inside the sphere, on
+     and inside the sphere), and 4.2's 93, 95, 99, 101, 109. A page takes
+     one of 5 and 9.
+224. **A range** is ruling 22's interval, the stem ending "Enter the range
+     in interval notation." on every one, because `0\le z\le6` is `form`:
+     4.1's CP 4.1 `[0,6]`, 11 `[0,4]`, and 4.2's 105f `[0,3]` under
+     `decimal`; 13 `(-\infty,\infty)` with no form (`\mathbb{R}` is
+     `incorrect`).
+225. **Level curves** (4.1). The equation $f(x,y)=c$ is the stem's own
+     expression (ruling 33), so what is asked is what the learner works
+     out.
+     - **Lines and curves that solve for $y$** (17, 19, 21, 23, 25, 27) are
+       ONE `fillin` under `solved:y` with `answerMode="unordered"`, "Enter
+       the equations of the level curves, each solved for $y,$ separated by
+       commas.": 17 `y=4-x,y=-x`; 19 `y=2x,y=2x+2,y=2x-2`; 21
+       `y=-2x,y=-\frac{x}{2}`; 23 `y=-\frac{\ln2}{x},y=\frac{\ln3}{x}`; 25
+       `y=1-\frac{2}{x},y=1+\frac{2}{x}`; 27
+       `y=e^{-2}x^{2},y=x^{2},y=e^{2}x^{2}`. The source's unsolved
+       equations are `form`, behind a logarithm or an exponential too
+       (`e^{xy}=\frac12,e^{xy}=3` for 23; grader change, this run).
+     - 21's $c=0$ (the $y$-axis without the origin) and 25's $c=0$ (the two
+       lines $x=0$ and $y=1$) cannot be solved for $y$: the stem names the
+       other two values of $c$ only, and the footer says so. Every curve of
+       21 omits the origin; the footer says that too.
+     - 29 ("any constant") is `y=cx^{2}-2` under `solved:y`, "in terms of
+       $c$" ($x\ne0$, in the footer).
+     - **Named shapes** (15, 47) are ONE `multiplechoice` over `line`,
+       `circle`, `ellipse`, `parabola`, `hyperbola`, in that order; 4.2's
+       105b is the same class. A page takes at most four of 17–29 with 15
+       and 47.
+226. **Vertical traces** (4.1's CP 4.3, 31) are a `fillin` with no form,
+     "Enter an equation in $x$ and $z.$" (or "in $y$ and $z.$"):
+     `z=3-(x-1)^{2}`, `z=3+y^{3}`. The surface's own equation retyped is
+     `incorrect`. The pin is needed: `g(x,3)=…` is `incorrect`. CP 4.3's
+     "describe its graph" is a second item, ONE `multiplechoice` (a
+     parabola opening down in the plane $y=3$; opening up; in the plane
+     $x=3$).
+227. **Level surfaces** (4.1's CP 4.5, 49, 51). The equation of 49 and 51
+     is the stem's own expression set to its own $c,$ so ruling 33 wins and
+     it is not asked: 51 is the name alone, in ruling 192's class and
+     order, and 49 the description alone ("a sphere of radius $3$"). CP 4.5
+     asks the equation in standard form, since its squares are completed.
+     A name is asked only where the stem before it does not print it.
+228. **The level curve through a point** (4.1's 53, 55): the constant is
+     what is found, so the equation is asked, "Enter the equation in the
+     form $f(x,y)=c.$" (55: $g(x,y)=c$): 53 `4x^{2}+y^{2}=1` (any
+     multiple), 55 `e^{xy}(x^{2}+y^{2})=1`. Without the pin 55 refuses the
+     right `x^2+y^2=e^{-xy}`. 59 is built on the unkeyed 58: 57's
+     $T(x,y)=\frac{k}{x^2+y^2}$ is folded into its stem (ruling 7), and it
+     is two fill-ins, `x^{2}+y^{2}=\frac{k}{40}` and
+     `x^{2}+y^{2}=\frac{k}{100}`; the radii are not asked. 59 prints 57's
+     key, so it stands in a different group from 57, or 57 is not taken.
+229. **A two-variable limit that may not exist** (4.2). The set 63–77
+     offers non-existence ("If the limit does not exist, state this"), so
+     it is ruling 199's pair on EVERY exercise taken from it: ONE
+     `multiplechoice` over `the limit exists`, `the limit does not exist`,
+     one hint wording for the set, and — where it exists — a `followup`
+     with ONE `fillin`, the whole limit again: 63 `\frac{2}{3}`, 65 `1`, 67
+     `\frac{1}{2}`, 69 `-\frac{1}{2}`, 73 `11`, 75 `1`
+     (`decimal-or-fraction` or `decimal`), 71 `e^{-32}` under
+     `single-power` (`e^{-4^2-4^2}` is `form`). 77 and 85 are the choice
+     alone. 77's function falls without bound; a finite limit is what
+     "exists" means here, and no $-\infty$ option is offered beside it,
+     since both would be right. Limits outside the set (CP 4.6, 4.8, 4.11,
+     61, 81, 83, 107, 111) are plain fill-ins. A page takes three or four
+     of 63–75, not all, so that the verdict is not one option nearly every
+     time (with 77, 85, 87, 89). **An option may not contradict its own
+     stem**: a wrong option is possible under the stem as worded, or it
+     falls without mathematics (ruling 27).
+     - **87 and 89** rest on the unkeyed 86 and 88 (ruling 7): the stem
+       carries the paths. 87 is "Find the value the function approaches
+       along the path $y=2x.$", keyed `\frac{2}{5}`, then the choice, whose
+       stem names the $x$-axis and $y=2x$ but not the values; 89 is the
+       same along $y=x^2,$ `\frac{1}{2}`. The path values are computed, not
+       printed (Source note).
+     - **CP 4.7** ("show that … does not exist") is ruling 13's one choice,
+       the limit along $y=k(x-2)+1,$ "Enter it in terms of $k.$",
+       `\frac{k}{1+k^{2}}`, no form.
+     - **Why a limit fails or a function is discontinuous** (97, 103) is
+       ONE `multiplechoice`. 97 is over `the values approach different
+       numbers along different paths`, `the values grow without bound`,
+       `the limit exists but differs from the function's value`, and keys
+       the first ($1$ on $y=0,$ $-1$ on $x=0$). 103's stem says the limit
+       does not exist, so its third option is `the values keep oscillating
+       between two numbers near $(0,0)$`; it keys the second, and its plot
+       stands above it, being what the exercise reads.
+     - **79** ("complete the statement") is ONE `multiplechoice`, "every
+       open disk centered at $(x_0,y_0)$ contains …" over
+       `only points of $R$`, `no points of $R$`,
+       `points inside $R$ and points outside $R$`; never below the
+       definition in the same group, and its hint does not point at the
+       definition (ruling 10).
+     - **CP 4.9** is ONE `fillin`, $f(2,-3),$ `3` (its print has a slip:
+       the radicand begins 26, not 16). **CP 4.10** is ruling 13's
+       `selfcheck`.
+     - **Continuity regions**: 91 is ruling 222, `y>-x`, "Enter the
+       inequality that describes the region."; the rest are ruling 223. 105
+       asks b, c, d, e, f: the circle's name, then
+       `x^{2}+y^{2}=9-c^{2}` — a **corrected key**: the source prints
+       radius $9-c$ and $x^2+y^2=9-c$ for a radius $\sqrt{9-c^2}$ — then
+       `3`, the domain, and the range. 105a, a contour map, is ruling 17.
+230. **Partial derivatives** (4.3). Each partial asked is its OWN `fillin`,
+     in the source's order, no form (ruling 32), the stem printing the
+     function whole and ending "Enter $\frac{\partial z}{\partial x}.$" in
+     the source's notation: CP 4.12, 4.13, 4.15, 4.16, 113, 119, 121, 123,
+     125, 133b, 133c, 153, 155. Every equivalent is right; the function
+     retyped and the other partial are `incorrect`. A key that is one
+     constant is `decimal`. **"Using the limit definition"** cannot be
+     graded: the source's words stay, the derivative is asked, and the
+     footer says the method is not checked. A labelled answer
+     (`\frac{\partial z}{\partial x}=…`, `f_x(2,-2)=…`, `z_x=…`) is taken
+     and its name is compared with nothing: the right value under another
+     partial's name is `correct`, another derivative's value `incorrect`
+     (`math.md`, "Notation the grader cannot take yet"). No stem tells the
+     learner to leave a label out, and no `accept` is added for one; a
+     label that fails is reported as a grader gap.
+231. **Partials at a point** (4.3). Values asked together are ONE ordered
+     list only where the source gives them in one line of numbers: 127
+     `\frac{1}{4},\frac{1}{4}` (`decimal-or-fraction`), 131 `0,0,0`
+     (`decimal`), "Enter the values in that order, separated by commas."
+     Otherwise one fill-in each: 129 `-\cos(1)` under `exact` ("Enter the
+     exact value."), 159 `6` and `4-3\sqrt{3}` (`evaluated-trig
+     simplified-radical`), 161 `172.36` and `36.93` (`decimal`, "rounded to
+     two decimal places").
+232. **Higher partials** (4.3) are one fill-in each, no form. CP 4.17's
+     four are THREE: the mixed two are equal, the stem asks
+     $\frac{\partial^2f}{\partial x\,\partial y},$ and the footer says the
+     fourth equals it. 135 and 143 are one each; 137 is `2` and `4`, two
+     fill-ins. 139 asks $f_{xyy}$ alone, `0`: a stem saying the three are
+     equal would print the theorem's conclusion.
+233. **"Show that … satisfies the equation"** (4.3's 141, 149, 151, CP
+     4.18; 4.5's 249) is ruling 108: the derivative the check turns on is
+     the fill-in, the equation itself in the stem. 141 asks
+     $\frac{\partial^2z}{\partial x^2},$
+     `-\frac{1}{2}(e^{y}-e^{-y})\sin x`; 149 $\frac{\partial^2z}{\partial
+     y^2},$ `-e^{x}\sin y`; 151 $\frac{\partial^2z}{\partial x^2},$
+     `-\frac{1}{c^{2}}e^{-t}\cos(\frac{x}{c})` (a corrected key: the source
+     drops the minus sign, and prints it times $c^2$). CP 4.18 has no
+     printed solution, and a checkpoint may not stand empty: $u_t$
+     `-\frac{25}{8}\sin(\frac{x}{3})\sin(\frac{y}{4})e^{-\frac{25t}{16}}`
+     and $u_{xx},$ with coefficient $-\frac{2}{9}$ and the same factors,
+     are author keys, each reproduced by script before it is written, then
+     the completed check as page text. A page takes two of 141, 149, 151.
+234. **Points where both partials vanish** (4.3's 145, 147) are ONE list,
+     `answerMode="unordered"`, "Enter the points $(x,y),$ separated by
+     commas.": `(\frac{1}{4},\frac{1}{2}),(1,1)` (`decimal-or-fraction`);
+     `(0,0),(0,2),(\sqrt{3},-1),(-\sqrt{3},-1)` (`simplified-radical`;
+     `(\pm\sqrt{3},-1)` is taken).
+235. **The sign of a partial read from a surface** (4.3's 115, 117) is ONE
+     `multiplechoice` over `positive`, `negative`, `zero`. The items need
+     the figure above them (`CNX_Calc_Figure_14_03_201`, an upward bowl
+     over $[-2,2]\times[-2,2]$). Neither keyed item supplies `positive`, so
+     an author item does (ruling 10).
+236. **A partial estimated from a contour map** (4.3's CP 4.14) is two
+     fill-ins: the estimate `-3.146` (`decimal`, "Use the level curves
+     $c=-2$ and $c=-3.$ Round to three decimal places.") and the exact
+     `-2\sqrt{2}` (`simplified-radical`).
+237. **Tangent planes** (4.4's CP 4.19, 171, 173, 175, 177, 179, 181; 4.6's
+     303a, 305a) are ruling 190, no form. The surface's equation retyped is
+     `incorrect`. A key `z=0` takes `solved:z decimal`. 213 is 173's
+     surface, point, and key, and is not asked.
+238. **Normal lines** (4.4's 183, 185, 187) are ruling 187's list,
+     `answerMode="unordered"`, no form. The pin fixes the direction without
+     printing it: "Enter the three equations, separated by commas, with the
+     point $P$ at $t=0$ and the coefficient of $t$ in $z$ equal to $-1.$"
+     (185 and 187: $1$). Without it the reversed line is right and is
+     marked `incorrect`. 4.6's 303b and 305b ask symmetric equations, which
+     is ruling 188 (`x-1=y-1=z-1`, `x-1=y=-z`).
+239. **Normal and tangent vectors at a point** (4.4). 163's unit normal has
+     two right answers: the key is the source's
+     `\langle\frac{12}{\sqrt{145}},0,-\frac{1}{\sqrt{145}}\rangle`, its
+     negative in `accept`, `exact`. For 165, 167, and 169 any nonzero
+     multiple is right, and the section has not defined the gradient, so
+     the normal is pinned "Let $F(x,y)$ be the left side. Enter the normal
+     vector $\langle F_x(P),F_y(P)\rangle.$": 165 `\langle-3,-3\rangle`,
+     167 `\langle-7,17\rangle`, 169 `\langle12,-12,1\rangle` (multiples of
+     the source's; Source note). The tangent is pinned by one component:
+     165 "whose first component is $1$" `\langle1,-1\rangle`; 167 "… is
+     $17$" `\langle17,7\rangle`. 169's tangent vector lies in a whole
+     plane, so it asks "The vector $\langle0,1,c\rangle$ is tangent to the
+     surface at $P.$ Find $c.$", `12` — a **corrected key**: the source
+     offers $\mathbf{j}+12\mathbf{k}$ or $\mathbf{j}-12\mathbf{k},$ and the
+     second has dot product $-24$ with the normal.
+240. **Differentials** (4.4). A total differential $dz=\ldots dx+\ldots dy$
+     is a fill-in the grader reads: a key that is a sum of two
+     differentials takes $dx$ and $dy$ as independent letters, so `3xydx`
+     is `incorrect` against `2xydx+x^{2}dy`. Key the SUM, never a factored
+     writing (`math.md`, the `differential` row). No keyed exercise of the
+     section prints one to type, and CP 4.22, authored before the grader
+     read one, asks its two numbers only; where a page wants one
+     coefficient it asks "Enter the coefficient of $dx$", no form.
+     - Numbers: CP 4.22 `0.18` and `0.180682`; 195 `1.185422` and `1.108`;
+       199 `0.6449` and `0.65` — two fill-ins each, `decimal`, "Enter
+       $\Delta z,$ rounded to …" where the key is rounded. 203 is `0.025`,
+       "in ohms, rounded to three decimal places".
+     - 197 folds the unkeyed 196's formula (ruling 7): `16`, "in cubic
+       centimeters, rounded to the nearest whole number". **Its stem states
+       every given the key depends on** — the thickness is "on the side,
+       the top, and the bottom" — because one end left out gives 14, which
+       the blind solver found as defensible (ruling 116, with its Source
+       note).
+     - 201 and 205 are `percent`: `13\%`, `0.3\%`, "Enter the answer as a
+       percent." (`0.13` and `13` are `form`; `\frac{dV}{V}=13\%` is
+       `correct`.)
+241. **Differentiability shown** (4.4's CP 4.21, 191, 193). In CP 4.21
+     ruling 13's one choice is the error term, "Enter $E(x,y).$",
+     `-4(y-2)^{2}`, no form. 191 is "Find the linear approximation at
+     $(1,0).$", `x+y`, no form: the print is a sketch, not a proof. 193 is
+     a `selfcheck`; its model answer is the source's with one sentence
+     added, under a Source note and a `DISCLOSED_DEVIATIONS` line.
+242. **4.4's 189** (segment $BC$ in the figure) is ONE `multiplechoice`
+     over $f(x_0,y_0),$ $f_x\,dx+f_y\,dy,$ $\Delta z,$ $\Delta z-dz$ — the
+     lengths of $CD,$ $BC,$ $AC,$ $AB.$ The art prints $df(x_0,y_0)$
+     against that very segment: the brace and its label are left out of the
+     item's figure, and the footer says so. It is the only way the item is
+     not answered by its picture.
+243. **A chain-rule derivative** (4.5) is ruling 32, no form, and the stem
+     pins the variables: "Express the answer in terms of $t.$" ("… $u$ and
+     $v.$", "… $s$ and $t.$", "… $r$ and $\theta.$"). An answer left in $x$
+     and $y$ is `incorrect` by value, so the pin is on every item. One
+     fill-in per derivative: CP 4.23, CP 4.24 (`0` under `decimal`, and
+     `\frac{-21}{(3\sin(3v)+\cos(3v))^{2}}`), CP 4.25, 215, 217, 219, 221,
+     225, 227, 239, 241, 243. 223 `-1` and 225 `1` are `decimal` (the
+     unworked chain rule is `form`). 221–225's "using the chain rule and
+     direct substitution", and 227's two ways, are one answer asked once.
+     239 takes no form: `24t^{13}+18t^{13}` is right under ruling 32.
+     - At a point: 229 `\sqrt{2}(\pi-4)` (`evaluated-trig radians exact`,
+       ruling 221), 245 `\sqrt{3}e^{\sqrt{3}}` and
+       `(2-4\sqrt{3})e^{\sqrt{3}}` (`evaluated-trig exact`), "Enter the
+       exact value."
+     - 247 is a **corrected key**,
+       `(12t^{2}-28t+4)e^{1-t}\cos(4t(1-3t)e^{1-t})`: the source prints two
+       of its three terms with the wrong sign, and asks an ordinary
+       derivative as a partial. The sign of the cosine's argument does not
+       matter, the cosine being even, so the $-4t$ the source prints there
+       is no error.
+244. **Implicit differentiation by partials** (4.5's CP 4.27, 231, 233,
+     235, 237) has no form, any equivalent quotient being right; the stem
+     ends "Find $\frac{dy}{dx}.$" and needs ruling 42's "as written" only
+     where dividing first changes the expression (231:
+     `-\frac{x^3+3}{2x^2y}`, equal on the curve, is `incorrect`). 235 is
+     graded at negative ratios too (`-\frac{y^{1/3}}{x^{1/3}}` is
+     `correct`). CP 4.27 asks the derivative and the tangent line (ruling
+     36); its slope alone, `-\frac{11}{4}`, may be skipped, and the footer
+     says so.
+245. **A formula in partials** (4.5's CP 4.26, 259) cannot be typed
+     usefully: ONE `multiplechoice` among complete formulas — a factor
+     missing, the partials of the wrong pair, the
+     $\frac{\partial w}{\partial r}$ and $\frac{\partial t}{\partial r}$
+     factors swapped. CP 4.26's tree diagram is given on the page after the
+     item, not drawn by the learner.
+246. **A homogeneous function, and related rates** (4.5). In 249 the degree
+     is the choice, "Enter the degree $n.$", `1`, the stem taking $t>0$;
+     the verification is not asked (footer). Related rates: 251 `4\pi`, 253
+     `\frac{1066\pi}{3}` (`single-term`, "Enter the exact rate in …"), 255
+     `12`, 257 `2` (`decimal`), the unit in the pin (ruling 48); 251 names
+     no unit, so its pin does not. 255's stem says the dimensions are
+     increasing (ruling 116): its key assumes it, and each other choice of
+     signs gives another number.
+247. **A directional derivative that is a number** (4.6) is
+     `simplified-radical` where the key is radical-free below the bar — CP
+     4.28 `-94-\frac{525\sqrt{3}}{2}`, 267 `\sqrt{3}`, 297
+     `\frac{5\sqrt{2}}{99}`, 307c `2\sqrt{406}` — and `exact` where the
+     source leaves a root below or a factored writing is as good: 261
+     `-2\sqrt{6}-\sqrt{2}` (`evaluated-trig exact`: `simplified-radical`
+     refuses `-\sqrt{2}(2\sqrt{3}+1)`), 265 `\frac{2}{\sqrt{6}}`, 285
+     `\frac{3}{\sqrt{11}}`, 301 `\sqrt{\frac{13}{2}}`, 307a
+     `\frac{32}{\sqrt{3}}`, each "Enter the exact value." Rationals are
+     `decimal-or-fraction` (CP 4.33, 271, 273, 287). An expression in $x$
+     and $y$ (CP 4.28, 275, 277, 279) has no form. 261's "limit definition
+     only" is ruling 230's. A direction not of unit length says so nowhere
+     in the stem — forgetting to divide is the mistake asked for; the hint
+     may ask for the vector's length. 283 stands under "find the gradient"
+     and keys the directional derivative $-320$: the stem asks what is
+     keyed.
+248. **A gradient** (4.6) is ruling 178's vector with no form (CP 4.29, CP
+     4.32, 309), or its value form at a point (281, 291, 293, 289
+     `\langle-4,0\rangle`), "Enter $\nabla f(x,y)$ as a vector." Both
+     writings and the labels `\nabla f=`, `\nabla f(x,y)=` are taken; a
+     point `(5,4,3)` is `form`. 309 is asked as $\langle u,v\rangle,$ and
+     `\langle u,v\rangle=` before the vector is taken as a label.
+249. **Directions** (4.6). "The direction of the maximum rate" is any
+     positive multiple of the gradient, so one is pinned: CP 4.30, 299, and
+     301 say "Enter the direction as a unit vector." —
+     `\langle\frac{\sqrt{197}}{197},\frac{14\sqrt{197}}{197}\rangle`,
+     `\langle\frac{\sqrt{2}}{2},-\frac{\sqrt{2}}{2}\rangle`,
+     `\langle-\frac{3}{\sqrt{13}},-\frac{2}{\sqrt{13}}\rangle`, all
+     `exact`. CP 4.30 asks for a unit vector itself; 299 and 301 print an
+     unnormalized multiple, so they carry a Source note. 307b is "Enter the
+     gradient vector, which gives the direction."
+     `\langle38,6,12\rangle`. The rate comes first and the direction
+     second, two fill-ins. **CP 4.31's tangent** is "Enter a tangent vector
+     with the same length as $\nabla f(1,1).$" `\langle6,-3\rangle`,
+     `\langle-6,3\rangle` in `accept`; the gradient is its own item before
+     it. 295 is `1.6\times10^{19}` under
+     `sig-figs:2 last-digit:0 scientific-notation`, "in scientific
+     notation, rounded to two significant figures" (`\sqrt{85}e^{42}` and
+     `1.6(10^{19})` are `form`).
+250. **Critical points and what they are** (4.7). Where the source keys
+     both: ONE `fillin` for the point(s) — "Enter the critical point
+     $(x,y).$" or "Enter the critical points $(x,y),$ separated by commas."
+     with `answerMode="unordered"` — then, in a `followup` directly after
+     it, ONE `multiplechoice` per point, naming the point, over
+     `local maximum`, `local minimum`, `saddle point`, `none of these` in
+     that order (the set's own instruction offers the fourth). The
+     `followup` is needed because a choice that names
+     $(\frac{4}{3},\frac{1}{3})$ in the open answers the fill-in; the order
+     is always point first, and the right point reveals the choice. **Neither
+     the fill-in's stem nor anything above it prints the point.** The
+     source's "relative" is written "local" in the options, as the
+     section's definitions do.
+     - Every point keyed: CP 4.35, 321, 323, 327, 329, 331 (three points),
+       333, 335, 337, 339, 341. Point only (311, 313, CP 4.34): the fill-in
+       alone. Point and value (315, 317): the point, the choice, then the
+       value, `8` and `1`. 321's value $-6$ is not asked.
+     - **319 and 325**: every point of both axes is critical and the test
+       fails at each — the source calls $(0,0)$ the only critical point,
+       and 325 also prints $f_{xx}f_{xy}-(f_{xy})^2$ (Source note). ONE
+       `multiplechoice` with no list before it, "Classify the critical
+       point $(0,0).$", over the same four options (319 `local minimum`,
+       325 `local maximum`), the hint: the second derivative test gives
+       $D=0,$ so compare values. `none of these` is wrong there although
+       $D=0$: the point is an extremum by the definition. A page takes one
+       of the two.
+     - 343: three lists by kind would name the class, so it asks "Enter the
+       point(s) where $f$ has a local maximum."
+       `(\frac{\pi}{2},\frac{\pi}{2}),(\frac{3\pi}{2},\frac{3\pi}{2})` and
+       "… a saddle point." `(\pi,\pi)`, `radians single-term`. `[T]` is
+       dropped and the plot not asked.
+     - Of 319–341 a page takes about six, with all three verdicts. 323 and
+       335 are one kind; 145 (4.3) and 339 are one function, not both the
+       opener of their page's group.
+251. **Extrema on a region, applied problems, and Lagrange multipliers**
+     (4.7, 4.8), and what chapter 4's wave ruled.
+     - **Values and where they occur** (CP 4.36, 345, 347; CP 4.37, 359,
+       361, 363, 365, 367) are ruling 50's fill-ins, the value and its
+       point(s) apart, each in the source's words; only what is printed is
+       asked. CP 4.36 is `-1`, `(1,0)`, `63`, `(0,3)`. **An `answerDisplay`
+       never prints a later fill-in's key**: the value's is `$-1$`, not
+       `$f(1,0)=-1$` (gate: the `displayLaterKey` lint, every shelf). The
+       source writes 345, 347, and 361 as triples $(x,y,z)$: ask the pair
+       $(x,y)$ and the value. Points with radicals are
+       `simplified-radical` where so printed (365, unordered; both signs
+       together, `(\pm\ldots,\pm\ldots)`, is `incorrect`), `exact` for 367
+       `(\frac{2}{\sqrt{11}},\frac{6}{\sqrt{11}},-\frac{2}{\sqrt{11}})` and
+       373 `(\frac{1}{\sqrt[3]{2}},-\frac{1}{\sqrt[3]{2}})`. 359's
+       `\frac{2\sqrt{3}}{3}` is `exact`: `simplified-radical` refuses
+       $\frac{2}{\sqrt{3}}.$
+     - **A minimum on a constraint** (CP 4.39, 4.40, 375, 379) is the
+       value, then the point where it is printed. CP 4.39 asks only the
+       minimum, `-\sqrt{3}`. 377 is the worked example with three variables
+       word for word and is not asked (ruling 30).
+     - **A nearest point** (349, 353, 383, 389): 349
+       `(\sqrt{5},0,0),(-\sqrt{5},0,0)` (unordered, `simplified-radical`),
+       353 `(\frac{1}{2},1,\frac{45}{4})`. 353's "Identify the point on the
+       plane" is unkeyed ($(\frac{47}{24},\frac{47}{12},\frac{235}{24})$)
+       and not asked; the sentence stays and the stem says which point to
+       enter.
+     - **Dimensions**: 351 is "Enter the two dimensions of the
+       cross-section, then the length, in inches" — ordered `18,18,36`; 381
+       the volume `4`, then `1,2,2` unordered. A learner types such a list
+       as a point too, and the grader reads it: against a key of three
+       constants or more, a list in one pair of brackets is graded as the
+       list, in the key's order unless `unordered` (against a key of two it
+       is `form`, with a message). So no `accept` is needed; the tuples
+       351 and 381 carry, `(18,18,36)` and
+       `(1,2,2);;(2,1,2);;(2,2,1)`, were written before that change and
+       stay, harmless. 355 is keyed `(3,6)`,
+       "Enter the values as a point $(x,y).$": it takes `(3,6)`, `3,6`, and
+       `x=3,y=6`, where the bare key `3,6` refuses the point.
+     - **Rounded and exact**: 357 is `\frac{64000}{\pi}` under
+       `single-fraction`, "Enter the exact volume" (`64,000` is taken; the
+       unworked `\pi(\frac{40}{\pi})^{2}\cdot40` is `form`, and
+       `no-like-terms` would call it `correct`); its decimal is not a
+       second item. CP 4.38 is `13890`, "rounded to the nearest whole
+       number", then `(5625,5500)`, the stem saying that capital is counted
+       in units. **393 is keyed `3365`, the source's own**: the exact
+       maximum is 3365.87, and the largest whole number of units a budget
+       allows rounds down (`math.md`, "A 'most you can spend' key rounds
+       down"); the stem ends "Enter the largest whole number of watches the
+       budget allows." Then `(80,60)`. 391 is `\frac{1}{2}`. The contour
+       plots of 391 and 393 are not asked (rulings 17, 140).
+     - **A word problem's stem states every given its key depends on**
+       (ruling 116 extended): the author, the checker, and the parent read
+       each applied stem for a quantity or an order of steps the key
+       assumes and the stem does not say, and state it in the source's
+       terms with a Source note (197, 255, CP 4.38).
+     - **Author items**: an author-written choice is dropped where source
+       exercises already serve the objective (4.6's hillside item, ruling
+       10), and an author-written tangent line follows ruling 36
+       (`y=-2x+5`, `slope-intercept-form`).
+     - The source's words stay in a stem where a part is not graded ("and
+       graph", "and describe", "and plot": rulings 67, 176), and the footer
+       says what is not asked.
+     - **Surfaces to recognize**: of 4.1's 39, 41, 43, 45, keyed only their
+       pictures, a page asks at most two as `space` graph choices (rulings
+       196, 204).
 
 ## Figures
 
@@ -2713,6 +3132,40 @@ author writes nothing for it.
   checker's), or an author calls the art wrong, the author measures the
   art's pixels against its own ticks and records the measurement in the
   ledger before anything is drawn or changed (4.6's Figure 4.42).
+- **Source art whose axes are wrong is redrawn right.** Art with the letters
+  $x$ and $y$ interchanged, or on left-handed axes, is drawn on
+  right-handed axes from the function the text states, with a Source note
+  and an erratum (Volume 3's 4.6, `CNX_Calc_Figure_14_06_006`, relettered
+  after its box corners were measured; 4.1's $\sin x\cos y$ and
+  $x^2\sin y$, which have the footer clause and the erratum). Which of the two it is, is settled by measuring the art, not by
+  eye: 4.1's first check took interchanged letters for a left-handed frame.
+- **A surface is drawn from the function the text states, never fitted to
+  art that contradicts it**, and a tangent plane carries its honest formula.
+  A surface the source gives no formula for is fitted to the art's pixels,
+  the measurements in the ledger, and the footer says so. A figure an item
+  reads is fitted first and most carefully (4.4's 189: a segment ratio of
+  0.38 against the art's 1.76 came back from the check). A picture fault is
+  reported to the engine, never drawn around: no dip in a plane, no
+  polygon edge drawn again as segments, no surface lowered to meet the art.
+- **What a `surfaces` figure weighs.** It stays under about 200 KB of SVG:
+  lower `samples` and `mesh` until the picture just holds beside the art
+  (4.1: 593 KB to 159 KB; the final figure, reparametrized to lose its
+  stray strokes, is 272 KB). A function undefined at a point takes odd
+  `samples` and `mesh`, so that no grid line meets the point (4.2).
+- The unnumbered minor ticks the art draws on a box frame are drawn bare, or
+  the footer says they are left out. An exponent after an italic letter in a
+  label is `^{2}` or `²`; both clear the letter. `space` ticks of 1,000 or
+  more are grouped by the engine.
+- A closed outline in a `kind="figure"` drawing is a `polygons` entry: a
+  `polylines` key there is ignored without a message. In a `surfaces`
+  formula a product directly after an exponent needs `*` (`u^2*cos(2v)`).
+- **A contour map needs no primitive of its own where every level curve is a
+  conic, a `functions` entry, or a `parametric`** (all of chapter 4's):
+  circles and ellipses, `hyperbolas` for $x^2-y^2=c,$ a tilted ellipse as a
+  `parametric` after completing squares, a Cobb-Douglas curve as
+  `(c/x^0.4)^(1/0.6)`. Never sampled, never fitted by eye. A gradient or
+  tangent vector on one is a `segments` entry with `"arrows":"end"`, its
+  components computed.
 
 ## Gates
 
@@ -2737,3 +3190,9 @@ author writes nothing for it.
   imaginary unit (gate: `verify:answers`, December 20, 2026).
 - A Source note or a footer that prints a key is an error on every book
   (ruling 66; gate: the key-print lint).
+- An `answerDisplay` that prints a later fill-in's key in the same run is an
+  error on every shelf (gate: `displayLaterKey`; `authoring-playbook.md`
+  §3). A key of one or two characters is not read: check those by eye.
+- The consecutive-questions lint reads a shared stem that ends inside math
+  ("on the domain defined by $0\le x\le2$ and $-1\le y\le3.$", 4.7's
+  Checkpoint 4.36), so the source's words are not cut to satisfy it.
