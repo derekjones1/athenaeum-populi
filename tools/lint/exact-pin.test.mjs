@@ -61,3 +61,12 @@ test('a page outside the scope is not flagged', () => {
   assert.equal(exactPinInScope('content/math/calculus-volume-2/03-x/01-y.md'), true);
   assert.equal(exactPinInScope('content/math/calculus-volume-3/06-x/02-y.md'), true);
 });
+
+test('a point or a bracket vector is read by its members', () => {
+  // Volume 3's second Knowledge Check: a centre of mass keyed (8/15, 8/15)
+  // with no "exact" in its stem passed, because a key with a comma was skipped.
+  assert.equal(exactPinHits(page(fillin('Find the center of mass.', '(\\frac{8}{15},\\frac{8}{15})'))).length, 1);
+  assert.equal(exactPinHits(page(fillin('Find the unit tangent vector.', '\\langle\\frac{1}{3},\\frac{2}{3},\\frac{2}{3}\\rangle'))).length, 1);
+  assert.deepEqual(exactPinHits(page(fillin('Enter the exact coordinates.', '(\\frac{8}{15},\\frac{8}{15})'))), []);
+  assert.deepEqual(exactPinHits(page(fillin('Find the point.', '(\\frac{1}{2},\\frac{3}{4})'))), []);
+});

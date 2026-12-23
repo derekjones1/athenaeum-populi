@@ -130,6 +130,16 @@ const REPRESENTATIVE_PAGES = [
     path: '/math/calculus-volume-2/knowledge-check-05-07/',
   },
   {
+    // A derived chapter, vector fill-ins, and surface-trace choices.
+    name: 'calculus volume 3 knowledge check (chapters 1–4)',
+    path: '/math/calculus-volume-3/knowledge-check-01-04/',
+  },
+  {
+    // A vector-field graph choice, follow-up fill-ins, and general solutions.
+    name: 'calculus volume 3 knowledge check (chapters 5–7)',
+    path: '/math/calculus-volume-3/knowledge-check-05-07/',
+  },
+  {
     name: 'biology unit 1 knowledge check (chapters 01–03)',
     path: '/life-health-sciences/biology/knowledge-check-01-03/',
   },

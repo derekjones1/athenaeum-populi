@@ -4689,6 +4689,11 @@ const precalculusChapters7And8 = [
   ['\\alpha=27.7^\\circ,\\beta=40.5^\\circ,\\gamma=111.8^\\circ', '27.7^\\circ,40.5^\\circ,111.8^\\circ', 'degrees', undefined, 'correct'],
   ['\\alpha=27.7^\\circ,\\beta=111.8^\\circ,\\gamma=40.5^\\circ', '27.7^\\circ,40.5^\\circ,111.8^\\circ', 'degrees', undefined, 'incorrect'],
   ['\\alpha=27.8^\\circ', '27.7^\\circ', 'degrees', undefined, 'incorrect'],
+  // A subscripted Greek letter in the answer is not the label's letter.
+  ['\\theta(t)=\\theta_{0}\\cos(\\sqrt{\\frac{g}{L}}t)', '\\theta_{0}\\cos(\\sqrt{\\frac{g}{L}}t)', undefined, undefined, 'correct'],
+  ['\\theta(t)=\\theta_0\\cos(\\sqrt{\\frac{g}{L}}t)', '\\theta_{0}\\cos(\\sqrt{\\frac{g}{L}}t)', undefined, undefined, 'correct'],
+  ['\\theta(t)=\\theta_{0}\\sin(\\sqrt{\\frac{g}{L}}t)', '\\theta_{0}\\cos(\\sqrt{\\frac{g}{L}}t)', undefined, undefined, 'incorrect'],
+  ['\\theta(t)=\\theta\\cos(\\sqrt{\\frac{g}{L}}t)', '\\theta_{0}\\cos(\\sqrt{\\frac{g}{L}}t)', undefined, undefined, 'incorrect'],
   ['\\alpha=180^\\circ-152.3^\\circ', '27.7^\\circ', 'degrees', undefined, 'form'],
   ['\\alpha=\\frac{55.4}{2}^\\circ', '27.7^\\circ', 'degrees', undefined, 'form'],
   ['\\alpha=27.7', '27.7', 'decimal', undefined, 'correct'],
@@ -8673,3 +8678,17 @@ test('against an infinite-series key, a response that is not one sigma is asked 
   assert.equal(checkAnswer('54', finite, { form: 'summation' }), 'incorrect');
   assert.equal(checkAnswer(R`\sum_{\placeholder{}}^{\placeholder{}}`, finite, { form: 'summation' }), 'invalid');
 });
+
+// A fourth variable is sampled below zero too: with four letters the fourth
+// was never negative (Calculus Volume 3's second Knowledge Check, December
+// 23, 2026).
+for (const [input, answer, expected] of [
+  ['\\left|\\theta_{0}\\right|\\cos(\\sqrt{\\frac{g}{L}}t)', '\\theta_{0}\\cos(\\sqrt{\\frac{g}{L}}t)', 'incorrect'],
+  ['\\left|x_{0}\\right|\\cos(\\sqrt{\\frac{g}{L}}t)', 'x_{0}\\cos(\\sqrt{\\frac{g}{L}}t)', 'incorrect'],
+  ['\\theta_{0}\\cos(t\\sqrt{g/L})', '\\theta_{0}\\cos(\\sqrt{\\frac{g}{L}}t)', 'correct'],
+  ['\\theta_{0}\\cos(\\sqrt{\\frac{g}{L}}\\left|t\\right|)', '\\theta_{0}\\cos(\\sqrt{\\frac{g}{L}}t)', 'correct'],
+]) {
+  test(`a fourth variable is read below zero: ${input}`, () => {
+    assert.equal(checkAnswer(input, answer, { variables: 'real' }), expected);
+  });
+}

@@ -11,8 +11,8 @@ each agent's token figure as it reports, no git from an agent, a rule that
 fired on sound content narrowed with a test and never worked around.
 
 A volume takes one check per half of the book (Volume 1: chapters 1–3 and
-4–6; Volume 2: chapters 1–4 and 5–7), authored after the last chapter of
-the half.
+4–6; Volume 2: chapters 1–4 and 5–7; Volume 3: chapters 1–4 and 5–7),
+authored after the last chapter of the half.
 
 **A chapter another volume already holds is not authored again**
 (`calculus.md`, "Source"): its block is derived from the origin volume's
@@ -101,6 +101,11 @@ this volume's section numbers, and the head counts its exception.
    Key"; where rule 3 put an end-of-section exercise on the page it adds
    "the one exception, in Section N.M, is described at the foot of the
    page".
+   Under the callout stands ONE typing line, ruling 308's pair in
+   italics ("*Typing an answer: type an exponent of more than one
+   character in parentheses. When the cursor is still inside …*"), where
+   any fill-in of the page is keyed an expression with an exponent, a
+   root, a fraction, or a subscript: a check has no hint to carry it.
 
 ## 2. The wave
 
@@ -126,6 +131,10 @@ Fill the prompt files (`kc-prompts/README.md` names the placeholders).
   fact that decides an option** (the pilot's footer first said "the
   source's printed inverses of $1/x$", which answers the question whether
   $1/x$ has one).
+  A split is described by the KIND of exercise ("the exercises that
+  classify a differential equation"), never by the one exercise, where
+  naming it would say which option is right (which equation has a
+  characteristic equation, which field has a potential).
 - **Trial-assemble in the scratchpad**:
   `node tools/source/knowledge-check.mjs assemble <mirrored scratch page> --head … --foot … $SP/$KC/ch*/content/…/knowledge-check-XX-YY.md`,
   then `verify-section`, `kc leaks` (filtered), and
@@ -289,3 +298,45 @@ chapters).**
 - **Costs**: three authors 236k, 196k, and 253k tokens, one round each;
   three checkers 191k, 153k, and 224k; the blind solver 58k (47 items);
   the errata Clerk 77k — about 1.39 million, before the parent.
+
+**Volume 3, chapters 1–4 and 5–7 (December 23, 2026; both checks in one
+session, six authors launched together).**
+
+- **Two checks run as one wave.** One pool reading, one probe file, two
+  run-facts files, six authors at once, each checker launched as its
+  author reported; Chapter 1's block was derived. The parent ruled each
+  report into the run facts before that chapter's checker started.
+- **The keys were right: 104 of 104 at the blind solve** (59 and 45), no
+  item solved twice, after six checkers agreed with every key. Checkers
+  changed four things: an `accept` for a region typed with its lower bound,
+  "exact coordinates" on two points, and two Source-note wordings.
+- **Three sections had no usable keyed review exercise** (4.1, 5.1, 7.4):
+  one took unasked section exercises, two the evaluated form of rule 3 (a
+  formula at one $n$; one coefficient of a printed series).
+- **Eleven printed answers or stems were unsound, every one seen by the
+  parent's own computation on the first reading** and withheld from the
+  run facts as a value. Two exercises were left out because the stem's
+  object does not exist (a cone and a plane that do not meet; a "solid"
+  whose planes cross inside it).
+- **A probe case written against a ruling is the probe's fault.** The
+  parent's pre-wave file keyed three vectors in i, j, k with no token,
+  which ruling 178 forbids, and spent an hour on the `|y|` such a key
+  takes. Write the probe's keys as the rulings key them.
+- **Two grader gaps were real**, both found on the pendulum's key by its
+  author and its checker: `\theta(t)=\theta_0\cos(…)` refused (the label's
+  letter was counted in $\theta_0$), and `|\theta_0|` taken for
+  $\theta_0$ (a fourth variable was never sampled below zero). Each is
+  closed with tests, the probe files run again, and the tree replayed.
+- **A footer can decide an option by naming the exercise it splits.** The
+  first draft said which equation has a characteristic equation and which
+  field has a potential; a footer names the kind of exercise, not the one.
+- **A check carries one typing line under its head** (ruling 308's pair):
+  with no hints, nothing else on the page says how to leave an exponent.
+- **The exact-value pin on a point** was missing on two items and the lint
+  skipped any key with a comma; it now reads a point or bracket vector by
+  its members, and one finished item (3.2) took the pin and a fresh solve.
+- **Costs**: six authors 366k, 223k, 351k, 348k, 366k, and 358k tokens, one
+  round each; six checkers 170k, 167k, 177k, 138k, 184k, and 187k; two
+  blind solvers 68k and 65k and a third on one item 63k; the status Clerk
+  78k; the errata Clerk as the history entry records — about 3.3 million
+  before the parent and the errata.

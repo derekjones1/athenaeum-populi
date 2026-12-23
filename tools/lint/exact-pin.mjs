@@ -52,9 +52,15 @@ export function exactPinHits(src) {
     const answer = String(params.answer ?? '');
     // A list key is out of scope: ruling 51 governs a list's stem, and a
     // comma-separated key is not one rational.
-    if (params.answerMode || answer.includes(',')) continue;
-    const key = readFractionKey(answer);
-    if (!key || !nonTerminating(key)) continue;
+    // A point or a bracket vector — ONE parenthesized or angle-bracketed
+    // tuple — is read by its members: a coordinate that does not terminate
+    // wants the pin as a lone fraction does (5.6's centre of mass on Volume
+    // 3's second Knowledge Check, December 23, 2026).
+    if (params.answerMode) continue;
+    const tuple = /^\s*(?:\(|\\left\(|\\langle)\s*([^()]*?)\s*(?:\)|\\right\)|\\rangle)\s*$/.exec(answer);
+    if (answer.includes(',') && !tuple) continue;
+    const members = tuple ? tuple[1].split(',').map((member) => member.trim()) : [answer];
+    if (!members.some((member) => { const key = readFractionKey(member); return key && nonTerminating(key); })) continue;
     const question = String(params.question ?? '');
     if (/exact/i.test(question)) continue;
     // A stem that asks for an "expression" (3.1's "Find the simplified

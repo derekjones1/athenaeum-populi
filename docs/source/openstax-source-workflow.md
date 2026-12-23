@@ -55,9 +55,8 @@ section is authored locally and chapter-by-chapter parity is enforced;
 pages are still being written, so parity is only checked for what exists,
 and `build-map`/`verify-map` print the partial count on the book's own line
 (`k/N chapters, k/N sections mapped`), never folded silently into a
-"0 errors" run. Ten books are `complete` (Calculus Volume 2 was the last, on
-December 22, 2026; pinned December 21, 2026); Calculus
-Volume 3, pinned December 22, 2026, is `scaffolded`. Chemistry 2e is the first book whose appendices are
+"0 errors" run. Eleven books are `complete` (Calculus Volume 3 was the last, on
+December 23, 2026; pinned December 22, 2026). Chemistry 2e is the first book whose appendices are
 mapped (`verify-map` prints the count on its line).
 
 Every book's lock entry also carries a `contentPath` (for example

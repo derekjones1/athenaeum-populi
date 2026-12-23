@@ -2,7 +2,7 @@
 title: Vector Calculus
 description: Vector fields, line integrals, conservative vector fields, Green’s Theorem, divergence and curl, surface integrals, Stokes’ Theorem, and the Divergence Theorem.
 source_chapter: "6"
-weight: 6
+weight: 7
 ---
 
 Hurricanes are huge storms that can produce tremendous amounts of damage to life

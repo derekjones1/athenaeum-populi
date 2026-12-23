@@ -24220,6 +24220,101 @@
       "status": "correct-local-source-defect",
       "errataEntry": 5393,
       "rationale": "The figure is computed from the series, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/knowledge-check-01-04.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53930",
+      "sourceElementIds": [
+        "fs-id1169737140434",
+        "fs-id1169737778273"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5397,
+      "rationale": "The Chapter 3 review exercise on the domain of a vector-valued function excludes every multiple of pi/2 for sec t; only the odd multiples are excluded. The key is corrected, with a visible Source note and a footer clause. Found by the author and confirmed by the independent checker. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/knowledge-check-01-04.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53930",
+      "sourceElementIds": [
+        "fs-id1169738064352",
+        "fs-id1169737845294"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5399,
+      "rationale": "The Chapter 3 review exercise on u(t) prints 24+75t^2 for the second component of d/dt[u' x u]; it is 24+72t^5. The key is corrected, with a visible Source note and a footer clause. Found by the author and confirmed by the independent checker. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/knowledge-check-01-04.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53930",
+      "sourceElementIds": [
+        "fs-id1169738064352",
+        "fs-id1169737845294"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5399,
+      "rationale": "The same exercise prints -9600t^3 in d/dt[u . u']; the term is -960t^3. The key is corrected, with a visible Source note and a footer clause. Found by the author and confirmed by the independent checker. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/knowledge-check-01-04.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53930",
+      "sourceElementIds": [
+        "fs-id1169737358843",
+        "fs-id1169737358867"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5400,
+      "rationale": "The Chapter 3 review exercise on the cannonball prints a three-component parametric form with a bold v_0 for the speed; gravity belongs in the second of two components. The key is corrected, with a visible Source note and a footer clause. Found by the author and confirmed by the independent checker. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/knowledge-check-01-04.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53943",
+      "sourceElementIds": [
+        "fs-id1167793514908",
+        "fs-id1167793514960"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5401,
+      "rationale": "The Chapter 4 review exercise on the region of continuity of ln(4-x^2-y^2) excludes only x^2+y^2>4; the circle is excluded too. The key is corrected, with a visible Source note and a footer clause. Found by the author and confirmed by the independent checker. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/knowledge-check-01-04.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53846",
+      "sourceElementIds": [
+        "fs-id1167794049241",
+        "fs-id1167794049251"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4878,
+      "rationale": "The Chapter 1 review exercise (Volume 2's Chapter 7, the same module) on Pluto's orbit prints e = 0.2447; the stem's lengths, 39.26 AU and 38.07 AU, give 0.2443. The item \"The orbit of Pluto around the Sun is an ellipse. The length of the major axis is $39.26$ AU and the length of the minor axis is $38.07$ AU. What is the eccentricity? Round to three decimal places.\" keys 0.244, with a visible Source note and a footer clause. Found by the author and confirmed by the independent checker. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 22, 2026, on Volume 2's check; this block is derived from it (December 23, 2026)."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/knowledge-check-01-04.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53846",
+      "sourceElementIds": [
+        "fs-id1167794049241",
+        "fs-id1167794049251"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4878,
+      "rationale": "The Chapter 1 review exercise (Volume 2's Chapter 7, the same module) on Pluto's orbit prints the semi-minor axis as 19.03 where half of 38.07 is 19.035. The multiple choice \"Determine the Cartesian equation describing the orbit of Pluto around the Sun. The length of the major axis is $39.26$ AU and the length of the minor axis is $38.07$ AU. Place the center of the orbit at the origin and the major axis along the $x$-axis.\" is keyed with 19.035; the footer discloses it, and the source's claim that this is the most eccentric orbit around the Sun is omitted as false. Found by the author and confirmed by the independent checker. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 22, 2026, on Volume 2's check; this block is derived from it (December 23, 2026)."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/knowledge-check-05-07.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54046",
+      "sourceElementIds": [
+        "fs-id1170571105036"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5412,
+      "rationale": "The Chapter 7 review exercise on the pendulum prints cos(sqrt(g/l) L) for cos(sqrt(g/L) t). The key is corrected, with a visible Source note and a footer clause. Found by the author and confirmed by the independent checker. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 23, 2026."
     }
   ]
 }

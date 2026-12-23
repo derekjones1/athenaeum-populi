@@ -5,7 +5,6 @@ prerequisites: [Calculus Volume 2]
 license: CC BY-NC-SA 4.0
 source: OpenStax Calculus Volume 3
 linkTitle: "Overview"
-authoring_status: scaffolded
 cascade:
   type: docs
 ---
@@ -16,11 +15,6 @@ chapter that closes Volume 2, repeated here so the volume can be read on
 its own — and goes on to vectors and the geometry of space, vector-valued
 functions, the derivatives and integrals of functions of several variables,
 vector calculus, and second-order differential equations.
-
-{{< callout type="warning" >}}
-  **This book is being written.** Chapters are published as they are
-  finished and verified; the list below shows what is planned.
-{{< /callout >}}
 
 {{< callout type="info" >}}
   **Prerequisites:** Calculus Volume 2, or comfort with derivatives,
@@ -53,3 +47,9 @@ vector calculus, and second-order differential equations.
 - **Second-Order Differential Equations** — second-order linear equations,
   nonhomogeneous linear equations, applications, and series solutions of
   differential equations.
+
+## About this edition
+
+This book is adapted from **OpenStax Calculus Volume 3** by Gilbert Strang
+and Edwin “Jed” Herman, used under the terms of its **Creative Commons
+Attribution-NonCommercial-ShareAlike (CC BY-NC-SA 4.0)** license.

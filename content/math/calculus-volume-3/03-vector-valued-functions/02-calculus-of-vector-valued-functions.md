@@ -601,7 +601,7 @@ does not exist
 >}}
 
 {{< fillin
-  question="Find the unit tangent vector $\mathbf{T}(t)$ for the vector-valued function $\mathbf{r}(t)=\langle t+1,2t+1,2t+2\rangle.$"
+  question="Find the unit tangent vector $\mathbf{T}(t)$ for the vector-valued function $\mathbf{r}(t)=\langle t+1,2t+1,2t+2\rangle.$ Enter exact components."
   answer="\langle\frac{1}{3},\frac{2}{3},\frac{2}{3}\rangle"
   answerForm="decimal-or-fraction"
   answerDisplay="$\mathbf{T}(t)=\tfrac{1}{3}\langle1,2,2\rangle$"

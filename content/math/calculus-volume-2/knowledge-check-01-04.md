@@ -18,6 +18,8 @@ weight: 5
   you exactly which section to review.
 {{< /callout >}}
 
+*Typing an answer: type an exponent of more than one character in parentheses. When the cursor is still inside an exponent, a subscript, a square root, or a fraction and you want to go on, press the right-arrow key until it is back on the main line.*
+
 ## Chapter 1: Integration
 
 ### 1.1 Approximating Areas

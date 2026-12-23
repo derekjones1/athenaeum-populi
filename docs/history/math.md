@@ -5109,3 +5109,156 @@ the parent made the close-out's own steps.
 
 The two Knowledge Checks of Calculus Volume 3 (`kc-run.md`), once item 5 is
 settled; then the book is complete. Errata begin at 5394; rulings at 328.
+
+## Calculus Volume 3 — the two Knowledge Checks, and the volume is `complete` (December 23, 2026)
+
+Derek: "Author the two knowledge checks for calc 3, split as you
+recommended, 1-4 and 5-7, then process the full close out for calc 3."
+Both checks in one session by `docs/briefs/calculus/kc-run.md`, from commit
+5af7e649; then the status change, as Volume 2's was made.
+
+| Page | Items | Fill-ins | Multiple choices | Exceptions under rule 3 |
+|---|---|---|---|---|
+| `knowledge-check-01-04.md` | 73 | 54 | 19 | 4.1 |
+| `knowledge-check-05-07.md` | 45 | 32 | 13 | 5.1, 7.4 |
+
+| Chapter | Items | Keyed review exercises used |
+|---|---|---|
+| 1 Parametric Equations and Polar Coordinates | 14 | derived from Volume 2's second check, Chapter 7 |
+| 2 Vectors in Space | 23 | 14 of 14 |
+| 3 Vector-Valued Functions | 16 | 11 of 13 |
+| 4 Differentiation of Functions of Several Variables | 20 | 12 of 13, and two section exercises |
+| 5 Multiple Integration | 12 | 11 of 13, and one section exercise |
+| 6 Vector Calculus | 16 | 13 of 13 |
+| 7 Second-Order Differential Equations | 17 | 12 of 12, and two section exercises |
+
+No item has a hint. Not asked: Chapter 3's 209 (a printed picture of a
+space curve) and 211 (below); Chapter 4's 399 ("Answers may vary");
+Chapter 5's 431 (below) and 439 (a regression on data the exercise does
+not fix).
+
+### What the checks found
+
+- **The keys the pages carry are right.** Six checkers agreed with every
+  key, and the two blind solvers with 104 of 104 (59 and 45; none solved
+  twice, none flagged). Chapter 1's 14 items keep the records Volume 2's
+  check earned.
+- **Source defects, errata 5394 to 5415** (22, each opened in the raw
+  CNXML by the Clerk; 5409, a misnumbered axis in an answer picture, rests
+  on the PDF because the image is not in the checkout). The parent's own
+  computation on the first reading of the pool saw every wrong printed
+  answer before the wave; the run facts named them as suspected, without
+  values. Five keys are corrected on the pages, each with a Source note
+  and a decision: the domain of a vector-valued function with $\sec t$
+  (207), two derivatives of the products of $\mathbf u(t)$ (213), the
+  cannonball's position (227), the region of continuity of
+  $\ln(4-x^2-y^2)$ (403), and the pendulum's angle (137). The two
+  decisions on Pluto's orbit are twinned onto Volume 3's first check, as
+  Volume 2's first check twinned Volume 1's.
+- **Two exercises are left out because what the stem names does not
+  exist**: the cone $z=\sqrt{x^2+y^2}$ and the plane $z=y-4$ do not meet
+  (the printed curve lies on the lower nappe), and the "solid" bounded by
+  $x^2+y^2=16,$ $z=1,$ and $z+x=2$ has planes that cross inside the
+  cylinder, so the printed $16\pi$ is a signed integral.
+- **One printed answer is kept by describing its object**: the centre of
+  mass $(0,0,\tfrac45)$ belongs to a cone standing on the $xy$-plane, and
+  the source calls its cone "inverted" without placing it. The stem
+  describes the cone the answer belongs to, with a Source note.
+- **One printed value is right for a quantity the stem does not name**:
+  2.3228 cm³ is the actual change in the cone's volume, not the
+  differential (2.2619). The stem asks for the actual change.
+- **What the checkers changed**: an `accept` for the region typed with its
+  lower bound; "exact coordinates" on two points whose coordinates do not
+  terminate; two Source-note wordings. Nothing else.
+
+### The kit
+
+- **Two grader gaps, both on the pendulum's key**, closed in
+  `check-answer.mjs` with tests, every probe file of the run repeated, and
+  the tree replayed (16,544 spans, none accepted):
+  `\theta(t)=\theta_0\cos(…)` was `incorrect` because the label's letter
+  was counted inside $\theta_0$ (`writesGreek` now passes over a
+  subscripted letter), and `|\theta_0|\cos(…)` was `correct` because only
+  the first three variables were ever sampled below zero
+  (`agreesAtNegativePoints` now takes each later variable negative in
+  turn).
+- **The exact-pin lint reads a point or a bracket vector by its members**
+  (`tools/lint/exact-pin.mjs`, with its test); it skipped every key with a
+  comma. One finished item failed it — 3.2's unit tangent vector
+  $\langle\tfrac13,\tfrac23,\tfrac23\rangle$ — and took "Enter exact
+  components." and a fresh blind solve (1 of 1); its old record is pruned.
+- **Rulings 328 and 329** (`calculus.md`): a check's one typing line under
+  its callout, and a footer that names the kind of exercise it splits. The
+  typing line is on all six calculus checks; the four finished ones gained
+  it with no item changed.
+- **`kc-run.md`** records the run in §5, the typing line in §1, the footer
+  rule in §2, and Volume 3's halves; `kc-prompts/checker.md` says where to
+  put the kink of a "differs past a point" case for a fast-growing key.
+
+### Volume 3's status
+
+- `data/openstax/source-lock.json`: `authoringStatus` is `complete`; the map
+  rebuilt, and `npm run source:verify` prints "calculus-volume-3: complete
+  — 7/7 chapters, 43/43 sections mapped". The upstream audit is
+  regenerated.
+- The cover lost its `authoring_status` line and its "This book is being
+  written" callout and gained "About this edition"; the shelf card no
+  longer says "Being written".
+- `AGENTS.md`, `README.md`, the source workflow, and `calculus.md` say the
+  same; `tools/source/openstax-source.test.mjs` asserts the lock and the
+  map complete. All three volumes of Calculus are complete: 20 chapters,
+  131 section pages (21 of them derived), six Knowledge Checks.
+
+### What the parent got wrong
+
+- **An hour on a probe case no ruling allows.** The pre-wave probe keyed
+  three vectors in i, j, k with no vector token and found `|y|` taken for
+  `y`; ruling 178 already says such a key is not read as a vector, and no
+  page has one. Two trial edits to the grader were made and reversed
+  before that was read. (One of them, the fourth-variable sampling, was
+  the right fix for a different key and came back when a checker found
+  that key.)
+- **A `git stash` in the shared tree**, to compare the grader with and
+  without a trial edit. It was restored at once and nothing was lost; the
+  comparison should have been made on a copy of the file.
+- **The first footer of the second check decided two options** (which
+  equation has a characteristic equation; that the fields have
+  potentials). Caught on the parent's own reading before assembly; ruling
+  329.
+
+### Costs
+
+Six authors 366k, 223k, 351k, 348k, 366k, and 358k tokens, one round each;
+six checkers 170k, 167k, 177k, 138k, 184k, and 187k; blind solvers 68k and
+65k, and 63k for the one re-keyed item of 3.2; the errata Clerk 146k; the
+status Clerk 78k — about 3.45 million, before the parent.
+
+### For Derek
+
+1. **The push.** Chapters 4 to 7, the two checks, and the status change
+   are committed on `main` and wait for him. Recommendation: look at the
+   two check pages and the cover, then push.
+2. **The cone "inverted" (5.6 on the second check)** is asked as the cone
+   the printed answer belongs to. The other sound choice was to keep the
+   source's word, place the vertex at the origin, and correct the key to
+   $\tfrac85.$ Recommendation: keep the page as it is — the source's stem
+   places no cone, so either is an addition, and this one keeps the
+   printed answer.
+3. **3.1 has one item on the first check** (the domain question), because
+   its two other keyed exercises cannot be asked. Recommendation: leave
+   it; rule 3's substitution is for a section with none.
+4. **A unit product typed with a dot** (`59.09\text{ N}\cdot\text{m}`)
+   is `incorrect` after a right number, where `Nm` and `N·m` are `unit`;
+   the field cannot produce the dotted form from the keyboard (letters
+   typed there are `invalid`, which costs nothing). Recommendation: take
+   it in the pass on the field already on his list.
+5. **Still open, none changed by this run**: the motorcycle example's
+   correction (keep), the field's reading of MathLive's model (keep), the
+   small Practice sets of 7.2 to 7.4 (leave), the Leibniz derivative
+   against a primed key (leave), and the site work on the field (one pass,
+   the root's help line first).
+
+### Next
+
+Calculus is finished. No run is queued on the math shelf; errata begin at
+5416 and rulings at 330.

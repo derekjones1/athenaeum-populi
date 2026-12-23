@@ -1998,12 +1998,20 @@ function negativesInScope(answerExpr) {
  * proved agreement; these can only refute it.
  */
 function agreesAtNegativePoints(vars, studentExpr, answerExpr) {
+  // Every sign pattern of the first three variables, then each later
+  // variable negative alone: with four letters the fourth was never
+  // negative, so `|\theta_0|\cos(\sqrt{g/L}\,t)` passed for
+  // `\theta_0\cos(\sqrt{g/L}\,t)` (Calculus Volume 3's second Knowledge
+  // Check, December 23, 2026).
   const patterns = 2 ** Math.min(vars.length, 3);
+  const signPatterns = [];
+  for (let signs = 1; signs < patterns; signs += 1) signPatterns.push(signs);
+  for (let j = 3; j < Math.min(vars.length, 30); j += 1) signPatterns.push(2 ** j);
   for (let i = 0; i < SAMPLE_POINTS.length; i += 1) {
-    for (let signs = 1; signs < patterns; signs += 1) {
+    for (const signs of signPatterns) {
       const assignment = {};
       vars.forEach((name, j) => {
-        const negative = j < 3 && ((signs >> j) & 1) === 1;
+        const negative = j < 30 && ((signs >> j) & 1) === 1;
         assignment[name] = (negative ? -1 : 1) * SAMPLE_POINTS[(i + 2 * j) % SAMPLE_POINTS.length];
       });
       // Each side is evaluated on its own: the engine may fold the
@@ -9591,7 +9599,10 @@ const GREEK_ARGUMENT = String.raw`(?:[a-zA-Z]|${GREEK_FUNCTION_LETTER})`;
 const GREEK_APPLICATION = String.raw`(${GREEK_FUNCTION_LETTER})\s*(?:_\{p+\})?\s*(?:\\left\s*)?\(\s*${GREEK_ARGUMENT}(?:\s*,\s*${GREEK_ARGUMENT})*\s*(?:\\right\s*)?\)`;
 const GREEK_APPLICATION_LABEL_RE = new RegExp(String.raw`^\s*${GREEK_APPLICATION}\s*=(?![=<>])`);
 const GREEK_APPLICATION_ONLY_RE = new RegExp(String.raw`^\s*${GREEK_APPLICATION}\s*$`);
-const writesGreek = (text, letter) => new RegExp(String.raw`${letter.replace(/\\/g, '\\\\')}(?![a-zA-Z])`).test(text);
+// A subscripted letter is another symbol: `\theta_0` in the answer is not the
+// label's `\theta`, so `\theta(t)=\theta_0\cos(…)` is the labelled answer. It
+// was `incorrect` (Calculus Volume 3's second Knowledge Check, December 23, 2026).
+const writesGreek = (text, letter) => new RegExp(String.raw`${letter.replace(/\\/g, '\\\\')}(?![a-zA-Z])(?!\s*_)`).test(text);
 /** The Greek letters the key being graded writes outside a leading label of its own: held for one outermost checkAnswer(). */
 let keyGreekLetters = '';
 const keyGreek = (answerRaw, accept) => [answerRaw, ...String(accept ?? '').split(';;')].filter((key) => typeof key === 'string' && key.includes('\\'))

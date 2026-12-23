@@ -2,7 +2,7 @@
 title: Multiple Integration
 description: Double and triple integrals over rectangular and general regions, in polar, cylindrical, and spherical coordinates, centers of mass and moments of inertia, and change of variables.
 source_chapter: "5"
-weight: 5
+weight: 6
 ---
 
 In this chapter we extend the concept of a definite integral of a single

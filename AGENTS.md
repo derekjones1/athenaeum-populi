@@ -50,11 +50,13 @@ chapters, two to three items per section, its calculation items re-asking
 worked examples) from `docs/briefs/chemistry/kc-run.md` under
 `docs/knowledge-check-playbook-chemistry.md`. Calculus Volume 1 is
 `complete` (six chapters, 45 sections, pinned December 13, 2026, under
-`content/math/calculus-volume-1/`, with two Knowledge Checks), and so is
+`content/math/calculus-volume-1/`, with two Knowledge Checks), and so are
 Calculus Volume 2 (seven chapters, 43 sections, pinned December 21, 2026,
 under `content/math/calculus-volume-2/`, with two Knowledge Checks; its
-first two chapters are derived from Volume 1's last two). Calculus Volume 3
-is `scaffolded` (pinned December 22, 2026);
+first two chapters are derived from Volume 1's last two) and Calculus
+Volume 3 (seven chapters, 43 sections, pinned December 22, 2026, under
+`content/math/calculus-volume-3/`, with two Knowledge Checks; its first
+chapter is derived from Volume 2's last);
 `docs/subjects/calculus.md` holds the volumes' source, how its CNXML maps
 to a page, and its rulings on item shapes (limits, infinite limits, sets
 that offer non-existence, table and graph readings, continuity classes,
@@ -96,9 +98,8 @@ campaign, the figure-alt passes, and their kit — are archived under
   Chemistry 2e, and `calculus-bundle` for Calculus Volumes 1, 2, and 3. Each lock entry carries a
   `contentPath`, so a book need not live under `content/math` (Biology 2e:
   `content/life-health-sciences/biology`). A book with
-  `authoringStatus: complete` — today every pinned book but Calculus
-  Volume 3, pinned December 22, 2026 (its sections that Volume 2 also holds
-  are derived pages, as Volume 2's from Volume 1:
+  `authoringStatus: complete` — today every pinned book (the sections two
+  Calculus volumes share are derived pages in the higher one:
   `node tools/source/calculus-shared.mjs`, `docs/subjects/calculus.md`
   "Source") —
   has a local page for every upstream numbered section, chapter parity

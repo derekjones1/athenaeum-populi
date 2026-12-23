@@ -2,7 +2,7 @@
 title: Second-Order Differential Equations
 description: Second-order linear equations, nonhomogeneous linear equations, applications, and series solutions of differential equations.
 source_chapter: "7"
-weight: 7
+weight: 8
 ---
 
 We have already studied the basics of differential equations, including

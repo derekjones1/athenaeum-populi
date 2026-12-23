@@ -378,7 +378,22 @@ test('Calculus Volume 2 is pinned: its first two sections are Volume 1\'s module
   }
 });
 
-test('Calculus Volume 3 is pinned and begun: its first chapter is Volume 2\'s last, mapped once in each book', () => {
+test('the Calculus Volume 3 book is mapped complete, every upstream section authored', () => {
+  assert.equal(loadSourceLock(repositoryRoot).books.get('calculus-volume-3').authoringStatus, 'complete');
+  const result = verifyCommittedSourceMap(repositoryRoot);
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.map.books['calculus-volume-3'], {
+    bundle: 'calculus-bundle',
+    contentPath: 'content/math/calculus-volume-3',
+    authoringStatus: 'complete',
+    upstreamChapters: 7,
+    upstreamSections: 43,
+    localChapters: 7,
+    mappedSections: 43,
+  });
+});
+
+test('Calculus Volume 3 is pinned: its first chapter is Volume 2\'s last, mapped once in each book', () => {
   const lock = loadSourceLock(repositoryRoot);
   assert.equal(lock.books.get('calculus-volume-3').bundleKey, 'calculus-bundle');
   assert.equal(lock.books.get('calculus-volume-3').contentPath, 'content/math/calculus-volume-3');

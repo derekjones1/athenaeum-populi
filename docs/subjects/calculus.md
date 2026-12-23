@@ -10,8 +10,9 @@ Volume 2 made (December 13, 14, 20, and 21, 2026; the
 narrative is in `docs/history/math.md`). Volume 1 is complete (December
 21, 2026: six chapters, 45 sections, two Knowledge Checks), so these rules
 govern edits and re-reviews of its pages (`docs/re-review/README.md`) and
-are the template for Volumes 2 and 3. Where this file and `math.md` differ, this file
-wins. A chapter is run from `docs/briefs/calculus/run.md`, and a
+are the template for Volumes 2 and 3. Volume 3 is complete (December 23,
+2026: seven chapters, 43 sections, two Knowledge Checks). Where this file and
+`math.md` differ, this file wins. A chapter is run from `docs/briefs/calculus/run.md`, and a
 volume's Knowledge Checks from `docs/briefs/calculus/kc-run.md`, whose
 `kc-prompts/author.md` holds the rules a calculus check adds to these.
 
@@ -72,9 +73,9 @@ volume's Knowledge Checks from `docs/briefs/calculus/kc-run.md`, whose
   (December 22, 2026), so its pages are edited and re-reviewed under
   `docs/re-review/README.md`; its PDF index is the printed folio plus 8.
 - Volume 3 (`content/math/calculus-volume-3/`, pinned December 22, 2026,
-  seven chapters, 43 sections) has every chapter authored (Chapter 7,
-  December 23, 2026) and stays `scaffolded` until its two Knowledge Checks
-  are; its PDF index is the printed folio plus 8.
+  seven chapters, 43 sections, two Knowledge Checks) is `complete`
+  (December 23, 2026), so its pages are edited and re-reviewed under
+  `docs/re-review/README.md`; its PDF index is the printed folio plus 8.
 
 ## The CNXML, element by element
 
@@ -474,7 +475,9 @@ author writes nothing for it.
     an error on this book since December 20, 2026: a
     `decimal-or-fraction` fill-in keyed with such a fraction and no
     "exact" in its stem; a stem that asks for an expression is exempt,
-    3.1's average velocity keyed $\tfrac13$); an exact key holding $\pi$ takes `no-like-terms` (with
+    3.1's average velocity keyed $\tfrac13$; a point or a bracket vector
+    is read by its members since December 23, 2026, when a centre of mass
+    keyed $(\tfrac{8}{15},\tfrac{8}{15})$ passed without the word); an exact key holding $\pi$ takes `no-like-terms` (with
     no form a half-worked line grades `correct`) where it is a sum or a
     quotient ($10-2\pi,$ $\tfrac{2}{3\pi}$), and `single-term` where it is
     a multiple of $\pi$ ($2\pi,$ $12\pi R^2$), since `no-like-terms` takes
@@ -4079,6 +4082,22 @@ author writes nothing for it.
        tables, every cell as printed; 7.2's title is a bold line above its
        table, which the end-matter lint lets by ("Gates"). The class-less notes and the four
        `problem-solving` notes follow the CNXML table as it stands.
+
+328. **A Knowledge Check's typing line** (Volume 3's two checks, December
+     23, 2026). A check has no hints, so ruling 308's pair stands ONCE, in
+     italics, under the page's callout: "*Typing an answer: type an
+     exponent of more than one character in parentheses. When the cursor is
+     still inside an exponent, a subscript, a square root, or a fraction
+     and you want to go on, press the right-arrow key until it is back on
+     the main line.*" All six calculus checks carry it. Ruling 178's vector
+     line and a line for a subscripted or Greek letter stand once each,
+     above the page's first item that needs them; a later block does not
+     repeat one.
+329. **A check's footer names the kind of exercise it splits, not the one**,
+     where naming it would decide an option: "the exercises that classify
+     a differential equation … its characteristic equation, where the
+     source's instruction calls for one", never the equation that has one
+     (`kc-run.md` §2).
 
 ## Figures
 
