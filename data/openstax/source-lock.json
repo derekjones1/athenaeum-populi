@@ -211,6 +211,31 @@
           "authoringStatus": "complete"
         }
       }
+    },
+    "university-physics-bundle": {
+      "repository": "https://github.com/openstax/osbooks-university-physics-bundle",
+      "gitUrl": "https://github.com/openstax/osbooks-university-physics-bundle.git",
+      "branch": "main",
+      "commit": "12ebc76dc68a2026b8f6a7b876234d438568836d",
+      "commitDate": "2026-12-08T21:45:31Z",
+      "sourceDir": "sources/openstax/osbooks-university-physics-bundle",
+      "moduleScope": "mapped-collections",
+      "license": {
+        "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+        "spdx": "CC-BY-NC-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "books": {
+        "physics-1": {
+          "sourceSlug": "university-physics-volume-1",
+          "collectionId": "col12031",
+          "collectionPath": "collections/university-physics-volume-1.collection.xml",
+          "contentPath": "content/physical-sciences/physics-1",
+          "authoredBaselineCommit": "4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8",
+          "authoredBaselineConfidence": "inferred-from-local-pdf-metadata",
+          "authoringStatus": "scaffolded"
+        }
+      }
     }
   }
 }

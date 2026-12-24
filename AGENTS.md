@@ -65,7 +65,12 @@ proofs and the $\delta$ a proof chooses, domains and ranges in interval
 notation, closed classes, graphs to draw or recognize) on top of
 `docs/subjects/math.md`; a chapter is run from `docs/briefs/calculus/run.md`
 with the briefs beside it, on `main`, and a Knowledge
-Check from `docs/briefs/calculus/kc-run.md`. Dated
+Check from `docs/briefs/calculus/kc-run.md`. University Physics Volume 1
+is `scaffolded` (two units, 17 chapters, 99 sections, pinned December 23,
+2026, under `content/physical-sciences/physics-1/`; the site calls the
+three volumes Physics 1, 2, and 3): no section is authored, and
+`docs/subjects/physics.md` records the scan, the decisions that are open,
+and the engine and gate work that precedes its pilot. Dated
 narrative — retrospectives, per-chapter logs, closed programmes — lives in
 `docs/history/`, one file per playbook; the playbooks keep only what is
 operative. Closed programmes that no run reads any more — the re-review
@@ -96,10 +101,13 @@ campaign, the figure-alt passes, and their kit — are archived under
   Microbiology, `anatomy-physiology` for Anatomy and Physiology 2e (those
   two are single-book repositories, e.g. `osbooks-microbiology`, so
   their keys have no `-bundle` suffix), `chemistry-bundle` for
-  Chemistry 2e, and `calculus-bundle` for Calculus Volumes 1, 2, and 3. Each lock entry carries a
+  Chemistry 2e, `calculus-bundle` for Calculus Volumes 1, 2, and 3, and
+  `university-physics-bundle` for University Physics Volume 1 (book key
+  `physics-1`). Each lock entry carries a
   `contentPath`, so a book need not live under `content/math` (Biology 2e:
   `content/life-health-sciences/biology`). A book with
-  `authoringStatus: complete` — today every pinned book (the sections two
+  `authoringStatus: complete` — today every pinned book but Physics 1,
+  which is `scaffolded` (the sections two
   Calculus volumes share are derived pages in the higher one:
   `node tools/source/calculus-shared.mjs`, `docs/subjects/calculus.md`
   "Source") —

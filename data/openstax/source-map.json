@@ -29,6 +29,10 @@
     "calculus-bundle": {
       "repository": "https://github.com/openstax/osbooks-calculus-bundle",
       "commit": "a1d4e43b56e53f7022f9eb04f727ee3b7d2c3ea3"
+    },
+    "university-physics-bundle": {
+      "repository": "https://github.com/openstax/osbooks-university-physics-bundle",
+      "commit": "12ebc76dc68a2026b8f6a7b876234d438568836d"
     }
   },
   "books": {
@@ -295,6 +299,46 @@
       "upstreamSections": 43,
       "localChapters": 7,
       "mappedSections": 43
+    },
+    "physics-1": {
+      "bundle": "university-physics-bundle",
+      "contentPath": "content/physical-sciences/physics-1",
+      "authoringStatus": "scaffolded",
+      "upstreamChapters": 17,
+      "upstreamSections": 99,
+      "localChapters": 0,
+      "mappedSections": 0,
+      "units": [
+        {
+          "index": 1,
+          "title": "Mechanics",
+          "chapters": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "index": 2,
+          "title": "Waves and Acoustics",
+          "chapters": [
+            15,
+            16,
+            17
+          ]
+        }
+      ]
     }
   },
   "sections": [

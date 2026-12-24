@@ -15,6 +15,7 @@
 - `anatomy-physiology` — [https://github.com/openstax/osbooks-anatomy-physiology](https://github.com/openstax/osbooks-anatomy-physiology), review target `5ae32b3f4bc24ed003e91dc38bf47dba80751044`
 - `chemistry-bundle` — [https://github.com/openstax/osbooks-chemistry-bundle](https://github.com/openstax/osbooks-chemistry-bundle), review target `cf857abfecc7af366e67bd5cee1cc85f6d26e6c7`
 - `calculus-bundle` — [https://github.com/openstax/osbooks-calculus-bundle](https://github.com/openstax/osbooks-calculus-bundle), review target `a1d4e43b56e53f7022f9eb04f727ee3b7d2c3ea3`
+- `university-physics-bundle` — [https://github.com/openstax/osbooks-university-physics-bundle](https://github.com/openstax/osbooks-university-physics-bundle), review target `12ebc76dc68a2026b8f6a7b876234d438568836d`
 
 ## Coverage
 
@@ -39,6 +40,7 @@
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
+- physics-1 (`university-physics-bundle`): `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8` — scaffolded, no sections mapped yet
 
 ## Changed mapped sections
 

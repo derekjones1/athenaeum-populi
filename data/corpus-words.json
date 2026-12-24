@@ -65,7 +65,8 @@
     "docs/subjects/chemistry.md": 45919,
     "docs/subjects/life-sciences.md": 12273,
     "docs/subjects/math.md": 15364,
-    "docs/subjects/microbiology.md": 4610
+    "docs/subjects/microbiology.md": 4610,
+    "docs/subjects/physics.md": 2156
   },
   "uncounted": {
     "docs/history/": "the dated narrative of each run; no agent reads it before working, and text cut from an operative document lands here",

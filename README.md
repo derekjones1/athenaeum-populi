@@ -41,7 +41,7 @@ Follow [docs/authoring-playbook.md](docs/authoring-playbook.md) — the
 subject-neutral core — plus the subject playbook under
 [docs/subjects/](docs/subjects/) for the book (`math.md`, plus `calculus.md` for the Calculus volumes, or `life-sciences.md`
 plus the book's own `biology.md` / `microbiology.md` / `anatomy-physiology.md`,
-or `chemistry.md`) for
+or `chemistry.md`, or `physics.md`) for
 sections, and the subject's knowledge-check playbook —
 [docs/knowledge-check-playbook-math.md](docs/knowledge-check-playbook-math.md),
 [docs/knowledge-check-playbook-life-sciences.md](docs/knowledge-check-playbook-life-sciences.md),
@@ -52,7 +52,8 @@ hierarchy Subject → Book → Chapter → Section.
 
 Every book — the four OpenStax algebra and precalculus books, Calculus
 Volumes 1, 2, and 3, Biology 2e, OpenStax Microbiology, Anatomy and Physiology 2e, and
-Chemistry 2e, all complete — has a pinned,
+Chemistry 2e, all complete, and University Physics Volume 1 (Physics 1 on
+the site), pinned and not yet authored — has a pinned,
 report-only source reconciliation workflow. See
 [docs/source/openstax-source-workflow.md](docs/source/openstax-source-workflow.md) before
 changing a book. `npm run source:verify` checks the committed section map

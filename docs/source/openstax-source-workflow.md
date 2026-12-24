@@ -48,6 +48,13 @@ reviewed commit. Every book belongs to exactly one bundle.
   from the lower's, never authored twice
   (`node tools/source/calculus-shared.mjs`; `docs/subjects/calculus.md`,
   "Source").
+- [`openstax/osbooks-university-physics-bundle`](https://github.com/openstax/osbooks-university-physics-bundle)
+  — University Physics Volume 1, which the site calls Physics 1 (book key
+  `physics-1`). The bundle also ships Volumes 2 and 3, so the checkout is
+  scoped to the Volume 1 collection (`moduleScope: "mapped-collections"`,
+  124 modules: a preface, 17 chapter introductions, 99 numbered sections,
+  and seven appendices). The preface and the appendices are the same
+  modules in all three volumes; no chapter is shared.
 
 Books carry an `authoringStatus`. `complete` means every upstream numbered
 section is authored locally and chapter-by-chapter parity is enforced;
@@ -56,7 +63,8 @@ pages are still being written, so parity is only checked for what exists,
 and `build-map`/`verify-map` print the partial count on the book's own line
 (`k/N chapters, k/N sections mapped`), never folded silently into a
 "0 errors" run. Eleven books are `complete` (Calculus Volume 3 was the last, on
-December 23, 2026; pinned December 22, 2026). Chemistry 2e is the first book whose appendices are
+December 23, 2026; pinned December 22, 2026); University Physics Volume 1
+is `scaffolded`, pinned December 23, 2026. Chemistry 2e is the first book whose appendices are
 mapped (`verify-map` prints the count on its line).
 
 Every book's lock entry also carries a `contentPath` (for example
@@ -254,6 +262,21 @@ the pin is newer than the PDF and `npm run source:history -- --bundle
 calculus-bundle` shows what the PDF lacks. The collection is flat (six
 chapters, no units). Its practice prompts are `note class="checkpoint"`,
 which the audit reads as it reads the algebra books' `note.try`. Its three appendices are not mapped.
+
+## University Physics Volume 1 (Physics 1)
+
+OpenStax University Physics Volume 1 was pinned on December 23, 2026 at
+`12ebc76dc68a2026b8f6a7b876234d438568836d` (the upstream head of that day,
+December 8, 2026) in the `university-physics-bundle`, and is `scaffolded`:
+its cover, `content/physical-sciences/physics-1/_index.md`, lists the 17
+chapters of its two units under Planned contents, and `verify-map` prints
+its partial count on the `physics-1` line. Its
+`authoredBaselineCommit` is `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8`
+(April 27, 2026), the last upstream commit of the build day of the local
+`sources/Physical Science/university-physics-volume-1_-_WEB.pdf`, and the
+PDF was checked to hold that commit's one change. The pin is newer than the
+PDF, so `npm run source:history -- --bundle university-physics-bundle` shows
+what the PDF lacks. Its subject playbook is `docs/subjects/physics.md`.
 
 ## Precalculus 2e
 

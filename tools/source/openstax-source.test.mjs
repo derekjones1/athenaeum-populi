@@ -191,10 +191,10 @@ test('every mapped module id is collected for a collection-scoped sparse checkou
 
 test('the source lock pins one upstream bundle per book', () => {
   const lock = loadSourceLock(repositoryRoot);
-  assert.deepEqual(lock.bundleKeys, ['prealgebra-bundle', 'college-algebra-bundle', 'biology-bundle', 'microbiology', 'anatomy-physiology', 'chemistry-bundle', 'calculus-bundle']);
+  assert.deepEqual(lock.bundleKeys, ['prealgebra-bundle', 'college-algebra-bundle', 'biology-bundle', 'microbiology', 'anatomy-physiology', 'chemistry-bundle', 'calculus-bundle', 'university-physics-bundle']);
   assert.deepEqual(
     [...lock.books.keys()].sort(),
-    ['anatomy-physiology', 'biology', 'calculus-volume-1', 'calculus-volume-2', 'calculus-volume-3', 'chemistry', 'elementary-algebra', 'intermediate-algebra', 'microbiology', 'precalculus', 'prealgebra'].sort(),
+    ['anatomy-physiology', 'biology', 'calculus-volume-1', 'calculus-volume-2', 'calculus-volume-3', 'chemistry', 'elementary-algebra', 'intermediate-algebra', 'microbiology', 'physics-1', 'precalculus', 'prealgebra'].sort(),
   );
   for (const [book, config] of lock.books) {
     assert.ok(lock.bundles[config.bundleKey], `${book} resolves to a declared bundle`);
@@ -238,6 +238,13 @@ test('the source lock pins one upstream bundle per book', () => {
   assert.equal(lock.books.get('calculus-volume-1').contentPath, 'content/math/calculus-volume-1');
   assert.equal(lock.books.get('calculus-volume-1').authoringStatus, 'complete');
   assert.equal(lock.bundles['calculus-bundle'].moduleScope, 'mapped-collections');
+  // University Physics Volume 1, on the site as Physics 1: pinned December
+  // 23, 2026. Its upstream repository also ships Volumes 2 and 3, so the
+  // checkout is scoped to the Volume 1 collection.
+  assert.equal(lock.books.get('physics-1').bundleKey, 'university-physics-bundle');
+  assert.equal(lock.books.get('physics-1').sourceSlug, 'university-physics-volume-1');
+  assert.equal(lock.books.get('physics-1').contentPath, 'content/physical-sciences/physics-1');
+  assert.equal(lock.bundles['university-physics-bundle'].moduleScope, 'mapped-collections');
 });
 
 test('loadSourceLock rejects a book missing contentPath, naming the book', () => {
@@ -307,6 +314,7 @@ test('committed provenance maps all 1023 local sections exactly once', () => {
     microbiology: 'microbiology',
     'anatomy-physiology': 'anatomy-physiology',
     chemistry: 'chemistry-bundle',
+    'physics-1': 'university-physics-bundle',
   };
   for (const entry of result.map.sections) {
     assert.equal(entry.bundle, bundleForBook[entry.book], `${entry.localPath} is attributed to its pinned bundle`);
@@ -327,7 +335,7 @@ test('the Precalculus book is mapped complete, every upstream section authored',
   });
   assert.deepEqual(
     Object.keys(result.map.bundles).sort(),
-    ['anatomy-physiology', 'biology-bundle', 'calculus-bundle', 'chemistry-bundle', 'college-algebra-bundle', 'microbiology', 'prealgebra-bundle'],
+    ['anatomy-physiology', 'biology-bundle', 'calculus-bundle', 'chemistry-bundle', 'college-algebra-bundle', 'microbiology', 'prealgebra-bundle', 'university-physics-bundle'],
   );
 });
 
@@ -409,6 +417,23 @@ test('Calculus Volume 3 is pinned: its first chapter is Volume 2\'s last, mapped
   for (const key of ['calculus-volume-2', 'calculus-volume-3']) {
     assert.equal(new Set(modulesOf(key)).size, modulesOf(key).length, `${key} maps each module once`);
   }
+});
+
+test('Physics 1 is pinned and scaffolded: two units, seventeen chapters, no section mapped yet', () => {
+  // University Physics Volume 1, pinned December 23, 2026. The counts are the
+  // pinned collection's; `localChapters` and `mappedSections` rise with the
+  // pilot, and this test is rewritten when the status changes.
+  const lock = loadSourceLock(repositoryRoot);
+  assert.equal(lock.books.get('physics-1').authoringStatus, 'scaffolded');
+  const result = verifyCommittedSourceMap(repositoryRoot);
+  assert.deepEqual(result.errors, []);
+  const book = result.map.books['physics-1'];
+  assert.equal(book.bundle, 'university-physics-bundle');
+  assert.equal(book.contentPath, 'content/physical-sciences/physics-1');
+  assert.equal(book.authoringStatus, 'scaffolded');
+  assert.equal(book.upstreamChapters, 17);
+  assert.equal(book.upstreamSections, 99);
+  assert.deepEqual(book.units.map((unit) => unit.title), ['Mechanics', 'Waves and Acoustics']);
 });
 
 test('the Anatomy and Physiology book is pinned and complete, its authored chapters mapped', () => {
