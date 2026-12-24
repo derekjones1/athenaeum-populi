@@ -5396,7 +5396,11 @@ reads `correct`; three new ones were typed in Chrome.
    1,540 labels on 103 pages, three quarters of them in Precalculus.
    Recommendation: the same pass, as a run of its own, and the lint's scope
    widened to `content/math/` with it.
+   **Deferred by Derek, December 23, 2026:** the slant is typographic, no
+   label is wrong, and it holds neither Calculus nor the next book. The lint
+   stays at the three Calculus volumes until the pass is run.
 
 ### Next
 
-No run is queued on the math shelf. Errata begin at 5420 and rulings at 333.
+Calculus Volumes 1 to 3 are complete. No run is queued on the math shelf.
+Errata begin at 5420 and rulings at 333.
