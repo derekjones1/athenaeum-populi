@@ -1302,6 +1302,11 @@ html:not(.dark) .content [class~="hx:bg-blue-100"] a:not(:where([class~="not-pro
    that left a one-line equation in a box three lines tall. */
 .content .ap-equation-box .katex-display,
 .content .ap-titled-box .katex-display { margin: 0.5em 0; }
+/* In a titled box a display stands between paragraphs, and a paragraph
+   brings the theme's 1.5rem above it: 8px over the equation and 24px under
+   it (Physics 1 §2.4's readers, December 24, 2026). One space on both sides. */
+.content .ap-titled-box > .katex-display { margin: 0.75rem 0; }
+.content .ap-titled-box > .katex-display + p { margin-top: 0.75rem; }
 /* A link in a titled box takes the info callout's darker blue on the light
    ground (above): the theme's link blue is too light on blue-100. */
 html:not(.dark) .content .ap-titled-box a { color: #1e40af; }

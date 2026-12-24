@@ -60,7 +60,7 @@
           {{- /* A straight quote here is an apostrophe or a closing quote
                ("$b$'s"); markdownify would have curled it, so it is curled
                by hand. */ -}}
-          {{- with findRE (printf `^(?:%s)?[.,;:?!)’”']*` $re.value) (index $parts (add $i 1)) 1 -}}
+          {{- with findRE (printf `^(?:%s)?[.,;:?!)’”'-]*` $re.value) (index $parts (add $i 1)) 1 -}}
             {{- $glued = index . 0 -}}
           {{- end -}}
         {{- end -}}

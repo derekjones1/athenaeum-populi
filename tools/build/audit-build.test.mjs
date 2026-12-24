@@ -134,6 +134,7 @@ test('build audit: content images, duplicated chrome, and missing no-JavaScript 
     for (const [html, why] of [
       [`<p>The measure is ${K}. Next.</p>`, 'a period after bare inline math'],
       [`<p>Like ${K}, it is.</p>`, 'a comma'],
+      [`<p>The ${K}-axis.</p>`, 'the hyphen of a compound word'],
       [`<p>(Here ${K})</p>`, 'a closing bracket'],
       [`<p>All of ${K}&rsquo;s terms.</p>`, 'an apostrophe'],
       [`<p>About <span class=ap-math-keep>${K}</span>.</p>`, 'a number in scientific notation outside the glue span'],
@@ -155,6 +156,7 @@ test('build audit: content images, duplicated chrome, and missing no-JavaScript 
       [`<p>About <span class=ap-math-keep>${K}</span> grams.</p>`, 'a kept number with a word after it'],
       [`<p>Then <span class=ap-math-glue><span class=ap-math-label>(ii) </span>${K};</span> next.</p>`, 'glued behind a label'],
       [`<p>So <span class=ap-math-glue>${K} = 180.5 kJ;</span> next.</p>`, 'glued with its value'],
+      [`<p>The <span class=ap-math-glue>${K}-</span>axis.</p>`, 'glued with the hyphen of its compound word'],
       [`<p>The volume <span class=ap-math-glue>(${K})</span>.</p>`, 'glued between its brackets'],
       [`<p>The volume <span class=ap-math-glue>(${K}</span> and more).</p>`, 'glued behind an opening bracket alone'],
       [`<p>Read <span class=ap-math-glue>&ldquo;<span class=ap-math-keep>${K}</span>&rdquo;</span> aloud.</p>`, 'quotes around a scientific-notation span'],

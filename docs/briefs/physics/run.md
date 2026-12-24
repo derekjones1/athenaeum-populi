@@ -155,6 +155,11 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
   path — nothing else about the page. A prompt that names the live page
   invites opening it first: the pilot's first checker of Section 2.2 did, and
   its reading was not blind.
+  **The prompt names `$SP/run-facts.md` only in the "open after solving"
+  file**: the run facts print the keys the parent decided. The checker of the
+  Chapter 2 Review page was handed the run facts in its prompt, opened them
+  before solving, and its match of all twenty keys was not a blind one; the
+  blind solve was that page's one cold reading.
 - **Rulings round 1**: the checker's findings, ruled by the parent into
   `$SP/rulings-N.M.md` and sent to the page's author. **Two findings are HELD
   out of it: a false statement in the body, and a worked example that does
@@ -190,6 +195,20 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
 - **Rewritten hints, stems, Source notes, and footers are read once more** by
   a checker who wrote none of them (`$SP/fix-check.md`, report
   `$SP/fix-check-chNN.md`), before the solve.
+  It reads each footer against the page's `textin` keys: Chapter 2's found
+  the word "torque", a text item's key, in Section 2.4's footer, which
+  `verify-section` passes.
+- **A Source note the parent adds goes after a figure the paragraph points
+  at, never between them, and links a section whose page exists** (both are
+  lints; a note added at close-out met both).
+- **A bracketed product in a stem is braced** —
+  `${(\vec{\mathbf{A}} \times \vec{\mathbf{F}})} \cdot \vec{\mathbf{D}}$` —
+  so that KaTeX cannot break the line inside the bracket (the render reader
+  of Section 2.4 saw three such breaks on a phone). Braces change the item's
+  hash and nothing a gate reads.
+- **A stem that asks for a vector in compass words names both axes** ("with
+  the $x$-axis to the east and the $y$-axis to the north"), where the source
+  names one: the blind solver flagged the one stem that did not.
 - **`npm run verify:replay` before the solve.** A sound coincidence — a stem's
   7.2-km leg inside a drawing's allowance around 7.3 — is the parent's entry
   in `SOUND_COINCIDENCES`, with its reason, once the stem is final.

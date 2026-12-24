@@ -123,7 +123,7 @@ import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
 import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
 import {
-  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, askedMeasures, closingMeasure, letteredAnswer, listedReply, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked,
+  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, askedMeasures, closingMeasure, exactValues, letteredAnswer, listedReply, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked,
 } from '../lib/keyed-units.mjs';
 
 /** A page question must share this much of a source problem's vocabulary to
@@ -3482,6 +3482,16 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     key: '\\left|A-B\\right|',
     sourcePrint: 'zero',
     reason: 'the answer to Conceptual Question 5 gives the minimum magnitude of the resultant of two vectors as "zero"; for two given magnitudes the resultant is smallest when the vectors are antiparallel, |A − B|, and that is zero only when the magnitudes are equal, as the module\'s next keyed answer says (two vectors of different magnitudes cannot add to zero), so the minimum-magnitude fill-in keys |A − B|',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/02-vectors/03-algebra-of-vectors.md',
+    exercise: 'fs-id1167132465129',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5465,
+    key: '-12',
+    sourcePrint: '12.278',
+    reason: 'the answer to Problem 61(a) prints R_B = (12.278 î + 7.089 ĵ + 2.500 k̂) km; the Boeing moves 30° north of west, so with x to the east its x-component is −(2.500/tan 10°) cos 30° = −12.279 km, and the source\'s own part (b), 23.131 km, needs the negative value, so the fill-in for that component keys −12 at two significant figures',
   },
 ]);
 
@@ -7481,6 +7491,11 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
       : entry.kind === 'point' && entry.members.every((member) => member.numeral)));
     const final = all.some((entry) => !entry.step) ? all.filter((entry) => !entry.step) : all;
     if (!final.length) {
+      // A vector the source answers with a bare "0" ("B̂ × B", 2.4's printed
+      // 67(h)) is the zero vector, and no other.
+      if (listed.kind === 'vector' && quantities.length === 1 && quantities[0].kind === 'number' && !quantities[0].unit && quantities[0].numeral.mantissa === 0n) {
+        return members.every((member) => member.mantissa === 0n) ? { status: 'confirmed', exercise } : differs(`${keys}, and ${answers}: the zero vector`);
+      }
       if (!quantities.some((entry) => entry.kind === 'expression')) return uncompared(`it prints no ${listed.kind === 'vector' ? 'vector in unit vectors' : 'point'} the gate can read`);
     } else {
       const own = byName(final);
@@ -7527,6 +7542,16 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
   }
 
   const key = keyNumeral(item.answer);
+  // The one value a source leaves as a multiple of π or a radical ("5 π m",
+  // Chapter 2's printed 79(b)), keyed as a measured number: its value at the
+  // figures the key declares, in the unit the closing names.
+  const exact = key && figures !== null && !quantities.some((entry) => ['number', 'vector', 'point'].includes(entry.kind)) ? exactValues(unit.measured) : [];
+  if (exact.length === 1) {
+    const [{ numeral, unit: theirs }] = exact;
+    if (asked && theirs && theirs !== asked) return differs(`${keys} under a closing that asks ${unitPrint(asked)}, and ${answers}, in ${unitPrint(theirs)}`);
+    if (!atOtherFigures(numeral, key, figures)) return differs(`${keys}, and ${answers}, which is ${Number(`${numeral.negative ? '-' : ''}${numeral.mantissa}e${numeral.exponent}`).toPrecision(figures + 2)}`);
+    return footer ? otherFigures(numeral.printed) : { status: 'confirmed', exercise };
+  }
   if (!key || (!quantities.some((entry) => ['number', 'vector', 'point'].includes(entry.kind)) && quantities.length)) {
     const expressions = quantities.filter((entry) => entry.tex && /[A-Za-z\\\d]/.test(entry.tex) && !/(?<![\\A-Za-z{_])[A-Za-z]{3,}/.test(entry.tex));
     if (!expressions.length) return uncompared('it prints no expression the gate can read');

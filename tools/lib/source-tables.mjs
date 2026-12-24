@@ -267,7 +267,7 @@ function mathScripts(text) {
 export function pageSkeleton(cell, { marks = false, scripts = false } = {}) {
   let text = scripts ? chemistryScripts(cell)
     .replace(/<br\s*\/?>/gi, BREAK).replace(/<sup>/gi, RAISE).replace(/<sub>/gi, LOWER).replace(/<\/su[bp]>/gi, CLOSE)
-    .replace(/\\\\/g, BREAK) : cell;
+    .replace(/\\\\(?:\[\d+pt\])?/g, BREAK) : cell;
   text = text
     .replace(/<br\s*\/?>/gi, ' ')
     .replace(/\\([|[\]])/g, '$1')
@@ -277,11 +277,11 @@ export function pageSkeleton(cell, { marks = false, scripts = false } = {}) {
   // Math: arrows and words first (mhchem's `->` and `<=>`), then the
   // typesetting. `\frac{1}{2}` and mhchem's `1/2` are both `1/2`.
   // An `aligned` display is lines of one cell, as the source's `<m:mtable>`
-  // is: its frame, row breaks and alignment points are typesetting.
+  // is: its frame, row breaks (`\\[14pt]` too) and alignment points are typesetting.
   text = text
     .replace(/\\(?:begin|end)\{(?:aligned|gathered)\}/g, '')
     .replace(/\\begin\{cases\}/g, scripts ? `${CASES}${BREAK}` : CASES).replace(/\\end\{cases\}/g, '')
-    .replace(/\\\\/g, ' ')
+    .replace(/\\\\(?:\[\d+pt\])?/g, ' ')
     .replace(/<=>/g, '⇌')
     .replace(/-->|->/g, '→')
     .replace(/\\(?:text|ce|mathrm|mathit|textit|pu)\s*\{/g, '{')

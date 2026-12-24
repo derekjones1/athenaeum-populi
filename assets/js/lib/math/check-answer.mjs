@@ -8383,10 +8383,10 @@ const FORM_PHRASES = {
   'circle-standard-form': 'in standard form, with the squared binomials on the left and the squared radius on the right',
   'exponential-form': 'in exponential form, with no logarithm left: the logarithm\'s base, raised to its value, equals its argument',
   'logarithmic-form': 'in logarithmic form: the logarithm, to the power\'s base, of the number equals the exponent',
-  'base-e': 'with $e$ as the base',
-  'exponential-model': 'as one exponential model, $ab^x$ or $ae^{kx}$, with every number in it worked out',
+  'base-e': 'with e as the base',
+  'exponential-model': 'as one exponential model, ab^x or ae^(kx), with every number in it worked out',
   'expanded-logarithms': 'as a sum of logarithms of single numbers and variables',
-  'natural-log': 'with natural logarithms ($\\ln$) only',
+  'natural-log': 'with natural logarithms (ln) only',
   'evaluated-trig': 'as an exact value, with the trigonometric function evaluated',
   'single-trig-function': 'as a single trigonometric function',
   'no-trig-products': 'as a sum of single trigonometric functions, with no product or power of them left',
@@ -8395,11 +8395,11 @@ const FORM_PHRASES = {
   translation: 'as the sentence reads: the same numbers and operations, in the order the words give them',
   degrees: 'in degrees, with the degree symbol',
   radians: 'in radians, not degrees',
-  differential: 'as a differential, an expression multiplied by the differential of its variable, such as $dx$',
-  'plus-constant': 'as a general antiderivative, ending in $+C$',
-  'general-solution': 'as a general solution, with one arbitrary constant $C$',
+  differential: 'as a differential, an expression multiplied by the differential of its variable, such as dx',
+  'plus-constant': 'as a general antiderivative, ending in +C',
+  'general-solution': 'as a general solution, with one arbitrary constant C',
   'component-form': 'in component form, its components listed between angle brackets',
-  'unit-vector-form': 'in terms of the standard unit vectors $\\mathbf{i}$, $\\mathbf{j}$, $\\mathbf{k}$',
+  'unit-vector-form': 'in terms of the standard unit vectors i, j, k',
 };
 
 export function describeAnswerForm(spec) {
@@ -8656,7 +8656,24 @@ export function describeIncorrectFeedback(studentRaw, spec, answerRaw, { tableEx
   return NEAR_MISS_FEEDBACK + (lastDigit >= 1 ? nearMissTableSentence(tableExample || undefined) : '');
 }
 
-export function describeFormFeedback(studentRaw, spec, answerRaw) {
+/**
+ * The key a `form` verdict is about: the item's own, unless that one alone
+ * does not give `form` and an accepted key does. The sentence was always
+ * written against the item's key, so `(4.0,-3.0)`, which is the accepted
+ * twin `\langle 4.0,-3.0\rangle` in parentheses, was told to write two
+ * significant figures, which it has, and not that parentheses name a point
+ * (Physics 1's Chapter 2 Review, December 24, 2026).
+ */
+function keyOfFormVerdict(studentRaw, answerRaw, spec, { accept, ...rest } = {}) {
+  const members = acceptedKeys(accept);
+  if (answerRaw === undefined || members.length === 0) return answerRaw;
+  const gives = (key) => checkAnswer(studentRaw, key, { ...rest, form: spec }) === 'form';
+  return gives(answerRaw) ? answerRaw : members.find(gives) ?? answerRaw;
+}
+
+/** `options` are the item's own (mode, question, variables, accept), as checkAnswer takes them. */
+export function describeFormFeedback(studentRaw, spec, answerRaw, options = {}) {
+  answerRaw = keyOfFormVerdict(studentRaw, answerRaw, spec, options);
   studentRaw = withoutDerivativeLabels(readKeyboard(studentRaw, answerRaw), answerRaw, spec);
   // A unit after a constant is no part of what its form sentence is about.
   studentRaw = (answerRaw === undefined ? null : constantWithUnit(studentRaw, answerRaw))?.value ?? studentRaw;
@@ -8682,13 +8699,14 @@ export function describeFormFeedback(studentRaw, spec, answerRaw) {
   if (operator === 'limit') return UNEVALUATED_LIMIT_FEEDBACK;
   if (operator === 'series') return UNEVALUATED_SERIES_FEEDBACK;
   // Against a number key the integral keeps the letter sentence it had.
-  if (operator === 'integral') return letterAgainstNumberKey(studentRaw, answerRaw, { form: spec }) ? NUMBER_KEY_FEEDBACK : UNEVALUATED_INTEGRAL_FEEDBACK;
+  if (operator === 'integral') return letterAgainstNumberKey(studentRaw, answerRaw, { form: spec }) ? letterFeedback(studentRaw, answerRaw) : UNEVALUATED_INTEGRAL_FEEDBACK;
   // Against a key that is one infinite series, a response that is not one
   // sigma is `form` before anything is compared: its sentence asks for the
   // notation and says nothing of the value. It read "That value is right"
   // over `x^2=4` (Calculus Volume 3 §7.4, December 23, 2026).
   if (answerRaw !== undefined && seriesAfterEquals(studentRaw, answerRaw) === null && notOneSigmaAgainstSeriesKey(studentRaw, answerRaw)) return SERIES_NOTATION_FEEDBACK;
-  if (answerRaw !== undefined && letterAgainstNumberKey(studentRaw, answerRaw, { form: spec })) return NUMBER_KEY_FEEDBACK;
+  if (answerRaw !== undefined && letterAgainstNumberKey(studentRaw, answerRaw, { form: spec })) return letterFeedback(studentRaw, answerRaw);
+  if (answerRaw !== undefined && decimalOfInverseTrigKey(studentRaw, answerRaw, { form: spec, degrees: true })) return EXACT_EXPRESSION_FEEDBACK;
   const differential = answerRaw === undefined ? null : differentialVerdict(studentRaw, answerRaw, { form: spec });
   if (differential !== null) return (differential.verdict === 'form' && differentialFeedback(differential)) || describeAnswerForm(spec);
   const constant = answerRaw === undefined ? null : constantVerdict(studentRaw, answerRaw, { form: spec });
@@ -10878,13 +10896,29 @@ function measuredVerdict(studentRaw, answerRaw, options = {}) {
 }
 
 /**
+ * A question with the numbers that belong to a name taken out of its prose:
+ * one joined to a word by a hyphen (`DC-3`, `carbon-14`), and a whole number
+ * after a capitalized word inside a sentence (`a Boeing 747 climbing`,
+ * `Freon 12,`), unless a unit follows it (`from Detroit 1 hour`). A learner
+ * who typed `3` for the key 3.000 was refused for the 3 of the plane's name
+ * (Physics 1 §2.3, December 24, 2026). An en dash is a range (`5 K–10 K`)
+ * and a number in math is a number, so both are left.
+ */
+const HYPHENED_NAME = /(?<!\d\s)(?<![\w°µμΩ$-])([A-Za-z]+)-\d+[A-Za-z]?(?![\w.]*\d)/g;
+const UNIT_WORD = String.raw`(?:(?:kilo|centi|milli|micro|nano|mega)?(?:met(?:er|re)|gram|lit(?:er|re)|second|joule|watt|newton|pascal|volt|ampere|ohm|mole|calorie)s?|hertz|hours?|minutes?|days?|weeks?|months?|years?|miles?|feet|foot|inch(?:es)?|yards?|pounds?|ounces?|gallons?|acres?|degrees?|percent|people|times|knots|atmospheres?)`;
+const CAPITALIZED_NAME = new RegExp(String.raw`(?<=[a-z,;)]\s)([A-Z][a-z]{2,})\s\d+(?=[,;:?!)]|\.(?!\d)|$|\s(?!${UNIT_WORD}\b)[a-z]{3,})`, 'g');
+const withoutNameNumbers = (question) => question.split(/((?<!\\)\$(?:[^$\\]|\\[^])*\$)/)
+  .map((piece, i) => (i % 2 ? piece : piece.replace(HYPHENED_NAME, '$1').replace(CAPITALIZED_NAME, '$1'))).join('');
+
+/**
  * The numbers a question prints, as numerals (readNumeral): each plain
  * decimal and each `a\times10^{n}`, in prose or in math, a thousands comma
  * read through. Not a digit that is part of a word, a formula, or a
- * subscript (`H2O`, `\ce{C4H8}`, `x_2`, `1s`).
+ * subscript (`H2O`, `\ce{C4H8}`, `x_2`, `1s`), and not one inside a name
+ * (`DC-3`, `Boeing 747`: withoutNameNumbers).
  */
 export function stemNumerals(question) {
-  const text = String(question ?? '')
+  const text = withoutNameNumbers(String(question ?? ''))
     .replace(/\\ce\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}/g, ' ')
     .replace(/[−–]/g, '-')
     .replace(/\{,\}/g, '')
@@ -10918,11 +10952,20 @@ export function stemNumerals(question) {
  * rewritten (1.5's "Round 0.424 to two significant figures"). An unfinished
  * calculation is not a number of the stem and keeps its sentence.
  * `verify:replay` holds every sig-figs item to this from outside.
+ *
+ * Nor is the KEY's own number a tell, however many figures it is typed to:
+ * `4` for the key `4.00` is the answer written short, and it was a bare "Not
+ * quite" because the stem prints a 4.00 among its components, while the
+ * sibling keys −11.00 and 15.00 were told to give more figures (Physics 1
+ * §2.3, December 24, 2026). A stem number that only ROUNDS to the key (37 for
+ * 40, 20 for 18) is still refused.
  */
-function stemEcho(measured, studentRaw, options) {
+function stemEcho(measured, studentRaw, answerRaw, options) {
   if (measured.verdict !== 'form' || measured.reason === 'unworked' || !options.question) return false;
   if (parseAnswerForm(options.form).tokens.includes(STEM_VALUE_TOKEN)) return false;
   const { numeral } = readMeasuredWriting(studentRaw);
+  const key = readNumeral(bareLatex(answerRaw ?? ''));
+  if (numeral && key !== null && sameNumber(numeral, key)) return false;
   return Boolean(numeral) && stemNumerals(options.question).some((printed) => sameNumber(printed, numeral));
 }
 
@@ -11439,9 +11482,23 @@ function differentialVerdict(studentRaw, answerRaw, options = {}) {
   return settle(verdict);
 }
 
-export const differentialMissingFeedback = (variable) => `That expression is right — now write it as a differential: multiply it by $d${variable}$.`;
-export const differentialMisplacedFeedback = (variable) => `That expression is right — now multiply all of it by $d${variable}$: put it in parentheses before $d${variable}$, or write $d${variable}$ on every term.`;
-export const TOTAL_DIFFERENTIAL_MISSING_FEEDBACK = 'Now write it as a differential: multiply each partial derivative by the differential of its own variable, such as $dx$ or $dy$.';
+/**
+ * A name the grader puts into a sentence of its own, in plain text: `\theta`
+ * is θ, `c_1` and `c_{12}` are c₁ and c₁₂. The field shows a verdict's
+ * sentence as text (fill-in.js, `textContent`), so TeX in one reaches the
+ * learner as typed: "or with $\mathbf{i}$, $\mathbf{j}$" was on every vector
+ * item of Physics 1 §2.4 (December 24, 2026). No sentence of this file holds
+ * a dollar sign or a backslash (unit test).
+ */
+const GREEK_LETTERS = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', vartheta: 'θ', iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', upsilon: 'υ', phi: 'φ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω' };
+export const printedName = (name) => String(name ?? '')
+  .replace(/\\?\b([a-z]+)\b/g, (word, letter) => GREEK_LETTERS[letter] ?? word)
+  .replace(/_\{?(\d+)\}?/g, (match, digits) => [...digits].map((digit) => '₀₁₂₃₄₅₆₇₈₉'[digit]).join(''))
+  .replace(/[\\{}$]/g, '');
+
+export const differentialMissingFeedback = (variable) => `That expression is right — now write it as a differential: multiply it by d${printedName(variable)}.`;
+export const differentialMisplacedFeedback = (variable) => `That expression is right — now multiply all of it by d${printedName(variable)}: put it in parentheses before d${printedName(variable)}, or write d${printedName(variable)} on every term.`;
+export const TOTAL_DIFFERENTIAL_MISSING_FEEDBACK = 'Now write it as a differential: multiply each partial derivative by the differential of its own variable, such as dx or dy.';
 function differentialFeedback(differential) {
   if (differential.reason === 'missing-total') return TOTAL_DIFFERENTIAL_MISSING_FEEDBACK;
   if (differential.reason === 'missing') return differentialMissingFeedback(differential.variable);
@@ -11645,8 +11702,8 @@ function constantVerdict(studentRaw, answerRaw, options = {}) {
   return { verdict: 'form', reason: 'other' };
 }
 
-export const CONSTANT_MISSING_FEEDBACK = 'That antiderivative is right — now add the arbitrary constant: a general antiderivative ends in $+C$.';
-export const CONSTANT_OTHER_FEEDBACK = 'That antiderivative is right — now write its arbitrary constant as $+C$, once.';
+export const CONSTANT_MISSING_FEEDBACK = 'That antiderivative is right — now add the arbitrary constant: a general antiderivative ends in +C.';
+export const CONSTANT_OTHER_FEEDBACK = 'That antiderivative is right — now write its arbitrary constant as +C, once.';
 export const UNEVALUATED_INTEGRAL_FEEDBACK = 'That still asks for the integral — carry out the integration and enter the result.';
 function constantFeedback(constant) {
   if (constant.reason === 'missing') return CONSTANT_MISSING_FEEDBACK;
@@ -12348,9 +12405,9 @@ function solutionVerdict(studentRaw, answerRaw, options = {}) {
   return constants[0] === 'C' || constants[0] === 'c' ? { verdict: 'correct' } : { verdict: 'form', reason: 'other' };
 }
 
-export const SOLUTION_MISSING_FEEDBACK = 'A general solution holds one arbitrary constant, $C$ — this answer has none.';
-export const SOLUTION_OTHER_FEEDBACK = 'That general solution is right — now write its arbitrary constant as $C$.';
-export const SOLUTION_SEVERAL_FEEDBACK = 'A general solution here holds one arbitrary constant — write it as $C$, once.';
+export const SOLUTION_MISSING_FEEDBACK = 'A general solution holds one arbitrary constant, C — this answer has none.';
+export const SOLUTION_OTHER_FEEDBACK = 'That general solution is right — now write its arbitrary constant as C.';
+export const SOLUTION_SEVERAL_FEEDBACK = 'A general solution here holds one arbitrary constant — write it as C, once.';
 export const SOLUTION_PART_FEEDBACK = 'This gives only some of the solutions — write the constant so that every solution is included.';
 /**
  * The sentences of a two-constant key (twoConstantVerdict's reasons), worded
@@ -12359,13 +12416,13 @@ export const SOLUTION_PART_FEEDBACK = 'This gives only some of the solutions —
  * writing that is not a sum of constant multiples, and says so.
  */
 export function twoConstantFeedback(reason, names) {
-  const [first, second] = names;
-  if (reason === 'none-of-two') return `A general solution here holds two arbitrary constants, $${first}$ and $${second}$ — this answer has none.`;
-  if (reason === 'one-of-two') return `A general solution here holds two arbitrary constants, $${first}$ and $${second}$ — this answer has one.`;
-  if (reason === 'more-than-two') return `A general solution here holds two arbitrary constants, $${first}$ and $${second}$ — this answer has more.`;
-  if (reason === 'other-two') return `That general solution is right — now write its arbitrary constants as $${first}$ and $${second}$.`;
+  const [first, second] = names.map(printedName);
+  if (reason === 'none-of-two') return `A general solution here holds two arbitrary constants, ${first} and ${second} — this answer has none.`;
+  if (reason === 'one-of-two') return `A general solution here holds two arbitrary constants, ${first} and ${second} — this answer has one.`;
+  if (reason === 'more-than-two') return `A general solution here holds two arbitrary constants, ${first} and ${second} — this answer has more.`;
+  if (reason === 'other-two') return `That general solution is right — now write its arbitrary constants as ${first} and ${second}.`;
   if (reason === 'part-of-two') return 'This gives only some of the solutions — write the constants so that every solution is included.';
-  if (reason === 'unmatched') return `The grader could not match this writing to the general solution. Write it as a sum in which $${first}$ and $${second}$ each multiply one solution.`;
+  if (reason === 'unmatched') return `The grader could not match this writing to the general solution. Write it as a sum in which ${first} and ${second} each multiply one solution.`;
   return '';
 }
 function solutionFeedback(solution) {
@@ -12487,25 +12544,30 @@ export function solutionPin(answerRaw, spec) {
  * ------------------------------------------------------------------------ */
 export const NUMBER_KEY_FEEDBACK = 'That still has a letter in it — the answer is a number. Evaluate it and enter the number.';
 const NUMBER_KEY_EXEMPT_FORM = /(?:^|\s)(?:sig-figs:|decimal-places:|last-digit:|reading:|stem-value|drawn|charge|differential|plus-constant|general-solution)/;
-function letterAgainstNumberKey(studentRaw, answerRaw, options = {}) {
-  if (answerRaw == null || studentRaw == null) return false;
-  if (options.mode === 'unordered' || options.unordered === true) return false;
-  if (NUMBER_KEY_EXEMPT_FORM.test(String(options.form ?? ''))) return false;
+/** The value of a key that is one finite number, or null (the paragraph above says which keys). */
+function numberKeyValue(answerRaw, options = {}) {
+  if (answerRaw == null) return null;
+  if (options.mode === 'unordered' || options.unordered === true) return null;
+  if (NUMBER_KEY_EXEMPT_FORM.test(String(options.form ?? ''))) return null;
   const keyText = String(answerRaw);
   // Nor a key that is itself a writing with a bound letter — "write the sum
   // in summation notation" keyed `\sum_{n=1}^{5}\frac{1}{n^3}`.
-  if (/\\(?:text|textrm|mathrm|operatorname|ce|sum|prod|int|lim)(?![a-zA-Z])/.test(keyText)) return false;
-  if (splitTopLevelCommas(keyText).length !== 1 || tupleKeyMembers(keyText) !== null || boundNumbers(keyText) !== null) return false;
+  if (/\\(?:text|textrm|mathrm|operatorname|ce|sum|prod|int|lim)(?![a-zA-Z])/.test(keyText)) return null;
+  if (splitTopLevelCommas(keyText).length !== 1 || tupleKeyMembers(keyText) !== null || boundNumbers(keyText) !== null) return null;
   // A key that writes a letter is no number key, whatever it evaluates to
   // (`\\frac{x+1}{x+1}`); a function label before `=` is not the key's writing.
   let keyWriting;
-  try { keyWriting = readFunctionNotation(preprocess(bracketsAsParentheses(keyText))); } catch { return false; }
-  if (symbolLetters(keyWriting).length > 0) return false;
+  try { keyWriting = readFunctionNotation(preprocess(bracketsAsParentheses(keyText))); } catch { return null; }
+  if (symbolLetters(keyWriting).length > 0) return null;
   const key = parseValid(bracketsAsParentheses(keyText));
-  if (key === null || key.unknowns.length !== 0 || key.operator === 'Equal' || orderedContainer(key) !== null) return false;
+  if (key === null || key.unknowns.length !== 0 || key.operator === 'Equal' || orderedContainer(key) !== null) return null;
   let keyValue;
-  try { keyValue = key.N(); } catch { return false; }
-  if (!Number.isFinite(keyValue.re) || !Number.isFinite(keyValue.im ?? 0)) return false;
+  try { keyValue = key.N(); } catch { return null; }
+  return Number.isFinite(keyValue.re) && Number.isFinite(keyValue.im ?? 0) ? keyValue : null;
+}
+
+function letterAgainstNumberKey(studentRaw, answerRaw, options = {}) {
+  if (studentRaw == null || numberKeyValue(answerRaw, options) === null) return false;
   const unlabelled = String(studentRaw)
     .replace(APPROX_PREFIX, (match, label) => (label ? `${label}=` : ''))
     .replace(CURRENCY_PREFIX, '$1');
@@ -12525,6 +12587,49 @@ function letterAgainstNumberKey(studentRaw, answerRaw, options = {}) {
   let response;
   try { response = parseLatex(written); } catch { return false; }
   return response.isValid && response.unknowns.length > 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * A number key that holds an inverse trigonometric function
+ *
+ * Physics 1 §2.3 keys a direction angle `-\arctan(2)`, and its stem asks for
+ * "an exact expression with an inverse tangent". The hint's own ratio,
+ * `\tan^{-1}(E_y/E_x)`, was told "the answer is a number. Evaluate it and
+ * enter the number", and the learner who obeyed typed −63.4 and got a bare
+ * "Not quite" (December 24, 2026). Such a key is an exact expression: the
+ * letter sentence asks for the letters' values and leaves the function
+ * standing, naming it only where the response already writes one, and a
+ * decimal that is the key's value is `form`, asked for the exact expression.
+ * ------------------------------------------------------------------------ */
+const INVERSE_TRIG = /\\arc(?:sin|cos|tan|sec|csc|cot)(?![a-zA-Z])|\\(?:sin|cos|tan|sec|csc|cot)\s*\^\s*\{\s*-\s*1\s*\}/;
+export const EXACT_KEY_LETTER_FEEDBACK = 'That still has a letter in it — work it out until no letter is left, and leave the answer as an exact expression.';
+export const INVERSE_TRIG_LETTER_FEEDBACK = 'That still has a letter in it — put in the value of each letter, and keep the inverse trigonometric function in the answer.';
+export const EXACT_EXPRESSION_FEEDBACK = 'That value is right — now enter it as an exact expression, not as a decimal.';
+const letterFeedback = (studentRaw, answerRaw) => {
+  if (!INVERSE_TRIG.test(String(answerRaw ?? ''))) return NUMBER_KEY_FEEDBACK;
+  return INVERSE_TRIG.test(String(studentRaw ?? '')) ? INVERSE_TRIG_LETTER_FEEDBACK : EXACT_KEY_LETTER_FEEDBACK;
+};
+
+/**
+ * Whether the response is a decimal of three figures or more that rounds
+ * from such a key: read in radians, or in degrees where it carries the
+ * degree mark or the question speaks of degrees (a key in radians only is
+ * not 63.4). Two figures can be a guess, and stay `incorrect`.
+ */
+function decimalOfInverseTrigKey(studentRaw, answerRaw, options = {}) {
+  if (!INVERSE_TRIG.test(String(answerRaw ?? ''))) return false;
+  const typed = bareLatex(String(studentRaw ?? '').replace(APPROX_PREFIX, (match, label) => (label ? `${label}=` : '')))
+    .replace(LEADING_VARIABLE_LABEL, '').trim();
+  const numeral = readNumeral(typed);
+  if (numeral === null || !/\./.test(numeral.written) || numeral.sigMin < 3) return false;
+  const marked = /^(?:°|\^\s*(?:\{\s*\\circ\s*\}|\\circ))$/.test(numeral.rest.trim());
+  if (!marked && numeral.rest.trim() !== '') return false;
+  const value = numberKeyValue(answerRaw, options);
+  if (value === null || Math.abs(value.im ?? 0) > 1e-12) return false;
+  const size = Number(numeral.mantissa) * 10 ** numeral.exponent * (numeral.negative ? -1 : 1);
+  const rounds = (exact) => Math.abs(size - exact) <= 0.5 * 10 ** numeral.exponent * (1 + 1e-9);
+  const inDegrees = marked || options.degrees === true || /\^\s*\{?\s*\\circ|°|\bdegrees?\b/i.test(String(options.question ?? ''));
+  return (!marked && rounds(value.re)) || (inDegrees && rounds(value.re * 180 / Math.PI));
 }
 
 /* ---------------------------------------------------------------------------
@@ -12654,15 +12759,16 @@ const VECTOR_LABEL = /^(?:\\(?:mathbf|boldsymbol|bm|vec|overrightarrow|overline|
 const VECTOR_NAME = String.raw`\s*(?:[A-Za-z]|\\[a-zA-Z]+)(?:_(?:\{\s*[A-Za-z0-9]+\s*\}|[A-Za-z0-9]))?(?:'|\^\{?\\prime\}?)*\s*`;
 const VECTOR_NAME_LIST_LABEL = new RegExp(String.raw`^[\u27E8<]${VECTOR_NAME}(?:,${VECTOR_NAME})+[\u27E9>]\s*=(?!=)`);
 export const VECTOR_FEEDBACK = Object.freeze({
-  point: 'Those components are right — now write it as a vector, in angle brackets or with $\\mathbf{i}$, $\\mathbf{j}$, $\\mathbf{k}$. Parentheses name a point.',
+  point: 'Those components are right — now write it as a vector, in angle brackets or with i, j, k. Parentheses name a point.',
   'point-key': 'Those coordinates are right — now write it as a point, in parentheses. Angle brackets name a vector.',
   'component-form': 'That vector is right — now write it in component form, its components listed between angle brackets.',
-  'unit-vector-form': 'That vector is right — now write it in terms of the standard unit vectors $\\mathbf{i}$, $\\mathbf{j}$, $\\mathbf{k}$.',
+  'unit-vector-form': 'That vector is right — now write it in terms of the standard unit vectors i, j, k.',
   combination: 'That vector is right — now finish it: multiply out the parentheses and combine, so each standard unit vector is written once.',
   component: 'Each component has the right value — now finish each one.',
-  scalar: 'That is a number, and the answer is a vector — write it in component form, between angle brackets, or with $\\mathbf{i}$, $\\mathbf{j}$, $\\mathbf{k}$.',
+  grouping: 'Between angle brackets a comma separates two components, so this reads as a vector with too many of them. Type a large number without a comma: 1500, not 1,500.',
+  scalar: 'That is a number, and the answer is a vector — write it in component form, between angle brackets, or with i, j, k.',
   'scalar-component-form': 'That is a number, and the answer is a vector — write it in component form, its components listed between angle brackets.',
-  'scalar-unit-vector-form': 'That is a number, and the answer is a vector — write it in terms of the standard unit vectors $\\mathbf{i}$, $\\mathbf{j}$, $\\mathbf{k}$.',
+  'scalar-unit-vector-form': 'That is a number, and the answer is a vector — write it in terms of the standard unit vectors i, j, k.',
 });
 
 /**
@@ -12895,6 +13001,24 @@ function basisTokens(text, letters) {
     else if (letters.includes(char)) found.push({ at: i, letter: char, parenthesized: parens > 0 });
   }
   return found;
+}
+
+/**
+ * A vector typed with unit vectors, its thousands commas taken out:
+ * `20,000k` and `1,500i-2,000j` are `20000k` and `1500i-2000j`. The engine
+ * strips a grouping comma from a scalar and leaves one inside parentheses,
+ * which may part a list, so `20,000k` was `incorrect` against
+ * `\langle 0,0,20000\rangle` (Physics 1 §2.4, December 24, 2026). A sum of
+ * unit vectors holds no list, so a comma that groups digits by three is
+ * grouping there, in parentheses too — but only when every comma of the
+ * writing is one. A bracketed list is returned as typed: `<20,000,0>` may be
+ * two components or three, and nothing here guesses.
+ */
+const GROUPED_COEFFICIENT = /(?<![\d.,}])\d{1,3}(?:(?:,|\{,\})\d{3})+(?![\d,]|\{,\})/g;
+function coefficientCommasRead(raw, letters) {
+  if (!raw.includes(',') || VECTOR_MARK.test(raw) || basisTokens(basisLetters(raw), letters).length === 0) return raw;
+  const read = raw.replace(GROUPED_COEFFICIENT, (number) => number.replace(/[{},]/g, ''));
+  return read.replace(/\\,/g, '').includes(',') ? raw : read;
 }
 
 /** The writing with each standard unit vector replaced by a number. */
@@ -13430,13 +13554,39 @@ function vectorVerdict(studentRaw, answerRaw, options = {}) {
   return bare.verdict === 'form' || vectorWriting(heads[0]).kind === 'bracket' ? bare : graded;
 }
 
+/**
+ * Whether a bracketed list with too many members has the key's count once
+ * thousands commas are read as grouping: `<0,0,20,000>` for a key of three
+ * (Physics 1 §2.4, December 24, 2026; it was a bare "Not quite", where the
+ * page's own display writes 20,000). A member of one to three digits, no
+ * leading zero, takes the three-digit members after it. The list stays
+ * ambiguous, so nothing is graded by it: the sentence says how a comma was
+ * read, whatever the components are worth.
+ */
+function groupedMembersFit(members, count) {
+  if (members.length <= count) return false;
+  const fits = (at, left) => {
+    if (left === 0) return at === members.length;
+    if (members.length - at < left) return false;
+    if (fits(at + 1, left - 1)) return true;
+    if (!/^\s*[+-]?\s*[1-9]\d{0,2}\s*$/.test(members[at])) return false;
+    for (let next = at + 1; /^\s*\d{3}(?:\.\d+)?\s*$/.test(members[next] ?? ''); next += 1) {
+      if (fits(next + 1, left - 1)) return true;
+      if (members[next].includes('.')) break;
+    }
+    return false;
+  };
+  return fits(0, count);
+}
+
 function unitlessVectorVerdict(studentRaw, answerRaw, options) {
   if (answerRaw == null) return null;
   const { tokens, valid } = parseAnswerForm(options.form);
   const declared = valid ? tokens.filter((token) => VECTOR_FORM_TOKENS.has(token)) : [];
-  const response = String(studentRaw ?? '');
-  if (declared.length === 0 && !VECTOR_MARK.test(String(answerRaw)) && !VECTOR_MARK.test(response)) return null;
+  const written = String(studentRaw ?? '');
+  if (declared.length === 0 && !VECTOR_MARK.test(String(answerRaw)) && !VECTOR_MARK.test(written)) return null;
   const key = vectorKey(answerRaw, declared);
+  const response = key === null ? written : coefficientCommasRead(written, key.letters);
   const typed = vectorWriting(response);
   const matches = (members, components) => members.length === components.length
     && members.every((member, i) => sameValue(member, components[i]));
@@ -13476,7 +13626,9 @@ function unitlessVectorVerdict(studentRaw, answerRaw, options) {
   const rest = componentForm(tokens);
   if (typed.kind === 'bracket') {
     if (typed.members.some((member) => !member)) return { verdict: 'invalid' };
-    if (typed.members.length !== key.components.length) return { verdict: 'incorrect' };
+    if (typed.members.length !== key.components.length) {
+      return groupedMembersFit(typed.members, key.components.length) ? { verdict: 'form', reason: 'grouping' } : { verdict: 'incorrect' };
+    }
     const verdicts = typed.members.map((member, i) => {
       const held = componentSpec(rest, key.components[i]);
       const verdict = checkAnswer(member, key.components[i], { form: held, variables: options.variables });
@@ -13532,9 +13684,9 @@ function unitlessVectorVerdict(studentRaw, answerRaw, options) {
 /** checkForm for a vector: the writing the tokens name, each other token read per component. */
 function vectorFormHolds(studentRaw, tokens, answerRaw) {
   const declared = tokens.filter((token) => VECTOR_FORM_TOKENS.has(token));
-  const typed = vectorWriting(studentRaw);
   const rest = componentForm(tokens);
   const key = answerRaw == null ? null : vectorKey(answerRaw, declared);
+  const typed = vectorWriting(coefficientCommasRead(String(studentRaw ?? ''), key?.letters ?? ['i', 'j', 'k']));
   if (typed.kind === 'bracket') {
     if (declared.includes('unit-vector-form')) return false;
     return rest === undefined || typed.members.every((member, i) => {
@@ -14014,6 +14166,7 @@ function gradeUnlabelled(studentRaw, answerRaw, options = {}) {
     return String(studentRaw).replace(/\\placeholder|\\sum|[\s{}_^]/g, '') === '' ? 'invalid' : 'form';
   }
   if (letterAgainstNumberKey(studentRaw, answerRaw, options)) return 'form';
+  if (decimalOfInverseTrigKey(studentRaw, answerRaw, options)) return 'form';
   const differential = differentialVerdict(studentRaw, answerRaw, options) ?? totalDifferentialVerdict(studentRaw, answerRaw, options);
   if (differential !== null) return differential.verdict;
   const constant = constantVerdict(studentRaw, answerRaw, options);
@@ -14027,7 +14180,7 @@ function gradeUnlabelled(studentRaw, answerRaw, options = {}) {
   const wholeNumeral = wholeNumeralVerdict(studentRaw, answerRaw, options);
   if (wholeNumeral !== null) return wholeNumeral;
   const measured = measuredVerdict(studentRaw, answerRaw, options);
-  if (measured !== null) return stemEcho(measured, studentRaw, options) ? 'incorrect' : measured.verdict;
+  if (measured !== null) return stemEcho(measured, studentRaw, answerRaw, options) ? 'incorrect' : measured.verdict;
   const reading = readingVerdict(studentRaw, answerRaw, options);
   if (reading !== null) return reading.verdict;
   const timesTyped = letterTimes(studentRaw, answerRaw, options.form);

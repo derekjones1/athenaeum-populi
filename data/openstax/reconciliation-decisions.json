@@ -24665,6 +24665,147 @@
       "status": "correct-local-source-defect",
       "errataEntry": 5454,
       "rationale": "the capital Psi printed as ψ. The capital is Ψ. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/03-algebra-of-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58279",
+      "sourceElementIds": [
+        "fs-id1167132239188"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5465,
+      "rationale": "Problem 61 (a) prints the Boeing's x-component as +12.278 km; 30° north of west gives −(2.500/tan 10°) cos 30° = −12.279 km, and the source's own part (b) needs the negative value. The component is keyed −12, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/03-algebra-of-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58279",
+      "sourceElementIds": [
+        "fs-id1167133696937",
+        "fs-id1167132372853"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5466,
+      "rationale": "Check Your Understanding 2.8 asks to verify G = 28.15 cm and θ = −68.65°; the data give 28.14 cm and −68.66° (components 10.244 and −26.214, printed 10.25 and −26.22). The stem prints the values the data give, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/03-algebra-of-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58279",
+      "sourceElementIds": [
+        "fs-id1167134942988",
+        "fs-id1167134510972",
+        "fs-id1167133781100",
+        "fs-id1167131335132",
+        "fs-id1167131490674",
+        "fs-id1167133617804"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5467,
+      "rationale": "10.0 sin 35° = 5.736 (5.74, printed 5.73), and sums of rounded components give 3.15, 3.1, 10.58, and 22.29 for 3.16, 3.2, 10.59, and 22.30; the figure labels 16.23 and 36.95 for 16.24 and 36.96. The numbers are corrected with a Source note; the image keeps its labels, with a Source note under it; footer clauses. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/03-algebra-of-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58279",
+      "sourceElementIds": [
+        "fs-id1167133872702"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5468,
+      "rationale": "D is printed 158.1 N, the root of rounded components; with digits carried it is 158.155, so 158.2 N. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/03-algebra-of-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58279",
+      "sourceElementIds": [
+        "fs-id1167132465910"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5469,
+      "rationale": "tan⁻¹ of the rounded −2.2/5.8 gives −20.8° and “about 21°”; the components (−5.828, 2.172) give −20.4°, about 20° south of east. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/04-products-of-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58280",
+      "sourceElementIds": [
+        "fs-id1167130017350",
+        "fs-id1167131140176"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5471,
+      "rationale": "(12.5 N)(−7.9 cm) = −98.75 N·cm, printed −98.7, and −0.9875 J is −0.99 J at two figures, printed −1.0 J. Both corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/04-products-of-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58280",
+      "sourceElementIds": [
+        "fs-id1167134860198"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5472,
+      "rationale": "(0.25)(20.00) sin 45° = 3.536, printed 3.53 N·m. Printed 3.54 N·m, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/04-products-of-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58280",
+      "sourceElementIds": [
+        "fs-id1167131360659",
+        "fs-id1167131105690"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5473,
+      "rationale": "√58.60 = 7.655, printed 7.6 twice. Printed 7.7, with a Source note and a footer clause; the angle is unchanged. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/04-products-of-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58280",
+      "sourceElementIds": [
+        "fs-id1167131249217"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5474,
+      "rationale": "Torque is described as a vector product of the force and the distance, in that order; the module's example computes R × F, and the other order has the opposite sign. The words are kept, with a Source note on the order and a footer clause; the author-built text item is reworded. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/04-products-of-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58280",
+      "sourceElementIds": [
+        "fs-id1167131492737",
+        "fs-id1167131249217"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5475,
+      "rationale": "Work is described as done when a force causes the displacement; the example's own third force opposes it and does negative work. The words are kept, with a Source note on the definition and a footer clause; the author-built item is worded for an object displaced while the force acts. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58280",
+      "sourceElementIds": [
+        "fs-id1167131140157"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5476,
+      "rationale": "The stem says (B × C)·A is the volume; for the figure as drawn it is the negative of the volume. The stem keeps its words; the model answer gives the sign, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/04-products-of-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58280",
+      "sourceElementIds": [
+        "CNX_UPhysics_02_04_corkscrew"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5484,
+      "rationale": "The caption of the corkscrew figure prints “the plan defined by the two crossed vectors”; the word is “plane”, as in the paragraph above the figure. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
     }
   ]
 }

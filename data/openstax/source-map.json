@@ -303,15 +303,15 @@
     "physics-1": {
       "bundle": "university-physics-bundle",
       "contentPath": "content/physical-sciences/physics-1",
-      "authoringStatus": "scaffolded",
+      "authoringStatus": "in-progress",
       "upstreamChapters": 17,
       "upstreamSections": 99,
       "localChapters": 2,
-      "mappedSections": 2,
+      "mappedSections": 4,
       "upstreamAppendices": 7,
       "mappedAppendices": 7,
       "upstreamReviews": 17,
-      "mappedReviews": 0,
+      "mappedReviews": 1,
       "units": [
         {
           "index": 1,
@@ -9570,6 +9570,24 @@
       "moduleId": "m58278",
       "sourceTitle": "Coordinate Systems and Components of a Vector",
       "moduleSha256": "e2ecdce98b5ecfa4472faf6749fd4683c8675a3f06f4e09c3b106eedf51cc45b"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/03-algebra-of-vectors.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "2.3",
+      "moduleId": "m58279",
+      "sourceTitle": "Algebra of Vectors",
+      "moduleSha256": "7f31ae189b90e5b9a0491c376b2567b6189fb705db67513f7f08f34f1df08ced"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/04-products-of-vectors.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "2.4",
+      "moduleId": "m58280",
+      "sourceTitle": "Products of Vectors",
+      "moduleSha256": "ea9ae700aa4a47517fda9ff985f9190bb0e4e809f07f66a96e80088b676f3803"
     }
   ],
   "appendices": [
@@ -9754,5 +9772,15 @@
       "moduleSha256": "4239a69b05dd34445bc6948dd9217072fa5b15feea29b373a1481444888608b5"
     }
   ],
-  "reviews": []
+  "reviews": [
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceChapter": "2",
+      "moduleId": "m58280",
+      "sourceTitle": "Vectors",
+      "moduleSha256": "ea9ae700aa4a47517fda9ff985f9190bb0e4e809f07f66a96e80088b676f3803"
+    }
+  ]
 }

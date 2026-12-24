@@ -19,6 +19,7 @@ const TOOL = new URL('./verify-source-keys.mjs', import.meta.url).pathname;
 const repositoryRoot = new URL('../../', import.meta.url).pathname;
 const lock = loadSourceLock(repositoryRoot);
 const mappedSections = JSON.parse(readFileSync(path.join(repositoryRoot, 'data/openstax/source-map.json'), 'utf8')).sections;
+const mappedReviews = JSON.parse(readFileSync(path.join(repositoryRoot, 'data/openstax/source-map.json'), 'utf8')).reviews ?? [];
 const absentBundles = lock.bundleKeys.filter(
   (bundle) => !existsSync(bundleSourceDirectory(repositoryRoot, lock, bundle)),
 );
@@ -670,7 +671,8 @@ test('a bundle with no checkout is skipped by name, not failed, and the floor is
     assert.equal(result.sections, 0);
     assert.equal(result.confirmed, 0);
     assert.deepEqual(Object.keys(result.skipped).sort(), [...lock.bundleKeys].sort(), 'every bundle is named');
-    assert.equal(result.sectionsSkipped, mappedSections.length, 'every mapped section is in the skip tally');
+    // A Chapter Review page is read as a section is, so it is in the tally.
+    assert.equal(result.sectionsSkipped, mappedSections.length + mappedReviews.length, 'every mapped section and review page is in the skip tally');
 
     const lines = skipLines(root, loadSourceLock(root), result.skipped);
     assert.equal(lines.length, lock.bundleKeys.length);

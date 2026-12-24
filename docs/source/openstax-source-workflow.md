@@ -64,7 +64,7 @@ and `build-map`/`verify-map` print the partial count on the book's own line
 (`k/N chapters, k/N sections mapped`), never folded silently into a
 "0 errors" run. Eleven books are `complete` (Calculus Volume 3 was the last, on
 December 23, 2026; pinned December 22, 2026); University Physics Volume 1
-is `scaffolded`, pinned December 23, 2026. Chemistry 2e is the first book whose appendices are
+is `in-progress`, pinned December 23, 2026. Chemistry 2e is the first book whose appendices are
 mapped (`verify-map` prints the count on its line).
 
 Every book's lock entry also carries a `contentPath` (for example
@@ -278,11 +278,12 @@ which the audit reads as it reads the algebra books' `note.try`. Its three appen
 
 OpenStax University Physics Volume 1 was pinned on December 23, 2026 at
 `12ebc76dc68a2026b8f6a7b876234d438568836d` (the upstream head of that day,
-December 8, 2026) in the `university-physics-bundle`, and is `scaffolded`:
+December 8, 2026) in the `university-physics-bundle`, and is `in-progress`:
 its cover, `content/physical-sciences/physics-1/_index.md`, lists the two
-chapters that have pages under Chapters (Sections 2.1 and 2.2 were authored
-by the pilot on December 23, 2026) and the other 15 under Planned contents,
-and `verify-map` prints
+chapters that have pages under Chapters (Chapter 2 is the first finished one,
+its Sections 2.1 and 2.2 authored by the pilot on December 23, 2026; Chapter 1
+has only its landing) and the other 15 under Planned contents, and
+`verify-map` prints
 its partial count on the `physics-1` line. Its
 `authoredBaselineCommit` is `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8`
 (April 27, 2026), the last upstream commit of the build day of the local

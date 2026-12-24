@@ -489,3 +489,130 @@ worked examples whose questions are a lettered list (m58284), and the
 quota. At Chapter 9: Section 9.6's distance to the Moon. At Chapter 16: the
 wave functions' coefficients, and an unfinished sum of two waves, which
 grades correct against the product.
+
+## Chapter 2 finished: Sections 2.3 and 2.4 and the Chapter Review (December 24, 2026)
+
+Chapter 2, Vectors, is the book's first finished chapter: Section 2.3
+Algebra of Vectors, Section 2.4 Products of Vectors, and the first real
+Chapter Review page joined the pilot's two sections, and the book's status
+moved from `scaffolded` to `in-progress`. The run followed
+`docs/briefs/physics/run.md` from the commit of the appendices.
+
+### Decided before the wave
+
+Twelve decisions in the run facts, each probed on the grader, and twelve
+amendments after the wave. Seven are new answer-shape rows of `physics.md`
+(`vector-product`, `zero-vector`, `unit-vector`, `whole-number-vector`,
+`unevaluated-arctangent`, `polar-pair-in-letters`,
+`either-of-two-vectors`); four are figure rules ("The figures of a measured
+key": the inverse-cosine clause of rule (c); rule (e), two figures at
+least; a printed negative angle keyed negative; `last-digit:1` never on a
+vector).
+
+### What was written
+
+| Page | Graded items | Self-checks |
+|---|---|---|
+| Section 2.3 Algebra of Vectors | 39 fill-ins | 1 |
+| Section 2.4 Products of Vectors | 32 (31 fill-ins, 1 text item) | 2 |
+| Chapter 2 Review | 20 fill-ins, under 31 key equations | 5 (three proofs) |
+
+Each section had one author and two rulings rounds, a checker who solved
+from a masked page (all 33 and all 32 keys matched), the claim pass (8
+findings, no key changed), the consistency reading (24 findings, no wrong
+key value), and a render reader at 1,100 and 390 px. The review page had
+its own author, checker, render reader, and claim pass. A fix-check reader
+then read every rewritten hint, stem, note, and footer.
+
+### What the gates learned
+
+Three rounds of a gate agent, in `tools/`, `assets/`, and `layouts/` only:
+
+- The grader takes a grouping comma in a unit-vector component
+  (`20,000k`); inside angle brackets it is `form`, with a sentence. A
+  response equal to a number of the stem but short of the key's figures (4
+  for 4.00) is `form`, and digits in a name (DC-3) are not stem numbers. A
+  decimal typed for an unevaluated arctangent is `form`. A response in
+  parentheses to a vector key with an `accept` is told that parentheses
+  name a point. Feedback prints unit vectors as text. 32 probes in
+  Chemistry and Physics moved from `incorrect` to `form`; none moved the
+  other way, and the replay tallies are unchanged on frozen content.
+- Both source gates pair an answer's parts with the stem's by sign,
+  product, and case; `verify:source-coverage` honors `accept` for an "or"
+  vector and takes a filed vector correction.
+- The consecutive-questions lint exempts adjacent items that share an
+  opening clause with the stem's data.
+- A hyphen after inline math stays on its line ("+x-axis"), in every book;
+  a display in a `titledbox` has equal space above and below; the
+  key-equation draft writes a tall fraction or sum in `\displaystyle`.
+- Three pinned tests learned that a mapped Chapter Review page is read as
+  a section is, and that the history report prints `in-progress`.
+
+### What the work turned up
+
+- **Twenty-eight errata, 5465–5492** (5456–5464 were reserved and not
+  used), each recomputed by a verifier against the CNXML and the images:
+  one wrong sign in a printed answer (Problem 61 (a), the only key that
+  differs from the print in value); a stem whose check values its own data
+  do not give (Check Your Understanding 2.8); misrounded numbers in six
+  worked examples; Additional Problem 87, whose triple product is the
+  negative of the volume as the figure is drawn; five alt texts; two
+  figures not drawn to their labels; two typos; four misrounded printed
+  answers; three minor claims. Twelve have decisions entries.
+- **The blind solve**: 91 graded items, no disagreement with a key, 25
+  answers flagged as also defensible and each adjudicated. Six flags were
+  the solver counting one figure where rule (e) keeps two. One stem
+  changed — Problem 55's vector item now names the *y*-axis — and was
+  solved again cold.
+- **The fix-check** found the word "torque", the key of Section 2.4's text
+  item, in that page's footer; `verify-section` passes it. Corrected; the
+  reading is now in the recipe. A lint that reads a footer for the page's
+  `textin` keys is owed.
+- **The review page's checker was not blind**: its prompt named the run
+  facts, which print the keys. The recipe now says where that path may
+  stand; the blind solve was the page's cold reading.
+- **A ruling of the parent's was reversed twice by independent readings**:
+  Example 2.17's "≈ −1.0 J" (now −0.99 J), and Conceptual Question 21's
+  stem (restored whole when the coverage gate lost five parts).
+- Three triple-product stems broke inside a bracket on a phone; a
+  bracketed product in a stem is now braced.
+
+### Verified at close-out
+
+`npm test`: 17,147 tests, 0 failing after three pins were taught the
+review page and the status (17,141 passed and 3 failed before that; 3 are
+todo). `verify:source-keys`, `verify:source-coverage`, and
+`verify:source-tables` (5,040 cells, 62 of key equations) with no failure;
+`lint` 1,299 files, 0 errors; `verify:replay` 16,694 spans, none accepted;
+`source:verify`; the build and its audit (8,967 of 20,000 files).
+Baselines moved: `--min-confirmed` 9,744 → 9,840, `--min-covered` 6,265 →
+6,333, `--min-cells` 4,978 → 5,040. The browser suite and the typed-key
+runs are recorded in the commit message.
+
+### What it cost (subagent tokens)
+
+About 5.5 million for Chapter 2, in some thirty agents: the values reading
+295k; the facts Clerk 133k; the authors 496k (2.3), 653k (2.4), and 296k
+(review), rulings rounds included; the three checkers 819k; the claim
+passes 324k; the consistency reading 289k; the render readers 715k; the
+gate agent 515k in three rounds; the fix-check 260k; the blind solve 214k;
+the errata drafter and verifier 375k; the pins Clerk 107k. Chapter 1's
+values reading (308k) and facts (106k) ran in the same session.
+
+### For Derek
+
+Four questions are open in `physics.md`, "Open, for Derek", each with its
+recommendation and the pages carrying it: the two-figure floor on six keys
+of Section 2.3; the direction-angle key equation printed without its
+quadrant condition; a wide key-equation row on a phone; 360 typed for 361
+yd graded `form`.
+
+### Next
+
+Chapter 1, Units and Measurement: seven sections and a Chapter Review
+whose key equations and problems are in two modules. Its values reading
+and run facts are drafted; three new answer shapes (an order of magnitude,
+a dimension, a prefixed quantity) are to be ruled on the grader first.
+Owed before Chapter 3: the part pairing of Section 3.5's Problem 67
+against its twin, and a lint that reads a footer for its page's `textin`
+keys.

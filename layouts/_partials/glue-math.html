@@ -4,8 +4,8 @@
 
   `_markup/render-passthrough.html` marks each inline formula of the body
   with `<!--m-->…<!--/m-->` (it says why, and why not CSS alone). Here the
-  formula and the punctuation typed straight after it — `. , ; : ? ! )` and a
-  closing quote, any run of them — become one `.ap-math-glue` span, and
+  formula and the punctuation typed straight after it — `. , ; : ? ! )`, a
+  closing quote, and the hyphen of "$x$-axis", any run of them — become one `.ap-math-glue` span, and
   every marker is removed. A label typed before the formula, "(ii) ", and a
   value typed after it, " = 180.5 kJ", join the same span
   (`_partials/math-glue-patterns.html` says which and why), and so does an
@@ -24,7 +24,7 @@
 {{- if in $html "<!--m-->" -}}
   {{- $re := partialCached "math-glue-patterns.html" "math-glue" -}}
   {{- $math := `<!--m-->((?:[^<]|<[^!])*)<!--/m-->` -}}
-  {{- $punct := `(?:[.,;:?!)’”]|&rsquo;|&rdquo;)` -}}
+  {{- $punct := `(?:[.,;:?!)’”-]|&rsquo;|&rdquo;)` -}}
   {{- /* A label before the formula, with any value and punctuation after it. */ -}}
   {{- $html = replaceRE (printf `(^|[\s>])(%s) %s((?:%s)?%s*)` $re.label $math $re.value $punct) `${1}<span class="ap-math-glue"><span class="ap-math-label">${2} </span>${3}${4}</span>` $html -}}
   {{- /* A value after the formula, with any punctuation after that. */ -}}

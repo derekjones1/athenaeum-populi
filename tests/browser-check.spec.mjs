@@ -3342,6 +3342,10 @@ test('chapter 4\'s fields say why: a short or near-miss number, the wrong arrow,
 // same way, at the front of the span: Chemistry 9.2's "the volume ($V$)"
 // ended a line at "(" with "V)" on the next (rendered-page reading, November
 // 17, 2026). Every such formula is glued, and no opener ends a line.
+//
+// The hyphen of "$x$-axis" is one of the marks held: on a phone Physics 1
+// §2.3 ended a line at "+x" and began the next with "-axis", a minus sign to
+// a reader (December 24, 2026).
 test('punctuation typed after an inline formula stays on the formula\'s line', async ({ page }) => {
   const routes = [
     '/math/precalculus/07-trigonometric-identities-and-equations/02-sum-and-difference-identities/',
@@ -3351,9 +3355,11 @@ test('punctuation typed after an inline formula stays on the formula\'s line', a
     '/physical-sciences/chemistry/03-composition-of-substances-and-solutions/02-determining-empirical-and-molecular-formulas/',
     '/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/03-reaction-stoichiometry/',
     '/physical-sciences/chemistry/09-gases/02-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law/',
+    '/physical-sciences/physics-1/02-vectors/02-coordinate-systems-and-components-of-a-vector/',
+    '/physical-sciences/physics-1/02-vectors/04-products-of-vectors/',
   ];
   test.setTimeout(60_000 + routes.length * 12_000);
-  const totals = { glued: 0, inStems: 0, wrapped: 0, wideWithPunctuation: 0, opened: 0, openedInStems: 0 };
+  const totals = { hyphened: 0, hyphenedInStems: 0, glued: 0, inStems: 0, wrapped: 0, wideWithPunctuation: 0, opened: 0, openedInStems: 0 };
   for (const width of [1280, 520, 390]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of routes) {
@@ -3362,10 +3368,10 @@ test('punctuation typed after an inline formula stays on the formula\'s line', a
       // scrollable-regions.js decides a wide stem formula in an animation frame after layout.
       await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
       const audit = await page.evaluate(() => {
-        const PUNCTUATION = /^[.,;:?!)’”]/;
+        const PUNCTUATION = /^[.,;:?!)’”-]/;
         const name = (math) => `${(math.querySelector('annotation')?.textContent ?? math.textContent).slice(0, 40)}`;
         const OPENER = /[(\[“‘]$/;
-        const out = { glued: 0, inStems: 0, wrapped: 0, wideWithPunctuation: 0, opened: 0, openedInStems: 0, unglued: [], stranded: [], breaksShown: [] };
+        const out = { hyphened: 0, hyphenedInStems: 0, glued: 0, inStems: 0, wrapped: 0, wideWithPunctuation: 0, opened: 0, openedInStems: 0, unglued: [], stranded: [], breaksShown: [] };
         for (const math of document.querySelectorAll('.content .katex')) {
           if (math.closest('.katex-display') || math.parentElement.closest('.katex')) continue;
           if (!math.getClientRects().length) continue; // inside a hidden follow-up
@@ -3406,6 +3412,10 @@ test('punctuation typed after an inline formula stays on the formula\'s line', a
             out.unglued.push(`${name(math)} (a glue span that does not end in its punctuation)`);
             continue;
           }
+          if (tail.textContent.startsWith('-')) {
+            out.hyphened += 1;
+            if (glue.closest('[class$="-question"]')) out.hyphenedInStems += 1;
+          }
           // The first punctuation character against the formula's last line box.
           const range = document.createRange();
           range.setStart(tail, 0);
@@ -3427,6 +3437,8 @@ test('punctuation typed after an inline formula stays on the formula\'s line', a
         totals.inStems += audit.inStems;
         totals.opened += audit.opened;
         totals.openedInStems += audit.openedInStems;
+        totals.hyphened += audit.hyphened;
+        totals.hyphenedInStems += audit.hyphenedInStems;
       }
       if (width === 390) {
         totals.wrapped += audit.wrapped;
@@ -3440,10 +3452,62 @@ test('punctuation typed after an inline formula stays on the formula\'s line', a
   // An opener is glued by the same two partials (19 and 1 on November 17, 2026; Chemistry 9.2 holds 10).
   expect(totals.opened, 'formulas behind an opening bracket or quote were measured').toBeGreaterThanOrEqual(12);
   expect(totals.openedInStems, 'one of them in an item stem').toBeGreaterThanOrEqual(1);
+  // So is the hyphen of "$x$-axis", in a paragraph and in a stem.
+  expect(totals.hyphened, 'formulas with a hyphened word after them were measured').toBeGreaterThanOrEqual(20);
+  expect(totals.hyphenedInStems, 'some of them in item stems').toBeGreaterThanOrEqual(5);
   // The no-wrap span took nothing from a long formula: on a phone some still break inside…
   expect(totals.wrapped, 'on a phone a glued formula still wraps between its pieces').toBeGreaterThanOrEqual(10);
   // …and a stem formula too wide for its card scrolls together with its question mark.
   expect(totals.wideWithPunctuation, 'on a phone a wide stem formula scrolls with its punctuation').toBeGreaterThanOrEqual(3);
+});
+
+// A titled box's display stands between two paragraphs, and the theme's
+// paragraph margin put 24px under it against 8px above (Physics 1 §2.4's two
+// readers, December 24, 2026). The gap is measured from the text above to the
+// equation and from the equation to the text below.
+test('a display inside a titled box has the same space above it and below it', async ({ page }) => {
+  const route = '/physical-sciences/physics-1/02-vectors/04-products-of-vectors/';
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await gotoBuiltPage(page, route);
+    const gaps = await page.evaluate(() => [...document.querySelectorAll('.ap-titled-box > .katex-display')].map((display) => {
+      const [above, own, below] = [display.previousElementSibling, display, display.nextElementSibling].map((el) => el?.getBoundingClientRect());
+      return { above: own.top - above.bottom, below: below ? below.top - own.bottom : null };
+    }));
+    expect(gaps.length, 'the two titled boxes of the section each hold a display').toBeGreaterThanOrEqual(2);
+    for (const gap of gaps) {
+      expect(gap.above).toBeGreaterThanOrEqual(8);
+      if (gap.below !== null) expect(Math.abs(gap.above - gap.below), `${route} at ${width} px: ${JSON.stringify(gap)}`).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
+// The verdict's sentence is written as text, so TeX in it reaches the learner
+// as typed: "or with $\mathbf{i}$, $\mathbf{j}$, $\mathbf{k}$" stood under every
+// vector item answered with a number (Physics 1 §2.4, December 24, 2026).
+test('a number typed for a vector is told so in plain words', async ({ page }) => {
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane/');
+  const card = page.locator('fill-in[data-answer="16i-11j"]');
+  await focusMathField(page, card.locator('math-field'));
+  await page.keyboard.type('16', { delay: 20 });
+  await card.getByRole('button', { name: /check/i }).click();
+  const feedback = card.locator('.ap-fillin-feedback');
+  await expect(feedback).toHaveText(/^That is a number, and the answer is a vector/);
+  await expect(feedback).toHaveText(/unit vectors i, j, k\.$/);
+  await expect(feedback).not.toHaveText(/[$\\]/);
+});
+
+// The field hands the sentence the item's `accept` too: the accepted twin of
+// the key, typed in parentheses, was told to write two figures, which it has,
+// and not that parentheses name a point (Physics 1's Chapter 2 Review,
+// December 24, 2026).
+test('a response right against an accepted key but for its form gets the sentence of that key', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/physics-1/02-vectors/chapter-review/');
+  const card = page.locator('fill-in[data-answer*="-4.0,3.0"]');
+  await focusMathField(page, card.locator('math-field'));
+  await page.keyboard.type('(4.0,-3.0)', { delay: 20 });
+  await card.getByRole('button', { name: /check/i }).click();
+  await expect(card.locator('.ap-fillin-feedback')).toHaveText(/Parentheses name a point\.$/);
 });
 
 // A Hess's-law stem gives each reaction as "(ii) $\ce{…}$ $\Delta H$ =

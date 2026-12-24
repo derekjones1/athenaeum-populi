@@ -1,6 +1,6 @@
 ---
 title: Vectors
-description: Vectors in physics — scalar and vector quantities and the graphical addition of vectors, and coordinate systems and the components of a vector.
+description: Vectors in physics — scalar and vector quantities and the graphical addition of vectors, coordinate systems and the components of a vector, the algebra of vectors, and the scalar and vector products.
 source_chapter: "2"
 weight: 2
 ---
@@ -30,10 +30,9 @@ branches of physics.
 
 - **Scalars and Vectors** — scalar and vector quantities, the magnitude and direction of a vector, multiplying a vector by a scalar, adding and subtracting vectors in one dimension, and the geometric construction of a resultant in a plane.
 - **Coordinate Systems and Components of a Vector** — the components of a vector in a rectangular coordinate system, the magnitude and direction angle of a vector from its components, polar coordinates, and vectors in three dimensions.
-
-The chapter’s remaining sections, Algebra of Vectors and Products of
-Vectors, and its Chapter Review are being written and will appear here when
-they are finished and verified.
+- **Algebra of Vectors** — adding and subtracting vectors analytically by their components, solving vector equations for an unknown vector, and the unit vector of a direction.
+- **Products of Vectors** — the scalar product and the vector product of two vectors, how each is found from magnitudes and from components, and how the two products are used in physics, as in work and torque.
+- **Chapter Review** — the chapter’s key equations and its Additional and Challenge Problems.
 
 ---
 

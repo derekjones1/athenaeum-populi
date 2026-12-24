@@ -5917,7 +5917,9 @@ test('a differential\'s form sentences name what the writing lacks', () => {
   assert.equal(describeFormFeedback(R`\cos x-x\sin x`, 'differential', key), differentialMissingFeedback('x'));
   assert.equal(describeFormFeedback(R`\cos x-x\sin x dx`, 'differential', key), differentialMisplacedFeedback('x'));
   assert.equal(describeFormFeedback(R`4\pi r^2`, 'differential', R`4\pi r^{2}dr`), differentialMissingFeedback('r'));
-  assert.match(differentialMissingFeedback('r'), /\$dr\$/);
+  assert.match(differentialMissingFeedback('r'), /multiply it by dr\.$/);
+  assert.match(differentialMissingFeedback('theta'), /multiply it by dθ\.$/);
+  assert.match(differentialMisplacedFeedback(R`\theta`), /before dθ, or write dθ on every term/);
   assert.equal(describeFormFeedback(R`\frac{d}{dx}(x\cos x)dx`, 'differential', key), UNEVALUATED_DERIVATIVE_FEEDBACK);
   assert.match(describeAnswerForm('differential'), /as a differential/);
 });
@@ -6658,9 +6660,9 @@ test('a general solution\'s form sentences name what the writing lacks', () => {
   assert.equal(sentence(R`C_1e^{3x}+C_2`), SOLUTION_SEVERAL_FEEDBACK);
   assert.equal(sentence(R`e^{3x+C}-\frac23`), SOLUTION_PART_FEEDBACK);
   assert.equal(sentence(R`\int 3y+2\,dx`), SOLUTION_INTEGRAL_FEEDBACK);
-  assert.match(SOLUTION_MISSING_FEEDBACK, /one arbitrary constant, \$C\$/);
+  assert.match(SOLUTION_MISSING_FEEDBACK, /one arbitrary constant, C —/);
   assert.match(SOLUTION_PART_FEEDBACK, /only some of the solutions/);
-  assert.match(describeAnswerForm('general-solution'), /\$C\$/);
+  assert.match(describeAnswerForm('general-solution'), /arbitrary constant C\.$/);
   assert(ANSWER_FORM_TOKENS.includes('general-solution'));
 });
 
@@ -8455,6 +8457,34 @@ test('a measured vector: significant figures per component, a zero component exa
   ]);
 });
 
+test('a thousands comma inside a component typed with unit vectors is the number without it (Physics 1 §2.4, "20,000k")', () => {
+  const R = String.raw;
+  const cross = R`\langle 0,0,20000\rangle`;
+  const plane = R`\langle 1500,-2000\rangle`;
+  const two = { form: 'sig-figs:2 last-digit:0' };
+  const cases = [
+    ...['20,000k', '20{,}000k', R`20,000\hat{\mathbf{k}}`, '(20,000)k', R`\left(20,000\right)k`, '0i+0j+20,000k', R`\vec{C}=20,000k`].map((typed) => [typed, cross, two, 'correct']),
+    ...['20,000k N', '(20,000N)k', '(20,000k) N'].map((typed) => [typed, cross, two, 'unit']),
+    ['20,001k', cross, two, 'form'], ['20,000.0k', cross, two, 'form'],
+    ...['21,000k', '-20,000k', '20,000j'].map((typed) => [typed, cross, two, 'incorrect']),
+    ['20,000k', cross, { form: 'component-form' }, 'form'], ['20,000k', cross, { form: 'unit-vector-form' }, 'correct'],
+    ...['1,500i-2,000j', '-2,000j+1,500i', '(1,500i-2,000j)', '(1,500)i-(2,000)j', R`1,500\mathbf{i}-2,000\mathbf{j}`].map((typed) => [typed, plane, two, 'correct']),
+    ['1,500i+2,000j', plane, two, 'incorrect'],
+    ['1,234,567i', R`\langle 1234567,0\rangle`, {}, 'correct'],
+  ];
+  gradesAs(cases);
+  // The verdict is the one the same writing has with no comma.
+  gradesAs(cases.map(([typed, ...rest]) => [typed.replace(/\{,\}|,/g, ''), ...rest]));
+  gradesAs([
+    // A comma that groups nothing is not taken out, nor one beside a comma that parts a list.
+    ...['2,0000k', '20,00k'].map((typed) => [typed, cross, {}, 'incorrect']),
+    ['1,500i,2,000j', R`\langle 1500,2000\rangle`, {}, 'incorrect'],
+    // A bracketed list is never guessed at: with too many members it is told how its commas were read (next test).
+    ['<0,0,20,000>', cross, {}, 'form'], ['<20,000,0>', R`\langle 20000,0\rangle`, {}, 'form'],
+    ['<20,000,0>', R`\langle 20,0,0\rangle`, {}, 'correct'],
+  ]);
+});
+
 test('a measured vector shown to more figures than asked is `form` in both writings, with the figure count named (Physics 1 pilot)', () => {
   const R = String.raw;
   const two = { form: 'sig-figs:2 last-digit:0' };
@@ -8663,16 +8693,16 @@ test('a two-constant general solution\'s form sentences are worded from the key\
   const corner = R`(c_1^2+1)e^{5x}+(c_2^2+7)e^{-2x}`;
   for (const variables of [undefined, 'real']) assert.equal(checkAnswer(corner, E52, { form: 'general-solution', variables }), 'form');
   assert.equal(sentence(corner), twoConstantFeedback('unmatched', names));
-  assert.match(twoConstantFeedback('none-of-two', names), /holds two arbitrary constants, \$c_1\$ and \$c_2\$ — this answer has none/);
-  assert.match(twoConstantFeedback('one-of-two', names), /two arbitrary constants, \$c_1\$ and \$c_2\$ — this answer has one/);
-  assert.match(twoConstantFeedback('other-two', names), /write its arbitrary constants as \$c_1\$ and \$c_2\$/);
+  assert.match(twoConstantFeedback('none-of-two', names), /holds two arbitrary constants, c₁ and c₂ — this answer has none/);
+  assert.match(twoConstantFeedback('one-of-two', names), /two arbitrary constants, c₁ and c₂ — this answer has one/);
+  assert.match(twoConstantFeedback('other-two', names), /write its arbitrary constants as c₁ and c₂/);
   assert.match(twoConstantFeedback('part-of-two', names), /only some of the solutions/);
   assert.match(twoConstantFeedback('unmatched', names), /could not match/);
   assert.doesNotMatch(Object.values(['none-of-two', 'one-of-two', 'more-than-two', 'other-two', 'part-of-two', 'unmatched']).map((reason) => twoConstantFeedback(reason, names)).join(' '), /second-order/);
   // The names are the key's: c_0 and c_1, a_0 and a_1, capitals.
-  assert.match(sentence(R`x^3`, R`c_{0}x^{3}+\frac{c_{1}}{x}`), /\$c_0\$ and \$c_1\$/);
-  assert.match(sentence(R`Ax+B`, R`a_{0}+a_{1}x`), /write its arbitrary constants as \$a_0\$ and \$a_1\$/);
-  assert.match(sentence(R`Ax+B`, R`C_{1}+C_{2}x`), /\$C_1\$ and \$C_2\$/);
+  assert.match(sentence(R`x^3`, R`c_{0}x^{3}+\frac{c_{1}}{x}`), /c₀ and c₁/);
+  assert.match(sentence(R`Ax+B`, R`a_{0}+a_{1}x`), /write its arbitrary constants as a₀ and a₁/);
+  assert.match(sentence(R`Ax+B`, R`C_{1}+C_{2}x`), /C₁ and C₂/);
   // A one-constant key keeps its sentences.
   assert.equal(describeFormFeedback(R`e^{3x}-\frac23`, 'general-solution', R`Ce^{3x}-\frac{2}{3}`), SOLUTION_MISSING_FEEDBACK);
   assert.equal(describeFormFeedback(R`C_1e^{3x}+C_2`, 'general-solution', R`Ce^{3x}-\frac{2}{3}`), SOLUTION_SEVERAL_FEEDBACK);
@@ -9050,4 +9080,122 @@ test('a true identity in sines and cosines has one verdict on every call', () =>
     assert.equal(checkAnswer(R`\cos(kx-t)+\cos(kx-t+y)`, key, { variables: 'real' }), 'correct', `call ${i}`);
     assert.equal(checkAnswer(R`\cos(kx-t)-\cos(kx-t+y)`, key, { variables: 'real' }), 'incorrect', `call ${i}`);
   }
+});
+
+import * as graderModule from './check-answer.mjs';
+
+test('no sentence the grader writes holds TeX: the field shows it as text (Physics 1 §2.4, December 24, 2026)', () => {
+  const R = String.raw;
+  const sentences = [];
+  for (const [name, value] of Object.entries(graderModule)) {
+    if (!/FEEDBACK|_SENTENCE$/.test(name)) continue;
+    for (const sentence of typeof value === 'string' ? [value] : Object.values(value)) sentences.push([name, sentence]);
+  }
+  assert.ok(sentences.length >= 25, `${sentences.length} exported sentences`);
+  for (const token of ANSWER_FORM_TOKENS) {
+    const declared = token.replace('<n>', '3').replace('<k>', '1').replace('<division>', '5').replace(/<[a-z]+>/, 'x');
+    sentences.push([declared, describeAnswerForm(declared)]);
+  }
+  for (const variable of ['x', 'theta', R`\theta`, R`\rho`]) sentences.push(['differential', differentialMissingFeedback(variable)], ['differential', differentialMisplacedFeedback(variable)]);
+  for (const reason of ['none-of-two', 'one-of-two', 'more-than-two', 'other-two', 'part-of-two', 'unmatched']) sentences.push([reason, twoConstantFeedback(reason, ['c_1', 'C_{12}'])]);
+  for (const [name, sentence] of sentences) assert.doesNotMatch(sentence, /[$\\{}]|_\d/, `${name}: ${sentence}`);
+  assert.equal(describeFormFeedback('-40', undefined, R`\langle 0,0,-40\rangle`),
+    'That is a number, and the answer is a vector — write it in component form, between angle brackets, or with i, j, k.');
+});
+
+test('the key\'s own number at other figures is `form` though the stem prints it, and a digit in a name is no stem number (Physics 1 §2.3)', async () => {
+  const { stemNumerals } = await import('./check-answer.mjs');
+  const R = String.raw;
+  const three = 'sig-figs:3 last-digit:0';
+  const four = 'sig-figs:4 last-digit:0';
+  const two = R`Given $\vec{\mathbf{A}} = (3.00\hat{\mathbf{i}} - 4.00\hat{\mathbf{j}} + 4.00\hat{\mathbf{k}})$ m and $\vec{\mathbf{B}} = (2.00\hat{\mathbf{i}} + 3.00\hat{\mathbf{j}} - 7.00\hat{\mathbf{k}})$ m, find $\vec{\mathbf{D}} = 2\vec{\mathbf{A}} - \vec{\mathbf{B}}$. Enter the $x$-component of the displacement in meters.`;
+  const planes = R`One plane is a cargo carrier Boeing 747 climbing at $10^\circ$ above the horizontal. The DC-3 is at an altitude of 3000 m. The other plane is a Douglas DC-3 climbing at $5^\circ$. Enter the $z$-component of the position in kilometers.`;
+  gradesAs([
+    ...['4', '4.0', '4.000'].map((typed) => [typed, '4.00', { form: three, question: two }, 'form']),
+    ['4.00', '4.00', { form: three, question: two }, 'correct'],
+    ...['3', '3.00', '2.00', '-4', '-7.00'].map((typed) => [typed, '4.00', { form: three, question: two }, 'incorrect']),
+    ...['3', '3.0', '3.00'].map((typed) => [typed, '3.000', { form: four, question: planes }, 'form']),
+    ['3000', '3.000', { form: four, question: planes }, 'incorrect'],
+    // Not the 3 of DC-3 nor the 747: right as far as they go.
+    ['3', '3.2', { form: 'sig-figs:2 last-digit:0', question: planes }, 'form'],
+    ['747', '747.3', { form: four, question: planes }, 'form'],
+    // What the echo rule is for stands: a stem number that only rounds to the key, or that the key rounds to.
+    ['3000', '3010', { form: 'sig-figs:3 last-digit:0', question: planes }, 'incorrect'],
+    ['13.0', '13.4', { form: 'sig-figs:2 last-digit:1', question: 'He rides a 13.0-km leg east.' }, 'incorrect'],
+    ['20', '18', { form: 'sig-figs:2 last-digit:1', question: 'methanol at 20 °C' }, 'incorrect'],
+    ['4.0', '4.04', { form: three, question: 'a force of 4.0 N' }, 'incorrect'],
+    ['4.7', '4.70', { form: 'decimal-places:2 last-digit:0', question: 'a pH of 4.7' }, 'form'],
+  ]);
+  const values = (question) => stemNumerals(question).map((n) => n.written);
+  assert.deepEqual(values('A Douglas DC-3 climbs; a Boeing 747 follows, full of Freon 12, a gas, and carbon-14 decay. On July 4, a Boeing 747.'), []);
+  // Numbers that stay: after a word that is no name, before a unit, a range, a compound, and all of the math.
+  assert.deepEqual(values('At 37 °C, from Detroit 60 miles on, 5 K-10 K, 5 K–10 K, a 13.0-km leg, 20-25 mL, on Mars 3.71 m/s², in Denver 20 °C.'),
+    ['37', '60', '5', '10', '5', '10', '13.0', '20', '25', '3.71', '20']);
+  assert.deepEqual(values(R`Solve $x-3$, $\text{DC-3}$ aside, for \$5 and $A-12$.`), ['3', '3', '5', '12']);
+});
+
+test('a bracketed list with too many members only by its thousands commas is told how a comma is read (Physics 1 §2.4)', () => {
+  const R = String.raw;
+  const cross = R`\langle 0,0,20000\rangle`;
+  const two = { form: 'sig-figs:2 last-digit:0' };
+  // Whatever the components are worth: the sentence says nothing of the value.
+  const told = [['<0,0,20,000>', cross], ['<0,0,-20,000>', cross], ['<0,0,30,000>', cross], [R`\left\langle0,0,20,000\right\rangle`, cross], ['<0,0,20,000>N', cross],
+    ['<20,000,0>', R`\langle 20000,0\rangle`], ['<1,500,2,000>', R`\langle 1500,2000\rangle`], ['<1,234,567,0>', R`\langle 1234567,0\rangle`]];
+  for (const [typed, key] of told) {
+    assert.equal(checkAnswer(typed, key, two), 'form', typed);
+    assert.equal(describeFormFeedback(typed, two.form, key), VECTOR_FEEDBACK.grouping, typed);
+  }
+  assert.doesNotMatch(VECTOR_FEEDBACK.grouping, /right|20,?000/);
+  gradesAs([
+    // The key's own count of members is a vector of that many, never regrouped; and a list no grouping explains.
+    ['<20,000,0>', R`\langle 20,0,0\rangle`, {}, 'correct'], ['<20,000>', R`\langle 20000,0\rangle`, {}, 'incorrect'],
+    ...['<1,2,3,4>', '<0,0,0,20>', '<0,0,2,0000>', '<0,0,20,00>', '<0,0,0,000>', '<0,0,1234,000>', '<0,0,20,000,5>'].map((typed) => [typed, cross, two, 'incorrect']),
+    ['<0,0,20000>', cross, two, 'correct'], ['<3,-4,0>', R`\langle 3,-4\rangle`, {}, 'incorrect'],
+  ]);
+});
+
+test('a number key that holds an inverse trigonometric function is an exact expression: no sentence asks for its decimal (Physics 1 §2.3)', () => {
+  const R = String.raw;
+  const key = R`-\arctan(2)`;
+  const { EXACT_EXPRESSION_FEEDBACK, EXACT_KEY_LETTER_FEEDBACK, INVERSE_TRIG_LETTER_FEEDBACK } = graderModule;
+  const field = { question: R`What is the direction angle $\theta_E$? Enter the direction angle as an exact expression with an inverse tangent, measured from the positive $x$-axis, between $-90^\circ$ and $90^\circ$.` };
+  const told = (typed, answer, options, sentence) => {
+    assert.equal(checkAnswer(typed, answer, options), 'form', typed);
+    assert.equal(describeFormFeedback(typed, undefined, answer), sentence, typed);
+  };
+  told(R`\tan^{-1}\left(\frac{E_{y}}{E_{x}}\right)`, key, field, INVERSE_TRIG_LETTER_FEEDBACK);
+  // A response with no inverse function is not told that the answer has one.
+  told(R`\theta_E+x`, key, field, EXACT_KEY_LETTER_FEEDBACK);
+  told(R`\int_0^1\frac{1}{1+9x^2}dx`, R`\frac{1}{3}\arctan(3)`, {}, EXACT_KEY_LETTER_FEEDBACK);
+  for (const sentence of [EXACT_KEY_LETTER_FEEDBACK, INVERSE_TRIG_LETTER_FEEDBACK]) assert.doesNotMatch(sentence, /a number|[Ee]valuate/);
+  for (const typed of ['-63.4', '-63.43', '-63.435', R`-63.4^\circ`, R`\theta=-63.4`, R`\approx-63.4`, '-1.107', '-1.11']) told(typed, key, field, EXACT_EXPRESSION_FEEDBACK);
+  told('0.416', R`\frac{1}{3}\arctan(3)`, {}, EXACT_EXPRESSION_FEEDBACK);
+  gradesAs([
+    [key, key, field, 'correct'], [R`\tan^{-1}(-2)`, key, field, 'correct'], [R`\arctan(2)`, key, field, 'incorrect'],
+    ...['63.4', '-63.5', '-63.3', '-63', '-1.1', '-26.6', '296.6'].map((typed) => [typed, key, field, 'incorrect']),
+    // In degrees only where the question speaks of degrees, or the response carries the mark.
+    ['-63.4', key, { question: 'Enter the angle in radians.' }, 'incorrect'], [R`-63.4^\circ`, key, {}, 'form'],
+    // A list key, and a key with no inverse function, as before.
+    ['0.416', R`\arctan(3),2`, {}, 'incorrect'], ['1.414', R`\sqrt{2}`, {}, 'incorrect'],
+  ]);
+  assert.equal(describeFormFeedback('x', undefined, R`\sqrt{2}`), NUMBER_KEY_FEEDBACK);
+});
+
+test('a response right against an accepted key but for its form gets that key\'s sentence (Physics 1 Chapter 2 Review)', () => {
+  const R = String.raw;
+  const key = R`\langle -4.0,3.0\rangle`;
+  const two = 'sig-figs:2 last-digit:0';
+  const item = { accept: R`\langle 4.0,-3.0\rangle` };
+  const told = (typed, options, sentence, answer = key, form = two) => {
+    assert.equal(checkAnswer(typed, answer, { form, ...options }), 'form', typed);
+    assert.equal(describeFormFeedback(typed, form, answer, options), sentence, typed);
+  };
+  for (const typed of ['(4.0,-3.0)', '(-4.0,3.0)']) told(typed, item, VECTOR_FEEDBACK.point);
+  for (const typed of ['<4,-3>', '4i-3j']) told(typed, item, 'That agrees with the answer as far as it goes — now give it to 2 significant figures.');
+  told('4.04i-3.00j', item, 'That value is right — now round it to 2 significant figures.');
+  told('5', item, VECTOR_FEEDBACK.scalar);
+  // The second of two accepted keys, and an item with none, are as they were or as they should be.
+  told('(5,2)', { accept: R`\langle 1,2\rangle;;\langle 5,2\rangle` }, VECTOR_FEEDBACK.point, R`\langle 3,4\rangle`, undefined);
+  told('(-4.0,3.0)', {}, VECTOR_FEEDBACK.point);
+  told('2.50', { accept: '2.5;;7.25' }, describeAnswerForm('fraction'), R`\frac{5}{2}`, 'fraction');
 });

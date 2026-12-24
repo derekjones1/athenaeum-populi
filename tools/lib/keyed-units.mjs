@@ -1741,6 +1741,55 @@ export function workedExampleUnits(xml) {
 const tight = (value) => String(value ?? '').normalize('NFKC').replace(/<=>/g, '⇌').replace(/\\Delta(?![a-zA-Z])/g, 'Δ').replace(/\\[a-zA-Z]+/g, '')
   .replace(/[\s${}^_\\]/g, '').replace(/[−–]/g, '-').toLowerCase();
 
+/** A question without the sentences the page adds after the source's stem to say what to enter. */
+const withoutClosing = (question) => question.replace(/(?:\s+(?:Enter|Type)\b(?:[^.?!]|\.(?=\d))*[.?!])+\s*$/, '');
+
+/** A Physics part's own words: its text without the "and" that leads on to the next part, "A → + B → and". */
+const ownPart = (unit) => (unit.measured === undefined ? unit.partText : String(unit.partText).replace(/[\s,;]+(?:and|or)[\s,;.]*$/, ''));
+
+/**
+ * A text with its signs: arrows, hats, faces, and spacing gone, and every
+ * operation kept — `$\vec{\mathbf{A}} \times \vec{\mathbf{B}}$` and the
+ * source's "A → × B →" are one text, and neither is "A → · B →". `plain`
+ * drops the operators, and `tight` a TeX one.
+ */
+const signed = (value) => texChars(value)
+  .replace(/\\(?:vec|hat|widehat|overrightarrow|mathbf|mathrm|boldsymbol|text|left|right|to)(?![a-zA-Z])|\\[,;:! ]/g, '')
+  .replace(/\\bullet(?![a-zA-Z])/g, '\\cdot').replace(/\\[lr]?vert(?![a-zA-Z])/g, '|').replace(/\\circ(?![a-zA-Z])/g, '°').replace(/\\var(?=[a-z])/g, '\\')
+  .replace(/[\s${}^_]/g, '');
+const OPERATION = /\\(?:times|cdot)|[+\-=|/]/;
+
+/**
+ * Of a Physics exercise's parts, the one whose text the question prints sign
+ * for sign, or null; `chosen` is the part the word reading gives it.
+ * Parts that differ in a sign or an operation alone — "(a) A + B … (b) A − B
+ * …" (2.3's printed 47), "(A × F) · (D × B)" and "(A · F)(D × B)" (2.4's
+ * printed 69) — are one run of words to `plain`, and every item of the first
+ * was held to the second's answer (December 24, 2026). Read only where the
+ * part holds an operation, outside the closing sentences, and beyond what
+ * the lead-in prints; of two printed, the one that holds the other whole
+ * ("| A × B |" over "A × B"). Parts that differ in
+ * a letter's case alone, "s_0" and "S_0" (1.4's printed list of dimensions),
+ * are told apart by the case the question prints.
+ */
+export function partBySigns(chosen, units, linkedQuestion) {
+  if (chosen.measured === undefined || !chosen.partText) return null;
+  const question = unlinked(linkedQuestion);
+  const times = (needle, text) => text.split(needle).length - 1;
+  const cased = signed(withoutClosing(question));
+  const own = (unit) => signed(ownPart(unit)).replace(/[,;.?]+$/, '');
+  const parts = units.filter((unit) => unit.group === chosen.group && unit.partText);
+  const twins = parts.filter((unit) => own(unit).toLowerCase() === own(chosen).toLowerCase());
+  const byCase = twins.filter((unit) => times(own(unit), cased) > times(own(unit), signed(unit.lead ?? '')));
+  if (twins.length > 1) return byCase.length === 1 ? byCase[0] : null;
+  const asked = cased.toLowerCase();
+  const text = (unit) => own(unit).toLowerCase();
+  const printed = parts.filter((unit) => OPERATION.test(text(unit))
+    && times(text(unit), asked) > times(text(unit), signed(unit.lead ?? '').toLowerCase()));
+  const whole = printed.filter((unit) => !printed.some((other) => text(other) !== text(unit) && text(other).includes(text(unit))));
+  return whole.length === 1 ? whole[0] : null;
+}
+
 /** How many times a space-padded phrase stands in a space-padded text; two in a row share the space between them. */
 const occurrences = (needle, haystack) => {
   let count = 0;
@@ -1895,7 +1944,9 @@ function ownScore(unit, question, item = {}) {
     // equilibrium if more H₂ is added?", 13.3's [10]): the part as the
     // question narrows it.
     const narrowed = moved ? null : narrowedPart(unit.partText, question);
-    const partText = narrowed ?? (moved && !tight(question).includes(tight(unit.partText)) && tight(question).includes(tight(moved)) ? moved : unit.partText);
+    // (A Physics part without the "and" that leads on to the next one, which
+    // no stem prints: `ownPart`.)
+    const partText = narrowed ?? (moved && !tight(question).includes(tight(unit.partText)) && tight(question).includes(tight(moved)) ? moved : ownPart(unit));
     const part = plain(partText);
     // The length of the part printed character for character, so that of
     // "NO 2" and "NO 2 −" under one lead-in the longer one the question
@@ -1998,7 +2049,10 @@ function ownScore(unit, question, item = {}) {
       }
       return { score: 0, words: 0 };
     }
-    const lead = unit.lead ? tokenSimilarity(unit.lead, question) : 1;
+    // (A Physics lead-in is read without the closing the page adds: "For the
+    // vectors in the figure above, find (A × F) · D. Enter the value of the
+    // product.", 2.4's printed 69(a), was no item of its exercise.)
+    const lead = !unit.lead ? 1 : Math.max(tokenSimilarity(unit.lead, question), unit.measured === undefined ? 0 : tokenSimilarity(unit.lead, withoutClosing(question)));
     return lead >= LEAD_FLOOR || words >= STANDALONE_WORDS ? { score: 1, words, near, exact } : { score: 0, words: 0 };
   }
   // A stem that names an example or exercise of ANOTHER section (the
@@ -2022,7 +2076,7 @@ function ownScore(unit, question, item = {}) {
   // carbon monoxide molecule:", 7.4) under the floor of its own stem.
   // (A decimal point is no sentence's end: "Enter ΔS_univ for the freezing
   // at −10.00 °C in J/K.", 16.3.)
-  const bare = question.replace(/(?:\s+(?:Enter|Type)\b(?:[^.?!]|\.(?=\d))*[.?!])+\s*$/, '');
+  const bare = withoutClosing(question);
   const unclosed = bare !== question && bare.trim()
     ? Math.max(tokenSimilarity(bare, unit.stem), configured ? tokenSimilarity(plain(bare), plain(unit.stem)) : 0) : 0;
   // …and read from the sentence that opens as the unit's stem opens, where
@@ -2482,7 +2536,7 @@ export function unitFor(linkedQuestion, units, item = {}) {
       if (twin) return twin.unit;
     }
   }
-  return ranked[0].unit;
+  return partBySigns(ranked[0].unit, units, question) ?? ranked[0].unit;
 }
 
 /* ---- Physics: a measured answer read out of its MathML --------------------
@@ -2842,6 +2896,14 @@ export function measuredQuantities(measured) {
   return out;
 }
 
+/**
+ * The values a Physics answer leaves exact — "5 π m", "2 √5 m" — each as
+ * `exactCoordinate` reads it, `{ numeral, unit }`; a bare multiple of π with no
+ * unit is an angle. A side that is anything more is not among them.
+ */
+export const exactValues = (measured) => hyphens(measured).replace(/\$/g, ' ').split(/=|\\approx(?![a-z])|[;,](?!\d{3})/)
+  .map((side) => exactCoordinate(side.trim())).filter(Boolean);
+
 /** One side's quantities, each with the side's own TeX, its units left out, for the grader (`tex`). */
 const sideQuantities = (side) => sideValues(side).map((value) => ({ tex: unitless(side), ...value }));
 
@@ -3114,6 +3176,19 @@ export function owedMeasures(measured) {
   const pieces = splitOutside(hyphens(measured).replace(/\$/g, ' '), PIECE_ENDS).filter((piece) => piece.trim() && !/^\s*\(/.test(piece));
   if (pieces.length === 1) return [];
   return quantities.filter((entry, index) => !(entry.kind === 'number' && quantities.slice(0, index).some((other) => other.kind === 'number' && sameMeasure(other, entry))));
+}
+
+/**
+ * The vectors of a Physics answer that is EITHER of them — "B = −4.0 î + 3.0 ĵ
+ * or B = 4.0 î − 3.0 ĵ" (Chapter 2's printed 85) — or []: each side of every
+ * "or" is one vector, all under one name. A page carries the answer as one
+ * fill-in, keyed with one of them and accepting the others, so none is owed
+ * an item of its own (December 24, 2026).
+ */
+export function alternativeVectors(measured) {
+  const sides = String(measured ?? '').replace(/\$/g, ' ').split(/\sor\s/).map((side) => measuredQuantities(side));
+  if (sides.length < 2 || !sides.every((side) => side.length === 1 && side[0].kind === 'vector')) return [];
+  return new Set(sides.map(([entry]) => entry.label)).size === 1 ? sides.map(([entry]) => entry) : [];
 }
 
 /** The two units a Physics stem asks one value in ("in meters per second and in kilometers per hour") and the answer prints, or []. */

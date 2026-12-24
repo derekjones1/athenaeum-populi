@@ -76,9 +76,8 @@ do: book `physics-1`, `content/physical-sciences/physics-1`, published at
 `content/physical-sciences/physics-1/NN-chapter-slug/NN-section-slug.md`,
 with `NN` the upstream chapter and section numbers. The cover lists the
 chapters under `### Unit 1: Mechanics` and `### Unit 2: Waves and
-Acoustics`. The lock's `authoringStatus` is `scaffolded` and the cover's
-`authoring_status` copies it; both move to `in-progress` with the first
-authored chapter.
+Acoustics`. The lock's `authoringStatus` is `in-progress` since Chapter 2 was
+finished (December 24, 2026), and the cover's `authoring_status` copies it.
 
 ## What the scan found
 
@@ -280,8 +279,9 @@ Chemistry's shape rows (`chemistry.md`, "Shape rows") are taken by name:
 `name-or-level-per-part`, `two-units`, `several-quantities`,
 `quantities-in-one-sentence`, `explanation`, `drawing`, `graph-reading`. The
 rows below are this book's own. Each was probed on the real grader
-(`tools/verify/probe-answer.mjs`) and stands on a pilot page, but
-`function-of-time`, which was ruled from a survey of the book's keyed answers
+(`tools/verify/probe-answer.mjs`) and stands on a page of Chapter 2 — the
+last seven rows were ruled in the run that finished the chapter, December 24,
+2026 — but `function-of-time`, which was ruled from a survey of the book's keyed answers
 on December 24, 2026 and meets its first page in Chapter 3.
 
 | Row | The keyed answer is | Built as |
@@ -296,6 +296,13 @@ on December 24, 2026 and meets its first page in Chapter 3.
 | `point` | a point with measured coordinates ("$P_1$(2.165 m, 1.250 m)") | one `fillin` per coordinate, each naming the point and the axis: a pair is not measured coordinate by coordinate (lint: `sig-figs` on a pair key is refused) |
 | `polar-coordinates` | a point's polar coordinates ("$A(2\sqrt{5}$ m, $1.647\pi)$") | one `fillin` per coordinate. The radial coordinate is a measured number in its unit, at the data's figures, whatever radical the source prints. The angle is entered in radians as a decimal, at the figures (c) below gives the angle in degrees, under `sig-figs:<n> last-digit:<k> decimal`: "Enter the angle coordinate of point $A$ in radians, as a decimal, measured counterclockwise from the positive $x$-axis, between 0 and $2\pi$." k is `0`, and `1` **only where the angle rounded in degrees at its own figures converts one unit away**: 296.6° gives 5.177 against the key 5.176, so `1`; 135.0° gives 2.356 exactly, so `0`. The display is the key with its unit, alone (`$5.176\ \text{rad}$`): "(or $1.648\pi$)" would join two unequal numbers. A multiple of π typed there is `form`, so the closing says "as a decimal" |
 | `proof` | "proof" | a `selfcheck` whose model answer is the argument (`calculus.md`, the proof rulings), written for the page where the source prints only the word, with a footer clause |
+| `vector-product` | a vector product of vectors in the $xy$-plane ("−40.1 k̂", "20,000 k̂") | ONE `fillin` keyed `\langle 0,0,z\rangle` at the data's figures, under the `vector` row's form; closing "Enter the vector product as a vector."; the display is the book's writing (`$-40\hat{\mathbf{k}}$`). The grader takes `-40k`, `<0,0,-40>`, and `-4.0\times10^{1}k` alike, and a grouping comma in a unit-vector component (`20,000k`); a comma inside angle brackets is `form`, with a sentence that says so. The stem carries no "without a comma" sentence |
+| `zero-vector` | "0" for a vector (a vector crossed with itself or with a parallel vector) | a `fillin` keyed `\langle 0,0,0\rangle` with `accept="0"` and no `answerForm`: `0`, `0k`, and `<0,0,0>` are each correct. The closing is the `vector-product` row's |
+| `unit-vector` | a unit vector ("0.8 î + 0.6 ĵ") | a `fillin` keyed in angle brackets with no `answerForm`, so 0.8, 0.80, and 4/5 all grade correct; closing "Enter the unit vector in component form." Where the stem speaks of a zero third component, the three-component twin is in `accept` |
+| `whole-number-vector` | a vector whose data are whole numbers with no unit of measure, or exact by the stem ("−4 î − 6 ĵ") | a `fillin` keyed in angle brackets with NO `answerForm`. Its magnitude, where irrational, is keyed under `simplified-radical` with the closing "Enter the exact magnitude." where the source prints the radical, or at four figures with "…, to four significant figures." where the source prints a decimal; its angle "to the nearest degree" or "to the nearest tenth of a degree", as the source prints it |
+| `unevaluated-arctangent` | an angle left as an inverse tangent ("−tan⁻¹(2)") | a `fillin` keyed `-\arctan(2)` with no form; closing "Enter the direction angle as an exact expression with an inverse tangent, measured from the positive $x$-axis, between $-90^\circ$ and $90^\circ$." `\tan^{-1}(-2)` and `-\tan^{-1}(2)` are correct; a decimal of three or more figures is `form` |
+| `polar-pair-in-letters` | polar coordinates in the stem's letters ("(r, π − φ)") | ONE `fillin` per part keyed as the source's pair, no form, with the whole-turn twin in `accept` (`(2r,\varphi-\pi)` beside `(2r,\varphi+\pi)`); closing "Enter the polar coordinates as a pair, the radial coordinate first." `180^\circ-\varphi` is taken for `\pi-\varphi` |
+| `either-of-two-vectors` | two vectors joined by "or" | a `fillin` keyed with the first under the `vector` row's form, the second in `accept`; closing "Enter one such vector in component form."; the display names both. A response in parentheses is told that parentheses name a point |
 
 What the grader does with a `vector` item, against `\langle -5.0,-3.0\rangle`
 under `sig-figs:2 last-digit:0`:
@@ -466,6 +473,26 @@ this book adds four:
 - **(d) A vector's components are each counted from their own data.** Where
   the counts agree the vector is one item; where they differ it is one
   `fillin` per component, since `sig-figs:<n>` takes one n.
+- **(c), the inverse cosine.** An angle found from a scalar product is read
+  the same way: the acute angle to the nearer of 0°, 90°, or 180° takes the
+  figures of the cosine, and a subtraction from 180° is exact. Three-figure
+  components give 131.9°; two-figure components give 64°, 151°, 77°.
+- **(e) Two figures at least (the parent's ruling of December 24, 2026;
+  open, for Derek).** Where strict counting of a subtraction that nearly
+  cancels, or of a one-figure angle, would leave a key ONE significant
+  figure, the key keeps two: −1.3 where the components' places give −1, −34
+  km where a 5° climb gives −3 × 10¹. The one-figure answer typed is `form`,
+  never `incorrect`. The blind solver counted each of these keys at one
+  figure and flagged it; the footer's figures clause covers them.
+- **A printed negative angle is keyed negative.** Where the source prints a
+  direction as a negative angle (−63.5°), the key is that angle and the
+  closing gives its range ("measured counterclockwise from the positive
+  $x$-axis, between $-180^\circ$ and $180^\circ$"): the source gate holds a
+  key to the print's sign.
+- **`last-digit:1` is never set on a vector.** It would loosen every
+  component, and a response wrong in one component by a unit in the last
+  place would pass. Where one component's print stands at a tie, the vector
+  is one `fillin` per component and only that component takes `last-digit:1`.
 
 `last-digit` is `0` where every datum is in the stem or the figure. It is `1`
 on a key that corrects the source's own misrounding by one unit, so that the
@@ -950,8 +977,17 @@ pilot had not met were probed on the grader. What a later run needs from it:
 
 ## Open, for Derek
 
-Nothing is open. The questions decided so far, each recorded where its rule
-is:
+Open from the run that finished Chapter 2 (December 24, 2026), each with its
+recommendation; the pages carry the recommended form:
+
+| Question | On the pages now | Recommendation |
+|---|---|---|
+| A key that strict counting leaves at one significant figure (a near-cancelling subtraction; a 5° angle). Six keys of Section 2.3: Check Your Understanding 2.9 (56 N, 66°), Problem 53 (−1.3, 0.89), Problem 61 (−34 km, 23 km) | two figures, rule (e) of "The figures of a measured key" | keep two figures: a one-figure key accepts answers 15% apart, and the one-figure answer still earns the `form` verdict, never `incorrect` |
+| The key equation $\theta_A = \tan^{-1}(A_y/A_x)$ on the Chapter 2 Review page, printed by the source with no condition on the quadrant | as the source prints it, with no note | leave it: Section 2.2 teaches the condition, the table is the source's summary, and no answer depends on the row |
+| A wide key-equation row on a phone | the table scrolls sideways inside itself; nothing passes the page's edge | leave it: it is the site's form for every wide table |
+| A response of 360 to a key of 361 yd (a learner who reads "about a 100 yd" as one figure) | `form`: "round to three significant figures" | leave the verdict, by Chemistry's rulings of November 24–25, 2026 |
+
+The questions decided so far, each recorded where its rule is:
 
 | Question | Decided | Date | Where |
 |---|---|---|---|

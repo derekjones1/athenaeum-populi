@@ -1801,6 +1801,14 @@
     "result": "agrees"
    }
   },
+  "0276878c1a13c79f": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132321672; re-derived (-3, -16); source prints (-3i-16j) m",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "02771bcac7d4b6f5": {
    "verdict": "ok",
    "note": "source exercise fs-idp78760144; selfcheck keyed model answer; re-derived against the pinned CNXML"
@@ -4253,6 +4261,15 @@
     "result": "agrees"
    }
   },
+  "058c555b0c941c89": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167130201986 part (h): parallel, zero vector",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Same answer: the key is the zero vector ⟨0,0,0⟩ with accept 0, so 0, 0k and <0,0,0> all grade correct (run decision 10e)."
+   }
+  },
   "0590fc660780c398": {
    "verdict": "ok",
    "note": "source exercise fs-idm14659040 member C₂H₂: 26.038 < 31.998, no; source omits C₂H₂ | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
@@ -4715,6 +4732,14 @@
     "result": "agrees"
    }
   },
+  "0651afef031eced7": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167131613173 part (d): cos = -2/(2 sqrt2), 135 exactly",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0651e78081c5e464": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -4889,6 +4914,15 @@
   "06a03dab731aa85c": {
    "verdict": "ok",
    "note": "KC 2 8.1 § body section introduction (fs-id1841505), m46374"
+  },
+  "06a3fee4d6b82c47": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167134912050, first product: 10.0*7.0*cos145 = -57.34; source prints -57.3; two figures",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key stands. The solver's answer agrees with the key; the alternative carries the worked example's figures, and the key is at the figures the stem's data support (physics.md, 'The figures of a measured key'); the grader gives the alternative the form verdict, never incorrect. A worked example keeps the source's figures by rule. CNXML prints −57.3; key −57."
+   }
   },
   "06a6010aeefc41ba": {
    "verdict": "ok",
@@ -9676,6 +9710,15 @@
     "result": "agrees"
    }
   },
+  "0d0678ff700ba113": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132346102 part (a), x-component; re-derived -1.3478; source prints -1.35",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key stands at two figures by the run's ruling 10a (two figures where strict counting leaves one; open for Derek in physics.md). The solver agrees with −1.3 and notes that strict counting gives −1; −1 typed is graded form. CNXML prints −1.35."
+   }
+  },
   "0d0bd487cfd73772": {
    "verdict": "ok",
    "note": "glossary recall: innate behavior (fs-idm53994832) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -11913,6 +11956,14 @@
     "result": "agrees"
    }
   },
+  "10060f56c0e91c0e": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132272097 part (a), magnitude; re-derived 5.91608; source prints 5.92 m",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1007569d7420115c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -12556,6 +12607,15 @@
    "solved": {
     "by": "parent",
     "result": "agrees"
+   }
+  },
+  "1103136147f58c97": {
+   "verdict": "ok",
+   "note": "source exercise 83: 270.024 m, components to the meter; source 270 m",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key 270 stands under sig-figs:3: the legs are given to the tenth of a meter and the sum keeps the ones place once the two-figure heading enters, so 270 with three counted digits; 270.0 is graded form. CNXML prints 270 m."
    }
   },
   "1104d36d9548bfc6": {
@@ -14281,6 +14341,10 @@
     "result": "agrees"
    }
   },
+  "13708fdf33aba925": {
+   "verdict": "ok",
+   "note": "source exercise 91 (b): source \"proof\"; squares added; checked at random values"
+  },
   "137097c4ea317468": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -14884,6 +14948,15 @@
     "result": "agrees"
    }
   },
+  "143269702fe0f9c3": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132346102 part (b); re-derived (-17.9814, 0.89298); source prints -17.98i+0.89j",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key stands, as for the item above (ruling 10a): ⟨−18, 0.89⟩; CNXML prints −17.98 î + 0.89 ĵ."
+   }
+  },
   "1432874707e5b263": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -15225,6 +15298,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "14b10338bf3a0df4": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167131540420 part (c): (-200)(-100 k) = +20,000 k",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Same value: the key is ⟨0,0,20000⟩; 20000k, 20,000k and 2.0 × 10⁴ k all grade correct. CNXML prints 20,000 k̂."
    }
   },
   "14b2d8c5f7ec5a06": {
@@ -16065,6 +16147,14 @@
   "15d93dd04ab4d667": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "15da949ffc2297dd": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167130201986 part (g): 3B_y + B_x = 14.99, k",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -17698,6 +17788,14 @@
     "result": "agrees"
    }
   },
+  "17de4150647ebc38": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167129993856, x-axis: cos = 2/sqrt21, 64.123; source prints 64.12; two figures",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "17df48f1a5e2755b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -17897,6 +17995,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "183cf82c2109b00d": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167130201986 part (b): antiparallel (30 and 210 degrees), zero vector",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Same answer: the key is the zero vector ⟨0,0,0⟩ with accept 0, so 0, 0k and <0,0,0> all grade correct (run decision 10e)."
    }
   },
   "183d7f641b1d66bf": {
@@ -20538,6 +20645,14 @@
     "result": "agrees"
    }
   },
+  "1bbc3f1493fb89b9": {
+   "verdict": "ok",
+   "note": "source exercise 79 (c): exact zero; source 0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1bbcb145cc6f5bde": {
    "verdict": "ok",
    "note": "author-built from § Severe Combined Immunodeficiency, Check Your Understanding: \"What is the fundamental cause of a primary immunodeficiency?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -22654,6 +22769,14 @@
     "result": "agrees"
    }
   },
+  "1ec8a1754ea59ee7": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167129993856, y-axis: cos = -4/sqrt21, 150.794; source prints 150.79; whole degrees",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1eca5d484c2723b1": {
    "verdict": "ok",
    "note": "author-built from § Electromagnetic Spectrum and Color: \"On the electromagnetic spectrum, visible light falls between ultraviolet and infrared light.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -23362,6 +23485,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "1fc6400fa62e889d": {
+   "verdict": "ok",
+   "note": "source exercise 85, fs-id1167134724436: +-(-4.0, 3.0); source prints both joined by \"or\"; the other in accept",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Both are right and both grade correct: the key is ⟨−4.0, 3.0⟩ with accept ⟨4.0, −3.0⟩ (run decision 10k). CNXML prints both, joined by 'or'."
    }
   },
   "1fc6c80740ec8dee": {
@@ -26089,6 +26221,14 @@
     "result": "agrees"
    }
   },
+  "238cd9fd3212e684": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132251647 part (a), magnitude; re-derived 7.21110; source prints 7.211",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "238d793ee555bcd4": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idm100317728 (ordering C₂H₆ < C₃H₈ < C₄H₁₀; members re-listed)",
@@ -26459,6 +26599,14 @@
   "24386e815980f9c0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "2438b1121a9ab9a7": {
+   "verdict": "ok",
+   "note": "source exercise 71 (b): 32.0 cos 10.0 = 31.5138; source 31.5 km",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -28856,6 +29004,15 @@
     "result": "agrees"
    }
   },
+  "278f18226aeb972b": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132465129 part (a), DC-3 x-component; re-derived -34.2902; source prints -34.290 km",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key −34 stands by ruling 10a (two figures at least; the 5° climb is one figure, so strict counting gives −3 × 10¹, which the grader grades form). Open for Derek. CNXML prints −34.290."
+   }
+  },
   "2792d0756e32e0cb": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs) | prior derivation (before the Oct 5 2026 re-review edit): 2cos(3theta)=-sqrt2 -> cos(3theta)=-sqrt2/2 -> 3theta=3pi/4+2k*pi or 5pi/4+2k*pi -> theta=pi/4+2k*pi/3 or 5pi/12+2k*pi/3; k=0,1,2 reproduces the six printed values (3pi/12=pi/4, kept unreduced as printed in the source key).",
@@ -29013,6 +29170,14 @@
    "note": "Review Question exercise fs-id1448379, keyed C in CNXML solution fs-id1510226 (\"of tissues to cure inheritable disease\"). | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "27bd0e4e8d24d998": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132272097 part (b), y-component; re-derived -11; source prints -11.0",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -29445,6 +29610,14 @@
   },
   "28665394172992d8": {
    "verdict": "ok"
+  },
+  "28673b94097310ed": {
+   "verdict": "ok",
+   "note": "source exercise 75 Moi-Poi: 6.1530 nmi; source 6.2 nmi",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "2868a357635d0c1e": {
    "verdict": "ok",
@@ -33877,6 +34050,15 @@
     "result": "agrees"
    }
   },
+  "2e9fee16ffe47c28": {
+   "verdict": "ok",
+   "note": "source exercise 73 (c): three times as far, reflected in the x-axis; source (3r, -phi); twin in accept",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Same point: the whole-turn twin is in the item's accept. CNXML prints (3r, −φ)."
+   }
+  },
   "2ea1020386985bf7": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -35310,6 +35492,14 @@
   "308d022ae773adb1": {
    "verdict": "ok"
   },
+  "308ec75b4c859ad9": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132251647 part (b), angle; re-derived 135; source prints 135",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "308eeae2505a3ff7": {
    "verdict": "ok",
    "note": "KC 7-12 (fillin, line 41): re-derived by the parent from the printed question with exact/numeric computation, independently re-derived by a checker agent, and matched to the printed Answer Key."
@@ -36635,6 +36825,22 @@
   "3272a6777e94977a": {
    "verdict": "ok",
    "note": "fs-id1211308 key D osteocytes; fs-id1286153",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "32730cc971601286": {
+   "verdict": "ok",
+   "note": "cloze on the opening paragraph sentence \"... in describing rotations, a vector quantity called torque is defined as a vector product ...\", reworded in the order R x F of the torque example",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "32736c73c3e4c3fe": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132199121, E_y; re-derived -357.771; source prints -357.8 V/m",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -41227,6 +41433,14 @@
     "result": "agrees"
    }
   },
+  "394f2dd35f12d144": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132465129 part (a), DC-3 z-component; re-derived 3; source prints 3.000 km",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "39501e0b2d671dc3": {
    "verdict": "ok",
    "note": "author-built from § Formula Mass for Covalent Substances: \"What is the molecular mass (amu) for this compound?\" — key re-derived November 12, 2026 from this book’s periodic table (data/chemistry/elements.json, IUPAC abridged standard atomic weights): One C atom: 12.011 amu. The chloroform table on lines 29-34 prints this very subtotal (C, quantity 1, subtotal 12.011) for CHCl3, so the page shows this item's answer in its own worked table.",
@@ -44233,6 +44447,10 @@
     "result": "agrees"
    }
   },
+  "3dbda7f3ee9e0563": {
+   "verdict": "ok",
+   "note": "source exercise 87, fs-id1167131140153: source \"proof\"; |(B x C).A| = base area x height; sign negative as drawn (A5)"
+  },
   "3dca87b475543d11": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -44366,6 +44584,14 @@
   "3e00c4671ba275c0": {
    "verdict": "ok",
    "note": "KC 2 6.6 § body Hormones That Influence Osteoblasts and/or Maintain the Matrix (fs-id969608), paragraph fs-id1999803, m46305",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "3e01683d1485ee2f": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167131586956 part (a): 30 to -60 is 90 degrees, 10.0 cos90 = 0",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -46772,6 +46998,14 @@
   "4123bb8639aca9f4": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "4123ebee3aa56ebd": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132518790 (2.8), x-component; re-derived 10.2436; source prints 10.25 cm",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -52363,6 +52597,14 @@
     "result": "agrees"
    }
   },
+  "48b157ae37ec5eb6": {
+   "verdict": "ok",
+   "note": "added: opening paragraph, \"the work that a force (a vector) performs on an object ... is defined as a scalar product of the force vector with the displacement vector\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "48b15b300b10b240": {
    "verdict": "ok",
    "note": "author-built from § Antigen Presentation with MHC II Molecules, Check Your Understanding: \"What are the three kinds of APCs?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -52790,6 +53032,14 @@
   "4943998424cb1bd5": {
    "verdict": "ok",
    "note": "graded from bone marrow/thymus/secondary-lymphoid sentences of § T Cell Production and Maturation | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "494604d6be662a49": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132518790 (2.8), y-component; re-derived -26.2138; source prints -26.22 cm",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "494761569acf1803": {
    "verdict": "ok",
@@ -57023,6 +57273,14 @@
     "result": "agrees"
    }
   },
+  "4f8bad92d14223b4": {
+   "verdict": "ok",
+   "note": "source exercise 71 (a), fs-id1167131397018: 32.0 sin 35.0 = 18.3544; source 18.4 km",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4f8cffef8810756f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -57675,6 +57933,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "5053848ad6b346db": {
+   "verdict": "ok",
+   "note": "source exercise 73 (a), fs-id1167131200226: reflection in the y-axis; source (r, pi - phi); both whole-turn twins in accept (round 1)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Same point: the grader takes 180° − φ for π − φ (probed). CNXML prints (r, π − φ)."
    }
   },
   "5053c081758cdfe6": {
@@ -63506,6 +63773,10 @@
     "result": "agrees"
    }
   },
+  "58c7ccaf6b632c6f": {
+   "verdict": "ok",
+   "note": "source exercise 91 (a), fs-id1167134883911: source \"proof\"; components along the turned unit vectors"
+  },
   "58c9890771d9802c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -64496,6 +64767,14 @@
   "5a1df410df1bc15f": {
    "verdict": "ok",
    "note": "KC 5 24.7 § Vitamins, m46467"
+  },
+  "5a1eccf9df049329": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167131586956 part (c): cos210 = -0.8660; source prints -0.866; two figures",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "5a1f05ce8f37dea0": {
    "verdict": "ok",
@@ -66758,6 +67037,15 @@
     "result": "agrees"
    }
   },
+  "5d40ae4a464d2541": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132230399 (2.9), magnitude; re-derived 55.694; source prints 55.7 N",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key stands. The solver's answer agrees with the key; the alternative carries the worked example's figures, and the key is at the figures the stem's data support (physics.md, 'The figures of a measured key'); the grader gives the alternative the form verdict, never incorrect. A worked example keeps the source's figures by rule. CNXML prints D = 55.7 N; two-figure angles give 56 (run decision 10a)."
+   }
+  },
   "5d411fb46b581706": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -67644,6 +67932,15 @@
     "result": "agrees"
    }
   },
+  "5e64c69d84dd2ca0": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132580836 (2.10), unit vector; re-derived (0.8, 0.6); source prints 0.8i+0.6j",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key stands: ⟨0.8, 0.6⟩ with no form, so 0.8, 0.80 and 4/5 all grade correct (run decision 10f); the CNXML prints 0.8 î + 0.6 ĵ."
+   }
+  },
   "5e66363dff8c935d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -68069,6 +68366,14 @@
   "5f2b2eba840a0048": {
    "verdict": "ok",
    "note": "KC 6 27.3 § Further Sexual Development Occurs at Puberty › Signs of Puberty, m46408",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "5f2c9da7a82efcf5": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132251647 part (a), vector; re-derived (-4, -6); source prints -4i-6j",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -68786,6 +69091,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "604781e2bbed5e24": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167130201986 part (d): 0 + 2(-120) = -240 k",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Same value and figures as the key; both writings grade correct. CNXML prints −240 k̂."
    }
   },
   "604b992658f9746a": {
@@ -69563,6 +69877,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "617599e90578d733": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167134912050, second product: 20.0*8.0*cos80 = 27.78; source prints 27.8; two figures",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key stands. The solver's answer agrees with the key; the alternative carries the worked example's figures, and the key is at the figures the stem's data support (physics.md, 'The figures of a measured key'); the grader gives the alternative the form verdict, never incorrect. A worked example keeps the source's figures by rule. CNXML prints 27.8; key 28."
    }
   },
   "61789c70c736ba21": {
@@ -71848,6 +72171,14 @@
   "6575cc6f91bef811": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "65785eb740da0f7d": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167130201986 part (c): 240 sin(-203) = +93.78 k; source prints 94 k",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "6578d770bd209f79": {
    "verdict": "ok",
@@ -74607,6 +74938,15 @@
     "result": "agrees"
    }
   },
+  "697631ef6d8344fc": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132230399 (2.9), direction; re-derived 65.711; source prints 65.7 north of east",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key stands. The solver's answer agrees with the key; the alternative carries the worked example's figures, and the key is at the figures the stem's data support (physics.md, 'The figures of a measured key'); the grader gives the alternative the form verdict, never incorrect. A worked example keeps the source's figures by rule. CNXML prints 65.7°; key 66."
+   }
+  },
   "697f0ee8dc1454ec": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -75731,6 +76071,14 @@
   "6b594f4e011e653a": {
    "verdict": "ok",
    "note": "Body CYU, selfcheck: three eukaryotic transfection methods for animal cells (electroporation, microinjection, viral vectors), assembled from three subsections, confirmed against CNXML. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "6b5a97e9a2d6cb4f": {
+   "verdict": "ok",
+   "note": "source exercise 71 (b): 32.0 sin 10.0 = 5.5567; source 5.56 km",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "6b5d5432118cb6cd": {
    "verdict": "ok",
@@ -77197,6 +77545,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "6d75109bec4ac00b": {
+   "verdict": "ok",
+   "note": "added: Summary bullet 2, \"The vector product has the anticommutative property, which means that when we change the order ... the result acquires a minus sign.\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6d758f842e8b449d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -77990,6 +78346,14 @@
    "verdict": "ok",
    "note": "m66577 Critical Thinking fs-idm26270048: model answer is the source solution verbatim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "6e893e9642542eb0": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167133684643, magnitude; re-derived 7.3433; source prints 7.34 km",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6e895710ce709af6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -78075,6 +78439,14 @@
   "6ebf2d99a4849768": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "6ec1cae8816bebb9": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132465129 part (a), Boeing x-component; re-derived -12.2787; source prints +12.278 km",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -87037,6 +87409,14 @@
     "result": "agrees"
    }
   },
+  "7b2ea9c2d21915b2": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167130201986 part (f): -B_x = -3.009, k",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7b309346d07cee63": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -88234,6 +88614,14 @@
   "7cbcabd3092c448a": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "7cbcf0986fc230ee": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167133836651, direction; re-derived 56.310; source prints 56.3 north of east",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -94072,6 +94460,14 @@
     "result": "agrees"
    }
   },
+  "851accd16b6aade9": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167133684643, vector; re-derived (3.27991, -6.57011); source prints (3.3i-6.6j) km",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "851b95cbd6fbfec3": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -95776,6 +96172,14 @@
   "87e1e95efda67c0a": {
    "verdict": "ok",
    "note": "selfcheck; § Indirect Cell Counts: ATP/protein-nucleic-acid biosynthesis/oxygen consumption list"
+  },
+  "87e582182ae87518": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167129993856, z-axis: cos = 1/sqrt21, 77.396; source prints 77.39; two figures",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "87e6061e2fb8a918": {
    "verdict": "ok",
@@ -98381,6 +98785,14 @@
     "result": "agrees"
    }
   },
+  "8bad5e3bc9edab97": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167131540420 part (a): A x F = 0, so 0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8bbe1792bf116775": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -100129,6 +100541,10 @@
     "result": "agrees"
    }
   },
+  "8e3ad4894c18ad37": {
+   "verdict": "ok",
+   "note": "source exercise 77, fs-id1167131514285: source \"proof\"; argument from C.C = (A+B).(A+B), written for the page; rubric clause on AB cos phi added (round 1)"
+  },
   "8e3be7d91f5591fb": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -100987,6 +101403,14 @@
   "8f6bd274a073bb27": {
    "verdict": "ok",
    "note": "glossary recall: constant composition — provenance backfilled 2026-12-03 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "8f6c7b43f4b775a9": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132272097 part (b), x-component; re-derived 4; source prints 4.0",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -104377,6 +104801,15 @@
     "result": "agrees"
    }
   },
+  "93f6644074490ff1": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167133836651, magnitude; re-derived 360.555; source prints 360.5 yd",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key stands: 361 at three figures; the block length '100 yd' counts every printed digit (physics.md, whole-number datum). CNXML prints 360.5, a misrounding of 360.555."
+   }
+  },
   "93f6e4dfd8d221be": {
    "verdict": "ok",
    "note": "key-term recall: chancroid; printed in § summary: \"Chancroid is an infection of the reproductive tract caused by H. ducreyi that results in the development of characteristic soft chancres .\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -106235,6 +106668,14 @@
   "967372da579e1481": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9673cff79b38f764": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132346102 part (a), y-component; re-derived -22.0363; source prints -22.04",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -108750,6 +109191,10 @@
   },
   "9a2e89f02c1aa81e": {
    "verdict": "ok"
+  },
+  "9a2eb61eaa2257d1": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167133836651, blocks of 100 m; re-derived -; source prints the printed sentences"
   },
   "9a2f57df9ec30022": {
    "verdict": "ok",
@@ -112309,6 +112754,14 @@
     "note": "key 'aerobic' is the glossary term ('aerobic: organisms that use oxygen'); 'aerobes|aerobe' added to accept"
    }
   },
+  "9f5982bae6caf9b5": {
+   "verdict": "ok",
+   "note": "source exercise 75 Moi-Poi: 11.3953 km; source 11.4 km; two figures",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9f5a7288776a8c91": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -112560,6 +113013,14 @@
   },
   "9fb14a5620c5b527": {
    "verdict": "ok"
+  },
+  "9fb1e027290b2ba4": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167131586956 part (d): 20.0 cos210 = -17.32; source prints -17.32; two figures",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "9fb484e4fc47bcb6": {
    "verdict": "ok",
@@ -114287,6 +114748,14 @@
   "a20766929bf1845a": {
    "verdict": "ok",
    "note": "source exercise fs-idm215245584 part (b) (printed 43); model answer = the (b) segment of solution fs-idm256168352 verbatim | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied"
+  },
+  "a20aaa65e1c8c352": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132199121, E_x; re-derived 178.885; source prints +178.9 V/m",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "a20b4f43471f36b5": {
    "verdict": "ok",
@@ -117036,6 +117505,15 @@
    "verdict": "ok",
    "note": "carried 2026-10-03 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "a5c93df4920b1a4f": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167131331227, C x F: 160 sin(80) = +157.57 k; source prints +157.6 k; two figures",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Same value and figures as the key ⟨0,0,160⟩ under sig-figs:2; both writings grade correct. CNXML prints +157.6 k̂."
+   }
+  },
   "a5ceb1a448d76cf8": {
    "verdict": "ok",
    "note": "10+273.15=283.15→280 (2 sf) | carried December 1, 2026: the stem gained only a period — at its end, or after the closing parenthesis before its added sentence (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
@@ -117291,6 +117769,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "a629614f39f80d3f": {
+   "verdict": "ok",
+   "note": "source exercise 91 (c): source \"proof\"; the relations applied to coordinate differences"
   },
   "a62ae59724cc529e": {
    "verdict": "ok",
@@ -120131,6 +120613,14 @@
     "result": "agrees"
    }
   },
+  "aa825b29b3553595": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132465129 part (a), Boeing y-component; re-derived 7.0891; source prints 7.089 km",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "aa82e1c123b1c2f4": {
    "verdict": "ok",
    "note": "source exercise fs-idp201703744 part (b), keyed no change as the CNXML solution prints it; re-derived by Le Châtelier’s principle; hint in the G2 form naming the subsection of Section 13.2",
@@ -120444,6 +120934,14 @@
   "aad9e412c397c225": {
    "verdict": "ok",
    "note": "model answer is CNXML solution fs-id1250392 (m66478) verbatim; rubric checkpoints are clauses of that solution | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "aadd77acdf308412": {
+   "verdict": "ok",
+   "note": "source exercise 75, fs-id1167131376976, Noi-Poi: closing triangle gives 7.1661 nmi; source 7.2 nmi",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "aadf85bdcf9a268d": {
    "verdict": "ok",
@@ -122132,6 +122630,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "ad8980e5ef735dee": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167130201986 part (a): 120 sin(-90) = -120 k",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Same value and figures as the key; both writings grade correct. CNXML prints −120 k̂."
    }
   },
   "ad8cd1f0dd00888e": {
@@ -124250,6 +124757,15 @@
     "result": "agrees"
    }
   },
+  "b08cceed5b1a4d3d": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132199121, direction angle; re-derived -arctan 2 = -63.435 deg; source prints -tan^-1(2)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Same value: the grader takes \\tan^{-1}(-2), -\\tan^{-1}(2) and \\arctan(-2) as correct against the key -\\arctan(2) (probed). CNXML prints −tan⁻¹(2)."
+   }
+  },
   "b0901ef5a5c72560": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -125461,6 +125977,14 @@
     "result": "agrees"
    }
   },
+  "b26354fcabe36393": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132251647 part (a), angle; re-derived 236.310; source prints 236",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b26411f38502e88c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -126498,6 +127022,15 @@
     "result": "agrees"
    }
   },
+  "b3e1ccc3435ea18f": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132465129 part (b); re-derived 23.1303; source prints 23.131 km",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key 23 stands by ruling 10a, as above; CNXML prints 23.131 km."
+   }
+  },
   "b3e42684f54a3076": {
    "verdict": "ok",
    "note": "source exercise fs-idm104859984 (printed 9) part (b) wavelength: 4.59e-7 m; c/6.53e14 = 4.5911e-7",
@@ -127248,6 +127781,14 @@
   "b4dbf3db6a0f2b6f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b4dcae3a6e717244": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132465129 part (a), Boeing z-component; re-derived 2.5; source prints 2.500 km",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -129628,6 +130169,14 @@
     "result": "agrees"
    }
   },
+  "b87a2fed8677d3de": {
+   "verdict": "ok",
+   "note": "source exercise 89, fs-id1167131503571: G.H/H = 19/sqrt(17) = 4.6082; source 19 N/sqrt(17) = 4.6 N",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b87c412863c880ad": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -131108,6 +131657,15 @@
     "result": "agrees"
    }
   },
+  "ba7b035b4144451f": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167131113534: cos = -205.0/(22.807*13.463), 131.886; source prints 131.9",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key 131.9 stands: three-figure force components give a four-digit angle by the inverse-cosine clause (run decision 10g); 132 is graded form. CNXML prints 131.9°."
+   }
+  },
   "ba80bb3c5be52439": {
    "verdict": "ok",
    "note": "source exercise fs-idp61604544; key $K_c$ ≈ 10 re-derived against the CNXML",
@@ -131282,6 +131840,14 @@
   "baccb49228fe57cc": {
    "verdict": "ok"
   },
+  "bacf15ea7486902a": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132580836 (2.10), direction; re-derived 36.870; source prints 36.87 north of east",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "bad37bcd09d0203a": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -131411,6 +131977,14 @@
   },
   "baf6989c06888566": {
    "verdict": "ok"
+  },
+  "bb0168d50c6961d8": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167133684643, direction; re-derived -63.471; source prints -63.5",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "bb02d0a77b9d6994": {
    "verdict": "ok",
@@ -132603,6 +133177,14 @@
   "bc9202067e255fe1": {
    "verdict": "ok"
   },
+  "bc935ad316205bad": {
+   "verdict": "ok",
+   "note": "source exercise 79 (b): 5.00 pi = 15.708; source 5 pi m; asked as a decimal, three figures (round 1)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "bc96e655882ac33f": {
    "verdict": "ok",
    "note": "Microbiology 4.2 source SA selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (the Enterobacteriaceae coliform and noncoliform sentences)"
@@ -133575,6 +134157,14 @@
     "result": "agrees"
    }
   },
+  "bdeb7b07e4880c6b": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132251647 part (b), magnitude; re-derived 2.82843; source prints 2sqrt2",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "bdecc0ee70dcd2f5": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -134326,6 +134916,14 @@
     "result": "agrees"
    }
   },
+  "bf16721adbed67d7": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167131586956 part (b): 12.0 cos90 = 0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "bf19f7bad78284a9": {
    "verdict": "ok",
    "note": "source exercise fs-idm78388032 part (c), pH; 14.00-3.8477=10.1523",
@@ -134520,6 +135118,14 @@
   "bf636552495e7aac": {
    "verdict": "ok",
    "note": "KC 5 24.4 § Urea Cycle (Metabolism: Pyruvate Dehydrogenase Complex Deficiency and Phenylketonuria box), m46493",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "bf656030a8ec34b2": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132251647 part (b), vector; re-derived (-2, 2); source prints -2i+2j",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -139782,6 +140388,14 @@
     "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
+  "c7044fe9aec0eea5": {
+   "verdict": "ok",
+   "note": "source exercise 75 Noi-Poi: 13.2717 km; source 13.3 km; two figures (angles 37, 69, 28 degrees)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c704cbf105adda38": {
    "verdict": "ok",
    "note": "source exercise fs-idm54656592 part (d): geometry label printed under the source drawing; key tetrahedral, accept tetrahedron",
@@ -142991,6 +143605,15 @@
     "result": "agrees"
    }
   },
+  "cb979762df428575": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132272097 part (a), vector; re-derived (5, -1, -3); source prints (5.0, -1.0, -3.0) m",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key stands: the data are three-figure components, so the key is ⟨5.00, −1.00, −3.00⟩ under sig-figs:3; the whole-number writing gets the form verdict. CNXML prints (5.0, −1.0, −3.0) m."
+   }
+  },
   "cb9839547d8dcce0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -144171,6 +144794,14 @@
   "cd437be072e99df0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "cd4563f26d1df1cf": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167130201986 part (e): B_y = 5.0 sin53 = 3.993, k",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -150175,6 +150806,15 @@
     "result": "agrees"
    }
   },
+  "d63af50ac6e24dfb": {
+   "verdict": "ok",
+   "note": "source exercise 73 (b): twice as far, turned by pi; source (2r, pi + phi); twin in accept",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Same point: the whole-turn twin is in the item's accept (run decision 10i). CNXML prints (2r, π + φ)."
+   }
+  },
   "d63e2b962a1d297b": {
    "verdict": "ok",
    "note": "source exercise fs-idp72582816 oxidation number: +4",
@@ -151073,6 +151713,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "d780d735736a5e3a": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167131331227, A x B: 70 sin(-145) = -40.15 k; source prints -40.1 k; two figures",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Same value and figures: −40 k̂ and −4.0 × 10¹ k̂ both grade correct under sig-figs:2 (a trailing-zero whole number counts its printed digits). CNXML prints −40.1 k̂."
    }
   },
   "d782e09957747e5a": {
@@ -152530,6 +153179,14 @@
   "d9cee5e188f8c54c": {
    "verdict": "ok",
    "note": "source exercise fs-idm43860096 (options-differ) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d9cf358d00ae6af0": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167131613173 part (a): (-1)(-1)-(1)(3) = -2, along k",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -154109,6 +154766,14 @@
   "dbf9a9c0eb2df429": {
    "verdict": "ok",
    "note": "Critical Thinking selfcheck, m66411 exercise fs-idp14281392. Model answer is the CNXML solution verbatim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "dbfe6f710868952f": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132199121, E_z; re-derived 0; source prints 0.0 V/m",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "dbffdf8ad00000f8": {
    "verdict": "ok",
@@ -155822,6 +156487,14 @@
   "decb5278c4b9db89": {
    "verdict": "ok"
   },
+  "deceab45f9405307": {
+   "verdict": "ok",
+   "note": "source exercise 81: arctan(13.0/18.0) = 35.838; source 35.8 degrees south of west",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ded1d98c9f8ed777": {
    "verdict": "ok",
    "note": "source exercise fs-id1167660272246 (prose-key) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -157063,6 +157736,14 @@
    "note": "m66530 glossary definition fs-idm66472720 (taxonomy): meaning used as prompt, term as answer; answer word not present in question. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "e06e3cfc7aca4234": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132465129 part (a), DC-3 y-component; re-derived 0; source prints no j-term",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -159354,6 +160035,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idp40604768 part (a): that part's source answer whole, capital and period added"
   },
+  "e3c49e458b3e62d0": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167134863960, W1: 152.76 N cm = 1.5276 J; source prints 1.5",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e3c532f7a0cae30c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -160521,6 +161210,14 @@
   "e55b1ebd6293093c": {
    "verdict": "ok",
    "note": "author-built from § Rabies, Check Your Understanding: \"What is the goal of wildlife vaccination programs for rabies?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e55d3e97ec5d0a00": {
+   "verdict": "ok",
+   "note": "source exercise 79 (a), fs-id1167131128625: 2 x 5.00 = 10.0; source 10.00 m; three figures",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -164247,6 +164944,14 @@
     "result": "agrees"
    }
   },
+  "eb08ab8db31368e8": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132272097 part (b), z-component; re-derived 15; source prints 15.0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "eb096885c0d2a349": {
    "verdict": "ok",
    "note": "Practice (Remainder Theorem). Evaluated -3x^2+6x+24 at x=4 via node: 0. Matches CNXML solution for fs-id1165135571875. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -164545,6 +165250,14 @@
   "eb7ee17b7387ac95": {
    "verdict": "ok",
    "note": "glossary recall: periodic table (fs-idp140338809358768) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "eb822b2f489aa8fe": {
+   "verdict": "ok",
+   "note": "source exercise 83, fs-id1167129967943: position (269.282, -20.000) m, arctan(20.000/269.282) = 4.2476; source 4.2 degrees north of west",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -165894,6 +166607,14 @@
     "by": "orchestrator-solver",
     "result": "adjudicated",
     "note": "Parent, November 17, 2026: a graph reading (reading:5), an interval by its form. The key is 12.3 L (the line as drawn measures 12.4 at 150 K; the table's proportion and the ideal gas law give 12.2 to 12.3); the solver's 12 and its second reading 12.5 both lie in 11.3 to 13.3 and grade correct, as does the source's \"About 12.5 L\" (CNXML fs-idm162722032)."
+   }
+  },
+  "ed21b44f02b291c1": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167131613173 part (b): magnitude of -2k is 2",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
    }
   },
   "ed27c822f4232df7": {
@@ -168781,6 +169502,10 @@
     "result": "agrees"
    }
   },
+  "f1802775537dc46b": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167131432603, the ten replies whole, each checked; opening sentence and label added"
+  },
   "f1820a1dc503268e": {
    "verdict": "ok",
    "note": "source exercise fs-id1172100760283 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -169032,6 +169757,14 @@
   "f1dcd49f4f5af0d3": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f1eb8cb60a4af49f": {
+   "verdict": "ok",
+   "note": "source exercise 81, fs-id1167131515978: sqrt(18.0^2 + 13.0^2) = 22.2036; source 22.2 km/h",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -169692,6 +170425,14 @@
     "result": "agrees"
    }
   },
+  "f2c1e0a0c6e10568": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167131613173 part (c): cos = -4/sqrt(20), 153.435; source prints 153.4",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f2c7f78a0f1fd6f3": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -169826,6 +170567,14 @@
   "f3005d6813553765": {
    "verdict": "ok",
    "note": "source exercise fs-idm8651504 (confirmed) — provenance backfilled 2026-12-04 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f30078c42e4e3951": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167134863960, W2: 26.04 N cm = 0.2604 J; source prints 0.3; two figures",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -171204,6 +171953,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "f4ce556a355d94e5": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167131134362: the source answer whole"
   },
   "f4cffc41dc193d03": {
    "verdict": "ok",
@@ -174156,6 +174909,15 @@
     "result": "agrees"
    }
   },
+  "f8a388a72b6db6ab": {
+   "verdict": "ok",
+   "note": "[hash rebuilt after a parent edit; was 59e36ac319a6edc8] source exercise fs-id1167133836651, vector; re-derived (200, 300); source prints (200i+300j) yd",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Same answer in the page's other typing form; both grade correct against the key ⟨200, 300⟩ under sig-figs:3 (probed). CNXML prints (200 î + 300 ĵ) yd."
+   }
+  },
   "f8a897a9df700aa0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -174888,6 +175650,14 @@
    "note": "Review Question fs-idm83342320: keyed option B 'stroma' matches CNXML solution B; supported by the stroma glossary definition and the Figure 8.7/fig-ch08_01_06 caption naming the stroma as where the Calvin cycle occurs. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "f99c8257c719e204": {
+   "verdict": "ok",
+   "note": "source exercise 71 (a): 32.0 cos 35.0 = 26.2129; source 26.2 km",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -176965,6 +177735,14 @@
     "result": "agrees"
    }
   },
+  "fc76c097474f2988": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132272097 part (b), magnitude; re-derived 19.0263; source prints 19.03 m",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "fc7b01b5c8646964": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -177849,6 +178627,14 @@
   "fdca09b312a70a95": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp10913296; source answer printed as key; recomputed from the periodic table",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "fdcad1b2abe99b60": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167131540420 part (b): A x F = 0, so 0",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

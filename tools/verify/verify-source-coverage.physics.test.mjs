@@ -105,6 +105,57 @@ test('an answer that prints the stem\'s own figure again owes no drawing', pinne
   assert.equal(sameFigureAlt('', ''), false);
 });
 
+const vectorMath = (letter, x, sign, y) => `<m:math><m:mrow><m:mover accent="true"><m:mi>${letter}</m:mi><m:mo>→</m:mo></m:mover><m:mo>=</m:mo><m:mn>${x}</m:mn><m:mover accent="true"><m:mi>i</m:mi><m:mo>^</m:mo></m:mover><m:mo>${sign}</m:mo><m:mn>${y}</m:mn><m:mover accent="true"><m:mi>j</m:mi><m:mo>^</m:mo></m:mover></m:mrow></m:math>`;
+
+test('either of two vectors the source joins with "or" is one item that accepts the other (Chapter 2, printed 85)', () => {
+  const stem = 'Vectors P and Q are two orthogonal vectors in one plane and they have identical magnitudes. If P is given, find Q.';
+  const xml = problems(stem, `${vectorMath('Q', '−4.0', '+', '3.0')} or ${vectorMath('Q', '4.0', '−', '3.0')}`);
+  const item = (answer, accept) => `{{< fillin question="${stem} Enter one such vector in component form." answer="${answer}" answerForm="sig-figs:2 last-digit:0"${accept ? ` accept="${accept}"` : ''} hint="h" >}}\n`;
+  const [first, second] = ['\\langle -4.0,3.0\\rangle', '\\langle 4.0,-3.0\\rangle'];
+  assert.equal(verdictOf(xml, item(first, second)).status, 'rendered');
+  assert.equal(verdictOf(xml, item(second, first)).status, 'rendered');
+  // Without the other, or with a wrong one, it is still owed, and the failure says where it goes.
+  for (const page of [item(first), item(second), item(first, '\\langle 4.0,3.0\\rangle'), item(first, first)]) {
+    const verdict = verdictOf(xml, page);
+    assert.equal(verdict.status, 'missing', page);
+    assert.match(verdict.detail, /either of two or more vectors[\s\S]*`accept`/);
+  }
+  // Two vectors that are not alternatives owe an item each, whatever an accept holds.
+  for (const both of [`${vectorMath('Q', '−4.0', '+', '3.0')} and ${vectorMath('Q', '4.0', '−', '3.0')}`, `${vectorMath('Q', '−4.0', '+', '3.0')} or ${vectorMath('R', '4.0', '−', '3.0')}`]) {
+    assert.equal(verdictOf(problems(stem, both), item(first, second)).status, 'missing', both);
+  }
+});
+
+test('2.3: the items of "A + B" render part (a) and those of "A − B" part (b) (printed 47)', pinned, () => {
+  const source = sourceExercises(moduleXml('m58279'));
+  const item = (sign, closing, answer) => fillin(`For vectors $\\vec{\\mathbf{B}} = -\\hat{\\mathbf{i}} - 4\\hat{\\mathbf{j}}$ and $\\vec{\\mathbf{A}} = -3\\hat{\\mathbf{i}} - 2\\hat{\\mathbf{j}}$, calculate $\\vec{\\mathbf{A}} ${sign} \\vec{\\mathbf{B}}$ and its magnitude and direction angle. ${closing}`, answer);
+  const sum = [item('+', 'Enter the vector in component form.', '\\langle -4,-6\\rangle'), item('+', 'Enter the magnitude.', '7.211'), item('+', 'Enter the direction angle in degrees.', '236')];
+  const difference = [item('-', 'Enter the vector in component form.', '\\langle -2,2\\rangle'), item('-', 'Enter the magnitude.', '2\\sqrt{2}'), item('-', 'Enter the direction angle in degrees.', '135')];
+  const status = (page) => coverage(page.join('\n'), source, { keyedOnly: true }).filter((row) => row.group === 'fs-id1167132251647').map((row) => row.status);
+  assert.deepEqual(status([...sum, ...difference]), ['rendered', 'rendered']);
+  assert.deepEqual(status(sum), ['rendered', 'missing']);
+  assert.deepEqual(status(difference), ['missing', 'rendered']);
+});
+
+test('a vector whose key is a filed correction carries the vector its closing names (2.3, printed 61(a))', () => {
+  const stem = 'A controller monitors two planes that travel in straight paths from the tower. Find the position vectors of the planes relative to the tower.';
+  const xml = problems(stem, `${vectorMath('P', '12.3', '+', '7.1')}, ${vectorMath('Q', '−34.3', '+', '3.0')}`);
+  const ask = (closing, answer) => fillin(`${stem} ${closing}`, answer);
+  const [P, Q] = ['Enter $\\vec{\\mathbf{P}}$ as a vector.', 'Enter $\\vec{\\mathbf{Q}}$ as a vector.'];
+  const fixed = '\\langle -12,7.1\\rangle';
+  const other = ask(Q, '\\langle -34,3.0\\rangle');
+  const filed = [{ exercise: 'e1', kind: 'key', itemType: 'fillin', erratum: 1, key: fixed }];
+  const judged = (page, corrected = filed) => coverage(page, sourceExercises(xml), { keyedOnly: true, corrected })[0];
+  assert.equal(judged(`${ask(P, fixed)}\n${other}`).status, 'rendered');
+  assert.equal(judged(`${ask('Enter the position of the first plane as a vector.', fixed)}\n${other}`).status, 'rendered');
+  // Not without the filed entry, nor under another key, and it stands for one vector only.
+  assert.equal(judged(`${ask(P, fixed)}\n${other}`, []).status, 'missing');
+  assert.equal(judged(`${ask(P, '\\langle -13,7.1\\rangle')}\n${other}`).status, 'missing');
+  assert.equal(judged(other).status, 'missing');
+  assert.match(judged(ask(P, fixed)).detail, /Q = /);
+  assert.equal(judged(ask('Enter the position of the first plane as a vector.', fixed)).status, 'missing');
+});
+
 test('one value the stem asks in two units needs an item closing with each', () => {
   const stem = 'What is the speed of the drone in the preceding example, in m/s and in km/h?';
   const xml = problems(stem, '35.2 m/s = 126.7 km/h');

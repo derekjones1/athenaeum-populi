@@ -118,13 +118,14 @@ import {
 import { BOOK_PROFILES, bookProfileOf } from '../lib/books.mjs';
 import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
 import { condensedPieces } from '../source/chemistry-shapes.mjs';
+import { acceptedKeys } from '../../assets/js/lib/math/check-answer.mjs';
 import { nuclearEquations } from '../../assets/js/lib/text/check-nuclear.mjs';
 import { mathSpans, shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
-  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, askedMeasures, closingMeasure, componentAsked, measuredQuantities, owedMeasures, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unlinked,
+  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, alternativeVectors, askedMeasures, closingMeasure, componentAsked, measuredQuantities, namesSymbol, owedMeasures, partBySigns, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unlinked,
 } from '../lib/keyed-units.mjs';
-import { ASKS_YES_NO, JUDGED_VERBS, MATCH_FLOOR, REAGENT_ADDED, answerEquations, judgedVerdict, askedClosing, askedQuestionOf, atOtherFigures, declaredFigures, ionsNamedInWords, keyMembers, keyNumeral, lawsForReaction, questionReplies, sameNumeral, sourceMassActions, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
+import { ASKS_YES_NO, DISCLOSED_DEVIATIONS, JUDGED_VERBS, MATCH_FLOOR, REAGENT_ADDED, answerEquations, judgedVerdict, askedClosing, askedQuestionOf, atOtherFigures, declaredFigures, ionsNamedInWords, keyMembers, keyNumeral, lawsForReaction, questionReplies, sameNumeral, sourceMassActions, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
 
 export { KEYED_ONLY_BOOKS, plain, sequentialParts };
 
@@ -647,8 +648,10 @@ export function pageTexts(markdown) {
         // A self-check's model answer (before its rubric), for a part
         // answered with several named quantities (`quantitiesLacking`).
         ...(name === 'selfcheck' ? { model: String(sc.inner || '').split('===CHECKS===')[0] } : {}),
-        // A fill-in's key, for a species whose label the source misprints (`clausesLacking`).
-        ...(name === 'fillin' ? { answer: sc.params.answer ?? '' } : {}),
+        // A fill-in's key, for a species whose label the source misprints
+        // (`clausesLacking`), and its further keys, for an answer that is
+        // either of two vectors (`acceptsAlternative`).
+        ...(name === 'fillin' ? { answer: sc.params.answer ?? '', accept: sc.params.accept ?? '' } : {}),
         // A text-in's form and key, for an answer in pieces (`piecesLacking`).
         ...(name === 'textin' ? { form: sc.params.answerForm ?? '', answer: sc.params.answer ?? '' } : {}),
       });
@@ -868,7 +871,7 @@ function unitsOf(exercise, orientation = 0) {
  * callout or its selfcheck with the note's own question, so it is judged
  * outside the assignment.
  */
-export function coverage(markdown, source, { listed = [], keyedOnly = false } = {}) {
+export function coverage(markdown, source, { listed = [], keyedOnly = false, corrected = [] } = {}) {
   const { items, callouts } = pageTexts(markdown);
   const units = [];
   for (const exercise of source.exercises) {
@@ -879,6 +882,9 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
       .filter((unit) => items.some((item) => scoreItem(unit, item).score >= PASS_FLOOR)).length;
     units.push(...unitsOf(exercise, rendered(1) > rendered(0) ? 1 : 0));
   }
+  // A University Physics unit carries its measured answer (keyed-units.mjs
+  // `partBySigns` reads only such a unit).
+  if (keyedOnly && source.measured) for (const unit of units) if (source.measured.has(unit.id)) unit.measured = source.measured.get(unit.id);
   const candidates = [];
   // In a keyed-only book an unkeyed exercise is not a candidate for any item:
   // it is judged afterwards, against the items no keyed exercise claimed.
@@ -919,6 +925,22 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
     const candidate = candidates[index];
     if (candidate.how === 'part-restated' && verbatim.has(`${candidate.itemIndex} ${units[candidate.unitIndex].group}`)) candidates.splice(index, 1);
   }
+  // …and of Physics parts that differ in a sign alone ("A + B", "A − B"), the
+  // item is the one's it prints sign for sign, as the keys gate reads it
+  // (keyed-units.mjs `partBySigns`): the items of the first were counted for
+  // the second, and the first was missing.
+  items.forEach((item, itemIndex) => {
+    if (['selfcheck', 'sortbins'].includes(item.type)) return;
+    const theirs = candidates.filter((candidate) => candidate.itemIndex === itemIndex && candidate.how?.startsWith('part') && units[candidate.unitIndex].measured !== undefined);
+    for (const group of new Set(theirs.map((candidate) => units[candidate.unitIndex].group))) {
+      const own = theirs.filter((candidate) => units[candidate.unitIndex].group === group)
+        .sort((a, b) => b.score - a.score || (b.tie || 0) - (a.tie || 0));
+      const printed = partBySigns(units[own[0].unitIndex], units, item.question);
+      if (!printed || omittable(printed)) continue;
+      for (const candidate of own) candidates.splice(candidates.indexOf(candidate), 1);
+      candidates.push({ ...own[0], score: 1, how: 'part', unitIndex: units.indexOf(printed) });
+    }
+  });
   candidates.sort((a, b) => b.score - a.score || (b.tie || 0) - (a.tie || 0) || a.unitIndex - b.unitIndex || a.itemIndex - b.itemIndex);
   // The best a keyed lettered PART reads each item, owned or not (the omitted judge below).
   const keyedClaim = new Map();
@@ -1000,8 +1022,17 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
     const measured = source.measured?.get(unit.id);
     if (measured !== undefined) {
       const own = items.filter((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);
-      return owedMeasures(measured).filter((entry) => !own.some((item) => carriesMeasure(entry, measured, item))
-        && !carriesComponents(entry, own)).map((entry) => ({ printed: measurePrint(entry) }));
+      const either = alternativeVectors(measured);
+      const owed = owedMeasures(measured).filter((entry) => !own.some((item) => carriesMeasure(entry, measured, item) || acceptsAlternative(entry, either, measured, item))
+        && !carriesComponents(entry, own));
+      // A quantity whose key the page corrects on purpose, filed with its
+      // erratum in the keys gate's DISCLOSED_DEVIATIONS (2.3's printed 61(a),
+      // a component printed with the wrong sign), is carried by that item:
+      // the one its closing names, or, where it names none, the one left.
+      const filed = own.filter((item) => item.type === 'fillin' && corrected.some((entry) => entry.kind === 'key' && entry.key === item.answer && [unit.id, unit.group].includes(entry.exercise)));
+      const named = owed.filter((entry) => filed.some((item) => namesSymbol(askedClosing(item.question), entry.label)));
+      const left = named.length || owed.length !== 1 || !filed.length ? owed.filter((entry) => !named.includes(entry)) : [];
+      return left.map((entry) => ({ printed: measurePrint(entry), either: either.length > 0 }));
     }
     const segment = segmentOf(unit);
     const entries = labelledQuantities(segment);
@@ -1257,6 +1288,9 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
         return { ...verdict, status: 'missing', how: 'unit', detail: `the source answers it in ${needed.join(' and ')}, and no item for it closes naming ${lacking.join(' or ')} ("Enter the heat in calories.") — one fill-in per unit` };
       }
       const unasked = quantitiesLacking(unit, unitIndex);
+      if (unasked.length && unasked.every((entry) => entry.either)) {
+        return { ...verdict, status: 'missing', how: 'quantity', detail: `the source's answer is either of two or more vectors, joined by "or", and no item takes ${unasked.map((entry) => JSON.stringify(entry.printed.slice(0, 60))).join(', ')} — one fill-in keyed with one of them, the others in its \`accept\`` };
+      }
       if (unasked.length) {
         return { ...verdict, status: 'missing', how: 'quantity', detail: `the source answers it with ${unasked.length > 1 ? 'quantities' : 'a quantity'} no item carries: ${unasked.map((entry) => JSON.stringify(entry.printed.slice(0, 60))).join(', ')} — one fill-in per quantity, closing with the one it asks, or a self-check that prints it` };
       }
@@ -1354,6 +1388,17 @@ function carriesMeasure(entry, measured, item) {
   return numbers.every((numeral) => printed.some((other) => sameNumeral(unsigned(other), unsigned(numeral))));
 }
 
+/**
+ * Whether a fill-in keyed with one of the vectors a source joins with "or"
+ * (keyed-units.mjs `alternativeVectors`) takes this other one in its
+ * `accept`. A key and an `accept` that are no two of them carry nothing.
+ */
+function acceptsAlternative(entry, either, measured, item) {
+  if (item.type !== 'fillin' || !either.some((other) => measurePrint(other) === measurePrint(entry))) return false;
+  return either.some((other) => measurePrint(other) !== measurePrint(entry) && carriesMeasure(other, measured, item))
+    && acceptedKeys(item.accept).some((member) => carriesMeasure(entry, measured, { ...item, answer: member }));
+}
+
 /** Whether a vector is carried as one fill-in per component, each closing with the one it asks. */
 const carriesComponents = (entry, items) => entry.kind === 'vector' && [...entry.components].every(([axis, numeral]) => items.some((item) => item.type === 'fillin'
   && componentAsked(askedClosing(item.question)) === { i: 'x', j: 'y', k: 'z' }[axis] && keyNumeral(item.answer) && keysNumeral(numeral, keyNumeral(item.answer), item)));
@@ -1414,7 +1459,7 @@ export function cancelShortfall(xml, markdown, playbook = 'docs/subjects/chemist
  * Judge one mapped page (`markdown`), a section's or a Chapter Review,
  * against its module (`moduleXml`): the rows and failures `checkCoverage` adds for it.
  */
-export function checkCoveragePage(section, markdown, moduleXml) {
+export function checkCoveragePage(section, markdown, moduleXml, { deviations = DISCLOSED_DEVIATIONS } = {}) {
   const results = [];
   const failures = [];
   const scope = pageScope(section);
@@ -1432,7 +1477,8 @@ export function checkCoveragePage(section, markdown, moduleXml) {
     if (printed) failures.push({ page: section.localPath, detail: `${section.sourceSection} ${section.moduleId}: the page says \`source_objectives: none\`, and the module prints ${printed} objectives — give the page its objectives callout` });
   }
   const listed = LISTED_EXERCISES.filter((entry) => entry.page === section.localPath);
-  const verdicts = coverage(markdown, source, { listed, keyedOnly: KEYED_ONLY_BOOKS.includes(section.book) });
+  const corrected = profile ? deviations.filter((entry) => entry.page === section.localPath) : [];
+  const verdicts = coverage(markdown, source, { listed, keyedOnly: KEYED_ONLY_BOOKS.includes(section.book), corrected });
   for (const verdict of verdicts) {
     const row = { page: section.localPath, section: section.sourceSection, module: section.moduleId, ...verdict };
     results.push(row);

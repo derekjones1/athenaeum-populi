@@ -6,7 +6,7 @@ prerequisites: [Precalculus, Calculus Volume 1]
 source: OpenStax University Physics Volume 1
 seo_title: "Physics 1 – Free Interactive University Physics Textbook, Mechanics and Waves | Athenaeum Populi"
 linkTitle: "Overview"
-authoring_status: scaffolded
+authoring_status: in-progress
 cascade:
   type: docs
 ---
@@ -35,9 +35,9 @@ and sound.
 
 ## Chapters
 
-Two sections of Vectors are published, Scalars and Vectors and Coordinate
-Systems and Components of a Vector; the rest of that chapter and Units and
-Measurement are being written.
+Vectors is published; Units and Measurement is being written.
+
+### Unit 1: Mechanics
 
 - **Units and Measurement** — the scope and scale of physics, units and
   standards, unit conversion, dimensional analysis, estimates and Fermi

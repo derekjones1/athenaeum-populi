@@ -283,11 +283,11 @@ test('formatTriesCoverage reports n/a rather than 0/0 for a book with no note.tr
   assert.equal(formatTriesCoverage(3, 5), '3/5');
 });
 
-test('committed provenance maps all 1025 local sections exactly once', () => {
+test('committed provenance maps all 1027 local sections exactly once', () => {
   const result = verifyCommittedSourceMap(repositoryRoot);
   assert.deepEqual(result.errors, []);
-  assert.equal(result.expectedCount, 1025);
-  assert.equal(result.actualCount, 1025);
+  assert.equal(result.expectedCount, 1027);
+  assert.equal(result.actualCount, 1027);
   const counts = Object.groupBy(result.map.sections, (entry) => entry.book);
   assert.equal(counts.prealgebra.length, 60);
   assert.equal(counts['elementary-algebra'].length, 71);
@@ -419,26 +419,26 @@ test('Calculus Volume 3 is pinned: its first chapter is Volume 2\'s last, mapped
   }
 });
 
-test('Physics 1 is pinned and scaffolded: two units, seventeen chapters, the pilot\'s two sections mapped', () => {
+test('Physics 1 is pinned and in progress: two units, seventeen chapters, Chapter 2\'s four sections mapped', () => {
   // University Physics Volume 1, pinned December 23, 2026. The counts are the
-  // pinned collection's; `localChapters` and `mappedSections` are the pilot's
-  // (Sections 2.1 and 2.2), and this test is rewritten when the status changes.
+  // pinned collection's; `localChapters` counts the two chapter landings and
+  // `mappedSections` Chapter 2's four sections (the first finished chapter).
   const lock = loadSourceLock(repositoryRoot);
-  assert.equal(lock.books.get('physics-1').authoringStatus, 'scaffolded');
+  assert.equal(lock.books.get('physics-1').authoringStatus, 'in-progress');
   const result = verifyCommittedSourceMap(repositoryRoot);
   assert.deepEqual(result.errors, []);
   const book = result.map.books['physics-1'];
   assert.equal(book.bundle, 'university-physics-bundle');
   assert.equal(book.contentPath, 'content/physical-sciences/physics-1');
-  assert.equal(book.authoringStatus, 'scaffolded');
+  assert.equal(book.authoringStatus, 'in-progress');
   assert.equal(book.upstreamChapters, 17);
   assert.equal(book.upstreamSections, 99);
   assert.equal(book.localChapters, 2);
-  assert.equal(book.mappedSections, 2);
+  assert.equal(book.mappedSections, 4);
   assert.equal(book.mappedAppendices, 7, 'the seven appendices are mapped, all or none');
   assert.equal(book.upstreamAppendices, 7);
   assert.deepEqual(result.map.sections.filter((entry) => entry.book === 'physics-1').map((entry) => entry.sourceTitle),
-    ['Scalars and Vectors', 'Coordinate Systems and Components of a Vector']);
+    ['Scalars and Vectors', 'Coordinate Systems and Components of a Vector', 'Algebra of Vectors', 'Products of Vectors']);
   assert.deepEqual(book.units.map((unit) => unit.title), ['Mechanics', 'Waves and Acoustics']);
 });
 

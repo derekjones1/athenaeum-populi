@@ -186,6 +186,28 @@ test('one source question asked in several units is one question, however many f
     'a shared stem of a few words is no stem');
 });
 
+test('parts that open with one given clause up to the verb are one question (Physics 1, 2.4)', () => {
+  const page = 'content/physical-sciences/physics-1/02-vectors/04-products-of-vectors.md';
+  const consecutive = (openings) => lintHugo(openings.map((stem) => fillin(stem)).join('\n\n'), page).errors
+    .filter((error) => error.includes('more than three consecutive interactive questions')).length;
+  const A = '$\\vec{\\mathbf{A}}$';
+  const B = '$\\vec{\\mathbf{B}}$';
+  const given = (n) => `Given two vectors $\\vec{\\mathbf{A}} = -\\hat{\\mathbf{i}} + ${n}\\hat{\\mathbf{j}}$ and $\\vec{\\mathbf{B}} = 3\\hat{\\mathbf{i}} - \\hat{\\mathbf{j}}$, find`;
+  const asks = [`${A} times ${B}. Enter the vector product as a vector.`, `the magnitude of ${A} times ${B}. Enter the magnitude.`, `the angle between ${A} and ${B}. Enter the angle in degrees.`, `the sum of ${A} and ${B}. Enter the sum as a vector.`];
+  assert.equal(consecutive(asks.map((ask) => `${given(2)} ${ask}`)), 0, 'four parts of one exercise');
+  // Two more questions of their own are still within the limit; a third is not.
+  const other = (n) => `What is the mass of block ${n}? Enter the mass in kilograms.`;
+  assert.equal(consecutive([...asks.map((ask) => `${given(2)} ${ask}`), other(1), other(2)]), 0);
+  assert.equal(consecutive([...asks.map((ask) => `${given(2)} ${ask}`), other(1), other(2), other(3)]), 1);
+  // Other data is another question, however alike the words.
+  assert.equal(consecutive(asks.map((ask, n) => `${given(n + 2)} ${ask}`)), 1, 'four exercises on four pairs of vectors');
+  // A short opening, and a long one that gives no datum, are no lead-in.
+  assert.equal(consecutive(asks.map((ask) => `For the vector $\\vec{\\mathbf{A}}=2\\hat{\\mathbf{i}}$, find ${ask}`)), 1, 'five words');
+  assert.equal(consecutive(asks.map((ask) => `For the two vectors that the previous figure of the plane shows, find ${ask}`)), 1, 'no datum');
+  // The same words with no verb after a comma are only alike.
+  assert.equal(consecutive(asks.map((ask) => `Two carts of mass 2 kg stand on one level track and ${ask}`)), 1, 'no verb');
+});
+
 test('a shared stem that ends inside math is still one question (Calculus Volume 3, 4.7)', () => {
   const stem = 'Use the problem-solving strategy to find the absolute extrema of $f(x,y)=4x^2-2xy+6y^2-8x+2y+3$ on the domain defined by $0\\le x\\le 2$ and $-1\\le y\\le 3.$';
   const asked = ['Enter the absolute minimum value.', 'Enter the point where it occurs.', 'Enter the absolute maximum value.', 'Enter the point where the maximum occurs.'];

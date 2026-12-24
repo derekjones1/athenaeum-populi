@@ -61,6 +61,94 @@ test('a part is held to its own answer under "a. …; b. …", never its sibling
   assert.equal(judge(units, height, 'Enter the height.', '3.19').status, 'key-differs');
 });
 
+const arrow = (letter) => over(letter, '→');
+const hat = (letter) => over(letter, '^');
+
+test('parts that differ in a sign alone are each held to their own answer (2.3, printed 47)', () => {
+  const lead = `For vectors ${math(arrow('B'), mo('='), mo('−'), hat('i'), mo('−'), mn('4'), hat('j'))} and ${math(arrow('A'), mo('='), mn('−3'), hat('i'), mo('−'), mn('2'), hat('j'))}, calculate`;
+  const units = unitsOf(exercise('s1', `${lead} (a) ${math(arrow('A'), mo('+'), arrow('B'))} and its magnitude and direction angle, and (b) ${math(arrow('A'), mo('−'), arrow('B'))} and its magnitude and direction angle.`,
+    `a. ${math(arrow('A'), mo('+'), arrow('B'), mo('='), mn('−4'), hat('i'), mo('−'), mn('6'), hat('j'))}, ${math(mo('|'), arrow('A'), mo('+'), arrow('B'), mo('|'), mo('='), mn('7.211'), mo(','), mi('θ'), mo('='), mn('236'), mo('°'))}; `
+    + `b. ${math(arrow('A'), mo('−'), arrow('B'), mo('='), mn('−2'), hat('i'), mo('+'), mn('2'), hat('j'))}, ${math(mo('|'), arrow('A'), mo('−'), arrow('B'), mo('|'), mo('='), mn('2'), '<m:msqrt><m:mn>2</m:mn></m:msqrt>', mo(','), mi('θ'), mo('='), mn('135'), mo('°'))}`));
+  const given = 'For vectors $\\vec{\\mathbf{B}} = -\\hat{\\mathbf{i}} - 4\\hat{\\mathbf{j}}$ and $\\vec{\\mathbf{A}} = -3\\hat{\\mathbf{i}} - 2\\hat{\\mathbf{j}}$, calculate';
+  const stem = (sign) => `${given} $\\vec{\\mathbf{A}} ${sign} \\vec{\\mathbf{B}}$ and its magnitude and direction angle.`;
+  const VECTOR = 'Enter the vector in component form.';
+  const ANGLE = 'Enter the direction angle in degrees, to the nearest degree, measured counterclockwise from the positive $x$-axis.';
+  const held = (sign, closing, answer, form, status, part) => {
+    const verdict = judge(units, stem(sign), closing, answer, form);
+    assert.equal(verdict.exercise.id, `s1(${part})`, `${sign} ${answer}`);
+    assert.equal(verdict.status, status, `${sign} ${answer}`);
+  };
+  held('+', VECTOR, '\\langle -4,-6\\rangle', '', 'confirmed', 'a');
+  held('+', 'Enter the magnitude to four significant figures.', '7.211', 'sig-figs:4 last-digit:0', 'confirmed', 'a');
+  held('+', ANGLE, '236', 'sig-figs:3 last-digit:0', 'confirmed', 'a');
+  held('-', VECTOR, '\\langle -2,2\\rangle', '', 'confirmed', 'b');
+  held('-', ANGLE, '135', 'whole-number', 'confirmed', 'b');
+  // The other part's answer is the wrong key of each.
+  held('+', VECTOR, '\\langle -2,2\\rangle', '', 'key-differs', 'a');
+  held('+', ANGLE, '135', 'whole-number', 'key-differs', 'a');
+  held('-', VECTOR, '\\langle -4,-6\\rangle', '', 'key-differs', 'b');
+  held('-', ANGLE, '236', 'sig-figs:3 last-digit:0', 'key-differs', 'b');
+});
+
+test('parts that differ in an operation, a bar, an order, or a case are each held to their own answer (2.4)', () => {
+  const lead = 'For the vectors in the earlier figure, find';
+  const products = (first, second) => math(mo('('), arrow('A'), mo(first), arrow('F'), mo(')'), ...(second ? [mo(second)] : []), mo('('), arrow('D'), mo('×'), arrow('B'), mo(')'));
+  const units = unitsOf(
+    exercise('s2', `${lead} (a) ${math(arrow('A'), mo('×'), arrow('B'))}, (b) ${math(mo('|'), arrow('A'), mo('×'), arrow('B'), mo('|'))}, (c) ${products('×', '·')}, and (d) ${products('·', '')}.`, 'a. 11; b. 12; c. 13; d. 14'),
+    exercise('s3', `Assuming the axis is horizontal to the right, find (a) the component of vector ${math(hat('i'))} along vector ${math(arrow('F'))}, and (b) the component of vector ${math(arrow('F'))} along vector ${math(hat('i'))}.`, 'a. −0.866; b. −17.32'),
+  );
+  const part = (stem) => judge(units, stem, 'Enter the value.', '99').exercise.id;
+  assert.equal(part(`${lead} $\\vec{\\mathbf{A}} \\times \\vec{\\mathbf{B}}$.`), 's2(a)');
+  assert.equal(part(`${lead} $|\\vec{\\mathbf{A}} \\times \\vec{\\mathbf{B}}|$.`), 's2(b)');
+  assert.equal(part(`${lead} $\\left|\\vec{\\mathbf{A}} \\times \\vec{\\mathbf{B}}\\right|$.`), 's2(b)');
+  assert.equal(part(`${lead} $(\\vec{\\mathbf{A}} \\times \\vec{\\mathbf{F}}) \\cdot (\\vec{\\mathbf{D}} \\times \\vec{\\mathbf{B}})$.`), 's2(c)');
+  assert.equal(part(`${lead} $(\\vec{\\mathbf{A}} \\cdot \\vec{\\mathbf{F}})(\\vec{\\mathbf{D}} \\times \\vec{\\mathbf{B}})$.`), 's2(d)');
+  const along = 'Assuming the axis is horizontal to the right, find the component of vector';
+  assert.equal(part(`${along} $\\hat{\\mathbf{i}}$ along vector $\\vec{\\mathbf{F}}$.`), 's3(a)');
+  assert.equal(part(`${along} $\\vec{\\mathbf{F}}$ along vector $\\hat{\\mathbf{i}}$.`), 's3(b)');
+  const sub = (letter) => math(`<m:msub><m:mi>${letter}</m:mi><m:mn>0</m:mn></m:msub>`);
+  const cased = unitsOf(exercise('s4', `What are the dimensions and SI units of (a) ${sub('s')}, (b) ${sub('v')}, and (c) ${sub('S')}?`, 'a. 1; b. 2; c. 3'));
+  for (const [symbol, label] of [['s_0', 'a'], ['v_0', 'b'], ['S_0', 'c']]) {
+    assert.equal(judge(cased, `What are the dimensions and SI units of $${symbol}$?`, 'Enter the value.', '99').exercise.id, `s4(${label})`);
+  }
+});
+
+test('a vector answered with a bare 0 is the zero vector (2.4, printed 67(h))', () => {
+  const stem = 'Find the vector product of the unit vector and the vector that it is drawn along.';
+  const units = unitsOf(exercise('z1', stem, '0'));
+  const verdict = (answer) => judge(units, stem, 'Enter the vector product as a vector.', answer);
+  assert.equal(verdict('\\langle 0,0,0\\rangle').status, 'confirmed');
+  assert.equal(verdict('\\langle 0,0,5\\rangle').status, 'key-differs');
+  assert.match(verdict('\\langle 0,0,5\\rangle').detail, /the zero vector/);
+  // Another bare number is no vector, and a nonzero one stays a reader's to judge.
+  const five = unitsOf(exercise('z1', stem, '5'));
+  assert.equal(judge(five, stem, 'Enter the vector product as a vector.', '\\langle 0,0,0\\rangle').uncompared, true);
+});
+
+test('a value the source leaves as a multiple of π or a radical is held to a measured key (Chapter 2, printed 79(b))', () => {
+  const stem = 'A skater coasts around one-half of a circle of radius 5.00 m. Find how far the skater went.';
+  const units = unitsOf(exercise('q1', stem, math(mn('5'), mi('π'), '<m:mtext>m</m:mtext>')));
+  const verdict = (answer, closing = 'Enter the distance in meters.', form = 'sig-figs:3 last-digit:0') => judge(units, stem, closing, answer, form);
+  assert.equal(verdict('15.7').status, 'figures');
+  assert.equal(verdict('16', undefined, 'sig-figs:2 last-digit:0').status, 'figures');
+  for (const wrong of ['15.8', '-15.7', '1.57', '5.00']) assert.equal(verdict(wrong).status, 'key-differs', wrong);
+  assert.match(verdict('15.8').detail, /which is 15\.708/);
+  assert.match(verdict('15.7', 'Enter the distance in kilometers.').detail, /asks km/);
+  assert.equal(verdict('5\\pi', undefined, '').status, 'confirmed');
+  const root = unitsOf(exercise('q2', stem, math(mn('2'), '<m:msqrt><m:mn>5</m:mn></m:msqrt>', '<m:mtext>m</m:mtext>')));
+  assert.equal(judge(root, stem, 'Enter the distance in meters.', '4.47', 'sig-figs:3 last-digit:0').status, 'figures');
+  assert.equal(judge(root, stem, 'Enter the distance in meters.', '4.48', 'sig-figs:3 last-digit:0').status, 'key-differs');
+});
+
+test('a short part is its exercise\'s under a closing longer than its lead-in (2.4, printed 69(a))', () => {
+  const units = unitsOf(exercise('l1', `For the vectors in the earlier figure, find (a) ${math(mo('('), arrow('A'), mo('×'), arrow('F'), mo(')'), mo('·'), arrow('D'))}, and (b) ${math(arrow('D'), mo('×'), arrow('B'))}.`, 'a. 0; b. 7'));
+  const stem = 'For the vectors in the figure above, find $(\\vec{\\mathbf{A}} \\times \\vec{\\mathbf{F}}) \\cdot \\vec{\\mathbf{D}}$.';
+  const verdict = judge(units, stem, 'Enter the value of the product.', '0', 'whole-number');
+  assert.equal(verdict?.exercise.id, 'l1(a)');
+  assert.equal(verdict.status, 'confirmed');
+  assert.equal(judge(units, stem, 'Enter the value of the product.', '7', 'whole-number').status, 'key-differs');
+});
+
 const WALK = 'A delivery man starts at the post office and drives 40 km north, then 20 km west. Find his net displacement.';
 const walk = unitsOf(exercise('w1', WALK, `30.8 km, ${math(mn('35.7'), mo('°'))} west of north`));
 

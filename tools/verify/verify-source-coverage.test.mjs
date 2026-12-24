@@ -229,8 +229,10 @@ test('the corpus walk reads every page of the covered shelves and no LISTED entr
   skip: absentBundles.length > 0 && `pinned checkout(s) absent: ${absentBundles.join(', ')} — run npm run source:fetch`,
 }, () => {
   const result = checkCoverage(repositoryRoot);
-  const mapped = JSON.parse(readFileSync(path.join(repositoryRoot, 'data/openstax/source-map.json'), 'utf8'))
-    .sections.filter((section) => COVERAGE_SHELVES.some((shelf) => section.localPath.startsWith(shelf)));
+  // A Chapter Review page is walked as a section is.
+  const sourceMap = JSON.parse(readFileSync(path.join(repositoryRoot, 'data/openstax/source-map.json'), 'utf8'));
+  const mapped = [...sourceMap.sections, ...(sourceMap.reviews ?? [])]
+    .filter((section) => COVERAGE_SHELVES.some((shelf) => section.localPath.startsWith(shelf)));
   assert.equal(new Set(result.results.map((row) => row.page)).size, mapped.length);
   // The life-sciences shelf is read whole, as before the gate learned a second shelf.
   assert.ok(mapped.filter((section) => section.localPath.startsWith('content/life-health-sciences/')).length >= 504);

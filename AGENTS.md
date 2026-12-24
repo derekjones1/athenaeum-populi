@@ -66,9 +66,9 @@ notation, closed classes, graphs to draw or recognize) on top of
 `docs/subjects/math.md`; a chapter is run from `docs/briefs/calculus/run.md`
 with the briefs beside it, on `main`, and a Knowledge
 Check from `docs/briefs/calculus/kc-run.md`. University Physics Volume 1
-is `scaffolded` (two units, 17 chapters, 99 sections, pinned December 23,
+is `in-progress` (two units, 17 chapters, 99 sections, pinned December 23,
 2026, under `content/physical-sciences/physics-1/`; the site calls the
-three volumes Physics 1, 2, and 3); its pilot, Sections 2.1 and 2.2, is
+three volumes Physics 1, 2, and 3); Chapter 2, its pilot's chapter, is
 authored, its seven appendices are reference pages (Appendix C's constants
 and Appendix F's periodic table are the site's own, shared with Chemistry
 2e), and the Chapter Review page type (`chapter-review.md`, one per
@@ -117,7 +117,7 @@ campaign, the figure-alt passes, and their kit — are archived under
   `contentPath`, so a book need not live under `content/math` (Biology 2e:
   `content/life-health-sciences/biology`). A book with
   `authoringStatus: complete` — today every pinned book but Physics 1,
-  which is `scaffolded` (the sections two
+  which is `in-progress` (the sections two
   Calculus volumes share are derived pages in the higher one:
   `node tools/source/calculus-shared.mjs`, `docs/subjects/calculus.md`
   "Source") —

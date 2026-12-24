@@ -289,6 +289,11 @@ const REPRESENTATIVE_PAGES = [
       '/physical-sciences/physics-1/02-vectors/' +
       '02-coordinate-systems-and-components-of-a-vector/',
   },
+  {
+    // Two titled boxes, vector-product fill-ins, and a figure shown twice.
+    name: 'physics section (titled boxes, vector products)',
+    path: '/physical-sciences/physics-1/02-vectors/04-products-of-vectors/',
+  },
   ...chapterReviewPages,
 ];
 

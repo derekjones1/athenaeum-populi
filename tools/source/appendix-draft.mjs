@@ -502,6 +502,29 @@ export function keyEquationTex(tex) {
     .replace(/(\\[A-Za-z]+) (?=\})/g, '$1').replace(/ +/g, ' ').trim());
 }
 
+/**
+ * A key equation with its small pieces at display size. KaTeX sets a table
+ * cell in text style, where the arrow or hat inside a fraction is a speck,
+ * and the limits of a sum on a line of a `cases` stack touch the line above
+ * (the Chapter 2 Review's reader, December 24, 2026). `\displaystyle` opens an
+ * equation that holds such a fraction, and stands before each such sum, since
+ * a line of `cases` is set small again; `\\[14pt]` between those lines keeps the
+ * limits apart (KaTeX counts it from the line's strut, so 6pt adds nothing).
+ * `\dfrac` is banned (lint). `verify:source-tables` reads both as typesetting.
+ */
+export function displayedWhereSmall(tex) {
+  const stack = tex.indexOf('\\begin{cases}');
+  const line = stack === -1 ? tex : tex.slice(0, stack);
+  const accented = [...line.matchAll(/\\frac(?![A-Za-z])/g)].some(({ index }) => {
+    const top = closingAt(line, index + '\\frac'.length, '{', '}');
+    const end = top === -1 ? -1 : closingAt(line, top, '{', '}');
+    return end !== -1 && /\\(?:vec|hat|overline|bar)(?![A-Za-z])/.test(line.slice(index, end));
+  });
+  let stacked = tex.slice(line.length);
+  if (/\\sum(?![A-Za-z])/.test(stacked)) stacked = stacked.replace(/\\sum(?![A-Za-z])/g, '\\displaystyle$&').replace(/\\\\(?!\[)/g, '\\\\[14pt]');
+  return `${accented ? '\\displaystyle' : ''}${accented && /^[A-Za-z]/.test(line) ? ' ' : ''}${line}${stacked}`;
+}
+
 /** A name cell as words: its math one span per symbol, the print's line breaks gone, "$\phi$ = 0.00" with the value in prose. */
 export function keyEquationName(text) {
   const words = text.replace(/<br>/g, ' ').replace(/\$([^$]*)\$/g, (whole, tex) => {
@@ -535,7 +558,7 @@ export function draftKeyEquations(xml, { warn = () => {} } = {}) {
     if (filled.length !== 2) warn(`row ${index + 1}: ${filled.length} filled cell(s), not a name and an equation`);
     const [name = '', ...equations] = filled;
     if (!equations.every((cell) => /^\$[^$]*\$$/.test(cell))) warn(`row ${index + 1}: the equation cell is not one math span: ${JSON.stringify(equations)}`);
-    return `| ${keyEquationName(name)} | ${equations.map((cell) => cell.replace(/\$([^$]*)\$/g, (whole, tex) => `$${keyEquationTex(tex)}$`)).join(' ')} |`;
+    return `| ${keyEquationName(name)} | ${equations.map((cell) => cell.replace(/\$([^$]*)\$/g, (whole, tex) => `$${displayedWhereSmall(keyEquationTex(tex))}$`)).join(' ')} |`;
   });
   return ['## Key equations', '', '| Name | Equation |', '|---|---|', ...lines, ''].join('\n');
 }

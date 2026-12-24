@@ -3085,8 +3085,26 @@ export function lintHugo(src, filename = '', options = {}) {
     const question = String(selfcheck.params?.question ?? '').split(/\s+/).filter(Boolean).join(' ');
     return sentencesOf(partQuestion.replace(/\([a-z]\)/g, '')).some((sentence) => question.includes(sentence));
   };
+  // The lettered parts of a source question whose lead-in runs into each part
+  // with no colon and no full stop — "Given two vectors A = … and B = …, find
+  // (a) A × B, (b) |A × B|, (c) the angle between …" (Physics 1 Section 2.4's
+  // Check Your Understanding 2.16) — each open with that lead-in, word for
+  // word, up to the comma and the verb that introduces the part. It is a
+  // lead-in only when it is at least 8 words (a whole `$…$` with no space is
+  // one) and prints a datum, a digit or an equals sign: "For the function
+  // $f(x)=…$, find" is 5 or 6 words in the math books, whose runs are counted
+  // as before, and a long opening that gives nothing ("Using the map
+  // measurements above, find") is one any question may share (December 24, 2026).
+  const PART_VERB = /, (?:find|calculate|determine|compute|evaluate|estimate)(?![A-Za-z])/;
+  const givenClauseOf = (question) => {
+    const text = String(question ?? '').split(/\s+/).filter(Boolean).join(' ');
+    const verb = PART_VERB.exec(text.replace(/\$[^$]*\$/g, (math) => '#'.repeat(math.length)));
+    const clause = verb ? text.slice(0, verb.index + verb[0].length) : '';
+    return clause.split(' ').length >= 8 && /[=\d]/.test(clause) ? clause : '';
+  };
   let previousQuestionEnd = -1;
   let previousLeadIn = '';
+  let previousGivenClause = '';
   let previousSharedStem = '';
   let previousQuestion = '';
   let letterRun = [];
@@ -3096,11 +3114,13 @@ export function lintHugo(src, filename = '', options = {}) {
     const adjacent = previousQuestionEnd >= 0 && src.slice(previousQuestionEnd, index).trim() === '';
     const leadIn = leadInOf(params?.question);
     const sharedStem = sharedStemOf(params?.question);
+    const givenClause = givenClauseOf(params?.question);
     const letters = adjacent ? letterPartsOf(previousQuestion, params?.question) : null;
     const reason = adjacent && letterRun.length >= 2 && selfchecks.includes(question)
       && reasonOfParts(question, letterRun, previousQuestion);
     const samePart = adjacent && ((leadIn !== '' && leadIn === previousLeadIn)
       || (sharedStem !== '' && sharedStem === previousSharedStem)
+      || (givenClause !== '' && givenClause === previousGivenClause)
       || letters !== null || reason);
     if (!samePart) consecutiveQuestions = adjacent ? consecutiveQuestions + 1 : 1;
     if (!isKnowledgeCheck && !samePart && consecutiveQuestions === 4 && !inPracticeBlock(index)) {
@@ -3109,6 +3129,7 @@ export function lintHugo(src, filename = '', options = {}) {
     letterRun = letters ? (letterRun.length ? [...letterRun, letters[1]] : letters) : [];
     previousQuestionEnd = end;
     previousLeadIn = leadIn;
+    previousGivenClause = givenClause;
     previousSharedStem = sharedStem;
     previousQuestion = params?.question ?? '';
   }

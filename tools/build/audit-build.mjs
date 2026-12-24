@@ -677,7 +677,9 @@ if (escapedCheckpoint) {
 // same way, as plain text at the front of the span: "the volume ($V$)" ended
 // a line at "(" with "V)" on the next (Chemistry 9.2's rendered-page
 // reading, November 17, 2026).
-const PUNCTUATION_AFTER_MATH = /^(?:[.,;:?!)’”]|&rsquo;|&rdquo;)/;
+// The hyphen of "$x$-axis" is held too: at the start of a line it reads as a
+// minus sign (Physics 1 §2.3 and §2.4, December 24, 2026).
+const PUNCTUATION_AFTER_MATH = /^(?:[.,;:?!)’”-]|&rsquo;|&rdquo;)/;
 const OPENER_BEFORE_MATH = /(?:[(\[“‘]|&ldquo;|&lsquo;)+$/;
 function ungluedMath(content) {
   const open = /<span class="?katex"?>/g;

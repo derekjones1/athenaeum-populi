@@ -15,7 +15,7 @@ import test from 'node:test';
 import {
   buildSourceMap, chapterReviewModules, formatBookSummaryLine, itemPages, loadSourceLock, pageScope, scopedModuleXml, verifyCommittedSourceMap,
 } from '../lib/openstax-source.mjs';
-import { draftKeyEquations, keyEquationTex } from './appendix-draft.mjs';
+import { displayedWhereSmall, draftKeyEquations, keyEquationTex } from './appendix-draft.mjs';
 import { italicDescriptiveSubscripts } from '../lint/chemistry-readings.mjs';
 import { compareKeyEquations } from '../verify/verify-source-tables.mjs';
 
@@ -192,4 +192,30 @@ test('"final" is upright and a summed index italic, and the gate accepts the cel
   for (const id of KEY_EQUATION_MODULES) {
     assert.deepEqual(italicDescriptiveSubscripts(draftKeyEquations(readFileSync(path.join(checkout, 'modules', id, 'index.cnxml'), 'utf8')), { initial: false }), [], id);
   }
+});
+
+test('a fraction that holds an accent, and a sum on a line of a stack, are drafted at display size and read as the same cell', pinned, () => {
+  const R = String.raw;
+  for (const [tex, drawn] of [
+    [R`\hat{\mathbf{V}} = \frac{\vec{\mathbf{V}}}{V}`, R`\displaystyle\hat{\mathbf{V}} = \frac{\vec{\mathbf{V}}}{V}`],
+    [R`a_\text{T} = \frac{d\vert\vec{\mathbf{v}}\vert}{dt}`, R`\displaystyle a_\text{T} = \frac{d\vert\vec{\mathbf{v}}\vert}{dt}`],
+    [R`\begin{cases} a = \sum_{k=1}^Nx \\ b = \sum_{k=1}^Ny \end{cases}`, R`\begin{cases} a = \displaystyle\sum_{k=1}^Nx \\[14pt] b = \displaystyle\sum_{k=1}^Ny \end{cases}`],
+    // A fraction of plain letters, an accent outside the fraction, and a sum on a line of its own stay.
+    ...[R`\frac{a}{b}`, R`\vec{\mathbf{a}} = \frac{F}{m}\hat{\mathbf{i}}`, R`\sum_{i}F_i = 0`].map((same) => [same, same]),
+  ]) assert.equal(displayedWhereSmall(tex), drawn);
+  let sized = 0;
+  for (const id of KEY_EQUATION_MODULES) {
+    const xml = readFileSync(path.join(checkout, 'modules', id, 'index.cnxml'), 'utf8');
+    const page = draftKeyEquations(xml);
+    sized += page.split('\n').filter((line) => line.includes('\\displaystyle')).length;
+    // A page pasted before the change still passes, and no draft writes the banned \dfrac.
+    assert.deepEqual(compareKeyEquations(xml, page.replaceAll('\\displaystyle', '').replaceAll('\\\\[14pt]', '\\\\')).errors, [], id);
+    assert.ok(!page.includes('\\dfrac'), id);
+  }
+  assert.equal(sized, 18);
+  // The equation is still held: another sum's limit is another cell.
+  const xml = readFileSync(path.join(checkout, 'modules/m58280/index.cnxml'), 'utf8');
+  const page = draftKeyEquations(xml);
+  assert.equal(compareKeyEquations(xml, page.replace('\\sum_{k=1}', '\\sum_{k=2}')).errors.length, 1);
+  assert.match(page, /\$\\displaystyle\\hat\{\\mathbf\{V\}\} = \\frac/);
 });

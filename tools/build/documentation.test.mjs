@@ -243,10 +243,11 @@ test('the upstream-history audit report is as fresh as the section map', () => {
     .flatMap((bundle) => Object.entries(bundle.books))
     .filter(([, book]) => book.authoringStatus !== 'complete')
     .map(([key]) => key));
-  for (const [, book] of report.matchAll(/^- (\S+) \(`[^`]+`\): .*scaffolded/gm)) {
-    assert.ok(unfinished.has(book), `${book} is no longer scaffolded in the lock`);
+  // The report prints the lock's own word, `scaffolded` or `in-progress`.
+  for (const [, book] of report.matchAll(/^- (\S+) \(`[^`]+`\): .*(?:scaffolded|in-progress)/gm)) {
+    assert.ok(unfinished.has(book), `${book} is no longer unfinished in the lock`);
   }
-  assert.equal([...report.matchAll(/scaffolded/g)].length, unfinished.size, 'one scaffolded line per unfinished book');
+  assert.equal([...report.matchAll(/scaffolded|in-progress/g)].length, unfinished.size, 'one scaffolded or in-progress line per unfinished book');
 });
 
 test('the life-sciences knowledge-check playbook documents its quota, unit placement, and source rules', () => {
