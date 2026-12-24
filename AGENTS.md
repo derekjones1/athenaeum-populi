@@ -569,7 +569,7 @@ Both entry points drive the installed Chrome through
   shim.
 - `tools/build/screenshot-components.mjs </route/> [outDir] [--only kind,kind]`
   crops every fill-in, text-in, multiple-choice, self-check, sort-bins,
-  graph-plot, spec-first figure, mediafigure, and callout on a built page in
+  graph-plot, spec-first figure, mediafigure, callout, and equation box on a built page in
   both themes, each driven into its reviewable state first (a wrong answer
   graded, a model answer revealed, an extended description opened), one PNG
   per component per theme.

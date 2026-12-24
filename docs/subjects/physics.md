@@ -6,7 +6,8 @@ authoring rules, and the state of the gates. The authoring rules were ruled
 in the pilot, Sections 2.1 and 2.2, by the parent of that run: a rule here
 that carries no mark is one of those, and Derek may change it. A line that
 says **Recommended** is a proposal waiting for him, listed under "Open, for
-Derek"; the pages follow it meanwhile. A chapter is run from
+Derek"; the pages follow it meanwhile. The pilot's five were decided on
+December 23, 2026; two from the readiness scan are open. A chapter is run from
 `docs/briefs/physics/run.md`.
 
 `docs/authoring-playbook.md` is the shared core. Physics is the second
@@ -414,10 +415,12 @@ source's print is still right (3.291 for the printed 3.290), once the print is
 seen to grade so; `polar-coordinates` and `graphical-method` have their own
 rules above.
 
-**A key that differs from the print only in its figures is not a correction.
-Recommended, pending Derek ("Open, for Derek", 1); the pilot's practice:** it
-takes no Source note, no erratum, and no `DISCLOSED_DEVIATIONS` entry, and the
-footer carries one clause for them all. There are two clauses, word for word:
+**A key that differs from the print only in its figures is not a correction
+(decided December 23, 2026, Derek):** it takes no Source note, no erratum, and
+no `DISCLOSED_DEVIATIONS` entry, and the footer carries one clause for them
+all. Chemistry's per-item note would have stood on about one key in three:
+of the pilot's 43 measured keys, 13 differ from the print only in figures and
+2 in value. There are two clauses, word for word:
 
 | The page has | The clause |
 |---|---|
@@ -429,9 +432,22 @@ only the second, Section 2.2 only the first. A key that differs in VALUE is a
 correction, with all three (`chemistry.md`, "Source defects and Source
 notes").
 
+**A corrected key whose fault is a wrong sign or direction takes the same
+note as any other (decided December 23, 2026, Derek):** "*Source note:* the
+answer graded here is not the one the source prints for the displacement; the
+source’s value does not follow from the stem’s data." It names the quantity
+and, after that name, never says "sign", "direction", "opposite", or
+"reversed": any of them hands over the answer, the printed magnitude turned
+around. The erratum holds what is wrong (lint, in
+`corrected-key-note-template`; no case yet).
+
 **A worked example keeps the source's figures**: its numbers are
 transcription. So an example can show 43.3 m where a like item takes two
-figures; the grader's `form` verdict tells the learner who copies it.
+figures; the grader's `form` verdict tells the learner who copies it ("That
+value is right — now round it to 2 significant figures."), and nothing is
+marked wrong. **The page prints no sentence about this (decided December 23,
+2026, Derek):** the closing of each item, the verdict, and the footer's clause
+carry it.
 
 ## Worked examples and body claims
 
@@ -439,9 +455,14 @@ figures; the grader's `form` verdict tells the learner who copies it.
   Chapter 2's first seven examples have no Significance, and none is
   supplied. An example's figure may stand between its
   problem and its Strategy, as in the source.
-- **A boxed equation (`equation-callout`) with no title is an info callout
-  that holds only the display**, also where it stands in mid-sentence. Its
-  icon is open ("Open, for Derek", 3).
+- **A boxed equation (`equation-callout`) is an `equationbox`** (decided
+  December 23, 2026, Derek): `{{< equationbox >}}`, the `$$…$$` display, and
+  `{{< /equationbox >}}`, also where the box stands in mid-sentence. It has
+  the info callout's ground and no icon, and it holds displays and nothing
+  else — one, or the few the source boxes together (2 of the book's 213 hold
+  more than one: 4.2's two, 15.1's six). A boxed law or definition with a
+  title is a callout. Both ways are a lint: a callout holding only displays
+  is refused, and so is a box holding anything else.
 - **A computed number that is wrong at the source's own figure count is
   corrected, with a Source note after the example** that gives the arithmetic
   (the silver coin's 20.0 cos 20° = 18.8 m, printed 18.9). A step that reuses
@@ -511,7 +532,7 @@ thing:
 
 | The page has | The clause says |
 |---|---|
-| boxed equations | how many, set in callouts ("its nine boxed equations set in callouts") |
+| boxed equations | how many, kept in boxes ("its nine boxed equations kept in boxes") |
 | worked examples | how many, set as prose, with the parts the source titles |
 | keyed exercises | how many of each set, carried as how many items of each kind; how many without a printed answer are omitted |
 | Check Your Understanding items | how many, as how many items, at their source positions, without their label, the printed answers serving as the keys |
@@ -628,17 +649,22 @@ ending, the link register) and the helpers a gate takes them from; Physics
   names in a closing; an `apfigure` where a rule asks for a figure.
 - **`tools/lint/physics-specimen.test.mjs`** lints one sound page cut from
   Section 2.1 (`tools/fixtures/physics-specimen.md`) through everything
-  `npm run lint` runs, and twelve defects planted in it. It is the test that a
+  `npm run lint` runs, and fourteen defects planted in it. It is the test that a
   rule stays on and stays quiet on sound physics; a rule found to misread
   a page gains its case there.
 - **Rules a lint asks for:** a direction choice's stem names its directions,
   in the order of its options (`direction-options`), by a closing question
   where the source's stem names none; a hint may name vector addition by its
-  graphical method but not "add the components" (`hint-names-operation`,
-  Derek's to confirm, "Open, for Derek", 5; no hint of the pilot was made
-  worse by it); a lone
+  graphical method but not "add the components" (`hint-names-operation`;
+  decided December 23, 2026, Derek, as it stands: the lint refuses a hint
+  that names the arithmetic and both its operands, and lets "add the vectors
+  head to tail" and "subtract the vectors" through unless the phrase prints a
+  number or names magnitudes, lengths, or components; the bare "then add the
+  components" passes the lint, and the checker holds it); a lone
   point label in a drawn figure is italic and "point P" is upright
-  (`figure-upright-variable`; no case yet).
+  (`figure-upright-variable`; no case yet); a boxed equation is an
+  `equationbox` and never an info callout, on every book; a corrected key's
+  note on this book never says the sign or the direction is the fault.
 
 **Source gates.**
 
@@ -690,48 +716,105 @@ ending, the link register) and the helpers a gate takes them from; Physics
 
 | What | When |
 |---|---|
+| The Chapter Review page type ("The Chapter Review page") | before the first chapter that is to carry the page closes: Chapter 2, the next run |
+| Appendix B, Conversion Factors | before Chapter 1: the body of Section 1.3 links it, and 3.1's does |
+| The grader's verdict on a unit typed after an expression: `(10-4t) m/s` against the key `10-4t` is `incorrect`, where a unit after a number or a vector is the `unit` verdict | before Chapter 3 |
+| The `function-of-time` shape row — its closing, and the figures of a coefficient ("What the readiness scan found") | at Chapter 3's values reading |
 | Worked examples in the Knowledge Check tool: a question set as a lettered list is lost (m58284) | before Knowledge Check 1 |
-| The Chapter Review page type ("The Chapter Review page") | before the first chapter that is to carry the page closes |
+| Appendix D, Astronomical Data | before Chapter 9: 9.6's example links it, and four examples and one exercise of Chapter 13 |
 | The appendices' `lookupLetters` in `tools/lib/books.mjs`, and a `TABLE_NOTES` row for Appendix B's footnote mark | when the appendices are authored |
 | The axe list in `tests/accessibility.spec.mjs` | with each first page of a type |
 
+### What the readiness scan found
+
+Every keyed answer of the book (1,079: 152 Check Your Understanding, 189
+Conceptual Questions, 518 Problems, 162 Additional and 58 Challenge Problems)
+was sorted by form on December 24, 2026 — by pattern, from the prep tool's
+inventory of the 17 chapters, so each count is a floor — and the forms the
+pilot had not met were probed on the grader. What a later run needs from it:
+
+- **A function of time** is in the answer of 19 keyed exercises, 14 of them
+  in Chapters 3 and 4, and in 10 it is a vector ("v(t) = (10 − 4t) m/s";
+  "v(t) = 8.0t î + 6.0t² k̂"); ten more hold a wave function of $x$ and $t$,
+  eight of them in Chapter 16. The grader takes the functions of time as
+  they stand: a scalar as a `symbolic` key, a vector in angle brackets with no
+  `sig-figs`, typed in i, j, k or between < and >, with decimal or whole
+  coefficients, a negative power as a fraction, and a letter coefficient (26
+  probes, each one verdict over five runs). No row rules the closing or the
+  figures of a coefficient, and a unit typed after one is `incorrect`. A
+  wave function grades the same way, and there an exact coefficient typed
+  against a rounded one — `2\pi x` for the key's `6.28x` — is `incorrect`:
+  its coefficients are ruled at Chapter 16's values reading.
+- **Sections 2.3 and 2.4 need no grader work.** A vector product as a number
+  times $\hat{\mathbf{k}}$ grades against `\langle 0,0,-40.1\rangle`; an answer
+  that is either of two vectors takes the second in `accept`; a unit vector,
+  a direction angle left as an arctangent, and a polar coordinate in letters
+  grade as keyed (24 probes). Each still gets its row at the values reading.
+- **The source prints the acceleration due to gravity four ways**: 9.8 m/s²
+  44 times, 9.80 m/s² 38 times, 9.81 m/s² 4 times, and a local value twice.
+  Section 3.5 gives 9.81 as the average and then says the text uses "9.8
+  m/s² rounded to two significant figures … unless specified otherwise";
+  eight exercise stems print 9.80, two print 9.8. "Open, for Derek", 1.
+- **A titled law or definition** (52 boxes, 43 holding a display equation)
+  first stands in Section 2.4: "Scalar Product (Dot Product)" and "Vector
+  Product (Cross Product)". "Open, for Derek", 2.
+- **23 keyed exercises say "the preceding problem"**, which is unkeyed and
+  omitted; the stem restates it (`docs/briefs/physics/author.md`, "an
+  exercise that leans on an omitted one"). Three more, in Sections 2.3 and
+  2.4, use "the preceding figure", which stands in an earlier exercise.
+- **A drawing is the answer of 31** (Chapters 3, 4, 5, and 16 hold 26 of
+  them), and 124 keyed stems hold an image, most in Chapters 5, 6, 10, and
+  12; eight of those stems speak of a graph, four of them in Chapter 3,
+  where the first `apfigure` of the book is drawn.
+- **One table stands in an exercise** (Chapter 12) and one in an example
+  (Chapter 3); the other 43 are body tables.
+- **Scientific notation** is in 116 keyed answers, a percent in 24, radians
+  or revolutions in 61 (50 of them in Chapters 10 and 11): Chemistry's
+  `sig-figs` forms and the closings adapted in the gates read them.
+- **No section links Appendix A, C, E, F, or G.** A key computed from a
+  constant still uses the value Appendix C prints ("Decided", 6).
+
 ## Open, for Derek
 
-Nothing here blocks a run: the pages carry the recommended form.
+Two questions, from the readiness scan of December 24, 2026 ("What the
+readiness scan found"). No page has met either, so nothing carries a
+recommended form yet; each is decided before the run named.
 
-1. **Figures in a measured key** ("The figures of a measured key"): whether a
-   key that differs from the print only in its figure count is a per-item
-   correction, as in Chemistry, or one footer clause. The pilot's count: of
-   43 measured keys in Sections 2.1 and 2.2, 13 differ from the print only in
-   figures — 5 of the 13 graphical keys, and 8 others, all in Section 2.2 —
-   and 2 differ in value. Before the rule for a magnitude was made, the source
-   printed more figures than its data give on 15 of about 56 keyed numbers,
-   and fewer on 2. Per item, that is a note and an erratum on about one key in
-   three. **Recommended: the footer clause, as both pages have it**, with a
-   note and an erratum only where the value differs.
-2. **A corrected key whose cause is a wrong sign or direction** has no
-   Source-note template of its own; the pilot had no such key. **Recommended:
-   the existing corrected-key form** (`corrected-key-note-template`): "*Source
-   note:* the answer graded here is not the one the source prints for the
-   displacement; the source’s value does not follow from the stem’s data." It
-   names the quantity and never uses the words "sign" or "direction", since
-   either one hands over the answer.
-3. **A boxed equation renders with the info callout's icon**, the "i" of a
-   note, and its equation sits a little right of center. The book has 213
-   boxed equations. **Recommended: an equation box with no icon, built before
-   Chapter 3.**
-4. **Whether a page says on screen that answers are graded to the figures the
-   data support.** The examples keep the source's three or four figures from
-   two-figure angles, and the items modeled on them take two; only the footer
-   says so. A learner who types the example's count gets the `form` verdict
-   ("That value is right — now round it to 2 significant figures."), not a
-   wrong. **Recommended: no on-screen sentence.**
-5. **Whether a hint may say "add the components"** (`hint-names-operation`).
-   The rule says no. Today the lint refuses a hint that names the arithmetic
-   and both its operands ("add the *x*-components and the *y*-components",
-   "subtract A from B"); the bare "then add the components" passes it, and a
-   reader holds that. It lets a hint name vector addition by its method, "add
-   the vectors head to tail" or "subtract the vectors", unless the phrase
-   prints a number or names magnitudes, lengths, or components. In the pilot
-   it made no hint worse on either page. **Recommended: keep the rule and the
-   lint as they are.**
+1. **Which value of $g$ a key uses, and how many figures it counts.** Before
+   Chapter 3. The source prints 9.8, 9.80, and 9.81 m/s², and Section 3.5
+   says the text uses 9.8 at two figures; its printed answers are mostly
+   worked with 9.80 and given to three figures. At two figures every key that
+   multiplies by $g$ is two figures, whatever the stem's data. A learner who
+   uses 9.81, the average Section 3.5 gives first, gets another third digit
+   and is told only that the answer is wrong. **Recommended: an item whose
+   answer needs $g$ and whose stem prints no value says so in its closing —
+   "Use $g$ = 9.80 m/s²." — and that value counts three figures; a stem that
+   prints its own value keeps it, at its own figures.** The sentence is a
+   datum of the item, so `last-digit` stays `0` and the footer names the
+   added sentence as it names the closings. Section 3.5's sentence is
+   transcribed as printed.
+2. **Whether a titled law or definition keeps the info callout's icon.**
+   Before Section 2.4. A boxed equation lost the icon because an "i" says "a
+   note" where the book prints an equation; 43 of the 52 titled boxes are a
+   law or a definition stated with its equation ("Newton’s Second Law of
+   Motion", "Work-Energy Theorem"), and the same is true of them. An
+   Interactive box and a Problem-Solving Strategy are asides, and the icon
+   suits them. **Recommended: the same tinted box with no icon and the title
+   in bold on its first line, for the 52 titled boxes; Interactive and
+   Problem-Solving Strategy boxes stay info callouts.** It is one shortcode
+   beside `equationbox`, a lint, and a footer phrase, built with Section
+   2.4's run.
+
+The pilot's five questions were decided on December 23, 2026, each as it was
+recommended, and each is recorded where its rule is:
+
+| Question | Decided | Where |
+|---|---|---|
+| A key that differs from the print only in its figures | one footer clause, no note and no erratum | "The figures of a measured key" |
+| A corrected key whose fault is a sign or a direction | the ordinary corrected-key note, which never says so | "The figures of a measured key" |
+| The icon on a boxed equation | an `equationbox`, with no icon | "Worked examples and body claims" |
+| An on-screen sentence about graded figures | none | "The figures of a measured key" |
+| A hint that says "add the components" | refused; the rule and the lint as they stand | "The gates", Lints |
+
+A run's new questions are listed here, each with its recommendation; the
+pages carry the recommended form until Derek decides.

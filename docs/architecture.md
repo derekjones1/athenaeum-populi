@@ -85,7 +85,10 @@ the production architecture.
   `follow-up.js`) keeps the items it holds hidden until the item before it
   is answered correctly — the one piece of state that passes between two
   items, carried by the `ap-item-correct` event
-  (`assets/js/lib/shared/item-events.mjs`); nothing is stored.
+  (`assets/js/lib/shared/item-events.mjs`); nothing is stored. A boxed
+  equation is the `equationbox` shortcode (`equationbox.html`,
+  `.ap-equation-box` in `custom.css`): the info callout's ground with no
+  icon, holding display equations only.
 
 - **Greek letters and signs are named.** A learner who cannot say θ, or
   does not know that ∑ is read "the sum of", cannot read the line aloud,

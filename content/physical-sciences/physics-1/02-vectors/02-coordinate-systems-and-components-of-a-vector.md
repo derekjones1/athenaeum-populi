@@ -36,15 +36,15 @@ $$\begin{cases} \vec{\mathbf{A}}_x = A_x\hat{\mathbf{i}} \\ \vec{\mathbf{A}}_y =
 
 The vectors $\vec{\mathbf{A}}_x$ and $\vec{\mathbf{A}}_y$ defined by these two equations are the *vector components* of vector $\vec{\mathbf{A}}$. The numbers $A_x$ and $A_y$ that define the vector components in these equations are the **scalar components** of vector $\vec{\mathbf{A}}$. Combining the vector sum $\vec{\mathbf{A}} = \vec{\mathbf{A}}_x + \vec{\mathbf{A}}_y$ with these two equations, we obtain the **component form of a vector**:
 
-{{< callout type="info" >}}
+{{< equationbox >}}
 $$\vec{\mathbf{A}} = A_x\hat{\mathbf{i}} + A_y\hat{\mathbf{j}}$$
-{{< /callout >}}
+{{< /equationbox >}}
 
 If we know the coordinates $b(x_b, y_b)$ of the origin point of a vector (where $b$ stands for “beginning”) and the coordinates $e(x_e, y_e)$ of the end point of a vector (where $e$ stands for “end”), we can obtain the scalar components of a vector simply by subtracting the origin point coordinates from the end point coordinates:
 
-{{< callout type="info" >}}
+{{< equationbox >}}
 $$\begin{cases} A_x = x_e - x_b \\ A_y = y_e - y_b \end{cases}$$
-{{< /callout >}}
+{{< /equationbox >}}
 
 **Example.** *Displacement of a Mouse Pointer.* A mouse pointer on the display monitor of a computer at its initial position is at point (6.0 cm, 1.6 cm) with respect to the lower left-side corner. If you move the pointer to an icon located at point (2.0 cm, 4.5 cm), what is the displacement vector of the pointer?
 
@@ -84,15 +84,15 @@ The vector component form of the displacement vector tells us that the mouse poi
 
 When we know the scalar components $A_x$ and $A_y$ of a vector $\vec{\mathbf{A}}$, we can find its magnitude $A$ and its direction angle $\theta_A$. The **direction angle**—or direction, for short—is the angle the vector forms with the positive direction on the $x$-axis. The angle $\theta_A$ is measured in the *counterclockwise direction* from the $+x$-axis to the vector (shown in the figure below). Because the lengths $A$, $A_x$, and $A_y$ form a right triangle, they are related by the Pythagorean theorem:
 
-{{< callout type="info" >}}
+{{< equationbox >}}
 $$A^2 = A_x^2 + A_y^2 \quad \Leftrightarrow \quad A = \sqrt{A_x^2 + A_y^2}$$
-{{< /callout >}}
+{{< /equationbox >}}
 
 This equation works even if the scalar components of a vector are negative. The direction angle $\theta_A$ of a vector is defined via the tangent function of angle $\theta_A$ in the triangle shown in the figure below:
 
-{{< callout type="info" >}}
+{{< equationbox >}}
 $$\tan\theta = \frac{A_y}{A_x}$$
-{{< /callout >}}
+{{< /equationbox >}}
 
 {{< mediafigure src="physics-1/CNX_UPhysics_02_02_comp03" kind="diagram" alt="A red vector A points up and to the right and is the hypotenuse of a right triangle. Braces mark the triangle’s horizontal side as A sub x, its vertical side as A sub y, and its hypotenuse as A = √(A sub x² + A sub y²). A curved arrow at the tail of vector A turns counterclockwise from the horizontal side to the vector and is labeled θ sub A. Blue arrows on the axes show vector A sub x, equal to A sub x times i hat, and vector A sub y, equal to A sub y times j hat." >}}
 When the vector lies either in the first quadrant or in the fourth quadrant, where component $A_x$ is positive (shown in the next figure), the direction angle $\theta_A$ in the tangent equation above is identical to the angle $\theta$.
@@ -142,9 +142,9 @@ In many applications, the magnitudes and directions of vector quantities are kno
 
 Let us return to the right triangle in the figure of vector $\vec{\mathbf{A}}$ and its direction angle above. The quotient of the adjacent side $A_x$ to the hypotenuse $A$ is the cosine function of direction angle $\theta_A$, $A_x/A = \cos\theta_A$, and the quotient of the opposite side $A_y$ to the hypotenuse $A$ is the sine function of $\theta_A$, $A_y/A = \sin\theta_A$. When magnitude $A$ and direction $\theta_A$ are known, we can solve these relations for the scalar components:
 
-{{< callout type="info" >}}
+{{< equationbox >}}
 $$\begin{cases} A_x = A\cos\theta_A \\ A_y = A\sin\theta_A \end{cases}$$
-{{< /callout >}}
+{{< /equationbox >}}
 
 When calculating vector components with these equations, care must be taken with the angle. The direction angle $\theta_A$ of a vector is the angle measured *counterclockwise* from the positive direction on the $x$-axis to the vector. The clockwise measurement gives a negative angle.
 
@@ -190,9 +190,9 @@ To describe locations of points or vectors in a plane, we need two orthogonal di
 
 In the polar coordinate system, the location of point $P$ in a plane is given by two **polar coordinates** (shown in the figure below). The first polar coordinate is the **radial coordinate** $r$, which is the distance of point $P$ from the origin. The second polar coordinate is an angle $\varphi$ that the radial vector makes with some chosen direction, usually the positive $x$-direction. In polar coordinates, angles are measured in radians, or rads. The radial vector is attached at the origin and points away from the origin to point $P$. This radial direction is described by a unit radial vector $\hat{\mathbf{r}}$. The second unit vector $\hat{\mathbf{t}}$ is a vector orthogonal to the radial direction $\hat{\mathbf{r}}$. The positive $+\hat{\mathbf{t}}$ direction indicates how the angle $\varphi$ changes in the counterclockwise direction. In this way, a point $P$ that has coordinates ($x$, $y$) in the rectangular system can be described equivalently in the polar coordinate system by the two polar coordinates $(r, \varphi)$. The pair of equations $A_x = A\cos\theta_A$ and $A_y = A\sin\theta_A$ is valid for any vector, so we can use it to express the $x$- and $y$-coordinates of vector $\vec{\mathbf{r}}$. In this way, we obtain the connection between the polar coordinates and rectangular coordinates of point $P$:
 
-{{< callout type="info" >}}
+{{< equationbox >}}
 $$\begin{cases} x = r\cos\varphi \\ y = r\sin\varphi \end{cases}$$
-{{< /callout >}}
+{{< /equationbox >}}
 
 {{< mediafigure src="physics-1/CNX_UPhysics_02_02_polar" kind="diagram" alt="A blue vector r points up and to the right from the origin to point P, labeled with its polar coordinates r and φ. A curved arrow labeled φ turns counterclockwise from the x-axis to the vector. Dashed lines run from P to both axes. On the dashed line that continues vector r beyond P, two short blue arrows start at one point at right angles: r hat, pointing away from the origin along the line, and t hat, pointing up and to the left, 90° counterclockwise from r hat. At the top of the graph are the equations x = r cos φ and y = r sin φ." >}}
 Using polar coordinates, the unit vector $\hat{\mathbf{r}}$ defines the positive direction along the radius $r$ (radial direction) and, orthogonal to it, the unit vector $\hat{\mathbf{t}}$ defines the positive direction of rotation by the angle $\varphi$.
@@ -222,21 +222,21 @@ Three unit vectors define a Cartesian system in three-dimensional space. The ord
 
 In three-dimensional space, vector $\vec{\mathbf{A}}$ has three vector components: the $x$-component $\vec{\mathbf{A}}_x = A_x\hat{\mathbf{i}}$, which is the part of vector $\vec{\mathbf{A}}$ along the $x$-axis; the $y$-component $\vec{\mathbf{A}}_y = A_y\hat{\mathbf{j}}$, which is the part of $\vec{\mathbf{A}}$ along the $y$-axis; and the $z$-component $\vec{\mathbf{A}}_z = A_z\hat{\mathbf{k}}$, which is the part of the vector along the $z$-axis. A vector in three-dimensional space is the vector sum of its three vector components (shown in the figure below):
 
-{{< callout type="info" >}}
+{{< equationbox >}}
 $$\vec{\mathbf{A}} = A_x\hat{\mathbf{i}} + A_y\hat{\mathbf{j}} + A_z\hat{\mathbf{k}}$$
-{{< /callout >}}
+{{< /equationbox >}}
 
 If we know the coordinates of its origin $b(x_b, y_b, z_b)$ and of its end $e(x_e, y_e, z_e)$, its scalar components are obtained by taking their differences: $A_x$ and $A_y$ are given by $A_x = x_e - x_b$ and $A_y = y_e - y_b$, as in a plane, and the $z$-component is given by
 
-{{< callout type="info" >}}
+{{< equationbox >}}
 $$A_z = z_e - z_b$$
-{{< /callout >}}
+{{< /equationbox >}}
 
 Magnitude $A$ is obtained by generalizing the equation for the magnitude of a vector in a plane to three dimensions:
 
-{{< callout type="info" >}}
+{{< equationbox >}}
 $$A = \sqrt{A_x^2 + A_y^2 + A_z^2}$$
-{{< /callout >}}
+{{< /equationbox >}}
 
 This expression for the vector magnitude comes from applying the Pythagorean theorem twice. As seen in the figure below, the diagonal in the $xy$-plane has length $\sqrt{A_x^2 + A_y^2}$ and its square adds to the square $A_z^2$ to give $A^2$. Note that when the $z$-component is zero, the vector lies entirely in the $xy$-plane and its description is reduced to two dimensions.
 
@@ -527,4 +527,4 @@ both trips start from the same point
 
 ---
 
-<small>This section is adapted from [University Physics Volume 1, Section 2.2: Coordinate Systems and Components of a Vector](https://openstax.org/books/university-physics-volume-1/pages/2-2-coordinate-systems-and-components-of-a-vector) by William Moebs, Samuel J. Ling, Jeff Sanny, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/university-physics-volume-1). Changes: the source’s equations typeset as KaTeX math, without the punctuation that ends them, its nine boxed equations set in callouts, its axis letters and quantity symbols set as math in running text, the letters $b$ and $e$ of the beginning and end points set in italics throughout, the subscripts S and G of the silver and gold coins set upright, and digit-grouping commas added to the four-digit numbers inside math; long equations broken into aligned rows to fit the column, and the braces that group the equations of the last two examples’ solutions dropped; one typo corrected, a stray space in “*y*-components”; cross-references to numbered equations, figures, and examples replaced by describing phrases, among them the figure and equation numbers typed into the caption of the right-triangle figure, whose unmatched parenthesis is dropped; the five worked examples set as prose, with the parts the source titles; the ten figures re-encoded as WebP, with alt text and extended descriptions written from the artwork; in the example on the magnitude and direction of the displacement vector, the angle carried unrounded into the last step, with a Source note; in the polar-coordinates example, the silver coin’s *x*-coordinate corrected, with a Source note; the four Check Your Understanding questions adapted as five fill-ins at their source positions, their printed answers serving as the keys rather than appearing as text, with a sentence added after each stem naming the quantity to enter and with a line on how to type a vector above the first of them; the instruction to illustrate the first blue-fly question by graphing left out, since the source’s answer shows no graph; the second blue-fly question prints in its stem the displacement the first one asks for, as in the source; the drone’s speed asked in m/s only, where the source’s answer also prints a value in km/h that is worked from a rounded speed; the eight end-of-section exercises the source keys (three Conceptual Questions and five Problems) adapted into the interactive Practice block as 21 fill-ins, one multiple-choice item, and three self-checks, one item per lettered part and per quantity asked, with a sentence added after each fill-in’s stem naming what to enter; the lettered parts of the driving exercise each restated with the exercise’s lead-in and its closing sentence on the axis; each question of the trapper exercise asked on its own after the exercise’s givens, and the rounding instruction of the polar-to-Cartesian exercise kept on its distance item only; “the following figure” in the exercise stems replaced by “the figure above”; the fifth vector of the five-vector exercise named E, as in the exercise’s figure, where the source’s answer names it F, and the second copy of that figure in the source’s answer not shown; the angle coordinates of the last exercise asked in radians as decimals, and its radial coordinates as decimals, where the source prints multiples of π and radicals; answers are given to the significant figures their data support, so some differ in their last digits from the source’s printed answers; the source’s keys for the *y*-coordinate of the second point of the polar-to-Cartesian exercise and for the angle coordinate of point *A* of the last exercise corrected, each with a Source note; the argument that reversing the two legs changes nothing written for this page, where the source’s answer is the word “proof”; an opening sentence, the label “Sample answer:”, and a closing period added to the model answer that gives a sample; one Conceptual Question moved after the two that follow it in the source and held in a follow-up, which appears once the item before it is answered correctly; the question about two equal vectors is also asked in Section 2.1; the source asks about the trapper’s walk in Section 2.1 as well, so two of this exercise’s answers repeat that section’s; two text-recall items added to the objective on magnitude, for which the source keys no end-of-section exercise, one a cloze on a Summary sentence and one a cloze on a sentence of the Vectors in Three Dimensions subsection; and the eight end-of-section exercises the source prints no answer for omitted.</small>
+<small>This section is adapted from [University Physics Volume 1, Section 2.2: Coordinate Systems and Components of a Vector](https://openstax.org/books/university-physics-volume-1/pages/2-2-coordinate-systems-and-components-of-a-vector) by William Moebs, Samuel J. Ling, Jeff Sanny, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/university-physics-volume-1). Changes: the source’s equations typeset as KaTeX math, without the punctuation that ends them, its nine boxed equations kept in boxes, its axis letters and quantity symbols set as math in running text, the letters $b$ and $e$ of the beginning and end points set in italics throughout, the subscripts S and G of the silver and gold coins set upright, and digit-grouping commas added to the four-digit numbers inside math; long equations broken into aligned rows to fit the column, and the braces that group the equations of the last two examples’ solutions dropped; one typo corrected, a stray space in “*y*-components”; cross-references to numbered equations, figures, and examples replaced by describing phrases, among them the figure and equation numbers typed into the caption of the right-triangle figure, whose unmatched parenthesis is dropped; the five worked examples set as prose, with the parts the source titles; the ten figures re-encoded as WebP, with alt text and extended descriptions written from the artwork; in the example on the magnitude and direction of the displacement vector, the angle carried unrounded into the last step, with a Source note; in the polar-coordinates example, the silver coin’s *x*-coordinate corrected, with a Source note; the four Check Your Understanding questions adapted as five fill-ins at their source positions, their printed answers serving as the keys rather than appearing as text, with a sentence added after each stem naming the quantity to enter and with a line on how to type a vector above the first of them; the instruction to illustrate the first blue-fly question by graphing left out, since the source’s answer shows no graph; the second blue-fly question prints in its stem the displacement the first one asks for, as in the source; the drone’s speed asked in m/s only, where the source’s answer also prints a value in km/h that is worked from a rounded speed; the eight end-of-section exercises the source keys (three Conceptual Questions and five Problems) adapted into the interactive Practice block as 21 fill-ins, one multiple-choice item, and three self-checks, one item per lettered part and per quantity asked, with a sentence added after each fill-in’s stem naming what to enter; the lettered parts of the driving exercise each restated with the exercise’s lead-in and its closing sentence on the axis; each question of the trapper exercise asked on its own after the exercise’s givens, and the rounding instruction of the polar-to-Cartesian exercise kept on its distance item only; “the following figure” in the exercise stems replaced by “the figure above”; the fifth vector of the five-vector exercise named E, as in the exercise’s figure, where the source’s answer names it F, and the second copy of that figure in the source’s answer not shown; the angle coordinates of the last exercise asked in radians as decimals, and its radial coordinates as decimals, where the source prints multiples of π and radicals; answers are given to the significant figures their data support, so some differ in their last digits from the source’s printed answers; the source’s keys for the *y*-coordinate of the second point of the polar-to-Cartesian exercise and for the angle coordinate of point *A* of the last exercise corrected, each with a Source note; the argument that reversing the two legs changes nothing written for this page, where the source’s answer is the word “proof”; an opening sentence, the label “Sample answer:”, and a closing period added to the model answer that gives a sample; one Conceptual Question moved after the two that follow it in the source and held in a follow-up, which appears once the item before it is answered correctly; the question about two equal vectors is also asked in Section 2.1; the source asks about the trapper’s walk in Section 2.1 as well, so two of this exercise’s answers repeat that section’s; two text-recall items added to the objective on magnitude, for which the source keys no end-of-section exercise, one a cloze on a Summary sentence and one a cloze on a sentence of the Vectors in Three Dimensions subsection; and the eight end-of-section exercises the source prints no answer for omitted.</small>

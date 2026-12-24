@@ -1274,6 +1274,35 @@ html:not(.dark) .content [class~="hx:bg-blue-100"] a:not(:where([class~="not-pro
   color: #1e40af;
 }
 
+/* --- Boxed equations ---------------------------------------------------------
+   layouts/shortcodes/equationbox.html: the equations a physics section rests
+   on, boxed as the book boxes them. The ground, the edge, and the ink are the
+   info callout's own, from the theme's variables, so a boxed equation and a
+   boxed law beside it are one family; what the callout adds and this box
+   leaves out is the icon and the column that holds it, which set a lone
+   equation off the center of the text column. A wide equation scrolls inside
+   its own display, as it does anywhere on the page. */
+.content .ap-equation-box {
+  margin-top: 1.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--hx-color-blue-200, #bfdbfe);
+  border-radius: 0.5rem;
+  background: var(--hx-color-blue-100, #dbeafe);
+  color: var(--hx-color-blue-900, #1c398e);
+}
+.dark .content .ap-equation-box {
+  border-color: color-mix(in oklab, var(--hx-color-blue-200, #bfdbfe) 30%, transparent);
+  background: color-mix(in oklab, var(--hx-color-blue-900, #1c398e) 30%, transparent);
+  color: var(--hx-color-blue-200, #bfdbfe);
+}
+/* KaTeX gives a display 1em above and below; inside the box's own padding
+   that left a one-line equation in a box three lines tall. */
+.content .ap-equation-box .katex-display { margin: 0.5em 0; }
+@media (prefers-contrast: more) {
+  .content .ap-equation-box,
+  .dark .content .ap-equation-box { border-color: currentColor; }
+}
+
 /* --- Greek letters and signs, named ----------------------------------------
    Two things. The box above a page's text that names the Greek letters and
    the signs the book first prints there (layouts/_partials/symbol-intro.html),

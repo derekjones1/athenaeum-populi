@@ -232,6 +232,7 @@ export const PAIRED_SHORTCODES = Object.freeze({
   sortbins: true,
   mediafigure: true,
   followup: true,
+  equationbox: true,
 });
 
 /**
@@ -252,6 +253,8 @@ export const SHORTCODE_PARAMS = Object.freeze({
   // A wrapper with no params: it holds items, and every tool reads those by
   // their own names.
   followup: new Set(),
+  // A boxed equation: display equations and nothing else, no params.
+  equationbox: new Set(),
 });
 
 /**

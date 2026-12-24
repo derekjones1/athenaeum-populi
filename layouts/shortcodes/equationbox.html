@@ -1,0 +1,25 @@
+{{- /*
+  equationbox — a boxed equation: the source's `<note class="equation-callout">`.
+
+  University Physics boxes the equations a section rests on (213 in Volume
+  1). The box holds display equations and nothing else — one, or the few the
+  source boxes together — and no title: a boxed law or definition that has a
+  title is a callout. Hextra's info callout prints an "i" beside its text,
+  which says "a note" where the book prints an equation, and its icon column
+  sets the equation off the column's center; this box has neither.
+
+    Usage (paired, no params):
+
+      an opening equationbox tag, the $$…$$ display or displays, each on its
+      own lines, and the closing /equationbox tag
+
+  The content lint holds the shape (displays only; and an info callout that
+  holds only displays is refused, so a boxed equation is written one way).
+  Styled in assets/css/custom.css (`.ap-equation-box`).
+*/ -}}
+{{- if not (trim .Inner " \n\t") -}}
+  {{- errorf "equationbox is empty — it holds the display equation the source boxes (%s)" .Position -}}
+{{- end -}}
+<div class="ap-equation-box">
+{{ .InnerDeindent | markdownify }}
+</div>

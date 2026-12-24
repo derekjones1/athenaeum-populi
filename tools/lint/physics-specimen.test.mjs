@@ -49,13 +49,17 @@ const DEFECTS = [
   ['a self-check with no checkpoints', '===CHECKS===\nnames a vector quantity\nstates its magnitude, its unit, and its direction\n', '', /requires rubric checkpoints/],
   ['a Practice heading that keeps the objective\'s period', '### Describe the difference between vector and scalar quantities', '### Describe the difference between vector and scalar quantities.', /ends with a period/],
   ['a footer with another license', '[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)', '[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)', /this page's book is licensed under \[CC BY-NC-SA 4\.0\]/],
+  ['a boxed equation set in an info callout', '{{< equationbox >}}\n$$\\vec{\\mathbf{B}} = \\alpha\\vec{\\mathbf{A}}$$\n{{< /equationbox >}}', '{{< callout type="info" >}}\n$$\\vec{\\mathbf{B}} = \\alpha\\vec{\\mathbf{A}}$$\n{{< /callout >}}', /a boxed equation is `\{\{< equationbox >\}\}`/],
+  ['a sentence inside an equation box', '$$\\vec{\\mathbf{B}} = \\alpha\\vec{\\mathbf{A}}$$\n{{< /equationbox >}}', 'Scalar multiplication:\n\n$$\\vec{\\mathbf{B}} = \\alpha\\vec{\\mathbf{A}}$$\n{{< /equationbox >}}', /equationbox holds the display equation the source boxes/],
   ['a key term set as a definition list', '- **scalar quantity** — quantity that', '**scalar quantity**\n: quantity that', /Key terms: .* is no entry of the list/],
 ];
 
 for (const [name, sound, defect, message] of DEFECTS) {
   test(`planted in the specimen, ${name} is reported`, () => {
     assert.ok(specimen.includes(sound), 'the specimen still holds the sound text');
-    const errors = lint(specimen.replace(sound, defect)).filter((error) => !floor(error));
+    // A function, since `$$` in a replacement string is one `$`: a planted
+    // display would arrive as inline math.
+    const errors = lint(specimen.replace(sound, () => defect)).filter((error) => !floor(error));
     assert.ok(errors.some((error) => message.test(error)), `${name}: ${JSON.stringify(errors).slice(0, 600)}`);
   });
 }

@@ -249,3 +249,91 @@ about figures; `hint-names-operation`.
 Sections 2.3 and 2.4 and Chapter 2's Chapter Review page (the page type is
 built before that chapter closes), then Chapter 1. Before Knowledge Check
 1: worked examples whose questions are a lettered list (m58284).
+
+## The pilot's decisions, the equation box, and the readiness scan (December 24, 2026)
+
+Derek read the pilot's five open questions and said: "Okay, apply your
+recommendations now. Then, do another pass through the pilot content to
+check for anything else we need/need to know before authoring the rest of
+the book." No page was authored. The work was the parent's own, with no
+subagent.
+
+### Decided
+
+All five as recommended, each now recorded in `physics.md` where its rule
+is: one footer clause for a key that differs from the print only in its
+figures; the ordinary corrected-key note for a wrong sign or direction; an
+equation box with no icon; no on-screen sentence about graded figures; and
+`hint-names-operation` as it stands.
+
+### What was done
+
+- **The equation box.** `layouts/shortcodes/equationbox.html` and
+  `.ap-equation-box`: the info callout's ground, edge, and ink, with no icon
+  and no icon column, so the equation sits on the center of the text column.
+  The pilot's fifteen boxed equations were converted (six in 2.1, nine in
+  2.2), and the two footers now say "kept in boxes". No item's hash moved.
+- **Two lint rules hold the form**, on every book: a callout holding only
+  display equations is refused, and so is an equation box holding anything
+  else. No other book had such a callout. The source's 213 boxes were read
+  first: 211 hold one equation, 4.2's holds two, 15.1's six, and none holds
+  text.
+- **The corrected-key note on Physics** is refused the words "sign",
+  "direction", "opposite", and "reversed" after the quantity it names
+  (`corrected-key-note-template`). No page has such a key.
+- **The specimen** gained a boxed equation and two planted defects (fourteen
+  in all).
+- **The readiness scan**: every keyed answer of the book sorted by form from
+  the prep tool's inventory, the source read for how it prints *g*, which
+  appendices its sections link, where its tables and feature boxes stand,
+  and 57 probes of the grader with the forms the pilot had not met. The
+  findings are in `physics.md`, "What the readiness scan found", and what
+  they owe is in "Owed, and when".
+
+### What the work turned up
+
+- The specimen test planted its defects with `String.replace(sound,
+  defect)`, and `$$` in a replacement string is one `$`: a planted display
+  arrived as inline math, and the new rule looked dead when it was the test
+  that was wrong. The test now replaces through a function.
+- **The grader already takes a function of time**, scalar or vector, and
+  every form Sections 2.3 and 2.4 key. Two rough edges: a unit typed after an
+  expression is `incorrect`, not the `unit` verdict; and against a wave
+  function keyed with a rounded coefficient, the exact one is `incorrect`.
+- **The source does not hold one value of *g*.** A key's third digit turns
+  on it from Chapter 3 to Chapter 16.
+- **The first titled law boxes are in Section 2.4**, the next run, and the
+  reason the equation lost its icon applies to them.
+- The earlier entry above places the stray "r" in "4.1 (m58291)"; m58291 is
+  Section 4.3, Projectile Motion.
+- The pilot's two pages cost about 0.8 million subagent tokens a section in
+  authors, checkers, and rendered-page readers, and about 1.1 million a
+  chapter in the readings that run once. Chemistry's late chapters ran at 2
+  to 3.6 million each. At either rate the remaining 97 sections, 17 Chapter
+  Review pages, and five Knowledge Checks are several tens of millions.
+
+### Verified at close-out
+
+`npm run ci` green: `npm test`, `verify:replay` (16,614 spans, none
+accepted), the build and its audit, and the browser suite (328 passed, 2
+skipped). No baseline moved. Both pilot pages pass `verify-section`. The
+fifteen boxes were measured in the built pages at 1,100 and 390 px: every
+equation on its box's center, no page scrolling sideways, and one display of
+2.2 scrolling inside its box on a phone, as a wide display does anywhere.
+Each new rule was sabotaged once on the live page, in memory, and fired.
+
+### For Derek
+
+`physics.md`, "Open, for Derek", two questions, each with a recommendation
+and the run it is decided before: which value of *g* a key uses and how many
+figures it counts (before Chapter 3; recommended, "Use $g$ = 9.80 m/s²." in
+the closing of an item that needs it, three figures); and whether a titled
+law or definition keeps the info callout's icon (before Section 2.4;
+recommended, the same tinted box with no icon).
+
+### Next
+
+The Chapter Review page type, then Sections 2.3 and 2.4 and Chapter 2's
+review page, as the entry above says. Before Chapter 1: Appendix B. Before
+Chapter 3: the *g* decision, the `unit` verdict after an expression, and
+the `function-of-time` row.

@@ -24,7 +24,9 @@ Physical quantities specified completely by giving a number of units (magnitude)
 
 Two vectors $\vec{\mathbf{A}}$ and $\vec{\mathbf{B}}$ are equal when $\vec{\mathbf{A}} = \vec{\mathbf{B}}$. Multiplying by a positive scalar $\alpha$ gives a parallel vector of magnitude $\alpha A$:
 
+{{< equationbox >}}
 $$\vec{\mathbf{B}} = \alpha\vec{\mathbf{A}}$$
+{{< /equationbox >}}
 
 In one dimension, with the unit vector $\hat{\mathbf{u}}$ along the axis, $\vec{\mathbf{D}} = D\hat{\mathbf{u}}$.
 

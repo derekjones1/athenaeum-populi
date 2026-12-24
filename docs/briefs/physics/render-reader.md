@@ -46,8 +46,9 @@ Search the repository, never the scratchpad.
 - Math that says something else than print: a lost exponent, subscript, or
   minus sign, a unit run into its number, a cancel stroke missing or on the
   wrong factor, trailing zeros lost, raw `$`, backslashes, or shortcode text.
-- **Boxed equations**: a callout holding only a display reads as a box, not
-  as an empty or broken note, and boxes what print boxes.
+- **Boxed equations**: an equation box (the tinted box with no icon) holds
+  its equation centered and whole, and boxes what print boxes; a boxed
+  equation with a note's "i" icon beside it is a finding.
 - **Display rows**: clipped or scrolling at this width, a brace or an
   alignment lost. On the phone tiles a wide row scrolls inside its own box,
   which is right; a row cut off, or a page that itself scrolls sideways, is a

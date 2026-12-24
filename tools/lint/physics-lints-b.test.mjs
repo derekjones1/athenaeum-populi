@@ -246,6 +246,28 @@ test('corrected-key-note-template takes the book\'s appendices and its significa
   assert.match(note('the source slipped.')[0].message, /Section 1\.6 Significant Figures/);
 });
 
+test('corrected-key-note-template: on Physics the note never says the sign or the direction is the fault', () => {
+  const opening = '*Source note:* the answer graded here is not the one the source prints';
+  const note = (rest, file = PHYS) => run(correctedKeyNoteTemplate, `${opening}${rest}\n`, file);
+  for (const sound of [
+    ' for the displacement; the source’s value does not follow from the stem’s data.',
+    ' for the direction angle; the source’s value does not follow from the stem’s data.',
+    ' for the $x$-component; the source’s value does not follow from the figure’s data.',
+    '.',
+  ]) assert.deepEqual(note(sound), [], sound);
+  for (const refused of [
+    ' for the displacement; the source’s value does not follow from the stem’s data. The source’s sign is wrong.',
+    ' for the velocity. The source gives the opposite direction.',
+    ' for the displacement. The source’s components are reversed.',
+    '. Its direction should be west of north.',
+  ]) {
+    assert.equal(note(refused).length, 1, refused);
+    assert.match(note(refused)[0].message, /hands over the answer/);
+  }
+  // Chemistry's notes are not read for the words: "the direction of the shift" is chemistry.
+  assert.deepEqual(note('. The source gives the opposite direction of shift.', CHEM), []);
+});
+
 test('description-ending names the page\'s own source and section', () => {
   const page = (ending) => `---\ntitle: "2.1 Scalars and Vectors"\ndescription: "What a vector is ${ending}"\n---\n\nBody.\n`;
   assert.deepEqual(run(descriptionEnding, page('— adapted from OpenStax University Physics Volume 1, Section 2.1.')), []);

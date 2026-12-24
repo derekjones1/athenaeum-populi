@@ -4113,6 +4113,43 @@ test('an attribution footer naming run machinery (where a correction was logged 
   assert.deepEqual(noted('*Source note:* In part c., the source says “a power series”.'), [], 'part c. of an exercise');
 });
 
+// A boxed equation is an `equationbox` (decided December 23, 2026): an info
+// callout prints an icon beside it. One form, held from both sides.
+test('a boxed equation is an equationbox: displays only, and never an info callout', () => {
+  const boxed = (errors) => errors.filter((e) => /equationbox/.test(e));
+  const page = (block) => `# T\n\nProse.\n\n${block}\n`;
+  const display = '$$\\vec{\\mathbf{B}} = \\alpha\\vec{\\mathbf{A}}$$';
+  assert.deepEqual(boxed(lintHugo(page(`{{< equationbox >}}\n${display}\n{{< /equationbox >}}`), SECTION).errors), [], 'one display');
+  assert.deepEqual(
+    boxed(lintHugo(page(`{{< equationbox >}}\n${display}\n\n$$A_x = A\\cos\\theta$$\n{{< /equationbox >}}`), SECTION).errors), [],
+    'the few the source boxes together',
+  );
+  assert.equal(
+    boxed(lintHugo(page(`{{< callout type="info" >}}\n${display}\n{{< /callout >}}`), SECTION).errors).length, 1,
+    'an info callout holding only a display is refused',
+  );
+  assert.deepEqual(
+    boxed(lintHugo(page(`{{< callout type="info" >}}\n**Newton’s Second Law of Motion**\n\n${display}\n{{< /callout >}}`), SECTION).errors), [],
+    'a titled law with its equation stays a callout',
+  );
+  assert.equal(
+    boxed(lintHugo(page(`{{< equationbox >}}\n**Newton’s Second Law of Motion**\n\n${display}\n{{< /equationbox >}}`), SECTION).errors).length, 1,
+    'a title inside the box is refused',
+  );
+  assert.equal(
+    boxed(lintHugo(page(`{{< equationbox >}}\n$B = |\\alpha|A$\n{{< /equationbox >}}`), SECTION).errors).length, 1,
+    'inline math is not a display',
+  );
+  assert.ok(
+    lintHugo(page(`{{< equationbox kind="law" >}}\n${display}\n{{< /equationbox >}}`), SECTION).errors.some((e) => /equationbox does not take "kind"/.test(e)),
+    'it takes no parameters',
+  );
+  assert.ok(
+    lintHugo(page(`{{< equationbox >}}\n${display}`), SECTION).errors.some((e) => /equationbox … >\}\} is never closed/.test(e)),
+    'unclosed is reported once, by the shared rule',
+  );
+});
+
 test('a Media callout with no link is an error; one with a link is fine', () => {
   const page = (body) => `# T\n\nProse.\n\n{{< callout type="info" >}}\n**Media.** Access these online resources for additional instruction and practice with x.${body}\n{{< /callout >}}\n`;
   const bad = lintHugo(page(''), 'content/x/y/01-a/01-b.md').errors.filter((e) => e.includes('empty Media callout'));

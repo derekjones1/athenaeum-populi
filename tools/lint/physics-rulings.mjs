@@ -92,7 +92,7 @@ export const PHYSICS_LINT_RULINGS = Object.freeze({
   "section-potential-agrees-with-appendix": { ruling: "off", why: "Reads Chemistry's Appendix L (APPENDIX_L, line 111); Physics has no half-reactions." },
   "half-reaction-display-agrees-with-appendix": { ruling: "off", why: "Chemistry's Appendix L and half-reactions only." },
   "body-equation-balances": { ruling: "off", why: "Reads \\ce reactions only; Physics has none." },
-  "hint-names-operation": { ruling: "on", why: "Adapted December 23, 2026: A hint that names the item's arithmetic is refused; \"head to tail\"/\"tip to tail\"/\"tail to tip\" and \"add/subtract the vectors\" are not, unless the phrase prints a number or names magnitudes, lengths, or components." },
+  "hint-names-operation": { ruling: "on", why: "Adapted December 23, 2026: A hint that names the item's arithmetic is refused; \"head to tail\"/\"tip to tail\"/\"tail to tip\" and \"add/subtract the vectors\" are not, unless the phrase prints a number or names magnitudes, lengths, or components. Confirmed as it stands December 23, 2026 (Derek): the bare \"add the components\" is held by the checker, not by this lint." },
   "footer-quotes-textin-key": { ruling: "on", why: "A footer rule on words alone." },
   // chemistry-ch17b.mjs
   "list-members-key-in-body": { ruling: "on", why: "Adapted December 23, 2026: The rule runs with no element names off Chemistry, so N and W are not nitrogen and tungsten." },
@@ -142,7 +142,7 @@ export const PHYSICS_LINT_RULINGS = Object.freeze({
   "dead-link-undisclosed": { ruling: "on", why: "Adapted December 23, 2026: Reads the book's own register (missing = empty) and names its own command." },
   "webp-footer-clause": { ruling: "on", why: "Adapted December 23, 2026: Every numbered page with a mediafigure; an apfigure is not counted." },
   // chemistry-source-note.mjs
-  "corrected-key-note-template": { ruling: "on", why: "Adapted December 23, 2026: Appendix links A–G and Section 1.6 of Physics 1; off Chemistry the section may also be named in plain text, since the chapter 2 pilot precedes Section 1.6 (section-reference-unlinked asks for the link once it is written)." },
+  "corrected-key-note-template": { ruling: "on", why: "Adapted December 23, 2026: Appendix links A–G and Section 1.6 of Physics 1; off Chemistry the section may also be named in plain text, since the chapter 2 pilot precedes Section 1.6 (section-reference-unlinked asks for the link once it is written). On Physics the note is also refused the words sign, direction, opposite, and reversed after the quantity it names (decided December 23, 2026)." },
   "source-note-before-display": { ruling: "on", why: "Page order only." },
   // chemistry-page.mjs
   "nuclide-closing": { ruling: "off", why: "Nuclide keys only." },

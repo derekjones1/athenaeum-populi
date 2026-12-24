@@ -2589,6 +2589,29 @@ export function lintHugo(src, filename = '', options = {}) {
     if (!meaningful) err(index, 'callout has a heading but no explanatory content');
   }
 
+  // A boxed equation is written one way. University Physics boxes the
+  // equations a section rests on (`<note class="equation-callout">`, 213 in
+  // Volume 1, each holding display equations and nothing else), and the page
+  // sets one in `equationbox` (layouts/shortcodes/equationbox.html). The
+  // pilot set them in info callouts, whose "i" icon says "a note" and whose
+  // icon column pushes the equation off the center of the text column
+  // (decided December 23, 2026, Derek). So a callout that holds only
+  // displays is refused, on every book — none had one — and the box is
+  // refused anything but displays: a box with a title or a sentence is a
+  // boxed law, which is a callout.
+  const onlyDisplays = (inner) => inner.trim() !== '' && inner.replace(/\$\$[\s\S]*?\$\$/g, '').trim() === '';
+  for (const { inner, index, closed } of shortcodes(mediaSrc, 'callout')) {
+    if (closed && onlyDisplays(inner)) {
+      err(index, 'callout holds only a display equation — a boxed equation is `{{< equationbox >}}`, which prints no icon; a callout is for a box with a title or a sentence');
+    }
+  }
+  for (const { inner, index, closed } of shortcodes(mediaSrc, 'equationbox')) {
+    if (!closed) continue; // reported by the unclosed-shortcode rule below
+    if (!onlyDisplays(inner)) {
+      err(index, 'equationbox holds the display equation the source boxes, or the few it boxes together, and nothing else — a box with a title or a sentence is a callout');
+    }
+  }
+
   // A chapter landing is a reader-facing map, not a copied print outline.
   // Keep every entry consistent: bold title, em dash, concise description.
   if (/[/\\]_index\.md$/.test(filename) && /^source_chapter:\s*\S/m.test(src)) {

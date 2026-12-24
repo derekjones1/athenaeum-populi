@@ -73,15 +73,33 @@ function templateOf(book) {
 }
 const SHORT_FIGURES = /^\*Source note:\* the answers? graded [^.;\n]*\bwritten to the figures\b/;
 
+/**
+ * On a Physics page a corrected key's note never says the source's sign or
+ * direction is what is wrong (decided December 23, 2026, Derek;
+ * docs/subjects/physics.md, "The figures of a measured key"): a learner who
+ * reads "the source's direction is reversed" beside an item has the answer,
+ * since the Answer Key's print is one search away. The words are read after
+ * "for <what the item asks>", so an item that asks a direction may be named
+ * by it. No Physics page had such a key when the rule was written (the
+ * pilot, Sections 2.1 and 2.2: 0 hits).
+ */
+const SIGN_OR_DIRECTION = /\b(?:signs?|directions?|opposite|reversed?)\b/i;
+const ASKED_SLOT = /^ for [^;,:\n]{1,90}?(?=;|\.(?: |$))/;
+
 export function correctedKeyNoteTemplate(text, items = [], filename = '') {
   const { causes, template } = templateOf(bookProfileOf(filename) ?? CHEMISTRY);
+  const physics = bookProfileOf(filename)?.subject === 'physics';
   const visible = String(text).replace(/<small>[\s\S]*?<\/small>/g, (footer) => footer.replace(/[^\n]/g, ' '));
   const hits = [];
   for (const note of visible.matchAll(GRADED_NOTE)) {
     const written = note[0].trimEnd();
     const corrected = CORRECTED.exec(written);
     if (corrected) {
-      if (template.test(corrected[1])) continue;
+      if (template.test(corrected[1])) {
+        const word = physics ? SIGN_OR_DIRECTION.exec(corrected[1].replace(ASKED_SLOT, '')) : null;
+        if (word) hits.push({ index: note.index, message: `"${written.slice(0, 150)}…": a corrected key's Source note says "${word[0]}" — a note that tells the learner the source's sign or direction is the fault hands over the answer (the printed magnitude, turned around); name the quantity and give the cause in the template's words, "the source’s value does not follow from the stem’s data." (docs/subjects/physics.md, "The figures of a measured key")` });
+        continue;
+      }
       hits.push({ index: note.index, message: `"${written.slice(0, 150)}…": a corrected key's Source note matches no template — after "is not the one the source prints" (and "for <what the item asks>") it closes with a period, or names one cause after a semicolon: ${Object.values(causes).map((cause) => `"${cause.quoted}"`).join(' / ')} The data's home is the stem, the table, the figure, the example, or an appendix by its link, two joined "the stem’s and [Appendix ${bookProfileOf(filename)?.subject === 'physics' ? 'D' : 'K'}](…)’s data"; a cause none of these names is a sentence of its own after the cause-free one (playbook "Source defects and Source notes")` });
     } else if (SHORT_FIGURES.test(written)) {
       hits.push({ index: note.index, message: `"${written.slice(0, 150)}…": the figures sentence is written whole — ${JSON.stringify(DATA_FIGURES_NOTE)} (playbook "Source defects and Source notes")` });

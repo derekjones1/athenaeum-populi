@@ -632,6 +632,17 @@ in the open.
     {{</* textin question="…BaO. Enter the symbol of the anion." answer="O²⁻" answerForm="formula" hint="…" */>}}
     {{</* /followup */>}}
 
+**Equation box (`equationbox`)** — a paired wrapper with no params for an
+equation the source prints in a box (*Physics 1*: `<note
+class="equation-callout">`). It holds the `$$…$$` display, or the few the
+source boxes together, and nothing else, and renders as a tinted box with no
+icon. A boxed law or definition with a title is a callout. The lint refuses
+a box holding anything but displays, and a callout holding only displays.
+
+    {{</* equationbox */>}}
+    $$\vec{\mathbf{B}} = \alpha\vec{\mathbf{A}}$$
+    {{</* /equationbox */>}}
+
 **Media figure (`mediafigure`)** — a vendored raster figure (photo,
 micrograph, diagram) with its alt text, caption, and optional extended
 description. It is the only sanctioned path for a file-backed image: `src`

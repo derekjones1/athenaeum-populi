@@ -117,8 +117,10 @@ playbooks'. What follows is what they do not print or what goes wrong.
    simulations" of `physics.md`: the link on the noun phrase that names the
    destination, never an embedded frame), `**Problem-Solving Strategy**`
    with its title in italics, and a titled law or definition under its own
-   title. A boxed equation (`equation-callout`) with no title is an info
-   callout holding only the display equation, in mid-sentence too.
+   title. A boxed equation (`equation-callout`) is an `equationbox`:
+   `{{< equationbox >}}`, the `$$…$$` display or displays the source boxes,
+   and `{{< /equationbox >}}`, in mid-sentence too, and nothing else inside
+   (lint; an info callout holding only a display is refused).
 6. **Questions are in line** (`physics.md`, "Decided", 1). A worked example
    is prose at its source position. A Check Your Understanding is the
    interactive item or items its keyed answer's shape calls for, at ITS
@@ -273,8 +275,9 @@ playbooks'. What follows is what they do not print or what goes wrong.
   the parent rules.
   `PILOT:` (no case in Sections 2.1–2.2) a key the parent has ruled wrong in
   its sign or direction takes the ordinary corrected-key Source note, which
-  names the quantity and never uses the words "sign" or "direction"
-  (`physics.md`, "Open, for Derek", 2).
+  names the quantity and, after it, never says "sign", "direction",
+  "opposite", or "reversed" (lint; `physics.md`, "The figures of a measured
+  key").
 - **Grade every key on the real grader before you file**:
   `node tools/verify/probe-answer.mjs --page <your page> '[["<response>","<key>","<form or empty>"]]'`
   (JSON, so each backslash is doubled). The key as a learner types it, the
