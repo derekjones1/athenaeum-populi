@@ -113,6 +113,7 @@ import path from 'node:path';
 import {
   parseXml, parseModuleXml, descendants, elementChildren, firstElement, localName,
   normalizeText, normalizeWhitespace, tokenSimilarity, loadSourceLock, bundleSourceDirectory, linkedModule, parseCollectionXml,
+  itemPages, pageScope, scopedModuleXml,
 } from '../lib/openstax-source.mjs';
 import { BOOK_PROFILES, bookProfileOf } from '../lib/books.mjs';
 import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
@@ -188,7 +189,7 @@ export const COVERAGE_SHELVES = Object.freeze(['content/life-health-sciences/', 
 // Your Learning must be rendered; an UNKEYED exercise must not be — it
 // reports `omitted` when no item transcribes it and fails as
 // `unkeyed-rendered` when one does.
-const PART_CLASSES = new Set([...KEYED_SECTION_CLASSES, CHECK_UNDERSTANDING_CLASS, 'check-your-learning']);
+const PART_CLASSES = new Set([...KEYED_SECTION_CLASSES, ...CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, 'check-your-learning']);
 
 /**
  * Source exercises a page lawfully carries WITHOUT an item of its own, each
@@ -497,14 +498,19 @@ function crossModuleStem(problem) {
   return null;
 }
 
-export function sourceExercises(xml) {
+/**
+ * `scope` (`pageScope`) says whose exercises they are: a section page's, the
+ * module's own classes, or a Chapter Review page's, the chapter-level ones.
+ */
+export function sourceExercises(xml, { scope = 'section' } = {}) {
   const document = parseXml(xml);
+  const classes = scope === 'chapter' ? CHAPTER_LEVEL_CLASSES : EXERCISE_CLASSES;
   const found = [];
   const walk = (node, cls) => {
     if (typeof node === 'string') return;
     const name = localName(node);
     const nodeClass = node.attributes?.class || '';
-    const here = (name === 'section' && EXERCISE_CLASSES.includes(nodeClass)) || (name === 'note' && nodeClass === CHECK_UNDERSTANDING_CLASS) ? nodeClass : cls;
+    const here = (name === 'section' && classes.includes(nodeClass)) || (scope === 'section' && name === 'note' && nodeClass === CHECK_UNDERSTANDING_CLASS) ? nodeClass : cls;
     if (name === 'exercise') {
       if (!here) return; // a body exercise (none in these books) is not end matter
       const problem = firstElement(node, 'problem');
@@ -552,7 +558,7 @@ export function sourceExercises(xml) {
   };
   walk(document, null);
   // A keyed-only book's Check Your Learning questions (keyed-units.mjs).
-  for (const check of checkYourLearning(document)) {
+  for (const check of scope === 'chapter' ? [] : checkYourLearning(document)) {
     found.push({ id: check.id, cls: check.cls, stem: check.stem, marked: check.marked, answer: check.answer, options: [], pools: null, keyed: check.keyed });
   }
   const checkQuestions = descendants(document, (node) => localName(node) === 'note'
@@ -580,9 +586,10 @@ export function sourceExercises(xml) {
  * Challenge Problems, which the last module of a chapter holds — as
  * `{ keyed, unkeyed }` counts (Physics 1 gate rulings, December 23, 2026).
  * They go on the Chapter Review page, never on that module's section page:
- * `sourceExercises` leaves them out, so the last section of a chapter is not
- * failed for exercises it rightly does not hold, and `awaitingReview` counts
- * them on every run, so they are not forgotten either.
+ * `sourceExercises` leaves them out of a section page's, so the last section
+ * of a chapter is not failed for exercises it rightly does not hold, and
+ * `awaitingReview` counts those of every chapter whose review page is not on
+ * disk, so they are not forgotten either.
  */
 export function chapterLevelExercises(xml) {
   const counts = { keyed: 0, unkeyed: 0 };
@@ -1361,14 +1368,14 @@ const carriesComponents = (entry, items) => entry.kind === 'vector' && [...entry
  * it). 11.4's page first dropped all three of its source's strokes, and
  * only the rendered-page readers saw it (chapter 11).
  */
-export function struckEquations(xml) {
-  const text = String(xml ?? '');
+export function struckEquations(xml, { scope = 'section' } = {}) {
+  const text = scope === 'chapter' ? scopedModuleXml(String(xml ?? ''), scope) : String(xml ?? '');
   const omitted = [];
   // University Physics strikes on a slant (`updiagonalstrike`,
   // `downdiagonalstrike`; December 23, 2026: 14 strokes, none of them
   // read before), and what goes on the Chapter Review page is not this page's.
   for (const match of text.matchAll(/<section\b[^>]*\bclass="([^"]*)"[^>]*>[\s\S]*?<\/section>/g)) {
-    if (CHAPTER_LEVEL_CLASSES.includes(match[1])) omitted.push([match.index, match.index + match[0].length]);
+    if (scope !== 'chapter' && CHAPTER_LEVEL_CLASSES.includes(match[1])) omitted.push([match.index, match.index + match[0].length]);
   }
   for (const match of text.matchAll(/<exercise\b[\s\S]*?<\/exercise>/g)) {
     if (!/<solution\b/.test(match[0])) omitted.push([match.index, match.index + match[0].length]);
@@ -1395,8 +1402,8 @@ export function cancelSpans(markdown) {
  * `\cancel`. A count, not a binding: a page may split one source display in
  * two, never drop a stroke.
  */
-export function cancelShortfall(xml, markdown, playbook = 'docs/subjects/chemistry.md') {
-  const source = struckEquations(xml);
+export function cancelShortfall(xml, markdown, playbook = 'docs/subjects/chemistry.md', scope = 'section') {
+  const source = struckEquations(xml, { scope });
   const page = cancelSpans(markdown);
   return source > page ? `the source strikes out units in ${source} math block(s) and the page sets ${page} with \\cancel — restore each stroke as \\cancel{\\text{…}} (${playbook} "Notation")` : null;
 }
@@ -1404,16 +1411,17 @@ export function cancelShortfall(xml, markdown, playbook = 'docs/subjects/chemist
 /* ---- corpus walk ---------------------------------------------------------- */
 
 /**
- * Judge one mapped section's page (`markdown`) against its module
- * (`moduleXml`): the rows and failures `checkCoverage` adds for it.
+ * Judge one mapped page (`markdown`), a section's or a Chapter Review,
+ * against its module (`moduleXml`): the rows and failures `checkCoverage` adds for it.
  */
 export function checkCoveragePage(section, markdown, moduleXml) {
   const results = [];
   const failures = [];
-  const source = sourceExercises(moduleXml);
+  const scope = pageScope(section);
+  const source = sourceExercises(moduleXml, { scope });
   // Chemistry and Physics: every unit-cancel stroke the source prints is kept (`cancelShortfall`).
   const profile = bookProfileOf(section.localPath);
-  const strokes = section.book === 'chemistry' || profile ? cancelShortfall(moduleXml, markdown, profile?.playbook) : null;
+  const strokes = section.book === 'chemistry' || profile ? cancelShortfall(moduleXml, markdown, profile?.playbook, scope) : null;
   if (strokes) failures.push({ page: section.localPath, detail: `${section.sourceSection} ${section.moduleId}: ${strokes}` });
   // A page that says its source prints no objectives (`source_objectives:
   // none`, which lets it carry no callout) is held to its module: an
@@ -1464,11 +1472,13 @@ export function checkCoveragePage(section, markdown, moduleXml) {
 /**
  * The keyed chapter-level exercises of each Physics book, counted from its
  * whole pinned collection: `[{ book, keyed, mapped }]`, `mapped` those whose
- * module already has a section page. A count, never a failure: the Chapter
- * Review page they belong on is a page type not built yet (decided December
- * 23, 2026), and until it is, no gate holds any page to them.
+ * module already has a section page. A chapter whose Chapter Review page is
+ * mapped (`reviews`) is not counted: `checkCoveragePage` holds that page to
+ * every one of them. A count, never a failure: the page is a chapter's last,
+ * written after its sections.
  */
-export function awaitingReview(repositoryRoot, lock, sections, prefix) {
+export function awaitingReview(repositoryRoot, lock, sections, prefix, reviews = []) {
+  const reviewed = new Set(reviews.map((review) => review.moduleId));
   const mappedModules = new Set(sections.map((section) => section.moduleId));
   return Object.values(BOOK_PROFILES).flatMap((profile) => {
     const directory = profile.subject === 'physics' && lock.bundles[profile.bundle] ? bundleSourceDirectory(repositoryRoot, lock, profile.bundle) : null;
@@ -1477,7 +1487,7 @@ export function awaitingReview(repositoryRoot, lock, sections, prefix) {
     const row = { book: profile.title, keyed: 0, mapped: 0 };
     for (const moduleId of parseCollectionXml(readFileSync(path.join(directory, collection), 'utf8')).chapters.flatMap((chapter) => chapter.moduleIds)) {
       const file = path.join(directory, 'modules', moduleId, 'index.cnxml');
-      const { keyed } = existsSync(file) ? chapterLevelExercises(readFileSync(file, 'utf8')) : { keyed: 0 };
+      const { keyed } = existsSync(file) && !reviewed.has(moduleId) ? chapterLevelExercises(readFileSync(file, 'utf8')) : { keyed: 0 };
       row.keyed += keyed;
       if (mappedModules.has(moduleId)) row.mapped += keyed;
     }
@@ -1492,7 +1502,7 @@ export function checkCoverage(repositoryRoot, { contentRoot = 'content' } = {}) 
   const lock = loadSourceLock(repositoryRoot);
   const map = JSON.parse(readFileSync(path.join(repositoryRoot, 'data/openstax/source-map.json'), 'utf8'));
   const prefix = `${contentRoot.replace(/\/+$/, '')}/`;
-  const sections = map.sections.filter((section) => section.localPath.startsWith(prefix)
+  const sections = itemPages(map).filter((section) => section.localPath.startsWith(prefix)
     && COVERAGE_SHELVES.some((shelf) => section.localPath.startsWith(shelf)));
   const skipped = {};
   const results = [];
@@ -1516,7 +1526,7 @@ export function checkCoverage(repositoryRoot, { contentRoot = 'content' } = {}) 
   // tallied, and left out of both sides of "covered of total".
   const owed = results.filter((row) => row.status !== 'omitted');
   const covered = owed.filter((row) => row.status !== 'missing' && row.status !== 'unkeyed-rendered').length;
-  return { results, failures, tally, covered, total: owed.length, skipped, awaiting: awaitingReview(repositoryRoot, lock, sections, prefix) };
+  return { results, failures, tally, covered, total: owed.length, skipped, awaiting: awaitingReview(repositoryRoot, lock, sections.filter((section) => pageScope(section) === 'section'), prefix, map.reviews) };
 }
 
 /** The per-page Interactive Link tally a footer must state: N in source, M

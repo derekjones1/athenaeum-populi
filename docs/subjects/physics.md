@@ -1,14 +1,14 @@
 # Physics — subject playbook
 
-University Physics Volume 1 was pinned on December 23, 2026. This file
-records the source, what the scan found, what is **Decided** (Derek's), the
-authoring rules, and the state of the gates. The authoring rules were ruled
-in the pilot, Sections 2.1 and 2.2, by the parent of that run: a rule here
-that carries no mark is one of those, and Derek may change it. A line that
-says **Recommended** is a proposal waiting for him, listed under "Open, for
-Derek"; the pages follow it meanwhile. The pilot's five were decided on
-December 23, 2026; two from the readiness scan are open. A chapter is run from
-`docs/briefs/physics/run.md`.
+University Physics Volume 1 was pinned on December 23, 2026. This file records
+the source, what the scan found, what is **Decided** (Derek's), the authoring
+rules, and the state of the gates. The authoring rules were ruled in the
+pilot, Sections 2.1 and 2.2, by the parent of that run: a rule here that
+carries no mark is one of those, and Derek may change it. A line that says
+**Recommended** is a proposal waiting for him, listed under "Open, for Derek";
+the pages follow it meanwhile. The pilot's five were decided on December 23,
+2026, and the readiness scan's two on December 24, 2026; none is open. A
+chapter is run from `docs/briefs/physics/run.md`.
 
 `docs/authoring-playbook.md` is the shared core. Physics is the second
 physical-sciences book: its page, feature boxes, key terms, exercises, and
@@ -191,14 +191,11 @@ multiple choice when needed."
    practice floor and fillers" below).
 4. **The chapter-level material is a Chapter Review page, the last page of
    each chapter**, where the book prints it: Key Equations, the keyed
-   Additional Problems, and the keyed Challenge Problems (220 keyed
-   problems in all). A section page carries its own module's Check Your
-   Understanding items, Conceptual Questions, and Problems, and is never
-   held to the chapter-level sets its module happens to keep. The page is a
-   new page type, built once, before the first chapter that is to carry the
-   page closes ("The Chapter Review page" below says what it needs); until
-   then `verify:source-coverage` prints how many chapter-level keyed exercises
-   await it.
+   Additional Problems, and the keyed Challenge Problems (220 keyed problems
+   in all). A section page carries its own module's Check Your Understanding
+   items, Conceptual Questions, and Problems, and is never held to the
+   chapter-level sets its module happens to keep. `verify:source-coverage`
+   prints how many chapter-level keyed exercises still await their page.
 5. **Figures are the source's rasters through `mediafigure`**, the alt and
    the extended description written from the artwork, as in Chemistry —
    with one exception: **a graph that a graded item reads a value from is
@@ -207,14 +204,53 @@ multiple choice when needed."
    as printed labels** — a magnitude beside an arrow, an angle beside its
    arc — **is not such a graph**: nothing is read off a scale, so it stays a
    `mediafigure`. Neither pilot section has an `apfigure`.
-6. **The seven appendices are reference pages**, authored before the first
-   chapter that needs one, as Chemistry's are (`chemistry.md`,
-   "Appendices"). All three volumes share the modules, so Physics 2's and
-   Physics 3's are derived from Physics 1's, as the Calculus volumes derive
-   their shared sections. **Appendix C's constants are CODATA 2022's**, as
-   Chemistry's Appendix D took them (`chemistry.md`, "Appendices"): one
-   rule for both books, since a key computed from a constant must use the
-   value the page prints.
+6. **The seven appendices are reference pages**, as Chemistry's are
+   (`chemistry.md`, "Appendices"), authored on December 24, 2026 under
+   `appendices/`, `<letter>-<slug>.md`. Their `_index.md` takes the weight
+   `npm run kc -- weights` gives it, one after the last chapter landing on
+   disk. All three volumes share the modules, so
+   Physics 2's and Physics 3's are derived from Physics 1's, as the Calculus
+   volumes derive their shared sections. **Appendix C's constants are CODATA
+   2022's**, as Chemistry's Appendix D took them (`chemistry.md`,
+   "Appendices"): one rule for both books, since a key computed from a
+   constant must use the value the page prints.
+
+   - **No page is typed.** `node tools/source/appendix-draft.mjs --book
+     physics-1 --appendix B --groups rows` writes the tables from the CNXML
+     and reads the module's `TABLE_NOTES` entry; `npm run
+     verify:source-tables` holds every cell and Appendix E's listed formulas
+     to the CNXML.
+   - **What `TABLE_NOTES` can ask for** (read by `referenceTables` in
+     `tools/lib/source-tables.mjs`): `splitHeads` (a bold row inside the body
+     opens a second table), `headRow` (the header row is data), `lineTables`
+     (lines printed under a bold title are a table), `summaryRows` (rows the
+     source gives only in the table's `summary`), `lists` (numbered formulas
+     compared one by one).
+   - **A correction needs four things:** the `deviations` entry, a `*Source
+     note:*` under the table, an erratum with its entry in
+     `reconciliation-decisions.json`, and a footer clause.
+   - **Row filter** (`lookup: true`, and `lookupLetters` in
+     `tools/lib/books.mjs`): A, B, C, D, G. Appendix E is formulas; Appendix F
+     is the periodic table.
+   - **What applies across disciplines is reused** (decided December 24, 2026,
+     Derek). One store holds the CODATA values,
+     `data/chemistry/constants.json`; `data/physics/constants.json` holds only
+     the rows and the figure counts Physics's source prints, and a row file
+     with values of its own is refused. A constant a later book needs is added
+     to that store from `tools/fixtures/codata/`. Appendix F shows the site's
+     own periodic table and the element table of
+     `data/chemistry/elements.json`. After a change to either store: `node
+     tools/source/constants-table.mjs --write` (add `--book physics-1`) and
+     `node tools/source/elements-table.mjs --write`.
+   - **The source's own tables stay the source's:** units, conversion factors,
+     astronomical data. No other page of the site holds them.
+   - **Appendix D's table stops at Uranus in the print and in the CNXML's
+     rows; the page restores the rows for Neptune and Earth's Moon from the
+     table's own `summary` text**, with a Source note (erratum 5448). The
+     restored numbers agree with the rest of the table.
+   - **A cell of Appendix B that does not follow from the table's own entries
+     at the printed figures is corrected** (eleven cells; errata 5438 to 5443
+     and 5455), each named in the Source note under its table.
 7. **Five Knowledge Checks, one per block of chapters.**
 
    | Block | Chapters | Sections | Content |
@@ -244,7 +280,9 @@ Chemistry's shape rows (`chemistry.md`, "Shape rows") are taken by name:
 `name-or-level-per-part`, `two-units`, `several-quantities`,
 `quantities-in-one-sentence`, `explanation`, `drawing`, `graph-reading`. The
 rows below are this book's own. Each was probed on the real grader
-(`tools/verify/probe-answer.mjs`) and stands on a pilot page.
+(`tools/verify/probe-answer.mjs`) and stands on a pilot page, but
+`function-of-time`, which was ruled from a survey of the book's keyed answers
+on December 24, 2026 and meets its first page in Chapter 3.
 
 | Row | The keyed answer is | Built as |
 |---|---|---|
@@ -253,7 +291,8 @@ rows below are this book's own. Each was probed on the real grader
 | `magnitude-and-direction` | a magnitude and an angle ("5.83 cm, 211°"; "30.8 m, 35.7° west of north") | one `fillin` per quantity, the magnitude first; the angle's closing pins the reference the source's first print uses, or, for a bare angle, the one the stem's words and the section give ("Stems, closings, and displays"). Under "use a graphical method" the keys are the next row's |
 | `graphical-method` | numbers, under a stem that says to use a graphical method, or a ruler and a protractor | "Answers measured on a drawing", below |
 | `compass-components` | components named by compass direction ("3.8 km east, 3.2 km north") | one `fillin` each, the closing naming which ("Enter the displacement to the east, in kilometers.") |
-| `symbolic` | an expression in the stem's own letters | a `fillin` with no `answerForm` unless the stem asks a form; the closing names the letters and what they stand for where the stem does not ("Enter the distance in terms of $v_0$, $a$, and $t$."; "Enter the maximum magnitude of the resultant in terms of the magnitudes $A$ and $B$.") |
+| `symbolic` | an expression in the stem's own letters | a `fillin` with no `answerForm` unless the stem asks a form; the closing names the letters and what they stand for where the stem does not ("Enter the distance in terms of $v_0$, $a$, and $t$."; "Enter the maximum magnitude of the resultant in terms of the magnitudes $A$ and $B$."). Where the closing names a unit, a unit typed after the right expression is `unit`; a letter of the key or of the question's math is never read as a unit, so `mg m` against `mg` is `incorrect`, and so is `mg N` where the stem calls a force $N$. |
+| `function-of-time` | a function of time, or of a place | one `fillin` with no `answerForm`. Scalar closing: "Enter the velocity $v(t)$ in meters per second, as an expression in $t$." Vector closing: "Enter the velocity $\vec{\mathbf{v}}(t)$ as a vector, in meters per second, with its components as expressions in $t$." Add "with $t$ in seconds" only where the stem does not give the variable's unit, and ", with exact coefficients" where a coefficient is a fraction that does not end. The key holds a printed coefficient as printed, an exact result at the datum's figures where its decimal ends and as a fraction where it does not, and a letter as printed. A coefficient that must be rounded is not keyed inside a function: the closing prints the form and each rounded coefficient is its own `fillin` under `sig-figs`. The `answerDisplay` is the function in parentheses with its unit, `$(10t - 12t^2)\ \text{m/s}$`; one term needs no parentheses. A function that stands only in the working of a printed answer is not asked. Where a sine or a cosine, a sign, or a phase is free, the closing prints the form (`$x(t) = A\cos(\omega t)$`), since the grader marks `2\sin(0.52t)` wrong against `2\cos(0.52t)`. |
 | `point` | a point with measured coordinates ("$P_1$(2.165 m, 1.250 m)") | one `fillin` per coordinate, each naming the point and the axis: a pair is not measured coordinate by coordinate (lint: `sig-figs` on a pair key is refused) |
 | `polar-coordinates` | a point's polar coordinates ("$A(2\sqrt{5}$ m, $1.647\pi)$") | one `fillin` per coordinate. The radial coordinate is a measured number in its unit, at the data's figures, whatever radical the source prints. The angle is entered in radians as a decimal, at the figures (c) below gives the angle in degrees, under `sig-figs:<n> last-digit:<k> decimal`: "Enter the angle coordinate of point $A$ in radians, as a decimal, measured counterclockwise from the positive $x$-axis, between 0 and $2\pi$." k is `0`, and `1` **only where the angle rounded in degrees at its own figures converts one unit away**: 296.6° gives 5.177 against the key 5.176, so `1`; 135.0° gives 2.356 exactly, so `0`. The display is the key with its unit, alone (`$5.176\ \text{rad}$`): "(or $1.648\pi$)" would join two unequal numbers. A multiple of π typed there is `form`, so the closing says "as a decimal" |
 | `proof` | "proof" | a `selfcheck` whose model answer is the argument (`calculus.md`, the proof rulings), written for the page where the source prints only the word, with a footer clause |
@@ -279,6 +318,23 @@ them. **Decided December 23, 2026 (Derek):** how a vector is typed is
 said once on a page, directly above its first vector item, as Calculus
 Volume 3 does (ruling 178), in this book's writing:
 `*To enter a vector, type it with the unit vectors, as in 3i-4j, or list its components between < and >, as in <3,-4>. No hats are needed.*`
+
+**What the grader does with a `function-of-time` item:**
+
+The closing must name the unit in its "Enter …" sentence. Without that the
+grader gives no unit reading, and `(10-4t) m/s` is `incorrect`.
+
+| Typed | Key | Verdict |
+|---|---|---|
+| `10-4t`, `10.0-4.00t`, `2(5-2t)`, `v(t)=10-4t` | `10-4t` | `correct` (a coefficient's figures are not marked) |
+| `(10-4t) m/s`, `10-4t m/s`, `(10-4t) kg` | `10-4t` | `unit` (any SI unit, right or wrong, as after a number) |
+| `(10-5t) m/s`, `10m/s-4tm/s^2` | `10-4t` | `incorrect` |
+| `1.67t^3` | `\frac{5}{3}t^{3}` | `incorrect` (so the closing says "with exact coefficients") |
+| `8ti+6t^2k` | `\langle 8.0t,0,6.0t^{2}\rangle` | `correct` |
+| `(8ti+6t^2k) m/s` | the same | `unit` |
+| `8ti+6t^2k m/s`, typed without parentheses | the same | `incorrect` (the field sweeps the last term into the slash's fraction, and shows it) |
+| `(4.0i+3.0j+5.0k)t` | `\langle 4.0t,3.0t,5.0t\rangle` | `form` |
+| `(4.0i+3.0j+5.0k)t m` | the same | `incorrect` |
 
 **The book's variables run over every real** (`data/grader.json`,
 `realVariables`), as the Calculus volumes' do: a velocity or a component
@@ -385,6 +441,8 @@ delivery driver's 134 km and 0.1 km on the castaway's 7.3 km.
 - **A hint that sends the learner to the direction-angle rule adds "and give
   the angle in the range the question names"**, since the body teaches a
   negative angle in the fourth quadrant.
+- **An item that needs $g$ and prints no value of it gains one sentence before
+  its closing** ("The value of $g$").
 
 ## The figures of a measured key
 
@@ -449,6 +507,36 @@ marked wrong. **The page prints no sentence about this (decided December 23,
 2026, Derek):** the closing of each item, the verdict, and the footer's clause
 carry it.
 
+### The value of $g$
+
+**Decided December 24, 2026 (Derek).** The source prints 9.8, 9.80, and 9.81
+m/s². A learner is told which to use, or gets another third digit and is told
+only that the answer is wrong.
+
+- **An item whose key needs $g$ and whose stem prints no value gains the
+  sentence `Use $g$ = 9.80 m/s².`**, word for word (lint). The stem includes
+  its figure and whatever the item repeats from an earlier part. The value
+  counts three figures, and `last-digit` stays `0`.
+- **It stands after the stem's last source sentence and before "Enter …"**,
+  since a datum comes before the ask. On a `multiplechoice`, a `textin`, or a
+  `selfcheck` it is the stem's last sentence. A `textin` takes no math, so
+  there it is `Use *g* = 9.80 m/s².`
+- **A stem that prints its own value keeps it, at its own figures**, and takes
+  no sentence (lint). A stem that gives another world's value and also needs
+  Earth's takes it (15.6's pendulum, taken from Earth to the Moon).
+- **An item that asks for $g$, or whose key is 9.8 or 9.80 in any unit or
+  sign, takes no sentence** (lint): the sentence would print the key. Such an
+  item is reported to the parent.
+- **The key is computed with 9.80**, whatever value the source's working used.
+- Worked examples and body text keep the value the source prints, and Section
+  3.5's sentence is transcribed as printed.
+- **A print the source worked with 9.81 is not a correction**: a key that
+  differs from it in the last digit for that reason alone takes no Source note
+  and no erratum. No case is known: the keyed solutions that show their
+  working use 9.8 or 9.80, which are one value. The values reading lists any
+  it meets, and `verify:source-keys` is taught the case then, with a register
+  as Chemistry's `data-differs` has.
+
 ## Worked examples and body claims
 
 - **An example prints the parts the source titles and no others**: six of
@@ -461,8 +549,21 @@ carry it.
   the info callout's ground and no icon, and it holds displays and nothing
   else — one, or the few the source boxes together (2 of the book's 213 hold
   more than one: 4.2's two, 15.1's six). A boxed law or definition with a
-  title is a callout. Both ways are a lint: a callout holding only displays
+  title is a `titledbox` (next). Both ways are a lint: a callout holding only displays
   is refused, and so is a box holding anything else.
+- **A titled law or definition (a `<note>` with no class and a `<title>`) is a
+  `titledbox`** (decided December 24, 2026, Derek):
+  `{{< titledbox title="Newton’s Second Law of Motion" >}}`, the note's
+  paragraphs and displays as the source orders them, and
+  `{{< /titledbox >}}`. It is the equation box with the title in bold on its
+  first line, and no icon. The title is the source's, word for word, with no
+  bold marks and no added period; a letter that is a symbol is math
+  ("Summary of Kinematic Equations (constant $a$)"). The body does not print
+  the title again. The title is not a heading, so the table of contents does
+  not list it. The book has 52: 42 hold a paragraph and a display, 9 are prose
+  only, and one (3.4) is displays only; none holds a figure, a list, a table,
+  or an exercise. **Interactive and Problem-Solving Strategy boxes and the
+  objectives stay info callouts** (lint, both ways).
 - **A computed number that is wrong at the source's own figure count is
   corrected, with a Source note after the example** that gives the arithmetic
   (the silver coin's 20.0 cos 20° = 18.8 m, printed 18.9). A step that reuses
@@ -532,7 +633,7 @@ thing:
 
 | The page has | The clause says |
 |---|---|
-| boxed equations | how many, kept in boxes ("its nine boxed equations kept in boxes") |
+| boxed equations | how many, kept in boxes ("its nine boxed equations kept in boxes"); for one, "its boxed equation kept in a box" (lint) |
 | worked examples | how many, set as prose, with the parts the source titles |
 | keyed exercises | how many of each set, carried as how many items of each kind; how many without a printed answer are omitted |
 | Check Your Understanding items | how many, as how many items, at their source positions, without their label, the printed answers serving as the keys |
@@ -545,6 +646,9 @@ thing:
 | corrected keys, body corrections, and added notes | each named, no value given |
 | an exercise the source asks in two sections | on BOTH pages: "the source asks about the trapper’s walk in Section 2.1 as well, so two of this exercise’s answers repeat that section’s"; "the question about two equal vectors is also asked in Section 2.1" |
 | fillers | how many, and where each one's sentence is |
+| titled boxes | how many, kept as boxes with their titles ("its two titled boxes kept as boxes with their titles"; for one, "its titled box kept as a box with its title") (lint) |
+| the sentence giving $g$ | "a sentence giving the value of $g$ added to each question whose answer needs it and whose stem gives none", once (lint) |
+| a Chapter Review page | its own opening and census (`docs/briefs/physics/author.md` §3a) |
 | the rest | numbered references described, the vector typing line, a simulation given as a link, long displays broken, punctuation left off displays, one typo corrected |
 
 ## Interactive boxes and simulations
@@ -591,32 +695,42 @@ graph, with a footer clause.
 
 ## The Chapter Review page
 
-Decided (4, above); built before the first chapter that is to carry the page
-closes, and not yet run. What the gate survey of December 23, 2026 found it
-needs, so the work is not rediscovered:
+The last page of each chapter, `chapter-review.md`, titled "Chapter N Review"
+(decided December 23, 2026, Derek; built December 24, 2026; no page authored
+yet). It holds the chapter's Key Equations as one table and every keyed
+Additional and Challenge Problem in the source's order, as fill-ins wherever
+the answer can be typed (decided December 24, 2026, Derek).
 
-- **The map allows one page per module**, and the chapter-level sets share
-  a module with the chapter's last section. The source map gets a second
-  list — the chapter's review page and the module whose
-  `review-additional-problems`, `review-challenge`, and `key-equations` it
-  carries — rather than a second page under `sections`
-  (`tools/lib/openstax-source.mjs`, `buildSourceMap`; `validate`).
-- **A page named `NN-….md` in a chapter folder is a numbered section** to
-  the lints (`sectionOfPage`, the description ending, the section links).
-  The page takes a name the section pattern does not read —
-  **`chapter-review.md`, titled "Chapter N Review"** (decided December 23,
-  2026, Derek) — and each gate that lists a book's pages is told the type
-  once.
-- **The source gates** bind the page's items to the chapter-level classes
-  and hold it to every keyed exercise in them
-  (`tools/lib/keyed-units.mjs`, `verify-source-keys.mjs`,
-  `verify-source-coverage.mjs`, `tools/build/type-keys.mjs`); until then a
-  section page is held to its own classes and the coverage gate counts the
-  chapter-level keyed exercises as awaiting the page.
-- **Key Equations** is a table of the chapter's numbered equations; the
-  per-section `## Key equations` of Chemistry is not used, since this book
-  prints them once per chapter.
-- **The browser suite** gets the page in its route lists and one axe run.
+- **Its form** is in `docs/briefs/physics/author.md` §3a, and
+  `tools/lint/physics-review.mjs` holds it: title, `source_review`,
+  description, weight, lead paragraph, headings, table, item placement, footer
+  opening, and the vector typing line. The landing's bullet is held there too.
+- **What a section page has and this one does not**: objectives, Summary, Key
+  terms, Practice, a floor, fillers, and objective groups. Nothing is added to
+  the page.
+- **The rules it shares with a section page** are ruled one by one in
+  `tools/lint/physics-review-rulings.mjs`: every named lint, and every line of
+  `tools/lint/` that asks what kind of page it reads. A test fails when a new
+  one has no ruling.
+- **The leak rules** read its two problem headings as they read a Practice
+  block (`tools/lint/graded-block.mjs`).
+- **`source_review: "N"`** is its frontmatter key. `npm run validate` refuses
+  it on any other page, and refuses the page in a book whose profile has no
+  `chapterReview` (`tools/lib/books.mjs`). Physics 2 and 3 set that field.
+- **`tools/fixtures/physics-review-specimen.md`** is a sound page with Chapter
+  2's whole table and four of its keyed problems. A rule found to misread a
+  page gains its case in `physics-review-specimen.test.mjs`.
+- **A key equation the source stacks.** One source row is one page row. A cell
+  that stacks equations under a brace is one cell, `$\begin{cases} … \\ …
+  \end{cases}$`. A cell that stacks them with no brace is `$\begin{aligned} …
+  \end{aligned}$` (Chapter 9). Never split such a cell into rows: words before
+  the brace ("A = B ⇔") belong to all of its lines. The gate folds the print's
+  line breaks in a name, the comma or period that ends an equation, and the
+  Greek capitals Τ and Β typed for T and B. A source column that is empty
+  (Chapter 7) is dropped.
+- **The sidebar** lists the page last in its chapter, and the book's
+  Appendices outside every unit (`layouts/_partials/sidebar-unit-of.html`; a
+  browser test holds it).
 
 ## The gates
 
@@ -649,22 +763,38 @@ ending, the link register) and the helpers a gate takes them from; Physics
   names in a closing; an `apfigure` where a rule asks for a figure.
 - **`tools/lint/physics-specimen.test.mjs`** lints one sound page cut from
   Section 2.1 (`tools/fixtures/physics-specimen.md`) through everything
-  `npm run lint` runs, and fourteen defects planted in it. It is the test that a
+  `npm run lint` runs, and nineteen defects planted in it. It is the test that a
   rule stays on and stays quiet on sound physics; a rule found to misread
   a page gains its case there.
+- **The Chapter Review page** has its own twelve lints and its own rulings
+  ("The Chapter Review page", above).
+- **`tools/lint/physics-boxes.mjs`** holds the titled box, the count of each
+  kind of box in the footer, and the sentence that gives $g$: its one form,
+  its place, no second value beside it, no item whose key it prints, and its
+  footer clause. The shape of a `titledbox` is held on every book; the rest on
+  Physics. The rule that a titled callout is a `titledbox` reads numbered
+  sections only, since a Knowledge Check opens with a titled callout of its
+  own. **No lint knows that a key needs $g$**: an item that lacks the sentence
+  is the checker's to find. No gate compares a page's boxes with the module's
+  notes: that is the checker's too.
+- **The vector typing line** is held on every numbered section and every
+  Chapter Review page of the book: once, word for word, directly above the
+  page's first vector item (`vector-typing-line`,
+  `tools/lint/physics-review.mjs`).
 - **Rules a lint asks for:** a direction choice's stem names its directions,
   in the order of its options (`direction-options`), by a closing question
   where the source's stem names none; a hint may name vector addition by its
   graphical method but not "add the components" (`hint-names-operation`;
-  decided December 23, 2026, Derek, as it stands: the lint refuses a hint
-  that names the arithmetic and both its operands, and lets "add the vectors
-  head to tail" and "subtract the vectors" through unless the phrase prints a
+  decided December 23, 2026, Derek, as it stands: the lint refuses a hint that
+  names the arithmetic and both its operands, and lets "add the vectors head
+  to tail" and "subtract the vectors" through unless the phrase prints a
   number or names magnitudes, lengths, or components; the bare "then add the
-  components" passes the lint, and the checker holds it); a lone
-  point label in a drawn figure is italic and "point P" is upright
+  components" passes the lint, and the checker holds it); a lone point label
+  in a drawn figure is italic and "point P" is upright
   (`figure-upright-variable`; no case yet); a boxed equation is an
-  `equationbox` and never an info callout, on every book; a corrected key's
-  note on this book never says the sign or the direction is the fault.
+  `equationbox` and never an info callout, on every book; a titled law or
+  definition is a `titledbox`; a corrected key's note on this book never says
+  the sign or the direction is the fault.
 
 **Source gates.**
 
@@ -698,6 +828,34 @@ ending, the link register) and the helpers a gate takes them from; Physics
   swapped unseen (2.2's 1.94 km and 7.24 km); a symbolic key may be listed as
   unmatched, so nothing compares it; a radical or a multiple of π is read
   inside a point only.
+- A key written at other figures than its `sig-figs` declares (`22.20` under
+  `sig-figs:3`) passes `npm run lint` and is refused by `verify-section`.
+
+**The Chapter Review page.** Its problems stand in a module that a section
+page also uses, so every source gate reads a page in one of two scopes
+(`pageScope` in `tools/lib/openstax-source.mjs`). A page listed under
+`reviews` in the source map carries the chapter-level classes,
+`review-additional-problems` and `review-challenge`. Every other page carries
+the rest of its module.
+
+- `verify:source-coverage` holds the review page to every keyed Additional and
+  Challenge Problem, part by part, with the section page's unit rules. The
+  "awaiting the Chapter Review page" line counts only the chapters whose
+  review page is not mapped.
+- `verify:source-keys` holds each key to its source answer, as on a section
+  page. An item that reads as no chapter-level problem is a failure here,
+  because nothing is added to this page. If the item is one of the problems,
+  its stem has dropped too many of the source's words: print them. A stem
+  keeps the source's "Note …" sentence for the same reason.
+- `verify:source-tables` holds `## Key equations` to the source table, row for
+  row and in order, by the reference-page reading. Its cells count toward
+  `--min-cells`. Chapter 2 has 62 cells and the whole book 514. A disclosed
+  correction goes in `KEY_EQUATION_NOTES`.
+- A part that is a pair of coordinates (Chapter 2, printed 73) is matched by
+  its signs and coefficients. Its answer is a fill-in, `(2r,\pi+\varphi)`; as
+  a self-check the same answer reads as different words.
+- A self-check that prints a sum of unit vectors is compared component by
+  component with the sign, however the sum is spaced.
 
 **Tools.**
 
@@ -708,6 +866,15 @@ ending, the link register) and the helpers a gate takes them from; Physics
 - `tools/source/appendix-draft.mjs` drafts a non-Chemistry appendix in
   plain TeX, and the table gate's reader takes the notation
   (`tools/lib/source-tables.mjs`).
+  Subscripts keep the source's upright or italic, but "final" is always
+  upright (`v_\text{f}`) and an index a sum runs over is italic (`\sum x_i`).
+- `node tools/source/appendix-draft.mjs --book physics-1 --key-equations
+  <chapter>` prints a chapter's `## Key equations` table from the pinned
+  CNXML. All 17 chapters draft without a warning and pass the gate.
+- `npm run ruling:try -- --module <id> --book physical-sciences/physics-1
+  --fragment <file> --review` judges a fragment against the chapter-level
+  problems before the review page exists. With `--page` the page is read as
+  what it is.
 - **One link register per book**, written only from that book's own root
   (`check-external-links.mjs` refuses any other pair).
 - The browser suite's route lists walk every physical-sciences book.
@@ -716,14 +883,12 @@ ending, the link register) and the helpers a gate takes them from; Physics
 
 | What | When |
 |---|---|
-| The Chapter Review page type ("The Chapter Review page") | before the first chapter that is to carry the page closes: Chapter 2, the next run |
-| Appendix B, Conversion Factors | before Chapter 1: the body of Section 1.3 links it, and 3.1's does |
-| The grader's verdict on a unit typed after an expression: `(10-4t) m/s` against the key `10-4t` is `incorrect`, where a unit after a number or a vector is the `unit` verdict | before Chapter 3 |
-| The `function-of-time` shape row — its closing, and the figures of a coefficient ("What the readiness scan found") | at Chapter 3's values reading |
 | Worked examples in the Knowledge Check tool: a question set as a lettered list is lost (m58284) | before Knowledge Check 1 |
-| Appendix D, Astronomical Data | before Chapter 9: 9.6's example links it, and four examples and one exercise of Chapter 13 |
-| The appendices' `lookupLetters` in `tools/lib/books.mjs`, and a `TABLE_NOTES` row for Appendix B's footnote mark | when the appendices are authored |
-| The axe list in `tests/accessibility.spec.mjs` | with each first page of a type |
+| The Knowledge Check quota, and whether the Additional and Challenge Problems feed the checks ("Decided", 7) | when block 1 is authored |
+| A ruling on Section 9.6's example, which says "From Appendix D" and uses 3.82 × 10⁸ m for the Moon's distance; Appendix D gives 0.384 million km (erratum 5447) | at Chapter 9's values reading |
+| The coefficients of a wave function; and an unfinished sum of two waves, which grades `correct` against the product key (16.5's Problem 101, 16.6's Problem 107, the chapter's Challenge Problem 147), with no form token that asks for the product | at Chapter 16's values reading |
+| The axe list in `tests/accessibility.spec.mjs` | with each Knowledge Check, and Section 2.4's route for the titled boxes; a Chapter Review page joins it by itself |
+| Appendices A to G for Physics 2 and Physics 3, derived from Physics 1's | when each volume is pinned |
 
 ### What the readiness scan found
 
@@ -733,18 +898,21 @@ was sorted by form on December 24, 2026 — by pattern, from the prep tool's
 inventory of the 17 chapters, so each count is a floor — and the forms the
 pilot had not met were probed on the grader. What a later run needs from it:
 
-- **A function of time** is in the answer of 19 keyed exercises, 14 of them
-  in Chapters 3 and 4, and in 10 it is a vector ("v(t) = (10 − 4t) m/s";
-  "v(t) = 8.0t î + 6.0t² k̂"); ten more hold a wave function of $x$ and $t$,
-  eight of them in Chapter 16. The grader takes the functions of time as
-  they stand: a scalar as a `symbolic` key, a vector in angle brackets with no
-  `sig-figs`, typed in i, j, k or between < and >, with decimal or whole
-  coefficients, a negative power as a fraction, and a letter coefficient (26
-  probes, each one verdict over five runs). No row rules the closing or the
-  figures of a coefficient, and a unit typed after one is `incorrect`. A
-  wave function grades the same way, and there an exact coefficient typed
-  against a rounded one — `2\pi x` for the key's `6.28x` — is `incorrect`:
-  its coefficients are ruled at Chapter 16's values reading.
+- **A function of time** is in the answer of 19 keyed exercises, 14 of them in
+  Chapters 3 and 4, and in 10 it is a vector ("v(t) = (10 − 4t) m/s"; "v(t) =
+  8.0t î + 6.0t² k̂"); ten more hold a wave function of $x$ and $t$, eight of
+  them in Chapter 16. The grader takes the functions of time as they stand: a
+  scalar as a `symbolic` key, a vector in angle brackets with no `sig-figs`,
+  typed in i, j, k or between < and >, with decimal or whole coefficients, a
+  negative power as a fraction, and a letter coefficient (26 probes, each one
+  verdict over five runs). The `function-of-time` row rules them (December 24,
+  2026), and a unit typed after one is the `unit` verdict where the closing
+  names the unit. A survey of the keyed answers that day found 32 exercises
+  that ask for a function (20 of time, 5 of a place, 8 waves; one is in two
+  groups); the earlier count took in functions that stand only in an answer's
+  working. A wave function grades the same way, and there an exact coefficient
+  typed against a rounded one — `2\pi x` for the key's `6.28x` — is
+  `incorrect`: its coefficients are ruled at Chapter 16's values reading.
 - **Sections 2.3 and 2.4 need no grader work.** A vector product as a number
   times $\hat{\mathbf{k}}$ grades against `\langle 0,0,-40.1\rangle`; an answer
   that is either of two vectors takes the second in `accept`; a unit vector,
@@ -754,10 +922,10 @@ pilot had not met were probed on the grader. What a later run needs from it:
   44 times, 9.80 m/s² 38 times, 9.81 m/s² 4 times, and a local value twice.
   Section 3.5 gives 9.81 as the average and then says the text uses "9.8
   m/s² rounded to two significant figures … unless specified otherwise";
-  eight exercise stems print 9.80, two print 9.8. "Open, for Derek", 1.
+  eight exercise stems print 9.80, two print 9.8. "The value of $g$".
 - **A titled law or definition** (52 boxes, 43 holding a display equation)
   first stands in Section 2.4: "Scalar Product (Dot Product)" and "Vector
-  Product (Cross Product)". "Open, for Derek", 2.
+  Product (Cross Product)". "Worked examples and body claims".
 - **23 keyed exercises say "the preceding problem"**, which is unkeyed and
   omitted; the stem restates it (`docs/briefs/physics/author.md`, "an
   exercise that leans on an omitted one"). Three more, in Sections 2.3 and
@@ -771,50 +939,29 @@ pilot had not met were probed on the grader. What a later run needs from it:
 - **Scientific notation** is in 116 keyed answers, a percent in 24, radians
   or revolutions in 61 (50 of them in Chapters 10 and 11): Chemistry's
   `sig-figs` forms and the closings adapted in the gates read them.
-- **No section links Appendix A, C, E, F, or G.** A key computed from a
-  constant still uses the value Appendix C prints ("Decided", 6).
+- No section links Appendix A, C, E, F, or G; all seven are on disk. A key
+  computed from a constant uses the value Appendix C prints ("Decided", 6).
+- **Six printed answers did not follow from their data in that survey**, none
+  read against the PDF yet: 3.6 Problem 81 (a) (the sign of an acceleration),
+  Chapter 5 Additional Problem 83 (a power), 9.6 Problem 65, Chapter 9
+  Additional Problem 90 (a sign), Chapter 16 Additional Problem 127 (0.15 for
+  0.015), and 17 Problem 127 (two last digits). Each chapter's values reading
+  confirms its own and the run logs the erratum.
 
 ## Open, for Derek
 
-Two questions, from the readiness scan of December 24, 2026 ("What the
-readiness scan found"). No page has met either, so nothing carries a
-recommended form yet; each is decided before the run named.
+Nothing is open. The questions decided so far, each recorded where its rule
+is:
 
-1. **Which value of $g$ a key uses, and how many figures it counts.** Before
-   Chapter 3. The source prints 9.8, 9.80, and 9.81 m/s², and Section 3.5
-   says the text uses 9.8 at two figures; its printed answers are mostly
-   worked with 9.80 and given to three figures. At two figures every key that
-   multiplies by $g$ is two figures, whatever the stem's data. A learner who
-   uses 9.81, the average Section 3.5 gives first, gets another third digit
-   and is told only that the answer is wrong. **Recommended: an item whose
-   answer needs $g$ and whose stem prints no value says so in its closing —
-   "Use $g$ = 9.80 m/s²." — and that value counts three figures; a stem that
-   prints its own value keeps it, at its own figures.** The sentence is a
-   datum of the item, so `last-digit` stays `0` and the footer names the
-   added sentence as it names the closings. Section 3.5's sentence is
-   transcribed as printed.
-2. **Whether a titled law or definition keeps the info callout's icon.**
-   Before Section 2.4. A boxed equation lost the icon because an "i" says "a
-   note" where the book prints an equation; 43 of the 52 titled boxes are a
-   law or a definition stated with its equation ("Newton’s Second Law of
-   Motion", "Work-Energy Theorem"), and the same is true of them. An
-   Interactive box and a Problem-Solving Strategy are asides, and the icon
-   suits them. **Recommended: the same tinted box with no icon and the title
-   in bold on its first line, for the 52 titled boxes; Interactive and
-   Problem-Solving Strategy boxes stay info callouts.** It is one shortcode
-   beside `equationbox`, a lint, and a footer phrase, built with Section
-   2.4's run.
-
-The pilot's five questions were decided on December 23, 2026, each as it was
-recommended, and each is recorded where its rule is:
-
-| Question | Decided | Where |
-|---|---|---|
-| A key that differs from the print only in its figures | one footer clause, no note and no erratum | "The figures of a measured key" |
-| A corrected key whose fault is a sign or a direction | the ordinary corrected-key note, which never says so | "The figures of a measured key" |
-| The icon on a boxed equation | an `equationbox`, with no icon | "Worked examples and body claims" |
-| An on-screen sentence about graded figures | none | "The figures of a measured key" |
-| A hint that says "add the components" | refused; the rule and the lint as they stand | "The gates", Lints |
+| Question | Decided | Date | Where |
+|---|---|---|---|
+| A key that differs from the print only in its figures | one footer clause, no note and no erratum | December 23, 2026 | "The figures of a measured key" |
+| A corrected key whose fault is a sign or a direction | the ordinary corrected-key note, which never says so | December 23, 2026 | "The figures of a measured key" |
+| The icon on a boxed equation | an `equationbox`, with no icon | December 23, 2026 | "Worked examples and body claims" |
+| An on-screen sentence about graded figures | none | December 23, 2026 | "The figures of a measured key" |
+| A hint that says "add the components" | refused; the rule and the lint as they stand | December 23, 2026 | "The gates", Lints |
+| Which value of $g$ a key uses | 9.80 m/s², three figures, said in the item, unless the stem prints its own | December 24, 2026 | "The value of $g$" |
+| The icon on a titled law or definition | a `titledbox`, with no icon | December 24, 2026 | "Worked examples and body claims" |
 
 A run's new questions are listed here, each with its recommendation; the
 pages carry the recommended form until Derek decides.

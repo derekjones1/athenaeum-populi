@@ -57,6 +57,8 @@ function fold(text) {
     .replace(/∆/g, 'Δ')
     .replace(/ϒ/g, 'Υ')
     .replace(/…/g, '...')
+    .replace(/⋯/g, '···')
+    .replace(/[\u2329\u3008]/g, '⟨').replace(/[\u232a\u3009]/g, '⟩')
     .replace(/[′’‘]/g, "'")
     .replace(/[“”]/g, '"')
     .replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
@@ -106,6 +108,8 @@ const typedScripts = (text) => text.replace(/_(\d+)/g, (whole, run) => lowered(r
 /** What `<m:mover>` sets over its base, and the page's macro for it → the skeleton's combining mark. */
 const OVER_MARKS = Object.freeze({
   '→': '\u20d7', '⟶': '\u20d7', '\u20d7': '\u20d7', '^': '\u0302', ˆ: '\u0302', '\u0302': '\u0302',
+  // An average's bar, typed as whatever dash is at hand; `fold` has made it one.
+  '-': '\u0305', '¯': '\u0305',
 });
 const accented = (base, mark) => ([...base].length > 1 ? `[${base}]${mark}` : `${base}${mark}`);
 
@@ -168,7 +172,9 @@ export function sourceFootnotes(node, { scripts = false } = {}) {
 
 /** `\frac`, `\vec` and `\hat`, until the groups after them are read: private-use characters, so no page text can hold them. */
 const FRACTION = '\ue000';
-const ACCENT_MACROS = Object.freeze({ '\ue001': '\u20d7', '\ue002': '\u0302' });
+/** The brace a `cases` display opens with, until the grouping braces are gone: the source prints it as a character. */
+const CASES = '\ue003';
+const ACCENT_MACROS = Object.freeze({ '\ue001': '\u20d7', '\ue002': '\u0302', '\ue004': '\u0305' });
 
 const LATEX_WORDS = Object.freeze({
   times: '×', cdot: '·', circ: '°', degree: '°',
@@ -183,8 +189,10 @@ const LATEX_WORDS = Object.freeze({
   sigma: 'σ', varsigma: 'ς', tau: 'τ', upsilon: 'υ', phi: 'ϕ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
   Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ', Pi: 'Π', Sigma: 'Σ', Upsilon: 'Υ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
   hbar: 'ℏ', ell: 'ℓ',
+  // The relations of University Physics's key equations (December 24, 2026).
+  equiv: '≡', Leftrightarrow: '⇔', perp: '⊥', parallel: '∥', langle: '⟨', rangle: '⟩',
   // Read with the group that follows, in readGroups.
-  frac: FRACTION, dfrac: FRACTION, tfrac: FRACTION, vec: '\ue001', hat: '\ue002',
+  frac: FRACTION, dfrac: FRACTION, tfrac: FRACTION, vec: '\ue001', hat: '\ue002', overline: '\ue004', bar: '\ue004',
 });
 
 /** The TeX argument at `from` — a balanced `{…}`, or one character — as `{ body, end }`, or null. */
@@ -272,6 +280,7 @@ export function pageSkeleton(cell, { marks = false, scripts = false } = {}) {
   // is: its frame, row breaks and alignment points are typesetting.
   text = text
     .replace(/\\(?:begin|end)\{(?:aligned|gathered)\}/g, '')
+    .replace(/\\begin\{cases\}/g, scripts ? `${CASES}${BREAK}` : CASES).replace(/\\end\{cases\}/g, '')
     .replace(/\\\\/g, ' ')
     .replace(/<=>/g, '⇌')
     .replace(/-->|->/g, '→')
@@ -285,7 +294,7 @@ export function pageSkeleton(cell, { marks = false, scripts = false } = {}) {
   text = text.split(/(\$[^$]*\$)/).map((part, index) => (index % 2
     ? (scripts ? mathScripts(part) : part).replace(/[\^_]/g, '').replace(/\*/g, '·').replace(/(?<!\\)&/g, '')
     : part.replace(/\*/g, ''))).join('');
-  text = text.replace(/[${}]/g, '');
+  text = text.replace(/[${}]/g, '').replaceAll(CASES, '{');
   const run = (alphabet, ascii, mark) => {
     const pattern = new RegExp(`[${alphabet}]+`, 'g');
     text = text.replace(pattern, (chars) => {
@@ -347,6 +356,137 @@ export function moduleTables(xml) {
     };
     return { id: table.attributes.id || '', columns, head: layout('thead'), body: layout('tbody') };
   });
+}
+
+const entryOf = (children) => ({ name: 'entry', attributes: {}, children });
+const mathOf = (math, children) => ({ ...math, children: [{ name: 'm:mrow', attributes: {}, children }] });
+const readCell = (node) => ({ node, colSpan: 1, carried: false });
+const isBold = (node) => {
+  const kids = (node?.children || []).filter((child) => typeof child !== 'string' || child.trim());
+  return kids.length === 1 && typeof kids[0] !== 'string' && localName(kids[0]) === 'emphasis' && kids[0].attributes.effect === 'bold';
+};
+/** A body row that is a heading row: every filled cell bold, two or more of them past the first column. */
+const headsRow = (row) => !row.spanning && row.cells.slice(1).filter((cell) => cell?.node && sourceSkeleton(cell.node)).length > 1
+  && row.cells.every((cell) => !cell?.node || !sourceSkeleton(cell.node) || isBold(cell.node));
+
+/**
+ * One line of a list of relations → the two cells the page sets it as: an
+ * equation parts before its first `=` (`1 gallon` | `= 3.788 liters`), a line
+ * of words before a formula after its colon (`Mass of Earth` | `5.97 × …`).
+ */
+function lineCells(para) {
+  const kids = (para.children || []).filter((child) => typeof child !== 'string' || child.trim());
+  if (typeof kids[0] === 'string' && /:\s*$/.test(kids[0])) {
+    return [entryOf([kids[0].replace(/:\s*$/, '')]), entryOf(kids.slice(1))];
+  }
+  const math = kids[0];
+  if (kids.length !== 1 || typeof math === 'string' || localName(math) !== 'math') return null;
+  let parts = (math.children || []).filter((child) => typeof child !== 'string' || child.trim());
+  if (parts.length === 1 && localName(parts[0]) === 'mrow') parts = parts[0].children.filter((child) => typeof child !== 'string' || child.trim());
+  const at = parts.findIndex((child) => typeof child !== 'string' && localName(child) === 'mo' && (child.children || []).join('').trim() === '=');
+  return at > 0 ? [entryOf([mathOf(math, parts.slice(0, at))]), entryOf([mathOf(math, parts.slice(at))])] : null;
+}
+
+/**
+ * A module's tables as a REFERENCE PAGE sets them: `moduleTables`, and what
+ * Physics 1's appendices needed (December 24, 2026). The drafter and the gate
+ * both read a module through this, so a page is drafted in the shape it is
+ * held to. Each reading but the first is asked for by the module's notes:
+ *   - a `<tfoot>` row that opens with `*` is the footnote of the cell whose
+ *     text ends with `*` (Appendix B's centimeter of mercury);
+ *   - `splitHeads`: a row of bold cells inside the body opens a second table,
+ *     with that row as its header (Appendix B's lengths in inches, feet, and
+ *     miles; Appendix D's diameters), so no header stands in mid-table;
+ *   - `headRow`: the header row is a row of data (Appendix E's triangle), and
+ *     the page names the columns;
+ *   - `summaryRows`: rows the module gives only in the table's `summary`, its
+ *     text description, and the print leaves out (Appendix D's Neptune and
+ *     Moon); each is refused unless the summary reads it, and closes the table;
+ *   - `lineTables`: the paragraphs under a bold paragraph of one of these
+ *     titles are a table of that title, one row per line (`lineCells`).
+ */
+export function referenceTables(xml, { splitHeads = false, headRow = false, summaryRows = [], lineTables = [] } = {}) {
+  const document = typeof xml === 'string' ? parseXml(xml) : xml;
+  const nodes = descendants(document, (node) => localName(node) === 'table');
+  let found = 0;
+  const tables = moduleTables(document).flatMap((table, index) => {
+    const foot = elementChildren(firstElement(firstElement(nodes[index], 'tgroup'), 'tfoot'), 'row')
+      .flatMap((row) => elementChildren(row, 'entry'))
+      .find((entry) => typeof entry.children?.[0] === 'string' && entry.children[0].trim().startsWith('*'));
+    const noted = (cell) => {
+      const text = cell?.node?.children?.at(-1);
+      if (!foot || typeof text !== 'string' || !text.trimEnd().endsWith('*')) return cell;
+      const note = { name: 'footnote', attributes: {}, children: [foot.children[0].replace(/^\s*\*/, ''), ...foot.children.slice(1)] };
+      return { ...cell, node: { ...cell.node, children: [...cell.node.children.slice(0, -1), text.trimEnd().slice(0, -1), note] } };
+    };
+    const summary = nodes[index].attributes?.summary || '';
+    const restored = summaryRows.filter((row) => summary.includes(row.map((cell) => cell.replace(/(?<=\d),(?=\d{3})/g, '')).join(', ')))
+      .map((row) => ({ cells: Array.from({ length: table.columns }, (_, column) => readCell(entryOf(row[column] ? [row[column]] : []))), spanning: false }));
+    found += restored.length;
+    let { head } = table;
+    let body = foot ? table.body.map((row) => ({ ...row, cells: row.cells.map(noted) })) : table.body;
+    body = [...body, ...restored];
+    if (headRow) { body = [...head, ...body]; head = []; }
+    if (!splitHeads) return [{ ...table, order: index, head, body }];
+    const parts = [{ ...table, order: index, head, body: [] }];
+    for (const row of body) {
+      if (!headsRow(row)) parts.at(-1).body.push(row);
+      else if (parts.at(-1).head.length || parts.at(-1).body.length) parts.push({ ...table, order: index, head: [row], body: [] });
+      else parts.at(-1).head = [row];
+    }
+    return parts;
+  });
+  if (found !== summaryRows.length) throw new Error(`${summaryRows.length} summary row(s) are asked for, ${found} found in a table's summary`);
+  if (!lineTables.length) return tables;
+  // The titled lines, set among the tables in the order the module prints them.
+  const wanted = lineTables.map((title) => fold(title));
+  const out = [];
+  let open = null;
+  let at = -1;
+  for (const block of descendants(document, (node) => ['table', 'para'].includes(localName(node)))) {
+    if (localName(block) === 'table') {
+      open = null;
+      at += 1;
+      out.push(...tables.filter((table) => table.order === at));
+      continue;
+    }
+    const text = sourceSkeleton(block);
+    if (isBold(block) && wanted.includes(text)) {
+      open = { id: block.attributes.id || '', columns: 2, lines: true, head: [{ cells: [readCell(entryOf(block.children[0].children)), null], spanning: true }], body: [] };
+      out.push(open);
+      continue;
+    }
+    const cells = open && lineCells(block);
+    if (cells) open.body.push({ cells: cells.map(readCell), spanning: false });
+    else open = null;
+  }
+  return out;
+}
+
+/**
+ * A module's lists of formulas held to the page's: every `<item>`, in order,
+ * against every numbered line (`1. …`) of the page, script for script. A
+ * figure inside an item stands after its line on the page and is not read; a
+ * corrected formula is asked of `deviates`, as a corrected cell is.
+ * Returns `{ items, errors }`. (Physics 1, Appendix E: 64 formulas that no
+ * table holds.)
+ */
+export function compareLists(document, markdown, deviates = () => false) {
+  const withoutMedia = (node) => (typeof node === 'string' ? node : { ...node, children: (node.children || []).filter((child) => typeof child === 'string' || localName(child) !== 'media').map(withoutMedia) });
+  const source = descendants(document, (node) => localName(node) === 'item').map((node) => sourceSkeleton(withoutMedia(node), { scripts: true }));
+  const page = markdown.split('\n').flatMap((line, index) => {
+    const match = line.match(/^\d+\. (.*)$/);
+    return match ? [{ line: index + 1, text: match[1] }] : [];
+  });
+  const errors = [];
+  let items = 0;
+  if (source.length !== page.length) errors.push(`the module lists ${source.length} item(s), the page ${page.length}`);
+  for (let index = 0; index < Math.min(source.length, page.length); index += 1) {
+    const got = pageSkeleton(page[index].text, { scripts: true });
+    if (got === source[index] || deviates(source[index], got)) items += 1;
+    else errors.push(`list item ${index + 1} (page line ${page[index].line}): the source reads ${JSON.stringify(source[index])}, the page ${JSON.stringify(got)}`);
+  }
+  return { items, errors };
 }
 
 /** Split one Markdown table row into its cells; `\|` is a literal bar, and a bar inside `$…$` or a shortcode is not a separator. */

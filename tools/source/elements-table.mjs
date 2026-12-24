@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 /**
- * elements-table — Appendix A's table of the elements, written from the
- * Chemistry book's element data so that no atomic mass is typed by hand.
+ * elements-table — the table of the elements under the site's periodic table
+ * (Chemistry's Appendix A, Physics 1's Appendix F), written from the one file
+ * of element data so that no atomic mass is typed by hand.
  *
- *   node tools/source/elements-table.mjs --write   rewrite the table's rows on the page
- *   node tools/source/elements-table.mjs --check   fail when a cell of the page differs from the data file
+ *   node tools/source/elements-table.mjs --write   rewrite the table's rows on every page that carries it
+ *   node tools/source/elements-table.mjs --check   fail when a cell of one of them differs from the data file
  *
- * The page is `content/physical-sciences/chemistry/appendices/a-the-periodic-table.md`;
+ * The pages are `ELEMENTS_PAGES`: Chemistry's `appendices/a-the-periodic-table.md`
+ * and Physics 1's `appendices/f-chemistry.md` (one periodic table for the site;
+ * Derek, December 24, 2026);
  * the table is the one under the bold title below. The periodic-table figure
  * above it is drawn from the same file (tools/figures/periodic-table.mjs), so
  * the picture and the text table are one data set. `npm run
@@ -23,6 +26,8 @@ import { pageTables } from '../lib/source-tables.mjs';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const ELEMENTS_PAGE = 'content/physical-sciences/chemistry/appendices/a-the-periodic-table.md';
+/** Every page that prints the table. */
+export const ELEMENTS_PAGES = Object.freeze([ELEMENTS_PAGE, 'content/physical-sciences/physics-1/appendices/f-chemistry.md']);
 export const ELEMENTS_TABLE_TITLE = 'The elements of the periodic table above';
 export const ELEMENTS_TABLE_HEADER = Object.freeze(['Atomic number', 'Symbol', 'Name', 'Atomic mass', 'Group', 'Period']);
 
@@ -91,21 +96,26 @@ function main(argv) {
   const cli = parseCliArgs(argv, { boolFlags: ['write', 'check'] });
   if (cli.bool('write') === cli.bool('check')) throw new Error('give exactly one of --write or --check');
   const data = loadElements();
-  const pagePath = path.join(repositoryRoot, ELEMENTS_PAGE);
-  const markdown = readFileSync(pagePath, 'utf8');
-  if (cli.bool('write')) {
-    const rewritten = rewriteElementsTable(markdown, data);
-    if (rewritten !== markdown) writeFileSync(pagePath, rewritten);
-    console.log(`✓ ${ELEMENTS_PAGE}: ${data.elements.length} rows ${rewritten === markdown ? 'already current' : 'written'}`);
-    return;
-  }
-  const result = compareElementsTable(markdown, data);
-  if (result.errors.length) {
-    for (const error of result.errors.slice(0, 40)) console.error(`✖ ${error}`);
+  let failed = false;
+  for (const page of ELEMENTS_PAGES) {
+    const pagePath = path.join(repositoryRoot, page);
+    const markdown = readFileSync(pagePath, 'utf8');
+    if (cli.bool('write')) {
+      const rewritten = rewriteElementsTable(markdown, data);
+      if (rewritten !== markdown) writeFileSync(pagePath, rewritten);
+      console.log(`✓ ${page}: ${data.elements.length} rows ${rewritten === markdown ? 'already current' : 'written'}`);
+      continue;
+    }
+    const result = compareElementsTable(markdown, data);
+    if (!result.errors.length) {
+      console.log(`✓ ${page}: ${result.cells} cells are the data file's`);
+      continue;
+    }
+    failed = true;
+    for (const error of result.errors.slice(0, 40)) console.error(`✖ ${page}: ${error}`);
     console.error(`  ${result.errors.length} difference(s); run: node tools/source/elements-table.mjs --write`);
-    process.exit(1);
   }
-  console.log(`✓ ${ELEMENTS_PAGE}: ${result.cells} cells are the data file's`);
+  if (failed) process.exit(1);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

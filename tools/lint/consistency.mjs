@@ -14,7 +14,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bookKeyOf, shortcodes, walkMarkdown } from '../lib/content.mjs';
-import { bookProfileOf, sectionOfPage } from '../lib/books.mjs';
+import { bookProfileOf, reviewChapterOf, sectionOfPage } from '../lib/books.mjs';
 import { keyedUnits } from '../lib/keyed-units.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -120,11 +120,13 @@ const wordsOf = (text) => String(text).toLowerCase().replace(/’s\b|'s\b/g, '')
 /** What an item's stem opens with, for "is this exercise carried here?": its first eight words, pronouns folded. */
 const headOf = (text) => wordsOf(openingOf(`${text} .`.replace(/ \.$/, ' ')) || text).slice(0, 8).join(' ');
 
-/** `[{ id, opening, printed }]`: the keyed exercises of one module. */
-export function keyedOpenings(xml) {
+// The two sets a chapter's last module keeps for the whole chapter: the Chapter Review page's, never its section's.
+const CHAPTER_CLASSES = new Set(['review-additional-problems', 'review-challenge']);
+/** `[{ id, opening, printed }]`: the keyed exercises of one module that a section page carries, or with `chapterLevel` those its Chapter Review page does. */
+export function keyedOpenings(xml, { chapterLevel = false } = {}) {
   const seen = new Map();
   for (const unit of keyedUnits(xml)) {
-    if (!unit.keyed) continue;
+    if (!unit.keyed || CHAPTER_CLASSES.has(unit.cls) !== chapterLevel) continue;
     const opening = openingOf(unit.lead || unit.stem);
     if (wordsOf(opening).length >= 8) seen.set(unit.group ?? unit.id, { id: unit.group ?? unit.id, opening, printed: firstSentence(unit.lead || unit.stem) });
   }
@@ -132,14 +134,19 @@ export function keyedOpenings(xml) {
 }
 let mapRows = null;
 const openingsByBook = new Map();
-/** `[{ page, section, exercises, heads }]`: a book's written sections, their keyed source exercises and their items' heads. */
+/** What a footer calls a page: "Section 2.1", "Chapter 10 Review". */
+const pageName = (section) => (/^\d+\.\d+$/.test(section) ? `Section ${section}` : section);
+/** `[{ page, section, exercises, heads }]`: a book's written sections and Chapter Review pages, their keyed source exercises and their items' heads. */
 function sectionsWithExercises(book) {
   if (!openingsByBook.has(book.key)) {
-    mapRows ??= JSON.parse(readFileSync(path.join(root, 'data/openstax/source-map.json'), 'utf8')).sections;
+    if (!mapRows) {
+      const map = JSON.parse(readFileSync(path.join(root, 'data/openstax/source-map.json'), 'utf8'));
+      mapRows = [...map.sections, ...(map.reviews ?? []).map((row) => ({ ...row, sourceSection: `Chapter ${row.sourceChapter} Review`, chapterLevel: true }))];
+    }
     openingsByBook.set(book.key, mapRows.filter((row) => row.book === book.lockBook && existsSync(path.join(root, row.localPath))).flatMap((row) => {
       const module = path.join(root, book.bundleDir, 'modules', row.moduleId, 'index.cnxml');
       if (!existsSync(module)) return [];
-      return [{ page: row.localPath, section: row.sourceSection, exercises: keyedOpenings(readFileSync(module, 'utf8')), heads: headsOf(readFileSync(path.join(root, row.localPath), 'utf8')) }];
+      return [{ page: row.localPath, section: row.sourceSection, exercises: keyedOpenings(readFileSync(module, 'utf8'), { chapterLevel: row.chapterLevel }), heads: headsOf(readFileSync(path.join(root, row.localPath), 'utf8')) }];
     }));
   }
   return openingsByBook.get(book.key);
@@ -152,7 +159,8 @@ const COMMON = new Set(['what', 'which', 'when', 'where', 'that', 'this', 'with'
 const contentWords = (text) => new Set(wordsOf(text).filter((word) => word.length > 3 && !COMMON.has(word)));
 export function exerciseInTwoSections(text, items, filename = '', { sections } = {}) {
   const book = bookProfileOf(filename);
-  const here = sectionOfPage(filename);
+  const chapter = reviewChapterOf(filename);
+  const here = chapter === null ? sectionOfPage(filename) : `Chapter ${chapter} Review`;
   if (!book || !here) return [];
   const all = sections ?? sectionsWithExercises(book);
   const own = all.find((entry) => entry.section === here);
@@ -168,9 +176,9 @@ export function exerciseInTwoSections(text, items, filename = '', { sections } =
       if (other.section === here || !other.heads.has(headOf(exercise.opening)) || !other.exercises.some(({ opening }) => opening === exercise.opening)) continue;
       const about = contentWords(exercise.opening);
       const at = clauses.findIndex((clause, i) => !spent.has(i) && /\bask(?:s|ed)\b/.test(clause)
-        && new RegExp(`Section ${other.section.replace('.', '\\.')}(?!\\d)`).test(clause) && [...contentWords(clause)].some((word) => about.has(word)));
+        && new RegExp(`${pageName(other.section).replace('.', '\\.')}(?!\\d)`).test(clause) && [...contentWords(clause)].some((word) => about.has(word)));
       if (at !== -1) { spent.add(at); continue; }
-      hits.push({ index: footer?.index ?? 0, message: `the source prints the exercise “${short(exercise.printed, 70)}…” in Section ${other.section} as well (${other.page}), and both pages carry it — the footer says so, in a clause of its own that names what it is about: "the source asks about … in Section ${other.section} as well" (playbook "The footer")` });
+      hits.push({ index: footer?.index ?? 0, message: `the source prints the exercise “${short(exercise.printed, 70)}…” in ${pageName(other.section)} as well (${other.page}), and both pages carry it — the footer says so, in a clause of its own that names what it is about: "the source asks about … in ${pageName(other.section)} as well" (playbook "The footer")` });
     }
   }
   return hits;

@@ -1727,11 +1727,14 @@ A vector is graded per component, before any other reading *(December 22,
   scalar typed for a vector is; a list with an empty or unreadable member is
   still `invalid`.
 - **A unit after a right vector is `unit`** *(December 23, 2026)*, as after a
-  right number: `\langle3,-4\rangle\text{ N}`, `3i-4j\text{ N}`, `<3,-4>m/s`, a
-  unit on each component. The vector is judged first, so a wrong one is
+  right number: `\langle3,-4\rangle\text{ N}`, `3i-4j\text{ N}`, `<3,-4>m/s`,
+  a unit on each component. The vector is judged first, so a wrong one is
   `incorrect` and an unfinished one `form`. A scalar key with a variable in it
-  (`-2xy`) is no number and takes no unit: `-2xy\text{ N}` is `incorrect`. One bare letter is no unit
-  (`<3,-4>N`), as after a number.
+  (`-2xy`) is no number and takes no unit: `-2xy\text{ N}` is `incorrect`
+  unless the question's "Enter …" sentence names the answer's unit
+  (`namesAnswerUnit()`, December 24, 2026), when an SI unit after the right
+  expression is `unit`. One bare letter is no unit (`<3,-4>N`), as after a
+  number.
 - **Typing a fraction inside the brackets** meets MathLive's usual
   behaviour: after `/` the denominator takes everything typed until the
   right-arrow key, the comma and the closing bracket included (`<1/2,3>`
@@ -2139,6 +2142,13 @@ Each explains a lint error or a grader behavior an author will still meet:
   than floating point can put them apart is passed over (`withinRoundoff`,
   December 23, 2026): $\cosh^2\frac1u-\sinh^2\frac1u$ is $1,$ but near $u=0$
   it is a difference of two numbers near $10^{11}.$
+- **It guesses on sines and cosines of a large phase too.** It compares at 41
+  random points in ±1000 to a tolerance of $10^{-10}$. A phase $kx$ then
+  reaches $10^6$, where roundoff is that large, so a true identity in several
+  letters came back equal on some calls and unequal on others
+  (`\cos(kx-t)+\cos(kx-t+y)` against $2\cos\frac{y}{2}\cos(kx-t+\frac{y}{2})$;
+  Physics 1, December 24, 2026). A pair that holds a sine, cosine, or tangent
+  over a variable is decided at the grader's fixed points.
 - **A bar written on one side only is read past its kink and below zero.**
   The sampler stops at its first three agreeing points (four under
   `plus-constant`), all below 9, so `\frac{1}{2\sqrt{x+4}}+|x-9|-(9-x)`

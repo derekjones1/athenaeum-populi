@@ -519,3 +519,14 @@ test('sources hold a fill-in to the case its stem names, "Answer for the aldehyd
   // A case named in words the Solution does not use is no case it can be held to.
   assert.match(one('Answer for the carbon atom in CH₂O.', '0').failures[0]?.detail ?? '(confirmed)', /names no case/);
 });
+
+test('weights leaves a Chapter Review page alone, and counts it as neither a chapter nor a check', () => {
+  const dir = book([1, 2, 3], [[1, 2, 99]]);
+  const review = path.join(dir, '02-chapter-2', 'chapter-review.md');
+  const text = '---\ntitle: Chapter 2 Review\nsource_review: "2"\nweight: 5\n---\n';
+  writeFileSync(review, text);
+  assert.deepEqual(plannedWeights(dir).map((e) => [path.relative(dir, e.file).replace('/_index.md', ''), e.target]),
+    [['01-chapter-1', 1], ['02-chapter-2', 2], ['knowledge-check-01-02.md', 3], ['03-chapter-3', 4]]);
+  execFileSync(process.execPath, [SCRIPT, 'weights', dir, '--write']);
+  assert.equal(readFileSync(review, 'utf8'), text);
+});

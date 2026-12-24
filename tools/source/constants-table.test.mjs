@@ -5,13 +5,15 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  CONSTANTS_PAGE, compareConstantsTable, constantDeviations, constantRows, figuresOf, listedValue, loadConstants,
+  CONSTANTS_PAGE, CONSTANT_TABLES, PI, compareConstantsTable, constantDeviations, constantRows, figuresOf, listedValue, loadConstants,
   printedValue, readExact, rewriteConstantsTable, roundExact,
 } from './constants-table.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const data = loadConstants(root);
 const page = readFileSync(path.join(root, CONSTANTS_PAGE), 'utf8');
+const physics = loadConstants(root, 'physics-1');
+const physicsPage = readFileSync(path.join(root, CONSTANT_TABLES['physics-1'].page), 'utf8');
 
 /** NIST's listing as `quantity → value`: fixed columns, the quantity in the first sixty. */
 function listing(text) {
@@ -36,8 +38,11 @@ test('every quantity is the listing\'s value, digit for digit', () => {
     assert.ok(rows.has(name), `the listing has no quantity ${JSON.stringify(name)}`);
     assert.equal(value, listedValue(rows.get(name)), name);
   }
-  // Every quantity the file lists is one a row uses, and the other way round.
-  const used = new Set(data.constants.flatMap((row) => row.values.flatMap((spec) => (spec.quantity ? [spec.quantity] : [...spec.derive.multiply, ...(spec.derive.divide ?? [])]))));
+  // Every quantity the file lists is one a row of some book uses, and the other way round.
+  const used = new Set([data, physics].flatMap((book) => book.constants.flatMap((row) => [
+    ...(row.agreesWith ? [row.agreesWith.quantity] : []),
+    ...row.values.flatMap((spec) => (spec.quantity ? [spec.quantity] : [...(spec.derive.multiply ?? []), ...(spec.derive.divide ?? [])])),
+  ])));
   assert.deepEqual([...used].sort(), Object.keys(data.quantities).sort());
 });
 
@@ -79,4 +84,38 @@ test('Appendix D prints the data file\'s rows, and a changed cell is seen', () =
   for (const exact of ['Avogadro’s number', 'Boltzmann’s constant ($k$)', 'fundamental unit of charge ($e$)', 'Planck’s constant ($h$)', 'speed of light (in vacuum) ($c$)']) {
     assert.ok(!changed.includes(exact), `${exact} is unchanged`);
   }
+});
+
+test('Physics 1 prints its rows from the one store, and a changed cell is seen', () => {
+  const cells = 3 + 3 * physics.constants.length;
+  assert.deepEqual(compareConstantsTable(physicsPage, physics), { cells, errors: [] });
+  assert.equal(rewriteConstantsTable(physicsPage, physics), physicsPage, 'the page is what --write writes');
+  assert.equal(compareConstantsTable(physicsPage.replace('6.67430', '6.67428'), physics).errors.length, 1);
+  assert.equal(physics.quantities['Newtonian constant of gravitation'], data.quantities['Newtonian constant of gravitation']);
+  assert.throws(() => loadConstants(root, 'physics-9'), /no table of constants/);
+  // One value, two books: Avogadro's number is printed alike.
+  for (const text of [page, physicsPage]) assert.match(text, /6\.02214076 \\times 10\^\{23\}/);
+});
+
+test('a book\'s rows hold no value of their own', () => {
+  const rows = JSON.parse(readFileSync(path.join(root, CONSTANT_TABLES['physics-1'].path), 'utf8'));
+  assert.equal(rows.quantities, undefined);
+  assert.equal(physics.quantities['speed of light in vacuum'], data.quantities['speed of light in vacuum']);
+});
+
+test('the Coulomb constant follows from the permittivity, and 4π × 10⁻⁷ is the permeability to ten figures', () => {
+  const coulomb = physics.constants.find((row) => row.name === 'Coulomb constant').values[0];
+  assert.equal(printedValue(coulomb, physics.quantities), '8.987551786 \\times 10^{9}');
+  const { agreesWith } = physics.constants.find((row) => row.name === 'Permeability of free space');
+  const times = readExact(agreesWith.fourPiTimes);
+  const printed = { n: 4n * PI.n * times.n, d: PI.d * times.d };
+  const listed = readExact(physics.quantities[agreesWith.quantity]);
+  assert.deepEqual(roundExact(printed, agreesWith.figures), roundExact(listed, agreesWith.figures));
+  assert.notDeepEqual(roundExact(printed, 11), roundExact(listed, 11), 'since 2019 it is measured, not exact');
+});
+
+test('a plain decimal keeps its leading zero, and four digits before the point are grouped', () => {
+  const quantities = { a: '0.51099895069', b: '1875.61294500' };
+  assert.equal(printedValue({ quantity: 'a', sourcePrint: '0.510998910' }, quantities), '0.510998951');
+  assert.equal(printedValue({ quantity: 'b', sourcePrint: '1875.612859' }, quantities), '1{,}875.612945');
 });

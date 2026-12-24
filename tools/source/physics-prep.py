@@ -2,7 +2,7 @@
 """Parent-prep extraction for an OpenStax University Physics Volume 1 chapter
 run (site name "Physics 1").
 
-The Physics analog of tools/source/chemistry-prep.py. Two read-only
+The Physics analog of tools/source/chemistry-prep.py. Three read-only
 subcommands over the pinned checkout (default
 `sources/openstax/osbooks-university-physics-bundle`, resolved from the repo
 root, so the tool runs from any directory; override with the PHYS_BUNDLE
@@ -22,6 +22,13 @@ environment variable):
       exercises, tables, worked examples, Check Your Understanding, summary,
       glossary, every exercise (keyed ones in full, unkeyed stems truncated),
       counts, and, only where the module holds them, the chapter-level sets.
+
+  review <chapter>
+      The chapter-level sets of one chapter, for its Chapter Review page:
+      the module or modules that hold them, every Key Equations row, every
+      Additional and Challenge Problem (keyed ones in full, unkeyed stems
+      truncated) with its printed number, images, and lettered parts, the
+      exercises that lean on another one, and the counts the footer needs.
 
 Every number printed is the PRINTED one, computed for the whole chapter:
 exercises run Conceptual Questions (section by section), then Problems, then
@@ -488,7 +495,7 @@ def holds_chapter_sets(module):
     return any(module.section(name) is not None for name in CHAPTER_CLASSES)
 
 
-# --- the two subcommands --------------------------------------------------
+# --- the subcommands ------------------------------------------------------
 
 def inventory(bundle, number, json_path):
     chapter = load_chapter(bundle, number)
@@ -693,10 +700,85 @@ def keys(bundle, module_id):
         emit_exercise_images(chapter, module, CHAPTER_KINDS)
 
 
+# A stem that needs another exercise's data ("Repeat the preceding problem …").
+LEANS = re.compile(
+    r"\b(?:preceding|previous|earlier|last|above)\s+(?:\w+\s+)?(?:problems?|exercises?|questions?)\b"
+    r"|\b(?:problem|exercise|question)s?\s+(?:above|before|\d)"
+    r"|=\s(?:Exercise|Check Your Understanding)\s\d+\.\d+\]", re.IGNORECASE)
+
+
+def review(bundle, number):
+    chapter = load_chapter(bundle, number)
+    holders = [module for module in chapter.modules if holds_chapter_sets(module)]
+    print(f"CHAPTER {number} REVIEW — {chapter.title}")
+    print(f"numbered sections in the source: {len(chapter.modules) - 1}; the page's weight: {len(chapter.modules)}")
+    if not holders:
+        print("(the chapter has no chapter-level set)")
+        return
+    for module in holders:
+        held = [name for name in CHAPTER_CLASSES if module.section(name) is not None]
+        print(f"held in {module.id} ({number}.{chapter.modules.index(module)} {module.title}): {', '.join(held)}")
+
+    print("\n## KEY EQUATIONS (draft the page's table: node tools/source/appendix-draft.mjs --book physics-1 "
+          f"--key-equations {number})")
+    equations = 0
+    for module in holders:
+        section = module.section("key-equations")
+        if section is None:
+            continue
+        equations += key_equation_count(module)
+        rest = text_of(section, chapter.labels, skip=("title", "table"))
+        if rest:
+            print(rest)
+        for table in find_all(section, "table"):
+            emit_table(chapter, table)
+    if not equations:
+        print("(none)")
+
+    counts, leaning, drawn, parts = {}, [], [], []
+    for heading, kind in (("ADDITIONAL PROBLEMS", "AP"), ("CHALLENGE PROBLEMS", "CH")):
+        found = [tally(module, kind) for module in holders]
+        total, keyed = sum(row[0] for row in found), sum(row[1] for row in found)
+        counts[kind] = (total, keyed)
+        print(f"\n## {heading}: {total}, keyed {keyed}, unkeyed {total - keyed}")
+        for module in holders:
+            emit_exercises(chapter, module, (kind,))
+            for exercise in module.exercises(kind):
+                facts = exercise_facts(chapter, module, exercise)
+                name = f"[{facts['number']}] {kind} {'KEYED' if facts['keyed'] else 'unkeyed'}"
+                said = LEANS.search(facts["stem"])
+                if said:
+                    leaning.append(f"{name}: “{said.group(0)}”")
+                if facts["keyed"] and facts["answer_images"]:
+                    drawn.append(name)
+                if facts["keyed"] and facts["stem_parts"]:
+                    parts.append(f"{name}: {facts['stem_parts']}")
+
+    print("\n## IMAGES INSIDE THESE EXERCISES")
+    for module in holders:
+        if module.exercises(*CHAPTER_KINDS):
+            emit_exercise_images(chapter, module, CHAPTER_KINDS)
+    for heading, rows in (
+        ("EXERCISES THAT LEAN ON ANOTHER ONE (restate its data, never its answer)", leaning),
+        ("KEYED EXERCISES WHOSE ANSWER HOLDS A DRAWING", drawn),
+        ("KEYED EXERCISES WITH LETTERED PARTS (one item per part at least)", parts),
+    ):
+        print(f"\n## {heading}")
+        for row in rows or ["(none)"]:
+            print(f" - {row}" if rows else f" {row}")
+
+    (additional, additional_keyed), (challenge, challenge_keyed) = counts["AP"], counts["CH"]
+    keyed = additional_keyed + challenge_keyed
+    print(f"\n## COUNTS FOR THE FOOTER: key equations {equations}; keyed exercises {keyed} (Additional Problems {additional_keyed}, "
+          f"Challenge Problems {challenge_keyed}); omitted, with no printed answer, {additional + challenge - keyed} "
+          f"(Additional Problems {additional - additional_keyed}, Challenge Problems {challenge - challenge_keyed})")
+
+
 def main(argv):
     usage = (
         "usage: physics-prep.py inventory <chapter> [--json <out.json>]\n"
-        "       physics-prep.py keys <moduleId>"
+        "       physics-prep.py keys <moduleId>\n"
+        "       physics-prep.py review <chapter>"
     )
     if len(argv) >= 3 and argv[1] == "inventory" and argv[2].isdigit():
         json_path = None
@@ -707,6 +789,8 @@ def main(argv):
         inventory(BUNDLE, int(argv[2]), json_path)
     elif len(argv) == 3 and argv[1] == "keys":
         keys(BUNDLE, argv[2])
+    elif len(argv) == 3 and argv[1] == "review" and argv[2].isdigit():
+        review(BUNDLE, int(argv[2]))
     else:
         sys.exit(usage)
 

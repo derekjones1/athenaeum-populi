@@ -6,7 +6,7 @@
  * and `PAGE_LINTS_ON` the ones on. The counts measured on the whole book
  * are recorded below.
  */
-import { bookProfileOf, descriptionEnding as bookDescriptionEnding, isChapterLanding, sectionOfPage } from '../lib/books.mjs';
+import { bookProfileOf, descriptionEnding as bookDescriptionEnding, isChapterLanding, reviewChapterOf, sectionOfPage } from '../lib/books.mjs';
 import { shortcodes } from '../lib/content.mjs';
 
 /*
@@ -49,6 +49,12 @@ export function stemUnpunctuated(text, items) {
   return hits;
 }
 
+/** The description of a frontmatter block, its folded lines joined. */
+export function descriptionOf(front) {
+  const field = /^description:[ \t]*(?:[>|][-+]?[ \t]*\n)?((?:.*\n?)(?:^[ \t]+.*\n?)*)/m.exec(front);
+  return (field?.[1] ?? '').replace(/\s+/g, ' ').trim().replace(/^["']|["']$/g, '');
+}
+
 /*
  * 2. A section page's description closes with where it comes from: "—
  *    adapted from OpenStax Chemistry 2e, Section N.M.", N.M the numbers of
@@ -62,8 +68,7 @@ export function descriptionEnding(text, items, filename = '') {
   // refuses a page without one.
   const front = /^---\n([\s\S]*?)\n---/.exec(text)?.[1];
   if (!section || front === undefined) return [];
-  const field = /^description:[ \t]*(?:[>|][-+]?[ \t]*\n)?((?:.*\n?)(?:^[ \t]+.*\n?)*)/m.exec(front);
-  const description = (field?.[1] ?? '').replace(/\s+/g, ' ').trim().replace(/^["']|["']$/g, '');
+  const description = descriptionOf(front);
   const ending = bookDescriptionEnding(bookProfileOf(filename), section);
   if (description.endsWith(ending)) return [];
   return [{ index: 0, message: `the frontmatter description does not end "${ending}"` }];
@@ -76,10 +81,10 @@ export function descriptionEnding(text, items, filename = '') {
  *    19's landing opened with a lazy chapter-opening photo and nothing said
  *    so (December 10, 2026). A redrawn graph (`apfigure`) has no eager
  *    parameter: on a page that opens with one, the first raster after it is
- *    still the eager figure.
+ *    still the eager figure. A Chapter Review page is read as a section is.
  */
 export function firstFigureNotEager(text, items, filename = '') {
-  if (!sectionOfPage(filename) && !isChapterLanding(filename)) return [];
+  if (!sectionOfPage(filename) && !isChapterLanding(filename) && reviewChapterOf(filename) === null) return [];
   const [first, ...later] = [...shortcodes(text, 'mediafigure')].sort((a, b) => a.index - b.index);
   if (!first) return [];
   const hits = later.filter((figure) => figure.params.eager === 'true')

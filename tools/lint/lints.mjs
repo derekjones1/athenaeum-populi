@@ -344,7 +344,8 @@ import {
   SHORTCODE_PARAMS, shortcodeParams, shortcodeParamSpans, shortcodes,
 } from '../lib/content.mjs';
 import { decodeHtmlEntities, hasFileBackedCssImage, htmlAttribute, openTagRe } from '../lib/html.mjs';
-import { bookProfileOf, subjectOf } from '../lib/books.mjs';
+import { bookProfileOf, reviewChapterOf, subjectOf } from '../lib/books.mjs';
+import { gradedBlock, gradedGroupStarts } from './graded-block.mjs';
 import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { duplicatesOf, practiceItems, sameItem, isKnowledgeCheckPage } from '../lib/practice-index.mjs';
 // The figure/table binding the answer ledger builds identity from: a stem
@@ -1910,6 +1911,12 @@ export function lintHugo(src, filename = '', options = {}) {
   // the same attribution footer as every other book page.
   const isAppendixPage = /[/\\]content[/\\][^/\\]+[/\\][^/\\]+[/\\]appendices[/\\][a-z]-[^/\\]+\.md$/i
     .test(filename.replace(/^\.?[/\\]?/, '/'));
+  // A chapter's Chapter Review page (NN-chapter/chapter-review.md, Physics 1):
+  // its items are held as a section's are — a hint on each, a rubric on each
+  // self-check, the attribution footer — and it has no objectives, no
+  // Practice block, and no floor (tools/lint/physics-review-rulings.mjs).
+  const isChapterReview = reviewChapterOf(filename) !== null;
+  const isTextbookPage = isRegularSection || isChapterReview;
   // The book's rule profile (practice floors, Knowledge Check quota), keyed
   // "shelf/book" by the one shared derivation.
   const bookRules = bookRulesFor(bookKeyOf(filename), options.bookRules);
@@ -2597,18 +2604,18 @@ export function lintHugo(src, filename = '', options = {}) {
   // icon column pushes the equation off the center of the text column
   // (decided December 23, 2026, Derek). So a callout that holds only
   // displays is refused, on every book — none had one — and the box is
-  // refused anything but displays: a box with a title or a sentence is a
-  // boxed law, which is a callout.
+  // refused anything but displays: a box with a title is a boxed law or
+  // definition, which is a `titledbox` (tools/lint/physics-boxes.mjs).
   const onlyDisplays = (inner) => inner.trim() !== '' && inner.replace(/\$\$[\s\S]*?\$\$/g, '').trim() === '';
   for (const { inner, index, closed } of shortcodes(mediaSrc, 'callout')) {
     if (closed && onlyDisplays(inner)) {
-      err(index, 'callout holds only a display equation — a boxed equation is `{{< equationbox >}}`, which prints no icon; a callout is for a box with a title or a sentence');
+      err(index, 'callout holds only a display equation — a boxed equation is `{{< equationbox >}}`, which prints no icon; a box with a title is a `{{< titledbox >}}`');
     }
   }
   for (const { inner, index, closed } of shortcodes(mediaSrc, 'equationbox')) {
     if (!closed) continue; // reported by the unclosed-shortcode rule below
     if (!onlyDisplays(inner)) {
-      err(index, 'equationbox holds the display equation the source boxes, or the few it boxes together, and nothing else — a box with a title or a sentence is a callout');
+      err(index, 'equationbox holds the display equation the source boxes, or the few it boxes together, and nothing else — a box with a title is a `{{< titledbox >}}`');
     }
   }
 
@@ -2998,6 +3005,8 @@ export function lintHugo(src, filename = '', options = {}) {
     }
   }
 
+  // A Chapter Review page's problems run on as a Practice block's items do.
+  if (isChapterReview) practiceRange = gradedBlock(mediaSrc);
   const inPracticeBlock = (index) => practiceRange !== null
     && index >= practiceRange[0] && index < practiceRange[1];
   // The lettered parts of ONE source question are one question here, however
@@ -3441,7 +3450,7 @@ export function lintHugo(src, filename = '', options = {}) {
         err(index, `${where}: ${JSON.stringify(unworked)} grades correct, so the key is accepted unworked (29+76 for 105); ${remedy} — "decimal" for an integer or decimal, "lowest-terms" for a fraction, "fraction-or-mixed-number" for a mixed number`);
       }
     }
-    if (isRegularSection && !(params.hint || '').trim()) {
+    if (isTextbookPage && !(params.hint || '').trim()) {
       err(index, `${where}: regular-section exercise is missing a hint`);
     }
     if (params.answer && /\^-/.test(params.answer)) {
@@ -3496,7 +3505,7 @@ export function lintHugo(src, filename = '', options = {}) {
     if (!closed) continue; // the unclosed-shortcode rule above already named it
     const q = params.question || '';
     if (!q.trim()) err(index, 'multiplechoice: missing non-empty question');
-    if (isRegularSection && !(params.hint || '').trim()) {
+    if (isTextbookPage && !(params.hint || '').trim()) {
       err(index, `multiplechoice (${q.slice(0, 40)}…): regular-section exercise is missing a hint`);
     }
     for (const name of ['question', 'hint']) {
@@ -3572,9 +3581,9 @@ export function lintHugo(src, filename = '', options = {}) {
   // fill-in that asks a limit carries the legend. A table-cell item ("Enter
   // entry b, the value at …") names a limit and asks a functional value, so
   // it owes none (`docs/subjects/calculus.md`, rulings 2 and 5).
-  const practiceAt = mediaSrc.search(/^## Practice\s*$/m);
+  const practiceAt = gradedBlock(mediaSrc)?.[0] ?? -1;
   if (practiceAt >= 0) {
-    const groupStarts = [...mediaSrc.slice(practiceAt).matchAll(/^### .*$/gm)].map((m) => practiceAt + m.index);
+    const groupStarts = gradedGroupStarts(mediaSrc);
     const groupOf = (index) => groupStarts.filter((start) => start <= index).length;
     const inPractice = fillins.filter((sc) => sc.closed !== false && sc.index > practiceAt && groupOf(sc.index) > 0);
     const infiniteGroups = new Set(inPractice
@@ -3621,7 +3630,7 @@ export function lintHugo(src, filename = '', options = {}) {
       }
     }
     if (!(params.question || '').trim()) err(index, 'graphplot: missing non-empty question');
-    if (isRegularSection && !(params.hint || '').trim()) {
+    if (isTextbookPage && !(params.hint || '').trim()) {
       err(index, 'graphplot: regular-section exercise is missing a hint');
     }
     if (!params.ariaLabel) err(index, 'graphplot: missing ariaLabel — describe the empty grid in prose');
@@ -3875,7 +3884,7 @@ export function lintHugo(src, filename = '', options = {}) {
         err(index, `${where}: ${member.label} appears as a whole-word run in the hint (normalized) — a hint that prints the answer is a retype hazard; reword it`);
       }
     }
-    if (isRegularSection && !(params.hint || '').trim()) {
+    if (isTextbookPage && !(params.hint || '').trim()) {
       err(index, `${where}: regular-section exercise is missing a hint`);
     }
   }
@@ -3913,7 +3922,7 @@ export function lintHugo(src, filename = '', options = {}) {
     // (quizzes never have them) and no key, the rubric is the only thing that
     // makes the item self-gradable. A fragment outside any section (a doc
     // example) is exempt.
-    if (checkParts.length === 1 && (isRegularSection || isKnowledgeCheck)) {
+    if (checkParts.length === 1 && (isTextbookPage || isKnowledgeCheck)) {
       err(index, `${where}: selfcheck requires rubric checkpoints — add a ===CHECKS=== line with 2–6 clauses of the model answer`);
     }
     if (checkParts.length > 2) {
@@ -3962,7 +3971,7 @@ export function lintHugo(src, filename = '', options = {}) {
         }
       }
     }
-    if (isRegularSection && !(params.hint || '').trim()) {
+    if (isTextbookPage && !(params.hint || '').trim()) {
       err(index, `${where}: regular-section exercise is missing a hint`);
     }
   }
@@ -3992,7 +4001,7 @@ export function lintHugo(src, filename = '', options = {}) {
     if ([params.question, params.hint, rawInner].some((v) => UNESCAPED_DOLLAR_RE.test(v || ''))) {
       err(index, `${where}: sortbins must not contain \`$\` math — labels become button names, and a button has no spoken-math name`);
     }
-    if (isRegularSection && !(params.hint || '').trim()) {
+    if (isTextbookPage && !(params.hint || '').trim()) {
       err(index, `${where}: regular-section exercise is missing a hint`);
     }
     try {
@@ -4368,7 +4377,7 @@ export function lintHugo(src, filename = '', options = {}) {
   {
     const isChapterIndex = /[/\\]content[/\\][^/\\]+[/\\][^/\\]+[/\\][^/\\]+[/\\]_index\.md$/i
       .test(filename.replace(/^\.?[/\\]?/, '/'));
-    if (isRegularSection || isKnowledgeCheck || isChapterIndex || isAppendixPage) {
+    if (isTextbookPage || isKnowledgeCheck || isChapterIndex || isAppendixPage) {
       const smalls = [...mediaSrc.matchAll(/<small>([\s\S]*?)<\/small>/g)];
       const last = smalls.at(-1);
       const body = last ? last[1].trim() : '';

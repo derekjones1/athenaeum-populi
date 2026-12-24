@@ -98,6 +98,13 @@ Measurement are being written.
   of a standing sound wave, sources of musical sound, beats, the Doppler
   effect, and shock waves.
 
+## Appendices
+
+The book’s seven [appendices](/physical-sciences/physics-1/appendices/) are
+complete: the units of the quantities the book uses, conversion factors, the
+fundamental constants, astronomical data, mathematical formulas, the periodic
+table, and the Greek alphabet.
+
 ## About this edition
 
 This book is adapted from **OpenStax University Physics Volume 1** by

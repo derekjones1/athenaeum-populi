@@ -8,6 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { blankPreservingOffsets, mathSpans } from '../lib/content.mjs';
 import { subjectOf } from '../lib/books.mjs';
+import { gradedBlock } from './graded-block.mjs';
 import { pageSkeleton, pageTables } from '../lib/source-tables.mjs';
 import { equationBalance, readSpecies } from '../../assets/js/lib/text/check-chem.mjs';
 import { readNuclear, readNuclearSpecies } from '../../assets/js/lib/text/check-nuclear.mjs';
@@ -307,10 +308,9 @@ const ceGroups = (tex) => {
   }
   return out;
 };
-/** The page's body: before `## Practice`, every shortcode (an item's text included) and the footer blanked. */
+/** The page's body: before its graded block, every shortcode (an item's text included) and the footer blanked. */
 export function pageBody(text) {
-  const practice = String(text).search(/^##[ \t]+Practice\b/m);
-  let body = practice === -1 ? String(text) : String(text).slice(0, practice);
+  let body = String(text).slice(0, gradedBlock(text)?.[0]);
   body = body.replace(/\{\{<\s*(selfcheck|multiplechoice|sortbins)\b[\s\S]*?\{\{<\s*\/\1\s*>\}\}/g, blankPreservingOffsets)
     .replace(/\{\{<[\s\S]*?>\}\}/g, blankPreservingOffsets)
     .replace(/<small>[\s\S]*?<\/small>/g, blankPreservingOffsets);

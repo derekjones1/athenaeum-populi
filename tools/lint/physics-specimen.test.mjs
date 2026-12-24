@@ -6,7 +6,7 @@
  * in the prose, a measured vector keyed in angle brackets, a magnitude and a
  * direction asked separately, a symbolic answer, a choice between the
  * stem's own two words — cut from Section 2.1 on December 23, 2026, before
- * the book had a page. It is read through the two lints `npm run lint`
+ * the book had a page, with the first titled box of the book, Section 2.4's. It is read through the two lints `npm run lint`
  * runs, as the pilot's pages will be. Sound, it reports only that it is too
  * short for the practice floor; each defect planted in it is reported.
  *
@@ -37,6 +37,7 @@ test('the sound Physics specimen reports nothing but its own shortness', () => {
   assert.equal(lint(specimen).filter(floor).length, 2, 'and the practice floor reads the page');
 });
 
+const TITLED_BOX = /\{\{< titledbox[\s\S]*?\{\{< \/titledbox >\}\}/.exec(specimen)[0];
 const DEFECTS = [
   ['a measured vector keyed in i, j', 'answer="\\langle -5.0,-3.0\\rangle"', 'answer="-5.0\\mathbf{i}-3.0\\mathbf{j}"', /`sig-figs` grades ONE nonzero number/],
   ['a zero component written with a decimal', 'answer="\\langle -5.0,-3.0\\rangle"', 'answer="\\langle -5.0,0.0\\rangle"', /zero component .* bare `0`/],
@@ -51,6 +52,11 @@ const DEFECTS = [
   ['a footer with another license', '[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)', '[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)', /this page's book is licensed under \[CC BY-NC-SA 4\.0\]/],
   ['a boxed equation set in an info callout', '{{< equationbox >}}\n$$\\vec{\\mathbf{B}} = \\alpha\\vec{\\mathbf{A}}$$\n{{< /equationbox >}}', '{{< callout type="info" >}}\n$$\\vec{\\mathbf{B}} = \\alpha\\vec{\\mathbf{A}}$$\n{{< /callout >}}', /a boxed equation is `\{\{< equationbox >\}\}`/],
   ['a sentence inside an equation box', '$$\\vec{\\mathbf{B}} = \\alpha\\vec{\\mathbf{A}}$$\n{{< /equationbox >}}', 'Scalar multiplication:\n\n$$\\vec{\\mathbf{B}} = \\alpha\\vec{\\mathbf{A}}$$\n{{< /equationbox >}}', /equationbox holds the display equation the source boxes/],
+  ['a boxed law with no title', '{{< titledbox title="Scalar Product (Dot Product)" >}}', '{{< titledbox >}}', /titledbox: missing non-empty `title`/],
+  ['an Interactive box set as a titled box', '{{< titledbox title="Scalar Product (Dot Product)" >}}', '{{< titledbox title="Interactive" >}}', /is no law or definition/],
+  ['a boxed law set in an info callout', TITLED_BOX, TITLED_BOX.replace('{{< titledbox title="Scalar Product (Dot Product)" >}}', () => '{{< callout type="info" >}}\n**Scalar Product (Dot Product)**\n').replace('{{< /titledbox >}}', () => '{{< /callout >}}'), /the callout titled "Scalar Product \(Dot Product\)" is a boxed law or definition/],
+  ['a footer that leaves out the titled box', 'its titled box kept as a box with its title; ', '', /the page has 1 `titledbox` and the footer does not say so/],
+  ['a footer that miscounts the boxed equations', 'its boxed equation kept in a box;', 'its two boxed equations kept in boxes;', /the page has 1 `equationbox` and the footer does not say so/],
   ['a key term set as a definition list', '- **scalar quantity** — quantity that', '**scalar quantity**\n: quantity that', /Key terms: .* is no entry of the list/],
 ];
 

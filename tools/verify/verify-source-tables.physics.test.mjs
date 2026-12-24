@@ -3,9 +3,9 @@
  *
  * The table gate on the Physics appendices (Physics 1 gate rulings, December
  * 23, 2026): a changed, turned, or dropped exponent, a dropped subscript, and
- * a cell the source sets on several lines. No Physics page was on disk when
- * these were written, so the pages are what tools/source/appendix-draft.mjs
- * writes from the pinned CNXML.
+ * a cell the source sets on several lines, on what tools/source/appendix-draft.mjs
+ * writes from the pinned CNXML; and, since December 24, 2026, the seven pages
+ * themselves with their TABLE_NOTES.
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -13,7 +13,8 @@ import test from 'node:test';
 import { pageSkeleton, sourceSkeleton } from '../lib/source-tables.mjs';
 import { parseXml } from '../lib/openstax-source.mjs';
 import { draftTables } from '../source/appendix-draft.mjs';
-import { compareSectionTables, compareTables } from './verify-source-tables.mjs';
+import { constantDeviations, loadConstants } from '../source/constants-table.mjs';
+import { TABLE_NOTES, compareSectionTables, compareTables } from './verify-source-tables.mjs';
 
 const modules = new URL('../../sources/openstax/osbooks-university-physics-bundle/modules/', import.meta.url).pathname;
 const pinned = {
@@ -129,4 +130,68 @@ test('a section page\'s numeric cell keeps its power of ten', () => {
   assert.deepEqual(errors('$6.0 \\times 10^{24}$', '$6.4 \\times 10^{-6}$'), []);
   for (const [mass, radius] of [['$6.0 \\times 1024$', '$6.4 \\times 10^{-6}$'], ['$6.0 \\times 10^{23}$', '$6.4 \\times 10^{-6}$'],
     ['$6.0 \\times 10^{24}$', '$6.4 \\times 10^{6}$'], ['$6.0 \\times 10^{24}$', '$6.4 \\times 10-6$']]) assert.equal(errors(mass, radius).length, 1, `${mass}, ${radius}`);
+});
+
+/** An appendix page of the book with its module and its notes, as the gate pairs them. */
+const written = (slug, id) => ({
+  xml: readFileSync(`${modules}${id}/index.cnxml`, 'utf8'),
+  page: readFileSync(new URL(`../../content/physical-sciences/physics-1/appendices/${slug}.md`, import.meta.url), 'utf8'),
+  notes: TABLE_NOTES[`university-physics-bundle:${id}`],
+});
+const differences = (own, from, to) => compareTables(own.xml, from === undefined ? own.page : changed(own.page, from, to), own.notes).errors;
+
+test('the split heads, the titled lines, and the footnote of Appendix B are tables of the page', pinned, () => {
+  const own = written('b-conversion-factors', 'm58615');
+  assert.deepEqual(differences(own), []);
+  for (const [from, to] of [
+    ['| Unit | in. | ft | mi |', '| Unit | in. | mi | ft |'],
+    ['| Unit | J | erg | ft·lb |', '| Unit | J | erg | eV |'],
+    ['=0.293\\ \\text{W}', '=0.239\\ \\text{W}'],
+    ['| 1 gallon |', '| 1 quart |'],
+    ['3.785', '3.788'],
+    ['3.087', '3.088'],
+    ['9.80665', '9.80656'],
+    ['| 1 fermi | $10^{-15}$ |  |  |\n', ''],
+  ]) assert.notDeepEqual(differences(own, from, to), [], `${from} → ${to}`);
+});
+
+test('Appendix D\'s second heading row opens a second table, and its masses are lines', pinned, () => {
+  const own = written('d-astronomical-data', 'm58617');
+  assert.deepEqual(differences(own), []);
+  for (const [from, to] of [['Density (g/cm³)', 'Density (kg/m³)'], ['5.97 \\times 10^{24}', '5.97 \\times 10^{23}'], ['0.384 from', '0.386 from'], ['317.83', '317.38']]) {
+    assert.notDeepEqual(differences(own, from, to), [], `${from} → ${to}`);
+  }
+  // The two rows the print leaves out are held to the table's text description.
+  assert.notDeepEqual(differences(own, '49,528', '49,582'), []);
+  assert.throws(() => compareTables(own.xml, own.page, { ...own.notes, summaryRows: [['Pluto', '2377', '0.00', '1.9']] }), /summary row/);
+});
+
+test('Appendix E\'s formulas are held one by one, and its header row is a row', pinned, () => {
+  const own = written('e-mathematical-formulas', 'm58618');
+  assert.deepEqual(differences(own), []);
+  for (const [from, to] of [
+    ['\\sin(90^\\circ-\\theta)=\\cos \\theta', '\\sin(90^\\circ-\\theta)=\\sin \\theta'],
+    ['\\frac{\\sin 2ax}{4a}', '\\frac{\\sin 2ax}{2a}'],
+    ['x^2+a^2)^{3/2}', 'x^2+a^2)^{2/3}'],
+    ['7. $\\sin^2 \\theta+\\cos^2 \\theta=1$\n', ''],
+    ['$=\\frac{1}{2}bh$', '$=\\frac{1}{3}bh$'],
+  ]) assert.notDeepEqual(differences(own, from, to), [], `${from} → ${to}`);
+});
+
+test('Appendices A, C, and G hold their corrections, and a source\'s error put back is reported', pinned, () => {
+  for (const [slug, id, from, to] of [
+    ['a-units', 'm58777', 'pascal (Pa)', 'pascal (P)'],
+    ['a-units', 'm58777', '| Charge density: line |', '| Charge density: surface |'],
+    ['c-fundamental-constants', 'm58616', '8.987551786', '8.987551788'],
+    ['c-fundamental-constants', 'm58616', '=1{,}240', '=1{,}420'],
+    ['g-the-greek-alphabet', 'm58620', '$\\Psi$', '$\\psi$'],
+    ['g-the-greek-alphabet', 'm58620', '| Iota |', '| lota |'],
+  ]) {
+    const own = written(slug, id);
+    if (own.notes.constants) {
+      own.notes = { ...own.notes, deviations: constantDeviations(loadConstants(undefined, own.notes.constants)).map(([source, onPage, name]) => [pageSkeleton(source, { scripts: true }), pageSkeleton(onPage, { scripts: true }), name]) };
+    }
+    assert.deepEqual(differences(own), [], slug);
+    assert.notDeepEqual(differences(own, from, to), [], `${from} → ${to}`);
+  }
 });

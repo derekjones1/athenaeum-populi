@@ -15,6 +15,13 @@
  * belongs to an appendix page only, is `true` or absent, and the page must
  * hold a table.
  *
+ * A chapter may close on a Chapter Review page, `chapter-review.md`, beside
+ * its numbered sections (Physics 1): it declares `source_review:`, its
+ * chapter's number quoted, its weight is above every section's, and the
+ * chapter landing lists it last, as **Chapter Review**. Its weight is one
+ * past the source's sections, written or not, so it stands outside the
+ * sequence 1…n (the number itself is held by tools/lint/physics-review.mjs).
+ *
  * Zero deps. `npm run validate`. Exits non-zero with a list of problems.
  */
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
@@ -27,6 +34,7 @@ import { parseObjectivesCallout } from '../lib/openstax-source.mjs';
 // containing an apostrophe ("Ohm's law") failed the value regex outright and
 // also read as absent.
 import { parseFrontmatter } from '../lib/content.mjs';
+import { bookProfileOf, CHAPTER_REVIEW_FILE } from '../lib/books.mjs';
 
 // Roles are keyed off depth from the content root (content=0, subject=1,
 // book=2, chapter=3). Pass a start-depth so a single book can be validated in
@@ -144,7 +152,7 @@ function checkKnowledgeCheck(file, fm, rel) {
   }
 }
 
-function checkFront(file, { isBookRoot, isChapterIndex, isNumberedSection, isKnowledgeCheck, isAppendix = false }) {
+function checkFront(file, { isBookRoot, isChapterIndex, isNumberedSection, isKnowledgeCheck, isAppendix = false, isChapterReview = false }) {
   const rel = relative(ROOT, file);
   const src = readFileSync(file, 'utf8');
   const fm = frontOf(src);
@@ -173,6 +181,14 @@ function checkFront(file, { isBookRoot, isChapterIndex, isNumberedSection, isKno
     else if (!/^\|.*\|\s*$/m.test(src.slice(src.indexOf(fm) + fm.length))) {
       errors.push(`${rel}: \`lookup: true\` marks a table to look values up in, and this page holds no table`);
     }
+  }
+  if (isChapterReview) {
+    const chapter = Number(basename(dirname(file)).match(/^(\d+)-/)?.[1]);
+    if (!new RegExp(`^source_review:\\s*["']${chapter}["']\\s*$`, 'm').test(fm)) {
+      errors.push(`${rel}: Chapter Review page needs \`source_review: "${chapter}"\` (quoted, matching its folder)`);
+    }
+  } else if ('source_review' in attrsOf(fm)) {
+    errors.push(`${rel}: \`source_review:\` belongs to a chapter's ${CHAPTER_REVIEW_FILE}`);
   }
   if (isNumberedSection) {
     if (!/^source_section:\s*["']?\d+\.\d+["']?\s*$/m.test(fm)) errors.push(`${rel}: numbered section needs \`source_section:\` like "1.1"`);
@@ -205,6 +221,10 @@ function checkFront(file, { isBookRoot, isChapterIndex, isNumberedSection, isKno
 
 const isKC = (n, depth) => depth === 2 && /^knowledge-check-\d{2}-\d{2}$/.test(n);
 const APPENDICES = 'appendices';
+const REVIEW_PAGE = CHAPTER_REVIEW_FILE.replace(/\.md$/, '');
+// A chapter's own page, in a book that has the type (tools/lib/books.mjs). A
+// tree outside content/ (a test's) has no profile and is not refused one.
+const isReview = (n, depth, dir) => depth === 3 && n === REVIEW_PAGE && /^\d{2}-/.test(basename(dir));
 const isAppendices = (n, depth) => depth === 2 && n === APPENDICES;
 
 function checkDir(dir, depth) {
@@ -223,7 +243,11 @@ function checkDir(dir, depth) {
   const bookIndex = depth === 2 ? join(dir, '_index.md') : null;
   const inProgressBookRoot = Boolean(bookIndex && existsSync(bookIndex)
     && hasKey(frontOf(readFileSync(bookIndex, 'utf8')), 'authoring_status'));
-  const nonIndex = [...folders, ...pages].filter((n) => !isKC(n, depth) && !isAppendices(n, depth));
+  const nonIndex = [...folders, ...pages].filter((n) => !isKC(n, depth) && !isAppendices(n, depth) && !isReview(n, depth, dir));
+  const hasReview = pages.some((n) => isReview(n, depth, dir));
+  if (hasReview && /[/\\]?content[/\\]/.test(`${dir}/`) && !bookProfileOf(`${dir}/`)?.chapterReview) {
+    errors.push(`${rel}/${REVIEW_PAGE}: this book has no Chapter Review page (\`chapterReview\` in tools/lib/books.mjs)`);
+  }
   const inAppendices = depth === 3 && basename(dir) === APPENDICES;
   if (inAppendices) {
     // Appendix A, B, C … with no letter skipped: the letters are the book's.
@@ -250,8 +274,12 @@ function checkDir(dir, depth) {
     for (const fdr of folders) { const idx = join(dir, fdr, '_index.md'); if (existsSync(idx)) ordered.push({ name: fdr, w: Number(val(frontOf(readFileSync(idx, 'utf8')), 'weight')) }); }
     for (const p of pages) ordered.push({ name: p, w: Number(val(frontOf(readFileSync(join(dir, p + '.md'), 'utf8')), 'weight')) });
     const missing = ordered.filter((o) => Number.isNaN(o.w));
+    const review = ordered.find((o) => isReview(o.name, depth, dir));
     for (const m of missing) errors.push(`${rel}/${m.name}: missing \`weight:\` (Hugo sidebar order)`);
-    const weights = ordered.filter((o) => !Number.isNaN(o.w)).map((o) => o.w).sort((a, b) => a - b);
+    const weights = ordered.filter((o) => o !== review && !Number.isNaN(o.w)).map((o) => o.w).sort((a, b) => a - b);
+    if (review && review.w <= (weights.at(-1) ?? 0)) {
+      errors.push(`${rel}/${REVIEW_PAGE}: weight ${review.w} must be above every section's (${weights.at(-1)}) — the page is the chapter's last`);
+    }
     const appendices = ordered.find((o) => isAppendices(o.name, depth));
     if (appendices && !Number.isNaN(appendices.w) && appendices.w !== weights.at(-1)) {
       errors.push(`${rel}/${APPENDICES}: weight ${appendices.w} must be the book's last (${weights.at(-1)}) — the appendices follow the final chapter in the sidebar`);
@@ -304,6 +332,7 @@ function checkDir(dir, depth) {
     isNumberedSection: depth === 3 && /^\d{2}-/.test(p),
     isKnowledgeCheck: isKC(p, depth),
     isAppendix: inAppendices,
+    isChapterReview: isReview(p, depth, dir),
   });
   if (existsSync(join(dir, '_index.md'))) {
     const indexFile = join(dir, '_index.md');
@@ -323,6 +352,7 @@ function checkDir(dir, depth) {
         : expectedChildTitles(dir, entries
           .filter((entry) => entry.isFile() && (inAppendices ? /^[a-z]-.*\.md$/ : /^\d{2}-.*\.md$/).test(entry.name))
           .map((entry) => entry.name));
+      if (hasReview) expected.push('Chapter Review');
       if (listed == null) {
         errors.push(`${rel}/_index.md: missing \`## ${heading}\` list`);
       } else if (JSON.stringify(listed) !== JSON.stringify(expected)) {

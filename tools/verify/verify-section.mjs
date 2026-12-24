@@ -102,13 +102,14 @@ function propMath(where, name, val) {
 
 /**
  * The informational `facts:` panel for one section page, or `null` when the
- * page has no `## Practice` heading (a math or index page). Splits the page
+ * page has no `## Practice` heading (a math or index page), nor a Chapter
+ * Review page's `## Additional problems`, read as its Practice. Splits the page
  * at that heading so a body selfcheck (a Check Your Understanding) is
  * counted separately from a Practice-block one; every other count reads the
  * whole page (a figure can appear anywhere).
  */
 function factsPanel(src, interactiveSrc) {
-  const practiceIndex = src.search(/^##[ \t]+Practice\b/m);
+  const practiceIndex = src.search(/^##[ \t]+(?:Practice|Additional problems|Challenge problems)\b/m);
   if (practiceIndex === -1) return null;
   const bodySrc = interactiveSrc.slice(0, practiceIndex);
   const practiceSrc = interactiveSrc.slice(practiceIndex);
@@ -315,7 +316,7 @@ export function verifySection(src, f, { skipLint = false } = {}) {
   }
 
   // Informational facts panel — never a failure, and only for section pages
-  // (those with a `## Practice` heading); math and index pages print nothing.
+  // (those with a `## Practice` heading) and Chapter Review pages; math and index pages print nothing.
   return { problems, facts: factsPanel(src, interactiveSrc) };
 }
 

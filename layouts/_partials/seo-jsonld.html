@@ -13,6 +13,7 @@
        book root       Book (license, source attribution, publisher)
        chapter         LearningResource (unit) inside its Book
        section         LearningResource (lesson, practice) inside its Book
+       chapter review  LearningResource (lesson, practice) inside its Book
        knowledge check Quiz inside its Book
 
      tools/build/check-seo.mjs validates all of this against the built site. */ -}}
@@ -89,6 +90,15 @@
               "educationalUse" "practice") -}}
         {{- with $source -}}
           {{- $entity = merge $entity (dict "isBasedOn" (dict "@type" "CreativeWork" "name" (printf "%s, Section %s" . $page.Params.source_section))) -}}
+        {{- end -}}
+      {{- else if $page.Params.source_review -}}
+        {{- /* A chapter's Chapter Review page: the source's chapter, as its landing's. */ -}}
+        {{- $entity = merge $entity (dict
+              "@type" "LearningResource"
+              "learningResourceType" "Lesson"
+              "educationalUse" "practice") -}}
+        {{- with $source -}}
+          {{- $entity = merge $entity (dict "isBasedOn" (dict "@type" "CreativeWork" "name" (printf "%s, Chapter %s" . $page.Params.source_review))) -}}
         {{- end -}}
       {{- else if $page.Params.source_chapters -}}
         {{- $entity = merge $entity (dict

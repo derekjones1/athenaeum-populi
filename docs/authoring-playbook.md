@@ -636,12 +636,24 @@ in the open.
 equation the source prints in a box (*Physics 1*: `<note
 class="equation-callout">`). It holds the `$$…$$` display, or the few the
 source boxes together, and nothing else, and renders as a tinted box with no
-icon. A boxed law or definition with a title is a callout. The lint refuses
-a box holding anything but displays, and a callout holding only displays.
+icon. A boxed law or definition with a title is a `titledbox`. The lint
+refuses a box holding anything but displays, and a callout holding only
+displays.
 
     {{</* equationbox */>}}
     $$\vec{\mathbf{B}} = \alpha\vec{\mathbf{A}}$$
     {{</* /equationbox */>}}
+
+**Titled box (`titledbox`)** — a paired wrapper for a law or definition the
+source boxes under a title (*Physics 1*: a `<note>` with no class). `title`
+(required) is the source's title and may hold inline math; the body holds the
+note's paragraphs and displays. It renders as the equation box with the title
+in bold on its first line, which is not a heading. The lint refuses a box with
+no title or no body.
+
+    {{</* titledbox title="Newton’s First Law of Motion" */>}}
+    A body at rest remains at rest …
+    {{</* /titledbox */>}}
 
 **Media figure (`mediafigure`)** — a vendored raster figure (photo,
 micrograph, diagram) with its alt text, caption, and optional extended

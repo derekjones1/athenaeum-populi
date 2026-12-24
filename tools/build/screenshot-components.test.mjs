@@ -19,6 +19,9 @@ test('every kind names a selector, and the two graded kinds drive a wrong answer
   assert.equal(KINDS['fill-in'].action, 'wrong-fillin');
   assert.equal(KINDS['text-in'].action, 'wrong-textin');
   assert.equal(KINDS.mediafigure.action, 'open-details');
+  // The two boxes with no icon: the callout selector reads neither.
+  assert.deepEqual(KINDS['equation-box'], { selector: '.content .ap-equation-box', action: null });
+  assert.deepEqual(KINDS['titled-box'], { selector: '.content .ap-titled-box', action: null });
 });
 
 test('shotName is theme-kind-index with a zero-padded index', () => {

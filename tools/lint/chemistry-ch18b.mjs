@@ -391,6 +391,8 @@ export function landingDescriptionSections(text, items, filename = '') {
   const said = new Set(wordsOf(description[1].replace(/^[^—]*—/, '')));
   const hits = [];
   for (const { title, index } of titles) {
+    // The last bullet of a Physics chapter names the Chapter Review page, which is no topic of the chapter.
+    if (title === 'Chapter Review') continue;
     const own = wordsOf(title).filter((word) => counts.get(word) < 3);
     if (own.length && !own.some((word) => said.has(word))) {
       hits.push({ index, message: `the landing's description names nothing of the section "${title}" — its Sections list has the section; add it to the front-matter description (a landing whose list grows has its description read for the same list)`, found: { title } });

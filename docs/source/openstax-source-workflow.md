@@ -172,6 +172,17 @@ not a publishing instruction.
   local section path to stable OpenStax module IDs and module SHA-256
   fingerprints, attributes each section to its bundle, and records per-book
   chapter and section coverage against the upstream collection.
+  The map has three lists: `sections`, `appendices`, and `reviews`. `reviews`
+  has one entry for each Chapter Review page: `localPath`, `bundle`, `book`,
+  `sourceChapter`, `moduleId`, `sourceTitle`, `moduleSha256`, and, where the
+  key equations stand in another module (University Physics Volume 1, Chapter
+  1), `keyEquationsModuleId` and `keyEquationsModuleSha256`. The page is bound
+  by its folder and its `source_review`; the module is found by its section
+  classes. A module may appear once in `sections` and once in `reviews`.
+  `books.<book>` records `upstreamReviews` and `mappedReviews` for a book
+  whose source has such classes, and a `complete` book must map every one. The
+  audit flags a changed module, and the history report compares only the
+  chapter-level text and the key equations.
 - `data/openstax/reconciliation-decisions.json` (schema 2) records known
   intentional adaptations and adjudicated upstream disagreements, keyed to the
   target commit of each bundle, so later audits do not silently reverse them.

@@ -103,7 +103,7 @@ import path from 'node:path';
 import {
   parseXml, descendants, elementChildren, firstElement, textContent, localName,
   normalizeText, normalizeWhitespace, tokenSimilarity, phraseCoverage,
-  loadSourceLock, bundleSourceDirectory, linkedModule,
+  loadSourceLock, bundleSourceDirectory, itemPages, linkedModule, pageScope, scopedModuleXml,
 } from '../lib/openstax-source.mjs';
 import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
 import { bookProfileOf } from '../lib/books.mjs';
@@ -4670,11 +4670,19 @@ export function keyNumeral(answer) {
  * the word judge's — on the model read as it prints (`texAsText`). A number
  * the model drops with none in its place is the coverage judge's; a number
  * it adds beside the source's (a step worked out) is no change.
+ *
+ * A sum of unit vectors ("4.0 i ^ − 3.0 j ^") is read with each component's
+ * sign on its number, however either side spaces it: the source's space made
+ * the minus an operator, the page's `4.0\hat{i}-3.0\hat{j}` a negative
+ * number, and a faithful answer read as a change (University Physics Volume
+ * 1's Chapter 2, printed 85; December 24, 2026).
  */
 export function changedNumbers(model, answer) {
+  const component = /((?:\\hat\s*\{\s*(?:\\mathbf\s*\{\s*)?(?:\\[ij]math|[ijk])\s*\}?\s*\}|(?<![a-zA-Z])[ijk]\s*\^)\s*)[−–-]\s*(?=\d)/g;
+  const signed = (text) => String(text ?? '').replace(component, '$1 −');
   const read = (text) => printedNumerals(text).filter((numeral) => /\./.test(numeral.printed) || numeral.mantissa.toString().length + Math.max(0, numeral.exponent) >= 2);
-  const source = read(answer);
-  const page = read(texAsText(model));
+  const source = read(signed(answer));
+  const page = read(texAsText(signed(model)));
   const free = [...page];
   const missing = [];
   for (const numeral of source) {
@@ -9507,11 +9515,14 @@ export { linkedModule };
 
 export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
   const { counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, uncompared, deviationFor } = state;
-  const source = readModule(moduleXml);
+  // A section page is read against its module's own classes, a Chapter
+  // Review page against the chapter-level ones, neither against the other's.
+  const scope = pageScope(section);
+  const source = readModule(scopedModuleXml(moduleXml, scope));
   // A keyed-only book's items are read against the unit each transcribes
   // first (an exercise part and its own answer segment); only an item that
   // transcribes no unit falls through to the ordinary judges below.
-  const units = KEYED_ONLY_BOOKS.includes(section.book) ? keyedUnits(moduleXml, { linked: linkedModule }) : null;
+  const units = KEYED_ONLY_BOOKS.includes(section.book) ? keyedUnits(moduleXml, { linked: linkedModule, scope }) : null;
   const aliases = units ? moduleAliases(moduleXml) : [];
   const abbreviations = units ? printedAbbreviations(moduleXml) : [];
   const elements = ELEMENT_DATA_BOOKS.includes(section.book) ? state.elements() : null;
@@ -9655,6 +9666,18 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
         // L5: the alt quoted no "nonlinear or bent").
         if (keyedVerdict.labelled) notes.push(`${where} ${item.type} confirmed by ${keyedVerdict.labelled.record === 'IMAGE_LABELS' ? `the label its source image prints, as the IMAGE_LABELS record of tools/lib/image-labels.mjs reads it` : `the label its source image's alt quotes`}, “${keyedVerdict.labelled.label}”, through ${keyedVerdict.labelled.member === item.answer ? 'its key' : 'its accept member'} ${JSON.stringify(keyedVerdict.labelled.member)}`);
       }
+      continue;
+    }
+    // Nothing is added to a Chapter Review page, so an item that reads as no
+    // chapter-level exercise does not belong there; one that reads as a
+    // section's is named.
+    if (scope === 'chapter') {
+      const theirs = unitFor(item.question, keyedUnits(moduleXml, { linked: linkedModule, scope: 'section' }), item);
+      failures.push({
+        page: section.localPath,
+        line: item.line,
+        detail: `${item.type} reads as no Additional or Challenge Problem of ${section.moduleId}${theirs ? `, but as ${theirs.id} (${theirs.cls}), which belongs on its section's page` : ''}: a Chapter Review page carries the chapter's keyed problems and nothing added. If the item is one of them, print the source's words in its stem — ${JSON.stringify(item.question.slice(0, 80))}`,
+      });
       continue;
     }
     if (item.type === 'multiplechoice') {
@@ -9886,7 +9909,7 @@ export function checkCorpus(repositoryRoot, { contentRoot = 'content', verbose =
   const lock = loadSourceLock(repositoryRoot);
   const map = JSON.parse(readFileSync(path.join(repositoryRoot, 'data/openstax/source-map.json'), 'utf8'));
   const prefix = contentRoot.replace(/\/+$/, '') + '/';
-  const sections = map.sections.filter((section) => (section.localPath + '/').startsWith(prefix) || contentRoot === 'content');
+  const sections = itemPages(map).filter((section) => (section.localPath + '/').startsWith(prefix) || contentRoot === 'content');
 
   const state = gateState(repositoryRoot, deviations);
   const { counts, failures, notes, verdicts, used, differences, undisclosed, addedCount } = state;
@@ -9952,6 +9975,8 @@ export function checkCorpus(repositoryRoot, { contentRoot = 'content', verbose =
     uncompared: state.uncompared,
     pagesRead: checked.map((section) => section.localPath),
     sections: checked.length,
+    // How many of them are Chapter Review pages.
+    reviews: checked.filter((section) => pageScope(section) === 'chapter').length,
     skipped,
     sectionsSkipped: Object.values(skipped).reduce((a, b) => a + b, 0),
   };
@@ -9982,7 +10007,7 @@ export function uncomparedLines(uncompared) {
  * answers confirmed against the pinned CNXML`); a run that skipped a bundle
  * deliberately breaks that shape with a "(partial…)" marker so
  * `npm run baseline:update` refuses to read a partial count as the baseline. */
-export function summaryLine({ counts, confirmed, failures, sections, sectionsSkipped }) {
+export function summaryLine({ counts, confirmed, failures, sections, sectionsSkipped, reviews = 0 }) {
   const mc = counts.multiplechoice;
   const textin = Object.values(counts.textin).reduce((a, b) => a + b, 0);
   const selfcheck = counts.selfcheck.verbatim + counts.selfcheck.reworded + (counts.selfcheck.proof ?? 0);
@@ -9993,7 +10018,7 @@ export function summaryLine({ counts, confirmed, failures, sections, sectionsSki
     ? ` (partial: ${sectionsSkipped} of ${sections + sectionsSkipped} mapped sections skipped, no checkout)`
     : '';
   return `${failures.length ? '✖' : sectionsSkipped ? '⊘' : '✓'} source-key cross-check${scope}: `
-    + `${confirmed} keyed answers confirmed against the pinned CNXML across ${sections} mapped sections `
+    + `${confirmed} keyed answers confirmed against the pinned CNXML across ${sections - reviews} mapped sections${reviews ? ` and ${reviews} Chapter Review page(s)` : ''} `
     + `(multiplechoice ${mc.confirmed}, textin ${textin}, selfcheck ${selfcheck}, sortbins ${sortbins.confirmed}, fillin ${fillin.confirmed + (fillin.figures ?? 0)}${fillin.figures ? `, ${fillin.figures} of them at other figures than the source's print` : ''}${counts.selfcheck.proof ? `; ${counts.selfcheck.proof} proof self-check(s)` : ''}); `
     + `${mc.disclosed + (counts.textinDisclosed ?? 0) + counts.selfcheck.disclosed + sortbins.disclosed + fillin.disclosed} disclosed correction(s); ${mc.unmatched + counts.selfcheck.unmatched + sortbins.unmatched + fillin.unmatched} unmatched to any source exercise; `
     + `${mc['prose-key']} prose-keyed; ${unkeyed} matched to an unkeyed source question; `

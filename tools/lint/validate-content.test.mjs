@@ -328,3 +328,74 @@ test('content validator: a book\'s appendices folder', () => {
     rmSync(fixture, { recursive: true, force: true });
   }
 });
+
+test('content validator: a chapter\'s Chapter Review page', () => {
+  try {
+    const book = prepare();
+    const chapter = join(book, '01-one');
+    const review = ({ source = 'source_review: "1"', weight = 7, dir = chapter, name = 'chapter-review.md' } = {}) => write(
+      join(dir, name),
+      `---\ntitle: Chapter 1 Review\ndescription: The key equations.\n${source}\nweight: ${weight}\n---\n\nBody.\n`,
+    );
+    const landing = (...titles) => write(
+      join(chapter, '_index.md'),
+      `${frontmatter({ title: 'One', weight: 1, sourceChapter: 1 })}## Sections\n\n${titles.map((title) => `- **${title}** — a page.\n`).join('')}`,
+    );
+    const refused = (pattern, why) => {
+      const run = validate();
+      assert.notEqual(run.status, 0, why);
+      assert.match(run.stderr, pattern, why);
+    };
+    review();
+    landing('Topic 1', 'Chapter Review');
+    const good = validate();
+    assert.equal(good.status, 0, `the page past the source's sections validates, whatever is written: ${good.stderr}`);
+
+    landing('Topic 1');
+    refused(/sections list \["Topic 1"\] must match authored titles \["Topic 1","Chapter Review"\]/, 'the landing lists the page');
+    landing('Chapter Review', 'Topic 1');
+    refused(/must match authored titles/, 'and lists it last');
+    landing('Topic 1', 'Chapter Review');
+    review({ weight: 1 });
+    refused(/chapter-review: weight 1 must be above every section's \(1\)/, 'the page is the chapter\'s last');
+    review({ source: 'source_review: "2"' });
+    refused(/needs `source_review: "1"`/, 'the number is the folder\'s');
+    review({ source: 'source_review: 1' });
+    refused(/needs `source_review: "1"`/, 'the number is quoted');
+    review({ source: 'source_section: "1.1"' });
+    refused(/needs `source_review: "1"`/, 'the page declares it');
+    rmSync(join(chapter, 'chapter-review.md'));
+    refused(/must match authored titles \["Topic 1"\]/, 'no bullet without the page');
+
+    landing('Topic 1');
+    const section = join(chapter, '01-topic-1.md');
+    const sound = readFileSync(section, 'utf8');
+    writeFileSync(section, sound.replace('weight: 1', () => 'weight: 1\nsource_review: "1"'));
+    refused(/`source_review:` belongs to a chapter's chapter-review\.md/, 'no other page declares it');
+    writeFileSync(section, sound);
+    review({ name: 'summary.md' });
+    refused(/'summary' — siblings are numbered/, 'no other unnumbered page');
+    rmSync(join(chapter, 'summary.md'));
+    review({ dir: book });
+    refused(/'chapter-review' — siblings are numbered/, 'the page belongs in a chapter');
+  } finally {
+    rmSync(fixture, { recursive: true, force: true });
+  }
+});
+
+test('content validator: a Chapter Review page only in a book that has the type', () => {
+  // The rule reads the book's profile (tools/lib/books.mjs) off a path under content/.
+  const root = join(fixture, 'content');
+  const run = () => spawnSync(process.execPath, [validator.pathname, root, '0'], { encoding: 'utf8' });
+  try {
+    for (const [book, allowed] of [['physical-sciences/physics-1', true], ['physical-sciences/chemistry', false]]) {
+      rmSync(root, { recursive: true, force: true });
+      const review = join(root, book, '01-one', 'chapter-review.md');
+      write(review, '---\ntitle: Chapter 1 Review\ndescription: The key equations.\nsource_review: "1"\nweight: 5\n---\n\nBody.\n');
+      const said = /this book has no Chapter Review page/.test(run().stderr);
+      assert.equal(said, !allowed, book);
+    }
+  } finally {
+    rmSync(fixture, { recursive: true, force: true });
+  }
+});

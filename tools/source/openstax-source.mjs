@@ -13,8 +13,10 @@ import {
   auditExistingMath,
   buildSourceMap,
   collectionModuleIds,
+  chapterLevelText,
   formatBookSummaryLine,
   formatTriesCoverage,
+  itemPages,
   loadSourceLock,
   parseLocalSection,
   parseModuleXml,
@@ -240,7 +242,8 @@ function buildMap(options) {
   }
   const target = path.join(repositoryRoot, 'data/openstax/source-map.json');
   writeFileSync(target, `${JSON.stringify(result.map, null, 2)}\n`);
-  console.log(`Mapped ${result.map.sections.length} sections at ${path.relative(repositoryRoot, target)}.`);
+  const reviewCount = result.map.reviews.length;
+  console.log(`Mapped ${result.map.sections.length} sections${reviewCount ? ` and ${reviewCount} Chapter Review page(s)` : ''} at ${path.relative(repositoryRoot, target)}.`);
   for (const [book, summary] of Object.entries(result.map.books)) {
     console.log(`  ${formatBookSummaryLine(book, summary)}`);
   }
@@ -271,7 +274,7 @@ function reportLink(output, localPath) {
 }
 
 function formatMarkdown(audit, sourceCommits, output) {
-  const { summary, sections, books } = audit;
+  const { summary, sections, reviews, books } = audit;
   const lines = [
     '# Existing Content ↔ OpenStax Source Audit',
     '',
@@ -359,6 +362,12 @@ function formatMarkdown(audit, sourceCommits, output) {
       lines.push('');
     }
   }
+  if (reviews.length) {
+    lines.push('', '## Chapter Review pages', '', '| Page | Module | Key equations | Status |', '|---|---|---|---|');
+    for (const review of reviews) {
+      lines.push(`| [${markdownCell(`${review.book} Chapter ${review.sourceChapter}`)}](${reportLink(output, review.localPath)}) | \`${review.moduleId}\` | \`${review.keyEquationsModuleId ?? review.moduleId}\` | ${review.reviewFlags.join(', ') || 'unchanged since the committed map'} |`);
+    }
+  }
   const adjudicatedSections = sections.filter((section) => section.adjudications.length);
   if (adjudicatedSections.length) {
     lines.push('', '## Adjudicated intentional adaptations', '');
@@ -391,7 +400,7 @@ function printAuditSummary(audit, sourceCommits) {
     console.log(`  ${formatBookSummaryLine(book.book, book)}`);
   }
 
-  const flagged = audit.sections.filter((section) => section.reviewFlags.length);
+  const flagged = [...audit.sections, ...audit.reviews].filter((section) => section.reviewFlags.length);
   if (flagged.length) {
     console.log('\nReview queue:');
     for (const section of flagged.slice(0, 30)) {
@@ -550,6 +559,23 @@ function historyAudit(directories) {
     });
   }
 
+  // A Chapter Review page is compared on what it transcribes alone: a change
+  // to the rest of its module is the section page's, reported above.
+  const reviews = [];
+  for (const entry of itemPages({ reviews: sourceMap.reviews })) {
+    if (!auditedBundles.has(entry.bundle)) continue;
+    const sourceDirectory = directories[entry.bundle];
+    const targetCommit = lock.bundles[entry.bundle].commit;
+    const baselineCommit = lock.books.get(entry.book).authoredBaselineCommit;
+    const textAt = (commit) => [...new Set([entry.moduleId, entry.keyEquationsModuleId ?? entry.moduleId])]
+      .map((moduleId) => chapterLevelText(gitFile(sourceDirectory, commit, `modules/${moduleId}/index.cnxml`))).join('\n');
+    if (textAt(baselineCommit) === textAt(targetCommit)) continue;
+    reviews.push({
+      ...entry, baselineCommit, targetCommit, classification: 'content-changed', changes: { chapterLevelMaterial: true }, changedTries: [],
+      decision: driftDecisionByPath.get(entry.localPath) || null,
+    });
+  }
+
   const baselines = [];
   for (const bundleKey of Object.keys(directories)) {
     for (const [bookKey, book] of Object.entries(lock.bundles[bundleKey].books)) {
@@ -585,9 +611,11 @@ function historyAudit(directories) {
         (sum, section) => sum + section.changedTries.filter((item) => item.localVariant === 'authored-baseline').length,
         0,
       ),
-      adjudicatedLocalDrift: sections.filter((section) => section.decision).length,
+      adjudicatedLocalDrift: [...sections, ...reviews].filter((section) => section.decision).length,
+      ...((sourceMap.reviews || []).length ? { changedReviews: reviews.length } : {}),
     },
     sections,
+    reviews,
   };
 }
 
@@ -637,7 +665,7 @@ function formatHistoryMarkdown(history, output) {
   }
   lines.push('', '## Changed mapped sections', '');
 
-  for (const section of history.sections) {
+  for (const section of [...history.sections, ...history.reviews]) {
     lines.push(
       `### ${section.book} ${section.sourceSection} — [${section.localPath}](${reportLink(output, section.localPath)})`,
       '',
@@ -677,7 +705,8 @@ function runHistory(options) {
   console.log(`Changed Try Its: ${history.summary.changedTryIts}`);
   console.log(`Local Try Its still matching baseline math: ${history.summary.locallyBaselineTryIts}`);
   console.log(`Local-impact drift decisions recorded: ${history.summary.adjudicatedLocalDrift}`);
-  for (const section of history.sections) {
+  if (history.summary.changedReviews !== undefined) console.log(`Changed Chapter Review material: ${history.summary.changedReviews}`);
+  for (const section of [...history.sections, ...history.reviews]) {
     console.log(`  ${section.book} ${section.sourceSection} ${section.moduleId}: ${section.classification}`);
   }
   if (options.output) {

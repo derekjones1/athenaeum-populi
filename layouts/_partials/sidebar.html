@@ -470,6 +470,8 @@
      after the item, since a define cannot return a value. */ -}}
 {{- define "sidebar-unit-boundary" -}}
   {{- $unitIndex := partial "sidebar-unit-of" (dict "item" .item "units" .units "openUnit" 0) -}}
+  {{- /* The appendices folder closes the open unit and opens none. */ -}}
+  {{- if and .openUnit (eq (path.Base (strings.TrimSuffix "/" .item.RelPermalink)) "appendices") -}}</ul></li>{{- end -}}
   {{- if and $unitIndex (ne $unitIndex .openUnit) -}}
     {{- if .openUnit }}</ul></li>{{ end -}}
     {{- range .units -}}{{- if eq .index $unitIndex }}

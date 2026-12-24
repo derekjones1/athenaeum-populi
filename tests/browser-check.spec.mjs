@@ -1546,6 +1546,19 @@ test('the biology sidebar nests chapters under their unit, and a math sidebar st
   await expect(page.locator('aside .ap-sidebar-unit')).toHaveCount(0);
 });
 
+test('a book with units and appendices lists the appendices outside every unit', async ({ page }) => {
+  // Physics 1 is the first book with both. A page with no `source_chapter`
+  // stays in the open unit (a Knowledge Check), so the appendices folder was
+  // listed as the last entry of "Unit 1: Mechanics" until the sidebar was
+  // told that it belongs to none.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await gotoBuiltPage(page, '/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors/');
+  const appendices = 'aside a[href="/physical-sciences/physics-1/appendices/"]';
+  await expect(page.locator(`${appendices}:visible`)).toHaveCount(1);
+  await expect(page.locator(`aside .ap-sidebar-unit ${appendices.replace('aside ', '')}`)).toHaveCount(0);
+  await expect(page.locator('aside .ap-sidebar-unit a[href="/physical-sciences/physics-1/02-vectors/"]:visible')).toHaveCount(1);
+});
+
 
 test('a sort-bins grades the mapping with partial credit and returns misplaced items to the tray', async ({ page }) => {
   await gotoBuiltPage(page, '/life-health-sciences/biology/10-cell-reproduction/05-prokaryotic-cell-division/');

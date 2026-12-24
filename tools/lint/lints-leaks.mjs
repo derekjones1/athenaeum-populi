@@ -83,7 +83,7 @@
  *     Source note (0 hits; 6.1's footer had said "outside the visible range")
  */
 import { bookKeyOf, blankPreservingOffsets, maskCode, mathSpans, shortcodes, SHORTCODE_PARAMS } from '../lib/content.mjs';
-import { bookProfileOf, sectionOfPage, subjectOf } from '../lib/books.mjs';
+import { bookProfileOf, reviewChapterOf, sectionOfPage, subjectOf } from '../lib/books.mjs';
 import { strictTextProblems } from '../lib/katex.mjs';
 import { strayDollarHits } from './stray-dollar.mjs';
 import { exactPinHits, exactPinInScope } from './exact-pin.mjs';
@@ -128,6 +128,10 @@ import { DISPLAY_SIGN_LINTS, DISPLAY_SIGN_LINTS_ON } from './chemistry-display-s
 import { SOURCE_NOTE_LINTS, SOURCE_NOTE_LINTS_ON } from './chemistry-source-note.mjs';
 import { PAGE_LINTS, PAGE_LINTS_ON } from './chemistry-page.mjs';
 import { runsOnPhysics } from './physics-rulings.mjs';
+import { physicsBoxHits } from './physics-boxes.mjs';
+import { runsOnReviewPage } from './physics-review-rulings.mjs';
+import { REVIEW_LINTS } from './physics-review.mjs';
+import { gradedBlock } from './graded-block.mjs';
 import { CONSISTENCY_LINTS, consistencyRuns } from './consistency.mjs';
 import { bareGreekMath, bareProportionality, chapterWithoutSection, bareSigmaPi, crowdedFractionRows, ungroupedNumberBeforeUnit, britishSpellingAndStraightApostrophes, italicOrbitalLetters, minusAsBond, minusAsGroupBond, overlappingRubricClauses, plainAnswerDisplays, straightApostrophes, greekOutsideMathInGradedItems } from './chemistry-notation.mjs';
 import {
@@ -1188,6 +1192,9 @@ export function lintLeaks(src, filename = '') {
   // notation or a chemistry item's field asks `chemistry` (the Physics 1
   // gate rulings of December 23, 2026).
   const physical = chemistry || physics;
+  // A chapter's Chapter Review page: a section page's rules, less those
+  // physics-review-rulings.mjs rules off, and its own (physics-review.mjs).
+  const isChapterReview = reviewChapterOf(filename) !== null;
   // Code examples and HTML comments are documentation, not authored content.
   const text = maskCode(src).replace(/<!--[\s\S]*?-->/g, blankPreservingOffsets);
 
@@ -1324,14 +1331,8 @@ export function lintLeaks(src, filename = '') {
   // anyway, at the source's own note position, so adjacency means nothing
   // there; in a Practice group the item above is the last thing read.
   const isKnowledgeCheck = /knowledge-check-\d+-\d+\.md$/.test(filename);
-  const practiceHeading = /^## Practice[ \t]*$/m.exec(text);
-  const practiceStart = isKnowledgeCheck ? -1 : (practiceHeading?.index ?? Infinity);
-  const practiceEnd = (() => {
-    if (!practiceHeading || isKnowledgeCheck) return text.length;
-    const after = practiceHeading.index + practiceHeading[0].length;
-    const next = /^## /m.exec(text.slice(after));
-    return next ? after + next.index : text.length;
-  })();
+  // A Chapter Review page's block is its two problem headings (graded-block.mjs).
+  const [practiceStart, practiceEnd] = isKnowledgeCheck ? [-1, text.length] : (gradedBlock(text) ?? [Infinity, text.length]);
   const inPractice = (index) => index > practiceStart && index < practiceEnd;
 
   // ---- "Type a fraction as 1/2." never on an expression in a variable ------
@@ -2027,7 +2028,7 @@ export function lintLeaks(src, filename = '') {
     // section meant, never to the chapter's landing (10.1's "[chapter on
     // chemical bonding and molecular geometry](/…/07-…/)").
     // Page and link are both the page's own book's.
-    if (sectionOfPage(filename) !== null) {
+    if (sectionOfPage(filename) !== null || isChapterReview) {
       for (const hit of chapterLandingLinks(text, bookProfileOf(filename))) {
         err(hit.index, `the link [${hit.written}](${hit.target}) goes to a chapter's landing — resolve the reference to the section meant and link that section, ${physics ? '"the chapter on vectors ([Section 2.1 Scalars and Vectors](…))"' : '"the chapter on thermochemistry ([Section 5.3 Enthalpy](…))"'} (playbook, page-skeleton rule 9)`);
       }
@@ -2120,13 +2121,18 @@ export function lintLeaks(src, filename = '') {
   // Physics: the named Chemistry lints ruled `on` for it (physics-rulings.mjs).
   if (physics) {
     for (const [lints, on] of chemistryLintRegistries()) {
-      for (const name of on) if (runsOnPhysics(name)) for (const hit of lints[name](text, items, filename)) err(hit.index, hit.message);
+      for (const name of on) if (runsOnPhysics(name) && (!isChapterReview || runsOnReviewPage(name))) for (const hit of lints[name](text, items, filename)) err(hit.index, hit.message);
     }
+    // A Chapter Review page's own form, and its landing's bullet (physics-review.mjs).
+    for (const lint of Object.values(REVIEW_LINTS)) for (const hit of lint(text, items, filename)) err(hit.index, hit.message);
   }
+
+  // The titled box (every book), and Physics' box counts and value of g (physics-boxes.mjs).
+  for (const hit of physicsBoxHits(text, items, filename)) err(hit.index, hit.message);
 
   // What two items or two pages of one book say differently, and the closing
   // of an angle and of a value measured on a drawing (consistency.mjs).
-  for (const [name, lint] of Object.entries(CONSISTENCY_LINTS)) if (consistencyRuns(name, book)) for (const hit of lint(text, items, filename)) err(hit.index, hit.message);
+  for (const [name, lint] of Object.entries(CONSISTENCY_LINTS)) if (consistencyRuns(name, book) && (!isChapterReview || runsOnReviewPage(name))) for (const hit of lint(text, items, filename)) err(hit.index, hit.message);
 
   // The 17.5–17.7 lints that read every book's page (chemistry-ch17b.mjs).
   for (const name of CH17B_LINTS_EVERY_BOOK) for (const hit of CH17B_LINTS[name](text, items, filename)) err(hit.index, hit.message);

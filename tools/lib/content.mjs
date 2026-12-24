@@ -233,6 +233,7 @@ export const PAIRED_SHORTCODES = Object.freeze({
   mediafigure: true,
   followup: true,
   equationbox: true,
+  titledbox: true,
 });
 
 /**
@@ -255,6 +256,8 @@ export const SHORTCODE_PARAMS = Object.freeze({
   followup: new Set(),
   // A boxed equation: display equations and nothing else, no params.
   equationbox: new Set(),
+  // A boxed law or definition: the source's title, and its body.
+  titledbox: new Set(['title']),
 });
 
 /**
@@ -267,7 +270,7 @@ export const SHORTCODE_PARAMS = Object.freeze({
 export const KEY_PARAMS = Object.freeze(new Set(['answer', 'answerIndex', 'accept', 'hint', 'answerDisplay']));
 export const NON_KEY_PARAMS = Object.freeze(new Set([
   'question', 'answerForm', 'answerMode', 'placeholder', 'mode', 'ariaLabel', 'snap',
-  'kind', 'src', 'alt', 'longdesc', 'eager',
+  'kind', 'src', 'alt', 'longdesc', 'eager', 'title',
 ]));
 
 /**
@@ -283,9 +286,10 @@ export const KEYED_INNER = Object.freeze({
 
 /**
  * Paired shortcodes whose inner content is other ITEMS, each a shortcode of
- * its own: `maskKeys` masks through them.
+ * its own: `maskKeys` masks through them. A `titledbox` holds prose and
+ * displays; it is here so that an item set in one by mistake is masked too.
  */
-export const WRAPPER_SHORTCODES = Object.freeze(new Set(['followup']));
+export const WRAPPER_SHORTCODES = Object.freeze(new Set(['followup', 'titledbox']));
 
 /**
  * Iterate every `{{< name … >}}` shortcode in `src`.

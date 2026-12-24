@@ -8982,3 +8982,72 @@ test('the near-miss sentence names the kind of value the page\'s book has in its
   assert.equal(near({ tableExample: '' }), near(), 'a page that names none');
   assert.equal(near({ tableExample: 'a constant from a table of this book' }), `${NEAR_MISS_FEEDBACK} If you looked up a value, such as a constant from a table of this book, use every digit the table prints.`);
 });
+
+test('a unit after an expression in letters is `unit` (Physics 1, a function of time)', () => {
+  const R = String.raw;
+  const real = { variables: 'real', question: 'Enter the velocity $v(t)$ in meters per second, as an expression in $t$.' };
+  const velocity = '10-4t';
+  gradesAs([
+    [velocity, velocity, real, 'correct'],
+    // The question names the unit, so any unit is told to go, as after a number.
+    ...['(10-4t) m/s', '10-4t m/s', R`(10-4t)\text{m/s}`, R`(10-4t)\ \text{m/s}`, R`(10-4t)\frac{m}{s}`, '(10-4t)m/s^2', '(10-4t)m/s²', '(10-4t) km/h', '(10-4t) m',
+      '(10-4t) s', '(10-4t) N', '(10-4t) J', '(10-4t) W', '(10-4t) Pa', '(10-4t) Hz', '(10-4t) rad', '(10-4t) rad/s', '(10-4t) cm', '(10-4t) km', '(10-4t) kg',
+      R`(10-4t) N\cdot m`, '(10-4t) kg m/s', R`(10-4t) kg\cdot m/s`, R`(10-4t) kg\cdot\frac{m}{s}`, '(10-4t) m s^{-1}', R`(10-4t)\text{ meters per second}`,
+      // As the field sends a typed slash.
+      R`\frac{\left(10-4t\right)m}{s}`, R`10-\frac{4tm}{s}`, R`\frac{\left(10-4t\right)\mathrm{km}}{h}`,
+      'v(t)=(10-4t) m/s', R`v=\frac{(10-4t)m}{s}`, '(-4t+10) m/s', '2(5-2t) m/s'].map((typed) => [typed, velocity, real, 'unit']),
+    // Wrong without its unit, or no unit at all.
+    ...['(10-5t) m/s', '(10-5t) kg', R`\frac{(10-5t)m}{s}`, '(10-4T) m/s', '10m/s-4tm/s^2', '(10-4t)t', '(10-4t)x', '(10-4t)/s', R`\frac{10-4t}{s}`].map((typed) => [typed, velocity, real, 'incorrect']),
+    [R`(\frac{5}{2}t^2-\frac{5}{3}t^3) m`, R`\frac{5}{2}t^{2}-\frac{5}{3}t^{3}`, real, 'unit'],
+    ['20.0(1-e^{-0.01t}) m/s', '20.0(1-e^{-0.01t})', real, 'unit'],
+    [R`-1.05\sin\frac{(0.52t)m}{s}`, R`-1.05\sin(0.52t)`, real, 'unit'],
+    ['(10-4t) m/s', velocity, { question: 'Enter $v(t)$ in m/s.' }, 'unit'],
+    // No unit named for the answer: no unit reading, as before.
+    ['(10-4t) m/s', velocity, { variables: 'real' }, 'incorrect'],
+    ['(10-4t) m/s', velocity, { question: 'Enter $v(t)$ as an expression in $t$, with $t$ in seconds.' }, 'incorrect'],
+    // A raised or lowered letter is no unit.
+    ...['x^m', 'x^{m}', 'x_m', 'x_{m}'].map((typed) => [typed, 'x', real, 'incorrect']),
+  ]);
+});
+
+test('a letter the key or the question has is never read as a unit', () => {
+  const R = String.raw;
+  const asked = (question) => ({ variables: 'real', question: `${question} Enter it in newtons.` });
+  gradesAs([
+    ['mg', 'mg', {}, 'correct'],
+    ['mg m', 'mg', {}, 'incorrect'],
+    ['mg g', 'mg', {}, 'incorrect'],
+    ['mg N', 'mg', asked(R`Enter the force in newtons, in terms of $m$ and $g$.`), 'unit'],
+    ['mg N', 'mg', asked(R`The normal force $N$ balances the weight. Enter it in terms of $m$ and $g$.`), 'incorrect'],
+    [R`mg\text{ N}`, 'mg', asked(R`The normal force $N$ balances the weight.`), 'unit'],
+    [R`mg\sin\theta m`, R`mg\sin\theta`, {}, 'incorrect'],
+    [R`mg\sin\theta s`, R`mg\sin\theta`, asked(R`The block slides a distance $s$ down the incline.`), 'incorrect'],
+    [R`\frac{J}{m} W`, R`\frac{J}{m}`, asked(R`An impulse $J$ acts on a crate of weight *W* and mass $m$.`), 'incorrect'],
+    [R`\frac{J}{m}J`, R`\frac{J}{m}`, {}, 'incorrect'],
+    // A unit printed in the question is no letter of it, and m/s is a unit where only m is a mass.
+    ['(10-4t) m', '10-4t', asked(R`$x(t)=(10-4t)\ \text{m}$`), 'unit'],
+    ['at m/s', 'at', asked(R`A crate of mass $m$ starts from rest.`), 'unit'],
+    ['2x m', '3x', { accept: '2x;;m' }, 'incorrect'],
+  ]);
+});
+
+test('a unit after a vector of functions, and after a vector the field has put over a slash', () => {
+  const R = String.raw;
+  const key = R`\langle 8.0t,0,6.0t^{2}\rangle`;
+  gradesAs([
+    ['8ti+6t^2k', key, {}, 'correct'],
+    ...['(8ti+6t^2k) m/s', '<8t,0,6t^2> m/s', '8ti+6t^2k m/s', R`\frac{\left(8ti+6t^2k\right)m}{s}`, R`v(t)=\frac{(8ti+6t^2k)m}{s}`].map((typed) => [typed, key, {}, 'unit']),
+    ...['(8ti+6t^2j) m/s', R`\frac{(8ti+6t^2j)m}{s}`, R`8ti+\frac{6t^2km}{s}`].map((typed) => [typed, key, {}, 'incorrect']),
+    [R`\frac{(10i+20tj)kgm}{s}`, R`\langle 10,20t\rangle`, {}, 'unit'],
+    [R`\frac{(-5.0i-3.0j)m}{s}`, R`\langle -5.0,-3.0\rangle`, { form: 'sig-figs:2 last-digit:0' }, 'unit'],
+  ]);
+});
+
+test('a true identity in sines and cosines has one verdict on every call', () => {
+  const R = String.raw;
+  const key = R`2\cos(\frac{y}{2})\cos(kx-t+\frac{y}{2})`;
+  for (let i = 0; i < 200; i += 1) {
+    assert.equal(checkAnswer(R`\cos(kx-t)+\cos(kx-t+y)`, key, { variables: 'real' }), 'correct', `call ${i}`);
+    assert.equal(checkAnswer(R`\cos(kx-t)-\cos(kx-t+y)`, key, { variables: 'real' }), 'incorrect', `call ${i}`);
+  }
+});

@@ -4130,7 +4130,7 @@ test('a boxed equation is an equationbox: displays only, and never an info callo
   );
   assert.deepEqual(
     boxed(lintHugo(page(`{{< callout type="info" >}}\n**Newton’s Second Law of Motion**\n\n${display}\n{{< /callout >}}`), SECTION).errors), [],
-    'a titled law with its equation stays a callout',
+    'a titled law is not this rule\'s to refuse (tools/lint/physics-boxes.mjs asks for a titledbox)',
   );
   assert.equal(
     boxed(lintHugo(page(`{{< equationbox >}}\n**Newton’s Second Law of Motion**\n\n${display}\n{{< /equationbox >}}`), SECTION).errors).length, 1,

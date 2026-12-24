@@ -3,7 +3,7 @@
  *
  *   npm run ruling:try -- --page content/…/NN-section.md --fragment <file.md>
  *       [--replace <line>|<from>-<to> …] [--after <line>]
- *   npm run ruling:try -- --module mNNNNN --book physical-sciences/chemistry --fragment <file.md>
+ *   npm run ruling:try -- --module mNNNNN --book physical-sciences/chemistry --fragment <file.md> [--review]
  *   … [--wording '<regex>' …] [--errata '<word>' …]
  *
  * A fragment is a Markdown file holding the item or items as the ruling would
@@ -23,7 +23,9 @@
  * Before the page exists (--module), the fragment is verified as a page of
  * the book would be (findings outside the fragment's own lines — the page
  * shape around it — are left out), each item is judged against the module's
- * keyed units, and the units the fragment covers are named.
+ * keyed units, and the units the fragment covers are named. `--review` says
+ * the fragment is for the Chapter Review page the module belongs to, so it is
+ * judged against the chapter-level problems, and under that page's path.
  *
  * Last line `ruling:try — no new failure` or `ruling:try — N new
  * failure(s)`; exit 1 on a new failure, 2 on a usage error.
@@ -31,9 +33,10 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CHAPTER_REVIEW_FILE } from '../lib/books.mjs';
 import { shortcodes } from '../lib/content.mjs';
 import { KEYED_ONLY_BOOKS, keyedUnits, moduleAliases, printedAbbreviations } from '../lib/keyed-units.mjs';
-import { bundleSourceDirectory, loadSourceLock } from '../lib/openstax-source.mjs';
+import { bundleSourceDirectory, itemPages, loadSourceLock, pageScope } from '../lib/openstax-source.mjs';
 import { verifySection } from './verify-section.mjs';
 import {
   DISCLOSED_DEVIATIONS, ELEMENT_DATA_BOOKS, gateState, judgeKeyedSortbins, judgeKeyedUnit, judgeSectionPage,
@@ -46,7 +49,7 @@ export const REPO = fileURLToPath(new URL('../../', import.meta.url));
 const ITEM_KINDS = ['fillin', 'textin', 'multiplechoice', 'sortbins', 'selfcheck'];
 const ERRATA = 'docs/openstax-errata.md';
 const USAGE = `usage: npm run ruling:try -- --page <content/…/page.md> --fragment <file.md> [--replace <line>|<from>-<to> …] [--after <line>]
-       npm run ruling:try -- --module <mNNNNN> --book <shelf/book> --fragment <file.md>
+       npm run ruling:try -- --module <mNNNNN> --book <shelf/book> --fragment <file.md> [--review]
        … [--wording '<regex>' …] [--errata '<word>' …]`;
 
 export class UsageError extends Error {}
@@ -62,6 +65,7 @@ export function parseArgs(argv) {
     if (!token.startsWith('--')) throw new UsageError(`unexpected argument ${JSON.stringify(token)}`);
     const eq = token.indexOf('=');
     const flag = eq === -1 ? token.slice(2) : token.slice(2, eq);
+    if (token === '--review') { options.review = true; continue; }
     if (!repeatable.has(flag) && !single.has(flag)) throw new UsageError(`unknown flag --${flag}`);
     let value = eq === -1 ? argv[i += 1] : token.slice(eq + 1);
     if (value === undefined) throw new UsageError(`--${flag} needs a value`);
@@ -70,6 +74,7 @@ export function parseArgs(argv) {
     else options[flag] = value;
   }
   if (options.page && options.module) throw new UsageError('--page and --module are two modes: give one');
+  if (options.review && !options.module) throw new UsageError('--review goes with --module: a page that exists is read as what it is');
   if (options.fragment && !options.page && !options.module) throw new UsageError('a fragment needs --page or --module');
   if (options.module && !options.book) throw new UsageError('--module needs --book <shelf/book>');
   if (!options.fragment && (options.replace.length || options.after)) throw new UsageError('--replace and --after need --fragment');
@@ -107,7 +112,8 @@ export function itemSpans(markdown) {
  * first line (or a range of first lines); the fragment stands where the
  * first of them stood. `after` puts it after the item that starts at that
  * line (else after the line). With neither, it closes the last Practice
- * group (before the attribution footer's `---`).
+ * group (before the attribution footer's `---`), or on a Chapter Review page
+ * the last group of problems.
  */
 export function buildTrial(pageText, fragmentText, { replace = [], after = null } = {}) {
   const pageLines = pageText.split('\n');
@@ -138,8 +144,8 @@ export function buildTrial(pageText, fragmentText, { replace = [], after = null 
     const end = span ? span.end : line;
     at = end;
   } else {
-    const practice = pageLines.findIndex((line) => /^##[ \t]+Practice\b/.test(line));
-    if (practice === -1) throw new UsageError('the page has no `## Practice` heading to append to: give --after or --replace');
+    const practice = pageLines.findLastIndex((line) => /^##[ \t]+(?:Practice|Additional problems|Challenge problems)\b/.test(line));
+    if (practice === -1) throw new UsageError('the page has no `## Practice` heading (nor a Chapter Review page\'s problems) to append to: give --after or --replace');
     let end = pageLines.findIndex((line, index) => index > practice && (/^##[ \t]/.test(line) || /^---[ \t]*$/.test(line)));
     if (end === -1) end = pageLines.length;
     while (end > practice + 1 && !pageLines[end - 1].trim()) end -= 1;
@@ -281,7 +287,7 @@ function tryOnPage(repo, options, report) {
   if (practiceCount(before.facts) !== practiceCount(after.facts)) report.say(`  practice items ${practiceCount(before.facts)} → ${practiceCount(after.facts)}`);
 
   const fragmentItems = pageItems(trial.text).filter((item) => trial.origin[item.line - 1]?.from === 'fragment');
-  const section = sourceMap(repo).sections.find((entry) => entry.localPath === localPath);
+  const section = itemPages(sourceMap(repo)).find((entry) => entry.localPath === localPath);
 
   // 2 and 3. the source gates
   if (!section) {
@@ -301,7 +307,7 @@ function tryOnPage(repo, options, report) {
       const keyRemoves = added(failureKey(tried, trial.origin), failureKey(base, pageOrigin));
       report.newFailures += keyAdds.length;
       report.say(`source-keys gate (${section.moduleId}, DISCLOSED_DEVIATIONS read): ${keyAdds.length} failure(s) added, ${keyRemoves.length} removed`);
-      const units = KEYED_ONLY_BOOKS.includes(section.book) ? keyedUnits(xml, { linked: linkedModule }) : null;
+      const units = KEYED_ONLY_BOOKS.includes(section.book) ? keyedUnits(xml, { linked: linkedModule, scope: pageScope(section) }) : null;
       const judgeOptions = {
         aliases: units ? moduleAliases(xml) : [], abbreviations: units ? printedAbbreviations(xml) : [],
         elements: ELEMENT_DATA_BOOKS.includes(section.book) ? loadElements(repo) : null, file: section.localPath,
@@ -375,15 +381,15 @@ function tryBeforePage(repo, options, report) {
   const bookName = options.book.split('/').pop();
   const book = map.books[bookName];
   if (!book || book.contentPath !== `content/${options.book}`) throw new UsageError(`--book ${options.book}: no such book in data/openstax/source-map.json`);
-  const mapped = map.sections.find((entry) => entry.moduleId === options.module);
+  const mapped = (options.review ? map.reviews : map.sections).find((entry) => entry.moduleId === options.module);
   const section = mapped ?? {
-    localPath: `${book.contentPath}/99-ruling-try/99-ruling-try.md`, bundle: book.bundle, book: bookName,
-    moduleId: options.module, sourceSection: '?',
+    localPath: `${book.contentPath}/99-ruling-try/${options.review ? CHAPTER_REVIEW_FILE : '99-ruling-try.md'}`, bundle: book.bundle, book: bookName,
+    moduleId: options.module, sourceSection: '?', ...(options.review ? { sourceChapter: '99' } : {}),
   };
   const fragmentText = readFileSync(path.resolve(options.fragment), 'utf8').replace(/\n+$/, '');
   // The fragment inside the least page shape the lints read; findings outside
   // the fragment's own lines are that shape's, and are left out.
-  const head = ['---', 'title: "ruling:try"', '---', '', '## Practice', '', '### ruling:try', ''];
+  const head = ['---', 'title: "ruling:try"', '---', '', ...(options.review ? ['## Additional problems', ''] : ['## Practice', '', '### ruling:try', ''])];
   const page = [...head, fragmentText, ''].join('\n');
   const origin = page.split('\n').map((_, index) => (index >= head.length && index < head.length + fragmentText.split('\n').length
     ? { from: 'fragment', line: index - head.length + 1 } : { from: 'shape', line: index + 1 }));
@@ -411,7 +417,7 @@ function tryBeforePage(repo, options, report) {
   judgeSectionPage(state, section, page, xml);
   report.newFailures += state.failures.length;
   report.say(`source-keys gate (${options.module}, DISCLOSED_DEVIATIONS read; register and stale entries not judged without the page): ${state.failures.length} failure(s)`);
-  const units = KEYED_ONLY_BOOKS.includes(section.book) ? keyedUnits(xml, { linked: linkedModule }) : null;
+  const units = KEYED_ONLY_BOOKS.includes(section.book) ? keyedUnits(xml, { linked: linkedModule, scope: pageScope(section) }) : null;
   const judgeOptions = {
     aliases: units ? moduleAliases(xml) : [], abbreviations: units ? printedAbbreviations(xml) : [],
     elements: ELEMENT_DATA_BOOKS.includes(section.book) ? loadElements(repo) : null, file: section.localPath,
@@ -422,7 +428,7 @@ function tryBeforePage(repo, options, report) {
     return `${label(origin[item.line - 1])} ${item.type}${item.form ? ` (${item.form})` : ''}: ${short(outcomeAt(state, section.localPath, item.line), 150)} — ${exercise ? `paired with ${exercise}` : 'no keyed unit'}`;
   }), 10);
   report.list(state.failures.filter((entry) => !entry.line).map((entry) => `+ ${short(entry.detail.split('\n')[0], 200)}`), 3);
-  const judged = coverage(page, sourceExercises(xml), { keyedOnly: KEYED_ONLY_BOOKS.includes(section.book) });
+  const judged = coverage(page, sourceExercises(xml, { scope: pageScope(section) }), { keyedOnly: KEYED_ONLY_BOOKS.includes(section.book) });
   const rows = judged.filter((row) => ['rendered', 'folded', 'graded-il'].includes(row.status));
   // A unit an item of the fragment reads as its own, still owed an item of its own kind.
   const partly = judged.filter((row) => row.status === 'missing' && row.detail);

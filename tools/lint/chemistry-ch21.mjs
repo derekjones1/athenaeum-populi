@@ -16,6 +16,7 @@ import { blankPreservingOffsets } from '../lib/content.mjs';
 import { loadElements } from '../lib/elements.mjs';
 import { BOOK_PROFILES, bookAppendixUrl, bookContentRoot, bookProfileOf, bookUrlPattern, chaptersOfBook, linkedBookFile } from '../lib/books.mjs';
 import { asPrinted } from './chemistry-ch18.mjs';
+import { gradedBlock, gradedGroupStarts } from './graded-block.mjs';
 import { unresolvedReferences } from './chemistry-notation.mjs';
 
 /* ---------------------------------------------------------------------------
@@ -416,11 +417,9 @@ export function keyTermAliasBeforeDash(text) {
  */
 const practiceGroups = (text, items) => {
   const src = String(text);
-  const start = /^## Practice[ \t]*$/m.exec(src);
-  if (!start) return [];
-  const rest = src.slice(start.index + start[0].length);
-  const end = start.index + start[0].length + (/^## /m.exec(rest)?.index ?? rest.length);
-  const cuts = [start.index, ...[...src.slice(start.index, end).matchAll(/^### /gm)].map((m) => start.index + m.index), end];
+  const block = gradedBlock(src);
+  if (!block) return [];
+  const cuts = [...new Set([block[0], ...gradedGroupStarts(src), block[1]])];
   return cuts.slice(0, -1).map((from, i) => items.filter((item) => item.index >= from && item.index < cuts[i + 1])).filter((group) => group.length > 1);
 };
 const recallWords = (item) => {

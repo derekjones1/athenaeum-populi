@@ -49,3 +49,12 @@ test('the numbers among them get in Node the verdict they are to get on the page
     for (const { keys, expect } of shapeVariants(key, { form })) assert.equal(checkAnswer(keys, key, { form }), expect, `${key}: ${keys}`);
   }
 });
+
+test('a function whose closing names its unit is typed with the unit after it', () => {
+  const closing = 'Enter the velocity $v(t)$ in meters per second, as an expression in $t$.';
+  assert.deepEqual(typed('10-4t', { closing }), [['(10-4t)m/s', 'unit']]);
+  assert.equal(checkAnswer('(10-4t)m/s', '10-4t', { variables: 'real', question: closing }), 'unit');
+  // No unit named, or the unit's letter is one of the key's.
+  assert.deepEqual(typed('A+B', { closing: 'Enter the magnitude in terms of $A$ and $B$.' }), []);
+  assert.deepEqual(typed('mt', { closing: 'Enter the position in meters.' }), []);
+});

@@ -115,12 +115,14 @@ playbooks'. What follows is what they do not print or what goes wrong.
    subscript, and sign.
 5. **Feature boxes** as callouts: `**Interactive**` ("Interactive boxes and
    simulations" of `physics.md`: the link on the noun phrase that names the
-   destination, never an embedded frame), `**Problem-Solving Strategy**`
-   with its title in italics, and a titled law or definition under its own
-   title. A boxed equation (`equation-callout`) is an `equationbox`:
-   `{{< equationbox >}}`, the `$$…$$` display or displays the source boxes,
-   and `{{< /equationbox >}}`, in mid-sentence too, and nothing else inside
-   (lint; an info callout holding only a display is refused).
+   destination, never an embedded frame), `**Problem-Solving Strategy**` with
+   its title in italics. A titled law or definition is a `titledbox`: `{{<
+   titledbox title="…" >}}` with the source's title, the note's paragraphs and
+   displays, and `{{< /titledbox >}}` (lint; an info callout under such a
+   title is refused). A boxed equation (`equation-callout`) is an
+   `equationbox`: `{{< equationbox >}}`, the `$$…$$` display or displays the
+   source boxes, and `{{< /equationbox >}}`, in mid-sentence too, and nothing
+   else inside (lint; an info callout holding only a display is refused).
 6. **Questions are in line** (`physics.md`, "Decided", 1). A worked example
    is prose at its source position. A Check Your Understanding is the
    interactive item or items its keyed answer's shape calls for, at ITS
@@ -179,6 +181,49 @@ playbooks'. What follows is what they do not print or what goes wrong.
    wait for the Chapter Review page (`physics.md`, "Decided", 4). If your
    module holds them, leave them out and count them in your report.
 
+## 3a. If your page is the Chapter Review page
+
+`chapter-review.md` is the chapter's last page. Everything in this brief about
+items, hints, closings, figures, links, Source notes, and the footer holds on
+it. Only this differs:
+
+1. **Your material**: `python3 tools/source/physics-prep.py review <chapter>`
+   prints the rows, the problems with their source keys, their images, the
+   problems that lean on another one, and the counts for your footer.
+2. **The frontmatter**: `title: Chapter N Review`; `source_review: "N"`,
+   quoted, and no `source_section`; `weight` as the prep tool prints it; a
+   description ending "— adapted from OpenStax University Physics Volume 1,
+   Chapter N."
+3. **The lead paragraph**, word for word: "This page holds the key equations
+   of Chapter N and the problems the book sets on the chapter as a whole. The
+   summary, key terms, and practice of each section are on that section’s
+   page."
+4. **The headings**: `## Key equations`, `## Additional problems`, `##
+   Challenge problems`, in that order, each only where the chapter has the
+   material. No `###`, no callout, no Summary, Key terms, or Practice.
+5. **`## Key equations`** is the output of `node
+   tools/source/appendix-draft.mjs --book physics-1 --key-equations N`, pasted
+   as printed. One source row is one page row, and a stacked cell stays one
+   cell. Compare each row with the raw CNXML; a wrong row in the source is
+   corrected with a Source note under the table.
+6. **The problems** stand in the source's order, every keyed one, and nothing
+   is added: no filler, no floor, no graph question of your own. Make a
+   fill-in of every part that can be one, and use another kind only where the
+   answer is not a number, a vector, or an expression.
+7. **A problem that says "the preceding problem"** restates that problem's
+   data in its own stem, never its answer, whether or not the preceding one is
+   on the page. The footer says so.
+8. **A reference to a section** is a link, since the page is in no section.
+9. **The footer** opens "This chapter review is adapted from [University
+   Physics Volume 1, Chapter N: <chapter
+   title>](https://openstax.org/books/university-physics-volume-1/pages/N-key-equations)
+   by …". Its census: how many key equations, set as a table; how many
+   Additional and Challenge Problems, as how many items of each kind; how many
+   without a printed answer omitted; then the clauses the page earns.
+
+`tools/fixtures/physics-review-specimen.md` is a sound page in this form, with
+four problems.
+
 ## 4. The exercises — what bites
 
 - **The form follows the keyed answer's shape, a fill-in first**
@@ -234,6 +279,9 @@ playbooks'. What follows is what they do not print or what goes wrong.
 - **Symbolic answers**: no `answerForm` unless the stem asks a form, the
   closing naming the letters. The book's variables run over every real.
   A proof is a `selfcheck` whose model answer is the argument.
+- A function of time or of a place is the `function-of-time` row: one fill-in,
+  exact coefficients, the unit named in the closing; a coefficient that must
+  be rounded is its own fill-in and is ruled by the parent.
 - **The closing sentences** in `physics.md`'s rows are used word for word,
   the noun and unit the item's. Report each item where one is false,
   awkward, or silent, with the sentence you would write.
@@ -267,6 +315,12 @@ playbooks'. What follows is what they do not print or what goes wrong.
   carries the one clause that section gives. List every one in your ledger
   under "Figures only" (item, stem's data, your key, source's print) and give
   the count in your report.
+- **A key that needs $g$** (`physics.md`, "The value of $g$"): where the stem,
+  its figure, and what the item repeats print no value, add
+  `Use $g$ = 9.80 m/s².` before "Enter …" and compute with 9.80, three
+  figures. A stem that prints a value keeps it. An item whose key is 9.8 or
+  9.80 takes no sentence and is reported. List every item that carries the
+  sentence, with the value the source's working used.
 - **Run the arithmetic yourself** (`python3 -c`), from the stem's numbers
   and the page's own constants, before you look at the source key; record
   both in your ledger. For a vector, compute every component, its sign, and

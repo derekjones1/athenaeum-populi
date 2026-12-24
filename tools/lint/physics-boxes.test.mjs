@@ -1,0 +1,198 @@
+/**
+ * The titled box, the box counts of a Physics footer, and the sentence that
+ * gives the value of g (physics-boxes.mjs). The defects are also planted in a
+ * whole page in physics-specimen.test.mjs.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { shortcodes, walkMarkdown, maskCode, maskKeys } from '../lib/content.mjs';
+import { lintHugo } from './lints.mjs';
+import { lintLeaks } from './lints-leaks.mjs';
+import { GRAVITY_CLAUSE, GRAVITY_SENTENCE, physicsBoxHits } from './physics-boxes.mjs';
+
+const SECTION = 'content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md';
+const KC = 'content/physical-sciences/physics-1/knowledge-check-01-04.md';
+const CHEMISTRY = 'content/physical-sciences/chemistry/09-gases/01-gas-pressure.md';
+const MATH = 'content/math/calculus-volume-1/01-functions-and-graphs/01-review-of-functions.md';
+
+const KINDS = ['fillin', 'multiplechoice', 'textin', 'selfcheck'];
+const itemsOf = (text) => KINDS.flatMap((kind) => [...shortcodes(text, kind)].map((sc) => ({ kind, ...sc })));
+const hits = (text, filename = SECTION) => physicsBoxHits(text, itemsOf(text), filename).map((hit) => hit.message);
+const one = (messages, pattern, what) => {
+  assert.equal(messages.length, 1, `${what}: ${JSON.stringify(messages)}`);
+  assert.match(messages[0], pattern, what);
+};
+
+const LAW = '$$\\vec{\\mathbf{a}} = \\frac{\\vec{\\mathbf{F}}_{\\text{net}}}{m}$$';
+const box = (title, body = `The acceleration of a system is proportional to the net external force.\n\n${LAW}`) => `{{< titledbox${title === null ? '' : ` title="${title}"`} >}}\n${body}\n{{< /titledbox >}}\n`;
+const callout = (body) => `{{< callout type="info" >}}\n${body}\n{{< /callout >}}\n`;
+const footer = (changes) => `\n---\n\n<small>This section is adapted from [University Physics Volume 1](https://openstax.org). Changes: ${changes}.</small>\n`;
+
+test('a titled box holds what the source boxes: a title, and prose, displays, or both', () => {
+  assert.deepEqual(hits(box('Newton’s Second Law of Motion')), []);
+  assert.deepEqual(hits(box('Summary of Kinematic Equations (constant $a$)', LAW)), [], 'a title with math, and displays only');
+  assert.deepEqual(hits(box('Independence of Motion', 'Motion along one axis is independent of motion along another.')), [], 'prose only');
+  assert.deepEqual(hits(box('Weight', '**Weight** is the gravitational force on a mass.')), [], 'a body may open with its term in bold');
+});
+
+test('a titled box with no title, no body, or a callout\'s title is refused on every book', () => {
+  for (const page of [SECTION, CHEMISTRY, MATH]) {
+    one(hits(box(null), page), /missing non-empty `title`/, 'no title');
+    one(hits(box(' '), page), /missing non-empty `title`/, 'a blank title');
+    one(hits(box(null, LAW), page), /with no title is an `equationbox`/, 'displays with no title');
+    one(hits(box('Weight', ''), page), /the box is empty/, 'no body');
+  }
+  one(hits(box('Interactive')), /is no law or definition/, 'Interactive');
+  one(hits(box('Problem-Solving Strategy: Newton’s Laws')), /is no law or definition/, 'Problem-Solving Strategy');
+  one(hits(box('By the end of this section, you will be able to:')), /is no law or definition/, 'the objectives');
+  one(hits(box('Weight in $N')), /nothing closes/, 'a stray dollar');
+  one(hits(box('Weight', `**Weight**\n\n${LAW}`)), /opens with the title "Weight" again/, 'the title twice');
+});
+
+test('the shared shortcode rules read a titled box, and an item set in one is masked', () => {
+  assert.ok(lintHugo(`# T\n\n${box('Weight').replace('title=', 'kind="law" title=')}`, SECTION).errors.some((e) => /titledbox does not take "kind"/.test(e)));
+  assert.ok(lintHugo('# T\n\n{{< titledbox title="Weight" >}}\nWeight.\n', SECTION).errors.some((e) => /titledbox … >\}\} is never closed/.test(e)));
+  const masked = maskKeys(box('Weight', 'Weight.\n\n{{< fillin question="What is the weight?" answer="31.4159" hint="Multiply." >}}'));
+  assert.doesNotMatch(masked, /31\.4159/);
+  assert.match(masked, /title="Weight"/, 'a title is no key');
+});
+
+test('on a Physics section a boxed law is not a callout; the boxes that stay callouts pass', () => {
+  one(hits(callout(`**Newton’s Second Law of Motion**\n\n${LAW}`)), /write `\{\{< titledbox title="Newton’s Second Law of Motion" >\}\}`/, 'a bold line');
+  one(hits(callout('**Weight.** The gravitational force on a mass is its weight.')), /titled "Weight\."/, 'a bold run-in title');
+  for (const sound of [
+    '**Interactive**\n\nVisit [this simulation](https://openstax.org/l/x) to explore forces.',
+    '**Problem-Solving Strategy**\n\n*Applying Newton’s Laws*\n\n1. Draw a sketch.',
+    '**Problem-Solving Strategy.** *Applying Newton’s Laws*\n\n1. Draw a sketch.',
+    '**Problem-Solving Strategy: Newton’s Laws**\n\n1. Draw a sketch.',
+    '**By the end of this section, you will be able to:**\n\n- Define weight.',
+    '**Weight** and mass are different quantities.',
+  ]) assert.deepEqual(hits(callout(sound)), [], sound.slice(0, 50));
+  assert.deepEqual(hits(callout('**Test yourself on Chapters 1–4.** There are no hints.'), KC), [], 'a Knowledge Check opens with its own');
+  assert.deepEqual(hits(callout('**Link to Learning**\n\nA [video](https://openstax.org/l/x).'), CHEMISTRY), [], 'Chemistry is not read');
+});
+
+test('a Physics footer counts the page\'s boxes, and speaks of none the page lacks', () => {
+  const equation = `{{< equationbox >}}\n${LAW}\n{{< /equationbox >}}\n`;
+  assert.deepEqual(hits(box('A') + footer('its titled box kept as a box with its title')), []);
+  assert.deepEqual(hits(box('A') + box('B') + footer('its two titled boxes kept as boxes with their titles; the figures re-encoded')), []);
+  assert.deepEqual(hits(equation.repeat(6) + footer('the source’s six boxed equations kept in boxes')), []);
+  assert.deepEqual(hits(equation.repeat(12) + footer('its 12 boxed equations\nkept in boxes')), [], 'digits from 10, over a line break');
+  one(hits(box('A') + box('B') + footer('the figures re-encoded')), /"its two titled boxes kept as boxes with their titles"/, 'no clause');
+  one(hits(box('A') + box('B') + footer('its three titled boxes kept as boxes with their titles')), /the page has 2 `titledbox`/, 'a wrong count');
+  one(hits(equation.repeat(3) + footer('its 3 boxed equations kept in boxes')), /"its three boxed equations kept in boxes"/, 'a digit below ten');
+  one(hits(footer('its two titled boxes kept as boxes with their titles')), /the page has no `titledbox`/, 'boxes the page lacks');
+  one(hits(footer('its boxed equation kept in a box')), /the page has no `equationbox`/, 'an equation box the page lacks');
+  assert.deepEqual(hits(box('A') + footer('none'), CHEMISTRY), [], 'a Physics rule');
+});
+
+const NAMED = footer(GRAVITY_CLAUSE);
+const fillin = (question, answer = '49.0', rest = 'answerForm="sig-figs:3 last-digit:0"') => `{{< fillin question="${question}" answer="${answer}" ${rest} hint="Weight is mass times $g$." >}}\n`;
+const WEIGH = 'What is the weight of a 5.00-kg block?';
+const ENTER = 'Enter the weight in newtons.';
+
+test('the sentence that gives g passes in its one form, before the closing', () => {
+  assert.equal(GRAVITY_SENTENCE, 'Use $g$ = 9.80 m/s².');
+  assert.deepEqual(hits(fillin(`${WEIGH} ${GRAVITY_SENTENCE} ${ENTER}`) + NAMED), []);
+  assert.deepEqual(hits(`{{< multiplechoice question="Which block weighs more than 50 N? ${GRAVITY_SENTENCE}" answer="the 6-kg block" >}}\nthe 5-kg block\nthe 6-kg block\n{{< /multiplechoice >}}\n${NAMED}`), []);
+  assert.deepEqual(hits(`{{< selfcheck question="Sketch the weight of a 5.00-kg block. ${GRAVITY_SENTENCE}" >}}\nAn arrow.\n===CHECKS===\nan arrow\n{{< /selfcheck >}}\n${NAMED}`), []);
+  // A text-in refuses `$` math (lints.mjs), so its letter is italic.
+  assert.deepEqual(hits(`{{< textin question="Which unit has the weight of the block? Use *g* = 9.80 m/s²." answer="newton" >}}\n${NAMED}`), []);
+  // 15.6's pendulum: the Moon's value is in the stem and the key needs Earth's too.
+  assert.deepEqual(hits(fillin(`Find the ratio of the new/old periods of a pendulum if the pendulum were transported from Earth to the Moon, where the acceleration due to gravity is 1.63 m/s². ${GRAVITY_SENTENCE} Enter the ratio.`, '2.45') + NAMED), []);
+});
+
+test('a stem that prints its own value, or speaks of g without giving it, is left alone', () => {
+  for (const stem of [
+    'What is its average acceleration in multiples of $g$ (9.80 m/s²)?',
+    'Find the acceleration in multiples of $g$, where $g$ = 9.80 m/s².',
+    'What is the scale reading at the pole? Assume that $g$ = 9.83 m/s² at the pole.',
+    'If the acceleration of gravity on Mars is 3.7 m/s², what is the range of the ball?',
+    'Let $g$ be the acceleration due to gravity, and take $g$ as constant. What is the speed?',
+    'Use a mass of 9.80 g of water. What is its volume?',
+    'A ball leaves at 9.80 m/s. What is its height?',
+  ]) assert.deepEqual(hits(fillin(`${stem} Enter the number.`)), [], stem);
+});
+
+test('any other form of the added sentence is refused', () => {
+  for (const wrong of [
+    'Use $g$ = 9.8 m/s².',
+    'Use $g$ = 9.81 m/s².',
+    'Use $g = 9.80\\ \\text{m/s}^2$.',
+    'Use $g = 9.80$ m/s².',
+    'Use $g$ = 9.80 m/s^2.',
+    'Use $g$ = 9.80 m/s$^2$.',
+    'Use *g* = 9.80 m/s².',
+    'Use g = 9.80 m/s².',
+    'Use $g$ = 9.80 m/s²',
+    'Use $g$ = 9.80 m/s² for the acceleration due to gravity.',
+    'Use 9.80 m/s² for $g$.',
+    'Use an acceleration due to gravity of 9.8 m/s².',
+    '(Use $g$ = 9.80 m/s².)',
+    'Take $g$ = 9.80 m/s².',
+    'Take $g$ to be 9.80 m/s².',
+    'Let $g$ = 9.80 m/s².',
+    'Assume $g$ = 9.80 m/s².',
+    'Assume that $g = 9.80\\ \\text{m/s}^{2}$.',
+    '$g$ = 9.80 m/s².',
+  ]) one(hits(fillin(`${WEIGH} ${wrong} ${ENTER}`)), /gives the value of g in another form/, wrong);
+  one(hits(`{{< textin question="Which unit? Use $g$ = 9.80 m/s²." answer="newton" >}}\n`), /another form/, 'math in a text-in');
+});
+
+test('the sentence is refused beside another value of g', () => {
+  one(hits(fillin(`${WEIGH} Take $g$ = 9.81 m/s². ${GRAVITY_SENTENCE} ${ENTER}`) + NAMED), /gives the value of g twice/, 'two sentences');
+  for (const own of [
+    'A 5.00-kg block sits where $g$ = 9.83 m/s². What is its weight?',
+    'A 5.00-kg block falls at 9.8 m/s². What is its weight?',
+    'A block hangs where $g = 9.80\\ \\text{m/s}^2$. What is its weight?',
+    'On Mars, the acceleration of gravity is 3.7 m/s². What is the weight of the block?',
+  ]) one(hits(fillin(`${own} ${GRAVITY_SENTENCE} ${ENTER}`) + NAMED), /prints its own value of g/, own);
+});
+
+test('an item whose answer is g takes no sentence: retyping it would pass', () => {
+  const asks = (question, answer, rest) => hits(fillin(`${question.replace('@', GRAVITY_SENTENCE)}`, answer, rest) + NAMED);
+  one(asks('What does the pendulum give? @ Enter the acceleration due to gravity in m/s².', '9.79'), /the item's answer is g itself/, 'it asks for g');
+  one(asks('What is the acceleration at the top of the path? @ Enter the acceleration in m/s².', '9.80'), /prints this item's key/, 'its key is 9.80');
+  one(asks('What is the acceleration at the top of the path? @ Enter the acceleration in m/s².', '-9.8', 'answerForm="sig-figs:2 last-digit:0"'), /prints this item's key/, 'its key is −9.8');
+  one(asks('What is the friction force on the 1.0-kg block? @ Enter the force in newtons.', '9.8', 'answerForm="sig-figs:2 last-digit:0"'), /prints this item's key/, 'a force of 9.8 N, as 5.6 keys');
+  one(asks('What is the acceleration of the ball? @ Enter the acceleration as a vector.', '\\\\langle 0,-9.80\\\\rangle'.replaceAll('\\\\', '\\')), /prints this item's key/, 'a component of its key');
+  assert.deepEqual(asks('A rocket gains 49.0 m/s in one second. @ Enter the acceleration in multiples of $g$.', '5.00'), [], 'multiples of g');
+});
+
+test('the sentence stands before the closing, and last where there is none', () => {
+  one(hits(fillin(`${WEIGH} ${ENTER} ${GRAVITY_SENTENCE}`) + NAMED), /before the closing "Enter …"/, 'after the closing');
+  one(hits(`{{< selfcheck question="${GRAVITY_SENTENCE} Sketch the weight of the block." >}}\nAn arrow.\n===CHECKS===\nan arrow\n{{< /selfcheck >}}\n${NAMED}`), /stands last in the stem of a selfcheck/, 'not last');
+});
+
+test('the footer names the added sentence where an item carries it, and only there', () => {
+  one(hits(fillin(`${WEIGH} ${GRAVITY_SENTENCE} ${ENTER}`) + footer('none')), /the footer does not say so/, 'no clause');
+  one(hits(fillin(`${WEIGH} ${ENTER}`) + NAMED), /no item carries/, 'a clause with no item');
+  assert.deepEqual(hits(fillin(`${WEIGH} Use $g$ = 9.8 m/s². ${ENTER}`), CHEMISTRY), [], 'a Physics rule');
+});
+
+test('a sound Physics page that gives g reports nothing through the whole lint', () => {
+  const specimen = readFileSync(fileURLToPath(new URL('../fixtures/physics-specimen.md', import.meta.url)), 'utf8');
+  const page = 'content/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors.md';
+  const all = (src) => [...lintHugo(src, page).errors, ...lintLeaks(src, page).errors].map((e) => e.replace(/^L\d+: /, ''))
+    .filter((e) => !/at least \d+ are required/.test(e)); // the specimen is a cut, not a section
+  const item = `{{< fillin\n  question="What is the weight of a 5.00-kg block at rest? ${GRAVITY_SENTENCE} ${ENTER}"\n  answer="49.0"\n  answerForm="sig-figs:3 last-digit:0"\n  answerDisplay="$49.0\\ \\text{N}$"\n  hint="An object’s weight is its mass times the acceleration due to gravity."\n>}}\n\n`;
+  const given = specimen
+    .replace('\n---\n\n<small>', () => `\n${item}---\n\n<small>`)
+    .replace('five fill-ins', () => 'six fill-ins')
+    .replace('naming what to enter.</small>', () => `naming what to enter; ${GRAVITY_CLAUSE}.</small>`);
+  assert.ok(given.includes(GRAVITY_CLAUSE) && given.includes(item));
+  const before = new Set(all(specimen));
+  assert.deepEqual(all(given).filter((e) => !before.has(e)), []);
+});
+
+test('the corpus is clean', () => {
+  const root = fileURLToPath(new URL('../../', import.meta.url));
+  const found = [];
+  for (const file of walkMarkdown(`${root}content`)) {
+    const text = maskCode(readFileSync(file, 'utf8'));
+    for (const message of hits(text, file.slice(root.length))) found.push(`${file.slice(root.length)}: ${message}`);
+  }
+  assert.deepEqual(found, []);
+});

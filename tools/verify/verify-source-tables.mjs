@@ -55,9 +55,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
 import { loadElements } from '../lib/elements.mjs';
-import { descendants, loadSourceLock, localName, parseXml } from '../lib/openstax-source.mjs';
+import { KEY_EQUATIONS_CLASS, descendants, loadSourceLock, localName, parseXml } from '../lib/openstax-source.mjs';
 import {
-  mediaStem, moduleTables, pageSkeleton, pageTables, sourceFootnotes, sourceSkeleton,
+  compareLists, mediaStem, moduleTables, pageSkeleton, pageTables, referenceTables, sourceFootnotes, sourceSkeleton,
 } from '../lib/source-tables.mjs';
 import { ELEMENTS_TABLE_TITLE, compareElementsTable } from '../source/elements-table.mjs';
 import { compareConstantsTable, constantDeviations, loadConstants } from '../source/constants-table.mjs';
@@ -184,6 +184,77 @@ export const TABLE_NOTES = Object.freeze({
       ['2.3d', '2.356d', 'erratum 4264 (December 12, 2026): the half-life of neptunium-239 is 2.356 d (ENSDF, IAEA LiveChart), which is 2.4 d at two figures; Section 21.4 of the source prints 2.36 days'],
     ],
   },
+  // Physics 1's seven appendices (December 24, 2026). `splitHeads`,
+  // `headRow`, `summaryRows`, and `lineTables` are read by `referenceTables`
+  // (tools/lib/source-tables.mjs), `lists` by `compareLists`.
+  // Appendix A: the print indents six rows under the row that names them; the
+  // page names the group in each, so a row read or filtered alone is whole.
+  'university-physics-bundle:m58777': {
+    deviations: [
+      ['Line', 'Chargedensity:line', 'the print indents the row under “Charge density:”; the page repeats the group’s name'],
+      ['Surface', 'Chargedensity:surface', 'the print indents the row under “Charge density:”; the page repeats the group’s name'],
+      ['Volume', 'Chargedensity:volume', 'the print indents the row under “Charge density:”; the page repeats the group’s name'],
+      ['Displacement', 'Length:displacement', 'the print indents the row under “Length:”; the page repeats the group’s name'],
+      ['Distance', 'Length:distance', 'the print indents the row under “Length:”; the page repeats the group’s name'],
+      ['Position', 'Length:position', 'the print indents the row under “Length:”; the page repeats the group’s name'],
+      ['N·J/T', 'J/T', 'erratum 5435: a magnetic dipole moment is in N·m/T, which is J/T = A·m², the row’s own base units'],
+      ['pascal(P)=(N/m2)', 'pascal(Pa)=(N/m2)', 'erratum 5436: the symbol of the pascal is Pa'],
+      ['ν', 'v', 'erratum 5437: the symbol of speed is the letter v; the source types the Greek letter nu'],
+    ],
+  },
+  // Appendix B: the lengths and the energies are each one table printed in
+  // two halves, the second under a heading row of its own.
+  'university-physics-bundle:m58615': {
+    splitHeads: true,
+    lineTables: ['Area', 'Volume', 'Acceleration', 'Power', 'Angle'],
+    deviations: [
+      ['9.460×1012', '9.461×1012', 'erratum 5438: a light-year is 9.4607 × 10¹² km'],
+      ['5.259×105', '5.260×105', 'erratum 5439: 365.25 days, the table’s own year, are 525,960 min'],
+      ['6.024×1026', '6.022×1026', 'erratum 5440: 1 kg is 6.022 × 10²⁶ u'],
+      ['6.024×1023', '6.022×1023', 'erratum 5440: 1 g is 6.022 × 10²³ u'],
+      ['ft.lb', 'ft·lb', 'erratum 5444: the foot-pound is a product, ft·lb, as the module prints it under Power'],
+      ['7.779×102', '7.782×102', 'erratum 5441: 1 Btu = 1055.06 J is 778.17 ft·lb; no one Btu fits the source’s row'],
+      ['3.088', '3.087', 'erratum 5455: the table’s calorie, 4.186 J, over 1.35582 J is 3.0874 ft·lb'],
+      ['9.481×10-4', '9.478×10-4', 'erratum 5441: 1 J is 9.478 × 10⁻⁴ Btu of 1055.06 J'],
+      ['9.481×10-11', '9.478×10-11', 'erratum 5441: 1 erg is 9.478 × 10⁻¹¹ Btu of 1055.06 J'],
+      ['8.464×1018', '8.462×1018', 'erratum 5442: 1.35582 J over 1.602177 × 10⁻¹⁹ J is 8.462 × 10¹⁸'],
+      ['=0.02832m3=28.32liters=7.477gallons', '=0.02832m3=28.32liters=7.481gallons', 'erratum 5443: 1 ft³ is 1728 in.³ and a gallon 231 in.³, so 7.481 gallons'],
+      ['=3.788liters', '=3.785liters', 'erratum 5443: a gallon is 231 in.³ = 3.7854 liters'],
+    ],
+  },
+  // Appendix C: 2022 CODATA values, as Chemistry's Appendix D; the rows are
+  // data/physics/constants.json's and the values the one store's.
+  'university-physics-bundle:m58616': { constants: 'physics-1', lineTables: ['Useful combinations of constants for calculations:'] },
+  'university-physics-bundle:m58617': {
+    splitHeads: true,
+    // Erratum 5448: the table's last two rows are only in its text description.
+    summaryRows: [['Neptune', '49,528', '17.15', '1.6'], ['Earth’s Moon', '3476', '0.01', '3.3']],
+    lineTables: ['Other Data:'],
+    deviations: [
+      ['149.6(0.386fromEarth)', '149.6(0.384fromEarth)', 'erratum 5447: the mean distance is 0.3844 million km; the row’s own period gives 0.3845, and Section 13.4 of the source, citing this appendix, uses 384,000 km'],
+    ],
+  },
+  // Appendix E: the geometry table's first row is set as its header, and the
+  // formulas are lists.
+  'university-physics-bundle:m58618': {
+    headRow: true,
+    lists: true,
+    deviations: [
+      ['sin(90^0-θ)=cosθ', 'sin(90°-θ)=cosθ', 'erratum 5449: a raised zero stands for the degree sign'],
+      ['cos(90^0-θ)=sinθ', 'cos(90°-θ)=sinθ', 'erratum 5449: a raised zero stands for the degree sign'],
+      ['tan(90^0-θ)=cotθ', 'tan(90°-θ)=cotθ', 'erratum 5449: a raised zero stands for the degree sign'],
+    ],
+  },
+  // Appendix F: the site's own periodic table and the list of its elements,
+  // as Chemistry's Appendix A.
+  'university-physics-bundle:m58619': { added: [ELEMENTS_TABLE_TITLE], elements: true },
+  'university-physics-bundle:m58620': {
+    unfold: 3,
+    deviations: [
+      ['lota', 'Iota', 'erratum 5453: the name is typed with a lowercase L'],
+      ['ψ', 'Ψ', 'erratum 5454: the capital of psi is Ψ; the source prints the lowercase letter in both columns'],
+    ],
+  },
 });
 
 /** Where a scripted skeleton stands on the line, raised, and lowered, in order: `10^2^3kg` → `·^·`. */
@@ -258,7 +329,7 @@ export function compareTables(moduleXml, markdown, notes = {}) {
     return true;
   };
   const document = parseXml(moduleXml);
-  const source = moduleTables(document);
+  const source = referenceTables(document, notes);
   // What each image in a cell stands for: the text the page types for it, or
   // '' for a drawing the page shows as a figure outside the table.
   const images = { ...(notes.images || {}) };
@@ -296,7 +367,7 @@ export function compareTables(moduleXml, markdown, notes = {}) {
       const have = local.header.map((text) => pageSkeleton(text, { scripts: true }));
       let cursor = 0;
       for (const text of wanted) {
-        const found = have.indexOf(text, cursor);
+        const found = have.findIndex((other, at) => at >= cursor && (other === text || deviates(text, other)));
         if (found === -1) errors.push(`${where}: header ${JSON.stringify(text)} is not in the page's header ${JSON.stringify(have)}`);
         else { cursor = found + 1; cells += 1; }
       }
@@ -368,6 +439,11 @@ export function compareTables(moduleXml, markdown, notes = {}) {
         }
       }
     }
+  }
+  if (notes.lists) {
+    const lists = compareLists(document, markdown, deviates);
+    cells += lists.items;
+    errors.push(...lists.errors);
   }
   deviations.forEach(([from, to], index) => {
     if (!used.has(index)) errors.push(`stale deviation ${JSON.stringify(from)} → ${JSON.stringify(to)}: no cell of the page differs that way`);
@@ -703,6 +779,82 @@ export function compareSectionTables(moduleXml, markdown, notes = {}) {
   return { tables, rows: rowsHeld, cells: cellsHeld, errors, usedDeviations: used };
 }
 
+/*
+ * A CHAPTER REVIEW page's `## Key equations` table (Physics 1, December 24,
+ * 2026). It is read as a reference page is, cell for cell and in order: the
+ * page row n is the source row n, its name and its equation. A cell that
+ * stacks equations under a brace is one cell, a `cases` display, since the
+ * words before the brace ("A = B ⇔") belong to all its lines. Three things
+ * are typesetting here and are folded on both sides (`keyEquationFold`):
+ * where the print breaks a name across lines, the comma or period that ends
+ * an equation or a line of one, and the Greek capitals Τ and Β the source
+ * types for the Latin T and B.
+ */
+const keyEquationFold = (skeleton, { name = false } = {}) => (name ? skeleton.replace(/⏎/g, '')
+  : skeleton.split('⏎').map((line) => line.replace(/(?<!\.)[.,]$/, '')).join('⏎')).replace(/Τ/g, 'T').replace(/Β/g, 'B');
+
+/**
+ * Hold a review page's key equations to the module's `key-equations`
+ * section. Returns `{ rows, cells, errors, usedDeviations }`; `notes` as in
+ * `TABLE_NOTES`, its `deviations` written in the folded `scripts` reading.
+ */
+export function compareKeyEquations(moduleXml, markdown, notes = {}) {
+  const errors = [];
+  const used = new Set();
+  const deviations = notes.deviations || [];
+  let rows = 0;
+  let cells = 0;
+  const [section] = descendants(parseXml(moduleXml), (node) => localName(node) === 'section' && node.attributes.class === KEY_EQUATIONS_CLASS);
+  const source = section ? moduleTables(section).flatMap((table) => table.body).map((row) => row.cells.filter((cell) => cell?.node && sourceSkeleton(cell.node))) : [];
+  const heading = /^##\s+Key equations\s*$/m.test(markdown);
+  const tables = pageTables(markdown).tables.filter((table) => table.heading === 'Key equations');
+  const finish = () => ({ rows, cells, errors, usedDeviations: used });
+  if (!source.length) {
+    if (heading) errors.push('the page has a `## Key equations` heading, and the source chapter prints no key-equations table');
+    return finish();
+  }
+  if (tables.length !== 1) {
+    errors.push(`the source prints a table of ${source.length} key equations, and the page has ${tables.length} table(s) under \`## Key equations\` — draft it with tools/source/appendix-draft.mjs --key-equations`);
+    return finish();
+  }
+  const [table] = tables;
+  if (source.length !== table.rows.length) errors.push(`key equations: the source has ${source.length} row(s), the page ${table.rows.length}`);
+  source.slice(0, table.rows.length).forEach((want, index) => {
+    const where = `key equations row ${index + 1} (page line ${table.line + 2 + index})`;
+    const got = table.rows[index].filter((text) => text.trim());
+    if (want.length !== got.length) {
+      errors.push(`${where}: the source has ${want.length} filled cell(s), the page ${got.length}`);
+      return;
+    }
+    let held = 0;
+    want.forEach((cell, column) => {
+      const name = column === 0;
+      const from = keyEquationFold(sourceSkeleton(cell.node, { scripts: true }), { name });
+      const to = keyEquationFold(pageSkeleton(got[column], { scripts: true }), { name });
+      const listed = from === to ? -1 : deviations.findIndex(([one, other]) => one === from && other === to);
+      if (from !== to && listed === -1) {
+        errors.push(`${where}: the source reads ${JSON.stringify(from)}, the page ${JSON.stringify(to)} (${JSON.stringify(got[column])})`);
+        return;
+      }
+      if (listed !== -1) used.add(listed);
+      held += 1;
+    });
+    cells += held;
+    if (held === want.length) rows += 1;
+  });
+  deviations.forEach(([from, to], index) => {
+    if (!used.has(index)) errors.push(`stale deviation ${JSON.stringify(from)} → ${JSON.stringify(to)}: no key-equations cell of the page differs that way`);
+  });
+  return finish();
+}
+
+/**
+ * Corrections a Chapter Review page makes to its key equations, keyed
+ * "<bundle>:<moduleId>" by the module that prints the table: `deviations`
+ * as in `TABLE_NOTES`, each naming its erratum.
+ */
+export const KEY_EQUATION_NOTES = Object.freeze({});
+
 function main(argv) {
   const cli = parseCliArgs(argv, { valueFlags: ['min-cells', 'min-section-cells'] });
   const minCells = integerFlag(cli, 'min-cells');
@@ -720,12 +872,12 @@ function main(argv) {
     if (!existsSync(modulePath)) { skipped.add(entry.bundle); continue; }
     let notes = TABLE_NOTES[`${entry.bundle}:${entry.moduleId}`] || {};
     const markdown = readFileSync(path.join(repositoryRoot, entry.localPath), 'utf8');
-    const constants = notes.constants ? loadConstants(repositoryRoot) : null;
+    const constants = notes.constants ? loadConstants(repositoryRoot, notes.constants) : null;
     if (constants) {
       notes = {
         ...notes,
         deviations: [...(notes.deviations || []), ...constantDeviations(constants).map(([from, to, name]) => [
-          pageSkeleton(from), pageSkeleton(to), `2022 CODATA value of the ${name} (data/chemistry/constants.json)`,
+          pageSkeleton(from, { scripts: true }), pageSkeleton(to, { scripts: true }), `2022 CODATA value of the ${name} (data/chemistry/constants.json)`,
         ])],
       };
     }
@@ -761,6 +913,25 @@ function main(argv) {
     sectionCells += result.cells;
     for (const error of result.errors) failures.push(`${entry.localPath}: ${error}`);
   }
+  // The Chapter Review pages' key equations: a reference-page reading, so its
+  // cells count toward `--min-cells`.
+  let reviewPages = 0;
+  let reviewCells = 0;
+  const equationModules = new Set();
+  for (const entry of map.reviews || []) {
+    const moduleId = entry.keyEquationsModuleId ?? entry.moduleId;
+    equationModules.add(`${entry.bundle}:${moduleId}`);
+    const modulePath = path.join(path.resolve(repositoryRoot, lock.bundles[entry.bundle].sourceDir), 'modules', moduleId, 'index.cnxml');
+    if (!existsSync(modulePath)) { skipped.add(entry.bundle); continue; }
+    const result = compareKeyEquations(readFileSync(modulePath, 'utf8'), readFileSync(path.join(repositoryRoot, entry.localPath), 'utf8'), KEY_EQUATION_NOTES[`${entry.bundle}:${moduleId}`] || {});
+    cells += result.cells;
+    reviewCells += result.cells;
+    reviewPages += 1;
+    for (const error of result.errors) failures.push(`${entry.localPath}: ${error}`);
+  }
+  for (const key of Object.keys(KEY_EQUATION_NOTES)) {
+    if (!equationModules.has(key)) failures.push(`KEY_EQUATION_NOTES names ${key}, which no mapped Chapter Review page uses`);
+  }
   for (const key of Object.keys(SECTION_TABLE_NOTES)) {
     const [bundle, moduleId] = key.split(':');
     if (!(map.sections || []).some((entry) => entry.bundle === bundle && entry.moduleId === moduleId)) {
@@ -793,7 +964,7 @@ function main(argv) {
     console.error(`✖ ${sectionCells} numeric cells of section-page tables held, below the floor of ${minSectionCells} — the gate has stopped reading something`);
     process.exit(1);
   }
-  console.log(`✓ source tables: ${cells} cells on ${pages} reference page(s) match the pinned CNXML; ${sectionRows} rows of ${sectionTables} section-page table(s) keep the source's rows and the numbers of their ${sectionCells} numeric cells`
+  console.log(`✓ source tables: ${cells} cells on ${pages} reference page(s)${reviewPages ? ` and ${reviewPages} Chapter Review page(s) (${reviewCells} cells of key equations)` : ''} match the pinned CNXML; ${sectionRows} rows of ${sectionTables} section-page table(s) keep the source's rows and the numbers of their ${sectionCells} numeric cells`
     + (skipped.size ? ` (${skipped.size} bundle(s) not fetched, no floor applied)` : ''));
 }
 

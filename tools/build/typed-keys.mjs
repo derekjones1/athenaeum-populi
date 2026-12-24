@@ -68,6 +68,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { cellWritings, changeInXWritings, chargeWritings, condensedWritings, configurationWritings, massActionWritings, nuclearWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
 import { keystrokesFor } from './type-keys.mjs';
+import { CHAPTER_REVIEW_FILE } from '../lib/books.mjs';
 import { isParticleKey } from '../../assets/js/lib/text/check-nuclear.mjs';
 
 /** The forms typed in several writings, each by its writer. */
@@ -90,7 +91,7 @@ function routes() {
     if (/^knowledge-check/.test(chapter.name)) out.push(`/${book}/${chapter.name}/`);
     if (!/^\d\d-/.test(chapter.name)) continue;
     for (const section of fs.readdirSync(path.join(root, chapter.name), { withFileTypes: true })) {
-      if (section.isDirectory() && /^\d\d-/.test(section.name)) out.push(`/${book}/${chapter.name}/${section.name}/`);
+      if (section.isDirectory() && (/^\d\d-/.test(section.name) || section.name === CHAPTER_REVIEW_FILE.replace(/\.md$/, ''))) out.push(`/${book}/${chapter.name}/${section.name}/`);
     }
   }
   return out.sort().filter((r) => r.includes(filter));
@@ -162,6 +163,13 @@ export function shapeVariants(answer, { form = '', closing = '' } = {}) {
       { keys: `<${parts.join(', ')}>`, kind: 'space-after-comma', expect: 'correct' },
       { keys: unitVectors(longer), kind: 'more-figures', expect: 'form' },
     ];
+  }
+  // A function of a letter whose closing names its unit: the unit typed after it.
+  const unit = /\bin (meters per second|meters|newtons)\b/.exec(closing)?.[1];
+  if (unit && !vector && /(?<![\\a-zA-Z])[a-df-hj-zA-Z](?![a-zA-Z])/.test(answer)) {
+    const symbol = { 'meters per second': 'm/s', meters: 'm', newtons: 'N' }[unit];
+    const keys = answer.replace(/\\[a-zA-Z]+/g, '').includes(symbol[0]) ? null : keystrokesFor(answer);
+    return keys ? [{ keys: `(${keys})${symbol}`, kind: 'unit-after-expression', expect: 'unit' }] : [];
   }
   if (!/^-?[\d.]+$/.test(answer)) return [];
   const value = Number(answer);

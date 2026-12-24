@@ -1,14 +1,28 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { existsSync, readdirSync } from 'node:fs';
+import { BOOK_PROFILES } from '../tools/lib/books.mjs';
 import { assertProductionBuild } from './helpers.mjs';
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const BLOCKING_IMPACTS = new Set(['serious', 'critical']);
 
-// Physics 1 has no page yet. Four kinds of its pages join this list, each in
-// the run that lands the first of them: the first section (2.1, the pilot),
-// the first appendix, the first Chapter Review page, and each Knowledge
-// Check (Chapters 1–4, 5–8, 9–11, 12–14, 15–17).
+/**
+ * The first Chapter Review page each physical-sciences book has in the build:
+ * a table of KaTeX equations, then fill-ins under two headings. Read off
+ * public/, so the page is walked from the run that lands it, and a book with
+ * none adds nothing.
+ */
+const chapterReviewPages = Object.values(BOOK_PROFILES).flatMap((book) => {
+  const root = `public/${book.key}`;
+  const chapter = existsSync(root) && readdirSync(root).filter((name) => /^\d\d-/.test(name)).sort()
+    .find((name) => existsSync(`${root}/${name}/chapter-review/index.html`));
+  return chapter ? [{ name: `${book.lockBook} chapter review (key-equations table, fill-ins)`, path: `/${book.key}/${chapter}/chapter-review/` }] : [];
+});
+
+// Two other kinds of Physics 1 page join this list, each in the run that
+// lands the first of them: an appendix, and each Knowledge Check (Chapters
+// 1–4, 5–8, 9–11, 12–14, 15–17).
 const REPRESENTATIVE_PAGES = [
   {
     name: 'homepage',
@@ -73,6 +87,17 @@ const REPRESENTATIVE_PAGES = [
     path:
       '/physical-sciences/chemistry/appendices/' +
       'g-standard-thermodynamic-properties-for-selected-substances/',
+  },
+  {
+    // Physics 1's reference pages: seven small tables of powers of ten under
+    // bold titles, Source notes between them, and the row filter.
+    name: 'physics appendix (conversion-factor tables, Source notes)',
+    path: '/physical-sciences/physics-1/appendices/b-conversion-factors/',
+  },
+  {
+    // The site's own periodic table, shared with Chemistry's Appendix A.
+    name: 'physics appendix (the shared periodic table)',
+    path: '/physical-sciences/physics-1/appendices/f-chemistry/',
   },
   {
     // A check with measured fill-ins, typed formulas, and no hints; the
@@ -264,6 +289,7 @@ const REPRESENTATIVE_PAGES = [
       '/physical-sciences/physics-1/02-vectors/' +
       '02-coordinate-systems-and-components-of-a-vector/',
   },
+  ...chapterReviewPages,
 ];
 
 function currentTheme(testInfo) {

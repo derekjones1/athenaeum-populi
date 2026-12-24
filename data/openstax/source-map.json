@@ -308,6 +308,10 @@
       "upstreamSections": 99,
       "localChapters": 2,
       "mappedSections": 2,
+      "upstreamAppendices": 7,
+      "mappedAppendices": 7,
+      "upstreamReviews": 17,
+      "mappedReviews": 0,
       "units": [
         {
           "index": 1,
@@ -9685,6 +9689,70 @@
       "moduleId": "m68871",
       "sourceTitle": "Half-Lives for Several Radioactive Isotopes",
       "moduleSha256": "3fc7cc96bf7f302bd1299ba13003341a7385551ef7b2b0d982589f33115b5ba5"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/a-units.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceAppendix": "A",
+      "moduleId": "m58777",
+      "sourceTitle": "Units",
+      "moduleSha256": "f9cee30d9cbb9291875f83077110540f8774ad934409d8fe2967e8898a830f44"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/b-conversion-factors.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceAppendix": "B",
+      "moduleId": "m58615",
+      "sourceTitle": "Conversion Factors",
+      "moduleSha256": "06f2068fc6976c031079da06aafe8fb81ae78ba619bcebd1ca7178066bd6e273"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/c-fundamental-constants.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceAppendix": "C",
+      "moduleId": "m58616",
+      "sourceTitle": "Fundamental Constants",
+      "moduleSha256": "f6cda3017573c4eacb0a233f217e9e97e6bda1c329ebe2a3796ef4dfb69e32b8"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/d-astronomical-data.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceAppendix": "D",
+      "moduleId": "m58617",
+      "sourceTitle": "Astronomical Data",
+      "moduleSha256": "dd8fb8711c858086ebdb496084e39c8bd83a2ef1cf40feb9235d55f44596c17b"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/e-mathematical-formulas.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceAppendix": "E",
+      "moduleId": "m58618",
+      "sourceTitle": "Mathematical Formulas",
+      "moduleSha256": "46b9870f25f83b6c43e3007cd60b0d083bb1bf0e52bd1dbc2c65c7e7b02b9917"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/f-chemistry.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceAppendix": "F",
+      "moduleId": "m58619",
+      "sourceTitle": "Chemistry",
+      "moduleSha256": "2ace2bf3bd12efff630bf1b8f513c961f26717c38dd65288534eb64b972cdf6b"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/g-the-greek-alphabet.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceAppendix": "G",
+      "moduleId": "m58620",
+      "sourceTitle": "The Greek Alphabet",
+      "moduleSha256": "4239a69b05dd34445bc6948dd9217072fa5b15feea29b373a1481444888608b5"
     }
-  ]
+  ],
+  "reviews": []
 }

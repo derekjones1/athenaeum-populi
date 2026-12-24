@@ -89,3 +89,12 @@ test('Chemistry\'s Appendix L drafts in \\ce', { skip: skipWithout('osbooks-chem
   assert.match(text, /\$\\ce\{[^$]*->[^$]*\}\$/);
   assert.doesNotMatch(text, /\\begin\{aligned\}|\\frac/);
 });
+
+test('Physics Appendix B drafts its two halves and its lines as tables, a bare count as text', { skip: skipWithout('osbooks-university-physics-bundle') }, () => {
+  const text = cli('--book', 'physics-1', '--appendix', 'B', '--groups', 'rows');
+  const headers = pageTables(text).tables.map((table) => table.header.map((cell) => cell.replace(/\*/g, '')).join(' '));
+  assert.ok(headers.includes(' in. ft mi') && headers.includes(' eV cal Btu'), 'each second half has its own header');
+  assert.equal(headers.filter((header) => header === 'Unit Equivalents').length, 5);
+  assert.match(text, /\| 1 newton \|/);
+  assert.match(text, /=1\{,\}000\\ \\text\{cm\}/);
+});

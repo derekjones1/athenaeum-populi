@@ -5,6 +5,7 @@ import {
   readdirSync,
 } from 'node:fs';
 import path from 'node:path';
+import { CHAPTER_REVIEW_FILE } from './books.mjs';
 import { mathSpans, parseFrontmatter, shortcodeParams, walkMarkdown } from './content.mjs';
 
 // Re-exported because `validate-content` and the source audit both read local
@@ -47,6 +48,18 @@ const EXCLUDED_CORE_SECTION_CLASSES = new Set([
   'review-additional-problems',
   'review-challenge',
 ]);
+
+/**
+ * The `<section class>`es that belong to a CHAPTER, not to the module that
+ * holds them: University Physics keeps each chapter's Additional and
+ * Challenge Problems in its last module, and the chapter's Chapter Review
+ * page carries them (docs/subjects/physics.md, "The Chapter Review page").
+ * Re-exported by keyed-units.mjs, where the gates that read units take it.
+ */
+export const CHAPTER_LEVEL_CLASSES = Object.freeze(['review-additional-problems', 'review-challenge']);
+
+/** The `<section class>` of a table of key equations: one per section in Chemistry 2e, one per chapter in University Physics. */
+export const KEY_EQUATIONS_CLASS = 'key-equations';
 
 const MATCH_STOPWORDS = new Set([
   'a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'each', 'for', 'from',
@@ -876,10 +889,127 @@ export function localAppendixPages(repositoryRoot, book, errors = []) {
   return pages.sort((left, right) => left.letter.localeCompare(right.letter));
 }
 
+/**
+ * The Chapter Review pages of a book: `<contentPath>/NN-<slug>/chapter-review.md`,
+ * each declaring `source_review: "N"`, N the folder's number. Returns
+ * `{ localPath, chapter, title }[]` in chapter order. A page whose
+ * frontmatter disagrees with its folder, one that also claims a section or
+ * an appendix, and a `source_review` on any other page are reported in
+ * `errors`.
+ */
+export function localReviewPages(repositoryRoot, book, errors = []) {
+  const bookRoot = path.join(repositoryRoot, book.contentPath);
+  if (!existsSync(bookRoot)) return [];
+  const pages = [];
+  for (const absolutePath of [...walkMarkdown(bookRoot)].sort()) {
+    const localPath = path.relative(repositoryRoot, absolutePath).split(path.sep).join('/');
+    const inside = localPath.slice(book.contentPath.length + 1);
+    const folder = inside.match(/^(\d{2})-[^/]+\/([^/]+)$/);
+    const isReview = path.basename(absolutePath) === CHAPTER_REVIEW_FILE;
+    const { attributes } = parseFrontmatter(readFileSync(absolutePath, 'utf8'));
+    if (!isReview) {
+      if (attributes.source_review !== undefined) errors.push(`${localPath}: source_review belongs only to a chapter's ${CHAPTER_REVIEW_FILE}`);
+      continue;
+    }
+    if (!folder) {
+      errors.push(`${localPath}: a Chapter Review page stands in its chapter's folder, NN-<chapter-slug>/${CHAPTER_REVIEW_FILE}`);
+      continue;
+    }
+    const chapter = Number(folder[1]);
+    if (String(attributes.source_review ?? '') !== String(chapter)) {
+      errors.push(`${localPath}: source_review ${JSON.stringify(attributes.source_review ?? null)} does not match its folder — declare source_review: "${chapter}"`);
+      continue;
+    }
+    if (attributes.source_section || attributes.source_appendix) {
+      errors.push(`${localPath}: a Chapter Review page declares source_review and no source_section or source_appendix`);
+      continue;
+    }
+    pages.push({ localPath, chapter, title: attributes.title || '' });
+  }
+  return pages.sort((left, right) => left.chapter - right.chapter);
+}
+
+/**
+ * Which exercises of its module a mapped page carries: `'chapter'` for a
+ * Chapter Review page (the chapter-level classes and no other), `'section'`
+ * for every other page (its own classes and never those). A review entry is
+ * told by its `sourceChapter`.
+ */
+export const pageScope = (entry) => (entry?.sourceChapter === undefined ? 'section' : 'chapter');
+
+/** Every mapped page that carries items: the section pages, then the Chapter Review pages, each of these with a `sourceSection` that names it in a message. */
+export const itemPages = (map) => [
+  ...(map.sections || []),
+  ...(map.reviews || []).map((entry) => ({ ...entry, sourceSection: `Chapter ${entry.sourceChapter} Review` })),
+];
+
+/**
+ * A module's CNXML with only what a page of the given scope transcribes: for
+ * a section page the chapter-level sections taken out, for a Chapter Review
+ * page `<content>` holding them alone. A module with no such section is
+ * returned as it is to a section page. For a reading that walks the whole
+ * module (a stem's exercise, a table, a sentence); units are chosen by class
+ * (`keyedUnits`, `scope`), since a stem may point outside its scope.
+ */
+export function scopedModuleXml(xml, scope = 'section') {
+  const spans = [];
+  let depth = 0;
+  let open = null;
+  for (const tag of xml.matchAll(/<section\b([^>]*)>|<\/section>/g)) {
+    if (tag[0].startsWith('</')) {
+      depth -= 1;
+      if (open && depth === open.depth) { spans.push([open.index, tag.index + tag[0].length]); open = null; }
+      continue;
+    }
+    if (tag[1].endsWith('/')) continue;
+    if (!open && CHAPTER_LEVEL_CLASSES.includes(/\bclass="([^"]*)"/.exec(tag[1])?.[1])) open = { index: tag.index, depth };
+    depth += 1;
+  }
+  if (scope === 'chapter') {
+    return xml.replace(/(<content\b[^>]*>)[\s\S]*(<\/content>)[\s\S]*(<\/document>)/, (whole, start, end, close) => `${start}${spans.map(([from, to]) => xml.slice(from, to)).join('\n')}${end}${close}`);
+  }
+  return spans.reduceRight((text, [from, to]) => text.slice(0, from) + text.slice(to), xml);
+}
+
+/** What a Chapter Review page transcribes of one module, as text: its chapter-level sections and its key-equations table. For telling a change to them from a change to the rest of the module, which `parseModuleXml` reads without them. */
+export function chapterLevelText(xml) {
+  const held = [...CHAPTER_LEVEL_CLASSES, KEY_EQUATIONS_CLASS];
+  return descendants(parseXml(xml), (node) => localName(node) === 'section' && held.includes(node.attributes?.class))
+    .map((node) => normalizeWhitespace(textContent(node))).join('\n');
+}
+
+/**
+ * Where a source chapter keeps its chapter-level material, found by class:
+ * `{ moduleId, keyEquationsModuleId }`, or null for a chapter with none.
+ * `moduleId` holds its Additional and Challenge Problems;
+ * `keyEquationsModuleId` holds its one key-equations table, null where the
+ * chapter prints none. Chapter 1 of University Physics Volume 1 keeps the
+ * two in different modules. `readModule` takes a module id and returns its
+ * CNXML, or null. Two modules that both hold problems, or both a table, are
+ * an error: a review page is bound to one of each.
+ */
+export function chapterReviewModules(moduleIds, readModule) {
+  const holds = (xml, classes) => classes.some((name) => new RegExp(`<section\\b[^>]*\\bclass="${name}"`).test(xml));
+  const problems = [];
+  const equations = [];
+  for (const moduleId of moduleIds) {
+    const xml = readModule(moduleId);
+    if (!xml) continue;
+    if (holds(xml, CHAPTER_LEVEL_CLASSES)) problems.push(moduleId);
+    if (holds(xml, [KEY_EQUATIONS_CLASS])) equations.push(moduleId);
+  }
+  if (!problems.length) return null;
+  if (problems.length > 1) throw new Error(`chapter-level problems stand in more than one module: ${problems.join(', ')}`);
+  if (equations.length > 1) throw new Error(`key-equations tables stand in more than one module: ${equations.join(', ')}`);
+  return { moduleId: problems[0], keyEquationsModuleId: equations[0] ?? null };
+}
+
 export function buildSourceMap(repositoryRoot, sourceDirectories, lock = loadSourceLock(repositoryRoot)) {
   const collections = loadCollections(lock, sourceDirectories);
   const entries = [];
   const appendixEntries = [];
+  const reviewEntries = [];
+  const upstreamReviews = new Map();
   const errors = [];
   const chapterLocalCounts = new Map();
 
@@ -966,12 +1096,52 @@ export function buildSourceMap(repositoryRoot, sourceDirectories, lock = loadSou
     }
   }
 
+  // Chapter Review pages. A review page shares its module with the section
+  // page of the chapter's last section, so the two lists are kept apart and
+  // each is held to one page per module on its own.
+  for (const [book, config] of collections) {
+    const readModule = (moduleId) => {
+      const modulePath = path.join(config.sourceRoot, 'modules', moduleId, 'index.cnxml');
+      return existsSync(modulePath) ? readFileSync(modulePath, 'utf8') : null;
+    };
+    const material = new Map();
+    for (const chapter of config.collection.chapters) {
+      try {
+        const modules = chapterReviewModules(chapter.moduleIds, readModule);
+        if (modules) material.set(chapter.chapter, modules);
+      } catch (error) {
+        errors.push(`${book} chapter ${chapter.chapter}: ${error.message}`);
+      }
+    }
+    if (material.size) upstreamReviews.set(book, material.size);
+    for (const page of localReviewPages(repositoryRoot, config, errors)) {
+      const modules = material.get(page.chapter);
+      if (!modules) {
+        errors.push(`${page.localPath}: upstream chapter ${page.chapter} has no chapter-level material (no Additional or Challenge Problems), so it has no Chapter Review page`);
+        continue;
+      }
+      const moduleXml = readModule(modules.moduleId);
+      const elsewhere = modules.keyEquationsModuleId && modules.keyEquationsModuleId !== modules.moduleId ? modules.keyEquationsModuleId : null;
+      reviewEntries.push({
+        localPath: page.localPath,
+        bundle: config.bundleKey,
+        book,
+        sourceChapter: String(page.chapter),
+        moduleId: modules.moduleId,
+        sourceTitle: config.collection.chapters[page.chapter - 1].title,
+        moduleSha256: sha256(moduleXml),
+        ...(elsewhere ? { keyEquationsModuleId: elsewhere, keyEquationsModuleSha256: sha256(readModule(elsewhere)) } : {}),
+      });
+    }
+  }
+
   const books = {};
   for (const [bookKey, config] of collections) {
     const { collection } = config;
     const mappedAppendices = appendixEntries.filter((entry) => entry.book === bookKey).length;
     const upstreamSections = collection.chapters.reduce((sum, chapter) => sum + chapter.sectionModuleIds.length, 0);
     const mappedSections = entries.filter((entry) => entry.book === bookKey).length;
+    const mappedReviews = reviewEntries.filter((entry) => entry.book === bookKey).length;
     const chapterIndexes = localChapterIndexes(repositoryRoot, config);
     const complete = config.authoringStatus === 'complete';
 
@@ -1001,6 +1171,9 @@ export function buildSourceMap(repositoryRoot, sourceDirectories, lock = loadSou
       errors.push(
         `${bookKey}: ${chapterIndexes.length} local chapter landings but ${collection.chapters.length} upstream chapters`,
       );
+    }
+    if (complete && upstreamReviews.has(bookKey) && mappedReviews !== upstreamReviews.get(bookKey)) {
+      errors.push(`${bookKey}: ${mappedReviews} Chapter Review pages but ${upstreamReviews.get(bookKey)} upstream chapters with chapter-level material`);
     }
     if (complete && !mappedSections) {
       errors.push(`${bookKey}: authoringStatus is complete but no local numbered sections are mapped`);
@@ -1047,12 +1220,23 @@ export function buildSourceMap(repositoryRoot, sourceDirectories, lock = loadSou
       // Recorded only for a book that maps its appendices, so a book whose
       // appendices are deliberately unmapped does not read as 0/3 behind.
       ...(mappedAppendices ? { upstreamAppendices: collection.backMatterModuleIds.length, mappedAppendices } : {}),
+      // Recorded only for a book whose source has chapter-level material,
+      // from the first pin on: a book being written reads as 0/17, not as
+      // a book with no such page.
+      ...(upstreamReviews.has(bookKey) ? { upstreamReviews: upstreamReviews.get(bookKey), mappedReviews } : {}),
       ...(units.length ? { units } : {}),
     };
   }
 
   entries.sort((left, right) => left.localPath.localeCompare(right.localPath));
   appendixEntries.sort((left, right) => left.localPath.localeCompare(right.localPath));
+  reviewEntries.sort((left, right) => left.localPath.localeCompare(right.localPath));
+  const reviewIds = new Set();
+  for (const entry of reviewEntries) {
+    const key = `${entry.book}:${entry.moduleId}`;
+    if (reviewIds.has(key)) errors.push(`duplicate upstream module mapping among Chapter Review pages: ${entry.book} ${entry.moduleId}`);
+    reviewIds.add(key);
+  }
   const ids = new Set();
   for (const entry of [...entries, ...appendixEntries]) {
     // One page per module in a BOOK: two books of a bundle may share a
@@ -1078,6 +1262,7 @@ export function buildSourceMap(repositoryRoot, sourceDirectories, lock = loadSou
       books,
       sections: entries,
       appendices: appendixEntries,
+      reviews: reviewEntries,
     },
     errors,
     collections,
@@ -1093,7 +1278,8 @@ export function formatBookSummaryLine(bookKey, summary) {
   return `${bookKey}: ${summary.authoringStatus} — `
     + `${summary.localChapters}/${summary.upstreamChapters} chapters, `
     + `${summary.mappedSections}/${summary.upstreamSections} sections mapped`
-    + (summary.mappedAppendices === undefined ? '' : `, ${summary.mappedAppendices}/${summary.upstreamAppendices} appendices`);
+    + (summary.mappedAppendices === undefined ? '' : `, ${summary.mappedAppendices}/${summary.upstreamAppendices} appendices`)
+    + (summary.upstreamReviews === undefined ? '' : `, ${summary.mappedReviews}/${summary.upstreamReviews} chapter reviews`);
 }
 
 /** "n/a" rather than "0/0" when the audited scope's modules carry zero
@@ -1195,12 +1381,64 @@ export function verifyCommittedSourceMap(repositoryRoot, lock = loadSourceLock(r
     if (entry.sourceAppendix !== page.letter) {
       errors.push(`${localPath}: mapped appendix ${entry.sourceAppendix} should be ${page.letter}`);
     }
-    if (tokenSimilarity(page.title, entry.sourceTitle) < 0.45) {
+    // The page's "Appendix F:" is the site's label: beside a one-word title
+    // ("Chemistry") it outweighed the title it introduces.
+    if (tokenSimilarity(page.title.replace(/^Appendix [A-Z]:\s*/, ''), entry.sourceTitle) < 0.45) {
       errors.push(`${localPath}: local title and mapped source title are unexpectedly different`);
     }
   }
   for (const localPath of actualAppendices.keys()) {
     if (!expectedAppendices.has(localPath)) errors.push(`${localPath}: stale source-map entry (no local appendix page)`);
+  }
+
+  // Chapter Review pages: page, frontmatter, map, and — since the module is
+  // also a section page's — the hash its other entry records.
+  const expectedReviews = new Map();
+  for (const [book, config] of lock.books) {
+    for (const page of localReviewPages(repositoryRoot, config, errors)) expectedReviews.set(page.localPath, { book, ...page });
+  }
+  const actualReviews = new Map();
+  const reviewModules = new Set();
+  const recordedHashes = new Map([...actual.values(), ...actualAppendices.values()].map((entry) => [`${entry.book}:${entry.moduleId}`, entry.moduleSha256]));
+  if (!Array.isArray(map.reviews)) errors.push('source map has no reviews list (run build-map)');
+  for (const entry of map.reviews || []) {
+    if (actualReviews.has(entry.localPath)) errors.push(`duplicate local path in source map: ${entry.localPath}`);
+    actualReviews.set(entry.localPath, entry);
+    const moduleKey = `${entry.book}:${entry.moduleId}`;
+    if (reviewModules.has(moduleKey)) errors.push(`duplicate mapped module id among Chapter Review pages: ${entry.book} ${entry.moduleId}`);
+    reviewModules.add(moduleKey);
+    const modules = [[entry.moduleId, entry.moduleSha256]];
+    if (entry.keyEquationsModuleId !== undefined || entry.keyEquationsModuleSha256 !== undefined) {
+      modules.push([entry.keyEquationsModuleId, entry.keyEquationsModuleSha256]);
+      if (entry.keyEquationsModuleId === entry.moduleId) errors.push(`${entry.localPath}: keyEquationsModuleId is recorded only where it differs from moduleId`);
+    }
+    for (const [moduleId, hash] of modules) {
+      if (!/^[a-z]\d+$/i.test(moduleId || '')) errors.push(`${entry.localPath}: invalid module id ${moduleId}`);
+      if (!/^[0-9a-f]{64}$/.test(hash || '')) errors.push(`${entry.localPath}: invalid module SHA-256`);
+      const recorded = recordedHashes.get(`${entry.book}:${moduleId}`);
+      if (recorded !== undefined && recorded !== hash) {
+        errors.push(`${entry.localPath}: the hash recorded for ${moduleId} is not the one its section page records (run build-map)`);
+      }
+    }
+    const bookConfig = lock.books.get(entry.book);
+    if (!bookConfig) errors.push(`${entry.localPath}: mapped book ${entry.book} is not in the source lock`);
+    else if (entry.bundle !== bookConfig.bundleKey) {
+      errors.push(`${entry.localPath}: mapped bundle ${entry.bundle} should be ${bookConfig.bundleKey}`);
+    }
+  }
+  for (const [localPath, page] of expectedReviews) {
+    const entry = actualReviews.get(localPath);
+    if (!entry) {
+      errors.push(`${localPath}: missing from source map (run build-map)`);
+      continue;
+    }
+    if (entry.book !== page.book) errors.push(`${localPath}: mapped book ${entry.book} should be ${page.book}`);
+    if (entry.sourceChapter !== String(page.chapter)) {
+      errors.push(`${localPath}: mapped source chapter ${entry.sourceChapter} should be ${page.chapter}`);
+    }
+  }
+  for (const localPath of actualReviews.keys()) {
+    if (!expectedReviews.has(localPath)) errors.push(`${localPath}: stale source-map entry (no local Chapter Review page)`);
   }
 
   const moduleIds = new Set();
@@ -1278,6 +1516,19 @@ export function verifyCommittedSourceMap(repositoryRoot, lock = loadSourceLock(r
     }
     if (summary.mappedAppendices !== undefined && summary.mappedAppendices !== summary.upstreamAppendices) {
       errors.push(`source map book ${bookKey} maps ${summary.mappedAppendices} of ${summary.upstreamAppendices} appendices — all or none`);
+    }
+    const countedReviews = [...actualReviews.values()].filter((entry) => entry.book === bookKey).length;
+    if ((summary.mappedReviews ?? 0) !== countedReviews) {
+      errors.push(`source map book ${bookKey} claims ${summary.mappedReviews ?? 0} mapped Chapter Review pages but lists ${countedReviews}`);
+    }
+    if ((summary.mappedReviews === undefined) !== (summary.upstreamReviews === undefined)) {
+      errors.push(`source map book ${bookKey} records only one of upstreamReviews and mappedReviews`);
+    }
+    if ((summary.mappedReviews ?? 0) > (summary.upstreamReviews ?? 0)) {
+      errors.push(`source map book ${bookKey} maps ${summary.mappedReviews ?? 0} Chapter Review pages of ${summary.upstreamReviews ?? 0} upstream`);
+    }
+    if (config.authoringStatus === 'complete' && (summary.mappedReviews ?? 0) !== (summary.upstreamReviews ?? 0)) {
+      errors.push(`source map book ${bookKey} is complete but maps ${summary.mappedReviews ?? 0} of ${summary.upstreamReviews ?? 0} Chapter Review pages`);
     }
   }
 
@@ -1442,6 +1693,18 @@ export function auditExistingMath(
     });
   }
 
+  // A review page has no objectives, headings, or instructional prose to
+  // locate; what an audit can say of it is that its module has changed.
+  const reviewBaselines = new Map((committed.map.reviews || []).map((entry) => [entry.localPath, entry]));
+  const reviews = current.map.reviews.filter((entry) => auditedBundles.has(entry.bundle)).map((entry) => {
+    const baseline = reviewBaselines.get(entry.localPath);
+    const reviewFlags = [];
+    if (!baseline) reviewFlags.push('missing-baseline');
+    else if (baseline.moduleId !== entry.moduleId || baseline.keyEquationsModuleId !== entry.keyEquationsModuleId) reviewFlags.push('upstream-module-remapped');
+    else if (baseline.moduleSha256 !== entry.moduleSha256 || baseline.keyEquationsModuleSha256 !== entry.keyEquationsModuleSha256) reviewFlags.push('upstream-module-changed');
+    return { ...entry, reviewFlags };
+  });
+
   const books = Object.entries(current.map.books)
     .filter(([, summary]) => auditedBundles.has(summary.bundle))
     .map(([book, summary]) => ({ book, ...summary }))
@@ -1464,7 +1727,7 @@ export function auditExistingMath(
     localInteractions: sections.reduce((sum, section) => sum + section.localCounts.interactions, 0),
   };
 
-  return { structuralErrors: [], sections, books, summary };
+  return { structuralErrors: [], sections, reviews, books, summary };
 }
 
 /**

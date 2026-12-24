@@ -75,6 +75,10 @@ missing part is the defect this pass exists to catch.
   footer carries the clause that goes with them and no other (`physics.md`,
   "The figures of a measured key"). **Report a rounding edge with both
   values.**
+- **The value of $g$** (no lint can tell that a key needs it): for each item
+  whose key you computed with $g$, the stem prints a value or carries
+  `Use $g$ = 9.80 m/s².`; an item whose key does not need $g$ carries no such
+  sentence. Recompute with the value the item prints.
 - **An answer measured on a drawing (`drawn`):** compute it, then simulate
   the drawing yourself — every length off by up to 0.5 mm at a scale that
   fits a page, every angle by up to 0.5°, the last reading included — and
@@ -173,6 +177,9 @@ The module is
   summary, key terms against the `<glossary>` one for one.
 - **Interactive boxes**: the link covers the noun phrase that names the
   destination and keeps the source's address; nothing is embedded.
+- **Titled boxes** (no gate reads this): every `<note>` of the module with no
+  class and a `<title>` is a `titledbox` at its source position, its title the
+  source's word for word and its body the note's, and the page has no other.
 - **The small conventions** of `chemistry.md`, "The section page, in order",
   9, ticked one by one: a numbered figure or table in running text is a
   describing phrase; a reference to another section is a link to its page
@@ -320,6 +327,25 @@ picture. Caption verbatim with its credit.
 - `npm run verify-section -- <page>` prints `verified`.
 - `node tools/verify/verify-replay.mjs <page>` accepts no printed number: a
   stem's own number typed back must not grade correct.
+
+## 5a. If the page is the Chapter Review page
+
+Everything above holds but the objectives, Summary, Key terms, Practice
+groups, and the floor, which the page does not have. Also check:
+
+- **Every keyed exercise of the two sets is on the page, and no unkeyed one
+  is.** Count them in the raw CNXML (`review-additional-problems`,
+  `review-challenge`), not in the prep output.
+- **Each row of `## Key equations` against the raw CNXML**, symbol by symbol:
+  subscripts, signs, vector arrows, hats. Judge the physics of each row too,
+  since the table gate only shows that it matches the source.
+- **A problem that leaned on another one** now has all its data in its stem,
+  and prints no other item's answer.
+- **Each problem can be solved from the chapter's sections.** Name any that
+  needs a later chapter.
+- **A problem the source also asks in a section** (Chapter 10's review and
+  12.1; Chapter 16's review and 16.4) is said so in both footers.
+- **The footer's counts**, each counted by you.
 
 ## 6. Report
 

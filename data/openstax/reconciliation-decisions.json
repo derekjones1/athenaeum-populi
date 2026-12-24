@@ -24444,6 +24444,227 @@
       "status": "correct-local-source-defect",
       "errataEntry": 5430,
       "rationale": "The polar-coordinates example prints x_S = 18.9 m twice; 20.0 cos(π/9) = 18.79 m, which is 18.8 m. The page prints 18.8 m with a Source note and a footer clause. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/a-units.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58777",
+      "sourceElementIds": [
+        "fs-id1171242438207"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5435,
+      "rationale": "the unit N·J/T. A magnetic dipole moment is torque over field, N·m/T, and N·m is J: J/T = A·m². N·J/T is a different unit. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/a-units.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58777",
+      "sourceElementIds": [
+        "fs-id1171242438207"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5436,
+      "rationale": "the pascal abbreviated P. The symbol of the pascal is Pa (the table's own text description says “pascal Pa”, and Appendix B heads its column Pa); P is the poise. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/a-units.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58777",
+      "sourceElementIds": [
+        "fs-id1171242438207"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5437,
+      "rationale": "the Greek letter ν for v. Speed is $v$ everywhere in the book; ν is a frequency. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/b-conversion-factors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58615",
+      "sourceElementIds": [
+        "fs-id1171241207810"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5438,
+      "rationale": "9.460 × 10¹² km. 299,792.458 km/s for 365.25 days of 86,400 s is 9.4607 × 10¹² km, which is 9.461 × 10¹² km at the four figures printed. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/b-conversion-factors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58615",
+      "sourceElementIds": [
+        "fs-id1171241238008"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5439,
+      "rationale": "5.259 × 10⁵. The table's year is 365.25 days, which is 525,960 min, or 5.260 × 10⁵ min. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/b-conversion-factors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58615",
+      "sourceElementIds": [
+        "fs-id1171241149945"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5440,
+      "rationale": "1 kg = 6.024 × 10²⁶ u and 1 g = 6.024 × 10²³ u. With 1 u = 1.66053907 × 10⁻²⁷ kg, 1 kg is 6.0221 × 10²⁶ u; the gram's figure is Avogadro's number, and the kilogram's is 1000 times it. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/b-conversion-factors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58615",
+      "sourceElementIds": [
+        "fs-id1171240969718"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5441,
+      "rationale": "three cells of the British thermal unit. The International Table Btu is 1055.06 J: 778.17 ft·lb, and 1 J = 9.4782 × 10⁻⁴ Btu. No single Btu gives all the printed cells: 7.779 × 10² ft·lb needs one below 1054.76 J, and 6.585 × 10²¹ eV one above 1054.95 J. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/b-conversion-factors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58615",
+      "sourceElementIds": [
+        "fs-id1171240969718"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5442,
+      "rationale": "1 ft·lb = 8.464 × 10¹⁸ eV. 1.355818 J over 1.602177 × 10⁻¹⁹ J is 8.4624 × 10¹⁸. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/b-conversion-factors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58615",
+      "sourceElementIds": [
+        "fs-id1171241252367",
+        "fs-id1171241201790"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5443,
+      "rationale": "7.477 gallons and 3.788 liters. A gallon is 231 in.³: 1 ft³ = 1728 in.³ = 7.4805 gallons, and 1 gallon = 3.7854 liters. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/b-conversion-factors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58615",
+      "sourceElementIds": [
+        "fs-id1171240969718"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5444,
+      "rationale": "the column head “ft.lb”. The foot-pound is a product; the module writes “ft·lb/s” under Power. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/b-conversion-factors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58615",
+      "sourceElementIds": [
+        "fs-id1171240969718"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5455,
+      "rationale": "1 calorie = 3.088 ft·lb. The table's calorie is 4.186 J, and 4.186/1.355818 = 3.0874. Every other calorie cell of the table follows from 4.186 J; 3.088 follows only from the rounded 0.7376. Corrected to 3.087, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/c-fundamental-constants.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58616",
+      "sourceElementIds": [
+        "fs-id1171242154153"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5445,
+      "rationale": "values from two adjustments under a note naming one. The electron volt and the elementary charge, one number by definition, are printed as two (1.602176487 and 1.602176634), and $R$ is not $N_Ak_B$: the printed 8.314472 against 8.314463. 2022 CODATA values throughout, at the source's figures, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/c-fundamental-constants.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58616",
+      "sourceElementIds": [
+        "fs-id1171242154153"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5446,
+      "rationale": "“(exact)” on $k_e$, $\\mu_0$, and $\\varepsilon_0$. They were exact until 2019. With $e$ and $h$ exact, as the same table prints them, the three are measured: $\\varepsilon_0$ is $8.8541878188(14)\\times10^{-12}$ in the 2022 adjustment, which gives $k_e=8.987551786\\times10^9$. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/d-astronomical-data.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58617",
+      "sourceElementIds": [
+        "fs-id1171242141206"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5447,
+      "rationale": "0.386 million km from Earth. The mean distance is 0.3844 million km. The row's own period, 27.3 d, with the appendix's masses gives 0.3845, and Section 13.4 of the book, citing “the astronomical data in Appendix D”, uses 384,000 km. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/d-astronomical-data.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58617",
+      "sourceElementIds": [
+        "fs-id1171242141206"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5448,
+      "rationale": "the rows for Neptune and Earth's Moon are missing. The table's summary attribute goes on: “Neptune, 49528, 17.15, 1.6; Earth's Moon, 3476, 0.01, 3.3”. The rows were lost from the table itself. The two rows are set from the summary, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/e-mathematical-formulas.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58618",
+      "sourceElementIds": [
+        "fs-id1171241111731"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5449,
+      "rationale": "Trigonometric identities 4–6: 90⁰ with a raised zero. A degree sign is meant; as typed it is 90 to the power zero. Corrected with a degree sign; footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/e-mathematical-formulas.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58618",
+      "sourceElementIds": [
+        "fs-id1171241111731"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5450,
+      "rationale": "an upright s, and a table whose first data row is its header. The other variables are italic, and the triangle is a row like the circle's; a screen reader announces it as the heading of every column. *s* italic, the triangle a row under column headings of our own; footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/f-chemistry.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58619",
+      "sourceElementIds": [
+        "fs-id1171242178526"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5451,
+      "rationale": "Uut and Uup. IUPAC named them nihonium (Nh) and moscovium (Mc) in November 2016, with tennessine and oganesson. The site's own periodic table stands in the image's place, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/g-the-greek-alphabet.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58620",
+      "sourceElementIds": [
+        "fs-id1171242375768"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5453,
+      "rationale": "“lota” for Iota. The letter's name is iota; search and speech read “lota”. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/appendices/g-the-greek-alphabet.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58620",
+      "sourceElementIds": [
+        "fs-id1171242375768"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5454,
+      "rationale": "the capital Psi printed as ψ. The capital is Ψ. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
     }
   ]
 }

@@ -12,6 +12,7 @@
        chapter         Decimals – Prealgebra, Chapter 5 | Athenaeum Populi
        section         Solve Equations with Decimals – Prealgebra Practice, Section 5.4 | Athenaeum Populi
        knowledge check Knowledge Check: Chapters 1–6 – Prealgebra | Athenaeum Populi
+       chapter review  Chapter 2 Review – Physics 1 | Athenaeum Populi
        anything else   About | Athenaeum Populi
 
      A page may override the whole thing with `seo_title` in front matter.
@@ -43,7 +44,8 @@
     {{- else if $page.Params.source_chapter -}}
       {{- $core = printf "%s – %s, Chapter %s" $pageTitle $bookTitle $page.Params.source_chapter -}}
     {{- else -}}
-      {{- /* Other book-scoped pages (knowledge checks). */ -}}
+      {{- /* Other book-scoped pages (knowledge checks, chapter reviews): the
+           title names its chapters, so it is unique in its book. */ -}}
       {{- $core = printf "%s – %s" $pageTitle $bookTitle -}}
     {{- end -}}
   {{- else -}}

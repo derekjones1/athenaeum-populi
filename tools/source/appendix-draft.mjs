@@ -6,7 +6,10 @@
  *   node tools/source/appendix-draft.mjs --book chemistry --appendix G [--groups column|headings|rows] [--unfold N]
  *   node tools/source/appendix-draft.mjs --module <path/to/index.cnxml> [--book <book>] …
  *
- * It prints a DRAFT of the page body: each table's printed title as a bold
+ *   node tools/source/appendix-draft.mjs --book physics-1 --key-equations 2
+ *
+ * The last form prints the `## Key equations` table of a Chapter Review page.
+ * The others print a DRAFT of the page body: each table's printed title as a bold
  * line, the header row, the data rows, and the table's footnotes as
  * sentences below it. The author finishes it — the frontmatter, the prose,
  * the figures, the footer — and `npm run verify:source-tables` then holds
@@ -48,10 +51,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BOOK_PROFILES } from '../lib/books.mjs';
 import { parseCliArgs } from '../lib/cli.mjs';
+import { italicDescriptiveSubscripts } from '../lint/chemistry-readings.mjs';
 import {
-  bundleSourceDirectory, descendants, loadSourceLock, localName, parseCollectionXml, parseXml,
+  KEY_EQUATIONS_CLASS, bundleSourceDirectory, chapterReviewModules, descendants, loadSourceLock, localName, parseCollectionXml, parseXml,
 } from '../lib/openstax-source.mjs';
-import { mediaStem, moduleTables } from '../lib/source-tables.mjs';
+import { mediaStem, moduleTables, referenceTables } from '../lib/source-tables.mjs';
+import { TABLE_NOTES } from '../verify/verify-source-tables.mjs';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -129,7 +134,9 @@ export function mathToTex(node, { warn = () => {} } = {}) {
     // number set as text is math (Ω, Δ, =, /, −12).
     return inner.split(/([A-Za-zÅå][A-Za-zÅå./ -]*)/).map((part, index) => (index % 2 ? `\\text{${part}}` : symbols(part))).join('');
   };
-  const number = (text) => symbols(text.trim().replace(/(?<=\d)\s+(?=\d)/g, SPACE)).replace(/(?<=\d),(?=\d{3})/g, '{,}');
+  // Digits before the point are grouped by threes, `1{,}240` (lint), unless the source spaces them itself.
+  const number = (text) => symbols(text.trim().replace(/(?<=\d)\s+(?=\d)/g, SPACE)).replace(/(?<=\d),(?=\d{3})/g, '{,}')
+    .replace(/^\d{4,}(?=\.|$)/, (digits) => digits.replace(/\B(?=(?:\d{3})+$)/g, '{,}'));
   const flat = (current, bold = false) => {
     if (typeof current === 'string') return symbols(current.trim());
     const name = localName(current);
@@ -237,6 +244,8 @@ export function cellMarkdown(node, { warn = () => {}, footnoteMark = () => '*', 
     if (name === 'math' && notation === 'tex') {
       const body = mathToTex(current, { warn });
       if (body === '\\times') return '×';
+      // A bare count beside words (`1 newton`) is text.
+      if (/^\d[\d.]*$/.test(body)) return body;
       return body ? `⟦M:${spans.push(body) - 1}⟧` : '';
     }
     if (name === 'math') return isTimes(current) ? '×' : `⟦ce:${mathToCe(current)}⟧`;
@@ -326,9 +335,9 @@ export function notationOf({ book = '', modulePath = '' } = {}) {
 }
 
 /** A module's tables as a Markdown draft. */
-export function draftTables(xml, { groups = 'headings', unfold = 0, warn = () => {}, notation = 'ce' } = {}) {
+export function draftTables(xml, { groups = 'headings', unfold = 0, warn = () => {}, notation = 'ce', notes: moduleNotes = {} } = {}) {
   const out = [];
-  for (const [tableIndex, table] of moduleTables(xml).entries()) {
+  for (const [tableIndex, table] of referenceTables(xml, moduleNotes).entries()) {
     // A table's notes are marked * † ‡ § in order of first appearance; a note
     // the source repeats word for word (a folded table's second column set)
     // keeps its first mark.
@@ -389,6 +398,7 @@ export function draftTables(xml, { groups = 'headings', unfold = 0, warn = () =>
       }
     } else {
       if (header.length) open(header);
+      else if (table.lines) open(['Unit', 'Equivalents']);
       else if (body.length) {
         // The source prints no column headings; a Markdown table needs them.
         open(body[0].cells.map(() => ''));
@@ -405,9 +415,152 @@ export function draftTables(xml, { groups = 'headings', unfold = 0, warn = () =>
   return out.join('\n');
 }
 
+/* ---- key equations (the Chapter Review page) ------------------------------ */
+
+/** Characters of the key-equations tables that `TEX_CHARS` has no entry for; the Greek capitals Τ and Β are typed for the Latin T and B (13, 16). */
+const KEY_EQUATION_CHARS = Object.freeze({
+  '≡': '\\equiv ', '⇔': '\\Leftrightarrow ', '⊥': '\\perp ', '∥': '\\parallel ', '\u2329': '\\langle ', '\u232a': '\\rangle ', Τ: 'T', Β: 'B',
+});
+
+/** The index after the bracket that closes the one at `from`, or -1. */
+function closingAt(tex, from, open, close) {
+  let depth = 0;
+  for (let at = from; at < tex.length; at += 1) {
+    if (tex[at] === '\\') { at += 1; continue; }
+    if (tex[at] === open) depth += 1;
+    if (tex[at] === close) { depth -= 1; if (!depth) return at + 1; }
+  }
+  return -1;
+}
+
+/**
+ * One key equation's TeX (`mathToTex`) in the page's writing: a brace over
+ * lines a `cases` display, `A_x^2` and not `A^2_x`, a prime and not `^{'}`,
+ * a vector's letter bold wherever the source forgot it, `\left(…\right)`
+ * around a fraction or a sum, spaces around the signs, and no comma or period
+ * at the end of a line, as a display has none.
+ */
+export function keyEquationTex(tex) {
+  // Subscripts as the section pages set them: the source's own upright or
+  // italic is kept, but for "final", which is a word however the source sets
+  // it (the lint's own reading, `italicDescriptiveSubscripts`), and for an
+  // index a sum runs over, which is a variable (Chapter 3 sets one upright).
+  const subscripts = (text) => italicDescriptiveSubscripts(text, { initial: false })
+    .reduceRight((out, hit) => out.slice(0, hit.index) + out.slice(hit.index).replace(/_\s*(?:\{\s*f\s*\}|f)/, () => '_\\text{f}'), text)
+    .replace(/_\\text\{i\}/g, (written) => (/\\sum(?![A-Za-z])/.test(text) ? '_i' : written));
+  const argument = String.raw`(?:\\text\{[^{}]*\}|\\[A-Za-z]+|\w|\{(?:[^{}]|\{[^{}]*\})*\})`;
+  let out = tex.replace(/[≡⇔⊥∥\u2329\u232aΤΒ]/g, (char) => KEY_EQUATION_CHARS[char])
+    .replace(/\\\{\\begin\{aligned\}([\s\S]*?)\\end\{aligned\}/g, (whole, lines) => `\\begin{cases} ${lines.replace(/(^| \\\\ )&/g, '$1')} \\end{cases}`)
+    .replace(/\^\{'\}/g, "'")
+    .replace(/_\{\}/g, '')
+    .replace(/\{([A-Z])\}(?=\^)/g, '$1')
+    .replace(/_\{\\mathbf\{(\w)\}\}/g, '_$1')
+    .replace(/_\\(max|min)(?![A-Za-z])/g, '_\\text{$1}')
+    // Symbols the source typed as words: GM_E, m M_E, β(dB) the other way round.
+    .replace(/\\text\{(GM|M)\}(?=_)/g, '$1').replace(/\(dB\)/g, '(\\text{dB})')
+    .replace(/\\vec\{([A-Za-z0])\}/g, '\\vec{\\mathbf{$1}}').replace(/\\vec\{(\\[a-z]+)\}/g, '\\vec{\\boldsymbol{$1}}')
+    .replace(new RegExp(String.raw`(?<!\\int)\^(${argument})_(${argument})`, 'g'), '_$2^$1')
+    .replace(new RegExp(String.raw`\\int\^(${argument})_(${argument})`, 'g'), '\\int_$2^$1')
+    .replace(/\\text\{const\}\.$/, '\\text{const.}');
+  // `{(a+b)}^2`: the source's own parentheses are the group.
+  for (let at = out.indexOf('{('); at !== -1; at = out.indexOf('{(', at + 1)) {
+    const end = closingAt(out, at, '{', '}');
+    if (end !== -1 && closingAt(out, at + 1, '(', ')') === end - 1 && /[\^_]/.test(out[end] ?? '') && (out.slice(0, at).endsWith('\\Delta') || !/[\^_A-Za-z}]/.test(out[at - 1] ?? ''))) out = out.slice(0, at) + out.slice(at + 1, end - 1) + out.slice(end);
+  }
+  // Thin spaces: a function's argument needs none, a word takes a full space.
+  out = out.replace(/\\,(?=\\(?:sin|cos|tan|ln|log|hat|frac|Leftrightarrow|begin)(?![A-Za-z]))/g, '')
+    .replace(/(\\text\{[^{}]*\})\\,/g, '$1\\ ').replace(/,\\,/g, ',\\ ').replace(/\\,(?=\(\\text)/g, '\\ ')
+    .replace(/\\,(?=[A-Za-z]_\w\([a-z]\)=)/g, '\\quad ')
+    .replace(/(\\omega )\\,/g, '$1');
+  if (out.includes('\\int')) out = out.replace(/(?<=[)}\d])(?:\\,)?d(?=(?:[a-z]|\\[a-z]+)(?!\w))/g, '\\,d');
+  // Delimiters that stand around a fraction or a sum grow with it.
+  for (const [open, close] of [['(', ')'], ['[', ']']]) {
+    for (let at = out.length - 1; at >= 0; at -= 1) {
+      if (out[at] !== open || out.slice(0, at).endsWith('\\left')) continue;
+      const end = closingAt(out, at, open, close);
+      if (end !== -1 && /\\(?:frac|sum)(?![A-Za-z])/.test(out.slice(at, end))) out = `${out.slice(0, at)}\\left${open}${out.slice(at + 1, end - 1)}\\right${close}${out.slice(end)}`;
+    }
+  }
+  // Signs at the top level: a relation is spaced, and a sign between two terms.
+  let spaced = '';
+  let depth = 0;
+  for (const char of out) {
+    if (char === '{') depth += 1;
+    if (char === '}') depth -= 1;
+    const before = spaced.trimEnd();
+    if (!depth && char === '=') spaced = `${before} = `;
+    else if (!depth && '+-'.includes(char) && /[\w)}\]']$/.test(before) && !/\\(?:pm|mp|cdot|times|equiv|Leftrightarrow)$/.test(before)) spaced = `${before} ${char} `;
+    else if (char === ' ' && spaced.endsWith(' ')) continue;
+    else spaced += char;
+  }
+  return subscripts(spaced
+    .replace(/\s*\\cdot(?![A-Za-z]) ?/g, ' \\cdot ').replace(/ \\\\ &/g, ' \\\\ &')
+    .replace(/(\\[A-Za-z]+) (?=\\(?![\\ ]|end))/g, (whole, name) => (/^\\(?:cdot|times|to|pm|mp|leq|geq|equiv|Leftrightarrow|quad)$/.test(name) ? whole : name))
+    .replace(/(?<=[^\s\\])(\\(?:leq|equiv|Leftrightarrow|pm|mp)(?![A-Za-z]))/g, ' $1')
+    .replace(/(?<=\\(?:sin|cos|tan|ln) )(?=\()|(?<=\\(?:sin|cos|tan|ln)) (?=\()/g, '')
+    .replace(/(?<!\\ldots|[.,])[.,](?= \\\\ | \\end\{cases\}|$)/g, '')
+    .replace(/(\\[A-Za-z]+) (?=\})/g, '$1').replace(/ +/g, ' ').trim());
+}
+
+/** A name cell as words: its math one span per symbol, the print's line breaks gone, "$\phi$ = 0.00" with the value in prose. */
+export function keyEquationName(text) {
+  const words = text.replace(/<br>/g, ' ').replace(/\$([^$]*)\$/g, (whole, tex) => {
+    if (!tex.includes('\\text{')) return `$${keyEquationTex(tex)}$`;
+    const flat = tex.replace(/\\(?:begin|end)\{aligned\}/g, '').replace(/ \\\\ &/g, ' ').replace(/^&/, '');
+    return flat.split(/(\\text\{[^{}]*\})/).filter(Boolean).map((part) => {
+      if (part.startsWith('\\text{')) return part.slice(6, -1);
+      const symbol = part.replace(/^(?:\\,|\\ )+|(?:\\,|\\ )+$/g, '').trim();
+      if (!symbol) return ' ';
+      const given = /^([^=]+)=([\d.]+)$/.exec(symbol);
+      return ` ${given ? `$${keyEquationTex(given[1])}$ = ${given[2]}` : `$${keyEquationTex(symbol)}$`} `;
+    }).join('');
+  });
+  return words.replace(/\s+/g, ' ').replace(/\s+([,.]|-(?=\w))/g, '$1').trim();
+}
+
+/**
+ * The `## Key equations` table of a Chapter Review page, drafted from the
+ * module's `key-equations` section: `| Name | Equation |`, one page row per
+ * source row. A cell that stacks equations stays one cell, a `cases` display
+ * where the source sets a brace and an `aligned` one where it sets none. ''
+ * for a module with no such section.
+ */
+export function draftKeyEquations(xml, { warn = () => {} } = {}) {
+  const [section] = descendants(typeof xml === 'string' ? parseXml(xml) : xml, (node) => localName(node) === 'section' && node.attributes.class === KEY_EQUATIONS_CLASS);
+  if (!section) return '';
+  const rows = moduleTables(section).flatMap((table) => table.body);
+  const lines = rows.map((row, index) => {
+    const quiet = (message) => { if (![...Object.keys(KEY_EQUATION_CHARS)].some((char) => message.includes(JSON.stringify(char)))) warn(`row ${index + 1}: ${message}`); };
+    const filled = row.cells.filter((entry) => entry?.node).map((entry) => cellMarkdown(entry.node, { warn: quiet, notation: 'tex' })).filter(Boolean);
+    if (filled.length !== 2) warn(`row ${index + 1}: ${filled.length} filled cell(s), not a name and an equation`);
+    const [name = '', ...equations] = filled;
+    if (!equations.every((cell) => /^\$[^$]*\$$/.test(cell))) warn(`row ${index + 1}: the equation cell is not one math span: ${JSON.stringify(equations)}`);
+    return `| ${keyEquationName(name)} | ${equations.map((cell) => cell.replace(/\$([^$]*)\$/g, (whole, tex) => `$${keyEquationTex(tex)}$`)).join(' ')} |`;
+  });
+  return ['## Key equations', '', '| Name | Equation |', '|---|---|', ...lines, ''].join('\n');
+}
+
+/** `--book <book> --key-equations <chapter>`: the module is found by its class (`chapterReviewModules`). */
+function mainKeyEquations(bookKey, chapterNumber) {
+  const lock = loadSourceLock(repositoryRoot);
+  const book = lock.books.get(bookKey);
+  if (!book) throw new Error('--key-equations takes a chapter number beside a --book in the source lock');
+  const sourceRoot = bundleSourceDirectory(repositoryRoot, lock, book.bundleKey);
+  const moduleXml = (moduleId) => readFileSync(path.join(sourceRoot, 'modules', moduleId, 'index.cnxml'), 'utf8');
+  const chapter = parseCollectionXml(readFileSync(path.join(sourceRoot, book.collectionPath), 'utf8')).chapters[Number(chapterNumber) - 1];
+  if (!chapter) throw new Error(`${bookKey} has no chapter ${JSON.stringify(chapterNumber)}`);
+  const moduleId = chapterReviewModules(chapter.moduleIds, moduleXml)?.keyEquationsModuleId;
+  if (!moduleId) throw new Error(`${bookKey} chapter ${chapterNumber} has no chapter-level key-equations table`);
+  const warnings = [];
+  process.stdout.write(`${draftKeyEquations(moduleXml(moduleId), { warn: (message) => warnings.push(message) })}\n`);
+  for (const warning of warnings) console.error(`! ${warning}`);
+  if (warnings.length) console.error(`${warnings.length} cell(s) need the author's hand`);
+}
+
 function main(argv) {
-  const cli = parseCliArgs(argv, { valueFlags: ['book', 'appendix', 'module', 'groups', 'unfold'] });
+  const cli = parseCliArgs(argv, { valueFlags: ['book', 'appendix', 'module', 'groups', 'unfold', 'key-equations'] });
   const flags = { get: (name) => cli.flag(name) };
+  if (flags.get('key-equations')) return mainKeyEquations(flags.get('book'), flags.get('key-equations'));
   let modulePath = flags.get('module');
   if (!modulePath) {
     const lock = loadSourceLock(repositoryRoot);
@@ -426,6 +579,7 @@ function main(argv) {
     unfold: Number(flags.get('unfold') || 0),
     notation: notationOf({ book: flags.get('book'), modulePath }),
     warn: (message) => warnings.push(message),
+    notes: TABLE_NOTES[`${path.basename(path.resolve(modulePath, '../../..')).replace(/^osbooks-/, '')}:${path.basename(path.dirname(modulePath))}`],
   });
   process.stdout.write(`${draft}\n`);
   for (const warning of warnings) console.error(`! ${warning}`);

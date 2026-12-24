@@ -49,6 +49,8 @@ Search the repository, never the scratchpad.
 - **Boxed equations**: an equation box (the tinted box with no icon) holds
   its equation centered and whole, and boxes what print boxes; a boxed
   equation with a note's "i" icon beside it is a finding.
+- **Titled boxes**: the same tinted box with no icon, its title bold on the
+  first line, its text aligned left, and a display in it centered.
 - **Display rows**: clipped or scrolling at this width, a brace or an
   alignment lost. On the phone tiles a wide row scrolls inside its own box,
   which is right; a row cut off, or a page that itself scrolls sideways, is a

@@ -42,6 +42,9 @@
  * the `<md:abstract>` list items (a Biology 2e module's objectives live
  * there, outside `<content>`; Microbiology's are a content section).
  *
+ * A Chapter Review page is found in the map's `reviews` and read against the
+ * chapter-level problems of its module, statements and answers.
+ *
  * Three findings, per page:
  *   ADDED        a page sentence of >= 6 words with no module coverage
  *                (phraseCoverage against the WHOLE module text, not
@@ -73,7 +76,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   parseXml, elementChildren, localName, decodeXmlEntities, normalizeWhitespace,
-  phraseCoverage, loadSourceLock, bundleSourceDirectory,
+  phraseCoverage, loadSourceLock, bundleSourceDirectory, itemPages, pageScope, scopedModuleXml,
 } from '../lib/openstax-source.mjs';
 import { parseFrontmatter, mathSpans } from '../lib/content.mjs';
 import { parseCliArgs } from '../lib/cli.mjs';
@@ -369,7 +372,7 @@ function main() {
 
   for (const file of files) {
     const localPath = path.relative(repositoryRoot, path.resolve(file)).split(path.sep).join('/');
-    const section = map.sections.find((s) => s.localPath === localPath);
+    const section = itemPages(map).find((s) => s.localPath === localPath);
     const lines = [];
     let findings = false;
 
@@ -389,8 +392,11 @@ function main() {
         findings = true;
       } else {
         const markdown = readFileSync(file, 'utf8');
-        const cnxml = readFileSync(modulePath, 'utf8');
-        const { text: moduleText } = extractModuleProse(cnxml);
+        // A Chapter Review page is read against the chapter-level problems and
+        // their answers alone, which a section page's reading leaves out.
+        const review = pageScope(section) === 'chapter';
+        const cnxml = scopedModuleXml(readFileSync(modulePath, 'utf8'), review ? 'chapter' : 'section');
+        const { text: moduleText } = extractModuleProse(cnxml, { includeSolutions: review });
         const { text: wholeModuleText } = extractModuleProse(cnxml, { includeSolutions: true });
         const { text: pageText, sentences } = extractPageProse(markdown);
         const disclosed = disclosedChangesText(markdown);

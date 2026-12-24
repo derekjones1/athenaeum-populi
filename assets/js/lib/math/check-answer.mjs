@@ -1255,6 +1255,11 @@ const containsReciprocalTrig = (expr) => (
     : (expr.ops ?? []).some(containsReciprocalTrig)
 );
 
+/** Does the expression hold a sine, a cosine, or a tangent (equivalent())? */
+const containsCircularTrig = (expr) => (
+  ['Sin', 'Cos', 'Tan'].includes(expr.operator) || (expr.ops ?? []).some(containsCircularTrig)
+);
+
 /**
  * Does the expression apply an inverse function real only on a bounded
  * interval? The pinned engine's `isEqual` calls `\arcsin x` equal to
@@ -2879,6 +2884,16 @@ function equivalent(studentExpr, answerExpr) {
     // the engine's reading.
     if ((containsRestrictedInverse(studentExpr) || containsRestrictedInverse(answerExpr))
       && answerExpr.unknowns.length > 0) {
+      return numericallyEquivalent(studentExpr, answerExpr);
+    }
+    // A sine, cosine, or tangent over a variable: `isEqual` compares at 41
+    // random points in ±1000 to 1e-10, so a phase `kx` reaches 10^6, where
+    // roundoff alone is that large, and a true identity came back equal on
+    // some calls and unequal on others: `\cos(kx-t)+\cos(kx-t+y)` against
+    // `2\cos(\frac{y}{2})\cos(kx-t+\frac{y}{2})` (Physics 1 chapter 16
+    // survey, December 24, 2026). The fixed points decide the pair.
+    if ((containsCircularTrig(studentExpr) || containsCircularTrig(answerExpr))
+      && (studentExpr.unknowns.length > 0 || answerExpr.unknowns.length > 0)) {
       return numericallyEquivalent(studentExpr, answerExpr);
     }
     // A factorial over a variable never reaches `isEqual`: the pinned engine
@@ -10488,7 +10503,8 @@ function degreeMarksDropped(studentRaw, answerRaw, options) {
  * Grade a response against the authored answer.
  *
  * Returns 'correct', 'incorrect', 'invalid', 'empty', 'form' (right value,
- * wrong shape), or 'unit' (right number with a unit word attached).
+ * wrong shape), or 'unit' (right number, vector, or expression in letters
+ * with a unit attached: expressionWithUnit).
  *
  * On an answer that is a single bare number, a leading `\$` is dropped
  * before grading: `\$237,186` is the number the question asks for, and the
@@ -13639,6 +13655,109 @@ function lineVerdict(studentRaw, answerRaw, options = {}) {
   return isLineRows(typed) && matrixRank([...key, ...typed]) === 2 ? 'correct' : 'incorrect';
 }
 
+/* ---------------------------------------------------------------------------
+ * A unit typed after an expression in letters
+ *
+ * `(10-4t) m/s` against `10-4t` was `incorrect`, where a unit after a number
+ * or a vector is `unit` (Physics 1's functions of time, December 24, 2026).
+ * A unit's symbol is a letter, and so is a variable, so three things must
+ * hold before one is read here:
+ *
+ * - the response as typed is already refused, and with its last unit taken
+ *   off it grades `correct`; a response wrong without its unit stays
+ *   `incorrect`;
+ * - the unit is upright words, or holds a letter that neither the key, an
+ *   accepted key, nor the question's mathematics has: against `mg`, `mg m` is
+ *   the mass typed twice, and `mg N` is `incorrect` where the question names a
+ *   normal force $N$ and `unit` where it names none;
+ * - the key is one expression in a letter, or a vector.
+ *
+ * Any SI unit is `unit`, right or wrong, as after a number: the question names
+ * it. Another word (`x\text{ miles}`) keeps the `incorrect` it had.
+ * The field sweeps what stands before a typed `/` into the numerator, so
+ * `(10-4t) m/s` comes as `\frac{(10-4t)m}{s}` and `10-4t m/s` as
+ * `10-\frac{4tm}{s}`; both are read back. After a vector only the first is:
+ * `3i-\frac{4jm}{s}` keeps the `incorrect` it had.
+ * ------------------------------------------------------------------------ */
+const SIGNED_POWER = String.raw`(?:\s*\^\s*(?:\{\s*-?\s*\d\s*\}|\d)|[²³])?`;
+const UNIT_NAME = '(?:(?:kilo|centi|milli)?(?:meters?|grams?|newtons?|joules?|watts?|pascals?)|seconds?|hours?|hertz|radians?)(?![a-zA-Z])(?:\\s+(?:squared|cubed))?';
+const UNIT_SYMBOL = String.raw`(?:${UNIT_NAME}|(?:rad|(?:[kMGmcn\u00B5\u03BC]|\\mu\s*)?(?:Pa|Hz|m|s|g|N|J|W))${SIGNED_POWER})`;
+const UNIT_JOIN = String.raw`\s*(?:\\cdot(?![a-zA-Z])|\u00B7|\*)?\s*`;
+const UNIT_RUN = String.raw`${UNIT_SYMBOL}(?:${UNIT_JOIN}${UNIT_SYMBOL})*`;
+const UNIT_BELOW = String.raw`(?:${UNIT_RUN}|h(?:r|our)?)`;
+const EXPRESSION_UNIT = new RegExp(String.raw`^\s*(?:${UNIT_RUN}(?:\s*(?:\/|\bper\b)\s*${UNIT_BELOW})?`
+  + String.raw`|(?:${UNIT_RUN}${UNIT_JOIN})?\\[tdc]?frac\s*\{\s*${UNIT_RUN}\s*\}\s*\{\s*${UNIT_BELOW}\s*\})\s*$`);
+const UNIT_DENOMINATOR = new RegExp(String.raw`^\s*${UNIT_BELOW}\s*$`);
+const UPRIGHT_WORDS = /\\(?:text|textrm|mathrm|operatorname)\s*\{([^{}]*)\}/g;
+const unwrapUpright = (latex) => latex.replace(UPRIGHT_WORDS, ' $1 ').replace(/\\[,;:! ]/g, ' ');
+/** No unit is longer than this, `\text{ kilogram meters per second}` included. */
+const LONGEST_UNIT = 60;
+
+/** The single letters of a writing: no command's name, no upright word. */
+const writtenLetters = (latex) => String(latex ?? '').replace(UPRIGHT_WORDS, ' ').replace(/\\[a-zA-Z]+/g, ' ').match(/[a-zA-Z]/g) ?? [];
+
+/** The letters of a question: those of its mathematics, and one set in italics alone, `*m*`. */
+const questionLetters = (question) => [...String(question ?? '').matchAll(/(?<!\\)\$((?:[^$\\]|\\[\s\S])*)\$|(?<![*\w])\*([a-zA-Z])\*(?![*\w])/g)]
+  .flatMap(([, math, italic]) => (italic ? [italic] : writtenLetters(math)));
+
+/** `prefix\frac{N}{D}` with D a unit, the fraction last: { prefix, numerator, unit }, or null. */
+function sweptUnit(response) {
+  for (const fraction of response.matchAll(/\\[tdc]?frac\s*(?=\{)/g)) {
+    const top = fraction.index + fraction[0].length;
+    const topEnd = groupEnd(response, top, '{}');
+    const bottom = topEnd < 0 ? -1 : response.indexOf('{', topEnd + 1);
+    if (bottom < 0 || response.slice(topEnd + 1, bottom).trim()) continue;
+    const bottomEnd = groupEnd(response, bottom, '{}');
+    if (bottomEnd < 0 || response.slice(bottomEnd + 1).trim()) continue;
+    const unit = response.slice(bottom + 1, bottomEnd);
+    return UNIT_DENOMINATOR.test(unwrapUpright(unit)) ? { prefix: response.slice(0, fraction.index), numerator: response.slice(top + 1, topEnd), unit } : null;
+  }
+  return null;
+}
+
+/** Every way to part a writing into an expression and a unit after it, `[expression, unit]`. */
+function unitSplits(text) {
+  const splits = [];
+  for (let at = Math.max(1, text.length - LONGEST_UNIT); at < text.length; at += 1) {
+    if (!/[a-zA-Z\\\u00B5\u03BC]/.test(text[at])) continue;
+    const head = text.slice(0, at);
+    // Inside a command's name, or raised or lowered: not the start of a unit.
+    if (/\\[a-zA-Z]*$|[\^_]\s*$/.test(head) && !/\\\\$/.test(head)) continue;
+    const unit = text.slice(at);
+    if (!EXPRESSION_UNIT.test(unwrapUpright(unit))) continue;
+    const expression = head.replace(/(?:\s|\\[,;:! ]|\\cdot)+$/, '');
+    if (expression.trim()) splits.push([expression, unit]);
+  }
+  return splits;
+}
+
+/** Is the response the right expression with a unit after it? */
+/**
+ * Does the question's closing ("Enter the velocity $v(t)$ in meters per
+ * second, as an expression in $t$.") name the answer's unit? Without one a
+ * scalar key with a variable takes no unit, and `2x\text{ m}` stays
+ * `incorrect`. A unit given to a variable ("with $t$ in seconds") is not it.
+ */
+const CLOSING_UNIT = /(?<!\b(?:with|where)\s+\$[^$]*\$\s+(?:is\s+)?(?:measured\s+)?)\bin\s+(?:units\s+of\s+)?(?:(?:square|cubic)\s+)?(?:kilo|centi|milli|micro|nano|mega|giga)?(?:met(?:er|re)|gram|newton|joule|watt|pascal|second|hour|hertz|radian)s?\b|(?<!\b(?:with|where)\s+\$[^$]*\$\s+(?:is\s+)?(?:measured\s+)?)\bin\s+(?:k?m|cm|kg|k?N|k?J|W|Pa|Hz|rad)(?![a-zA-Z])/;
+const namesAnswerUnit = (question) => CLOSING_UNIT.test(/\bEnter\b[^]*$/.exec(String(question ?? ''))?.[0] ?? '');
+function expressionWithUnit(studentRaw, answerRaw, options) {
+  if (studentRaw == null || answerRaw == null) return false;
+  const { tokens, valid } = parseAnswerForm(options.form);
+  const vector = vectorKey(answerRaw, valid ? tokens.filter((token) => VECTOR_FORM_TOKENS.has(token)) : []) !== null;
+  if (!vector && !namesAnswerUnit(options.question)) return false;
+  if (!vector && (!writtenLetters(answerRaw).some((letter) => letter !== 'e' && letter !== 'i') || !scalarKey(answerRaw))) return false;
+  const response = String(studentRaw).trim();
+  const swept = sweptUnit(response);
+  const splits = unitSplits(response);
+  if (swept !== null && (!vector || /^$|=\s*$/.test(swept.prefix))) {
+    splits.push(...unitSplits(swept.numerator).map(([expression, unit]) => [`${swept.prefix} ${expression}`, `${unit}/${swept.unit}`]));
+  }
+  if (splits.length === 0) return false;
+  const known = new Set([answerRaw, ...acceptedKeys(options.accept)].flatMap(writtenLetters).concat(questionLetters(options.question)));
+  return splits.some(([expression, unit]) => (unit.search(UPRIGHT_WORDS) >= 0 || writtenLetters(unit).some((letter) => !known.has(letter)))
+    && gradeWithAccepted(expression, answerRaw, options) === 'correct');
+}
+
 export function checkAnswer(studentRaw, answerRaw, options = {}) {
   if (gradingDepth === 0) {
     forgetGradedSymbols();
@@ -13648,7 +13767,10 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
   }
   gradingDepth += 1;
   try {
-    return gradeWithAccepted(gradingDepth === 1 ? readKeyboard(studentRaw, answerRaw, `${options.accept ?? ''} ${options.question ?? ''}`) : studentRaw, answerRaw, options);
+    if (gradingDepth !== 1) return gradeWithAccepted(studentRaw, answerRaw, options);
+    const response = readKeyboard(studentRaw, answerRaw, `${options.accept ?? ''} ${options.question ?? ''}`);
+    const verdict = gradeWithAccepted(response, answerRaw, options);
+    return (verdict === 'incorrect' || verdict === 'invalid') && expressionWithUnit(response, answerRaw, options) ? 'unit' : verdict;
   } finally {
     gradingDepth -= 1;
     if (gradingDepth === 0) {

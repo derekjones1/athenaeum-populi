@@ -1,0 +1,39 @@
+{{- /*
+  titledbox — a boxed law or definition with a title: the source's `<note>`
+  that has no class and a `<title>` of its own.
+
+  University Physics has 52 of these in Volume 1 ("Newton’s Second Law of
+  Motion", "Work-Energy Theorem"). It is `equationbox` with a title: the same
+  tinted box with no icon, since an "i" says "a note" where the book prints a
+  law. The title is the box's first line, in bold; it is a paragraph and not
+  a heading, so it is in neither the page's outline nor its table of
+  contents. The body holds what the source's note holds: paragraphs, display
+  equations, or both. An Interactive box and a Problem-Solving Strategy are
+  callouts.
+
+    Usage (paired):
+
+      an opening titledbox tag with title="…", the note's paragraphs and
+      displays, and the closing /titledbox tag
+
+  Params:
+    title   (required) the source's title, without the bold; inline $...$
+            math is typeset ("Summary of Kinematic Equations (constant $a$)")
+
+  The body is rendered as a block: `markdownify` drops the paragraph tags of
+  a body that is one paragraph, and nine of the 52 are.
+
+  The content lint holds the shape (tools/lint/physics-boxes.mjs). Styled in
+  assets/css/custom.css (`.ap-titled-box`), with the equation box.
+*/ -}}
+{{- $title := trim (.Get "title" | default "") " \n\t" -}}
+{{- if not $title -}}
+  {{- errorf "titledbox needs a non-empty 'title' — it is the title the source prints on the box (%s)" .Position -}}
+{{- end -}}
+{{- if not (trim .Inner " \n\t") -}}
+  {{- errorf "titledbox is empty — it holds the law or definition the source boxes (%s)" .Position -}}
+{{- end -}}
+<div class="ap-titled-box">
+<p class="ap-titled-box-title"><strong>{{ $title | markdownify }}</strong></p>
+{{ .InnerDeindent | .Page.RenderString (dict "display" "block") }}
+</div>

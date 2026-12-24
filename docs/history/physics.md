@@ -337,3 +337,155 @@ The Chapter Review page type, then Sections 2.3 and 2.4 and Chapter 2's
 review page, as the entry above says. Before Chapter 1: Appendix B. Before
 Chapter 3: the *g* decision, the `unit` verdict after an expression, and
 the `function-of-time` row.
+
+## The two decisions, the Chapter Review page type, the appendices, and the function row (December 24, 2026)
+
+Derek read the readiness scan's two questions and what was owed, and said:
+"Let's apply your recommendations for the decisions. Anything open for me
+for physics so far, apply your recommendations. For the chapter review page
+type, let's keep this similar to math, matching as many to fill ins as we
+can and then utilizing the other types when necessary. Let's also author
+all the appendices needed for physics, and then create a ruling for the
+function of time answers." No section was authored. A second session waited
+for this one's commit before authoring the rest of Chapter 2 and Chapter 1.
+
+### Decided
+
+- **The value of *g*** and **the titled box**, each as recommended
+  (`physics.md`, "The value of $g$"; "Worked examples and body claims").
+- **What applies across disciplines is reused.** The parent proposed that
+  Appendix F show the site's own periodic table, Chemistry's, in place of
+  the source's raster. Derek: "I think that's a great idea to reuse the
+  periodic table. We should do that for anything that's applicable across
+  disciplines." Appendix C's constants were then put on the one CODATA
+  store Chemistry's Appendix D reads.
+
+### What was done
+
+- **The Chapter Review page type.** `chapter-review.md`, `source_review`, a
+  fixed lead paragraph, `## Key equations` as one drafted table, then
+  `## Additional problems` and `## Challenge problems`, keyed only, a
+  fill-in wherever the answer can be typed. Built by two agents from one
+  written contract: the map's `reviews` list and every source gate and tool
+  in two scopes (a review page carries the chapter-level classes, a section
+  page the rest of its module); twelve lints for the page's form, a ruling
+  for every section-page rule with a test that fails on an unruled one, the
+  validator, the JSON-LD, the axe list, `physics-prep.py review <chapter>`,
+  the key-equations mode of `appendix-draft.mjs`, and a specimen with
+  Chapter 2's whole table and four of its problems (25 planted defects).
+  The brief sections (`author.md` §3a, `checker.md` §5a) and `run.md` §3
+  are written. No page is authored: Chapter 2's comes with that chapter.
+- **The seven appendices**, A to G, with their landing and the cover's
+  list: 4,978 table cells on 20 reference pages now held to the CNXML
+  (3,418 on 13 before). Five have the row filter. An independent checker
+  solved before it looked, recomputed every conversion factor from exact
+  definitions, and read the pages against the PDF.
+- **Errata 5435 to 5455**, the appendices' block (5456 to 5464 unused): a
+  unit N·J/T, the pascal as "P", a Greek nu for *v*; eleven conversion
+  factors that do not follow from the table's own entries; constants the
+  2006 print calls exact; the Moon's distance, 0.386 for the 0.384 that
+  Section 13.4 cites this appendix for; a table that stops at Uranus where
+  its own description lists Neptune and the Moon; a triangle's "90" with a
+  raised zero; "lota" and a lowercase capital psi; the source image's
+  temporary element names.
+- **`titledbox`**: the shortcode, the shared styles, `physics-boxes.mjs`
+  (the box's form on every book; on Physics a titled callout refused, the
+  footer's count of each kind of box, and the sentence that gives *g*: its
+  one form, its place, no second value, no key it prints, its footer
+  clause), five planted defects in the specimen (nineteen in all), and the
+  screenshot kind.
+- **The grader.** A unit typed after a right expression is the `unit`
+  verdict where the closing names the answer's unit. A verdict that changed
+  from run to run is fixed: the engine compared sines and cosines at random
+  points up to ±1000, where roundoff reaches its tolerance, so a true
+  identity in several letters was refused on about one call in four; such a
+  pair is now decided at the grader's fixed points. Of 10,226 pairs built
+  from the corpus's trigonometric keys, no verdict moved.
+- **The `function-of-time` row**, ruled from a survey of every keyed answer
+  of the book that is a function (32 exercises) and 284 probes: one
+  fill-in, exact coefficients, the unit named in the closing; a coefficient
+  that must be rounded is its own fill-in under `sig-figs`, with the form
+  printed (five exercises, all in Chapters 15 to 17).
+- **The 219 image variants** of four other books that the pilot found with
+  blended first and last rows were encoded again from their pinned sources
+  (Anatomy and Physiology 73, Biology 46, Chemistry 34, Microbiology 66).
+  Each kept its size; the manifests did not change.
+
+### What the work turned up
+
+- **Physics 1 is the first book with units and appendices**, and the
+  sidebar listed the Appendices as the last entry of "Unit 1: Mechanics": a
+  page with no `source_chapter` stays in the open unit. The folder now
+  leaves the units, with a browser test.
+- **`npm run kc -- weights` derives the appendices' weight from the chapter
+  landings on disk**, so it stands at 3 today and climbs with each chapter.
+- **The vector typing line had no lint on a section page.** The review
+  page's lint was turned on for every numbered Physics section; both pilot
+  pages passed as they stood.
+- **`verify:source-keys` is stricter on a review page than on a section**:
+  an item it cannot match to an Additional or Challenge Problem fails,
+  since nothing is added to that page. A stem keeps the source's words.
+- **No gate was built for a print worked with 9.81.** The keyed solutions
+  that show their working use 9.8 or 9.80, which are one value, so no case
+  is known; the rule is written, and the gate waits for a case.
+- **The survey's count replaced the scan's**: 32 exercises ask for a
+  function, not 29; the scan had counted functions that stand only in an
+  answer's working. Six printed answers of the survey do not follow from
+  their data (`physics.md`, "What the readiness scan found").
+- **The unit verdict after an expression is every book's**, where a closing
+  names a unit: a response moves from `incorrect` to `unit`, and none to
+  `correct`. Applied without that condition it broke two rows the math
+  books pin.
+- The appendix author's first reading of the PDF came before its pages; the
+  checker's came after, and found one cell the author had kept (1 calorie =
+  3.088 ft·lb, corrected to 3.087) and three errata sentences that said
+  more than the source shows.
+
+### Verified at close-out
+
+`npm test` green (17,131 unit tests, none failing); `verify:replay`, run on
+the final grader, 16,614 spans and none accepted; `source:verify`; the build
+and its audit (8,961 of 20,000 files); the browser suite, 333 passed and 2
+skipped, with two Physics appendix pages on the axe list in light and dark
+and the sidebar test. One baseline moved: `verify:source-tables --min-cells`
+3,418 → 4,978. `--min-confirmed`, `--min-covered`, `--min-exercises`, and
+`--min-replayed` did not: nothing graded was authored.
+
+A scratch Chapter Review page — the specimen with real frontmatter, and two
+titled boxes — was built once in Chapter 2, looked at 1,100 and 390 px, and
+removed: its title ("Chapter 2 Review – Physics 1"), its breadcrumb, its
+place as the chapter's last sidebar entry, the stacked cells of the table,
+and the boxes were as designed, and no page ran past a phone's edge. In a
+temp copy of the tree with that page mapped, the source gates passed a
+fixture with all eleven keyed problems and refused the specimen for the
+seven it leaves out. Five appendix pages were looked at in the build.
+
+Not run: `verify:typed` (no page gained a graded item), and the new `unit`
+variant of `typed-keys.mjs` in a browser. Not built: a real Chapter Review
+page, so the `seo-jsonld.html` branch was seen only on the scratch page.
+
+### What it cost (subagent tokens)
+
+About 1.55 million in seven agents: the two review-page agents 295k
+(map and gates) and 246k (lints and site); the appendix author 215k with
+its rulings round, and its checker 205k; the titled box and *g* 253k; the
+grader 146k; the Clerk that placed the document text 190k. No values reading, author, or blind solve
+ran: nothing graded was authored.
+
+### For Derek
+
+Nothing is open. Rulings of the parent's that he may change, each in
+`physics.md`: the Chapter Review page's lead paragraph and its landing
+bullet; Appendix D's rows for Neptune and the Moon restored from the
+source's own description of its table; a rounded coefficient of a function
+asked as its own fill-in; no sentence about *g* on an item whose key is 9.8
+or 9.80.
+
+### Next
+
+Sections 2.3 and 2.4 and Chapter 2's Chapter Review page, then Chapter 1,
+in the session that waited for this commit. Before Knowledge Check 1: the
+worked examples whose questions are a lettered list (m58284), and the
+quota. At Chapter 9: Section 9.6's distance to the Moon. At Chapter 16: the
+wave functions' coefficients, and an unfinished sum of two waves, which
+grades correct against the product.

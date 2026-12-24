@@ -88,6 +88,24 @@ test('exercise-in-two-sections: each footer says the other section asks it too',
   assert.equal(count('exercise-in-two-sections', page('his', 'x'), { sections: [both[0], { ...both[1], heads: new Set() }] }), 0);
 });
 
+test('exercise-in-two-sections: a Chapter Review page and a section, each held to its own classes', () => {
+  // m58333's Additional Problem and m58340's Problem, December 24, 2026: 10's review and 12.1.
+  const door = 'Two children push on opposite sides of a door during play, one with a force of 4.0 N and the other with 3.5 N.';
+  const set = (cls, stem) => `<section class="${cls}"><title>x</title><exercise id="${cls}"><problem><para>${stem}</para></problem><solution><para>5.4 N</para></solution></exercise></section>`;
+  const xml = `<document xmlns="http://cnx.rice.edu/cnxml"><content>${set('review-problems', 'A uniform plank of mass 8.0 kg rests on two supports, one at each of its ends.')}${set('review-additional-problems', door)}</content></document>`;
+  assert.deepEqual([keyedOpenings(xml).length, keyedOpenings(xml, { chapterLevel: true }).length], [1, 1]);
+  assert.match(keyedOpenings(xml, { chapterLevel: true })[0].opening, /two children/i);
+  const item = `{{< fillin question="${door} Enter the torque." answer="5.4" hint="Look." >}}\n`;
+  const pages = [
+    { page: 'r.md', section: 'Chapter 2 Review', exercises: keyedOpenings(xml, { chapterLevel: true }), heads: headsOf(item) },
+    { page: 'a.md', section: '2.1', exercises: keyedOpenings(xml, { chapterLevel: true }), heads: headsOf(item) },
+  ];
+  const review = PAGE.replace(/[^/]+$/, 'chapter-review.md');
+  const hits = (footer, page) => CONSISTENCY_LINTS['exercise-in-two-sections'](`${item}\n<small>Adapted. Changes: ${footer}.</small>\n`, [], page, { sections: pages }).map((hit) => hit.message);
+  assert.match(hits('x', review)[0], /in Section 2\.1 as well/);
+  assert.deepEqual(hits('the source asks about the two children and the door in Section 2.1 as well', review), []);
+});
+
 test('drawn-names-place: `drawn` and a place come together', () => {
   const drawn = 'sig-figs:2 last-digit:1 drawn';
   const of = (closing, form) => count('drawn-names-place', fillin(`Use a graphical method. ${closing}`, { form }));

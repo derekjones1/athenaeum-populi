@@ -13,7 +13,8 @@ The kit descends from Chemistry's (`docs/briefs/chemistry/`), with two
 readings moved: the VALUES reading comes before the run facts, and the
 checker solves from a masked page the parent hands it. It was written from
 one run, the pilot (Sections 2.1 and 2.2): no whole chapter, no Chapter
-Review page, and no Knowledge Check has been run from it.
+Review page authored (the page type was built on December 24, 2026), and no
+Knowledge Check has been run from it.
 
 ## 0. Shape, and why
 
@@ -83,12 +84,16 @@ here adds or changes:
    answer's shape row, each datum only a figure gives, each angle printed
    bare, each example step worked from a rounded value, and each figure whose
    drawn angles or lengths leave their labels. What the rules do not settle it
-   writes as a PROPOSAL; the run facts say which stand.
-8. **Appendices and constants.** A chapter that needs an appendix waits for
-   the page (`physics.md`, "Decided", 6). The facts list every appendix the
-   modules link (`m58777`, `m58615` to `m58620`), every place the content
-   needs one without linking it, and every constant a key uses, with the value
-   the site's page prints.
+   writes as a PROPOSAL; the run facts say which stand. It also lists every
+   item whose key needs $g$ and whether its stem prints a value
+   (`physics.md`, "The value of $g$"), and every answer that is a function,
+   with each coefficient's class (`physics.md`, the `function-of-time` row).
+8. **Appendices and constants.** The seven appendices are on disk
+   (`content/physical-sciences/physics-1/appendices/`; `physics.md`,
+   "Decided", 6); a reference to one is a link to its page. The facts list
+   every appendix the modules link (`m58777`, `m58615` to `m58620`), every
+   place the content needs one without linking it, and every constant a key
+   uses, with the value the site's page prints.
 9. **Run facts** — copy `run-facts-template.md` to `$SP/run-facts.md`. A Clerk
    fills the facts from the inventory and the raw CNXML; the parent writes the
    decisions from the values reading, each with the playbook rule open. The
@@ -206,27 +211,29 @@ is stated; a quotation is opened. Here also:
   run**: two stems for one exercise's questions stood on the pilot's two pages
   until the consistency reader.
 
-## 3. The Chapter Review page — not yet run
+## 3. The Chapter Review page
 
-The last unit of a chapter: `chapter-review.md`, titled "Chapter N Review",
-holding the chapter's Key Equations, its keyed Additional Problems, and its
-keyed Challenge Problems (`physics.md`, "The Chapter Review page"). The pilot
-authored none, and nothing below has been tried.
+The last page of a chapter: `chapter-review.md`, titled "Chapter N Review"
+(`physics.md`, "The Chapter Review page"). It is authored after the sections'
+second rulings round, since its problems lean on every section, and goes
+through the same steps as a section: its values reading (made with the
+chapter's, step 7), one author, a checker with a masked page, the readers, and
+the chapter's blind solve.
 
-- **The page type is built first**, once, by a gate agent, before the first
-  chapter that is to carry the page closes: the map's second list, the page's name in every gate that lists a
-  book's pages, the source gates bound to the chapter-level classes, and the
-  browser suite's routes. `physics.md` has what each needs. Until it is on
-  disk a section page leaves these sets out and counts them, and
-  `verify:source-coverage` prints how many are awaited.
-- **It is authored after the sections' second rulings round**, since its
-  problems lean on every section of the chapter, and it goes through the same
-  steps: its own values reading (made with the chapter's, step 7), one author,
-  a checker with a masked page, the readers, and the chapter's blind solve.
-- The module that holds the sets is the chapter's last (Chapter 1's Key
-  Equations are in 1.6; Chapter 8 has no Challenge Problems).
-- The brief it is authored from is `author.md` with the page's own section,
-  which the first run writes.
+- **The run facts** take the output of `python3 tools/source/physics-prep.py
+  review <chapter>`. Its weight is one more than the source's numbered
+  sections, whatever is written yet.
+- **The author** gets `author.md` with §3a, the checker `checker.md` with §5a.
+- **The landing** gains its last bullet of `## Sections` in the same change as
+  the page, word for word: `- **Chapter Review** — the chapter’s key equations
+  and its Additional and Challenge Problems.` `npm run validate` refuses the
+  page without the bullet and the bullet without the page.
+- **The map** gains the page's row under `reviews`, not `sections`.
+- Chapter 1's Key Equations and problems are in two modules (m58274, m58275).
+  Chapter 8 has no Challenge Problems, so its page has no such heading.
+- **On the built site**, look at the page once: last in the chapter's sidebar
+  list, "next" going to the next chapter or the Knowledge Check, and the
+  equations table on a phone's width.
 
 ## 4. The blind solve
 

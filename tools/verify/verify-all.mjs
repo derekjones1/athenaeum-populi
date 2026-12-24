@@ -5,7 +5,7 @@
  * cross-file corpus invariants that a single-page pass cannot see:
  *   - published project docs cannot regress to MDX/Nextra instructions
  *   - every book landing lists every chapter
- *   - every chapter landing lists every regular section
+ *   - every chapter landing lists every section page, its Chapter Review with them
  *
  * Usage: node tools/verify/verify-all.mjs [content-root]
  */
@@ -17,6 +17,7 @@ import {
 } from 'node:fs';
 import { parseCliArgs } from '../lib/cli.mjs';
 import { walkMarkdown } from '../lib/content.mjs';
+import { CHAPTER_REVIEW_FILE } from '../lib/books.mjs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -96,7 +97,7 @@ for (const shelfName of readdirSync(root)) {
     for (const chapterName of chapters) {
       const chapter = join(book, chapterName);
       const sections = readdirSync(chapter)
-        .filter((name) => /^\d{2}-.*\.md$/.test(name))
+        .filter((name) => /^\d{2}-.*\.md$/.test(name) || name === CHAPTER_REVIEW_FILE)
         .length;
       const chapterIndex = join(chapter, '_index.md');
       if (!existsSync(chapterIndex)) continue;

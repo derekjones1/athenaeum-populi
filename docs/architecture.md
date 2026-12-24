@@ -88,7 +88,9 @@ the production architecture.
   (`assets/js/lib/shared/item-events.mjs`); nothing is stored. A boxed
   equation is the `equationbox` shortcode (`equationbox.html`,
   `.ap-equation-box` in `custom.css`): the info callout's ground with no
-  icon, holding display equations only.
+  icon, holding display equations only. A boxed law or definition with a
+  title is the `titledbox` shortcode (`titledbox.html`, `.ap-titled-box`,
+  drawn by the same rules): the title in bold as a paragraph, then the body.
 
 - **Greek letters and signs are named.** A learner who cannot say θ, or
   does not know that ∑ is read "the sum of", cannot read the line aloud,

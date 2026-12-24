@@ -24,6 +24,7 @@
  *      earlier / later chapter".
  */
 import { subjectOf } from '../lib/books.mjs';
+import { gradedBlock } from './graded-block.mjs';
 import { normalizeText } from '../../assets/js/lib/text/check-text.mjs';
 import { equationCanon, equationMemberPrinted, printedEquations, reversedCanon, selfcheckForwardLeak } from './lints-leaks.mjs';
 import { unresolvedReferences } from './chemistry-notation.mjs';
@@ -31,14 +32,10 @@ import { unresolvedReferences } from './chemistry-notation.mjs';
 const labelOf = (item) => `${item.kind} (${String(item.params.question ?? '').slice(0, 40)}…)`;
 const isKnowledgeCheckText = (text) => /^## Chapter \d+:/m.test(text) && !/^## Practice[ \t]*$/m.test(text);
 
-/** The Practice block's offsets (`## Practice` to the next `## `), or null. */
-function practiceRange(text) {
-  const heading = /^## Practice[ \t]*$/m.exec(text);
-  if (!heading) return null;
-  const after = heading.index + heading[0].length;
-  const next = /^## /m.exec(text.slice(after));
-  return [heading.index, next ? after + next.index : text.length];
-}
+/** The graded block's offsets (`## Practice`, or a Chapter Review page's two problem headings), or null. */
+const practiceRange = gradedBlock;
+/** Does the page call its graded block Practice? A Chapter Review page does not. */
+const hasPractice = (text) => /^## Practice[ \t]*$/m.test(text);
 
 // ---- 1. a sentence added to a stem, named by the footer ---------------------
 
@@ -182,7 +179,7 @@ export function footerClauses(text) {
  * "Draw …" reading is Chemistry's: a Physics stem's last sentence "Draw the
  * reaction forces between the two blocks." is the source's own.
  */
-const PHYSICS_GROUP = /^(?:Conceptual Questions|Problems|Additional Problems|Challenge Problems)$/;
+const PHYSICS_GROUP = /^(?:Conceptual Questions|Problems|Additional Problems|Challenge Problems)$/i;
 /** Is the `##` heading above `index` one of the source's exercise groups? */
 const underPhysicsGroup = (src, index) => PHYSICS_GROUP.test([...src.slice(0, index).matchAll(/^## ([^\n]*?)[ \t]*$/gm)].at(-1)?.[1] ?? '');
 export function addedClosingUndisclosed(text, items, filename = '') {
@@ -202,8 +199,8 @@ export function addedClosingUndisclosed(text, items, filename = '') {
   const clauses = footerClauses(src);
   const scopes = clauses.filter(disclosesAddedClosing).map((clause) => clauseScope(clause, subject));
   const check = physics ? 'Check Your Understanding' : 'Check Your Learning';
-  const NAME = { body: `the ${check} items in the body`, practice: kc || (physics && !range) ? 'the items' : 'the Practice items' };
-  const CLAUSE = { body: `"with a sentence added after each stem naming the quantity to enter" in the ${check} clause`, practice: `"with a sentence added after each fill-in stem saying what to enter" in the ${physics && !range && !kc ? 'exercises’' : 'Practice'} clause` };
+  const NAME = { body: `the ${check} items in the body`, practice: kc || (physics && !hasPractice(src)) ? 'the items' : 'the Practice items' };
+  const CLAUSE = { body: `"with a sentence added after each stem naming the quantity to enter" in the ${check} clause`, practice: `"with a sentence added after each fill-in stem saying what to enter" in the ${physics && !hasPractice(src) && !kc ? 'exercises’' : 'Practice'} clause` };
   const hits = Object.entries(first)
     .filter(([part]) => !scopes.some((s) => s === 'both' || s === part))
     .map(([part, item]) => ({

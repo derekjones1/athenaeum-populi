@@ -22,6 +22,42 @@
       "alt": "The x y coordinate system is shown, with positive x to the right and positive y up. Vector A has magnitude 10.0 and makes an angle of 30 degrees above the positive x direction. Vector B has magnitude 5.0 and makes an angle of 53 degrees above the positive x direction. Vector C has magnitude 12.0 and makes an angle of 60 degrees below the positive x direction. Vector D has magnitude 20.0 and makes an angle of 37 degrees above the negative x direction. Vector F has magnitude 20.0 and makes an angle of 30 degrees below the negative x direction.",
       "caption": ""
     },
+    "CNX_UPhysics_00_EE_Triangle1_img": {
+      "source": "media/CNX_UPhysics_00_EE_Triangle1_img.jpg",
+      "sourceSha256": "559b910dc7718c49505d7adee68a1425c1066ac027efb73827b54ce46d462b2f",
+      "module": "m58618",
+      "kind": "photo",
+      "width": 360,
+      "height": 253,
+      "variants": [
+        {
+          "width": 360,
+          "height": 253,
+          "file": "CNX_UPhysics_00_EE_Triangle1_img-360.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a triangle with three dissimilar sides labeled a, b and c. All three angles of the triangle are acute angles. The angle between b and c is alpha, the angle between a and c is beta and the angle between a and b is gamma.",
+      "caption": ""
+    },
+    "CNX_UPhysics_00_EE_Triangle2_img": {
+      "source": "media/CNX_UPhysics_00_EE_Triangle2_img.jpg",
+      "sourceSha256": "4acda6e94e5b152dcb513881de50e1aeb735dccae9a3bc654d81a8bdf8636aa1",
+      "module": "m58618",
+      "kind": "photo",
+      "width": 346,
+      "height": 297,
+      "variants": [
+        {
+          "width": 346,
+          "height": 297,
+          "file": "CNX_UPhysics_00_EE_Triangle2_img-346.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a right triangle. Its three sides are labeled a, b and c with c being the hypotenuse. The angle between a and c is labeled theta.",
+      "caption": ""
+    },
     "CNX_UPhysics_02_00_opening": {
       "source": "media/CNX_UPhysics_02_00_opening.jpg",
       "sourceSha256": "31ad0aa157ac7b9ee59a66a69171a88560ab8f48ebd12ad35ae4ef3265423673",

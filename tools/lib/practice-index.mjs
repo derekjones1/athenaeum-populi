@@ -119,6 +119,9 @@ export function practiceItems(src) {
 /** A section page: `<book>/<NN-chapter>/<NN-section>.md`, never a landing or a Knowledge Check. */
 const isSectionPage = (path) => /[\\/]\d{2}-[^\\/]+[\\/]\d{2}-[^\\/]+\.md$/.test(path);
 
+/** A Chapter Review page: `<book>/<NN-chapter>/chapter-review.md`. Its problems are as much the book's as a section's. */
+const isReviewPage = (path) => /[\\/]\d{2}-[^\\/]+[\\/]chapter-review\.md$/.test(path);
+
 /** A cumulative check at book level: `<book>/knowledge-check-XX-YY.md`. */
 export const isKnowledgeCheckPage = (path) => /[\\/]knowledge-check-\d{2}-\d{2}\.md$/.test(path);
 
@@ -162,7 +165,8 @@ const cache = new Map();
 
 /**
  * Load (and cache) the practice index of one book directory —
- * `content/<shelf>/<book>` — from its section pages and its Knowledge
+ * `content/<shelf>/<book>` — from its section pages, its Chapter Review
+ * pages (a check re-asks none of their problems either), and its Knowledge
  * Checks. Chapter landings are not indexed (a landing carries no items).
  * A check is indexed so that a sibling check in the same book cannot re-ask
  * its stem (Biology's eight unit checks share one book and one glossary
@@ -187,7 +191,7 @@ export function loadPracticeIndex(bookDir) {
   const items = [];
   let pages = 0;
   for (const file of walkMarkdown(bookDir, { includeIndex: false })) {
-    if (!isSectionPage(file) && !isKnowledgeCheckPage(file)) continue;
+    if (!isSectionPage(file) && !isReviewPage(file) && !isKnowledgeCheckPage(file)) continue;
     if (isSectionPage(file)) pages++;
     const rel = relative(process.cwd(), file) || file;
     for (const item of practiceItems(readFileSync(file, 'utf8'))) items.push({ file: rel, ...item });

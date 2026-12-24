@@ -44,6 +44,9 @@ const letters = (from, to) => Array.from({ length: to.charCodeAt(0) - from.charC
  *   --register` writes for the book and the footer lint reads offline. One
  *   file per book: the writer replaces the file whole.
  * - `playbook` — the document an error message sends the author to.
+ * - `chapterReview` — for a book whose chapters end in a Chapter Review page
+ *   (`chapter-review.md`), what the page's footer prints of the source: its
+ *   address on openstax.org and its authors. null: the book has no such page.
  */
 export const BOOK_PROFILES = Object.freeze({
   'physical-sciences/chemistry': Object.freeze({
@@ -60,6 +63,7 @@ export const BOOK_PROFILES = Object.freeze({
     externalLinksRegister: 'data/verification/external-links.json',
     playbook: 'docs/subjects/chemistry.md',
     figureDifferences: 'correction',
+    chapterReview: null,
   }),
   'physical-sciences/physics-1': Object.freeze({
     key: 'physical-sciences/physics-1',
@@ -70,11 +74,12 @@ export const BOOK_PROFILES = Object.freeze({
     title: 'Physics 1',
     sourceName: 'OpenStax University Physics Volume 1',
     appendixLetters: Object.freeze(letters('A', 'G')),
-    lookupLetters: Object.freeze([]),
+    lookupLetters: Object.freeze(['A', 'B', 'C', 'D', 'G']),
     significantFiguresSection: Object.freeze({ number: '1.6', title: 'Significant Figures', path: '01-units-and-measurement/06-significant-figures' }),
     externalLinksRegister: 'data/verification/external-links-physics-1.json',
     playbook: 'docs/subjects/physics.md',
     figureDifferences: 'footer',
+    chapterReview: Object.freeze({ slug: 'university-physics-volume-1', authors: 'William Moebs, Samuel J. Ling, Jeff Sanny' }),
   }),
 });
 
@@ -105,12 +110,23 @@ export const bookAppendixUrl = (book) => `${bookUrlRoot(book)}appendices/`;
 export const appendixLetterClass = (book, { lower = false, lookup = false } = {}) => {
   const list = lookup ? book.lookupLetters : book.appendixLetters;
   if (list.length === 0) return '';
-  const range = `${list[0]}-${list.at(-1)}`;
+  // Runs of neighbouring letters, so a list with a gap (Physics 1's lookup
+  // letters A–D and G) never takes in the letters between.
+  const runs = list.reduce((out, letter) => {
+    const last = out.at(-1);
+    if (last && letter.charCodeAt(0) === last.at(-1).charCodeAt(0) + 1) last.push(letter);
+    else out.push([letter]);
+    return out;
+  }, []);
+  const range = runs.map((run) => (run.length > 1 ? `${run[0]}-${run.at(-1)}` : run[0])).join('');
   return lower ? range.toLowerCase() : range;
 };
 
 /** The source's words that close a section page's frontmatter description. */
 export const descriptionEnding = (book, section) => `— adapted from ${book.sourceName}, Section ${section}.`;
+
+/** The words that close a Chapter Review page's frontmatter description. */
+export const reviewDescriptionEnding = (book, chapter) => `— adapted from ${book.sourceName}, Chapter ${chapter}.`;
 
 const escapeRe = (text) => String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -123,6 +139,21 @@ export function sectionOfPage(filename) {
   if (!book) return null;
   const m = /\/(\d\d)-[^/]+\/(\d\d)-[^/]+\.md$/.exec(String(filename).replaceAll('\\', '/'));
   return m ? `${Number(m[1])}.${Number(m[2])}` : null;
+}
+
+/** The name of a chapter's Chapter Review page: `NN-chapter/chapter-review.md` (docs/subjects/physics.md, "The Chapter Review page"). */
+export const CHAPTER_REVIEW_FILE = 'chapter-review.md';
+
+/**
+ * Is this file a Chapter Review page of one of these books
+ * (`NN-chapter/chapter-review.md`)? The chapter's number, or null. The page
+ * is not a numbered section: `sectionOfPage` reads null for it.
+ */
+export function reviewChapterOf(filename) {
+  const book = bookProfileOf(filename);
+  if (!book) return null;
+  const m = /\/(\d\d)-[^/]+\/chapter-review\.md$/.exec(String(filename).replaceAll('\\', '/'));
+  return m ? Number(m[1]) : null;
 }
 
 /** Is this file a chapter landing of one of these books (`NN-chapter/_index.md`)? */

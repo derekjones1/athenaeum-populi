@@ -15,7 +15,7 @@
  * other's rows. A register not yet written is an empty one.
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { BOOK_PROFILES, bookContentPath, bookProfileOf, sectionOfPage } from '../lib/books.mjs';
+import { BOOK_PROFILES, bookContentPath, bookProfileOf, reviewChapterOf, sectionOfPage } from '../lib/books.mjs';
 import { longDate, rowIsDead, withoutScheme } from '../build/external-links-register.mjs';
 
 const registerCache = new Map();
@@ -89,9 +89,9 @@ export function deadLinkUndisclosed(text, items, filename = '', { rows: given } 
   return hits;
 }
 
-/** A section page with a `mediafigure` says in its footer that its figures were re-encoded as WebP. A redrawn graph (`apfigure`) is not a raster and is not counted. */
+/** A section page, or a Chapter Review page, with a `mediafigure` says in its footer that its figures were re-encoded as WebP. A redrawn graph (`apfigure`) is not a raster and is not counted. */
 export function webpFooterClause(text, items, filename = '') {
-  if (!sectionOfPage(filename)) return [];
+  if (!sectionOfPage(filename) && reviewChapterOf(filename) === null) return [];
   const count = (String(text).match(/\{\{<\s*mediafigure\b/g) ?? []).length;
   if (!count) return [];
   const { start, footer } = footerOf(text);

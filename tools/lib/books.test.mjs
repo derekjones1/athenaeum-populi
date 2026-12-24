@@ -45,7 +45,8 @@ test('the paths, letters, and endings a gate builds from a profile', () => {
   assert.equal(appendixLetterClass(chemistry), 'A-M');
   assert.equal(appendixLetterClass(chemistry, { lookup: true, lower: true }), 'c-m');
   assert.equal(appendixLetterClass(physics), 'A-G');
-  assert.equal(appendixLetterClass(physics, { lookup: true }), '', 'no lookup appendix is decided for Physics 1 yet');
+  assert.equal(appendixLetterClass(physics, { lookup: true }), 'A-DG', 'a gap in the lookup letters is kept: E and F are not lookup tables');
+  assert.deepEqual([...physics.lookupLetters], ['A', 'B', 'C', 'D', 'G'], 'E is formulas and F the periodic table: neither page has the row filter');
   assert.equal(descriptionEnding(chemistry, '9.4'), '— adapted from OpenStax Chemistry 2e, Section 9.4.');
   assert.equal(descriptionEnding(physics, '2.1'), '— adapted from OpenStax University Physics Volume 1, Section 2.1.');
   assert.equal(chemistry.externalLinksRegister, 'data/verification/external-links.json');

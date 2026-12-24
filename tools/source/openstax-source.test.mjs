@@ -435,6 +435,8 @@ test('Physics 1 is pinned and scaffolded: two units, seventeen chapters, the pil
   assert.equal(book.upstreamSections, 99);
   assert.equal(book.localChapters, 2);
   assert.equal(book.mappedSections, 2);
+  assert.equal(book.mappedAppendices, 7, 'the seven appendices are mapped, all or none');
+  assert.equal(book.upstreamAppendices, 7);
   assert.deepEqual(result.map.sections.filter((entry) => entry.book === 'physics-1').map((entry) => entry.sourceTitle),
     ['Scalars and Vectors', 'Coordinate Systems and Components of a Vector']);
   assert.deepEqual(book.units.map((unit) => unit.title), ['Mechanics', 'Waves and Acoustics']);

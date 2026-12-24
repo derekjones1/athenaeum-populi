@@ -69,7 +69,10 @@ Check from `docs/briefs/calculus/kc-run.md`. University Physics Volume 1
 is `scaffolded` (two units, 17 chapters, 99 sections, pinned December 23,
 2026, under `content/physical-sciences/physics-1/`; the site calls the
 three volumes Physics 1, 2, and 3); its pilot, Sections 2.1 and 2.2, is
-authored, and
+authored, its seven appendices are reference pages (Appendix C's constants
+and Appendix F's periodic table are the site's own, shared with Chemistry
+2e), and the Chapter Review page type (`chapter-review.md`, one per
+chapter, mapped under `reviews`) is built, and
 `docs/subjects/physics.md` records the scan, the decisions (made December
 23, 2026), the answer shapes ruled on the grader, the authoring rules the
 pilot wrote, and the state of the gates; a chapter is run from
@@ -211,6 +214,10 @@ campaign, the figure-alt passes, and their kit — are archived under
   when reference pages are added). Skips an absent bundle like
   `verify:source-keys` (part of `npm test`). The pages' tables are written
   by `node tools/source/appendix-draft.mjs`, never typed
+  (`--key-equations <chapter>` prints a Chapter Review page's table). A
+  Chapter Review page's `## Key equations` table is held to the module's
+  `key-equations` table by the reference-page reading and counts under
+  `--min-cells`
 - `npm run verify:fillin-residual` — refuse a math `fillin` that has NO third
   reading: `verify:answers` cannot parse its ask, no source solution confirms
   it (unmatched, figure-only, symbolic, unkeyed, or a knowledge-check page
@@ -285,7 +292,8 @@ campaign, the figure-alt passes, and their kit — are archived under
   memory, through `verify-section` and both source gates, printing what
   the ruling adds or breaks and the page's items of the same form
   (`docs/briefs/chemistry/run.md`, "Before a ruling is sent"); writes
-  nothing
+  nothing. For a Chapter Review page that does not exist yet, `--review`
+  with `--module`
 - `npm run build` — clean production build plus global Pagefind
 - `npm run check:build` — route, link, search, SEO (composed titles,
   breadcrumb/entity JSON-LD), and file-count gates
@@ -305,6 +313,8 @@ campaign, the figure-alt passes, and their kit — are archived under
   for a deliberate drop, named in the commit)
 - `npm run source:fetch` — fetch the ignored, sparse OpenStax source checkout
 - `npm run source:verify` — verify the committed section map offline
+- `node tools/source/openstax-source.mjs build-map` — rewrite the map; run
+  it after adding a Chapter Review page, as after a section or an appendix
 - `npm run source:check` — report-only comparison against pinned CNXML
 - `npm run source:history` — review changes since the inferred PDF-era commits
 - `npm run source:media -- --book KEY --chapter N` — vendor a chapter's raster
@@ -567,12 +577,12 @@ Both entry points drive the installed Chrome through
 
 - `tools/build/screenshot-page.mjs` launches with `executablePath` pointing at the
   shim.
-- `tools/build/screenshot-components.mjs </route/> [outDir] [--only kind,kind]`
-  crops every fill-in, text-in, multiple-choice, self-check, sort-bins,
-  graph-plot, spec-first figure, mediafigure, callout, and equation box on a built page in
-  both themes, each driven into its reviewable state first (a wrong answer
-  graded, a model answer revealed, an extended description opened), one PNG
-  per component per theme.
+- `tools/build/screenshot-components.mjs </route/> [outDir] [--only
+  kind,kind]` crops every fill-in, text-in, multiple-choice, self-check,
+  sort-bins, graph-plot, spec-first figure, mediafigure, callout, equation
+  box, and titled box on a built page in both themes, each driven into its
+  reviewable state first (a wrong answer graded, a model answer revealed, an
+  extended description opened), one PNG per component per theme.
 - `playwright.config.mjs` sets the same `executablePath` in its shared
   `launchOptions`.
 

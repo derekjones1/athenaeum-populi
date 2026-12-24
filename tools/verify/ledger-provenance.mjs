@@ -49,6 +49,7 @@ import { parseCliArgs } from '../lib/cli.mjs';
 import {
   parseXml, descendants, elementChildren, firstElement, textContent, localName,
   normalizeText, normalizeWhitespace, tokenSimilarity, phraseCoverage, loadSourceLock, bundleSourceDirectory, linkedModule,
+  itemPages, pageScope, scopedModuleXml,
 } from '../lib/openstax-source.mjs';
 import { SOLVE_NOTE, extractExercises, isPlaceholderNote, readLedger } from './answer-ledger.mjs';
 import { checkText } from '../../assets/js/lib/text/check-text.mjs';
@@ -277,24 +278,28 @@ function sectionAbove(markdown, line) {
 export function planProvenance({ repositoryRoot, root, entries, date }) {
   const lock = loadSourceLock(repositoryRoot);
   const map = JSON.parse(readFileSync(path.join(repositoryRoot, 'data/openstax/source-map.json'), 'utf8'));
-  const sectionByPath = new Map(map.sections.map((section) => [section.localPath, section]));
+  const sectionByPath = new Map(itemPages(map).map((section) => [section.localPath, section]));
   const sectionByNumber = new Map(map.sections.map((section) => [`${section.book} ${section.sourceSection}`, section]));
   const modules = new Map();
   let elements = null;
   const moduleFor = (section) => {
-    if (modules.has(section.moduleId)) return modules.get(section.moduleId);
+    // A Chapter Review page shares its module with a section page, and reads
+    // the chapter-level exercises of it alone.
+    const scope = pageScope(section);
+    const cacheKey = `${section.moduleId} ${scope}`;
+    if (modules.has(cacheKey)) return modules.get(cacheKey);
     const file = path.join(bundleSourceDirectory(repositoryRoot, lock, section.bundle), 'modules', section.moduleId, 'index.cnxml');
     const loaded = existsSync(file)
       ? (() => {
         const xml = readFileSync(file, 'utf8');
         const keyed = !KEYED_ONLY_BOOKS.includes(section.book) ? null : {
-          units: keyedUnits(xml, { linked: linkedModule }), aliases: moduleAliases(xml), abbreviations: printedAbbreviations(xml),
+          units: keyedUnits(xml, { linked: linkedModule, scope }), aliases: moduleAliases(xml), abbreviations: printedAbbreviations(xml),
           elements: ELEMENT_DATA_BOOKS.includes(section.book) ? (elements ??= loadElements(repositoryRoot)) : null, file: section.localPath,
         };
-        return { source: readModule(xml), outline: moduleOutline(xml), keyed };
+        return { source: readModule(scopedModuleXml(xml, scope)), outline: moduleOutline(xml), keyed };
       })()
       : null;
-    modules.set(section.moduleId, loaded);
+    modules.set(cacheKey, loaded);
     return loaded;
   };
   const appendices = new Map();

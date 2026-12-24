@@ -27,6 +27,7 @@
 //   mediafigure       as rendered, extended description opened if present
 //   callout           as rendered
 //   equation-box      as rendered (a boxed equation)
+//   titled-box        as rendered (a boxed law or definition with its title)
 //
 // Drives the installed Chrome through tools/build/chrome-stdio-shim.sh (no
 // `npx playwright install` needed); see screenshot-page.mjs for why.
@@ -49,6 +50,7 @@ export const KINDS = Object.freeze({
   mediafigure: { selector: 'figure.ap-mediafigure', action: 'open-details' },
   callout: { selector: '.content > div[class*="hx:rounded-lg"][class*="hx:border"]', action: null },
   'equation-box': { selector: '.content .ap-equation-box', action: null },
+  'titled-box': { selector: '.content .ap-titled-box', action: null },
 })
 
 export function parseArgs(argv) {

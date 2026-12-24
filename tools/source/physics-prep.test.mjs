@@ -43,7 +43,7 @@ const FIXTURE = {
 <section class="review-problems"><title>Problems</title>${exercise('p31', '(a) Find it. (b) Find the other. (c) Compare.', 'a. 1 m; b. 2 m')}</section>`),
   m3: module('Second', `<section class="review-conceptual-questions"><title>Conceptual Questions</title>${exercise('q2', 'How?')}</section>
 <section class="review-problems"><title>Problems</title>${exercise('p42', 'Slipped key', '3 m')}</section>
-<section class="review-additional-problems"><title>Additional Problems</title>${exercise('a5', 'More', '<media alt="A graph."><image src="../../media/graph.jpg"/></media>')}</section>`),
+<section class="review-additional-problems"><title>Additional Problems</title>${exercise('a5', 'More', '<media alt="A graph."><image src="../../media/graph.jpg"/></media>')}${exercise('a6', 'Repeat the preceding problem on the Moon.')}</section>`),
 };
 const COLLECTION = `<col:collection xmlns:col="http://cnx.rice.edu/collxml" xmlns:md="http://cnx.rice.edu/mdml"><col:content><col:module document="m0"/>
 <col:subcollection><md:title>Mechanics</md:title><col:content><col:subcollection><md:title>Vectors</md:title><col:content>${Object.keys(FIXTURE).map((id) => `<col:module document="${id}"/>`).join('')}</col:content></col:subcollection></col:content></col:subcollection></col:content></col:collection>`;
@@ -67,6 +67,13 @@ test('exercises are numbered as the book prints them, and a keyed even number an
     assert.match(second, /NOTE 1\.4 \(P\): printed number 4 is even but the exercise is keyed/);
     assert.match(second, /- graph \| AP 1\.5, ANSWER \(the keyed answer is a drawing\)/);
     assert.match(run(bundle, 'inventory', '1'), /keyed ⇔ odd: 1 exceptions/);
+    const review = run(bundle, 'review', '1');
+    assert.match(review, /numbered sections in the source: 2; the page's weight: 3\nheld in m3 \(1\.2 Second\): review-additional-problems\n/);
+    assert.match(review, /## KEY EQUATIONS [^\n]*\n\(none\)/, 'a chapter with no table says so');
+    assert.match(review, /## CHALLENGE PROBLEMS: 0, keyed 0, unkeyed 0/);
+    assert.match(review, /WHOSE ANSWER HOLDS A DRAWING\n - \[5\] AP KEYED/);
+    assert.match(review, /LEAN ON ANOTHER ONE[^\n]*\n - \[6\] AP unkeyed: “preceding problem”/);
+    assert.doesNotMatch(review, /Slipped key|Why\?/, 'no exercise of a section');
   } finally {
     rmSync(bundle, { recursive: true, force: true });
   }
@@ -128,4 +135,23 @@ test('a keyed unit is what the gates say it is, on every module of chapter 2', {
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
+});
+
+test('review prints the chapter-level sets of a chapter, whichever modules hold them', { skip }, () => {
+  const out = run(PINNED, 'review', '2');
+  assert.match(out, /numbered sections in the source: 4; the page's weight: 5\nheld in m58280 /);
+  assert.equal((out.match(/^ {5}\| /gm) ?? []).length, 31, 'every Key Equations row');
+  assert.match(out, /\[79\] AP \| KEYED[^\n]*\n {3}PROBLEM: A skater glides/);
+  assert.match(out, /\[79\] AP KEYED: 3\n/);
+  assert.match(out, /COUNTS FOR THE FOOTER: key equations 31; keyed exercises 11 \(Additional Problems 9, Challenge Problems 2\); omitted, with no printed answer, 10 \(Additional Problems 8, Challenge Problems 2\)/);
+  assert.doesNotMatch(out, /\] (?:CQ|P) \|/, 'no exercise of a section');
+});
+
+test('review takes Chapter 1\'s equation from one module and its problems from the next, and Chapter 8 has no Challenge set', {
+  skip: skip || (['m58274', 'm58275', 'm58661'].every((id) => existsSync(path.join(PINNED, 'modules', id))) ? false : 'chapters 1 and 8 are not materialized'),
+}, () => {
+  const first = run(PINNED, 'review', '1');
+  assert.match(first, /held in m58274 [^\n]*: key-equations\nheld in m58275 [^\n]*: review-additional-problems, review-challenge\n/);
+  assert.match(first, /COUNTS FOR THE FOOTER: key equations 1; keyed exercises 5 /);
+  assert.match(run(PINNED, 'review', '8'), /## CHALLENGE PROBLEMS: 0, keyed 0, unkeyed 0/);
 });

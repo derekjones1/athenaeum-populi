@@ -22,7 +22,7 @@
  * module, so they cannot disagree about what a part is.
  */
 import {
-  descendants, firstElement, localName, normalizeText, normalizeWhitespace, parseXml, phraseCoverage, tokenSimilarity,
+  CHAPTER_LEVEL_CLASSES, descendants, firstElement, localName, normalizeText, normalizeWhitespace, parseXml, phraseCoverage, tokenSimilarity,
 } from './openstax-source.mjs';
 import { numeralFromNumber, readNumeral } from '../../assets/js/lib/math/significant-figures.mjs';
 import { ELEMENTS, chemCanon } from '../../assets/js/lib/text/check-chem.mjs';
@@ -47,9 +47,11 @@ export const KEYED_SECTION_CLASSES = Object.freeze([KEYED_EXERCISE_CLASS, 'revie
  * chapter's Additional and Challenge Problems in its last module, and they go
  * on the Chapter Review page, not on that module's section page (decided
  * December 23, 2026; docs/subjects/physics.md, "Decided", 4). Their exercises
- * are units, carrying their class; no section page is held to rendering them.
+ * are units, carrying their class; `keyedUnits`' `scope` gives a page the
+ * units it may carry. The list is openstax-source.mjs's, which finds each
+ * chapter's review module by it.
  */
-export const CHAPTER_LEVEL_CLASSES = Object.freeze(['review-additional-problems', 'review-challenge']);
+export { CHAPTER_LEVEL_CLASSES };
 
 /** University Physics's in-text question, `<note class="check-understanding">` holding an `<exercise>`: the note's class, and its unit's. */
 export const CHECK_UNDERSTANDING_CLASS = 'check-understanding';
@@ -1561,8 +1563,13 @@ export function splittingStem(exercise, document) {
  * last module holds, and of its Check Your Understanding notes, by their own
  * ids, each unit with its class and with `measured` (`measuredText`), its
  * segment of the answer with the vectors, subscripts, and roots kept.
+ *
+ * `scope` keeps the units one kind of page carries (`pageScope`):
+ * `'section'` all but the chapter-level ones, `'chapter'` those alone, none
+ * given, all of them. Every unit is read before any is left out, so a stem
+ * that points at an exercise of the other scope still finds it.
  */
-export function keyedUnits(xml, { linked = null } = {}) {
+export function keyedUnits(xml, { linked = null, scope = null } = {}) {
   const document = typeof xml === 'string' ? parseXml(xml) : xml;
   const whole = [];
   // An exercise whose stem points at an exercise of ANOTHER module — "…the
@@ -1620,7 +1627,8 @@ export function keyedUnits(xml, { linked = null } = {}) {
     const file = (image?.attributes?.src || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '');
     if (file && !alts.has(file)) alts.set(file, media.attributes?.alt || '');
   }
-  return splitUnits(whole).map((unit) => ((unit.answerMedia || []).length
+  const inScope = (unit) => !scope || CHAPTER_LEVEL_CLASSES.includes(unit.cls) === (scope === 'chapter');
+  return splitUnits(whole.filter(inScope)).map((unit) => ((unit.answerMedia || []).length
     ? { ...unit, answerAlts: unit.answerMedia.map((file) => alts.get(file) ?? '') } : unit));
 }
 
@@ -1905,6 +1913,15 @@ function ownScore(unit, question, item = {}) {
       const bound = Boolean(item.figure) && (unit.media || []).includes(item.figure);
       const lead = unit.lead ? tokenSimilarity(unit.lead, question) : 1;
       return bound && lead >= LEAD_FLOOR ? { score: 1, words: 0, near, exact: 0 } : { score: 0, words: 0 };
+    }
+    // A part that is a pair of coordinates ("(−2 x , −2 y ), and", University
+    // Physics Volume 1's printed 79): its signs and its coefficients are all
+    // it says, and the word reading drops the one and splits the other, so
+    // it is read character for character without the "and" that leads on.
+    const pair = /^\(\s*[^(),]+,\s*[^(),]+\)(?=[\s,.;]*(?:and|or)?[\s,.;]*$)/.exec(unit.partText)?.[0];
+    if (pair) {
+      const held = tight(question).includes(tight(pair)) && (!unit.lead || tokenSimilarity(unit.lead, question) >= LEAD_FLOOR);
+      return held ? { score: 1, words: 2, near, exact: tight(pair).length } : { score: 0, words: 0 };
     }
     const words = part.split(' ').length;
     const asked = padded(plain(question));
