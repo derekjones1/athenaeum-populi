@@ -33,7 +33,7 @@
  * there is no non-failing tier.
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ce, checkAnswer, keyAsTyped, preprocess } from '../../assets/js/lib/math/check-answer.mjs';
 import { parseGraphPlotConfig } from '../../assets/js/lib/math/graph-plot-config.mjs';
@@ -169,6 +169,9 @@ function factsPanel(src, interactiveSrc) {
  * one message, and its facts panel (or null).
  */
 export function verifySection(src, f, { skipLint = false } = {}) {
+  // A path is read by its segments (book, chapter, practice set), so it is
+  // normalized first: `09-joints//02-…` names the same page as the clean path.
+  if (f) f = normalize(f);
   currentFile = f;
   problems = [];
   const interactiveSrc = maskCode(src);

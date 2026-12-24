@@ -4293,6 +4293,11 @@ went first; Biology and Microbiology follow, each recorded in its own file.
 questions" when a path holds a double slash (`09-joints//02-…`); the same
 page passes with a clean path. Not fixed in this run.
 
+Fixed December 24, 2026: `lintHugo`, `lintLeaks` and `verifySection` normalize
+the path before reading its segments, so a doubled slash or a `..` segment
+names the same page as the clean path; a test in `tools/lint/lints.test.mjs`
+holds it on Section 9.2.
+
 ### Cost and close-out
 
 About 5.5 million subagent tokens (Opus): 2.6 million in the 21 rewording

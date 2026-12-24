@@ -1855,6 +1855,9 @@ export function sameIdentityItems(source) {
 }
 
 export function lintHugo(src, filename = '', options = {}) {
+  // A path is read by its segments (book, chapter, practice set), so it is
+  // normalized first: `09-joints//02-…` names the same page as the clean path.
+  if (filename) filename = path.normalize(filename);
   const errors = [];
   // Lazy and cached per call: only touch disk if a mediafigure shortcode is
   // actually present, and never touch disk at all when a caller (a test)

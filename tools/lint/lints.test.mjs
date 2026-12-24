@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { lintLeaks } from './lints-leaks.mjs';
 import { BOOK_RULES, bookRulesFor, lintHugo, NAMED_FORM_ASKS, rubricCoverageText, unworkedKey } from './lints.mjs';
 import { normalizeText } from '../lib/openstax-source.mjs';
 import { buildPracticeIndex, practiceItems } from '../lib/practice-index.mjs';
@@ -118,6 +120,16 @@ test('an interactive practice set caps at three consecutive questions', () => {
     0,
     'prose starts a new interactive practice set',
   );
+});
+
+test('a path with a doubled slash or a dot segment is read as the clean path', () => {
+  const clean = 'content/life-health-sciences/anatomy-physiology/09-joints/02-fibrous-joints.md';
+  const src = readFileSync(clean, 'utf8');
+  for (const spelled of [clean.replace('09-joints/', '09-joints//'), `./${clean.replace('09-joints/', '09-joints/../09-joints/')}`]) {
+    assert.deepEqual(lintHugo(src, spelled).errors, lintHugo(src, clean).errors, spelled);
+    assert.deepEqual(lintLeaks(src, spelled).errors, lintLeaks(src, clean).errors, spelled);
+  }
+  assert.deepEqual(lintHugo(src, clean).errors, []);
 });
 
 test("an answerDisplay does not print the key of a later fill-in in its run", () => {

@@ -82,6 +82,7 @@
  *   - a rubric clause of three or more words repeated in the footer or a
  *     Source note (0 hits; 6.1's footer had said "outside the visible range")
  */
+import path from 'node:path';
 import { bookKeyOf, blankPreservingOffsets, maskCode, mathSpans, shortcodes, SHORTCODE_PARAMS } from '../lib/content.mjs';
 import { bookProfileOf, reviewChapterOf, sectionOfPage, subjectOf } from '../lib/books.mjs';
 import { strictTextProblems } from '../lib/katex.mjs';
@@ -1177,6 +1178,9 @@ export function rateLawFooterHits(text, items, { anywhere = false } = {}) {
 }
 
 export function lintLeaks(src, filename = '') {
+  // A path is read by its segments (book, chapter, practice set), so it is
+  // normalized first: `09-joints//02-…` names the same page as the clean path.
+  if (filename) filename = path.normalize(filename);
   const errors = [];
   const err = (i, msg) => errors.push(`L${lineOf(src, i)}: ${msg}`);
   const book = bookKeyOf(filename);
