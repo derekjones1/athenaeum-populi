@@ -46,13 +46,16 @@ import { isOrganicName } from '../../assets/js/lib/text/organic-names.mjs';
  * book with no hit is still on it).
  */
 export const FOOTER_TEXT_KEY_OWED = Object.freeze({
-  'life-health-sciences/anatomy-physiology': 880,
   'life-health-sciences/biology': 1118,
   'life-health-sciences/microbiology': 465,
 });
 
-/** A word: what stands between spaces, dashes, hyphens, and slashes. */
-const WORD = /[^\s/\-\u2010-\u2015]+/g;
+/**
+ * A word: what stands between spaces, dashes, hyphens, slashes, and
+ * underscores. A figure's file name is words too: "225_Peptide_Bond" printed
+ * the key of Anatomy and Physiology 2.5's recall item.
+ */
+const WORD = /[^\s/\-_\u2010-\u2015]+/g;
 /** A word a phrase does not go past: the end of a clause, or of a parenthesis it does not open. */
 const closes = (word) => /[;:]$/.test(word) || /\p{L}{3}["”’*_`]*[.?!]["”’)]*$/u.test(word) || (/\)[,.]?$/.test(word) && !word.includes('('));
 

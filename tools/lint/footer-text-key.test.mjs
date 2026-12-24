@@ -30,6 +30,7 @@ test('the footer is read as the grader reads an answer: members, plurals, hyphen
   assert.deepEqual(printed('a clause on the moment of force added.', { ...TORQUE, accept: 'turning effect|moment of force' }), ['moment of force'], 'an accept member');
   assert.deepEqual(printed('the genetic-drift figure redrawn.', { answer: 'genetic drift' }), ['genetic-drift']);
   assert.deepEqual(printed('the renin/angiotensin drawing kept.', { answer: 'angiotensin' }), ['angiotensin']);
+  assert.deepEqual(printed('the figure 225_Peptide_Bond re-kinded.', { answer: 'peptide bond' }), ['Peptide_Bond'], 'a file name is words');
   assert.deepEqual(printed('the pre-image kept.', { answer: 'preimage' }), ['pre-image'], 'a hyphen reads as nothing too');
   assert.deepEqual(printed('the caption of the figure (“**torque**,” in bold) kept.', TORQUE), ['torque'], 'markup and quotation marks aside');
   assert.deepEqual(printed('the sulphur drawing kept.', { answer: 'sulfur' }), ['sulphur']);

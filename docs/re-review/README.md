@@ -58,6 +58,8 @@ its border rules: `AGENTS.md` "Which model runs which agent".
 | Life-sciences fixer | `brief-life-sciences.md` |
 | Life-sciences knowledge-check fixer | `brief-life-sciences.md` + `brief-knowledge-check.md` |
 | Life-sciences blind solver (fresh Fable) | `docs/briefs/anatomy-physiology/solve.md` |
+| Footer rewording (a footer that prints a text item's answer) | `brief-footer-keys.md`, with `tools/lint/footer-text-key-report.mjs` for each item's place |
+| Footer second reader, after the rewording agent | `brief-footer-keys-reader.md` |
 | Chemistry fixer | `docs/briefs/chemistry/author.md` and `checker.md` for the rules, with a task brief the parent writes (a fix pass has no standing fixer brief; the November 14, 2026 pass is the model, `docs/history/chemistry.md`) |
 | Chemistry consistency reader (read-only, Opus) | `docs/briefs/chemistry/pass-reader.md` |
 | Chemistry blind solver (fresh Fable) | `docs/briefs/chemistry/solve.md` |

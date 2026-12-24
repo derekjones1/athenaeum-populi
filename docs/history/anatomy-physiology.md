@@ -4220,3 +4220,81 @@ as a form sweep: no key, option, hint, or figure changed.
 4. **Microbiology 10.1**, the Hershey and Chase item above the re-solved one,
    reads "the molecule responsible for hereditary". The solver remarked on
    it. Recommendation: check the CNXML, and if the source prints it, leave it.
+
+## The footers reworded so that none prints a text item's answer (December 24, 2026)
+
+Asked for by Derek from the one question open in `docs/subjects/physics.md`
+("Open, for Derek"), and run by `docs/re-review/README.md` with two new
+briefs, `brief-footer-keys.md` and `brief-footer-keys-reader.md`. This book
+went first; Biology and Microbiology follow, each recorded in its own file.
+
+- **2,334 places on 167 pages** where a footer printed the answer or an
+  accept member of one of the page's 880 text items are reworded. Each
+  clause now names its item by count, kind, and place ("the second item
+  under the first Practice heading"), and keeps what it said that was not a
+  key: where the sentence came from, that a second wording is accepted, why
+  a stem was reworded. Only the `Changes:` clause of each footer changed:
+  `tools/lint/footer-text-key-report.mjs --against` compared all 204 pages
+  with the tree before the run. No item, hint, note, or figure moved, so no
+  ledger identity changed and nothing was re-solved.
+- **The book is off `FOOTER_TEXT_KEY_OWED`**; the lint
+  (`tools/lint/footer-text-key.mjs`) is an error on it.
+- **Places are counted by a tool, not by the agent.**
+  `footer-text-key-report.mjs` lists, for each item a footer prints, its
+  line, its position under its heading, its question and key, and each run
+  of the footer the grader takes for it.
+- **Two readings.** Twenty Author agents reworded (one pilot chapter, then
+  nineteen units); twenty second readers and one sweep then read every new
+  footer whole against the page's items and made about 410 further changes.
+  Most were a multiple-choice key the footer stated as the key ("X, which
+  the third Review Question keys", a key in a parenthesis after its item, a
+  quoted sentence an item is "built from", a list of every distractor),
+  which the lint does not read and the readers reworded by a rule added
+  during the run. The rest: a text item's key said in other words (a root, a
+  synonym, a class word such as "the other potency terms"), an accepted
+  wording described by its shape ("the British spelling", "a shorter form":
+  now "a second wording"), about ten wrong places, and about fifteen facts
+  the first rewording had lost, restored by pointing at the item's place.
+- **The lint reads a figure's file name as words** (`225_Peptide_Bond`
+  printed a key the lint had not seen); every other book still has no hit.
+- **Clauses found false before the run and corrected:** 3.6 ("the opening
+  sentence" for the paragraph's second), 5.2 (a recall item said to stand
+  ahead of source items its group does not have), 16.1 (an accepted wording
+  placed "three sentences later"), 18.5 ("each recall item comes first"),
+  19.3 ("replaced below" for above), 19.4 (one accepted wording for two),
+  21.2 ("complement" said to be an option of a question that no longer
+  prints it). Three footers lacked a full stop or a comma (16.2, 16.3, 28.2).
+
+### Left as they are, for Derek
+
+1. **A footer still gives a self-check's answer or a sort item's bins** on
+   some pages (among them 1.7, 3.1, 4.4, 4.5, 5.1, 10.5, 10.8, 14.1 to 14.3,
+   15.2, 16.4, 19.3, 20.1, 24.2, 24.4, 24.7, 25.6, 26.5). Neither brief
+   covers them. Recommended: leave a self-check, which is not graded and
+   shows its model answer on request; reword a sort clause that lists its
+   members by bin, in a pass of its own with a listing tool like the one for
+   text items.
+2. **Nine re-keyed or corrected Review Questions whose new key only the
+   footer states** (6.3 twice, 16.5, 19.2, 22.1, 22.4, 22.5, 25.5), where
+   the page's Source note sends the reader to the footer. Recommended: move
+   the statement into the Source note's own words as "the key is corrected"
+   without the key, and drop it from the footer.
+3. **241 multiple-choice keys in words still stand in footers**, each in a
+   clause about something else (a figure, a term list, a correction to the
+   body), as `footerOptionKey` (lints-leaks.mjs) has ruled since the
+   option is printed in the item itself. Recommended: leave them.
+4. **A one-word correction whose corrected word is a key** (5.1, 7.2, 21.2)
+   is now named by kind and place only; the word is in the ledger and the
+   errata, and on no page. Recommended: leave it.
+
+### Tools
+
+`verify-section` reports a false "more than three consecutive interactive
+questions" when a path holds a double slash (`09-joints//02-…`); the same
+page passes with a clean path. Not fixed in this run.
+
+### Cost and close-out
+
+About 5.5 million subagent tokens (Opus): 2.6 million in the 21 rewording
+agents (84k to 150k each), 2.9 million in the 21 readers. `npm test` green
+on the final tree.
