@@ -11,7 +11,9 @@ narrative is in `docs/history/math.md`). Volume 1 is complete (December
 21, 2026: six chapters, 45 sections, two Knowledge Checks), so these rules
 govern edits and re-reviews of its pages (`docs/re-review/README.md`) and
 are the template for Volumes 2 and 3. Volume 3 is complete (December 23,
-2026: seven chapters, 43 sections, two Knowledge Checks). Where this file and
+2026: seven chapters, 43 sections, two Knowledge Checks). The three were
+audited together and closed the same day (`docs/history/math.md`, "Calculus
+Volumes 1 to 3: completion audit"). Where this file and
 `math.md` differ, this file wins. A chapter is run from `docs/briefs/calculus/run.md`, and a
 volume's Knowledge Checks from `docs/briefs/calculus/kc-run.md`, whose
 `kc-prompts/author.md` holds the rules a calculus check adds to these.
@@ -3756,8 +3758,8 @@ author writes nothing for it.
        Chrome on all 92 fill-in keys of the chapter
        (`tests/second-order-equations.spec.mjs`), a sentence that counted
        ("after typing any exponent, press the right-arrow key") failed on a
-       dozen: a fraction inside a parenthesized exponent needs two arrows
-       (`e^(5x/2)→→`), and an arrow after a one-digit exponent inside a
+       dozen: a fraction inside a parenthesized exponent needed two arrows
+       (`e^(5x/2)→→`; one since the completion audit), and an arrow after a one-digit exponent inside a
        parenthesized denominator leaves the parenthesis and loses what
        follows (`2/(e^6→-…`). The first wordings were ruled from probes and
        a short typing table; the pair was the wave's fourth, and each
@@ -4098,6 +4100,18 @@ author writes nothing for it.
      a differential equation … its characteristic equation, where the
      source's instruction calls for one", never the equation that has one
      (`kc-run.md` §2).
+330. **An exercise whose integral needs a method the volume has not taught**
+     gives the antiderivative in its stem: "You may use the fact that an
+     antiderivative of $xe^x$ is $xe^x-e^x.$" (Volume 1's 6.5 and 6.6, whose
+     hints named integration by parts, a Volume 2 method; the completion
+     audit, December 23, 2026). The hint then says what to integrate and
+     divide. A footer clause says so, true in both volumes of a shared page.
+331. **A distance or an amount that comes through a rounded time** says "Use
+     the unrounded time" beside its rounding (3.4's archer and projectile,
+     Volume 3): rounding the time first moves the second decimal.
+332. **An interpretation is asked of the times that were computed**, not of
+     the stretch between them (Volume 1's 3.4: $N''$ changes sign at 17.3
+     hours, between the sampled 10 and 20).
 
 ## Figures
 

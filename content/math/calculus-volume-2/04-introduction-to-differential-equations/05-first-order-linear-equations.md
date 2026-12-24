@@ -598,7 +598,7 @@ The second term is called the *attenuation* term, because it disappears rapidly 
 {{< /apfigure >}}
 
 {{< fillin
-  question="A circuit has in series an electromotive force given by $E=20\sin5t$ V, a capacitor with capacitance $0.02\text{ F},$ and a resistor of $8\ \Omega.$ If the initial charge is $4\text{ C},$ find the charge at time $t>0.$ Enter $q(t)$ as an expression in $t.$"
+  question="A circuit has in series an electromotive force given by $E=20\sin5t$ V, a capacitor with capacitance $0.02\text{ F},$ and a resistor of $8\ \Omega.$ If the initial charge is $4\text{ C},$ find the charge at time $t>0.$ Enter $q(t)$ as an expression in $t$ with exact coefficients."
   answer="\frac{10\sin(5t)-8\cos(5t)+172e^{-6.25t}}{41}"
   answerDisplay="$q(t)=\tfrac{10\sin5t-8\cos5t+172e^{-6.25t}}{41}$"
   hint="Use the equation $Rq'+\tfrac{1}{C}q=E$ for an $RC$ circuit to set up an initial-value problem."

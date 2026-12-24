@@ -56,7 +56,8 @@ under `content/math/calculus-volume-2/`, with two Knowledge Checks; its
 first two chapters are derived from Volume 1's last two) and Calculus
 Volume 3 (seven chapters, 43 sections, pinned December 22, 2026, under
 `content/math/calculus-volume-3/`, with two Knowledge Checks; its first
-chapter is derived from Volume 2's last);
+chapter is derived from Volume 2's last); the three were audited together
+and closed on December 23, 2026;
 `docs/subjects/calculus.md` holds the volumes' source, how its CNXML maps
 to a page, and its rulings on item shapes (limits, infinite limits, sets
 that offer non-existence, table and graph readings, continuity classes,

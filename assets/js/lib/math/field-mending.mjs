@@ -1,5 +1,5 @@
 /**
- * Two things MathLive does with keystrokes that the answer field mends as
+ * Ten things MathLive does with keystrokes that the answer field mends as
  * they happen (December 23, 2026, typed for Calculus Volume 3 chapter 7).
  * fill-in.js hands each field to `mendField`; tools/build/keyboard-writings.mjs
  * does the same for the field it records. This module imports nothing.
@@ -32,10 +32,52 @@
  *    The order the field itself suggests, `suminfty→n=0→`, is untouched: there
  *    the lower limit is empty when the arrow is pressed.
  *
- * The second reads MathLive's model (`field._mathfield.model`), which is not
- * public: every read is guarded, and where the model is not what is expected
- * the key is left to MathLive. tests/field-typing.spec.mjs types both in
- * Chrome, so an upgrade that moves the model fails there.
+ * 3. The power of a function. `x^2+1` leaves the exponent after one digit, and
+ *    MathLive leaves a function's out of that: `sin^2x` was `\sin^{2x}`,
+ *    `invalid` with nothing said. The next letter, sign or parenthesis typed
+ *    after a whole number in a function's exponent goes after the function:
+ *    `sin^2x`, `csc^2(3x)`, `sin^-1(x/3)`. An exponent that opens with
+ *    anything else (`sin^(n-1)`, `sin^nx`) is left as it was.
+ *
+ * 4. The base of a logarithm. `log` opens `\log_{▢}` with the caret in the
+ *    base, so the `_` of `log_4` lowered a second subscript inside it:
+ *    `\log_{_{4(…)}}`. That `_` is dropped, and once it was typed the base is
+ *    closed by the letter or parenthesis after it (`log_4(1/16)`, `log_2x`,
+ *    `log_bx`). `log4` and `logx`, with no `_`, are untouched.
+ *
+ * 5. A space inside parentheses. MathLive reads a space as "leave what holds
+ *    the caret", so `(x sin x)` was `\left(x\right)\sin x)`. Straight inside
+ *    a pair of fences a space does nothing; in an exponent, a subscript or a
+ *    fraction it still leaves.
+ *
+ * 6. A parenthesis closed from inside a fraction, a root or an exponent.
+ *    MathLive then closed the parenthesis outside it: `(cos(x/2)+1)` was
+ *    `\left(\cos\left(\frac{x}{2}+1\right)\right)`, and in an exponent it left
+ *    the caret in an exponent of the parenthesis that nothing shows, so that
+ *    `e^(pi/4)→+1` was `e^{(\frac{\pi}{4})+1}`. The `)` or `]` is typed from
+ *    after the fraction, as if the right arrow had come first.
+ *
+ * 7. A digit, e, a sign, digits and a slash. MathLive takes `10e-49/4` for
+ *    scientific notation and puts `10e-49` on top. On this site e is the
+ *    number e, and the slash takes the digits: `10e-\frac{49}{4}`.
+ *
+ * 8. The common logarithm. `(` typed in the base `log` opens is the
+ *    argument's: `2log(x)+3log(y)` put everything after the first `log` in
+ *    its base. A base in parentheses is typed with its `_`: `log_(1/3)→`.
+ *
+ * 9. A mixed number. `1 2/3` was `\frac{12}{3}`: MathLive drops the space.
+ *    The slash takes the digits typed since the space, `1\frac23`.
+ *
+ * 10. A power of a primed letter. `x'^2` lost its prime. The exponent is put
+ *    beside the prime, `x^{\prime2}`, which the grader reads as (x')^2.
+ *
+ * All from the third on were found when every key of the three Calculus volumes was
+ * typed in Chrome, and then the four books before them (December 23, 2026).
+ *
+ * All but the first read MathLive's model (`field._mathfield.model`), which is
+ * not public: every read is guarded, and where the model is not what is
+ * expected the key is left to MathLive. tests/field-typing.spec.mjs types them
+ * all in Chrome, so an upgrade that moves the model fails there.
  */
 
 /** The signs that carry a limit under and over them and open with both boxes. */
@@ -130,6 +172,141 @@ export function mendLimitKey(field, event) {
   }
 }
 
+/** A function's name as the model holds it: `\sin`, `\ln`, `\operatorname{csch}`. */
+const FUNCTION_NAME = /^\\(?:(?:arc)?(?:sin|cos|tan|cot|sec|csc)|sinh|cosh|tanh|coth|sech|csch|ln|log|operatorname)$/;
+/** What a branch holds, as typed: its atoms' characters, one minus for every dash. */
+const written = (branch) => (Array.isArray(branch) ? branch : [])
+  .filter((atom) => atom.type !== 'first' && atom.type !== 'placeholder')
+  .map((atom) => (/^[-−–]$/.test(atom.value ?? '') ? '-' : atom.value ?? '?')).join('');
+/** A key that starts the next thing: a letter, a parenthesis or bar, a sign. Not `/`, `^`, `_` or a digit. */
+const STARTS_NEXT = /^[a-zA-Z()[\]|+\-*=<>,]$/;
+
+/**
+ * The script a typed key has finished: the atom to stand after before the key
+ * is written, or null. `based` is the logarithm whose `_` was typed.
+ */
+export function scriptLeft(key, atom, based) {
+  const name = atom?.parent;
+  if (name && atom.parentBranch === 'superscript' && (STARTS_NEXT.test(key) || key === '/')) {
+    const [first, prime, ...power] = name.superscript ?? [];
+    if (first?.type === 'first' && prime?.command === '\\prime' && power.at(-1) === atom && power.every(({ value }) => /^\d$/.test(value ?? ''))) return name;
+  }
+  if (!name || !FUNCTION_NAME.test(name.command ?? '') || !STARTS_NEXT.test(key)) return null;
+  const branch = name[atom.parentBranch];
+  if (!Array.isArray(branch) || branch[branch.length - 1] !== atom) return null;
+  if (atom.parentBranch === 'superscript') return /^-?\d+$/.test(written(branch)) ? name : null;
+  return atom.parentBranch === 'subscript' && based && based === name && /^[a-zA-Z(|]$/.test(key)
+    && /^(?:\d+|[a-zA-Z])$/.test(written(branch)) ? name : null;
+}
+
+/** The prime that is all of the exponent just before the caret, or null: `x'`. */
+export function onlyPrime(atom) {
+  const branch = atom?.superscript;
+  return Array.isArray(branch) && branch.length === 2 && branch[1]?.command === '\\prime' ? branch[1] : null;
+}
+
+/** The logarithm whose empty base the caret stands in, or null. */
+export const emptyLogBase = (atom) => (atom?.parentBranch === 'subscript' && atom.parent?.command === '\\log'
+  && isEmpty(atom.parent.subscript) ? atom.parent : null);
+
+/**
+ * The atom to stand after before a `)` or `]` is written: the outermost of the
+ * fractions, roots and scripts that end with the caret and end the open
+ * parenthesis around them. null where none does, or where something beside
+ * the caret is still open.
+ */
+export function insideOpenFence(atom) {
+  if (!atom?.parent || atom.isLastSibling !== true) return null;
+  for (let left = atom; left; left = left.leftSibling) {
+    if (left.type === 'mopen' || (left.type === 'leftright' && /^[?.]$/.test(left.rightDelim ?? ''))) return null;
+  }
+  let outer = atom;
+  while (outer.parent && outer.parent.type !== 'leftright' && outer.parent.isLastSibling === true) outer = outer.parent;
+  return outer !== atom && outer.parent?.type === 'leftright' && outer.parent.rightDelim === '?' ? outer : null;
+}
+
+/** How many digits end at `offset` after a digit, an e and a sign (`10e-49`): 0 when that is not what stands there. */
+export function digitsAfterE(atomAt, offset) {
+  const value = (i) => String(atomAt(i)?.value ?? '');
+  let i = offset;
+  while (i > 0 && /^\d$/.test(value(i))) i -= 1;
+  return i < offset && i > 2 && /^[-+−]$/.test(value(i)) && value(i - 1) === 'e' && /^\d$/.test(value(i - 2)) ? offset - i : 0;
+}
+
+/**
+ * How many digits stand between the space of `1 2` and the caret, kept on the
+ * field from key to key: the space sets it, a digit in its place adds one,
+ * anything else ends it.
+ */
+function fractionDigits(field, key) {
+  const mark = field.apWhole;
+  const here = field.position;
+  const next = mark && here === mark.at + mark.digits;
+  field.apWhole = undefined;
+  if (key === ' ') field.apWhole = { at: here, digits: 0 };
+  else if (next && /^\d$/.test(key)) field.apWhole = { at: mark.at, digits: mark.digits + 1 };
+  return key === '/' && next ? mark.digits : 0;
+}
+
+/** Mends 3 to 10. True when the key was taken; a script it finished is left and the key goes on to MathLive. */
+export function mendScriptKey(field, event) {
+  if (event.key === 'Shift') return false;
+  if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.key?.length !== 1) {
+    field.apWhole = undefined;
+    return false;
+  }
+  try {
+    const whole = fractionDigits(field, event.key);
+    const model = field._mathfield?.model;
+    if (!model || typeof model.at !== 'function' || typeof model.offsetOf !== 'function') return false;
+    const [start, end] = field.selection?.ranges?.[0] ?? [];
+    const atom = model.at(Math.max(start ?? field.position, end ?? field.position));
+    if (/^[)\]]$/.test(event.key) && start === end) {
+      const outer = insideOpenFence(atom);
+      const after = outer ? model.offsetOf(outer) : 0;
+      if (after > 0) {
+        field.position = after;
+        return false;
+      }
+    }
+    if (event.key === '/' && start === end) {
+      const at = end ?? field.position;
+      const isDigit = (i) => /^\d$/.test(model.at(i)?.value ?? '');
+      const mixed = whole > 0 && Array.from({ length: whole + 1 }, (_, i) => at - i).every(isDigit) ? whole : 0;
+      const digits = mixed || digitsAfterE((i) => model.at(i), at);
+      if (digits) field.selection = { ranges: [[(end ?? field.position) - digits, end ?? field.position]], direction: 'forward' };
+      if (digits) return false;
+    }
+    if (event.key === '^' && start === end) {
+      const prime = onlyPrime(atom);
+      if (prime) field.position = model.offsetOf(prime);
+      return Boolean(prime);
+    }
+    if (event.key === '(') {
+      const log = emptyLogBase(atom);
+      if (log && log !== field.apLogBase) {
+        // The box goes, so that the base is empty and not left to fill.
+        field.insert('', { selectionMode: 'after' });
+        field.executeCommand('moveAfterParent');
+        return false;
+      }
+    }
+    if (start !== end && !(end - start === 1 && atom?.type === 'placeholder')) return false;
+    if (event.key === '_') {
+      const log = emptyLogBase(atom);
+      if (log) field.apLogBase = log;
+      return Boolean(log);
+    }
+    if (event.key === ' ') return start === end && atom?.parent?.type === 'leftright';
+    const name = scriptLeft(event.key, atom, field.apLogBase);
+    const offset = name ? model.offsetOf(name) : 0;
+    if (offset > 0) field.position = offset;
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Where the caret is, for the line about a sum's limits (fraction-caret.mjs):
  * 'upper-limit' in the upper limit of a sum, 'elsewhere' anywhere else, and
@@ -169,7 +346,7 @@ export function mendField(field) {
   });
   // Capture: before MathLive's own listener inside the field.
   field.addEventListener('keydown', (event) => {
-    if (mendLimitKey(field, event)) {
+    if (mendLimitKey(field, event) || mendScriptKey(field, event)) {
       event.preventDefault();
       event.stopPropagation();
     }

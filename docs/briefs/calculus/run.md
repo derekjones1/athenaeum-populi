@@ -278,7 +278,11 @@ edited after it changes the item's hash and costs a second solver
 
 ## 4. The blind solve
 
-**Every key is typed in Chrome before the solve, by following its hint.** In
+**Every key is typed in Chrome before the solve, by following its hint**, and
+once with no hint, as printed: `node tools/build/type-keys.mjs
+math/calculus-volume-<n>/<chapter>` after a build, and the whole volume at its
+end (the completion audit found every `[a,b]` refused as typed, after three
+volumes of keys graded in LaTeX). In
 Volume 3's Chapter 7 the browser agent ran beside the solve; it typed all 92
 fill-in keys as the hints said and a dozen failed (a fraction in a
 parenthesized exponent, a one-digit exponent in a denominator), so the typing

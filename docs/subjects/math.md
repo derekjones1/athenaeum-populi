@@ -1935,6 +1935,47 @@ Each explains a lint error or a grader behavior an author will still meet:
   inside, as after an integer. The recorder mends its field the same way
   (`FillInElement.mendField`), so `keyboard-writings.json` records what a
   learner's field holds (December 23, 2026).
+- **Eight more keys are the field's to mend** (`mendScriptKey` in
+  `field-mending.mjs`), each found when every key of the seven math books
+  was typed in Chrome (December 23, 2026). A letter, sign or
+  parenthesis after a whole number in a function's exponent goes after the
+  function: `sin^2x`, `csc^2(3x)`, `sin^-1(x/3)`; MathLive leaves a
+  function's out of its one-digit exponents, and `\sin^{2x}` was `invalid`.
+  The `_` of `log_4(…)` is dropped, `log` having opened the base, and the
+  base is closed by the letter or parenthesis after it. A space straight
+  inside parentheses does nothing (it left them: `(x sin x)`). A `)` or `]`
+  typed in a fraction, a root or an exponent that ends its parenthesis is
+  typed after it: `(cos(x/2)+1)` was `cos(x/2+1)`, and `e^(5x/2)→` did not
+  leave the exponent. A slash after `10e-49` takes `49` alone, not
+  scientific notation. `(` in the base that `log` opens is the argument's,
+  a common logarithm (`2log(x)+3log(y)`; a base in parentheses is
+  `log_(1/3)→`), and a space leaves the base (`4-log y`). A mixed number is
+  typed with a space, `1 2/3`; it was $\frac{12}{3}$. A power goes beside a
+  prime (`x'^2`), which it used to replace. An arrow where none is needed any more does no harm:
+  `sin^2→x` and `log4→x` are typed as before. A multi-character exponent
+  with a letter still takes its parentheses, on a function too (`sin^(2n)→`).
+- **What the field writes round an answer is not part of it.** `[0,6]`
+  comes as `\left\lbrack0,6\right\rbrack`, and the parentheses that hold an
+  exponent or a numerator together while it is typed stay (`(ln3)/2`,
+  `750e^(0.04t)`, `sin^(-1)`). `readKeyboard()` reads the brackets plain and
+  drops parentheses round a WHOLE exponent, numerator or denominator; before
+  December 23, 2026 the first was `form` on 123 of the 124 intervals of the
+  shelf and the second `form` or `incorrect` under a dozen tokens. An order
+  of differentiation, `f^{(4)}(x)`, keeps its own. Gate:
+  `tools/verify/typed-intervals.test.mjs` grades every interval key as
+  typed, and with the other bracket.
+- **A function restated is a label.** `\cot A=\frac{13}{84}` for "Find
+  $\cot A$" is read as its value, as `y=` and `f(3)=` are, where the key is
+  one value with no `=` and the question names that function of that
+  argument alone. Another function, or the function of an equation to
+  solve, is `incorrect` (December 23, 2026).
+- **Type every key.** `node tools/build/type-keys.mjs <built path>` works
+  out the keystrokes of each fill-in key, types them into the item's own
+  field in Chrome, presses Check, and lists every verdict that is not
+  `correct`. The ledger and the blind solve grade LaTeX and cannot see a
+  key no learner can type. Run it on a chapter when its pages are in, on a
+  book at its end, and after a MathLive upgrade; a miss is read before it
+  is called a defect, because the keystrokes are the tool's guess.
 - **The field does not emit what was typed.** MathLive turns `dx` into
   `\differentialD x`, `min` and `sec` into `\min` and `\sec`, `cm` into
   `\operatorname{\mathrm{cm}}`, `<u,v>=<1,2>` into `<u,v\ge<1,2>`, and `f_xx`
@@ -1950,8 +1991,7 @@ Each explains a lint error or a grader behavior an author will still meet:
   `keyboard-writings.test.mjs` grades every one in `npm test`. Without
   `--write` it compares; do that after a MathLive upgrade. A case's `note`
   marks a writing the field itself shows otherwise than meant, and those keep
-  their verdict: `sin^2x` with no arrow raises `2x`, and `-1/x+C` keeps `+C`
-  in the denominator. A slash after a function takes its argument alone:
+  their verdict: `-1/x+C` keeps `+C` in the denominator. A slash after a function takes its argument alone:
   `ln2/2` is `\ln\frac22` and `sintheta/costheta` a sine of a quotient, so
   `ln(2)/2` and `(sintheta)/(costheta)` are what to type; a root keeps
   `sqrt3-1` whole without the arrow. The field has no key for a bar over a
@@ -1966,8 +2006,7 @@ Each explains a lint error or a grader behavior an author will still meet:
   *(December 23, 2026)*. The grader reads a `\xi` that comes some other way as
   $x$ times $i$ under the same condition, and the letters `rho` or `phi` the
   field leaves after π as the Greek letter the key has. Still to be typed with
-  care, the field showing each: an exponent in parentheses in a denominator
-  takes three arrows to leave (`10/(x^2+y^2)^(3/2)→→→<x,y>`), and a slash
+  care, the field showing each: a slash
   right after a bracketed list opens an empty fraction
   (`1/sqrtx^2+y^2→→<x,y>`, not `<x,y>/…`).
 - **Money and units on a bare-number key**. When

@@ -18,6 +18,7 @@ import {
   acceptedKeys, ANSWER_FORM_TOKENS, bracketsAsParentheses, checkAnswer, checkFormAsGraded, describeAnswerForm,
   describeFormFeedback, describeIncorrectFeedback, READING_NEAR_MISS_FEEDBACK, READING_UNWORKED_FEEDBACK, readingKeyProblem, NEAR_MISS_FEEDBACK, NEAR_MISS_TABLE_SENTENCE, WRONG_SIGN_FEEDBACK, THOUSAND_FEEDBACK, measuredKeyProblem, parseAnswerForm,
   preprocess, checkForm, VECTOR_FEEDBACK, UNEVALUATED_DERIVATIVE_FEEDBACK, UNEVALUATED_LIMIT_FEEDBACK, UNEVALUATED_SERIES_FEEDBACK, EXACT_VALUE_FEEDBACK,
+  readKeyboard,
 } from './check-answer.mjs';
 
 const ANSWER = 'x^2 + 5x + 6';
@@ -8690,5 +8691,54 @@ for (const [input, answer, expected] of [
 ]) {
   test(`a fourth variable is read below zero: ${input}`, () => {
     assert.equal(checkAnswer(input, answer, { variables: 'real' }), expected);
+  });
+}
+
+// The Calculus completion audit (December 23, 2026): every key of the three
+// volumes typed in Chrome. An interval's square bracket, and the parentheses
+// typed round a whole exponent, numerator or denominator, are the field's.
+for (const [input, answer, form, expected] of [
+  ['\\left\\lbrack0,6\\right\\rbrack', '[0,6]', 'decimal', 'correct'],
+  ['\\left\\lbrack5,\\infty\\right)', '[5,\\infty)', 'decimal', 'correct'],
+  ['\\left(-\\infty,2\\right\\rbrack\\cup\\left\\lbrack3,\\infty\\right)', '(-\\infty,2]\\cup[3,\\infty)', 'decimal', 'correct'],
+  ['\\left\\lbrack0,6\\right)', '[0,6]', 'decimal', 'incorrect'],
+  ['\\left(0,6\\right)', '[0,6]', 'decimal', 'incorrect'],
+  ['\\left\\lbrack0,6\\right\\rbrack', '(0,6)', 'decimal', 'incorrect'],
+  ['\\left\\lbrack0,7\\right\\rbrack', '[0,6]', 'decimal', 'incorrect'],
+  ['\\frac{\\left(\\ln3\\right)}{2}', '\\frac{\\ln3}{2}', 'exact', 'correct'],
+  ['1.6\\cdot10^{\\left(-19\\right)}', '1.6\\cdot10^{-19}', 'scientific-notation', 'correct'],
+  ['\\sin^{\\left(-1\\right)}x', '\\sin^{-1}x', undefined, 'correct'],
+  ['\\sin^{\\left(-1\\right)}x', '\\csc x', undefined, 'incorrect'],
+  ['\\frac{\\left(x+1\\right)\\left(x-1\\right)}{2}', '\\frac{(x+1)(x-1)}{2}', 'factored', 'correct'],
+  ['\\frac{\\left(x+1\\right)}{2}', '\\frac{x-1}{2}', undefined, 'incorrect'],
+  // An order of differentiation keeps its parentheses: this is not a power.
+  ['x^{\\left(4\\right)}', 'x^4', undefined, 'correct'],
+]) {
+  test(`the field's brackets and parentheses: ${input} against ${answer}`, () => {
+    assert.equal(checkAnswer(input, answer, form ? { form } : {}), expected);
+  });
+}
+
+test('an order of differentiation keeps its parentheses, and other wholes lose theirs', () => {
+  const R = String.raw;
+  assert.match(readKeyboard(R`f^{\left(4\right)}\left(x\right)=24x`, '24x'), /\^\{\\left\(4\\right\)\}/);
+  assert.match(readKeyboard(R`f^{\left(n\right)}`, R`f^{(n)}`), /\^\{\\left\(n\\right\)\}/);
+  assert.equal(readKeyboard(R`b^{\left(17\right)}`, 'b^{17}'), 'b^{17}');
+  assert.equal(readKeyboard(R`\frac{\left(a\right)\left(b\right)}{c}`, 'x'), R`\frac{\left(a\right)\left(b\right)}{c}`);
+});
+
+// The function asked for, restated as a label.
+for (const [input, answer, question, expected] of [
+  ['\\cot A=\\frac{13}{84}', '\\frac{13}{84}', 'Find $\\cot A.$', 'correct'],
+  ['\\cos\\left(\\frac{3\\pi}{4}\\right)=-\\frac{\\sqrt{2}}{2}', '-\\frac{\\sqrt{2}}{2}', 'Evaluate $\\cos\\tfrac{3\\pi}{4}.$', 'correct'],
+  ['\\log_2\\left(8\\right)=3', '3', 'Evaluate $\\log_28.$', 'correct'],
+  ['\\tan A=\\frac{13}{84}', '\\frac{13}{84}', 'Find $\\cot A.$', 'incorrect'],
+  ['\\cot A=\\frac{84}{13}', '\\frac{13}{84}', 'Find $\\cot A.$', 'incorrect'],
+  ['\\cot A=\\frac{13}{84}', '\\frac{13}{84}', undefined, 'incorrect'],
+  // The function of an equation to solve is not what is asked.
+  ['\\cos\\theta=\\frac{\\pi}{3}', '\\frac{\\pi}{3}', 'Solve $\\cos\\theta=\\tfrac{1}{2}.$', 'incorrect'],
+]) {
+  test(`a function's label: ${input} for ${question}`, () => {
+    assert.equal(checkAnswer(input, answer, { question }), expected);
   });
 }

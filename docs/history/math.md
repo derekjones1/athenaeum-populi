@@ -5262,3 +5262,92 @@ status Clerk 78k — about 3.45 million, before the parent.
 
 Calculus is finished. No run is queued on the math shelf; errata begin at
 5416 and rulings at 330.
+
+## Calculus Volumes 1 to 3: completion audit and fix run (December 23, 2026)
+
+Derek asked for a sweep of the three volumes before the next book, then
+approved the fix run it recommended. The volumes are **closed**: no chapter
+needs a re-review. Later edits follow `docs/re-review/README.md`.
+
+### What was read
+
+- **Cold sample** (seed 20261223), six independent checkers over the six
+  half-volumes: 120 of 120 drawn keys agreed, 65 of 65 worked examples were
+  right, 12 of 12 self-checks, 53 of 54 figures. No item of the second
+  Knowledge Check of Volume 1 or of Volume 3 was drawn.
+- **Every fill-in key typed in Chrome** on the pages that are not derived,
+  3,566 items. About ninety were refused, almost all for a few causes in the
+  grader or the answer field, and none a regression: four older versions of
+  the grader did the same.
+- **The source**: 131 sections mapped, 510 of 510 objectives; three headings
+  flagged, each a run-in “Proof” the page sets as a bold label (adjudicated
+  in `reconciliation-decisions.json`).
+
+### The grader and the field (every math book)
+
+- **Square brackets.** `[0,6]` typed is `\left\lbrack0,6\right\rbrack`, and
+  123 of the 124 such interval keys of the math shelf were refused.
+- **Parentheses round a whole exponent, numerator or denominator** are read
+  as the field's: `sin^(-1)`, `(ln3)/2`, `750e^(0.04t)`.
+- **A function restated** (`\cot A=\frac{13}{84}`) is a label.
+- **Eight keys mended in the field**: the exponent of a function, the `_` of
+  a logarithm, a space inside parentheses, a `)` or `]` typed from inside a
+  fraction, a slash after `10e-49`, `log(`, a mixed number, and a power of a
+  primed letter. The fourth and fifth came from typing again after the first
+  fixes, the last three from typing the four books before Calculus: `1 2/3`
+  was read $\frac{12}{3}$ on every mixed-number item of Prealgebra. Twelve cases of `keyboard-writings.json` that stood
+  as known refusals (Chapter 7's general solutions among them) are now
+  `correct`, and none went the other way.
+- **Left as it is:** `log_40.125` needs an arrow after the base, because the
+  digits run together; `A rho` is four letters, and `A*rho` is what to type.
+- **Gates:** `typed-intervals.test.mjs`, new cases in the grader's, the
+  field's and the browser's tests, and a tool, `tools/build/type-keys.mjs`,
+  now a step of the chapter run and of a volume's end. After the fixes
+  it typed all seven math books: 11,362 keys `correct` and none refused
+  (Prealgebra 1,968, Elementary 1,777, Intermediate 2,025, Precalculus
+  1,389, Calculus 1,390, 1,342, and 1,471). Forty-one keys it has no
+  keystrokes for were not typed: nearly all are fourth and higher roots.
+
+The rules are in `docs/subjects/math.md`, beside the field's other mends.
+
+### The pages
+
+- **Corrected against the source, with errata 5416 and 5417:** Volume 1's
+  3.4 (a population said to decrease at a decreasing rate from 10 hours on;
+  true from about 17.3) and Volume 2's 5.3 (graph (b) of the remainder
+  estimate, its rectangles one unit too far left). An older note of the
+  errata file had called that art right.
+- **Given what the volume does not teach, with erratum 5418:** five items of
+  Volume 1's 6.5 and 6.6, whose hints named integration by parts.
+- **Added, with erratum 5419:** which sign goes with which directrix
+  (Volume 2's 7.5).
+- **Asked more exactly:** the dam (6.5), the circuit (Volume 2's 4.5), the
+  falling ball (Volume 2's first check), the archer and the projectile
+  (Volume 3's 3.4). The sphere's hint (4.1) says which sign is asked; a
+  Source note in Volume 2's 4.2 says which solutions its argument covers;
+  Volume 3's 6.2 names the right theorem in a hint.
+- Volume 2's 2.5 and 2.6 and Volume 3's 1.5 were derived again.
+- Eleven items were solved again, blind, by a fresh Fable agent: 11 of 11.
+  Two whose hint alone changed were carried. Rulings 330 to 332.
+
+### For Derek
+
+1. **The push.** This commit waits on `main`. Recommendation: look at graph
+   (b) in Volume 2's 5.3, type `[0,6]`, `sin^2x`, `(cos(x/2)+1)` and `1 2/3` in
+   any answer field, then push: the fixes reach learners of every math book.
+2. **Upright letters in figure labels.** `y = f(x)`, `x₀`, $\theta$ stand
+   upright in about 480 figures of the three volumes (derived pages counted
+   twice), against the rule of December 23 that a variable is italic. Nothing
+   is wrong mathematically. Recommendation: one scripted pass with its own
+   look at the rendered labels, when convenient; it does not hold a new book.
+3. **A typed `*` under `single-term`.** `k*pi*r^4` for $k\pi r^4$ is `form`
+   (“That value is right — now write it as a single term”), by the token's
+   rule that no $\cdot$ is written. The rule is there for $2\pi\cdot3$ and
+   $5x\cdot x.$ Recommendation: let the sign stand between two different
+   letters, in the next pass on the grader; no learner is told a right
+   answer is wrong.
+
+### Next
+
+Calculus is closed and no run is queued on the math shelf. Errata begin at
+5420 and rulings at 333.

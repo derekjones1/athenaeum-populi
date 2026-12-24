@@ -576,35 +576,35 @@ For the following exercises, compute the center of mass $\overline{x}.$
 >}}
 
 {{< fillin
-  question="$\rho=\sin x$ for $x\in(0,\pi).$ Enter the exact value."
+  question="$\rho=\sin x$ for $x\in(0,\pi).$ You may use the fact that an antiderivative of $x\sin x$ is $\sin x-x\cos x.$ Enter the exact value."
   answer="\frac{\pi}{2}"
   answerForm="single-term"
   answerDisplay="$\tfrac{\pi}{2}$"
-  hint="The moment $\int_0^{\pi}x\sin x\,dx$ comes from integration by parts."
+  hint="The center of mass is the moment $\int_0^{\pi}x\sin x\,dx$ divided by the mass $\int_0^{\pi}\sin x\,dx.$"
 >}}
 
 {{< fillin
-  question="$\rho=e^x$ for $x\in(0,2).$ Enter the exact value."
+  question="$\rho=e^x$ for $x\in(0,2).$ You may use the fact that an antiderivative of $xe^x$ is $xe^x-e^x.$ Enter the exact value."
   answer="\frac{e^{2}+1}{e^{2}-1}"
   answerForm="exact"
   answerDisplay="$\tfrac{e^2+1}{e^2-1}$"
-  hint="Integrate $xe^x$ by parts for the moment."
+  hint="The moment is $\int_0^2xe^x\,dx.$ Divide it by the mass."
 >}}
 
 {{< fillin
-  question="$\rho=x\sin x$ for $x\in(0,\pi).$ Enter the exact value."
+  question="$\rho=x\sin x$ for $x\in(0,\pi).$ You may use the fact that an antiderivative of $x\sin x$ is $\sin x-x\cos x$ and an antiderivative of $x^2\sin x$ is $2x\sin x-(x^2-2)\cos x.$ Enter the exact value."
   answer="\frac{\pi^{2}-4}{\pi}"
   answerForm="no-like-terms"
   answerDisplay="$\tfrac{\pi^2-4}{\pi}$"
-  hint="The moment $\int_0^{\pi}x^2\sin x\,dx$ takes integration by parts twice."
+  hint="The density already has a factor $x,$ so the moment is $\int_0^{\pi}x^2\sin x\,dx.$ Divide it by the mass."
 >}}
 
 {{< fillin
-  question="$\rho=\ln x$ for $x\in(1,e).$ Enter the exact value."
+  question="$\rho=\ln x$ for $x\in(1,e).$ You may use the fact that an antiderivative of $\ln x$ is $x\ln x-x$ and an antiderivative of $x\ln x$ is $\tfrac{x^2}{2}\ln x-\tfrac{x^2}{4}.$ Enter the exact value."
   answer="\frac{1}{4}(1+e^{2})"
   answerForm="exact"
   answerDisplay="$\tfrac{1}{4}(1+e^2)$"
-  hint="Both $\int\ln x\,dx$ and $\int x\ln x\,dx$ come from integration by parts with $u=\ln x.$"
+  hint="Evaluate the moment $\int_1^ex\ln x\,dx$ and the mass $\int_1^e\ln x\,dx,$ and divide. Remember that $\ln1=0.$"
 >}}
 
 ### Locate the center of mass of a thin plate
@@ -720,4 +720,4 @@ For the following exercises, find the area $M$ and the centroid $(\overline{x},\
 
 ---
 
-<small>This section is adapted from [Calculus Volume 1, Section 6.6: Moments and Centers of Mass](https://openstax.org/books/calculus-volume-1/pages/6-6-moments-and-centers-of-mass) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source figure is recreated as an apfigure spec in one colour, and a figure the source sets as two panels is drawn as two figures under one caption. The general curves of the lamina figures and of the figures of a region between two functions are fitted to the source art as a cosine and a parabola, and the Skywalk figure’s visitor-center outline is read off the source art; the torus of the theorem of Pappus example is drawn as the exact outline of a torus with radii 4 and 2, so its centre hole is symmetric where the source art draws only its right half, and the torus pictured with the exercise is drawn in outline without the source’s shading. The photograph of the Grand Canyon Skywalk is omitted, with the reference to it. Equation numbers are dropped; cross-references to numbered figures, theorems, and equations are reworded to point to them in place, and the torus exercise’s “pictured here” reads “pictured above”; axis names the source sets in italics are written in math. The second checkpoint says its three masses are placed in the plane where the source says “on a number line” (a note marks it). Each checkpoint is an interactive component; the first asks the moment and the center of mass as separate items, and instructions to enter units or exact values are added. Selected end-of-section exercises are adapted into interactive practice: an exercise that leaves its set’s instruction carries the instruction in its own stem; the technology marks and the instructions to use a calculator to draw the region are dropped, and the area $M$ that the centroid exercises on given shapes also ask for is not asked; the exercise on the region bounded by $y=\cos(2x),$ $x=-\tfrac{\pi}{4},$ and $x=\tfrac{\pi}{4}$ is not asked; the exercise on a general cylinder does not grade its question about the volume of a cylinder; the exercise on the generalized center of mass asks the center of mass and the volume as separate items; the exercises on the half ellipse, the quarter-circle, the half-ring, and the generalized center of mass accept the centroid of the mirror-image region as well; and instructions to enter exact values or answers in terms of the given letters are added. The Student Project is transcribed and is not graded.</small>
+<small>This section is adapted from [Calculus Volume 1, Section 6.6: Moments and Centers of Mass](https://openstax.org/books/calculus-volume-1/pages/6-6-moments-and-centers-of-mass) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source figure is recreated as an apfigure spec in one colour, and a figure the source sets as two panels is drawn as two figures under one caption. The general curves of the lamina figures and of the figures of a region between two functions are fitted to the source art as a cosine and a parabola, and the Skywalk figure’s visitor-center outline is read off the source art; the torus of the theorem of Pappus example is drawn as the exact outline of a torus with radii 4 and 2, so its centre hole is symmetric where the source art draws only its right half, and the torus pictured with the exercise is drawn in outline without the source’s shading. The photograph of the Grand Canyon Skywalk is omitted, with the reference to it. Equation numbers are dropped; cross-references to numbered figures, theorems, and equations are reworded to point to them in place, and the torus exercise’s “pictured here” reads “pictured above”; axis names the source sets in italics are written in math. The second checkpoint says its three masses are placed in the plane where the source says “on a number line” (a note marks it). Each checkpoint is an interactive component; the first asks the moment and the center of mass as separate items, and instructions to enter units or exact values are added. Selected end-of-section exercises are adapted into interactive practice: an exercise that leaves its set’s instruction carries the instruction in its own stem; the technology marks and the instructions to use a calculator to draw the region are dropped, and the area $M$ that the centroid exercises on given shapes also ask for is not asked; four exercises on a rod give the antiderivatives they need, which are found by a method the section does not use; the exercise on the region bounded by $y=\cos(2x),$ $x=-\tfrac{\pi}{4},$ and $x=\tfrac{\pi}{4}$ is not asked; the exercise on a general cylinder does not grade its question about the volume of a cylinder; the exercise on the generalized center of mass asks the center of mass and the volume as separate items; the exercises on the half ellipse, the quarter-circle, the half-ring, and the generalized center of mass accept the centroid of the mirror-image region as well; and instructions to enter exact values or answers in terms of the given letters are added. The Student Project is transcribed and is not graded.</small>

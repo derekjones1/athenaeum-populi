@@ -116,8 +116,8 @@ test('7.1: a subscript or an exponent not left is told apart: the line for a sub
     { card: 'fill-in[data-answer="c_{1}e^{-11x}+c_{2}e^{11x}"]', keys: 'c_1e', value: 'c_{1e}', status: 'form', help: SUBSCRIPT_HELP },
     { card: 'fill-in[data-answer="c_{1}e^{-11x}+c_{2}e^{11x}"]', keys: 'c_1→e^-11x→+c_2→e^11x', value: 'c_1e^{-11x}+c_2e^11x', status: 'incorrect', message: /^Not quite/ },
     { card: 'fill-in[data-answer="c_{1}e^{3x}+c_{2}xe^{3x}"]', keys: 'c_1→e^3x+c_2→xe^3x', value: 'c_1e^3x+c_2xe^3x', status: 'incorrect' },
-    // One arrow after a fraction in an exponent leaves the fraction, and the rest stays raised.
-    { card: 'fill-in[data-answer="c_{1}e^{5x/2}+c_{2}e^{-x}"]', keys: 'c_1→e^(5x/2)→+c_2→e^(-x)', value: 'c_1e^{\\left(\\frac{5x}{2}\\right)+c_2e^{\\left(-x\\right)}}', status: 'incorrect' },
+    // One arrow after a fraction in an exponent is enough (field-mending.mjs), and a second does no harm.
+    { card: 'fill-in[data-answer="c_{1}e^{5x/2}+c_{2}e^{-x}"]', keys: 'c_1→e^(5x/2)→+c_2→e^(-x)', value: 'c_1e^{\\left(\\frac{5x}{2}\\right)}+c_2e^{\\left(-x\\right)}', status: 'correct' },
     // Under a fraction bar an arrow after a one-digit exponent leaves the parenthesis, and its ) deletes what followed.
     { card: 'fill-in[data-question*="$y(0)=0,$ $y(1)=2.$ Ente"]', keys: '2/(e^6→-e^(-7)→)→e^(6x)→-2/(e^6→-e^(-7)→)→e^(-7x)', value: '\\frac{2}{\\left(e^6\\right)e^{\\left(6x\\right)}-\\frac{2}{\\left(e^6\\right)e^{\\left(-7x\\right)}}}', status: 'incorrect', pre: ['multiple-choice[data-question*="$y(0)=0,$ $y(1)=2.$ How many"]', 'exactly one solution'] },
     { card: 'fill-in[data-answer="4x"]', keys: 'y_1=4x', value: 'y_{1=4x}', status: 'incorrect', help: SUBSCRIPT_HELP },
@@ -209,14 +209,14 @@ test('7.2: a logarithm without its absolute value is accepted, and a general sol
   ]);
 });
 
-// e^x-2 with no arrow is e^{x-2}; one arrow after the parenthesis leaves the
-// fraction and not the exponent.
-test('7.2: after an exponent of one letter the arrow matters, and two arrows after a fraction in an exponent do', async ({ page }) => {
+// e^x-2 with no arrow is e^{x-2}; after a parenthesis one arrow leaves the
+// exponent, and a second does no harm.
+test('7.2: after an exponent of one letter the arrow matters, and one or two arrows after a fraction in an exponent leave it', async ({ page }) => {
   const path = '/math/calculus-volume-3/07-second-order-differential-equations/02-nonhomogeneous-linear-equations/';
   await typeRows(page, path, [
     { card: 'fill-in[data-question*="-4y=8$ using the method of u"][data-question$="nts $c_1$ and $c_2.$"]', keys: 'c_1→e^(-4x/3→)→+c_2→e^x-2', value: 'c_1e^{\\left(-\\frac{4x}{3}\\right)}+c_2e^{x-2}', status: 'incorrect', message: /^Not quite/ },
     { card: 'fill-in[data-question*="-4y=8$ using the method of u"][data-question$="nts $c_1$ and $c_2.$"]', keys: 'c_1→e^(-4x/3)→→+c_2→e^x→-2', value: 'c_1e^{\\left(-\\frac{4x}{3}\\right)}+c_2e^{x}-2', status: 'correct' },
-    { card: 'fill-in[data-question*="-4y=8$ using the method of u"][data-question$="nts $c_1$ and $c_2.$"]', keys: 'c_1→e^(-4x/3)→+c_2→e^x→-2', value: 'c_1e^{\\left(-\\frac{4x}{3}\\right)+c_2e^{x}-2}', status: 'incorrect' },
+    { card: 'fill-in[data-question*="-4y=8$ using the method of u"][data-question$="nts $c_1$ and $c_2.$"]', keys: 'c_1→e^(-4x/3)→+c_2→e^x→-2', value: 'c_1e^{\\left(-\\frac{4x}{3}\\right)}+c_2e^{x}-2', status: 'correct' },
   ]);
 });
 

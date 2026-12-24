@@ -419,7 +419,7 @@ $$
 Therefore, the ball hits the water about 9,914.26 ft away from the base of the cliff. Notice that the vertical component of the position vector is very close to $-100,$ which tells us that the ball just hit the water. Note that 9,914.26 feet is not the true range of the cannon since the cannonball lands in the ocean at a location below the cannon. The range of the cannon would be determined by finding how far out the cannonball is when its height is 100 ft above the water (the same as the altitude of the cannon).
 
 {{< fillin
-  question="An archer fires an arrow at an angle of $40^\circ$ above the horizontal with an initial speed of 98 m/sec. The height of the archer is 171.5 cm. Find the horizontal distance the arrow travels before it hits the ground. Use $g=9.8\text{ m/sec}^2.$ Enter the distance in meters, rounded to two decimal places."
+  question="An archer fires an arrow at an angle of $40^\circ$ above the horizontal with an initial speed of 98 m/sec. The height of the archer is 171.5 cm. Find the horizontal distance the arrow travels before it hits the ground. Use $g=9.8\text{ m/sec}^2.$ Enter the distance in meters. Use the unrounded time, and round to two decimal places."
   answer="967.15"
   answerForm="decimal"
   answerDisplay="$967.15$ m"
@@ -892,7 +892,7 @@ A projectile is shot in the air from ground level with an initial velocity of 50
 >}}
 
 {{< fillin
-  question="A projectile is fired at a height of 1.5 m above the ground with an initial velocity of 100 m/sec and at an angle of $30^\circ$ above the horizontal. Determine the range of the projectile, that is, the horizontal distance it travels before it hits the ground. Use $g=9.8\text{ m/sec}^2.$ Enter the distance in meters, rounded to two decimal places."
+  question="A projectile is fired at a height of 1.5 m above the ground with an initial velocity of 100 m/sec and at an angle of $30^\circ$ above the horizontal. Determine the range of the projectile, that is, the horizontal distance it travels before it hits the ground. Use $g=9.8\text{ m/sec}^2.$ Enter the distance in meters. Use the unrounded time, and round to two decimal places."
   answer="886.29"
   answerForm="decimal"
   answerDisplay="The range is approximately $886.29$ m."

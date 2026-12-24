@@ -584,7 +584,7 @@ false
 >}}
 
 {{< fillin
-  question="You drop a ball of mass $5$ kilograms out of an airplane window at a height of $5{,}000$ m. You assume a drag force proportional to the ball’s velocity, using a proportionality constant of $3,$ and the ball reaches terminal velocity. Take $g=9.8$ m/s². Set up the differential equation and solve for the distance fallen as a function of time. Enter the distance in meters as an expression in $t,$ with $t$ in seconds."
+  question="You drop a ball of mass $5$ kilograms out of an airplane window at a height of $5{,}000$ m. You assume a drag force proportional to the ball’s velocity, using a proportionality constant of $3,$ and the ball reaches terminal velocity. Take $g=9.8$ m/s². Set up the differential equation and solve for the distance fallen as a function of time. Enter the distance in meters as an expression in $t$ with exact coefficients, with $t$ in seconds."
   answer="\frac{49}{3}t-\frac{245}{9}+\frac{245}{9}e^{-\frac{3}{5}t}"
   answerDisplay="$\tfrac{49}{3}t-\tfrac{245}{9}+\tfrac{245}{9}e^{-3t/5}$"
 >}}

@@ -150,3 +150,42 @@ test('on the on-screen keyboard a sum with its limits is the long press of +, fi
   expect(await valueOf(field)).toBe('\\sum_{n=0}^{n}x');
   await expect(help).toHaveText('');
 });
+
+test('what every calculus key is typed with: powers and bases of functions, a space, a fraction in parentheses, e and a slash', async ({ page }) => {
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  const field = page.locator('fill-in[data-question*="{3},2).$ Enter $(r,"] math-field');
+  await focusMathField(page, field);
+  for (const [keys, value] of [
+    // A whole number in a function's exponent, then the argument.
+    ['sin^2x', '\\sin^2x'],
+    ['csc^2(3x)', '\\csc^2\\left(3x\\right)'],
+    ['cos^2x-sin^2x', '\\cos^2x-\\sin^2x'],
+    ['sin^-1(x/3)+C', '\\sin^{-1}\\left(\\frac{x}{3}\\right)+C'],
+    ['sin^2→x', '\\sin^2x'],
+    ['sin^(n-1)→x', '\\sin^{\\left(n-1\\right)}x'],
+    // A logarithm's base, with and without its _.
+    ['log_4(1/16)=-2', '\\log_4\\left(\\frac{1}{16}\\right)=-2'],
+    ['log_2x', '\\log_2x'],
+    ['log4→x', '\\log_4x'],
+    // A space straight inside parentheses stays there.
+    ['(x sin x)', '\\left(x\\sin x\\right)'],
+    // A bracket closed from inside a fraction or a root closes its own.
+    ['(cos(x/2)+1)', '\\left(\\cos\\left(\\frac{x}{2}\\right)+1\\right)'],
+    ['(cos(sqrtx)+1)', '\\left(\\cos\\left(\\sqrt{x}\\right)+1\\right)'],
+    ['e^(pi/4)→+1', 'e^{\\left(\\frac{\\pi}{4}\\right)}+1'],
+    ['[0,pi/2]', '\\left\\lbrack0,\\frac{\\pi}{2}\\right\\rbrack'],
+    // e is the number e.
+    ['10e-49/4', '10e-\\frac{49}{4}'],
+    ['5x-3/4', '5x-\\frac34'],
+    // A common logarithm, a mixed number, a power of a primed letter.
+    ['2log(x)+3log(y)', '2\\log_{}\\left(x\\right)+3\\log_{}\\left(y\\right)'],
+    ['log_(1/3)→9', '\\log_{\\left(\\frac13\\right)}9'],
+    ['1 2/3', '1\\frac23'],
+    ['12/3', '\\frac{12}{3}'],
+    ['x\'^2+3y\'^2-12=0', 'x^{\\prime2}+3y^{\\prime2}-12=0'],
+  ]) {
+    await field.evaluate((el) => { el.value = ''; el.focus(); });
+    await type(page, keys);
+    expect(await valueOf(field), keys).toBe(value);
+  }
+});

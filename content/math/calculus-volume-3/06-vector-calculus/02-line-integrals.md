@@ -176,7 +176,7 @@ $$\int_C(x^2+y^2+z)\,ds=2\sqrt{2}\pi+2\sqrt{2}\pi^2.$$
   question="Evaluate $\int_C(x^2+y^2+z)\,ds,$ where $C$ is the curve with parameterization $\mathbf{r}(t)=\langle\sin(3t),\cos(3t),t\rangle,$ $0\le t\le2\pi.$ Enter the exact value."
   answer="2\sqrt{10}\pi+2\sqrt{10}\pi^2"
   answerForm="evaluated-trig radians exact"
-  hint="Use the three-variable version of the formula in the theorem on evaluating a scalar line integral. After typing a square root, press the right-arrow key before typing what follows it."
+  hint="Use the three-variable version of the formula in the theorem on scalar line integral calculation. After typing a square root, press the right-arrow key before typing what follows it."
 >}}
 
 *Source note:* The source’s hint for this question names the two-variable version of the formula. The function and the curve here have three coordinates.

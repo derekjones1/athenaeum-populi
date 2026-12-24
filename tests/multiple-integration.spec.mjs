@@ -112,7 +112,7 @@ test('5.3: bounds that start with a fraction need the right-arrow key, and the l
   await expectStatus(bounds, 'incorrect');
 });
 
-test('5.2: an exact value with e in it grades correct, and the slash that takes 10e-49 for its numerator shows in the field', async ({ page }) => {
+test('5.2: an exact value with e in it grades correct, and a slash after 10e-49 takes the 49', async ({ page }) => {
   // Keyed e²/4 + 10e − 49/4.
   await gotoBuiltPage(page, '/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions/');
   const volume = page.locator('fill-in[data-question^="Find the volume of the solid bounded above by $f(x,y)=10-2x+y$"]');
@@ -123,10 +123,10 @@ test('5.2: an exact value with e in it grades correct, and the slash that takes 
   expect(await typeAndCheck(page, volume, '(e^2+40e-49)/4')).toBe('\\frac{\\left(e^2+40e-49\\right)}{4}');
   await expectStatus(volume, 'correct');
 
-  // MathLive reads 10e-49 as one number: another value, and it is on screen.
+  // MathLive reads 10e-49 as one number; the field mends it (field-mending.mjs).
   await gotoBuiltPage(page, '/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions/');
-  expect(await typeAndCheck(page, volume, 'e^2→/4→+10e-49/4')).toBe('\\frac{e^2}{4}+\\frac{10e-49}{4}');
-  await expectStatus(volume, 'incorrect');
+  expect(await typeAndCheck(page, volume, 'e^2→/4→+10e-49/4')).toBe('\\frac{e^2}{4}+10e-\\frac{49}{4}');
+  await expectStatus(volume, 'correct');
 });
 
 test('5.7: half of ln 2 grades correct with the 2 in parentheses or the half first, and ln2/2 is the logarithm of 2/2', async ({ page }) => {

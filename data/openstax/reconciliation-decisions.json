@@ -1030,6 +1030,45 @@
       "status": "correct-local-source-defect",
       "errataEntry": 533,
       "rationale": "The module calls the Actinomycetes \"a group of gram-positive, anaerobic bacteria\"; the book's own Actinobacteria table in §4.4 (m58798) classifies Actinomyces as facultative anaerobes. The page drops \"anaerobic\" with a visible Source note and a footer sentence. Found by the chapter 9 prose claim pass, September 8, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/02-limits/04-continuity.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53489",
+      "covers": [
+        "heading-needs-review"
+      ],
+      "status": "adapted-verified",
+      "sourceItems": [
+        "Proof"
+      ],
+      "rationale": "The only heading the audit does not find is the source's run-in section title \"Proof\". The page sets it as a bold label above the proof, as every proof of the calculus shelf is set, and the proof is printed whole. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/05-integration/05-substitution.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53634",
+      "covers": [
+        "heading-needs-review"
+      ],
+      "status": "adapted-verified",
+      "sourceItems": [
+        "Proof"
+      ],
+      "rationale": "The only heading the audit does not find is the source's run-in section title \"Proof\". The page sets it as a bold label above the proof, as every proof of the calculus shelf is set, and the proof is printed whole. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/05-substitution.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53634",
+      "covers": [
+        "heading-needs-review"
+      ],
+      "status": "adapted-verified",
+      "sourceItems": [
+        "Proof"
+      ],
+      "rationale": "The only heading the audit does not find is the source's run-in section title \"Proof\". The page sets it as a bold label above the proof, as every proof of the calculus shelf is set, and the proof is printed whole. Decided December 23, 2026."
     }
   ],
   "upstreamDriftDecisions": [
@@ -24315,6 +24354,28 @@
       "status": "correct-local-source-defect",
       "errataEntry": 5412,
       "rationale": "The Chapter 7 review exercise on the pendulum prints cos(sqrt(g/l) L) for cos(sqrt(g/L) t). The key is corrected, with a visible Source note and a footer clause. Found by the author and confirmed by the independent checker. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/04-derivatives-as-rates-of-change.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53576",
+      "sourceElementIds": [
+        "fs-id1169736611359"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5416,
+      "rationale": "The solution says that after 10 hours the bacteria population is decreasing at a decreasing rate; N'' changes sign at 10*sqrt(3), about 17.3 hours, so from 10 to 17.3 hours it decreases at an increasing rate. The choices speak of the sampled times 20 and 30 hours, with a visible Source note and a footer clause. Found by the Calculus completion audit. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/03-the-divergence-and-integral-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53754",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_09_03_004"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5417,
+      "rationale": "Graph (b) of the remainder-estimate figure starts the rectangles a_(N+1), ... at x = N with their upper left corners on the curve, which makes the first one a_N. They are drawn from x = N + 1, as the caption and the theorem have it, with a visible Source note and a footer clause. Found by the Calculus completion audit. Decided December 23, 2026."
     }
   ]
 }

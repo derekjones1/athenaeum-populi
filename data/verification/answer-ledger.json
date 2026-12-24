@@ -4926,6 +4926,15 @@
     "result": "agrees"
    }
   },
+  "06c655c131aff8d2": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The same value written as two terms, graded correct under the item's form; one answer."
+   }
+  },
   "06c82e9d565055da": {
    "verdict": "ok",
    "note": "parent: option order seeded-shuffled for MC position balance; options and keyed answer text unchanged from previously verified form (Graph the polar equation $r^2=10\\cos(2\\theta)$. What is the ) | carried 2026-10-06 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -5057,6 +5066,14 @@
    "verdict": "ok",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
+    "result": "agrees"
+   }
+  },
+  "06df46fd785340a3": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -5288,14 +5305,6 @@
   "0733653dbda100d8": {
    "verdict": "ok",
    "note": "source exercise fs-idm4750352, second comparison: √(48/32) = 1.225 → 1.2; source 1.2",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "0735b219bf85bb22": {
-   "verdict": "ok",
-   "note": "KC 1 4.5 § Review Exercise 285, m53713",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -10405,6 +10414,14 @@
     "result": "agrees"
    }
   },
+  "0e15c093b2468342": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0e15d32dd5a61162": {
    "verdict": "ok",
    "note": "fs-id2051709 key B; fs-id2623052 partial loss of voluntary muscle control is paresis",
@@ -14241,6 +14258,14 @@
    }
   },
   "1382bb245237424e": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "13835176ab5b6be9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -42529,14 +42554,6 @@
     "result": "agrees"
    }
   },
-  "3b896959287cdbfa": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "3b89d5f3b90a641a": {
    "verdict": "ok",
    "note": "Visual Connection MC (m66422 visual-exercise, nondisjunction two-panel figure): keyed B re-derived from panel (b) — meiosis II nondisjunction yields gametes n, n, n−1, n+1, so 50 percent are normal; meiosis I nondisjunction (panel a) yields none normal, refuting the other options. Restored from its visualcheck form (same question, options, and key) after the component was reverted; key re-derived and blind-solved this campaign. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -48391,14 +48408,6 @@
   "4386cc53ffd9aeea": {
    "verdict": "ok",
    "note": "summary cloze from § summary: \"The hydrophobic autoinducers, such as AHL, bind transcription factors and directly affect gene expression.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "4387469eb4bc3ee0": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -54406,6 +54415,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idm135170880 part (c): answer image Exercise10c_img; diamond region upper left, 2500 K/10^10 Pa lies just above the line (10^9.94)"
   },
+  "4be38267450aa5fa": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs) | carried 2026-12-23 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4be942daa1a05060": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -57013,14 +57030,6 @@
    "note": "KC 2 5.4 § glossary potocytosis (fs-id1442893), m66376 — parent re-read against the module",
    "solved": {
     "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "4fcf93922842a7e6": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -67706,14 +67715,6 @@
     "result": "agrees"
    }
   },
-  "5f13e05274a6e538": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "5f1b55db26a1415f": {
    "verdict": "ok",
    "note": "source exercise fs-idp87226080 — key no; Does the following molecule or ion have a dipole moment? XeF₂.",
@@ -73041,6 +73042,14 @@
   "679e03b5293bb3bd": {
    "verdict": "ok",
    "note": "source exercise fs-idm8464272 part (a)"
+  },
+  "67a0477a2f8c2589": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "67a19be9021c5911": {
    "verdict": "ok",
@@ -78531,15 +78540,6 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
-   }
-  },
-  "6fedf8308a12efa9": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "adjudicated",
-    "note": "Both are graded correct: the key is the exact 7,164,518,400 lb the example's integral gives, and the source's printed 'Approximately 7,164,520,000 lb' (CNXML fs-id1167794138217) is the fill-in's accept member."
    }
   },
   "6fee2c8ce2e285e5": {
@@ -86198,6 +86198,14 @@
    "note": "Visual Connection (fs-id1690230/fs-id1429210): keyed false statement 'Communities exist within populations which exist within ecosystems' reverses the actual containment (populations exist within communities); the other three options each state a true containment per the section text and the flow-chart figure. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "7a6374a14edab78a": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -96653,14 +96661,6 @@
     "result": "agrees"
    }
   },
-  "8991e090d1f62528": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "89932d39d8ca98a8": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -97255,6 +97255,14 @@
   "8a63f05b4fa7cb7a": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "8a645046d4283385": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs) | carried 2026-12-23 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -99781,6 +99789,14 @@
   "8e2968c55ad4b6e1": {
    "verdict": "ok",
    "note": "source exercise fs-idp13270928(c); key 2.3\\times10^{-9} (ruled deviation/row per run-facts decisions and re-rulings; see ledger-15.1.md)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "8e3a1e7aef087933": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -105884,14 +105900,6 @@
   "9674eda29463384c": {
    "verdict": "ok",
    "note": "Summary cloze, fs-id2592756: \"…used to describe muscles of the body midline\"; mid-line accepted. | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "96752b4846894ed8": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -123274,14 +123282,6 @@
     "result": "agrees"
    }
   },
-  "afc0f6b3c62d77a4": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "afc220e62ada059f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -129269,6 +129269,14 @@
    }
   },
   "b88afca2d0330398": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b88dbcb64a478910": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -139154,14 +139162,6 @@
     "result": "agrees"
    }
   },
-  "c6b5734e135359d2": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "c6b952e555c249e6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -144066,14 +144066,6 @@
     "result": "agrees"
    }
   },
-  "cda6d92185266408": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "cda76b46574d12af": {
    "verdict": "ok",
    "note": "KC 8 44.2 § body Temperature (fs-idm14018672), m66411 — parent re-read against the module",
@@ -144765,6 +144757,14 @@
     "result": "agrees"
    }
   },
+  "ceb775a99cf5d3f6": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ceb834f0cc0fc745": {
    "verdict": "ok",
    "note": "author-built from § The Mole: \"A mole of 12 C weighs 12 g (its molar mass is 12 g/mol).\" — key re-derived November 12, 2026 from this book’s periodic table (data/chemistry/elements.json, IUPAC abridged standard atomic weights): C6 72.066 + H12 12.0960 + O6 95.994 = 180.1560 -> 180.156 (6 figures).",
@@ -145419,14 +145419,6 @@
   "cfbd5b46e63ba645": {
    "verdict": "ok",
    "note": "source exercise fs-idp50984592 part (c) standard free energy change; key -602.8 recomputed from this book's Appendix G (values-18.3.md, parent decision 6), corrected key differing from the source print",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "cfbd5dc535509c33": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -146870,6 +146862,14 @@
   },
   "d1f694731353bd3e": {
    "verdict": "ok"
+  },
+  "d1f9d6815e4ac389": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "d1fb4132196c8213": {
    "verdict": "ok",
@@ -159744,6 +159744,14 @@
     "result": "agrees"
    }
   },
+  "e505060c827f278f": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e5058d7207c9b082": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -167329,14 +167337,6 @@
   "f02b264bf5b43b71": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "f02b3acde753809f": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "f02bcdeb04e1f43f": {
    "verdict": "ok",

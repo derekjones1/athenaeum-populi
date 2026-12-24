@@ -700,16 +700,102 @@ export const enDashSigns = (raw) => String(raw ?? '')
  *   (Calculus Volume 3 §6.1, December 23, 2026).
  * - A Greek letter right after `\pi` stays letters, `4\pi rho`: the name of
  *   one the key has is that letter.
+ * - A typed `[` comes as `\left\lbrack`, and the parentheses a learner needs
+ *   to keep an exponent or a numerator together stay in the writing:
+ *   withoutFieldWrappers().
  */
 const FIELD_UNIT = String.raw`(?=\s*(?:$|[}/]|\^\s*(?:\{\s*\d\s*\}|\d)\s*(?:$|[}/])))`;
 const FIELD_XI = /(\\[a-zA-Z]+)?(?:\\xi(?![a-zA-Z])|ξ)(?!\s*(?:_|(?:\\left\s*)?\([^()]*\)\s*=|=))\s*/g;
 const FIELD_GREEK_NAMES = ['alpha', 'beta', 'gamma', 'delta', 'theta', 'lambda', 'sigma', 'omega', 'rho', 'tau', 'phi', 'psi'];
 const FIELD_OPERATOR_UNIT = new RegExp(String.raw`\\(min|sec|in)(?![a-zA-Z])${FIELD_UNIT}`, 'g');
+
+/** Every `\left…\right…` pair of `text` with its delimiters, outermost first: { open, close, left, right } (offsets of the commands). */
+function fencePairs(text) {
+  const pairs = [];
+  const waiting = [];
+  for (const match of text.matchAll(/\\(left|right)(?![a-zA-Z])\s*(\\[a-zA-Z]+|\\.|[^\\])/g)) {
+    const end = match.index + match[0].length;
+    if (match[1] === 'left') {
+      const pair = { left: match.index, inner: end, open: match[2] };
+      waiting.push(pair);
+      pairs.push(pair);
+    } else if (waiting.length) {
+      Object.assign(waiting.pop(), { right: match.index, end, close: match[2] });
+    }
+  }
+  return pairs.filter((pair) => pair.end !== undefined);
+}
+const FIELD_BRACKET = { '\\lbrack': '[', '\\rbrack': ']' };
+/** An order of differentiation, `f^{(4)}(x)`: the parentheses are part of the name. */
+const ORDER_WRITTEN = /\^\{?\s*(?:\\left\s*)?\(\s*(?:\d+|[kmn])\s*(?:\\right\s*)?\)/;
+/**
+ * The marks the field leaves round a right answer that the forms read as part
+ * of it (the Calculus completion audit, December 23, 2026, every key of the
+ * three volumes typed in Chrome):
+ *
+ * - `[0,6]` comes as `\left\lbrack0,6\right\rbrack`, `[5,oo)` as
+ *   `\left\lbrack5,\infty\right)`. No form token read `\lbrack`, so 122 of the
+ *   124 intervals with a square bracket in the six algebra and calculus books
+ *   were `form` — "now write it as a decimal" — with no other way to type
+ *   them. The pair is read back as the plain delimiters.
+ * - An exponent of more than one character is typed in parentheses, and so is
+ *   the top of a fraction after a slash: `750e^(0.04t)`, `10^(-7)`,
+ *   `sin^(-1)`, `(ln3)/2`, `(x^2)/16`. Parentheses round a WHOLE exponent,
+ *   numerator or denominator say nothing the braces do not. Left in, an
+ *   inverse function's were `incorrect` and the rest `form` under a dozen
+ *   tokens.
+ *
+ * `f^{(4)}(x)` keeps its parentheses, an order of differentiation: a number or
+ * k, m, n on one letter, where the key or the question writes one or an
+ * equals sign follows.
+ */
+function withoutFieldWrappers(raw, answerRaw, context) {
+  let text = raw;
+  if (/\\[lr]brack(?![a-zA-Z])/.test(text)) {
+    const cuts = [];
+    for (const pair of fencePairs(text)) {
+      if (!FIELD_BRACKET[pair.open] && !FIELD_BRACKET[pair.close]) continue;
+      cuts.push([pair.left, pair.inner, FIELD_BRACKET[pair.open] ?? pair.open], [pair.right, pair.end, FIELD_BRACKET[pair.close] ?? pair.close]);
+    }
+    for (const [from, to, mark] of cuts.sort((a, b) => b[0] - a[0])) text = `${text.slice(0, from)}${mark}${text.slice(to)}`;
+    text = text.replace(/\\([lr])brack(?![a-zA-Z])\s*/g, (match, side) => (side === 'l' ? '[' : ']'));
+  }
+  if (!/\{\s*\\left\s*\(/.test(text)) return text;
+  const namesOrder = ORDER_WRITTEN.test(`${answerRaw} ${context}`);
+  for (let from = 0; ;) {
+    const pair = fencePairs(text).find(({ left, open, close, end }) => left >= from && open === '(' && close === ')'
+      && /\{\s*$/.test(text.slice(0, left)) && /^\s*\}/.test(text.slice(end)));
+    if (!pair) return text;
+    from = pair.left;
+    const before = text.slice(0, pair.left).replace(/\{\s*$/, '');
+    const inner = text.slice(pair.inner, pair.right);
+    const exponent = /\^\s*$/.test(before);
+    const inFraction = /\\[tdc]?frac\s*$/.test(before) || (/\}\s*$/.test(before) && closesNumerator(before));
+    const order = exponent && /(?<![a-zA-Z\\])[a-zA-Z]\s*\^\s*$/.test(before) && /^\s*(?:\d+|[kmn])\s*$/.test(inner)
+      && (namesOrder || (/=/.test(text.slice(pair.end)) && !/=/.test(answerRaw)));
+    if ((exponent || inFraction) && !order && inner.trim()) text = `${text.slice(0, pair.left)}${inner}${text.slice(pair.end)}`;
+    else from = pair.left + 1;
+  }
+}
+/** Does the group that closes at the end of `before` stand right after `\frac` — is what follows the denominator? */
+function closesNumerator(before) {
+  let depth = 0;
+  for (let i = before.trimEnd().length - 1; i >= 0; i -= 1) {
+    if (before[i - 1] === '\\') continue;
+    if (before[i] === '}') depth += 1;
+    else if (before[i] === '{') {
+      depth -= 1;
+      if (!depth) return /\\[tdc]?frac\s*$/.test(before.slice(0, i));
+    }
+  }
+  return false;
+}
+
 export function readKeyboard(studentRaw, answerRaw, context = '') {
   if (studentRaw == null) return studentRaw;
   const typed = String(studentRaw);
   const key = String(answerRaw ?? '');
-  let text = typed
+  let text = withoutFieldWrappers(typed, key, context)
     .replace(/\\differentialD(?![a-zA-Z])\s*(\\[tdc]?frac\s*\{)\s*/g, '$1d')
     .replace(/(\\[a-zA-Z]+)?\\differentialD(?![a-zA-Z])\s*/g, (match, command) => (command ? `${command} d` : 'd'))
     .replace(/\\operatorname\s*\{\s*\\mathrm\s*\{\s*([a-zA-Z]+)\s*\}\s*\}/g, '\\mathrm{$1}')
@@ -13430,7 +13516,37 @@ function gradeAcceptedKeys(studentRaw, answerRaw, options) {
   return best;
 }
 
+/**
+ * The value side of a response that restates the function asked for:
+ * `\cot A=\frac{13}{84}` for "find $\cot A$", `\cos\frac{3\pi}{4}=-\frac{\sqrt2}{2}`,
+ * `\log_28=3` — what the displayed answers themselves print. `y=`, `f(3)=` and
+ * `f'(1)=` were read and these graded `incorrect` (the Calculus completion
+ * audit, December 23, 2026). Read only where it cannot excuse a false
+ * statement: one value, a key with no `=`, and the same function of the same
+ * argument standing alone in the question with no `=` after it — so
+ * `\cos\theta=\frac{\pi}{3}` behind "solve $\cos\theta=\frac12$" stays
+ * `incorrect`. null when there is no such label.
+ */
+const FUNCTION_LABEL = /^\s*(\\(?:(?:arc)?(?:sin|cos|tan|cot|sec|csc)|sinh|cosh|tanh|coth|ln|log|(?:operatorname|mathrm)\s*\{\s*(?:\\mathrm\s*\{\s*)?[a-z]+\s*(?:\}\s*)?\})(?![a-zA-Z])[^=<>]*)=(?![=<>])([^=]+)$/;
+const functionText = (written) => String(written ?? '')
+  .replace(/\\(?:left|right|displaystyle)(?![a-zA-Z])|\\[,;:! ]/g, '').replace(/\\[tdc]frac/g, '\\frac')
+  .replace(/\\(?:operatorname|mathrm)\s*\{\s*(?:\\mathrm\s*\{\s*)?([a-z]+)\s*(?:\}\s*)?\}/g, '\\$1')
+  .replace(/[\s{}()]/g, '');
+function afterFunctionLabel(studentRaw, answerRaw, question) {
+  if (!question || studentRaw == null || /=/.test(String(answerRaw ?? '')) || splitTopLevelCommas(String(answerRaw ?? '')).length !== 1) return null;
+  const label = FUNCTION_LABEL.exec(String(studentRaw));
+  if (!label) return null;
+  const head = functionText(label[1]);
+  const asked = functionText(question);
+  for (let at = asked.indexOf(head); at !== -1; at = asked.indexOf(head, at + 1)) {
+    if (/(?:^|[$,;])$/.test(asked.slice(0, at)) && /^(?:$|[$.,;?])/.test(asked.slice(at + head.length))) return label[2].trim();
+  }
+  return null;
+}
+
 function gradeAnswer(studentRaw, answerRaw, options = {}) {
+  const value = afterFunctionLabel(studentRaw, answerRaw, options.question);
+  if (value !== null) return gradeAnswer(value, answerRaw, options);
   // Before a derivative's label is dropped: `f_x(2,-2)=` and `\sigma_x=` are
   // names in a list whose pin gives them.
   const pinned = pinNamedReading(studentRaw, answerRaw, options);

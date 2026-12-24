@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bareAfterDecimal, caretPlace, limitMove, mendDecimalParenthesis, mendLimitKey } from './field-mending.mjs';
+import { bareAfterDecimal, caretPlace, digitsAfterE, limitMove, emptyLogBase, insideOpenFence, mendDecimalParenthesis, mendLimitKey, mendScriptKey, onlyPrime, scriptLeft } from './field-mending.mjs';
 
 /** `atomAt` over a list of atoms, the first at offset 1. */
 const over = (atoms) => (i) => atoms[i - 1] ?? '';
@@ -150,4 +150,127 @@ test('the caret is in a sum\'s upper limit, elsewhere, or not known', () => {
   assert.equal(caretPlace(at(sum({ command: '\\int' }).superscript[1])), 'elsewhere');
   assert.equal(caretPlace({}), undefined);
   assert.equal(caretPlace(at(undefined)), undefined);
+});
+
+/** A function's name with a script: `\sin` and the atoms of its exponent. */
+function named(command, branchName, text) {
+  const name = { command, type: 'mop' };
+  name[branchName] = [{ type: 'first' }, ...letters(text)].map((atom) => Object.assign(atom, { parent: name, parentBranch: branchName }));
+  return { name, last: name[branchName].at(-1) };
+}
+
+test('a whole number in a function\'s exponent is left by the next letter, parenthesis or sign', () => {
+  for (const command of ['\\sin', '\\csc', '\\tanh', '\\ln', '\\operatorname']) {
+    for (const exponent of ['2', '10', '-1', '−1']) {
+      const { name, last } = named(command, 'superscript', exponent);
+      for (const key of ['x', '(', '+', '-', ')', '=']) assert.equal(scriptLeft(key, last), name, `${command}^${exponent} ${key}`);
+    }
+  }
+  const { last } = named('\\sin', 'superscript', '2');
+  for (const key of ['3', '/', '^', '_']) assert.equal(scriptLeft(key, last), null, key);
+  // Nothing typed yet, a bare minus, a letter, another base, not at the end.
+  assert.equal(scriptLeft('-', named('\\sin', 'superscript', '').last), null);
+  assert.equal(scriptLeft('1', named('\\sin', 'superscript', '-').last), null);
+  assert.equal(scriptLeft('x', named('\\sin', 'superscript', '-').last), null);
+  assert.equal(scriptLeft('x', named('\\sin', 'superscript', 'n').last), null);
+  assert.equal(scriptLeft('x', named('\\sum', 'superscript', '2').last), null);
+  assert.equal(scriptLeft('x', named('\\sin', 'superscript', '12').name.superscript[1]), null);
+  assert.equal(scriptLeft('x', undefined), null);
+});
+
+test('a logarithm\'s base is closed by what follows only where its _ was typed', () => {
+  for (const base of ['4', '10', 'b']) {
+    const { name, last } = named('\\log', 'subscript', base);
+    assert.equal(scriptLeft('(', last, name), name, base);
+    assert.equal(scriptLeft('x', last, name), name, base);
+    assert.equal(scriptLeft('(', last), null, 'no _ typed');
+    assert.equal(scriptLeft('+', last, name), null);
+  }
+  const { name } = named('\\log', 'subscript', '');
+  assert.equal(emptyLogBase(name.subscript[0]), name);
+  assert.equal(emptyLogBase(named('\\log', 'subscript', '4').last), null);
+  assert.equal(emptyLogBase(named('\\lim', 'subscript', '').last), null);
+});
+
+test('a script key: the _ of a base is taken, a space straight inside fences too, and nothing without a model', () => {
+  const at = (atom) => ({ _mathfield: { model: { at: () => atom, offsetOf: () => 7 } }, position: 1, selection: { ranges: [[1, 1]] } });
+  const log = at(named('\\log', 'subscript', '').last);
+  assert.equal(mendScriptKey(log, { key: '_' }), true);
+  const fenced = { type: 'mord', value: 'x', parent: { type: 'leftright' }, parentBranch: 'body' };
+  assert.equal(mendScriptKey(at(fenced), { key: ' ' }), true);
+  const raised = { type: 'mord', value: 'x', parent: { type: 'mord' }, parentBranch: 'superscript' };
+  assert.equal(mendScriptKey(at(raised), { key: ' ' }), false);
+  const square = at(named('\\sin', 'superscript', '2').last);
+  assert.equal(mendScriptKey(square, { key: 'x', metaKey: true }), false);
+  assert.equal(square.position, 1);
+  assert.equal(mendScriptKey(square, { key: 'x' }), false, 'the key itself is MathLive\'s');
+  assert.equal(square.position, 7, 'after the function');
+  assert.equal(mendScriptKey({}, { key: 'x' }), false);
+});
+
+test('a ) typed in a fraction, a root or an exponent that ends an open parenthesis is typed after it', () => {
+  const inside = (parent, extra = {}) => ({ type: 'mord', value: '2', parent, isLastSibling: true, ...extra });
+  const open = { type: 'leftright', rightDelim: '?', isLastSibling: true };
+  const fraction = inside(open, { type: 'genfrac' });
+  assert.equal(insideOpenFence(inside(fraction)), fraction);
+  // sqrt(x/2 in parentheses: out of both.
+  const root = inside(open, { type: 'surd' });
+  assert.equal(insideOpenFence(inside(inside(root, { type: 'genfrac' }))), root);
+  // Straight inside the parenthesis; a closed one; more after the fraction or the caret; none.
+  assert.equal(insideOpenFence(inside(open)), null);
+  assert.equal(insideOpenFence(inside(inside({ type: 'leftright', rightDelim: ')' }))), null);
+  assert.equal(insideOpenFence(inside({ type: 'genfrac', parent: open, isLastSibling: false })), null);
+  assert.equal(insideOpenFence(inside(fraction, { isLastSibling: false })), null);
+  assert.equal(insideOpenFence(inside({ type: 'genfrac', isLastSibling: true })), null);
+  // Something beside the caret is still open: the ) is its.
+  assert.equal(insideOpenFence(inside(fraction, { leftSibling: { type: 'mopen', value: '(' } })), null);
+  assert.equal(insideOpenFence(inside(fraction, { type: 'leftright', rightDelim: '?' })), null);
+  assert.equal(insideOpenFence(undefined), null);
+  const field = { _mathfield: { model: { at: () => inside(fraction), offsetOf: () => 9 } }, position: 8, selection: { ranges: [[8, 8]] } };
+  assert.equal(mendScriptKey(field, { key: ')' }), false, 'the ) itself is MathLive\'s');
+  assert.equal(field.position, 9);
+});
+
+test('the digits after a number, e and a sign are the top of the fraction', () => {
+  const digits = (text) => { const atoms = [undefined, ...letters(text)]; return digitsAfterE((i) => atoms[i], text.length); };
+  assert.equal(digits('10e-49'), 2);
+  assert.equal(digits('2e+3'), 1);
+  assert.equal(digits('2e−3'), 1);
+  for (const text of ['e-49', 'xe-49', '10x-49', '10e-', '49', '10e49', '']) assert.equal(digits(text), 0, text);
+});
+
+test('a mixed number: the slash takes the digits typed since the space, and only those', () => {
+  /** A field that holds what is typed: digits one place each, a space none. */
+  const typedSlash = (keys) => {
+    const atoms = [undefined];
+    const field = { _mathfield: { model: { at: (i) => atoms[i], offsetOf: () => 0 } }, position: 0, selection: { ranges: [[0, 0]] } };
+    for (const key of keys) {
+      mendScriptKey(field, { key });
+      if (key === '/') return field.selection.ranges[0];
+      if (key === 'Backspace') atoms.pop(); else if (/^\S$/.test(key)) atoms.push({ type: 'mord', value: key });
+      field.position = atoms.length - 1;
+      field.selection = { ranges: [[field.position, field.position]] };
+    }
+    return undefined;
+  };
+  assert.deepEqual(typedSlash([...'1 2/']), [1, 2]);
+  assert.deepEqual(typedSlash([...'12 13/']), [2, 4]);
+  assert.deepEqual(typedSlash([...'12/']), [2, 2]);
+  assert.deepEqual(typedSlash(['1', ' ', '2', 'Backspace', '2', '/']), [2, 2], 'a correction ends it');
+  assert.deepEqual(typedSlash([...'x 2/']), [2, 2], 'no whole number before the space');
+  assert.deepEqual(typedSlash([...'1 /']), [1, 1]);
+});
+
+test('a power beside a prime, and the way out of it', () => {
+  const base = { type: 'subsup' };
+  const atoms = [{ type: 'first' }, { type: 'mord', command: '\\prime' }].map((atom) => Object.assign(atom, { parent: base, parentBranch: 'superscript' }));
+  base.superscript = atoms;
+  assert.equal(onlyPrime(base), atoms[1]);
+  assert.equal(scriptLeft('+', atoms[1]), null, 'no power yet');
+  const two = { type: 'mord', value: '2', parent: base, parentBranch: 'superscript' };
+  base.superscript = [...atoms, two];
+  assert.equal(onlyPrime(base), null);
+  for (const key of ['+', '/', 'y', '=']) assert.equal(scriptLeft(key, two), base, key);
+  assert.equal(scriptLeft('3', two), null);
+  assert.equal(onlyPrime({ type: 'mord', value: 'x' }), null);
 });

@@ -311,7 +311,7 @@ $$\tfrac{dh}{dt}=-\tfrac{0.48}{\pi}=-0.153\text{ ft/sec}.$$
   answer="240\pi"
   answerForm="no-like-terms"
   answerDisplay="$240\pi$ m²/sec"
-  hint="Differentiate the surface area of a sphere, $4\pi r^2,$ with respect to time."
+  hint="Differentiate the surface area of a sphere, $4\pi r^2,$ with respect to time. The question asks how fast the area decreases, so give the size of the rate, without a minus sign."
 >}}
 
 {{< fillin
