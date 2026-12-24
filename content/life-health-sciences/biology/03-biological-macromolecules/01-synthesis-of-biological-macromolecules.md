@@ -216,9 +216,9 @@ place of the source's "this site"; the third assessment figure (the generic
 amino-acid structure) added as its own mediafigure immediately before the
 Critical Thinking question that depends on it; the Review Questions and
 Critical Thinking Questions adapted into the closing interactive Practice
-block (multiple choice and self-check, respectively); one key-term
-recall item (polymer) added from the glossary to round out the first
-objective group, and one summary-derived textin cloze ("release energy")
-added under the second from the summary's closing sentence; rubric checkpoints added to each self-check, decomposing
-its model answer (the source solution) into check-off clauses with no new
-claims.</small>
+block (multiple choice and self-check, respectively); one key-term recall item
+(the first item under the first Practice heading) added from the glossary to
+round out the first objective group, and one summary-derived textin cloze (the
+fifth item under the second heading) added from the summary's
+closing sentence; rubric checkpoints added to each self-check, decomposing its
+model answer (the source solution) into check-off clauses with no new claims.</small>

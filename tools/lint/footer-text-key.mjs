@@ -16,8 +16,9 @@
  * a hint (lints.mjs, "textin shortcode rules"), a hyphen is a space: the key
  * "genetic drift" is printed by "the genetic-drift figure".
  *
- * Not read: a link's address, and the words of a link to openstax.org,
- * whose title is the page's own and stands at its head. A run that goes over
+ * Not read: a link's address, the words of a link to openstax.org, whose
+ * title is the page's own and stands at its head, and the label `Changes:`
+ * that every footer carries. A run that goes over
  * the end of a sentence or out of a parenthesis is no phrase.
  *
  * Not held to it, and why:
@@ -46,7 +47,6 @@ import { isOrganicName } from '../../assets/js/lib/text/organic-names.mjs';
  * book with no hit is still on it).
  */
 export const FOOTER_TEXT_KEY_OWED = Object.freeze({
-  'life-health-sciences/biology': 1118,
   'life-health-sciences/microbiology': 465,
 });
 
@@ -65,6 +65,9 @@ const closes = (word) => /[;:]$/.test(word) || /\p{L}{3}["”’*_`]*[.?!]["”�
  * name one, and on Chemistry's 18.4 the metal is a key.
  */
 const readable = (footer) => footer
+  // The footer's own label, the same on every page, tells a learner nothing:
+  // Biology 45.4 keys "change". Only the first, and only as the label.
+  .replace(/\bChanges:/, (label) => `${' '.repeat(label.length - 1)}:`)
   .replace(/\blead-ins?\b/gi, (word) => ' '.repeat(word.length))
   .replace(/\[[^\]]*\]\(https?:\/\/openstax\.org\/[^)]*\)/g, (link) => ' '.repeat(link.length))
   .replace(/\]\([^)\s]*\)/g, (address) => `]${' '.repeat(address.length - 1)}`);

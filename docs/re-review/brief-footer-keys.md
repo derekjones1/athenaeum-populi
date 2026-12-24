@@ -127,6 +127,11 @@ that is not a key, and must not give the key in other words.
   the one a recall item keys: give the terms by their reason, or count them.
   An item is named by its place or its stem's subject, never as "the
   mitochondria Review Question".
+- **A correction with no Source note on the page** has only the footer:
+  give the kind of thing corrected, its place (the paragraph, the item by
+  place), and the reason. A re-keyed Review Question gets its place as well
+  as its stem's subject; a source key that is another item's answer is "the
+  one the second item under the fourth heading asks for".
 - **A reason that needs the word** is rewritten around it, or kept without
   the word if it is still a reason.
 - **A clause the tool did not flag can still give the key's shape**: "the

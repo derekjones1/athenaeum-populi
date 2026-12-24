@@ -147,3 +147,77 @@ of its own, after its paragraph, its figure or table, or its item. The lint
 that holds the form is an error on this book. The run, with the other two
 life-sciences books, is recorded in `docs/history/anatomy-physiology.md` under
 the same date: 98 notes on 77 pages here, among them the note taken out of 34.2's vitamin D row and 3.2's hard-wrapped note; 15 self-check records carried.
+
+## The footers reworded so that none prints a text item's answer (December 24, 2026)
+
+The second book of the run recorded in `docs/history/anatomy-physiology.md`
+under the same heading and date, by the same two briefs
+(`docs/re-review/brief-footer-keys.md`, `brief-footer-keys-reader.md`) as
+they stood after that book.
+
+- **1,776 places on 205 pages** where a footer printed the answer or an
+  accept member of one of the page's 1,118 text items are reworded by count,
+  kind, and place; a 206th page (46.3) changed only for a multiple-choice
+  key its footer stated. Only `Changes:` clauses changed
+  (`footer-text-key-report.mjs --against`, 264 pages), so no ledger identity
+  moved and nothing was re-solved.
+- **The book is off `FOOTER_TEXT_KEY_OWED`.**
+- **Eleven rewording agents, eleven second readers.** The brief now had the
+  rewording agent also remove a multiple-choice key stated as the key, a
+  list of every distractor, and a term list that names every term but the
+  keyed one, so the readers changed 68 clauses where Anatomy and
+  Physiology's had changed about 410: 15 keys said in other words, 16 facts
+  the rewording had lost (restored by the item's place), 7 places, the rest
+  prose. 64 multiple-choice keys in words remain in footers, each in a
+  clause about something else.
+- **Three footers reworded by the parent around a word the footer's fixed
+  wording uses**: 30.5 keys "source" (the footer says "the original's",
+  "the printed solution", "visible notes"); 27.4 accepts "question" (the
+  footer says "Review exercises"); 45.4 keys "change", and the lint no
+  longer reads the label `Changes:` that every footer carries.
+- **Clauses false before the run, corrected:** 4.4 ("no new Practice items"
+  beside two added ones), 4.5 ("every objective group" for the first
+  three), 8.2 ("two items corrected with visible Source notes" for one),
+  16.7 (a sentence's place, and which group two recall items are in), 26.1
+  ("same sentence" for the next), 27.4 (an objective said to have no
+  end-of-section exercise), 34.1 ("the three recall items are placed
+  first"), 39.2 (two terms called keys of Review Questions that print them
+  in stems), 40.1 ("only"), 43.2 ("or glossary term"), 43.3 ("each
+  accessory gland's share" for two of three), 45.1 (a sentence's
+  paragraph), 45.3 and 47.1 (terms said to appear only in Key terms and
+  prose), 45.2 (a misspelled distractor said to be corrected, which the
+  page keeps as printed).
+- **Bookkeeping removed from footers:** 17.3 said a source defect was kept
+  "pending the parent's adjudication" (it is erratum 165: now "a source
+  defect, kept as printed"); 42.3, 43.4, and 44.2 narrated items the page
+  once had.
+
+### Left as they are, for Derek
+
+1. **About fifteen corrections have no Source note, and the footer was
+   their only record on the page**: corrected multiple-choice keys in 8.2
+   (two), 10.1, 10.5, 26.1, 27.1, 33.1, 33.2, 43.3, 45.5, 46.2, and
+   corrected words in 16.2, 16.5, 32.1, 40.2, 40.3. Each footer now says
+   that the thing was corrected, where, and why, without the key; 16.6,
+   17.1, 17.4, 45.4, 45.5, and 46.2 still name the new key. Recommended: a
+   pass that gives each a Source note in the documented form
+   (`docs/authoring-playbook.md`, "Source defects") and then takes the last
+   six keys out of their footers.
+2. **45.1's hint** (line 223) says "opening paragraph" for a sentence in the
+   section's second paragraph. A hint is in its item's identity, so the fix
+   re-hashes the item. Recommended: fix it in the next run that carries the
+   ledger for this book.
+3. **27.4's cloze** keys "many questions" and accepts "question"; its own
+   objective heading and the stem of the item after it print "unresolved
+   questions". Recommended: replace the cloze with one on another word of
+   the same Summary sentence, in the same run as item 2.
+4. **Erratum 123** still says the photon key of 8.2 is "left at 2"; erratum
+   393 supersedes it. Recommended: mark 123 superseded.
+5. Self-check answers and sort items in footers: as item 1 of the Anatomy
+   and Physiology entry.
+
+### Cost and close-out
+
+About 3.6 million subagent tokens (Opus): 2.0 million in the eleven
+rewording agents, 1.6 million in the eleven readers. `npm test` green on
+the final tree.

@@ -1077,7 +1077,8 @@ pages. **Recommended:** reword them in a run of their own, one book at a
 time, after Physics 1's first block, each clause naming its items by count
 and place; until then the three stand in `FOOTER_TEXT_KEY_OWED`.
 **Decided December 24, 2026: now, before the block.** Anatomy and Physiology
-is done and off the list (`docs/history/anatomy-physiology.md`).
+and Biology are done and off the list (`docs/history/anatomy-physiology.md`,
+`docs/history/biology.md`).
 
 The ten questions of the runs that finished Chapter 2 and authored Chapter 1
 were decided on December 24, 2026, each as recommended.

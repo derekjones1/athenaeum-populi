@@ -46,6 +46,9 @@ test('what prints no answer: part of a word, a phrase cut by punctuation, a titl
     assert.deepEqual(printed(cut, { answer: 'blood pressure' }), [], cut);
   }
   assert.deepEqual(printed('the lead-in restated.', { answer: 'lead' }), []);
+  assert.deepEqual(printed('the figure kept.', { answer: 'change' }), [], 'the footer\'s own label');
+  assert.deepEqual(printed('the figure of the change kept.', { answer: 'change' }), ['change']);
+  assert.deepEqual(printed('the figure kept. Changes: none.', { answer: 'change' }), ['Changes'], 'a second one is a word');
   assert.deepEqual(printed('the lead sheet redrawn.', { answer: 'lead' }), ['lead']);
 });
 
