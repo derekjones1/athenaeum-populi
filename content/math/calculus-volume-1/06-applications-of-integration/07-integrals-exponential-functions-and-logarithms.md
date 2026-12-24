@@ -44,11 +44,11 @@ $$\ln x=\int_1^x\tfrac{1}{t}\,dt.$$
 For $x>1,$ this is just the area under the curve $y=1/t$ from $1$ to $x.$ For $x<1,$ we have $\int_1^x\tfrac{1}{t}\,dt=-\int_x^1\tfrac{1}{t}\,dt,$ so in this case it is the negative of the area under the curve from $x$ to $1$ (see the following figure).
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (a): the curve y = 1/t for t from 0.2 to 5, falling steeply from (0.2, 5) and levelling off toward the t-axis. The area under the curve from t = 1 to t = 2.3 is shaded, and a leader line joins it to the label Area = ln x.","caption":"(a)","xMin":-1.4,"xMax":5.6,"yMin":-1.4,"yMax":5.4,"unit":34,"grid":false,"tickLabels":true,"xLabel":"t","curves":[{"kind":"reciprocal","from":0.2,"to":5,"arrows":false}],"areas":[{"top":{"curve":{"kind":"reciprocal"}},"from":1,"to":2.3}],"segments":[{"from":[1.67,0.34],"to":[2.13,0.88]}],"texts":[{"at":[0.55,3.3],"text":"y = 1/t"},{"at":[2.2,1.12],"text":"Area = ln x"}]}
+{"ariaLabel":"Panel (a): the curve y = 1/t for t from 0.2 to 5, falling steeply from (0.2, 5) and levelling off toward the t-axis. The area under the curve from t = 1 to t = 2.3 is shaded, and a leader line joins it to the label Area = ln x.","caption":"(a)","xMin":-1.4,"xMax":5.6,"yMin":-1.4,"yMax":5.4,"unit":34,"grid":false,"tickLabels":true,"xLabel":"t","curves":[{"kind":"reciprocal","from":0.2,"to":5,"arrows":false}],"areas":[{"top":{"curve":{"kind":"reciprocal"}},"from":1,"to":2.3}],"segments":[{"from":[1.67,0.34],"to":[2.13,0.88]}],"texts":[{"at":[0.55,3.3],"text":"y = 1/t","italic":true},{"at":[2.2,1.12],"text":"Area = ln \\mathit{x}"}]}
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (b): the same curve y = 1/t for t from 0.2 to 5. The area under the curve from t = 1/3 to t = 1 is shaded, and a leader line joins it to the label Area = −ln x.","caption":"(b)","xMin":-1.4,"xMax":5.6,"yMin":-1.4,"yMax":5.4,"unit":34,"grid":false,"tickLabels":true,"xLabel":"t","curves":[{"kind":"reciprocal","from":0.2,"to":5,"arrows":false}],"areas":[{"top":{"curve":{"kind":"reciprocal"}},"from":0.33333,"to":1}],"segments":[{"from":[0.67,0.34],"to":[1.27,0.97]}],"texts":[{"at":[0.58,3.3],"text":"y = 1/t"},{"at":[1.45,1.12],"text":"Area = −ln x"}]}
+{"ariaLabel":"Panel (b): the same curve y = 1/t for t from 0.2 to 5. The area under the curve from t = 1/3 to t = 1 is shaded, and a leader line joins it to the label Area = −ln x.","caption":"(b)","xMin":-1.4,"xMax":5.6,"yMin":-1.4,"yMax":5.4,"unit":34,"grid":false,"tickLabels":true,"xLabel":"t","curves":[{"kind":"reciprocal","from":0.2,"to":5,"arrows":false}],"areas":[{"top":{"curve":{"kind":"reciprocal"}},"from":0.33333,"to":1}],"segments":[{"from":[0.67,0.34],"to":[1.27,0.97]}],"texts":[{"at":[0.58,3.3],"text":"y = 1/t","italic":true},{"at":[1.45,1.12],"text":"Area = −ln \\mathit{x}"}]}
 {{< /apfigure >}}
 
 *(a) When $x>1,$ the natural logarithm is the area under the curve $y=1/t$ from $1$ to $x.$ (b) When $x<1,$ the natural logarithm is the negative of the area under the curve from $x$ to $1.$*
@@ -76,7 +76,7 @@ The function $\ln x$ is differentiable; therefore, it is continuous.
 A graph of $\ln x$ is shown in the following figure. Notice that it is continuous throughout its domain of $(0,\infty).$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = ln x for x from about 0.02 to 5. The curve rises steeply from (0.02, −4) beside the y-axis, crosses the x-axis at x = 1, and keeps rising more and more slowly to about (5, 1.6).","xMin":-1.4,"xMax":5.6,"yMin":-4.4,"yMax":4.4,"unit":30,"grid":false,"tickLabels":true,"curves":[{"kind":"log","b":2.718281828459045,"from":0.0183156,"to":5,"arrows":false}],"texts":[{"at":[1.25,1.55],"text":"f(x) = ln x"}]}
+{"ariaLabel":"The graph of f(x) = ln x for x from about 0.02 to 5. The curve rises steeply from (0.02, −4) beside the y-axis, crosses the x-axis at x = 1, and keeps rising more and more slowly to about (5, 1.6).","xMin":-1.4,"xMax":5.6,"yMin":-4.4,"yMax":4.4,"unit":30,"grid":false,"tickLabels":true,"curves":[{"kind":"log","b":2.718281828459045,"from":0.0183156,"to":5,"arrows":false}],"texts":[{"at":[1.25,1.55],"text":"f(x) = ln x","italic":true}]}
 {{< /apfigure >}}
 
 *The graph of $f(x)=\ln x$ shows that it is a continuous function.*
@@ -222,7 +222,7 @@ $$\ln e=1.$$
 To put it another way, the area under the curve $y=1/t$ between $t=1$ and $t=e$ is $1$ (see the following figure). The proof that such a number exists and is unique is left to you. (*Hint*: Use the Intermediate Value Theorem to prove existence and the fact that $\ln x$ is increasing to prove uniqueness.)
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The curve y = 1/t for t from 1/6 to 6, falling steeply from (1/6, 6) and levelling off toward the t-axis. The area under the curve from t = 1 to t = e, about 2.72, is shaded, and a leader line joins it to the label Area = 1. A tick on the t-axis at e is labelled e.","xMin":-1.4,"xMax":6.6,"yMin":-1.4,"yMax":6.4,"unit":30,"grid":false,"tickLabels":true,"xLabel":"t","xMarks":[{"at":2.718281828459045,"label":"e"}],"curves":[{"kind":"reciprocal","from":0.16667,"to":6,"arrows":false}],"areas":[{"top":{"curve":{"kind":"reciprocal"}},"from":1,"to":2.718281828459045}],"segments":[{"from":[2.0,0.3],"to":[2.38,1.05]}],"texts":[{"at":[0.6,3.4],"text":"y = 1/t"},{"at":[2.45,1.3],"text":"Area = 1"}]}
+{"ariaLabel":"The curve y = 1/t for t from 1/6 to 6, falling steeply from (1/6, 6) and levelling off toward the t-axis. The area under the curve from t = 1 to t = e, about 2.72, is shaded, and a leader line joins it to the label Area = 1. A tick on the t-axis at e is labelled e.","xMin":-1.4,"xMax":6.6,"yMin":-1.4,"yMax":6.4,"unit":30,"grid":false,"tickLabels":true,"xLabel":"t","xMarks":[{"at":2.718281828459045,"label":"e"}],"curves":[{"kind":"reciprocal","from":0.16667,"to":6,"arrows":false}],"areas":[{"top":{"curve":{"kind":"reciprocal"}},"from":1,"to":2.718281828459045}],"segments":[{"from":[2.0,0.3],"to":[2.38,1.05]}],"texts":[{"at":[0.6,3.4],"text":"y = 1/t","italic":true},{"at":[2.45,1.3],"text":"Area = 1"}]}
 {{< /apfigure >}}
 
 *The area under the curve from $1$ to $e$ is equal to one.*
@@ -240,7 +240,7 @@ $$\exp(\ln x)=x\text{ for }x>0\text{ and }\ln(\exp x)=x\text{ for all }x.$$
 The following figure shows the graphs of $\exp x$ and $\ln x.$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Three graphs on one set of axes. The curve labelled exp x rises from just above the x-axis at x = −5, crosses the y-axis at y = 1, and climbs steeply to (1.61, 5). The line y = x runs straight from (−5, −5) to (5, 5). The curve labelled ln x rises steeply from (0.0067, −5) beside the y-axis, crosses the x-axis at x = 1, and keeps rising more slowly to about (5, 1.61). The two curves are mirror images of each other across the line.","xMin":-5.6,"xMax":5.6,"yMin":-5.6,"yMax":5.6,"unit":26,"grid":false,"tickLabels":true,"curves":[{"kind":"exp","b":2.718281828459045,"from":-5,"to":1.6094379,"arrows":false},{"kind":"log","b":2.718281828459045,"from":0.0067379,"to":5,"arrows":false}],"segments":[{"from":[-5,-5],"to":[5,5]}],"texts":[{"at":[1.75,4.55],"text":"exp x"},{"at":[4.0,1.85],"text":"ln x"}]}
+{"ariaLabel":"Three graphs on one set of axes. The curve labelled exp x rises from just above the x-axis at x = −5, crosses the y-axis at y = 1, and climbs steeply to (1.61, 5). The line y = x runs straight from (−5, −5) to (5, 5). The curve labelled ln x rises steeply from (0.0067, −5) beside the y-axis, crosses the x-axis at x = 1, and keeps rising more slowly to about (5, 1.61). The two curves are mirror images of each other across the line.","xMin":-5.6,"xMax":5.6,"yMin":-5.6,"yMax":5.6,"unit":26,"grid":false,"tickLabels":true,"curves":[{"kind":"exp","b":2.718281828459045,"from":-5,"to":1.6094379,"arrows":false},{"kind":"log","b":2.718281828459045,"from":0.0067379,"to":5,"arrows":false}],"segments":[{"from":[-5,-5],"to":[5,5]}],"texts":[{"at":[1.75,4.55],"text":"exp x","italic":true},{"at":[4.0,1.85],"text":"ln x","italic":true}]}
 {{< /apfigure >}}
 
 *The graphs of $\ln x$ and $\exp x.$*

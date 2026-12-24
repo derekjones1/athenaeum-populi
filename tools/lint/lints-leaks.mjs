@@ -87,6 +87,7 @@ import { strictTextProblems } from '../lib/katex.mjs';
 import { strayDollarHits } from './stray-dollar.mjs';
 import { exactPinHits, exactPinInScope } from './exact-pin.mjs';
 import { figureHyphenHits, figureHyphenInScope } from './figure-hyphen.mjs';
+import { figureUprightHits, uprightVariableInScope } from './figure-upright-variable.mjs';
 import { sourceNoteFormHits, sourceNoteSpans } from './source-note-form.mjs';
 // The real textin grading normalizer, so a "printed key" here means printed
 // in exactly the sense check-text.mjs would grade a retyped copy of it.
@@ -2148,6 +2149,16 @@ export function lintLeaks(src, filename = '') {
   if (figureHyphenInScope(filename)) {
     for (const hit of figureHyphenHits(src)) {
       err(hit.index, `figure label ${JSON.stringify(hit.text)}: the hyphen in ${JSON.stringify(hit.word)} would print as a minus sign — type the Unicode hyphen U+2010 (\u2010) for a word, or U+2212 (\u2212) if a minus is meant`);
+    }
+  }
+
+  // ---- a variable standing upright in a drawn figure label ------------------
+  // (tools/lint/figure-upright-variable.mjs). Errors on the books in
+  // `UPRIGHT_VARIABLE_SCOPES` (December 23, 2026; docs/subjects/math.md,
+  // "Static figures").
+  if (uprightVariableInScope(filename)) {
+    for (const hit of figureUprightHits(src)) {
+      err(hit.index, `figure label ${JSON.stringify(hit.text)}: ${hit.letters.join(', ')} would print upright — a variable is italic: "italic": true on the entry, or \\\\mathit{…} round the letter where the label holds words or the entry takes no italic key; a vector's name is \\\\mathbf{…}`);
     }
   }
   return { errors };

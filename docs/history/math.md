@@ -5351,3 +5351,52 @@ The rules are in `docs/subjects/math.md`, beside the field's other mends.
 
 Calculus is closed and no run is queued on the math shelf. Errata begin at
 5420 and rulings at 333.
+
+## Calculus figure labels in italic, and a typed `*` (December 23, 2026)
+
+Derek approved the second and third "For Derek" items of the audit above,
+and the push.
+
+### The labels
+
+- **1,688 labels in 718 figures** of the pages that are not derived were set
+  as the text sets them: about 1,300 by `"italic": true`, 290 by `\mathit{…}`
+  (labels with words, and points, lines, edge labels, and captions, whose
+  entries take no `italic` key), and 94 that name a vector in bold (Volume
+  3's 2.1, 2.3, 2.4, and 3.1, whose arrows were labelled in plain type). The
+  audit's estimate, about 480 figures, had counted no captions, no point
+  labels, and no variable among words. The 21 derived pages were written
+  again from their origins.
+- **Eighteen labels were moved** by 2 to 6 px: a slanted label is a little
+  wider, and nine of them then ran into a curve or a number.
+- **Read as drawn:** the 50 figures with bold names or many marks and one in
+  five of the rest, on contact sheets. One fault, in two figures:
+  `g = −9.8 m/sec²` had its metre slanted, because `sec` was read as the
+  secant. Corrected in the rule and on the pages.
+- **Gate:** the `figure-upright-variable` lint, an error on the three
+  volumes; the pass wrote its marks with the lint's own reading.
+- **The ledger:** 34 items name a figure whose labels changed. None was
+  solved again: `ledger:carry plan` now reads a figure without its slant and
+  weight, and refuses one whose label moved or changed.
+
+### The sign
+
+`single-term` lets a `\cdot` stand where it is only notation: after one
+coefficient that comes first, and between different letters or one radical
+(`k*pi*r^4`, `4*pi*r^2`, `18*sqrt(2)*pi^2`). `2\pi\cdot3`, `5x\cdot x`,
+`270\cdot\frac{\pi}{180}`, and a fraction, a group, or a function after a
+sign are refused as before. The coefficient goes past the recommendation,
+which named letters only; `expanded` has taken `6\cdot x` since Prealgebra.
+One recorded typing case, `4pi*rho*sqrt5`, had pinned the refusal and now
+reads `correct`; three new ones were typed in Chrome.
+
+### For Derek
+
+1. **The four books before Calculus** have the same upright letters: about
+   1,540 labels on 103 pages, three quarters of them in Precalculus.
+   Recommendation: the same pass, as a run of its own, and the lint's scope
+   widened to `content/math/` with it.
+
+### Next
+
+No run is queued on the math shelf. Errata begin at 5420 and rulings at 333.

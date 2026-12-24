@@ -72,7 +72,7 @@ b. In this case, the equation contains all three variables—$x,$ $y,$ and $z$�
 c. In this equation, the variable $z$ can take on any value without limit. Therefore, the lines composing this surface are parallel to the $z$-axis. The intersection of this surface with the $xy$-plane outlines curve $y=\sin x$ (see the following figure).
 
 {{< apfigure kind="space" >}}
-{"ariaLabel":"The surface y = sin x inside a box with x from −7 to 7, y from −1.2 to 1.2, and z from −2.2 to 2.2: an upright sheet folded back and forth like the sine curve, with vertical rulings.","unit":16,"projection":{"x":[157.6,1],"y":[237.7,4.3],"z":[90,2.6]},"boxes":[{"from":[-7,-1.2,-2.2],"to":[7,1.2,2.2],"hidden":"dashed","ticks":[{"edge":"*10","step":5,"from":-5,"to":5,"along":"y","label":"x"},{"edge":"0*0","step":1,"along":"-x","label":"y"},{"edge":"11*","step":1,"along":"x","label":"z"}]}],"surfaces":[{"x":"u","y":"sin(u)","z":"v","u":["-2pi","2pi"],"v":[-2,2],"samples":[128,2],"mesh":[48,8],"inside":0.24}],"texts":[{"at":[0,-1.2,2.2],"text":"y = sin x","dx":-62,"dy":26}]}
+{"ariaLabel":"The surface y = sin x inside a box with x from −7 to 7, y from −1.2 to 1.2, and z from −2.2 to 2.2: an upright sheet folded back and forth like the sine curve, with vertical rulings.","unit":16,"projection":{"x":[157.6,1],"y":[237.7,4.3],"z":[90,2.6]},"boxes":[{"from":[-7,-1.2,-2.2],"to":[7,1.2,2.2],"hidden":"dashed","ticks":[{"edge":"*10","step":5,"from":-5,"to":5,"along":"y","label":"x"},{"edge":"0*0","step":1,"along":"-x","label":"y"},{"edge":"11*","step":1,"along":"x","label":"z"}]}],"surfaces":[{"x":"u","y":"sin(u)","z":"v","u":["-2pi","2pi"],"v":[-2,2],"samples":[128,2],"mesh":[48,8],"inside":0.24}],"texts":[{"at":[0,-1.2,2.2],"text":"y = sin x","italic":true,"dx":-62,"dy":26}]}
 {{< /apfigure >}}
 
 *The graph of equation $y=\sin x$ is formed by a set of lines parallel to the $z$-axis passing through curve $y=\sin x$ in the $xy$-plane.*
@@ -103,7 +103,7 @@ When sketching surfaces, we have seen that it is useful to sketch the intersecti
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The curve z = sin x on an x-axis from −5 to 5 and a z-axis from −1 to 1. It crosses the x-axis at 0 and near −3.14 and 3.14.","caption":"(b) the trace in the xz‐plane","xMin":-5.5,"xMax":5.5,"yMin":-1.1,"yMax":1.1,"xUnit":32,"yUnit":150,"grid":false,"tickLabels":true,"yTickStep":0.2,"yLabel":"z","curves":[{"kind":"sine","from":-5,"to":5,"arrows":false}]}
+{"ariaLabel":"The curve z = sin x on an x-axis from −5 to 5 and a z-axis from −1 to 1. It crosses the x-axis at 0 and near −3.14 and 3.14.","caption":"(b) the trace in the \\mathit{xz}‐plane","xMin":-5.5,"xMax":5.5,"yMin":-1.1,"yMax":1.1,"xUnit":32,"yUnit":150,"grid":false,"tickLabels":true,"yTickStep":0.2,"yLabel":"z","curves":[{"kind":"sine","from":-5,"to":5,"arrows":false}]}
 {{< /apfigure >}}
 
 *(a) This is one view of the graph of equation $z=\sin x.$ (b) To find the trace of the graph in the $xz$-plane, set $y=0.$ The trace is simply a two-dimensional sine wave.*
@@ -135,15 +135,15 @@ Sketch the ellipsoid $\tfrac{x^2}{2^2}+\tfrac{y^2}{3^2}+\tfrac{z^2}{5^2}=1.$
 Start by sketching the traces. To find the trace in the $xy$-plane, set $z=0\text{:}$ $\tfrac{x^2}{2^2}+\tfrac{y^2}{3^2}=1$ (see the figures below). To find the other traces, first set $y=0$ and then set $x=0.$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (a): an ellipse centered at the origin of the xy-plane, crossing the x-axis at −2 and 2 and the y-axis at −3 and 3.","caption":"(a) z = 0","xMin":-3.6,"xMax":3.6,"yMin":-4.6,"yMax":4.6,"unit":26,"grid":false,"tickLabels":true,"tickStep":1,"xLabel":"x","yLabel":"y","circles":[{"at":[0,0],"rx":2,"ry":3}]}
+{"ariaLabel":"Panel (a): an ellipse centered at the origin of the xy-plane, crossing the x-axis at −2 and 2 and the y-axis at −3 and 3.","caption":"(a) \\mathit{z} = 0","xMin":-3.6,"xMax":3.6,"yMin":-4.6,"yMax":4.6,"unit":26,"grid":false,"tickLabels":true,"tickStep":1,"xLabel":"x","yLabel":"y","circles":[{"at":[0,0],"rx":2,"ry":3}]}
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (b): an ellipse centered at the origin of the xz-plane, crossing the x-axis at −2 and 2 and the z-axis at −5 and 5.","caption":"(b) y = 0","xMin":-3.6,"xMax":3.6,"yMin":-6.6,"yMax":6.6,"unit":26,"grid":false,"tickLabels":true,"tickStep":1,"xLabel":"x","yLabel":"z","circles":[{"at":[0,0],"rx":2,"ry":5}]}
+{"ariaLabel":"Panel (b): an ellipse centered at the origin of the xz-plane, crossing the x-axis at −2 and 2 and the z-axis at −5 and 5.","caption":"(b) \\mathit{y} = 0","xMin":-3.6,"xMax":3.6,"yMin":-6.6,"yMax":6.6,"unit":26,"grid":false,"tickLabels":true,"tickStep":1,"xLabel":"x","yLabel":"z","circles":[{"at":[0,0],"rx":2,"ry":5}]}
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (c): an ellipse centered at the origin of the yz-plane, crossing the y-axis at −3 and 3 and the z-axis at −5 and 5.","caption":"(c) x = 0","xMin":-4.6,"xMax":4.6,"yMin":-6.6,"yMax":6.6,"unit":26,"grid":false,"tickLabels":true,"tickStep":1,"xLabel":"y","yLabel":"z","circles":[{"at":[0,0],"rx":3,"ry":5}]}
+{"ariaLabel":"Panel (c): an ellipse centered at the origin of the yz-plane, crossing the y-axis at −3 and 3 and the z-axis at −5 and 5.","caption":"(c) \\mathit{x} = 0","xMin":-4.6,"xMax":4.6,"yMin":-6.6,"yMax":6.6,"unit":26,"grid":false,"tickLabels":true,"tickStep":1,"xLabel":"y","yLabel":"z","circles":[{"at":[0,0],"rx":3,"ry":5}]}
 {{< /apfigure >}}
 
 *(a) This graph represents the trace of equation $\tfrac{x^2}{2^2}+\tfrac{y^2}{3^2}+\tfrac{z^2}{5^2}=1$ in the $xy$-plane, when we set $z=0.$ (b) When we set $y=0,$ we get the trace of the ellipsoid in the $xz$-plane, which is an ellipse. (c) When we set $x=0,$ we get the trace of the ellipsoid in the $yz$-plane, which is also an ellipse.*
@@ -187,15 +187,15 @@ In planes parallel to the $yz$-plane, the traces are also parabolas, as we can s
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (b): an ellipse centered at the origin of the xy-plane, crossing the x-axis at −1 and 1 and the y-axis at −2 and 2.","caption":"(b) the trace in the plane z = 5","xMin":-4,"xMax":4,"yMin":-5,"yMax":5,"unit":28,"tickLabels":true,"tickStep":1,"circles":[{"at":[0,0],"rx":1,"ry":2}]}
+{"ariaLabel":"Panel (b): an ellipse centered at the origin of the xy-plane, crossing the x-axis at −1 and 1 and the y-axis at −2 and 2.","caption":"(b) the trace in the plane \\mathit{z} = 5","xMin":-4,"xMax":4,"yMin":-5,"yMax":5,"unit":28,"tickLabels":true,"tickStep":1,"circles":[{"at":[0,0],"rx":1,"ry":2}]}
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (c): the parabola z = 5x² in the xz-plane, opening up from the origin through (−1, 5) and (1, 5).","caption":"(c) the trace in the xz‐plane","xMin":-3,"xMax":3,"yMin":-1,"yMax":5,"unit":32,"tickLabels":true,"tickStep":1,"yLabel":"z","quadratics":[{"a":5,"from":-1,"to":1,"arrows":false}]}
+{"ariaLabel":"Panel (c): the parabola z = 5x² in the xz-plane, opening up from the origin through (−1, 5) and (1, 5).","caption":"(c) the trace in the \\mathit{xz}‐plane","xMin":-3,"xMax":3,"yMin":-1,"yMax":5,"unit":32,"tickLabels":true,"tickStep":1,"yLabel":"z","quadratics":[{"a":5,"from":-1,"to":1,"arrows":false}]}
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (d): the parabola z = (5/4)y² in the yz-plane, opening up from the origin through (−2, 5) and (2, 5).","caption":"(d) the trace in the yz‐plane","xMin":-3,"xMax":3,"yMin":-1,"yMax":5,"unit":32,"tickLabels":true,"tickStep":1,"xLabel":"y","yLabel":"z","quadratics":[{"a":1.25,"from":-2,"to":2,"arrows":false}]}
+{"ariaLabel":"Panel (d): the parabola z = (5/4)y² in the yz-plane, opening up from the origin through (−2, 5) and (2, 5).","caption":"(d) the trace in the \\mathit{yz}‐plane","xMin":-3,"xMax":3,"yMin":-1,"yMax":5,"unit":32,"tickLabels":true,"tickStep":1,"xLabel":"y","yLabel":"z","quadratics":[{"a":1.25,"from":-2,"to":2,"arrows":false}]}
 {{< /apfigure >}}
 
 *(a) The paraboloid $x^2+\tfrac{y^2}{2^2}=\tfrac{z}{5}.$ (b) The trace in plane $z=5.$ (c) The trace in the $xz$-plane. (d) The trace in the $yz$-plane.*
@@ -232,7 +232,7 @@ Hyperboloids of one sheet have some fascinating properties. For example, they ca
 Energy hitting the surface of a parabolic reflector is concentrated at the focal point of the reflector (see the figure below). If the surface of a parabolic reflector is described by equation $\tfrac{x^2}{100}+\tfrac{y^2}{100}=\tfrac{z}{4},$ where is the focal point of the reflector?
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"A parabola opening up with its lowest point marked at the origin and a point F marked on the y-axis inside it. Three vertical segments come down to three points on the right side of the parabola, and a straight segment joins each of those points to F.","xMin":-5.2,"xMax":5.2,"yMin":-1.2,"yMax":4.4,"unit":34,"grid":false,"tickLabels":false,"quadratics":[{"a":0.16,"from":-4.8,"to":4.8,"arrows":false}],"segments":[{"from":[1.66,4],"to":[1.66,0.440896]},{"from":[2.46,4],"to":[2.46,0.968256]},{"from":[3.44,4],"to":[3.44,1.893376]},{"from":[0,1.5625],"to":[1.66,0.440896]},{"from":[0,1.5625],"to":[2.46,0.968256]},{"from":[0,1.5625],"to":[3.44,1.893376]}],"points":[{"at":[0,0]},{"at":[0,1.5625]},{"at":[1.66,0.440896]},{"at":[2.46,0.968256]},{"at":[3.44,1.893376]}],"texts":[{"at":[0.15,1.85],"text":"F"}]}
+{"ariaLabel":"A parabola opening up with its lowest point marked at the origin and a point F marked on the y-axis inside it. Three vertical segments come down to three points on the right side of the parabola, and a straight segment joins each of those points to F.","xMin":-5.2,"xMax":5.2,"yMin":-1.2,"yMax":4.4,"unit":34,"grid":false,"tickLabels":false,"quadratics":[{"a":0.16,"from":-4.8,"to":4.8,"arrows":false}],"segments":[{"from":[1.66,4],"to":[1.66,0.440896]},{"from":[2.46,4],"to":[2.46,0.968256]},{"from":[3.44,4],"to":[3.44,1.893376]},{"from":[0,1.5625],"to":[1.66,0.440896]},{"from":[0,1.5625],"to":[2.46,0.968256]},{"from":[0,1.5625],"to":[3.44,1.893376]}],"points":[{"at":[0,0]},{"at":[0,1.5625]},{"at":[1.66,0.440896]},{"at":[2.46,0.968256]},{"at":[3.44,1.893376]}],"texts":[{"at":[0.15,1.85],"text":"F","italic":true}]}
 {{< /apfigure >}}
 
 *Energy reflects off of the parabolic reflector and is collected at the focal point.*

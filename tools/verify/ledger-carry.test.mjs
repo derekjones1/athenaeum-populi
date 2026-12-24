@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { extractExercises, validateRecord } from './answer-ledger.mjs';
-import { acceptNeutral, pageBlocks, planCarry, planRebind, snapshot } from './ledger-carry.mjs';
+import { acceptNeutral, pageBlocks, plainLabels, planCarry, planRebind, snapshot } from './ledger-carry.mjs';
 
 const TOOL = new URL('./ledger-carry.mjs', import.meta.url).pathname;
 
@@ -251,4 +251,24 @@ test('an answerDisplay edit carries, since no solver reads the display and no gr
   const rekeyed = run({ display: '$+24.8\\ \\text{J/K}$', answer: '24.8' });
   assert.equal(rekeyed.results.length, 0);
   assert.equal(rekeyed.resolve.length, 1);
+});
+
+test('a figure whose labels change only in slant or weight carries; one whose label moves or changes does not', () => {
+  // The calculus labels of December 23, 2026: the solver read the same letters in the same places.
+  const figurePage = (texts) => `---\ntitle: Sample\n---\n\n## Practice\n\n{{< apfigure kind="graph" >}}\n${JSON.stringify({ ariaLabel: 'A graph.', texts })}\n{{< /apfigure >}}\n\n{{< fillin question="Read $f(0)$ off the graph above." answer="3" hint="Look at the axis." >}}\n`;
+  const old = [{ at: [1, 2], text: 'y = f(x)' }, { at: [0, 1], text: 'v' }];
+  const carry = (texts) => {
+    const dir = site(figurePage(old));
+    const before = snapshot(join(dir, 'content'));
+    writeFileSync(join(dir, 'content', 'a.md'), figurePage(texts));
+    return planCarry({ before, now: snapshot(join(dir, 'content')), entries: recorded(before), note: 'n' });
+  };
+  const slanted = carry([{ at: [1, 2], text: 'y = f(x)', italic: true }, { at: [0, 1], text: '\\mathbf{v}', bold: true }]);
+  assert.deepEqual([slanted.results.length, slanted.resolve.length], [1, 0]);
+  for (const texts of [
+    [{ at: [1, 2.5], text: 'y = f(x)', italic: true }, old[1]],
+    [{ at: [1, 2], text: 'y = g(x)', italic: true }, old[1]],
+    [{ at: [1, 2], text: 'y = f(x)', italic: true }],
+  ]) assert.deepEqual(carry(texts).resolve.map((r) => r.why), ['dependency-changed']);
+  assert.equal(plainLabels('{"text":"\\\\mathit{x} miles","italic":false}'), '{"text":"x miles"}');
 });

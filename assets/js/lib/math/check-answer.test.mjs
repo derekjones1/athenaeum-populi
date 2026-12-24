@@ -8742,3 +8742,48 @@ for (const [input, answer, question, expected] of [
     assert.equal(checkAnswer(input, answer, { question }), expected);
   });
 }
+
+// A multiplication sign with nothing left to multiply out is notation
+// (`dotsAreNotation`; December 23, 2026): `k*pi*r^4` graded `form` against
+// `k\\pi r^4`, "now write it as a single term". A product still to be worked
+// keeps its refusal.
+const notationDots = [
+  ['k\\cdot\\pi\\cdot r^4', 'k\\pi r^4', 'single-term', 'correct'],
+  ['k*\\pi*r^4', 'k\\pi r^4', 'single-term', 'correct'],
+  ['-k\\cdot\\pi\\cdot r^4', '-k\\pi r^4', 'single-term', 'correct'],
+  ['4\\cdot\\pi\\cdot r^{2}', '4\\pi r^2', 'single-term', 'correct'],
+  ['4\\pi\\cdot r^2', '4\\pi r^2', 'single-term', 'correct'],
+  ['r^4\\cdot k\\cdot\\pi', 'k\\pi r^4', 'single-term', 'correct'],
+  ['\\frac12\\cdot k', '\\frac{k}{2}', 'single-term', 'correct'],
+  ['\\frac{1}{2}\\cdot k', '\\frac{k}{2}', 'single-term', 'correct'],
+  ['18\\cdot\\sqrt2\\cdot\\pi^2', '18\\sqrt2\\pi^2', 'single-term', 'correct'],
+  ['\\pi\\cdot e^{2}', '\\pi e^2', 'single-term', 'correct'],
+  ['a_1\\cdot a_2', 'a_1a_2', 'single-term', 'correct'],
+  ['m\\cdot v_{0}^{2}', 'mv_0^2', 'single-term', 'correct'],
+  ['36\\cdot\\pi', '36\\pi', 'evaluated-trig radians single-term', 'correct'],
+  ['2\\pi\\cdot3', '6\\pi', 'single-term', 'form'],
+  ['5x\\cdot x', '5x^2', 'single-term', 'form'],
+  ['5\\cdot x\\cdot x', '5x^2', 'single-term', 'form'],
+  ['3\\cdot2\\cdot\\pi', '6\\pi', 'single-term', 'form'],
+  ['\\pi\\cdot6', '6\\pi', 'single-term', 'form'],
+  ['270\\cdot\\frac{\\pi}{180}', '\\frac{3\\pi}{2}', 'radians single-term', 'form'],
+  ['\\tfrac{3}{7}\\cdot21n', '9n', 'single-term', 'form'],
+  ['\\sqrt2\\cdot\\sqrt3\\cdot x', '\\sqrt6x', 'single-term', 'form'],
+  ['x\\cdot\\sqrt{x}', 'x^{3/2}', 'single-term', 'form'],
+  ['e^2\\cdot e^3', 'e^5', 'single-term', 'form'],
+  ['r\\cdot k\\cdot r^3\\pi', 'k\\pi r^4', 'single-term', 'form'],
+  ['\\frac{4}{2}\\cdot x', '2x', 'single-term', 'form'],
+  ['1\\cdot x', 'x', 'single-term', 'form'],
+  ['x\\cdot y^0', 'x', 'single-term', 'form'],
+  ['i\\cdot i', '-1', 'single-term', 'form'],
+  ['(5x)\\cdot y', '5xy', 'single-term', 'form'],
+  ['k\\cdot\\pi\\cdot r^3', 'k\\pi r^4', 'single-term', 'incorrect'],
+  ['y=5\\cdot x^2', 'y=5x^2', 'single-term', 'correct'],
+];
+test('single-term reads a multiplication sign that is only notation', async (t) => {
+  for (const [typed, key, form, expected] of notationDots) {
+    await t.test(`${typed}  vs  ${key}  [${form}]`, () => {
+      assert.equal(checkAnswer(typed, key, { form }), expected);
+    });
+  }
+});

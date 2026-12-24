@@ -32,7 +32,7 @@ Our first function of interest is shown in the graph below. We see that the grap
 $$\text{i. }f(a)\text{ is defined.}$$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"A straight line labeled f(x), rising from the lower left to the upper right, crossing the negative x-axis and then the positive y-axis. A point a is marked on the positive x-axis, and the line has an open circle directly above a.","xMin":-4.8,"xMax":4.8,"yMin":-4.8,"yMax":4.8,"unit":21,"grid":false,"tickLabels":false,"segments":[{"from":[-4,-1.6],"to":[4,3.2]}],"points":[{"at":[2,2],"open":true}],"texts":[{"at":[3.4,2.0],"text":"f(x)"}],"xMarks":[{"at":2,"label":"a"}]}
+{"ariaLabel":"A straight line labeled f(x), rising from the lower left to the upper right, crossing the negative x-axis and then the positive y-axis. A point a is marked on the positive x-axis, and the line has an open circle directly above a.","xMin":-4.8,"xMax":4.8,"yMin":-4.8,"yMax":4.8,"unit":21,"grid":false,"tickLabels":false,"segments":[{"from":[-4,-1.6],"to":[4,3.2]}],"points":[{"at":[2,2],"open":true}],"texts":[{"at":[3.4,2.0],"text":"f(x)","italic":true}],"xMarks":[{"at":2,"label":"a"}]}
 {{< /apfigure >}}
 
 *The function $f(x)$ is not continuous at $a$ because $f(a)$ is undefined.*
@@ -42,7 +42,7 @@ However, as we see in the next graph, this condition alone is insufficient to gu
 $$\text{ii. }\lim\limits_{x\to a}f(x)\text{ exists.}$$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"A graph in two pieces with a point a marked on the positive x-axis. The first piece is a line rising through the origin from the lower left to a filled dot above a. The second piece, labeled f(x), starts at an open circle higher up above a and rises to the right, parallel to the first.","xMin":-4.8,"xMax":4.8,"yMin":-4.8,"yMax":4.8,"unit":21,"grid":false,"tickLabels":false,"segments":[{"from":[-4,-2.4],"to":[2,1.2]},{"from":[2,2.6],"to":[4,3.8]}],"points":[{"at":[2,1.2]},{"at":[2,2.6],"open":true}],"texts":[{"at":[3.5,2.5],"text":"f(x)"}],"xMarks":[{"at":2,"label":"a"}]}
+{"ariaLabel":"A graph in two pieces with a point a marked on the positive x-axis. The first piece is a line rising through the origin from the lower left to a filled dot above a. The second piece, labeled f(x), starts at an open circle higher up above a and rises to the right, parallel to the first.","xMin":-4.8,"xMax":4.8,"yMin":-4.8,"yMax":4.8,"unit":21,"grid":false,"tickLabels":false,"segments":[{"from":[-4,-2.4],"to":[2,1.2]},{"from":[2,2.6],"to":[4,3.8]}],"points":[{"at":[2,1.2]},{"at":[2,2.6],"open":true}],"texts":[{"at":[3.5,2.5],"text":"f(x)","italic":true}],"xMarks":[{"at":2,"label":"a"}]}
 {{< /apfigure >}}
 
 *The function $f(x)$ is not continuous at $a$ because $\lim_{x\to a}f(x)$ does not exist.*
@@ -52,7 +52,7 @@ However, as we see in the graph below, these two conditions by themselves do not
 $$\text{iii. }\lim\limits_{x\to a}f(x)=f(a).$$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"A straight line labeled f(x), rising from the lower left to the upper right, crossing the negative x-axis and then the positive y-axis. A point a is marked on the positive x-axis; the line has an open circle directly above a, and a separate filled dot sits higher up, also directly above a.","xMin":-4.8,"xMax":4.8,"yMin":-4.8,"yMax":4.8,"unit":21,"grid":false,"tickLabels":false,"segments":[{"from":[-4,-1.6],"to":[4,3.2]}],"points":[{"at":[2,2],"open":true},{"at":[2,3.4]}],"texts":[{"at":[3.4,2.0],"text":"f(x)"}],"xMarks":[{"at":2,"label":"a"}]}
+{"ariaLabel":"A straight line labeled f(x), rising from the lower left to the upper right, crossing the negative x-axis and then the positive y-axis. A point a is marked on the positive x-axis; the line has an open circle directly above a, and a separate filled dot sits higher up, also directly above a.","xMin":-4.8,"xMax":4.8,"yMin":-4.8,"yMax":4.8,"unit":21,"grid":false,"tickLabels":false,"segments":[{"from":[-4,-1.6],"to":[4,3.2]}],"points":[{"at":[2,2],"open":true},{"at":[2,3.4]}],"texts":[{"at":[3.4,2.0],"text":"f(x)","italic":true}],"xMarks":[{"at":2,"label":"a"}]}
 {{< /apfigure >}}
 
 *The function $f(x)$ is not continuous at $a$ because $\lim_{x\to a}f(x)\ne f(a).$*
@@ -92,7 +92,7 @@ Using the definition, determine whether the function $f(x)=\tfrac{x^2-4}{x-2}$ i
 Let’s begin by trying to calculate $f(2).$ We can see that $f(2)=0/0,$ which is undefined. Therefore, $f(x)=\tfrac{x^2-4}{x-2}$ is discontinuous at 2 because $f(2)$ is undefined. The graph of $f(x)$ is shown below.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = (x² − 4)/(x − 2), a straight line rising from (−5, −3) through (−2, 0) and (0, 2) to (5, 7), with an open circle at (2, 4).","xMin":-5.6,"xMax":5.6,"yMin":-3.6,"yMax":7.6,"unit":24,"grid":false,"tickLabels":true,"segments":[{"from":[-5,-3],"to":[5,7]}],"points":[{"at":[2,4],"open":true}],"texts":[{"at":[3.7,4.2],"text":"f(x)"}]}
+{"ariaLabel":"The graph of f(x) = (x² − 4)/(x − 2), a straight line rising from (−5, −3) through (−2, 0) and (0, 2) to (5, 7), with an open circle at (2, 4).","xMin":-5.6,"xMax":5.6,"yMin":-3.6,"yMax":7.6,"unit":24,"grid":false,"tickLabels":true,"segments":[{"from":[-5,-3],"to":[5,7]}],"points":[{"at":[2,4],"open":true}],"texts":[{"at":[3.7,4.2],"text":"f(x)","italic":true}]}
 {{< /apfigure >}}
 
 *The function $f(x)$ is discontinuous at 2 because $f(2)$ is undefined.*
@@ -118,7 +118,7 @@ $$\lim\limits_{x\to3^+}f(x)=4(3)-8=4.$$
 Therefore, $\lim_{x\to3}f(x)$ does not exist. Thus, $f(x)$ is not continuous at 3. The graph of $f(x)$ is shown below.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = −x² + 4 if x ≤ 3 and 4x − 8 if x > 3. A downward-opening parabola with its vertex at (0, 4) runs from (−3, −5) to a filled dot at (3, −5); a steep line starts at an open circle at (3, 4) and rises to (4, 8).","xMin":-5.6,"xMax":5.6,"yMin":-6.5,"yMax":8.6,"unit":22,"grid":false,"tickLabels":true,"quadratics":[{"a":-1,"b":0,"c":4,"from":-3,"to":3,"arrows":false}],"segments":[{"from":[3,4],"to":[4,8]}],"points":[{"at":[3,-5]},{"at":[3,4],"open":true}],"texts":[{"at":[4.3,5.4],"text":"f(x)"}]}
+{"ariaLabel":"The graph of f(x) = −x² + 4 if x ≤ 3 and 4x − 8 if x > 3. A downward-opening parabola with its vertex at (0, 4) runs from (−3, −5) to a filled dot at (3, −5); a steep line starts at an open circle at (3, 4) and rises to (4, 8).","xMin":-5.6,"xMax":5.6,"yMin":-6.5,"yMax":8.6,"unit":22,"grid":false,"tickLabels":true,"quadratics":[{"a":-1,"b":0,"c":4,"from":-3,"to":3,"arrows":false}],"segments":[{"from":[3,4],"to":[4,8]}],"points":[{"at":[3,-5]},{"at":[3,4],"open":true}],"texts":[{"at":[4.3,5.4],"text":"f(x)","italic":true}]}
 {{< /apfigure >}}
 
 *The function $f(x)$ is not continuous at 3 because $\lim_{x\to3}f(x)$ does not exist.*
@@ -189,11 +189,11 @@ The rational function $f(x)=\tfrac{x+1}{x-5}$ is continuous for every value of $
 As we have seen in the examples on Condition 1 and Condition 2 above, discontinuities take on several different appearances. We classify the types of discontinuities we have seen thus far as removable discontinuities, infinite discontinuities, or jump discontinuities. Intuitively, a **removable discontinuity** is a discontinuity for which there is a hole in the graph, a **jump discontinuity** is a noninfinite discontinuity for which the sections of the function do not meet up, and an **infinite discontinuity** is a discontinuity located at a vertical asymptote. The three graphs below illustrate the differences in these types of discontinuities. Although these terms provide a handy way of describing three common types of discontinuities, keep in mind that not all discontinuities fit neatly into these categories.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (a), labeled removable discontinuity: a straight line f(x) rising from the lower left to the upper right, with an open circle on the line above the point a on the positive x-axis and a filled dot higher up, also directly above a.","caption":"(a)","xMin":-4.8,"xMax":4.8,"yMin":-4.8,"yMax":4.8,"unit":20,"grid":false,"tickLabels":false,"segments":[{"from":[-4,-1.6],"to":[4,3.2]}],"points":[{"at":[2,2],"open":true},{"at":[2,3.4]}],"texts":[{"at":[3.5,2.0],"text":"f(x)"},{"at":[1.7,-2.4],"text":"removable"},{"at":[1.7,-3.1],"text":"discontinuity"}],"xMarks":[{"at":2,"label":"a"}]}
+{"ariaLabel":"Panel (a), labeled removable discontinuity: a straight line f(x) rising from the lower left to the upper right, with an open circle on the line above the point a on the positive x-axis and a filled dot higher up, also directly above a.","caption":"(a)","xMin":-4.8,"xMax":4.8,"yMin":-4.8,"yMax":4.8,"unit":20,"grid":false,"tickLabels":false,"segments":[{"from":[-4,-1.6],"to":[4,3.2]}],"points":[{"at":[2,2],"open":true},{"at":[2,3.4]}],"texts":[{"at":[3.5,2.0],"text":"f(x)","italic":true},{"at":[1.7,-2.4],"text":"removable"},{"at":[1.7,-3.1],"text":"discontinuity"}],"xMarks":[{"at":2,"label":"a"}]}
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (b), labeled jump discontinuity: a line rising through the origin from the lower left to a filled dot above the point a on the positive x-axis, and a second line, labeled f(x), starting at an open circle higher up above a and rising to the right.","caption":"(b)","xMin":-4.8,"xMax":4.8,"yMin":-4.8,"yMax":4.8,"unit":20,"grid":false,"tickLabels":false,"segments":[{"from":[-4,-2.4],"to":[2,1.2]},{"from":[2,2.6],"to":[4,3.8]}],"points":[{"at":[2,1.2]},{"at":[2,2.6],"open":true}],"texts":[{"at":[3.6,2.5],"text":"f(x)"},{"at":[1.6,-2.4],"text":"jump"},{"at":[1.6,-3.1],"text":"discontinuity"}],"xMarks":[{"at":2,"label":"a"}]}
+{"ariaLabel":"Panel (b), labeled jump discontinuity: a line rising through the origin from the lower left to a filled dot above the point a on the positive x-axis, and a second line, labeled f(x), starting at an open circle higher up above a and rising to the right.","caption":"(b)","xMin":-4.8,"xMax":4.8,"yMin":-4.8,"yMax":4.8,"unit":20,"grid":false,"tickLabels":false,"segments":[{"from":[-4,-2.4],"to":[2,1.2]},{"from":[2,2.6],"to":[4,3.8]}],"points":[{"at":[2,1.2]},{"at":[2,2.6],"open":true}],"texts":[{"at":[3.6,2.5],"text":"f(x)","italic":true},{"at":[1.6,-2.4],"text":"jump"},{"at":[1.6,-3.1],"text":"discontinuity"}],"xMarks":[{"at":2,"label":"a"}]}
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
@@ -343,7 +343,7 @@ Functions that are continuous over intervals of the form $[a,b],$ where $a$ and 
 **The Intermediate Value Theorem.** Let $f$ be continuous over a closed, bounded interval $[a,b].$ If $z$ is any real number between $f(a)$ and $f(b),$ then there is a number $c$ in $[a,b]$ satisfying $f(c)=z$ in the figure below.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"A continuous curve f(x) that rises from the left to a peak just right of the y-axis, falls through the point (a, f(a)) to a low point, and then climbs steeply through (c, z) and (b, f(b)). Dashed lines run from a, c, and b on the x-axis up to the curve and across to f(a), z, and f(b) on the y-axis; c lies between a and b, and z lies between f(a) and f(b).","xMin":-2.6,"xMax":8.4,"yMin":-0.6,"yMax":9.9,"unit":40,"grid":false,"tickLabels":false,"xLabel":"","yLabel":"","polynomials":[{"coeffs":[3.08714,0.232437,-0.484679,-0.0390548,0.036653,0.00256517,-0.00143528,9.48067e-05],"from":-2.08,"to":7.59,"arrows":false}],"segments":[{"from":[1.5,0],"to":[1.5,2.4],"dashed":true},{"from":[0,2.4],"to":[1.5,2.4],"dashed":true},{"from":[6.07,0],"to":[6.07,5.8],"dashed":true},{"from":[0,5.8],"to":[6.07,5.8],"dashed":true},{"from":[6.85,0],"to":[6.85,7.58],"dashed":true},{"from":[0,7.58],"to":[6.85,7.58],"dashed":true}],"xMarks":[{"at":1.5,"label":"a"},{"at":6.07,"label":"c"},{"at":6.85,"label":"b"}],"yMarks":[{"at":2.4,"label":"f(a)"},{"at":5.8,"label":"z"},{"at":7.58,"label":"f(b)"}],"texts":[{"at":[7.75,7.9],"text":"f(x)"}]}
+{"ariaLabel":"A continuous curve f(x) that rises from the left to a peak just right of the y-axis, falls through the point (a, f(a)) to a low point, and then climbs steeply through (c, z) and (b, f(b)). Dashed lines run from a, c, and b on the x-axis up to the curve and across to f(a), z, and f(b) on the y-axis; c lies between a and b, and z lies between f(a) and f(b).","xMin":-2.6,"xMax":8.4,"yMin":-0.6,"yMax":9.9,"unit":40,"grid":false,"tickLabels":false,"xLabel":"","yLabel":"","polynomials":[{"coeffs":[3.08714,0.232437,-0.484679,-0.0390548,0.036653,0.00256517,-0.00143528,9.48067e-05],"from":-2.08,"to":7.59,"arrows":false}],"segments":[{"from":[1.5,0],"to":[1.5,2.4],"dashed":true},{"from":[0,2.4],"to":[1.5,2.4],"dashed":true},{"from":[6.07,0],"to":[6.07,5.8],"dashed":true},{"from":[0,5.8],"to":[6.07,5.8],"dashed":true},{"from":[6.85,0],"to":[6.85,7.58],"dashed":true},{"from":[0,7.58],"to":[6.85,7.58],"dashed":true}],"xMarks":[{"at":1.5,"label":"a"},{"at":6.07,"label":"c"},{"at":6.85,"label":"b"}],"yMarks":[{"at":2.4,"label":"f(a)"},{"at":5.8,"label":"z"},{"at":7.58,"label":"f(b)"}],"texts":[{"at":[7.75,7.9],"text":"f(x)","italic":true}]}
 {{< /apfigure >}}
 
 *There is a number $c\in[a,b]$ that satisfies $f(c)=z.$*

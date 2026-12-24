@@ -96,7 +96,7 @@ Thus, the two antiderivatives are identical.
 We may also use a CAS to compare the graphs of the two functions, as shown in the following figure.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"One wave drawn from x = −30 to x = 30, labeled with both formulas, y = (1/3)cos³x − cos x and y = (1/12)(cos(3x) − 9cos x). It rises and falls between about −0.67 and 0.67, with a low point at x = 0, and repeats about every 6.3 units.","xMin":-32,"xMax":32,"yMin":-0.9,"yMax":0.9,"xUnit":9,"yUnit":170,"grid":false,"tickLabels":true,"xTickStep":5,"yTickStep":0.2,"xBareTicks":[-25,-15,-5,5,15,25],"functions":[{"f":"(1/3)cos(x)^3-cos(x)","from":-30,"to":30,"arrows":false}],"texts":[{"at":[-26,0.79],"text":"y = ⅓cos³x − cos x"},{"at":[4,0.79],"text":"y = (1/12)(cos(3x) − 9cos x)"}]}
+{"ariaLabel":"One wave drawn from x = −30 to x = 30, labeled with both formulas, y = (1/3)cos³x − cos x and y = (1/12)(cos(3x) − 9cos x). It rises and falls between about −0.67 and 0.67, with a low point at x = 0, and repeats about every 6.3 units.","xMin":-32,"xMax":32,"yMin":-0.9,"yMax":0.9,"xUnit":9,"yUnit":170,"grid":false,"tickLabels":true,"xTickStep":5,"yTickStep":0.2,"xBareTicks":[-25,-15,-5,5,15,25],"functions":[{"f":"(1/3)cos(x)^3-cos(x)","from":-30,"to":30,"arrows":false}],"texts":[{"at":[-26,0.79],"text":"y = ⅓cos³x − cos x","italic":true},{"at":[4,0.79],"text":"y = (1/12)(cos(3x) − 9cos x)","italic":true}]}
 {{< /apfigure >}}
 
 *The graphs of $y=\tfrac{1}{3}\cos^3x-\cos x$ and $y=\tfrac{1}{12}(\cos(3x)-9\cos x)$ are identical.*

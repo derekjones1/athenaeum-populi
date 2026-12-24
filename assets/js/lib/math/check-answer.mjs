@@ -3486,6 +3486,43 @@ function powerLikeBase(factor) {
 }
 
 /**
+ * Is every written `\cdot` of a term notation only, with nothing left to
+ * multiply out? `k*pi*r^4` typed for `k\pi r^4` graded `form` ("now write it
+ * as a single term") though it is the same finished term (December 23, 2026).
+ * True when the factors between the signs hold at most one coefficient, and
+ * that one first and not a 1 (`4\cdot\pi\cdot r^2`), then letters, each once, with or
+ * without a power, and at most one radical. Two numerals (`2\pi\cdot3`,
+ * `\frac37\cdot21n`), a letter written twice (`5x\cdot x`, `e^2\cdot e^3`), a
+ * second radical, a fraction after a sign (`270\cdot\frac{\pi}{180}`), a
+ * group, and a function are products still to be multiplied out.
+ */
+const DOTTED_COEFFICIENT = /^(?!1(?![\d.]))(?:\d+(?:\.\d+)?|\.\d+|\\[tdc]?frac\s*(?:\{\s*\d+\s*\}|\d)\s*(?:\{\s*\d+\s*\}|\d))\s*/;
+const DOTTED_LETTER = /^(\\(?:alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|pi|rho|sigma|tau|upsilon|phi|varphi|chi|psi|omega)(?![a-zA-Z])|[a-zA-Z])(\s*_\s*(?:\{[^{}]*\}|[a-zA-Z0-9]))?\s*(?:\^\s*(?:\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}|[a-zA-Z0-9]))?\s*/;
+const DOTTED_RADICAL = /^\\sqrt\s*(?:\[\s*\d+\s*\])?\s*(?:\{\s*(\d+|[a-zA-Z])\s*\}|(\d|[a-zA-Z]))\s*/;
+function dotsAreNotation(bare) {
+  const letters = new Set();
+  let radicals = 0;
+  return bare.split(/\\(?:cdot|times)(?![a-zA-Z])/).every((factor, k) => {
+    let rest = factor.trim();
+    if (k === 0) rest = rest.replace(DOTTED_COEFFICIENT, '');
+    if (!rest) return k === 0 && factor.trim() !== '';
+    while (rest) {
+      const letter = rest.match(DOTTED_LETTER);
+      const radical = letter ? null : rest.match(DOTTED_RADICAL);
+      if (!letter && !radical) return false;
+      if (radical && (radicals += 1) > 1) return false;
+      const name = letter ? `${letter[1]}${(letter[2] ?? '').replace(/[\s{}]/g, '')}` : (radical[1] ?? radical[2]);
+      if (!/^\d/.test(name)) {
+        if (letters.has(name)) return false;
+        letters.add(name);
+      }
+      rest = rest.slice((letter ?? radical)[0].length);
+    }
+    return true;
+  });
+}
+
+/**
  * A monomial's numeric coefficient and its variable bases — or null when the
  * expression is not a single term. `Multiply` nests (`15a` inside a longer
  * product), so the factors are flattened before counting.
@@ -6952,7 +6989,8 @@ const FORM_PREDICATES = {
   // A written-out multiplication is not yet a single term, and the engine
   // folds the numbers before the parse can see it — `\tfrac{3}{7}\cdot 21n`
   // canonicalizes to `9n`, its own answer. So the top-level `\cdot` is read off
-  // the LaTeX, and the term structure off the parse.
+  // the LaTeX, and the term structure off the parse. A sign with nothing left
+  // to fold round it, `k\cdot\pi\cdot r^4`, is notation (dotsAreNotation).
   'single-term': (latex) => {
     // A written sum is not one term, however it folds: "$92+31s-92$"
     // canonicalizes to `31s`, its own answer, so the `+` has to be read off
@@ -6990,8 +7028,9 @@ const FORM_PREDICATES = {
     for (let i = 0; i < bare.length; i += 1) {
       if (bare[i] === '{' || bare[i] === '(') depth += 1;
       else if (bare[i] === '}' || bare[i] === ')') depth -= 1;
-      else if (depth === 0 && (bare[i] === '+' || bare[i] === '-'
-        || bare.startsWith('\\cdot', i) || bare.startsWith('\\times', i))) return false;
+      else if (depth === 0 && (bare[i] === '+' || bare[i] === '-')) return false;
+      else if (depth === 0 && (bare.startsWith('\\cdot', i) || bare.startsWith('\\times', i))
+        && !dotsAreNotation(bare)) return false;
     }
     try {
       const expr = parseLatex(preprocess(latex));

@@ -207,11 +207,11 @@ $$g'(x)=\tfrac{d}{dx}\left(3x^2\right)=3\tfrac{d}{dx}\left(x^2\right)=3(2x)=6x.$
 Since $f(x)=x^2$ has derivative $f'(x)=2x,$ we see that the derivative of $g(x)$ is 3 times the derivative of $f(x).$ This relationship is illustrated in the figure below.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Graph of the parabolas g(x) = 3x² and f(x) = x² for x from −0.5 to 2. Both have their lowest point at the origin; g rises three times as steeply, reaching 12 at x = 2, while f reaches 4.","xMin":-0.6,"xMax":2.2,"yMin":-2.5,"yMax":12.5,"xUnit":90,"yUnit":14,"grid":false,"tickLabels":true,"xTickStep":0.5,"yTickStep":2,"quadratics":[{"a":3,"from":-0.5,"to":2,"arrows":false},{"a":1,"from":-0.5,"to":2,"arrows":false}],"texts":[{"at":[1.9,6.8],"text":"g(x) = 3x²"},{"at":[1.8,1.6],"text":"f(x) = x²"}]}
+{"ariaLabel":"Graph of the parabolas g(x) = 3x² and f(x) = x² for x from −0.5 to 2. Both have their lowest point at the origin; g rises three times as steeply, reaching 12 at x = 2, while f reaches 4.","xMin":-0.6,"xMax":2.2,"yMin":-2.5,"yMax":12.5,"xUnit":90,"yUnit":14,"grid":false,"tickLabels":true,"xTickStep":0.5,"yTickStep":2,"quadratics":[{"a":3,"from":-0.5,"to":2,"arrows":false},{"a":1,"from":-0.5,"to":2,"arrows":false}],"texts":[{"at":[1.9,6.8],"text":"g(x) = 3x²","italic":true},{"at":[1.8,1.6],"text":"f(x) = x²","italic":true}]}
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Graph of the lines g′(x) = 6x and f′(x) = 2x for x up to 2. Both pass through the origin; g′ rises three times as steeply, reaching 12 at x = 2, while f′ reaches 4.","xMin":-0.6,"xMax":2.2,"yMin":-2.5,"yMax":12.5,"xUnit":90,"yUnit":14,"grid":false,"tickLabels":true,"xTickStep":0.5,"yTickStep":2,"segments":[{"from":[-0.3333333333,-2],"to":[2,12]},{"from":[-0.5,-1],"to":[2,4]}],"texts":[{"at":[1.6,8.3],"text":"g′(x) = 6x"},{"at":[1.8,2.4],"text":"f′(x) = 2x"}]}
+{"ariaLabel":"Graph of the lines g′(x) = 6x and f′(x) = 2x for x up to 2. Both pass through the origin; g′ rises three times as steeply, reaching 12 at x = 2, while f′ reaches 4.","xMin":-0.6,"xMax":2.2,"yMin":-2.5,"yMax":12.5,"xUnit":90,"yUnit":14,"grid":false,"tickLabels":true,"xTickStep":0.5,"yTickStep":2,"segments":[{"from":[-0.3333333333,-2],"to":[2,12]},{"from":[-0.5,-1],"to":[2,4]}],"texts":[{"at":[1.6,8.3],"text":"g′(x) = 6x","italic":true},{"at":[1.8,2.4],"text":"f′(x) = 2x","italic":true}]}
 {{< /apfigure >}}
 
 *The derivative of $g(x)$ is 3 times the derivative of $f(x).$*
@@ -482,7 +482,7 @@ $$f'(x)=3x^2-14x+8=(3x-2)(x-4),$$
 we must solve $(3x-2)(x-4)=0.$ Thus we see that the function has horizontal tangent lines at $x=\tfrac{2}{3}$ and $x=4$ as shown in the following graph.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = x³ − 7x² + 8x + 1 for x from about −1.75 to 6.45. The curve rises to a local maximum of about 3.5 at x = 2/3, falls to a local minimum of −15 at x = 4, and then rises steeply. A horizontal line segment touches the curve at each of these two turning points.","xMin":-2.5,"xMax":7.2,"yMin":-42,"yMax":33,"xUnit":34,"yUnit":3.4,"grid":false,"tickLabels":true,"xTickStep":2,"yTickStep":10,"xTickOffset":12,"cubics":[{"a":1,"b":-7,"c":8,"d":1,"from":-1.75,"to":6.45,"arrows":false}],"segments":[{"from":[-0.9,3.5185185],"to":[3.5,3.5185185]},{"from":[2.2,-15],"to":[6.8,-15]}],"texts":[{"at":[4.3,-22],"text":"f(x) = x³ − 7x² + 8x + 1"}]}
+{"ariaLabel":"The graph of f(x) = x³ − 7x² + 8x + 1 for x from about −1.75 to 6.45. The curve rises to a local maximum of about 3.5 at x = 2/3, falls to a local minimum of −15 at x = 4, and then rises steeply. A horizontal line segment touches the curve at each of these two turning points.","xMin":-2.5,"xMax":7.2,"yMin":-42,"yMax":33,"xUnit":34,"yUnit":3.4,"grid":false,"tickLabels":true,"xTickStep":2,"yTickStep":10,"xTickOffset":12,"cubics":[{"a":1,"b":-7,"c":8,"d":1,"from":-1.75,"to":6.45,"arrows":false}],"segments":[{"from":[-0.9,3.5185185],"to":[3.5,3.5185185]},{"from":[2.2,-15],"to":[6.8,-15]}],"texts":[{"at":[4.3,-22],"text":"f(x) = x³ − 7x² + 8x + 1","italic":true}]}
 {{< /apfigure >}}
 
 *This function has horizontal tangent lines at $x=2/3$ and $x=4.$*
@@ -516,7 +516,7 @@ Safety is especially a concern on turns. If a driver does not slow down enough b
 Suppose you are designing a new Formula One track. One section of the track can be modeled by the function $f(x)=x^3+3x^2+x$ (see the figure below). The current plan calls for grandstands to be built along the first straightaway and around a portion of the first curve. The plans call for the front corner of the grandstand to be located at the point $(-1.9,2.8).$ We want to determine whether this location puts the spectators in danger if a driver loses control of the car.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (a): the graph of f(x) = x³ + 3x² + x for x from about −3.2 to 1. The curve rises steeply from the bottom of the window, crosses the x-axis near −2.6, reaches a local maximum of about 2.1 near x = −1.8, dips to a shallow minimum just below the origin, and rises steeply again.","caption":"(a)","xMin":-5.5,"xMax":5.5,"yMin":-5.5,"yMax":5.5,"unit":24,"grid":false,"tickLabels":true,"cubics":[{"a":1,"b":3,"c":1,"from":-3.1874,"to":1,"arrows":false}],"texts":[{"at":[-5.3,3.5],"text":"f(x) = x³ + 3x² + x","anchor":"start"}]}
+{"ariaLabel":"Panel (a): the graph of f(x) = x³ + 3x² + x for x from about −3.2 to 1. The curve rises steeply from the bottom of the window, crosses the x-axis near −2.6, reaches a local maximum of about 2.1 near x = −1.8, dips to a shallow minimum just below the origin, and rises steeply again.","caption":"(a)","xMin":-5.5,"xMax":5.5,"yMin":-5.5,"yMax":5.5,"unit":24,"grid":false,"tickLabels":true,"cubics":[{"a":1,"b":3,"c":1,"from":-3.1874,"to":1,"arrows":false}],"texts":[{"at":[-5.3,3.5],"text":"f(x) = x³ + 3x² + x","italic":true,"anchor":"start"}]}
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
@@ -631,7 +631,7 @@ Suppose you are designing a new Formula One track. One section of the track can 
 Use the following figure to find the indicated derivatives, if they exist.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graphs of two functions on a grid. The solid graph of f(x) is made of two line segments: one falling from (−1, 5) through (0, 4) to (3, 1), and one rising from (3, 1) to (5, 3). The dashed graph of g(x) is made of two line segments: one rising from the origin to (2.5, 2.5), and one horizontal at height 2.5 from (2.5, 2.5) to (5, 2.5).","xMin":-1.3,"xMax":5.5,"yMin":-1.3,"yMax":5.5,"unit":30,"grid":true,"tickLabels":true,"segments":[{"from":[-1,5],"to":[3,1]},{"from":[3,1],"to":[5,3]},{"from":[0,0],"to":[2.5,2.5],"dashed":true},{"from":[2.5,2.5],"to":[5,2.5],"dashed":true}],"texts":[{"at":[1.25,3.55],"text":"f(x)"},{"at":[3.0,2.95],"text":"g(x)"}]}
+{"ariaLabel":"The graphs of two functions on a grid. The solid graph of f(x) is made of two line segments: one falling from (−1, 5) through (0, 4) to (3, 1), and one rising from (3, 1) to (5, 3). The dashed graph of g(x) is made of two line segments: one rising from the origin to (2.5, 2.5), and one horizontal at height 2.5 from (2.5, 2.5) to (5, 2.5).","xMin":-1.3,"xMax":5.5,"yMin":-1.3,"yMax":5.5,"unit":30,"grid":true,"tickLabels":true,"segments":[{"from":[-1,5],"to":[3,1]},{"from":[3,1],"to":[5,3]},{"from":[0,0],"to":[2.5,2.5],"dashed":true},{"from":[2.5,2.5],"to":[5,2.5],"dashed":true}],"texts":[{"at":[1.25,3.55],"text":"f(x)","italic":true},{"at":[3.0,2.95],"text":"g(x)","italic":true}]}
 {{< /apfigure >}}
 
 {{< multiplechoice

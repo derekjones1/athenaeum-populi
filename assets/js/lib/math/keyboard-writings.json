@@ -541,7 +541,7 @@
   {"keys":"sqrt2ln5","latex":"\\sqrt{2\\ln5}","key":"\\sqrt{2}\\ln(5)","form":"exact","verdict":"incorrect","note":"the root keeps what follows without the arrow, and the field shows it"},
   {"keys":"(25sqrt5→+1)/120","latex":"\\frac{\\left(25\\sqrt5+1\\right)}{120}","key":"\\frac{25\\sqrt{5}+1}{120}","form":"exact","verdict":"correct"},
   {"keys":"4pirhosqrt5","latex":"4\\pi rho\\sqrt5","key":"4\\pi\\rho\\sqrt{5}","form":"single-term","verdict":"correct","note":"the field leaves rho in letters after π; readKeyboard() reads the letter the key has"},
-  {"keys":"4pi*rho*sqrt5","latex":"4\\pi\\cdot\\rho\\cdot\\sqrt5","key":"4\\pi\\rho\\sqrt{5}","form":"single-term","verdict":"form","note":"single-term takes no written product sign: 4pirhosqrt5 is read"},
+  {"keys":"4pi*rho*sqrt5","latex":"4\\pi\\cdot\\rho\\cdot\\sqrt5","key":"4\\pi\\rho\\sqrt{5}","form":"single-term","verdict":"correct","note":"a sign that is only notation is read under single-term since December 23, 2026"},
   {"keys":"4rhopisqrt5","latex":"4\\rho\\pi\\sqrt5","key":"4\\pi\\rho\\sqrt{5}","form":"single-term","verdict":"correct","note":"flag: \"rhopi\""},
   {"keys":"k/2","latex":"\\frac{k}{2}","key":"\\frac{k}{2}","form":"single-term","verdict":"correct"},
   {"keys":"e^x→y^3+xy","latex":"e^{x}y^3+xy","key":"e^xy^3+xy","verdict":"correct"},
@@ -847,5 +847,8 @@
   {"keys":"2log(x)+3log(y)","latex":"2\\log_{}\\left(x\\right)+3\\log_{}\\left(y\\right)","key":"2\\log(x)+3\\log(y)","verdict":"correct"},
   {"keys":"4-log y","latex":"4-\\log_{}y","key":"4-\\log y","verdict":"correct"},
   {"keys":"1 2/3","latex":"1\\frac23","key":"1\\frac{2}{3}","form":"fraction-or-mixed-number","verdict":"correct"},
-  {"keys":"x'^2+3y'^2-12=0","latex":"x^{\\prime2}+3y^{\\prime2}-12=0","key":"x'^2+3y'^2-12=0","verdict":"correct"}
+  {"keys":"x'^2+3y'^2-12=0","latex":"x^{\\prime2}+3y^{\\prime2}-12=0","key":"x'^2+3y'^2-12=0","verdict":"correct"},
+  {"keys":"k*pi*r^4","latex":"k\\cdot\\pi\\cdot r^4","key":"k\\pi r^{4}","form":"single-term","verdict":"correct"},
+  {"keys":"4*pi*r^2","latex":"4\\cdot\\pi\\cdot r^2","key":"4\\pi r^{2}","form":"single-term","verdict":"correct"},
+  {"keys":"2*pi*3","latex":"2\\cdot\\pi\\cdot3","key":"6\\pi","form":"single-term","verdict":"form"}
 ]

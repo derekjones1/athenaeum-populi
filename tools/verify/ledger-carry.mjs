@@ -38,7 +38,12 @@
  *   - the same inner content (a multiple choice's options, a selfcheck's
  *     model answer);
  *   - the same dependency block — the figure or table the item names —
- *     byte for byte after whitespace collapse, since the solver read it;
+ *     byte for byte after whitespace collapse, since the solver read it. A
+ *     label's typeface alone is not a change (`plainLabels`): a figure whose
+ *     letters became italic, or whose vector names became bold, shows every
+ *     label it showed, where it showed it (December 23, 2026, when 718
+ *     calculus figures were slanted). A label moved, reworded, added, or
+ *     dropped is a change, and so is any number;
  *   - for a textin, every form the old `answer`/`accept` graded still grades
  *     correct under the new ones (an accept ADDITION carries; a removal does
  *     not); any other kind carries only with `accept` unchanged;
@@ -84,6 +89,16 @@ const norm = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 const SITE_LINK = /\[([^\]\[]+)\]\(\/[^()\s]*\)/g;
 const words = (value) => norm(value).replace(SITE_LINK, '$1');
 
+/**
+ * A figure's source with its labels' typeface taken away: the `\\mathit{…}` and
+ * `\\mathbf{…}` marks read as their letters, and the `italic` and `bold` keys
+ * dropped. Nothing else of a spec — a label's words, its place, a curve — is
+ * touched, so two blocks equal here differ in slant and weight only.
+ */
+export const plainLabels = (raw) => String(raw ?? '')
+  .replace(/\\\\math(?:it|bf)\{([^{}]*)\}/g, '$1')
+  .replace(/,\s*"(?:italic|bold)":\s*(?:true|false)/g, '');
+
 /** The comparable shape of every exercise under `root`. */
 export function snapshot(root) {
   return extractExercises(resolve(root)).map((e) => ({
@@ -94,6 +109,7 @@ export function snapshot(root) {
     params: e.params,
     inner: e.inner,
     dependency: e.dependency ? exerciseHash(e.dependency.raw) : null,
+    dependencyPlain: e.dependency ? exerciseHash(plainLabels(e.dependency.raw)) : null,
   }));
 }
 
@@ -120,7 +136,8 @@ const exercisesOf = (data) => (Array.isArray(data) ? data : data.exercises);
 function signature(item) {
   const { hint, accept, answerForm, answerDisplay, ...rest } = item.params ?? {};
   return JSON.stringify([
-    item.path, item.kind, Object.keys(rest).sort().map((key) => [key, words(rest[key])]), words(item.inner),
+    item.path, item.kind, Object.keys(rest).sort().map((key) => [key, words(rest[key])]),
+    words(rest.mode === 'graph' ? plainLabels(item.inner) : item.inner),
   ]);
 }
 
@@ -172,7 +189,8 @@ export function planCarry({ before, now, entries, note }) {
     if (entries[item.hash] || seen.has(item.hash)) continue;
     seen.add(item.hash);
     const matches = bySignature.get(signature(item)) ?? [];
-    const sameContext = matches.filter((m) => m.dependency === item.dependency);
+    const sameContext = matches.filter((m) => m.dependency === item.dependency
+      || (m.dependencyPlain && m.dependencyPlain === item.dependencyPlain));
     const acceptOk = sameContext.filter((m) => acceptNeutral(m, item));
     const neutral = acceptOk.filter((m) => formNeutral(m, item));
     let why = null;

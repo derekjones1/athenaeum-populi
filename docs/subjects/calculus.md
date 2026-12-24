@@ -4314,7 +4314,10 @@ author writes nothing for it.
   this for the whole of `(x, y)`: since December 23, 2026 only the letters
   of such a label slant. A label that mixes words and variables stays
   upright, with `\mathit` on each variable and no digit or bracket inside
-  the mark (`math.md`, "Static figures").
+  the mark (`math.md`, "Static figures"). So does a label whose entry takes no
+  `italic` key: a graph's point, line, or segment, an edge label, a caption. A
+  vector's name is bold (gate: the `figure-upright-variable` lint, an error
+  on the three volumes since December 23, 2026).
 - **A figure differs from its art only where a rule or the engine requires
   it, and the footer names the reason** (chapter 6; the most frequent
   finding of both its waves). Not dropped: an origin dot, axis numbers,

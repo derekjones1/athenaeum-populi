@@ -325,7 +325,7 @@ The curvature of this helix is constant at all points on the helix.
 b. This function describes a semicircle.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = √(4x − x²), a semicircle above the x-axis from (0, 0) to (4, 0) with its highest point at (2, 2).","xMin":-1.5,"xMax":5.5,"yMin":-1.5,"yMax":5.5,"unit":40,"grid":false,"tickLabels":true,"functions":[{"f":"sqrt(4x-x^2)","from":0,"to":4,"arrows":false}],"texts":[{"at":[1.0,2.3],"text":"f(x) = √(4x − x²)"}]}
+{"ariaLabel":"The graph of f(x) = √(4x − x²), a semicircle above the x-axis from (0, 0) to (4, 0) with its highest point at (2, 2).","xMin":-1.5,"xMax":5.5,"yMin":-1.5,"yMax":5.5,"unit":40,"grid":false,"tickLabels":true,"functions":[{"f":"sqrt(4x-x^2)","from":0,"to":4,"arrows":false}],"texts":[{"at":[1.0,2.3],"text":"f(x) = √(4x − x²)","italic":true}]}
 {{< /apfigure >}}
 
 To find the curvature of this graph, we must use the formula for the graph of a function. First, we calculate $y'$ and $y''\text{:}$
@@ -387,7 +387,7 @@ b. $\mathbf{r}(t)=(6t+2)\mathbf{i}+5t^2\mathbf{j}-8t\mathbf{k}$
 a. This function describes a circle.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"A circle of radius 4 centered at the origin, labeled r(t) = 4cos t i − 4sin t j, with arrowheads showing that it is traced clockwise.","xMin":-5.5,"xMax":5.5,"yMin":-5.5,"yMax":5.5,"unit":32,"grid":false,"tickLabels":true,"xTickStep":2,"yTickStep":2,"xMarks":[{"at":-5},{"at":-3},{"at":-1},{"at":1},{"at":3},{"at":5}],"yMarks":[{"at":-5},{"at":-3},{"at":-1},{"at":1},{"at":3},{"at":5}],"parametric":[{"x":"4cos(t)","y":"-4sin(t)","from":0,"to":"2pi","orientation":[0.847,3.99]}],"texts":[{"at":[1.3,4.75],"text":"\\mathbf{r}(t) = 4cos t \\mathbf{i} − 4sin t \\mathbf{j}"}]}
+{"ariaLabel":"A circle of radius 4 centered at the origin, labeled r(t) = 4cos t i − 4sin t j, with arrowheads showing that it is traced clockwise.","xMin":-5.5,"xMax":5.5,"yMin":-5.5,"yMax":5.5,"unit":32,"grid":false,"tickLabels":true,"xTickStep":2,"yTickStep":2,"xMarks":[{"at":-5},{"at":-3},{"at":-1},{"at":1},{"at":3},{"at":5}],"yMarks":[{"at":-5},{"at":-3},{"at":-1},{"at":1},{"at":3},{"at":5}],"parametric":[{"x":"4cos(t)","y":"-4sin(t)","from":0,"to":"2pi","orientation":[0.847,3.99]}],"texts":[{"at":[1.3,4.75],"text":"\\mathbf{r}(t) = 4cos t \\mathbf{i} − 4sin t \\mathbf{j}","italic":true}]}
 {{< /apfigure >}}
 
 To find the principal unit normal vector, we first must find the unit tangent vector $\mathbf{T}(t)\text{:}$
@@ -411,13 +411,13 @@ $$
 Furthermore, the principal unit normal vector points toward the center of the circle from every point on the circle. Since $\mathbf{r}(t)$ defines a curve in two dimensions, we cannot calculate the binormal vector.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The circle r(t) = 4cos t i − 4sin t j of radius 4 centered at the origin. A short arrow labeled principal unit normal vector starts at a first-quadrant point of the circle and points inward toward the origin.","xMin":-7,"xMax":7,"yMin":-7,"yMax":7,"unit":22,"grid":false,"tickLabels":true,"xTickStep":2,"yTickStep":2,"circles":[{"at":[0,0],"r":4}],"segments":[{"from":[2.8284,2.8284],"to":[2.1213,2.1213],"arrows":"end"},{"from":[4.9,4.0],"to":[2.8284,2.8284]}],"texts":[{"at":[5.1,4.3],"text":"Principal unit"},{"at":[5.1,3.5],"text":"normal vector"},{"at":[-6.9,5.2],"text":"\\mathbf{r}(t) = 4cos t \\mathbf{i} − 4sin t \\mathbf{j}"}]}
+{"ariaLabel":"The circle r(t) = 4cos t i − 4sin t j of radius 4 centered at the origin. A short arrow labeled principal unit normal vector starts at a first-quadrant point of the circle and points inward toward the origin.","xMin":-7,"xMax":7,"yMin":-7,"yMax":7,"unit":22,"grid":false,"tickLabels":true,"xTickStep":2,"yTickStep":2,"circles":[{"at":[0,0],"r":4}],"segments":[{"from":[2.8284,2.8284],"to":[2.1213,2.1213],"arrows":"end"},{"from":[4.9,4.0],"to":[2.8284,2.8284]}],"texts":[{"at":[5.1,4.3],"text":"Principal unit"},{"at":[5.1,3.5],"text":"normal vector"},{"at":[-6.9,5.2],"text":"\\mathbf{r}(t) = 4cos t \\mathbf{i} − 4sin t \\mathbf{j}","italic":true}]}
 {{< /apfigure >}}
 
 b. This function looks like this:
 
 {{< apfigure kind="space" >}}
-{"ariaLabel":"The space curve r(t) = (6t + 2) i + 5t² j − 8t k inside a faint box, with x-, y-, and z-axes from a point on the back edge of the box. The curve runs from the bottom front corner, bends toward the x-axis, and ends at the top right corner.","unit":30,"projection":{"x":[212.6,1.1],"y":[-17.1,11.4],"z":[90,1.505]},"axes":{"x":[0,4.67],"y":[0,0.612],"z":[0,3.2]},"boxes":[{"from":[0,0,-2.6666667],"to":[4,0.5555556,2.6666667],"faint":true}],"curves":[{"x":"6t+2","y":"5t^2","z":"-8t","from":"-1/3","to":"1/3"}],"texts":[{"at":[0,0,0],"text":"\\mathbf{r}(t) = (6t + 2) \\mathbf{i} + 5t² \\mathbf{j} − 8t \\mathbf{k}","dx":14,"dy":-7}]}
+{"ariaLabel":"The space curve r(t) = (6t + 2) i + 5t² j − 8t k inside a faint box, with x-, y-, and z-axes from a point on the back edge of the box. The curve runs from the bottom front corner, bends toward the x-axis, and ends at the top right corner.","unit":30,"projection":{"x":[212.6,1.1],"y":[-17.1,11.4],"z":[90,1.505]},"axes":{"x":[0,4.67],"y":[0,0.612],"z":[0,3.2]},"boxes":[{"from":[0,0,-2.6666667],"to":[4,0.5555556,2.6666667],"faint":true}],"curves":[{"x":"6t+2","y":"5t^2","z":"-8t","from":"-1/3","to":"1/3"}],"texts":[{"at":[0,0,0],"text":"\\mathbf{r}(t) = (6t + 2) \\mathbf{i} + 5t² \\mathbf{j} − 8t \\mathbf{k}","italic":true,"dx":14,"dy":-7}]}
 {{< /apfigure >}}
 
 To find the principal unit normal vector, we first find the unit tangent vector $\mathbf{T}(t)\text{:}$
