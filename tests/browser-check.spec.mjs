@@ -4693,3 +4693,22 @@ test('typed "csch" and "sech" are the hyperbolic functions, and answers written 
     .poll(async () => secant.evaluate((el) => el.status), { timeout: 5000 })
     .toBe('correct');
 });
+
+test('a stem\'s link to a figure higher on its page lands the figure under the navbar (Physics 1.1, December 24, 2026)', async ({ page }) => {
+  // Four items of Section 1.1 read the table of orders of magnitude, which
+  // stands a heading and two figures above them: the figure has an `id`, the
+  // stem's words for it are the link, and the jump must not hide the table's
+  // top behind the sticky navbar.
+  await page.setViewportSize({ width: 1100, height: 800 });
+  await gotoBuiltPage(page, '/physical-sciences/physics-1/01-units-and-measurement/01-the-scope-and-scale-of-physics/');
+  const links = page.locator('fill-in a[href="#orders-of-magnitude"]');
+  await expect(links).toHaveCount(4);
+  await links.first().click();
+  await expect(page).toHaveURL(/#orders-of-magnitude$/);
+  const figure = page.locator('figure.ap-mediafigure#orders-of-magnitude');
+  await expect(figure).toBeInViewport();
+  await expect.poll(async () => figure.evaluate((el) => {
+    const nav = [...document.querySelectorAll('body *')].find((node) => getComputedStyle(node).position === 'sticky' && node.getBoundingClientRect().top === 0);
+    return Math.round(el.getBoundingClientRect().top - nav.getBoundingClientRect().bottom);
+  }), { timeout: 5000 }).toBeGreaterThanOrEqual(8);
+});

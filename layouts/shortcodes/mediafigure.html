@@ -18,6 +18,10 @@
     longdesc   optional extended description rendered as a <details> after
                the caption, for diagrams whose meaning is not in the caption
     eager      "true" to load without `loading="lazy"` (first figure on a page)
+    id         optional anchor, lower-case words joined by hyphens, one of a
+               kind on its page: an item lower on the page that reads the
+               figure links it as `[the table …](#the-id)`. A figure no item
+               links has none
     kind       "photo" or "diagram" — overrides the manifest's guess (JPEG =
                photo, otherwise diagram); diagrams get a light plate on the
                dark theme, photos do not — unless the vendored file has
@@ -73,7 +77,11 @@
   {{- errorf "mediafigure %q: kind must be photo or diagram, got %q (%s)" $src $kind .Position -}}
 {{- end -}}
 {{- $caption := trim .Inner "\n\t " -}}
-<figure class="ap-mediafigure" data-stem="{{ $stem }}" data-kind="{{ $kind }}"{{ if $entry.transparent }} data-transparent{{ end }}{{ with $entry.scale }} data-scale="{{ . }}" style="--ap-native-width: {{ int $largest.width }}px"{{ end }}>
+{{- $id := .Get "id" | default "" -}}
+{{- if and $id (not (findRE `^[a-z][a-z0-9]*(-[a-z0-9]+)*$` $id)) -}}
+  {{- errorf "mediafigure %q: id %q must be lower-case words joined by hyphens (%s)" $src $id .Position -}}
+{{- end -}}
+<figure class="ap-mediafigure"{{ with $id }} id="{{ . }}"{{ end }} data-stem="{{ $stem }}" data-kind="{{ $kind }}"{{ if $entry.transparent }} data-transparent{{ end }}{{ with $entry.scale }} data-scale="{{ . }}" style="--ap-native-width: {{ int $largest.width }}px"{{ end }}>
   <img src="/media/{{ $book }}/{{ $largest.file }}"
     {{- if gt (len $variants) 1 }} srcset="{{ delimit $srcset ", " }}" sizes="(min-width: 48rem) min({{ int $largest.width }}px, 44rem), 100vw"{{ end }}
     width="{{ int $largest.width }}" height="{{ int $largest.height }}"

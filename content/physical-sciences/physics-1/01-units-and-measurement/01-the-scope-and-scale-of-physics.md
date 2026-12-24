@@ -77,7 +77,7 @@ The vastness of the universe and the breadth over which physics applies are illu
 
 In studying the table, take some time to come up with similar questions that interest you and then try answering them. Doing this can breathe some life into almost any table of numbers.
 
-{{< mediafigure src="physics-1/CNX_UPhysics_01_01_MagnitTb" kind="diagram" alt="A table of orders of magnitude in three columns, headed Length in Meters (m), Masses in Kilograms (kg), and Time in Seconds (s). Each column has 12 entries in increasing order: lengths from the diameter of a proton to the distance to the edge of the observable universe, masses from an electron to an upper limit on the mass of the known universe, and times from the mean lifetime of a very unstable nucleus to the age of the universe. Drawings beside the sixth entries show a child at a ruler, a bottle of water on a balance, and a heart. The extended description lists every entry." longdesc="Length in Meters (m): 10⁻¹⁵ m, diameter of proton; 10⁻¹⁴ m, diameter of large nucleus; 10⁻¹⁰ m, diameter of hydrogen atom; 10⁻⁷ m, diameter of typical virus; 10⁻² m, pinky fingernail width; 10⁰ m, height of 4 year old child; 10² m, length of football field; 10⁷ m, diameter of Earth; 10¹³ m, diameter of solar system; 10¹⁶ m, distance light travels in a year (one light-year); 10²¹ m, Milky Way diameter; 10²⁶ m, distance to edge of observable universe. Masses in Kilograms (kg): 10⁻³⁰ kg, mass of electron; 10⁻²⁷ kg, mass of proton; 10⁻¹⁵ kg, mass of bacterium; 10⁻⁵ kg, mass of mosquito; 10⁻² kg, mass of hummingbird; 10⁰ kg, mass of liter of water; 10² kg, mass of person; 10¹⁹ kg, mass of atmosphere; 10²² kg, mass of Moon; 10²⁵ kg, mass of Earth; 10³⁰ kg, mass of Sun; 10⁵³ kg, upper limit on mass of known universe. Time in Seconds (s): 10⁻²² s, mean lifetime of very unstable nucleus; 10⁻¹⁷ s, time for single floating-point operation in a supercomputer; 10⁻¹⁵ s, time for one oscillation of visible light; 10⁻¹³ s, time for one vibration of an atom in a solid; 10⁻³ s, duration of a nerve impulse; 10⁰ s, time for one heartbeat; 10⁵ s, one day; 10⁷ s, one year; 10⁹ s, human lifetime; 10¹¹ s, recorded human history; 10¹⁷ s, age of Earth; 10¹⁸ s, age of the universe. The three drawings stand with the entries for 10⁰. A child looks up at the top of an upright ruler about as tall as the child. A balance with two level pans holds a metal weight marked 1 kg on the left and a bottle of water marked 1 Liter on the right. A heart stands beside the trace of one heartbeat, whose points are lettered in order: P, a low bump; Q, a small dip; R, a tall, narrow peak; S, a dip; and T, a low bump." >}}
+{{< mediafigure src="physics-1/CNX_UPhysics_01_01_MagnitTb" kind="diagram" id="orders-of-magnitude" alt="A table of orders of magnitude in three columns, headed Length in Meters (m), Masses in Kilograms (kg), and Time in Seconds (s). Each column has 12 entries in increasing order: lengths from the diameter of a proton to the distance to the edge of the observable universe, masses from an electron to an upper limit on the mass of the known universe, and times from the mean lifetime of a very unstable nucleus to the age of the universe. Drawings beside the sixth entries show a child at a ruler, a bottle of water on a balance, and a heart. The extended description lists every entry." longdesc="Length in Meters (m): 10⁻¹⁵ m, diameter of proton; 10⁻¹⁴ m, diameter of large nucleus; 10⁻¹⁰ m, diameter of hydrogen atom; 10⁻⁷ m, diameter of typical virus; 10⁻² m, pinky fingernail width; 10⁰ m, height of 4 year old child; 10² m, length of football field; 10⁷ m, diameter of Earth; 10¹³ m, diameter of solar system; 10¹⁶ m, distance light travels in a year (one light-year); 10²¹ m, Milky Way diameter; 10²⁶ m, distance to edge of observable universe. Masses in Kilograms (kg): 10⁻³⁰ kg, mass of electron; 10⁻²⁷ kg, mass of proton; 10⁻¹⁵ kg, mass of bacterium; 10⁻⁵ kg, mass of mosquito; 10⁻² kg, mass of hummingbird; 10⁰ kg, mass of liter of water; 10² kg, mass of person; 10¹⁹ kg, mass of atmosphere; 10²² kg, mass of Moon; 10²⁵ kg, mass of Earth; 10³⁰ kg, mass of Sun; 10⁵³ kg, upper limit on mass of known universe. Time in Seconds (s): 10⁻²² s, mean lifetime of very unstable nucleus; 10⁻¹⁷ s, time for single floating-point operation in a supercomputer; 10⁻¹⁵ s, time for one oscillation of visible light; 10⁻¹³ s, time for one vibration of an atom in a solid; 10⁻³ s, duration of a nerve impulse; 10⁰ s, time for one heartbeat; 10⁵ s, one day; 10⁷ s, one year; 10⁹ s, human lifetime; 10¹¹ s, recorded human history; 10¹⁷ s, age of Earth; 10¹⁸ s, age of the universe. The three drawings stand with the entries for 10⁰. A child looks up at the top of an upright ruler about as tall as the child. A balance with two level pans holds a metal weight marked 1 kg on the left and a bottle of water marked 1 Liter on the right. A heart stands beside the trace of one heartbeat, whose points are lettered in order: P, a low bump; Q, a small dip; R, a tall, narrow peak; S, a dip; and T, a low bump." >}}
 This table shows the orders of magnitude of length, mass, and time.
 {{< /mediafigure >}}
 
@@ -196,7 +196,7 @@ to uncover the fundamental mechanisms that underlie every phenomenon
 ### Compare measurable length, mass, and timescales quantitatively
 
 {{< fillin
-  question="A generation is about one-third of a lifetime. Approximately how many generations have passed since the year 0? (About 2000 years have passed since the year 0.) Take the human lifetime and one year from the table of orders of magnitude above, round only the final number to its order of magnitude, and enter the number as a power of ten."
+  question="A generation is about one-third of a lifetime. Approximately how many generations have passed since the year 0? (About 2000 years have passed since the year 0.) Take the human lifetime and one year from [the table of orders of magnitude above](#orders-of-magnitude), round only the final number to its order of magnitude, and enter the number as a power of ten."
   answer="10^{2}"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$10^{2}\ \text{generations}$"
@@ -204,7 +204,7 @@ to uncover the fundamental mechanisms that underlie every phenomenon
 >}}
 
 {{< fillin
-  question="Calculate the approximate number of atoms in a bacterium. Assume the average mass of an atom in the bacterium is 10 times the mass of a proton. Take the masses of a bacterium and a proton from the table of orders of magnitude above, and enter the number as a power of ten."
+  question="Calculate the approximate number of atoms in a bacterium. Assume the average mass of an atom in the bacterium is 10 times the mass of a proton. Take the masses of a bacterium and a proton from [the table of orders of magnitude above](#orders-of-magnitude), and enter the number as a power of ten."
   answer="10^{11}"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$10^{11}\ \text{atoms}$"
@@ -212,7 +212,7 @@ to uncover the fundamental mechanisms that underlie every phenomenon
 >}}
 
 {{< fillin
-  question="Assuming one nerve impulse must end before another can begin, what is the maximum number of nerve impulses that can be fired in 1 second? Take the duration of a nerve impulse from the table of orders of magnitude above, and enter the number as a power of ten."
+  question="Assuming one nerve impulse must end before another can begin, what is the maximum number of nerve impulses that can be fired in 1 second? Take the duration of a nerve impulse from [the table of orders of magnitude above](#orders-of-magnitude), and enter the number as a power of ten."
   answer="10^{3}"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$10^{3}\ \text{nerve impulses}$"
@@ -220,7 +220,7 @@ to uncover the fundamental mechanisms that underlie every phenomenon
 >}}
 
 {{< fillin
-  question="Roughly how many floating-point operations can a supercomputer perform in a human lifetime? Take the human lifetime and the time for a single floating-point operation from the table of orders of magnitude above, and enter the number as a power of ten."
+  question="Roughly how many floating-point operations can a supercomputer perform in a human lifetime? Take the human lifetime and the time for a single floating-point operation from [the table of orders of magnitude above](#orders-of-magnitude), and enter the number as a power of ten."
   answer="10^{26}"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$10^{26}\ \text{floating-point operations}$"

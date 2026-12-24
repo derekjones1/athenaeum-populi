@@ -669,7 +669,11 @@ Formerly called blue-green algae, these (a) cyanobacteria … (credit a: modific
 ```
 
 `src` is `<book>/<stem>`, the manifest key; `alt` is required (≤ 600
-characters) and the inner content is the caption, credit line included. The
+characters) and the inner content is the caption, credit line included. An
+optional `id` (lower-case words joined by hyphens, one of a kind on its page)
+is an anchor for an item lower on the page that reads the figure: the stem
+links it, `[the table of orders of magnitude above](#orders-of-magnitude)`
+(lint; `ledger-carry` reads the link as its words). The
 math books' prohibition on every other file-backed image form (`![]()`,
 `<img>`, `{{< figure >}}`, CSS images) is unchanged; the vendoring pipeline,
 the image-accessibility policy, and every other detail of this component are

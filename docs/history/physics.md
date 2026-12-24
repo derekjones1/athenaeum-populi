@@ -737,3 +737,56 @@ Chapter 3, Motion Along a Straight Line. Owed before it, from Chapter 2:
 the part pairing of Section 3.5's Problem 67 against its twin, and a lint
 that reads a footer for its page's `textin` keys. From this run: the two
 coverage gaps above.
+
+## The ten decisions of Chapters 2 and 1, and an anchor on a figure (December 24, 2026)
+
+Derek read nothing new and said: "Let's process anything open for me for
+physics, apply your recommendations for any and then let me know if any
+remain open." Ten questions were open, four from the run that finished
+Chapter 2 and six from Chapter 1. No section was authored.
+
+### Decided
+
+All ten as recommended, each recorded where its rule is and in the table of
+`physics.md`, "Open, for Derek". Nine left the pages as they stood: two
+figures at least on a key that strict counting leaves at one; a key equation
+as the source prints it; a wide key-equation row scrolling inside its table;
+360 for 361 yd graded `form`; a worked estimate's rounded steps; "Key
+equations" in the plural; a root-of-squares percent graded `incorrect`; the
+count of figures said in the closing of an uncertainty; compound units as
+printed.
+
+### What was done
+
+The tenth was built. **A `mediafigure` takes an optional `id`**, in every
+book, and the four items of Section 1.1 that read the table of orders of
+magnitude link it: "[the table of orders of magnitude
+above](#orders-of-magnitude)".
+
+- The shortcode refuses an id that is not lower-case words joined by
+  hyphens; the lint holds that form, that an id is one of a kind on its
+  page, and that a stem's same-page link names a figure above its item.
+- `ledger-carry` reads a same-page link as its words and a figure's `id` as
+  no change to the figure, so the four records carried and nothing was
+  re-solved; the four stranded records were pruned.
+- A linked figure has `scroll-margin-top`, so the jump lands it under the
+  sticky navbar: a browser test clicks the link and measures the gap
+  (16 px at 1,100 px wide).
+- The rule is in `physics.md`, "Figures", the author's brief, and the shared
+  playbook's `mediafigure` entry.
+
+### Verified at close-out
+
+`npm test` green; `verify-section` on Section 1.1 ✓; the build and
+`check:links` ✓ (1,312 HTML files); the new browser test ✓. The ledger
+stands at 25,633 records.
+
+### For Derek
+
+Nothing is open.
+
+### Next
+
+Unchanged: Chapter 3, Motion Along a Straight Line, with what Chapters 2 and
+1 owe before it (the part pairing of Section 3.5's Problem 67, the footer
+lint for `textin` keys, and the two coverage gaps).

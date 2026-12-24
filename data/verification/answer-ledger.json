@@ -16190,6 +16190,14 @@
    "verdict": "ok",
    "note": "Critical Thinking fs-idm43264944: model answer transcribes the source solution verbatim ('Answers will vary...'); checkpoints are its clauses. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "15bfd07b88064ad7": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1168329166114; own value 10^9 s/10^7 s = 100 y; /3 = 33 y; 2000/33 = 60 -> 10^2, equal to the source key; rounding 2000 to 10^3 first would give 10^1; the closing rounds only the final number | Carried December 24, 2026: the table of orders of magnitude given an anchor and the stem's words for it made a link to it; the table and the words are unchanged.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "15c1a29eb1ccf47e": {
    "verdict": "ok",
    "note": "source exercise fs-id1167662471757 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -29795,14 +29803,6 @@
    "note": "orchestrator solve (solve-check.mjs) | prior derivation: Practice obj1-3: 4x^2+40x+25y^2-100y+100=0 -> 4(x+5)^2+25(y-2)^2=100 -> (x+5)^2/25+(y-2)^2/4=1; matches CNXML fs-id1364961 solution ((5)^2,(2)^2 denominators); replayed the printed general form through checkAnswer with form:conic-standard-form -> reports form (not correct).",
    "solved": {
     "by": "fable-solver",
-    "result": "agrees"
-   }
-  },
-  "2852d12796900f34": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1168329166114; own value 10^9 s/10^7 s = 100 y; /3 = 33 y; 2000/33 = 60 -> 10^2, equal to the source key; rounding 2000 to 10^3 first would give 10^1; the closing rounds only the final number",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -59749,6 +59749,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "526e7b23a50be00b": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1168329182447; own value 10^-15/(10 x 10^-27) = 10^11, equal to the source key | Carried December 24, 2026: the table of orders of magnitude given an anchor and the stem's words for it made a link to it; the table and the words are unchanged.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "52733edff586d74c": {
    "verdict": "ok",
    "note": "summary cloze, fs-id1853731 sentence 1; key printed in body (box fs-id1350098 'immunological memory')",
@@ -62269,14 +62277,6 @@
   },
   "561d3f58c6e336f9": {
    "verdict": "ok"
-  },
-  "561db160f2462690": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1168329182447; own value 10^-15/(10 x 10^-27) = 10^11, equal to the source key",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "56233b835a947736": {
    "verdict": "ok",
@@ -66141,14 +66141,6 @@
   "5b56507eba2f4ab8": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "5b5743a44f711905": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1168329140028; own value 10^9/10^-17 = 10^26, equal to the source key",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -76455,6 +76447,14 @@
     "result": "agrees"
    }
   },
+  "6b18b0db731c4806": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1168329140028; own value 10^9/10^-17 = 10^26, equal to the source key | Carried December 24, 2026: the table of orders of magnitude given an anchor and the stem's words for it made a link to it; the table and the words are unchanged.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6b20b7a56876fd84": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -84777,6 +84777,14 @@
   "76d77b74246b9dab": {
    "verdict": "ok",
    "note": "CTQ (fs-idm62151152): model answer transcribes the source solution verbatim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "76dbcaf3228b4870": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1168326786916; own value 1/10^-3 = 10^3, equal to the source key | Carried December 24, 2026: the table of orders of magnitude given an anchor and the stem's words for it made a link to it; the table and the words are unchanged.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "76e1c357e3e25447": {
    "verdict": "ok",
@@ -142410,14 +142418,6 @@
   "c8ce818aa17ab2bb": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "c8cfa95a7e280e37": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1168326786916; own value 1/10^-3 = 10^3, equal to the source key",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

@@ -2088,6 +2088,24 @@ test('mediafigure is not caught by the generic file-backed-image ban, and lints 
   assert.equal(errors.length, 0, `mediafigure with a valid manifest and distinct alt/caption lints clean: ${errors.join('; ')}`);
 });
 
+test('a mediafigure id is hyphenated lower case and one of a kind, and a stem\'s same-page link names one above it', () => {
+  const manifests = { biology: { figures: { 'fig-1': { file: 'fig-1.webp', width: 400, height: 300 } } } };
+  const figure = (id) => `{{< mediafigure src="biology/fig-1" ${id === null ? '' : `id="${id}" `}alt="A table of three columns." >}}\nCaption.\n{{< /mediafigure >}}\n\n`;
+  const item = (stem) => `{{< fillin question="${stem}" answer="3" hint="Read the row." >}}\n`;
+  const errors = (source) => lintHugo(source, 'content/test.md', { mediaManifests: manifests }).errors.filter((e) => /\bid\b|names no mediafigure id/.test(e));
+  const linked = 'Read the mass from [the table of masses above](#table-of-masses), in kilograms.';
+
+  assert.deepEqual(errors(figure('table-of-masses') + item(linked)), []);
+  assert.deepEqual(errors(figure(null) + item('Read the mass from the table of masses above, in kilograms.')), [], 'a figure no item links has no id');
+  for (const id of ['Table', 'table_of_masses', '1-table', 'table--of', 'table-']) {
+    assert(errors(figure(id)).some((e) => e.includes('lower-case words joined by hyphens')), id);
+  }
+  assert(errors(figure('table-of-masses') + figure('table-of-masses')).some((e) => e.includes('one of a kind')));
+  assert(errors(figure(null) + item(linked)).some((e) => e.includes('names no mediafigure id above')), 'the figure has no id');
+  assert(errors(item(linked) + figure('table-of-masses')).some((e) => e.includes('names no mediafigure id above')), 'the figure stands below the item');
+  assert(errors(figure('table-of-lengths') + item(linked)).some((e) => e.includes('names no mediafigure id above')), 'another id');
+});
+
 test('mediafigure shortcode rules', () => {
   const manifests = { biology: { figures: { 'fig-1': { file: 'fig-1.webp', width: 400, height: 300 } } } };
   const wrap = (attrs, inner = 'Caption.') => `{{< mediafigure ${attrs} >}}\n${inner}\n{{< /mediafigure >}}`;

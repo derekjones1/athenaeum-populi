@@ -122,6 +122,25 @@ test('a site link added around a stem\'s unchanged words carries; changed words 
   }
 });
 
+test('an anchor given to a figure and a same-page link put on the stem that reads it carry; a changed figure does not', () => {
+  // Physics 1.1, December 24, 2026: the solver read the same table and the same words.
+  const figurePage = ({ id = '', alt = 'A table of masses.', stem = 'Read the mass of a proton from the table of masses above.' } = {}) => `---\ntitle: Sample\n---\n\n## Practice\n\n{{< mediafigure src="physics-1/Tb" kind="diagram"${id} alt="${alt}" longdesc="10 > 3; proton, 1 kg." >}}\nA caption.\n{{< /mediafigure >}}\n\n{{< fillin question="${stem}" answer="1" hint="Find the row." >}}\n`;
+  const carry = (edit) => {
+    const dir = site(figurePage());
+    const before = snapshot(join(dir, 'content'));
+    writeFileSync(join(dir, 'content', 'a.md'), figurePage(edit));
+    const now = snapshot(join(dir, 'content'));
+    return { before, now, ...planCarry({ before, now, entries: recorded(before), note: 'n' }) };
+  };
+  const stem = 'Read the mass of a proton from [the table of masses above](#table-of-masses).';
+  const anchored = carry({ id: ' id="table-of-masses"', stem });
+  assert.deepEqual([anchored.results.length, anchored.resolve.length], [1, 0]);
+  assert.notEqual(anchored.now[0].hash, anchored.before[0].hash, 'the link and the anchor re-hashed the item');
+  assert.deepEqual(carry({ id: ' id="table-of-masses"', alt: 'A table of lengths.', stem }).resolve.map((r) => r.why), ['dependency-changed']);
+  assert.deepEqual(carry({ id: ' id="table-of-masses"', stem: 'Read the mass of an electron from [the table of masses above](#table-of-masses).' }).resolve.map((r) => r.why), ['changed']);
+  assert.equal(plainLabels('{{< mediafigure src="a/b" id="x-y" alt="An id=\\"z\\" in words." >}}'), '{{< mediafigure src="a/b" alt="An id=\\"z\\" in words." >}}');
+});
+
 test('a hint edit made together with a table edit is re-read, not carried', () => {
   // Both textins' hints change; only the table-bound one also changes its dependency.
   const { results, resolve } = plan({ hint: 'Look carefully.', row: '| 0 | 4 |' });

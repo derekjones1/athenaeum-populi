@@ -441,7 +441,10 @@ four problems.
   A longer row is broken onto its own aligned row. A browser test measures
   every row; you cannot see it in the Markdown.
 - **An item bound to a figure** says "the figure above" and stands under
-  that figure. A part that is only an image has its `mediafigure` directly
+  that figure. Where the figure is higher on the page, with other figures or
+  a heading between, give its `mediafigure` an `id` and make the stem's words
+  for it the link: `[the table of orders of magnitude
+  above](#orders-of-magnitude)` (`physics.md`, "Figures"). A part that is only an image has its `mediafigure` directly
   above its items, never under another part's.
 - **A `textin` question takes no math**: a symbol there is italic (*F*,
   *v*₀) as the body prints it, and a power of ten is Unicode. An `accept`

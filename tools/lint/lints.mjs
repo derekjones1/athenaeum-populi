@@ -4119,6 +4119,35 @@ export function lintHugo(src, filename = '', options = {}) {
     }
   }
 
+  // ---- a figure's anchor, and the item that links it ------------------------
+  // A mediafigure may carry an `id`, so that an item lower on the page that
+  // reads the figure links it (Physics 1.1's four items on the table of
+  // orders of magnitude, December 24, 2026). The id is lower-case words
+  // joined by hyphens and one of a kind on its page; a stem's same-page link
+  // names the id of a figure that stands above the item. The build's link
+  // check would catch a dead fragment too, but only after Hugo has run.
+  {
+    const anchors = [];
+    for (const { params, index, closed } of shortcodes(mediaSrc, 'mediafigure')) {
+      if (!closed || params.id === undefined) continue;
+      const where = `mediafigure (${(params.src || '?').trim()})`;
+      if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(params.id)) {
+        err(index, `${where}: id ${JSON.stringify(params.id)} must be lower-case words joined by hyphens, as in id="orders-of-magnitude"`);
+      } else if (anchors.some((anchor) => anchor.id === params.id)) {
+        err(index, `${where}: id ${JSON.stringify(params.id)} is already another figure's on this page — an anchor is one of a kind`);
+      } else {
+        anchors.push({ id: params.id, index });
+      }
+    }
+    for (const sc of [...fillins, ...multiplechoices, ...graphplots, ...textins, ...selfchecks, ...sortbins]) {
+      for (const link of (sc.params.question || '').matchAll(/\]\(#([^)\s]*)\)/g)) {
+        if (!anchors.some((anchor) => anchor.id === link[1] && anchor.index < sc.index)) {
+          err(sc.index, `("${(sc.params.question || '').slice(0, 50)}"): the link (#${link[1]}) names no mediafigure id above the item on this page — give the figure it reads id="${link[1]}", or take the link off`);
+        }
+      }
+    }
+  }
+
   // ---- a figure answering the item beside it -------------------------------
   // Microbiology 2.3 shipped an Art Connection mediafigure whose alt named
   // every part ("the rotating turret (2)…") that the selfcheck directly

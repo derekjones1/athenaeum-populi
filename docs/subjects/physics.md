@@ -7,7 +7,8 @@ pilot, Sections 2.1 and 2.2, by the parent of that run: a rule here that
 carries no mark is one of those, and Derek may change it. A line that says
 **Recommended** is a proposal waiting for him, listed under "Open, for Derek";
 the pages follow it meanwhile. The pilot's five were decided on December 23,
-2026, and the readiness scan's two on December 24, 2026; none is open. A
+2026, and the readiness scan's two and the ten of Chapters 2 and 1 on
+December 24, 2026; none is open. A
 chapter is run from `docs/briefs/physics/run.md`.
 
 `docs/authoring-playbook.md` is the shared core. Physics is the second
@@ -307,7 +308,7 @@ on December 24, 2026 and meets its first page in Chapter 3.
 | `order-of-magnitude` | a power of ten alone ("10²", "10⁵¹ molecules", "10⁹ m") | ONE `fillin` keyed as the bare power, `10^{2}`, under `sig-figs:1 last-digit:0`, the display the power with the item's noun. A pure number closes "…, and enter the number as a power of ten."; a quantity, "Enter the distance in meters, as a power of ten." No one-figure value in `accept`. **Every datum is pinned** in the stem or its closing — a printed value in parentheses, or the row of the table of orders of magnitude named — **and so is the rounding route** where the two give different powers ("Round each quantity to its order of magnitude first, then…"; "round only the final number…"). `10^2`, `100`, `1\times10^2` are correct; an unrounded estimate that rounds to the key's power is `form`, told to round to its order of magnitude; a first factor of 3.16 rounds down and 3.17 up |
 | `dimension` | a dimension ("LT⁻¹", "ML²T⁻²") | a `fillin` with no `answerForm`, keyed in bare capitals, `LT^{-1}`, display `$\text{LT}^{-1}$`; closing "Enter the dimension of $v$ as a product of powers of L, M, and T." — never "or as 1". Above the page's first such item, once: `*To enter a dimension, type capital letters with their powers, as in ML^-3 or M/L^3. A dimensionless quantity has dimension 1.*` — an example that is no item's key. A dimensionless answer is keyed `L^{0}` with `accept="1"`. `L/T` and `T^{-1}L` are correct; a lower-case answer is told to use capitals. "Is the equation dimensionally consistent?" is a `multiplechoice` of Yes and No per part, each stem printing its own equation |
 | `prefixed-quantity` | a quantity restated with a metric prefix ("957 ks") | a `textin` closing "Enter the name of the prefix." keyed with the name (`kilo`), then in a `followup` a `fillin` closing "Enter the time in kiloseconds." **A prefix's or a unit's symbol is never a `textin` key or `accept`** (the text grader folds case: m and M, p and P). A symbol or a unit name typed for the prefix is told "Enter the name of the prefix alone." |
-| `one-figure-percent` | a percent uncertainty, or an uncertainty, of one figure ("1%", "±2 mm Hg") | a `fillin` under `sig-figs:1 last-digit:0` closing "Enter the percent uncertainty as a number, without the percent sign, to one significant figure." — the figure count is said, the one place this book says it, because the section teaches that an uncertainty has one. A print of more figures for the same value ("1.00%") is figures only. Where a rounded intermediate gives another key, the closing says which to use |
+| `one-figure-percent` | a percent uncertainty, or an uncertainty, of one figure ("1%", "±2 mm Hg") | a `fillin` under `sig-figs:1 last-digit:0` closing "Enter the percent uncertainty as a number, without the percent sign, to one significant figure." — the figure count is said, the one place this book says it, because the section teaches that an uncertainty has one (decided December 24, 2026, Derek: without it 1.6 for 2 is refused with no reason a learner could find). A response that combines percents as a root of squares (5 for the keyed 7, Section 1.6) is `incorrect`, with the hint to the section's rule of adding them: the book never teaches the root of squares (decided December 24, 2026, Derek). A print of more figures for the same value ("1.00%") is figures only. Where a rounded intermediate gives another key, the closing says which to use |
 | `dimension-and-unit` | a dimension and its SI unit, per part | the `dimension` fill-in, then a `multiplechoice` of the exercise's own units, the options in one order on every part, each asking once ("What is the SI unit of …?") |
 
 What the grader does with a `vector` item, against `\langle -5.0,-3.0\rangle`
@@ -439,7 +440,8 @@ delivery driver's 134 km and 0.1 km on the castaway's 7.3 km.
   direction of the displacement as an angle in degrees, …").
 - **An angle's degree in a question string is math** (`$45.0^\circ$`)
   (lint); body prose keeps the plain sign (45.0°), and a temperature is prose
-  in both (−5 °C).
+  in both (−5 °C). A compound unit the source prints closed up ("0°C") stays
+  as printed (decided December 24, 2026, Derek).
 - **An `answerDisplay` is the value with its unit, alone** — no "$D$ =", no
   second form after "or" — with the direction words a compass angle needs
   (`$36^\circ$ west of north`).
@@ -483,8 +485,7 @@ this book adds four:
   the same way: the acute angle to the nearer of 0°, 90°, or 180° takes the
   figures of the cosine, and a subtraction from 180° is exact. Three-figure
   components give 131.9°; two-figure components give 64°, 151°, 77°.
-- **(e) Two figures at least (the parent's ruling of December 24, 2026;
-  open, for Derek).** Where strict counting of a subtraction that nearly
+- **(e) Two figures at least (decided December 24, 2026, Derek).** Where strict counting of a subtraction that nearly
   cancels, or of a one-figure angle, would leave a key ONE significant
   figure, the key keeps two: −1.3 where the components' places give −1, −34
   km where a 5° climb gives −3 × 10¹. The one-figure answer typed is `form`,
@@ -531,6 +532,12 @@ and, after that name, never says "sign", "direction", "opposite", or
 "reversed": any of them hands over the answer, the printed magnitude turned
 around. The erratum holds what is wrong (lint, in
 `corrected-key-note-template`; no case yet).
+
+**A response at fewer figures than the key is `form`, also where the stem's
+own wording invites it (decided December 24, 2026, Derek):** 360 for the key
+361 yd, from a learner who reads "about a 100 yd" as one figure, is told to
+round to three significant figures, by Chemistry's rulings of November 24–25,
+2026.
 
 **A worked example keeps the source's figures**: its numbers are
 transcription. So an example can show 43.3 m where a like item takes two
@@ -618,8 +625,8 @@ only that the answer is wrong.
   where a figure comes between, it opens by naming what it corrects** ("The
   paragraph above the photograph says that…"): under a figure a bare note
   reads as a correction of the caption (three notes of Sections 1.1 and 1.2).
-- **A worked order-of-magnitude estimate keeps the source's rounded steps**
-  (Example 1.6): rounding at each step is the method the section teaches, so
+- **A worked order-of-magnitude estimate keeps the source's rounded steps
+  (decided December 24, 2026, Derek)** (Example 1.6): rounding at each step is the method the section teaches, so
   `chemistry.md`'s rule against carrying a rounded value is not applied to it.
   An item on such an estimate pins which route it takes (the
   `order-of-magnitude` row).
@@ -676,6 +683,15 @@ and two in 2.2 filled them.
   (Section 2.1's four vectors: one stands at 42° and is labeled 35°). Where
   the item uses only the marks, the alt's "marked" is enough (Section 2.2's
   five vectors).
+- **An item that reads a figure higher on its own page links it (decided
+  December 24, 2026, Derek).** The `mediafigure` takes an `id`, lower-case
+  words joined by hyphens, and the stem's own words for the figure are the
+  link: "Take the human lifetime from [the table of orders of magnitude
+  above](#orders-of-magnitude)" (four items of Section 1.1). A figure
+  directly above its item has no `id` and no link. The lint holds the id's
+  form, that it is one of a kind on its page, and that a stem's link names a
+  figure above the item; `ledger-carry` reads the link as its words and the
+  `id` as no change to the figure. The shortcode is every book's.
 - **One image file has one alt**, wherever the book shows it: the second page
   copies the first's, word for word, after the first's last round.
 - **An image inside a keyed answer that is the stem's own figure again is not
@@ -787,6 +803,18 @@ the answer can be typed (decided December 24, 2026, Derek).
   line breaks in a name, the comma or period that ends an equation, and the
   Greek capitals Τ and Β typed for T and B. A source column that is empty
   (Chapter 7) is dropped.
+- **"Key equations" is the page type's name, in the plural (decided December
+  24, 2026, Derek)**, on the landing's bullet and in the page's first line,
+  also where a chapter has one (Chapter 1); that page's footer says "the one
+  key equation".
+- **A key equation stands as the source prints it, with no note (decided
+  December 24, 2026, Derek)**, also where the section teaches a condition the
+  row leaves out ($\theta_A = \tan^{-1}(A_y/A_x)$, Chapter 2, with no
+  condition on the quadrant): the table is the source's summary, and no answer
+  depends on a row.
+- **A wide row scrolls sideways inside the table (decided December 24, 2026,
+  Derek)**, the site's form for every wide table; nothing passes the page's
+  edge on a phone.
 - **The sidebar** lists the page last in its chapter, and the book's
   Appendices outside every unit (`layouts/_partials/sidebar-unit-of.html`; a
   browser test holds it).
@@ -1009,26 +1037,8 @@ pilot had not met were probed on the grader. What a later run needs from it:
 
 ## Open, for Derek
 
-Open from the run that finished Chapter 2 (December 24, 2026), each with its
-recommendation; the pages carry the recommended form:
-
-| Question | On the pages now | Recommendation |
-|---|---|---|
-| A key that strict counting leaves at one significant figure (a near-cancelling subtraction; a 5° angle). Six keys of Section 2.3: Check Your Understanding 2.9 (56 N, 66°), Problem 53 (−1.3, 0.89), Problem 61 (−34 km, 23 km) | two figures, rule (e) of "The figures of a measured key" | keep two figures: a one-figure key accepts answers 15% apart, and the one-figure answer still earns the `form` verdict, never `incorrect` |
-| The key equation $\theta_A = \tan^{-1}(A_y/A_x)$ on the Chapter 2 Review page, printed by the source with no condition on the quadrant | as the source prints it, with no note | leave it: Section 2.2 teaches the condition, the table is the source's summary, and no answer depends on the row |
-| A wide key-equation row on a phone | the table scrolls sideways inside itself; nothing passes the page's edge | leave it: it is the site's form for every wide table |
-| A response of 360 to a key of 361 yd (a learner who reads "about a 100 yd" as one figure) | `form`: "round to three significant figures" | leave the verdict, by Chemistry's rulings of November 24–25, 2026 |
-
-Open from the run that authored Chapter 1 (December 24, 2026):
-
-| Question | On the pages now | Recommendation |
-|---|---|---|
-| A worked order-of-magnitude estimate that rounds at every step (Example 1.6), against Chemistry's rule that a rounded value is never carried | the source's rounded steps, as printed | keep them: rounding at each step is the method the section teaches, and every item on such an estimate says which route to take |
-| An item that reads a figure higher on its own page (four items of Section 1.1 read the table of orders of magnitude) | "the table of orders of magnitude above", with no link: a `mediafigure` has no anchor | give `mediafigure` an optional `id` and link the four; a small change to the shortcode, for every book |
-| "Key equations" on the landing page's bullet and the review page's first line, where Chapter 1 has one | the plural, the book's fixed wording | keep the plural: it is the page type's name, and the review page's footer says "the one key equation" |
-| A percent uncertainty combined as a root of squares (5 for the keyed 7 in the added item of Section 1.6) | `incorrect`, with a hint to the section's rule of adding percents | leave it: the section teaches the sum, and the book never teaches the root of squares |
-| The count of significant figures said in a closing ("to one significant figure") for the one-figure uncertainties of Section 1.6 and the review, against "An on-screen sentence about graded figures: none" | said, on eight items | keep it for an uncertainty only: one figure is the convention the section teaches, and without it 1.6 for 2 is refused with no reason a learner could find |
-| "0°C" and other compound units set as the source prints them | as printed | leave them |
+Nothing is open. The ten questions of the runs that finished Chapter 2 and
+authored Chapter 1 were decided on December 24, 2026, each as recommended.
 
 The questions decided so far, each recorded where its rule is:
 
@@ -1041,6 +1051,16 @@ The questions decided so far, each recorded where its rule is:
 | A hint that says "add the components" | refused; the rule and the lint as they stand | December 23, 2026 | "The gates", Lints |
 | Which value of $g$ a key uses | 9.80 m/s², three figures, said in the item, unless the stem prints its own | December 24, 2026 | "The value of $g$" |
 | The icon on a titled law or definition | a `titledbox`, with no icon | December 24, 2026 | "Worked examples and body claims" |
+| A key that strict counting leaves at one significant figure | two figures; the one-figure answer is `form` | December 24, 2026 | "The figures of a measured key", (e) |
+| A key equation the source prints without the condition its section teaches | as printed, with no note | December 24, 2026 | "The Chapter Review page" |
+| A wide key-equation row on a phone | the table scrolls sideways inside itself | December 24, 2026 | "The Chapter Review page" |
+| A response of 360 to a key of 361 yd | `form`, as it stands | December 24, 2026 | "The figures of a measured key" |
+| A worked order-of-magnitude estimate that rounds at every step | the source's rounded steps | December 24, 2026 | "Worked examples and body claims" |
+| An item that reads a figure higher on its own page | the figure takes an `id` and the stem links it | December 24, 2026 | "Figures" |
+| "Key equations" for a chapter with one | the plural | December 24, 2026 | "The Chapter Review page" |
+| A percent uncertainty combined as a root of squares | `incorrect`, with the hint to the section's rule | December 24, 2026 | "Answer shapes", `one-figure-percent` |
+| The count of figures said in the closing of an uncertainty | said, for an uncertainty only | December 24, 2026 | "Answer shapes", `one-figure-percent` |
+| A compound unit the source prints closed up ("0°C") | as printed | December 24, 2026 | "Stems, closings, and displays" |
 
 A run's new questions are listed here, each with its recommendation; the
 pages carry the recommended form until Derek decides.

@@ -34,7 +34,8 @@
  *     off them, is not a change: `the table in [Section 5.1 Energy
  *     Basics](/…/01-energy-basics/)` asks what the plain words asked, and the
  *     solver read the words; November 14, 2026, when references to other
- *     sections became links);
+ *     sections became links; a link to an anchor of the item's own page,
+ *     `(#orders-of-magnitude)`, is the same, December 24, 2026);
  *   - the same inner content (a multiple choice's options, a selfcheck's
  *     model answer);
  *   - the same dependency block — the figure or table the item names —
@@ -43,7 +44,9 @@
  *     letters became italic, or whose vector names became bold, shows every
  *     label it showed, where it showed it (December 23, 2026, when 718
  *     calculus figures were slanted). A label moved, reworded, added, or
- *     dropped is a change, and so is any number;
+ *     dropped is a change, and so is any number. A `mediafigure` given an
+ *     `id`, the anchor an item's link lands on, shows what it showed
+ *     (December 24, 2026);
  *   - for a textin, every form the old `answer`/`accept` graded still grades
  *     correct under the new ones (an accept ADDITION carries; a removal does
  *     not); any other kind carries only with `accept` unchanged;
@@ -85,17 +88,22 @@ import { EXERCISE_KINDS, LEDGER_PATH, exerciseHash, extractExercises, readLedger
 
 const norm = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 // A site-root Markdown link read as its words: the link is where the words
-// lead, not part of what the item asks.
-const SITE_LINK = /\[([^\]\[]+)\]\(\/[^()\s]*\)/g;
+// lead, not part of what the item asks. A link to an anchor of the item's own
+// page (`[the table of orders of magnitude above](#orders-of-magnitude)`,
+// December 24, 2026) is the same.
+const SITE_LINK = /\[([^\]\[]+)\]\((?:\/[^()\s]*|#[a-z][a-z0-9-]*)\)/g;
 const words = (value) => norm(value).replace(SITE_LINK, '$1');
 
 /**
  * A figure's source with its labels' typeface taken away: the `\\mathit{…}` and
  * `\\mathbf{…}` marks read as their letters, and the `italic` and `bold` keys
  * dropped. Nothing else of a spec — a label's words, its place, a curve — is
- * touched, so two blocks equal here differ in slant and weight only.
+ * touched, so two blocks equal here differ in slant and weight only. A
+ * `mediafigure`'s `id` is dropped with them: an anchor is where a link lands,
+ * and nothing a solver reads.
  */
 export const plainLabels = (raw) => String(raw ?? '')
+  .replace(/(\{\{<\s*mediafigure(?:\s+\w+="[^"]*")*?)\s+id="[^"]*"/g, '$1')
   .replace(/\\\\math(?:it|bf)\{([^{}]*)\}/g, '$1')
   .replace(/,\s*"(?:italic|bold)":\s*(?:true|false)/g, '');
 

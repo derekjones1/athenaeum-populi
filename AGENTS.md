@@ -392,7 +392,7 @@ judges a solver on value, not form; an `answerDisplay`
 edit alone carries, since a solve packet masks the display with the key and
 no grader reads it; an item whose `dependency` block — the
 figure or table it names — changed is re-solved, since the solver read
-that block, unless a figure's labels changed only in slant or weight. The rule is `tools/verify/ledger-carry.mjs`: take
+that block, unless a figure's labels changed only in slant or weight, or a `mediafigure` only gained the `id` a stem's same-page link lands on. The rule is `tools/verify/ledger-carry.mjs`: take
 `npm run ledger:carry --silent -- snapshot content > $SP/ledger-before.json` BEFORE
 the sweep edits anything, then `npm run ledger:carry -- plan
 $SP/ledger-before.json content --out $SP/carry` writes a merge-ready

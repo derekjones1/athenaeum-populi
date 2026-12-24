@@ -995,6 +995,9 @@ self-check:not(:defined) .ap-selfcheck-checkpoint input { pointer-events: none; 
    manifest) gets the plate too: its panel letters and labels are black ink
    on transparency, invisible on the dark page otherwise. */
 .ap-mediafigure { margin: 1.5rem 0; }
+/* A figure an item links (`id`): the jump lands it under the sticky navbar
+   (4rem), not behind it. */
+.ap-mediafigure[id] { scroll-margin-top: 5rem; }
 .ap-mediafigure img {
   display: block;
   margin: 0 auto;

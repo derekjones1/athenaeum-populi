@@ -250,7 +250,7 @@ export const SHORTCODE_PARAMS = Object.freeze({
   textin: new Set(['question', 'answer', 'accept', 'answerForm', 'hint']),
   selfcheck: new Set(['question', 'hint']),
   sortbins: new Set(['question', 'hint']),
-  mediafigure: new Set(['src', 'alt', 'kind', 'longdesc', 'eager']),
+  mediafigure: new Set(['src', 'alt', 'kind', 'longdesc', 'eager', 'id']),
   // A wrapper with no params: it holds items, and every tool reads those by
   // their own names.
   followup: new Set(),
@@ -270,7 +270,7 @@ export const SHORTCODE_PARAMS = Object.freeze({
 export const KEY_PARAMS = Object.freeze(new Set(['answer', 'answerIndex', 'accept', 'hint', 'answerDisplay']));
 export const NON_KEY_PARAMS = Object.freeze(new Set([
   'question', 'answerForm', 'answerMode', 'placeholder', 'mode', 'ariaLabel', 'snap',
-  'kind', 'src', 'alt', 'longdesc', 'eager', 'title',
+  'kind', 'src', 'alt', 'longdesc', 'eager', 'title', 'id',
 ]));
 
 /**
