@@ -202,3 +202,16 @@ test('a figures-only correction\'s source value as an operand is a carried digit
   assert.ok(!figuresOnly('0.0313', '0.031') && !figuresOnly('-291.8', '−291.9') && !figuresOnly('100.4', '102.0'));
   assert.match(withoutOperands('$7.3 \\times 10^{-3}$ and $-291.9$'), /7\.3.*-291\.9/, 'a power of ten and a sign are no computation');
 });
+
+test('a source answer that is a plain word is no leak in an item whose own stem prints it (Physics 1, erratum 5423)', async () => {
+  const { correctedKeySourceValue } = await import('./chemistry-ch18.mjs');
+  const PAGE = 'content/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors.md';
+  const entry = { page: PAGE, exercise: 'fs-m', kind: 'key', key: '\\left|A-B\\right|', erratum: 5423, sourcePrint: 'zero', reason: 'x' };
+  const choice = (question, hint) => `{{< multiplechoice question="${question}" answer="no" hint="${hint}" >}}\nyes\nno\n{{< /multiplechoice >}}\n`;
+  const run = (text, deviations = [entry]) => correctedKeySourceValue(text, itemsOf(text), PAGE, { deviations }).length;
+  const hint = 'Place the vectors tail to head: the sum is zero when the head of the last meets the tail of the first.';
+  assert.equal(run(choice('Is it possible for two vectors of different magnitudes to add to zero?', hint)), 0, 'the stem prints the word');
+  assert.equal(run(choice('Is it possible for two vectors to cancel?', hint)), 1, 'the stem does not');
+  // A numeral is held whether the stem prints it or not.
+  assert.equal(run(choice('Is 0.031 atm enough?', 'It is 0.031 atm.'), [{ ...entry, key: '0.0313', sourcePrint: '0.031' }]), 1);
+});

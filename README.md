@@ -53,7 +53,7 @@ hierarchy Subject → Book → Chapter → Section.
 Every book — the four OpenStax algebra and precalculus books, Calculus
 Volumes 1, 2, and 3, Biology 2e, OpenStax Microbiology, Anatomy and Physiology 2e, and
 Chemistry 2e, all complete, and University Physics Volume 1 (Physics 1 on
-the site), pinned and not yet authored — has a pinned,
+the site), pinned and being written — has a pinned,
 report-only source reconciliation workflow. See
 [docs/source/openstax-source-workflow.md](docs/source/openstax-source-workflow.md) before
 changing a book. `npm run source:verify` checks the committed section map

@@ -8294,7 +8294,13 @@ const DECIMAL_PLACES_TOKEN = /^decimal-places:([1-6])$/;
 // rewritten ("Round 0.424 to two significant figures", Chemistry 2e 1.5):
 // see stemEcho below.
 const STEM_VALUE_TOKEN = 'stem-value';
-const isMeasuredToken = (token) => SIG_FIGS_TOKEN.test(token) || DECIMAL_PLACES_TOKEN.test(token) || LAST_DIGIT_TOKEN.test(token) || token === STEM_VALUE_TOKEN;
+// A fourth, for a value the learner MEASURES on a drawing they make with a
+// ruler and a protractor (Physics 1, Section 2.1, December 23, 2026). The
+// question names a place ("to the nearest degree"), not a count of figures,
+// so the value is compared at the key's place whatever count it shows, and
+// the near-miss and rounding sentences speak of the drawing and the place.
+const DRAWN_TOKEN = 'drawn';
+const isMeasuredToken = (token) => SIG_FIGS_TOKEN.test(token) || DECIMAL_PLACES_TOKEN.test(token) || LAST_DIGIT_TOKEN.test(token) || token === STEM_VALUE_TOKEN || token === DRAWN_TOKEN;
 // A value read off a graph (see "Graph readings" above checkAnswer): the
 // token carries the smallest marked division of the axis it is read from.
 const READING_TOKEN = /^reading:(\d+(?:\.\d+)?|\.\d+)$/;
@@ -8313,7 +8319,7 @@ export function parseAnswerForm(spec) {
 }
 
 export const ANSWER_FORM_TOKENS = Object.freeze([...Object.keys(FORM_PREDICATES), 'denominator:<n>', 'solved:<variable>',
-  'sig-figs:<n>', 'decimal-places:<n>', 'last-digit:<k>', 'stem-value', 'reading:<division>']);
+  'sig-figs:<n>', 'decimal-places:<n>', 'last-digit:<k>', 'stem-value', 'drawn', 'reading:<division>']);
 
 /**
  * Feedback for a right value in the wrong shape. It names the shape rather
@@ -8384,6 +8390,7 @@ const FORM_PHRASES = {
 export function describeAnswerForm(spec) {
   const { tokens, valid } = parseAnswerForm(spec);
   if (!valid) return '';
+  if (tokens.includes(DRAWN_TOKEN)) return DRAWN_ROUND_FEEDBACK;
   const phrases = tokens.map((token) => {
     const denominator = token.match(DENOMINATOR_TOKEN);
     if (denominator) return `with a denominator of ${denominator[1]}`;
@@ -8418,7 +8425,9 @@ const decimalPlacesPhrase = (places) => `to ${places} decimal place${places === 
  * learner's chemistry was right.
  */
 function measuredFormFeedback(reason, spec) {
-  const { figures, places } = measuredSpec(spec);
+  const { figures, places, drawn } = measuredSpec(spec);
+  if (drawn && reason === 'too-many') return DRAWN_ROUND_FEEDBACK;
+  if (drawn && reason === 'unworked') return 'That value is right — now finish the calculation and enter just the result, to the place the question names.';
   const to = places === undefined ? significantFiguresPhrase(figures) : decimalPlacesPhrase(places);
   if (reason === 'too-many') return `That value is right — now round it ${to}.`;
   if (reason === 'too-few') return `That agrees with the answer as far as it goes — now give it ${to}.`;
@@ -8437,6 +8446,12 @@ export const NEAR_MISS_FEEDBACK = 'Close, but not within rounding of the answer.
 // looked-up factor (`last-digit:1` or more): the commonest cause there is a
 // value taken with fewer digits than its table prints — an atomic mass from
 // memory, or from a table of four figures where this book's prints five.
+// The two sentences of a value measured on the learner's own drawing
+// (`drawn`): a near miss is a matter of the scale and the angles, not of
+// digits carried or a table, and the rounding asked is the question's place.
+export const DRAWN_NEAR_MISS_FEEDBACK = 'Close, but farther off than a careful drawing gives. Check your scale and each angle, and measure again.';
+export const DRAWN_ROUND_FEEDBACK = 'That value is right — now round it to the place the question names.';
+
 // The sentence for a graph reading that misses what the scale can be read to
 // by less than one of its divisions (readingVerdict's `near`): the learner
 // is on the right part of the right curve, and reads it again.
@@ -8444,7 +8459,13 @@ export const READING_NEAR_MISS_FEEDBACK = 'Close, but farther from the curve tha
 
 export const READING_UNWORKED_FEEDBACK = 'That value agrees with the graph — now enter it as one number, the value you read.';
 
-export const NEAR_MISS_TABLE_SENTENCE = ' If you looked up a value, such as an atomic mass, use every digit the table prints.';
+// The example is the book's: an atomic mass in Chemistry, which is what the
+// sentence says where a page names none. A book whose tables hold something
+// else names it in data/grader.json (`tableExample`); the fillin shortcode
+// writes it on the item as `data-table-example`, and the field hands it here
+// (Physics 1, December 23, 2026).
+export const nearMissTableSentence = (example = 'an atomic mass') => ` If you looked up a value, such as ${example}, use every digit the table prints.`;
+export const NEAR_MISS_TABLE_SENTENCE = nearMissTableSentence();
 
 // The sentences for a measured quantity right but for its sign, or right in
 // its digits and a thousand times off (compareMeasured's `sign` and
@@ -8597,9 +8618,11 @@ function variableLeftInDenominator(studentRaw, spec, answerRaw) {
  * quantity: a unit or two outside its allowance (NEAR_MISS_FEEDBACK, with
  * NEAR_MISS_TABLE_SENTENCE where a factor is looked up); right but for its
  * sign (WRONG_SIGN_FEEDBACK); its digits right and a thousand times off
- * (THOUSAND_FEEDBACK).
+ * (THOUSAND_FEEDBACK). A near miss of a value measured on a drawing
+ * (`drawn`) has its own sentence. `tableExample` is the page's book's word
+ * for a looked-up value (nearMissTableSentence).
  */
-export function describeIncorrectFeedback(studentRaw, spec, answerRaw) {
+export function describeIncorrectFeedback(studentRaw, spec, answerRaw, { tableExample } = {}) {
   studentRaw = withoutDerivativeLabels(readKeyboard(studentRaw, answerRaw), answerRaw, spec);
   const charge = answerRaw === undefined ? null : chargeVerdict(studentRaw, answerRaw, spec);
   if (charge) return charge.verdict === 'incorrect' ? charge.message : '';
@@ -8613,7 +8636,9 @@ export function describeIncorrectFeedback(studentRaw, spec, answerRaw) {
   if (measured.reason === 'sign') return WRONG_SIGN_FEEDBACK;
   if (measured.reason === 'thousand') return THOUSAND_FEEDBACK;
   if (measured.reason !== 'near') return '';
-  return NEAR_MISS_FEEDBACK + ((measuredSpec(spec)?.lastDigit ?? 0) >= 1 ? NEAR_MISS_TABLE_SENTENCE : '');
+  const { drawn, lastDigit } = measuredSpec(spec);
+  if (drawn) return DRAWN_NEAR_MISS_FEEDBACK;
+  return NEAR_MISS_FEEDBACK + (lastDigit >= 1 ? nearMissTableSentence(tableExample || undefined) : '');
 }
 
 export function describeFormFeedback(studentRaw, spec, answerRaw) {
@@ -9471,7 +9496,7 @@ function checkFormToken(studentRaw, token, answerRaw) {
       && numeral.sigMin <= wanted && wanted <= numeral.sigMax;
   }
   // Nor does `stem-value` ask a shape: it is about the stem (stemEcho).
-  if (LAST_DIGIT_TOKEN.test(token) || token === STEM_VALUE_TOKEN) return true;
+  if (LAST_DIGIT_TOKEN.test(token) || token === STEM_VALUE_TOKEN || token === DRAWN_TOKEN) return true;
   // A graph reading asks no shape of the writing: readingVerdict grades it.
   if (READING_TOKEN.test(token)) return true;
   return FORM_PREDICATES[token](studentRaw, answerRaw);
@@ -10636,6 +10661,7 @@ function measuredSpec(spec) {
   return {
     ...(figures ? { figures: Number(figures.match(SIG_FIGS_TOKEN)[1]) } : { places: Number(places.match(DECIMAL_PLACES_TOKEN)[1]) }),
     lastDigit: lastDigit ? Number(lastDigit.match(LAST_DIGIT_TOKEN)[1]) : 0,
+    ...(figures && tokens.includes(DRAWN_TOKEN) ? { drawn: true } : {}),
     rest: tokens.filter((token) => !isMeasuredToken(token)).join(' '),
   };
 }
@@ -10658,18 +10684,36 @@ const LOGARITHM_LABEL = /^\s*(?:\\(?:mathrm|text)\s*\{\s*)?p(?:OH|H|K(?:_\{?[ab]
 const MEASURED_UNIT_TAIL = new RegExp(`^(?:${MEASURED_UNIT_PIECE})+$`);
 const MEASURED_UNIT_INK = /[A-Za-zµμΩÅ°]/;
 const PERCENT_SIGN_ONLY = /^\\?%$/;
+// The unit vector of a line after the number that multiplies it, as the book
+// writes "−16 m û": `-16\hat{u}`, `-16\hat{\mathbf{u}}`, `-16\text{m}\hat{u}`,
+// `(-16\text{m})\hat{u}`. It is read as the bare `u` always was, a label the
+// question named (Physics 1's pilot, December 23, 2026: the hat form was
+// `incorrect` and `-16u` `unit`). Not i, j or k: those are a vector's
+// components, typed where one number is asked.
+const LETTER_DRESS = String.raw`\\(?:mathbf|boldsymbol|bm|mathrm)`;
+const DRESSED_LETTER = new RegExp(String.raw`${LETTER_DRESS}\s*(?:\{\s*([a-z])\s*\}|\s([a-z])(?![a-zA-Z]))`, 'g');
+const LINE_UNIT_VECTOR = new RegExp(String.raw`\s*(?:${LETTER_DRESS}\s*\{\s*)?\\(?:wide)?hat\s*(?:\{\s*[a-hl-z]\s*\}|\s*[a-hl-z])(?:\s*\})?\s*$`);
+function lineUnitVectorRead(text) {
+  const hatted = text.replace(/\u00FB|u\u0302/g, '\\hat{u}').replace(DRESSED_LETTER, (match, braced, bare) => ` ${braced ?? bare}`);
+  const tail = LINE_UNIT_VECTOR.exec(hatted);
+  if (!tail) return text;
+  const before = hatted.slice(0, tail.index).replace(/\\(?:left|right)(?![a-zA-Z])/g, '').trim();
+  return `${/^\([^()]*\)$/.test(before) ? before.slice(1, -1).trim() : before} u`;
+}
 
 /**
  * A measured-quantity response as written: `{ numeral, percent, unit }` for
  * a numeral with nothing, a percent sign, or a unit after it; `{ value }`
  * (an exact-decimal numeral of what it evaluates to) for any other writing
  * the engine can evaluate to one real number; `{ verdict }` when it cannot.
+ * `alongLine: false` leaves a line's unit vector (`lineUnitVectorRead`) as typed.
  */
-function readMeasuredWriting(raw) {
+function readMeasuredWriting(raw, { alongLine = true } = {}) {
   const unlabelled = String(raw ?? '')
     .replace(APPROX_PREFIX, (match, label) => (label ? `${label}=` : ''))
     .replace(CURRENCY_PREFIX, '$1');
   let text = bareLatex(unlabelled).replace(LEADING_VARIABLE_LABEL, '').replace(LOGARITHM_LABEL, '').trim();
+  if (alongLine) text = lineUnitVectorRead(text);
   // A compound unit typed with a solidus: MathLive turns `/` into a fraction
   // over everything before it, so `0.674 mol/L` arrives as
   // `\\frac{0.674mol}{L}` and `-802 kJ/mol` as `-\\frac{802kJ}{mol}`. A
@@ -10904,6 +10948,13 @@ export function measuredKeyProblem(answerRaw, spec, { mode } = {}) {
   const figures = tokens.filter((token) => SIG_FIGS_TOKEN.test(token));
   const places = tokens.filter((token) => DECIMAL_PLACES_TOKEN.test(token));
   const allowance = tokens.filter((token) => LAST_DIGIT_TOKEN.test(token));
+  const drawn = tokens.includes(DRAWN_TOKEN);
+  if (drawn && (figures.length !== 1 || places.length !== 0 || allowance.length !== 1 || tokens.length !== 3)) {
+    return '`drawn` is declared beside `sig-figs:<n> last-digit:<k>` and nothing else: it says the learner measures the value on a drawing of their own, one number to the place the question names';
+  }
+  if (drawn && allowance[0] === 'last-digit:0') {
+    return '`drawn` says the value is measured on the learner\'s own drawing, and two careful drawings differ: declare `last-digit:1` or `last-digit:2` with it';
+  }
   if (figures.length === 0 && places.length === 0 && allowance.length === 0) {
     return tokens.includes(STEM_VALUE_TOKEN) ? '`stem-value` is declared beside `sig-figs:<n> last-digit:<k>`: it says the stem prints the value that item rounds or rewrites' : null;
   }
@@ -10935,6 +10986,7 @@ export function measuredKeyProblem(answerRaw, spec, { mode } = {}) {
   // exact `0` it is (componentSpec), and at least one that is not zero
   // (Physics 1's pilot shapes, December 23, 2026: "(−5.0 î − 3.0 ĵ) cm").
   const vector = vectorWriting(answerRaw ?? '');
+  if (drawn && vector.kind === 'bracket') return '`drawn` grades one measured length or angle: give each its own fill-in, not a vector key';
   if (vector.kind === 'bracket') {
     const components = vector.members.map((member) => (ZERO_COMPONENT.test(member) ? 'zero' : readNumeral(bareLatex(member))));
     if (tokens.includes('percent') || components.some((component) => component === null || (component !== 'zero' && (component.mantissa === 0n || component.rest.trim() !== '')))) {
@@ -12418,7 +12470,7 @@ export function solutionPin(answerRaw, spec) {
  * item graded as a measured quantity, a graph reading, or a charge.
  * ------------------------------------------------------------------------ */
 export const NUMBER_KEY_FEEDBACK = 'That still has a letter in it — the answer is a number. Evaluate it and enter the number.';
-const NUMBER_KEY_EXEMPT_FORM = /(?:^|\s)(?:sig-figs:|decimal-places:|last-digit:|reading:|stem-value|charge|differential|plus-constant|general-solution)/;
+const NUMBER_KEY_EXEMPT_FORM = /(?:^|\s)(?:sig-figs:|decimal-places:|last-digit:|reading:|stem-value|drawn|charge|differential|plus-constant|general-solution)/;
 function letterAgainstNumberKey(studentRaw, answerRaw, options = {}) {
   if (answerRaw == null || studentRaw == null) return false;
   if (options.mode === 'unordered' || options.unordered === true) return false;
@@ -12446,7 +12498,7 @@ function letterAgainstNumberKey(studentRaw, answerRaw, options = {}) {
   if (splitTopLevelCommas(written).length !== 1) return false;
   // A numeral with its unit keeps its own verdicts.
   if (UNIT_TAIL.test(written) || FRACTION_UNIT_TAIL.test(unlabelled.trim())) return false;
-  const measured = readMeasuredWriting(unlabelled);
+  const measured = readMeasuredWriting(unlabelled, { alongLine: false });
   if (measured.numeral) return false;
   const numeral = readNumeral(bareLatex(unlabelled));
   if (numeral !== null && (numeral.rest.trim() === '' || MEASURED_UNIT_TAIL.test(numeral.rest.trim()))) return false;
@@ -12918,7 +12970,11 @@ function basisCoefficients(text, letters) {
     const before = term.slice(0, at).replace(/(?:\\cdot|\\times|\*)\s*$/, '');
     const after = term.slice(at + 1).replace(/^\s*(?:\\cdot|\\times|\*)/, '');
     const alone = /(?:^|[+\-{])\s*$/.test(before) && /^\s*(?:$|\})/.test(after);
-    coefficients[letter] = `${before}${alone ? '1' : ''}${after}`.replace(/^\s*\+\s*/, '').trim();
+    // A number in parentheses after a minus, `(-5.0)i-(3.0)j`, is that number
+    // with its sign: `-(3.0)` is no numeral to a form that counts figures,
+    // and the right vector was `form` (Physics 1's pilot, December 23, 2026).
+    coefficients[letter] = `${before}${alone ? '1' : ''}${after}`.replace(/^\s*\+\s*/, '').trim()
+      .replace(/^-\s*(?:\\left\s*)?\(\s*(\d+(?:\.\d*)?|\.\d+)\s*(?:\\right\s*)?\)$/, '-$1');
   }
   return coefficients;
 }
@@ -13308,6 +13364,32 @@ function vectorUnitHeads(response) {
 }
 
 /**
+ * A vector typed with its unit inside the parentheses of a coefficient, as
+ * the source writes "(−20 m) î" — `(-20\text{m})i`, `(3 N)i-(4 N)j` — with
+ * those units taken out, or null: none there, or two different ones. Each was
+ * `incorrect` where the same unit after the vector is `unit` (Physics 1's
+ * pilot, December 23, 2026).
+ */
+const VECTOR_GROUP = /(\\left\s*)?\(([^()]*)\)/g;
+function vectorUnitsInside(response) {
+  const units = new Set();
+  const bare = response.replace(VECTOR_GROUP, (group, left, inside, index) => {
+    const body = left ? inside.replace(/\\right\s*$/, '') : inside;
+    for (const end of body.matchAll(/[\d}]/g)) {
+      const at = end.index + 1;
+      if (!VECTOR_UNIT_ONLY.test(body.slice(at)) || !readable(body.slice(0, at))) continue;
+      units.add(body.slice(at).replace(/\\(?:text|mathrm|operatorname)(?![a-zA-Z])|\\[,;:! ]|[\s{}]/g, ''));
+      // An unsigned number after a sign or at the start needs no parentheses:
+      // `(-5.0cm)i-(3.0cm)j` is `(-5.0)i-3.0j`.
+      const head = body.slice(0, at).trim();
+      return /^[\d.]+$/.test(head) && /(?:^|[+-])\s*$/.test(response.slice(0, index)) ? head : `(${head})`;
+    }
+    return group;
+  });
+  return units.size === 1 ? bare : null;
+}
+
+/**
  * The verdict on a response to a vector key, or on a bracketed list typed
  * for a point key, as `{ verdict, reason? }`; null when the item is neither
  * and grades as before. A right vector with a unit after it is `unit`, as a
@@ -13322,6 +13404,10 @@ function vectorVerdict(studentRaw, answerRaw, options = {}) {
   if (vectorKey(answerRaw, valid ? tokens.filter((token) => VECTOR_FORM_TOKENS.has(token)) : []) === null) return graded;
   const heads = vectorUnitHeads(String(studentRaw ?? ''));
   const verdicts = heads.map((head) => unitlessVectorVerdict(head, answerRaw, options));
+  const inside = vectorUnitsInside(String(studentRaw ?? ''));
+  const without = inside === null ? null : unitlessVectorVerdict(inside, answerRaw, options);
+  if (without?.verdict === 'correct') return { verdict: 'unit' };
+  if (without?.verdict === 'form') return without;
   if (!verdicts[0]) return graded;
   if (verdicts.some((bare) => bare?.verdict === 'correct')) return { verdict: 'unit' };
   const bare = verdicts[0];
@@ -13406,16 +13492,25 @@ function unitlessVectorVerdict(studentRaw, answerRaw, options) {
   // A measured component is compared as a measured number is, inside its
   // `last-digit` allowance, in this writing as in the brackets: against
   // `\langle 3.8,3.2\rangle` under `sig-figs:2 last-digit:1`, `<3.8,3.3>` was
-  // `correct` and `3.8i+3.3j` `incorrect` (December 23, 2026).
+  // `correct` and `3.8i+3.3j` `incorrect` (December 23, 2026). One shown to
+  // more figures than asked that rounds to the key's, `8.66i+5.00j` against
+  // `\langle 8.7,5.0\rangle`, or left as a calculation, is `form`, as it is
+  // in the brackets; it was `incorrect` (the Physics 1 pilot, December 23,
+  // 2026: the source prints its components so).
   const measured = rest !== undefined && rest.split(' ').some((token) => SIG_FIGS_TOKEN.test(token));
-  const sameComponent = (component, i) => sameValue(basis.components[i], component)
-    || (measured && basis.coefficients !== null && !ZERO_COMPONENT.test(component)
-      && checkAnswer(basis.coefficients[i], component, { form: componentSpec(rest, component), variables: options.variables }) === 'correct');
+  const measuredAs = key.components.map((component, i) => (measured && basis.coefficients !== null && !ZERO_COMPONENT.test(component)
+    ? checkAnswer(basis.coefficients[i] ?? '0', component, { form: componentSpec(rest, component), variables: options.variables }) : null));
+  const sameComponent = (component, i) => sameValue(basis.components[i], component) || measuredAs[i] === 'correct' || measuredAs[i] === 'form';
   if (!basis.linear || (basis.hasK && key.components.length !== 3) || key.components.length > 3
     || !key.components.every(sameComponent)) return { verdict: 'incorrect' };
   if (declared.includes('component-form')) return { verdict: 'form', reason: 'component-form' };
   if (basis.unfinished) return { verdict: 'form', reason: 'combination' };
-  return basisFormHolds(basis, key, rest) ? { verdict: 'correct' } : { verdict: 'form', reason: 'component' };
+  // A component right only by its rounding, whatever scalar stands in front.
+  const rounded = measuredAs.some((verdict, i) => verdict === 'form' && !sameValue(basis.components[i], key.components[i]));
+  if (!rounded && basisFormHolds(basis, key, rest)) return { verdict: 'correct' };
+  // The first component not finished, so its own sentence is given, as in the brackets.
+  const unfinished = measuredAs.indexOf('form');
+  return { verdict: 'form', reason: 'component', ...(unfinished < 0 ? {} : { member: basis.coefficients[unfinished], component: key.components[unfinished] }) };
 }
 
 /** checkForm for a vector: the writing the tokens name, each other token read per component. */

@@ -128,6 +128,7 @@ import { DISPLAY_SIGN_LINTS, DISPLAY_SIGN_LINTS_ON } from './chemistry-display-s
 import { SOURCE_NOTE_LINTS, SOURCE_NOTE_LINTS_ON } from './chemistry-source-note.mjs';
 import { PAGE_LINTS, PAGE_LINTS_ON } from './chemistry-page.mjs';
 import { runsOnPhysics } from './physics-rulings.mjs';
+import { CONSISTENCY_LINTS, consistencyRuns } from './consistency.mjs';
 import { bareGreekMath, bareProportionality, chapterWithoutSection, bareSigmaPi, crowdedFractionRows, ungroupedNumberBeforeUnit, britishSpellingAndStraightApostrophes, italicOrbitalLetters, minusAsBond, minusAsGroupBond, overlappingRubricClauses, plainAnswerDisplays, straightApostrophes, greekOutsideMathInGradedItems } from './chemistry-notation.mjs';
 import {
   chapterLandingLinks, choiceSelfcheckStems, colourOutsideVisible, dashHyphens, dataFiguresNoteVariants, DATA_FIGURES_NOTE, italicDescriptiveSubscripts,
@@ -2122,6 +2123,10 @@ export function lintLeaks(src, filename = '') {
       for (const name of on) if (runsOnPhysics(name)) for (const hit of lints[name](text, items, filename)) err(hit.index, hit.message);
     }
   }
+
+  // What two items or two pages of one book say differently, and the closing
+  // of an angle and of a value measured on a drawing (consistency.mjs).
+  for (const [name, lint] of Object.entries(CONSISTENCY_LINTS)) if (consistencyRuns(name, book)) for (const hit of lint(text, items, filename)) err(hit.index, hit.message);
 
   // The 17.5–17.7 lints that read every book's page (chemistry-ch17b.mjs).
   for (const name of CH17B_LINTS_EVERY_BOOK) for (const hit of CH17B_LINTS[name](text, items, filename)) err(hit.index, hit.message);

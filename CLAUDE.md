@@ -8,8 +8,7 @@ core — plus the subject playbook under `docs/subjects/` (`math.md`, plus `calc
 the Calculus volumes, or
 `life-sciences.md` plus the book's `biology.md` / `microbiology.md` /
 `anatomy-physiology.md`, or `chemistry.md`, or `physics.md` — the decisions,
-the answer shapes, and the gate rulings; its authoring rules are written by
-the Physics 1 pilot, Sections 2.1 and 2.2); for cumulative assessments also read the
+the answer shapes, the authoring rules, and the gate rulings); for cumulative assessments also read the
 subject's edition, `docs/knowledge-check-playbook-math.md`,
 `docs/knowledge-check-playbook-life-sciences.md`, or
 `docs/knowledge-check-playbook-chemistry.md`; for the OpenStax math books
@@ -39,6 +38,12 @@ that closes a block is followed by that block's Knowledge Check ("author
 the Knowledge Check for chapters X–Y of Chemistry"):
 `docs/briefs/chemistry/kc-run.md` and the prompts in `kc-prompts/` beside
 it.
+
+To author a Physics 1 chapter ("author chapter N of Physics 1"), follow
+`docs/briefs/physics/run.md` the same way: the briefs beside it, the prep
+tool `tools/source/physics-prep.py`, the values reading before the run
+facts, the masked page handed to each checker, and every reading and ruling
+before the blind solve.
 
 To author a Calculus chapter ("author chapter N of Calculus Volume V"),
 follow `docs/briefs/calculus/run.md`: the briefs beside it, the book's rules

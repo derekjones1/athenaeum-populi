@@ -151,7 +151,7 @@ export function isResidualFillin(exercise, { sourceStatus, ledger }) {
   if (exercise.kind !== 'fillin') return false;
   if (analyzeFillin(exercise.params).status !== 'skip') return false;
   const status = sourceStatus.get(`${exercise.path}:${exercise.line}`);
-  if (status === 'confirmed' || status === 'disclosed') return false;
+  if (['confirmed', 'figures', 'disclosed'].includes(status)) return false;
   const record = ledger?.entries?.[exercise.hash];
   if (record && (record.note || record.solved)) return false;
   return true;

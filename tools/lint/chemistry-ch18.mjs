@@ -283,9 +283,17 @@ export function sourceValueReading(text, items, filename = '', { deviations = nu
   const out = [];
   for (const entry of entries) {
     const token = sourceValueToken(entry.sourcePrint);
+    // A source answer that is a plain WORD ("zero", erratum 5423's minimum
+    // magnitude) is the language's before it is the source's: an item whose
+    // own stem prints it ("Is it possible for two vectors of different
+    // magnitudes to add to zero?") tells nothing of another item's corrected
+    // value by using it in its hint (Physics 1, Section 2.1, December 23,
+    // 2026). A numeral or a formula is held as before, in the stem or not.
+    const word = /^[a-z]+$/.test(String(entry.sourcePrint).trim());
     const carried = token.kind === 'numeral' && entry.key !== undefined && figuresOnly(entry.key, entry.sourcePrint);
     for (const item of items) {
       if (entry.key !== undefined && String(item.params?.answer ?? '').trim() === entry.key) continue;
+      if (word && token.re.test(valueText(item.params?.question ?? ''))) continue;
       for (const { field, text: raw } of itemTexts(item)) {
         const printed = valueText(carried ? withoutOperands(raw) : raw);
         let at = -1;

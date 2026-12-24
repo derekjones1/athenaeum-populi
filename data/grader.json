@@ -1,10 +1,13 @@
 {
-  "//": "Per-book grading rules, read by layouts/shortcodes/fillin.html (the page) and tools/lib/grader-options.mjs (every tool that grades a page's items). realVariables: books, as paths under content/, whose variables run over every real number, so a radical is also compared below zero (checkAnswer's `variables: 'real'`). University Physics is calculus-based, and its velocities and components run below zero, so it is listed too. A book not listed keeps the algebra books' convention that a variable under a square root is nonnegative.",
+  "//": "Per-book grading rules, read by layouts/shortcodes/fillin.html (the page) and tools/lib/grader-options.mjs (every tool that grades a page's items). realVariables: books, as paths under content/, whose variables run over every real number, so a radical is also compared below zero (checkAnswer's `variables: 'real'`). University Physics is calculus-based, and its velocities and components run below zero, so it is listed too. A book not listed keeps the algebra books' convention that a variable under a square root is nonnegative. tableExample: per book, what a value the learner looks up is called in the near-miss sentence of a measured quantity (\"If you looked up a value, such as …\"); a book not listed keeps Chemistry's atomic mass.",
   "realVariables": [
     "math/precalculus",
     "math/calculus-volume-1",
     "math/calculus-volume-2",
     "math/calculus-volume-3",
     "physical-sciences/physics-1"
-  ]
+  ],
+  "tableExample": {
+    "physical-sciences/physics-1": "a constant from a table of this book"
+  }
 }

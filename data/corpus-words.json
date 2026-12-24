@@ -66,7 +66,16 @@
     "docs/subjects/life-sciences.md": 12273,
     "docs/subjects/math.md": 15364,
     "docs/subjects/microbiology.md": 4610,
-    "docs/subjects/physics.md": 2156
+    "docs/subjects/physics.md": 2156,
+    "docs/briefs/physics/author.md": 4537,
+    "docs/briefs/physics/checker.md": 3524,
+    "docs/briefs/physics/claim-pass.md": 1650,
+    "docs/briefs/physics/consistency.md": 610,
+    "docs/briefs/physics/fix-check.md": 450,
+    "docs/briefs/physics/render-reader.md": 1063,
+    "docs/briefs/physics/run-facts-template.md": 1173,
+    "docs/briefs/physics/run.md": 3091,
+    "docs/briefs/physics/solve.md": 1323
   },
   "uncounted": {
     "docs/history/": "the dated narrative of each run; no agent reads it before working, and text cut from an operative document lands here",

@@ -9,7 +9,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { keyedUnits } from '../lib/keyed-units.mjs';
-import { judgeKeyedUnit, keyMembers, uncomparedLines } from './verify-source-keys.mjs';
+import {
+  DISCLOSED_DEVIATIONS, DRAWN_CLAUSE, FIGURES_CLAUSE, atOtherFigures, gateState, judgeKeyedUnit, judgeSectionPage, keyMembers, keyNumeral, staleDeviations, summaryLine, uncomparedLines,
+} from './verify-source-keys.mjs';
 import { moduleOutline } from './ledger-provenance.mjs';
 import { SECTION_TABLE_BOOKS } from './verify-source-tables.mjs';
 import { checkSources } from '../source/knowledge-check.mjs';
@@ -38,9 +40,10 @@ test('a vector key is compared component by component: order, sign, value, and f
     assert.equal(verdict(wrong).status, 'key-differs', wrong);
   }
   assert.match(verdict('\\langle 9.66,5.00\\rangle').detail, /8\.66 for its x-component, where the key has 9\.66/);
-  // Fewer figures than the source prints are its rounding; more are not its print.
-  assert.equal(verdict('\\langle 8.7,5.0\\rangle', 'sig-figs:2 last-digit:1').status, 'confirmed');
-  assert.equal(verdict('\\langle 8.660,5.000\\rangle', 'sig-figs:4 last-digit:1').status, 'figures-differ');
+  // The source's components at other figures, fewer or more, are `figures`.
+  assert.equal(verdict('\\langle 8.7,5.0\\rangle', 'sig-figs:2 last-digit:1').status, 'figures');
+  assert.equal(verdict('\\langle 8.660,5.000\\rangle', 'sig-figs:4 last-digit:1').status, 'figures');
+  assert.equal(verdict('\\langle 8.6,5.0\\rangle', 'sig-figs:2 last-digit:1').status, 'key-differs');
   assert.equal(judge(vector, RESOLVE, 'Enter the vector as $\\langle A_x,A_y\\rangle$, in centimeters.', '\\langle 8.66,5.00\\rangle').status, 'key-differs');
 });
 
@@ -134,6 +137,139 @@ test('2.2\'s own Check Your Understanding vector holds a key to −5.0 and −3.
   assert.equal(judge(units, stem, closing, '\\langle -5.0,3.0\\rangle', 'sig-figs:2 last-digit:1').status, 'key-differs');
 });
 
+/* ---- round 2: the forms of the first Physics pages (December 23, 2026) ------- */
+
+test('a key at other figures is the source\'s number only where one rounds to the other', () => {
+  const reads = (printed, key, figures) => atOtherFigures(keyNumeral(printed), keyNumeral(key), figures);
+  for (const [printed, key, figures] of [['1.94', '1.9', 2], ['7.24', '7.2', 2], ['211', '211.0', 4], ['30.8', '31', 2], ['134', '130', 2], ['63.5', '63', 2], ['63.5', '64', 2], ['-10.39', '-10', 2], ['5.00', '5.0', 2]]) {
+    assert.equal(reads(printed, key, figures), true, `${printed} as ${key}`);
+  }
+  for (const [printed, key, figures] of [['3.290', '3.291', 4], ['1.94', '2.0', 2], ['63.4', '64', 2], ['134', '140', 2], ['80', '82', 2], ['15.97', '-16', 2], ['0.3', '0', 1], ['0', '0.3', 1], ['110', '113', 3]]) {
+    assert.equal(reads(printed, key, figures), false, `${printed} as ${key}`);
+  }
+});
+
+const pageOf = (items, clause = true) => `---\ntitle: "x"\n---\n\n## Practice\n\n${items}\n\n---\n\n<small>Adapted.${clause ? ` Changes: ${FIGURES_CLAUSE}; and so on.` : ''}</small>\n`;
+const fill = (question, answer, form = '') => `{{< fillin question="${question}" answer="${answer}"${form ? ` answerForm="${form}"` : ''} hint="h" >}}\n`;
+const DRIVE = 'Find the distances you would have to drive straight east and then straight north to arrive at the same point.';
+const moduleOf = (...exercises) => `<document xmlns="http://cnx.rice.edu/cnxml" xmlns:m="http://www.w3.org/1998/Math/MathML"><content><section class="review-problems"><title>Problems</title>${exercises.join('')}</section></content></document>`;
+const section = { book: 'physics-1', localPath: FILE, sourceSection: '2.1', moduleId: 'm0' };
+const run = (page, xml, deviations = []) => {
+  const state = gateState(process.cwd(), deviations);
+  judgeSectionPage(state, section, page, xml);
+  return state;
+};
+
+test('keys at other figures are counted under the footer\'s one clause, held both ways', () => {
+  const xml = moduleOf(exercise('d1', DRIVE, '1.94 km, 7.24 km'));
+  const rounded = fill(`${DRIVE} Enter the distance east in kilometers.`, '1.9', 'sig-figs:2 last-digit:0');
+  const exact = fill(`${DRIVE} Enter the distance east in kilometers.`, '1.94', 'sig-figs:3 last-digit:0');
+  const said = run(pageOf(rounded), xml);
+  assert.deepEqual(said.failures, []);
+  assert.equal(said.counts.fillin.figures, 1);
+  assert.ok(said.notes.some((note) => /keys "1\.9", the source's 1\.94 at the figures its data support/.test(note)));
+  assert.match(run(pageOf(rounded, false), xml).failures[0].detail, /lacks the clause .*answers are given to the significant figures their data support/);
+  assert.match(run(pageOf(exact), xml).failures[0].detail, /no key of the page stands at other figures/);
+  assert.deepEqual(run(pageOf(exact, false), xml).failures, []);
+  // The clause counts in the footer alone.
+  assert.equal(run(pageOf(`${rounded}\n${FIGURES_CLAUSE}`, false), xml).failures.length, 1);
+  // A wrong number under the clause is still a correction.
+  assert.match(run(pageOf(fill(`${DRIVE} Enter the distance east in kilometers.`, '2.0', 'sig-figs:2')), xml).failures[0].detail, /1\.94 km/);
+  const line = summaryLine({ counts: { ...said.counts }, confirmed: 1, failures: [], sections: 1, sectionsSkipped: 0 });
+  assert.match(line, /fillin 1, 1 of them at other figures/);
+});
+
+test('outside a book of the footer clause the same key stays a per-item correction', () => {
+  const units = unitsOf(exercise('d1', DRIVE, '1.94 km, 7.24 km'));
+  const item = { type: 'fillin', question: `${DRIVE} Enter the distance east in kilometers.`, answer: '1.9', form: 'sig-figs:2', options: [], line: 1 };
+  assert.equal(judgeKeyedUnit(item, units, { file: 'content/physical-sciences/chemistry/01-a/01-b.md' }).status, 'figures-differ');
+  assert.equal(judgeKeyedUnit(item, units, { file: FILE }).status, 'figures');
+});
+
+const DIVE = 'A cave diver enters a long underwater tunnel. How far from the entry point is she, and what is her displacement vector relative to it?';
+const dive = unitsOf(exercise('n1', DIVE, `${math(over('D', '→'), mo('='), mn('−16'), '<m:mtext>m</m:mtext>', over('u', '^'))}, 16 m`));
+
+test('a vector along a line is its signed number, and the bare distance beside it is its own', () => {
+  const signed = 'Write the displacement as a number of meters times $\\hat{\\mathbf{u}}$, and enter that number.';
+  const status = (closing, answer) => judge(dive, DIVE, closing, answer, 'sig-figs:2 last-digit:0').status;
+  assert.equal(status(signed, '-16'), 'confirmed');
+  assert.equal(status(signed, '16'), 'key-differs');
+  assert.equal(status('Enter the distance in meters.', '16'), 'confirmed');
+  assert.equal(status('Enter the distance in meters.', '-16'), 'key-differs');
+  assert.equal(status(signed.replace('meters', 'kilometers'), '-16'), 'key-differs');
+});
+
+const bundled = (id) => new URL(`../../sources/openstax/osbooks-university-physics-bundle/modules/${id}/index.cnxml`, import.meta.url).pathname;
+const pinned = {
+  skip: !existsSync(bundled('m58278')) && !process.env.ATHENAEUM_REQUIRE_SOURCES
+    && 'run npm run source:fetch -- --bundle university-physics-bundle first (not checked out)',
+};
+
+test('2.2 Problem 45: radicals and multiples of π, each of five quantities told by its closing', pinned, () => {
+  const units = keyedUnits(readFileSync(bundled('m58278'), 'utf8'));
+  const { stem } = units.find((unit) => unit.id === 'fs-id1167132319658');
+  const status = (closing, answer, form) => judge(units, stem, closing, answer, form).status;
+  const radial = (point) => `Enter the radial coordinate of point $${point}$ in meters.`;
+  const angle = (point) => `Enter the angle coordinate of point $${point}$ in radians, between 0 and $2\\pi$.`;
+  assert.equal(status('Enter the distance between the points in meters.', '8.60', 'sig-figs:3'), 'confirmed');
+  assert.equal(status(radial('A'), '4.47', 'sig-figs:3'), 'figures');
+  assert.equal(status(radial('B'), '4.24', 'sig-figs:3'), 'figures');
+  assert.equal(status(angle('B'), '2.356', 'sig-figs:4'), 'figures');
+  // 1.647π is 5.174: 5.176 corrects it.
+  assert.equal(status(angle('A'), '5.176', 'sig-figs:4'), 'key-differs');
+  assert.equal(status(angle('A'), '5.174', 'sig-figs:4'), 'figures');
+  // Each under another's closing.
+  for (const [closing, answer] of [[radial('A'), '4.24'], [radial('B'), '4.47'], [radial('A'), '8.60'], [angle('A'), '2.356'], [angle('B'), '4.24'], ['Enter the distance between the points in meters.', '4.47']]) {
+    assert.equal(status(closing, answer, 'sig-figs:3'), 'key-differs', `${answer}: ${closing}`);
+  }
+  assert.match(judge(units, stem, 'Enter the radial coordinate in meters.', '4.47', 'sig-figs:3').detail, /must name the point/);
+});
+
+const FIVE = '\\langle -17,-10\\rangle';
+test('2.2 Problem 37: a vector the source misnames is told in one sentence, and `sourceName` binds its deviation', pinned, () => {
+  const xml = readFileSync(bundled('m58278'), 'utf8');
+  const { stem } = keyedUnits(xml).find((unit) => unit.id === 'fs-id1167132612418');
+  const page = (name, answer) => pageOf(fill(`${stem.replace(/"/g, '”')} Enter vector $\\vec{\\mathbf{${name}}}$ in component form.`, answer, 'sig-figs:2 last-digit:0'), name !== 'E');
+  assert.deepEqual(run(page('F', FIVE), xml).failures, []);
+  const [failure, ...more] = run(page('E', FIVE), xml).failures;
+  assert.deepEqual(more, []);
+  assert.match(failure.detail, /^the closing asks vector E, and source fs-id1167132612418 prints no E: .* to one it names F/);
+  const entry = { page: FILE, exercise: 'fs-id1167132612418', kind: 'key', erratum: 5420, key: FIVE, sourceName: 'F', reason: 'r' };
+  const filed = run(page('E', FIVE), xml, [entry]);
+  assert.deepEqual(filed.failures, []);
+  assert.deepEqual(staleDeviations([entry], filed.used, [FILE]), []);
+  // Another vector's name, or a wrong value under its own `key`: not excused.
+  assert.equal(run(page('E', FIVE), xml, [{ ...entry, sourceName: 'D' }]).failures.length, 1);
+  const wrong = '\\langle 17,-10\\rangle';
+  assert.equal(run(page('E', wrong), xml, [{ ...entry, key: wrong }]).failures.length, 1);
+});
+
+test('a source answer that is the word "proof" is confirmed by an argument, and listed', () => {
+  const stem = 'Show that you still arrive at the same point if the east and north legs are reversed in order.';
+  const xml = moduleOf(exercise('q1', stem, 'proof'));
+  const check = (model) => pageOf(`{{< selfcheck question="${stem}" hint="h" >}}\n${model}\n===CHECKS===\nthe sums are equal\n{{< /selfcheck >}}\n`, false);
+  const argued = run(check('Vector addition is commutative, so the two total displacements are equal, and both trips start from the same point, so they end at the same point.'), xml);
+  assert.deepEqual(argued.failures, []);
+  assert.equal(argued.counts.selfcheck.proof, 1);
+  assert.match(uncomparedLines(argued.uncompared).join('\n'), /1 self-check\(s\) whose source answer is only "proof"[\s\S]*q1/);
+  assert.match(run(check('The two are equal.'), xml).failures[0].detail, /no argument/);
+});
+
+test('a stem that asks for an example takes the sample form, its sample the source\'s whole', () => {
+  const stem = 'Give an example of a nonzero vector that has a component of zero.';
+  const units = unitsOf(exercise('g1', stem, 'a unit vector of the x-axis'), exercise('g2', 'Give a specific example of a vector, stating its magnitude, units, and direction.', 'answers may vary'));
+  const status = (question, model) => judgeKeyedUnit({ type: 'selfcheck', question, model, options: [], figures: [], line: 1 }, units, { file: FILE });
+  const lead = 'A good answer names a nonzero vector and says which of its components is zero.';
+  const right = status(stem, `${lead} Sample answer: a unit vector of the $x$-axis.`);
+  assert.equal(right.status, 'reworded');
+  assert.equal(right.swaps, undefined);
+  const other = status(stem, `${lead} Sample answer: the velocity of a car driving due north.`);
+  assert.equal(other.status, 'diverges');
+  assert.match(other.detail, /does not carry the example/);
+  assert.equal(status(stem, `${lead} Sample answer: a unit vector of the $y$-axis.`).status, 'diverges');
+  assert.equal(status('Give a specific example of a vector, stating its magnitude, units, and direction.', 'A good answer names a vector quantity and states its magnitude, its units, and its direction.').status, 'unkeyed');
+});
+
 /* ---- the other gates that read a Physics module ---------------------------- */
 
 const lesson = `<document xmlns="http://cnx.rice.edu/cnxml" xmlns:m="http://www.w3.org/1998/Math/MathML"><content>
@@ -163,4 +299,91 @@ test('a Knowledge Check fill-in is held to the Solution, never to the Strategy o
   const sources = (answer) => checkSources(page(answer), () => lesson, { file: 'content/physical-sciences/physics-1/knowledge-check-01-04.md' });
   assert.deepEqual(sources('5.00'), { confirmed: 1, failures: [] });
   assert.equal(sources('7.00').failures.length, 1);
+});
+
+const ADD = 'Suppose you add two vectors $\\vec{\\mathbf{A}}$ and $\\vec{\\mathbf{B}}$.';
+test('2.1 Conceptual Questions 5 and 7: each item of a listed answer is held to its own question\'s reply', pinned, () => {
+  const units = keyedUnits(readFileSync(bundled('m58277'), 'utf8'));
+  const choice = (question, options, answer) => judgeKeyedUnit({ type: 'multiplechoice', question, options, answer, line: 1 }, units, { file: FILE }).status;
+  const ways = ['parallel', 'antiparallel'];
+  const way = (size) => `${ADD} What relative direction between them produces the resultant with the ${size} magnitude? Are the two vectors parallel or antiparallel?`;
+  assert.equal(choice(way('greatest'), ways, 'parallel'), 'confirmed');
+  assert.equal(choice(way('greatest'), ways, 'antiparallel'), 'key-differs');
+  assert.equal(choice(way('smallest'), ways, 'antiparallel'), 'confirmed');
+  assert.equal(choice(way('smallest'), ways, 'parallel'), 'key-differs');
+  const possible = (count) => `Is it possible for ${count} vectors of different magnitudes to add to zero?`;
+  for (const [count, right, wrong] of [['two', 'no', 'yes'], ['three', 'yes', 'no']]) {
+    assert.equal(choice(possible(count), ['yes', 'no'], right), 'confirmed', count);
+    assert.equal(choice(possible(count), ['yes', 'no'], wrong), 'key-differs', count);
+  }
+  const largest = (answer) => judge(units, `${ADD} What is the maximum magnitude?`, 'Enter the maximum magnitude in terms of $A$ and $B$.', answer).status;
+  assert.equal(largest('A+B'), 'confirmed');
+  assert.equal(largest('B+A'), 'confirmed');
+  for (const wrong of ['A-B', '\\left|A-B\\right|', '0', 'AB']) assert.equal(largest(wrong), 'key-differs', wrong);
+  const smallest = (answer) => judge(units, `${ADD} What is the minimum magnitude?`, 'Enter the minimum magnitude in terms of $A$ and $B$.', answer);
+  assert.equal(smallest('0').status, 'confirmed');
+  assert.equal(smallest('\\left|A-B\\right|').status, 'key-differs');
+  assert.match(smallest('\\left|A-B\\right|').detail, /answers that question "zero"/);
+});
+
+test('2.1: |A − B| for the printed "zero" passes only by its deviation, erratum 5423', pinned, () => {
+  const xml = readFileSync(bundled('m58277'), 'utf8');
+  const page = (answer) => pageOf(fill(`${ADD} What is the minimum magnitude? Enter the minimum magnitude in terms of $A$ and $B$.`, answer, ''), false);
+  const entry = DISCLOSED_DEVIATIONS.find((row) => row.erratum === 5423);
+  assert.equal(run(page('\\left|A-B\\right|'), xml).failures.length, 1);
+  assert.deepEqual(run(page('\\left|A-B\\right|'), xml, [entry]).failures, []);
+  assert.equal(run(page('A-B'), xml, [entry]).failures.length, 1, 'another key is not excused');
+});
+
+test('2.1: the direction angle of G is 291°, and never the 28.2 cm of G', pinned, () => {
+  const units = keyedUnits(readFileSync(bundled('m58277'), 'utf8'));
+  const { stem } = units.find((unit) => unit.id === 'fs-id1167132487194');
+  const angle = 'Enter the direction angle of $\\vec{\\mathbf{G}}$ in degrees, to the nearest degree, measured counterclockwise from the horizontal direction.';
+  assert.equal(judge(units, stem, angle, '291', 'sig-figs:3 last-digit:1').status, 'confirmed');
+  assert.equal(judge(units, stem, angle, '69', 'sig-figs:2 last-digit:1').status, 'key-differs');
+  assert.equal(judge(units, stem, angle, '28', 'sig-figs:2 last-digit:1').status, 'key-differs');
+  assert.equal(judge(units, stem, 'Enter the magnitude of $\\vec{\\mathbf{G}}$ in centimeters.', '28', 'sig-figs:2 last-digit:1').status, 'figures');
+  assert.equal(judge(units, stem, 'Enter the magnitude of $\\vec{\\mathbf{G}}$ in centimeters.', '291', 'sig-figs:3 last-digit:1').status, 'key-differs');
+});
+
+test('2.1 Check Your Understanding 2.1: a self-check over all five parts is the exercise\'s, and one under a part still leaks', pinned, () => {
+  const xml = readFileSync(bundled('m58277'), 'utf8');
+  const parts = keyedUnits(xml).filter((unit) => unit.group === 'fs-id1167132485087');
+  assert.equal(parts.length, 5);
+  const choices = parts.map((part) => `{{< multiplechoice question="${part.stem}" answer="${/^not/.test(part.answer) ? 'not equal' : 'equal'}" hint="h" >}}\nequal\nnot equal\n{{< /multiplechoice >}}`);
+  const whole = `${parts[0].lead} ${parts.map((part) => `(${part.label}) ${part.partText}`).join(' ')} Give the reason for each answer.`;
+  const reasons = parts.map((part) => `(${part.label}) ${part.answer}`);
+  const check = (question, model) => `{{< selfcheck question="${question}" hint="h" >}}\n${model}\n{{< /selfcheck >}}`;
+  const page = (...items) => pageOf(items.join('\n\n'), false);
+  const failuresOf = (...items) => run(page(...items), xml).failures.map(({ detail }) => detail);
+  assert.deepEqual(failuresOf(...choices, check(whole, reasons.join('; '))), []);
+  // A reply left out, or one part's reason under another's letter.
+  assert.match(failuresOf(...choices, check(whole, reasons.slice(0, 4).join('; '))).join(), /leaves out \(e\)/);
+  const swapped = [reasons[0], '(b) not equal because they are antiparallel', ...reasons.slice(2)].join('; ');
+  assert.match(failuresOf(...choices, check(whole, swapped)).join(), /gives \(b\) as "not equal because they are antiparallel/);
+  // Before the last choice its model answer gives the keys away.
+  assert.match(failuresOf(...choices.slice(0, 4), check(whole, reasons.join('; ')), choices[4]).join(), /stands before another item of it/);
+  // Under one part alone the leak rule holds, and a followup answers it.
+  const one = check(`${parts[1].stem} Give the reason.`, parts[1].answer);
+  assert.match(failuresOf(...choices, one).join(), /stands under only 1 of the 5 parts/);
+  assert.deepEqual(failuresOf(choices[0], choices[1], `{{< followup >}}\n${one}\n{{< /followup >}}`, ...choices.slice(2)), []);
+});
+
+test('a key measured on a drawing has its own footer clause, and each clause is held both ways', () => {
+  const xml = moduleOf(exercise('d1', DRIVE, '1.94 km, 7.24 km'));
+  const east = (form) => fill(`${DRIVE} Enter the distance east in kilometers, to the nearest tenth of a kilometer.`, '1.9', form);
+  const north = (key, form) => fill(`${DRIVE} Enter the distance north in kilometers.`, key, form);
+  const drawn = east('sig-figs:2 last-digit:1 drawn');
+  const plain = 'sig-figs:2 last-digit:0';
+  const details = (items, ...clauses) => run(`${pageOf(items, false).replace('Adapted.', `Adapted. Changes: ${clauses.join('; ')}.`)}`, xml).failures.map((failure) => failure.detail);
+  assert.deepEqual(details(drawn, DRAWN_CLAUSE), []);
+  assert.deepEqual(details(drawn + north('7.2', plain), DRAWN_CLAUSE, FIGURES_CLAUSE), []);
+  assert.deepEqual(details(north('7.2', plain), FIGURES_CLAUSE), []);
+  const one = (found, pattern) => { assert.equal(found.length, 1, JSON.stringify(found)); assert.match(found[0], pattern); };
+  one(details(drawn), /1 item\(s\) are measured on the learner's own drawing .* lacks the clause/);
+  one(details(drawn, DRAWN_CLAUSE, FIGURES_CLAUSE), /no key of the page that is not `drawn` stands at other figures/);
+  one(details(drawn + north('7.2', plain), DRAWN_CLAUSE), /^1 key\(s\) stand at other figures/);
+  one(details(north('7.2', plain), FIGURES_CLAUSE, DRAWN_CLAUSE), /no item of the page declares `drawn`/);
+  // The clause is owed by a drawn key that equals the print, too.
+  one(details(fill(`${DRIVE} Enter the distance east in kilometers, to the nearest hundredth of a kilometer.`, '1.94', 'sig-figs:3 last-digit:2 drawn')), /lacks the clause/);
 });

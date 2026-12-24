@@ -1,0 +1,791 @@
+{
+  "schemaVersion": 1,
+  "book": "physics-1",
+  "bundle": "university-physics-bundle",
+  "commit": "12ebc76dc68a2026b8f6a7b876234d438568836d",
+  "figures": {
+    "02_01": {
+      "source": "media/02_01.jpg",
+      "sourceSha256": "f26dd56340f195c34f6e964b2582ccc3f77234dcd2f8f5ec93eca58253ca65fc",
+      "module": "m58277",
+      "kind": "photo",
+      "width": 459,
+      "height": 630,
+      "variants": [
+        {
+          "width": 459,
+          "height": 630,
+          "file": "02_01-459.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The x y coordinate system is shown, with positive x to the right and positive y up. Vector A has magnitude 10.0 and makes an angle of 30 degrees above the positive x direction. Vector B has magnitude 5.0 and makes an angle of 53 degrees above the positive x direction. Vector C has magnitude 12.0 and makes an angle of 60 degrees below the positive x direction. Vector D has magnitude 20.0 and makes an angle of 37 degrees above the negative x direction. Vector F has magnitude 20.0 and makes an angle of 30 degrees below the negative x direction.",
+      "caption": ""
+    },
+    "CNX_UPhysics_02_00_opening": {
+      "source": "media/CNX_UPhysics_02_00_opening.jpg",
+      "sourceSha256": "31ad0aa157ac7b9ee59a66a69171a88560ab8f48ebd12ad35ae4ef3265423673",
+      "module": "m58276",
+      "kind": "photo",
+      "width": 900,
+      "height": 450,
+      "variants": [
+        {
+          "width": 800,
+          "height": 400,
+          "file": "CNX_UPhysics_02_00_opening-800.webp"
+        },
+        {
+          "width": 900,
+          "height": 450,
+          "file": "CNX_UPhysics_02_00_opening-900.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of a signpost with distances to numerous locations in different directions.",
+      "caption": "A signpost gives information about distances and directions to towns or to other locations relative to the location of the signpost. Distance is a scalar quantity. Knowing the distance alone is not enough to get to the town; we must also know the direction from the signpost to the town. The direction, together with the distance, is a vector quantity commonly called the displacement vector. A signpost, therefore, gives information about displacement vectors from the signpost to towns. (credit: modification of work by \"studio tdes\"/Flickr, thedailyenglishshow.com)"
+    },
+    "CNX_UPhysics_02_01_FishTrip": {
+      "source": "media/CNX_UPhysics_02_01_FishTrip.jpg",
+      "sourceSha256": "ec8d4539f60786c4c01b47e3620abfc669346f1469b25f85d8032bc2af1e2247",
+      "module": "m58277",
+      "kind": "photo",
+      "width": 971,
+      "height": 381,
+      "variants": [
+        {
+          "width": 800,
+          "height": 314,
+          "file": "CNX_UPhysics_02_01_FishTrip-800.webp"
+        },
+        {
+          "width": 971,
+          "height": 381,
+          "file": "CNX_UPhysics_02_01_FishTrip-971.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three illustrations of the same tent and lake northeast of the tent. North is up on the page. The tent location is point A, and the lake location is point B. A location between A and B, about 2/3 of the way from A to B, is labeled as point C. In figure a, the vector from A to B is shown as a blue arrow, starting at A and ending at B, and labeled vector D sub A B. The vector from A to C is shown as a red arrow, starting at A and ending at C and labeled vector D sub A C. Three meandering paths are shown as dashed lines that start at A and end at B. Figure b adds the following to the illustration of figure a: Point D is added about half way between point A and B. The vector from A to D is shown as a purple arrow, starting at A and ending at D and labeled vector D sub A D. The vector from D to B is shown as an orange arrow, starting at D and ending at B and labeled vector D sub D B. Figure c adds a green arrow from point C to point D and is labeled vector D sub C D. Vector D sub C D points in the direction opposite to that of the other vectors, toward the tent rather than toward the lake.",
+      "caption": "Displacement vectors for a fishing trip. (a) Stopping to rest at point C while walking from camp (point A ) to the pond (point B ). (b) Going back for the dropped tackle box (point D ). (c) Finishing up at the fishing pond."
+    },
+    "CNX_UPhysics_02_01_dog": {
+      "source": "media/CNX_UPhysics_02_01_dog.jpg",
+      "sourceSha256": "777b155ca886ad1eee515c08ffafecd58421223091f90f4eb6bef2d08a279c59",
+      "module": "m58277",
+      "kind": "photo",
+      "width": 409,
+      "height": 243,
+      "variants": [
+        {
+          "width": 409,
+          "height": 243,
+          "file": "CNX_UPhysics_02_01_dog-409.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photo of a dog. Below the photo is a horizontal arrow which starts below the dog’s tail and ends below the dog’s nose. The arrow is labeled Vector D, and its length is labeled as magnitude D. The start (tail) of the arrow is labeled “From rail of a vector origin” and its end (head) is labeled “To head of a vector end.”",
+      "caption": "We draw a vector from the initial point or origin (called the “tail” of a vector) to the end or terminal point (called the “head” of a vector), marked by an arrowhead. Magnitude is the length of a vector and is always a positive scalar quantity. (credit \"photo\": modification of work by Cate Sevilla)"
+    },
+    "CNX_UPhysics_02_01_hole": {
+      "source": "media/CNX_UPhysics_02_01_hole.jpg",
+      "sourceSha256": "0af63d11843897cf277770ff3c55f5360d1373ad06ab23ddee2770ac715fface",
+      "module": "m58277",
+      "kind": "photo",
+      "width": 451,
+      "height": 442,
+      "variants": [
+        {
+          "width": 451,
+          "height": 442,
+          "file": "CNX_UPhysics_02_01_hole-451.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of a lake, some distance northeast from a tent. North is up on the page, east to the right. The tent is labeled as location A, and the lake as location B. A straight arrow starts at A and ends at B. Three meandering paths, shown as dashed lines, also start at A and end at B.",
+      "caption": "The displacement vector from point A (the initial position at the campsite) to point B (the final position at the fishing hole) is indicated by an arrow with origin at point A and end at point B . The displacement is the same for any of the actual paths (dashed curves) that may be taken between points A and B ."
+    },
+    "CNX_UPhysics_02_01_ladybug": {
+      "source": "media/CNX_UPhysics_02_01_ladybug.jpg",
+      "sourceSha256": "76a2c2f0fb10e25ab0480f0a90d630f5b438d4797267f40cea9a9a50cc7aa29f",
+      "module": "m58277",
+      "kind": "photo",
+      "width": 654,
+      "height": 502,
+      "variants": [
+        {
+          "width": 654,
+          "height": 502,
+          "file": "CNX_UPhysics_02_01_ladybug-654.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Five illustrations of a ladybug on a ruler leaning against a wall. The +u hat direction is toward the floor parallel to the ruler, and the – u hat direction is up along the ruler. In the first illustration, the ladybug is located near the middle of the ruler and vector D sub 1 points down the ruler. In the second illustration, the ladybug is located lower, where the head of vector D sub 1 is in the first illustration, and vector D sub 2 points up the ruler. In the third illustration, the ladybug is located higher, where the head of vector D sub 2 is in the second illustration, and vector D sub 3 points down the ruler. In the fourth illustration, the ladybug is located lower, where the head of vector D sub 3 is in the third illustration, and vector D sub 4 points down the ruler. In the fifth illustration, the ladybug is located lower, where the head of vector D sub 4 is in the fourth illustration, and vector D sub 5 points up the ruler.",
+      "caption": "Five displacements of the ladybug. Note that in this schematic drawing, magnitudes of displacements are not drawn to scale. (credit \"ladybug\": modification of work by “Persian Poet Gal”/Wikimedia Commons)"
+    },
+    "CNX_UPhysics_02_01_navigation": {
+      "source": "media/CNX_UPhysics_02_01_navigation.jpg",
+      "sourceSha256": "dbff4237da5f8bce6bb6768a46e19e805ee8fb7e0e8dfb7ee163e7a857c9a7fd",
+      "module": "m58277",
+      "kind": "photo",
+      "width": 731,
+      "height": 503,
+      "variants": [
+        {
+          "width": 731,
+          "height": 503,
+          "file": "CNX_UPhysics_02_01_navigation-731.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of someone measuring distance on a map using calipers and a ruler.",
+      "caption": "In navigation, the laws of geometry are used to draw resultant displacements on nautical maps."
+    },
+    "CNX_UPhysics_02_01_problem3_img": {
+      "source": "media/CNX_UPhysics_02_01_problem3_img.jpg",
+      "sourceSha256": "0b9828e02749b90da2d27393fb39ee41fba388816b067a9e8f4feb763acf699b",
+      "module": "m58277",
+      "kind": "photo",
+      "width": 462,
+      "height": 296,
+      "variants": [
+        {
+          "width": 462,
+          "height": 296,
+          "file": "CNX_UPhysics_02_01_problem3_img-462.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "North is up, east is to the right. A house and lake are shown. The x y coordiante system is also shown, with the origin near the house, the positive x direction to the right nad the positive y direction up. The vector from the house to the lake is shown as a straight red arrow, labeled as vector S, magnitude S=5.0 kilometers, and at an angle of 40 degrees above the posiitve x direction. Two meandering paths, path 1 and path 2, from the house to the lake are shown as dashed line.",
+      "caption": ""
+    },
+    "CNX_UPhysics_02_01_problems_img": {
+      "source": "media/CNX_UPhysics_02_01_problems_img.jpg",
+      "sourceSha256": "89fc7cc3e6a2499a223b0cff8d6a10bff75e0bb854d356e5d0b7de5e520309b8",
+      "module": "m58278",
+      "kind": "photo",
+      "width": 459,
+      "height": 533,
+      "variants": [
+        {
+          "width": 459,
+          "height": 533,
+          "file": "CNX_UPhysics_02_01_problems_img-459.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure shows an x-y axis in the upper left corner followed by 5 unique vectors drawn on the x-y plane. Vector A has a magnitude of 10.0 and points 30 degrees above the x-axis. Vector B has a magnitude of 5.0 and points 53 degrees above the x-axis. Vector C has a magnitude of 12.0 and points 60 degrees below the x-axis. Vector D has a magnitude of 20.0 and points 37 degrees above the negative x-axis. Vector F has a magnitude of 20.0 and points 30 degrees below the negative x-axis.",
+      "caption": ""
+    },
+    "CNX_UPhysics_02_01_problems_img_new": {
+      "source": "media/CNX_UPhysics_02_01_problems_img_new.jpg",
+      "sourceSha256": "3cebadb2413ab6ce07cbd1c9086e6021ac5fc085dbcc734bf2a3f16b24b4e0f0",
+      "module": "m58278",
+      "kind": "photo",
+      "width": 459,
+      "height": 630,
+      "variants": [
+        {
+          "width": 459,
+          "height": 630,
+          "file": "CNX_UPhysics_02_01_problems_img_new-459.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure shows an x-y axis in the upper left corner followed by 5 unique vectors drawn on the x-y plane. Vector A has a magnitude of 10.0 and points 30 degrees above the x-axis. Vector B has a magnitude of 5.0 and points 53 degrees above the x-axis. Vector C has a magnitude of 12.0 and points 60 degrees below the x-axis. Vector D has a magnitude of 20.0 and points 37 degrees above the negative x-axis. Vector E has a magnitude of 20.0 and points 30 degrees below the negative x-axis.",
+      "caption": ""
+    },
+    "CNX_UPhysics_02_01_vector01": {
+      "source": "media/CNX_UPhysics_02_01_vector01.jpg",
+      "sourceSha256": "8613079cc6cf72a854bd8fa9c854b003c71e1e4cbba58cd8fcd146f3b4cee4c2",
+      "module": "m58277",
+      "kind": "photo",
+      "width": 352,
+      "height": 176,
+      "variants": [
+        {
+          "width": 352,
+          "height": 176,
+          "file": "CNX_UPhysics_02_01_vector01-352.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A ruler is shown, with distance measured in centimeters. A vector is shown as an arrow parallel to the ruler, extending from its end at 0 c m to 12 c m, and is labeled as vector D.",
+      "caption": "A displacement D → of magnitude 6 km is drawn to scale as a vector of length 12 cm when the length of 2 cm represents 1 unit of displacement (which in this case is 1 km)."
+    },
+    "CNX_UPhysics_02_01_vector02": {
+      "source": "media/CNX_UPhysics_02_01_vector02.jpg",
+      "sourceSha256": "cffe45cb4706954dd6f3f9713d5c7110193dd30a0591af66d0386b647db5f6b4",
+      "module": "m58277",
+      "kind": "photo",
+      "width": 553,
+      "height": 530,
+      "variants": [
+        {
+          "width": 553,
+          "height": 530,
+          "file": "CNX_UPhysics_02_01_vector02-553.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a: Two examples of vector A parallel to vector B. In one, A and B are on the same line, one after the other, but A is longer than B. In the other, A and B are parallel to each other with their tails aligned, but A is shorter than B. Figure b: An example of vector A antiparallel to vector B. Vector A points to the left and is longer than vector B, which points to the right. The angle between them is 180 degrees. Figure c: An example of vector A antiparallel to minus vector A: A points to the right and –A points to the left. Both are the same length. Figure d: Two examples of vector A equal to vector B: In one, A and B are on the same line, one after the other, and both are the same length. In the other, A and B are parallel to each other with their tails aligned, and both are the same length. Figure e: Two examples of vector A orthogonal to vector B: In one, A points down and B points to the right, meeting at a right angle, and both are the same length. In the other, points down and to the right and B points down and to the left, meeting A at a right angle. Both are the same length.",
+      "caption": "Various relations between two vectors A → and B → . (a) A → ≠ B → because A ≠ B . (b) A → ≠ B → because they are not parallel and A ≠ B . (c) A → ≠ − A → because they have different directions (even though | A → | = | − A → | = A ) . (d) A → = B → because they are parallel and have identical magnitudes A = B. (e) A → ≠ B → because they have different directions (are not parallel); here, their directions differ by 90 ° —meaning, they are orthogonal."
+    },
+    "CNX_UPhysics_02_01_vector03": {
+      "source": "media/CNX_UPhysics_02_01_vector03.jpg",
+      "sourceSha256": "43c5d89d642bd673384f83e292976664de1292683efcc0abaa4b697536f075da",
+      "module": "m58277",
+      "kind": "photo",
+      "width": 596,
+      "height": 454,
+      "variants": [
+        {
+          "width": 596,
+          "height": 454,
+          "file": "CNX_UPhysics_02_01_vector03-596.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows vector A pointing to the right. It has magnitude A=1.5. Vector B=2 time vector A points to the right and has magnitude B = 2 A = 3.0. Vector C = -2 times vector A and has magnitude B = 2.0. Figure b shows vector A points to the right and has magnitude A=1.5. Vector B is shown below vector A, with their tails aligned. Vector B points to the right and has magnitude 2.0. In another view, Vector A is shown with vector B starting at the head of A and extending further to the right. Below them is a vector, labeled as vector R = vector A plus vector B, pointing to the right whose tail is aligned with the tail of vector A and whose head is aligned with the head of vector B. The magnitude of vector R is equal to magnitude A plus magnitude B = 3.5. Figure c shows vector A points to the right and has magnitude A=1.5. Vector B is shown below vector A, with their tails aligned. Vector minus B points to the right and has magnitude 3.2. In another view, Vector A is shown with vector minus B pointing to the left and with its head meeting the head of vector A. Below them is a vector, labeled as vector D = vector A minus vector B, shorter than B and pointing to the left whose head is aligned with the head of vector B. The magnitude of vector D is equal to magnitude of quantity A minus B = 1.7. Figure d shows vector A pointing to the right with vector D = A minus B pointing to the left and with its head meeting the head of vector A. Below them is a vector, labeled as vector B pointing to the right.",
+      "caption": "Algebra of vectors in one dimension. (a) Multiplication by a scalar. (b) Addition of two vectors ( R → is called the resultant of vectors A → and B → ) . (c) Subtraction of two vectors ( D → is the difference of vectors A → and B → ) . (d) The difference between A and B can also be drawn in tail-to-tail fashion, with the vectors slightly offset. The difference connects the head of the second (subtracted) vector to the head of the first."
+    },
+    "CNX_UPhysics_02_01_vector04": {
+      "source": "media/CNX_UPhysics_02_01_vector04.jpg",
+      "sourceSha256": "9a020a89fb93c0348dc354f4a4b2e16007dd91d5651afa893230301be728d2ff",
+      "module": "m58277",
+      "kind": "photo",
+      "width": 939,
+      "height": 200,
+      "variants": [
+        {
+          "width": 800,
+          "height": 170,
+          "file": "CNX_UPhysics_02_01_vector04-800.webp"
+        },
+        {
+          "width": 939,
+          "height": 200,
+          "file": "CNX_UPhysics_02_01_vector04-939.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The parallelogram method for adding vectors is illustrated. In figure a, vectors A and B are shown. Vector A points to the right and down and vector B points right and up. Vectors A and B are then shown as solid arrows with their tails together, and their directions as before. A dashed line parallel to vector A but shifted so it starts at the head of B is shown. A second dashed line, parallel to B and starting at the head of A is also shown. The vectors A and B and the two dashed lines form a parallelogram. A third vector, labeled vector R = vector A plus vector B, is shown. The tail of vector R is at the tails of vectors A and B, and the head of vector R is where the dashed lines meet each other, diagonally across the parallelogram. We note that the magnitude of R is not equal to the magnitude of A plus the magnitude of B. In figure b, vectors A and minus B are shown. Vector minus B is vector B from part a, rotated 180 degrees. Vector A points to the right and down and vector minus B points left and down. Vectors A and B are then shown as solid arrows with their tails together, and their directions as before. A dashed line parallel to vector A but shifted so it starts at the head of B is shown. A second dashed line, parallel to B and starting at the head of A is also shown. The vectors A and B and the two dashed lines form a parallelogram. A third vector, labeled vector D is shown. The tail of vector D is at the head of vector B, and the head of vector D is at the head of vector A, diagonally across the parallelogram. We note that vector D is equal to vector A minus vector B, but the magnitude of D is not equal to the magnitude of A minus the B.",
+      "caption": "The parallelogram rule for the addition of two vectors. Make the parallel translation of each vector to a point where their origins (marked by the dot) coincide and construct a parallelogram with two sides on the vectors and the other two sides (indicated by dashed lines) parallel to the vectors. (a) Draw the resultant vector R → along the diagonal of the parallelogram from the common point to the opposite corner. Length R of the resultant vector is not equal to the sum of the magnitudes of the two vectors. (b) Draw the difference vector D → = A → − B → along the diagonal connecting the ends of the vectors. Place the origin of vector D → at the end of vector B → and the end (arrowhead) of vector D → at the end of vector A → . Length D of the difference vector is not equal to the difference of magnitudes of the two vectors."
+    },
+    "CNX_UPhysics_02_01_vector05": {
+      "source": "media/CNX_UPhysics_02_01_vector05.jpg",
+      "sourceSha256": "83d3e449cae17253faf8bad074e3f3d35f52a9ac70384c0c76fb49fa58cffdbf",
+      "module": "m58277",
+      "kind": "photo",
+      "width": 975,
+      "height": 695,
+      "variants": [
+        {
+          "width": 800,
+          "height": 570,
+          "file": "CNX_UPhysics_02_01_vector05-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 695,
+          "file": "CNX_UPhysics_02_01_vector05-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A map of Florida with the following vectors shown in red: Vector A from Tallahassee to Jacksonville, almost due west. Vector B from Jacksonville to Daytona Beach, southeast. Vector C from Daytona Beach to Orlando, southwest. Vector D from Orlando to Tampa, southwest (but less vertical than vector C). Vector E from Tampa to Gainesville, slightly east of north. Vector R from Tallahassee to Gainsville is shown as a green arrow.",
+      "caption": "When we use the parallelogram rule four times, we obtain the resultant vector R → = A → + B → + C → + D → + E → , which is the green vector connecting Tallahassee with Gainesville."
+    },
+    "CNX_UPhysics_02_01_vector06": {
+      "source": "media/CNX_UPhysics_02_01_vector06.jpg",
+      "sourceSha256": "7c0e0a6969a1e8afa28417e1d26292c80e408939ad89e70424989f7289e74a37",
+      "module": "m58277",
+      "kind": "photo",
+      "width": 666,
+      "height": 249,
+      "variants": [
+        {
+          "width": 666,
+          "height": 249,
+          "file": "CNX_UPhysics_02_01_vector06-666.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "In figure a, four vectors, labeled A, B, C, and D are shown individually. In figure b, the vectors are shown arranged head to tail: Vector A’s tail is at the head of D. Vector C’s tail is at the head of A. And vector B’s tail is at the head of C. Each vector is pointing in the same direction as it is in figure a. A fifth vector, R, starts at the tail of vector D and ends at the head of vector B.",
+      "caption": "Tail-to-head method for drawing the resultant vector R → = A → + B → + C → + D → . (a) Four vectors of different magnitudes and directions. (b) Vectors in (a) are translated to new positions where the origin (“tail”) of one vector is at the end (“head”) of another vector. The resultant vector is drawn from the origin (“tail”) of the first vector to the end (“head”) of the last vector in this arrangement."
+    },
+    "CNX_UPhysics_02_01_vector07": {
+      "source": "media/CNX_UPhysics_02_01_vector07.jpg",
+      "sourceSha256": "d94a80fd4e65028498250475a9dd2fdbbd3b9355e225478fb909d78b3fba1f49",
+      "module": "m58277",
+      "kind": "photo",
+      "width": 894,
+      "height": 329,
+      "variants": [
+        {
+          "width": 800,
+          "height": 294,
+          "file": "CNX_UPhysics_02_01_vector07-800.webp"
+        },
+        {
+          "width": 894,
+          "height": 329,
+          "file": "CNX_UPhysics_02_01_vector07-894.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vector A has magnitude 10.0 and is at an angle alpha = 35 degrees counterclockwise from the horizontal. It points up and right. Vector B has magnitude 7.0 and is at an angle beta = -110 degrees clockwise from the horizontal. It points down and left. Vector C has magnitude 8.0 and is at an angle gamma = 30 degrees counterclockwise from the horizontal. It points up and right. Vector F has magnitude 20.0 and is at an angle phi = 110 degrees counterclockwise from the horizontal. It points up and left.",
+      "caption": "Vectors used in and in the Check Your Understanding feature that follows."
+    },
+    "CNX_UPhysics_02_01_vector08": {
+      "source": "media/CNX_UPhysics_02_01_vector08.jpg",
+      "sourceSha256": "86bc0a45d339f9a9e742fdcea12245263ee81d35bb806a5dd58f7fdadf04f59f",
+      "module": "m58277",
+      "kind": "photo",
+      "width": 756,
+      "height": 345,
+      "variants": [
+        {
+          "width": 756,
+          "height": 345,
+          "file": "CNX_UPhysics_02_01_vector08-756.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three diagrams of vectors A and B. Vectors A and B are shown placed tail to tail. Vector A points up and right and has magnitude 10.0. Vector B points down and left and has magnitude 7.0. The angle between vectors A and B is 145 degrees. In the second diagram, Vectors A and B are shown again along with the dashed lines completing the parallelogram. Vector R equaling the sum of vectors A and B is shown as the vector from the tails of A and B to the opposite vertex of the parallelogram. The magnitude of R is 5.8. In the third diagram, Vectors A and B are shown again along with the dashed lines completing the parallelogram. Vector D equaling the difference of vectors A and B is shown as the vector from the head of B to the head of A. The magnitude of D is 16.2, and the angle between D and the horizontal is 49.3 degrees. Vector R in the second diagram is much shorter than vector D in the third diagram.",
+      "caption": "Using the parallelogram rule to solve (a) (finding the resultant, red) and (b) (finding the difference, blue)."
+    },
+    "CNX_UPhysics_02_01_vector09": {
+      "source": "media/CNX_UPhysics_02_01_vector09.jpg",
+      "sourceSha256": "60cce9c1abdacc83cddd25553ba75180e84f2d0076b817590b4fabe40d30d63e",
+      "module": "m58277",
+      "kind": "photo",
+      "width": 370,
+      "height": 475,
+      "variants": [
+        {
+          "width": 370,
+          "height": 475,
+          "file": "CNX_UPhysics_02_01_vector09-370.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three vectors are shown in blue and placed head to tail: Vector minus 3 B points up and right and has magnitude 3 B = 21.0. Vector A starts at the head of B, points up and right, and has a magnitude of A=10.0. The angle between vector A and vector minus 3 B is 145 degrees. Vector C starts at the head of A and has magnitude C=8.0. Vector S is green and goes from the tail of minus 3 B to the head of C. Vector S equals vector A minus 3 vector B plus vector C, has a magnitude of S=36.9 and makes an angle of 52.9 degrees counterclockwise with the horizontal.",
+      "caption": "Using the tail-to-head method to solve (c) (finding vector S → , green)."
+    },
+    "CNX_UPhysics_02_02_comp01": {
+      "source": "media/CNX_UPhysics_02_02_comp01.jpg",
+      "sourceSha256": "50f9dcc039e14826e30b2e7a743f536e5ff6352b2997b5921ecdf0c5f7944a5f",
+      "module": "m58278",
+      "kind": "photo",
+      "width": 530,
+      "height": 394,
+      "variants": [
+        {
+          "width": 530,
+          "height": 394,
+          "file": "CNX_UPhysics_02_02_comp01-530.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vector A is shown in the x y coordinate system and extends from point b at A’s tail to point e and its head. Vector A points up and to the right. Unit vectors I hat and j hat are small vectors pointing in the x and y directions, respectively, and are at right angles to each other. The x component of vector A is a vector pointing horizontally from the point b to a point directly below point e at the tip of vector A. On the x axis, we see that the vector A sub x extends from x sub b to x sub e and is equal to magnitude A sub x times I hat. The magnitude A sub x equals x sub e minus x sub b. The y component of vector A is a vector pointing vertically from point b to a point directly to the left of point e at the tip of vector A. On the y axis, we see that the vector A sub y extends from y sub b to y sub e and is equal to magnitude A sub y times j hat. The magnitude A sub y equals y sub e minus y sub b.",
+      "caption": "Vector A → in a plane in the Cartesian coordinate system is the vector sum of its vector x - and y -components. The x -vector component A → x is the orthogonal projection of vector A → onto the x -axis. The y -vector component A → y is the orthogonal projection of vector A → onto the y -axis. The numbers A x and A y that multiply the unit vectors are the scalar components of the vector."
+    },
+    "CNX_UPhysics_02_02_comp02": {
+      "source": "media/CNX_UPhysics_02_02_comp02.jpg",
+      "sourceSha256": "45f28a12d0a98f3c099bcba156ea9a212e68b4dc76e30d1cf95137935bd80403",
+      "module": "m58278",
+      "kind": "photo",
+      "width": 584,
+      "height": 416,
+      "variants": [
+        {
+          "width": 584,
+          "height": 416,
+          "file": "CNX_UPhysics_02_02_comp02-584.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vector D extends from coordinates 6.0, 1.6 to coordinates 2.0, 4.5. Vector D equals vector D sub x plus vector D sub y. D sub x equals minus 4.0 I hat, and extends from x=6.0 to x =2.0. The magnitude D sub x equals 2.0-6.0 = -4.0. D sub y equals plus 2.9 j hat, and extends from y=1.6 to y=4.5. The magnitude D sub y equals 4.5 − 1.6.",
+      "caption": "The graph of the displacement vector. The vector points from the origin point at b to the end point at e ."
+    },
+    "CNX_UPhysics_02_02_comp03": {
+      "source": "media/CNX_UPhysics_02_02_comp03.jpg",
+      "sourceSha256": "7aa3dc3845625bf501a391656a7520ad8cd8f60852b4872e091f76c8697d487a",
+      "module": "m58278",
+      "kind": "photo",
+      "width": 524,
+      "height": 378,
+      "variants": [
+        {
+          "width": 524,
+          "height": 378,
+          "file": "CNX_UPhysics_02_02_comp03-524.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vector A has horizontal x component A sub x equal to magnitude A sub x I hat and vertical y component A sub y equal to magnitude A sub y j hat. Vector A and the components form a right triangle with sides length magnitude A sub x and magnitude A sub y and hypotenuse magnitude A equal to the square root of A sub x squared plus A sub y squared. The angle between the horizontal side A sub x and the hypotenuse A is theta sub A.",
+      "caption": "When the vector lies either in the first quadrant or in the fourth quadrant, where component A x is positive (Figure 2.19), the direction angle θ A in Equation 2.16) is identical to the angle θ ."
+    },
+    "CNX_UPhysics_02_02_comp04": {
+      "source": "media/CNX_UPhysics_02_02_comp04.jpg",
+      "sourceSha256": "f7b93ca1fb762a5299b6a1c9710130ef3cfd2f8926bc576167c2ba1e10be7c74",
+      "module": "m58278",
+      "kind": "photo",
+      "width": 584,
+      "height": 477,
+      "variants": [
+        {
+          "width": 584,
+          "height": 477,
+          "file": "CNX_UPhysics_02_02_comp04-584.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure I shows vector A in the first quadrant (pointing up and right.) It has positive x and y components A sub x and A sub y, and the angle theta sub A measured counterclockwise from the positive x axis is smaller than 90 degrees. Figure II shows vector A in the first second (pointing up and left.) It has negative x and positive y components A sub x and A sub y. The angle theta sub A measured counterclockwise from the positive x axis is larger than 90 degrees but less than 180 degrees. The angle theta, measured clockwise from the negative x axis, is smaller than 90 degrees. Figure III shows vector A in the third quadrant (pointing down and left.) It has negative x and y components A sub x and A sub y, and the angle theta sub A measured counterclockwise from the positive x axis is larger than 180 degrees and smaller than 270 degrees. The angle theta, measured counterclockwise from the negative x axis, is smaller than 90 degrees. Figure IV shows vector A in the fourth quadrant (pointing down and right.) It has positive x and negative y components A sub x and A sub y, and the angle theta sub A measured clockwise from the positive x axis is smaller than 90 degrees.",
+      "caption": "Scalar components of a vector may be positive or negative. Vectors in the first quadrant (I) have both scalar components positive and vectors in the third quadrant have both scalar components negative. For vectors in quadrants II and III, the direction angle of a vector is θ A = θ + 180 ° ."
+    },
+    "CNX_UPhysics_02_02_heron": {
+      "source": "media/CNX_UPhysics_02_02_heron.jpg",
+      "sourceSha256": "e6e015a6f9df8fdb1ce0a093af29731f05e8fa64b02491ca3dbaf3bfbd5a5d59",
+      "module": "m58278",
+      "kind": "photo",
+      "width": 465,
+      "height": 248,
+      "variants": [
+        {
+          "width": 465,
+          "height": 248,
+          "file": "CNX_UPhysics_02_02_heron-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photo of a drone plane.",
+      "caption": "The drone IAI Heron in flight. (credit: SSgt Reynaldo Ramon, USAF)"
+    },
+    "CNX_UPhysics_02_02_ijknew": {
+      "source": "media/CNX_UPhysics_02_02_ijknew.jpg",
+      "sourceSha256": "523d7b949ee8f33e42a7b78e3a182ef96403d789d334bbd80334bb58c9a5e183",
+      "module": "m58278",
+      "kind": "photo",
+      "width": 484,
+      "height": 501,
+      "variants": [
+        {
+          "width": 484,
+          "height": 501,
+          "file": "CNX_UPhysics_02_02_ijknew-484.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The x y z coordinate system, with unit vectors I hat, j hat and k hat respectively. I hat points out at us, j hat points to the right, and k hat points up the page. The unit vectors form the sides of a cube.",
+      "caption": "Three unit vectors define a Cartesian system in three-dimensional space. The order in which these unit vectors appear defines the orientation of the coordinate system. The order shown here defines the right-handed orientation."
+    },
+    "CNX_UPhysics_02_02_polar": {
+      "source": "media/CNX_UPhysics_02_02_polar.jpg",
+      "sourceSha256": "1d7f7d05b54edd0c3c65ea64655b83240a6563a5f9a8f0f198c015eb134e04bd",
+      "module": "m58278",
+      "kind": "photo",
+      "width": 506,
+      "height": 419,
+      "variants": [
+        {
+          "width": 506,
+          "height": 419,
+          "file": "CNX_UPhysics_02_02_polar-506.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vector r points from the origin of the x y coordinate system to point P. The angle between the vector r and the positive x direction is phi. X equals r cosine phi and y equals r sine phi. Extending a line in the direction of r vector past point P, a unit vector r hat is drawn in the same direction as r. A unit vector t hat is perpendicular to r hat, pointing 90 degrees counterclockwise to r hat.",
+      "caption": "Using polar coordinates, the unit vector r ^ defines the positive direction along the radius r (radial direction) and, orthogonal to it, the unit vector t ^ defines the positive direction of rotation by the angle φ ."
+    },
+    "CNX_UPhysics_02_02_problems_img": {
+      "source": "media/CNX_UPhysics_02_02_problems_img.jpg",
+      "sourceSha256": "716580a4fa7d5f0c68ac87525d8fd997929e0c9be460a3dc0fa1c556362c25ee",
+      "module": "m58280",
+      "kind": "photo",
+      "width": 309,
+      "height": 906,
+      "variants": [
+        {
+          "width": 309,
+          "height": 906,
+          "file": "CNX_UPhysics_02_02_problems_img-309.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vector G has magnitude 10.0. Its projection in the x y plane is between the positive x and positive y directions, at an angle of 45 degrees from the positive x direction. The angle between vector G and the positive z direction is 60 degrees. Vector H has magnitude 15.0. Its projection in the x y plane is between the negative x and positive y directions, at an angle of 30 degrees from the positive y direction. The angle between vector H and the positive z direction is 450 degrees.",
+      "caption": ""
+    },
+    "CNX_UPhysics_02_02_vector3D": {
+      "source": "media/CNX_UPhysics_02_02_vector3D.jpg",
+      "sourceSha256": "fc524b186d5406ea1168be737b42586b1e1a28f4becb2c42c9e540ea11887eaa",
+      "module": "m58278",
+      "kind": "photo",
+      "width": 489,
+      "height": 450,
+      "variants": [
+        {
+          "width": 489,
+          "height": 450,
+          "file": "CNX_UPhysics_02_02_vector3D-489.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vector A in the x y z coordinate system extends from the origin. Vector A equals the sum of vectors A sub x, A sub y and A sub z. Vector A sub x is the x component along the x axis and has length A sub x I hat. Vector A sub y is the y component along the y axis and has length A sub y j hat. Vector A sub z is the z component along the z axis and has length A sub x k hat. The components form the sides of a rectangular box with sides length A sub x, A sub y, and A sub z.",
+      "caption": "A vector in three-dimensional space is the vector sum of its three vector components."
+    },
+    "CNX_UPhysics_02_03_barge_img": {
+      "source": "media/CNX_UPhysics_02_03_barge_img.jpg",
+      "sourceSha256": "432dbd84bc59cdd93c8720c162d1624049c9b2b75b052852d108b5168213be64",
+      "module": "m58279",
+      "kind": "photo",
+      "width": 465,
+      "height": 825,
+      "variants": [
+        {
+          "width": 465,
+          "height": 825,
+          "file": "CNX_UPhysics_02_03_barge_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The situation in the problem is illustrated as viewed from above. Line A B is vertical on the page, with A at the top and B at the bottom. Two tugboats above the barge are pulling it. The one on the right with 5000 units at an angle of 12 degrees counterclockwise from the line A B and the one on the right with 4000 units at an angle of 15 degrees.",
+      "caption": ""
+    },
+    "CNX_UPhysics_02_03_dogs_new": {
+      "source": "media/CNX_UPhysics_02_03_dogs_new.jpg",
+      "sourceSha256": "cf8515b60d8f42fd9c889b5ca924277421ba38fcd49bdc044b1cf02945041171",
+      "module": "m58279",
+      "kind": "photo",
+      "width": 439,
+      "height": 404,
+      "variants": [
+        {
+          "width": 439,
+          "height": 404,
+          "file": "CNX_UPhysics_02_03_dogs_new-439.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Illustration of 4 dogs pulling on a toy. The toy is at the origin of a coordinate system, with plus x aligned with east and plus y with north. Ang is pulling at an angle alpha which is 55 degrees clockwise from the plus x (east) direction. Bing is pulling at an angle beta which is 60 degrees clockwise from the plus y (north) direction. Chang is pulling at an angle gamma which is 55 degrees counterclockwise from the plus y (north) direction. Dong is pulling in an unspecified direction in the third quadrant.",
+      "caption": "Four dogs play a tug-of-war game with a toy."
+    },
+    "CNX_UPhysics_02_03_illustr": {
+      "source": "media/CNX_UPhysics_02_03_illustr.jpg",
+      "sourceSha256": "b25e69c72bc70b6ac0ab38c9736e0c9e6988e3a9cf5693ad60e55f86311e1b11",
+      "module": "m58279",
+      "kind": "photo",
+      "width": 897,
+      "height": 319,
+      "variants": [
+        {
+          "width": 800,
+          "height": 284,
+          "file": "CNX_UPhysics_02_03_illustr-800.webp"
+        },
+        {
+          "width": 897,
+          "height": 319,
+          "file": "CNX_UPhysics_02_03_illustr-897.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vector R has magnitude 13.11. The angle between R and the positive x direction is theta sub R equals 13.9 degrees. The components of R are R sub x on the x axis and R sub y on the y axis. Vector D has magnitude 16.23. The angle between D and the positive x direction is theta sub D equals 49.3 degrees. The components of D are D sub x on the x axis and D sub y on the y axis. Vector S has magnitude 36.95. The angle between S and the positive x direction is theta sub S equals 52.9 degrees. The components of S are S sub x on the x axis and S sub y on the y axis.",
+      "caption": "Graphical illustration of the solutions obtained analytically in ."
+    },
+    "CNX_UPhysics_02_03_jogger": {
+      "source": "media/CNX_UPhysics_02_03_jogger.jpg",
+      "sourceSha256": "bf349070e94dcd0027ee6ea8ced87f0e3ad4c28f29a6a6fc912e399d23e6f58c",
+      "module": "m58279",
+      "kind": "photo",
+      "width": 466,
+      "height": 370,
+      "variants": [
+        {
+          "width": 466,
+          "height": 370,
+          "file": "CNX_UPhysics_02_03_jogger-466.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A coordinate system is shown with positive x to the right and positive y up. A jogger is at point A at the bottom of steps which lead up and to the left. The top of the steps is labeled as point T. At the top of the steps is a flat section extending from point T to the fountain at point B. The distance between T and B is 50 meters.",
+      "caption": "A jogger runs up a flight of steps."
+    },
+    "CNX_UPhysics_02_04_challenge_img": {
+      "source": "media/CNX_UPhysics_02_04_challenge_img.jpg",
+      "sourceSha256": "6ef67008ba17c8f166ea7243a8323ba739caeeff78211388f0aece36367d9fa5",
+      "module": "m58280",
+      "kind": "photo",
+      "width": 432,
+      "height": 325,
+      "variants": [
+        {
+          "width": 432,
+          "height": 325,
+          "file": "CNX_UPhysics_02_04_challenge_img-432.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two coordinate systems are shown. The x y coordinate system S, in red, has positive x to to the right and positive y up. The x prime y prime coordinate system S prime, in blue, shares the same origin as S but is rotated relative to S counterclockwise an angle phi. Two points, P and Q are shown. Point P’s x coordinate in frame S is shown as a dashed line from P to the x axis, drawn parallel to the y axis. Point P’s y coordinate in frame S is shown as a dashed line from P to the y axis, drawn parallel to the x axis. Point P’s x prime coordinate in frame S prime is shown as a dashed line from P to the x prime axis, drawn parallel to the y prime axis. Point P’s y prime coordinate in frame S prime is shown as a dashed line from P to the y prime axis, drawn parallel to the x prime axis.",
+      "caption": ""
+    },
+    "CNX_UPhysics_02_04_corkscrew": {
+      "source": "media/CNX_UPhysics_02_04_corkscrew.jpg",
+      "sourceSha256": "0722bfd78a18861df9cc69b2a9a915c80d3a4ebcbc11ed89e0399ab62f097c9c",
+      "module": "m58280",
+      "kind": "photo",
+      "width": 1007,
+      "height": 374,
+      "variants": [
+        {
+          "width": 800,
+          "height": 297,
+          "file": "CNX_UPhysics_02_04_corkscrew-800.webp"
+        },
+        {
+          "width": 1007,
+          "height": 374,
+          "file": "CNX_UPhysics_02_04_corkscrew-1007.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vector A points out and to the left, and vector B points out and to the right. In figure a we are shown the cross product of A cross B pointing up, perpendicular to both A and B. A screw turning an angle phi from A to B would move up. In figure b we are shown the cross product of B cross A pointing down, perpendicular to both A and B. A screw turning an angle phi from B to A would move down.",
+      "caption": "The corkscrew right-hand rule can be used to determine the direction of the cross product A → × B → . Place a corkscrew in the direction perpendicular to the plane that contains vectors A → and B → , and turn it in the direction from the first to the second vector in the product. The direction of the cross product is given by the progression of the corkscrew. (a) Upward movement means the cross-product vector points up. (b) Downward movement means the cross-product vector points downward. (c) To find the direction of C = A × B using your right hand (be careful not to use your left hand or you will get the opposite direction!), with A and B placed tail-to-tail, position your right hand so that your fingers point in the direction of A and curl them toward B. Your extended thumb will point in the direction of the cross product. Make sure your thumb is perpendicular to the plan defined by the two crossed vectors, A and B."
+    },
+    "CNX_UPhysics_02_04_dogs": {
+      "source": "media/CNX_UPhysics_02_04_dogs.jpg",
+      "sourceSha256": "9226442e8c99eec56c48ee35e182e749277b591ced6f222288d31035a182c1f7",
+      "module": "m58280",
+      "kind": "photo",
+      "width": 418,
+      "height": 353,
+      "variants": [
+        {
+          "width": 418,
+          "height": 353,
+          "file": "CNX_UPhysics_02_04_dogs-418.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three dogs pull on a stick.",
+      "caption": "Three dogs are playing with a stick."
+    },
+    "CNX_UPhysics_02_04_piped_img": {
+      "source": "media/CNX_UPhysics_02_04_piped_img.jpg",
+      "sourceSha256": "eb09dc4f2e9c0e23bcba051110807d91ca2c738a51aea75508477c780e3cdd2c",
+      "module": "m58280",
+      "kind": "photo",
+      "width": 465,
+      "height": 234,
+      "variants": [
+        {
+          "width": 465,
+          "height": 234,
+          "file": "CNX_UPhysics_02_04_piped_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vector G has magnitude 10.0. Its projection in the x y plane is between the positive x and positive y directions, at an angle of 45 degrees from the positive x direction. The angle between vector G and the positive z direction is 60 degrees. Vector H has magnitude 15.0. Its projection in the x y plane is between the negative x and positive y directions, at an angle of 30 degrees from the positive y direction. The angle between vector H and the positive z direction is 450 degrees.",
+      "caption": ""
+    },
+    "CNX_UPhysics_02_04_prod-S": {
+      "source": "media/CNX_UPhysics_02_04_prod-S.jpg",
+      "sourceSha256": "3e6807000068856ffe2889f7a1ee8546dd21f81129611a40433e9f999da46be6",
+      "module": "m58280",
+      "kind": "photo",
+      "width": 965,
+      "height": 296,
+      "variants": [
+        {
+          "width": 800,
+          "height": 245,
+          "file": "CNX_UPhysics_02_04_prod-S-800.webp"
+        },
+        {
+          "width": 965,
+          "height": 296,
+          "file": "CNX_UPhysics_02_04_prod-S-965.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a: vectors A and B are shown tail to tail. A is longer than B. The angle between them is phi. Figure b: Vector B is extended using a dashed line and another dashed line is drawn from the head of A to the extension of B, perpendicular to B. A sub perpendicular is equal to A magnitude times cosine phi and is the distance from the vertex where the tails of A and B meet to the location where the perpendicular from A to B meets the extension of B. Figure c: A dashed line is drawn from the head of B to A, perpendicular to A. The distance from the tails of A and B to where the dashed line meets B is B sub perpendicular and is equal to magnitude B times cosine phi.",
+      "caption": "The scalar product of two vectors. (a) The angle between the two vectors. (b) The orthogonal projection A ││ of vector A → onto the direction of vector B → . (c) The orthogonal projection B ││ of vector B → onto the direction of vector A → ."
+    },
+    "CNX_UPhysics_02_04_prod-V": {
+      "source": "media/CNX_UPhysics_02_04_prod-V.jpg",
+      "sourceSha256": "4ea3a26f779cba84518d94f86e9f534fe776a0fdeae65214861ef857d957e0aa",
+      "module": "m58280",
+      "kind": "photo",
+      "width": 552,
+      "height": 381,
+      "variants": [
+        {
+          "width": 552,
+          "height": 381,
+          "file": "CNX_UPhysics_02_04_prod-V-552.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vector A points out and to the left, and vector B points out and to the right. The angle between them is phi. In figure a we are shown vector C which is the cross product of A cross B. Vector C points up and is perpendicular to both A and B. In figure b we are shown vector minus C which is the cross product of B cross A. Vector minus C points down and is perpendicular to both A and B.",
+      "caption": "The vector product of two vectors is drawn in three-dimensional space. (a) The vector product A → × B → is a vector perpendicular to the plane that contains vectors A → and B → . Small squares drawn in perspective mark right angles between A → and C → , and between B → and C → so that if A → and B → lie on the floor, vector C → points vertically upward to the ceiling. (b) The vector product B → × A → is a vector antiparallel to vector A → × B → ."
+    },
+    "CNX_UPhysics_02_04_triangle_img": {
+      "source": "media/CNX_UPhysics_02_04_triangle_img.jpg",
+      "sourceSha256": "39d3fc99189ebcd2f3884e7ad8733e640b16c89b36b82c41fc25e819f31f2cfb",
+      "module": "m58280",
+      "kind": "photo",
+      "width": 384,
+      "height": 227,
+      "variants": [
+        {
+          "width": 384,
+          "height": 227,
+          "file": "CNX_UPhysics_02_04_triangle_img-384.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vectors A, B and C form a triangle. Vector A points up and right, vector B starts at the head of A and points down and right, and vector C starts at the head of B, ends at the tail of A and points to the left. Vector C prime is parallel to vector C and connects the midpoints of vectors A and B.",
+      "caption": ""
+    },
+    "CNX_UPhysics_02_04_uniprod": {
+      "source": "media/CNX_UPhysics_02_04_uniprod.jpg",
+      "sourceSha256": "a053733a0c1ca10db39ed7ff86f429b47ff4e76a4425283f20a16f9527ab27b9",
+      "module": "m58280",
+      "kind": "photo",
+      "width": 596,
+      "height": 566,
+      "variants": [
+        {
+          "width": 596,
+          "height": 566,
+          "file": "CNX_UPhysics_02_04_uniprod-596.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a: The unit vectors, I hat, j hat and k hat of the x y z coordinate system are shown. Arrows indicate the sequence from I hat to j hat to k hat and back to I hat. Figure b: The unit vectors, I hat, j hat and k hat of the x y z coordinate system are shown. I hat equals j hat cross k hat. j hat equals k hat cross i hat. k hat equals i hat cross j hat. Figure c: The unit vectors, I hat and j hat are shown along with minus k hat pointing down. Minus k hat equals j hat cross i hat. Figure d: The unit vectors, I hat and k hat are shown along with minus j hat pointing to the left. Minus j hat equals i hat cross k hat.",
+      "caption": "(a) The diagram of the cyclic order of the unit vectors of the axes. (b) The only cross products where the unit vectors appear in the cyclic order. These products have the positive sign. (c, d) Two examples of cross products where the unit vectors do not appear in the cyclic order. These products have the negative sign."
+    },
+    "CNX_UPhysics_02_04_wrench": {
+      "source": "media/CNX_UPhysics_02_04_wrench.jpg",
+      "sourceSha256": "efe4ba99be235c49c6f7408d36d8a95d819cc205c3e948b6d1c6da34e165b080",
+      "module": "m58280",
+      "kind": "photo",
+      "width": 878,
+      "height": 482,
+      "variants": [
+        {
+          "width": 800,
+          "height": 439,
+          "file": "CNX_UPhysics_02_04_wrench-800.webp"
+        },
+        {
+          "width": 878,
+          "height": 482,
+          "file": "CNX_UPhysics_02_04_wrench-878.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a: a wrench grips a nut. A force F is applied to the wrench at a distance R from the center of the nut. The vector R is the vector from the center of the nut to the location where the force is being applied. The force direction is at an angle phi, measured counterclockwise from the direction of the vector R. Figure b: a wrench grips a nut. A force F is applied to the wrench at a distance R from the center of the nut. The vector R is the vector from the center of the nut to the location where the force is being applied. The force direction is at an angle phi, measured clockwise from the direction of the vector R.",
+      "caption": "A wrench provides grip and mechanical advantage in applying torque to turn a nut. (a) Turn counterclockwise to loosen the nut. (b) Turn clockwise to tighten the nut."
+    }
+  }
+}

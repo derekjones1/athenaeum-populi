@@ -24,7 +24,7 @@
 import {
   descendants, firstElement, localName, normalizeText, normalizeWhitespace, parseXml, phraseCoverage, tokenSimilarity,
 } from './openstax-source.mjs';
-import { readNumeral } from '../../assets/js/lib/math/significant-figures.mjs';
+import { numeralFromNumber, readNumeral } from '../../assets/js/lib/math/significant-figures.mjs';
 import { ELEMENTS, chemCanon } from '../../assets/js/lib/text/check-chem.mjs';
 
 /** Books that render only keyed exercises, by source-map book key. */
@@ -450,10 +450,12 @@ export function letteredAnswer(answer, labels = []) {
  * before the paragraphs that follow the last LETTERED one — a paragraph that
  * opens "(a) ", "(b) ", … — when at least two are lettered and something
  * follows the last. Without lettered paragraphs, the stem as
- * `markedStemText` reads it.
+ * `markedStemText` reads it. With `lists` (an exercise's stem), each item of
+ * a lettered list (`letteredItems`) is a lettered paragraph.
  */
-export function markedParagraphs(nodes) {
-  const texts = nodes.map((node) => markedStemText(node));
+export function markedParagraphs(nodes, { lists = false } = {}) {
+  const texts = nodes.flatMap((node) => (lists ? letteredItems(node) : null)?.map(({ label, item }) => `(${label}) ${markedStemText(item)}`)
+    ?? [stemText(node, { marked: true, lists })]);
   const lettered = texts.map((text, index) => (/^\([a-z]\)\s/.test(text) ? index : -1)).filter((index) => index !== -1);
   const last = lettered.at(-1);
   if (lettered.length < 2 || last === texts.length - 1 || !texts.slice(last + 1).some((text) => withoutMarks(text))) {
@@ -463,7 +465,7 @@ export function markedParagraphs(nodes) {
 }
 
 /** A problem's stem marked as `markedParagraphs` marks it: its child elements, each read whole. */
-const markedProblem = (problem) => markedParagraphs((problem.children || []).filter((child) => typeof child !== 'string'));
+const markedProblem = (problem) => markedParagraphs((problem.children || []).filter((child) => typeof child !== 'string'), { lists: true });
 
 /**
  * A nuclide's prescripts: MathML `msubsup` on an EMPTY base, the atomic
@@ -479,11 +481,28 @@ function prescripts(node, textOf) {
 }
 
 /**
+ * The items of a list that LETTERS them (`list-type="enumerated"
+ * number-style="lower-alpha"`), as `[{ label, item }]`, or null for any other
+ * node. Twelve stems of University Physics Volume 1's chapter 9 set their
+ * parts so (printed 19 and 25 among them), where the rest of the book and
+ * all of Chemistry type "(a) …" in the prose. The page prints the letters
+ * the list generates, so they are read as typed ones are.
+ */
+function letteredItems(node) {
+  if (localName(node) !== 'list' || node.attributes?.['list-type'] !== 'enumerated' || node.attributes['number-style'] !== 'lower-alpha') return null;
+  const items = (node.children || []).filter((child) => localName(child) === 'item');
+  return items.length <= 26 ? items.map((item, index) => ({ label: String.fromCharCode(97 + index), item })) : null;
+}
+
+/**
  * Prose of a node with lists, tables, and media left out, every element
- * boundary a space. With `marked`, each `<media>` leaves a mark naming its
+ * boundary a space. An exercise's `<problem>` (or a piece of one, `lists`)
+ * keeps a list that letters its items, "(a) … (b) …" (`letteredItems`); a
+ * worked example's question does not, because its Solution letters its own
+ * list and `answerText` reads no letter there to pair the parts by. With `marked`, each `<media>` leaves a mark naming its
  * image's file stem (`sequentialParts` reads and removes them).
  */
-function stemText(node, { marked = false } = {}) {
+function stemText(node, { marked = false, lists = localName(node) === 'problem' } = {}) {
   const parts = [];
   const visit = (candidate) => {
     if (typeof candidate === 'string') { parts.push(candidate); return; }
@@ -496,6 +515,11 @@ function stemText(node, { marked = false } = {}) {
       const image = descendants(candidate, (child) => localName(child) === 'image')[0];
       const file = (image?.attributes?.src || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '');
       if (file) parts.push(` ⟦media:${file}⟧ `);
+      return;
+    }
+    const lettered = lists ? letteredItems(candidate) : null;
+    if (lettered) {
+      for (const { label, item } of lettered) { parts.push(` (${label}) `); visit(item); }
       return;
     }
     if (['list', 'table', 'media', 'figure'].includes(name)) return;
@@ -2371,7 +2395,7 @@ export function unitFor(linkedQuestion, units, item = {}) {
     const better = group.near - best?.near || group.score - best?.score || shown(group) - shown(best) || restated(group) - restated(best) || Number(group.keyed) - Number(best?.keyed) || placed(group) - placed(best) || own(group) - own(best);
     if (!best || better > 0) best = group;
   }
-  if (!best) return null;
+  if (!best) return listedUnit(question, units);
   // Two exercises that print one part under lead-ins one of which is the
   // other with words inserted — "…each of the following elements:" and
   // "…each of the following elements and its ions:" (19.1's printed 1(b)
@@ -2618,8 +2642,20 @@ export const unitPrint = (unit) => {
   return under.length ? `${side(over, 1)}/${under.length > 1 ? `(${side(under, -1)})` : side(under, -1)}` : side(over, 1);
 };
 
+/**
+ * The unit vector a closing asks a signed number of ("Write the displacement
+ * as a number of meters times $\\hat{\\mathbf{u}}$, and enter that number."), as
+ * `{ basis, unit }`, or null (Physics 1's vector along a line, December 23, 2026).
+ */
+export function alongAsked(question) {
+  const match = /\ba number of\s+([^$]+?)\s+times\s+\$\\hat\s*\{?\s*(?:\\(?:mathbf|boldsymbol|mathrm)\s*\{?\s*)?([A-Za-z])[\s}]*\$/.exec(lastSentence(question));
+  return match && /\benter that number\b/i.test(lastSentence(question)) ? { basis: match[2], unit: leadingUnit(match[1])?.unit ?? null } : null;
+}
+
 /** The unit an item's added "Enter … in <unit>." sentence names, canonical (`leadingUnit`), or null. */
 export function closingMeasure(question) {
+  const along = alongAsked(question);
+  if (along) return along.unit;
   const closing = lastSentence(question);
   if (!/\bEnter\b/.test(closing)) return null;
   const named = [...closing.matchAll(/\bin\s+(?:units of\s+)?/g)].map((match) => leadingUnit(closing.slice(match.index + match[0].length))).filter(Boolean);
@@ -2792,6 +2828,25 @@ export function measuredQuantities(measured) {
 /** One side's quantities, each with the side's own TeX, its units left out, for the grader (`tex`). */
 const sideQuantities = (side) => sideValues(side).map((value) => ({ tex: unitless(side), ...value }));
 
+/**
+ * A coordinate printed as a radical or a multiple of π, as `{ numeral, unit }`
+ * — "2 \\sqrt{5} \\text{m}" is 4.4721… m, "1.647 \\pi" is 5.1742… rad — or
+ * null. `numeral.exact` says that no figures are claimed: the value is written
+ * to fifteen digits, `printed` as the source writes it.
+ */
+export function exactCoordinate(member) {
+  const text = String(member).trim();
+  const radical = /^([+-]?)\s*(\d+(?:\.\d+)?)?\s*\\sqrt\s*\{\s*(\d+(?:\.\d+)?)\s*\}\s*(.*)$/.exec(text);
+  const turn = radical ? null : /^([+-]?)\s*(\d+(?:\.\d+)?)?\s*(?:\\pi(?![a-z])|π)\s*(.*)$/.exec(text);
+  const [, sign, factor, ...tail] = radical ?? turn ?? [];
+  if (sign === undefined) return null;
+  const after = tail.at(-1);
+  const unit = after ? leadingUnit(after) : null;
+  if (after && (!unit || unit.rest)) return null;
+  const numeral = numeralFromNumber((sign === '-' ? -1 : 1) * Number(factor ?? 1) * (radical ? Math.sqrt(Number(tail[0])) : Math.PI));
+  return numeral && { numeral: { ...numeral, exact: true, printed: `${sign === '-' ? '−' : ''}${factor ?? ''}${radical ? `√${tail[0]}` : 'π'}` }, unit: unit?.unit ?? (turn ? 'rad1' : null) };
+}
+
 function sideValues(side) {
   const vector = vectorOf(side);
   if (vector) return [{ kind: 'vector', ...vector, clean: true }];
@@ -2801,7 +2856,7 @@ function sideValues(side) {
   if (point) {
     const members = splitOutside(point[2], matchAt(/,(?!\d{3}(?!\d))/y)).map((member) => {
       const [only, ...more] = sideQuantities(member.trim());
-      return only && !more.length && only.kind === 'number' && only.clean ? { numeral: only.numeral, unit: only.unit } : { tex: unitless(member) };
+      return only && !more.length && only.kind === 'number' && only.clean ? { numeral: only.numeral, unit: only.unit } : exactCoordinate(member) ?? { tex: unitless(member) };
     });
     return [{ kind: 'point', members, tex: `(${splitOutside(point[2], matchAt(/,(?!\d{3}(?!\d))/y)).map(unitless).join(',')})`, ...(point[1] ? { label: symbolName(point[1]) } : {}), clean: true }];
   }
@@ -2861,6 +2916,13 @@ export function componentAsked(closing) {
   return /\bvertical (?:component|coordinate)\b/i.test(text) ? 'y' : null;
 }
 
+/** The polar coordinate an item's closing asks, by its place in the pair: 0 radial, 1 angle, or null. */
+export function polarAsked(closing) {
+  const text = String(closing ?? '');
+  if (/\bradial coordinate\b/i.test(text)) return 0;
+  return /\b(?:angle|angular) coordinate\b/i.test(text) ? 1 : null;
+}
+
 /** Whether a question's math names a symbol (`symbolName`) as a whole symbol, never as part of another. */
 export function namesSymbol(question, label) {
   if (!label) return false;
@@ -2872,6 +2934,61 @@ export function namesSymbol(question, label) {
 const AXES = ['i', 'j', 'k'];
 /** A vector's component on an axis (0 for x) as a numeral; an absent one is zero. */
 export const vectorComponent = (vector, axis) => vector.components.get(AXES[axis]) ?? null;
+
+/**
+ * An unlettered stem of several questions answered by a list of words, one
+ * per question in the stem's order (2.1: "no, yes"; "parallel, sum of
+ * magnitudes, antiparallel, zero"), as `{ questions, replies }`, or null
+ * where the counts differ, a reply prints a digit (a list of quantities is
+ * `measuredQuantities`'s), or the unit is a lettered part.
+ */
+export function listedReplies(unit) {
+  if (unit?.measured === undefined || unit.label || unit.choices) return null;
+  const questions = sentencesOf(unit.stem).filter((sentence) => sentence.endsWith('?'));
+  const replies = String(unit.answer ?? '').trim().replace(/\.$/, '').split(/\s*[,;]\s*/);
+  return questions.length >= 2 && replies.length === questions.length && replies.every((reply) => /^[A-Za-z][A-Za-z ’'-]*$/.test(reply)) ? { questions, replies } : null;
+}
+const sentencesOf = (text) => String(text ?? '').trim().split(/(?<=[.?!])\s+/).map((sentence) => sentence.trim()).filter(Boolean);
+/** A question as a page and its source both write it: an arrow or a hat over a letter is no word. */
+const questionWords = (text) => plain(String(text ?? '').replace(/\\(?:vec|hat|mathbf|boldsymbol|mathrm)(?![a-z])/g, ' ').replace(/[→^]/g, ' '));
+
+/**
+ * The reply to the one question of `listedReplies` an item prints, or null:
+ * the item restates one of the source's questions word for word and no
+ * other ("one item per question, each restating only its own"). An item
+ * that prints none of them, or two, is read against the whole answer.
+ */
+export function listedReply(unit, question) {
+  const listed = listedReplies(unit);
+  if (!listed) return null;
+  const said = new Set(sentencesOf(question).map(questionWords));
+  const printed = listed.questions.flatMap((own, index) => (said.has(questionWords(own)) ? [index] : []));
+  return printed.length === 1 ? listed.replies[printed[0]] : null;
+}
+
+/**
+ * The one unit answered by a list (`listedReplies`) whose own words an item
+ * prints — everything the source says before its first question, and one of
+ * its questions — or null. "Suppose you add two vectors A and B. What is the
+ * minimum magnitude?" is too little of a four-question stem for `unitScore`,
+ * and its key was compared with nothing (2.1).
+ */
+function listedUnit(question, units) {
+  const said = new Set(sentencesOf(question).map(questionWords));
+  const found = units.filter((unit) => {
+    if (listedReply(unit, question) === null) return false;
+    const sentences = sentencesOf(unit.stem);
+    const lead = sentences.slice(0, sentences.findIndex((sentence) => sentence.endsWith('?')));
+    return lead.length > 0 && lead.every((sentence) => said.has(questionWords(sentence)));
+  });
+  return found.length === 1 ? found[0] : null;
+}
+
+/** The symbol an item's closing asks the direction angle of ("the direction angle of $\\vec{\\mathbf{G}}$" → `G`), or null. */
+export function angleOfAsked(closing) {
+  const match = /\bangle of (?:the )?(?:[a-z]+ )?\$([^$]+)\$/i.exec(String(closing ?? ''));
+  return match ? symbolName(match[1]) : null;
+}
 
 /**
  * The quantities of `quantities` (`measuredQuantities`) an item with a
@@ -2889,13 +3006,22 @@ export function askedMeasures(quantities, question) {
     if (entry.kind === 'number') return [entry];
     // A vector along one line, on a unit vector the stem names (û).
     if (entry.kind === 'vector' && entry.basis.length === 1 && !AXES.includes(entry.basis[0])) {
-      return [{ ...entry, kind: 'number', numeral: [...entry.components.values()][0], direction: null, along: true }];
+      return [{ ...entry, kind: 'number', numeral: [...entry.components.values()][0], direction: null, along: entry.basis[0] }];
     }
     return [];
   });
   const narrowed = (list, test) => { const kept = list.filter(test); return kept.length ? kept : list; };
   const axis = componentAsked(closing);
-  let left = all;
+  // "… as a number of meters times û": the signed number and no other. Any
+  // other closing asks the bare distance printed beside it, where one is.
+  const along = alongAsked(question);
+  let left = along ? all.filter((entry) => entry.along === along.basis) : narrowed(all, (entry) => !entry.along);
+  // A polar point's radial or angle coordinate ("A(2√5 m, 1.647π)").
+  const polar = polarAsked(closing);
+  if (polar !== null) {
+    left = quantities.filter((entry) => entry.kind === 'point' && entry.members.length === 2 && entry.members.every((member) => member.numeral) && ['rad1', '°1'].includes(entry.members[1].unit))
+      .map((entry) => ({ ...entry, kind: 'number', ...entry.members[polar], direction: null, point: true }));
+  }
   if (axis) {
     const at = 'xyz'.indexOf(axis);
     const labelled = all.filter((entry) => new RegExp(`_(?:\\d?${axis}|${axis}\\d?|[A-Za-z]*,${axis})$`).test(entry.label ?? ''));
@@ -2906,9 +3032,18 @@ export function askedMeasures(quantities, question) {
     const parts = labelled.length ? labelled : [...vectors, ...points];
     if (parts.length) left = parts;
   }
+  // "The direction angle of G" is θ_G, never the G of "G = 28.2 cm, θ_G =
+  // 291°"; where the source labels no θ_G, it is the angle with no other
+  // vector's name on it.
+  const angleOf = axis || polar !== null ? null : angleOfAsked(closing);
+  if (angleOf) {
+    const own = left.filter((entry) => entry.label === `\\theta_${angleOf}`);
+    const bare = left.filter((entry) => ['°1', 'rad1'].includes(entry.unit) && (!entry.label || entry.label === '\\theta'));
+    if (own.length || bare.length) left = own.length ? own : bare;
+  }
   const named = left.filter((entry) => namesSymbol(closing, entry.label));
   if (named.length) left = named;
-  else if (!axis) {
+  else if (!axis && polar === null) {
     if (/\bmagnitudes?\b/i.test(closing)) left = narrowed(left, (entry) => !entry.along && entry.unit !== '°1');
     else if (/\b(?:direction|angle)\b/i.test(closing)) left = narrowed(left, (entry) => entry.unit === '°1' || entry.unit === 'rad1');
   }

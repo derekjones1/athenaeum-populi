@@ -250,6 +250,20 @@ const REPRESENTATIVE_PAGES = [
     // instead, which the project's colorScheme setting exercises directly.
     standalone: true,
   },
+  {
+    // Physics 1's shapes: vector notation with arrows and hats, boxed
+    // equations, ruler-and-protractor fill-ins (`drawn`), a follow-up item.
+    name: 'physics section (vectors, boxed equations, drawn fill-ins, follow-up)',
+    path: '/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors/',
+  },
+  {
+    // Vector fill-ins with the typing line above the first, polar
+    // coordinates, worked examples with run-in parts.
+    name: 'physics section (vector fill-ins, typing line, polar coordinates)',
+    path:
+      '/physical-sciences/physics-1/02-vectors/' +
+      '02-coordinate-systems-and-components-of-a-vector/',
+  },
 ];
 
 function currentTheme(testInfo) {

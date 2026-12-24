@@ -48,6 +48,8 @@ const DEFECTS = [
   ['punctuation inside inline math', 'by $D$ or', 'by $D,$ or', /ends with its sentence's punctuation/],
   ['a self-check with no checkpoints', '===CHECKS===\nnames a vector quantity\nstates its magnitude, its unit, and its direction\n', '', /requires rubric checkpoints/],
   ['a Practice heading that keeps the objective\'s period', '### Describe the difference between vector and scalar quantities', '### Describe the difference between vector and scalar quantities.', /ends with a period/],
+  ['a footer with another license', '[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)', '[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)', /this page's book is licensed under \[CC BY-NC-SA 4\.0\]/],
+  ['a key term set as a definition list', '- **scalar quantity** — quantity that', '**scalar quantity**\n: quantity that', /Key terms: .* is no entry of the list/],
 ];
 
 for (const [name, sound, defect, message] of DEFECTS) {

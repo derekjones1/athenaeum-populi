@@ -9,8 +9,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
-  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, askedMeasures, closingMeasure, keyedUnits, letteredAnswer,
-  measuredQuantities, owedMeasures, sameMeasure, sequentialParts, twoMeasures, unitPrint, workedExampleUnits, workedExamples,
+  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, askedMeasures, closingMeasure, exactCoordinate, keyedUnits, letteredAnswer,
+  measuredQuantities, owedMeasures, sameMeasure, sequentialParts, twoMeasures, unitPrint, workedExampleUnits, workedExamples, angleOfAsked, listedReplies, listedReply, unitFor,
 } from './keyed-units.mjs';
 
 const modules = new URL('../../sources/openstax/osbooks-university-physics-bundle/modules/', import.meta.url).pathname;
@@ -52,6 +52,35 @@ test('2.2: a Check Your Understanding note is a unit by its exercise id, its vec
   assert.deepEqual(quantities(units.get('fs-id1167132502120')), ['5.83 cm', '211 °']);
   assert.deepEqual(quantities(units.get('fs-id1167128919148')), ['35.2 m/s', '126.7 km/h']);
   assert.equal([...units.values()].filter((unit) => unit.cls === CHECK_UNDERSTANDING_CLASS).length, 4);
+});
+
+test('9.1: parts set as a lettered list are parts, each with its own answer (printed 19)', pinned, () => {
+  const units = keyedOf('m58318');
+  assert.ok(!units.has('fs-id1167132331463'), 'the exercise is no longer one unit with no question in it');
+  const [a, b] = ['(a)', '(b)'].map((label) => units.get(`fs-id1167132331463${label}`));
+  assert.match(a.lead, /^A skater of mass 40 kg .* smooth surface\.$/);
+  assert.equal(a.partText, 'Find the momentum of the box with respect to the floor.');
+  assert.equal(b.partText, 'Find the momentum of the box with respect to the floor after she puts the box down on the frictionless skating surface.');
+  assert.deepEqual([a.answer, b.answer], ['magnitude: 25 kg · m/s', 'same as a.']);
+  assert.deepEqual(quantities(a), ['25 kg·m/s']);
+});
+
+test('a lettered list in a stem: its closing, its image, and the lists that are not read', () => {
+  const module = (stem, solution = 'a. 4 m; b. 5 m') => `<document xmlns="http://cnx.rice.edu/cnxml"><metadata/><content><section class="review-problems"><exercise id="x"><problem>${stem}</problem><solution><para>${solution}</para></solution></exercise></section></content></document>`;
+  const list = (attributes) => `<list ${attributes}><item>Find the height.</item><item>Find the width.</item></list>`;
+  const lettered = 'list-type="enumerated" number-style="lower-alpha"';
+  const read = (stem) => keyedUnits(module(stem));
+  // A paragraph after the list is the closing, no words of part (b) (9.114's Challenge Problem).
+  const closed = read(`<para>A box is dropped.</para><media><image src="Box.jpg"/></media>${list(lettered)}<para>Neglect the air.</para>`);
+  assert.deepEqual(closed.map((unit) => [unit.id, unit.partText, unit.answer]), [['x(a)', 'Find the height.', '4 m'], ['x(b)', 'Find the width.', '5 m']]);
+  assert.match(closed[1].stem, /Find the width\. Neglect the air\.$/);
+  // The list inside the paragraph reads the same.
+  assert.deepEqual(read(`<para>A box is dropped. ${list(lettered)}</para>`).map((unit) => unit.id), ['x(a)', 'x(b)']);
+  // A bulleted or numbered list letters nothing, and stays out of the stem.
+  for (const other of ['list-type="bulleted"', 'list-type="enumerated" number-style="arabic"', 'list-type="enumerated"']) {
+    const units = read(`<para>A box is dropped.</para>${list(other)}`);
+    assert.deepEqual(units.map((unit) => [unit.id, unit.stem]), [['x', 'A box is dropped.']], other);
+  }
 });
 
 test('2.1: magnitude, direction, and compass components, and what a parenthesis only restates', pinned, () => {
@@ -108,6 +137,14 @@ test('the closing sentence tells the quantities of one answer apart', () => {
   assert.deepEqual(asked(vector, 'Enter the $y$-component, in centimeters.'), ['−3.0']);
 });
 
+test('a coordinate printed as a radical or a multiple of π has its value', () => {
+  const value = (member) => { const read = exactCoordinate(member); return read && [Number(`${read.numeral.negative ? '-' : ''}${read.numeral.mantissa}e${read.numeral.exponent}`).toFixed(4), read.unit, read.numeral.printed]; };
+  assert.deepEqual(value('2 \\sqrt{5} \\text{m}'), ['4.4721', 'm1', '2√5']);
+  assert.deepEqual(value('1.647 \\pi'), ['5.1742', 'rad1', '1.647π']);
+  assert.deepEqual(value('-\\pi'), ['-3.1416', 'rad1', '−π']);
+  for (const other of ['2 \\sqrt{g h}', '\\pi r', '3', '\\theta']) assert.equal(exactCoordinate(other), null, other);
+});
+
 test('units are read as an author writes them, and one value in two units is one quantity', () => {
   for (const [written, unit] of [['meters per second', 'm/s'], ['m/s²', 'm/s²'], ['$\\text{m/s}^{2}$', 'm/s²'], ['m·s⁻¹', 'm/s'], ['degrees', '°'], ['N·m', 'N·m'], ['kg/(m·s)', 'kg/(m·s)']]) {
     assert.equal(unitPrint(closingMeasure(`Find it. Enter the value in ${written}.`)), unit, written);
@@ -117,4 +154,33 @@ test('units are read as an author writes them, and one value in two units is one
   assert.ok(sameMeasure(first, second));
   assert.equal(twoMeasures(speeds, 'What is the speed in m/s and in km/h?').length, 2);
   assert.deepEqual(twoMeasures(speeds, 'What is the speed?'), []);
+});
+
+test('2.1: a list of words answers a stem\'s questions one by one, and a list of quantities is none', pinned, () => {
+  const units = keyedOf('m58277');
+  const add = units.get('fs-id1167132352997');
+  assert.deepEqual(listedReplies(add).replies, ['parallel', 'sum of magnitudes', 'antiparallel', 'zero']);
+  const lead = 'Suppose you add two vectors $\\vec{\\mathbf{A}}$ and $\\vec{\\mathbf{B}}$.';
+  const smallest = `${lead} What is the minimum magnitude? Enter the minimum magnitude in terms of $A$ and $B$.`;
+  assert.equal(listedReply(add, smallest), 'zero');
+  assert.equal(unitFor(smallest, [...units.values()], { type: 'fillin' })?.id, add.id);
+  // Without the stem's own opening the question names no exercise.
+  assert.equal(unitFor('What is the minimum magnitude? Enter it.', [...units.values()], { type: 'fillin' }), null);
+  // Two of its questions, or none in its words: no one reply.
+  assert.equal(listedReply(add, `${lead} What is the maximum magnitude? What is the minimum magnitude?`), null);
+  assert.equal(listedReply(add, `${lead} How small can the resultant be?`), null);
+  assert.equal(listedReplies(units.get('fs-id1167132473641')), null, '16 m; D = −16 m û');
+  assert.equal(listedReplies(units.get('fs-id1167132559167')), null, '30.8 m, 35.7° west of north');
+});
+
+test('2.1: "the direction angle of G" is θ_G, and the magnitude of G is G', pinned, () => {
+  const quantitiesOf = measuredQuantities(keyedOf('m58277').get('fs-id1167132487194').measured);
+  const left = (closing) => askedMeasures(quantitiesOf, closing).left.map(said);
+  assert.equal(angleOfAsked('Enter the direction angle of $\\vec{\\mathbf{G}}$ in degrees.'), 'G');
+  assert.equal(angleOfAsked('Enter the angle in degrees, measured west of north.'), null);
+  assert.deepEqual(left('Enter the direction angle of $\\vec{\\mathbf{G}}$ in degrees.'), left('Enter the angle $\\theta_G$ in degrees.'));
+  assert.match(left('Enter the direction angle of $\\vec{\\mathbf{G}}$ in degrees.').join(), /291/);
+  assert.match(left('Enter the magnitude of $\\vec{\\mathbf{G}}$ in centimeters.').join(), /^(?!.*291).*28\.2/);
+  // One vector's angle is never another's.
+  assert.doesNotMatch(left('Enter the direction angle of $\\vec{\\mathbf{H}}$.').join(), /28\.2/);
 });

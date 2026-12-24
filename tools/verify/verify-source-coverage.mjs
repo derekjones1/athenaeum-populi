@@ -123,7 +123,7 @@ import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
   CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, askedMeasures, closingMeasure, componentAsked, measuredQuantities, owedMeasures, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unlinked,
 } from '../lib/keyed-units.mjs';
-import { ASKS_YES_NO, JUDGED_VERBS, MATCH_FLOOR, REAGENT_ADDED, answerEquations, judgedVerdict, askedClosing, askedQuestionOf, ionsNamedInWords, keyMembers, keyNumeral, lawsForReaction, questionReplies, sameNumeral, sourceMassActions, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
+import { ASKS_YES_NO, JUDGED_VERBS, MATCH_FLOOR, REAGENT_ADDED, answerEquations, judgedVerdict, askedClosing, askedQuestionOf, atOtherFigures, declaredFigures, ionsNamedInWords, keyMembers, keyNumeral, lawsForReaction, questionReplies, sameNumeral, sourceMassActions, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
 
 export { KEYED_ONLY_BOOKS, plain, sequentialParts };
 
@@ -564,7 +564,12 @@ export function sourceExercises(xml) {
   // unit id: a part answered by a drawing alone owes a self-check that shows
   // it (`piecesLacking`).
   const keyed = keyedUnits(document);
-  const answerMedia = new Map(keyed.filter((unit) => unit.answerMedia?.length).map((unit) => [unit.id, unit.answerMedia]));
+  // (A University Physics answer that prints the stem's own figure again owes no drawing.)
+  const stemAlts = new Map(descendants(document, (node) => localName(node) === 'exercise').map((exercise) => [exercise.attributes?.id,
+    descendants(exercise, (node) => localName(node) === 'problem').flatMap((problem) => descendants(problem, (node) => localName(node) === 'media')).map((media) => media.attributes?.alt ?? '')]));
+  const drawn = (unit) => (unit.measured === undefined ? unit.answerMedia ?? []
+    : (unit.answerMedia ?? []).filter((_, at) => !(stemAlts.get(unit.group ?? unit.id) ?? []).some((alt) => sameFigureAlt(alt, unit.answerAlts?.[at]))));
+  const answerMedia = new Map(keyed.filter((unit) => drawn(unit).length).map((unit) => [unit.id, drawn(unit)]));
   // A University Physics unit's measured answer, by unit id (`quantitiesLacking`).
   const measured = new Map(keyed.filter((unit) => unit.measured !== undefined).map((unit) => [unit.id, unit.measured]));
   return { exercises: found, checkQuestions, answerMedia, ...(measured.size ? { measured } : {}) };
@@ -1293,6 +1298,22 @@ const measurePrint = (entry) => [
   entry.unit ? unitPrint(entry.unit) : '', entry.direction ?? '',
 ].filter(Boolean).join(' ');
 
+/**
+ * Whether the CNXML descriptions of two images are of one figure: word for
+ * word the same, or but for one letter that names a quantity. 2.2's Problem
+ * 37 prints its stem's five vectors again in the answer, the fifth named F
+ * for the stem's E (Physics 1 pilot, December 23, 2026).
+ */
+export function sameFigureAlt(one, other) {
+  const [a, b] = [one, other].map((alt) => String(alt ?? '').trim().split(/\s+/));
+  if (a.length < 12 || a.length !== b.length) return false;
+  const apart = a.map((word, at) => [word, b[at]]).filter(([x, y]) => x !== y);
+  return apart.length <= 1 && apart.flat().every((word) => /^[A-Z]$/.test(word));
+}
+
+/** A key that is one printed number, at its figures or at others ("1.9" for "1.94 km"): what the figures should be is the keys gate's to say. */
+const keysNumeral = (printed, key, item) => sameNumeral(printed, key) || atOtherFigures(printed, key, declaredFigures(item.form));
+
 const unsigned = (numeral) => ({ ...numeral, negative: false });
 
 /**
@@ -1305,20 +1326,20 @@ const unsigned = (numeral) => ({ ...numeral, negative: false });
  * apart by the key; whether a key is RIGHT is the keys gate's to say.
  */
 function carriesMeasure(entry, measured, item) {
-  const sameEntry = (other) => other.label === entry.label && other.unit === entry.unit && other.direction === entry.direction
+  const sameEntry = (other) => other.label === entry.label && other.unit === entry.unit && (other.direction ?? null) === (entry.direction ?? null)
     && (entry.kind === 'vector' ? Boolean(other.along) : sameNumeral(other.numeral, entry.numeral));
   if (item.type === 'fillin') {
     if (entry.kind === 'vector') {
       const members = keyMembers(item.answer)?.members.map((member) => keyNumeral(member));
       if (members?.every(Boolean)) return members.every((member, at) => {
         const theirs = vectorComponent(entry, at);
-        return theirs ? sameNumeral(theirs, member) : member.mantissa === 0n;
+        return theirs ? keysNumeral(theirs, member, item) : member.mantissa === 0n;
       });
     }
     const { left } = askedMeasures(measuredQuantities(measured), item.question);
     const key = keyNumeral(item.answer);
     const asked = left.filter(sameEntry);
-    return asked.length > 0 && (new Set(left.map(measurePrint)).size === 1 || (key !== null && asked.some((other) => sameNumeral(other.numeral, key))));
+    return asked.length > 0 && (new Set(left.map(measurePrint)).size === 1 || (key !== null && asked.some((other) => keysNumeral(other.numeral, key, item))));
   }
   const said = item.type === 'selfcheck' ? item.model : item.type === 'multiplechoice' ? item.options.join(' ; ') : '';
   const printed = printedNumerals(texAsText(said));
@@ -1328,7 +1349,7 @@ function carriesMeasure(entry, measured, item) {
 
 /** Whether a vector is carried as one fill-in per component, each closing with the one it asks. */
 const carriesComponents = (entry, items) => entry.kind === 'vector' && [...entry.components].every(([axis, numeral]) => items.some((item) => item.type === 'fillin'
-  && componentAsked(askedClosing(item.question)) === { i: 'x', j: 'y', k: 'z' }[axis] && keyNumeral(item.answer) && sameNumeral(keyNumeral(item.answer), numeral)));
+  && componentAsked(askedClosing(item.question)) === { i: 'x', j: 'y', k: 'z' }[axis] && keyNumeral(item.answer) && keysNumeral(numeral, keyNumeral(item.answer), item)));
 
 /* ---- unit-cancel strokes ------------------------------------------------ */
 

@@ -389,7 +389,25 @@ function compareAtPlaces(response, key, { places, lastDigit = 0 }) {
   return { verdict: 'incorrect' };
 }
 
-function compareAtKeyPrecision(response, key, { figures, lastDigit = 0 }) {
+/**
+ * A value measured on the learner's own drawing (`drawn`): the question names
+ * the PLACE, so the response is compared at the key's last place and its
+ * count of figures is never asked. Written to that place or a coarser one it
+ * is right or wrong by its value (`40` for 36 is wrong, `7` for 7.0 right);
+ * written finer, and rounding into the allowance, it is `too-many`.
+ */
+function compareDrawn(response, key, { figures, lastDigit = 0 }) {
+  if (key.mantissa === 0n || response.mantissa === 0n) return { verdict: 'incorrect' };
+  const place = lastFigureExponent(key, figures);
+  const finer = response.exponent < place;
+  const readings = finer ? [false, true].map((halfEven) => roundToPlace(response, place, { halfEven })) : [response];
+  const inside = (units) => readings.some((numeral) => within(numeral, key, units, Math.min(place, numeral.exponent)));
+  if (inside(lastDigit)) return finer ? { verdict: 'form', reason: 'too-many' } : { verdict: 'correct' };
+  return inside(lastDigit + nearUnits(figures)) ? { verdict: 'incorrect', reason: 'near' } : { verdict: 'incorrect' };
+}
+
+function compareAtKeyPrecision(response, key, { figures, lastDigit = 0, drawn = false }) {
+  if (drawn) return compareDrawn(response, key, { figures, lastDigit });
   if (key.mantissa === 0n || response.mantissa === 0n) return { verdict: 'incorrect' };
   const rules = [false, true];
 

@@ -21,6 +21,7 @@ import { parseSortbinsConfig } from '../../assets/js/lib/text/check-sortbins.mjs
 // engine has already accepted.
 import { buildFigure, buildGraph, buildNumberLine, buildSpace } from '../../assets/js/lib/math/graph-core.mjs';
 import { measureTextWidth } from '../../assets/js/lib/math/text-metrics.mjs';
+import { footerLicense } from './footer-license.mjs';
 
 const APFIGURE_BUILDERS = Object.freeze({
   graph: buildGraph, numberline: buildNumberLine, figure: buildFigure, space: buildSpace,
@@ -478,10 +479,11 @@ export const BOOK_RULES = Object.freeze({
   'physical-sciences/chemistry': {
     knowledgeCheck: { perSection: { min: 2, max: 3 }, autoGraded: 1, fillins: true },
   },
-  // University Physics Volume 1: the practice floor stays on `default` until
-  // the pilot measures what the keyed pool supports (docs/subjects/physics.md,
-  // "Open decisions", 1), and the Knowledge Check quota is Chemistry's until
-  // block 1 is authored (decision 5).
+  // University Physics Volume 1: the practice floor is the `default` profile's,
+  // which the pilot (Sections 2.1 and 2.2, December 23, 2026) met with the
+  // keyed items and seven fillers (docs/subjects/physics.md, "The practice
+  // floor and fillers"). The Knowledge Check quota is Chemistry's until block
+  // 1 is authored ("Decided", 7).
   'physical-sciences/physics-1': {
     knowledgeCheck: { perSection: { min: 2, max: 3 }, autoGraded: 1, fillins: true },
   },
@@ -4364,6 +4366,11 @@ export function lintHugo(src, filename = '', options = {}) {
       }
     }
   }
+
+  // ---- attribution footer: the book's own license --------------------------
+  // The name and the address the source lock gives for the page's book
+  // (footer-license.mjs, December 23, 2026).
+  for (const hit of footerLicense(mediaSrc, filename)) err(hit.index, hit.message);
 
   // ---- Knowledge Check page rule -------------------------------------------
   if (isKnowledgeCheck) {

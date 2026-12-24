@@ -11,6 +11,10 @@
  * form. Source-only replay let `\tfrac12+\tfrac14+…` grade 'invalid' while
  * the same sum typed into the field graded 'correct'.
  *
+ * A measured item (`sig-figs:<n>`, `decimal-places:<n>`) has each number of
+ * its stem replayed once more, written at the key's figure count
+ * (`restatedNumbers`): 13.0 typed as 13.
+ *
  * NOT replayed — ONE class, counted and reported, never silent:
  *
  *   · form-rejected SPANS, where the exercise's own answerForm refuses the
@@ -73,7 +77,8 @@ import { availableParallelism } from 'node:os';
 import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { walkMarkdown, mathSpans, shortcodes } from '../lib/content.mjs';
-import { checkAnswer, checkFormAsGraded, describeFormFeedback } from '../../assets/js/lib/math/check-answer.mjs';
+import { checkAnswer, checkFormAsGraded, describeFormFeedback, stemNumerals } from '../../assets/js/lib/math/check-answer.mjs';
+import { lastFigureExponent, roundToFigures, roundToPlace } from '../../assets/js/lib/math/significant-figures.mjs';
 import { checkText } from '../../assets/js/lib/text/check-text.mjs';
 import { plainStateSymbols } from '../lib/keyed-units.mjs';
 import { originPath } from '../source/calculus-shared.mjs';
@@ -178,11 +183,14 @@ export function chemSpans(printedQuestion, form) {
  * of 40, the stem's 37 °C earned "That value is right — now round it to 1
  * significant figure" (Chemistry 2e 12.5): not passable, and still a tell.
  * The grader refuses it given the question (stemEcho), as the field gives
- * it; this is the reading from outside, over the gate's own spans. Two
+ * it; this is the reading from outside, over the gate's own spans. Three
  * things are not tells: a calculation the stem prints, typed back unfinished
  * (1.5's "628 × 342"), and an item that declares `stem-value`, whose stem
  * prints the value to be rounded (the lint refuses the token where no stem
- * number is that value).
+ * number is that value); and one number typed where the answer is a vector,
+ * which earns "That is a number, and the answer is a vector" whatever its
+ * value, so that nothing is told of the value (Physics 1's pilot, December
+ * 23, 2026).
  */
 export function tellsOnStem(spelling, params, question = params.question) {
   const form = params.answerForm || '';
@@ -194,7 +202,54 @@ export function tellsOnStem(spelling, params, question = params.question) {
   // A series, an integral, a limit or a derivative the stem prints, typed
   // back unworked, is the same: not a tell (\iint_S E·dS in Calculus Volume 3
   // §6.8, December 23, 2026).
-  return /finish the calculation|still asks for the /.test(sentence) ? null : sentence;
+  return /finish the calculation|still asks for the |^That is a number, and the answer is a vector/.test(sentence) ? null : sentence;
+}
+
+/**
+ * Every number a measured item's stem prints (`stemNumerals`: in prose or
+ * inside its math), written at the key's own figure count — `sig-figs:<n>`
+ * figures, or `decimal-places:<n>` places — as `{ printed, typed }`, where
+ * that writing is not the printed one. A stem's 13.0 km graded `form` as
+ * printed, and `13` graded `correct` against a key of 14 under `last-digit:1`
+ * (Physics 1's pilot, December 23, 2026). A tie gives both its roundings. []
+ * for an item with no figure count, for a zero, and for one that declares
+ * `stem-value`: there the stem prints the value to be rounded. An item
+ * measured on a drawing (`drawn`) is graded at its key's last PLACE, whatever
+ * count of figures the response shows, so with its `key` a stem's number is
+ * written to that place: 50 km beside a key of 7.3 is tried as 50.0, and
+ * 13.0 km beside a key of 65 as 13.
+ */
+export function restatedNumbers(question, form, key) {
+  const [measured] = /(?:^|\s)drawn(?:\s|$)/.test(form || '') && key !== undefined ? stemNumerals(key) : [];
+  const count = /(?:^|\s)sig-figs:(\d)/.exec(form || '');
+  const figures = measured ? null : count;
+  const places = measured && count ? [null, -lastFigureExponent(measured, Number(count[1]))] : /(?:^|\s)decimal-places:(\d)/.exec(form || '');
+  if ((!figures && !places) || /(?:^|\s)stem-value(?:\s|$)/.test(form)) return [];
+  const pairs = new Map();
+  for (const numeral of stemNumerals(question)) {
+    if (numeral.mantissa === 0n) continue;
+    const printed = `${numeral.negative ? '-' : ''}${numeral.written.replace(/^[+-]/, '').replace(/\s+/g, '')}`;
+    for (const halfEven of [false, true]) {
+      const rounded = figures ? roundToFigures(numeral, Number(figures[1]), { halfEven }) : roundToPlace(numeral, -Number(places[1]), { halfEven });
+      const typed = written({ ...padded(rounded, figures ? Number(figures[1]) : null, places ? Number(places[1]) : null), negative: numeral.negative }, numeral.scientific);
+      if (typed !== printed) pairs.set(`${printed}|${typed}`, { printed, typed });
+    }
+  }
+  return [...pairs.values()];
+}
+/** A magnitude with the zeros its figure count or its places ask: 7 at two figures is 7.0. */
+function padded({ mantissa, exponent }, figures, places) {
+  const short = figures !== null ? figures - mantissa.toString().length : exponent + places;
+  return short > 0 ? { mantissa: mantissa * 10n ** BigInt(short), exponent: exponent - short } : { mantissa, exponent };
+}
+/** A numeral as a learner types it, in scientific notation where the stem is. */
+function written({ negative, mantissa, exponent }, scientific) {
+  const digits = mantissa.toString();
+  const sign = negative ? '-' : '';
+  if (scientific) return `${sign}${digits[0]}${digits.length > 1 ? `.${digits.slice(1)}` : ''}\\times10^{${exponent + digits.length - 1}}`;
+  if (exponent >= 0) return `${sign}${digits}${'0'.repeat(exponent)}`;
+  const whole = digits.padStart(1 - exponent, '0');
+  return `${sign}${whole.slice(0, exponent)}.${whole.slice(exponent)}`;
 }
 
 /**
@@ -231,6 +286,11 @@ export const withoutOutcomeLegend = (question) => [OUTCOME_LEGEND, RADIUS_LEGEND
   .reduce((text, sentence) => text.split(sentence).join(''), String(question ?? '')).trimEnd();
 
 export const SOUND_COINCIDENCES = [
+  // Three Chemistry items found when a stem's numbers were first typed at the
+  // key's figure count (Physics 1's pilot, December 23, 2026). Ruled sound.
+  ['content/physical-sciences/chemistry/05-thermochemistry/03-enthalpy.md', 'Calculate the enthalpy of solution ($\\Delta H$ for the dissolution) per mole of NH₄NO₃', '24.9', 'the key 26 kJ/mol carries last-digit:1 for the molar-mass route (the temperature change has two figures, and the routes give 25.5 to 26.4), so 25 is inside the allowance on its own merits; the stem’s 24.9 is a temperature in °C that rounds to it by chance'],
+  ['content/physical-sciences/chemistry/12-kinetics/05-collision-theory.md', 'An elevated level of the enzyme alkaline phosphatase (ALP)', '37', 'the key 40 kJ/mol has one significant figure, and at one figure no form parts it from the stem’s 37 °C written to one figure, 40'],
+  ['content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md', 'What is the solubility of aluminum hydroxide in a buffer', '0.100', 'the key 0.1 mol/L has one significant figure, and at one figure no form parts it from the stem’s 0.100 M written to one figure, 0.1'],
   ["content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md", "Find the $99\\text{th}$ derivative at $x=0$ of $f(x)=(1+x^4)^{25}.$", "x=0", "a coincidence of the source's numbers: the Maclaurin series of (1+x^4)^25 holds only powers x^(4k), so the coefficient of x^99 and with it the 99th derivative at 0 is 0, the point the stem names"],
   ["content/math/calculus-volume-1/03-derivatives/01-defining-the-derivative.md", "Use the limit definition of derivative to show that the derivative does not exist at $x=1$ for $f(x)=\\begin{cases}1,&x<1\\\\x,&x\\ge1\\end{cases}.$ Find the limit of $\\tfrac{f(x)-f(1)}{x-1}$ as $x$ approaches $1$ from the right.", "x=1", "a coincidence of the source's numbers: for x > 1 the quotient (x - 1)/(x - 1) is 1, so the right-hand limit equals the point x = 1 the stem names as a number (source exercise 43); the left-hand limit beside it is 0"],
   ["content/math/calculus-volume-1/03-derivatives/01-defining-the-derivative.md", "Use the limit definition of derivative to show that the derivative does not exist at $x=1$ for $f(x)=\\begin{cases}1,&x<1\\\\x,&x\\ge1\\end{cases}.$ Find the limit of $\\tfrac{f(x)-f(1)}{x-1}$ as $x$ approaches $1$ from the right.", "1", "a coincidence of the source's numbers: for x > 1 the quotient (x - 1)/(x - 1) is 1, so the right-hand limit equals the point x = 1 the stem names as a number (source exercise 43); the left-hand limit beside it is 0"],
@@ -318,6 +378,7 @@ export const SOUND_COINCIDENCES = [
   ['content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md', 'Assuming that no equilibria other than dissolution are involved, calculate the concentration of all solute species in the following solution of a salt in contact with a solution containing a common ion. State whether or not it is appropriate to neglect the changes in the initial concentrations of the common ions. BaF₂(*s*) in 0.313 *M* KF. (Solubility products are in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).) Enter the equilibrium concentration of F⁻ in mol/L.', '0.313', 'a common ion the dissolution does not change at the key\'s figures: 0.313 + 2(2.4 × 10⁻⁴) = 0.3135 is 0.313 at the stem\'s thousandths (source exercise fs-idp14499248(b), keyed [F⁻] = 0.313 M)'],
   ['content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md', 'Assuming that no equilibria other than dissolution are involved, calculate the concentration of all solute species in the following solution of a salt in contact with a solution containing a common ion. Show that changes in the initial concentrations of the common ions can be neglected. CaF₂(*s*) in 0.00133 *M* KF. (Solubility products are in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).) Enter the equilibrium concentration of F⁻ in mol/L.', '0.00133', 'the method the stem directs: "Show that changes in the initial concentrations of the common ions can be neglected", so the common ion\'s concentration is the stem\'s 0.00133 M (source exercise fs-idp14208112(b), printed 0.0013); adding the dissolved fluoride, 0.00133 + 2(2.3 × 10⁻⁵), would give 0.00138, the change the part asks the learner to neglect (ruled December 1, 2026)'],
   ["content/math/calculus-volume-2/04-introduction-to-differential-equations/02-direction-fields-and-numerical-methods.md", "Use Euler\u2019s Method to compute an approximate solution to the initial-value problem $y'=ty,$ $y(0)=2$ at $t=1.$ Compute using $h=1.$", "y(0)=2", "a coincidence of the source's numbers: one Euler step of h = 1 from t = 0 adds h·t·y = 1·0·2 = 0, so the estimate at t = 1 is the initial value 2 the stem must state"],
+  ['content/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors.md', 'In an attempt to escape a desert island, a castaway builds a raft and sets out to sea. The wind shifts a great deal during the day and he is blown along the following directions: 2.50 km and $45.0^\\circ$ north of west, then 4.70 km and $60.0^\\circ$ south of east, then 1.30 km and $25.0^\\circ$ south of west, then 5.10 km straight east, then 1.70 km and $5.00^\\circ$ east of north, then 7.20 km and $55.0^\\circ$ south of west, and finally 2.80 km and $10.0^\\circ$ north of east. Use a graphical method to find the castaway’s final position relative to the island. Enter the distance', '7.20', 'one leg of the seven is 7.20 km and the distance is 7.3 km: 7.2 is correct by the drawing\'s allowance (`last-digit:2`, a construction that chains seven vectors, run-ruled December 23, 2026), not by the leg (source exercise fs-id1167132674455, printed 7.34 km)'],
 ];
 
 /**
@@ -357,6 +418,7 @@ export const SKIP_KEYS = SKIP_CLASSES.map(({ key }) => key);
 function replayFile(file) {
   const failures = [];
   let replayed = 0;
+  let restated = 0;
   const skipped = Object.fromEntries(SKIP_KEYS.map((c) => [c, 0]));
   const rel = relative('.', file).split('\\').join('/');
   const src = readFileSync(file, 'utf8');
@@ -428,6 +490,19 @@ function replayFile(file) {
       if (graded) replayed += 1;
       else skipped['form-rejected span'] += 1;
     }
+    // The same numbers at the key's figure count, counted apart from the
+    // printed spans: `--min-replayed` is a floor on what a page PRINTS.
+    for (const { printed, typed } of restatedNumbers(q, sc.params.answerForm, answer)) {
+      if ([...exempt].some((span) => span.replace(/\s+/g, '') === printed) || seen.has(typed)) continue;
+      seen.add(typed);
+      restated += 1;
+      try {
+        if (checkAnswer(typed, answer, { mode: sc.params.answerMode, form: sc.params.answerForm, ...graderOptionsFor(rel) }) === 'correct') {
+          const line = src.slice(0, sc.index).split('\n').length;
+          failures.push(`${rel}:${line} accepts its own printed ${JSON.stringify(printed)} typed as ${JSON.stringify(typed)}, at the key's figure count (answer=${JSON.stringify(answer)}, answerForm=${JSON.stringify(sc.params.answerForm)})`);
+        }
+      } catch { /* as above */ }
+    }
   }
   // textin — the word grader (check-text.mjs). There is no per-span
   // extraction to do: a text field is one short phrase, so the whole
@@ -462,7 +537,7 @@ function replayFile(file) {
     }
     replayed += 1;
   }
-  return { replayed, failures, skipped };
+  return { replayed, restated, failures, skipped };
 }
 
 /**
@@ -495,6 +570,7 @@ async function orchestrate({ root, minReplayed }) {
   const workers = Math.max(1, availableParallelism() - 1);
   const failures = [];
   let replayed = 0;
+  let restated = 0;
   const skipped = Object.fromEntries(SKIP_KEYS.map((c) => [c, 0]));
   const queue = [...files];
   const runOne = (file) => new Promise((resolve) => {
@@ -508,6 +584,7 @@ async function orchestrate({ root, minReplayed }) {
         try {
           const result = JSON.parse(stdout);
           replayed += result.replayed;
+          restated += result.restated ?? 0;
           failures.push(...result.failures);
           for (const c of SKIP_KEYS) skipped[c] += result.skipped?.[c] ?? 0;
         } catch {
@@ -538,6 +615,7 @@ async function orchestrate({ root, minReplayed }) {
     .map(({ key }) => `${skipped[key]} ${key}${skipped[key] === 1 ? '' : 's'}`)
     .join(', ');
   console.log(`✓ question-math replay: ${replayed} scalar printed spans replayed across ${files.length} files (source + normalized spellings), none accepted (${SOUND_COINCIDENCES.length} recorded sound coincidences)`);
+  console.log(`  ${restated} number(s) of a measured item's stem replayed again at the key's figure count`);
   console.log(`  not replayed: ${skipReport}`);
   if (minReplayed !== null && replayed < minReplayed) {
     console.error(`✖ replayed ${replayed} spans, below the ${minReplayed} floor — the gate is reading less of the corpus than it used to. Find what stopped being replayed before lowering this.`);

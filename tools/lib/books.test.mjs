@@ -58,6 +58,11 @@ test('the paths, letters, and endings a gate builds from a profile', () => {
   assert.equal(isChapterLanding(PHYSICS), false);
 });
 
+test('a key at other figures than the source\'s is the footer\'s in Physics 1 and a per-item correction in Chemistry', () => {
+  assert.equal(BOOK_PROFILES['physical-sciences/physics-1'].figureDifferences, 'footer');
+  assert.equal(BOOK_PROFILES['physical-sciences/chemistry'].figureDifferences, 'correction');
+});
+
 test('the sections, chapters, and linked files of a book are read from its own tree', () => {
   const physics = BOOK_PROFILES['physical-sciences/physics-1'];
   const tree = mkdtempSync(path.join(tmpdir(), 'books-'));

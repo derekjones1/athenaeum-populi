@@ -235,6 +235,28 @@ export function variantWidths(sourceWidth) {
   return [...new Set(TARGET_WIDTHS.map((w) => Math.min(w, sourceWidth)))].sort((a, b) => a - b);
 }
 
+/** The height of a variant `targetWidth` wide: the source's proportion, to the nearest pixel. */
+export function variantHeight({ width, height }, targetWidth) {
+  return Math.max(1, Math.round((height * targetWidth) / width));
+}
+
+/**
+ * One variant: sips resamples (or, at native width, just converts) to PNG;
+ * cwebp encodes. Going through PNG keeps cwebp's input uniform (it does not
+ * read GIF) and costs nothing at these sizes.
+ *
+ * Both sides are given. `--resampleWidth` alone keeps the proportion exactly,
+ * so a height of 313.9 is drawn into 314 rows with a sliver of nothing above
+ * and below, and the first and last rows come out darker than the picture:
+ * gray lines at 243 on the white of University Physics Figure 2.8 (FishTrip,
+ * 971 × 381; December 23, 2026). It shows only where the height is rounded
+ * up. Files vendored before that day were not encoded again.
+ */
+export function encodeVariant(sourceFile, size, targetWidth, resized, out) {
+  execFileSync('sips', ['--resampleHeightWidth', String(variantHeight(size, targetWidth)), String(targetWidth), '-s', 'format', 'png', sourceFile, '--out', resized], { stdio: 'ignore' });
+  execFileSync('cwebp', ['-quiet', '-q', String(WEBP_QUALITY), resized, '-o', out], { stdio: 'ignore' });
+}
+
 /** Whether a decoded PAM image (`dwebp -pam`) has any pixel with alpha below
  * 255. A PAM without an alpha channel (DEPTH 3) is opaque by construction. */
 export function pamHasTransparency(buffer) {
@@ -463,11 +485,7 @@ function main(argv) {
       for (const targetWidth of variantWidths(width)) {
         const file = `${stem}-${targetWidth}.webp`;
         const resized = path.join(work, `${stem}-${targetWidth}.png`);
-        // sips resamples (or, at native width, just converts) to PNG; cwebp
-        // encodes. Going through PNG keeps cwebp's input uniform (it does not
-        // read GIF) and costs nothing at these sizes.
-        execFileSync('sips', ['--resampleWidth', String(targetWidth), '-s', 'format', 'png', sourceFile, '--out', resized], { stdio: 'ignore' });
-        execFileSync('cwebp', ['-quiet', '-q', String(WEBP_QUALITY), resized, '-o', path.join(outDir, file)], { stdio: 'ignore' });
+        encodeVariant(sourceFile, { width, height }, targetWidth, resized, path.join(outDir, file));
         const dims = sipsDimensions(path.join(outDir, file));
         variants.push({ width: dims.width, height: dims.height, file });
       }

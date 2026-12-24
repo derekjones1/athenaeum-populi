@@ -90,11 +90,8 @@ The resultant of $\vec{\mathbf{A}}$ and $\vec{\mathbf{B}}$ is $\vec{\mathbf{R}} 
 
 ## Key terms
 
-**scalar quantity**
-: a quantity that can be specified completely by a single number with an appropriate physical unit
-
-**vector quantity**
-: a physical quantity described by a mathematical vector, that is, by specifying both its magnitude and its direction
+- **scalar quantity** — quantity that can be specified completely by a single number with an appropriate physical unit.
+- **vector quantity** — physical quantity described by a mathematical vector, that is, by specifying both its magnitude and its direction.
 
 ## Practice
 
@@ -110,7 +107,7 @@ scalar
 {{< /multiplechoice >}}
 
 {{< selfcheck question="Give a specific example of a vector, stating its magnitude, units, and direction." hint="Choose a quantity that is not fully described until you say which way it points." >}}
-Answers may vary. A good answer names a vector quantity and states its magnitude, its unit, and its direction. Sample answer: a displacement of 5 m to the north.
+A good answer names a vector quantity and states its magnitude, its unit, and its direction. Sample answer: a displacement of 5 m to the north. Answers may vary.
 ===CHECKS===
 names a vector quantity
 states its magnitude, its unit, and its direction
@@ -127,4 +124,4 @@ states its magnitude, its unit, and its direction
 
 ---
 
-<small>This section is adapted from [University Physics Volume 1, Section 2.1: Scalars and Vectors](https://openstax.org/books/university-physics-volume-1/pages/2-1-scalars-and-vectors) by William Moebs, Samuel J. Ling, Jeff Sanny, and OpenStax, © OpenStax, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/university-physics-volume-1). Changes: the end-of-section exercises adapted into the interactive Practice block (two multiple-choice items, five fill-ins, one self-check); a closing sentence added to each fill-in naming what to enter.</small>
+<small>This section is adapted from [University Physics Volume 1, Section 2.1: Scalars and Vectors](https://openstax.org/books/university-physics-volume-1/pages/2-1-scalars-and-vectors) by William Moebs, Samuel J. Ling, Jeff Sanny, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/university-physics-volume-1). Changes: the end-of-section exercises adapted into the interactive Practice block (two multiple-choice items, five fill-ins, one self-check); a closing sentence added to each fill-in naming what to enter.</small>

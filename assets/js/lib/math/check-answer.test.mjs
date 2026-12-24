@@ -1837,7 +1837,7 @@ test('no decoration ever buys the shape a fixture is missing', async (t) => {
   await t.test('every predicate token in the map is swept', () => {
     const swept = new Set(wrongShapeCases.flatMap(([, , form]) => form.trim().split(/\s+/)));
     const unswept = ANSWER_FORM_TOKENS
-      .filter((token) => !token.includes(':') && token !== 'stem-value' && !swept.has(token));
+      .filter((token) => !token.includes(':') && token !== 'stem-value' && token !== 'drawn' && !swept.has(token));
     assert.deepEqual(unswept, [], `no wrong-shape fixture exercises: ${unswept.join(', ')}`);
   });
 
@@ -2074,7 +2074,9 @@ test('answerForm parsing and feedback wording', async (t) => {
           : token === 'decimal-places:<n>' ? 'decimal-places:2'
             : token === 'last-digit:<k>' ? 'sig-figs:3 last-digit:1'
               // `stem-value` is about the stem and has no phrase either.
-              : token === 'stem-value' ? 'sig-figs:3 last-digit:0 stem-value' : token;
+              : token === 'stem-value' ? 'sig-figs:3 last-digit:0 stem-value'
+              // `drawn` asks for the place the question names.
+              : token === 'drawn' ? 'sig-figs:3 last-digit:1 drawn' : token;
       const phrased = describeAnswerForm(spec);
       assert.notEqual(phrased, '');
       assert.ok(!phrased.includes('undefined'), phrased);
@@ -8436,6 +8438,14 @@ test('a measured vector: significant figures per component, a zero component exa
     // a unit that opens with k (the k of `km` is no basis vector).
     ...['(-5.0i-3.0j)N', R`(-5.0\hat{i}-3.0\hat{j}) N`, '<-5.0,-3.0> m', '<-5.0,-3.0> m/s^2', R`<-5.0,-3.0>\frac{m}{s^2}`, '<-5.0,-3.0> kg m/s',
       R`<-5.0,-3.0> N\cdot s`, '<-5.0,-3.0> km', '<-5.0,-3.0>km', '(-5.0i-3.0j)km', '<-5.0,-3.0> kg', '<-5.0,-3.0> kN', '(-5.0i-3.0j)cm'].map((typed) => [typed, fly, two, 'unit']),
+    // The unit inside the parentheses of a coefficient, the source's own "(−20 m) î".
+    ...[R`(-20\text{m})i`, R`\left(-20\text{m}\right)i`, '(-20m)i', R`(-20\ \text{m})\hat{\mathbf{i}}`, '(-20m/s)i', '(-20m)i+0j'].map((typed) => [typed, along, two, 'unit']),
+    ...[R`(-5.0\text{cm})i+(-3.0\text{cm})j`, '(-5.0cm)i-(3.0cm)j'].map((typed) => [typed, fly, two, 'unit']),
+    ['(-20.0m)i', along, two, 'form'],
+    ...['(-21m)i', '(20m)i', '(-20m)j'].map((typed) => [typed, along, two, 'incorrect']),
+    ['(-5.0cm)i-(3.0m)j', fly, two, 'incorrect'],
+    ['(3m)i-(4m)j', R`\langle 3m,-4m\rangle`, {}, 'correct'],
+    ['(3s)i-4j', R`\langle 3t,-4\rangle`, {}, 'incorrect'],
     ...['(-20i) m', '-20i m', '-20im'].map((typed) => [typed, along, two, 'unit']),
     ['<-5.0,-3.1> N', fly, two, 'incorrect'],
     // A letter the key has is a letter: no unit is read where the vector grades as typed.
@@ -8443,6 +8453,41 @@ test('a measured vector: significant figures per component, a zero component exa
     ['<3s,-4>', R`\langle 3t,-4\rangle`, {}, 'incorrect'],
     ['3i-4j+2k', R`\langle 3,-4,2\rangle`, { form: 'decimal' }, 'correct'],
   ]);
+});
+
+test('a measured vector shown to more figures than asked is `form` in both writings, with the figure count named (Physics 1 pilot)', () => {
+  const R = String.raw;
+  const two = { form: 'sig-figs:2 last-digit:0' };
+  const one = { form: 'sig-figs:2 last-digit:1' };
+  const push = R`\langle 8.7,5.0\rangle`;
+  const pull = R`\langle 6.0,-10\rangle`;
+  const fly = R`\langle -5.0,-3.0\rangle`;
+  const along = R`\langle -20,0\rangle`;
+  const round = [
+    // The source prints 8.66, 5.00, and −10.39 where the data give two figures.
+    ['8.66i+5.00j', push, two], ['<8.66,5.00>', push, two], [R`8.66\hat{\mathbf{i}}+5.00\hat{\mathbf{j}}`, push, two], ['5.00j+8.66i', push, two],
+    ['6.0i-10.4j', pull, two], ['6.0i-10.39j', pull, two], ['<6.0,-10.39>', pull, two],
+    ['-5.04i-3.00j', fly, two], ['<-5.04,-3.00>', fly, two],
+    // The allowance is the scalar's: −5.06 rounds to −5.1, one unit from −5.0.
+    ['-5.06i-3.00j', fly, one], ['<-5.06,-3.00>', fly, one],
+    ['-20.4i', along, two], ['-20.4i+0j', along, two], ['<-20.4,0.0>', along, two],
+    ['8.66i+5.00j+0k', R`\langle 8.7,5.0,0\rangle`, two],
+  ];
+  gradesAs([
+    ...round.map(([typed, key, options]) => [typed, key, options, 'form']),
+    ['(8.66i+5.00j) cm', push, two, 'form'],
+    // Right only by its rounding, whatever scalar stands in front.
+    ['1.9(4.6i+1.0j)', R`\langle 8.7,1.9\rangle`, two, 'form'],
+    [R`\sqrt{75}i+5.0j`, push, two, 'form'],
+    // Rounds to another number, a wrong sign, a second component wrong, a zero that is not one.
+    ...['-5.06i-3.00j', '<-5.06,-3.00>', '5.04i-3.00j', '-5.04i-3.1j', '<-5.04,-3.1>', '-5.04i'].map((typed) => [typed, fly, two, 'incorrect']),
+    ...['-5.16i-3.00j', '<-5.16,-3.00>'].map((typed) => [typed, fly, one, 'incorrect']),
+    ...['-20.4i+0.01j', '<-20.4,0.01>'].map((typed) => [typed, along, two, 'incorrect']),
+  ]);
+  for (const [typed, key, { form }] of round) {
+    assert.equal(describeFormFeedback(typed, form, key), 'That value is right — now round it to 2 significant figures.', typed);
+  }
+  for (const typed of ['-5i-3j', '<-5,-3>']) assert.match(describeFormFeedback(typed, two.form, fly), /now give it to 2 significant figures\.$/, typed);
 });
 
 test('measuredKeyProblem: a vector in angle brackets may be measured, component by component', () => {
@@ -8847,4 +8892,93 @@ test('single-term reads a multiplication sign that is only notation', async (t) 
       assert.equal(checkAnswer(typed, key, { form }), expected);
     });
   }
+});
+
+test('a line\'s unit vector after a signed number is a label, hat and all (Physics 1 pilot, "−16 m û")', () => {
+  const R = String.raw;
+  const two = { form: 'sig-figs:2 last-digit:0' };
+  gradesAs([
+    ...['-16u', R`-16\hat{u}`, R`-16\hat{\mathbf{u}}`, R`-16\mathbf{\hat{u}}`, R`-16\hat u`, '-16û', R`-16\text{m}\hat{u}`, R`-16\text{ m }\hat{\mathbf{u}}`, R`(-16\text{m})\hat{u}`]
+      .map((typed) => [typed, '-16', two, 'unit']),
+    [R`-16.0\hat{u}`, '-16', two, 'form'],
+    // A wrong number, the vector alone, a sum, and a component's own unit vector are not that label.
+    ...[R`16\hat{u}`, R`-15\hat{u}`, R`\hat{u}`, R`-16+\hat{u}`, R`-16\hat{u}\hat{u}`, R`-16\hat{i}`, R`-16\hat{\mathbf{j}}`]
+      .map((typed) => [typed, '-16', two, 'incorrect']),
+  ]);
+});
+
+test('a component\'s number in parentheses after a minus is that number (Physics 1 pilot)', () => {
+  const R = String.raw;
+  const fly = R`\langle -5.0,-3.0\rangle`;
+  const two = { form: 'sig-figs:2 last-digit:0' };
+  gradesAs([
+    ...['(-5.0)i-(3.0)j', '(-5.0)i+(-3.0)j', '-(5.0)i-(3.0)j', '-5.0i-(3.0)j', '-(3.0)j+(-5.0)i', R`\left(-5.0\right)\hat{i}-\left(3.0\right)\hat{j}`]
+      .map((typed) => [typed, fly, two, 'correct']),
+    ...['(-5)i-(3)j', '(-5.04)i-(3.00)j', '-(5.0i+3.0j)'].map((typed) => [typed, fly, two, 'form']),
+    // The sign stays the number's: the allowance is counted from −3.0.
+    ['(-5.0)i-(3.1)j', fly, { form: 'sig-figs:2 last-digit:1' }, 'correct'],
+    ['(-5.0)i-(3.2)j', fly, { form: 'sig-figs:2 last-digit:1' }, 'incorrect'],
+    ...['(-5.0)i+(3.0)j', '(5.0)i-(3.0)j', '(-5.0)i-(-3.0)j', '-(-5.0)i-(3.0)j', '(-5.0)i-(3.1)j'].map((typed) => [typed, fly, two, 'incorrect']),
+  ]);
+});
+
+// Physics 1, Section 2.1 (December 23, 2026): a length or an angle measured
+// on the learner's own drawing is compared at the place its question names.
+test('`drawn`: a measured value is graded at its place, whatever count of figures it shows', async () => {
+  const { DRAWN_NEAR_MISS_FEEDBACK, DRAWN_ROUND_FEEDBACK } = await import('./check-answer.mjs');
+  const form = (n, k) => `sig-figs:${n} last-digit:${k} drawn`;
+  for (const [typed, key, n, k, verdict, said] of [
+    // Fewer figures: by value, never "right as far as it goes".
+    ['40', '36', 2, 1, 'incorrect', ''],
+    ['70', '65', 2, 1, 'incorrect', ''],
+    ['30', '28', 2, 1, 'incorrect', DRAWN_NEAR_MISS_FEEDBACK],
+    ['130', '134', 3, 2, 'incorrect', DRAWN_NEAR_MISS_FEEDBACK],
+    ['4', '3.8', 2, 1, 'incorrect', DRAWN_NEAR_MISS_FEEDBACK],
+    ['7', '7.0', 2, 1, 'correct'],
+    ['14', '14.3', 3, 2, 'incorrect', DRAWN_NEAR_MISS_FEEDBACK],
+    ['80', '80', 2, 1, 'correct'],
+    ['7.0', '7.0', 2, 1, 'correct'],
+    // The key's place: inside the allowance, on its edge, past it.
+    ['37', '36', 2, 1, 'correct'],
+    ['38', '36', 2, 1, 'incorrect', DRAWN_NEAR_MISS_FEEDBACK],
+    ['39', '36', 2, 1, 'incorrect', ''],
+    ['136', '134', 3, 2, 'correct'],
+    ['137', '134', 3, 2, 'incorrect', DRAWN_NEAR_MISS_FEEDBACK],
+    ['101', '99', 2, 2, 'correct'],
+    // More figures, rounding into the allowance or not.
+    ['36.4', '36', 2, 1, 'form', DRAWN_ROUND_FEEDBACK],
+    ['37.4', '36', 2, 1, 'form', DRAWN_ROUND_FEEDBACK],
+    ['37.6', '36', 2, 1, 'incorrect', DRAWN_NEAR_MISS_FEEDBACK],
+    ['7.02', '7.0', 2, 1, 'form', DRAWN_ROUND_FEEDBACK],
+    // The rest of a measured key's reading stands.
+    ['28\\text{ km}', '28', 2, 1, 'unit'],
+    ['-28', '28', 2, 1, 'incorrect', WRONG_SIGN_FEEDBACK],
+    ['0', '28', 2, 1, 'incorrect', ''],
+    ['\\frac{56}{2}', '28', 2, 1, 'form', 'That value is right — now finish the calculation and enter just the result, to the place the question names.'],
+  ]) {
+    assert.equal(checkAnswer(typed, key, { form: form(n, k) }), verdict, `${typed} against ${key}`);
+    if (verdict === 'form') assert.equal(describeFormFeedback(typed, form(n, k), key), said, typed);
+    if (verdict === 'incorrect') assert.equal(describeIncorrectFeedback(typed, form(n, k), key), said, typed);
+  }
+  assert.equal(DRAWN_NEAR_MISS_FEEDBACK, 'Close, but farther off than a careful drawing gives. Check your scale and each angle, and measure again.');
+  assert.equal(DRAWN_ROUND_FEEDBACK, 'That value is right — now round it to the place the question names.');
+  // Without the token nothing moved.
+  assert.equal(checkAnswer('40', '36', { form: 'sig-figs:2 last-digit:1' }), 'form');
+  // A number of the stem still earns no sentence.
+  assert.equal(checkAnswer('7.20', '7.3', { form: form(2, 2), question: 'then 7.20 km south' }), 'incorrect');
+  // Declared beside its pair, with an allowance, on one number, and nothing else.
+  assert.equal(measuredKeyProblem('36', form(2, 1)), null);
+  assert.match(measuredKeyProblem('36', 'drawn'), /beside `sig-figs:<n> last-digit:<k>`/);
+  assert.match(measuredKeyProblem('4.74', 'decimal-places:2 last-digit:1 drawn'), /beside `sig-figs/);
+  assert.match(measuredKeyProblem('36', `${form(2, 1)} decimal`), /and nothing else/);
+  assert.match(measuredKeyProblem('36', form(2, 0)), /two careful drawings differ/);
+  assert.match(measuredKeyProblem('\\langle 3.6,2.8\\rangle', form(2, 1)), /each its own fill-in/);
+});
+
+test('the near-miss sentence names the kind of value the page\'s book has in its tables', () => {
+  const near = (options) => describeIncorrectFeedback('38', 'sig-figs:2 last-digit:1', '36', options);
+  assert.equal(near(), NEAR_MISS_FEEDBACK + NEAR_MISS_TABLE_SENTENCE);
+  assert.match(NEAR_MISS_TABLE_SENTENCE, /such as an atomic mass, use/);
+  assert.equal(near({ tableExample: '' }), near(), 'a page that names none');
+  assert.equal(near({ tableExample: 'a constant from a table of this book' }), `${NEAR_MISS_FEEDBACK} If you looked up a value, such as a constant from a table of this book, use every digit the table prints.`);
 });

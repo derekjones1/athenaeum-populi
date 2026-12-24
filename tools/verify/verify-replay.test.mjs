@@ -337,3 +337,47 @@ test('the pin that names a delta answer\'s variable is not a printed answer, in 
   assert.equal(withoutOutcomeLegend(leaky), leaky);
   assert.equal(withoutOutcomeLegend(`${stem} Enter it in terms of $\\varepsilon$.`), `${stem} Enter it in terms of $\\varepsilon$.`);
 });
+
+test('a stem number is replayed at the key\'s figure count too: 13.0 typed as 13 (Physics 1 pilot)', async () => {
+  const { restatedNumbers } = await import('./verify-replay.mjs');
+  const typed = (question, form) => restatedNumbers(question, form).map((pair) => `${pair.printed} → ${pair.typed}`);
+  const two = 'sig-figs:2 last-digit:1';
+  assert.deepEqual(typed('walks 6.0 km east and then 13.0 km north', two), ['13.0 → 13']);
+  assert.deepEqual(typed('at $60.0^\\circ$ and −4.00 m, 7 m, 1.497 × 10⁻³', two), ['60.0 → 60', '-4.00 → -4.0', '7 → 7.0', '1.497\\times10^{-3} → 1.5\\times10^{-3}']);
+  assert.deepEqual(typed('8.45 m', two), ['8.45 → 8.5', '8.45 → 8.4'], 'a tie has two roundings');
+  assert.deepEqual(typed('135 g and 0.00386 g', two), ['135 → 140', '0.00386 → 0.0039']);
+  assert.deepEqual(typed('a pH of 4.7447', 'decimal-places:2 last-digit:0'), ['4.7447 → 4.74']);
+  assert.deepEqual(typed('Round 0.424', 'sig-figs:2 last-digit:0 stem-value'), []);
+  assert.deepEqual(typed('walks 13.0 km', 'decimal'), []);
+  const dir = mkdtempSync(join(tmpdir(), 'replay-restated-'));
+  try {
+    const file = join(dir, 'a.md');
+    const item = (lastDigit) => `{{< fillin question="A pedestrian walks 6.0 km east and then 13.0 km north. Enter the distance in kilometers." answer="14" answerForm="sig-figs:2 last-digit:${lastDigit}" >}}`;
+    const replay = (body) => { writeFileSync(file, `---\ntitle: Sample\n---\n${body}\n`); return JSON.parse(spawnSync(process.execPath, [REPLAY_TOOL, '--file', file], { encoding: 'utf8' }).stdout); };
+    const loose = replay(item(1));
+    assert.equal(loose.failures.length, 1);
+    assert.match(loose.failures[0], /its own printed "13\.0" typed as "13", at the key's figure count/);
+    assert.deepEqual([loose.replayed, loose.restated], [1, 1], 'counted apart from the printed spans (13.0 as printed is refused by the form)');
+    assert.deepEqual(replay(item(0)).failures, []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('one number typed where a vector is asked is told only that a vector is asked, right value or not (Physics 1 pilot)', async () => {
+  const { tellsOnStem } = await import('./verify-replay.mjs');
+  const params = { question: 'A drone flies 20 m due west.', answer: '\\langle -20,0\\rangle', answerForm: 'sig-figs:2 last-digit:0' };
+  for (const typed of ['20', '-20', '7.3']) assert.equal(tellsOnStem(typed, params), null, typed);
+  // A vector right but for its figures is still told so.
+  assert.match(tellsOnStem('\\langle -20.4,0\\rangle', params), /significant figures/);
+});
+
+test('beside a value measured on a drawing a stem number is written to the key\'s place (Physics 1)', async () => {
+  const { restatedNumbers } = await import('./verify-replay.mjs');
+  const typed = (question, key, form) => restatedNumbers(question, form, key).map((pair) => `${pair.printed} → ${pair.typed}`);
+  const drawn = 'sig-figs:2 last-digit:1 drawn';
+  assert.deepEqual(typed('walks 5.10 km, then 50 km', '7.3', drawn), ['5.10 → 5.1', '50 → 50.0']);
+  assert.deepEqual(typed('walks 13.0 km at $60.4^\\circ$, 40 km', '65', drawn), ['13.0 → 13', '60.4 → 60']);
+  assert.deepEqual(typed('drives 40 km', '134', 'sig-figs:3 last-digit:2 drawn'), [], 'the place is the key\'s, not its count');
+  assert.deepEqual(typed('drives 40 km', '134', 'sig-figs:3 last-digit:2'), ['40 → 40.0'], 'and the count without the token');
+});

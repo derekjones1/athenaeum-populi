@@ -35,17 +35,20 @@ and sound.
 
 ## Chapters
 
-No chapters are published yet.
-
-## Planned contents
-
-### Unit 1: Mechanics
+Two sections of Vectors are published, Scalars and Vectors and Coordinate
+Systems and Components of a Vector; the rest of that chapter and Units and
+Measurement are being written.
 
 - **Units and Measurement** — the scope and scale of physics, units and
   standards, unit conversion, dimensional analysis, estimates and Fermi
   calculations, significant figures, and solving problems in physics.
 - **Vectors** — scalars and vectors, coordinate systems and components of a
   vector, the algebra of vectors, and products of vectors.
+
+## Planned contents
+
+### Unit 1: Mechanics
+
 - **Motion Along a Straight Line** — position, displacement, and average
   velocity, instantaneous velocity and speed, average and instantaneous
   acceleration, motion with constant acceleration, free fall, and finding

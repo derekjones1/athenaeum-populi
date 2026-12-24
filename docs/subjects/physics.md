@@ -1,13 +1,13 @@
 # Physics — subject playbook
 
-Pre-pilot file. University Physics Volume 1 was pinned on December 23,
-2026, and the same day Derek made the six decisions below and asked for the
-engine and gate work to begin. No section is authored yet. This file records
-the source, what the scan found, what is **Decided**, the forms the grader
-was ruled on for the book's new answer shapes, and the state of the gates.
-The authoring rules proper — stems, closings, hints, the footer — are
-written by the pilot, Sections 2.1 and 2.2; a line that says **Recommended**
-is a proposal waiting for Derek.
+University Physics Volume 1 was pinned on December 23, 2026. This file
+records the source, what the scan found, what is **Decided** (Derek's), the
+authoring rules, and the state of the gates. The authoring rules were ruled
+in the pilot, Sections 2.1 and 2.2, by the parent of that run: a rule here
+that carries no mark is one of those, and Derek may change it. A line that
+says **Recommended** is a proposal waiting for him, listed under "Open, for
+Derek"; the pages follow it meanwhile. A chapter is run from
+`docs/briefs/physics/run.md`.
 
 `docs/authoring-playbook.md` is the shared core. Physics is the second
 physical-sciences book: its page, feature boxes, key terms, exercises, and
@@ -97,7 +97,7 @@ authored chapter.
 | `<figure>`s / image references (all JPEG, every one with an alt, median 285 characters) | 502 / 788 |
 | Tables | 45 |
 | Modules with a `<glossary>` / definitions | 89 / 321 |
-| Embedded simulations (`<iframe>`, all `openstax.org/l/…`) | 9 |
+| Embedded simulations (`<iframe>`, all `openstax.org/l/…`, each in an Interactive box) | 9 |
 
 - **Objectives** are in `md:abstract`, the math, Biology, and Chemistry
   shape.
@@ -107,7 +107,8 @@ authored chapter.
   Significance (209, 214, and 201 of the 217).
 - **Feature boxes** (`<note class>`), with the names the PDF prints:
   `check-understanding` — "Check Your Understanding" (153);
-  `media-2` — "Interactive" (48, a link or an embedded simulation);
+  `media-2` — "Interactive" (48, 9 of them with an embedded simulation, the
+  rest links);
   `problem-solving` — "Problem-Solving Strategy" (23, each titled);
   `equation-callout` (213, a boxed equation);
   and 52 notes with no class and a title of their own, each a boxed law or
@@ -170,41 +171,49 @@ multiple choice when needed."
    (`chemistry.md`, "Multiple choice stays open"). A `selfcheck` is for what
    no grader reads: an explanation, a proof, a drawing, "answers may vary".
    Chemistry's "Exercises" section and its shape rows are taken by name; the
-   rows this book adds are under "Answer shapes" below.
+   rows this book adds are under "Answer shapes" below, and how a stem
+   closes is under "Stems, closings, and displays".
    **The page's typesetting is Chemistry's, not Calculus's**: a sentence's
    comma or period is outside the math span, a display equation ends with
    no period, and a symbol given a value in running text is math with its
    value and unit in prose — "$a$ = −9.8 m/s²", "$\theta$ = 30°" — while an
    equation or a condition is all math: `$\sum F_x = 0$`, `$t = 0$`,
-   `$mg = 98\ \text{N}$` (lints, on for this book).
+   `$mg = 98\ \text{N}$` (lints, on for this book). **A symbol in a
+   text-in stem, which takes no math, is italic — *F*, *v*₀ — as the body
+   prints it.**
 3. **Keyed only: a graded item needs a source key.** The graded pool is the
    152 Check Your Understanding items and the 927 keyed chapter-review
    exercises; the 921 unkeyed exercises are omitted, and each footer says
    how many. A section too thin for the practice floor is filled as
    Chemistry's are, from the module's glossary and summary and never from an
-   answer the author derived (`chemistry.md`, "Added items"). The floor
-   stays on the `default` profile of `BOOK_RULES` until the pilot measures
-   what the pool supports.
+   answer the author derived (`chemistry.md`, "Added items", and "The
+   practice floor and fillers" below).
 4. **The chapter-level material is a Chapter Review page, the last page of
    each chapter**, where the book prints it: Key Equations, the keyed
    Additional Problems, and the keyed Challenge Problems (220 keyed
    problems in all). A section page carries its own module's Check Your
    Understanding items, Conceptual Questions, and Problems, and is never
    held to the chapter-level sets its module happens to keep. The page is a
-   new page type, built once, when the first chapter closes ("The Chapter
-   Review page" below says what it needs); until then `verify:source-coverage`
-   prints how many chapter-level keyed exercises await it.
+   new page type, built once, before the first chapter that is to carry the
+   page closes ("The Chapter Review page" below says what it needs); until
+   then `verify:source-coverage` prints how many chapter-level keyed exercises
+   await it.
 5. **Figures are the source's rasters through `mediafigure`**, the alt and
    the extended description written from the artwork, as in Chemistry —
    with one exception: **a graph that a graded item reads a value from is
    drawn spec-first** (`apfigure`, as the math books' are), so the value a
-   learner reads is the value the key holds. The pilot counts how many
-   figures the exception takes.
+   learner reads is the value the key holds. **A figure that gives its data
+   as printed labels** — a magnitude beside an arrow, an angle beside its
+   arc — **is not such a graph**: nothing is read off a scale, so it stays a
+   `mediafigure`. Neither pilot section has an `apfigure`.
 6. **The seven appendices are reference pages**, authored before the first
    chapter that needs one, as Chemistry's are (`chemistry.md`,
    "Appendices"). All three volumes share the modules, so Physics 2's and
    Physics 3's are derived from Physics 1's, as the Calculus volumes derive
-   their shared sections.
+   their shared sections. **Appendix C's constants are CODATA 2022's**, as
+   Chemistry's Appendix D took them (`chemistry.md`, "Appendices"): one
+   rule for both books, since a key computed from a constant must use the
+   value the page prints.
 7. **Five Knowledge Checks, one per block of chapters.**
 
    | Block | Chapters | Sections | Content |
@@ -224,28 +233,29 @@ multiple choice when needed."
    in this book — vector notation in the prose, 22 figures of vectors, the
    answer shapes below — with 7 worked examples, 7 Check Your Understanding
    items, 10 keyed Conceptual Questions, and 11 keyed Problems between
-   them. Chapter 1's forms are the ones Chemistry's Chapter 1 settled, so it
-   is authored next, with the rules written.
+   them. Both are authored. Chapter 1's forms are the ones Chemistry's
+   Chapter 1 settled, so it is authored next, with the rules written.
+
 ## Answer shapes: the forms ruled on the grader
 
 Chemistry's shape rows (`chemistry.md`, "Shape rows") are taken by name:
-`number`, `count`, `closed-set`, `yes-or-no`, `two-units`,
-`several-quantities`, `quantities-in-one-sentence`, `explanation`,
-`drawing`, `graph-reading`. The rows below are the shapes Sections 2.1 and
-2.2 add. Each was probed on the real grader on December 23, 2026
-(`tools/verify/probe-answer.mjs`; the cases are tests in
-`assets/js/lib/math/check-answer.test.mjs`). They are **starting forms**:
-the pilot confirms each on its pages and writes its closing sentence into
-the brief.
+`number`, `count`, `closed-set`, `yes-or-no`, `choice-with-reason`,
+`name-or-level-per-part`, `two-units`, `several-quantities`,
+`quantities-in-one-sentence`, `explanation`, `drawing`, `graph-reading`. The
+rows below are this book's own. Each was probed on the real grader
+(`tools/verify/probe-answer.mjs`) and stands on a pilot page.
 
 | Row | The keyed answer is | Built as |
 |---|---|---|
-| `vector` | a vector with unit vectors and a unit ("D = (−5.0 î − 3.0 ĵ) cm", "D = (−20 m) î") | ONE `fillin` keyed in angle brackets with the components at the data's figures and a zero component a bare `0` — `\langle -5.0,-3.0\rangle`, `\langle -20,0\rangle` — under `sig-figs:<n> last-digit:<k>`; the closing names the unit ("Enter the displacement as a vector, in centimeters."); the `answerDisplay` is the book's writing, `$(-5.0\hat{\mathbf{i}} - 3.0\hat{\mathbf{j}})\ \text{cm}$` |
-| `magnitude-and-direction` | a magnitude and an angle ("30.8 m, 35.7° west of north"; "5.83 cm, 211°") | one `fillin` per quantity, the magnitude first; the angle's closing pins the reference the source's first print uses ("Enter the angle in degrees, measured west of north."), and where the source prints a bare angle, the section's convention ("Enter the direction angle in degrees, measured counterclockwise from the positive $x$-axis.") |
+| `vector` | a vector with unit vectors and a unit ("D = (−5.0 î − 3.0 ĵ) cm", "D = (−20 m) î") | ONE `fillin` keyed in angle brackets with the components at the data's figures and a zero component a bare `0` — `\langle -5.0,-3.0\rangle`, `\langle -20,0\rangle` — under `sig-figs:<n> last-digit:<k>`; the closing names the unit ("Enter the displacement as a vector, in centimeters."), or the form where the figure gives no unit ("Enter vector $\vec{\mathbf{E}}$ in component form."); the `answerDisplay` is the book's writing, `$(-5.0\hat{\mathbf{i}} - 3.0\hat{\mathbf{j}})\ \text{cm}$`. Components with different figure counts are one `fillin` each ("The figures of a measured key", (d)) |
+| `vector-along-a-line` | a number times the unit vector of a line ("D = −16 m û", "h = −49 m û") | ONE `fillin` keyed with the signed number; the closing is "Write the displacement as a number of meters times $\hat{\mathbf{u}}$, the unit vector in the positive direction, and enter that number.", the noun and unit the item's; the `answerDisplay` is `$-16\ \text{m}\ \hat{\mathbf{u}}$`. Where the stem also asks the distance, that is its own `fillin`, in the stem's order. Against `-16`, a typed `16` is incorrect, and `-16u` and `-16 m` are the `unit` verdict |
+| `magnitude-and-direction` | a magnitude and an angle ("5.83 cm, 211°"; "30.8 m, 35.7° west of north") | one `fillin` per quantity, the magnitude first; the angle's closing pins the reference the source's first print uses, or, for a bare angle, the one the stem's words and the section give ("Stems, closings, and displays"). Under "use a graphical method" the keys are the next row's |
+| `graphical-method` | numbers, under a stem that says to use a graphical method, or a ruler and a protractor | "Answers measured on a drawing", below |
 | `compass-components` | components named by compass direction ("3.8 km east, 3.2 km north") | one `fillin` each, the closing naming which ("Enter the displacement to the east, in kilometers.") |
-| `symbolic` | an expression in the stem's own letters | a `fillin` with no `answerForm` unless the stem asks a form; the closing names the letters ("Enter the distance in terms of $v_0$, $a$, and $t$.") |
-| `point` | a point with measured coordinates ("$P_1$(2.165 m, 1.250 m)") | one `fillin` per coordinate: a pair is not measured coordinate by coordinate (lint: `sig-figs` on a pair key is refused). Polar coordinates with π ("$A(2\sqrt{5}$ m, $1.647\pi)$") are the pilot's to rule |
-| `proof` | "proof" | a `selfcheck` whose model answer is the argument (`calculus.md`, the proof rulings) |
+| `symbolic` | an expression in the stem's own letters | a `fillin` with no `answerForm` unless the stem asks a form; the closing names the letters and what they stand for where the stem does not ("Enter the distance in terms of $v_0$, $a$, and $t$."; "Enter the maximum magnitude of the resultant in terms of the magnitudes $A$ and $B$.") |
+| `point` | a point with measured coordinates ("$P_1$(2.165 m, 1.250 m)") | one `fillin` per coordinate, each naming the point and the axis: a pair is not measured coordinate by coordinate (lint: `sig-figs` on a pair key is refused) |
+| `polar-coordinates` | a point's polar coordinates ("$A(2\sqrt{5}$ m, $1.647\pi)$") | one `fillin` per coordinate. The radial coordinate is a measured number in its unit, at the data's figures, whatever radical the source prints. The angle is entered in radians as a decimal, at the figures (c) below gives the angle in degrees, under `sig-figs:<n> last-digit:<k> decimal`: "Enter the angle coordinate of point $A$ in radians, as a decimal, measured counterclockwise from the positive $x$-axis, between 0 and $2\pi$." k is `0`, and `1` **only where the angle rounded in degrees at its own figures converts one unit away**: 296.6° gives 5.177 against the key 5.176, so `1`; 135.0° gives 2.356 exactly, so `0`. The display is the key with its unit, alone (`$5.176\ \text{rad}$`): "(or $1.648\pi$)" would join two unequal numbers. A multiple of π typed there is `form`, so the closing says "as a decimal" |
+| `proof` | "proof" | a `selfcheck` whose model answer is the argument (`calculus.md`, the proof rulings), written for the page where the source prints only the word, with a footer clause |
 
 What the grader does with a `vector` item, against `\langle -5.0,-3.0\rangle`
 under `sig-figs:2 last-digit:0`:
@@ -254,6 +264,7 @@ under `sig-figs:2 last-digit:0`:
 |---|---|
 | `<-5.0,-3.0>`, `-5.0i-3.0j`, the same with hats, `-3.0j-5.0i` | correct |
 | `<-5,-3>`, `-5i-3j` | form: each component to two significant figures |
+| `<-5.04,-3.00>`, `-5.04i-3.00j` | form: round to two significant figures |
 | `(-5.0i-3.0j) cm`, `<-5.0,-3.0> cm`, and any SI unit after the vector (`m`, `N`, `m/s^2`, `kg m/s`, `km`) | unit: "enter it without the unit" |
 | `(-5.0,-3.0)` | form: parentheses name a point |
 | `<-5.0,-3.1>` | incorrect; correct under `last-digit:1`, in either writing |
@@ -263,31 +274,263 @@ and `<-20,0.0>` are each correct, and the key is written with a bare `0`
 (lint). A measured vector's key is always in angle brackets — a key in
 i, j, k cannot declare `sig-figs` (lint) — and `unit-vector-form` beside
 the pair holds the response to the unit vectors where the stem asks for
-them. **Recommended:** how a vector is typed is said once on a page,
-directly above its first vector item, as Calculus Volume 3 does (ruling
-178), in this book's writing:
+them. **Decided December 23, 2026 (Derek):** how a vector is typed is
+said once on a page, directly above its first vector item, as Calculus
+Volume 3 does (ruling 178), in this book's writing:
 `*To enter a vector, type it with the unit vectors, as in 3i-4j, or list its components between < and >, as in <3,-4>. No hats are needed.*`
 
 **The book's variables run over every real** (`data/grader.json`,
 `realVariables`), as the Calculus volumes' do: a velocity or a component
 under a radical may be negative.
 
-**Measured answers. Recommended, for the pilot to measure:** the key is what
-the data give, to the figures the data give, by Chemistry's rules
-(`chemistry.md`, "Numeric keys"; `sig-figs:<n> last-digit:<k>`, "Measured
-quantities"). This book's printed answers are looser than Chemistry's — it
-prints "667.0 km/h" for a 3000-km trip timed to two figures, and a
-component "−10.39" from a 12.0-unit vector — so the count of keys that
-differ from the print only in their figures will be large. Chemistry makes
-each such key a correction, with a Source note, an erratum, and a
-disclosed deviation. Whether Physics does the same, or states the rule once
-in the footer and logs an erratum only where the VALUE differs, is Derek's
-to decide when the pilot has counted them on 2.1 and 2.2.
+### Answers measured on a drawing
+
+The `graphical-method` row. **The key is computed from the data, never taken
+from the source's print, and rounded to the place a careful construction
+gives.** Two significant figures is no measure of that: it is 10 km on the
+delivery driver's 134 km and 0.1 km on the castaway's 7.3 km.
+
+- **A length is keyed to two significant figures, or to three where its
+  first digit is 1; an angle to the whole degree.** The closing names the
+  PLACE, never a count of figures: "Enter the distance in meters, to the
+  nearest meter."; "…, to the nearest tenth of a kilometer."; "Enter the
+  angle in degrees, to the nearest degree, measured west of north."
+- **The form is `sig-figs:<n> last-digit:<k> drawn`**, n the key's own digits
+  (36° is 2, 291° is 3). **k is `1`, and `2` on a three-figure length and on
+  every item of a construction that chains more than four vectors.** This was
+  set by simulating drawings, every length within 0.5 mm and every angle
+  within 0.5°. Of the seven-leg construction's drawings 7 percent missed the
+  distance and 4 percent the angle under `1`, and under `2` almost none; the
+  angles and two-figure lengths of the shorter ones almost never missed `1`;
+  the 134-km length ranged from 132 to 136. A construction unlike these is
+  simulated again before it is keyed. **An item that refuses more than about
+  1 percent of careful drawings, within those same limits, is reported to the
+  parent, who widens `last-digit` or the place** (ruled in the pilot).
+- **`drawn` is what tells the grader the number was measured.** A near miss
+  is told to check the scale and each angle and to measure again, not to
+  carry digits or look at a table; a response with fewer figures is graded by
+  its value (40 typed for 36 is wrong, not "right as far as it goes"); one
+  with more figures that rounds into the allowance is told to round to the
+  place the question names. The token stands on no other kind of item.
+- **A stem's own number retyped at the key's figures is probed**, not only as
+  the stem prints it: under a two-figure key of 14 the stem's 13.0-km leg
+  typed as `13` graded correct; that length is keyed 14.3.
+- **The hint may name the construction** (tail to head, the parallelogram)
+  and the right triangle to draw, never the components.
+- **The figure is measured before the learner is sent to it.** An arrow that
+  is not drawn to its labels takes the Source note under "Figures" below, and
+  the hint says to draw from the printed values, not to trace.
+
+### Several questions in one stem
+
+- **Separate question sentences are divided**: one item per question, in the
+  source's order, each keeping the givens and its own question (the trapper's
+  east, north, and extra distance). A rounding instruction stays on the item
+  it is about.
+- **One sentence that asks several quantities is repeated whole on each
+  item**, which closes with the one it asks ("How far are you from your
+  starting point and what is the compass direction of …?").
+- **A list answer pairs the nth question with the nth reply** ("parallel,
+  sum of magnitudes, antiparallel, zero"), and each reply takes its own
+  shape: yes or no is a `multiplechoice`; a choice between two things the
+  stem names is a `multiplechoice` of those two, in its order; a word the
+  stem does not offer is a `multiplechoice` whose options are the exercise's
+  own replies of that kind, the same list on each such item, with a closing
+  question that names them ("Are the two vectors parallel or antiparallel?");
+  a magnitude in letters is `symbolic`; "what can you say about …" is one
+  `selfcheck` with the stem whole.
+- **Lettered parts that are each a choice with its reason** (the motorboats,
+  equal or not equal) are one `multiplechoice` per part, then ONE
+  `selfcheck` after the last, with the stem and the source's answer whole:
+  last, so its reveal hands over no key.
+- **A question that, by being asked, gives away the answer of the item above
+  it stands in a `followup`** directly after that item: "Can this
+  displacement be zero?" after the runner's net displacement; "Give an
+  example of a nonzero vector that has a component of zero" after the yes or
+  no it answers. A later item whose answer only repeats an earlier one (49
+  after −49) is not that and stands in the open. The footer names nothing
+  the follow-up hides.
+- **Where the stem says "Explain" and the source's answer explains nothing,
+  the explanation is not asked** ("Decided", 3): "Explain." is left out, and
+  the footer says so once. No `selfcheck` is written whose model answer
+  would be a bare "No, yes."
+
+### Stems, closings, and displays
+
+- **A closing has one order: quantity, unit, place or form, reference,
+  range.** "Enter the direction angle in degrees, measured counterclockwise
+  from the positive $x$-axis, between $0^\circ$ and $360^\circ$."
+- **An angle's reference is one the section has.** A compass problem says
+  "measured north of east"; a section with an $x$-axis, "measured
+  counterclockwise from the positive $x$-axis"; Section 2.1, which has no
+  axes, "measured counterclockwise from the horizontal direction, as the
+  angles in the figure are". A keyed angle past 180° also takes its range. An
+  item whose stem names no angle says what the angle is of ("Enter the
+  direction of the displacement as an angle in degrees, …").
+- **An angle's degree in a question string is math** (`$45.0^\circ$`)
+  (lint); body prose keeps the plain sign (45.0°), and a temperature is prose
+  in both (−5 °C).
+- **An `answerDisplay` is the value with its unit, alone** — no "$D$ =", no
+  second form after "or" — with the direction words a compass angle needs
+  (`$36^\circ$ west of north`).
+- **A datum only the figure gives is not added to the stem**: the item says
+  "the figure above" and stands under it, and the alt states the label (the
+  trapper's 40°).
+- **"Answers may vary" with no sample**: the model answer is a sentence
+  saying what a good answer contains, then the source's words; the rubric is
+  that sentence's clauses.
+- **An exact zero is a count**: `0` under `whole-number`, its display with
+  the unit (`$0\ \text{m}$`).
+- **A hint that sends the learner to the direction-angle rule adds "and give
+  the angle in the range the question names"**, since the body teaches a
+  negative angle in the fourth quadrant.
+
+## The figures of a measured key
+
+**The key is what the data give, to the figures the data give**, by
+Chemistry's rules (`chemistry.md`, "Numeric keys"; "Measured quantities"), a
+whole-number datum counting every printed digit (40 km is two figures).
+Chemistry has no rule for an angle, a root of squares, or an arctangent, so
+this book adds four:
+
+- **(a) A stated angle counts its printed figures as a factor does**: 40° is
+  two figures, 45.0° three. A compass word (north, northeast) and an angle
+  written with π are exact. The angle is counted as the stem states it, never
+  converted: 23° west of south is two figures, though 247° has three.
+- **(b) A magnitude found from components keeps the last place of its least
+  precise component**, as a sum does, since an error in a component never
+  grows in the magnitude: legs of 6.0 km and 13.0 km give 14.3 km; components
+  of 15.0, 31.7, and 2.5 m/s give 35.2 m/s.
+- **(c) An angle from an arctangent**: the acute angle to the nearer axis
+  takes the figures of the ratio; an added or subtracted 90°, 180°, or 360°
+  is exact, so the last place carries (31.0° gives 211.0°).
+- **(d) A vector's components are each counted from their own data.** Where
+  the counts agree the vector is one item; where they differ it is one
+  `fillin` per component, since `sig-figs:<n>` takes one n.
+
+`last-digit` is `0` where every datum is in the stem or the figure. It is `1`
+on a key that corrects the source's own misrounding by one unit, so that the
+source's print is still right (3.291 for the printed 3.290), once the print is
+seen to grade so; `polar-coordinates` and `graphical-method` have their own
+rules above.
+
+**A key that differs from the print only in its figures is not a correction.
+Recommended, pending Derek ("Open, for Derek", 1); the pilot's practice:** it
+takes no Source note, no erratum, and no `DISCLOSED_DEVIATIONS` entry, and the
+footer carries one clause for them all. There are two clauses, word for word:
+
+| The page has | The clause |
+|---|---|
+| a key that differs from the print only in its figures and is not `drawn` | "answers are given to the significant figures their data support, so some differ in their last digits from the source’s printed answers" |
+| a `drawn` key | "the answers to the exercises that call for a graphical method are given to the place that a careful drawing supports, which each question names, so some differ in their last digits from the source’s printed answers" |
+
+Each stands on a page with such a key and on no other: Section 2.1 carries
+only the second, Section 2.2 only the first. A key that differs in VALUE is a
+correction, with all three (`chemistry.md`, "Source defects and Source
+notes").
+
+**A worked example keeps the source's figures**: its numbers are
+transcription. So an example can show 43.3 m where a like item takes two
+figures; the grader's `form` verdict tells the learner who copies it.
+
+## Worked examples and body claims
+
+- **An example prints the parts the source titles and no others**: six of
+  Chapter 2's first seven examples have no Significance, and none is
+  supplied. An example's figure may stand between its
+  problem and its Strategy, as in the source.
+- **A boxed equation (`equation-callout`) with no title is an info callout
+  that holds only the display**, also where it stands in mid-sentence. Its
+  icon is open ("Open, for Derek", 3).
+- **A computed number that is wrong at the source's own figure count is
+  corrected, with a Source note after the example** that gives the arithmetic
+  (the silver coin's 20.0 cos 20° = 18.8 m, printed 18.9). A step that reuses
+  a rounded value prints it with the digits carried (`chemistry.md`, "Numeric
+  keys").
+- **A number the example READS from the source's own drawing stays**, in the
+  text and in the alt, with a Source note giving what the data give: Section
+  2.1's R = 5.8 cm at about 0° is read from a drawing that sets one vector
+  steeper than its label, and the data give 5.9 cm at about −8°.
+- **A false rule in the body is corrected in the fewest words, with a Source
+  note after the paragraph** that says what the source prints and hands over
+  no key. Section 2.1 gives the difference of two antiparallel vectors the
+  magnitude $|A - B|$; that is the difference of parallel ones, and the note
+  is silent on sums, since an item asks for the smallest resultant.
+- **A loose sentence keeps the source's words and takes a Source note saying
+  what is missing**, directly after its block ("a vector’s magnitude can also
+  be zero"), under the same test against every key.
+
+## The practice floor and fillers
+
+The floor is the `default` profile of `BOOK_RULES`: two items per objective
+group and five per section, each group with one that is auto-graded. The pilot
+met it with keyed items and fillers under `chemistry.md`, "Added items". Three
+of the two sections' eleven objectives had no keyed end-of-section exercise —
+two in 2.1, one in 2.2 — and a third in 2.1 had one item; five fillers in 2.1
+and two in 2.2 filled them.
+
+- **The keyed items per objective group are counted before any filler is
+  written**, and an objective a keyed exercise serves as well as its own is
+  looked at first: Problem 39 stands under the direction angle, its first
+  step.
+- **An objective that contrasts two kinds is filled with a choice between the
+  two that quotes or describes one case** (vector equation or scalar
+  equation), never a cloze on one half of the pair.
+
+## Figures
+
+`chemistry.md`, "Figures", with what vectors add.
+
+- **In an alt, an arrowed letter is "vector A"; a hat is words ("i hat",
+  "u hat")**, since a screen reader takes the accented glyph for another
+  letter; **a Greek letter and a numeral subscript are glyphs (θ, φ, D₁)**;
+  "sub" stands only where no glyph exists ("A sub x", "D sub AB").
+- **An angle or a length is "labeled" or "marked", never measured by eye**:
+  the labels are an item's givens, and an alt that says how steep an arrow
+  stands contradicts them where the art is off.
+- **A figure an item sends a ruler or a protractor to, or whose labels an
+  item uses, is measured against its labels.** Where it is off and a learner
+  could trace it, a Source note directly under it says that a construction
+  uses the printed magnitudes and angles, not measurements of the drawing
+  (Section 2.1's four vectors: one stands at 42° and is labeled 35°). Where
+  the item uses only the marks, the alt's "marked" is enough (Section 2.2's
+  five vectors).
+- **One image file has one alt**, wherever the book shows it: the second page
+  copies the first's, word for word, after the first's last round.
+- **An image inside a keyed answer that is the stem's own figure again is not
+  shown and owes no `selfcheck`** (Problem 37, whose copy letters the fifth
+  vector F where the stem's figure has E; the page follows the stem's figure
+  and the footer says so).
+
+## The footer
+
+`chemistry.md`, "The footer", gives the census, the rule that it prints no
+key, and one phrase per kind of item. **Counts are words below ten and digits
+from 10.** The clauses both pilot pages carry, each where the page has the
+thing:
+
+| The page has | The clause says |
+|---|---|
+| boxed equations | how many, set in callouts ("its nine boxed equations set in callouts") |
+| worked examples | how many, set as prose, with the parts the source titles |
+| keyed exercises | how many of each set, carried as how many items of each kind; how many without a printed answer are omitted |
+| Check Your Understanding items | how many, as how many items, at their source positions, without their label, the printed answers serving as the keys |
+| added closings | a sentence added after each FILL-IN stem naming what to enter |
+| divided exercises | one item per question or per quantity, and what each stem keeps |
+| "Explain" left out | the questions whose printed answers give no explanation |
+| a `followup` | the further item appears once the one before it is answered correctly, and any change of source order, naming nothing it hides |
+| figures | how many, re-encoded as WebP, alts written from the artwork, how many extended descriptions |
+| keys at other figures | the clause or clauses of "The figures of a measured key" |
+| corrected keys, body corrections, and added notes | each named, no value given |
+| an exercise the source asks in two sections | on BOTH pages: "the source asks about the trapper’s walk in Section 2.1 as well, so two of this exercise’s answers repeat that section’s"; "the question about two equal vectors is also asked in Section 2.1" |
+| fillers | how many, and where each one's sentence is |
+| the rest | numbered references described, the vector typing line, a simulation given as a link, long displays broken, punctuation left off displays, one typo corrected |
 
 ## Interactive boxes and simulations
 
-The book's 55 Interactive boxes (13 of them an embedded `<iframe>`) point
-at 49 `openstax.org/l/…` addresses. Each was followed on December 23,
+The book's 48 Interactive boxes (`<note class="media-2">`; 9 of them hold an
+embedded `<iframe>`) point at 49 different `openstax.org/l/…` addresses. Each
+was followed on December 23,
 2026: 46 land (26 on PhET simulations, 11 on YouTube, 5 on Wolfram
 Demonstrations, the rest one each). Three do not answer a script, all in
 Chapter 13:
@@ -298,8 +541,8 @@ Chapter 13:
 | 13.7 Einstein’s Theory of Gravity | `openstax.org/l/21galacenter01` | `galacticcenter.astro.ucla.edu/science.html`, 404 |
 | 13.7 Einstein’s Theory of Gravity | `openstax.org/l/21galacenter02` | `eventhorizontelescope.org`, 403 (refuses a script; to be opened in a browser) |
 
-The pilot's two (2.1: the vector toolkit at The Physics Classroom and
-PhET's Vector Addition) both land. A box is Chemistry's `link-to-learning`
+Section 2.1's two (the vector toolkit at The Physics Classroom and PhET's
+Vector Addition) both land. A box is Chemistry's `link-to-learning`
 row (`chemistry.md`, feature boxes): `**Interactive**`, the link covering
 the noun phrase that names the destination, the source's own address kept;
 a simulation is linked, never embedded (the page loads no third-party
@@ -309,7 +552,7 @@ simulation"). An address that no longer lands is disclosed in the footer
 and logged as an erratum by Chemistry's rule, from the book's own register,
 `data/verification/external-links-physics-1.json`, which
 `node tools/build/check-external-links.mjs content/physical-sciences/physics-1 --register data/verification/external-links-physics-1.json`
-writes once the first page exists. Each book has its own register: the
+writes. Each book has its own register: the
 writer replaces the file whole, so a shared one would lose the other
 book's rows.
 
@@ -319,13 +562,17 @@ book's rows.
 a figure: a sketched graph, a free-body diagram, a vector construction.
 Chemistry's `drawing` row is the form (`chemistry.md`, "Shape rows": a
 `selfcheck` whose model answer shows the source's answer figure with its
-description, the rubric naming what the drawing must show). Section 2.1's
-Check Your Understanding 2.4 and its Problems 27–31 are the pilot's cases.
+description, the rubric naming what the drawing must show). The pilot met no
+such answer. An exercise that asks for a construction and is keyed with
+numbers is the `graphical-method` row, not this one, and "Illustrate your
+solution by graphing" is left out of a stem whose source answer shows no
+graph, with a footer clause.
 
 ## The Chapter Review page
 
-Decided (4, above); built when Chapter 2 closes. What the gate survey of
-December 23, 2026 found it needs, so the work is not rediscovered:
+Decided (4, above); built before the first chapter that is to carry the page
+closes, and not yet run. What the gate survey of December 23, 2026 found it
+needs, so the work is not rediscovered:
 
 - **The map allows one page per module**, and the chapter-level sets share
   a module with the chapter's last section. The source map gets a second
@@ -335,13 +582,14 @@ December 23, 2026 found it needs, so the work is not rediscovered:
   (`tools/lib/openstax-source.mjs`, `buildSourceMap`; `validate`).
 - **A page named `NN-….md` in a chapter folder is a numbered section** to
   the lints (`sectionOfPage`, the description ending, the section links).
-  The page takes a name the section pattern does not read
-  (**Recommended:** `chapter-review.md`, title "Chapter N Review"), and
-  each gate that lists a book's pages is told the type once.
+  The page takes a name the section pattern does not read —
+  **`chapter-review.md`, titled "Chapter N Review"** (decided December 23,
+  2026, Derek) — and each gate that lists a book's pages is told the type
+  once.
 - **The source gates** bind the page's items to the chapter-level classes
   and hold it to every keyed exercise in them
   (`tools/lib/keyed-units.mjs`, `verify-source-keys.mjs`,
-  `verify-source-coverage.mjs`, `tools/verify/type-keys.mjs`); until then a
+  `verify-source-coverage.mjs`, `tools/build/type-keys.mjs`); until then a
   section page is held to its own classes and the coverage gate counts the
   chapter-level keyed exercises as awaiting the page.
 - **Key Equations** is a table of the chapter's numbered equations; the
@@ -361,12 +609,12 @@ ending, the link register) and the helpers a gate takes them from; Physics
 
 **Lints.**
 
-- **The 104 named Chemistry lints** (`tools/lint/chemistry-*.mjs`): 74 run
+- **The 105 named Chemistry lints** (`tools/lint/chemistry-*.mjs`): 75 run
   on a Physics page and 30 do not — chemical notation and Chemistry's own
   data: reaction orders and arrows, state symbols, orbitals, σ and π,
   formulas, geometry names. `tools/lint/physics-rulings.mjs` holds each
   ruling with its reason, and a test fails when a lint is added to a
-  Chemistry registry without one. 33 of the 74 were adapted first: they
+  Chemistry registry without one. 33 of the 75 were adapted first: they
   named Chemistry's paths, or refused sound physics.
 - **The 88 rules written inline** in `lints-leaks.mjs` and `lints.mjs`: 60
   run on Physics and 28 stay Chemistry's (the formula, equation,
@@ -380,18 +628,19 @@ ending, the link register) and the helpers a gate takes them from; Physics
   names in a closing; an `apfigure` where a rule asks for a figure.
 - **`tools/lint/physics-specimen.test.mjs`** lints one sound page cut from
   Section 2.1 (`tools/fixtures/physics-specimen.md`) through everything
-  `npm run lint` runs, and ten defects planted in it. It is the test that a
-  rule stays on and stays quiet on sound physics; the pilot adds to it
-  what it finds.
-- **Rules the pilot must make, because a lint now asks for them:** a
-  direction choice's stem names its directions, in the order of its
-  options (`direction-options`); a hint may name vector addition by its
-  graphical method but not "add the components" (`hint-names-operation` —
-  Derek's to confirm); a lone point label in a figure is italic and "point
-  P" is upright (`figure-upright-variable`).
+  `npm run lint` runs, and twelve defects planted in it. It is the test that a
+  rule stays on and stays quiet on sound physics; a rule found to misread
+  a page gains its case there.
+- **Rules a lint asks for:** a direction choice's stem names its directions,
+  in the order of its options (`direction-options`), by a closing question
+  where the source's stem names none; a hint may name vector addition by its
+  graphical method but not "add the components" (`hint-names-operation`,
+  Derek's to confirm, "Open, for Derek", 5; no hint of the pilot was made
+  worse by it); a lone
+  point label in a drawn figure is italic and "point P" is upright
+  (`figure-upright-variable`; no case yet).
 
-**Source gates.** Until this work every one of them read zero Physics
-exercises and would have passed any page.
+**Source gates.**
 
 - `tools/lib/keyed-units.mjs` reads this book: the section classes
   `review-conceptual-questions` and `review-problems`, the chapter-level
@@ -403,8 +652,11 @@ exercises and would have passed any page.
   to the figures the key declares, a measured vector component by
   component, and a symbolic key through the real grader. It prints, by
   name, each key it could not compare and each confirmed against one of
-  several numbers its closing does not tell apart; **the pilot reads both
-  lists.** Swept over the book's 564 single-number answers: every wrong key
+  several numbers its closing does not tell apart; **the checker and the
+  parent clear both lists.** A key at other figures than the print is
+  counted, not refused, and the footer's significant-figures clause is
+  required where there is one and refused where there is none
+  (`figureDifferences` in `tools/lib/books.mjs`). Swept over the book's 564 single-number answers: every wrong key
   refused, 562 right keys confirmed, 2 refused for pairing with a
   neighbouring exercise.
 - `verify:source-coverage` holds a section page to every keyed exercise of
@@ -414,10 +666,12 @@ exercises and would have passed any page.
   Chemistry's rule (31 section-level units).
 - `verify:source-tables`, `verify:kc-sources`, `verify:ledger`,
   `source:diff`, and `ruling-try` read the book's classes.
-- **Limits, for the pilot's checker to cover:** coverage does not ask one
-  item per coordinate of a point; an answer with working in it owes one
-  item, not one per quantity; vector and symbolic judging is tested on
-  fixtures and one real 2.2 vector, not swept.
+- **Limits, for the checker to cover:** coverage does not ask one item per
+  coordinate of a point; an answer with working in it owes one item, not one
+  per quantity; two components printed with no direction beside them could be
+  swapped unseen (2.2's 1.94 km and 7.24 km); a symbolic key may be listed as
+  unmatched, so nothing compares it; a radical or a multiple of π is read
+  inside a point only.
 
 **Tools.**
 
@@ -436,30 +690,48 @@ exercises and would have passed any page.
 
 | What | When |
 |---|---|
-| `docs/briefs/physics/` (run recipe; author, checker, and solver briefs) and `tools/source/physics-prep.py`, from Chemistry's and Calculus's | written by the pilot |
-| The practice floor in `BOOK_RULES` | after the pilot measures the keyed pool |
-| The Chapter Review page type ("The Chapter Review page") | when Chapter 2 closes |
+| Worked examples in the Knowledge Check tool: a question set as a lettered list is lost (m58284) | before Knowledge Check 1 |
+| The Chapter Review page type ("The Chapter Review page") | before the first chapter that is to carry the page closes |
 | The appendices' `lookupLetters` in `tools/lib/books.mjs`, and a `TABLE_NOTES` row for Appendix B's footnote mark | when the appendices are authored |
 | The axe list in `tests/accessibility.spec.mjs` | with each first page of a type |
 
 ## Open, for Derek
 
-Each carries a recommendation; none blocks the pilot.
+Nothing here blocks a run: the pages carry the recommended form.
 
-1. **Figures in a measured key** ("Answer shapes", last paragraph):
-   whether a key that differs from the print only in its figure count is a
-   per-item correction, as in Chemistry, or one footer rule. **Recommended:
-   decide on the pilot's count.**
-2. **How a vector is typed**: the line above a page's first vector item
-   ("Answer shapes"). **Recommended: as written there.**
-3. **Appendix C's constants**: the source's values, or CODATA 2022 as
-   Chemistry's Appendix D took (`chemistry.md`, "Appendices").
-   **Recommended: CODATA 2022**, one rule for both books, since a key
-   computed from a constant must use the value the page prints.
-4. **A corrected key whose cause is a wrong sign or direction** has no
-   Source-note template (`corrected-key-note-template`). **Recommended: the
-   pilot proposes the sentence from its first case.**
-5. **A symbol in a text-in stem**, which takes no math: italic *F* or plain
-   F. **Recommended: italic, as the body prints it.**
-6. **The Chapter Review page's name**: **Recommended: `chapter-review.md`,
-   titled "Chapter N Review".**
+1. **Figures in a measured key** ("The figures of a measured key"): whether a
+   key that differs from the print only in its figure count is a per-item
+   correction, as in Chemistry, or one footer clause. The pilot's count: of
+   43 measured keys in Sections 2.1 and 2.2, 13 differ from the print only in
+   figures — 5 of the 13 graphical keys, and 8 others, all in Section 2.2 —
+   and 2 differ in value. Before the rule for a magnitude was made, the source
+   printed more figures than its data give on 15 of about 56 keyed numbers,
+   and fewer on 2. Per item, that is a note and an erratum on about one key in
+   three. **Recommended: the footer clause, as both pages have it**, with a
+   note and an erratum only where the value differs.
+2. **A corrected key whose cause is a wrong sign or direction** has no
+   Source-note template of its own; the pilot had no such key. **Recommended:
+   the existing corrected-key form** (`corrected-key-note-template`): "*Source
+   note:* the answer graded here is not the one the source prints for the
+   displacement; the source’s value does not follow from the stem’s data." It
+   names the quantity and never uses the words "sign" or "direction", since
+   either one hands over the answer.
+3. **A boxed equation renders with the info callout's icon**, the "i" of a
+   note, and its equation sits a little right of center. The book has 213
+   boxed equations. **Recommended: an equation box with no icon, built before
+   Chapter 3.**
+4. **Whether a page says on screen that answers are graded to the figures the
+   data support.** The examples keep the source's three or four figures from
+   two-figure angles, and the items modeled on them take two; only the footer
+   says so. A learner who types the example's count gets the `form` verdict
+   ("That value is right — now round it to 2 significant figures."), not a
+   wrong. **Recommended: no on-screen sentence.**
+5. **Whether a hint may say "add the components"** (`hint-names-operation`).
+   The rule says no. Today the lint refuses a hint that names the arithmetic
+   and both its operands ("add the *x*-components and the *y*-components",
+   "subtract A from B"); the bare "then add the components" passes it, and a
+   reader holds that. It lets a hint name vector addition by its method, "add
+   the vectors head to tail" or "subtract the vectors", unless the phrase
+   prints a number or names magnitudes, lengths, or components. In the pilot
+   it made no hint worse on either page. **Recommended: keep the rule and the
+   lint as they are.**

@@ -68,10 +68,12 @@ with the briefs beside it, on `main`, and a Knowledge
 Check from `docs/briefs/calculus/kc-run.md`. University Physics Volume 1
 is `scaffolded` (two units, 17 chapters, 99 sections, pinned December 23,
 2026, under `content/physical-sciences/physics-1/`; the site calls the
-three volumes Physics 1, 2, and 3): no section is authored, and
+three volumes Physics 1, 2, and 3); its pilot, Sections 2.1 and 2.2, is
+authored, and
 `docs/subjects/physics.md` records the scan, the decisions (made December
-23, 2026), the answer shapes ruled on the grader, and the state of the
-gates; the pilot, Sections 2.1 and 2.2, writes its authoring rules. A lint
+23, 2026), the answer shapes ruled on the grader, the authoring rules the
+pilot wrote, and the state of the gates; a chapter is run from
+`docs/briefs/physics/run.md` with the agent briefs beside it. A lint
 written for Chemistry is ruled for Physics in
 `tools/lint/physics-rulings.mjs` (a test fails when one has no ruling), and
 a gate takes a book's paths from `tools/lib/books.mjs`, never from a

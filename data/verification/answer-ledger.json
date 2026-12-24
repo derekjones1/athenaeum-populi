@@ -189,6 +189,14 @@
   "003fcaef398c56d5": {
    "verdict": "ok"
   },
+  "003fec2130591fea": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132473641; + is out, she is 16 m in: -16",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0040e3123ed4663b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -550,6 +558,14 @@
   "00cabcd918019b5b": {
    "verdict": "ok"
   },
+  "00ceae9f6780d180": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132559167 (distance); hypot(18,25) = 30.806 -> 31 (form token `drawn` added by the parent after gate round 3b; key and stem unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "00db153eb3795a1d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -629,6 +645,14 @@
   "00f7ce24b7ba049e": {
    "verdict": "ok",
    "note": "KC 1 2.4 § Review Exercise 427, m53875",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "00fcb784b9673df3": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132526027 (magnitude); hypot(6,13) = 14.318 -> 14.3 (form token `drawn` added by the parent after gate round 3b; key and stem unchanged)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -3231,6 +3255,14 @@
     "result": "agrees"
    }
   },
+  "046b7828f47e602d": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132303332 (printed 43), y of P1; computed 1.25000; source 1.250 m",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "046bf2fda634a7da": {
    "verdict": "ok",
    "note": "Review fs-id2112277 key A; 'Each segment receives air from its own tertiary bronchus'",
@@ -4117,6 +4149,14 @@
   "0569f8b1c75900c9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "056d493fd527ce8d": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132303332 (printed 43), distance; computed 4.54863; source 4.55 m",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -7646,6 +7686,14 @@
     "result": "agrees"
    }
   },
+  "0a6b1f77e5726ee1": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132485087 part (d); opposite directions: not equal",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0a6c7372ced44bf5": {
    "verdict": "ok",
    "note": "source exercise fs-id1167662399377 (prose-key) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -10748,6 +10796,14 @@
   "0e91db31cfeb85bb": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0e928c87de6e47e0": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132437699; a length: no",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -16553,6 +16609,15 @@
     "result": "agrees"
    }
   },
+  "1685ee7dd30e40b1": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132612418 (printed 37), vector C; computed (6.00000, -10.3923); source +6.00 î − 10.39 ĵ",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key stands at two figures: by physics.md, \"The figures of a measured key\", rule (a), the stated 60° counts its two printed figures, so the components are 6.0 and −10. A learner who types 6.00i-10.4j is graded `form` (the value is right, round it), not wrong (probed in gate round 1). The source prints 6.00 and −10.39; the page's footer clause covers keys that differ only in figures."
+   }
+  },
   "16877fb84cc894f9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -17785,6 +17850,14 @@
    "note": "source exercise fs-idm12618624 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "182d21e53c3e510d": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132487189 (printed 39) part (a), east; computed 1.94114; source 1.94 km",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -20644,6 +20717,10 @@
     "result": "agrees"
    }
   },
+  "1bec15a297cef71e": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132458328; no key"
+  },
   "1bf3a1775180c138": {
    "verdict": "ok",
    "note": "fs-idm47940992: source SOL D (hermaphroditism); \"Self fertilization is common in animals that have limited mobility or are not motile\" and hermaphroditism is the only sexual (non-asexual) option among the four. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -20859,6 +20936,14 @@
    "note": "Glossary recall (fs-id2229089, term ATP = 'adenosine triphosphate, the cell's energy currency'). Locally authored prompt describes the meaning without naming ATP or 'adenosine triphosphate'; answer/accept match the glossary term and its expansion. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "1c4ac040ca7b8aca": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132744645; no direction: scalar",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -28335,6 +28420,14 @@
     "result": "agrees"
    }
   },
+  "26ddcf66e313b214": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167128919148 (2.7); computed 35.1588; source 35.2 m/s = 126.7 km/h",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "26e08e7b001886cf": {
    "verdict": "ok",
    "note": "Bio 45.1 selfcheck \"Using the CDC table above, calculate the mortality\": hint location-only, model answer and rubric checked against the module; parent re-read Sep 24 2026"
@@ -30883,6 +30976,14 @@
     "result": "agrees"
    }
   },
+  "2aa80454bb40b554": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132485087 part (b); magnitudes differ: not equal",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2aa9725036663a7a": {
    "verdict": "ok",
    "note": "glossary recall: haustoria (fs-idp6712128) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -33083,6 +33184,14 @@
   "2db635d7a0ea2fd8": {
    "verdict": "ok",
    "note": "Review fs-id1509482 key C; body fs-id1331361 hematopoiesis in spongy bone red marrow; option B bone remodeling (second key by figure 606 + body fs-id1270226) replaced by osteon formation, false of spongy bone per summary fs-id1716294 and body fs-id1331361 (erratum 1941), key C kept; re-read against CNXML",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "2dbbc0e34ac9cc9c": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132559167 (direction); atan(18/25) = 35.754 -> 36 west of north (form token `drawn` added by the parent after gate round 3b; key and stem unchanged)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -37990,6 +38099,10 @@
    "verdict": "ok",
    "note": "source exercise fs-idm2043120 — model answer the source solution; part: Explain the difference between electron-pair geometry and molecular structure."
   },
+  "34aabaeb421b04db": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132241622 (printed 15)"
+  },
   "34abd802ea251e7d": {
    "verdict": "ok",
    "note": "source exercise fs-idp40361152 (printed Ex 7), choice keyed macroscopic from solution fs-idm17181616 — PARENT REMAP (November 19, 2026, chapter 10 close-out sweep): the choice’s stem regained the source’s closing sentence “Explain your answer.”, which the self-check under it already carried; key and options byte for byte unchanged, so the solver’s answer to the old hash 6a5068dfff0bebe2 stands",
@@ -38793,6 +38906,14 @@
   "35db2f345323f7f6": {
    "verdict": "ok",
    "note": "author-built from § Life Cycle of Viruses with Animal Hosts: \"Examples of this are demonstrated by the poliovirus , which exhibits tropism for the tissues of the brain and spinal cord, or the influenza…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "35dbc5c296504bbd": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132674455 (direction); 63.47 -> 63 south of east (form token `drawn` added by the parent after gate round 3b; key and stem unchanged)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -41365,6 +41486,14 @@
     "result": "agrees"
    }
   },
+  "39b99304664eca28": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132315789 (question 1); |A-B| > 0 for unequal magnitudes: no",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "39ba6b49ea9e3dd0": {
    "verdict": "ok",
    "note": "KC 3 7.3 § glossary, m68739",
@@ -42199,6 +42328,14 @@
    "note": "source exercise fs-idm86784256 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
    "solved": {
     "by": "fable-blind-solver",
+    "result": "agrees"
+   }
+  },
+  "3aeb75455948bf3e": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132485087 part (e); same speed and direction: equal",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -49792,6 +49929,14 @@
     "result": "agrees"
    }
   },
+  "455f84727ea72a6b": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132536425 (printed 41), vector; computed (3.83022, 3.21394); source (3.8 î + 3.2 ĵ) km",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "45644ef11844d154": {
    "verdict": "ok"
   },
@@ -51801,6 +51946,14 @@
   "4828992a2e5c4ce4": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "482c488e67884109": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132689356 (distance); 49",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "482e109814872f26": {
    "verdict": "ok",
@@ -54112,6 +54265,14 @@
     "result": "agrees"
    }
   },
+  "4b75aef33eb12afb": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132319658 (printed 45), distance; computed 8.60233; source 8.60 m",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4b79b786b3c54110": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs) | prior derivation (before the Oct 5 2026 re-review edit): 3cosθ=0 → θ=π/2 is the smallest nonnegative solution; independently solved.",
@@ -54879,6 +55040,14 @@
     "result": "agrees"
    }
   },
+  "4c8f1084ef7dc7df": {
+   "verdict": "ok",
+   "note": "cloze from opening sentence \"The operation of division by a vector is not defined.\"; division",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4c90a04aa145cd31": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -55560,6 +55729,15 @@
   "4d8c5cf9ea00853c": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "4d8e6fe0a5f39b5c": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132319658 (printed 45), angle coordinate of A; KEY CORRECTED; computed 5.17604 = 1.64758π; source 1.647π = 5.1742",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key stands at 5.176 with last-digit:1. The ratio 4.00/2.00 is good to about ±0.005, which moves the arctangent by 0.005/(1+2²) = 0.001 rad, so the thousandths place is the supported one; counting the acute angle's figures in degrees (63.4°, then 296.6°) gives the same place, and the source prints four figures (1.647π, erratum 5422). 5.18 is graded `form` (too few figures), not wrong."
+   }
   },
   "4d8eb4e93bcecb32": {
    "verdict": "ok"
@@ -56355,6 +56533,14 @@
     "result": "agrees"
    }
   },
+  "4ec7936ecec8ae6e": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132487194; atan2 -> 291.34 -> 291 (form token `drawn` added by the parent after gate round 3b; key and stem unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4ec7bc817e1f9525": {
    "verdict": "ok",
    "note": "source exercise fs-idp44043568; model answer = solution fs-idm70692736 verbatim [rehashed after checker fixes: hint/stem glyphs]"
@@ -56697,6 +56883,14 @@
   "4f4db20dba4e2ee7": {
    "verdict": "ok",
    "note": "source exercise fs-idp171132368, source solution whole"
+  },
+  "4f50aa699e5858ac": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132536425 (printed 41), east; computed 3.83022; source 3.8 km",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "4f5499953b3d1fc1": {
    "verdict": "ok",
@@ -58478,6 +58672,10 @@
     "result": "agrees"
    }
   },
+  "51dbdb42998fe277": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132562110 (printed 17)"
+  },
   "51dd5a6a49ccecd8": {
    "verdict": "ok",
    "note": "m66407 glossary 'auricle'. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -58727,6 +58925,14 @@
    "note": "Glossary recall (fs-id3294130 'origin'): answer and accept list match the glossary definition and its parenthetical 'ORI'/'origin of replication' forms. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "523e32712c56c875": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132526027 (direction); atan(13/6) = 65.22 -> 65 north of east (form token `drawn` added by the parent after gate round 3b; key and stem unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -60222,6 +60428,14 @@
     "result": "agrees"
    }
   },
+  "5457ef9682c29f3b": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132612418 (printed 37), vector E (answer calls it F); computed (-17.3205, -10.0000); source −17.32 î − 10.00 ĵ",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "545d16c773d4d781": {
    "verdict": "ok",
    "note": "KC 5 13.1 § Chemical Equilibria (paragraph after the rate laws, fs-idm379766304), m68797",
@@ -61478,6 +61692,14 @@
   "5638e77ca692afd7": {
    "verdict": "ok",
    "note": "source exercise fs-idp15085264(b); key 2.9\\times10^{-2} (ruled deviation/row per run-facts decisions and re-rulings; see ledger-15.1.md)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "563c0c2a907c2e6c": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132546070 (east); 5.0 cos 40 = 3.830 -> 3.8 (form token `drawn` added by the parent after gate round 3b; key and stem unchanged)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -63408,6 +63630,14 @@
    "note": "Review Question fs-idp61752464; source solution B 'hypothalamus' matches the keyed answer. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "58f10205ad72650d": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132502120 (2.5), magnitude; computed 5.83095; source 5.83 cm",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -65867,6 +66097,22 @@
   "5c3e5253707f26b0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "5c410b8dfe54d7f9": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132518791 (printed 19); computed yes: a vector along an axis; source yes",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "5c41790d75d092d6": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132485087 part (c); both differ: not equal",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -69487,6 +69733,14 @@
     "result": "agrees"
    }
   },
+  "61ab62c9314f2091": {
+   "verdict": "ok",
+   "note": "select-the-term from body \"multiplication by a scalar is distributive\" and its equation fs-id1167132615620; distributive",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "61ad3c55566aa014": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -69786,6 +70040,14 @@
   "623e82ef2ea5ed34": {
    "verdict": "ok",
    "note": "RQ fs-id1859771 key B (+15 mV); body fs-id2259667 'positive 15 mV ... threshold'; option d hyphen set as minus",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "623ed72d24847486": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132612418 (printed 37), vector A; computed (8.66025, 5.00000); source +8.66 î + 5.00 ĵ",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -71493,6 +71755,10 @@
     "result": "agrees"
    }
   },
+  "6553a7044e381cf1": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132487189 (printed 39) part (b)"
+  },
   "65547f65da57c94b": {
    "verdict": "ok",
    "note": "body cloze from § Cancer Vaccines: \"APCs are removed from the patient and cultured with a tumor-specific molecule; the cells are then returned to the patient.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -71570,6 +71836,14 @@
   "6569f377b1af9a85": {
    "verdict": "ok",
    "note": "m66397 critical-thinking fs-idp106544608, solution fs-idp103192704: model answer is the source solution, lightly split into rubric clauses, no new claims. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "657500a4598ec6e4": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167128860536 (first question); 10000/400 = 25 whole laps: 0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "6575cc6f91bef811": {
    "verdict": "ok",
@@ -71899,6 +72173,14 @@
   "65fa1c3ccc30dc8b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "65fabaab0e039994": {
+   "verdict": "ok",
+   "note": "select-the-term from body \"in the form of the following vector equation: D_AC = 0.75 D_AB\"; vector equation",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -82074,6 +82356,14 @@
     "result": "agrees"
    }
   },
+  "74b3ce25704d9b6c": {
+   "verdict": "ok",
+   "note": "select-the-term from body \"as expressed by the scalar equation: B = |alpha|A\"; scalar equation",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "74b5d6d8e607db11": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp146901200 (AlCl3); −1406.8 | carried November 17, 2026 (notation-lint sweep): re-hashed by a grouping comma in the answerDisplay; the question and the key are byte-for-byte unchanged",
@@ -82785,6 +83075,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "75aff5c9ea137120": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132352997 (question 4); |A-B|",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key stands. A − B is negative when B is the larger magnitude, so it is not the minimum magnitude for two given vectors; the stem asks for an answer in terms of both magnitudes and the module's next keyed answer (fs-id1167132415652) says vectors of different magnitudes cannot add to zero. The grader marks A-B incorrect and |A-B|, |B-A| correct (probed). Source prints \"zero\": erratum 5423, disclosed deviation."
    }
   },
   "75b00ab09a393f5c": {
@@ -87624,6 +87923,14 @@
   },
   "7c4ed67082ce1a30": {
    "verdict": "ok"
+  },
+  "7c519de3160e60ca": {
+   "verdict": "ok",
+   "note": "cloze from summary sentence \"In a rectangular system, the magnitude of a vector is the square root of the sum of the squares of its components.\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "7c5344b2594661a0": {
    "verdict": "ok",
@@ -92797,6 +93104,14 @@
     "result": "agrees"
    }
   },
+  "83eb7a1c057c09f9": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132352997 (question 2); A+B",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "83eebbecd74e0d16": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -95141,6 +95456,10 @@
   "874b8da63910256f": {
    "verdict": "ok",
    "note": "Practice #31 (CNXML fs-id1165137663316, (4x^2+6x+11)/((x+2)(x^2+x+3)), source solution (x+1)/(x^2+x+3)+3/(x+2)). Independently solved: 4x^2+6x+11=A(x^2+x+3)+(Bx+C)(x+2); x=-2 gives A=3; expand/compare gives B=1, C=1; matches source. Cross-checked as exact-rational identity via node. Grader: self=correct, retype-of-printed=form. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "874d5338b1a2733d": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132485087 whole answer; reasons agree with (a)-(e)"
   },
   "8752acee81cd05d1": {
    "verdict": "ok",
@@ -101690,6 +102009,14 @@
    "verdict": "ok",
    "note": "KC 6 16.1 § Example: Redistribution of Matter during a Spontaneous Process, m68816"
   },
+  "90caeeceed99897e": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167128860536 (second question); yes, as computed",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "90cbf3780e050bd1": {
    "verdict": "ok",
    "note": "glossary recall: internal radiation therapy (fs-idp166135008), alias brachytherapy printed in the glossary and body fs-idp240963344",
@@ -103115,6 +103442,14 @@
   "92aaa4ff3e5d8c22": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "92afd3d5fa2a80cd": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167133740645 (magnitude); (22.43, 132.43): 134.31 -> 134 (form token `drawn` added by the parent after gate round 3b; key and stem unchanged)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -106869,6 +107204,14 @@
     "result": "agrees"
    }
   },
+  "97d41ef7eaedd8c4": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132352997 (question 1); |A+B| greatest at 0 deg: parallel",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "97d6a70fb432daea": {
    "verdict": "ok",
    "note": "source exercise fs-idm29455728; 1e6/46.069/0.901*0.08206*273.15 = 5.4001e5 (22.4 L: 5.3965e5) -> 5.40e5, source 5.40e5 L",
@@ -107215,6 +107558,14 @@
   "9859d032eca5fbc3": {
    "verdict": "ok",
    "note": "KC 2 10.9 § Career Connection Physical Therapist box (fs-id2148167), paragraph fs-id1645648, m46407"
+  },
+  "985bf9c9f520d65f": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167128918786 (2.6); computed (-20, 0); source (−20 m) î",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "986b58e249c92a13": {
    "verdict": "ok",
@@ -112927,6 +113278,14 @@
     "result": "agrees"
    }
   },
+  "a0c7ebba5aaa1faa": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132612418 (printed 37), vector B; computed (3.00908, 3.99318); source +3.01 î + 3.99 ĵ",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a0c895d71e79a412": {
    "verdict": "ok",
    "note": "author-built from § summary: \"The polysaccharide cellulose is a common structural component of the cell walls of organisms.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -113058,6 +113417,14 @@
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
+    "result": "agrees"
+   }
+  },
+  "a103906e7ba33499": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132546070 (distance walked); 3.830+3.214 = 7.044 -> 7.0 (form token `drawn` added by the parent after gate round 3b; key and stem unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -120263,6 +120630,14 @@
     "result": "agrees"
    }
   },
+  "ab2246cf390b799f": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132303332 (printed 43), y of P2; KEY CORRECTED; computed 3.29090; source 3.290 m",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ab23ca097b7a1b28": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -120386,6 +120761,14 @@
   "ab5052cf695c35fe": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "ab515348ff1c0431": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132536425 (printed 41), extra distance; computed 2.04416; source 2.0 km",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "ab519041facde388": {
    "verdict": "ok",
@@ -121174,6 +121557,10 @@
   "ac8edaa882733e31": {
    "verdict": "ok",
    "note": "source exercise fs-idm24100896 (printed 51); model answer is the source solution verbatim"
+  },
+  "ac8f86fc3daab075": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132318730; equal vectors: all three agree"
   },
   "ac90bdf491998399": {
    "verdict": "ok",
@@ -122559,6 +122946,14 @@
     "result": "agrees"
    }
   },
+  "ae9b17f2d9915519": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132319658 (printed 45), radial coordinate of B; computed 4.24264; source 3√2 m",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ae9bedbbf862916e": {
    "verdict": "ok",
    "note": "m66566 critical-thinking eip-346, solution's bulleted list reformatted into complete sentences, no new claim added. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -123509,6 +123904,14 @@
   "b00a031b531fab2e": {
    "verdict": "ok",
    "note": "re-read against CNXML m58913; keyed sentence/table checks out | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "b00c1feb29bd4222": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132674455 (distance); (3.280, -6.570): 7.343 -> 7.3 (form token `drawn` added by the parent after gate round 3b; key and stem unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "b00e09eac5b45379": {
    "verdict": "ok",
@@ -125839,6 +126242,14 @@
   "b3786a696dbf2cbe": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b385bb3e55d0f2de": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132546070 (north); 5.0 sin 40 = 3.214 -> 3.2 (form token `drawn` added by the parent after gate round 3b; key and stem unchanged)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -128844,6 +129255,14 @@
   "b7ebf2f35df915cc": {
    "verdict": "ok",
    "note": "CT fs-id1927012, source solution verbatim"
+  },
+  "b7edf734eaeb7bbe": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167133740645 (direction); 80.39 -> 80 north of east (form token `drawn` added by the parent after gate round 3b; key and stem unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "b7ef245899aeeda1": {
    "verdict": "ok",
@@ -133995,6 +134414,14 @@
     "result": "agrees"
    }
   },
+  "bf2e32df4b51d75b": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132612418 (printed 37), vector D; computed (-15.9727, 12.0363); source −15.97 î + 12.04 ĵ",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "bf32af0ec95899a9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -134241,6 +134668,14 @@
   "bf99f049225d9592": {
    "verdict": "ok",
    "note": "source exercise fs-idp74968928 part (b); key 7.808 = 148.36077/19 carried = source print",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "bf9a6bb79191c132": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132319658 (printed 45), radial coordinate of A; computed 4.47214; source 2√5 m",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -135046,6 +135481,14 @@
    "note": "Review Question exercise fs-idp83844208: keyed C ('They are derived by similar environmental constraints.'), matches the section's own definition of analogy/homoplasy. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "c0abb56cb8050270": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132487194; (10.244, -26.214): 28.144 -> 28 (form token `drawn` added by the parent after gate round 3b; key and stem unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -140674,6 +141117,14 @@
     "result": "agrees"
    }
   },
+  "c91f8923e909ada8": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132536425 (printed 41), north; computed 3.21394; source 3.2 km",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c9277e0e2858ad0d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -146260,6 +146711,14 @@
     "result": "agrees"
    }
   },
+  "d0fa7b0f4fe56d9e": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132473641; 20+6-10 = 16",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d0fc9b46672c6552": {
    "verdict": "ok",
    "note": "macrophages: source Review Question re-read against CNXML; key letter and option order match",
@@ -148553,6 +149012,14 @@
     "result": "agrees"
    }
   },
+  "d47f4fb764bda40a": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132303332 (printed 43), x of P2; computed -1.90000; source −1.900 m",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d47fda616f898530": {
    "verdict": "ok",
    "note": "KC 6 16.3 § The Third Law of Thermodynamics, m68818"
@@ -148616,6 +149083,14 @@
   "d4983cdecb33e711": {
    "verdict": "ok",
    "note": "glossary fs-id1914007 basal metabolic rate (BMR); body prints the term and BMR",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d499459620a2f1df": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132319658 (printed 45), angle coordinate of B; computed 2.35619 = 0.75π; source 0.75π",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -157190,6 +157665,14 @@
     "result": "agrees"
    }
   },
+  "e1622bc57334fc11": {
+   "verdict": "ok",
+   "note": "cloze from body sentence \"This expression for the vector magnitude comes from applying the Pythagorean theorem twice.\" (para …916914, Vectors in Three Dimensions)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e162c47cb0f4fb78": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -157394,6 +157877,14 @@
   "e1a9b54baebc1716": {
    "verdict": "ok",
    "note": "summary cloze from § summary: \"The action potential is then propagated along a myelinated axon to the axon terminals.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e1adfb875afafb32": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132315789 (question 2); a closed triangle: yes",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -160947,6 +161438,14 @@
     "result": "agrees"
    }
   },
+  "e6d0d6c896cdd7b5": {
+   "verdict": "ok",
+   "note": "select-the-term from Summary \"Multiplication by a negative scalar reverses the original direction. The resulting vector is antiparallel to the original vector.\"; antiparallel",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e6dab1215d58aacd": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -161616,6 +162115,14 @@
     "result": "agrees"
    }
   },
+  "e7e162f3cc9f6a3c": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132487189 (printed 39) part (a), north; computed 7.24444; source 7.24 km",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e7e1914a2815570f": {
    "verdict": "ok",
    "note": "source exercise fs-idp298677568 (printed 2.45), member ICl — solution fs-idp129483232",
@@ -161916,6 +162423,14 @@
   "e8728eb7d286aff2": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e873d21fe62aaab3": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132502120 (2.5), direction; computed 210.964; source 211°",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -165110,6 +165625,14 @@
     "result": "agrees"
    }
   },
+  "ecc4b991b7dbf046": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132303332 (printed 43), x of P1; computed 2.16506; source 2.165 m",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ecc6d4ac1e52fa35": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -165196,6 +165719,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-solver-B",
+    "result": "agrees"
+   }
+  },
+  "ecdedff5d060750c": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132352997 (question 3); |A+B| least at 180 deg: antiparallel",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -168589,6 +169120,14 @@
     "result": "agrees"
    }
   },
+  "f21047dd269c808c": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132689356 (vector); -9+3-12+4-18+7-24 = -49",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f2107da7ffc879fa": {
    "verdict": "ok",
    "note": "Both numerator and denominator expand to degree 3; leading-coefficient ratio 1/2; matches CNXML Try It 8. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -169497,6 +170036,14 @@
   "f337a27a96c9aeb6": {
    "verdict": "ok",
    "note": "key-term recall from the Glossary appendix: apoptosis (m58950) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f33aa8b4a34f2d36": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132406917 (2.4); computed (-5.0, -3.0); source (−5.0 î − 3.0 ĵ) cm",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -175741,6 +176288,14 @@
   "fb7c365b900e7dc2": {
    "verdict": "ok",
    "note": "KC 1 3.4 § Review Exercise 409, m53686",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "fb7c9a54d86548e7": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1167132485087 part (a); directions differ: not equal",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

@@ -19,7 +19,7 @@
 
 ## Coverage
 
-- Mapped local sections: 1023
+- Mapped local sections: 1025
 - Sections changed upstream: 149
 - Content-level changes: 93
 - Markup/metadata-only changes: 56
@@ -40,7 +40,7 @@
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
-- physics-1 (`university-physics-bundle`): `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8` — scaffolded, no sections mapped yet
+- physics-1 (`university-physics-bundle`): `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8` — scaffolded, 2 sections mapped
 
 ## Changed mapped sections
 

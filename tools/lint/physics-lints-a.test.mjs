@@ -69,7 +69,8 @@ test('appendix-link-imperative: a Physics appendix link, read against the Physic
   assert.equal(count(appendixLinkImperative, fillin('Use the information in [Appendix G](/physical-sciences/physics-1/appendices/g-the-greek-alphabet/) to name it.')), 1);
 });
 test('appendix-link-imperative: the Physics source\'s own words before its own link pass', { skip: !existsSync(new URL('../../sources/openstax/osbooks-university-physics-bundle/modules', import.meta.url)) }, () => {
-  assert.equal(count(appendixLinkImperative, fillin(`Use the astronomical data from ${D} to find it. Enter it in m/s.`)), 0);
+  // (A page the source map does not hold is read against the whole bundle; Section 2.1's now is held to its own module.)
+  assert.equal(count(appendixLinkImperative, fillin(`Use the astronomical data from ${D} to find it. Enter it in m/s.`), 'content/physical-sciences/physics-1/13-gravitation/99-not-mapped.md'), 0);
 });
 
 test('symbol-given-number-in-math: a measured value leaves the math with its unit', () => {

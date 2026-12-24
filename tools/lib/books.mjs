@@ -59,6 +59,7 @@ export const BOOK_PROFILES = Object.freeze({
     significantFiguresSection: Object.freeze({ number: '1.5', title: 'Measurement Uncertainty, Accuracy, and Precision', path: '01-essential-ideas/05-measurement-uncertainty-accuracy-and-precision' }),
     externalLinksRegister: 'data/verification/external-links.json',
     playbook: 'docs/subjects/chemistry.md',
+    figureDifferences: 'correction',
   }),
   'physical-sciences/physics-1': Object.freeze({
     key: 'physical-sciences/physics-1',
@@ -73,6 +74,7 @@ export const BOOK_PROFILES = Object.freeze({
     significantFiguresSection: Object.freeze({ number: '1.6', title: 'Significant Figures', path: '01-units-and-measurement/06-significant-figures' }),
     externalLinksRegister: 'data/verification/external-links-physics-1.json',
     playbook: 'docs/subjects/physics.md',
+    figureDifferences: 'footer',
   }),
 });
 

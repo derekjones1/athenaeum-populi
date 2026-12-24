@@ -106,6 +106,7 @@ import {
   loadSourceLock, bundleSourceDirectory, linkedModule,
 } from '../lib/openstax-source.mjs';
 import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
+import { bookProfileOf } from '../lib/books.mjs';
 import { shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import { parseSortbinsConfig } from '../../assets/js/lib/text/check-sortbins.mjs';
@@ -122,7 +123,7 @@ import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
 import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
 import {
-  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, askedMeasures, closingMeasure, measuredQuantities, namesSymbol, sameMeasure, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked,
+  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, askedMeasures, closingMeasure, letteredAnswer, listedReply, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked,
 } from '../lib/keyed-units.mjs';
 
 /** A page question must share this much of a source problem's vocabulary to
@@ -150,7 +151,10 @@ const shortSolutionWords = (solution) => normalizeWhitespace(solution).split(/\s
  * optional `key` (the item's answer exactly as the page keys it) limits it
  * to the one item keyed with it, where the unit carries several quantities;
  * an entry that excuses two differently keyed items must name its `key`
- * (keylessDeviations).
+ * (keylessDeviations). An optional `sourceName` is the name the source's
+ * answer gives the quantity the item's closing names otherwise (Physics 1
+ * 2.2's vector E, the answer's "f. F"): the entry binds only while the
+ * keyed value is the one the source prints under that name.
  * An optional `sourcePrint` on a Chemistry `key` entry is the value the
  * SOURCE prints where the page keys another, copied from the pinned CNXML's
  * own solution for the exercise (never from the `reason` prose), in the
@@ -3439,6 +3443,46 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 5016,
     reason: 'the source solution to printed exercise 193 stops at Δz = 2xΔx + 3Δy + (Δx)², short of the form its own question asks for, and never names ε₁ or ε₂; the page\'s model answer keeps the source\'s solution whole and adds one sentence that writes it in that form with ε₁ = Δx and ε₂ = 0',
   },
+  {
+    page: 'content/physical-sciences/physics-1/02-vectors/02-coordinate-systems-and-components-of-a-vector.md',
+    exercise: 'fs-id1167132612418',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5420,
+    key: '\\langle -17,-10\\rangle',
+    sourceName: 'F',
+    reason: 'the answer to Problem 37 letters its fifth vector "f. F", and the figure in the stem names that vector E and shows no F; the components are the same (−17.32, −10.00), so the item asks for E and keys them at two significant figures',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/02-vectors/02-coordinate-systems-and-components-of-a-vector.md',
+    exercise: 'fs-id1167132303332',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5421,
+    key: '3.291',
+    sourcePrint: '3.290',
+    reason: 'the answer to Problem 43 prints P₂(−1.900 m, 3.290 m); 3.800 sin(2π/3) = 3.2909, which is 3.291 at the four figures the answer prints, so the y-coordinate fill-in keys 3.291',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/02-vectors/02-coordinate-systems-and-components-of-a-vector.md',
+    exercise: 'fs-id1167132319658',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5422,
+    key: '5.176',
+    sourcePrint: '1.647π',
+    reason: 'the answer to Problem 45 prints 1.647π for the angle of A(2.00 m, −4.00 m); 2π − arctan 2 = 5.1760 = 1.6476π, which rounds to 1.648π, so the angle fill-in keys 5.176 rad where 1.647π is 5.174',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors.md',
+    exercise: 'fs-id1167132352997',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5423,
+    key: '\\left|A-B\\right|',
+    sourcePrint: 'zero',
+    reason: 'the answer to Conceptual Question 5 gives the minimum magnitude of the resultant of two vectors as "zero"; for two given magnitudes the resultant is smallest when the vectors are antiparallel, |A − B|, and that is zero only when the magnitudes are equal, as the module\'s next keyed answer says (two vectors of different magnitudes cannot add to zero), so the minimum-magnitude fill-in keys |A − B|',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -4679,6 +4723,30 @@ export function sameToFewerFigures(printed, key, figures) {
   if (!Number.isInteger(figures)) return false;
   const count = Math.min(figures, printed.sigMin);
   return count >= 1 && !sameNumeral(printed, key) && sameNumeral(roundedTo(printed, count), roundedTo(key, count));
+}
+
+/**
+ * Whether a key is the source's printed number at OTHER figures (Physics 1
+ * pilot, December 23, 2026): both read at the coarser of their two last
+ * places, the finer one lies within half a unit of the coarser — "28" for
+ * "28.2", "211.0" for "211", "4.47" for 2√5, and "63" for "63.5", itself
+ * rounded from 63.4…. The place of a key is its declared `sig-figs:<n>`'s
+ * ("130" at two figures stands to the ten); the source's is its last printed
+ * digit's, so "82" is not "80". A sign, or a zero for anything but zero, is
+ * another number.
+ */
+export function atOtherFigures(printed, key, figures = null) {
+  if (key.mantissa === 0n || printed.mantissa === 0n) return key.mantissa === printed.mantissa;
+  if (key.negative !== printed.negative) return false;
+  const place = Math.max(key.exponent, Number.isInteger(figures) ? key.exponent + key.mantissa.toString().length - figures : key.exponent);
+  const coarse = Math.max(place, printed.exponent);
+  const low = Math.min(key.exponent, printed.exponent);
+  const scaled = (numeral) => numeral.mantissa * 10n ** BigInt(numeral.exponent - low);
+  const unit = 10n ** BigInt(coarse - low);
+  // The coarser one must stand on its own last place: 113 at two figures is no key.
+  if (place === coarse && scaled(key) % unit !== 0n) return false;
+  const apart = scaled(printed) - scaled(key);
+  return 2n * (apart < 0n ? -apart : apart) <= unit && !(apart !== 0n && place === printed.exponent);
 }
 
 /** A label in words set after a formula: " (empirical formula)". A state symbol ("(aq)", "(s)") is no label. */
@@ -7339,7 +7407,7 @@ export function keyMembers(answer) {
 }
 
 /** The figures a form declares (`sig-figs:3`), or null. */
-const declaredFigures = (form) => Number(/(?:^|\s)sig-figs:(\d)(?:\s|$)/.exec(String(form || ''))?.[1]) || null;
+export const declaredFigures = (form) => Number(/(?:^|\s)sig-figs:(\d)(?:\s|$)/.exec(String(form || ''))?.[1]) || null;
 
 /**
  * Whether two expressions are one by the page's own grader: `equal`,
@@ -7379,6 +7447,11 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
   const differs = (detail) => ({ status: 'key-differs', exercise, detail });
   const uncompared = (why) => ({ status: 'symbolic', exercise, uncompared: true, detail: `${keys}, not compared with the source: ${why} (${answers})` });
   const figures = declaredFigures(item.form);
+  // A key at other figures than the source's print is this book's own rule,
+  // said once in the footer (`figureDifferences: 'footer'`, tools/lib/
+  // books.mjs), or a correction that needs its deviation.
+  const footer = bookProfileOf(file)?.figureDifferences === 'footer';
+  const otherFigures = (printed) => ({ status: 'figures', exercise, detail: `${keys}, the source's ${printed} at the figures its data support (${answers})` });
   const tooMany = (numeral) => figures !== null && figures > numeral.sigMax;
   const asked = closingMeasure(item.question);
   /** The one of several named quantities the closing, or else the whole question, names; null when it is not one. */
@@ -7403,16 +7476,29 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
       if (!quantities.some((entry) => entry.kind === 'expression')) return uncompared(`it prints no ${listed.kind === 'vector' ? 'vector in unit vectors' : 'point'} the gate can read`);
     } else {
       const own = byName(final);
-      if (!own) return differs(`${answers}, ${final.length} ${listed.kind}s; the item's closing sentence must name the one it keys (${final.map((entry) => entry.label ?? 'unnamed').join(', ')})`);
       const parts = (entry) => (entry.kind === 'point' ? entry.members.map((member) => member.numeral)
         : members.map((_, at) => vectorComponent(entry, at)));
+      const alike = (printed, member) => sameNumeral(printed, member) || (footer ? atOtherFigures(printed, member, figures) : figures !== null && sameNumeral(roundedTo(printed, figures), member));
+      if (!own) {
+        // The closing names one the source does not, and the key is one of
+        // the source's under another name (2.2's "f. F" is the figure's E).
+        const asks = [...closing.matchAll(/\$([^$]+)\$/g)].map((match) => symbolName(match[1])).filter((name) => /^[A-Za-z](?:_\w+)?$/.test(name) && !final.some((entry) => entry.label === name));
+        const theirs = final.filter((entry) => entry.label && parts(entry).length === members.length && members.every((member, at) => {
+          const printed = parts(entry)[at];
+          return printed ? alike(printed, member) : member.mantissa === 0n;
+        }));
+        if (asks.length === 1 && theirs.length === 1) {
+          return { ...differs(`the closing asks ${listed.kind} ${asks[0]}, and source ${unit.id} prints no ${asks[0]}: it gives the keyed value ${JSON.stringify(item.answer)} to one it names ${theirs[0].label}, so the source's answer misnames the ${listed.kind} (a deviation for it carries \`sourceName: ${JSON.stringify(theirs[0].label)}\`)`), named: theirs[0].label };
+        }
+      }
+      if (!own) return differs(`${answers}, ${final.length} ${listed.kind}s; the item's closing sentence must name the one it keys (${final.map((entry) => entry.label ?? 'unnamed').join(', ')})`);
       const mismatch = (entry) => {
         const theirs = parts(entry);
         if (entry.kind === 'point' && theirs.length !== members.length) return `${theirs.length} coordinates`;
         if (entry.kind === 'vector' && members.length === 2 && (vectorComponent(entry, 2)?.mantissa ?? 0n) !== 0n) return 'three components';
         for (const [at, member] of members.entries()) {
           const printed = theirs[at];
-          const same = printed ? sameNumeral(printed, member) || (figures !== null && sameNumeral(roundedTo(printed, figures), member)) : member.mantissa === 0n;
+          const same = printed ? alike(printed, member) : member.mantissa === 0n;
           if (!same) return `${printed ? printed.printed : 'none'} for its ${'xyz'[at] ?? `${at + 1}th`}-${entry.kind === 'point' ? 'coordinate' : 'component'}, where the key has ${listed.members[at]}`;
         }
         return null;
@@ -7423,6 +7509,9 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
       if (asked && right.every((entry) => unitOf(entry) && unitOf(entry) !== asked)) {
         return differs(`${keys} under a closing that asks ${unitPrint(asked)}, and source ${unit.id} prints that ${listed.kind} in ${unitPrint(unitOf(right[0]))}`);
       }
+      const other = footer && parts(right[0]).some((printed, at) => printed && !(printed.exact && sameNumeral(printed, members[at])) && printed.mantissa !== 0n
+        && (!sameNumeral(printed, members[at]) || (figures !== null && !(printed.sigMin <= figures && figures <= printed.sigMax))));
+      if (other) return otherFigures(parts(right[0]).map((printed) => printed?.printed ?? '0').join(', '));
       const over = parts(right[0]).find((printed) => printed && !printed.exact && printed.mantissa !== 0n && tooMany(printed));
       if (over) return { status: 'figures-differ', exercise, detail: `fillin declares sig-figs:${figures}, but source ${unit.id} prints ${over.printed}` };
       return { status: 'confirmed', exercise };
@@ -7458,7 +7547,12 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
     if (numberWords(unit.answer).includes(value)) return { status: 'confirmed', exercise };
     return uncompared('it prints no number');
   }
-  const same = left.filter((entry) => sameNumeral(entry.numeral, key));
+  // (A point's coordinates carry its name: "point $A$".)
+  if (left.some((entry) => entry.point) && new Set(left.map((entry) => entry.label)).size > 1) {
+    return differs(`${answers}, one pair of coordinates per point; the item's closing sentence must name the point it keys (${left.map((entry) => entry.label).join(', ')})`);
+  }
+  const equal = left.filter((entry) => sameNumeral(entry.numeral, key));
+  const same = equal.length || !footer ? equal : left.filter((entry) => atOtherFigures(entry.numeral, key, figures));
   const said = [...new Set(left.map((entry) => `${entry.label ? `${entry.label} = ` : ''}${entry.numeral.printed}${entry.unit ? ` ${unitPrint(entry.unit)}` : ''}${entry.direction ? ` ${entry.direction}` : ''}`))].join(', ');
   if (!same.length) {
     const rounded = left.find((entry) => sameToFewerFigures(entry.numeral, key, figures));
@@ -7474,15 +7568,80 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
   if (same.every((entry) => entry.direction) && left.some((entry) => entry.direction !== same[0].direction)) {
     return differs(`${answers}, one value per direction; the item's closing sentence must name the direction it keys ("Enter the displacement to the ${same[0].direction}, in kilometers.")`);
   }
+  const rivals = left.filter((entry) => !same.includes(entry) && !sameMeasure(entry, same[0]));
+  const several = rivals.length ? { several: `${keys}, one of several numbers source ${unit.id} prints that its closing does not tell apart (${said})` } : {};
+  if (footer && (!equal.length || (figures !== null && !same.some((entry) => entry.numeral.sigMin <= figures && figures <= entry.numeral.sigMax)))) {
+    return { ...otherFigures(same[0].numeral.printed), ...several };
+  }
   if (figures !== null && !same.some((entry) => entry.numeral.sigMin <= figures && figures <= entry.numeral.sigMax)) {
     return { status: 'figures-differ', exercise, detail: `fillin declares sig-figs:${figures}, but source ${unit.id} prints ${JSON.stringify(same[0].numeral.printed)}` };
   }
   const places = /(?:^|\s)decimal-places:(\d)(?:\s|$)/.exec(String(item.form || ''));
   if (places && !same.some((entry) => -entry.numeral.exponent === Number(places[1]))) {
+    if (footer) return { ...otherFigures(same[0].numeral.printed), ...several };
     return { status: 'figures-differ', exercise, detail: `fillin declares decimal-places:${places[1]}, but source ${unit.id} prints ${JSON.stringify(same[0].numeral.printed)}` };
   }
-  const rivals = left.filter((entry) => !sameNumeral(entry.numeral, key) && !sameMeasure(entry, same[0]));
-  return { status: 'confirmed', exercise, ...(rivals.length ? { several: `${keys}, one of several numbers source ${unit.id} prints that its closing does not tell apart (${said})` } : {}) };
+  return { status: 'confirmed', exercise, ...several };
+}
+
+/**
+ * What a listed reply in words says of two magnitudes, as the expression a
+ * fill-in keys — "sum of magnitudes" is `A+B` and "zero" is `0`, in the
+ * letters of the two vectors the stem names — or null (2.1's four replies,
+ * decided December 23, 2026).
+ */
+function wordedMagnitude(reply, stem) {
+  if (/^zero$/i.test(reply)) return '0';
+  const names = [...new Set([...String(stem).matchAll(/(?<![A-Za-z])([A-Z])\s*→/g)].map((match) => match[1]))];
+  const kind = /^(?:the )?(sum|difference) of (?:the |their )?magnitudes$/i.exec(reply)?.[1].toLowerCase();
+  if (!kind || names.length !== 2) return null;
+  return kind === 'sum' ? names.join('+') : `\\left|${names.join('-')}\\right|`;
+}
+
+/** An item that asks one question of a stem answered by a list (keyed-units.mjs `listedReply`), held to that question's reply. */
+function judgeListedReply(item, unit, reply, exercise, file) {
+  const answers = `source ${unit.id} answers that question ${JSON.stringify(reply)} (${JSON.stringify(unit.answer.slice(0, 140))})`;
+  if (item.type === 'multiplechoice') {
+    const named = item.options.filter((option) => foldedPlain(option) === foldedPlain(reply));
+    if (named.length === 1 && foldedPlain(item.answer) === foldedPlain(reply)) return { status: 'confirmed', exercise };
+    return { status: 'key-differs', exercise, detail: `${answers}${named.length === 1 ? '' : ', which is not one of the options'}; page keys ${JSON.stringify(item.answer)}` };
+  }
+  const expression = wordedMagnitude(reply, unit.stem);
+  if (expression === null) return { status: 'symbolic', exercise, uncompared: true, detail: `fillin keys ${JSON.stringify(item.answer)}, not compared with the source: its reply is in words the gate does not read (${answers})` };
+  const alike = gradedAlike(expression, item.answer, { mode: item.mode, ...graderOptionsFor(file) });
+  if (alike === 'equal') return { status: 'confirmed', exercise };
+  return { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)}, and ${answers}` };
+}
+
+/**
+ * A self-check over a WHOLE lettered Physics exercise — its stem prints
+ * every part and its model answer letters its replies (2.1's Check Your
+ * Understanding 2.1: five multiple choices, then the five reasons in one
+ * self-check; decided December 23, 2026) — or null. Each lettered reply is
+ * held to its own part's answer, a part with none fails, and the verdict is
+ * the exercise's (`whole`), so `conditionalUnwrapped` asks no `followup` of
+ * it.
+ */
+function judgeWholeSelfcheck(item, unit, units, options) {
+  if (unit.measured === undefined || !unit.label) return null;
+  const parts = units.filter((other) => other.group === unit.group && other.cls === unit.cls);
+  const asked = ` ${foldedPlain(texAsText(item.question))} `;
+  if (parts.length < 2 || !parts.every((part) => part.partText && asked.includes(` ${foldedPlain(texAsText(part.partText))} `))) return null;
+  const replies = letteredAnswer(item.model, parts.map((part) => part.label))?.parts;
+  if (!replies) return null;
+  const exercise = { id: unit.group, group: unit.group };
+  const swaps = [];
+  let status = 'verbatim';
+  for (const part of parts.filter((candidate) => candidate.answered !== false)) {
+    const reply = replies.find((candidate) => candidate.label === part.label);
+    const verdict = reply ? judgeKeyedUnit({ ...item, question: part.stem, model: reply.text }, [part], options) : null;
+    if (!verdict || !['confirmed', 'verbatim', 'reworded'].includes(verdict.status)) {
+      return { status: 'diverges', exercise, whole: true, coverage: verdict?.coverage ?? 0, detail: `the self-check asks every part of source ${unit.group}, and its model answer ${reply ? `gives (${part.label}) as ${JSON.stringify(reply.text.slice(0, 100))}` : `leaves out (${part.label})`}, which the source answers ${JSON.stringify(part.answer.slice(0, 100))}` };
+    }
+    if (verdict.status === 'reworded') status = 'reworded';
+    swaps.push(...(verdict.swaps ?? []));
+  }
+  return { status, exercise, whole: true, ...(swaps.length ? { swaps } : {}) };
 }
 
 export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = null, abbreviations = [], file = '' } = {}) {
@@ -7511,6 +7670,14 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
   const exercise = { id: unit.id, group: unit.group };
   if (!unit.keyed) {
     return { status: 'unkeyed-unit', exercise, detail: `source ${unit.id} prints no answer, and this book renders only keyed exercises — remove the item` };
+  }
+  if (unit.measured !== undefined && ['multiplechoice', 'fillin'].includes(item.type)) {
+    const reply = listedReply(unit, item.question);
+    if (reply !== null) return judgeListedReply(item, unit, reply, exercise, file);
+  }
+  if (item.type === 'selfcheck') {
+    const whole = judgeWholeSelfcheck(item, unit, units, { aliases, elements, abbreviations, file });
+    if (whole) return whole;
   }
   if (item.type === 'textin') {
     const differs = {
@@ -9157,7 +9324,43 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       return { status: 'reworded', exercise, coverage: judged.coverage, ...sampleChanges(unit.answer, item.model), ...(omits.length ? { omits } : {}), detail: `a "write a set of" exercise: the source's set carried whole as the sample in the model answer${omits.length ? ', the expression another item keys left out' : ''}` };
     }
   }
+  if (unit.measured !== undefined && item.type === 'selfcheck') {
+    const physics = physicsSelfcheck(item, unit, judged);
+    if (physics) return { ...physics, exercise };
+  }
   return { ...judged, exercise };
+}
+
+/** A source solution that is the one word "proof" and nothing more. */
+const PROOF_ANSWER_RE = /^\W*proof\W*$/i;
+/** … or only says that answers vary. */
+const VARIES_ONLY_RE = /^\W*(?:the )?answers? (?:may|will) vary\W*$/i;
+/** A stem that asks for one example of many: "Give a specific example of …". */
+const ASKS_FOR_AN_EXAMPLE_RE = /\bgive an? (?:[a-z]+ )?example of\b/i;
+
+/**
+ * Three Physics self-checks the word measure cannot read (the pilot,
+ * December 23, 2026), or null: a source answer that is the word "proof"
+ * (`proof`: the model answer is the page's own argument, an argument of some
+ * length, listed for the checker); one that only says answers vary
+ * (`unkeyed`, as `OPEN_ANSWER_RE`'s); and a stem that asks for an example,
+ * whose Sample-answer form must carry the source's example whole.
+ */
+function physicsSelfcheck(item, unit, judged) {
+  if (PROOF_ANSWER_RE.test(unit.answer)) {
+    const words = texAsText(String(item.model ?? '')).match(/\p{L}{2,}/gu) ?? [];
+    return words.length >= 15 ? { status: 'proof' }
+      : { status: 'diverges', coverage: 0, detail: `source ${unit.id} answers only "proof", and the model answer is no argument (${words.length} words) — write the argument the stem asks for` };
+  }
+  if (judged.status !== 'diverges') return null;
+  if (VARIES_ONLY_RE.test(unit.answer)) return { status: 'unkeyed' };
+  if (!ASKS_FOR_AN_EXAMPLE_RE.test(item.question) || !/\bSample answer:/.test(item.model)) return null;
+  const sample = String(item.model).replace(/^.*?\bSample answer:\s*/s, '');
+  // (The word measure reads no letter standing alone: the $y$-axis is not the source's x-axis.)
+  const symbols = (text) => [...new Set(texAsText(text).match(/(?<!\p{L})[B-Zb-z](?!\p{L})/gu) ?? [])].sort().join(' ');
+  return sampleCarried(unit.answer, sample) && symbols(sample) === symbols(unit.answer)
+    ? { status: 'reworded', coverage: judged.coverage, ...sampleChanges(unit.answer, item.model), detail: 'a "give an example of" exercise: the source\'s example carried whole as the sample in the model answer' }
+    : { status: 'diverges', coverage: judged.coverage, detail: `the sample after "Sample answer:" does not carry the example source ${unit.id} gives (${JSON.stringify(unit.answer.slice(0, 140))})` };
 }
 
 /* ---- corpus walk ---------------------------------------------------------- */
@@ -9184,12 +9387,22 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
  * left alone: two or more parts, each with exactly one multiple choice, all
  * with the same options, and further items under some parts but not all.
  * Returns the further items that are not inside a followup.
+ *
+ * A self-check over the whole exercise (`whole`, `judgeWholeSelfcheck`)
+ * stands under no one part and is asked for no followup; but its model
+ * answer holds every key, so it is an offender anywhere before the
+ * exercise's last other item.
  */
 export function conditionalUnwrapped(records) {
   const groups = new Map();
+  const early = records.filter((record) => record.whole && records.some((other) => !other.whole && other.group === record.group && other.line > record.line));
+  const offenders = early.map((record) => ({
+    line: record.line,
+    detail: `this selfcheck answers every part of source ${record.group} and stands before another item of it, so its model answer gives that item's key away — put it after the exercise's last item`,
+  }));
   // In page order: `pageItems` lists the items type by type, so a part's
   // fill-in comes after every multiple choice of the page.
-  for (const record of [...records].sort((a, b) => (a.line ?? 0) - (b.line ?? 0))) {
+  for (const record of records.filter((entry) => !entry.whole).sort((a, b) => (a.line ?? 0) - (b.line ?? 0))) {
     if (!groups.has(record.group)) groups.set(record.group, new Map());
     const parts = groups.get(record.group);
     if (!parts.has(record.unit)) parts.set(record.unit, { choices: [], further: [] });
@@ -9208,7 +9421,6 @@ export function conditionalUnwrapped(records) {
     const asked = record.type === 'fillin' && !part.choices.length;
     (record.type === 'multiplechoice' && !part.choices.length ? part.choices : part.further).push(asked ? { ...record, asked } : record);
   }
-  const offenders = [];
   for (const [group, byPart] of groups) {
     const parts = [...byPart.values()];
     if (parts.length < 2 || !parts.every((part) => part.choices.length === 1)) continue;
@@ -9243,7 +9455,7 @@ export function gateState(repositoryRoot, deviations = DISCLOSED_DEVIATIONS) {
     textin: { glossary: 0, 'glossary-completed': 0, term: 0, summary: 0, body: 0 },
     selfcheck: { verbatim: 0, reworded: 0, disclosed: 0, unmatched: 0, unkeyed: 0 },
     sortbins: { confirmed: 0, disclosed: 0, unmatched: 0 },
-    fillin: { confirmed: 0, disclosed: 0, unmatched: 0, figure: 0, unkeyed: 0, symbolic: 0 },
+    fillin: { confirmed: 0, disclosed: 0, unmatched: 0, figure: 0, unkeyed: 0, symbolic: 0, figures: 0 },
   };
   const failures = [];
   const notes = [];
@@ -9304,6 +9516,9 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
   const abbreviations = units ? printedAbbreviations(moduleXml) : [];
   const elements = ELEMENT_DATA_BOOKS.includes(section.book) ? state.elements() : null;
   const differencesBefore = differences.length;
+  const figuresBefore = counts.fillin.figures;
+  // Of those, the keys measured on the learner's own drawing (`drawn`).
+  let drawnFigures = 0;
   // This page's items by the unit each transcribes, for `conditionalUnwrapped`.
   const shape = [];
   // The exercises whose expression a `mass-action` text-in on this page
@@ -9344,13 +9559,17 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
       // part (a) of fs-idp79703472#check, is filed on the #check (3297).
       // A `key` deviation wins over the data-differs reading — a
       // misrounded key is a correction, never a register row.
-      const unitDeviation = (kind) => deviationFor(section.localPath, keyedVerdict.exercise.id, kind, item.type, item.answer ?? null)
-        ?? deviationFor(section.localPath, keyedVerdict.exercise.group, kind, item.type, item.answer ?? null);
-      const status = keyedVerdict.status === 'data-differs' && unitDeviation('key')?.kind === 'key'
+      // An entry that carries `sourceName` binds the item only while the
+      // value it keys is the one the source gives under that name (2.2's E,
+      // which the source's answer calls F).
+      const unitDeviation = (kind) => [keyedVerdict.exercise.id, keyedVerdict.exercise.group]
+        .map((id) => deviationFor(section.localPath, id, kind, item.type, item.answer ?? null))
+        .find((entry) => entry && (entry.sourceName === undefined || entry.sourceName === keyedVerdict.named));
+      const status = ['data-differs', 'figures'].includes(keyedVerdict.status) && unitDeviation('key')?.kind === 'key'
         ? 'key-differs' : keyedVerdict.status;
       shape.push({
         group: keyedVerdict.exercise.group, unit: keyedVerdict.exercise.id,
-        type: item.type, line: item.line, options: item.options, followup: Boolean(item.followup),
+        type: item.type, line: item.line, options: item.options, followup: Boolean(item.followup), whole: Boolean(keyedVerdict.whole),
       });
       verdicts.push({ page: section.localPath, line: item.line, type: item.type, status });
       // The page's own sentences in a model answer, listed for the checker
@@ -9419,7 +9638,10 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
         }
       } else {
         counts[item.type][status] = (counts[item.type][status] || 0) + 1;
-        if (!['confirmed', 'verbatim', 'reworded'].includes(status)) notes.push(`${where} ${item.type} ${status}: ${item.question.slice(0, 80)}`);
+        if (status === 'figures' && isDrawn(item.form)) drawnFigures += 1;
+        if (status === 'figures') notes.push(`${where} ${keyedVerdict.detail}`);
+        else if (!['confirmed', 'verbatim', 'reworded'].includes(status)) notes.push(`${where} ${item.type} ${status}: ${item.question.slice(0, 80)}`);
+        if (status === 'proof') uncompared.push({ page: section.localPath, line: item.line, exercise: keyedVerdict.exercise.id, proof: true, detail: `source ${keyedVerdict.exercise.id} answers only "proof": ${item.question.slice(0, 80)}` });
         // A Physics key the gate did not compare, or could not pin to one number.
         const open = keyedVerdict.uncompared ? keyedVerdict.detail : keyedVerdict.several;
         if (open) {
@@ -9561,6 +9783,26 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
   for (const offender of conditionalUnwrapped(shape)) {
     failures.push({ page: section.localPath, line: offender.line, detail: offender.detail });
   }
+  // A page with keys at other figures than the source's print says so in its
+  // footer, once, and a page that says so has such keys. A key measured on a
+  // drawing (`drawn`) differs for its own reason and has its own clause.
+  if (bookProfileOf(section.localPath)?.figureDifferences === 'footer') {
+    const rows = counts.fillin.figures - figuresBefore - drawnFigures;
+    const footer = [...pageMarkdown.matchAll(/<small>([\s\S]*?)<\/small>/g)].at(-1)?.[1] ?? '';
+    const says = footer.replace(/\s+/g, ' ').includes(FIGURES_CLAUSE);
+    const drawn = pageItems(pageMarkdown).filter((item) => item.type === 'fillin' && isDrawn(item.form)).length;
+    const saysDrawn = footer.replace(/\s+/g, ' ').includes(DRAWN_CLAUSE);
+    if (drawn && !saysDrawn) {
+      failures.push({ page: section.localPath, line: 0, detail: `${drawn} item(s) are measured on the learner's own drawing (\`drawn\`), and the page's footer lacks the clause that says so, word for word: ${JSON.stringify(DRAWN_CLAUSE)}` });
+    } else if (!drawn && saysDrawn) {
+      failures.push({ page: section.localPath, line: 0, detail: `the page's footer carries the clause ${JSON.stringify(DRAWN_CLAUSE)}, but no item of the page declares \`drawn\` — add the token to the items a learner measures on a drawing, or drop the clause` });
+    }
+    if (rows && !says) {
+      failures.push({ page: section.localPath, line: 0, detail: `${rows} key(s) stand at other figures than the source’s print, and the page's footer lacks the clause that says so, word for word: ${JSON.stringify(FIGURES_CLAUSE)}` });
+    } else if (!rows && says) {
+      failures.push({ page: section.localPath, line: 0, detail: `the page's footer carries the clause ${JSON.stringify(FIGURES_CLAUSE)}, but no key of the page${drawn ? ' that is not `drawn`' : ''} stands at other figures than the source’s print — drop the clause` });
+    }
+  }
   // A page whose keys part from the source's print by the data says so,
   // once, and a page that says so has such keys.
   if (elements) {
@@ -9573,6 +9815,15 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
     }
   }
 }
+
+/** Is the value measured on the learner's own drawing? */
+const isDrawn = (form) => /(?:^|\s)drawn(?:\s|$)/.test(String(form || ''));
+
+/** The footer clause of a page with `drawn` items (`figureDifferences: 'footer'`). */
+export const DRAWN_CLAUSE = 'the answers to the exercises that call for a graphical method are given to the place that a careful drawing supports, which each question names, so some differ in their last digits from the source’s printed answers';
+
+/** The footer clause of a page with `figures` keys (`figureDifferences: 'footer'`, tools/lib/books.mjs). */
+export const FIGURES_CLAUSE = 'answers are given to the significant figures their data support, so some differ in their last digits from the source’s printed answers';
 
 /** The register's failures for the pages read (`pagesRead`, local paths). */
 export function registerFailures(repositoryRoot, differences, pages) {
@@ -9682,9 +9933,9 @@ export function checkCorpus(repositoryRoot, { contentRoot = 'content', verbose =
 
   const confirmed = counts.multiplechoice.confirmed
     + Object.values(counts.textin).reduce((a, b) => a + b, 0)
-    + counts.selfcheck.verbatim + counts.selfcheck.reworded
+    + counts.selfcheck.verbatim + counts.selfcheck.reworded + (counts.selfcheck.proof ?? 0)
     + counts.sortbins.confirmed
-    + counts.fillin.confirmed;
+    + counts.fillin.confirmed + counts.fillin.figures;
   return {
     counts, confirmed, failures, notes: verbose ? notes : [],
     // Every fill-in's judgment, for solve-check's residual: the items neither
@@ -9717,11 +9968,11 @@ export function skipLines(repositoryRoot, lock, skipped) {
   });
 }
 
-/** The Physics fill-ins left to a reader, each by name, under a count of each kind (`judgeMeasuredFillin`); empty when none is. */
+/** The Physics items left to a reader — fill-ins, and arguments under a source's bare "proof" — each by name, under a count of each kind (`judgeMeasuredFillin`); empty when none is. */
 export function uncomparedLines(uncompared) {
-  const kinds = [[false, 'Physics fill-in key(s) NOT compared with the source'], [true, 'Physics fill-in key(s) confirmed against one of several numbers — read each']];
+  const kinds = [[false, 'Physics fill-in key(s) NOT compared with the source'], [true, 'Physics fill-in key(s) confirmed against one of several numbers — read each'], ['proof', 'self-check(s) whose source answer is only "proof" — read each argument']];
   return kinds.flatMap(([compared, what]) => {
-    const rows = uncompared.filter((row) => row.compared === compared);
+    const rows = uncompared.filter((row) => (row.proof ? 'proof' : row.compared) === compared);
     return rows.length ? [`  · ${rows.length} ${what}:`, ...rows.map((row) => `      ${row.page}:${row.line} ${row.detail}`)] : [];
   });
 }
@@ -9734,7 +9985,7 @@ export function uncomparedLines(uncompared) {
 export function summaryLine({ counts, confirmed, failures, sections, sectionsSkipped }) {
   const mc = counts.multiplechoice;
   const textin = Object.values(counts.textin).reduce((a, b) => a + b, 0);
-  const selfcheck = counts.selfcheck.verbatim + counts.selfcheck.reworded;
+  const selfcheck = counts.selfcheck.verbatim + counts.selfcheck.reworded + (counts.selfcheck.proof ?? 0);
   const sortbins = counts.sortbins ?? { confirmed: 0, disclosed: 0, unmatched: 0 };
   const fillin = counts.fillin ?? { confirmed: 0, disclosed: 0, unmatched: 0, figure: 0, unkeyed: 0, symbolic: 0 };
   const unkeyed = (counts.selfcheck.unkeyed ?? 0) + (mc.unkeyed ?? 0);
@@ -9743,7 +9994,7 @@ export function summaryLine({ counts, confirmed, failures, sections, sectionsSki
     : '';
   return `${failures.length ? '✖' : sectionsSkipped ? '⊘' : '✓'} source-key cross-check${scope}: `
     + `${confirmed} keyed answers confirmed against the pinned CNXML across ${sections} mapped sections `
-    + `(multiplechoice ${mc.confirmed}, textin ${textin}, selfcheck ${selfcheck}, sortbins ${sortbins.confirmed}, fillin ${fillin.confirmed}); `
+    + `(multiplechoice ${mc.confirmed}, textin ${textin}, selfcheck ${selfcheck}, sortbins ${sortbins.confirmed}, fillin ${fillin.confirmed + (fillin.figures ?? 0)}${fillin.figures ? `, ${fillin.figures} of them at other figures than the source's print` : ''}${counts.selfcheck.proof ? `; ${counts.selfcheck.proof} proof self-check(s)` : ''}); `
     + `${mc.disclosed + (counts.textinDisclosed ?? 0) + counts.selfcheck.disclosed + sortbins.disclosed + fillin.disclosed} disclosed correction(s); ${mc.unmatched + counts.selfcheck.unmatched + sortbins.unmatched + fillin.unmatched} unmatched to any source exercise; `
     + `${mc['prose-key']} prose-keyed; ${unkeyed} matched to an unkeyed source question; `
     + `fillin ${fillin.figure ?? 0} figure-only, ${fillin.unkeyed} unkeyed, ${fillin.symbolic} symbolic; ${failures.length} failure(s)`;

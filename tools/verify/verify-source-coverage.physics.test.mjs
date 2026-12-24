@@ -8,9 +8,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { keyedUnits } from '../lib/keyed-units.mjs';
 import { loadSourceLock } from '../lib/openstax-source.mjs';
 import {
-  awaitingLine, awaitingReview, cancelShortfall, chapterLevelExercises, checkCoveragePage, coverage, sourceExercises, struckEquations,
+  awaitingLine, awaitingReview, cancelShortfall, chapterLevelExercises, checkCoveragePage, coverage, sameFigureAlt, sourceExercises, struckEquations,
 } from './verify-source-coverage.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
@@ -79,6 +80,31 @@ test('every quantity of a bare measured answer needs its item', () => {
   assert.match(alone.detail, /35\.7 ?° west of north/);
 });
 
+test('a key at other figures carries its quantity, and a vector along a line its signed number', () => {
+  const stem = 'Find the distances you would have to drive straight east and then straight north to arrive at the same point.';
+  const xml = problems(stem, '1.94 km, 7.24 km');
+  const at = (answer) => `{{< fillin question="${stem} Enter the distance in kilometers." answer="${answer}" answerForm="sig-figs:2 last-digit:0" hint="h" >}}\n`;
+  assert.equal(verdictOf(xml, `${at('1.9')}\n${at('7.2')}`).status, 'rendered');
+  assert.match(verdictOf(xml, `${at('1.9')}\n${at('7.3')}`).detail, /7\.24 km/);
+  const dive = 'A cave diver enters a tunnel and swims back. How far from the entry point is she, and what is her displacement vector relative to it?';
+  const vector = '<m:math><m:mrow><m:mover accent="true"><m:mi>D</m:mi><m:mo>→</m:mo></m:mover><m:mo>=</m:mo><m:mn>−16</m:mn><m:mtext>m</m:mtext><m:mover accent="true"><m:mi>u</m:mi><m:mo>^</m:mo></m:mover></m:mrow></m:math>';
+  const along = problems(dive, `${vector}, 16 m`);
+  const bare = fillin(`${dive} Enter the distance in meters.`, '16');
+  const signed = fillin(`${dive} Write the displacement as a number of meters times $\\hat{\\mathbf{u}}$, and enter that number.`, '-16');
+  assert.equal(verdictOf(along, `${bare}\n${signed}`).status, 'rendered');
+  assert.equal(verdictOf(along, bare).status, 'missing');
+  assert.equal(verdictOf(along, signed).status, 'missing');
+});
+
+test('an answer that prints the stem\'s own figure again owes no drawing', pinned, () => {
+  assert.equal(sourceExercises(moduleXml('m58278')).answerMedia.has('fs-id1167132612418'), false);
+  const alt = 'The figure shows five vectors drawn on the plane, and Vector E has a magnitude of 20.0.';
+  assert.equal(sameFigureAlt(alt, alt.replace('Vector E', 'Vector F')), true);
+  assert.equal(sameFigureAlt(alt, alt.replace('20.0', '30.0')), false);
+  assert.equal(sameFigureAlt(alt, `${alt} The sum is drawn.`), false);
+  assert.equal(sameFigureAlt('', ''), false);
+});
+
 test('one value the stem asks in two units needs an item closing with each', () => {
   const stem = 'What is the speed of the drone in the preceding example, in m/s and in km/h?';
   const xml = problems(stem, '35.2 m/s = 126.7 km/h');
@@ -95,4 +121,15 @@ test('slanted strokes are counted, and a lost one names the book\'s own playbook
   const { failures } = checkCoveragePage(section, '$\\cancel{\\text{km}}$', xml);
   assert.equal(failures.length, 1);
   assert.match(failures[0].detail, /strikes out units in 2 math block\(s\)[\s\S]*docs\/subjects\/physics\.md/);
+});
+
+test('2.1: an item that asks the direction angle of G carries θ_G, and the magnitude alone leaves it owed', pinned, () => {
+  const { stem } = keyedUnits(moduleXml('m58277')).find((unit) => unit.id === 'fs-id1167132487194');
+  const ask = (closing, answer) => fillin(`${attribute(stem)} ${closing}`, answer);
+  const magnitude = ask('Enter the magnitude of $\\vec{\\mathbf{G}}$ in centimeters.', '28.2');
+  const angle = ask('Enter the direction angle of $\\vec{\\mathbf{G}}$ in degrees.', '291');
+  const status = (page) => coverage(page, sourceExercises(moduleXml('m58277')), { keyedOnly: true }).find((row) => row.id === 'fs-id1167132487194');
+  assert.equal(status(`${magnitude}\n${angle}`).status, 'rendered');
+  assert.equal(status(magnitude).status, 'missing');
+  assert.match(status(magnitude).detail, /291/);
 });

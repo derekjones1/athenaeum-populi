@@ -49,7 +49,7 @@
   {{- errorf "fillin answerMode must be 'expression' or 'unordered' (%s)" .Position -}}
 {{- end -}}
 {{- $answerForm := .Get "answerForm" | default "" -}}
-{{- $formTokens := slice "fraction" "whole-number" "decimal" "percent" "rational-exponent" "radical" "exact-log" "exact-radical" "exact" "summation" "single-logarithm" "mixed-number" "improper-fraction" "fraction-or-mixed-number" "decimal-or-fraction" "charge" "lowest-terms" "scientific-notation" "prime-product" "single-power" "expanded" "no-like-terms" "polynomial" "distributed" "simplified-radical" "single-term" "single-fraction" "reduced-fraction" "positive-exponents" "factored" "factored-completely" "gcf-factored" "point-slope-form" "slope-intercept-form" "vertex-form" "conic-standard-form" "parabola-standard-form" "circle-standard-form" "line-standard-form" "exponential-form" "logarithmic-form" "base-e" "exponential-model" "expanded-logarithms" "natural-log" "evaluated-trig" "single-trig-function" "no-trig-products" "trig-product" "evaluated-logarithm" "translation" "degrees" "radians" "differential" "plus-constant" "general-solution" "component-form" "unit-vector-form" "stem-value" -}}
+{{- $formTokens := slice "fraction" "whole-number" "decimal" "percent" "rational-exponent" "radical" "exact-log" "exact-radical" "exact" "summation" "single-logarithm" "mixed-number" "improper-fraction" "fraction-or-mixed-number" "decimal-or-fraction" "charge" "lowest-terms" "scientific-notation" "prime-product" "single-power" "expanded" "no-like-terms" "polynomial" "distributed" "simplified-radical" "single-term" "single-fraction" "reduced-fraction" "positive-exponents" "factored" "factored-completely" "gcf-factored" "point-slope-form" "slope-intercept-form" "vertex-form" "conic-standard-form" "parabola-standard-form" "circle-standard-form" "line-standard-form" "exponential-form" "logarithmic-form" "base-e" "exponential-model" "expanded-logarithms" "natural-log" "evaluated-trig" "single-trig-function" "no-trig-products" "trig-product" "evaluated-logarithm" "translation" "degrees" "radians" "differential" "plus-constant" "general-solution" "component-form" "unit-vector-form" "stem-value" "drawn" -}}
 {{- range (split $answerForm " ") -}}
   {{- $token := trim . " " -}}
   {{- if $token -}}
@@ -69,6 +69,15 @@
 {{- range hugo.Data.grader.realVariables -}}
   {{- if hasPrefix $pagePath (printf "%s/" .) -}}{{- $realVariables = true -}}{{- end -}}
 {{- end -}}
+{{- /* What a looked-up value is in this book, for the near-miss sentence of a
+     measured quantity (data/grader.json, tableExample). A book not listed
+     keeps the grader's own example, an atomic mass. */ -}}
+{{- $tableExample := "" -}}
+{{- if findRE `(^|\s)last-digit:[12](\s|$)` $answerForm -}}
+  {{- range $book, $example := hugo.Data.grader.tableExample -}}
+    {{- if hasPrefix $pagePath (printf "%s/" $book) -}}{{- $tableExample = $example -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- /* The question travels verbatim, delimiters and all: the component needs
      the `$...$` boundaries to build the field's accessible name — prose kept
      as prose, each math segment serialized to spoken math by MathLive. The
@@ -80,6 +89,7 @@
   {{ with $answerForm }}data-answer-form="{{ . }}"{{ end }}
   {{ with .Get "accept" }}data-accept="{{ . }}"{{ end }}
   {{ if $realVariables }}data-variables="real"{{ end }}
+  {{ with $tableExample }}data-table-example="{{ . }}"{{ end }}
   data-placeholder="{{ $placeholder }}"
   data-question="{{ $question }}">
   <div class="ap-fillin">

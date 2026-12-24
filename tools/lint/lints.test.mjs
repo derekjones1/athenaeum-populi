@@ -7,7 +7,7 @@ import { checkAnswer, parseAnswerForm } from '../../assets/js/lib/math/check-ans
 
 // A whole-page fixture (one with leading frontmatter) on a section, Knowledge
 // Check, or chapter-landing path must close on a real attribution footer.
-const ATTRIBUTION = '<small>This section is adapted from [Book 2e, Section 1.1: A Section](https://openstax.org/books/book-2e/pages/1-1-a-section) by A. Author and B. Author, © OpenStax, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: none.</small>';
+const ATTRIBUTION = '<small>This section is adapted from [Book 2e, Section 1.1: A Section](https://openstax.org/books/book-2e/pages/1-1-a-section) by A. Author and B. Author, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Changes: none.</small>';
 
 const imageCases = [
   '![plot](/images/plot.webp)',
@@ -4152,7 +4152,7 @@ test('a section, Knowledge Check, or chapter landing must close on a real attrib
   }
   // Each element is required on its own: a footer missing only the license
   // link, or only the source link, still fails.
-  const noLicense = ATTRIBUTION.replace('[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)', 'CC BY 4.0');
+  const noLicense = ATTRIBUTION.replace('[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)', 'CC BY-NC-SA 4.0');
   assert.match(lintHugo(page(noLicense), paths[0]).errors.filter(rule)[0] ?? '', /lacks a `\]\(https:\/\/creativecommons/);
   const noSource = ATTRIBUTION.replace(/\]\(https:\/\/openstax\.org[^)]*\)/, ']');
   assert.match(lintHugo(page(noSource), paths[0]).errors.filter(rule)[0] ?? '', /link to the source page/);

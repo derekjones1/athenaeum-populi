@@ -55,3 +55,14 @@ test('the page and the tools read one list: the shortcode and the component carr
   assert.match(shortcode, /data-variables="real"/);
   assert.match(readFileSync(repo('assets/js/components/math/fill-in.js'), 'utf8'), /variables: this\.dataset\.variables/);
 });
+
+test('the fillin shortcode writes the book\'s looked-up value on its measured items, and the field hands it to the grader', () => {
+  const { tableExample } = JSON.parse(readFileSync(repo('data/grader.json'), 'utf8'));
+  assert.equal(tableExample['physical-sciences/physics-1'], 'a constant from a table of this book');
+  assert.equal(tableExample['physical-sciences/chemistry'], undefined, 'Chemistry keeps the grader\'s own atomic mass');
+  for (const book of Object.keys(tableExample)) assert.ok(existsSync(repo(`content/${book}/_index.md`)), book);
+  const shortcode = readFileSync(repo('layouts/shortcodes/fillin.html'), 'utf8');
+  assert.match(shortcode, /range \$book, \$example := hugo\.Data\.grader\.tableExample/);
+  assert.match(shortcode, /with \$tableExample \}\}data-table-example="\{\{ \. \}\}"/);
+  assert.match(readFileSync(repo('assets/js/components/math/fill-in.js'), 'utf8'), /_describeMiss\([^)]*tableExample: this\.dataset\.tableExample/);
+});

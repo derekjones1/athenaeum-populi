@@ -197,7 +197,34 @@ export function nuclideClosing(text, items) {
   return hits;
 }
 
+/*
+ * 9. `## Key terms` is a list with one bullet per term, "- **term** —
+ *    definition." ("The section page, in order", rule 7). The Physics
+ *    specimen wrote a Markdown definition list ("**term**" over ":
+ *    definition") and passed: every other Key-terms rule reads bullets, and
+ *    read none. Anything else in the section is reported, once a page, with
+ *    how many blocks differ; an empty section too. A `*Source note:*`
+ *    paragraph stands after the list.
+ */
+const KEY_TERM_ENTRY = /^- \*\*.+?\*\*[^\n—]*— \S/;
+export function keyTermsForm(text) {
+  const heading = /^## Key terms[ \t]*$/m.exec(text);
+  if (!heading) return [];
+  const after = heading.index + heading[0].length;
+  const end = /^(?:#{1,2} |---[ \t]*$|<small>)/m.exec(text.slice(after));
+  const section = text.slice(after, end ? after + end.index : text.length);
+  // A block runs to a blank line or to the next bullet.
+  const blocks = [...section.matchAll(/^[^\n]*\S[^\n]*(?:\n(?!- )[^\n]*\S[^\n]*)*/gm)]
+    .filter((block) => !/^\*Source note:\*/.test(block[0]));
+  const form = 'the section is a list, one `- **term** — definition.` per term';
+  if (!blocks.length) return [{ index: heading.index, message: `Key terms: the section holds no entry — ${form}` }];
+  const other = blocks.filter((block) => !KEY_TERM_ENTRY.test(block[0]));
+  if (!other.length) return [];
+  return [{ index: after + other[0].index, message: `Key terms: ${JSON.stringify(other[0][0].slice(0, 50))} is no entry of the list (${other.length} of ${blocks.length} blocks) — ${form}` }];
+}
+
 export const PAGE_LINTS = Object.freeze({
+  'key-terms-form': keyTermsForm,
   'nuclide-closing': nuclideClosing,
   'stem-unpunctuated': stemUnpunctuated,
   'description-ending': descriptionEnding,
@@ -240,6 +267,10 @@ export const PAGE_LINTS = Object.freeze({
  * reads the chapter landings too. Measured on the 19 landings: 0 (each
  * opens with its eager chapter photo; chapter 8's second figure is lazy).
  * On as widened.
+ *
+ * Measured December 23, 2026 (Physics 1 pilot), on every Key terms section of
+ * the book: key-terms-form 0 in 109 sections
+ * (766 entries and 11 Source notes). On, for Chemistry and Physics.
  */
 export const PAGE_LINTS_ON = Object.freeze(['stem-unpunctuated', 'description-ending', 'first-figure-not-eager',
-  'underlined-item-unnamed', 'choice-opens-with-blank', 'tilde-outside-math', 'strong-reactant-arrow', 'nuclide-closing']);
+  'underlined-item-unnamed', 'choice-opens-with-blank', 'tilde-outside-math', 'strong-reactant-arrow', 'nuclide-closing', 'key-terms-form']);

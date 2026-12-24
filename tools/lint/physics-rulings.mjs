@@ -152,6 +152,7 @@ export const PHYSICS_LINT_RULINGS = Object.freeze({
   "underlined-item-unnamed": { ruling: "on", why: "An accessibility rule for any stem." },
   "choice-opens-with-blank": { ruling: "on", why: "A stem rule for any book." },
   "tilde-outside-math": { ruling: "on", why: "A typography rule for any book." },
+  "key-terms-form": { ruling: "on", why: "The glossary's form is the page's, for both books (December 23, 2026)." },
   "strong-reactant-arrow": { ruling: "off", why: "Acid–base equation keys only." },
 });
 

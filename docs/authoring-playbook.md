@@ -24,7 +24,8 @@ figure rules are decided there, and its page-level rules are written by its
 pilot.
 [`physics.md`](subjects/physics.md) is the file for University Physics
 Volume 1 (Physics 1 on the site): the decisions, the answer shapes, and the
-gate rulings are there, and its authoring rules are written by its pilot.
+gate rulings are there, and its authoring rules were written by its pilot
+(Sections 2.1 and 2.2).
 A subject playbook adds notation, media, and exercise-type rules on top of
 this core, and wins where it differs; a book file wins over its subject
 playbook. Read this core first, then the subject playbook.

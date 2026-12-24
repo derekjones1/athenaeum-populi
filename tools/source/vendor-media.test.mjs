@@ -1,7 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { assignStems, cropProblem, extractModuleImages, kindOf, pamHasTransparency, parseArgs, plainXmlText, scaleFields, stemOf, variantWidths } from './vendor-media.mjs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { crc32, deflateSync } from 'node:zlib';
+import { assignStems, cropProblem, encodeVariant, extractModuleImages, kindOf, pamHasTransparency, parseArgs, plainXmlText, scaleFields, stemOf, variantHeight, variantWidths } from './vendor-media.mjs';
 
 test('variantWidths never upscales and dedupes', () => {
   assert.deepEqual(variantWidths(430), [430]);
@@ -190,4 +194,57 @@ test('an entry marked unscaled by hand keeps no scale through a re-run; any othe
   assert.deepEqual(scaleFields({ scale: 'scaled-down' }, {}), {});
   assert.throws(() => scaleFields({ unscaled: '' }, { scale: 'scaled-down' }), /non-empty string/);
   assert.throws(() => scaleFields({ unscaled: true }, {}), /non-empty string/);
+});
+
+test('variantHeight keeps the proportion to the nearest pixel', () => {
+  assert.equal(variantHeight({ width: 971, height: 381 }, 800), 314);
+  assert.equal(variantHeight({ width: 894, height: 500 }, 800), 447);
+  assert.equal(variantHeight({ width: 971, height: 381 }, 971), 381);
+  assert.equal(variantHeight({ width: 5000, height: 1 }, 800), 1);
+});
+
+/** A white 8-bit gray PNG of the given size. */
+function whitePng(width, height) {
+  const chunk = (type, data) => {
+    const body = Buffer.concat([Buffer.from(type), data]);
+    const length = Buffer.alloc(4);
+    length.writeUInt32BE(data.length);
+    const crc = Buffer.alloc(4);
+    crc.writeUInt32BE(crc32(body));
+    return Buffer.concat([length, body, crc]);
+  };
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(width, 0);
+  header.writeUInt32BE(height, 4);
+  header.set([8, 0, 0, 0, 0], 8);
+  const row = Buffer.alloc(width + 1, 255);
+  row[0] = 0;
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', header),
+    chunk('IDAT', deflateSync(Buffer.concat(Array(height).fill(row)))), chunk('IEND', Buffer.alloc(0))]);
+}
+const encoders = ['sips', 'cwebp', 'dwebp'].every((name) => spawnSync('which', [name]).status === 0);
+
+test('a resized white picture is white to its first and last rows', { skip: !encoders && 'sips, cwebp and dwebp encode on the authoring machine only' }, () => {
+  const work = mkdtempSync(path.join(tmpdir(), 'vendor-media-test-'));
+  try {
+    // 313.9 rows, rounded up (the figure that was seen); 347.9; 447.4, rounded down.
+    for (const [width, height] of [[971, 381], [975, 424], [894, 500]]) {
+      const source = path.join(work, 'white.png');
+      writeFileSync(source, whitePng(width, height));
+      const out = path.join(work, 'white.webp');
+      encodeVariant(source, { width, height }, 800, path.join(work, 'resized.png'), out);
+      const pgm = path.join(work, 'white.ppm');
+      execFileSync('dwebp', ['-quiet', '-ppm', out, '-o', pgm]);
+      const bytes = readFileSync(pgm);
+      const rows = variantHeight({ width, height }, 800);
+      const header = `P6\n800 ${rows}\n255\n`;
+      assert.equal(bytes.subarray(0, header.length).toString(), header);
+      const pixels = bytes.subarray(header.length);
+      const darkest = (from, to) => pixels.subarray(from, to).reduce((least, value) => Math.min(least, value), 255);
+      assert.ok(darkest(0, 2400) >= 253, `${width}×${height}: first row ${darkest(0, 2400)}`);
+      assert.ok(darkest(pixels.length - 2400) >= 253, `${width}×${height}: last row ${darkest(pixels.length - 2400)}`);
+    }
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
 });

@@ -306,8 +306,8 @@
       "authoringStatus": "scaffolded",
       "upstreamChapters": 17,
       "upstreamSections": 99,
-      "localChapters": 0,
-      "mappedSections": 0,
+      "localChapters": 2,
+      "mappedSections": 2,
       "units": [
         {
           "index": 1,
@@ -9548,6 +9548,24 @@
       "moduleId": "m68858",
       "sourceTitle": "Biological Effects of Radiation",
       "moduleSha256": "043baace10e49ecbc26521fed4e90e15fa5d36f952d5a7951495ca9b38759524"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "2.1",
+      "moduleId": "m58277",
+      "sourceTitle": "Scalars and Vectors",
+      "moduleSha256": "90c66fec7014d2a2e4d26e0724af07d2ed238cdda4aa55d9e4497c007c6f8c71"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/02-coordinate-systems-and-components-of-a-vector.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "2.2",
+      "moduleId": "m58278",
+      "sourceTitle": "Coordinate Systems and Components of a Vector",
+      "moduleSha256": "e2ecdce98b5ecfa4472faf6749fd4683c8675a3f06f4e09c3b106eedf51cc45b"
     }
   ],
   "appendices": [

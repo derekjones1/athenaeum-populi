@@ -1,0 +1,8 @@
+{
+ "schemaVersion": 1,
+ "note": "External addresses printed under content/physical-sciences/physics-1 that did not answer ok when last followed: one row per address, with what it returned (`kind`, `status` or `error`, `finalUrl`, the last address reached), the date it was checked, and the pages that print it. Written by `node tools/build/check-external-links.mjs content/physical-sciences/physics-1 --register data/verification/external-links-physics-1.json`; a re-run with nothing changed rewrites only `checked`. `blocked` (403, 406, or 429 to a script) is not dead and asks nothing of a page; a hand-set `\"browser\": \"dead\"` (someone opened it in a browser and it did not land) is kept across re-runs and makes the lint treat the row as dead, and a hand-set `\"browser\": \"ok\"` (it landed in a browser, whatever a script was answered) asks nothing of a page. tools/lint/chemistry-links.mjs asks the footer of each page that prints a dead or unreachable address to say what it returned and when. Physics 1 only: each physical-sciences book has its own register.",
+ "root": "content/physical-sciences/physics-1",
+ "rows": [
+
+ ]
+}

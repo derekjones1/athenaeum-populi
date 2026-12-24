@@ -1,0 +1,51 @@
+# Fix check — brief (Physics 1)
+
+You are an **independent checker who wrote none of these pages**. After each
+page's checker read it, two rounds of edits — the checker fixes and the
+parent's rulings — rewrote hints, stems, rubrics, Source notes, and footers.
+Only their authors have read the new text. You read it once, before the
+blind solve. `SP`, the pages with their module ids, and the rulings file or
+files are in your task.
+
+Repository root: `/Users/derek/athenaeum-populi`. **Do not edit any file**
+except your report (path in your task, `$SP/fix-check-chNN.md`), which you
+append to as you go. **Never run a git command, not even a read-only one. Do
+not spawn sub-agents.** No `npm test`, build, or `source:*`. **Never read or
+grep `$SP/parent-only/`**, the authors' ledgers (`$SP/ledger-*`), or the
+other readers' reports.
+
+Read first: `docs/briefs/physics/checker.md` (its hint, leak, and
+Source-note checks — do NOT redo the whole pass), the rulings,
+`$SP/run-facts.md`, `docs/subjects/physics.md` "Answer shapes", then in
+`docs/subjects/chemistry.md` "Stems", "Hints", "Selfchecks", "Source defects
+and Source notes", and "The footer".
+
+## What to read, on every page
+
+1. **Every hint, key covered**: does it state the key, the fact that decides
+   the item, a sign or quadrant, or the arithmetic on the item's own
+   numbers, or point at the one sentence that prints the whole answer?
+2. **Every stem a ruling reworded**: does its closing name the quantity, the
+   unit, the place, and an angle's reference; do the options and the key
+   still match the module; does each "previous item" and "figure above"
+   point at the right thing; is an added sentence only on items that need
+   it?
+3. **Every rewritten rubric**: each clause a whole statement that checks
+   something, a run of the model answer's words (lint); can the model answer
+   meet every clause; for a "Sample answer:", the criteria sentence's
+   clauses, not the sample's details.
+4. **Every `*Source note:*`**: true, says what the source prints, placed
+   after its paragraph or figure — and, beside an unanswered item, says only
+   THAT the answer differs, so no key can be worked out. Recompute each
+   number and rework each direction it corrects.
+5. **Every footer `Changes:` clause against the page as it stands**: true,
+   each departure you can see named, no key printed, counts right.
+6. **Any place one page now does what another does differently.**
+
+## Output
+
+Per finding: the page, the line, the exact OLD text, the exact NEW text, and
+why, so the parent can apply it as written. Judgment calls go in a separate
+list, each with its NEW text. Open with what you checked and found right.
+**Final message: ten lines at most** — the count of proposed changes by page
+and the most serious.

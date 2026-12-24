@@ -24377,6 +24377,73 @@
       "status": "correct-local-source-defect",
       "errataEntry": 5417,
       "rationale": "Graph (b) of the remainder-estimate figure starts the rectangles a_(N+1), ... at x = N with their upper left corners on the curve, which makes the first one a_N. They are drawn from x = N + 1, as the caption and the theorem have it, with a visible Source note and a footer clause. Found by the Calculus completion audit. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/02-coordinate-systems-and-components-of-a-vector.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58278",
+      "sourceElementIds": [
+        "fs-id1167132612418"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5420,
+      "rationale": "The answer to Problem 37 letters its fifth vector “f. F”; the figure in the stem names that vector E and shows no F. The item asks for E and keys the source's components at two significant figures, ⟨−17, −10⟩, with a footer clause. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/02-coordinate-systems-and-components-of-a-vector.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58278",
+      "sourceElementIds": [
+        "fs-id1167132303332"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5421,
+      "rationale": "The answer to Problem 43 prints P₂(−1.900 m, 3.290 m); 3.800 sin(2π/3) = 3.2909, which is 3.291 at the four figures the answer prints. The y-coordinate item keys 3.291, with a Source note. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/02-coordinate-systems-and-components-of-a-vector.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58278",
+      "sourceElementIds": [
+        "fs-id1167132319658"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5422,
+      "rationale": "The answer to Problem 45 prints 1.647π for the angle of A(2.00 m, −4.00 m); 2π − arctan 2 = 5.1760 = 1.6476π, which rounds to 1.648π. The angle item keys 5.176 rad, with a Source note. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58277",
+      "sourceElementIds": [
+        "fs-id1167132352997"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5423,
+      "rationale": "The answer to Conceptual Question 5 gives the minimum magnitude of the resultant of two vectors as “zero”. For two given magnitudes the resultant is smallest when the vectors are antiparallel, |A − B|, which is zero only when the magnitudes are equal; the module's next keyed answer says two vectors of different magnitudes cannot add to zero. The item keys |A − B|, with a Source note. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58277",
+      "sourceElementIds": [
+        "fs-id1167132378007",
+        "fs-id1167132237953"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5424,
+      "rationale": "The body states the rule D = |A − B|, directed along the longer vector, for A antiparallel to B, where the difference has magnitude A + B; the cited panel (c) draws A parallel to B, and there D points opposite to both. The page states the rule for A parallel to B (A antiparallel to −B, the longer of A and −B), with a Source note directly after the paragraph, which also says that the preceding sentence's “same direction” means the same line, and a footer clause. Found by the section checker and the prose claim pass. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/02-vectors/02-coordinate-systems-and-components-of-a-vector.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58278",
+      "sourceElementIds": [
+        "fs-id1167132432966"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5430,
+      "rationale": "The polar-coordinates example prints x_S = 18.9 m twice; 20.0 cos(π/9) = 18.79 m, which is 18.8 m. The page prints 18.8 m with a Source note and a footer clause. Decided December 23, 2026."
     }
   ]
 }

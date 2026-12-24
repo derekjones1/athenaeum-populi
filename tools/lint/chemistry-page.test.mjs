@@ -72,7 +72,32 @@ test('a section page\'s description names its section, and its first figure is e
   assert.equal(eager(`Intro.\n\n${figure('eager="true" ')}\n\n${figure('')}\n`, [], LANDING).length, 0, 'a landing as written');
   assert.equal(eager(`Intro.\n\n${figure('')}\n`, [], 'content/physical-sciences/chemistry/_index.md').length, 0, 'the book landing is no chapter landing');
   assert.deepEqual(PAGE_LINTS_ON, ['stem-unpunctuated', 'description-ending', 'first-figure-not-eager',
-    'underlined-item-unnamed', 'choice-opens-with-blank', 'tilde-outside-math', 'strong-reactant-arrow', 'nuclide-closing']);
+    'underlined-item-unnamed', 'choice-opens-with-blank', 'tilde-outside-math', 'strong-reactant-arrow', 'nuclide-closing', 'key-terms-form']);
+});
+
+test('Key terms is a list of `- **term** — definition.` entries, on both physical-sciences books', () => {
+  const form = PAGE_LINTS['key-terms-form'];
+  const page = (block) => `Body.\n\n## Key terms\n\n${block}\n## Practice\n\nA paragraph that is no entry.\n`;
+  const sound = '- **scalar** — quantity with a magnitude only.\n- **$\\pi^*$ orbital** — (also, pi star) orbital\n  over two lines.\n\n*Source note:* the source words this otherwise.\n';
+  assert.deepEqual(form(page(sound)), []);
+  assert.deepEqual(form('A page with no such section.\n'), []);
+  assert.deepEqual(form('## Key terms\n\n- **scalar** — a quantity.\n\n---\n\n<small>This section…</small>\n'), [], 'the footer is no entry');
+  for (const [name, block] of [
+    ['a definition list', '**scalar**\n: quantity with a magnitude only\n'],
+    ['a table', '| Term | Definition |\n|---|---|\n| scalar | a quantity |\n'],
+    ['a prose paragraph', 'A **scalar** — so called — is a quantity.\n'],
+    ['an entry with no bold term', '- scalar — a quantity.\n'],
+    ['an entry with a colon for its dash', '- **scalar**: a quantity.\n'],
+    ['an entry with no definition', '- **scalar** —\n'],
+    ['one stray block after sound entries', '- **scalar** — a quantity.\n\n**vector**\n: a quantity\n'],
+    ['nothing', ''],
+  ]) {
+    assert.equal(form(page(block)).length, 1, name);
+    for (const book of ['chemistry/09-gases/04-x.md', 'physics-1/02-vectors/01-x.md']) {
+      assert.equal(lintLeaks(page(block), `content/physical-sciences/${book}`).errors.filter((error) => /one `- \*\*term\*\* — definition\.` per term/.test(error)).length, 1, `${name}, ${book}`);
+    }
+  }
+  assert.equal(lintLeaks(page('**scalar**\n: a quantity\n'), 'content/math/precalculus/01-functions/01-x.md').errors.filter((error) => /is no entry of the list/.test(error)).length, 0, 'another shelf is not read');
 });
 
 test('an equation key with ⇌ and a strong acid or hydroxide among its reactants lists its one-way writing', () => {

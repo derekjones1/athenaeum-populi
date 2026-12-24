@@ -48,6 +48,12 @@
  * --variants types it sign first ("+4"), which the field calls an oxidation
  * number's writing (form).
  *
+ * A symbolic key (`A+B`) and a vector in angle brackets are typed by
+ * type-keys.mjs's rules (`keystrokesFor`). --variants types Physics's answer
+ * shapes in several writings each (`shapeVariants`; docs/subjects/physics.md,
+ * "Answer shapes"), one record a writing, each with the verdict the playbook
+ * promises: one that gets another is listed as a FINDING.
+ *
  * --variants: a second ordinary way of writing each answer instead — the
  * letter x for the times sign, a logarithm's name before it ("pH=4.74"), a whole-number zero as "0.000", an en dash for a negative key's minus, a leading "+" on an oxidation state, no
  * leading zero, a thousands comma, a charge typed bare with no state
@@ -61,6 +67,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { cellWritings, changeInXWritings, chargeWritings, condensedWritings, configurationWritings, massActionWritings, nuclearWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
+import { keystrokesFor } from './type-keys.mjs';
 import { isParticleKey } from '../../assets/js/lib/text/check-nuclear.mjs';
 
 /** The forms typed in several writings, each by its writer. */
@@ -120,8 +127,8 @@ function asciiChem(key, { caret = true, states = true, decimal = false } = {}) {
 /** A hybridization label as the page keys it: sp, sp², sp³, sp³d, sp³d². */
 const HYBRID_LABEL = /^sp[²³]?(?:d²?)?$/;
 
-/** MathLive keystrokes for a numeric key. */
-function keysFor(answer) {
+/** MathLive keystrokes for a fill-in's key; `→` is the right arrow. null for a key with none. */
+export function keysFor(answer) {
   let m = answer.match(/^(-?[\d.]+)\\times10\^\{(-?\d+)\}$/);
   if (m) return `${m[1]}*10^${m[2]}`;
   m = answer.match(/^10\^\{(-?\d+)\}$/);
@@ -129,7 +136,62 @@ function keysFor(answer) {
   // A change in an ICE table, an expression in x (13.4): "-2x", "4x/3".
   const change = changeInXWritings(answer);
   if (change) return change.keys;
-  return /^-?[\d.]+$/.test(answer) ? answer : null;
+  if (/^-?[\d.]+$/.test(answer)) return answer;
+  // A symbolic key, or a vector in angle brackets (Physics 1, 2.1 and 2.2).
+  return answer ? keystrokesFor(answer) : null;
+}
+
+/** How many decimals a number is printed with: 1 for 7.3, 0 for 40. */
+const places = (number) => (number.split('.')[1] ?? '').length;
+
+/**
+ * The writings of one of Physics's answer shapes, `{ keys, kind, expect }`
+ * each, `expect` the verdict docs/subjects/physics.md promises; [] for an
+ * item of any other shape. `closing` is the stem's last sentence.
+ */
+export function shapeVariants(answer, { form = '', closing = '' } = {}) {
+  const vector = /^\\langle ?(-?[\d.]+(?:,-?[\d.]+){1,2})\\rangle$/.exec(answer);
+  if (vector && /(?:^|\s)sig-figs:/.test(form)) {
+    const parts = vector[1].split(',');
+    const unitVectors = (numbers) => numbers.map((number, at) => (Number(number) === 0 ? '' : `${number.startsWith('-') ? '' : '+'}${number}${'ijk'[at]}`)).join('').replace(/^\+/, '');
+    // One figure more than the key, rounding back to it: 8.7 as 8.72, -10 as -10.2.
+    const longer = parts.map((number) => (Number(number) === 0 ? number : `${number}${number.includes('.') ? '' : '.'}2`));
+    return [
+      { keys: unitVectors(parts), kind: 'unit-vectors', expect: 'correct' },
+      { keys: `<${parts.join(',')}>`, kind: 'angle-brackets', expect: 'correct' },
+      { keys: `<${parts.join(', ')}>`, kind: 'space-after-comma', expect: 'correct' },
+      { keys: unitVectors(longer), kind: 'more-figures', expect: 'form' },
+    ];
+  }
+  if (!/^-?[\d.]+$/.test(answer)) return [];
+  const value = Number(answer);
+  if (/the unit vector in the positive direction/.test(closing)) return [{ keys: `${answer}u`, kind: 'unit-vector-letter', expect: 'unit' }];
+  if (/\bin radians, as a decimal\b/.test(closing)) {
+    const twelfths = Math.round((value / Math.PI) * 12);
+    let multiple = `${(value / Math.PI).toFixed(3)}pi`;
+    if (twelfths && Math.abs((twelfths * Math.PI) / 12 - value) <= 0.5 * 10 ** -places(answer)) {
+      const shared = [12, 6, 4, 3, 2, 1].find((n) => twelfths % n === 0 && 12 % n === 0);
+      const top = twelfths / shared;
+      multiple = `${top === 1 ? '' : top === -1 ? '-' : top}pi${shared === 12 ? '' : `/${12 / shared}`}`;
+    }
+    return [{ keys: multiple, kind: 'multiple-of-pi', expect: 'form' }];
+  }
+  if (/(?:^|\s)drawn(?:\s|$)/.test(form)) {
+    const scale = 10 ** places(answer);
+    const units = Math.round(value * scale);
+    const allowed = Number(/last-digit:(\d+)/.exec(form)?.[1] ?? 0);
+    const print = (count) => (count / scale).toFixed(places(answer));
+    // The nearest round number outside the allowance: 40 for 36, 7 for 7.3.
+    const round = [Math.floor(units / 10) * 10 - 10, Math.floor(units / 10) * 10, Math.ceil(units / 10) * 10, Math.ceil(units / 10) * 10 + 10]
+      .filter((count) => Math.abs(count - units) > allowed)
+      .sort((a, b) => Math.abs(a - units) - Math.abs(b - units))[0];
+    return [
+      { keys: print(units + 1), kind: 'one-place-up', expect: 'correct' },
+      { keys: print(units - 1), kind: 'one-place-down', expect: 'correct' },
+      { keys: String(round / scale), kind: 'round-number', expect: 'incorrect' },
+    ];
+  }
+  return [];
 }
 /** A second way an ordinary learner writes the same number, or null. */
 function variantFor(answer, question, form = '') {
@@ -156,222 +218,283 @@ function variantFor(answer, question, form = '') {
   return null;
 }
 
-const browser = await chromium.launch({ executablePath: `${REPO}/tools/build/chrome-stdio-shim.sh` });
-const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-const page = await context.newPage();
-const consoleErrors = [];
-page.on('console', (msg) => { if (msg.type() === 'error') consoleErrors.push(`${page.url()} :: ${msg.text()}`); });
-page.on('pageerror', (err) => consoleErrors.push(`${page.url()} :: PAGEERROR ${err.message}`));
+async function main() {
+  const browser = await chromium.launch({ executablePath: `${REPO}/tools/build/chrome-stdio-shim.sh` });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  const consoleErrors = [];
+  page.on('console', (msg) => { if (msg.type() === 'error') consoleErrors.push(`${page.url()} :: ${msg.text()}`); });
+  page.on('pageerror', (err) => consoleErrors.push(`${page.url()} :: PAGEERROR ${err.message}`));
 
-const results = [];
-for (const route of routes()) {
-  await page.goto(BASE + route, { waitUntil: 'networkidle' });
-  const GRADED = 'fill-in, text-in, multiple-choice, sort-bins';
-  const count = await page.locator(GRADED).count();
-  const started = Date.now();
-  for (let index = 0; index < count; index += 1) {
-    const item = page.locator(GRADED).nth(index);
-    const info = await item.evaluate((el) => ({
-      tag: el.localName,
-      answer: el.dataset.answer ?? '',
-      form: el.dataset.answerForm ?? '',
-      accept: el.dataset.accept ?? '',
-      config: el.dataset.config ?? '',
-      question: (el.dataset.question ?? el.querySelector('.ap-sortbins-question')?.textContent ?? '').trim().slice(0, 140),
-      // The closing sentence whole (the question above is cut at 140): a variant reads what it asks.
-      closing: (el.dataset.question ?? '').trim().split(/(?<=[.?!])\s+/).pop(),
-      hidden: !el.getClientRects().length,
-      inFollowup: Boolean(el.closest('ap-followup')),
-    }));
-    const { config, ...shown } = info;
-    const record = { route, index, ...shown };
-    try {
-      if (info.hidden) { record.result = 'HIDDEN'; results.push(record); continue; }
-      if (info.tag === 'sort-bins') {
-        // Each label into its keyed bin, by the component's own two-step
-        // keyboard path (pick up the label, then "Place here" under the
-        // bin), then Check. The key is the config's bin indexes.
-        const cfg = JSON.parse(config);
-        record.answer = cfg.items.map((entry) => `${entry.label} → ${cfg.bins[entry.bin]}`).join('; ');
-        record.kind = 'as-keyed';
-        await item.locator('.ap-sortbins-item:not([disabled])').first().waitFor({ timeout: 20000 });
-        for (const [at, entry] of cfg.items.entries()) {
-          const label = item.locator(`.ap-sortbins-item[data-item="${at}"]`);
-          await label.scrollIntoViewIfNeeded();
-          await label.click({ timeout: 8000 });
-          await item.locator(`.ap-sortbins-place[data-bin="${entry.bin}"]`).click({ timeout: 8000 });
-        }
-        record.typed = `${cfg.items.length} labels placed`;
-        await item.locator('.ap-sortbins-check').click();
-        await page.waitForTimeout(60);
-        record.feedback = (await item.locator('.ap-sortbins-feedback').textContent()).trim();
-        record.result = record.feedback.startsWith('Correct!') ? 'correct' : 'NOT-CORRECT';
-      } else if (info.tag === 'multiple-choice') {
-        const options = item.locator('.ap-mc-option');
-        const values = await options.evaluateAll((els) => els.map((b) => b.dataset.value ?? `graph:${b.dataset.index}`));
-        record.options = values.length;
-        const at = values.indexOf(info.answer);
-        if (at < 0) { record.result = 'NO-OPTION-EQUALS-KEY'; record.values = values; results.push(record); continue; }
-        if (values.filter((v) => v === info.answer).length > 1) record.duplicateKeyOption = true;
-        if (new Set(values).size !== values.length) record.duplicateOptions = true;
-        record.keyPosition = at;
-        await options.nth(at).scrollIntoViewIfNeeded();
-        await options.nth(at).click({ timeout: 8000 });
-        record.feedback = (await item.locator('.ap-mc-feedback').textContent()).trim();
-        record.result = record.feedback.startsWith('Correct!') ? 'correct' : 'NOT-CORRECT';
-      } else if (info.tag === 'text-in' && WRITINGS[info.form]) {
-        // Each writing in turn (typed-writings.mjs), one record each. A
-        // right answer locks the field, so it is unlocked for the next
-        // writing; the key's own writing is typed last, so a follow-up opens.
-        const write = WRITINGS[info.form];
-        const writings = write(info.answer, { variants: pass === 'B' });
-        await item.locator('.ap-textin-check').waitFor({ timeout: 20000 });
-        const field = item.locator('.ap-textin-field');
-        await field.scrollIntoViewIfNeeded();
-        for (const [at, writing] of writings.entries()) {
-          const one = at === 0 ? record : { ...record };
-          one.typed = writing.typed; one.kind = writing.kind;
-          await item.evaluate((el) => { el.done = false; el.field.readOnly = false; el.button.disabled = false; });
-          await field.fill(writing.typed);
-          one.reading = (await item.locator('.ap-textin-reading').textContent().catch(() => '')) ?? '';
-          await field.press('Enter');
+  /**
+   * Type into the focused field; `→` is the right arrow. A bar is pressed with
+   * Shift held: `type` sends its key without, which MathLive reads as the
+   * backslash that key also is, and the field stays empty.
+   */
+  async function press(keys, delay) {
+    for (const run of keys.split(/([→|])/).filter(Boolean)) {
+      if (run === '→') await page.keyboard.press('ArrowRight');
+      else if (run === '|') await page.keyboard.press('Shift+|');
+      else await page.keyboard.type(run, { delay });
+    }
+  }
+  /** Press Check and read what the field held, the verdict, and the page's words. */
+  async function check(item, field) {
+    const fieldValue = await field.evaluate((el) => el.value);
+    await item.getByRole('button', { name: /check/i }).click();
+    let status;
+    for (let tries = 0; tries < 40; tries += 1) {
+      status = await item.evaluate((el) => el.status);
+      if (status && status !== 'idle' && status !== 'checking') break;
+      await page.waitForTimeout(100);
+    }
+    const feedback = (await item.locator('.ap-fillin-feedback').textContent()).trim().slice(0, 260);
+    return { fieldValue, status, feedback, result: status === 'correct' ? 'correct' : 'NOT-CORRECT' };
+  }
+  /** Empty a fill-in's field for another writing, unlocked and focused. */
+  async function clearField(item, field) {
+    await item.evaluate((el) => {
+      el.done = false;
+      el.field.removeAttribute('readonly');
+      el.button.disabled = false;
+      el.field.focus();
+      el.field.executeCommand('selectAll');
+      el.field.executeCommand('deleteBackward');
+    });
+    await field.click();
+    await page.waitForTimeout(60);
+  }
+
+  const results = [];
+  for (const route of routes()) {
+    await page.goto(BASE + route, { waitUntil: 'networkidle' });
+    const GRADED = 'fill-in, text-in, multiple-choice, sort-bins';
+    const count = await page.locator(GRADED).count();
+    const started = Date.now();
+    for (let index = 0; index < count; index += 1) {
+      const item = page.locator(GRADED).nth(index);
+      const info = await item.evaluate((el) => ({
+        tag: el.localName,
+        answer: el.dataset.answer ?? '',
+        form: el.dataset.answerForm ?? '',
+        accept: el.dataset.accept ?? '',
+        config: el.dataset.config ?? '',
+        question: (el.dataset.question ?? el.querySelector('.ap-sortbins-question')?.textContent ?? '').trim().slice(0, 140),
+        // The closing sentence whole (the question above is cut at 140): a variant reads what it asks.
+        closing: (el.dataset.question ?? '').trim().split(/(?<=[.?!])\s+/).pop(),
+        hidden: !el.getClientRects().length,
+        inFollowup: Boolean(el.closest('ap-followup')),
+      }));
+      const { config, ...shown } = info;
+      const record = { route, index, ...shown };
+      try {
+        if (info.hidden) { record.result = 'HIDDEN'; results.push(record); continue; }
+        if (info.tag === 'sort-bins') {
+          // Each label into its keyed bin, by the component's own two-step
+          // keyboard path (pick up the label, then "Place here" under the
+          // bin), then Check. The key is the config's bin indexes.
+          const cfg = JSON.parse(config);
+          record.answer = cfg.items.map((entry) => `${entry.label} → ${cfg.bins[entry.bin]}`).join('; ');
+          record.kind = 'as-keyed';
+          await item.locator('.ap-sortbins-item:not([disabled])').first().waitFor({ timeout: 20000 });
+          for (const [at, entry] of cfg.items.entries()) {
+            const label = item.locator(`.ap-sortbins-item[data-item="${at}"]`);
+            await label.scrollIntoViewIfNeeded();
+            await label.click({ timeout: 8000 });
+            await item.locator(`.ap-sortbins-place[data-bin="${entry.bin}"]`).click({ timeout: 8000 });
+          }
+          record.typed = `${cfg.items.length} labels placed`;
+          await item.locator('.ap-sortbins-check').click();
           await page.waitForTimeout(60);
-          one.status = await item.evaluate((el) => el.status);
-          one.feedback = (await item.locator('.ap-textin-feedback').textContent()).trim();
-          one.result = one.status === 'correct' ? 'correct' : 'NOT-CORRECT';
-          if (at > 0) results.push(one);
-        }
-        if (pass === 'B') {
-          await item.evaluate((el) => { el.done = false; el.field.readOnly = false; el.button.disabled = false; });
-          await field.fill(write(info.answer)[0].typed);
-          await field.press('Enter');
-        }
-      } else if (info.tag === 'text-in') {
-        let typed = info.answer;
-        let kind = 'as-keyed';
-        if (info.form === 'nuclear' || (info.form === 'formula' && isParticleKey(info.answer))) {
-          // A nuclear equation, or a particle keyed alone (chapter 21): pass A
-          // as the guide says (^A_Z then the symbol); pass B the atomic
-          // number first, p for ¹₁H, the words alpha and beta (nuclearWritings).
-          const writings = nuclearWritings(info.answer);
-          typed = pass === 'A' ? writings.guide : writings.variant;
-          kind = pass === 'A' ? 'guide-style' : writings.variantKind;
-        } else if (info.form === 'formula' || info.form === 'equation') {
-          typed = pass === 'A' ? asciiChem(info.answer) : asciiChem(info.answer, { caret: false, states: false, decimal: true });
-          kind = pass === 'A' ? 'guide-style' : 'bare-charge-no-states';
-        } else if (info.form === 'condensed') {
-          // A condensed structural formula (chapter 20): pass A as the guide
-          // says (plain digits, = and #); pass B another writing of the same
-          // structure — the chain read from its other end, its bonds left
-          // out where the hydrogens decide them (condensedWritings).
-          const writings = condensedWritings(info.answer);
-          typed = pass === 'A' ? writings.guide : writings.variant;
-          kind = pass === 'A' ? 'guide-style' : writings.variantKind;
-        } else if (HYBRID_LABEL.test(info.answer)) {
-          // A hybridization label is keyed in print (sp³d); a learner types
-          // its superscripts as digits (pass A) or after a caret (pass B).
-          const plain = info.answer.replace(/²/g, '2').replace(/³/g, '3');
-          typed = pass === 'A' ? plain : plain.replace(/(\d)/g, '^$1');
-          kind = pass === 'A' ? 'plain-digits' : 'caret';
-        } else if (pass === 'B') {
-          typed = info.answer.toLowerCase(); kind = 'lowercase';
-        }
-        record.typed = typed; record.kind = kind;
-        await item.locator('.ap-textin-check').waitFor({ timeout: 20000 });
-        const field = item.locator('.ap-textin-field');
-        await field.scrollIntoViewIfNeeded();
-        // An equation field's `accept` members are equations (the key under
-        // its other arrow, or the water / H⁺ form of one proton transfer):
-        // each is typed as the key is, one record each, and one not graded
-        // correct fails the run. They are typed before the key, so the
-        // key's own writing is the last and any follow-up opens.
-        if (info.form === 'equation' && info.accept) {
-          for (const member of info.accept.split('|').map((entry) => entry.trim()).filter(Boolean)) {
-            const one = { ...record, kind: `accept-member ${kind}`, member };
-            one.typed = pass === 'A' ? asciiChem(member) : asciiChem(member, { caret: false, states: false, decimal: true });
+          record.feedback = (await item.locator('.ap-sortbins-feedback').textContent()).trim();
+          record.result = record.feedback.startsWith('Correct!') ? 'correct' : 'NOT-CORRECT';
+        } else if (info.tag === 'multiple-choice') {
+          const options = item.locator('.ap-mc-option');
+          const values = await options.evaluateAll((els) => els.map((b) => b.dataset.value ?? `graph:${b.dataset.index}`));
+          record.options = values.length;
+          const at = values.indexOf(info.answer);
+          if (at < 0) { record.result = 'NO-OPTION-EQUALS-KEY'; record.values = values; results.push(record); continue; }
+          if (values.filter((v) => v === info.answer).length > 1) record.duplicateKeyOption = true;
+          if (new Set(values).size !== values.length) record.duplicateOptions = true;
+          record.keyPosition = at;
+          await options.nth(at).scrollIntoViewIfNeeded();
+          await options.nth(at).click({ timeout: 8000 });
+          record.feedback = (await item.locator('.ap-mc-feedback').textContent()).trim();
+          record.result = record.feedback.startsWith('Correct!') ? 'correct' : 'NOT-CORRECT';
+        } else if (info.tag === 'text-in' && WRITINGS[info.form]) {
+          // Each writing in turn (typed-writings.mjs), one record each. A
+          // right answer locks the field, so it is unlocked for the next
+          // writing; the key's own writing is typed last, so a follow-up opens.
+          const write = WRITINGS[info.form];
+          const writings = write(info.answer, { variants: pass === 'B' });
+          await item.locator('.ap-textin-check').waitFor({ timeout: 20000 });
+          const field = item.locator('.ap-textin-field');
+          await field.scrollIntoViewIfNeeded();
+          for (const [at, writing] of writings.entries()) {
+            const one = at === 0 ? record : { ...record };
+            one.typed = writing.typed; one.kind = writing.kind;
             await item.evaluate((el) => { el.done = false; el.field.readOnly = false; el.button.disabled = false; });
-            await field.fill(one.typed);
+            await field.fill(writing.typed);
             one.reading = (await item.locator('.ap-textin-reading').textContent().catch(() => '')) ?? '';
             await field.press('Enter');
             await page.waitForTimeout(60);
             one.status = await item.evaluate((el) => el.status);
             one.feedback = (await item.locator('.ap-textin-feedback').textContent()).trim();
             one.result = one.status === 'correct' ? 'correct' : 'NOT-CORRECT';
-            results.push(one);
+            if (at > 0) results.push(one);
           }
-          await item.evaluate((el) => { el.done = false; el.field.readOnly = false; el.button.disabled = false; });
-        }
-        await field.fill(typed);
-        if (info.form) record.reading = (await item.locator('.ap-textin-reading').textContent().catch(() => '')) ?? '';
-        await field.press('Enter');
-        await page.waitForTimeout(60);
-        record.status = await item.evaluate((el) => el.status);
-        record.feedback = (await item.locator('.ap-textin-feedback').textContent()).trim();
-        record.result = record.status === 'correct' ? 'correct' : 'NOT-CORRECT';
-        if (record.status !== 'correct' && kind !== 'guide-style' && kind !== 'as-keyed') {
-          // Open the gate for any follow-up, the canonical way.
-          await field.fill(info.form ? asciiChem(info.answer) : info.answer);
+          if (pass === 'B') {
+            await item.evaluate((el) => { el.done = false; el.field.readOnly = false; el.button.disabled = false; });
+            await field.fill(write(info.answer)[0].typed);
+            await field.press('Enter');
+          }
+        } else if (info.tag === 'text-in') {
+          let typed = info.answer;
+          let kind = 'as-keyed';
+          if (info.form === 'nuclear' || (info.form === 'formula' && isParticleKey(info.answer))) {
+            // A nuclear equation, or a particle keyed alone (chapter 21): pass A
+            // as the guide says (^A_Z then the symbol); pass B the atomic
+            // number first, p for ¹₁H, the words alpha and beta (nuclearWritings).
+            const writings = nuclearWritings(info.answer);
+            typed = pass === 'A' ? writings.guide : writings.variant;
+            kind = pass === 'A' ? 'guide-style' : writings.variantKind;
+          } else if (info.form === 'formula' || info.form === 'equation') {
+            typed = pass === 'A' ? asciiChem(info.answer) : asciiChem(info.answer, { caret: false, states: false, decimal: true });
+            kind = pass === 'A' ? 'guide-style' : 'bare-charge-no-states';
+          } else if (info.form === 'condensed') {
+            // A condensed structural formula (chapter 20): pass A as the guide
+            // says (plain digits, = and #); pass B another writing of the same
+            // structure — the chain read from its other end, its bonds left
+            // out where the hydrogens decide them (condensedWritings).
+            const writings = condensedWritings(info.answer);
+            typed = pass === 'A' ? writings.guide : writings.variant;
+            kind = pass === 'A' ? 'guide-style' : writings.variantKind;
+          } else if (HYBRID_LABEL.test(info.answer)) {
+            // A hybridization label is keyed in print (sp³d); a learner types
+            // its superscripts as digits (pass A) or after a caret (pass B).
+            const plain = info.answer.replace(/²/g, '2').replace(/³/g, '3');
+            typed = pass === 'A' ? plain : plain.replace(/(\d)/g, '^$1');
+            kind = pass === 'A' ? 'plain-digits' : 'caret';
+          } else if (pass === 'B') {
+            typed = info.answer.toLowerCase(); kind = 'lowercase';
+          }
+          record.typed = typed; record.kind = kind;
+          await item.locator('.ap-textin-check').waitFor({ timeout: 20000 });
+          const field = item.locator('.ap-textin-field');
+          await field.scrollIntoViewIfNeeded();
+          // An equation field's `accept` members are equations (the key under
+          // its other arrow, or the water / H⁺ form of one proton transfer):
+          // each is typed as the key is, one record each, and one not graded
+          // correct fails the run. They are typed before the key, so the
+          // key's own writing is the last and any follow-up opens.
+          if (info.form === 'equation' && info.accept) {
+            for (const member of info.accept.split('|').map((entry) => entry.trim()).filter(Boolean)) {
+              const one = { ...record, kind: `accept-member ${kind}`, member };
+              one.typed = pass === 'A' ? asciiChem(member) : asciiChem(member, { caret: false, states: false, decimal: true });
+              await item.evaluate((el) => { el.done = false; el.field.readOnly = false; el.button.disabled = false; });
+              await field.fill(one.typed);
+              one.reading = (await item.locator('.ap-textin-reading').textContent().catch(() => '')) ?? '';
+              await field.press('Enter');
+              await page.waitForTimeout(60);
+              one.status = await item.evaluate((el) => el.status);
+              one.feedback = (await item.locator('.ap-textin-feedback').textContent()).trim();
+              one.result = one.status === 'correct' ? 'correct' : 'NOT-CORRECT';
+              results.push(one);
+            }
+            await item.evaluate((el) => { el.done = false; el.field.readOnly = false; el.button.disabled = false; });
+          }
+          await field.fill(typed);
+          if (info.form) record.reading = (await item.locator('.ap-textin-reading').textContent().catch(() => '')) ?? '';
           await field.press('Enter');
-        }
-      } else {
-        // A charge (`whole-number charge`) is typed as Section 4.2 writes it,
-        // number first ("4+", "3-"); pass B types it sign first ("+4"), the
-        // oxidation-number writing, which the field answers with a form message.
-        const charge = /(?:^|\s)charge(?:\s|$)/.test(info.form) ? chargeWritings(info.answer) : null;
-        const canonical = charge ? charge.numberFirst : keysFor(info.answer);
-        const variant = pass === 'B' ? (charge ? { keys: charge.signFirst, kind: 'sign-first' } : variantFor(info.answer, `${info.question} ${info.closing}`, info.form)) : null;
-        const keys = variant ? variant.keys : canonical;
-        record.kind = variant ? variant.kind : 'as-keyed';
-        if (keys === null) { record.result = 'UNTYPEABLE-KEY'; results.push(record); continue; }
-        record.typed = keys;
-        const field = item.locator('math-field');
-        await field.waitFor({ timeout: 20000 });
-        for (let tries = 0; tries < 100; tries += 1) {
-          if (await field.evaluate((el) => typeof el.executeCommand === 'function')) break;
-          await page.waitForTimeout(200);
-        }
-        await field.scrollIntoViewIfNeeded();
-        await field.click();
-        for (let tries = 0; tries < 50; tries += 1) {
-          if (await field.evaluate((el) => document.activeElement === el)) break;
-          await page.waitForTimeout(100);
-        }
-        await page.waitForTimeout(60);
-        await page.keyboard.type(keys, { delay: 12 });
-        record.fieldValue = await field.evaluate((el) => el.value);
-        await item.getByRole('button', { name: /check/i }).click();
-        for (let tries = 0; tries < 40; tries += 1) {
+          await page.waitForTimeout(60);
           record.status = await item.evaluate((el) => el.status);
-          if (record.status && record.status !== 'idle' && record.status !== 'checking') break;
-          await page.waitForTimeout(100);
-        }
-        record.feedback = (await item.locator('.ap-fillin-feedback').textContent()).trim().slice(0, 260);
-        record.result = record.status === 'correct' ? 'correct' : 'NOT-CORRECT';
-        if (record.status !== 'correct' && variant && canonical) {
-          await field.evaluate((el) => { el.focus(); el.executeCommand('selectAll'); el.executeCommand('deleteBackward'); });
+          record.feedback = (await item.locator('.ap-textin-feedback').textContent()).trim();
+          record.result = record.status === 'correct' ? 'correct' : 'NOT-CORRECT';
+          if (record.status !== 'correct' && kind !== 'guide-style' && kind !== 'as-keyed') {
+            // Open the gate for any follow-up, the canonical way.
+            await field.fill(info.form ? asciiChem(info.answer) : info.answer);
+            await field.press('Enter');
+          }
+        } else {
+          // A charge (`whole-number charge`) is typed as Section 4.2 writes it,
+          // number first ("4+", "3-"); pass B types it sign first ("+4"), the
+          // oxidation-number writing, which the field answers with a form message.
+          const charge = /(?:^|\s)charge(?:\s|$)/.test(info.form) ? chargeWritings(info.answer) : null;
+          const canonical = charge ? charge.numberFirst : keysFor(info.answer);
+          const variant = pass === 'B' ? (charge ? { keys: charge.signFirst, kind: 'sign-first' } : variantFor(info.answer, `${info.question} ${info.closing}`, info.form)) : null;
+          const keys = variant ? variant.keys : canonical;
+          record.kind = variant ? variant.kind : 'as-keyed';
+          if (keys === null) { record.result = 'UNTYPEABLE-KEY'; results.push(record); continue; }
+          record.typed = keys;
+          const field = item.locator('math-field');
+          await field.waitFor({ timeout: 20000 });
+          for (let tries = 0; tries < 100; tries += 1) {
+            if (await field.evaluate((el) => typeof el.executeCommand === 'function')) break;
+            await page.waitForTimeout(200);
+          }
+          await field.scrollIntoViewIfNeeded();
           await field.click();
-          await page.keyboard.type(canonical, { delay: 8 });
-          await item.getByRole('button', { name: /check/i }).click();
-          await page.waitForTimeout(300);
+          for (let tries = 0; tries < 50; tries += 1) {
+            if (await field.evaluate((el) => document.activeElement === el)) break;
+            await page.waitForTimeout(100);
+          }
+          await page.waitForTimeout(60);
+          const shapes = pass === 'B' ? shapeVariants(info.answer, info) : [];
+          if (shapes.length) {
+            // One record a writing. A right answer locks the field, so the
+            // lock is held off and undone for the next writing.
+            await item.evaluate((el) => { el._lockFieldForDisplay = () => {}; });
+            for (const { keys: typed, kind, expect } of shapes) {
+              const one = { ...record, typed, kind, expect };
+              await clearField(item, field);
+              await press(typed, 12);
+              Object.assign(one, await check(item, field));
+              one.finding = one.status !== expect;
+              results.push(one);
+            }
+            // The key's own writing last, so a follow-up opens; and the
+            // ordinary second writing (an en dash) below, where there is one.
+            await clearField(item, field);
+            if (!variant) {
+              await press(canonical, 8);
+              await item.getByRole('button', { name: /check/i }).click();
+              await page.waitForTimeout(100);
+              continue;
+            }
+          }
+          await press(keys, 12);
+          Object.assign(record, await check(item, field));
+          if (record.status !== 'correct' && variant && canonical) {
+            await field.evaluate((el) => { el.focus(); el.executeCommand('selectAll'); el.executeCommand('deleteBackward'); });
+            await field.click();
+            await press(canonical, 8);
+            await item.getByRole('button', { name: /check/i }).click();
+            await page.waitForTimeout(300);
+          }
         }
+      } catch (error) {
+        record.result = 'ERROR';
+        record.error = String(error.message).split('\n')[0].slice(0, 200);
       }
-    } catch (error) {
-      record.result = 'ERROR';
-      record.error = String(error.message).split('\n')[0].slice(0, 200);
+      results.push(record);
     }
-    results.push(record);
+    const mine = results.filter((r) => r.route === route);
+    const bad = mine.filter((r) => r.result !== 'correct');
+    console.log(`${route} items ${count} not-correct ${bad.length} (${Math.round((Date.now() - started) / 1000)} s)`);
   }
-  const mine = results.filter((r) => r.route === route);
-  const bad = mine.filter((r) => r.result !== 'correct');
-  console.log(`${route} items ${count} not-correct ${bad.length} (${Math.round((Date.now() - started) / 1000)} s)`);
+  await browser.close();
+  if (outFile) fs.writeFileSync(outFile, JSON.stringify({ pass, results, consoleErrors }, null, 1));
+  const bad = results.filter((r) => r.result !== 'correct');
+  for (const r of bad) {
+    console.log(`  ${r.route} #${r.index} ${r.tag} key ${r.answer} — typed ${JSON.stringify(r.typed ?? '')} (${r.kind ?? r.result}) → ${r.status ?? r.result}: ${r.feedback ?? r.error ?? ''}${r.expect && !r.finding ? ' [as the playbook says]' : ''}`);
+  }
+  for (const r of results.filter((entry) => entry.finding)) {
+    console.log(`  FINDING ${r.route} #${r.index} key ${r.answer} — typed ${JSON.stringify(r.typed)} (${r.kind}), field ${r.fieldValue}: ${r.status}, the playbook says ${r.expect}`);
+  }
+  for (const line of consoleErrors) console.log(`  console: ${line}`);
+  console.log(`${variants ? 'variants' : 'keys as typed'}: ${results.length} items, ${bad.length} not graded correct, ${consoleErrors.length} console error(s)`);
+  if (!results.length) { console.error('no graded items found — is the built site served at ' + BASE + '?'); process.exit(1); }
+  if (!variants && (bad.length || consoleErrors.length)) process.exit(1);
 }
-await browser.close();
-if (outFile) fs.writeFileSync(outFile, JSON.stringify({ pass, results, consoleErrors }, null, 1));
-const bad = results.filter((r) => r.result !== 'correct');
-for (const r of bad) {
-  console.log(`  ${r.route} #${r.index} ${r.tag} key ${r.answer} — typed ${JSON.stringify(r.typed ?? '')} (${r.kind ?? r.result}) → ${r.status ?? r.result}: ${r.feedback ?? r.error ?? ''}`);
-}
-for (const line of consoleErrors) console.log(`  console: ${line}`);
-console.log(`${variants ? 'variants' : 'keys as typed'}: ${results.length} items, ${bad.length} not graded correct, ${consoleErrors.length} console error(s)`);
-if (!results.length) { console.error('no graded items found — is the built site served at ' + BASE + '?'); process.exit(1); }
-if (!variants && (bad.length || consoleErrors.length)) process.exit(1);
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) await main();

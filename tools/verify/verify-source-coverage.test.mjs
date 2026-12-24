@@ -236,7 +236,7 @@ test('the corpus walk reads every page of the covered shelves and no LISTED entr
   assert.ok(mapped.filter((section) => section.localPath.startsWith('content/life-health-sciences/')).length >= 504);
   // A keyed-only book's omitted exercises are tallied and owed by nobody.
   const omitted = result.results.filter((row) => row.status === 'omitted');
-  assert.ok(omitted.every((row) => row.page.startsWith('content/physical-sciences/chemistry/')));
+  assert.ok(omitted.every((row) => row.page.startsWith('content/physical-sciences/')));
   assert.equal(result.total, result.results.length - omitted.length);
   assert.deepEqual(result.failures.filter((failure) => /LISTED_EXERCISES/.test(failure.detail)), []);
   assert.equal(result.results.filter((row) => row.status === 'listed').length > 0, true);
