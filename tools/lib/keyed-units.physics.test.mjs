@@ -11,7 +11,7 @@ import path from 'node:path';
 import {
   CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, askedMeasures, closingMeasure, exactCoordinate, keyedUnits, letteredAnswer,
   measuredQuantities, owedMeasures, sameMeasure, sequentialParts, twoMeasures, unitPrint, workedExampleUnits, workedExamples, angleOfAsked, listedReplies, listedReply, unitFor,
-  dimensionOf, prefixOf,
+  dimensionOf, prefixOf, sharedEnding,
 } from './keyed-units.mjs';
 
 const modules = new URL('../../sources/openstax/osbooks-university-physics-bundle/modules/', import.meta.url).pathname;
@@ -205,4 +205,114 @@ test('prefixOf and dimensionOf read a unit and a dimension, whatever its order o
   assert.equal(dimensionOf('LT^{-1}'), dimensionOf('T^{-1}L'));
   assert.equal(dimensionOf('L^{0}'), dimensionOf('1'));
   assert.notEqual(dimensionOf('LT^{-1}'), dimensionOf('LT^{-2}'));
+});
+
+const fillinPart = (id, scope, question) => unitFor(question, keyedUnits(moduleXml(id), { scope }), { type: 'fillin', options: [] })?.id;
+
+test('3.5: what the source prints after the last time is every part\'s, and the ball of printed 66 is not the rock of 67', pinned, () => {
+  const [ball, rock] = ['fs-id1168325735578', 'fs-id1168328277363'];
+  const closings = {
+    [rock]: ['for a rock thrown straight down with an initial velocity of 14.0 m/s from the Verrazano Narrows Bridge in New York City', 'The roadway of this bridge is 70.0 m above the water.'],
+    [ball]: ['for a ball thrown straight up with an initial velocity of 15.0 m/s', 'Take the point of release to be $y_0 = 0$.'],
+  };
+  const times = { a: '0.500 s', b: '1.00 s', c: '1.50 s', d: '2.00 s', e: '2.50 s' };
+  for (const [exercise, [thrown, given]] of Object.entries(closings)) {
+    for (const [label, time] of Object.entries(times).filter(([letter]) => exercise === rock || letter !== 'e')) {
+      for (const question of [
+        `Calculate the displacement and velocity at a time of ${time} ${thrown}. ${given} Enter the displacement in meters.`,
+        `Calculate the velocity at $t = ${time.replace(' s', '\\ \\text{s}')}$ ${thrown}. Enter the velocity in meters per second.`,
+        `A ${thrown.replace(/^for a (\w+)/, '$1 is')}. ${given} What is the displacement at ${time}? Enter it in meters.`,
+      ]) assert.equal(fillinPart('m58286', 'section', question), `${exercise}(${label})`, question);
+    }
+  }
+});
+
+test('9.1: a part that goes on from another\'s words is the one a question that goes on asks (printed 19), and "same as a." is (a)\'s answer', pinned, () => {
+  const given = 'A skater of mass 40 kg is carrying a box of mass 5 kg. The skater has a speed of 5 m/s with respect to the floor and is gliding without any friction on a smooth surface. Find the momentum of the box with respect to the floor';
+  const ask = (rest) => fillinPart('m58318', 'section', `${given}${rest}. Enter the magnitude of the momentum in kilogram-meters per second.`);
+  assert.equal(ask(''), 'fs-id1167132331463(a)');
+  assert.equal(ask(' after she puts the box down on the frictionless skating surface'), 'fs-id1167132331463(b)');
+  assert.equal(ask(' after the skater puts the box down on the frictionless skating surface'), 'fs-id1167132331463(b)');
+  const units = keyedOf('m58318');
+  assert.equal(units.get('fs-id1167132331463(b)').measured, units.get('fs-id1167132331463(a)').measured);
+});
+
+test('Chapter 17, printed 135: the noun after a pair of parts is both parts\'', pinned, () => {
+  const given = 'Suppose that the sound level from a source is 75 dB and then drops to 52 dB, with a frequency of 600 Hz.';
+  const asks = { a: 'initial sound intensity', b: 'final sound intensity', c: 'initial sound wave amplitude', d: 'final sound wave amplitude' };
+  for (const [label, asked] of Object.entries(asks)) {
+    for (const words of [asked, asked.replace('intensity', 'intensities').replace('amplitude', 'amplitudes')]) {
+      assert.equal(fillinPart('m58382', 'chapter', `${given} Determine the ${words}. The air temperature is 24.00 °C and the air density is 1.184 kg/m³. Enter it.`), `fs-id1165039103690(${label})`, words);
+    }
+  }
+});
+
+test('sharedEnding divides only a list of one kind of number, or a named pair', () => {
+  const read = (stem) => { const parts = sharedEnding(sequentialParts(stem)); return [parts.parts.map((part) => part.text), parts.closing ?? null]; };
+  assert.deepEqual(read('Find the speed at (a) 2 s, (b) 4 s, and (c) 6 s after it is dropped.'), [['2 s', '4 s', '6 s'], 'after it is dropped.']);
+  // A last part whose own words tell it apart, another unit, and parts that are phrases stay as they stand.
+  for (const stem of [
+    'What are the positions of a particle (a) 5.0 m directly above the origin and (b) 2.0 m below the origin?',
+    'Find the speed at (a) 2 s, (b) 4 m, and (c) 6 s after it is dropped.',
+    'Calculate (a) the work of the applied force, (b) the work of friction, and (c) the total work.',
+    'Find the (a) amplitude, (b) wave number, and (c) period of the wave.',
+  ]) assert.deepEqual(sharedEnding(sequentialParts(stem)), sequentialParts(stem), stem);
+});
+
+test('a fraction whose unit holds a power is one unit: μW/m² (17, printed 135)', pinned, () => {
+  const units = new Map(keyedUnits(moduleXml('m58382'), { scope: 'chapter' }).map((unit) => [unit.id, unit]));
+  assert.deepEqual(['a', 'b', 'c', 'd'].map((label) => quantities(units.get(`fs-id1165039103690(${label})`)).at(-1)), ['I 31.62 μW/m²', 'I 0.16 μW/m²', 's_max 104.39 μm', 's_max 7.43 μm']);
+  assert.deepEqual(measuredQuantities('$I = 4.0 \\frac{\\text{kg}^{2}}{\\text{m}^{3}}$').map(said).length, 1);
+});
+
+test('an equation the words before it substitute into is read apart from the value they give (3.2\'s first example)', pinned, () => {
+  const nine = workedExamples(moduleXml('m58283')).flatMap((one) => measuredQuantities(one.measured)).filter((entry) => entry.numeral?.printed === '9.0');
+  assert.ok(nine.length > 0 && nine.every((entry) => unitPrint(entry.unit) === 'm/s'));
+  const said90 = measuredQuantities('Substituting $t = 2.0 \\text{s}$ into this equation gives $v ( 2.0 \\text{s} ) = [ 3.0 + 1.5 ( 2.0 )^{2} ] \\text{m/s} = 9.0 \\text{m/s}$. ; ').filter((entry) => !entry.step).map(said);
+  assert.deepEqual(said90, ['t 2.0 s', 'v(2.0s) 9.0 m/s']);
+});
+
+test('every worked example is listed, one with no part titled Solution too (5.5, 6.3, 10.5, 13.2)', pinned, () => {
+  for (const id of ['m58299', 'm58305', 'm58330', 'm58346']) {
+    const xml = moduleXml(id);
+    assert.equal(workedExamples(xml).length, [...xml.matchAll(/<example\b/g)].length, id);
+  }
+  const example = workedExamples(moduleXml('m58346')).find((one) => one.id === 'fs-id1168327872551');
+  assert.ok(example?.answer, 'an untitled paragraph after the Strategy');
+  // Only University Physics: elsewhere an example with no Solution is not one the tool can read.
+  const bare = '<document xmlns="http://cnx.rice.edu/cnxml"><content><example id="e"><para><title>T</title>How far?</para><para><title>Strategy</title>Think.</para><para>It is 5.</para></example></content></document>';
+  assert.deepEqual(workedExamples(bare), []);
+});
+
+test('the quantities a part owes: every one its question asks, and none that is given, worked through, or said again', pinned, () => {
+  const owed = (id, unitId, scope) => {
+    const unit = keyedUnits(moduleXml(id), scope ? { scope } : {}).find((one) => one.id === unitId);
+    return owedMeasures(unit.measured, unit.stem).map(said);
+  };
+  // A position and a velocity (3.5's printed 67).
+  assert.deepEqual(owed('m58286', 'fs-id1168328277363(a)').map((one) => one.replace(/^\S+ /, '')), ['−8.23 m', '−18.9 m/s']);
+  // A vector, its magnitude, and its angle (2.3's printed 47).
+  assert.equal(owed('m58279', 'fs-id1167132251647(a)').length, 3);
+  // A distance and the coordinates of two points (2.2).
+  assert.equal(owed('m58278', 'fs-id1167132303332').length, 5);
+  assert.equal(owed('m58278', 'fs-id1167132319658').length, 5);
+  // Two distances, each asked in two units (Chapter 2's review).
+  assert.equal(owed('m58280', 'fs-id1167131376976', 'chapter').length, 4);
+  // Said again: a length along an axis after its vector (2.4), and a vector's components in words (2.2).
+  assert.deepEqual(owed('m58280', 'fs-id1167131331227').length, 2);
+  assert.ok(!owed('m58278', 'fs-id1167132406917').includes('3.0 cm'));
+  // …but a magnitude asked by name is owed, whatever its vector.
+  const along = '$\\vec{F} = 5.0 \\hat{j} \\text{N}$ , so $| \\vec{F} | = 5.0 \\text{N}$';
+  assert.equal(owedMeasures(along, 'Find the force and its magnitude.').length, 2);
+  // On the way: a starting value nothing asks for, and a height an "if" clause gives (Chapter 3).
+  assert.deepEqual(owed('m58287', 'fs-id1168057455309', 'chapter'), ['v −7.0 cm/s', 'v −1.0 cm/s']);
+  assert.equal(owed('m58287', 'fs-id1168055146907(b)', 'chapter').length, 2, 'asked at the beginning and the end');
+  assert.equal(owed('m58286', 'fs-id1168325702557').length, 1);
+  // …the time a "when" sets the moment by, and the mass a weight is worked from (Chapters 4 and 5).
+  const all = new Map(['m58291', 'm58298'].flatMap((id) => keyedUnits(moduleXml(id)).map((unit) => [unit.id, unit])));
+  for (const [id, quantity] of [['fs-id1165166625989', 'x 86.0 m'], ['fs-id1165168033133(b)', 'x 43.2 m'], ['fs-id1165037939746(a)', 'w_Earth 1.5 × 10^{3} N']]) {
+    assert.deepEqual(owedMeasures(all.get(id).measured, all.get(id).stem).map(said), [quantity]);
+  }
+  // Given: the factor the stem prints (1.3).
+  assert.ok(!owed('m58271', 'fs-id1168328059712').includes('4.45'));
 });

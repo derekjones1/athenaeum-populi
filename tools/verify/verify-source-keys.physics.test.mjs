@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { keyedUnits } from '../lib/keyed-units.mjs';
 import {
-  DISCLOSED_DEVIATIONS, DRAWN_CLAUSE, FIGURES_CLAUSE, atOtherFigures, gateState, judgeKeyedUnit, judgeSectionPage, keyMembers, keyNumeral, staleDeviations, summaryLine, uncomparedLines, pageItems,
+  DISCLOSED_DEVIATIONS, DRAWN_CLAUSE, FIGURES_CLAUSE, atOtherFigures, driftedFrom, gateState, judgeKeyedUnit, judgeSectionPage, keyMembers, keyNumeral, staleDeviations, summaryLine, uncomparedLines, pageItems,
 } from './verify-source-keys.mjs';
 import { moduleOutline } from './ledger-provenance.mjs';
 import { SECTION_TABLE_BOOKS } from './verify-source-tables.mjs';
@@ -609,4 +609,49 @@ test('1.4: a part that asks its own equation, without the source\'s "Determine w
     assert.equal(status(equation, key === 'yes' ? 'no' : 'yes'), 'key-differs', equation);
   }
   assert.equal(status('$v^3 = 7as$', 'yes'), undefined, 'it is no part of the exercise');
+});
+
+test('1.4: an item whose stem drifted from its exercise fails, and an author\'s own item does not', pinned, () => {
+  const xml = readFileSync(bundled('m58272'), 'utf8');
+  const localPath = 'content/physical-sciences/physics-1/01-units-and-measurement/04-dimensional-analysis.md';
+  const GIVEN = 'Consider the physical quantities $s$, $v$, $a$, and $t$ with dimensions ${[s] = \\text{L}}$, ${[v] = \\text{LT}^{-1}}$, ${[a] = \\text{LT}^{-2}}$, and ${[t] = \\text{T}}$.';
+  const choice = (question, key = 'yes') => `{{< multiplechoice question="${question}" answer="${key}" hint="h" >}}\nyes\nno\n{{< /multiplechoice >}}`;
+  const part = (equation, key) => choice(`${GIVEN} Is the equation ${equation} dimensionally consistent?`, key);
+  const failuresOf = (items, book = 'physics-1') => {
+    const state = gateState(process.cwd(), []);
+    judgeSectionPage(state, { ...section, book, localPath, sourceSection: '1.4', moduleId: 'm58272' }, pageOf(items.join('\n\n'), false), xml);
+    return state.failures.map(({ detail }) => detail);
+  };
+  const parts = [part('$v^2 = 2as$', 'yes'), part('$s = vt^2 + 0.5at^2$', 'no')];
+  const own = choice('A quantity has the same dimension on both sides of an equation, and a term of the equation is the sine of a length. Can the equation be right?', 'no');
+  assert.deepEqual(failuresOf(parts), []);
+  assert.deepEqual(failuresOf([...parts, own]), [], 'the author\'s own item, after the exercise');
+  // The equation of no part, under the exercise's givens: alone, after its items, and between them.
+  const drifted = part('$v^3 = 7as$', 'yes');
+  for (const items of [[drifted], [...parts, drifted], [parts[0], drifted, parts[1]]]) {
+    const found = failuresOf(items);
+    assert.equal(found.length, 1);
+    assert.match(found[0], /reads as no exercise of m58272, so its key is compared with nothing, but it .*fs-id1168328369689/);
+  }
+  assert.match(failuresOf([parts[0], own, parts[1]])[0], /stands between two items of fs-id1168328369689/);
+});
+
+test('driftedFrom: the four signs, and what is none of them', () => {
+  const sources = [{ id: 'e1(a)', group: 'e1', lead: 'A trapper walks a 5.0-km straight-line distance from her cabin to the lake.', stem: 'A trapper walks a 5.0-km straight-line distance from her cabin to the lake. Determine the east and north components of her displacement vector.' }];
+  const row = (question, exercise = null, line = 1) => ({ item: { question, line }, exercise });
+  const sign = (question, others = []) => { const own = row(question); return driftedFrom(own, [...others, own], sources)?.sign ?? null; };
+  assert.match(sign('A trapper walks a 5.0-km straight-line distance from her cabin to the lake. How tired is she?'), /opens with a sentence of the stem of e1\(a\)/);
+  assert.match(sign('After lunch the trapper walks a 5.0-km straight-line distance from the lake to her cabin and stops.'), /prints the lead-in of e1/);
+  assert.match(sign('Determine the east component and the north component of the displacement vector of a hiker who walks a straight-line distance to the lake.'), /reads like the stem of e1\(a\)/);
+  assert.match(sign('Two boats leave one harbor at noon on a calm day. Which is faster?', [row('Two boats leave one harbor at noon on a calm day. How far apart are they?', 'e2', 9)]), /the item of e2 at line 9 opens with/);
+  assert.equal(sign('Is the straight-line displacement vector from her cabin to the lake east or north?'), null, 'short, and on the subject');
+  assert.equal(sign('A vector is multiplied by a negative scalar. Which term describes the resulting vector in relation to the original vector?'), null);
+});
+
+test('9.1: the key of a part answered "same as a." is held to (a)\'s', pinned, () => {
+  const question = 'A skater of mass 40 kg is carrying a box of mass 5 kg. The skater has a speed of 5 m/s with respect to the floor and is gliding without any friction on a smooth surface. Find the momentum of the box with respect to the floor after the skater puts the box down on the frictionless skating surface. Enter the magnitude of the momentum in kilogram-meters per second.';
+  const verdict = (answer) => judgeKeyedUnit({ type: 'fillin', question, answer, form: '', options: [], line: 1 }, unitsIn('m58318'), { file: FILE });
+  assert.equal(verdict('25').exercise.id, 'fs-id1167132331463(b)');
+  assert.equal(verdict('25').status, 'confirmed');
+  assert.equal(verdict('26').status, 'key-differs');
 });

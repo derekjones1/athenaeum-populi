@@ -790,3 +790,88 @@ Nothing is open.
 Unchanged: Chapter 3, Motion Along a Straight Line, with what Chapters 2 and
 1 owe before it (the part pairing of Section 3.5's Problem 67, the footer
 lint for `textin` keys, and the two coverage gaps).
+
+## The pipeline work owed before Chapter 3 (December 24, 2026)
+
+Derek said: "Let's do this pipeline work now, and anything else left over
+before we continue authoring physics." No section was authored. Two gate
+agents worked in `tools/` only, one of them for two rounds, and a second
+reader applied the footer rewordings the new lint asked of Chemistry.
+
+### What was built
+
+- **Part pairing.** Section 3.5's Problem 67 paired with its unkeyed twin,
+  Problem 66, or gave every part to (e): the words the source prints after
+  the last part are now read into every part. 9.1's Problem 19 (b) and
+  Chapter 17's Additional Problem 135 pair with their own parts. Restated
+  with their whole stems, none of the book's 805 keyed parts is mispaired
+  (two were). Problem 66 is now reported when a page renders it; before, an
+  item of it could stand for Problem 67. Problem 19 (b), answered "same as
+  a.", passed any key uncompared and is now held to (a)'s value.
+- **Every printed quantity is owed its item.** Cutting one item of a part
+  whose answer prints several quantities was silent: of 309 items on the
+  eleven pages, 131 could be cut unnoticed, and 46 can now (23 are the
+  pages' own items; 14 fair, where a self-check prints the whole answer; 9
+  named in `physics.md`, "Limits"). Review Problem 81's six dimension
+  fill-ins and six unit choices each fail by name when cut. No live page
+  failed under the rule.
+- **A drifted item fails in a section** (`driftedFrom`, Physics 1 only). It
+  fails none of the 23 author's own items of the eleven section pages, which
+  is a small sample. In the other books it would fail from 2 items
+  (Chemistry) to 1,072 (Calculus Volume 3), mostly fill-ins the matcher
+  refuses on their numbers, and is not on there.
+- **A footer prints no text item's answer** (`tools/lint/footer-text-key.mjs`),
+  the lint owed since "torque" stood in Section 2.4's footer. On for Physics
+  1, the seven math books, any new book, and Chemistry, after 42 rewordings
+  on 24 of its pages (27 as the gate agent wrote them, 15 changed by the
+  second reader: three of Section 18.9's had named sodium hydroxide, the
+  product its equation item asks for). No common word is exempt.
+- **The Knowledge Check tool** keeps each part of a worked example whose
+  question is a lettered list (11 of the book's 217 examples have a list),
+  lists the four examples that have no paragraph titled Solution (217 of
+  217, from 213), and its `sources` gate takes the 9.0 m/s of Section 3.2's
+  example, which it had refused.
+- `μW/m²` is read as a unit (a fraction with a power inside it was lost).
+
+### What the work turned up
+
+- The owed list in this file named one part pairing; the gate agent's
+  report of that day named three, and the other two were written nowhere in
+  the repository. They were found in the earlier session's scratchpad.
+- Chemistry's playbook recorded the footer rule as "measured and rejected".
+  It is an error there now; the sentence was rewritten.
+- The every-quantity rule, tried on Chemistry, flags 80 units, none of 12
+  read a missing item: it is not usable there as it stands.
+
+### Verified at close-out
+
+`npm test` on the final tree: 17,203 tests, 0 failing, 3 todo;
+`verify:source-keys` 9,972 confirmed and `verify:source-coverage` 6,432 of
+6,432, both byte-identical in their verbose output to the runs saved before
+the work; `verify:kc-sources` 70 confirmed; lint 1,307 files, 0 errors; the
+build and its audit (9,001 of 20,000 files). Chemistry's `kc examples`
+listing for its 21 chapters is byte-identical. Each new rule was switched
+off once and failed a test (20, 24, and 6 sabotages). No baseline moved, and
+the browser suite was not run: no layout, script, or style changed.
+
+### What it cost (subagent tokens)
+
+About 1.1 million in three agents: the pairing and coverage gate agent 365k
+and 224k in its two rounds; the footer-lint and Knowledge Check gate agent
+310k; Chemistry's second reader 189k.
+
+### For Derek
+
+One question, in `physics.md`, "Open, for Derek": the three life-sciences
+books print their text items' answers in their footers on purpose, as the
+list of what was added (Anatomy and Physiology 880 items, Biology 1,118,
+Microbiology 465; 5,286 places on 492 pages). Recommended: reword them in a
+run of their own, one book at a time, after Physics 1's first block; they
+stand on the lint's owed list until then.
+
+### Next
+
+Chapter 3, Motion Along a Straight Line, with nothing owed before it. At its
+values reading: "4.08 g", a multiple of gravity that the keys gate reads as
+grams, and a ruling on a working value coverage may ask for (3.4's
+`fs-id1168329462605` (c)). Before Knowledge Check 1: the quota.

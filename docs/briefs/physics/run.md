@@ -195,9 +195,9 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
 - **Rewritten hints, stems, Source notes, and footers are read once more** by
   a checker who wrote none of them (`$SP/fix-check.md`, report
   `$SP/fix-check-chNN.md`), before the solve.
-  It reads each footer against the page's `textin` keys: Chapter 2's found
-  the word "torque", a text item's key, in Section 2.4's footer, which
-  `verify-section` passes.
+  Chapter 2's found the word "torque", a text item's key, in Section 2.4's
+  footer; the lint now refuses that (`tools/lint/footer-text-key.mjs`), and
+  the reader still reads a footer for a key said in other words.
 - **A Source note the parent adds goes after a figure the paragraph points
   at, never between them, and links a section whose page exists** (both are
   lints; a note added at close-out met both).
@@ -370,9 +370,8 @@ draft.
 11. **The next run.** Read the block table in `physics.md`, "Decided", 7: a
     chapter that closes a block is followed by that block's Knowledge Check,
     whose kit is not written for this book. Chemistry's
-    (`docs/briefs/chemistry/kc-run.md`) is the one to adapt, and the worked
-    examples whose questions are a lettered list are read by the tool first
-    (`physics.md`, "Owed, and when").
+    (`docs/briefs/chemistry/kc-run.md`) is the one to adapt; what the tool
+    still owes that kit is in `physics.md`, "Owed, and when".
 
 ## What a run cost
 

@@ -22,6 +22,7 @@ import { parseSortbinsConfig } from '../../assets/js/lib/text/check-sortbins.mjs
 import { buildFigure, buildGraph, buildNumberLine, buildSpace } from '../../assets/js/lib/math/graph-core.mjs';
 import { measureTextWidth } from '../../assets/js/lib/math/text-metrics.mjs';
 import { footerLicense } from './footer-license.mjs';
+import { footerTextKey } from './footer-text-key.mjs';
 
 const APFIGURE_BUILDERS = Object.freeze({
   graph: buildGraph, numberline: buildNumberLine, figure: buildFigure, space: buildSpace,
@@ -3909,6 +3910,9 @@ export function lintHugo(src, filename = '', options = {}) {
       err(index, `${where}: regular-section exercise is missing a hint`);
     }
   }
+  // Nor does the attribution footer print one: it stands on the page the
+  // item is answered on (footer-text-key.mjs, December 24, 2026).
+  for (const hit of footerTextKey(mediaSrc, filename)) err(hit.index, hit.message);
 
   // ---- selfcheck shortcode rules ---------------------------------------------
   // No key at all — the model answer is the paired inner content — so the

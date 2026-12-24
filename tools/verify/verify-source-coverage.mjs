@@ -123,7 +123,7 @@ import { nuclearEquations } from '../../assets/js/lib/text/check-nuclear.mjs';
 import { mathSpans, shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
-  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, alternativeVectors, askedMeasures, closingMeasure, componentAsked, measuredQuantities, namesSymbol, owedMeasures, partBySigns, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unletteredFirstPart, unlinked,
+  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, alternativeVectors, askedMeasures, closingMeasure, componentAsked, measuredQuantities, namesSymbol, owedMeasures, exactCoordinate, listedReplies, listedReplyAt, prefixOf, symbolName, partBySigns, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, answerDimensions, dimensionOf, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, sharedEnding, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unletteredFirstPart, unlinked,
 } from '../lib/keyed-units.mjs';
 import { ASKS_YES_NO, DISCLOSED_DEVIATIONS, JUDGED_VERBS, MATCH_FLOOR, REAGENT_ADDED, answerEquations, judgedVerdict, askedClosing, askedQuestionOf, atOtherFigures, declaredFigures, ionsNamedInWords, keyMembers, keyNumeral, lawsForReaction, questionReplies, sameNumeral, sourceMassActions, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
 
@@ -580,6 +580,8 @@ export function sourceExercises(xml, { scope = 'section' } = {}) {
   // A University Physics unit's measured answer, by unit id (`quantitiesLacking`).
   const measured = new Map(keyed.filter((unit) => unit.measured !== undefined).map((unit) => [unit.id, unit.measured]));
   // A Physics stem that lost its "(a)" is divided as the keys gate divides it.
+  // …and by the words its parts share (`sharedEnding`, `unitsOf`).
+  if (measured.size) for (const exercise of found) exercise.physics = true;
   if (measured.size) for (const exercise of found) if (unletteredFirstPart({ answer: exercise.answer, measured: '' }, exercise.marked ?? exercise.stem)) exercise.marked = `(a) ${exercise.marked ?? exercise.stem}`;
   return { exercises: found, checkQuestions, answerMedia, ...(measured.size ? { measured } : {}) };
 }
@@ -653,7 +655,7 @@ export function pageTexts(markdown) {
         // A fill-in's key, for a species whose label the source misprints
         // (`clausesLacking`), and its further keys, for an answer that is
         // either of two vectors (`acceptsAlternative`).
-        ...(name === 'fillin' ? { answer: sc.params.answer ?? '', accept: sc.params.accept ?? '' } : {}),
+        ...(name === 'fillin' ? { answer: sc.params.answer ?? '', accept: sc.params.accept ?? '', form: sc.params.answerForm ?? '' } : {}),
         // A text-in's form and key, for an answer in pieces (`piecesLacking`).
         ...(name === 'textin' ? { form: sc.params.answerForm ?? '', answer: sc.params.answer ?? '' } : {}),
       });
@@ -838,7 +840,8 @@ function unitsOf(exercise, orientation = 0) {
     // options are its parts — every part an option.
     const closed = exercise.keyed ? closedSet(exercise.marked ?? exercise.stem, exercise.answer) : null;
     if (closed) return [{ ...exercise, group: exercise.id, lead: closed.lead, choices: closed.choices, chosen: closed.chosen, ...(closed.asked ? { asked: closed.asked } : {}) }];
-    const lettered = sequentialParts(exercise.marked ?? exercise.stem);
+    const divided = sequentialParts(exercise.marked ?? exercise.stem);
+    const lettered = exercise.physics ? sharedEnding(divided) : divided;
     if (!lettered) return [{ ...exercise, group: exercise.id }];
     return lettered.parts.map((part) => ({
       ...exercise,
@@ -846,6 +849,8 @@ function unitsOf(exercise, orientation = 0) {
       stem: closingStem(lettered, part),
       lead: lettered.lead,
       partText: part.text,
+      ...(exercise.physics && lettered.shared ? { sharedClosing: lettered.closing } : {}),
+      ...(part.plural ? { partPlural: part.plural } : {}),
       media: part.media,
       group: exercise.id,
     }));
@@ -909,6 +914,21 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
     const group = units[candidate.unitIndex].group;
     const held = nearest.get(candidate.itemIndex);
     if (!held || (candidate.near ?? 0) > held.near) nearest.set(candidate.itemIndex, { group, near: candidate.near ?? 0 });
+  }
+  // …an UNKEYED one of a Physics book among them. 3.5's printed 66 and 67 ask
+  // one lead-in at one list of times, of a ball and of a rock: an item of the
+  // ball's stood for the rock's part, and was never reported.
+  const nearestUnkeyed = new Map();
+  for (const unit of units.filter((one) => omittable(one) && one.measured !== undefined && one.partText !== undefined)) {
+    items.forEach((item, itemIndex) => {
+      if (!nearest.has(itemIndex)) return;
+      const scored = scoreItem(unit, item);
+      if (scored.score >= UNKEYED_RENDERED_FLOOR) nearestUnkeyed.set(itemIndex, Math.max(nearestUnkeyed.get(itemIndex) ?? 0, scored.near ?? 0));
+    });
+  }
+  for (let index = candidates.length - 1; index >= 0; index -= 1) {
+    const { how, itemIndex, near = 0 } = candidates[index];
+    if (how?.startsWith('part') && nearestUnkeyed.get(itemIndex) > near + NEAR_MARGIN) candidates.splice(index, 1);
   }
   for (let index = candidates.length - 1; index >= 0; index -= 1) {
     const candidate = candidates[index];
@@ -1025,15 +1045,25 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
     if (measured !== undefined) {
       const own = items.filter((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);
       const either = alternativeVectors(measured);
-      const owed = owedMeasures(measured, unit.stem).filter((entry) => !own.some((item) => carriesMeasure(entry, measured, item) || acceptsAlternative(entry, either, measured, item))
-        && !carriesComponents(entry, own));
-      // A quantity whose key the page corrects on purpose, filed with its
-      // erratum in the keys gate's DISCLOSED_DEVIATIONS (2.3's printed 61(a),
-      // a component printed with the wrong sign), is carried by that item:
-      // the one its closing names, or, where it names none, the one left.
+      const owes = owedMeasures(measured, unit.stem);
+      // A key the page corrects on purpose, filed with its erratum in the keys
+      // gate's DISCLOSED_DEVIATIONS (2.3's printed 61(a), a component printed
+      // with the wrong sign), is no quantity the source prints: its item
+      // carries the one its closing names, or, where it names none, the one
+      // left. An item that carries a printed quantity as it is carries no other.
       const filed = own.filter((item) => item.type === 'fillin' && corrected.some((entry) => entry.kind === 'key' && entry.key === item.answer && [unit.id, unit.group].includes(entry.exercise)));
-      const named = owed.filter((entry) => filed.some((item) => namesSymbol(askedClosing(item.question), entry.label)));
-      const left = named.length || owed.length !== 1 || !filed.length ? owed.filter((entry) => !named.includes(entry)) : [];
+      const { carried, held } = carriedMeasures(owes, measured, own, either, filed);
+      // (Results of one kind under a question that asks one of it: any of them is it.)
+      const owed = owes.filter((entry) => !carried.has(entry) && !(entry.oneOf !== undefined && owes.some((other) => other.oneOf === entry.oneOf && carried.has(other))));
+      const spare = filed.filter((item) => !held.has(item));
+      // (A corrected component is one of its vector's, never the whole of it.)
+      const mayCarry = (item, entry) => !(entry.kind === 'vector' && componentAsked(askedClosing(item.question)));
+      const named = owed.filter((entry) => {
+        const at = spare.findIndex((item) => namesSymbol(askedClosing(item.question), entry.label) && mayCarry(item, entry));
+        return at !== -1 && spare.splice(at, 1).length > 0;
+      });
+      const rest = owed.filter((entry) => !named.includes(entry));
+      const left = rest.length === 1 && spare.some((item) => mayCarry(item, rest[0])) ? [] : rest;
       return left.map((entry) => ({ printed: measurePrint(entry), either: either.length > 0 }));
     }
     const segment = segmentOf(unit);
@@ -1116,6 +1146,48 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
     const yesNo = (item) => item.type === 'multiplechoice' && item.options.length === 2 && item.options.every((option) => ['yes', 'no'].includes(plain(option)));
     const lacking = [];
     const drawings = source.answerMedia?.get(unit.id) ?? [];
+    // …and a dimension with its unit ("[ v 0 ] = LT −1 and units are meters
+    // per second (m/s)", Physics 1's printed 81, the `dimension-and-unit`
+    // row): the two items restate one part, and either alone rendered it.
+    // A self-check that prints both answers both.
+    const measured = source.measured?.get(unit.id);
+    const theUnit = measured === undefined ? null : /\bunits?\s+(?:is|are)\s+(?=\S)/i.exec(measured);
+    if (theUnit && answerDimensions(measured).length === 1) {
+      const asks = (word) => (item) => item.type !== 'selfcheck' && new RegExp(`\\b${word}s?\\b`, 'i').test(askedClosing(item.question));
+      const both = (item) => item.type === 'selfcheck' && /\bdimensions?\b|\\text\{[LMT]+\}/.test(item.model) && /\bunits?\b/i.test(item.model);
+      if (!has(both) && !has((item) => fillin(item) && asks('dimension')(item))) lacking.push('the dimension as a dimension fill-in');
+      if (!has(both) && !has((item) => asks('unit')(item) && !asks('dimension')(item))) lacking.push('the unit as a multiple choice of the exercise’s units');
+    }
+    // …and a dimension a yes or a no is explained with ("Yes, both terms have
+    // dimension L²T⁻²", 1.4's printed 57): a self-check that prints it, or its fill-in.
+    const explained = measured === undefined || theUnit ? [] : [...new Set([...measured.matchAll(/\bdimensions?\s+/gi)].map((match) => dimensionOf(measured.slice(match.index + match[0].length))).filter(Boolean))];
+    const printsDimension = (text, wanted) => [...String(text).matchAll(/\$([^$]+)\$/g)].some((match) => dimensionOf(match[1]) === wanted);
+    // (Any self-check of the page: one may answer every part of the exercise.)
+    for (const wanted of explained) if (!items.some((item) => item.type === 'selfcheck' && printsDimension(item.model, wanted)) && !has((item) => fillin(item) && dimensionOf(item.answer) === wanted)) lacking.push('the dimension it explains its reply with, in a self-check');
+    // …and a quantity restated with a metric prefix ("957 ks", 1.2's printed
+    // 27, the `prefixed-quantity` row): the prefix by name and its number.
+    // …and a list of replies, one per question of the stem ("zero, yes";
+    // "parallel, sum of magnitudes, antiparallel, zero", 2.1): each its item.
+    if (measured !== undefined) {
+      const prefixes = /\bprefix(?:es)?\b/i.test(String(unit.stem)) ? [...new Set(measuredQuantities(measured).map((entry) => prefixOf(entry.unit)).filter(Boolean))] : [];
+      const says = (item) => item.type === 'selfcheck' || (item.type === 'multiplechoice' && prefixes.some((name) => new RegExp(name, 'i').test(item.options.join(' '))));
+      if (prefixes.length && !has((item) => item.type === 'textin' && prefixes.includes(String(item.answer).trim().toLowerCase())) && !has(says)) lacking.push(`the prefix (${prefixes.join(' or ')}) as a text-in`);
+      if (prefixes.length && !has(fillin) && !has((item) => item.type === 'selfcheck')) lacking.push('the number under its prefix as a fill-in');
+      const replies = listedReplies({ measured, answer: segment, stem: unit.stem, label: unit.partText ? 'part' : null, choices: unit.choices });
+      if (replies && !has((item) => item.type === 'selfcheck' && replies.replies.every((reply) => plain(item.model).includes(plain(reply))))) {
+        // (Two questions may have one reply: each item answers the question it prints.)
+        const answered = own.map((item) => listedReplyAt({ measured, answer: segment, stem: unit.stem }, item.question));
+        // (An item that words its question anew — "can the runner's net displacement be zero?" — answers one of the rest, by the kind of its reply.)
+        const free = own.filter((item, index) => answered[index] === null);
+        const takes = (item, reply) => (item.type === 'multiplechoice' ? item.options.some((option) => plain(option) === plain(reply)) : item.type !== 'selfcheck' && !/^(?:yes|no)$/i.test(reply));
+        replies.questions.forEach((question, at) => {
+          if (answered.includes(at)) return;
+          const other = free.findIndex((item) => takes(item, replies.replies[at]));
+          if (other !== -1) free.splice(other, 1);
+          else lacking.push(`the reply "${replies.replies[at]}" to ${JSON.stringify(question.slice(0, 80))}`);
+        });
+      }
+    }
     if (answerEquations(segment).length === 1 && sourceMassActions(segment).length === 1) {
       if (!has(textin('equation'))) lacking.push('the equation as an equation text-in');
       if (!has(textin('mass-action'))) lacking.push('the expression as a mass-action text-in');
@@ -1337,7 +1409,7 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
 /** One quantity of a measured answer as an error message names it: "35.7° west of north", "D = ⟨−5.0, −3.0⟩ cm". */
 const measurePrint = (entry) => [
   entry.label ? `${entry.label} =` : '',
-  entry.kind === 'vector' ? `⟨${[...entry.components].map(([axis, numeral]) => `${axis}: ${numeral.printed}`).join(', ')}⟩` : entry.numeral.printed,
+  entry.kind === 'expression' ? `$${entry.tex}$` : entry.kind === 'vector' ? `⟨${[...entry.components].map(([axis, numeral]) => `${axis}: ${numeral.printed}`).join(', ')}⟩` : entry.numeral.printed,
   entry.unit ? unitPrint(entry.unit) : '', entry.direction ?? '',
 ].filter(Boolean).join(' ');
 
@@ -1371,7 +1443,22 @@ const unsigned = (numeral) => ({ ...numeral, negative: false });
 function carriesMeasure(entry, measured, item) {
   const sameEntry = (other) => other.label === entry.label && other.unit === entry.unit && (other.direction ?? null) === (entry.direction ?? null)
     && (entry.kind === 'vector' ? Boolean(other.along) : sameNumeral(other.numeral, entry.numeral));
+  if (entry.kind === 'expression') {
+    // A function or a formula: the fill-in keyed with letters whose closing
+    // names it, or names none; a self-check that prints it. Whether the key
+    // is right is the keys gate's to say.
+    if (item.type === 'selfcheck') return namesSymbol(item.model, entry.label) || symbolName(item.model).includes(symbolName(entry.tex));
+    if (item.type !== 'fillin' || keyNumeral(item.answer)) return false;
+    const closing = askedClosing(item.question);
+    const labels = measuredQuantities(measured).filter((other) => other.label && !other.step).map((other) => other.label);
+    return namesSymbol(closing, entry.label) || !labels.some((label) => namesSymbol(closing, label));
+  }
   if (item.type === 'fillin') {
+    // ("|A − B| = 2√2": a value left exact, keyed as it stands or as a decimal.)
+    if (entry.numeral?.exact && entry.coordinate === undefined) {
+      const key = keyNumeral(item.answer) ?? exactCoordinate(item.answer)?.numeral;
+      return Boolean(key) && (keysNumeral(entry.numeral, key, item) || sameNumeral(entry.numeral, key));
+    }
     if (entry.kind === 'vector') {
       const members = keyMembers(item.answer)?.members.map((member) => keyNumeral(member));
       if (members?.every(Boolean)) return members.every((member, at) => {
@@ -1379,6 +1466,9 @@ function carriesMeasure(entry, measured, item) {
         return theirs ? keysNumeral(theirs, member, item) : member.mantissa === 0n;
       });
     }
+    // (A bare "0" is a zero vector too: "B̂ × B", 2.4's printed 67(h).)
+    const members = keyMembers(item.answer);
+    if (members?.kind === 'vector') return !entry.unit && entry.numeral.mantissa === 0n && members.members.every((member) => keyNumeral(member)?.mantissa === 0n);
     const { left } = askedMeasures(measuredQuantities(measured), item.question);
     const key = keyNumeral(item.answer);
     const asked = left.filter(sameEntry);
@@ -1388,6 +1478,34 @@ function carriesMeasure(entry, measured, item) {
   const printed = printedNumerals(texAsText(said));
   const numbers = entry.kind === 'vector' ? [...entry.components.values()].filter((numeral) => numeral.mantissa !== 0n) : [entry.numeral];
   return numbers.every((numeral) => printed.some((other) => sameNumeral(unsigned(other), unsigned(numeral))));
+}
+
+/**
+ * Which of a measured answer's owed quantities its items carry (`carried`),
+ * and the fill-ins that carry them (`held`). A self-check or a choice carries
+ * every one it prints; a fill-in carries ONE, so two parts of one value
+ * ("|v(2 s)| = 2 m/s, |v(3 s)| = 2 m/s", 3.2) want two of them.
+ */
+function carriedMeasures(owed, measured, own, either, filed) {
+  const carried = new Set(owed.filter((entry) => own.some((item) => item.type !== 'fillin' && carriesMeasure(entry, measured, item))));
+  const held = new Map();
+  for (const entry of owed) {
+    const components = componentItems(entry, own, filed);
+    if (!components) continue;
+    carried.add(entry);
+    for (const item of components) held.set(item, entry);
+  }
+  const place = (entry, tried) => own.some((item) => {
+    if (item.type !== 'fillin' || tried.has(item) || !(carriesMeasure(entry, measured, item) || acceptsAlternative(entry, either, measured, item))) return false;
+    tried.add(item);
+    // (Either of two vectors: one fill-in carries both.)
+    if (!either.length && held.has(item) && (carried.has(held.get(item)) || !place(held.get(item), tried))) return false;
+    held.set(item, entry);
+    return true;
+  });
+  const placed = owed.filter((entry) => !carried.has(entry) && place(entry, new Set()));
+  for (const entry of placed) carried.add(entry);
+  return { carried, held };
 }
 
 /**
@@ -1401,9 +1519,16 @@ function acceptsAlternative(entry, either, measured, item) {
     && acceptedKeys(item.accept).some((member) => carriesMeasure(entry, measured, { ...item, answer: member }));
 }
 
-/** Whether a vector is carried as one fill-in per component, each closing with the one it asks. */
-const carriesComponents = (entry, items) => entry.kind === 'vector' && [...entry.components].every(([axis, numeral]) => items.some((item) => item.type === 'fillin'
-  && componentAsked(askedClosing(item.question)) === { i: 'x', j: 'y', k: 'z' }[axis] && keyNumeral(item.answer) && keysNumeral(numeral, keyNumeral(item.answer), item)));
+/** The fill-ins that carry a vector one component each, every closing naming the one it asks, or null; a filed correction (`filed`) carries its component whatever its key. */
+function componentItems(entry, items, filed = []) {
+  if (entry.kind !== 'vector') return null;
+  const found = [...entry.components].map(([axis, numeral]) => items.find((item) => {
+    if (item.type !== 'fillin' || componentAsked(askedClosing(item.question)) !== { i: 'x', j: 'y', k: 'z' }[axis]) return false;
+    const key = keyNumeral(item.answer);
+    return Boolean(key) && (keysNumeral(numeral, key, item) || (filed.includes(item) && namesSymbol(askedClosing(item.question), entry.label)));
+  }));
+  return found.every(Boolean) ? found : null;
+}
 
 /* ---- unit-cancel strokes ------------------------------------------------ */
 

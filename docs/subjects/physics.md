@@ -702,7 +702,10 @@ and two in 2.2 filled them.
 ## The footer
 
 `chemistry.md`, "The footer", gives the census, the rule that it prints no
-key, and one phrase per kind of item. **Counts are words below ten and digits
+key, and one phrase per kind of item. A footer that prints a text item's
+answer or a member of its `accept` is a lint error
+(`tools/lint/footer-text-key.mjs`); the fix-check reader still reads for a
+key said in other words. **Counts are words below ten and digits
 from 10.** The clauses both pilot pages carry, each where the page has the
 thing:
 
@@ -909,12 +912,40 @@ ending, the link register) and the helpers a gate takes them from; Physics
   Chemistry's rule (31 section-level units).
 - `verify:source-tables`, `verify:kc-sources`, `verify:ledger`,
   `source:diff`, and `ruling-try` read the book's classes.
-- **Limits, for the checker to cover:** coverage does not ask one item per
-  coordinate of a point; an answer with working in it owes one item, not one
-  per quantity; two components printed with no direction beside them could be
-  swapped unseen (2.2's 1.94 km and 7.24 km); a symbolic key may be listed as
-  unmatched, so nothing compares it; a radical or a multiple of π is read
-  inside a point only.
+- **Every printed quantity a part's question asks is owed its own item**
+  (`owedMeasures`, `carriedMeasures`, `piecesLacking`): each number, vector,
+  coordinate, and exact value; a metric prefix and its number; a dimension
+  and its unit; one reply per question of a list. A fill-in carries one
+  quantity; a self-check or a multiple choice carries every one it prints; a
+  vector is asked whole or by component. Not owed: a value the stem gives, a
+  component beside its whole, a value said again. With one quantity's item
+  cut, coverage names the part and the quantity ("(a) in part: … no item
+  carries: v_1 = −18.9 m/s").
+- **Where the solution sets its working as a bare measure of the kind the
+  question asks, coverage may ask for the working value.** A self-check that
+  prints the working clears it; the parent rules on the first case met (3.4's
+  `fs-id1168329462605` (c) is the first in the book's order).
+- **Lettered parts are paired by their own words and by what the source
+  prints after the last part** (`sharedEnding`): a closing all the parts
+  share, and the noun that follows a pair of parts ("the (a) initial and (b)
+  final sound intensities"). A part that extends another ("same as a.") is
+  held to that part's value. An item that reads more nearly as an unkeyed
+  twin is reported as the unkeyed exercise rendered and does not stand for
+  the keyed one (3.5's Problems 66 and 67).
+- **A section item that reads as no exercise but came from one fails**
+  (`driftedFrom`, this book only): it stands between two items of one
+  exercise, or opens with a matched item's sentence of eight words or more,
+  or prints three quarters of a lead-in, or is sixteen words or more and
+  reads 0.35 or more like a stem. An author's own item is given givens of its
+  own; one that reuses an exercise's givens fails.
+- **Limits, for the checker to cover:** a reason in words that a self-check
+  holds beside a number or a choice is read by no rule; with an item cut, a
+  sibling part's item can be taken for its part too (1.6 line 204; the
+  Chapter 2 review line 292); two components printed with no direction beside
+  them could be swapped unseen (2.2's 1.94 km and 7.24 km); a symbolic key
+  may be listed as unmatched, so nothing compares it; a radical or a multiple
+  of π is read inside a point only; an Additional or Challenge Problem set on
+  a section page is listed as unmatched, not failed.
 - A key written at other figures than its `sig-figs` declares (`22.20` under
   `sig-figs:3`) passes `npm run lint` and is refused by `verify-section`.
 
@@ -970,7 +1001,7 @@ the rest of its module.
 
 | What | When |
 |---|---|
-| Worked examples in the Knowledge Check tool: a question set as a lettered list is lost (m58284) | before Knowledge Check 1 |
+| Units the source gates do not read: `d` for day, `mol`, the light-nanosecond, s/beat, mpg, "in.", "million km"; and "4.08 g", a multiple of gravity, read as grams by the keys gate (m58285) | at the values reading of the chapter that prints each; "g" at Chapter 3's |
 | The Knowledge Check quota, and whether the Additional and Challenge Problems feed the checks ("Decided", 7) | when block 1 is authored |
 | A ruling on Section 9.6's example, which says "From Appendix D" and uses 3.82 × 10⁸ m for the Moon's distance; Appendix D gives 0.384 million km (erratum 5447) | at Chapter 9's values reading |
 | The coefficients of a wave function; and an unfinished sum of two waves, which grades `correct` against the product key (16.5's Problem 101, 16.6's Problem 107, the chapter's Challenge Problem 147), with no form token that asks for the product | at Chapter 16's values reading |
@@ -1037,8 +1068,17 @@ pilot had not met were probed on the grader. What a later run needs from it:
 
 ## Open, for Derek
 
-Nothing is open. The ten questions of the runs that finished Chapter 2 and
-authored Chapter 1 were decided on December 24, 2026, each as recommended.
+One question is open, and it is about the three life-sciences books, not
+this one. Their footers print their text items' answers on purpose, as the
+list of what was added, and the lint that refuses that
+(`tools/lint/footer-text-key.mjs`) holds every other book: Anatomy and
+Physiology 880 items, Biology 1,118, Microbiology 465, in 5,286 places on 492
+pages. **Recommended:** reword them in a run of their own, one book at a
+time, after Physics 1's first block, each clause naming its items by count
+and place; until then the three stand in `FOOTER_TEXT_KEY_OWED`.
+
+The ten questions of the runs that finished Chapter 2 and authored Chapter 1
+were decided on December 24, 2026, each as recommended.
 
 The questions decided so far, each recorded where its rule is:
 

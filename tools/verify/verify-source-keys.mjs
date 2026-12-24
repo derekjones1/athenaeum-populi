@@ -66,7 +66,8 @@
  * verify-answers counts a prompt class it cannot read: on a prose page that is
  * an author-written item (legitimate, disclosed in the ledger and the footer);
  * on a math page it is a multiplechoice converted from a source fill-in, whose
- * value verify-answers and the ledger already cover.
+ * value verify-answers and the ledger already cover. In the books of
+ * `DRIFT_BOOKS` one that is plainly a source exercise's fails (`driftedFrom`).
  *
  * A key the page changes ON PURPOSE (the module's own text contradicts the
  * source key; see docs/subjects/life-sciences.md, "A source key that the module's
@@ -123,7 +124,7 @@ import { acceptedKeys, checkAnswer } from '../../assets/js/lib/math/check-answer
 import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
 import {
-  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, askedMeasures, closingMeasure, exactValues, letteredAnswer, listedReply, answerDimensions, dimensionOf, prefixOf, printsExpression, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked,
+  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, askedMeasures, closingMeasure, exactValues, letteredAnswer, listedReply, answerDimensions, dimensionOf, prefixOf, printsExpression, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked, withoutClosing,
 } from '../lib/keyed-units.mjs';
 
 /** A page question must share this much of a source problem's vocabulary to
@@ -9580,6 +9581,64 @@ export function gateState(repositoryRoot, deviations = DISCLOSED_DEVIATIONS) {
  */
 export { linkedModule };
 
+/**
+ * Books whose section pages are refused an unmatched item that is plainly a
+ * source exercise's (`driftedFrom`). In every other book such an item is
+ * counted as the author's own and listed.
+ */
+export const DRIFT_BOOKS = Object.freeze(['physics-1']);
+
+/** A given clause is a sentence, or a lead-in, of at least this many words. */
+const GIVEN_WORDS = 8;
+/** An item's opening sentence is an exercise's when its stem prints this share of the words. */
+const OPENING_SHARE = 0.9;
+/** An item is under an exercise's lead-in when it prints this share of it. */
+const LEAD_SHARE = 0.75;
+/** …and is a drifted stem when it reads this much like one: under the 0.5 at which it would be the exercise's, over any author's own item (0.27 at most on the first eleven Physics pages). */
+const DRIFT_FLOOR = 0.35;
+/** …in a question of at least this many words: a short one ("What are the main parts of a nerve cell?") reads like any stem on its subject. */
+const DRIFT_WORDS = 16;
+
+/**
+ * Of an item that reads as no exercise, the exercise it is plainly a drifted
+ * part of, as `{ id, sign }`, or null for an author's own item — Section
+ * 1.7 of Physics 1 is practiced on such items alone. Section 1.4's Problem 51
+ * was the case: four choices whose equations no part was read in were counted
+ * as the author's own, and nothing compared their keys (Physics 1, December
+ * 24, 2026). One of four signs is enough:
+ *
+ *   - it stands between two items of one exercise, no other's between;
+ *   - it opens with the sentence an item of an exercise opens with, or with a
+ *     sentence of an exercise's stem;
+ *   - it prints an exercise's lead-in;
+ *   - it reads like an exercise's stem, short of the floor, at a length where that says something.
+ *
+ * `rows` are the page's items in order, `{ item, exercise }`, `exercise` the
+ * one each was read as or null; `sources` the module's exercises or parts,
+ * `{ id, group, lead, stem }`.
+ */
+export function driftedFrom(row, rows, sources) {
+  const words = (text) => foldedPlain(text).split(' ').filter(Boolean).length;
+  const read = (entry) => withoutClosing(unlinked(entry.item.question));
+  const sentences = (text) => text.split(/(?<=[.?!])\s+(?=[A-Z$“(])/).filter(Boolean);
+  const question = read(row);
+  const at = rows.indexOf(row);
+  const before = rows.slice(0, at).reverse().find((other) => other.exercise);
+  const after = rows.slice(at + 1).find((other) => other.exercise);
+  if (before && before.exercise === after?.exercise) return { id: before.exercise, sign: `stands between two items of ${before.exercise}` };
+  const [opening, ...rest] = sentences(question);
+  if (rest.length && words(opening) >= GIVEN_WORDS) {
+    const sibling = rows.find((other) => other !== row && other.exercise && foldedPlain(sentences(read(other))[0] ?? '') === foldedPlain(opening));
+    if (sibling) return { id: sibling.exercise, sign: `opens with the sentence that the item of ${sibling.exercise} at line ${sibling.item.line} opens with` };
+    const source = sources.find((unit) => phraseCoverage(foldedPlain(opening), foldedPlain(unit.stem)) >= OPENING_SHARE);
+    if (source) return { id: source.group ?? source.id, sign: `opens with a sentence of the stem of ${source.id}` };
+  }
+  const under = sources.find((unit) => unit.lead && words(unit.lead) >= GIVEN_WORDS && phraseCoverage(foldedPlain(unit.lead), foldedPlain(question)) >= LEAD_SHARE);
+  if (under) return { id: under.group ?? under.id, sign: `prints the lead-in of ${under.group ?? under.id}` };
+  const like = sources.map((unit) => ({ unit, score: tokenSimilarity(foldedPlain(question), foldedPlain(unit.stem)) })).sort((a, b) => b.score - a.score)[0];
+  return like?.score >= DRIFT_FLOOR && words(question) >= DRIFT_WORDS ? { id: like.unit.group ?? like.unit.id, sign: `reads like the stem of ${like.unit.id} (${like.score.toFixed(2)})` } : null;
+}
+
 export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
   const { counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, uncompared, deviationFor } = state;
   // A section page is read against its module's own classes, a Chapter
@@ -9606,8 +9665,16 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
   // …and the parts whose equation a confirmed `equation` text-in keys: a
   // drawing self-check beside it is held to the image (`besideEquation`).
   const equated = !units ? new Set() : equatedParts(pageMarkdown, units, { aliases, elements, abbreviations });
+  // Every item with the exercise it was read as, for `driftedFrom`.
+  const rows = [];
+  // (An item the ordinary judges tie to an exercise of the units without
+  // comparing its key — a multiple choice they call `prose-key` — was read as
+  // no part of it. One they tie to a worked example is that example's.)
+  const readAs = ({ exercise, status }) => (exercise && (!['prose-key', 'unkeyed', 'figure', 'symbolic'].includes(status) || !units?.some((unit) => (unit.group ?? unit.id) === exercise.id)) ? exercise.id : null);
   for (const item of pageItems(pageMarkdown)) {
     const where = `${section.localPath}:${item.line}`;
+    const row = { item, exercise: null };
+    rows.push(row);
     // A sortbins that sorts a lettered exercise's parts is read against
     // that exercise (`judgeKeyedSortbins`); any other falls through to
     // `judgeSortbins`'s table reading below.
@@ -9630,6 +9697,7 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
       }
     }
     if (keyedVerdict) {
+      row.exercise = keyedVerdict.exercise.group ?? keyedVerdict.exercise.id;
       // A key the book corrects on purpose stays a disclosed correction,
       // with its erratum, however near the source's print it lands.
       // A deviation filed on a lettered exercise (or a Check Your
@@ -9749,6 +9817,7 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
     }
     if (item.type === 'multiplechoice') {
       const verdict = judgeMultipleChoice(item, source, { partsNotOptions: section.localPath.startsWith('content/math/') });
+      row.exercise = readAs(verdict);
       if (verdict.status === 'key-differs' || verdict.status === 'options-differ') {
         const wanted = verdict.status === 'key-differs' ? 'key' : 'options';
         const deviation = deviationFor(section.localPath, verdict.exercise.id, wanted);
@@ -9772,6 +9841,7 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
       }
     } else if (item.type === 'fillin') {
       const verdict = judgeFillin(item, source);
+      row.exercise = readAs(verdict);
       verdicts.push({ page: section.localPath, line: item.line, type: 'fillin', status: verdict.status });
       if (verdict.status === 'key-differs') {
         const deviation = deviationFor(section.localPath, verdict.exercise.id, 'key');
@@ -9833,6 +9903,7 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
       }
     } else {
       const verdict = judgeSelfcheck(item, source, { leadIn: Boolean(units) });
+      row.exercise = readAs(verdict);
       // A keyed-only book's self-check read against a WHOLE exercise (a
       // lettered exercise's answer carried whole under its lead-in, 11.2)
       // is held to the source's words as a unit's is (`judgeKeyedUnit`'s
@@ -9867,6 +9938,20 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
       } else {
         counts.selfcheck[verdict.status] += 1;
         if (verdict.status !== 'verbatim') notes.push(`${where} selfcheck ${verdict.status}${verdict.coverage != null ? ` (coverage ${verdict.coverage.toFixed(2)})` : ''}: ${item.question.slice(0, 80)}`);
+      }
+    }
+  }
+  // An item no judge read as an exercise, and plainly one's (`driftedFrom`).
+  if (scope === 'section' && DRIFT_BOOKS.includes(section.book)) {
+    rows.sort((a, b) => a.item.line - b.item.line);
+    for (const row of rows.filter((entry) => !entry.exercise)) {
+      const drift = driftedFrom(row, rows, units);
+      if (drift) {
+        failures.push({
+          page: section.localPath,
+          line: row.item.line,
+          detail: `${row.item.type} reads as no exercise of ${section.moduleId}, so its key is compared with nothing, but it ${drift.sign}: print the source's words of the part it asks, in the source's order. An item of the author's own takes its own givens and stands outside an exercise's items — ${JSON.stringify(row.item.question.slice(0, 80))}`,
+        });
       }
     }
   }

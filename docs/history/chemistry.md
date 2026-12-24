@@ -20655,3 +20655,18 @@ error on this book. Its two hits were reworded: 6.4's note no longer names
 the keyed option, and 19.1's note keeps Appendix L's value for La³⁺ and
 no longer names the keyed metal or its potential. The run, with the other books' 57 clauses, is recorded in
 `docs/history/math.md` under the same heading date.
+
+## The footers reworded for the text-key lint (December 24, 2026)
+
+A lint built for Physics 1 refuses a footer that prints the answer of one of
+its page's text items, or a member of its `accept`
+(`tools/lint/footer-text-key.mjs`). Chemistry had 45 such items on 24 pages.
+The gate agent wrote 42 exact rewordings and a second reader read each
+against its page: 27 stand as written and 15 were changed. The gravest was
+Section 18.9, where three proposed clauses named sodium hydroxide, the
+product that page's equation item asks for, and a fourth still printed
+"H₂O", an `accept` member; they now name the item by "the equation for
+sodium oxide". Only closing footers changed: no key, stem, hint, or figure.
+The rule is an error on this book, with 0 hits on its 157 pages;
+`verify-section` passes each of the 24. The run is in
+`docs/history/physics.md` under the same date.

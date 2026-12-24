@@ -3995,8 +3995,11 @@ does not answer is a row of the register.
   (nm typed for m) with a bare "incorrect".
 - An uncaptioned inline diagram cannot be set at text scale (the manifest's
   `scale` is the only size control).
-- No lint reads: a text-in's plain word key repeated in a footer or a
-  Source note (measured and rejected as a rule; the checker's to catch); a
+- A footer that prints a text-in's word key, or a member of its `accept`,
+  is a lint error (`tools/lint/footer-text-key.mjs`): the clause names its
+  item by place or subject.
+- No lint reads: a text-in's plain word key repeated in a Source note
+  (measured and rejected as a rule; the checker's to catch); a
   hint whose equation gives the wrong sign in a way no pattern shows ("the
   same heat as in the example"); a dash-hyphen before an ordinary word; a
   figure that lacks the scale a hint needs (the checker and the render

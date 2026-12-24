@@ -66,8 +66,8 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import path from 'node:path';
 import { parseCliArgs } from '../lib/cli.mjs';
 import { bookKeyOf, parseFrontmatter, shortcodes } from '../lib/content.mjs';
-import { KEYED_ONLY_BOOKS, moduleAliases, printedNumerals, unitFor, unlinked, workedExampleUnits, workedExamples } from '../lib/keyed-units.mjs';
-import { bundleSourceDirectory, loadSourceLock } from '../lib/openstax-source.mjs';
+import { KEYED_ONLY_BOOKS, isMeasuredModule, moduleAliases, printedNumerals, sequentialParts, solutionStart, unitFor, unlinked, workedExampleUnits, workedExamples } from '../lib/keyed-units.mjs';
+import { bundleSourceDirectory, descendants, elementChildren, firstElement, loadSourceLock, localName, parseXml, textContent } from '../lib/openstax-source.mjs';
 import { ELEMENT_DATA_BOOKS, askedConfigurations, judgeKeyedUnit, keyNumeral, pageItems, rateChain, sameNumeral, sourceMassActions } from '../verify/verify-source-keys.mjs';
 import { loadElements } from '../lib/elements.mjs';
 import { normalizeStem } from '../lib/practice-index.mjs';
@@ -316,6 +316,76 @@ export function bookSections(filePath, root = ROOT) {
     });
   }
   return { book: mapped[0]?.book ?? '', sections, absent };
+}
+
+const isLettered = (node) => localName(node) === 'list' && node.attributes['list-type'] === 'enumerated' && node.attributes['number-style'] === 'lower-alpha';
+const isBulleted = (node) => localName(node) === 'list' && node.attributes['list-type'] === 'bulleted';
+
+/** Every list `wanted` takes under `nodes`, in order, none inside another or inside a figure or a table. */
+const listsIn = (nodes, wanted) => nodes.flatMap((node) => descendants(node, wanted, { prune: (inner) => wanted(inner) || ['figure', 'table'].includes(localName(inner)) }));
+
+/** Each item of a list as a paragraph, opened by its letter where `from` numbers the first (0 is "(a)"). */
+const itemParagraphs = (list, from = null) => elementChildren(list, 'item').map((item, index) => ({
+  name: 'para', attributes: {},
+  children: [...(from === null ? [] : [`(${String.fromCharCode(97 + from + index)}) `]), ...item.children],
+}));
+
+/**
+ * A module's CNXML, parsed, with the parts of a worked example that its
+ * markup numbers written out, for `workedExamples` and `workedExampleUnits`
+ * (../lib/keyed-units.mjs), which read a question's prose and leave its
+ * lists out. University Physics sets nine worked examples' parts as a
+ * lettered list ("Calculating Instantaneous Acceleration", 3.3, m58284) and
+ * two examples' data as a bulleted one (the four weighings of 1.6's bag of
+ * apples): the parts were lost whole, and the question ended before them
+ * (December 24, 2026).
+ *
+ * In the question, before the Strategy or the Solution, each item becomes a
+ * paragraph, a lettered list's opened by the letter the list prints. The
+ * Solution's one lettered list is opened by its letters too where the
+ * question has at least as many parts, listed or typed "(a) … (b) …": each
+ * part is then held to its own answer, not to all of them, and a part past
+ * the list's last item (3.6's motorboat, five parts and four items) to none. A numbered list is left as it is: in a Solution it is a run of steps
+ * (Chemistry's 11.4), and the one in a question is a procedure (Chemistry's
+ * 9.3). Chemistry letters no list in a worked example and reads as before.
+ */
+export function withListedParts(xml) {
+  const document = parseXml(xml);
+  const physics = isMeasuredModule(document);
+  const examples = descendants(document, (node) => localName(node) === 'example');
+  const opens = (node, words) => localName(node) === 'para' && words.test(textContent(firstElement(node, 'title')).trim());
+  const rewrite = (node, paragraphs) => {
+    node.children = node.children.flatMap((child) => {
+      if (typeof child === 'string') return [child];
+      if (paragraphs.has(child)) return paragraphs.get(child);
+      rewrite(child, paragraphs);
+      return [child];
+    });
+  };
+  const solutions = new Map();
+  for (const example of examples) {
+    const children = elementChildren(example);
+    const solutionAt = solutionStart(children, physics);
+    if (solutionAt < 1) continue;
+    const askedTo = children.findIndex((child, index) => index > 0 && opens(child, /^(?:strategy|solution)\b/i));
+    const asked = children.slice(0, askedTo);
+    const lettered = listsIn(asked, isLettered);
+    // (To the Significance, whose own lettered list answers nothing: 11.1's cylinder.)
+    const workedTo = children.findIndex((child, index) => index > solutionAt && opens(child, /^(?:check your learning|significance)\b/i));
+    solutions.set(example, listsIn(children.slice(solutionAt, workedTo === -1 ? children.length : workedTo), isLettered));
+    rewrite(example, new Map([
+      ...(lettered.length === 1 ? [[lettered[0], itemParagraphs(lettered[0], 0)]] : []),
+      ...listsIn(asked, isBulleted).map((list) => [list, itemParagraphs(list)]),
+    ]));
+  }
+  // The question's parts are counted as the reader itself splits them.
+  const questions = new Map(workedExamples(document).map((example) => [example.id, sequentialParts(example.marked)?.parts.length ?? 0]));
+  for (const [example, lists] of solutions) {
+    if (lists.length !== 1) continue;
+    const written = itemParagraphs(lists[0], 0);
+    if (written.length <= questions.get(example.attributes.id)) rewrite(example, new Map([[lists[0], written]]));
+  }
+  return document;
 }
 
 /** The `### N.M` section each line of a check sits under ('' above the first, and after a `## ` heading). */
@@ -695,7 +765,7 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = () 
   const unitsOf = (section) => {
     if (!read.has(section)) {
       const xml = moduleOf(section);
-      read.set(section, xml ? { units: workedExampleUnits(xml), aliases: moduleAliases(xml) } : null);
+      read.set(section, xml ? { units: workedExampleUnits(withListedParts(xml)), aliases: moduleAliases(xml) } : null);
     }
     return read.get(section);
   };
@@ -924,7 +994,7 @@ function main() {
     for (const [number, section] of [...sections].sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true }))) {
       const chapter = Number(number.split('.')[0]);
       if (chapter < first || chapter > last) continue;
-      const examples = workedExamples(readFileSync(section.modulePath, 'utf8'));
+      const examples = workedExamples(withListedParts(readFileSync(section.modulePath, 'utf8')));
       const titles = new Map(examples.map((example) => [example.id, example.title]));
       total += examples.length;
       console.log(`\n### ${number} ${section.title} (${section.moduleId}) — ${examples.length} worked example(s)`);

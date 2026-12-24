@@ -5,7 +5,8 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { assemble, bookSections, chapterBlocks, checkSources, findLeaks, plannedWeights, printedOrderings, proseConfigurations, proseQuantumSets, provenanceResults, solutionPrints } from './knowledge-check.mjs';
+import { assemble, bookSections, chapterBlocks, checkSources, findLeaks, plannedWeights, printedOrderings, proseConfigurations, proseQuantumSets, provenanceResults, solutionPrints, withListedParts } from './knowledge-check.mjs';
+import { workedExampleUnits, workedExamples } from '../lib/keyed-units.mjs';
 import { loadElements } from '../lib/elements.mjs';
 
 // knowledge-check.mjs is the parent's kit for a Knowledge Check run
@@ -529,4 +530,67 @@ test('weights leaves a Chapter Review page alone, and counts it as neither a cha
     [['01-chapter-1', 1], ['02-chapter-2', 2], ['knowledge-check-01-02.md', 3], ['03-chapter-3', 4]]);
   execFileSync(process.execPath, [SCRIPT, 'weights', dir, '--write']);
   assert.equal(readFileSync(review, 'utf8'), text);
+});
+
+const PHYSICS = path.join(ROOT, 'sources/openstax/osbooks-university-physics-bundle/modules');
+const physicsModule = (id) => readFileSync(path.join(PHYSICS, id, 'index.cnxml'), 'utf8');
+const noPhysics = !existsSync(path.join(PHYSICS, 'm58284', 'index.cnxml')) && 'run npm run source:fetch -- --bundle university-physics-bundle first (not checked out)';
+
+test('a worked example whose question is a lettered list keeps every part with its letter (Physics 3.3, m58284)', { skip: noPhysics }, () => {
+  const xml = physicsModule('m58284');
+  const ID = 'fs-id1168328222026';
+  const example = workedExamples(withListedParts(xml)).find((candidate) => candidate.id === ID);
+  assert.match(example.stem, /\(a\) Find the functional form of the acceleration\. \(b\) Find the instantaneous velocity at t = 1, 2, 3, and 5 s\. \(c\) Find the instantaneous acceleration at t = 1, 2, 3, and 5 s\. \(d\) Interpret the results of \(c\)/);
+  const units = workedExampleUnits(withListedParts(xml)).filter((unit) => unit.group === ID);
+  assert.deepEqual(units.map((unit) => unit.label), ['a', 'b', 'c', 'd']);
+  assert.ok(units.every((unit) => unit.lead.startsWith('A particle is in motion and is accelerating.')));
+  // Each part has its own answer, in both readings, and not a sibling's.
+  assert.match(units[1].answer, /v \( 5 s \) = −25 m\/s$/);
+  assert.doesNotMatch(units[1].answer, /−30/);
+  assert.match(units[2].measured, /-30 \\text\{m\/s\}\^\{2\}/);
+  assert.doesNotMatch(units[2].measured, /-25/);
+  assert.match(units[3].answer, /^At t = 1 s, velocity/, 'the paragraphs after the list go on with its last item');
+  // Another example of the module, whose question is prose, reads as it did.
+  const first = (source) => workedExamples(source)[0];
+  assert.deepEqual(first(withListedParts(xml)), first(xml));
+});
+
+test('sources hold a Physics key to its own part of a listed worked example, not to a sibling\'s (3.2, m58283)', { skip: noPhysics }, () => {
+  const one = (ask, answer) => checkSources(['## Chapter 3: Motion Along a Straight Line', '', '### 3.2 Instantaneous Velocity and Speed', '',
+    `{{< fillin question="The position of a particle is given by $x(t) = (3.0\\ \\text{m/s})t + (0.50\\ \\text{m/s}^3)t^3$. ${ask} Enter the velocity in m/s." answer="${answer}" answerForm="sig-figs:2 last-digit:0" >}}`, ''].join('\n'),
+  () => physicsModule('m58283'), { file: 'content/physical-sciences/physics-1/knowledge-check-01-04.md' });
+  const AVERAGE = 'Calculate the average velocity between 1.0 s and 3.0 s.';
+  assert.deepEqual(one(AVERAGE, '9.5'), { confirmed: 1, failures: [] });
+  assert.match(one(AVERAGE, '9.0').failures[0]?.detail ?? '(confirmed)', /fs-id1168329069804\(b\)/, 'part (a) answers 9.0 m/s');
+});
+
+test('the lists a worked example is read by: lettered parts, bulleted data, and never a run of numbered steps', () => {
+  const list = (kind, items) => `<list ${kind}>${items.map((item) => `<item>${item}</item>`).join('')}</list>`;
+  const LETTERED = 'list-type="enumerated" number-style="lower-alpha"';
+  const NUMBERED = 'list-type="enumerated" number-style="arabic"';
+  const read = (question, solution, after = '') => {
+    const xml = `<document xmlns="http://cnx.rice.edu/cnxml"><content><example id="e"><para><title>T</title>${question}</para><para><title>Strategy</title>Think.</para><para><title>Solution</title></para>${solution}${after}</example></content></document>`;
+    return workedExampleUnits(withListedParts(xml)).map((unit) => [unit.label, unit.partText ?? unit.stem, unit.answer]);
+  };
+  const SOLVED = list(LETTERED, ['It is 5.', 'It is 7.']);
+  const PAIRED = [['a', 'How far?', 'It is 5.'], ['b', 'How long?', 'It is 7.']];
+  assert.deepEqual(read(`A cart rolls.${list(LETTERED, ['How far?', 'How long?'])}`, SOLVED), PAIRED);
+  assert.deepEqual(read('A cart rolls. (a) How far? (b) How long?', SOLVED), PAIRED, 'typed letters over a listed Solution');
+  assert.deepEqual(read('A cart rolls. (a) How far? (b) How long?', SOLVED, `<para><title>Significance</title></para>${list(LETTERED, ['Far.', 'Long.'])}`), PAIRED,
+    'the Significance is not read (11.1)');
+  // Five parts and four items (3.6): the last part has no answer, never all of them.
+  assert.deepEqual(read('A cart rolls. (a) How far? (b) How long? (c) Graph it.', SOLVED).map(([, , answer]) => answer), ['It is 5.', 'It is 7.', '']);
+  // More items than parts: the letters are not the question's.
+  assert.deepEqual(read('How far does a cart roll?', SOLVED), [[null, 'How far does a cart roll?', 'It is 5. It is 7.']]);
+  assert.deepEqual(read(`We weigh it.${list('list-type="bulleted"', ['Week 1: 4.8 lb', 'Week 2: 5.3 lb'])}What is the mean?`, '<para>It is 5.</para>'),
+    [[null, 'We weigh it. Week 1: 4.8 lb Week 2: 5.3 lb What is the mean?', 'It is 5.']], 'the data a question lists are its own (1.6)');
+  assert.deepEqual(read(`How far?${list(NUMBERED, ['Weigh it.', 'Heat it.'])}`, list(NUMBERED, ['First, 2.', 'Then 5.'])), [[null, 'How far?', 'First, 2. Then 5.']]);
+});
+
+test('sources confirm the value an equation ends on, and not the time its words substitute (3.2, m58283)', { skip: noPhysics }, () => {
+  const one = (answer) => checkSources(['## Chapter 3: Motion Along a Straight Line', '', '### 3.2 Instantaneous Velocity and Speed', '',
+    `{{< fillin question="The position of a particle is given by $x(t) = (3.0\\ \\text{m/s})t + (0.50\\ \\text{m/s}^3)t^3$. Find the instantaneous velocity at $t$ = 2.0 s. Enter the velocity in m/s." answer="${answer}" answerForm="sig-figs:2 last-digit:0" >}}`, ''].join('\n'),
+  () => physicsModule('m58283'), { file: 'content/physical-sciences/physics-1/knowledge-check-01-04.md' });
+  assert.deepEqual(one('9.0'), { confirmed: 1, failures: [] });
+  for (const wrong of ['2.0', '8.0']) assert.equal(one(wrong).failures.length, 1, wrong);
 });

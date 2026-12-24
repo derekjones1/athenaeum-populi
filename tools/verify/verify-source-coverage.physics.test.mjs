@@ -212,3 +212,122 @@ test('1.2 Conceptual Question 9: a first part without its letter is a part, and 
   assert.ok(statuses(units).every((status) => status === 'rendered'), statuses(units).join());
   assert.ok(statuses(units.slice(1)).some((status) => status !== 'rendered'));
 });
+
+test('3.5: each time of printed 67 is rendered by its own items alone, and an item of the unkeyed 66 is reported', pinned, () => {
+  const [ball, rock] = ['fs-id1168325735578', 'fs-id1168328277363'];
+  const source = sourceExercises(moduleXml('m58286'));
+  const ask = (time, closing) => `Calculate the displacement and velocity at a time of ${time} ${closing}`;
+  const thrown = 'for a rock thrown straight down with an initial velocity of 14.0 m/s from the Verrazano Narrows Bridge in New York City. The roadway of this bridge is 70.0 m above the water.';
+  const parts = [['0.500 s', '-8.23', '-18.9'], ['1.00 s', '-18.9', '-23.8'], ['1.50 s', '-32.0', '-28.7'], ['2.00 s', '-47.6', '-33.6'], ['2.50 s', '-65.6', '-38.5']]
+    .map(([time, y, v]) => `${fillin(`${ask(time, thrown)} Enter the displacement in meters.`, y)}\n${fillin(`${ask(time, thrown)} Enter the velocity in meters per second.`, v)}`);
+  const status = (page) => {
+    const rows = coverage(page.join('\n'), source, { keyedOnly: true });
+    return [rock, ball].map((group) => rows.filter((row) => row.group === group).map((row) => row.status[0]).join(''));
+  };
+  assert.deepEqual(status(parts), ['rrrrr', 'oooo']);
+  parts.forEach((_, cut) => assert.deepEqual(status(parts.filter((__, at) => at !== cut)), [[0, 1, 2, 3, 4].map((at) => (at === cut ? 'm' : 'r')).join(''), 'oooo'], `part ${cut} cut`));
+  // The ball's item is the unkeyed exercise's: reported, and no stand-in for the rock's.
+  const other = fillin(`${ask('0.500 s', 'for a ball thrown straight up with an initial velocity of 15.0 m/s. Take the point of release to be $y_0 = 0$.')} Enter the displacement in meters.`, '6.28');
+  assert.deepEqual(status([...parts, other]), ['rrrrr', 'uooo']);
+  assert.deepEqual(status([...parts.slice(1), other]), ['mrrrr', 'uooo']);
+});
+
+test('Chapter 1, printed 81: a part answered with a dimension and its unit owes an item for each', pinned, () => {
+  const localPath = 'content/physical-sciences/physics-1/01-units-and-measurement/chapter-review.md';
+  const review = { sourceChapter: 1, book: 'physics-1', localPath, sourceSection: 'Chapter 1 review', moduleId: 'm58275' };
+  const xml = moduleXml('m58275');
+  const page = readFileSync(path.join(root, localPath), 'utf8');
+  const failures = (markdown) => checkCoveragePage(review, markdown, xml).failures.map(({ detail }) => detail);
+  assert.deepEqual(failures(page), []);
+  const cut = (pattern) => [...page.matchAll(pattern)].map((match) => failures(page.replace(match[0], '')));
+  const dimensions = cut(/\{\{< fillin\s+question="Consider the equation[^"]*Enter the dimension of[\s\S]*?>\}\}/g);
+  const units = cut(/\{\{< multiplechoice\s+question="Consider the equation[\s\S]*?\{\{< \/multiplechoice >\}\}/g);
+  assert.deepEqual([dimensions.length, units.length], [6, 6]);
+  'abcdef'.split('').forEach((label, at) => {
+    for (const [found, wanted] of [[dimensions[at], 'the dimension as a dimension fill-in'], [units[at], 'the unit as a multiple choice']]) {
+      assert.equal(found.length, 1, `${label}: ${wanted}`);
+      assert.ok(found[0].includes(`fs-id1168326767282(${label})`) && found[0].includes(wanted), found[0]);
+    }
+  });
+  // A part answered with its dimension alone (1.4's printed 55) owes no unit.
+  const lead = 'The arc length formula says the length $s$ of arc subtended by angle $\\theta$ in a circle of radius $r$ is given by the equation $s = r\\theta$. What are the dimensions of $s$?';
+  assert.equal(coverage(fillin(`${lead} Enter the dimension of $s$ as a product of powers of L, M, and T.`, 'L'), sourceExercises(moduleXml('m58272')), { keyedOnly: true }).find((row) => row.id === 'fs-id1168327918102(a)').status, 'rendered');
+});
+
+test('Chapter 17, printed 135: each of the two pairs of parts owes its own item', pinned, () => {
+  const source = sourceExercises(moduleXml('m58382'), { scope: 'chapter' });
+  const given = 'Suppose that the sound level from a source is 75 dB and then drops to 52 dB, with a frequency of 600 Hz.';
+  const items = [['initial sound intensity', '31.62'], ['final sound intensity', '0.16'], ['initial sound wave amplitude', '104.39'], ['final sound wave amplitude', '7.43']]
+    .map(([asked, key]) => fillin(`${given} Determine the ${asked}. The air temperature is 24.00 °C and the air density is 1.184 kg/m³. Enter it.`, key));
+  const status = (page) => coverage(page.join('\n'), source, { keyedOnly: true }).filter((row) => row.group === 'fs-id1165039103690').map((row) => row.status[0]).join('');
+  assert.equal(status(items), 'rrrr');
+  items.forEach((_, cut) => assert.equal(status(items.filter((__, at) => at !== cut)), [0, 1, 2, 3].map((at) => (at === cut ? 'm' : 'r')).join(''), `part ${cut} cut`));
+});
+
+/** Each item of a live page cut in turn: the failures its loss draws, by the item's key. */
+const cutEach = (localPath, moduleId, exercise, { review = false } = {}) => {
+  const page = readFileSync(path.join(root, localPath), 'utf8');
+  const xml = moduleXml(moduleId);
+  const at = { book: 'physics-1', localPath, sourceSection: moduleId, moduleId, ...(review ? { sourceChapter: 2 } : {}) };
+  assert.deepEqual(checkCoveragePage(at, page, xml).failures, [], `${localPath} as it stands`);
+  return (question, answer) => {
+    const items = [...page.matchAll(/\{\{< (fillin|textin)\n[\s\S]*?\n>\}\}|\{\{< (multiplechoice|selfcheck)\b[\s\S]*?\{\{< \/\2 >\}\}/g)]
+      .filter(([item]) => question.test(item) && (answer === undefined || item.includes(`answer="${answer}"`)));
+    assert.equal(items.length, 1, `${question} ${answer}: one item`);
+    const { failures } = checkCoveragePage(at, page.replace(items[0][0], () => ''), xml);
+    assert.equal(failures.length, 1, `${question} ${answer}: caught once`);
+    assert.ok(failures[0].detail.includes(exercise), failures[0].detail);
+    return failures[0].detail;
+  };
+};
+const VECTORS = 'content/physical-sciences/physics-1/02-vectors';
+const UNITS = 'content/physical-sciences/physics-1/01-units-and-measurement';
+
+test('3.5: a part that prints a position and a velocity owes both, or a self-check that prints both', pinned, () => {
+  const source = sourceExercises(moduleXml('m58286'));
+  const stem = 'Calculate the displacement and velocity at a time of 0.500 s for a rock thrown straight down with an initial velocity of 14.0 m/s from the Verrazano Narrows Bridge in New York City. The roadway of this bridge is 70.0 m above the water.';
+  const y = fillin(`${stem} Enter the displacement in meters.`, '-8.23');
+  const v = fillin(`${stem} Enter the velocity in meters per second.`, '-18.9');
+  const part = (...items) => coverage(items.join('\n'), source, { keyedOnly: true }).find((row) => row.id === 'fs-id1168328277363(a)');
+  assert.equal(part(y, v).status, 'rendered');
+  assert.match(part(y).detail, /"v_1 = −18\.9 m\/s"/);
+  assert.match(part(v).detail, /−8\.23 m/);
+  const model = (text) => `{{< selfcheck question="${stem}" hint="h" >}}\n${text}\n{{< /selfcheck >}}\n`;
+  assert.equal(part(model('The displacement is −8.23 m, and the velocity is −18.9 m/s.')).status, 'rendered');
+  assert.match(part(model('The displacement is −8.23 m.')).detail, /−18\.9 m\/s/);
+});
+
+test('3.2: two speeds of one value want two fill-ins', pinned, () => {
+  const source = sourceExercises(moduleXml('m58283'));
+  const stem = 'A particle moves along the *x*-axis according to $x(t) = 10t - 2t^2$ m. What is the instantaneous speed at these times?';
+  const at = (time) => fillin(`${stem} Enter the speed at $t$ = ${time} s in meters per second.`, '2');
+  const part = (...items) => coverage(items.join('\n'), source, { keyedOnly: true }).find((row) => row.id === 'fs-id1168326809070(b)');
+  assert.equal(part(at(2), at(3)).status, 'rendered');
+  assert.match(part(at(2)).detail ?? '', /= 2 m\/s"/);
+});
+
+test('2.2 and 2.3: a coordinate, a magnitude, an angle, and a component cut are each caught', pinned, () => {
+  const points = cutEach(`${VECTORS}/02-coordinate-systems-and-components-of-a-vector.md`, 'm58278', 'fs-id1167132303332');
+  for (const key of ['2.165', '1.250', '-1.900', '4.55']) points(/Two points in a plane have polar coordinates/, key);
+  const sums = cutEach(`${VECTORS}/03-algebra-of-vectors.md`, 'm58279', 'fs-id1167132251647(a)');
+  for (const key of ['\\langle -4,-6\\rangle', '7.211', '236']) sums(/calculate \$\\vec\{\\mathbf\{A\}\} \+ \\vec/, key);
+  // One of a vector's components, beside the corrected one (printed 61).
+  const planes = cutEach(`${VECTORS}/03-algebra-of-vectors.md`, 'm58279', 'fs-id1167132465129(a)');
+  for (const key of ['7.1', '2.500', '-34', '3.000']) planes(/air traffic controller/, key);
+});
+
+test('1.2, 1.4, and 2.1: a prefix, its number, a listed reply, and the dimension a reply is explained with', pinned, () => {
+  const prefixes = cutEach(`${UNITS}/02-units-and-standards.md`, 'm58270', 'fs-id1168329057729(a)');
+  assert.match(prefixes(/prefix/i, 'kilo'), /the prefix \(kilo\) as a text-in/);
+  const replies = cutEach(`${VECTORS}/01-scalars-and-vectors.md`, 'm58277', 'fs-id1167132352997');
+  assert.match(replies(/with the smallest magnitude/, 'antiparallel'), /the reply "antiparallel"/);
+  // (An item that words its question anew still answers it.)
+  assert.match(cutEach(`${VECTORS}/01-scalars-and-vectors.md`, 'm58277', 'fs-id1167128860536')(/net displacement be zero/, 'yes'), /the reply "yes"/);
+  // 1.4's printed 57: the four choices beside its self-check do not print the dimensions.
+  const localPath = `${UNITS}/04-dimensional-analysis.md`;
+  const page = readFileSync(path.join(root, localPath), 'utf8');
+  const lone = page.replace(/\{\{< selfcheck question="Consider the physical quantities[\s\S]*?\{\{< \/selfcheck >\}\}/, '');
+  assert.notEqual(lone, page);
+  const { failures } = checkCoveragePage({ book: 'physics-1', localPath, sourceSection: '1.4', moduleId: 'm58272' }, lone, moduleXml('m58272'));
+  assert.deepEqual(failures.map(({ detail }) => /fs-id1168328369689\((.)\).*the dimension it explains/.exec(detail)?.[1]), ['a', 'c', 'd']);
+});
