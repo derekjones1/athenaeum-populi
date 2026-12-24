@@ -28,10 +28,40 @@ import { readNumeral } from '../../assets/js/lib/math/significant-figures.mjs';
 import { ELEMENTS, chemCanon } from '../../assets/js/lib/text/check-chem.mjs';
 
 /** Books that render only keyed exercises, by source-map book key. */
-export const KEYED_ONLY_BOOKS = Object.freeze(['chemistry']);
+export const KEYED_ONLY_BOOKS = Object.freeze(['chemistry', 'physics-1']);
 
-/** The source `<section class>` that holds such a book's exercises. */
+/** The source `<section class>` that holds Chemistry's exercises. */
 export const KEYED_EXERCISE_CLASS = 'exercises';
+
+/**
+ * Every class whose exercises a SECTION page of a keyed-only book carries:
+ * Chemistry's one end-of-section class, and University Physics's two (Physics
+ * 1 gate rulings, December 23, 2026). No class is in two of the books, so one
+ * list serves them all; before it, every one of the gates read a Physics
+ * module as holding no exercise and would have passed any page.
+ */
+export const KEYED_SECTION_CLASSES = Object.freeze([KEYED_EXERCISE_CLASS, 'review-conceptual-questions', 'review-problems']);
+
+/**
+ * The classes that belong to a CHAPTER: University Physics keeps each
+ * chapter's Additional and Challenge Problems in its last module, and they go
+ * on the Chapter Review page, not on that module's section page (decided
+ * December 23, 2026; docs/subjects/physics.md, "Decided", 4). Their exercises
+ * are units, carrying their class; no section page is held to rendering them.
+ */
+export const CHAPTER_LEVEL_CLASSES = Object.freeze(['review-additional-problems', 'review-challenge']);
+
+/** University Physics's in-text question, `<note class="check-understanding">` holding an `<exercise>`: the note's class, and its unit's. */
+export const CHECK_UNDERSTANDING_CLASS = 'check-understanding';
+
+/**
+ * Whether a module is University Physics's, by the classes only it uses: its
+ * units then carry `measured`, the answer with its vectors, subscripts, and
+ * roots kept (`measuredText`).
+ */
+const isMeasuredModule = (document) => descendants(document, (node) => (localName(node) === 'section'
+  && (KEYED_SECTION_CLASSES.includes(node.attributes.class) || CHAPTER_LEVEL_CLASSES.includes(node.attributes.class)) && node.attributes.class !== KEYED_EXERCISE_CLASS)
+  || (localName(node) === 'note' && node.attributes.class === CHECK_UNDERSTANDING_CLASS)).length > 0;
 
 /** The shortest part that can stand for its exercise without the lead-in. */
 const STANDALONE_WORDS = 4;
@@ -311,7 +341,15 @@ const marksIn = (text) => [...text.matchAll(MEDIA_MARK)].map((match) => match[1]
  * that is ONLY an image ("(a) [structure] (b) [structure]", Chemistry 2.4) is
  * a part with an empty text and one image — and the last of them, which has
  * nothing but its image after the label, is still found.
+ *
+ * University Physics letters its stems "(a) … (b) …" and its answers "a. …;
+ * b. …" (2.2's "a. 1.94 km, 7.24 km; b. proof"; 293 solutions). Read whole,
+ * such an answer held every part to all of it, and a part keyed with its
+ * sibling's value was confirmed. So an ANSWER that opens with "a." is read by
+ * that label too, in sequence, a stray "(c)" or "B." among them included —
+ * never a stem, where "a." may be prose.
  */
+const DOTTED_OPENING = /^\s*a\.,?(?:\s|$)/;
 export function sequentialParts(whole, { answer = false } = {}) {
   // A closing marked after the last lettered paragraph (`CLOSING_MARK`) is
   // read apart: no label is looked for in it, and it is no part's text.
@@ -341,6 +379,17 @@ export function sequentialParts(whole, { answer = false } = {}) {
     if (!found) break;
     marks.push({ label, start: from + found.index, end: from + found.index + found[0].length });
     from = from + found.index + found[0].length;
+  }
+  if (marks.length < 2 && answer && DOTTED_OPENING.test(stem)) {
+    marks.length = 0;
+    from = 0;
+    for (let code = 97; code <= 122; code += 1) {
+      const label = String.fromCharCode(code);
+      const found = new RegExp(`(?:(?:^|[\\s;,])(?:\\(${label}\\)|${label}\\.)|(?<=[.;]\\s*)${label.toUpperCase()}\\.)(?:,?\\s+|$)`).exec(stem.slice(from));
+      if (!found) break;
+      marks.push({ label, start: from + found.index, end: from + found.index + found[0].length });
+      from += found.index + found[0].length;
+    }
   }
   if (marks.length < 2) return null;
   const parts = marks.map((mark, index) => {
@@ -389,7 +438,9 @@ export function sequentialParts(whole, { answer = false } = {}) {
 export function letteredAnswer(answer, labels = []) {
   const read = sequentialParts(answer, { answer: true });
   if (read || labels[0] !== 'a' || labels.length < 2 || /^\s*\(a\)/.test(String(answer ?? ''))) return read;
-  const unmarked = sequentialParts(`(a) ${String(answer ?? '').trim()}`, { answer: true });
+  const unmarked = sequentialParts(`(a) ${String(answer ?? '').trim()}`, { answer: true })
+    // …or "a." left out before "b." (`DOTTED_OPENING`).
+    ?? sequentialParts(`a. ${String(answer ?? '').trim()}`, { answer: true });
   return unmarked && unmarked.parts.length === labels.length && unmarked.parts.every((part, index) => part.label === labels[index])
     && unmarked.parts[0].text ? unmarked : null;
 }
@@ -920,17 +971,24 @@ function leanTarget(document, paragraphs, link, target) {
  * Returns `{ id, cls, title, stem, marked, keyed, answer, leansOn, figures }`:
  * `leansOn` is the other example its question links ("the soft drink from
  * [Example 3.14]"), `figures` how many images the question holds.
+ *
+ * University Physics titles three parts, Strategy, Solution, and Significance
+ * (docs/subjects/physics.md): the question ends before the Strategy, and the
+ * answer before the Significance, whose numbers compare the result with
+ * something else and would confirm a wrong key.
  */
 export function workedExamples(xml) {
   const document = typeof xml === 'string' ? parseXml(xml) : xml;
+  const physics = isMeasuredModule(document);
   const found = [];
   for (const example of descendants(document, (node) => localName(node) === 'example')) {
     const children = (example.children || []).filter((child) => typeof child !== 'string');
     const titleOf = (node) => normalizeWhitespace(stemText(firstElement(node, 'title') || { children: [] }));
     const solutionAt = children.findIndex((child) => localName(child) === 'para' && /^solution\b/i.test(titleOf(child)));
     if (solutionAt < 1) continue;
-    const checkAt = children.findIndex((child, index) => index > solutionAt && localName(child) === 'para' && /^check your learning\.?$/i.test(titleOf(child)));
-    const asked = children.slice(0, solutionAt);
+    const checkAt = children.findIndex((child, index) => index > solutionAt && localName(child) === 'para' && /^(?:check your learning|significance)\.?$/i.test(titleOf(child)));
+    const strategyAt = children.findIndex((child, index) => index > 0 && index < solutionAt && localName(child) === 'para' && /^strategy\b/i.test(titleOf(child)));
+    const asked = children.slice(0, strategyAt === -1 ? solutionAt : strategyAt);
     const worked = children.slice(solutionAt, checkAt === -1 ? children.length : checkAt);
     const title = titleOf(asked[0]);
     const read = (options) => {
@@ -953,6 +1011,7 @@ export function workedExamples(xml) {
       id: example.attributes.id || '', cls: 'worked-example', title, stem, marked, stemPrint,
       keyed: true, answer: normalizeWhitespace(worked.map((child) => answerText(child)).join(' ')),
       answerMarked: normalizeWhitespace(worked.map((child) => markedStemText(child)).join(' ')),
+      ...(physics ? { measured: normalizeWhitespace(worked.map((child) => measuredText(child)).join(' ; ')) } : {}),
       figures: marksIn(marked).length + asked.filter((child) => localName(child) === 'figure').length,
     });
   }
@@ -1472,6 +1531,12 @@ export function splittingStem(exercise, document) {
  * an empty `partText` and is told from its siblings by it (`unitScore`).
  * `answerMedia` lists the images its answer holds. A stem that takes its
  * parts from another exercise is split by them (`splittingStem`).
+ *
+ * A University Physics module (`isMeasuredModule`) gives the exercises of its
+ * Conceptual Questions and Problems, of the chapter-level sets its chapter's
+ * last module holds, and of its Check Your Understanding notes, by their own
+ * ids, each unit with its class and with `measured` (`measuredText`), its
+ * segment of the answer with the vectors, subscripts, and roots kept.
  */
 export function keyedUnits(xml, { linked = null } = {}) {
   const document = typeof xml === 'string' ? parseXml(xml) : xml;
@@ -1497,8 +1562,10 @@ export function keyedUnits(xml, { linked = null } = {}) {
     }
     return null;
   };
-  for (const section of descendants(document, (node) => localName(node) === 'section'
-    && (node.attributes.class || '') === KEYED_EXERCISE_CLASS)) {
+  const physics = isMeasuredModule(document);
+  for (const section of descendants(document, (node) => (localName(node) === 'section'
+    && (KEYED_SECTION_CLASSES.includes(node.attributes.class) || CHAPTER_LEVEL_CLASSES.includes(node.attributes.class)))
+    || (localName(node) === 'note' && node.attributes.class === CHECK_UNDERSTANDING_CLASS))) {
     for (const exercise of descendants(section, (node) => localName(node) === 'exercise')) {
       const problem = firstElement(exercise, 'problem');
       if (!problem) continue;
@@ -1510,9 +1577,10 @@ export function keyedUnits(xml, { linked = null } = {}) {
       const referenced = solution ? referencedExercise(exercise, document) : null;
       const elsewhere = solution && !referenced ? crossReference(problem) : null;
       whole.push({
-        id: exercise.attributes.id || '', cls: KEYED_EXERCISE_CLASS, stem: stemText(problem), marked: splittingStem(exercise, document),
+        id: exercise.attributes.id || '', cls: section.attributes.class, stem: stemText(problem), marked: splittingStem(exercise, document),
         keyed: Boolean(solution), answer: solution ? answerText(solution) : '',
         answerMarked: solution ? markedStemText(solution) : '',
+        ...(physics ? { measured: solution ? measuredText(solution) : '' } : {}),
         ...(referenced ? { refersTo: referenced.attributes.id || '', refersStem: stemText(firstElement(referenced, 'problem')) } : {}),
         ...(elsewhere ?? {}),
       });
@@ -1564,6 +1632,9 @@ function splitUnits(whole) {
       : named ? { parts: lettered.parts.map(({ label }) => ({ label, text: `${named.includes(label) ? 'yes' : 'no'} — the source answers ${JSON.stringify(unit.answer.trim())}` })) }
         : letteredAnswer(unit.answer, lettered.parts.map((part) => part.label));
     const drawn = sequentialParts(answerMarked ?? '', { answer: true });
+    // The same segments of the measured reading: a part whose answer is
+    // lettered and whose measured segment is not found has none, never all.
+    const measures = unit.measured && answers ? letteredAnswer(unit.measured, lettered.parts.map((part) => part.label)) : null;
     for (const part of lettered.parts) {
       const segment = answers?.parts.find((candidate) => candidate.label === part.label);
       units.push({
@@ -1587,6 +1658,7 @@ function splitUnits(whole) {
         // A lettered stem whose solution is not lettered answers every part
         // with the whole solution.
         answer: answers ? (segment ? segment.text.replace(/[;,]\s*$/, '').replace(categories ? /[;,.]?\s*[A-Za-z][A-Za-z -]*:\s*$/ : /$^/, '') : '') : unit.answer,
+        ...(unit.measured !== undefined ? { measured: answers ? measures?.parts.find((candidate) => candidate.label === part.label)?.text ?? '' : unit.measured } : {}),
         // The category head its letter stands under (`categoryHeadParts`).
         ...(categories ? { category: categories.get(part.label) } : {}),
         // One word per column the answer's lead names (`effectColumns`).
@@ -2280,7 +2352,9 @@ export function unitFor(linkedQuestion, units, item = {}) {
     // item in the body is the Check Your Learning's, the item under
     // `## Practice` the exercise's (`pageItems` sets `practice`).
     const placed = (candidate) => (item.practice === undefined || !candidate ? 0
-      : Number(candidate.readings.some(({ unit }) => String(unit.id).includes('#check')) !== item.practice));
+      : Number(candidate.readings.some(({ unit }) => String(unit.id).includes('#check') || unit.cls === CHECK_UNDERSTANDING_CLASS) !== item.practice));
+    // …and a section's own exercise before a chapter-level one its module keeps.
+    const own = (candidate) => (candidate ? Number(!candidate.readings.some(({ unit }) => CHAPTER_LEVEL_CLASSES.includes(unit.cls))) : 0);
     // …and, between two whole exercises whose stems are one text ("Name the
     // following molecule:", 20.1's two Check Your Learnings), the one whose
     // stem holds the image the item is bound to ("shown in the figure
@@ -2294,7 +2368,7 @@ export function unitFor(linkedQuestion, units, item = {}) {
     // chlorine.").
     const restated = (candidate) => (candidate ? Math.max(0, ...candidate.readings
       .filter(({ unit }) => unit.refersModule && unit.refersStem).map(({ unit }) => tokenSimilarity(question, unit.refersStem))) : 0);
-    const better = group.near - best?.near || group.score - best?.score || shown(group) - shown(best) || restated(group) - restated(best) || Number(group.keyed) - Number(best?.keyed) || placed(group) - placed(best);
+    const better = group.near - best?.near || group.score - best?.score || shown(group) - shown(best) || restated(group) - restated(best) || Number(group.keyed) - Number(best?.keyed) || placed(group) - placed(best) || own(group) - own(best);
     if (!best || better > 0) best = group;
   }
   if (!best) return null;
@@ -2368,4 +2442,531 @@ export function unitFor(linkedQuestion, units, item = {}) {
     }
   }
   return ranked[0].unit;
+}
+
+/* ---- Physics: a measured answer read out of its MathML --------------------
+ *
+ * University Physics (docs/subjects/physics.md; Physics 1 gate rulings,
+ * December 23, 2026) answers with what `answerText` cannot tell apart: a
+ * vector ("D → = (−5.0 î − 3.0 ĵ) cm"), a symbol's subscript beside its value
+ * ("v₀ = 18 m/s", which reads "v 0 = 18"), a root whose sign is dropped
+ * ("2√5 m", which reads "2 5 m"), one value in two units ("35.2 m/s = 126.7
+ * km/h"), a magnitude with its direction ("30.8 m, 35.7° west of north").
+ * So a Physics unit carries, beside `answer`, its `measured`: the same
+ * segment as prose with its math in TeX between dollar signs, which
+ * `measuredQuantities` reads into the quantities both gates compare.
+ */
+
+/** A minus or an en dash as a hyphen. */
+const hyphens = (text) => String(text ?? '').replace(/[−–]/g, '-');
+
+const TEX_CHARS = {
+  α: 'alpha', β: 'beta', γ: 'gamma', δ: 'delta', ε: 'varepsilon', ϵ: 'epsilon', ζ: 'zeta', η: 'eta', θ: 'theta', κ: 'kappa', λ: 'lambda', μ: 'mu', ν: 'nu',
+  ξ: 'xi', π: 'pi', ρ: 'rho', σ: 'sigma', τ: 'tau', φ: 'phi', ϕ: 'phi', χ: 'chi', ψ: 'psi', ω: 'omega', Γ: 'Gamma', Δ: 'Delta', Θ: 'Theta', Λ: 'Lambda',
+  Σ: 'Sigma', Φ: 'Phi', Ψ: 'Psi', Ω: 'Omega', '×': 'times', '·': 'cdot', '⋅': 'cdot', '•': 'cdot', '∑': 'sum', '∫': 'int', '∂': 'partial', '∞': 'infty', '±': 'pm',
+  '≈': 'approx', '≃': 'approx', '≅': 'approx', '⇒': 'Rightarrow', '→': 'to', '≤': 'le', '≥': 'ge', '≠': 'ne', '⊥': 'perp', '∥': 'parallel', '∝': 'propto',
+};
+const FUNCTION_NAME = /^(?:arc(?:sin|cos|tan)|sin|cos|tan|cot|sec|csc|ln|log|exp)$/;
+const texChars = (text) => [...hyphens(text).replace(/[\u200b-\u200d\u2060\ufeff]/g, '')].map((char) => (TEX_CHARS[char] ? `\\${TEX_CHARS[char]} ` : char === '′' ? "'" : char)).join('');
+
+/** A MathML node in TeX: arrows `\vec{}`, hats `\hat{}`, words `\text{}`; a table's rows apart by ";". */
+function mathTex(node) {
+  if (typeof node === 'string') return texChars(node);
+  const name = localName(node);
+  const kids = (node.children || []).filter((child) => typeof child !== 'string');
+  const own = () => normalizeWhitespace((node.children || []).filter((child) => typeof child === 'string').join(''));
+  const all = () => normalizeWhitespace(kids.map(mathTex).join(' '));
+  const at = (index) => (kids[index] ? normalizeWhitespace(mathTex(kids[index])) : '');
+  switch (name) {
+    case 'mphantom': case 'annotation': case 'annotation-xml': return '';
+    case 'mspace': return ' ';
+    case 'mi': {
+      const text = own();
+      if (FUNCTION_NAME.test(text)) return `\\${text} `;
+      return text.length > 1 && /^[A-Za-z]+$/.test(text) ? `\\text{${text}}` : texChars(text);
+    }
+    case 'mn': case 'mo': return texChars(own());
+    case 'mtext': {
+      const text = own();
+      if (FUNCTION_NAME.test(text)) return `\\${text} `;
+      if (!/[A-Za-zµμ]/.test(text)) return texChars(text);
+      // A part's own label set inside the math ("a.", 8.1's energies).
+      if (/^(?:[a-z]\.|\([a-z]\))$/.test(text)) return `⟪${text}⟫`;
+      // A unit keeps its `\text{}`; the comma run into it ("s,") and the
+      // words beside it ("N and") are prose, where a piece may end.
+      return hyphens(text).split(/\s+/).map((word) => {
+        const [, own_, stop] = /^(.*?)([,;.]?)$/.exec(word);
+        return `${/^[a-z]{3,}$/.test(own_) && !leadingUnit(own_) || /^(?:or|at|is|to)$/.test(own_) ? own_ : own_ && `\\text{${own_}}`}${stop ? ` ${stop}` : ''}`;
+      }).join(' ');
+    }
+    case 'mfrac': return `\\frac{${at(0)}}{${at(1)}}`;
+    case 'msqrt': return `\\sqrt{${all()}}`;
+    case 'mroot': return `\\sqrt[${at(1)}]{${at(0)}}`;
+    case 'msub': return `${at(0)}_{${at(1)}}`;
+    case 'msup': return `${at(0)}^{${at(1)}}`;
+    case 'msubsup': return `${at(0)}_{${at(1)}}^{${at(2)}}`;
+    case 'munder': return `${at(0)}_{${at(1)}}`;
+    case 'munderover': return `${at(0)}_{${at(1)}}^{${at(2)}}`;
+    case 'mover': {
+      const over = kids[1] ? normalizeWhitespace(stemText(kids[1])) : '';
+      if (/^[→⇀⃗]$/.test(over)) return `\\vec{${at(0)}}`;
+      if (/^[\^ˆ̂]$/.test(over)) return `\\hat{${at(0)}}`;
+      if (/^[-−–—¯‾_]$/.test(over)) return `\\bar{${at(0)}}`;
+      return at(0);
+    }
+    case 'mtable': return kids.map(mathTex).map((row) => row.trim()).filter(Boolean)
+      // (A row that opens with "=" goes on with the row above it.)
+      .reduce((text, row) => (text ? `${text}${/^(?:=|\\approx)/.test(row) ? ' ' : ' ; '}${row}` : row), '');
+    default: return kids.length ? all() : texChars(own());
+  }
+}
+
+/** An answer node as prose with its math in TeX between dollar signs (`measured`, above). */
+export function measuredText(node) {
+  const visit = (candidate) => {
+    if (typeof candidate === 'string') return candidate;
+    const name = localName(candidate);
+    if (['title', 'media', 'figure'].includes(name)) return ' ';
+    if (name === 'math') return ` $${normalizeWhitespace(mathTex(candidate))}$ `.replace(/⟪([^⟫]*)⟫/g, '$$ $1 $$').replace(/\$\s*\$/g, ' ');
+    const inner = (candidate.children || []).map(visit).join('');
+    if (name === 'sup') return `^{${inner.trim()}}`;
+    if (name === 'sub') return `_{${inner.trim()}}`;
+    return ['para', 'item', 'entry', 'row', 'equation', 'solution'].includes(name) ? ` ${inner} ` : inner;
+  };
+  return normalizeWhitespace(visit(node));
+}
+
+/* Units: a canonical name ("m1 s-2") read from a symbol or from words. */
+const UNIT_SYMBOLS = {
+  m: 'm', cm: 'cm', mm: 'mm', km: 'km', nm: 'nm', 'μm': 'μm', 'µm': 'μm', '\\mu m': 'μm', pm: 'pm', fm: 'fm', ft: 'ft', mi: 'mi', nmi: 'nmi', yd: 'yd', AU: 'AU', ly: 'ly',
+  g: 'g', kg: 'kg', mg: 'mg', 'μg': 'μg', '\\mu g': 'μg', lb: 'lb', lbm: 'lbm', oz: 'oz', t: null,
+  s: 's', ms: 'ms', 'μs': 'μs', '\\mu s': 'μs', ns: 'ns', min: 'min', h: 'h', hr: 'h', y: 'y', yr: 'y',
+  rad: 'rad', rev: 'rev', '°': '°', deg: '°', N: 'N', kN: 'kN', mN: 'mN', J: 'J', kJ: 'kJ', MJ: 'MJ', eV: 'eV', cal: 'cal', kcal: 'kcal', Cal: 'kcal', V: 'V', W: 'W', kW: 'kW', MW: 'MW', hp: 'hp',
+  Pa: 'Pa', kPa: 'kPa', atm: 'atm', psi: 'psi', bar: 'bar', torr: 'torr', Hz: 'Hz', kHz: 'kHz', MHz: 'MHz', K: 'K', '°C': '°C', '°F': '°F', L: 'L', mL: 'mL', dB: 'dB', T: null,
+  knots: 'knot', knot: 'knot', mph: 'mi/h', rpm: 'rev/min', '%': '%',
+};
+const UNIT_NAMES = {
+  meter: 'm', metre: 'm', centimeter: 'cm', millimeter: 'mm', kilometer: 'km', nanometer: 'nm', micrometer: 'μm', foot: 'ft', feet: 'ft', mile: 'mi', 'nautical mile': 'nmi', yard: 'yd',
+  'astronomical unit': 'AU', 'light-year': 'ly', gram: 'g', kilogram: 'kg', milligram: 'mg', microgram: 'μg', pound: 'lb', ounce: 'oz', second: 's', millisecond: 'ms', microsecond: 'μs',
+  nanosecond: 'ns', minute: 'min', hour: 'h', day: 'd', year: 'y', radian: 'rad', revolution: 'rev', degree: '°', 'degrees celsius': '°C', 'degree celsius': '°C', 'degrees fahrenheit': '°F',
+  newton: 'N', kilonewton: 'kN', millinewton: 'mN', joule: 'J', kilojoule: 'kJ', megajoule: 'MJ', electronvolt: 'eV', 'electron volt': 'eV', calorie: 'cal', kilocalorie: 'kcal', watt: 'W', kilowatt: 'kW',
+  megawatt: 'MW', horsepower: 'hp', pascal: 'Pa', kilopascal: 'kPa', atmosphere: 'atm', hertz: 'Hz', kilohertz: 'kHz', megahertz: 'MHz', kelvin: 'K', kelvins: 'K', volt: 'V', liter: 'L', milliliter: 'mL', decibel: 'dB', knot: 'knot', percent: '%',
+};
+const alternation = (table) => Object.keys(table).filter((key) => table[key]).sort((a, b) => b.length - a.length).map((key) => key.replace(/[\\.*+?^${}()|[\]]/g, '\\$&')).join('|');
+const UNIT_NAME_RE = new RegExp(`^(?:(square|cubic)\\s+)?(${alternation(UNIT_NAMES)})(?:e?s)?(?![A-Za-z])(?:[\\s-]+(squared|cubed)\\b)?`, 'i');
+const UNIT_SYMBOL_RE = new RegExp(`^(${alternation(UNIT_SYMBOLS)})(?![A-Za-z])(?:\\s*\\^\\s*\\{?\\s*(-?\\d+)\\s*\\}?|([²³]))?`);
+
+/** The TeX a unit is set with taken off: `\text{m/s}`, `\frac{\text{m}}{\text{s}}`, `^{\circ}`, spacing. */
+const bareUnits = (text) => hyphens(text)
+  .replace(/\\(?:text|mathrm|textrm|rm)\s*\{([^{}]*)\}/g, ' $1 ')
+  .replace(/\^\s*\{?\s*\\circ\s*\}?|\\(?:circ|degree)(?![a-z])/g, '°')
+  .replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, ' $1 / $2 ')
+  .replace(/\\%/g, '%').replace(/\\cdot(?![a-z])|[·⋅•]/g, ' · ').replace(/\\[,;:! ]/g, ' ').replace(/\$/g, ' ')
+  .replace(/°\s+([CF])(?![A-Za-z])/g, '°$1')
+  .replace(/\s+/g, ' ');
+
+/**
+ * The unit a text opens with, by symbol or by name, as `{ unit, rest }` —
+ * "m / s^{2} west", "meters per second squared.", "N · m", "newton-meters" —
+ * `unit` canonical ("m1 s-2"), `rest` what follows it; or null.
+ */
+export function leadingUnit(text) {
+  // ("m·s⁻¹", "m/s²": superscripts written as characters are powers.)
+  let rest = bareUnits(text).trimStart().replace(/⁻[⁰¹²³⁴-⁹]+/g, (run) => `^{${run.normalize('NFKC').replace(/−/g, '-')}}`)
+    .replace(/^([^()]*?\/\s*)\(([^()]*)\)/, '$1$2');
+  const powers = new Map();
+  let below = false;
+  for (let first = true; ; first = false) {
+    let after = rest;
+    if (!first) {
+      const joined = /^\s*(\/|per\b|·|-(?=[a-z]{3})|\s(?=(?:m|s|kg|N|meters?|seconds?)(?![A-Za-z_(])))\s*/.exec(rest);
+      // (A space joins two units only above the bar, "N m": after "m/s" the
+      // next letter opens the next equation, "… m/s y = …".)
+      if (!joined || (below && /^\s*$/.test(joined[1]))) break;
+      if (/^(?:\/|per)/.test(joined[1])) below = true;
+      after = rest.slice(joined[0].length);
+    }
+    const byName = UNIT_NAME_RE.exec(after);
+    const bySymbol = byName ? null : UNIT_SYMBOL_RE.exec(after);
+    if (!byName && !bySymbol) { if (first) return null; break; }
+    let name;
+    let power = 1;
+    if (byName) {
+      name = UNIT_NAMES[byName[2].toLowerCase()];
+      const said = (byName[1] ?? byName[3] ?? '').toLowerCase();
+      power = /^(?:square|squared)$/.test(said) ? 2 : said ? 3 : 1;
+    } else {
+      name = UNIT_SYMBOLS[bySymbol[1]];
+      power = bySymbol[2] ? Number(bySymbol[2]) : bySymbol[3] ? (bySymbol[3] === '²' ? 2 : 3) : 1;
+    }
+    // "mph" and "rpm" are two units each.
+    for (const [index, part] of name.split('/').entries()) powers.set(part, (powers.get(part) ?? 0) + (below || index ? -power : power));
+    rest = after.slice((byName ?? bySymbol)[0].length);
+  }
+  const unit = [...powers].filter(([, power]) => power).sort(([a], [b]) => (a < b ? -1 : 1)).map(([name, power]) => `${name}${power}`).join(' ');
+  return unit ? { unit, rest: rest.trim() } : null;
+}
+
+/** A canonical unit as a message prints it: "m1 s-2" as "m·s⁻²", "km1" as "km". */
+export const unitPrint = (unit) => {
+  const parts = String(unit ?? '').split(' ').filter(Boolean).map((part) => /^(.*?)(-?\d+)$/.exec(part));
+  const over = parts.filter((part) => Number(part[2]) > 0);
+  // "m/s²", as an author writes it; "s⁻¹" where nothing stands above the bar.
+  const side = (list, sign) => list.map(([, name, power]) => (Number(power) * sign === 1 ? name : `${name}${asSup(String(Number(power) * sign))}`)).join('·');
+  if (!over.length) return side(parts, 1);
+  const under = parts.filter((part) => Number(part[2]) < 0);
+  return under.length ? `${side(over, 1)}/${under.length > 1 ? `(${side(under, -1)})` : side(under, -1)}` : side(over, 1);
+};
+
+/** The unit an item's added "Enter … in <unit>." sentence names, canonical (`leadingUnit`), or null. */
+export function closingMeasure(question) {
+  const closing = lastSentence(question);
+  if (!/\bEnter\b/.test(closing)) return null;
+  const named = [...closing.matchAll(/\bin\s+(?:units of\s+)?/g)].map((match) => leadingUnit(closing.slice(match.index + match[0].length))).filter(Boolean);
+  return named.at(-1)?.unit ?? null;
+}
+const lastSentence = (question) => String(question ?? '').trim().split(/(?<=[.?!][)”’"]?)\s+/).pop();
+
+const NUMBER = String.raw`(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+`;
+const MEASURE = new RegExp(String.raw`([+-]?)\s*(?:(${NUMBER})(?:\s*(?:\\times|×)\s*10\s*\^\{\s*(-?\d+)\s*\})?|10\s*\^\{\s*(-?\d+)\s*\})`);
+const measureAt = new RegExp(`^${MEASURE.source}`);
+/** One written number as significant-figures.mjs reads it, `printed` beside it. */
+const measureNumeral = ([, sign, digits, power, bare], flip = false) => {
+  const written = `${digits ? digits.replaceAll(',', '') : `10^{${bare}}`}${digits && power !== undefined ? `\\times10^{${power}}` : ''}`;
+  const numeral = readNumeral(`${(sign === '-') !== flip ? '-' : ''}${written}`);
+  return numeral && numeral.rest === '' ? { ...numeral, printed: `${numeral.negative ? '−' : ''}${digits ?? `10^{${bare}}`}${digits && power !== undefined ? ` × 10^{${power}}` : ''}` } : null;
+};
+
+/** `text` split where `test(text, index)` gives a separator's length, outside every bracket. */
+function splitOutside(text, test) {
+  const pieces = [];
+  let depth = 0;
+  let from = 0;
+  for (let at = 0; at < text.length; at += 1) {
+    if ('([{'.includes(text[at])) depth += 1;
+    else if (')]}'.includes(text[at])) depth = Math.max(0, depth - 1);
+    else if (depth === 0) {
+      const length = test(text, at);
+      if (length) { pieces.push(text.slice(from, at)); at += length - 1; from = at + 1; }
+    }
+  }
+  pieces.push(text.slice(from));
+  return pieces;
+}
+const matchAt = (pattern) => (text, at) => {
+  pattern.lastIndex = at;
+  return pattern.exec(text)?.[0].length ?? 0;
+};
+const PIECE_ENDS = matchAt(/;|,(?!\d{3}(?!\d))|\\Rightarrow(?![a-z])|(?<=\s)(?:and|or|so|at|to)(?=[\s,])|\.(?=\s+[A-Z(\\])|\.(?=\s*$)/y);
+const EQUALS = matchAt(/=|\\approx(?![a-z])/y);
+
+/**
+ * A combination of unit vectors as `{ components, unit, basis }`: each
+ * coefficient a number, a unit after it, after the closing parenthesis, or
+ * at the end — "( -5.0\hat{i} - 3.0\hat{j} ) \text{cm}", "( -20 \text{m} )
+ * \hat{i}", "-6.4 \text{km} \hat{i} + 9.4 \text{km} \hat{j}" — or null for
+ * anything else (a coefficient in letters, a basis vector written twice).
+ */
+export function vectorOf(side) {
+  let text = bareUnits(String(side).replace(/\\(?:mathbf|boldsymbol)\s*\{([^{}]*)\}/g, '$1')).trim();
+  if (!/\\hat/.test(text)) return null;
+  let flip = false;
+  let trailing = null;
+  const whole = /^([+-]?)\s*\(/.exec(text);
+  if (whole) {
+    let depth = 0;
+    let end = -1;
+    for (let at = whole[0].length - 1; at < text.length && end === -1; at += 1) {
+      if (text[at] === '(') depth += 1;
+      else if (text[at] === ')' && (depth -= 1) === 0) end = at;
+    }
+    const inner = text.slice(whole[0].length, end);
+    if (end !== -1 && /\\hat/.test(inner)) {
+      const after = text.slice(end + 1).trim();
+      trailing = after ? leadingUnit(after) : null;
+      if (after && (!trailing || /\\hat|\d/.test(trailing.rest))) return null;
+      flip = whole[1] === '-';
+      text = inner.trim();
+    }
+  }
+  const components = new Map();
+  const units = new Set();
+  while (text) {
+    const opened = /^([+-]?)\s*(\(?)\s*/.exec(text);
+    if (!opened[1] && components.size) {
+      // What follows the last unit vector is the whole vector's unit.
+      const last = leadingUnit(text);
+      if (!last || /\\hat|\d/.test(last.rest)) return null;
+      trailing = last;
+      break;
+    }
+    text = text.slice(opened[0].length);
+    const number = measureAt.exec(text);
+    if (number) text = text.slice(number[0].length).trimStart();
+    const unit = text.startsWith('\\hat') || text.startsWith(')') ? null : leadingUnit(text);
+    if (unit) { units.add(unit.unit); text = unit.rest; }
+    if (opened[2]) {
+      if (!text.startsWith(')')) return null;
+      text = text.slice(1).trimStart();
+    }
+    const basis = /^\\hat\s*\{?\s*([A-Za-z])\s*\}?\s*/.exec(text);
+    if (!basis || components.has(basis[1])) return null;
+    // A bare unit vector is one of it, exactly: no figures are claimed.
+    const numeral = measureNumeral(number ?? [null, '', '1'], (opened[1] === '-') !== flip);
+    if (!numeral) return null;
+    components.set(basis[1], number ? numeral : { ...numeral, exact: true });
+    text = text.slice(basis[0].length);
+  }
+  if (trailing) units.add(trailing.unit);
+  return components.size && units.size <= 1 ? { components, unit: [...units][0] ?? null, basis: [...components.keys()], words: trailing?.rest ?? '' } : null;
+}
+
+/** A symbol without its dress: `\vec{\mathbf{F}}_{\text{net}}` and `F_{net}` are one name. */
+export const symbolName = (text) => hyphens(text).replace(/\\(?:vec|overrightarrow|mathbf|boldsymbol|mathrm|text|textit|mathit|left|right|bar|overline)(?![a-z])/g, '')
+  .replace(/\\[,;:! ]/g, '').replace(/[\s{}*$]/g, '').replace(/\.$/, '');
+
+const COMPASS = /\b(?:(?:north|south)(?:east|west)|north|south|east|west)\b(?:\s+(?:of|from)\s+(?:due\s+)?(?:north|south|east|west)\b)?|\bfrom\s+(?:the\s+)?(?:north|south|east|west|horizontal|vertical)\b/i;
+/** The compass direction a text names ("west of north", "east", "from east"), lower case, or null. */
+export const compassOf = (text) => COMPASS.exec(String(text ?? ''))?.[0].toLowerCase().replace(/\bthe\s+|\bdue\s+/g, '').replace(/\s+/g, ' ') ?? null;
+
+/**
+ * Every quantity a measured answer prints, in its order:
+ *
+ *   { kind: 'number', numeral, unit, direction, label, step, aside, clean }
+ *   { kind: 'vector', components, unit, basis, label, … }
+ *   { kind: 'point',  members, label, … }        members: { numeral, unit } or { tex }
+ *   { kind: 'expression', tex, label, … }
+ *
+ * `label` is the symbol before the first "=" ("v_{0}"), or null. `step` is
+ * true for every side of a chain of equalities but its last, unless the two
+ * are one value in two units ("35.2 m/s = 126.7 km/h"). `aside` marks what a
+ * parenthesis adds in words ("(equivalently, 54.2° north of west …)").
+ * `clean` is false for a number read out of running prose, and `tex` is the
+ * side as an expression, its units left out, for the grader. A subscript, an
+ * exponent, and a number inside a fraction or a root are never quantities.
+ */
+export function measuredQuantities(measured) {
+  const out = [];
+  // (Outside its math, a yes, a no, and a part's own "b." are no expression.)
+  const said = hyphens(measured).replace(/\$ \$(?=\s*(?:[^=+)$-][^$]*)?=)(?!\s*=)/g, '$ \u241F $').split('$').map((run, index) => (index % 2 ? run : run.replace(/(^|[\s;,])(?:[a-z]\.|\([a-z]\))(?=[\s,]|$)/g, '$1 ; ').replace(/\b(?:yes|no)\b/gi, ' '))).join(' ');
+  // (Two runs of math side by side, each an equation, are two equations.)
+  let text = ` ${said.replace(/\u241F/g, ' ; ').replace(/×/g, ' \\times ').replace(/(?<=\d)\s*°/g, ' ° ').replace(/\s+/g, ' ')} `;
+  const asides = [];
+  text = text.replace(/\((?=\s*[A-Za-z]{3,})([^()]*(?:\([^()]*\)[^()]*)*)\)/g, (match, inner) => { asides.push(inner); return ' '; });
+  // The symbol a heading ends with, the prose before it dropped ("the
+  // velocity is v", "Pressure at h"); null where it is only words.
+  const symbolOf = (heading) => symbolName(heading.split(':').pop().replace(/^.*(?<![\\A-Za-z_{])[A-Za-z]{2,}(?![A-Za-z}])/, '')) || null;
+  const read = (source, aside) => {
+    for (const piece of splitOutside(source, PIECE_ENDS)) {
+      if (!piece.trim()) continue;
+      const sides = splitOutside(piece, EQUALS).map((side) => side.trim()).filter(Boolean);
+      const isValue = (side) => measureAt.test(side) || /^[+-]?\s*\(?\s*[+-]?\s*(?:[\d.]|\\hat\{\s*[ijk]\s*\})/.test(side);
+      // Equations run together with nothing between them — "v_{y} = 2.9
+      // \text{m/s} y = 3.3 \text{m}" — part where a number has its unit (or
+      // is zero) and a symbol follows it before the next "=".
+      const equations = [{ label: sides.length > 1 && !isValue(sides[0]) ? symbolOf(sides.shift()) : null, sides: [] }];
+      sides.forEach((side, index) => {
+        const opening = index < sides.length - 1 ? measureAt.exec(side) : null;
+        const unit = opening ? leadingUnit(side.slice(opening[0].length)) : null;
+        const next = unit ? unit.rest : opening && /^[+-]?\s*0$/.test(opening[0].trim()) ? side.slice(opening[0].length).trim() : '';
+        if (/^(?:\||\\(?!frac|sqrt)|[A-Za-z](?![A-Za-z]))[^+=/]*$/.test(next)) {
+          const at = side.lastIndexOf(next.slice(0, 1) === '|' ? next : next.split(' ')[0]);
+          equations.at(-1).sides.push(at > 0 ? side.slice(0, at).trim() : side);
+          equations.push({ label: symbolOf(next), sides: [] });
+        } else equations.at(-1).sides.push(side);
+      });
+      for (const { label, sides: own } of equations) {
+        const values = own.flatMap((side) => sideQuantities(side));
+        values.forEach((value, index) => {
+          const twoUnits = values.length === 2 && value.kind === 'number' && values[1].kind === 'number' && value.unit && values[1].unit && value.unit !== values[1].unit;
+          out.push({ ...value, label: value.label ?? label, step: own.length > 1 && index < values.length - 1 && !twoUnits, aside });
+        });
+      }
+    }
+  };
+  read(text, false);
+  for (const inner of asides) read(inner, true);
+  return out;
+}
+
+/** One side's quantities, each with the side's own TeX, its units left out, for the grader (`tex`). */
+const sideQuantities = (side) => sideValues(side).map((value) => ({ tex: unitless(side), ...value }));
+
+function sideValues(side) {
+  const vector = vectorOf(side);
+  if (vector) return [{ kind: 'vector', ...vector, clean: true }];
+  if (/\\hat|\\vec/.test(side)) return [{ kind: 'expression', clean: true }];
+  // A point, its name before it: "P_{1} ( 2.165 \text{m} , 1.250 \text{m} )".
+  const point = /^([A-Z](?:_\{[^{}]*\})?)?\s*\((.*,.*)\)$/.exec(side);
+  if (point) {
+    const members = splitOutside(point[2], matchAt(/,(?!\d{3}(?!\d))/y)).map((member) => {
+      const [only, ...more] = sideQuantities(member.trim());
+      return only && !more.length && only.kind === 'number' && only.clean ? { numeral: only.numeral, unit: only.unit } : { tex: unitless(member) };
+    });
+    return [{ kind: 'point', members, tex: `(${splitOutside(point[2], matchAt(/,(?!\d{3}(?!\d))/y)).map(unitless).join(',')})`, ...(point[1] ? { label: symbolName(point[1]) } : {}), clean: true }];
+  }
+  const opening = measureAt.exec(side);
+  if (opening) {
+    const after = side.slice(opening[0].length);
+    const numeral = measureNumeral(opening);
+    const unit = leadingUnit(after);
+    const rest = unit ? unit.rest : after.trim();
+    if (numeral && !rest) return [{ kind: 'number', numeral, unit: unit?.unit ?? null, direction: null, clean: true }];
+    const direction = compassOf(rest);
+    // Nothing after it but where it points.
+    if (numeral && /^(?:measured|from|above|below|with|counterclockwise|clockwise|relative|in the direction)\b/.test(rest) && !/[\d=]/.test(rest)) return [{ kind: 'number', numeral, unit: unit?.unit ?? null, direction, clean: true }];
+    if (numeral && direction && rest.split(' ').length <= 5 && !/[\d\\=]/.test(rest)) return [{ kind: 'number', numeral, unit: unit?.unit ?? null, direction, clean: true }];
+  }
+  // Words: the numbers they print, each with its unit.
+  const prose = side.replace(/\\text\s*\{([^{}]*)\}/g, ' $1 ');
+  if (/(?<![\\A-Za-z])[A-Za-z]{3,}/.test(prose.replace(/\\[A-Za-z]+/g, ' '))) return looseNumbers(side);
+  return [{ kind: 'expression', clean: true }];
+}
+
+/** The numbers printed in running words, never one inside braces (a subscript, an exponent, a fraction, a root). */
+function looseNumbers(side) {
+  const found = [];
+  let depth = 0;
+  for (let at = 0; at < side.length; at += 1) {
+    if (side[at] === '{') depth += 1;
+    else if (side[at] === '}') depth = Math.max(0, depth - 1);
+    else if (depth === 0 && /[\d.+-]/.test(side[at]) && !/[\w.^_]/.test(side[at - 1] ?? ' ')) {
+      const number = measureAt.exec(side.slice(at));
+      if (!number) continue;
+      const after = side.slice(at + number[0].length);
+      const unit = leadingUnit(after);
+      const rest = (unit ? unit.rest : after).trim();
+      const numeral = measureNumeral(number);
+      // A coefficient ("2\pi", "3x") is no number the answer states.
+      if (numeral && !(/^(?:\\(?!text)|[a-z](?![A-Za-z]))/.test(rest) && !/^a\b/.test(rest))) {
+        found.push({ kind: 'number', numeral, unit: unit?.unit ?? null, direction: compassOf(rest.split(/[,;]/)[0].split(' ').slice(0, 4).join(' ')), clean: false });
+      }
+      at += number[0].length - 1;
+    }
+  }
+  return found;
+}
+
+/** An expression without the units set in it: a learner types none. */
+export const unitless = (tex) => String(tex).replace(/\\frac\{\s*\\text\{[^{}]*\}\s*\}\{\s*\\text\{[^{}]*\}\s*\}/g, ' ')
+  .replace(/(?<![_^]\s*\{\s*)(?<![_^])\\text\{[^{}]*\}(?:\s*\^\{[^{}]*\})?(?:\s*(?:\/|\\cdot)?\s*\\text\{[^{}]*\}(?:\s*\^\{[^{}]*\})?)*/g, (run) => (leadingUnit(run)?.rest === '' ? ' ' : run))
+  .replace(/\s+/g, ' ').trim();
+
+/** The component an item's closing asks: `x`, `y`, `z`, or null ("the $x$-component", "the horizontal component"). */
+export function componentAsked(closing) {
+  const text = String(closing ?? '').replace(/\$/g, '');
+  const named = /\b([xyz])\s*-?\s*(?:scalar\s+)?(?:component|coordinate)\b/.exec(text)?.[1];
+  if (named) return named;
+  if (/\bhorizontal (?:component|coordinate)\b/i.test(text)) return 'x';
+  return /\bvertical (?:component|coordinate)\b/i.test(text) ? 'y' : null;
+}
+
+/** Whether a question's math names a symbol (`symbolName`) as a whole symbol, never as part of another. */
+export function namesSymbol(question, label) {
+  if (!label) return false;
+  const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const whole = new RegExp(`(?<![A-Za-z\\\\_])${escaped}(?![A-Za-z0-9_])`);
+  return [...String(question ?? '').matchAll(/\$([^$]+)\$|\*([^*]+)\*/g)].some((match) => whole.test(symbolName(match[1] ?? match[2])));
+}
+
+const AXES = ['i', 'j', 'k'];
+/** A vector's component on an axis (0 for x) as a numeral; an absent one is zero. */
+export const vectorComponent = (vector, axis) => vector.components.get(AXES[axis]) ?? null;
+
+/**
+ * The quantities of `quantities` (`measuredQuantities`) an item with a
+ * NUMBER for its key may be asking, told by its closing sentence: the
+ * component it names, the symbol it names, the magnitude or the direction,
+ * the unit ("in degrees" and "in meters" part "30.8 m, 35.7° west of
+ * north"), the compass direction ("to the east"). Each word narrows what is
+ * left only when something is left, except the unit: a closing that names a
+ * unit is never held to a number printed in another. `units` is the units
+ * the answer prints where the closing's is none of them.
+ */
+export function askedMeasures(quantities, question) {
+  const closing = lastSentence(question);
+  const all = quantities.flatMap((entry) => {
+    if (entry.kind === 'number') return [entry];
+    // A vector along one line, on a unit vector the stem names (û).
+    if (entry.kind === 'vector' && entry.basis.length === 1 && !AXES.includes(entry.basis[0])) {
+      return [{ ...entry, kind: 'number', numeral: [...entry.components.values()][0], direction: null, along: true }];
+    }
+    return [];
+  });
+  const narrowed = (list, test) => { const kept = list.filter(test); return kept.length ? kept : list; };
+  const axis = componentAsked(closing);
+  let left = all;
+  if (axis) {
+    const at = 'xyz'.indexOf(axis);
+    const labelled = all.filter((entry) => new RegExp(`_(?:\\d?${axis}|${axis}\\d?|[A-Za-z]*,${axis})$`).test(entry.label ?? ''));
+    const vectors = quantities.filter((entry) => entry.kind === 'vector' && entry.basis.every((name) => AXES.includes(name)))
+      .map((entry) => ({ ...entry, kind: 'number', numeral: vectorComponent(entry, at) ?? readNumeral('0'), direction: null }));
+    const points = quantities.filter((entry) => entry.kind === 'point' && entry.members[at]?.numeral)
+      .map((entry) => ({ ...entry, kind: 'number', ...entry.members[at], direction: null }));
+    const parts = labelled.length ? labelled : [...vectors, ...points];
+    if (parts.length) left = parts;
+  }
+  const named = left.filter((entry) => namesSymbol(closing, entry.label));
+  if (named.length) left = named;
+  else if (!axis) {
+    if (/\bmagnitudes?\b/i.test(closing)) left = narrowed(left, (entry) => !entry.along && entry.unit !== '°1');
+    else if (/\b(?:direction|angle)\b/i.test(closing)) left = narrowed(left, (entry) => entry.unit === '°1' || entry.unit === 'rad1');
+  }
+  const unit = closingMeasure(question);
+  let units = null;
+  if (unit) {
+    const under = left.filter((entry) => entry.unit === unit);
+    const bare = left.filter((entry) => !entry.unit);
+    if (!under.length && !bare.length && left.length) units = [...new Set(left.map((entry) => entry.unit))];
+    left = under.length ? under : bare;
+  }
+  const direction = compassOf(closing);
+  if (direction) left = narrowed(left, (entry) => entry.direction === direction);
+  // …a closing that names none asks the one print with none ("3.8 km east,
+  // 3.2 km north, 7.0 km"), or what the answer prints before its aside.
+  // (Not "30.8 m, 35.7° west of north": two units, which the closing must tell apart.)
+  else left = left.filter((entry) => !entry.direction || !left.some((other) => !other.direction && other.unit === entry.unit));
+  if (!named.length && !direction) left = narrowed(left, (entry) => !entry.aside);
+  return { left, units };
+}
+
+/** What one of each unit is in a base unit of its kind, for `sameMeasure`. */
+const UNIT_SIZE = {
+  m: 1, cm: 1e-2, mm: 1e-3, km: 1e3, nm: 1e-9, 'μm': 1e-6, ft: 0.3048, mi: 1609.344, nmi: 1852, yd: 0.9144, kg: 1, g: 1e-3, mg: 1e-6, lb: 0.45359237,
+  s: 1, ms: 1e-3, 'μs': 1e-6, min: 60, h: 3600, y: 3.156e7, rad: 1, '°': Math.PI / 180, rev: 2 * Math.PI, N: 1, kN: 1e3, mN: 1e-3, J: 1, kJ: 1e3, MJ: 1e6, cal: 4.186, kcal: 4186,
+  W: 1, kW: 1e3, MW: 1e6, hp: 746, Pa: 1, kPa: 1e3, atm: 1.013e5, '%': 0.01,
+};
+const magnitudeOf = ({ numeral, unit }) => {
+  let value = Number(`${numeral.negative ? '-' : ''}${numeral.mantissa}e${numeral.exponent}`);
+  for (const part of String(unit ?? '').split(' ').filter(Boolean)) {
+    const [, name, power] = /^(.*?)(-?\d+)$/.exec(part);
+    if (!UNIT_SIZE[name]) return NaN;
+    value *= UNIT_SIZE[name] ** Number(power);
+  }
+  return value;
+};
+/** Whether two measures are one value printed in two units ("115 m/s, 414 km/h"; "0.40 or 40%"), to a part in a hundred. */
+export const sameMeasure = (a, b) => a.unit !== b.unit && magnitudeOf(a) !== 0 && Math.abs(magnitudeOf(a) / magnitudeOf(b) - 1) < 0.01;
+
+/**
+ * The quantities of a Physics answer a page owes one item each, or []: an
+ * answer that is nothing but bare measures and vectors — "30.8 m, 35.7° west
+ * of north", "3.8 km east, 3.2 km north, 7.0 km" (decided December 23, 2026:
+ * one fill-in per quantity). One value in two units is one quantity
+ * (`sameMeasure`), and what a parenthesis adds is none.
+ */
+export function owedMeasures(measured) {
+  const quantities = measuredQuantities(measured).filter((entry) => !entry.aside);
+  const bare = (entry) => entry.clean && ((entry.kind === 'number' && !entry.step) || entry.kind === 'vector');
+  if (quantities.length < 2 || !quantities.every(bare) || quantities.some((entry) => entry.kind === 'number' && entry.label && !/^(?:[A-Z]|\\theta(?:_[A-Za-z])?)$/.test(entry.label))) return [];
+  const pieces = splitOutside(hyphens(measured).replace(/\$/g, ' '), PIECE_ENDS).filter((piece) => piece.trim() && !/^\s*\(/.test(piece));
+  if (pieces.length === 1) return [];
+  return quantities.filter((entry, index) => !(entry.kind === 'number' && quantities.slice(0, index).some((other) => other.kind === 'number' && sameMeasure(other, entry))));
+}
+
+/** The two units a Physics stem asks one value in ("in meters per second and in kilometers per hour") and the answer prints, or []. */
+export function twoMeasures(measured, stem) {
+  const asked = new Set([...String(stem ?? '').matchAll(/\bin\s+/gi)].map((match) => leadingUnit(String(stem).slice(match.index + match[0].length))?.unit).filter(Boolean));
+  const units = [...new Set(measuredQuantities(measured).filter((entry) => entry.kind === 'number').map((entry) => entry.unit))].filter((unit) => unit && asked.has(unit));
+  return units.length >= 2 ? units : [];
 }

@@ -94,7 +94,7 @@ that triggers it.
    reader names such a table, and the parent sets the field.
 3. **PDF pages.** Find the chapter's PDF index range with `pdftotext`
    (printed folio = index − 14 held for chapter 1; re-check), then
-   `pdftoppm -f A -l B -r 110 -png sources/chemistry-2e_-_WEB.pdf $SP/pdf/chNN/p`.
+   `pdftoppm -f A -l B -r 110 -png "sources/Physical Science/chemistry-2e_-_WEB.pdf" $SP/pdf/chNN/p`.
    The
    chapter's end matter is pooled after its last section (Key Terms,
    Key Equations, Summary, Exercises numbered through the chapter); the

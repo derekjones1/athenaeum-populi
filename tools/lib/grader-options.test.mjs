@@ -16,6 +16,7 @@ test('a page of a listed book is graded over every real, however its path is wri
     'math/calculus-volume-1/03-derivatives/06-the-chain-rule.md',
     'content\\math\\calculus-volume-1\\03-derivatives\\06-the-chain-rule.md',
     'content/math/precalculus/03-polynomial-and-rational-functions/08-inverses-and-radical-functions.md',
+    'content/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors.md',
   ]) assert.deepEqual(graderOptionsFor(file), { variables: 'real' }, file);
 });
 
@@ -38,6 +39,10 @@ test('every listed book is a book, and every calculus volume is listed', () => {
   for (const book of readdirSync(repo('content/math')).filter((name) => /^calculus-volume-\d+$/.test(name))) {
     assert.ok(REAL_VARIABLE_BOOKS.includes(`math/${book}`), `content/math/${book} is not in data/grader.json realVariables`);
   }
+  // Physics 1 is calculus-based: a velocity or a component may be below zero
+  // (decided December 23, 2026). Chemistry's quantities are not.
+  assert.ok(REAL_VARIABLE_BOOKS.includes('physical-sciences/physics-1'));
+  assert.ok(!REAL_VARIABLE_BOOKS.includes('physical-sciences/chemistry'));
   // The three books whose square-root sections state the convention stay off the list.
   for (const book of ['math/prealgebra', 'math/elementary-algebra', 'math/intermediate-algebra']) {
     assert.ok(!REAL_VARIABLE_BOOKS.includes(book), `${book} assumes a nonnegative variable under a square root`);

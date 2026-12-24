@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
+import { PHYSICAL_SCIENCES_BOOKS } from '../tools/lib/books.mjs';
 import {
   clearMathField, focusMathField, gotoBuiltPage, waitForUpgrade,
 } from './helpers.mjs';
@@ -2037,33 +2038,38 @@ test('an SI prefix factor is exact: a written zero is right, a neighbouring powe
 // and the source's half-width drawings filling the column. Each is held
 // here, on every Chemistry section page the build has, so the next chapter
 // is read by the test and not by a reader.
+//
+// Since December 23, 2026 (Physics 1 gate rulings) the same is asked of
+// every physical-sciences book, tools/lib/books.mjs's list: a book with no
+// page in the build yet adds no route, and its first page is walked the day
+// it lands. The counts asserted below stay Chemistry's own (`ofChemistry`),
+// so another book's pages cannot stand in for a missing one of its.
 
-function chemistrySectionRoutes() {
-  const root = 'public/physical-sciences/chemistry';
-  const routes = [];
-  for (const chapter of readdirSync(root, { withFileTypes: true })) {
-    if (!chapter.isDirectory() || !/^\d\d-/.test(chapter.name)) continue;
-    for (const section of readdirSync(`${root}/${chapter.name}`, { withFileTypes: true })) {
-      if (section.isDirectory() && /^\d\d-/.test(section.name)) {
-        routes.push(`/physical-sciences/chemistry/${chapter.name}/${section.name}/`);
-      }
-    }
-  }
+/** The numbered folders under a directory of the build; none when it does not exist. */
+const builtFolders = (dir, pattern) => (existsSync(dir)
+  ? readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isDirectory() && pattern.test(entry.name)).map((entry) => entry.name)
+  : []);
+
+const ofChemistry = (routes) => routes.filter((route) => route.startsWith('/physical-sciences/chemistry/'));
+
+/** Every section page the build has, and each chapter's Chapter Review page (Physics). */
+function physicalSciencesSectionRoutes() {
+  const routes = PHYSICAL_SCIENCES_BOOKS.flatMap((book) => builtFolders(`public/${book}`, /^\d\d-/)
+    .flatMap((chapter) => builtFolders(`public/${book}/${chapter}`, /^(?:\d\d-|chapter-review$)/)
+      .map((section) => `/${book}/${chapter}/${section}/`)));
   // CHEM_ROUTES=14- (a substring of the route) runs a walk on one chapter
   // against a served build, as a run's render check does; unset, every page.
+  // CHEM_ROUTES=physics-1/02- names a chapter of another book.
   const only = process.env.CHEM_ROUTES;
   return routes.filter((route) => !only || route.includes(only)).sort();
 }
 
-// The book's reference pages (November 10, 2026): long data tables, where
+// A book's reference pages (November 10, 2026): long data tables, where
 // the same three failures can happen, and one more — a table wider than a
 // phone must scroll inside its own box, never the page.
-function chemistryAppendixRoutes() {
-  const root = 'public/physical-sciences/chemistry/appendices';
-  return readdirSync(root, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && /^[a-z]-/.test(entry.name))
-    .map((entry) => `/physical-sciences/chemistry/appendices/${entry.name}/`)
-    .sort();
+function physicalSciencesAppendixRoutes() {
+  return PHYSICAL_SCIENCES_BOOKS.flatMap((book) => builtFolders(`public/${book}/appendices`, /^[a-z]-/)
+    .map((appendix) => `/${book}/appendices/${appendix}/`)).sort();
 }
 
 // Chemistry 2.3's Key equations line — one inline formula with a
@@ -2072,15 +2078,15 @@ function chemistryAppendixRoutes() {
 // reading of November 11, 2026; the appendix test below asked this only of
 // the appendices). A list entry that is one formula now scrolls inside
 // itself, and every page of the book is asked.
-test('no Chemistry page scrolls sideways on a phone, and a Key equations line too wide for it scrolls inside itself', async ({ page }) => {
+test('no Chemistry or Physics page scrolls sideways on a phone, and a Key equations line too wide for it scrolls inside itself', async ({ page }) => {
   const routes = [
-    '/physical-sciences/chemistry/',
-    '/physical-sciences/chemistry/appendices/',
-    ...new Set(chemistrySectionRoutes().map((route) => route.replace(/[^/]+\/$/, ''))),
-    ...chemistrySectionRoutes(),
-    ...chemistryAppendixRoutes(),
+    ...PHYSICAL_SCIENCES_BOOKS.flatMap((book) => [`/${book}/`, `/${book}/appendices/`])
+      .filter((route) => existsSync(`public${route}index.html`)),
+    ...new Set(physicalSciencesSectionRoutes().map((route) => route.replace(/[^/]+\/$/, ''))),
+    ...physicalSciencesSectionRoutes(),
+    ...physicalSciencesAppendixRoutes(),
   ];
-  expect(routes.length).toBeGreaterThanOrEqual(29);
+  expect(ofChemistry(routes).length).toBeGreaterThanOrEqual(29);
   test.setTimeout(60_000 + routes.length * 4_000);
   await page.setViewportSize({ width: 390, height: 844 });
   for (const route of routes) {
@@ -2129,9 +2135,9 @@ test('no Chemistry page scrolls sideways on a phone, and a Key equations line to
 // every multiple choice whose options hold math, on every Chemistry
 // section page, at a desktop and a phone width: the element at each
 // option's centre belongs to that option.
-test('a click at the centre of a Chemistry math option lands on that option', async ({ page }) => {
-  const routes = chemistrySectionRoutes();
-  expect(routes.length).toBeGreaterThanOrEqual(29);
+test('a click at the centre of a Chemistry or Physics math option lands on that option', async ({ page }) => {
+  const routes = physicalSciencesSectionRoutes();
+  expect(ofChemistry(routes).length).toBeGreaterThanOrEqual(29);
   test.setTimeout(60_000 + routes.length * 6_000);
   let probed = 0;
   for (const width of [1280, 390]) {
@@ -2222,9 +2228,9 @@ test('a choice among fraction formulas sets its fractions at full size, one opti
   expect(await page.locator('.ap-mc-option[data-value*="frac"]').count()).toBeGreaterThan(0);
 });
 
-test('a Chemistry appendix table scrolls inside its own box, its figures load, and a bracketed formula is not a link', async ({ page }) => {
-  const routes = chemistryAppendixRoutes();
-  expect(routes.length, 'the thirteen appendix pages were discovered in public/').toBe(13);
+test('a Chemistry or Physics appendix table scrolls inside its own box, its figures load, and a bracketed formula is not a link', async ({ page }) => {
+  const routes = physicalSciencesAppendixRoutes();
+  expect(ofChemistry(routes).length, 'Chemistry\'s thirteen appendix pages were discovered in public/').toBe(13);
   test.setTimeout(60_000 + routes.length * 6_000);
   let tables = 0;
   let rows = 0;
@@ -3002,9 +3008,9 @@ test('below the rail\'s breakpoint the periodic table is one tap away: a fixed b
   await expect(page.locator('a.ap-reference-figure')).toHaveCount(0);
 });
 
-test('on every Chemistry page a display row fits the column, scientific notation stays on one line, and a scaled-down figure stays small', async ({ page }) => {
-  const routes = [...chemistrySectionRoutes(), ...chemistryAppendixRoutes()];
-  expect(routes.length, 'Chemistry section pages were discovered in public/').toBeGreaterThanOrEqual(6);
+test('on every Chemistry and Physics page a display row fits the column, scientific notation stays on one line, and a scaled-down figure stays small', async ({ page }) => {
+  const routes = [...physicalSciencesSectionRoutes(), ...physicalSciencesAppendixRoutes()];
+  expect(ofChemistry(routes).length, 'Chemistry section pages were discovered in public/').toBeGreaterThanOrEqual(6);
   test.setTimeout(60_000 + routes.length * 6_000);
   const totals = { displays: 0, kept: 0, keptInStems: 0, scaled: 0 };
   for (const width of [1280, 390]) {
@@ -3078,9 +3084,9 @@ test('on every Chemistry page a display row fits the column, scientific notation
 // only `.katex-display`; this asks every inline formula of an item's
 // question, on every Chemistry section page, against its card's content
 // box. A hidden item (a follow-up not yet shown) has no box and is skipped.
-test('on every Chemistry page no inline formula in an item\'s question runs past its card', async ({ page }) => {
-  const routes = chemistrySectionRoutes();
-  expect(routes.length, 'Chemistry section pages were discovered in public/').toBeGreaterThanOrEqual(6);
+test('on every Chemistry and Physics page no inline formula in an item\'s question runs past its card', async ({ page }) => {
+  const routes = physicalSciencesSectionRoutes();
+  expect(ofChemistry(routes).length, 'Chemistry section pages were discovered in public/').toBeGreaterThanOrEqual(6);
   test.setTimeout(60_000 + routes.length * 9_000);
   let measured = 0;
   const overflowing = [];
@@ -3169,10 +3175,10 @@ test('on every Chemistry page no inline formula in an item\'s question runs past
 // phone width. A formula inside a box that scrolls sideways (a wide block, a
 // display row) is measured by that box: what scrolls is not cut. A hidden
 // item (a follow-up not yet shown) has no box and is skipped.
-test('on every Chemistry page no formula anywhere in an item card runs past the card, its reveals opened', async ({ page }) => {
-  const routes = chemistrySectionRoutes();
+test('on every Chemistry and Physics page no formula anywhere in an item card runs past the card, its reveals opened', async ({ page }) => {
+  const routes = physicalSciencesSectionRoutes();
   const whole = !process.env.CHEM_ROUTES;
-  if (whole) expect(routes.length, 'Chemistry section pages were discovered in public/').toBeGreaterThanOrEqual(6);
+  if (whole) expect(ofChemistry(routes).length, 'Chemistry section pages were discovered in public/').toBeGreaterThanOrEqual(6);
   test.setTimeout(60_000 + routes.length * 9_000);
   let measured = 0;
   const overflowing = [];

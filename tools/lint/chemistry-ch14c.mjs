@@ -82,7 +82,7 @@ export function hintPrintsKeyWord(text, items) {
       if (!printed || printsWord(item.params.question, word)) continue;
       hits.push({
         index: item.index,
-        message: `${labelOf(item)}: the hint prints "${printed}", a word of the key ${JSON.stringify(key)} — a hint names where to look or what to ask, never a word of a key of two or more words (14.4's "ICE table" under "just before its table"; playbook "Hints")`,
+        message: `${labelOf(item)}: the hint prints "${printed}", a word of the key ${JSON.stringify(key)} — a hint names where to look or what to ask, never a word of a key of two or more words (playbook "Hints")`,
       });
       break;
     }
@@ -236,7 +236,7 @@ export function headingDepthsOff(text, cnxml) {
     const at = [...want].sort()[0];
     hits.push({
       index: m.index,
-      message: `"${m[0]}": the source nests the section "${m[2]}" at depth ${at}, a \`${'#'.repeat(at + 1)}\` heading, where the page sets it at depth ${got} — a section heading sits where the CNXML nests it (14.3's "Ternary Acids and Bases", a top-level section of the source, had been set \`###\` under its sibling)`,
+      message: `"${m[0]}": the source nests the section "${m[2]}" at depth ${at}, a \`${'#'.repeat(at + 1)}\` heading, where the page sets it at depth ${got} — a section heading sits where the CNXML nests it`,
     });
   }
   return hits;

@@ -69,8 +69,13 @@ Check from `docs/briefs/calculus/kc-run.md`. University Physics Volume 1
 is `scaffolded` (two units, 17 chapters, 99 sections, pinned December 23,
 2026, under `content/physical-sciences/physics-1/`; the site calls the
 three volumes Physics 1, 2, and 3): no section is authored, and
-`docs/subjects/physics.md` records the scan, the decisions that are open,
-and the engine and gate work that precedes its pilot. Dated
+`docs/subjects/physics.md` records the scan, the decisions (made December
+23, 2026), the answer shapes ruled on the grader, and the state of the
+gates; the pilot, Sections 2.1 and 2.2, writes its authoring rules. A lint
+written for Chemistry is ruled for Physics in
+`tools/lint/physics-rulings.mjs` (a test fails when one has no ruling), and
+a gate takes a book's paths from `tools/lib/books.mjs`, never from a
+literal. Dated
 narrative — retrospectives, per-chapter logs, closed programmes — lives in
 `docs/history/`, one file per playbook; the playbooks keep only what is
 operative. Closed programmes that no run reads any more — the re-review
@@ -285,9 +290,12 @@ campaign, the figure-alt passes, and their kit — are archived under
 - `npm run check:external-links` — report-only: follow every external URL in
   the content tree (`--only-openstax` for the Link to Learning redirects)
   and list the dead, blocked, and unreachable ones; needs the network, so it
-  is not in `test` or `ci`; `-- content/physical-sciences/chemistry
-  --register data/verification/external-links.json` rewrites the register
-  the Chemistry footer lint reads offline
+  is not in `test` or `ci`. `node tools/build/check-external-links.mjs
+  <book root> --register <its register>` rewrites the register the footer
+  lint of a physical-sciences book reads offline — one register per book
+  (`externalLinksRegister`, `tools/lib/books.mjs`), written only from that
+  book's own content root; any other pair, the npm script's `content`
+  included, is refused
 - `npm run ci` — complete local equivalent of CI
 - `npm run baseline:update` — recount the five published baselines and
   rewrite package.json's `--min-verified`, `--min-confirmed`,

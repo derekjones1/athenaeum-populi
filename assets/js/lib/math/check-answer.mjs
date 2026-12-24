@@ -10929,6 +10929,25 @@ export function measuredKeyProblem(answerRaw, spec, { mode } = {}) {
     return '`sig-figs:1` has no last digit to spare — one unit of the only figure is a different answer; declare `last-digit:0`';
   }
   if (mode === 'unordered') return '`sig-figs` grades one number; it cannot be declared with answerMode="unordered"';
+  // A vector in angle brackets is measured component by component
+  // (unitlessVectorVerdict holds each member to the item's form), so the
+  // pair stands on it: every component one numeral, a zero component the
+  // exact `0` it is (componentSpec), and at least one that is not zero
+  // (Physics 1's pilot shapes, December 23, 2026: "(−5.0 î − 3.0 ĵ) cm").
+  const vector = vectorWriting(answerRaw ?? '');
+  if (vector.kind === 'bracket') {
+    const components = vector.members.map((member) => (ZERO_COMPONENT.test(member) ? 'zero' : readNumeral(bareLatex(member))));
+    if (tokens.includes('percent') || components.some((component) => component === null || (component !== 'zero' && (component.mantissa === 0n || component.rest.trim() !== '')))) {
+      return 'a `sig-figs` vector key is ONE list in angle brackets whose every component is one number — a decimal or `a\\times10^{n}`, or a bare `0` for a component that is exactly zero — with no `\\%`; a component in a letter or an expression cannot declare it';
+    }
+    if (components.every((component) => component === 'zero')) {
+      return '`sig-figs` grades a nonzero number: the zero vector shows no significant figures, so its key declares `whole-number` instead';
+    }
+    if (components.some((component, i) => component === 'zero' && !/^\s*0\s*$/.test(vector.members[i]))) {
+      return 'a zero component of a `sig-figs` vector key is written as a bare `0`: it is exact, and `0.0` would claim figures a zero does not show';
+    }
+    return null;
+  }
   const key = readNumeral(bareLatex(answerRaw ?? ''));
   const rest = key === null ? null : key.rest.trim();
   if (key === null || key.mantissa === 0n || (rest !== '' && !PERCENT_SIGN_ONLY.test(rest))) {
@@ -13199,10 +13218,17 @@ export function vectorKeyComponents(answerRaw, spec) {
  * `scientific-notation` where the key's component is a bare `0` — a zero
  * component is `0` in any notation, and `\langle 0,0,4.8\times10^{-15}\rangle`
  * refused itself (December 22, 2026). Only a vector's component is read so.
+ * The measured tokens go the same way: a zero shows no significant figures,
+ * so `\langle -20,0\rangle` under `sig-figs:2 last-digit:0` answered `form`
+ * to itself and to every writing of it; a zero component is exact, and `0`,
+ * `0.0`, and a missing unit vector are each that zero (Physics 1's pilot
+ * shapes, December 23, 2026: "D = (−20 m) î").
  */
+const ZERO_COMPONENT = /^\s*[+-]?0+(?:\.0*)?\s*$/;
+const MEASURED_COMPONENT_TOKEN = /^(?:sig-figs:[1-9]|last-digit:[0-2]|stem-value)$/;
 function componentSpec(rest, component) {
-  if (rest === undefined || !/^\s*[+-]?0+(?:\.0*)?\s*$/.test(String(component ?? ''))) return rest;
-  return rest.split(' ').filter((token) => token !== 'scientific-notation').join(' ') || undefined;
+  if (rest === undefined || !ZERO_COMPONENT.test(String(component ?? ''))) return rest;
+  return rest.split(' ').filter((token) => token !== 'scientific-notation' && !MEASURED_COMPONENT_TOKEN.test(token)).join(' ') || undefined;
 }
 
 /** The other tokens of a vector item's form: each a per-component form. */
@@ -13252,8 +13278,34 @@ const scalarKey = (answerRaw) => !RELATION_WRITTEN.test(String(answerRaw)) && sp
  * constant (constantWithUnit): upright words, or bare letters that spell one.
  */
 const VECTOR_END = String.raw`(?:[)\]}>\u27E9\u3009\u232A]|\\rang(?:le)?(?![a-zA-Z])|\\gt(?![a-zA-Z])|(?<![\\a-zA-Z])\d*[ijk])`;
-const VECTOR_UNIT_TAIL = new RegExp(String.raw`^([\s\S]*${VECTOR_END})(?:\s|\\[,;:! ])*(?:${ONE_UNIT}(?:\s*(?:\/|\\cdot\s*)?\s*${RATE_UNIT}${POWERED})*`
-  + String.raw`|m\s*\/\s*${RATE_UNIT}${POWERED}|\\[tdc]?frac\s*\{\s*${RATE_UNIT}${POWERED}\s*\}\s*\{\s*${RATE_UNIT}${POWERED}\s*\})\s*$`);
+// The SI symbols a mechanics answer carries, bare as the field leaves a typed
+// one: `(-5.0i-3.0j) N`, `<3,-4> m`, `-20i m`, `<3,-4> m/s^2`, `<3,-4> kg m/s`,
+// `<3,-4> N\cdot s`. A vector key holds no letter but i, j, k, and the tail is
+// tried only on a response already refused, so a symbol of one letter is a
+// unit here where after a scalar formula it could be a variable (Physics 1's
+// pilot shapes, December 23, 2026: a right vector with `m` or `N` after it
+// was `incorrect`).
+const SI_UNIT = String.raw`(?:(?:[kMGmcn\u00B5\u03BC]|\\mu\s*)?(?:m|s|g|N|J|W|Pa|Hz)(?![a-zA-Z]))`;
+const SI_UNITS = String.raw`(?:${SI_UNIT}${POWERED}(?:\s*(?:\/|\\cdot\s*|\u00B7\s*)?\s*${SI_UNIT}${POWERED})*)`;
+const VECTOR_UNIT_ONLY = new RegExp(String.raw`^(?:\s|\\[,;:! ])*(?:${ONE_UNIT}(?:\s*(?:\/|\\cdot\s*)?\s*${RATE_UNIT}${POWERED})*`
+  + String.raw`|m\s*\/\s*${RATE_UNIT}${POWERED}|\\[tdc]?frac\s*\{\s*${RATE_UNIT}${POWERED}\s*\}\s*\{\s*${RATE_UNIT}${POWERED}\s*\}`
+  + String.raw`|${SI_UNITS}|\\[tdc]?frac\s*\{\s*${SI_UNITS}\s*\}\s*\{\s*${SI_UNITS}\s*\})\s*$`);
+const VECTOR_ENDS = new RegExp(VECTOR_END, 'g');
+/**
+ * Every way to part a response into a vector and a unit after it, the
+ * longest vector first. More than one where the unit opens with a letter
+ * that also ends a vector: the k of `<3,-4> km` and `(3i-4j)kg` is the
+ * unit's, and read as a basis vector it left `m` and `g` for the unit and
+ * the response `incorrect` (December 23, 2026).
+ */
+function vectorUnitHeads(response) {
+  const heads = [];
+  for (const end of response.matchAll(VECTOR_ENDS)) {
+    const at = end.index + end[0].length;
+    if (VECTOR_UNIT_ONLY.test(response.slice(at))) heads.push(response.slice(0, at));
+  }
+  return heads.reverse();
+}
 
 /**
  * The verdict on a response to a vector key, or on a bracketed list typed
@@ -13268,11 +13320,12 @@ function vectorVerdict(studentRaw, answerRaw, options = {}) {
   if (graded === null || (graded.verdict !== 'incorrect' && graded.verdict !== 'invalid')) return graded;
   const { tokens, valid } = parseAnswerForm(options.form);
   if (vectorKey(answerRaw, valid ? tokens.filter((token) => VECTOR_FORM_TOKENS.has(token)) : []) === null) return graded;
-  const unit = VECTOR_UNIT_TAIL.exec(String(studentRaw ?? ''));
-  const bare = unit && unitlessVectorVerdict(unit[1], answerRaw, options);
-  if (!bare) return graded;
-  if (bare.verdict === 'correct') return { verdict: 'unit' };
-  return bare.verdict === 'form' || vectorWriting(unit[1]).kind === 'bracket' ? bare : graded;
+  const heads = vectorUnitHeads(String(studentRaw ?? ''));
+  const verdicts = heads.map((head) => unitlessVectorVerdict(head, answerRaw, options));
+  if (!verdicts[0]) return graded;
+  if (verdicts.some((bare) => bare?.verdict === 'correct')) return { verdict: 'unit' };
+  const bare = verdicts[0];
+  return bare.verdict === 'form' || vectorWriting(heads[0]).kind === 'bracket' ? bare : graded;
 }
 
 function unitlessVectorVerdict(studentRaw, answerRaw, options) {
@@ -13350,8 +13403,16 @@ function unitlessVectorVerdict(studentRaw, answerRaw, options) {
   }
   const basis = basisDecomposition(typed.text, key.letters);
   if (basis === null) return { verdict: readable(typed.text) ? 'incorrect' : 'invalid' };
+  // A measured component is compared as a measured number is, inside its
+  // `last-digit` allowance, in this writing as in the brackets: against
+  // `\langle 3.8,3.2\rangle` under `sig-figs:2 last-digit:1`, `<3.8,3.3>` was
+  // `correct` and `3.8i+3.3j` `incorrect` (December 23, 2026).
+  const measured = rest !== undefined && rest.split(' ').some((token) => SIG_FIGS_TOKEN.test(token));
+  const sameComponent = (component, i) => sameValue(basis.components[i], component)
+    || (measured && basis.coefficients !== null && !ZERO_COMPONENT.test(component)
+      && checkAnswer(basis.coefficients[i], component, { form: componentSpec(rest, component), variables: options.variables }) === 'correct');
   if (!basis.linear || (basis.hasK && key.components.length !== 3) || key.components.length > 3
-    || !key.components.every((component, i) => sameValue(basis.components[i], component))) return { verdict: 'incorrect' };
+    || !key.components.every(sameComponent)) return { verdict: 'incorrect' };
   if (declared.includes('component-form')) return { verdict: 'form', reason: 'component-form' };
   if (basis.unfinished) return { verdict: 'form', reason: 'combination' };
   return basisFormHolds(basis, key, rest) ? { verdict: 'correct' } : { verdict: 'form', reason: 'component' };

@@ -7,11 +7,17 @@
  * over a number field, the first of the readings' five, widened chemistry-ch13b.mjs's
  * `writtenAskOverNumberField` in place.)
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { blankPreservingOffsets, mathSpans, shortcodes } from '../lib/content.mjs';
-import { chemistrySections } from './chemistry-ch12c.mjs';
+import { BOOK_PROFILES, bookContentPath, bookContentRoot, bookProfileOf, bookUrlRoot, linkedBookFile, sectionsOfBook } from '../lib/books.mjs';
+
+// The page's own book (Physics 1 gate rulings, December 23, 2026): its
+// sections, its links, its appendices. Called with no filename, or one
+// outside these books, a lint reads as Chemistry's, as it did before.
+const CHEMISTRY = BOOK_PROFILES['physical-sciences/chemistry'];
+const bookFor = (filename) => bookProfileOf(filename) ?? CHEMISTRY;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const blankRe = (s, re) => s.replace(re, blankPreservingOffsets);
@@ -31,14 +37,16 @@ const QUESTION = /\bquestion="((?:[^"\\]|\\.)*)"/g;
  *    a reference was resolved to and what a hint quotes ("the reference to
  *    an earlier chapter followed by a link to the section meant, Section 2.3
  *    Atomic Structure and Symbolism"), 122 of them on December 2, 2026, and
- *    a plain name there is the footer's form.
+ *    a plain name there is the footer's form. The sections are those of the
+ *    page's own book (December 23, 2026, Physics 1 gate rulings: read with
+ *    Chemistry's list, a Physics "Section 2.1" was a hit under Chemistry's
+ *    title).
  */
 const SECTION_RUN = /\bSections? ((?:\d+\.\d+\b(?:,? (?:and |or )?)?)+)/g;
 const ITEM_KINDS = ['fillin', 'textin', 'multiplechoice', 'selfcheck', 'sortbins', 'graphplot'];
-let bookSections;
 export function unlinkedSectionInStem(text, items, filename, { sections } = {}) {
-  bookSections ??= sections ? undefined : chemistrySections();
-  const known = sections ?? bookSections;
+  const book = bookFor(filename);
+  const known = sections ?? new Map([...sectionsOfBook(book)].map(([number, page]) => [number, page.title]));
   const src = String(text);
   let blanked = blankRe(blankRe(src, FRONTMATTER), FOOTER);
   blanked = blankRe(blanked, /\[[^\]]*\]\([^)]*\)/g);
@@ -57,7 +65,7 @@ export function unlinkedSectionInStem(text, items, filename, { sections } = {}) 
       if (!plural && !singular) continue;
       if (/\bsource[’']s\s+$/.test(str.slice(Math.max(0, m.index - 12), m.index))) continue;
       const linkable = numbers.filter((n) => known.has(n) && n !== own);
-      if (linkable.length) hits.push({ index: offset + m.index, message: `"${m[0].trim()}" is plain text in ${singular ? 'an exercise stem' : 'the body'} and the page${linkable.length > 1 ? 's' : ''} of ${linkable.map((n) => `Section ${n}`).join(', ')} exist${linkable.length > 1 ? '' : 's'} — link each, [Section ${linkable[0]} ${known.get(linkable[0])}](/physical-sciences/chemistry/…/), as in the body (playbook page-skeleton rule 9)` });
+      if (linkable.length) hits.push({ index: offset + m.index, message: `"${m[0].trim()}" is plain text in ${singular ? 'an exercise stem' : 'the body'} and the page${linkable.length > 1 ? 's' : ''} of ${linkable.map((n) => `Section ${n}`).join(', ')} exist${linkable.length > 1 ? '' : 's'} — link each, [Section ${linkable[0]} ${known.get(linkable[0])}](${bookUrlRoot(book)}…/), as in the body (playbook page-skeleton rule 9)` });
     }
   };
   for (const place of places) read(blanked.slice(place.from, place.to), place.from, true);
@@ -77,7 +85,9 @@ export function unlinkedSectionInStem(text, items, filename, { sections } = {}) 
  *    J/mol/K"), as 12.5's, 16.3's, and 16.4's do. Scope: every Chemistry
  *    page but `appendices/` (Knowledge Checks read) — the appendices reproduce the source's
  *    reference tables in its exponent form (coordinator's ruling, December 2,
- *    2026). Called with no filename, the text is read (the tests).
+ *    2026). Called with no filename, the text is read (the tests). The
+ *    appendices are the page's own book's (December 23, 2026, Physics 1 gate
+ *    rulings).
  */
 const ENTROPY_UNIT = /(?<![A-Za-z])(k?J)\s*(?:\/\s*mol\s*(?:[·⋅\-/]\s*|\s+)K|\/\s*K\s*(?:[·⋅\-]\s*|\s+)mol|\s*mol\s*⁻¹\s*K\s*⁻¹|\s*K\s*⁻¹\s*mol\s*⁻¹)(?![A-Za-z₀-₉⁰-⁹_{])/g;
 /** Inline TeX read as text: `\text{J/mol}\cdot\text{K}` → "J/mol·K", `\text{mol}^{-1}` → "mol⁻¹". */
@@ -86,9 +96,11 @@ export const texAsText = (tex) => String(tex)
   .replace(/\\(?:text|mathrm|textrm|operatorname)\s*\{/g, '').replace(/\\ce\s*\{/g, '\\ce ')
   .replace(/\\cdot|\\times|\\bullet/g, '·').replace(/\\[ ,;:!]|~/g, ' ')
   .replace(/[{}]/g, '');
-const APPENDIX_PAGE = /(?:^|\/)physical-sciences\/chemistry\/appendices\//;
+/** Is this file one of its own book's appendix pages? */
+const isAppendixPage = (filename) => String(filename).replace(/\\/g, '/').includes(`${bookContentPath(bookFor(filename)).replace(/^content\//, '')}/appendices/`);
 export function entropyUnitForm(text, items, filename = '') {
-  if (filename && APPENDIX_PAGE.test(String(filename).replace(/\\/g, '/'))) return [];
+  if (filename && isAppendixPage(filename)) return [];
+  const what = bookFor(filename) === CHEMISTRY ? 'the entropy and heat-capacity unit' : 'a unit per mole and per kelvin';
   let prose = blankRe(blankRe(String(text), FRONTMATTER), FOOTER);
   const hits = [];
   for (const span of mathSpans(prose, { allowNewlines: true })) {
@@ -96,7 +108,7 @@ export function entropyUnitForm(text, items, filename = '') {
     if (span.display) continue;
     for (const m of texAsText(span.tex).matchAll(ENTROPY_UNIT)) hits.push({ index: span.index, message: `inline math \`${span.tex.trim().slice(0, 60)}\` writes the unit "${m[0].trim()}" — the form is ${m[1]}/(mol K): \`\\text{${m[1]}/(mol K)}\` (playbook, Notation: a quotient unit's denominator in parentheses)` });
   }
-  for (const m of prose.matchAll(ENTROPY_UNIT)) hits.push({ index: m.index, message: `"${m[0].trim()}" — the entropy and heat-capacity unit is written ${m[1]}/(mol K) (playbook, Notation: a quotient unit's denominator in parentheses, as R's 8.314 J/(mol K))` });
+  for (const m of prose.matchAll(ENTROPY_UNIT)) hits.push({ index: m.index, message: `"${m[0].trim()}" — ${what} is written ${m[1]}/(mol K) (playbook, Notation: a quotient unit's denominator in parentheses, as R's 8.314 J/(mol K))` });
   return hits.sort((a, b) => a.index - b.index);
 }
 
@@ -136,17 +148,12 @@ export function equilibriumSymbolCase(text) {
  *    searched for the key: its number as the key or its display writes it
  *    (a mantissa, thousands separators dropped), of three or more figures
  *    (a `decimal-places` key at any count), a negative key with either
- *    minus (a positive key never matches a printed negative). Pages are read from disk (`contentRoot`), cached.
+ *    minus (a positive key never matches a printed negative). Pages are read from disk (`contentRoot`), cached;
+ *    a link resolves in the page's own book (December 23, 2026, Physics 1 gate rulings).
  */
 const pageCache = new Map();
-const chemistryRoot = path.join(root, 'content/physical-sciences/chemistry');
 /** The file a site-root link to a Chemistry page names, or null. */
-export function linkedChemistryFile(target, contentRoot = chemistryRoot) {
-  const m = /^\/physical-sciences\/chemistry\/([^#?]*?)\/?(?:[#?].*)?$/.exec(String(target));
-  if (!m) return null;
-  for (const candidate of [path.join(contentRoot, `${m[1]}.md`), path.join(contentRoot, m[1], '_index.md')]) if (m[1] && existsSync(candidate)) return candidate;
-  return null;
-}
+export const linkedChemistryFile = (target, contentRoot) => linkedBookFile(target, CHEMISTRY, contentRoot);
 const sigFigs = (number) => {
   const digits = number.replace(/^[-−+]/, '');
   if (!/^(?:\d+\.?\d*|\.\d+)$/.test(digits)) return null;
@@ -174,7 +181,8 @@ export function keyNumbers(params) {
   return [...out.values()];
 }
 const outsideTables = (s) => s.replace(/^[ \t]*\|.*$/gm, blankPreservingOffsets);
-export function keyOnLinkedPage(text, items, filename = '', { read = (file) => readFileSync(file, 'utf8'), contentRoot = chemistryRoot } = {}) {
+export function keyOnLinkedPage(text, items, filename = '', { read = (file) => readFileSync(file, 'utf8'), contentRoot } = {}) {
+  const book = bookFor(filename);
   const hits = [];
   const self = filename ? path.resolve(root, filename) : null;
   for (const item of items.filter((i) => i.kind === 'fillin')) {
@@ -182,7 +190,7 @@ export function keyOnLinkedPage(text, items, filename = '', { read = (file) => r
     const spellings = keyNumbers(item.params);
     if (!spellings.length) continue;
     for (const link of new Set([...question.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]))) {
-      const file = linkedChemistryFile(link, contentRoot);
+      const file = linkedBookFile(link, book, contentRoot ?? bookContentRoot(book));
       if (!file || file === self) continue;
       if (!pageCache.has(file)) pageCache.set(file, outsideTables(read(file)).replace(/(?<=\d),(?=\d{3}\b)/g, '').replace(/\{,\}/g, ''));
       const page = pageCache.get(file);

@@ -18,6 +18,17 @@ const GREEK = Object.freeze({
 
 const MINUS = '−';
 
+/**
+ * A unit vector's hat, with or without the bold and the dotless letter:
+ * `\hat{\mathbf{i}}`, `\hat{i}`, `\hat{\imath}`, `\hat i` read "î", as a clause
+ * types it. The hat was dropped, and "3î plus 2ĵ" was refused as no run of
+ * `$3\hat{\mathbf{i}}$ plus $2\hat{\mathbf{j}}$` (December 23, 2026, Physics 1
+ * gate rulings).
+ */
+const HAT_LETTER = String.raw`(?:([ijk])|\\([ij])math)`;
+const UNIT_VECTOR = new RegExp(String.raw`\\hat(?:\s*\{\s*(?:\\(?:mathbf|boldsymbol|mathrm|mathit)\s*\{\s*${HAT_LETTER}\s*\}|${HAT_LETTER})\s*\}|\s*${HAT_LETTER}(?![A-Za-z]))`, 'g');
+const HATTED = Object.freeze({ i: 'î', j: 'ĵ', k: 'k\u0302' });
+
 /** The `{…}` group opening at `open` (which must be a `{`): its inside and the index after its `}`. */
 function group(tex, open) {
   let depth = 0;
@@ -49,7 +60,7 @@ function twoArgs(tex, names, write) {
 const FUNCTION_NAMES = new Set(['ln', 'log', 'exp', 'sin', 'cos', 'tan']);
 
 function readTex(tex) {
-  let s = tex;
+  let s = tex.replace(UNIT_VECTOR, (whole, ...groups) => HATTED[groups.slice(0, 6).find(Boolean)]);
   // A braced hyphen is the bond between two symbols (`{\text{C}}{-}{\text{H}}`), a dash, not a sign.
   s = s.replace(/\{-\}/g, ' ');
   s = twoArgs(s, ['dfrac', 'tfrac', 'frac'], (top, bottom) => ` ${top} / ${bottom} `);
@@ -86,9 +97,9 @@ export function readPlain(text) {
   return s.normalize('NFKC');
 }
 
-/** The words of a text as read: letters, digits and signs, lowercase. */
+/** The words of a text as read: letters, digits and signs, lowercase; k̂, which has no character of its own, keeps its hat. */
 export function readWords(text) {
-  return readPlain(text).toLowerCase().match(/[\p{L}\p{N}+−]+/gu) ?? [];
+  return readPlain(text).toLowerCase().match(/(?:k\u0302|[\p{L}\p{N}+−])+/gu) ?? [];
 }
 
 /**

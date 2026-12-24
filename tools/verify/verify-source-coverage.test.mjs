@@ -271,10 +271,10 @@ const classify = cnxml(section('exercises',
   chemExercise('e3', ['Explain the difference between extensive properties and intensive properties.'], 'An extensive property depends on amount.'),
 ));
 
-test('the gate reads the physical-sciences shelf, and Chemistry is a keyed-only book', () => {
+test('the gate reads the physical-sciences shelf, and Chemistry and Physics 1 are the keyed-only books', () => {
   assert.ok(COVERAGE_SHELVES.includes('content/physical-sciences/'));
   assert.ok(COVERAGE_SHELVES.includes('content/life-health-sciences/'));
-  assert.deepEqual([...KEYED_ONLY_BOOKS], ['chemistry']);
+  assert.deepEqual([...KEYED_ONLY_BOOKS], ['chemistry', 'physics-1']);
 });
 
 test('sequentialParts reads lettered parts in order and is not cut by a state symbol', () => {

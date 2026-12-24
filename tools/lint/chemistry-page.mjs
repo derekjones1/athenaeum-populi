@@ -6,6 +6,7 @@
  * and `PAGE_LINTS_ON` the ones on. The counts measured on the whole book
  * are recorded below.
  */
+import { bookProfileOf, descriptionEnding as bookDescriptionEnding, isChapterLanding, sectionOfPage } from '../lib/books.mjs';
 import { shortcodes } from '../lib/content.mjs';
 
 /*
@@ -51,18 +52,19 @@ export function stemUnpunctuated(text, items) {
 /*
  * 2. A section page's description closes with where it comes from: "—
  *    adapted from OpenStax Chemistry 2e, Section N.M.", N.M the numbers of
- *    its folder and its file ("The section page, in order", rule 9).
+ *    its folder and its file ("The section page, in order", rule 9). The
+ *    source is the page's own book's: "OpenStax University Physics Volume 1"
+ *    on a Physics 1 page (December 23, 2026, Physics 1 gate rulings).
  */
-const SECTION_PAGE = /physical-sciences\/chemistry\/(\d\d)-[^/]+\/(\d\d)-[^/]+\.md$/;
 export function descriptionEnding(text, items, filename = '') {
-  const page = SECTION_PAGE.exec(String(filename).split('\\').join('/'));
+  const section = sectionOfPage(filename);
   // A fragment with no front matter is a test's, not a page: `validate`
   // refuses a page without one.
   const front = /^---\n([\s\S]*?)\n---/.exec(text)?.[1];
-  if (!page || front === undefined) return [];
+  if (!section || front === undefined) return [];
   const field = /^description:[ \t]*(?:[>|][-+]?[ \t]*\n)?((?:.*\n?)(?:^[ \t]+.*\n?)*)/m.exec(front);
   const description = (field?.[1] ?? '').replace(/\s+/g, ' ').trim().replace(/^["']|["']$/g, '');
-  const ending = `— adapted from OpenStax Chemistry 2e, Section ${Number(page[1])}.${Number(page[2])}.`;
+  const ending = bookDescriptionEnding(bookProfileOf(filename), section);
   if (description.endsWith(ending)) return [];
   return [{ index: 0, message: `the frontmatter description does not end "${ending}"` }];
 }
@@ -72,12 +74,12 @@ export function descriptionEnding(text, items, filename = '') {
  *    in the first screen, and a lazy image there arrives late (rule 9). A
  *    chapter's landing (`NN-…/_index.md`) is read the same way: chapter
  *    19's landing opened with a lazy chapter-opening photo and nothing said
- *    so (December 10, 2026).
+ *    so (December 10, 2026). A redrawn graph (`apfigure`) has no eager
+ *    parameter: on a page that opens with one, the first raster after it is
+ *    still the eager figure.
  */
-const CHAPTER_LANDING = /physical-sciences\/chemistry\/\d\d-[^/]+\/_index\.md$/;
 export function firstFigureNotEager(text, items, filename = '') {
-  const name = String(filename).split('\\').join('/');
-  if (!SECTION_PAGE.test(name) && !CHAPTER_LANDING.test(name)) return [];
+  if (!sectionOfPage(filename) && !isChapterLanding(filename)) return [];
   const [first, ...later] = [...shortcodes(text, 'mediafigure')].sort((a, b) => a.index - b.index);
   if (!first) return [];
   const hits = later.filter((figure) => figure.params.eager === 'true')

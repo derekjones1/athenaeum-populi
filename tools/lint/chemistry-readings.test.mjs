@@ -76,6 +76,9 @@ test('a hyphen where the source means a dash is refused; a compound word and a s
   assert.deepEqual(written('The particles do not travel with the wave-they all stay in place.'), ['wave-they']);
   assert.deepEqual(written('They cannot be heated in a microwave oven-they do not contain water.'), ['oven-they']);
   assert.deepEqual(written('AM radio uses 540-1700 kHz, and all radio 3 kHz-300 GHz.'), ['540-1700 kHz', '3 kHz-300 GHz']);
+  // Physics 1's units (December 23, 2026): a force, a rate, an angle, a time.
+  assert.deepEqual(written('a force of 3-5 N, a speed of 5 km/h-10 km/h, a turn of 2-3 rad, and 10-15 min later'), ['3-5 N', '5 km/h-10 km/h', '2-3 rad', '10-15 min']);
+  assert.deepEqual(written('a 5-N force, a 2-h trip, a 10-m drop, and 3-4 hours'), [], 'a compound modifier and a spelled unit are no range');
   assert.equal(dashHyphens('with the wave-they stay')[0].dash, 'wave—they');
   assert.equal(dashHyphens('uses 540-1700 kHz')[0].dash, '540–1700 kHz');
   for (const fine of [

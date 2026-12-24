@@ -1,20 +1,20 @@
 # Physics — subject playbook
 
-Scan-stage file, written December 23, 2026, when University Physics
-Volume 1 was pinned. No section is authored yet. It records the source, the
-one decision already made, what the scan found, and the questions that have
-to be answered before the pilot. The authoring rules themselves are not
-written: the pilot writes them, and nothing below is a rule unless it says
-**Decided**. A line that says **Recommended** is a proposal waiting for
-Derek.
+Pre-pilot file. University Physics Volume 1 was pinned on December 23,
+2026, and the same day Derek made the six decisions below and asked for the
+engine and gate work to begin. No section is authored yet. This file records
+the source, what the scan found, what is **Decided**, the forms the grader
+was ruled on for the book's new answer shapes, and the state of the gates.
+The authoring rules proper — stems, closings, hints, the footer — are
+written by the pilot, Sections 2.1 and 2.2; a line that says **Recommended**
+is a proposal waiting for Derek.
 
 `docs/authoring-playbook.md` is the shared core. Physics is the second
-physical-sciences book. Its prose, feature boxes, key terms, and measured
-answers are shaped like Chemistry 2e's (`docs/subjects/chemistry.md`, which
+physical-sciences book: its page, feature boxes, key terms, exercises, and
+measured answers are Chemistry 2e's (`docs/subjects/chemistry.md`, which
 calls itself the template for the next physical-sciences book), and its
-symbolic answers, vectors, and graphs are shaped like the Calculus
-volumes' (`docs/subjects/calculus.md` on `docs/subjects/math.md`). Which
-rules it takes from each is the pilot's first question.
+symbolic answers, vectors, and graphs are the Calculus volumes'
+(`docs/subjects/calculus.md` on `docs/subjects/math.md`).
 
 ## The name on the site
 
@@ -142,45 +142,70 @@ authored chapter.
 - The parser's `EXCLUDED_CORE_SECTION_CLASSES` gained the four `review-…`
   classes for this book.
 
-## Open decisions
+## Decided
 
-Each is Derek's to make before or during the pilot. Each carries a
-recommendation.
+**Decided December 23, 2026 (Derek)**, each as it was recommended, with the
+page's style in his words: "following a similar style to math and all the
+other content we've authored. Questions in line, favoring fill in but using
+multiple choice when needed."
 
-1. **Which exercises reach the page.** **Recommended: Chemistry's rule — a
-   graded item needs a source key.** The graded pool is then the 152 Check
-   Your Understanding items and the 927 keyed chapter-review exercises; the
-   921 unkeyed exercises are omitted, and each footer says how many. A
-   section too thin to meet the practice floor is filled as Chemistry's
-   are, from the module's glossary and summary and never from an answer the
-   author derived (`chemistry.md`, "Added items"); the floor itself stays
-   on the `default` profile of `BOOK_RULES` until the pilot measures what
-   the pool supports.
-2. **Where the chapter-level material goes** — Key Equations, Additional
-   Problems, and Challenge Problems (220 keyed problems). **Recommended: a
-   Chapter Review page as the last page of each chapter**, which is where
-   the book prints them. Putting them on the last section's page, where the
-   CNXML happens to keep them, would file a whole chapter's problems under
-   one section's objectives. The page is a new page type: the map, the
-   validator, and the source gates each learn it, once, when the first
-   chapter closes. The alternative that costs nothing is to omit the two
-   problem sets, as Calculus omits its chapter reviews; it loses the
-   book's hardest keyed problems.
-3. **Figures.** **Recommended: Chemistry's rule — every image ships as the
-   source's raster through `mediafigure`, with the alt and the extended
-   description written from the artwork — and one exception: a graph that a
-   graded item reads a value from is drawn spec-first, as the math books'
-   are**, so the value a learner reads is the value the key holds. The
-   pilot counts how many figures the exception takes.
-4. **The appendices.** Exercises send the learner to them for constants,
-   conversion factors, and astronomical data. **Recommended: author the
-   seven as reference pages before the first chapter that needs one**, as
-   Chemistry's are (`chemistry.md`, "Appendices"), and, since all three
-   volumes share the modules, derive Physics 2's and Physics 3's from
-   Physics 1's as the Calculus volumes derive their shared sections.
-5. **Knowledge Checks.** **Recommended: five, one per block of chapters.**
-   Unit 1 is too large for one check (79 sections), so its blocks follow
-   the content; Unit 2 is one block.
+1. **The page is Chemistry's section page** (`chemistry.md`, "The section
+   page, in order"): objectives callout; the body with one `##` per CNXML
+   `<section>`; feature boxes as callouts; `mediafigure`s; `## Summary`;
+   `## Key terms`; `## Practice`; the attribution footer. **Questions are in
+   line**: a worked `<example>` is prose at its source position —
+   `**Example.** *Its title.*`, then its Strategy, Solution, and
+   Significance as the book titles them — and a Check Your Understanding is
+   the interactive item or items its answer's shape calls for, at its source
+   position, with no "Check Your Understanding" label and its printed
+   answer as the key, never as prose. The end-of-section exercises are the
+   `## Practice` block, grouped under the objective each one tests.
+2. **The component follows the shape of the keyed answer, a fill-in first.**
+   A number, a vector, a point, an angle, or an expression in the stem's
+   letters is a `fillin`, one per quantity asked. A `multiplechoice` is used
+   where it is needed: the answer is a choice among things the stem itself
+   prints (yes or no, scalar or vector, which of its lettered parts, one of
+   the directions it names) or a word a math field cannot take. Its options
+   are the stem's own set in the stem's order, never an invented distractor
+   (`chemistry.md`, "Multiple choice stays open"). A `selfcheck` is for what
+   no grader reads: an explanation, a proof, a drawing, "answers may vary".
+   Chemistry's "Exercises" section and its shape rows are taken by name; the
+   rows this book adds are under "Answer shapes" below.
+   **The page's typesetting is Chemistry's, not Calculus's**: a sentence's
+   comma or period is outside the math span, a display equation ends with
+   no period, and a symbol given a value in running text is math with its
+   value and unit in prose — "$a$ = −9.8 m/s²", "$\theta$ = 30°" — while an
+   equation or a condition is all math: `$\sum F_x = 0$`, `$t = 0$`,
+   `$mg = 98\ \text{N}$` (lints, on for this book).
+3. **Keyed only: a graded item needs a source key.** The graded pool is the
+   152 Check Your Understanding items and the 927 keyed chapter-review
+   exercises; the 921 unkeyed exercises are omitted, and each footer says
+   how many. A section too thin for the practice floor is filled as
+   Chemistry's are, from the module's glossary and summary and never from an
+   answer the author derived (`chemistry.md`, "Added items"). The floor
+   stays on the `default` profile of `BOOK_RULES` until the pilot measures
+   what the pool supports.
+4. **The chapter-level material is a Chapter Review page, the last page of
+   each chapter**, where the book prints it: Key Equations, the keyed
+   Additional Problems, and the keyed Challenge Problems (220 keyed
+   problems in all). A section page carries its own module's Check Your
+   Understanding items, Conceptual Questions, and Problems, and is never
+   held to the chapter-level sets its module happens to keep. The page is a
+   new page type, built once, when the first chapter closes ("The Chapter
+   Review page" below says what it needs); until then `verify:source-coverage`
+   prints how many chapter-level keyed exercises await it.
+5. **Figures are the source's rasters through `mediafigure`**, the alt and
+   the extended description written from the artwork, as in Chemistry —
+   with one exception: **a graph that a graded item reads a value from is
+   drawn spec-first** (`apfigure`, as the math books' are), so the value a
+   learner reads is the value the key holds. The pilot counts how many
+   figures the exception takes.
+6. **The seven appendices are reference pages**, authored before the first
+   chapter that needs one, as Chemistry's are (`chemistry.md`,
+   "Appendices"). All three volumes share the modules, so Physics 2's and
+   Physics 3's are derived from Physics 1's, as the Calculus volumes derive
+   their shared sections.
+7. **Five Knowledge Checks, one per block of chapters.**
 
    | Block | Chapters | Sections | Content |
    |---|---|---|---|
@@ -190,51 +215,251 @@ recommendation.
    | 4 | 12–14 | 18 | static equilibrium, gravitation, and fluids |
    | 5 | 15–17 | 20 | oscillations, waves, and sound |
 
-   The per-section quota, and whether the Additional and Challenge Problems
-   feed the checks, are set when block 1 is authored.
-6. **The pilot.** **Recommended: Sections 2.1 and 2.2** (Scalars and
-   Vectors; Coordinate Systems and Components of a Vector), as Calculus
-   Volume 1 piloted its 2.1 and 2.2. They are the first sections with what
-   is new in this book — vector notation in the prose, 22 figures of
-   vectors, and the answer shapes listed above — and between them they have 7 worked
-   examples, 7 Check Your Understanding items, 10 keyed Conceptual
-   Questions, and 11 keyed Problems. Chapter 1's forms (unit conversion,
-   significant figures, estimates) are the ones Chemistry's Chapter 1
-   settled, so it teaches the pilot less and is authored next, with the
-   rules written.
+   The quota in `BOOK_RULES` is Chemistry's (two or three items per
+   section, one auto-graded, fill-ins allowed) until block 1 is authored,
+   when the per-section quota, and whether the Additional and Challenge
+   Problems feed the checks, are set.
+8. **The pilot is Sections 2.1 and 2.2** (Scalars and Vectors; Coordinate
+   Systems and Components of a Vector): the first sections with what is new
+   in this book — vector notation in the prose, 22 figures of vectors, the
+   answer shapes below — with 7 worked examples, 7 Check Your Understanding
+   items, 10 keyed Conceptual Questions, and 11 keyed Problems between
+   them. Chapter 1's forms are the ones Chemistry's Chapter 1 settled, so it
+   is authored next, with the rules written.
+## Answer shapes: the forms ruled on the grader
 
-## Engine and gate work before the pilot
+Chemistry's shape rows (`chemistry.md`, "Shape rows") are taken by name:
+`number`, `count`, `closed-set`, `yes-or-no`, `two-units`,
+`several-quantities`, `quantities-in-one-sentence`, `explanation`,
+`drawing`, `graph-reading`. The rows below are the shapes Sections 2.1 and
+2.2 add. Each was probed on the real grader on December 23, 2026
+(`tools/verify/probe-answer.mjs`; the cases are tests in
+`assets/js/lib/math/check-answer.test.mjs`). They are **starting forms**:
+the pilot confirms each on its pages and writes its closing sentence into
+the brief.
 
-None of this is done. The pilot cannot hand back a green page without the
-first three.
+| Row | The keyed answer is | Built as |
+|---|---|---|
+| `vector` | a vector with unit vectors and a unit ("D = (−5.0 î − 3.0 ĵ) cm", "D = (−20 m) î") | ONE `fillin` keyed in angle brackets with the components at the data's figures and a zero component a bare `0` — `\langle -5.0,-3.0\rangle`, `\langle -20,0\rangle` — under `sig-figs:<n> last-digit:<k>`; the closing names the unit ("Enter the displacement as a vector, in centimeters."); the `answerDisplay` is the book's writing, `$(-5.0\hat{\mathbf{i}} - 3.0\hat{\mathbf{j}})\ \text{cm}$` |
+| `magnitude-and-direction` | a magnitude and an angle ("30.8 m, 35.7° west of north"; "5.83 cm, 211°") | one `fillin` per quantity, the magnitude first; the angle's closing pins the reference the source's first print uses ("Enter the angle in degrees, measured west of north."), and where the source prints a bare angle, the section's convention ("Enter the direction angle in degrees, measured counterclockwise from the positive $x$-axis.") |
+| `compass-components` | components named by compass direction ("3.8 km east, 3.2 km north") | one `fillin` each, the closing naming which ("Enter the displacement to the east, in kilometers.") |
+| `symbolic` | an expression in the stem's own letters | a `fillin` with no `answerForm` unless the stem asks a form; the closing names the letters ("Enter the distance in terms of $v_0$, $a$, and $t$.") |
+| `point` | a point with measured coordinates ("$P_1$(2.165 m, 1.250 m)") | one `fillin` per coordinate: a pair is not measured coordinate by coordinate (lint: `sig-figs` on a pair key is refused). Polar coordinates with π ("$A(2\sqrt{5}$ m, $1.647\pi)$") are the pilot's to rule |
+| `proof` | "proof" | a `selfcheck` whose model answer is the argument (`calculus.md`, the proof rulings) |
 
-1. **Rule on every gate that is scoped to a book by its path.** 23 tools,
-   lints, and browser tests name `physical-sciences/chemistry`, and 45 name
-   it or a math path (`grep -rl "physical-sciences/chemistry" tools assets
-   layouts tests package.json`, test files aside). Each is
-   turned on for Physics, adapted, or recorded as not applying, before the
-   pilot's pages are checked; a check is never parked behind the finished
-   books.
-2. **Vectors in prose and in answers.** The page writes
-   $\vec{\mathbf{A}}$ and $\hat{\mathbf{i}}$ as the book prints them; the
-   grader reads a vector typed in components or in unit vectors (Calculus
-   Volume 3, rulings 178 and after) but has not met one with a unit, or a
-   magnitude with a compass direction.
-3. **Measured answers.** Chemistry's `sig-figs:<n> last-digit:<k>` fill-in
-   is the starting form. Physics keys are looser about significant figures
-   than Chemistry's (the source prints "667.0 km/h" for a 3000-km trip timed
-   to two figures), so the pilot rules on what the key is when the source's digits
-   and the data's digits differ.
-4. **Symbolic answers in the stem's own letters** (5.7's "an expression
-   for the total distance the body travels in terms of the variables
-   indicated"): the math grader reads them; the pilot rules on the stem's
-   closing sentence and the letters allowed.
-5. **Answers that are a drawing** (27 in the chapter reviews, 4 in Check
-   Your Understanding: sketched graphs, free-body diagrams): Chemistry's
-   `drawing` rows are the starting form.
-6. **The nine embedded simulations and the 39 other Interactive boxes**:
-   every one points at an `openstax.org` redirect, to be followed and
-   registered as Chemistry's Link to Learning targets are.
-7. **The kit**: `docs/briefs/physics/` (run recipe, author, checker, and
-   solver briefs) and a prep tool, written by the pilot from Chemistry's
-   and Calculus's.
+What the grader does with a `vector` item, against `\langle -5.0,-3.0\rangle`
+under `sig-figs:2 last-digit:0`:
+
+| Typed | Verdict |
+|---|---|
+| `<-5.0,-3.0>`, `-5.0i-3.0j`, the same with hats, `-3.0j-5.0i` | correct |
+| `<-5,-3>`, `-5i-3j` | form: each component to two significant figures |
+| `(-5.0i-3.0j) cm`, `<-5.0,-3.0> cm`, and any SI unit after the vector (`m`, `N`, `m/s^2`, `kg m/s`, `km`) | unit: "enter it without the unit" |
+| `(-5.0,-3.0)` | form: parentheses name a point |
+| `<-5.0,-3.1>` | incorrect; correct under `last-digit:1`, in either writing |
+
+A zero component is exact: against `\langle -20,0\rangle`, `-20i`, `<-20,0>`,
+and `<-20,0.0>` are each correct, and the key is written with a bare `0`
+(lint). A measured vector's key is always in angle brackets — a key in
+i, j, k cannot declare `sig-figs` (lint) — and `unit-vector-form` beside
+the pair holds the response to the unit vectors where the stem asks for
+them. **Recommended:** how a vector is typed is said once on a page,
+directly above its first vector item, as Calculus Volume 3 does (ruling
+178), in this book's writing:
+`*To enter a vector, type it with the unit vectors, as in 3i-4j, or list its components between < and >, as in <3,-4>. No hats are needed.*`
+
+**The book's variables run over every real** (`data/grader.json`,
+`realVariables`), as the Calculus volumes' do: a velocity or a component
+under a radical may be negative.
+
+**Measured answers. Recommended, for the pilot to measure:** the key is what
+the data give, to the figures the data give, by Chemistry's rules
+(`chemistry.md`, "Numeric keys"; `sig-figs:<n> last-digit:<k>`, "Measured
+quantities"). This book's printed answers are looser than Chemistry's — it
+prints "667.0 km/h" for a 3000-km trip timed to two figures, and a
+component "−10.39" from a 12.0-unit vector — so the count of keys that
+differ from the print only in their figures will be large. Chemistry makes
+each such key a correction, with a Source note, an erratum, and a
+disclosed deviation. Whether Physics does the same, or states the rule once
+in the footer and logs an erratum only where the VALUE differs, is Derek's
+to decide when the pilot has counted them on 2.1 and 2.2.
+
+## Interactive boxes and simulations
+
+The book's 55 Interactive boxes (13 of them an embedded `<iframe>`) point
+at 49 `openstax.org/l/…` addresses. Each was followed on December 23,
+2026: 46 land (26 on PhET simulations, 11 on YouTube, 5 on Wolfram
+Demonstrations, the rest one each). Three do not answer a script, all in
+Chapter 13:
+
+| Section | Address | Result |
+|---|---|---|
+| 13.4 Satellite Orbits and Energy | `openstax.org/l/21sloandigskysu` | redirects to an `http:` page at `cas.sdss.org` that did not answer |
+| 13.7 Einstein’s Theory of Gravity | `openstax.org/l/21galacenter01` | `galacticcenter.astro.ucla.edu/science.html`, 404 |
+| 13.7 Einstein’s Theory of Gravity | `openstax.org/l/21galacenter02` | `eventhorizontelescope.org`, 403 (refuses a script; to be opened in a browser) |
+
+The pilot's two (2.1: the vector toolkit at The Physics Classroom and
+PhET's Vector Addition) both land. A box is Chemistry's `link-to-learning`
+row (`chemistry.md`, feature boxes): `**Interactive**`, the link covering
+the noun phrase that names the destination, the source's own address kept;
+a simulation is linked, never embedded (the page loads no third-party
+frame), and what a learner sees in a simulation is not graded
+(`chemistry.md`, "A keyed exercise whose answer comes from a linked
+simulation"). An address that no longer lands is disclosed in the footer
+and logged as an erratum by Chemistry's rule, from the book's own register,
+`data/verification/external-links-physics-1.json`, which
+`node tools/build/check-external-links.mjs content/physical-sciences/physics-1 --register data/verification/external-links-physics-1.json`
+writes once the first page exists. Each book has its own register: the
+writer replaces the file whole, so a shared one would lose the other
+book's rows.
+
+## Answers that are a drawing
+
+27 keyed chapter-review answers and 4 Check Your Understanding answers are
+a figure: a sketched graph, a free-body diagram, a vector construction.
+Chemistry's `drawing` row is the form (`chemistry.md`, "Shape rows": a
+`selfcheck` whose model answer shows the source's answer figure with its
+description, the rubric naming what the drawing must show). Section 2.1's
+Check Your Understanding 2.4 and its Problems 27–31 are the pilot's cases.
+
+## The Chapter Review page
+
+Decided (4, above); built when Chapter 2 closes. What the gate survey of
+December 23, 2026 found it needs, so the work is not rediscovered:
+
+- **The map allows one page per module**, and the chapter-level sets share
+  a module with the chapter's last section. The source map gets a second
+  list — the chapter's review page and the module whose
+  `review-additional-problems`, `review-challenge`, and `key-equations` it
+  carries — rather than a second page under `sections`
+  (`tools/lib/openstax-source.mjs`, `buildSourceMap`; `validate`).
+- **A page named `NN-….md` in a chapter folder is a numbered section** to
+  the lints (`sectionOfPage`, the description ending, the section links).
+  The page takes a name the section pattern does not read
+  (**Recommended:** `chapter-review.md`, title "Chapter N Review"), and
+  each gate that lists a book's pages is told the type once.
+- **The source gates** bind the page's items to the chapter-level classes
+  and hold it to every keyed exercise in them
+  (`tools/lib/keyed-units.mjs`, `verify-source-keys.mjs`,
+  `verify-source-coverage.mjs`, `tools/verify/type-keys.mjs`); until then a
+  section page is held to its own classes and the coverage gate counts the
+  chapter-level keyed exercises as awaiting the page.
+- **Key Equations** is a table of the chapter's numbered equations; the
+  per-section `## Key equations` of Chemistry is not used, since this book
+  prints them once per chapter.
+- **The browser suite** gets the page in its route lists and one axe run.
+
+## The gates
+
+Every tool, lint, and browser test that was scoped to a book by its path
+was read and ruled for Physics on December 23, 2026, and each ruling is in
+the code, with a test: nothing is parked behind the finished books.
+`tools/lib/books.mjs` holds the two physical-sciences books' profiles
+(paths, appendix letters, the significant-figures section, the description
+ending, the link register) and the helpers a gate takes them from; Physics
+2 and 3 are one row each.
+
+**Lints.**
+
+- **The 104 named Chemistry lints** (`tools/lint/chemistry-*.mjs`): 74 run
+  on a Physics page and 30 do not — chemical notation and Chemistry's own
+  data: reaction orders and arrows, state symbols, orbitals, σ and π,
+  formulas, geometry names. `tools/lint/physics-rulings.mjs` holds each
+  ruling with its reason, and a test fails when a lint is added to a
+  Chemistry registry without one. 33 of the 74 were adapted first: they
+  named Chemistry's paths, or refused sound physics.
+- **The 88 rules written inline** in `lints-leaks.mjs` and `lints.mjs`: 60
+  run on Physics and 28 stay Chemistry's (the formula, equation,
+  configuration, cell, and charge text-ins and their closings).
+- **What the adapted rules now pass on Physics**, each with a test:
+  `$\vec{\mathbf{A}}$` and `$\hat{\mathbf{i}}$` anywhere; an equation or a
+  condition in math (`$\sum F_x = 0$`, `$t = 0$`); "to the left", "to the
+  right", and the compass words as a closed set of directions; "head to
+  tail" in a hint; a display with no plus sign on a positive component;
+  the mass *M* and the symbol $a$; N, N·m, rad, km/h, and their spelled
+  names in a closing; an `apfigure` where a rule asks for a figure.
+- **`tools/lint/physics-specimen.test.mjs`** lints one sound page cut from
+  Section 2.1 (`tools/fixtures/physics-specimen.md`) through everything
+  `npm run lint` runs, and ten defects planted in it. It is the test that a
+  rule stays on and stays quiet on sound physics; the pilot adds to it
+  what it finds.
+- **Rules the pilot must make, because a lint now asks for them:** a
+  direction choice's stem names its directions, in the order of its
+  options (`direction-options`); a hint may name vector addition by its
+  graphical method but not "add the components" (`hint-names-operation` —
+  Derek's to confirm); a lone point label in a figure is italic and "point
+  P" is upright (`figure-upright-variable`).
+
+**Source gates.** Until this work every one of them read zero Physics
+exercises and would have passed any page.
+
+- `tools/lib/keyed-units.mjs` reads this book: the section classes
+  `review-conceptual-questions` and `review-problems`, the chapter-level
+  `review-additional-problems` and `review-challenge`, a Check Your
+  Understanding (`<note class="check-understanding">`), an answer lettered
+  "a. …; b. …" as one unit per part, one value in two units, and a
+  magnitude with its direction.
+- `verify:source-keys` holds a Physics key to its source answer: a number
+  to the figures the key declares, a measured vector component by
+  component, and a symbolic key through the real grader. It prints, by
+  name, each key it could not compare and each confirmed against one of
+  several numbers its closing does not tell apart; **the pilot reads both
+  lists.** Swept over the book's 564 single-number answers: every wrong key
+  refused, 562 right keys confirmed, 2 refused for pairing with a
+  neighbouring exercise.
+- `verify:source-coverage` holds a section page to every keyed exercise of
+  its own classes and prints, on every run, "Physics 1: 220 keyed
+  Additional and Challenge Problem(s) awaiting the Chapter Review page".
+  An answer that prints a figure owes a self-check showing it, by
+  Chemistry's rule (31 section-level units).
+- `verify:source-tables`, `verify:kc-sources`, `verify:ledger`,
+  `source:diff`, and `ruling-try` read the book's classes.
+- **Limits, for the pilot's checker to cover:** coverage does not ask one
+  item per coordinate of a point; an answer with working in it owes one
+  item, not one per quantity; vector and symbolic judging is tested on
+  fixtures and one real 2.2 vector, not swept.
+
+**Tools.**
+
+- `tools/source/cnxml-preview.py` prints a vector as `\vec{…}`, a unit
+  vector as `\hat{…}`, a limit or a sum with its bounds, a struck term as
+  `\cancel{…}`, and the address of every link and frame. Before, it printed
+  every over-accent as an overline.
+- `tools/source/appendix-draft.mjs` drafts a non-Chemistry appendix in
+  plain TeX, and the table gate's reader takes the notation
+  (`tools/lib/source-tables.mjs`).
+- **One link register per book**, written only from that book's own root
+  (`check-external-links.mjs` refuses any other pair).
+- The browser suite's route lists walk every physical-sciences book.
+
+**Owed, and when.**
+
+| What | When |
+|---|---|
+| `docs/briefs/physics/` (run recipe; author, checker, and solver briefs) and `tools/source/physics-prep.py`, from Chemistry's and Calculus's | written by the pilot |
+| The practice floor in `BOOK_RULES` | after the pilot measures the keyed pool |
+| The Chapter Review page type ("The Chapter Review page") | when Chapter 2 closes |
+| The appendices' `lookupLetters` in `tools/lib/books.mjs`, and a `TABLE_NOTES` row for Appendix B's footnote mark | when the appendices are authored |
+| The axe list in `tests/accessibility.spec.mjs` | with each first page of a type |
+
+## Open, for Derek
+
+Each carries a recommendation; none blocks the pilot.
+
+1. **Figures in a measured key** ("Answer shapes", last paragraph):
+   whether a key that differs from the print only in its figure count is a
+   per-item correction, as in Chemistry, or one footer rule. **Recommended:
+   decide on the pilot's count.**
+2. **How a vector is typed**: the line above a page's first vector item
+   ("Answer shapes"). **Recommended: as written there.**
+3. **Appendix C's constants**: the source's values, or CODATA 2022 as
+   Chemistry's Appendix D took (`chemistry.md`, "Appendices").
+   **Recommended: CODATA 2022**, one rule for both books, since a key
+   computed from a constant must use the value the page prints.
+4. **A corrected key whose cause is a wrong sign or direction** has no
+   Source-note template (`corrected-key-note-template`). **Recommended: the
+   pilot proposes the sentence from its first case.**
+5. **A symbol in a text-in stem**, which takes no math: italic *F* or plain
+   F. **Recommended: italic, as the body prints it.**
+6. **The Chapter Review page's name**: **Recommended: `chapter-review.md`,
+   titled "Chapter N Review".**

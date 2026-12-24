@@ -9,6 +9,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sectionsForPage, subjectOf } from '../lib/books.mjs';
 import { blankPreservingOffsets, mathSpans, parseFrontmatter, shortcodes } from '../lib/content.mjs';
 
 const labelOf = (item) => `${item.kind} (${String(item.params.question ?? '').slice(0, 40)}…)`;
@@ -57,34 +58,43 @@ const captions = (text) => [...shortcodes(text, 'mediafigure')].map((fig) => ({ 
  * `*M*` is a unit. An italic capital that is a quantity (`*T*`, `*K*`) is
  * refused here too: in an item a quantity is math (`$T$`), so the letter is
  * wrong either way, and the message names both fixes.
+ *
+ * On a Physics page (December 23, 2026, Physics 1 gate rulings) the capital
+ * is a quantity or a labelled point, never a species: the message says so,
+ * and `*M*` is a mass, so it is refused with the rest. A text-in's question
+ * and hint take no math (lints.mjs), so italics are the only way to set a
+ * symbol there and they are not read.
  */
 const ITALIC_CAPS = /(?<![*\w\\])\*([A-Z]{1,2})\*(?![*\w])/g;
 const ITEM_KINDS = ['fillin', 'textin', 'multiplechoice', 'selfcheck'];
 // A text-in stem is prose (no math renders there), so a quantity with a
 // subscript is italic HTML, `*K*<sub>b</sub>` (11.4): not a species.
-const italicCaps = (s, { prose = false } = {}) => [...blankMath(s).matchAll(ITALIC_CAPS)]
+const italicCaps = (s, { prose = false, physics = false } = {}) => [...blankMath(s).matchAll(ITALIC_CAPS)]
   .filter((m) => !(prose && /^<su[bp]>/.test(s.slice(m.index + m[0].length))))
-  .map((m) => m[1]).filter((letters) => letters !== 'M');
+  .map((m) => m[1]).filter((letters) => physics || letters !== 'M');
 /** The strings of an item a learner reads: question, hint, and its inner text (options, or model answer and rubric). */
 const itemStrings = (item) => [['question', item.params.question], ['hint', item.params.hint], [item.kind === 'multiplechoice' ? 'options' : 'model answer and rubric', ['multiplechoice', 'selfcheck'].includes(item.kind) ? item.inner : '']];
 /** The table an item names: the nearest table heading above an item whose question says "table above". */
 const namedTable = (text, item, heads) => (/\btable above\b/i.test(String(item.params.question ?? '')) ? heads.filter((head) => head.index < item.index).at(-1) : undefined);
 const speciesFix = (letters) => `an unnamed species is upright in an item — write ${letters} (Unicode in prose, \\ce{${letters}} in math); a quantity is math, $${letters}$`;
+const quantityFix = (letters) => `a quantity or a labelled point in an item is math, $${letters}$`;
 
-export function italicSpeciesInItems(text, items) {
+export function italicSpeciesInItems(text, items, filename = '') {
+  const physics = subjectOf(filename) === 'physics';
+  const fix = physics ? quantityFix : speciesFix;
   const hits = [];
   const heads = tableHeadings(text);
   const tablesSeen = new Set();
   for (const item of items.filter((entry) => ITEM_KINDS.includes(entry.kind))) {
-    for (const [field, value] of itemStrings(item)) {
-      const found = italicCaps(value ?? '', { prose: item.kind === 'textin' });
-      if (found.length) hits.push({ index: item.index, message: `${labelOf(item)}: its ${field} sets ${found.map((letters) => `*${letters}*`).join(', ')} in Markdown italics — ${speciesFix(found[0])}` });
+    for (const [field, value] of physics && item.kind === 'textin' ? [] : itemStrings(item)) {
+      const found = italicCaps(value ?? '', { prose: item.kind === 'textin', physics });
+      if (found.length) hits.push({ index: item.index, message: `${labelOf(item)}: its ${field} sets ${found.map((letters) => `*${letters}*`).join(', ')} in Markdown italics — ${fix(found[0])}` });
     }
     const head = namedTable(text, item, heads);
     if (head && !tablesSeen.has(head.index)) {
       tablesSeen.add(head.index);
-      const found = italicCaps(head.row);
-      if (found.length) hits.push({ index: head.index, message: `the headings of the table ${labelOf(item)} names ("the table above") sets ${found.map((letters) => `*${letters}*`).join(', ')} in Markdown italics — ${speciesFix(found[0])}` });
+      const found = italicCaps(head.row, { physics });
+      if (found.length) hits.push({ index: head.index, message: `the headings of the table ${labelOf(item)} names ("the table above") sets ${found.map((letters) => `*${letters}*`).join(', ')} in Markdown italics — ${fix(found[0])}` });
     }
   }
   return hits;
@@ -95,25 +105,31 @@ export function italicSpeciesInItems(text, items) {
  * (finding 3): `*t* (s)`, `*k* (L/mol/s)`, `*T* (K)` → `$t$ (s)`. One letter
  * only; the molarity `*M*` is a unit, a phase label `(*g*)` is not a
  * quantity, and a bracketed `[*A*]` is a species' concentration (lint 1).
+ *
+ * Those exemptions are Chemistry's. On a Physics page (December 23, 2026,
+ * Physics 1 gate rulings) `*M*` is a mass, `(*g*)` the acceleration of free
+ * fall, and a letter joined to a word by a hyphen is the quantity's own
+ * ("*x*-component"): each is refused.
  */
 const ITALIC_LETTER = /(?<![*\w\\])\*([A-Za-z])\*(?![*\w])/g;
-const quantityLetters = (s) => [...blankMath(s).matchAll(ITALIC_LETTER)]
+const quantityLetters = (s, physics) => (physics ? [...blankMath(s).matchAll(ITALIC_LETTER)] : [...blankMath(s).matchAll(ITALIC_LETTER)]
   .filter((m) => m[1] !== 'M')
   .filter((m) => !(s[m.index - 1] === '(' && s[m.index + m[0].length] === ')' && /^(?:s|l|g)$/.test(m[1])))
   .filter((m) => !(s[m.index - 1] === '[' && s[m.index + m[0].length] === ']'))
   // The italic prefix of a compound's name, joined to the name by a hyphen
   // (*n*-butane, *o*-xylene; 20.1), is no quantity symbol; an axis or an
   // intercept named by its variable (*x*-axis) still is.
-  .filter((m) => !(/^-\p{L}/u.test(s.slice(m.index + m[0].length)) && !/^-(?:axis|axes|intercept|coordinate|value|direction)\b/i.test(s.slice(m.index + m[0].length))))
+  .filter((m) => !(/^-\p{L}/u.test(s.slice(m.index + m[0].length)) && !/^-(?:axis|axes|intercept|coordinate|value|direction)\b/i.test(s.slice(m.index + m[0].length)))))
   .map((m) => m[1]);
-export function italicQuantityInHeadings(text) {
+export function italicQuantityInHeadings(text, items, filename = '') {
+  const physics = subjectOf(filename) === 'physics';
   const hits = [];
   for (const head of tableHeadings(text)) {
-    const found = quantityLetters(head.row);
+    const found = quantityLetters(head.row, physics);
     if (found.length) hits.push({ index: head.index, message: `a table's heading ${head.sideways ? 'row or column' : 'row'} sets ${found.map((letter) => `*${letter}*`).join(', ')} in Markdown italics — a quantity symbol is math, $${found[0]}$ (playbook, "Symbols for quantities")` });
   }
   for (const { index, caption } of captions(text)) {
-    const found = quantityLetters(caption);
+    const found = quantityLetters(caption, physics);
     if (found.length) hits.push({ index, message: `a figure caption sets ${found.map((letter) => `*${letter}*`).join(', ')} in Markdown italics — a quantity symbol is math, $${found[0]}$ (playbook, "Symbols for quantities")` });
   }
   return hits;
@@ -158,10 +174,10 @@ export function punctuationInDisplayMath(text) {
  * 5. A plain "Section N.M" whose page exists is a link (finding 5; playbook
  * page-skeleton rule 9): in the body, an example, and a Source note. A hint
  * is plain text (playbook "Hints"), and items, the footer, and the
- * frontmatter are not read.
+ * frontmatter are not read. The sections are those of the page's own book
+ * (`sectionsForPage`; December 23, 2026, Physics 1 gate rulings).
  */
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-let bookSections;
 /** The section numbers of the Chemistry pages on disk: Map "12.6" → title. */
 export function chemistrySections(contentRoot = path.join(root, 'content/physical-sciences/chemistry')) {
   const map = new Map();
@@ -188,9 +204,8 @@ const bodyOnly = (text) => {
   blank(/\[[^\]]*\]\([^)]*\)/g);
   return out;
 };
-export function unlinkedSectionReferences(text, items, { sections } = {}) {
-  bookSections ??= sections ? undefined : chemistrySections();
-  const known = sections ?? bookSections;
+export function unlinkedSectionReferences(text, items, filename = '', { sections } = {}) {
+  const known = sections ?? sectionsForPage(filename);
   // Not a reference to another page: the page's own section, and "the
   // source's Section 4.2" (4.2's Source note), which names the OpenStax
   // text, not this book's page.
@@ -198,7 +213,7 @@ export function unlinkedSectionReferences(text, items, { sections } = {}) {
   const body = bodyOnly(text);
   return [...body.matchAll(/\bSection (\d+\.\d+)\b/g)].filter((m) => known.has(m[1]) && m[1] !== own)
     .filter((m) => !/\bsource[’']s\s+$/.test(body.slice(Math.max(0, m.index - 12), m.index)))
-    .map((m) => ({ index: m.index, message: `"Section ${m[1]}" is plain text and its page exists — link it, [Section ${m[1]} ${known.get(m[1])}](/physical-sciences/chemistry/…/) (playbook page-skeleton rule 9), and say so in the footer` }));
+    .map((m) => ({ index: m.index, message: `"Section ${m[1]}" is plain text and its page exists — link it, [Section ${m[1]} ${known.get(m[1]).title}](${known.get(m[1]).url}) (playbook page-skeleton rule 9), and say so in the footer` }));
 }
 
 /*

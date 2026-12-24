@@ -5,6 +5,10 @@ import { assertProductionBuild } from './helpers.mjs';
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const BLOCKING_IMPACTS = new Set(['serious', 'critical']);
 
+// Physics 1 has no page yet. Four kinds of its pages join this list, each in
+// the run that lands the first of them: the first section (2.1, the pilot),
+// the first appendix, the first Chapter Review page, and each Knowledge
+// Check (Chapters 1–4, 5–8, 9–11, 12–14, 15–17).
 const REPRESENTATIVE_PAGES = [
   {
     name: 'homepage',

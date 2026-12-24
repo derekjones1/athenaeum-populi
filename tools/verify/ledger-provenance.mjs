@@ -69,7 +69,7 @@ export const LOW_CONFIDENCE = 0.2;
 const GLOSSARY_APPENDIX = Object.freeze({ microbiology: 'm58950' });
 
 // The end-matter sets and apparatus a provenance sentence never comes from.
-const SKIPPED_SECTIONS = /\b(multiple-choice|free-response|interactive-exercise|references|fill-in-the-blank|short-answer|critical-thinking|true-false|matching|visual-exercise|learning-objectives|contrib-auth|sr-contrib-auth)\b/;
+const SKIPPED_SECTIONS = /\b(multiple-choice|free-response|interactive-exercise|references|fill-in-the-blank|short-answer|critical-thinking|true-false|matching|visual-exercise|learning-objectives|contrib-auth|sr-contrib-auth|review-(?:conceptual-questions|problems|additional-problems|challenge))\b/;
 const SKIPPED_ELEMENTS = new Set(['exercise', 'glossary', 'metadata', 'title']);
 
 const clip = (text, width = 140) => {
@@ -92,7 +92,8 @@ export function moduleOutline(xml) {
       const cls = node.attributes?.class || '';
       if (SKIPPED_SECTIONS.test(cls)) return;
       const heading = firstElement(node, 'title');
-      title = cls === 'summary' ? 'summary' : normalizeWhitespace(heading ? textContent(heading) : title);
+      // (University Physics's summary class is `key-concepts`, December 23, 2026.)
+      title = cls === 'summary' || cls === 'key-concepts' ? 'summary' : normalizeWhitespace(heading ? textContent(heading) : title);
     }
     // A body question the page converted names its box, not just its subsection.
     if (name === 'note' && /check-your-understanding/.test(node.attributes?.class || '')) title = `${title}, Check Your Understanding`;
@@ -288,7 +289,7 @@ export function planProvenance({ repositoryRoot, root, entries, date }) {
         const xml = readFileSync(file, 'utf8');
         const keyed = !KEYED_ONLY_BOOKS.includes(section.book) ? null : {
           units: keyedUnits(xml, { linked: linkedModule }), aliases: moduleAliases(xml), abbreviations: printedAbbreviations(xml),
-          elements: ELEMENT_DATA_BOOKS.includes(section.book) ? (elements ??= loadElements(repositoryRoot)) : null,
+          elements: ELEMENT_DATA_BOOKS.includes(section.book) ? (elements ??= loadElements(repositoryRoot)) : null, file: section.localPath,
         };
         return { source: readModule(xml), outline: moduleOutline(xml), keyed };
       })()

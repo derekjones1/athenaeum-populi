@@ -26,8 +26,8 @@ again.
   upstream — no `-bundle` suffix — so the whole `modules/` tree is checked
   out (`moduleScope: "bundle"`, 159 modules);
   `npm run source:fetch -- --bundle microbiology` materializes it.
-- **Visual authority:** `sources/microbiology_-_WEB.pdf` (generated
-  2026-09-02, 1,221 pages). It prints no revision number, so the pin is
+- **Visual authority:** `sources/Life & Health Science/microbiology_-_WEB.pdf`
+  (generated 2026-09-02, 1,221 pages). It prints no revision number, so the pin is
   the upstream head on the day of pinning (the lock records
   `authoredBaselineConfidence: inferred-from-local-pdf-date`). Where the
   PDF and the CNXML disagree, the CNXML is the transcription authority and

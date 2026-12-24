@@ -5,7 +5,8 @@ Authoring aid for the OpenStax source workflow: the pinned CNXML is the
 semantic/transcription authority, but raw CNXML interleaves presentation
 MathML that is hard to read while transcribing. This prints the module's
 content with math converted to compact LaTeX-ish strings and the document
-structure (sections, examples, Try Its, tables, figures) labelled.
+structure (sections, examples, Try Its, tables, figures) labelled. A linked
+address and an embedded simulation print theirs as [LINK …] and [IFRAME …].
 
 Usage:
     python3 tools/source/cnxml-preview.py sources/openstax/<bundle>/modules/<id>/index.cnxml
@@ -20,6 +21,26 @@ import sys
 import xml.etree.ElementTree as ET
 
 M = '{http://www.w3.org/1998/Math/MathML}'
+
+# What an <m:mover> sets over its base. Until December 23, 2026 (Physics 1
+# gate rulings) every one printed as \overline, so University Physics's
+# D = −5.0 î − 3.0 ĵ read as three overlined letters: a mean, or a segment.
+# Anything not listed (a bar, a tilde, a label) still prints as \overline.
+ACCENTS = {'→': r'\vec', '⟶': r'\vec', '\u20d7': r'\vec',
+           '^': r'\hat', 'ˆ': r'\hat', '\u0302': r'\hat',
+           '.': r'\dot', '˙': r'\dot', '\u0307': r'\dot',
+           '..': r'\ddot', '¨': r'\ddot', '\u0308': r'\ddot'}
+# The operators that take limits below and above. Another base (a column sum
+# with a rule under it, a reaction arrow with its conditions) has no limits
+# and prints its parts one after another.
+LIMIT_OPERATORS = {'lim': r'\lim', 'max': r'\max', 'min': r'\min',
+                   '∑': r'\sum', '∏': r'\prod', '∫': r'\int', '∬': r'\iint',
+                   '∭': r'\iiint', '∮': r'\oint'}
+
+
+def bare(e):
+    """An element's characters with every space, printed or zero-width, gone."""
+    return re.sub(r'[\s\u200b]+', '', ''.join(e.itertext()))
 
 
 def mml(e):
@@ -64,7 +85,13 @@ def mml(e):
     if t == 'msubsup':
         return kid(0) + '_{' + kid(1) + '}^{' + kid(2) + '}'
     if t == 'mover':
-        return r'\overline{' + kid(0) + '}'
+        accent = ACCENTS.get(bare(kids[1])) if len(kids) > 1 else None
+        return (accent or r'\overline') + '{' + kid(0) + '}'
+    if t in ('munder', 'munderover') and kids and bare(kids[0]) in LIMIT_OPERATORS:
+        over = '^{' + kid(2) + '}' if t == 'munderover' else ''
+        return LIMIT_OPERATORS[bare(kids[0])] + '_{' + kid(1) + '}' + over
+    if t == 'menclose' and 'strike' in e.get('notation', ''):  # a cancelled term
+        return r'\cancel{' + all_kids() + '}'
     if t == 'mfenced':
         op, cl = e.get('open', '('), e.get('close', ')')
         sep = e.get('separators', ',') or ','
@@ -95,14 +122,22 @@ def render(e):
                     if re.sub(r'\{[^}]*\}', '', m.tag) == 'media'), '')
         cap = next((((c.text or '') + ''.join(render(k) + (k.tail or '') for k in c)).strip()
                     for c in e if re.sub(r'\{[^}]*\}', '', c.tag) == 'caption'), '')
-        return f'\n[FIGURE {e.get("id", "")} | alt: {alt} | caption: {cap}]\n'
+        frames = ''.join(render(k) for k in e.iter()
+                         if re.sub(r'\{[^}]*\}', '', k.tag) == 'iframe')
+        return f'\n[FIGURE {e.get("id", "")} | alt: {alt} | caption: {cap}]\n' + frames
     if t == 'media':
         # an image outside a <figure> — an exercise's own drawing, an answer
         # graph — printed nothing before December 20, 2026, and Calculus
         # Volume 1's 6.3 was ruled "the source prints no figure" from it
         src = next((i.get('src', '').rsplit('/', 1)[-1] for i in e
                     if re.sub(r'\{[^}]*\}', '', i.tag) == 'image'), '')
-        return f'\n[MEDIA {src} | alt: {e.get("alt", "")}]\n'
+        frames = ''.join(render(k) for k in e.iter()
+                         if re.sub(r'\{[^}]*\}', '', k.tag) == 'iframe')
+        return f'\n[MEDIA {src} | alt: {e.get("alt", "")}]\n' + frames
+    if t == 'iframe':  # an embedded simulation: its address is all there is to read
+        return f'\n[IFRAME {e.get("src", "")}]\n'
+    if t == 'link' and e.get('url'):  # an Interactive's redirect, which the author follows
+        return f'{inner()} [LINK {e.get("url")}]'
     if t == 'table':
         return (f'\n[TABLE {e.get("id", "")} | summary: {e.get("summary", "")}]\n'
                 + inner() + '\n[/TABLE]\n')

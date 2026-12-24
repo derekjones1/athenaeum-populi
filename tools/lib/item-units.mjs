@@ -11,12 +11,18 @@
  *
  * Both readers return null for what they cannot read, and the lint is silent
  * then ("Enter the number of protons in an atom of cobalt–60." names no
- * unit). `closingUnit` in keyed-units.mjs stays as it is: the source gates
+ * unit). Widened for Physics on December 23, 2026 (Physics 1 gate rulings):
+ * the mechanical units and their compound names, a product written `\cdot`
+ * or `·`, and a vector in unit vectors, whose unit follows its closing
+ * bracket. `closingUnit` in keyed-units.mjs stays as it is: the source gates
  * depend on its reading of energy units alone.
  */
 
 /** Unit names a closing sentence uses, to the symbol a display prints. Longest names first. */
 const NAMES = [
+  ['kilogram-meters per second', 'kg·m/s'], ['meters per second squared', 'm/s²'], ['radians per second squared', 'rad/s²'],
+  ['revolutions per minute', 'rev/min'], ['revolutions per second', 'rev/s'], ['kilometers per hour', 'km/h'], ['radians per second', 'rad/s'],
+  ['meters per second', 'm/s'], ['miles per hour', 'mi/h'], ['newton-meters', 'N·m'],
   ['atomic mass units', 'amu'], ['degrees celsius', '°C'], ['degrees fahrenheit', '°F'], ['square centimeters', 'cm²'],
   ['cubic centimeters', 'cm³'], ['electron volts', 'eV'], ['kilowatt-hours', 'kWh'], ['moles per liter', 'M'],
   ['kilocalories', 'kcal'], ['kilojoules', 'kJ'], ['kilograms', 'kg'], ['kilometers', 'km'], ['milligrams', 'mg'],
@@ -25,6 +31,10 @@ const NAMES = [
   ['pounds', 'lb'], ['ounces', 'oz'], ['inches', 'in.'], ['feet', 'ft'], ['yards', 'yd'], ['miles', 'mi'],
   ['kelvin', 'K'], ['kelvins', 'K'], ['moles', 'mol'], ['seconds', 's'], ['hertz', 'Hz'], ['percent', '%'],
   ['atmospheres', 'atm'], ['pascals', 'Pa'], ['kilopascals', 'kPa'], ['torr', 'torr'],
+  ['megapascals', 'MPa'], ['gigapascals', 'GPa'], ['newtons', 'N'], ['millinewtons', 'mN'], ['kilonewtons', 'kN'], ['megajoules', 'MJ'],
+  ['watts', 'W'], ['kilowatts', 'kW'], ['megawatts', 'MW'], ['horsepower', 'hp'], ['decibels', 'dB'],
+  ['milliseconds', 'ms'], ['microseconds', 'µs'], ['minutes', 'min'], ['hours', 'h'],
+  ['degrees', '°'], ['radians', 'rad'], ['revolutions', 'rev'],
 ];
 // The food Calorie is the one name whose capital is its meaning.
 const CASED_NAMES = [['Calories', 'Cal']];
@@ -34,18 +44,22 @@ const SYMBOLS = new Set([
   'g', 'kg', 'mg', 'µg', 'lb', 'oz', 'L', 'mL', 'm', 'cm', 'km', 'nm', 'pm', 'mm', 'µm', 'in.', 'ft', 'yd', 'mi', 'Å', 'J', 'kJ', 'cal', 'Cal',
   'kcal', 'kWh', 'eV', 'K', '°C', '°F', 'mol', 'mmol', 'amu', 'M', 's', 'min', 'h', 'Hz', '%', 'ppm', 'ppb', 'atm', 'torr', 'Pa', 'kPa',
   'mmHg', 'bar', 'fl oz', 'qt', 'gal', 'dL', 'W', 'V', 'C', 'N',
+  'mN', 'kN', 'MPa', 'GPa', 'MJ', 'kW', 'MW', 'hp', 'ms', 'µs', 'rad', 'rev', '°', 'dB', 'u',
 ]);
 const POWER = '(?:⁻¹|⁻²|⁻³|²|³)?';
 const isSymbol = (part) => SYMBOLS.has(part.replace(new RegExp(`${POWER}$`), ''));
-/** Is this text built only of unit symbols: "kJ/mol", "J/g °C", "s⁻¹", "L/fl oz"? */
+/** Is this text built only of unit symbols: "kJ/mol", "J/g °C", "s⁻¹", "L/fl oz", "kg·m/s"? */
 const isUnitExpression = (text) => text !== '' && text.split('/').every((side) => {
   const trimmed = side.trim();
-  return trimmed !== '' && (isSymbol(trimmed) || trimmed.split(' ').every(isSymbol));
+  return trimmed !== '' && (isSymbol(trimmed) || trimmed.split(/[ ·]/).every(isSymbol));
 });
 
 /** A unit written in TeX or in prose, as the plain characters a reader sees. */
 function plainUnit(text) {
   return String(text ?? '')
+    // Before the text groups open: `\cdot\text{m}` would close up to `\cdotm`.
+    .replace(/\\cdot(?![A-Za-z])|⋅/g, '·')
+    .replace(/\\mu(?![A-Za-z])\s*|μ/g, 'µ')
     .replace(/\\ce\{((?:[^{}]|\{[^{}]*\})*)\}/g, ' $1 ')
     .replace(/\{\}\s*\^\s*\\circ/g, ' °')
     .replace(/\^\s*\{?\s*\\circ\s*\}?/g, ' °')
@@ -60,6 +74,7 @@ function plainUnit(text) {
     .replace(/[${}]/g, '')
     .replace(/°\s+(?=[CF]\b)/g, '°')
     .replace(/\/\s+°/g, '/°')
+    .replace(/\s*·\s*/g, '·')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -106,12 +121,25 @@ function unitOf(phrase) {
 const DISPLAY_NUMBER = /^\$?\s*(?:[^=$]{1,40}=\s*)?[+\-−]?\s*(?:\d[\d,.]*|\.\d+)(?:\{,\}\d+)*(?:\.\d+)?\s*(?:\\times\s*10\s*\^\s*(?:\{[^{}]*\}|[-−]?\d+))?/;
 
 /**
+ * The unit of a vector display, `$(-5.0\hat{\mathbf{i}} - 3.0\hat{\mathbf{j}})\ \text{cm}$`:
+ * what follows the bracket that closes the unit vectors, or null where
+ * nothing readable as a unit does (`$3.0\hat{\mathbf{i}}\ \text{m} + …$`
+ * gives each term its own).
+ */
+function vectorUnit(display) {
+  const span = /\$([^$]*)\$/.exec(display)?.[1] ?? display;
+  const after = /[)\]]([^()[\]]*)$/.exec(span)?.[1] ?? '';
+  return /\\(?:hat|vec)(?![A-Za-z])/.test(after) ? null : unitOf(plainUnit(after));
+}
+
+/**
  * What an answer display prints after its number, as plain text
  * ("g/mol", "J/g °C", "g O2", "ft/cubit"), or null when it prints nothing
  * there or does not open with a number.
  */
 export function shownUnit(answerDisplay) {
   const display = String(answerDisplay ?? '');
+  if (/\\(?:hat|vec)(?![A-Za-z])/.test(display)) return vectorUnit(display);
   const number = DISPLAY_NUMBER.exec(display);
   if (!number) return null;
   // The display's own math only: "$1500\ \text{g}$ ($1.5\ \text{kg}$)" shows grams.
@@ -124,10 +152,11 @@ export function shownUnit(answerDisplay) {
 /**
  * Does the display show the unit the closing asks for? A substance after the
  * unit is not a second unit ("g" asked, "g O2" shown); a longer unit is
- * ("g" asked, "g/mol" shown; "ft" asked, "ft/cubit" shown).
+ * ("g" asked, "g/mol" shown; "ft" asked, "ft/cubit" shown). After an angle's
+ * degree sign a capital is a compass direction ("° N of E"), not the newton.
  */
 export function showsAskedUnit(asked, shown) {
   if (shown === asked) return true;
   if (!shown.startsWith(asked)) return false;
-  return shown[asked.length] === ' ' && !isSymbol(shown.slice(asked.length + 1).split(/[ /]/)[0]);
+  return shown[asked.length] === ' ' && (asked === '°' || !isSymbol(shown.slice(asked.length + 1).split(/[ /·]/)[0]));
 }

@@ -14,7 +14,7 @@
 import { readFileSync } from 'node:fs';
 import { blankPreservingOffsets } from '../lib/content.mjs';
 import { loadElements } from '../lib/elements.mjs';
-import { linkedChemistryFile } from './chemistry-ch16.mjs';
+import { BOOK_PROFILES, bookAppendixUrl, bookContentRoot, bookProfileOf, bookUrlPattern, chaptersOfBook, linkedBookFile } from '../lib/books.mjs';
 import { asPrinted } from './chemistry-ch18.mjs';
 import { unresolvedReferences } from './chemistry-notation.mjs';
 
@@ -26,6 +26,11 @@ import { unresolvedReferences } from './chemistry-notation.mjs';
  * the topic ("solutions": chapter 11, Solutions and Colloids, not chapter
  * 3's Composition of Substances and Solutions); a tie, or no shared word,
  * names none.
+ *
+ * Any other book's titles are read from its chapter landings on disk
+ * (December 23, 2026, Physics 1 gate rulings: a Physics topic was matched
+ * against Chemistry's chapters). A chapter whose landing is not written is
+ * not named.
  */
 export const CHAPTER_TITLES = Object.freeze({
   1: 'Essential Ideas',
@@ -53,12 +58,21 @@ export const CHAPTER_TITLES = Object.freeze({
 const STOP = new Set(['and', 'the', 'of', 'on', 'in', 'a', 'an', 'this', 'that', 'text', 'book', 'for', 'to', 'with', 'other', 'its']);
 const stems = (words) => new Set(String(words).toLowerCase().split(/[^a-z]+/).filter((word) => word.length >= 3 && !STOP.has(word)).map((word) => word.replace(/i(?:um|a)$/, 'i').replace(/s$/, '')));
 
+const CHEMISTRY = BOOK_PROFILES['physical-sciences/chemistry'];
+const bookFor = (filename) => bookProfileOf(filename) ?? CHEMISTRY;
+/** The page's book's chapter titles by number; `chapters` (`[{ number, title }]`) stands in for the landings on disk. */
+export function chapterTitlesFor(filename, chapters) {
+  const book = bookFor(filename);
+  if (book === CHEMISTRY && !chapters) return CHAPTER_TITLES;
+  return Object.fromEntries((chapters ?? chaptersOfBook(book)).filter(({ title }) => title).map(({ number, title }) => [number, title]));
+}
+
 /** The chapter number a topic ("atoms, molecules, and ions", "acid-base") names, or null. */
-export function chapterNamed(topic) {
+export function chapterNamed(topic, titles = CHAPTER_TITLES) {
   const mine = stems(topic);
   let best = null;
   let tie = false;
-  for (const [number, title] of Object.entries(CHAPTER_TITLES)) {
+  for (const [number, title] of Object.entries(titles)) {
     const theirs = stems(title);
     const shared = [...theirs].filter((stem) => mine.has(stem)).length;
     if (!shared) continue;
@@ -101,7 +115,10 @@ const sentenceFrom = (text, at) => {
  * names one chapter (`chapterNamed`) and the linked chapter's title shares
  * none of the topic's words. Page-skeleton rule 9.
  */
-export function chapterLinkElsewhere(text) {
+export function chapterLinkElsewhere(text, items = [], filename = '', { chapters } = {}) {
+  const book = bookFor(filename);
+  const titles = chapterTitlesFor(filename, chapters);
+  const sectionLink = new RegExp(String.raw`\]\(${bookUrlPattern(book)}(\d\d)-[^/)]*/[^)]*\)`);
   const src = prose(text);
   const hits = [];
   const seen = new Set();
@@ -110,22 +127,24 @@ export function chapterLinkElsewhere(text) {
       if (seen.has(match.index)) continue;
       seen.add(match.index);
       const topic = match[1].replace(/,?\s*(?:of this text|in this text|of this book)\s*$/i, '').replace(/[\s,]+$/, '');
-      const named = chapterNamed(topic);
+      const named = chapterNamed(topic, titles);
       if (!named) continue;
       // The clause the reference stands in: a semicolon opens another (21.1's
       // Source note, "the source places … in the chapter on atoms, molecules,
       // and ions; it is in [Section 3.1 …](…)", says where the passage is).
       const clause = sentenceFrom(src, match.index + match[0].length).split(';')[0];
-      const link = /\]\(\/physical-sciences\/chemistry\/(\d\d)-[^/)]*\/[^)]*\)/.exec(clause);
+      const link = sectionLink.exec(clause);
       if (!link) continue;
       const landed = Number(link[1]);
       if (landed === named) continue;
-      if ([...stems(CHAPTER_TITLES[landed] ?? '')].some((stem) => stems(topic).has(stem))) continue;
+      // A chapter with no landing yet has no title to compare: it may be the one meant.
+      if (book !== CHEMISTRY && !titles[landed]) continue;
+      if ([...stems(titles[landed] ?? '')].some((stem) => stems(topic).has(stem))) continue;
       hits.push({
         index: match.index,
         named,
         landed,
-        message: `"${String(text).slice(match.index, match.index + match[0].length).replace(/\s+/g, ' ').trim()}" names chapter ${named} (${CHAPTER_TITLES[named]}), and the link after it goes to chapter ${landed} (${CHAPTER_TITLES[landed] ?? '?'}) — link the section of chapter ${named} the reference means, or, where the passage meant is in chapter ${landed}, a Source note that says the source places it in another chapter (page-skeleton rule 9)`,
+        message: `"${String(text).slice(match.index, match.index + match[0].length).replace(/\s+/g, ' ').trim()}" names chapter ${named} (${titles[named]}), and the link after it goes to chapter ${landed} (${titles[landed] ?? '?'}) — link the section of chapter ${named} the reference means, or, where the passage meant is in chapter ${landed}, a Source note that says the source places it in another chapter (page-skeleton rule 9)`,
       });
     }
   }
@@ -140,14 +159,15 @@ export function chapterLinkElsewhere(text) {
  * as `unresolvedReferences` reads every reference: a "Section N.M" in the
  * same sentence resolves it.
  */
-export function topicChapterWithoutSection(text) {
+export function topicChapterWithoutSection(text, items = [], filename = '', { chapters } = {}) {
+  const titles = chapterTitlesFor(filename, chapters);
   return unresolvedReferences(text, TOPIC_CHAPTER).map((hit) => {
     const topic = new RegExp(TOPIC_CHAPTER.source, 'i').exec(hit.written)?.[1] ?? '';
-    const named = chapterNamed(topic);
+    const named = chapterNamed(topic, titles);
     return {
       index: hit.index,
       named,
-      message: `"${hit.written}": a reference to another chapter names the section meant — a link, or "Section N.M Title" in plain text for a page not yet written, in the same sentence${named ? ` (the topic names chapter ${named}, ${CHAPTER_TITLES[named]})` : ''} (playbook page-skeleton rule 9)`,
+      message: `"${hit.written}": a reference to another chapter names the section meant — a link, or "Section N.M Title" in plain text for a page not yet written, in the same sentence${named ? ` (the topic names chapter ${named}, ${titles[named]})` : ''} (playbook page-skeleton rule 9)`,
     };
   });
 }
@@ -247,6 +267,12 @@ export function nuclearStepUnnamed(text, items) {
  * and says it prints the answer or the key — 21.3's "Appendix M, which the
  * body links, prints in its radium-226 row the answer to the radium-226
  * half-life exercise".
+ *
+ * The links, and the letters read, are the page's own book's (December 23,
+ * 2026, Physics 1 gate rulings): its `lookupLetters`, or, while the book
+ * profile names none, every appendix it has — the appendix's own `lookup:
+ * true` decides. On a Physics page a row's name may be four letters, or a
+ * capitalized three ("Moon", "Mars", "Sun" of the astronomical table).
  */
 const ELEMENT_NAME = new Map(loadElements().elements.map((element) => [element.symbol, element.name.toLowerCase()]));
 const ELEMENT_SYMBOL = new Map([...ELEMENT_NAME].map(([symbol, name]) => [name, symbol]));
@@ -278,7 +304,7 @@ const sameAsKey = (value, key) => {
   return Math.abs(value - key.value) <= 1e-12 * Math.abs(key.value);
 };
 /** An appendix's table rows: `{ line, names: [spelling], nuclides: Set, values: [number], cells }`. */
-export function appendixRows(page) {
+export function appendixRows(page, { shortNames = false } = {}) {
   const rows = [];
   String(page).split('\n').forEach((raw, i) => {
     if (!/^\s*\|/.test(raw) || /^\s*\|[\s|:-]+\|\s*$/.test(raw)) return;
@@ -295,7 +321,7 @@ export function appendixRows(page) {
       if (/^[A-Z][A-Za-z₀-₉⁰-⁹⁺⁻()[\]·]*$/.test(formula) && ((formula.match(/[A-Z]/g) ?? []).length >= 2 || /[₀-₉]/.test(formula))) names.push({ formula });
       else {
         const word = printed.split(/[,(]/)[0].trim();
-        if (/^\p{L}[\p{L}’' -]{4,}$/u.test(word)) names.push({ word });
+        if (/^\p{L}[\p{L}’' -]{4,}$/u.test(word) || (shortNames && /^(?:\p{L}{4}|\p{Lu}\p{Ll}{2})$/u.test(word))) names.push({ word });
       }
     }
     if (nuclides.size || names.length) rows.push({ line: i + 1, nuclides, names, values, cells });
@@ -311,23 +337,25 @@ const namesIn = (row, printedText, rawText) => {
     : new RegExp(`(?<![\\p{L}])${escapeRe(name.word)}(?![\\p{L}])`, 'iu').test(printedText)));
 };
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const LOOKUP_LINK = /\]\((\/physical-sciences\/chemistry\/appendices\/([a-z])-[^)#\s]*)[^)\s]*\)/g;
+const lookupLink = (book) => new RegExp(String.raw`\]\((${escapeRe(bookAppendixUrl(book))}([a-z])-[^)#\s]*)[^)\s]*\)`, 'g');
 
 /** Every reading: `{ item, letter, file, row, value }` — cleared ones with `disclosed: true`. */
 export function bodyLinkAppendixReading(text, items, filename = '', { read = (file) => readFileSync(file, 'utf8'), contentRoot } = {}) {
   if (/\/appendices\//.test(filename)) return [];
+  const book = bookFor(filename);
+  const letters = book.lookupLetters.length ? book.lookupLetters : book.appendixLetters;
   let body = String(text).replace(/^---\n[\s\S]*?\n---\n/, blankPreservingOffsets).replace(/<small>[\s\S]*?<\/small>/g, blankPreservingOffsets);
   for (const item of items) body = body.slice(0, item.index) + blankPreservingOffsets(body.slice(item.index, item.end)) + body.slice(item.end);
   const footer = /<small>[\s\S]*?\bChanges:([\s\S]*?)<\/small>/.exec(String(text))?.[1] ?? '';
   const appendices = new Map();
-  for (const m of body.matchAll(LOOKUP_LINK)) {
+  for (const m of body.matchAll(lookupLink(book))) {
     const letter = m[2].toUpperCase();
-    if (appendices.has(letter) || letter < 'C' || letter > 'M') continue;
-    const file = contentRoot ? linkedChemistryFile(m[1], contentRoot) : linkedChemistryFile(m[1]);
+    if (appendices.has(letter) || !letters.includes(letter)) continue;
+    const file = linkedBookFile(m[1], book, contentRoot ?? bookContentRoot(book));
     if (!file) continue;
     const page = read(file);
     if (!/^lookup:\s*true\s*$/m.test(page.split(/\n---\n/)[0])) continue;
-    appendices.set(letter, { file, rows: appendixRows(page) });
+    appendices.set(letter, { file, rows: appendixRows(page, { shortNames: book !== CHEMISTRY }) });
   }
   const out = [];
   for (const item of items.filter((i) => i.kind === 'fillin')) {
@@ -346,9 +374,11 @@ export function bodyLinkAppendixReading(text, items, filename = '', { read = (fi
   return out;
 }
 export function bodyLinkAppendixRowKey(text, items, filename = '', options = {}) {
+  const chemistry = bookFor(filename) === CHEMISTRY;
+  const thing = chemistry ? 'substance' : 'quantity or body';
   return bodyLinkAppendixReading(text, items, filename, options).filter((r) => !r.disclosed).map((r) => ({
     index: r.item.index,
-    message: `fillin (${String(r.item.params.question ?? '').slice(0, 50)}…): the body links Appendix ${r.letter}, which opens over the page, and its row at line ${r.row.line} (“${r.row.cells.join(' | ').slice(0, 60)}”) names this stem's substance and prints ${r.value}, the key to its figures — the learner reads the answer from the dialog; where the link and the item both stand, disclose it in a footer clause that names Appendix ${r.letter}, the row's substance, and the item, saying the row prints its answer (21.3's radium-226 clause)`,
+    message: `fillin (${String(r.item.params.question ?? '').slice(0, 50)}…): the body links Appendix ${r.letter}, which opens over the page, and its row at line ${r.row.line} (“${r.row.cells.join(' | ').slice(0, 60)}”) names this stem's ${thing} and prints ${r.value}, the key to its figures — the learner reads the answer from the dialog; where the link and the item both stand, disclose it in a footer clause that names Appendix ${r.letter}, the row's ${thing}, and the item, saying the row prints its answer${chemistry ? " (21.3's radium-226 clause)" : ''}`,
   }));
 }
 

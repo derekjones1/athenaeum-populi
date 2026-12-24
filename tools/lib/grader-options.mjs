@@ -5,10 +5,11 @@
  *
  *   checkAnswer(response, key, { mode, form, ...graderOptionsFor(file) })
  *
- * `realVariables` — a calculus book — gives `{ variables: 'real' }`: a
- * variable under a radical is not assumed nonnegative, and `|x|` for `x`
- * beside a radical is another function (assets/js/lib/math/check-answer.mjs,
- * `realVariables`). Every other book gives `{}`.
+ * `realVariables` — a calculus book, or a calculus-based one (Physics 1) —
+ * gives `{ variables: 'real' }`: a variable under a radical is not assumed
+ * nonnegative, and `|x|` for `x` beside a radical is another function
+ * (assets/js/lib/math/check-answer.mjs, `realVariables`). Every other book
+ * gives `{}`.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

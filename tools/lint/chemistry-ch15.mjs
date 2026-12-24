@@ -13,7 +13,7 @@
  */
 export function subInTextinQuestion(text, items) {
   return items.filter((item) => item.kind === 'textin' && /<sub>/i.test(String(item.params.question ?? '')))
-    .map((item) => ({ index: item.index, message: 'textin: its question holds an HTML <sub> — a text-in question is plain prose: write the constant plainly, as 13.2 writes "Kc" ("Ksp", "Kb")' }));
+    .map((item) => ({ index: item.index, message: 'textin: its question holds an HTML <sub> — a text-in question is plain prose: write the symbol plainly, its subscript on the line ("Kc", "v0")' }));
 }
 
 /*

@@ -83,6 +83,7 @@
  *     Source note (0 hits; 6.1's footer had said "outside the visible range")
  */
 import { bookKeyOf, blankPreservingOffsets, maskCode, mathSpans, shortcodes, SHORTCODE_PARAMS } from '../lib/content.mjs';
+import { bookProfileOf, sectionOfPage, subjectOf } from '../lib/books.mjs';
 import { strictTextProblems } from '../lib/katex.mjs';
 import { strayDollarHits } from './stray-dollar.mjs';
 import { exactPinHits, exactPinInScope } from './exact-pin.mjs';
@@ -126,6 +127,7 @@ import { LINK_LINTS, LINK_LINTS_ON } from './chemistry-links.mjs';
 import { DISPLAY_SIGN_LINTS, DISPLAY_SIGN_LINTS_ON } from './chemistry-display-sign.mjs';
 import { SOURCE_NOTE_LINTS, SOURCE_NOTE_LINTS_ON } from './chemistry-source-note.mjs';
 import { PAGE_LINTS, PAGE_LINTS_ON } from './chemistry-page.mjs';
+import { runsOnPhysics } from './physics-rulings.mjs';
 import { bareGreekMath, bareProportionality, chapterWithoutSection, bareSigmaPi, crowdedFractionRows, ungroupedNumberBeforeUnit, britishSpellingAndStraightApostrophes, italicOrbitalLetters, minusAsBond, minusAsGroupBond, overlappingRubricClauses, plainAnswerDisplays, straightApostrophes, greekOutsideMathInGradedItems } from './chemistry-notation.mjs';
 import {
   chapterLandingLinks, choiceSelfcheckStems, colourOutsideVisible, dashHyphens, dataFiguresNoteVariants, DATA_FIGURES_NOTE, italicDescriptiveSubscripts,
@@ -555,8 +557,12 @@ const BARE_SYMBOL = new RegExp(String.raw`([A-Z][a-z]?)(${SUBSCRIPT_DIGITS})?`, 
  * (none) are the gas and dilution laws and are left alone; so is a lone
  * `N_2` or `K_2`, which no rule can tell from a variable. Those are the
  * checker's to read on the rendered page.
+ *
+ * `bareRuns: false` leaves the bare runs unread: in a Physics book a run of
+ * capitals is a product of quantities, and `PV_1`, `F_1W`, and `K_1U` were
+ * all read as formulas (December 23, 2026, Physics 1 gate rulings).
  */
-export function handSetFormulas(tex) {
+export function handSetFormulas(tex, { bareRuns = true } = {}) {
   const hits = [];
   const outsideCe = blankCommandGroups(tex, ['ce', 'pu']);
   for (const re of [UPRIGHT_SYMBOL_WITH_COUNT, UPRIGHT_GROUP_WITH_COUNT]) {
@@ -564,6 +570,7 @@ export function handSetFormulas(tex) {
       if (ALL_ELEMENTS.has(m[1])) hits.push({ index: m.index, written: m[0], why: 'upright' });
     }
   }
+  if (!bareRuns) return hits.sort((a, b) => a.index - b.index);
   // Bare runs are read with every command group that sets text blanked, and
   // every remaining command name too (`\Delta H_2…` must not lend its letters).
   const bare = blankCommandGroups(outsideCe, ['text', 'textrm', 'mathrm', 'operatorname', 'textbf', 'textit', 'mathbf'])
@@ -725,7 +732,7 @@ function compoundUnitKey(answer) {
   const key = String(answer ?? '').trim();
   const unit = askedUnit(`Enter the value in ${key}.`);
   if (!unit) return null;
-  return key.includes('/') || unit.split(/[\s/]+/).filter(Boolean).length > 1 ? unit : null;
+  return key.includes('/') || unit.split(/[\s/·]+/).filter(Boolean).length > 1 ? unit : null;
 }
 
 /**
@@ -1032,6 +1039,67 @@ export function symbolValueUnit(tex) {
 // ---- the lint ----------------------------------------------------------------
 
 /**
+ * The registries of named Chemistry lints, each with the list of those that
+ * are on: what lintLeaks runs on a Chemistry page, and — for the names
+ * tools/lint/physics-rulings.mjs rules `on` — on a Physics page. Every lint
+ * takes `(text, items, filename)`. A function, not a constant: several of
+ * the lint modules import this one, so their registries are not yet bound
+ * when this module is evaluated first.
+ */
+export const chemistryLintRegistries = () => Object.freeze([
+  // The lints the readings of 12.3–12.4 asked for that are on (chemistry-ch12.mjs).
+  [CH12_LINTS, CH12_LINTS_ON],
+  // And those the 12.5–12.6 reading asked for (chemistry-ch12c.mjs).
+  [CH12C_LINTS, CH12C_LINTS_ON],
+  // And those the 12.7–13.2 readings asked for (chemistry-ch13.mjs).
+  [CH13_LINTS, CH13_LINTS_ON],
+  // And those the 13.3–13.4 readings asked for (chemistry-ch13b.mjs).
+  [CH13B_LINTS, CH13B_LINTS_ON],
+  // And chapter 14's: a logarithm's answer is not asked by `sig-figs` (chemistry-ch14.mjs).
+  [CH14_LINTS, CH14_LINTS_ON],
+  // And the end-of-page rules chapter 14's authors dropped, each behind its own switch (chemistry-ch14b.mjs).
+  [CH14B_LINTS, CH14B_LINTS_ON],
+  // And those the 14.3–14.7 readings asked for (chemistry-ch14c.mjs).
+  [CH14C_LINTS, CH14C_LINTS_ON],
+  // And those the 15.1–15.2 readings asked for (chemistry-ch15.mjs).
+  [CH15_LINTS, CH15_LINTS_ON],
+  // And those the 16.3–16.4 readings asked for (chemistry-ch16.mjs).
+  [CH16_LINTS, CH16_LINTS_ON],
+  // And those the chapter 17 readings asked for (chemistry-ch17.mjs).
+  [CH17_LINTS, CH17_LINTS_ON],
+  // And those the 17.5–17.7 readings asked for (chemistry-ch17b.mjs).
+  [CH17B_LINTS, CH17B_LINTS_ON],
+  // And the gate work deferred to chapter 18 (chemistry-ch18.mjs).
+  [CH18_LINTS, CH18_LINTS_ON],
+  // And those the 18.8–18.9 readings asked for (chemistry-ch18b.mjs).
+  [CH18B_LINTS, CH18B_LINTS_ON],
+  // And those the chapter 19 lessons asked for (chemistry-ch19.mjs).
+  [CH19_LINTS, CH19_LINTS_ON],
+  // And those the chapter 20 readings asked for (chemistry-ch20.mjs).
+  [CH20_LINTS, CH20_LINTS_ON],
+  // And those the chapter 21 readings asked for (chemistry-ch21.mjs).
+  [CH21_LINTS, CH21_LINTS_ON],
+  // And those the 21.5–21.6 readings asked for (chemistry-ch21b.mjs).
+  [CH21B_LINTS, CH21B_LINTS_ON],
+  // And those the 18–21 block's consolidation built from "Graded items" (chemistry-consolidation-c.mjs).
+  [CONSOLIDATION_C_LINTS, CONSOLIDATION_C_LINTS_ON],
+  // And those the 18–21 consolidation turned out of "Shape rows" (chemistry-consolidation-b.mjs).
+  [CONSOLIDATION_B_LINTS, CONSOLIDATION_B_LINTS_ON],
+  // And those the 18–21 consolidation turned out of "Exercises" (chemistry-consolidation-a.mjs).
+  [CONSOLIDATION_A_LINTS, CONSOLIDATION_A_LINTS_ON],
+  // And the one the 18–21 consolidation turned out of the run recipe (chemistry-consolidation-d.mjs).
+  [CONSOLIDATION_D_LINTS, CONSOLIDATION_D_LINTS_ON],
+  // And the footer's disclosure of a dead address and of the WebP figures (chemistry-links.mjs).
+  [LINK_LINTS, LINK_LINTS_ON],
+  // And a plus sign on every positive signed display (chemistry-display-sign.mjs).
+  [DISPLAY_SIGN_LINTS, DISPLAY_SIGN_LINTS_ON],
+  // And the templates of a corrected key's Source note (chemistry-source-note.mjs).
+  [SOURCE_NOTE_LINTS, SOURCE_NOTE_LINTS_ON],
+  // And the playbook rules a consolidation turned into gates (chemistry-page.mjs).
+  [PAGE_LINTS, PAGE_LINTS_ON],
+]);
+
+/**
  * Every `\ce{…}` in `tex` whose last character before its closing brace is a
  * period, comma, or semicolon, as `{ index, written, mark }` (index of the
  * `\ce`). Braces nest (`\ce{X_{(l)}}`), and a backslash escapes the next
@@ -1111,6 +1179,14 @@ export function lintLeaks(src, filename = '') {
   // Chemistry 2e: Unicode formulas in prose like the life sciences, and
   // `\ce{…}` for every formula inside math (docs/subjects/chemistry.md).
   const chemistry = book === 'physical-sciences/chemistry';
+  // University Physics Volume 1 (and Volumes 2 and 3 when pinned): the same
+  // page as Chemistry's, none of its chemical notation (tools/lib/books.mjs;
+  // each rule below was ruled for it, tools/lint/physics-rulings.mjs).
+  const physics = subjectOf(filename) === 'physics';
+  // A rule both books are held to asks `physical`; one about chemical
+  // notation or a chemistry item's field asks `chemistry` (the Physics 1
+  // gate rulings of December 23, 2026).
+  const physical = chemistry || physics;
   // Code examples and HTML comments are documentation, not authored content.
   const text = maskCode(src).replace(/<!--[\s\S]*?-->/g, blankPreservingOffsets);
 
@@ -1142,7 +1218,9 @@ export function lintLeaks(src, filename = '') {
   // beside five `H⁺`. Alt and longdesc text is held to the same form (it is
   // read aloud, which is the point); `accept` members are exempt because
   // they are what a learner types, and math spans are TeX.
-  if (lifeSciences || chemistry) {
+  // Physics is read with the life sciences' short element table: the whole
+  // table holds more symbols that are quantity letters too.
+  if (lifeSciences || physical) {
     const visible = notationText(src);
     // An abbreviation the page defines in parentheses after the name whose
     // initials it is — "glucose-6-phosphate (G6P)", "fructose-6-phosphate
@@ -1175,11 +1253,12 @@ export function lintLeaks(src, filename = '') {
   // the counts as subscripts, the charges as superscripts, and the reaction
   // arrows at their proper length from one plain spelling. handSetFormulas()
   // has the three hand spellings and what it deliberately does not flag.
-  if (chemistry) {
+  // On Physics only the two upright spellings are read.
+  if (physical) {
     for (const span of mathSpans(src, { maskCode: true })) {
       // `tex` starts after the opening delimiter: one `$` inline, two for display.
       const texStart = span.index + (span.display ? 2 : 1);
-      for (const hit of handSetFormulas(span.tex)) {
+      for (const hit of handSetFormulas(span.tex, { bareRuns: chemistry })) {
         const reason = hit.why === 'italic'
           ? 'math sets bare letters italic, as variables, so this prints as a product of them'
           : 'a formula spaced by hand never matches the ones mhchem sets beside it';
@@ -1199,13 +1278,13 @@ export function lintLeaks(src, filename = '') {
   // stacks, 17.5's "cell:" arrays) is a stacked display, not a sentence, and
   // keeps display math's form; read whole, it was refused with one "=" and
   // passed with two (the 17.5 gate run, December 4, 2026).
-  if (chemistry) {
+  if (physical) {
     for (const span of mathSpans(src, { maskCode: true })) {
       if (span.display || /\\begin\s*\{/.test(span.tex) || !symbolValueUnit(span.tex)) continue;
       const lineStart = src.lastIndexOf('\n', span.index) + 1;
       const param = /(\w+)="(?:[^"\\]|\\.)*$/.exec(src.slice(lineStart, span.index))?.[1];
       if (param === 'answerDisplay' || param === 'answer' || param === 'question') continue;
-      err(span.index, `\`$${span.tex.slice(0, 50)}$\` sets a symbol's value and unit inside inline math — in running text the symbol is math and the value and unit are prose: \`$q$ = −2.9 kJ\` (the minus sign U+2212)`);
+      err(span.index, `\`$${span.tex.slice(0, 50)}$\` sets a symbol's value and unit inside inline math — in running text the symbol is math and the value and unit are prose: \`${physics ? '$a$ = −9.8 m/s²' : '$q$ = −2.9 kJ'}\` (the minus sign U+2212)`);
     }
   }
 
@@ -1259,7 +1338,7 @@ export function lintLeaks(src, filename = '') {
   // as told, "4/3x" is 4/(3x) and graded wrong, and the sentence on only some
   // blanks says which ones are fractions. The math field draws what "/" makes.
   for (const item of items) {
-    if (!chemistry || item.kind !== 'fillin') continue;
+    if (!physical || item.kind !== 'fillin') continue;
     if (/^[+-]?(?:\\[td]?frac\{\d+\}\{\d+\})?\d*(?:\.\d+)?[a-z]$/.test(String(item.params.answer ?? '').trim())
       && /Type a fraction as 1\/2\./.test(String(item.params.question ?? ''))) {
       err(item.index, `${labelOf('fillin', item.params)}: its key is an expression in a variable, which no fraction sentence fits ("4/3x" is read as 4/(3x)) — remove "Type a fraction as 1/2."`);
@@ -1355,7 +1434,7 @@ export function lintLeaks(src, filename = '') {
       && !String(item.params.question ?? '').includes(CONFIGURATION_CLOSING)) {
       err(item.index, `${where}: an electron configuration's field has no typing guide — close the stem "${CONFIGURATION_CLOSING}"`);
     }
-    if (chemistry && item.params.answerForm === 'ordering'
+    if (physical && item.params.answerForm === 'ordering'
       && !String(item.params.question ?? '').includes(ORDERING_CLOSING)) {
       err(item.index, `${where}: an ordering's field has no typing guide — close the stem "${ORDERING_CLOSING}"`);
     }
@@ -1394,7 +1473,7 @@ export function lintLeaks(src, filename = '') {
       if (printed) err(item.index, `${where}: the stem prints the members as ${JSON.stringify(printed)}, in the key's order or its reverse — the stem answers the item: list the members alphabetically`);
     }
 
-    if (chemistry && item.params.answerForm === undefined) {
+    if (physical && item.params.answerForm === undefined) {
       const operator = [String(item.params.answer ?? ''), ...String(item.params.accept ?? '').split('|')]
         .find((member) => /[\/·×*°]/.test(member));
       if (operator) {
@@ -1411,7 +1490,7 @@ export function lintLeaks(src, filename = '') {
     // elimination, and nothing else in the group was graded. The
     // life-sciences books treat a heading-printed key as a preference (their
     // groups always hold keyed source items too); here it is the rule.
-    if (chemistry && inPractice(item.index)) {
+    if (physical && inPractice(item.index)) {
       const before = text.slice(0, item.index);
       const headings = [...before.matchAll(/^###[ \t]+(.+)$/gm)];
       const heading = headings.length ? headings[headings.length - 1] : null;
@@ -1616,7 +1695,7 @@ export function lintLeaks(src, filename = '') {
       err(item.index, `${labelOf('selfcheck', item.params)}: the hint restates ${covered.length} of its rubric clauses (${covered.map((c) => JSON.stringify(c)).join(', ')}) — a hint says WHERE to look (the subsection, paragraph, or figure), never the points the answer must make`);
       continue;
     }
-    if (!chemistry) continue;
+    if (!physical) continue;
     const hint = ` ${normalizeText(item.params.hint)} `;
     const copied = clauses.find((c) => {
       const folded = normalizeText(c);
@@ -1690,7 +1769,9 @@ export function lintLeaks(src, filename = '') {
   // (docs/subjects/chemistry.md listed them as "lints not yet written" until
   // November 16, 2026). The readings and their incidents are in
   // chemistry-readings.mjs, tools/lib/heat-ask.mjs, and tools/lib/item-units.mjs.
-  if (chemistry) {
+  // Physics is held to them too, but for the readings of a chemical label
+  // (the inner `chemistry` guards; December 23, 2026).
+  if (physical) {
     for (const item of items) {
       const question = String(item.params.question ?? '');
       const where = labelOf(item.kind, item.params);
@@ -1732,35 +1813,41 @@ export function lintLeaks(src, filename = '') {
     for (const hit of subsectionHintPrintsKey(items)) {
       err(hit.item.index, `${labelOf(hit.item.kind, hit.item.params)}: the hint names a subsection by the words of another item's key on this page (${JSON.stringify(hit.key)}, line ${lineOf(src, hit.keyItem.index)}) — name that subsection by its position ("the next-to-last subsection of the body"), never by its title`);
     }
-    for (const hit of subshellLabelSlips(text)) {
-      err(hit.index, `\`${hit.written}\` sets the shell number italic and the subshell letter upright — a subshell label with a variable shell number is one upright token, n included: \`${hit.upright}\` (\`$n$\` alone, the quantum number, stays math)`);
+    if (chemistry) {
+      for (const hit of subshellLabelSlips(text)) {
+        err(hit.index, `\`${hit.written}\` sets the shell number italic and the subshell letter upright — a subshell label with a variable shell number is one upright token, n included: \`${hit.upright}\` (\`$n$\` alone, the quantum number, stays math)`);
+      }
     }
     for (const span of mathSpans(src, { maskCode: true })) {
       const texStart = span.index + (span.display ? 2 : 1);
-      for (const hit of italicDescriptiveSubscripts(span.tex)) {
+      for (const hit of italicDescriptiveSubscripts(span.tex, { initial: chemistry })) {
         err(texStart + hit.index, `\`${hit.written}\` in \`$${span.tex.slice(0, 40)}$\` is an italic subscript — "final" and "initial" are words, and a descriptive subscript is upright: \`${hit.upright}\` (an index a sum runs over stays italic)`);
       }
     }
-    // Chapter 8's notation rulings (docs/subjects/chemistry.md "Notation";
-    // each measured on the whole book before it was turned on).
-    for (const hit of italicOrbitalLetters(text)) {
-      err(hit.index, `\`${hit.written}\` sets an orbital letter italic — an orbital, subshell, or hybridization label is upright Unicode in prose (\`2p\`, \`sp³d²\`, "an s orbital"), whatever the source italicizes; state symbols and axis letters keep their italics`);
+    if (chemistry) {
+      // Chapter 8's notation rulings (docs/subjects/chemistry.md "Notation";
+      // each measured on the whole book before it was turned on).
+      for (const hit of italicOrbitalLetters(text)) {
+        err(hit.index, `\`${hit.written}\` sets an orbital letter italic — an orbital, subshell, or hybridization label is upright Unicode in prose (\`2p\`, \`sp³d²\`, "an s orbital"), whatever the source italicizes; state symbols and axis letters keep their italics`);
+      }
+      for (const hit of bareGreekMath(text)) {
+        err(hit.index, `\`${hit.written}\` is a bare ${hit.letter} set as math outside a multiple choice or fill-in — write the letter (${hit.letter}) in the body, a caption, an alt, a text-in, or a self-check; math is for a multiple-choice or fill-in question, option, or hint (and the self-check that shares its stem), and for an orbital symbol with a subscript, superscript, or star`);
+      }
     }
-    for (const hit of bareGreekMath(text)) {
-      err(hit.index, `\`${hit.written}\` is a bare ${hit.letter} set as math outside a multiple choice or fill-in — write the letter (${hit.letter}) in the body, a caption, an alt, a text-in, or a self-check; math is for a multiple-choice or fill-in question, option, or hint (and the self-check that shares its stem), and for an orbital symbol with a subscript, superscript, or star`);
-    }
-    for (const hit of greekOutsideMathInGradedItems(text)) {
+    for (const hit of greekOutsideMathInGradedItems(text, { physics })) {
       err(hit.index, `"${hit.written}": the Greek letter ${hit.letter} stands outside math in a multiple choice or fill-in — set it as math, \`${hit.tex}\`, in the question, the options, the hint, and the key alike (a hyphenated prefix of a name, "α-amino acid", keeps the letter; a text-in, a self-check, and a sort-into-bins label take the letter itself; playbook "Notation")`);
     }
-    for (const hit of bareSigmaPi(text)) {
-      err(hit.index, `"${hit.written}": a bare ${hit.letter} names a bond or orbital in running prose — write it with its name, "${hit.name} (${hit.letter})" ("a sigma (σ) bond", "pi (π) bonding"); item text, alts and longdescs, math, and a label with a subscript, superscript, or star stay as they are (playbook "Notation", σ and π)`);
-    }
-    for (const hit of minusAsBond(text)) {
-      err(hit.index, `"${hit.written}" draws a bond with the minus sign U+2212 — a single bond between symbols is an en dash (H–C≡C–H)`);
-    }
-    // Chapter 10's reading (F3): 10.2 and 10.3 copied the source's "−OH".
-    for (const hit of minusAsGroupBond(text)) {
-      err(hit.index, `"${hit.written}" draws a group's bond with the minus sign U+2212 — the bond is an en dash: "${hit.dash}" (playbook "Notation"; a charge, a signed number, and a temperature keep the minus sign), and the footer says the source's minus sign was written as a dash`);
+    if (chemistry) {
+      for (const hit of bareSigmaPi(text)) {
+        err(hit.index, `"${hit.written}": a bare ${hit.letter} names a bond or orbital in running prose — write it with its name, "${hit.name} (${hit.letter})" ("a sigma (σ) bond", "pi (π) bonding"); item text, alts and longdescs, math, and a label with a subscript, superscript, or star stay as they are (playbook "Notation", σ and π)`);
+      }
+      for (const hit of minusAsBond(text)) {
+        err(hit.index, `"${hit.written}" draws a bond with the minus sign U+2212 — a single bond between symbols is an en dash (H–C≡C–H)`);
+      }
+      // Chapter 10's reading (F3): 10.2 and 10.3 copied the source's "−OH".
+      for (const hit of minusAsGroupBond(text)) {
+        err(hit.index, `"${hit.written}" draws a group's bond with the minus sign U+2212 — the bond is an en dash: "${hit.dash}" (playbook "Notation"; a charge, a signed number, and a temperature keep the minus sign), and the footer says the source's minus sign was written as a dash`);
+      }
     }
     for (const hit of britishSpellingAndStraightApostrophes(text).filter((one) => one.kind === 'spelling')) {
       err(hit.index, `"${hit.written}" — American spelling, the source's: labeled, color, gray (a word the source itself spells otherwise is quoted in curly quotation marks)`);
@@ -1794,11 +1881,11 @@ export function lintLeaks(src, filename = '') {
       err(hit.index, `"${hit.written}" is the source's hyphen where it means a dash — write "${hit.dash}" (an em dash between clauses, an en dash in a range), and say so in the footer`);
     }
     for (const hit of sourceNumberReferences(text)) {
-      err(hit.index, `"${hit.written}" is the source's number, and the site numbers no table or figure — name it by what it shows and where it is ("the table of specific heats of common substances in Section 5.1")`);
+      err(hit.index, `"${hit.written}" is the source's number, and the site numbers no table or figure — name it by what it shows and where it is (${physics ? '"the table of metric prefixes in Section 1.2"' : '"the table of specific heats of common substances in Section 5.1"'})`);
     }
     const sourceNotes = sourceNoteSpans(text);
     const quoted = sourceNotes.map((note) => note[0]).join('\n');
-    for (const figure of shortcodes(text, 'mediafigure')) {
+    if (chemistry) for (const figure of shortcodes(text, 'mediafigure')) {
       const description = [figure.params.alt, figure.params.longdesc, figure.inner].join('\n');
       for (const hit of miscountedConfigurations(description, quoted)) {
         const number = hit.number ? `, and ${hit.symbol} is element ${hit.number}` : '';
@@ -1830,7 +1917,9 @@ export function lintLeaks(src, filename = '') {
   // ---- Chemistry: what only reading the pilot's six pages together found ----
   // Each page had passed its own author and checker; these four shapes were
   // legal on any one page and wrong across them (November 9, 2026).
-  if (chemistry) {
+  // Physics is held to all but a formal charge, an oxidation state, an ion's
+  // charge, a molecule's geometry, and a rate law (December 23, 2026).
+  if (physical) {
     for (const item of items) {
       const question = String(item.params.question ?? '');
       const where = labelOf(item.kind, item.params);
@@ -1861,13 +1950,13 @@ export function lintLeaks(src, filename = '') {
       const closingSentence = question.split(/(?<=[.?!])\s+/).pop();
       // An item of an exercise that asks oxidation states AND formal charges
       // (8.2) is the closing's: an oxidation-state closing is read below.
-      if (wholeNumber && /\bformal charges?\b/i.test(question) && !/\boxidation (?:states?|numbers?)\b/i.test(closingSentence)) {
+      if (chemistry && wholeNumber && /\bformal charges?\b/i.test(question) && !/\boxidation (?:states?|numbers?)\b/i.test(closingSentence)) {
         const problem = signedClosingProblem(question, FORMAL_CHARGE_CLOSING);
         if (problem) err(item.index, `${where}: a formal charge — ${problem}`);
       }
       // …and an oxidation state (chapter 8): the gate holds each item to the
       // list its closing names where one answer gives both.
-      if (wholeNumber && /\boxidation (?:states?|numbers?)\b/i.test(closingSentence)) {
+      if (chemistry && wholeNumber && /\boxidation (?:states?|numbers?)\b/i.test(closingSentence)) {
         const problem = signedClosingProblem(question, OXIDATION_STATE_CLOSING);
         if (problem) err(item.index, `${where}: an oxidation state — ${problem}`);
       }
@@ -1875,7 +1964,7 @@ export function lintLeaks(src, filename = '') {
       // learner reads "as +2 or −2" beside an item keyed −2.
       // A charge (Derek, November 16, 2026): number first, its own closing
       // and its own token, each only with the other.
-      if (item.kind === 'fillin') {
+      if (chemistry && item.kind === 'fillin') {
         const form = String(item.params.answerForm ?? '');
         const isCharge = /(?:^|\s)charge(?:\s|$)/.test(form);
         const closes = question.trim().endsWith(CHARGE_CLOSING);
@@ -1907,7 +1996,7 @@ export function lintLeaks(src, filename = '') {
     // Two text-ins for one stem's electron-pair geometry and molecular
     // structure (7.6) come in the stem's order: the geometry first.
     const geometrySeen = new Map();
-    for (const item of items.filter((entry) => entry.kind === 'textin')) {
+    if (chemistry) for (const item of items.filter((entry) => entry.kind === 'textin')) {
       const question = String(item.params.question ?? '');
       const half = /\s*Enter the (electron-pair geometry|molecular structure)\.\s*$/.exec(question);
       if (!half) continue;
@@ -1936,9 +2025,10 @@ export function lintLeaks(src, filename = '') {
     // F2: a section page links a reference to another chapter to the
     // section meant, never to the chapter's landing (10.1's "[chapter on
     // chemical bonding and molecular geometry](/…/07-…/)").
-    if (/\/chemistry\/\d{2}-[^/]+\/\d{2}-[^/]+\.md$/.test(filename)) {
-      for (const hit of chapterLandingLinks(text)) {
-        err(hit.index, `the link [${hit.written}](${hit.target}) goes to a chapter's landing — resolve the reference to the section meant and link that section, "the chapter on thermochemistry ([Section 5.3 Enthalpy](…))" (playbook, page-skeleton rule 9)`);
+    // Page and link are both the page's own book's.
+    if (sectionOfPage(filename) !== null) {
+      for (const hit of chapterLandingLinks(text, bookProfileOf(filename))) {
+        err(hit.index, `the link [${hit.written}](${hit.target}) goes to a chapter's landing — resolve the reference to the section meant and link that section, ${physics ? '"the chapter on vectors ([Section 2.1 Scalars and Vectors](…))"' : '"the chapter on thermochemistry ([Section 5.3 Enthalpy](…))"'} (playbook, page-skeleton rule 9)`);
       }
     }
     // F6: the "figures from the data" Source note is chapter 9's sentence.
@@ -1970,63 +2060,23 @@ export function lintLeaks(src, filename = '') {
     for (const footer of text.matchAll(/<small>[\s\S]*?<\/small>/g)) {
       for (const { item, spelling } of keyed) {
         if (footerPrints(footer[0], spelling)) {
-          err(footer.index, `the footer prints ${JSON.stringify(spelling.text)}, the key of ${labelOf(item.kind, item.params)} — name an item by where it is or what it asks ("the Check Your Learning of the propane example"), never by its key`);
+          err(footer.index, `the footer prints ${JSON.stringify(spelling.text)}, the key of ${labelOf(item.kind, item.params)} — name an item by where it is or what it asks (${physics ? '"the Check Your Understanding on the hiker’s path"' : '"the Check Your Learning of the propane example"'}), never by its key`);
         }
       }
     }
+  }
+
+  // ---- Chemistry: the rate-law footer and the named lints -------------------
+  if (chemistry) {
     // A rate law the body prints keys a rate-law item, and the page cannot
     // move the body: the footer discloses it (`rateLawFooterHits`).
     for (const hit of rateLawFooterHits(text, items, { anywhere: RATE_LAW_ANYWHERE })) err(hit.index, hit.message);
-    // The lints the readings of 12.3–12.4 asked for that are on (chemistry-ch12.mjs).
-    for (const name of CH12_LINTS_ON) for (const hit of CH12_LINTS[name](text, items)) err(hit.index, hit.message);
-    // And those the 12.5–12.6 reading asked for (chemistry-ch12c.mjs).
-    for (const name of CH12C_LINTS_ON) for (const hit of CH12C_LINTS[name](text, items)) err(hit.index, hit.message);
-    // And those the 12.7–13.2 readings asked for (chemistry-ch13.mjs).
-    for (const name of CH13_LINTS_ON) for (const hit of CH13_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And those the 13.3–13.4 readings asked for (chemistry-ch13b.mjs).
-    for (const name of CH13B_LINTS_ON) for (const hit of CH13B_LINTS[name](text, items)) err(hit.index, hit.message);
-    // And chapter 14's: a logarithm's answer is not asked by `sig-figs` (chemistry-ch14.mjs).
-    for (const name of CH14_LINTS_ON) for (const hit of CH14_LINTS[name](text, items)) err(hit.index, hit.message);
-    // And the end-of-page rules chapter 14's authors dropped, each behind its own switch (chemistry-ch14b.mjs).
-    for (const name of CH14B_LINTS_ON) for (const hit of CH14B_LINTS[name](text, items)) err(hit.index, hit.message);
-    // And those the 14.3–14.7 readings asked for (chemistry-ch14c.mjs).
-    for (const name of CH14C_LINTS_ON) for (const hit of CH14C_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And those the 15.1–15.2 readings asked for (chemistry-ch15.mjs).
-    for (const name of CH15_LINTS_ON) for (const hit of CH15_LINTS[name](text, items)) err(hit.index, hit.message);
-    // And those the 16.3–16.4 readings asked for (chemistry-ch16.mjs).
-    for (const name of CH16_LINTS_ON) for (const hit of CH16_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And those the chapter 17 readings asked for (chemistry-ch17.mjs).
-    for (const name of CH17_LINTS_ON) for (const hit of CH17_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And those the 17.5–17.7 readings asked for (chemistry-ch17b.mjs).
-    for (const name of CH17B_LINTS_ON) for (const hit of CH17B_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And the gate work deferred to chapter 18 (chemistry-ch18.mjs).
-    for (const name of CH18_LINTS_ON) for (const hit of CH18_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And those the 18.8–18.9 readings asked for (chemistry-ch18b.mjs).
-    for (const name of CH18B_LINTS_ON) for (const hit of CH18B_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And those the chapter 19 lessons asked for (chemistry-ch19.mjs).
-    for (const name of CH19_LINTS_ON) for (const hit of CH19_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And those the chapter 20 readings asked for (chemistry-ch20.mjs).
-    for (const name of CH20_LINTS_ON) for (const hit of CH20_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And those the chapter 21 readings asked for (chemistry-ch21.mjs).
-    for (const name of CH21_LINTS_ON) for (const hit of CH21_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And those the 21.5–21.6 readings asked for (chemistry-ch21b.mjs).
-    for (const name of CH21B_LINTS_ON) for (const hit of CH21B_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And those the 18–21 block's consolidation built from "Graded items" (chemistry-consolidation-c.mjs).
-    for (const name of CONSOLIDATION_C_LINTS_ON) for (const hit of CONSOLIDATION_C_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And those the 18–21 consolidation turned out of "Shape rows" (chemistry-consolidation-b.mjs).
-    for (const name of CONSOLIDATION_B_LINTS_ON) for (const hit of CONSOLIDATION_B_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And those the 18–21 consolidation turned out of "Exercises" (chemistry-consolidation-a.mjs).
-    for (const name of CONSOLIDATION_A_LINTS_ON) for (const hit of CONSOLIDATION_A_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And the one the 18–21 consolidation turned out of the run recipe (chemistry-consolidation-d.mjs).
-    for (const name of CONSOLIDATION_D_LINTS_ON) for (const hit of CONSOLIDATION_D_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And the footer's disclosure of a dead address and of the WebP figures (chemistry-links.mjs).
-    for (const name of LINK_LINTS_ON) for (const hit of LINK_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And a plus sign on every positive signed display (chemistry-display-sign.mjs).
-    for (const name of DISPLAY_SIGN_LINTS_ON) for (const hit of DISPLAY_SIGN_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And the templates of a corrected key's Source note (chemistry-source-note.mjs).
-    for (const name of SOURCE_NOTE_LINTS_ON) for (const hit of SOURCE_NOTE_LINTS[name](text, items, filename)) err(hit.index, hit.message);
-    // And the playbook rules a consolidation turned into gates (chemistry-page.mjs).
-    for (const name of PAGE_LINTS_ON) for (const hit of PAGE_LINTS[name](text, items, filename)) err(hit.index, hit.message);
+    // The named lints of tools/lint/chemistry-*.mjs that are on (chemistryLintRegistries).
+    for (const [lints, on] of chemistryLintRegistries()) for (const name of on) for (const hit of lints[name](text, items, filename)) err(hit.index, hit.message);
+  }
+
+  // ---- Chemistry and Physics: a stem's units and the Key terms ---------------
+  if (physical) {
     // A unit inside a stem's math after a power of ten: "$1.00 \times
     // 10^{3}\ \text{kg}$" is read aloud as a product of the number and the
     // word (the stem's math is spoken whole). The unit goes outside the
@@ -2040,7 +2090,7 @@ export function lintLeaks(src, filename = '') {
           // The same for any value (chapter 5's ΔH): a symbol with its value
           // is the symbol in math and the value and unit in prose,
           // `$\Delta H^\circ$ = −314 kJ`, as `($d$ = 0.7134 g/mL)`.
-          err(item.index, `${labelOf(item.kind, item.params)}: the stem's math \`${span[1].slice(0, 50)}\` sets a unit after its value inside the math — a symbol with its value is the symbol in math and the value and unit in prose: \`$\\Delta H^\\circ$ = −314 kJ\``);
+          err(item.index, `${labelOf(item.kind, item.params)}: the stem's math \`${span[1].slice(0, 50)}\` sets a unit after its value inside the math — a symbol with its value is the symbol in math and the value and unit in prose: \`${physics ? '$a$ = −9.8 m/s²' : '$\\Delta H^\\circ$ = −314 kJ'}\``);
         }
       }
     }
@@ -2066,6 +2116,13 @@ export function lintLeaks(src, filename = '') {
     }
   }
 
+  // Physics: the named Chemistry lints ruled `on` for it (physics-rulings.mjs).
+  if (physics) {
+    for (const [lints, on] of chemistryLintRegistries()) {
+      for (const name of on) if (runsOnPhysics(name)) for (const hit of lints[name](text, items, filename)) err(hit.index, hit.message);
+    }
+  }
+
   // The 17.5–17.7 lints that read every book's page (chemistry-ch17b.mjs).
   for (const name of CH17B_LINTS_EVERY_BOOK) for (const hit of CH17B_LINTS[name](text, items, filename)) err(hit.index, hit.message);
 
@@ -2085,7 +2142,12 @@ export function lintLeaks(src, filename = '') {
       const bullet = /^- \*\*(.+?)\*\*([^\n—]*?)\s*—/.exec(text.slice(hit.index));
       err(hit.index, `Key terms: ${JSON.stringify(bullet[0].slice(0, 60))} sets ${JSON.stringify(bullet[2].trim())} between the headword and the dash — set it where the book's Glossary entry does: inside the bold when the glossary's headword prints it (\`- **${bullet[1]} ${bullet[2].trim()}** — …\`, an abbreviation or a second name), after the dash when the glossary prints it before the definition (\`- **algae** — (singular: alga) …\`)`);
     }
-    const COUNT =/^(?:\d+|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/;
+  }
+
+  // ---- a multiple-choice hint that prints the keyed option --------------------
+  // The life sciences and, since December 23, 2026, Physics.
+  if (lifeSciences || physics) {
+    const COUNT = /^(?:\d+|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/;
     for (const item of items) {
       if (item.kind !== 'multiplechoice' || item.params.mode === 'graph' || !item.closed) continue;
       const key = normalizeText((item.params.answer || '').replace(/\.$/, ''));
@@ -2107,6 +2169,8 @@ export function lintLeaks(src, filename = '') {
   }
   if (!chemistry) {
     for (const hit of footerExpressionKeyHits(text, items)) {
+      // Physics' measured keys are the rule's above: one footer, one report.
+      if (physics && footerKeySpellings(hit.item).some((spelling) => footerPrints(text.slice(hit.index).split('</small>')[0], spelling))) continue;
       err(hit.index, `the footer prints ${JSON.stringify(hit.printed)}, the key of ${labelOf(hit.item.kind, hit.item.params)} (line ${lineOf(src, hit.item.index)}) — name an item by where it is or what it asks, never by its key`);
     }
   }
@@ -2157,7 +2221,7 @@ export function lintLeaks(src, filename = '') {
   // `UPRIGHT_VARIABLE_SCOPES` (December 23, 2026; docs/subjects/math.md,
   // "Static figures").
   if (uprightVariableInScope(filename)) {
-    for (const hit of figureUprightHits(src)) {
+    for (const hit of figureUprightHits(src, { physics })) {
       err(hit.index, `figure label ${JSON.stringify(hit.text)}: ${hit.letters.join(', ')} would print upright — a variable is italic: "italic": true on the entry, or \\\\mathit{…} round the letter where the label holds words or the entry takes no italic key; a vector's name is \\\\mathbf{…}`);
     }
   }

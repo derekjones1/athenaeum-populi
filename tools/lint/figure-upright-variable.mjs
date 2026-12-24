@@ -16,6 +16,13 @@
  * "a", a panel's letter `(a)`, a region's type (`Type I`), and π, a constant,
  * which stands upright in a tick's number.
  *
+ * On a Physics page (`{ physics: true }`; December 23, 2026, Physics 1 gate
+ * rulings) three more are not variables: any unit after a number and a space
+ * (`5 J`, `F = 3 N`, `9.8 m/s²`), any unit that fills the parentheses of an
+ * axis title (`Force (N)`, `v (m/s)`, `Torque (N·m)`), and the capital that
+ * names an object or a point (`Block A`, `point P`, `A to B`). The calculus
+ * books keep the narrower reading: their `T`, `C`, and `J` are variables.
+ *
  * `uprightVariables` reads one label; `figureUprightHits` reads a page.
  * `classifyLabel` is the reading itself, which the pass of December 23, 2026
  * used to write the marks, so the pass and the lint cannot disagree.
@@ -23,7 +30,7 @@
 import { blankPreservingOffsets, maskCode, shortcodes } from '../lib/content.mjs';
 
 /** The pages the lint is an error on; add another by its path. */
-export const UPRIGHT_VARIABLE_SCOPES = ['content/math/calculus-volume-'];
+export const UPRIGHT_VARIABLE_SCOPES = ['content/math/calculus-volume-', 'content/physical-sciences/physics-'];
 export const uprightVariableInScope = (filename) => UPRIGHT_VARIABLE_SCOPES.some((scope) => String(filename ?? '').replace(/\\/g, '/').includes(scope));
 
 const FUNCTIONS = new Set('arcsin arccos arctan sinh cosh tanh sech csch coth sin cos tan cot sec csc ln log exp lim max min det curl div proj'.split(' '));
@@ -32,6 +39,30 @@ const RAISED = 'ᵢⱼₙᵤᵗˣᶿⁿ'; // letters set as Unicode scripts
 const GREEK = 'α-ορ-ωϕ'; // small Greek but π
 const TOKEN = new RegExp(`\\\\math(?:bf|it)\\{[^}]*\\}|\\\\frac|[A-Za-z]+(?:[‐’'][A-Za-z]+)*[${RAISED}]*|[${GREEK}]\\p{M}*[${RAISED}]*|[${RAISED}]+|[^]`, 'gu');
 const LETTER = new RegExp(`^[${GREEK}${RAISED}]`, 'u');
+
+// Physics' units. The farad and the henry are left out: after a number an
+// `F` or an `H` of Volume 1 is a force or a height.
+const POWER = '[⁻²³¹]*';
+const UNIT = `(?:[kMGmcnµμ]?(?:Pa|Hz|eV|[mgsNJWVCAK])|T|L|h|min|rad|rev|mi|ft|lb|hp|atm|dB)${POWER}`;
+const UNIT_RUN = `(?:${UNIT}[·/])*`;
+const AFTER_NUMBER = new RegExp(`\\d[\\d.,⁰¹²³⁴-⁹⁻]*[ \u00a0\u202f]${UNIT_RUN}$`, 'u');
+const IN_PARENTHESES = [new RegExp(`\\S \\(${UNIT_RUN}$`, 'u'), new RegExp(`^${POWER}(?:[·/]${UNIT})*\\)`, 'u')];
+const ONE_UNIT = new RegExp(`^${UNIT}$`, 'u');
+// What a capital letter after it names. Left out: "mass M", "force F", "rope T"
+// and their like, where the letter is a quantity.
+const OBJECTS = 'block box crate cart car train truck ball puck particle object body person student player boat ship satellite star planet point'
+  .split(' ').map((noun) => `[${noun[0].toUpperCase()}${noun[0]}]${noun.slice(1)}`).join('|');
+const NAMED_OBJECT = new RegExp(`\\b(?:${OBJECTS})(?:e?s)? (?:[A-Z](?:, and|, or|,| and| or| to) )*$`);
+
+/** Does the single letter `w` of a Physics label stand for a unit, or name an object or a point? */
+function isPhysicsName(w, before, after) {
+  if (ONE_UNIT.test(w)) {
+    if (AFTER_NUMBER.test(before) && !/^[\p{L}\p{Nd}₀-₉]/u.test(after)) return true;
+    if (IN_PARENTHESES[0].test(before) && IN_PARENTHESES[1].test(after)) return true;
+  }
+  if (!/^[A-Z]$/.test(w)) return false;
+  return NAMED_OBJECT.test(before) || /^ to [A-Z](?![A-Za-z])/.test(after) || /(?<![A-Za-z])[A-Z] to $/.test(before);
+}
 
 /** Does the single letter `w` stand for something other than a variable here? */
 function isNotVariable(w, before, after) {
@@ -50,7 +81,7 @@ function isNotVariable(w, before, after) {
  * A label cut into `[kind, text]` parts: `variable`, `vector` (a name in
  * `vectors`), `mark` (a run already marked), `function`, `word`, or `other`.
  */
-export function classifyLabel(text, vectors = new Set()) {
+export function classifyLabel(text, vectors = new Set(), { physics = false } = {}) {
   const s = String(text ?? '');
   const parts = [];
   for (const { 0: t, index } of s.matchAll(TOKEN)) {
@@ -69,14 +100,14 @@ export function classifyLabel(text, vectors = new Set()) {
     else if (word[1] === 'Acos') parts.push(['variable', 'A'], ['function', 'cos']);
     else if (vectors.has('i') && /^[xy][ij]$/.test(t)) parts.push(['variable', t[0]], ['vector', t[1]]);
     else if (PRODUCTS.has(word[1])) parts.push(['variable', t]);
-    else if (word[1].length === 1 && !isNotVariable(word[1], before, after)) parts.push(['variable', t]);
+    else if (word[1].length === 1 && !isNotVariable(word[1], before, after) && !(physics && t === word[1] && isPhysicsName(t, before, after))) parts.push(['variable', t]);
     else parts.push(['word', t]);
   }
   return parts;
 }
 
 /** The variables of an upright label that no mark slants or sets bold. */
-export const uprightVariables = (text) => classifyLabel(text).filter(([kind]) => kind === 'variable').map(([, t]) => t);
+export const uprightVariables = (text, options) => classifyLabel(text, undefined, options).filter(([kind]) => kind === 'variable').map(([, t]) => t);
 
 /** Is this entry's label drawn italic or bold as a whole? The engine's own defaults, by the list the entry stands in. */
 function drawnStyled(entry, path, kind) {
@@ -103,8 +134,8 @@ export function uprightLabels(spec, kind) {
   return out;
 }
 
-/** `[{ index, text, letters }]`, one per label of the page with an upright variable. */
-export function figureUprightHits(src) {
+/** `[{ index, text, letters }]`, one per label of the page with an upright variable. `options.physics` takes Physics' reading. */
+export function figureUprightHits(src, options) {
   const text = maskCode(src).replace(/<!--[\s\S]*?-->/g, blankPreservingOffsets);
   const bodies = [];
   for (const { params, inner, index, open, openIndex, closed } of shortcodes(text, 'apfigure')) {
@@ -124,7 +155,7 @@ export function figureUprightHits(src) {
     let spec;
     try { spec = JSON.parse(body); } catch { continue; } // lints.mjs names bad JSON
     for (const { label } of uprightLabels(spec, kind ?? spec.kind ?? spec.type ?? 'graph')) {
-      const letters = uprightVariables(label);
+      const letters = uprightVariables(label, options);
       if (!letters.length) continue;
       const at = body.indexOf(JSON.stringify(label));
       hits.push({ index: at >= 0 ? start + at : index, text: label, letters: [...new Set(letters)] });

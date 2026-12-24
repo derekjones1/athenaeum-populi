@@ -32,7 +32,8 @@ decides and fixes. Your scope is the last section of this file's sibling,
   `/Users/derek/athenaeum-populi/sources/openstax/osbooks-chemistry-bundle/modules/<mid>/index.cnxml`
   (3.3 is `m68703`; the section→module map is
   `data/openstax/source-map.json`). Open it when you need to see what the
-  source prints. The PDF is `sources/chemistry-2e_-_WEB.pdf`.
+  source prints. The PDF is
+  `sources/Physical Science/chemistry-2e_-_WEB.pdf`.
 
 ## What counts as a finding
 

@@ -42,8 +42,8 @@ const MODULE = cnxml(
 const units = keyedUnits(MODULE);
 const unit = (id) => units.find((candidate) => candidate.id === id);
 
-test('Chemistry is the keyed-only book', () => {
-  assert.deepEqual([...KEYED_ONLY_BOOKS], ['chemistry']);
+test('Chemistry and Physics 1 are the keyed-only books', () => {
+  assert.deepEqual([...KEYED_ONLY_BOOKS], ['chemistry', 'physics-1']);
 });
 
 test('keyedUnits reads each exercise part and each Check Your Learning with its own answer segment', () => {

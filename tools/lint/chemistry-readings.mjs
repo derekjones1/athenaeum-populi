@@ -25,6 +25,7 @@
  * item-units.mjs): the run-facts screen shares the first.
  */
 import { blankPreservingOffsets, shortcodes } from '../lib/content.mjs';
+import { appendixLetterClass, BOOK_PROFILES, bookUrlPattern } from '../lib/books.mjs';
 import { loadElements } from '../lib/elements.mjs';
 import { readConfiguration } from '../../assets/js/lib/text/check-config.mjs';
 
@@ -129,14 +130,19 @@ export function subshellLabelSlips(text) {
  * 6.3 upright). A subscript that is itself a variable stays italic, so `_i`
  * passes in a span that sums or multiplies over it (`\sum_i`). Returns
  * `[{ index, written, upright }]`, offsets within `tex`.
+ *
+ * `initial: false` reads the `f` alone. Physics takes that half: its source
+ * writes `i` for "initial" and for the i-th particle (`m_i v_i`, `x_i`, and
+ * `\sum F_i` with no index on the sum), which a pattern cannot tell apart,
+ * so the `i` is the checker's (December 23, 2026, Physics 1 gate rulings).
  */
-export function italicDescriptiveSubscripts(tex) {
+export function italicDescriptiveSubscripts(tex, { initial = true } = {}) {
   const source = String(tex);
   const indexed = /\\(?:sum|prod)\s*(?:\\limits\s*)?_\s*\{?\s*i\b/.test(source);
   const hits = [];
   for (const match of source.matchAll(/_\s*(?:\{\s*([fi])\s*(?=[,}])|([fi])(?![A-Za-z\\{]))/g)) {
     const letter = match[1] || match[2];
-    if (letter === 'i' && indexed) continue;
+    if (letter === 'i' && (indexed || !initial)) continue;
     hits.push({ index: match.index, written: match[0].replace(/\s+/g, ''), upright: `_\\text{${letter}}` });
   }
   return hits;
@@ -146,7 +152,9 @@ export function italicDescriptiveSubscripts(tex) {
 
 // Words no compound ends with: after a hyphen they open a new clause.
 const CLAUSE_OPENERS = 'they|it|we|he|she|these|those|this|that|there|which|but|its|their|because|although|however';
-const UNIT = '(?:[kMGmnµμc]?(?:Hz|m|g|L|J|K|s|Pa|eV|W|V|mol)|°C|°F|%|nm|pm|atm|torr|bar|ppm|ppb|kJ|kcal|cal|amu|Å)';
+// N, the rates, and the angle and time units joined on December 23, 2026
+// (Physics 1 gate rulings: "3-5 N" and "5 km/h-10 km/h" were read as compounds).
+const UNIT = '(?:km/h|mi/h|m/s|rad/s|[kMGmnµμc]?(?:Hz|m|g|L|J|K|s|Pa|eV|W|V|mol|N)|°C|°F|%|nm|pm|atm|torr|bar|ppm|ppb|kJ|kcal|cal|amu|Å|rad|rev|min|h|ft|mi|lb)';
 
 /**
  * The source prints a hyphen where it means a dash ("travel with the
@@ -331,7 +339,7 @@ export function choiceSelfcheckStems(text) {
 }
 
 /**
- * A Markdown link from a Chemistry section page to a chapter landing
+ * A Markdown link from a section page to a chapter landing of its own book
  * (`/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/`,
  * no section segment; F2, chapter 10). A reference to another chapter is
  * resolved to the section meant and linked there, as a section reference is
@@ -341,13 +349,15 @@ export function choiceSelfcheckStems(text) {
  * figure is on the landing and nowhere else (7.3's "the opening figure of
  * [Chapter 7 …]", 8.4's "[photograph of liquid oxygen …] that opens this
  * chapter"), so the landing is the right target; the sentence says so
- * within 60 characters of the link. Returns `[{ index, written, target }]`.
+ * within 60 characters of the link. `book` is the page's profile
+ * (tools/lib/books.mjs). Returns `[{ index, written, target }]`.
  */
 const OPENING_FIGURE = /\bopening (?:figure|photograph|image)\b|\bopens (?:this|the|that) chapter\b/i;
 
-export function chapterLandingLinks(text) {
+export function chapterLandingLinks(text, book = BOOK_PROFILES['physical-sciences/chemistry']) {
   const visible = String(text).replace(/<small>[\s\S]*?<\/small>/g, blankPreservingOffsets);
-  return [...visible.matchAll(/\[([^\]\n]*)\]\((\/physical-sciences\/chemistry\/\d{2}-[a-z0-9-]+\/?)(?:#[^)\s]*)?\)/g)]
+  const landing = new RegExp(String.raw`\[([^\]\n]*)\]\((${bookUrlPattern(book)}\d{2}-[a-z0-9-]+/?)(?:#[^)\s]*)?\)`, 'g');
+  return [...visible.matchAll(landing)]
     .filter((match) => !OPENING_FIGURE.test(visible.slice(Math.max(0, match.index - 60), match.index + match[0].length + 40)))
     .map((match) => ({ index: match.index, written: match[1], target: match[2] }));
 }
@@ -377,15 +387,18 @@ export function dataFiguresNoteVariants(text) {
  * Items whose hint names an appendix ("Appendix E") while the question
  * holds no link to that appendix's page (F1, chapter 10; a measurement, not
  * a lint): `[{ index, kind, appendix, linksOther }]`. `linksOther` lists the
- * appendices the question does link.
+ * appendices the question does link. The path and the letters are those of
+ * `book`, the page's profile (tools/lib/books.mjs).
  */
-export function hintAppendixUnlinked(text) {
+export function hintAppendixUnlinked(text, book = BOOK_PROFILES['physical-sciences/chemistry']) {
+  const link = new RegExp(String.raw`\]\(${bookUrlPattern(book)}appendices/([${appendixLetterClass(book, { lower: true })}])-`, 'g');
+  const name = new RegExp(String.raw`\bAppendix ([${appendixLetterClass(book)}])\b`, 'g');
   const hits = [];
   for (const kind of PAIR_KINDS) {
     for (const sc of shortcodes(String(text), kind)) {
       const question = String(sc.params.question ?? '');
-      const linked = new Set([...question.matchAll(/\]\(\/physical-sciences\/chemistry\/appendices\/([a-m])-/g)].map((match) => match[1].toUpperCase()));
-      const named = new Set([...String(sc.params.hint ?? '').matchAll(/\bAppendix ([A-M])\b/g)].map((match) => match[1]));
+      const linked = new Set([...question.matchAll(link)].map((match) => match[1].toUpperCase()));
+      const named = new Set([...String(sc.params.hint ?? '').matchAll(name)].map((match) => match[1]));
       for (const appendix of named) {
         if (!linked.has(appendix)) hits.push({ index: sc.index, kind, appendix, linksOther: [...linked] });
       }

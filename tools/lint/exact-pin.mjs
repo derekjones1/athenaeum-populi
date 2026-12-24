@@ -12,7 +12,7 @@
 import { blankPreservingOffsets, maskCode, shortcodes } from '../lib/content.mjs';
 
 /** The books the lint is an error on; add another by its path. */
-export const EXACT_PIN_SCOPES = ['content/math/calculus-volume-1/', 'content/math/calculus-volume-2/', 'content/math/calculus-volume-3/'];
+export const EXACT_PIN_SCOPES = ['content/math/calculus-volume-1/', 'content/math/calculus-volume-2/', 'content/math/calculus-volume-3/', 'content/physical-sciences/physics-'];
 export const exactPinInScope = (filename) => EXACT_PIN_SCOPES.some((scope) => String(filename ?? '').replace(/\\/g, '/').includes(scope));
 
 const gcd = (a, b) => (b === 0n ? a : gcd(b, a % b));

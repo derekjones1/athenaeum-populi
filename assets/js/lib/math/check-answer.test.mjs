@@ -8400,6 +8400,67 @@ test('a right vector with a unit after it is told to drop the unit', () => {
   ]);
 });
 
+test('a measured vector: significant figures per component, a zero component exact, an SI unit after it (Physics 1 pilot shapes)', () => {
+  const R = String.raw;
+  const two = { form: 'sig-figs:2 last-digit:0' };
+  const fly = R`\langle -5.0,-3.0\rangle`;
+  const along = R`\langle -20,0\rangle`;
+  gradesAs([
+    // Section 2.2's "D = (−5.0 î − 3.0 ĵ) cm": each component at the key's figures.
+    ...['<-5.0,-3.0>', '-5.0i-3.0j', R`-5.0\hat{i}-3.0\hat{j}`, R`-5.0\hat{\mathbf{i}}-3.0\hat{\mathbf{j}}`, '-3.0j-5.0i'].map((typed) => [typed, fly, two, 'correct']),
+    ['<-5,-3>', fly, two, 'form'],
+    ['-5i-3j', fly, two, 'form'],
+    ['<-5.0,-3.1>', fly, two, 'incorrect'],
+    ['<-5.0,-3.1>', fly, { form: 'sig-figs:2 last-digit:1' }, 'correct'],
+    ['-5.0i-3.0j', fly, { form: 'unit-vector-form sig-figs:2 last-digit:0' }, 'correct'],
+    ['<-5.0,-3.0>', fly, { form: 'unit-vector-form sig-figs:2 last-digit:0' }, 'form'],
+    // "D = (−20 m) î": a zero shows no significant figures, and the key
+    // answered `form` to itself. The zero component is exact.
+    ...['<-20,0>', '-20i', R`-20\hat{i}`, '-20i+0j', '<-20,0.0>', R`<-2.0\times10^1,0>`].map((typed) => [typed, along, two, 'correct']),
+    ['<-20.0,0>', along, two, 'form'],
+    ['<-21,0>', along, two, 'incorrect'],
+    ['<-20,0.1>', along, two, 'incorrect'],
+    ['<-20,1>', along, { form: 'sig-figs:2 last-digit:1' }, 'incorrect'],
+    ['<0,-20>', along, two, 'incorrect'],
+    ['(-20,0)', along, two, 'form'],
+    ['<3.9,3.1,0>', R`\langle 3.8,3.2,0\rangle`, { form: 'sig-figs:2 last-digit:1' }, 'correct'],
+    ['<4.0,3.2,0>', R`\langle 3.8,3.2,0\rangle`, { form: 'sig-figs:2 last-digit:1' }, 'incorrect'],
+    // The allowance holds in either writing.
+    ...['<3.8,3.3>', '3.8i+3.3j', R`3.7\hat{i}+3.2\hat{j}`, '3.9i+3.1j'].map((typed) => [typed, R`\langle 3.8,3.2\rangle`, { form: 'sig-figs:2 last-digit:1' }, 'correct']),
+    ...['<3.8,3.4>', '3.8i+3.4j', '4.0i+3.2j'].map((typed) => [typed, R`\langle 3.8,3.2\rangle`, { form: 'sig-figs:2 last-digit:1' }, 'incorrect']),
+    ['3.8i+3.3j', R`\langle 3.8,3.2\rangle`, { form: 'sig-figs:2 last-digit:0' }, 'incorrect'],
+    ['3.80i+3.3j', R`\langle 3.8,3.2\rangle`, { form: 'sig-figs:2 last-digit:1' }, 'form'],
+    ['-21i', along, { form: 'sig-figs:2 last-digit:1' }, 'correct'],
+    ['-21i+1j', along, { form: 'sig-figs:2 last-digit:1' }, 'incorrect'],
+    // A bare SI symbol after the vector, as the field leaves a typed one, and
+    // a unit that opens with k (the k of `km` is no basis vector).
+    ...['(-5.0i-3.0j)N', R`(-5.0\hat{i}-3.0\hat{j}) N`, '<-5.0,-3.0> m', '<-5.0,-3.0> m/s^2', R`<-5.0,-3.0>\frac{m}{s^2}`, '<-5.0,-3.0> kg m/s',
+      R`<-5.0,-3.0> N\cdot s`, '<-5.0,-3.0> km', '<-5.0,-3.0>km', '(-5.0i-3.0j)km', '<-5.0,-3.0> kg', '<-5.0,-3.0> kN', '(-5.0i-3.0j)cm'].map((typed) => [typed, fly, two, 'unit']),
+    ...['(-20i) m', '-20i m', '-20im'].map((typed) => [typed, along, two, 'unit']),
+    ['<-5.0,-3.1> N', fly, two, 'incorrect'],
+    // A letter the key has is a letter: no unit is read where the vector grades as typed.
+    ['3mi-4mj', R`\langle 3m,-4m\rangle`, {}, 'correct'],
+    ['<3s,-4>', R`\langle 3t,-4\rangle`, {}, 'incorrect'],
+    ['3i-4j+2k', R`\langle 3,-4,2\rangle`, { form: 'decimal' }, 'correct'],
+  ]);
+});
+
+test('measuredKeyProblem: a vector in angle brackets may be measured, component by component', () => {
+  const R = String.raw;
+  assert.equal(measuredKeyProblem(R`\langle -5.0,-3.0\rangle`, 'sig-figs:2 last-digit:0'), null);
+  assert.equal(measuredKeyProblem(R`\langle -20,0\rangle`, 'sig-figs:2 last-digit:0'), null, 'a zero component is exact');
+  assert.equal(measuredKeyProblem(R`\langle 0,0,4.8\times10^{-15}\rangle`, 'sig-figs:2 last-digit:0 scientific-notation'), null);
+  assert.equal(measuredKeyProblem(R`\langle 8.66,5.00\rangle`, 'unit-vector-form sig-figs:3 last-digit:1'), null);
+  assert.match(measuredKeyProblem(R`\langle 0,0\rangle`, 'sig-figs:2 last-digit:0'), /zero vector shows no significant figures/);
+  assert.match(measuredKeyProblem(R`\langle -20,0.0\rangle`, 'sig-figs:2 last-digit:0'), /written as a bare `0`/);
+  assert.match(measuredKeyProblem(R`\langle 3t,-4.0\rangle`, 'sig-figs:2 last-digit:0'), /every component is one number/);
+  assert.match(measuredKeyProblem(R`\langle 3.0,-4.0\rangle`, 'sig-figs:2'), /exactly one `sig-figs:<n>` and one `last-digit:<k>` together/);
+  // A point, a list, and an i, j, k key are still refused: none is measured per member.
+  assert.match(measuredKeyProblem('(1.2,3.4)', 'sig-figs:2 last-digit:1'), /grades ONE nonzero number/);
+  assert.match(measuredKeyProblem('5371,3239', 'sig-figs:4 last-digit:0'), /grades ONE nonzero number/);
+  assert.match(measuredKeyProblem(R`-5.0\mathbf{i}-3.0\mathbf{j}`, 'unit-vector-form sig-figs:2 last-digit:0'), /grades ONE nonzero number/);
+});
+
 test('a divergence, curl or Laplacian of an expression is a label', () => {
   const R = String.raw;
   const scalar = [R`\operatorname{div}(\mathbf{F}\times\mathbf{G})`, R`\nabla\cdot(\mathbf{F}\times\mathbf{G})`, R`\nabla\cdot\left(\mathbf F\times\mathbf G\right)`,

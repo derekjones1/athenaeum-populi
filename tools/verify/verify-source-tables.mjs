@@ -15,15 +15,18 @@
  * requires each source row to be a page row, in order, cell for cell.
  *
  * Cells are compared as skeletons (tools/lib/source-tables.mjs): the
- * characters with the typesetting taken away, so `10<sup>−27</sup>` matches
- * `$10^{-27}$`. A page cell that is not math is also compared with its sub-
- * and superscript runs marked, so `Al³⁺` cannot stand for `Al₃₊`.
+ * characters with the typesetting taken away and every raised or lowered one
+ * marked, so `10<sup>−27</sup>` matches `$10^{-27}$`, while `1024` cannot
+ * stand for `10²⁴`, nor `Al₃₊` for `Al³⁺`. (Until December 23, 2026 a math
+ * cell was read without its `^` and `_`: a changed digit or sign of an
+ * exponent failed, `10^{24}` typed `1024` did not.)
  *
  * What a page may do to a source table, and how the tool follows it
  * (docs/subjects/chemistry.md "Appendices"):
  *   - a cell a `morerows` span carries down is repeated on each row;
  *   - a cell the source breaks across lines is one row per line, the row's
- *     other cells repeated;
+ *     other cells repeated, or one cell that keeps the lines, broken by
+ *     `<br>` or an `aligned` row (Physics Appendix C's Planck constant);
  *   - a full-width group row is a row whose only filled cell is the group;
  *   - a table the print folds into side-by-side column sets is one list
  *     (`unfold` below), in the page's own order when the print's order is
@@ -64,7 +67,9 @@ const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url))
 /**
  * Per-module reading notes, keyed "<bundle>:<moduleId>".
  *
- * `deviations` are [source skeleton, page skeleton, reason]. The reason of a
+ * `deviations` are [source skeleton, page skeleton, reason], the plain
+ * reading for a math cell and the `marks` one for any other; one that moves
+ * a script on or off the line is written in the `scripts` reading. The reason of a
  * corrected source defect names its erratum in docs/openstax-errata.md.
  */
 export const TABLE_NOTES = Object.freeze({
@@ -146,7 +151,7 @@ export const TABLE_NOTES = Object.freeze({
   'chemistry-bundle:m68868': {
     deviations: [
       ['CaSO4·2H_2O', 'CaSO_4·2H_2O', 'erratum 2914: the source leaves the 4 of CaSO₄ on the line'],
-      ['12Ag2O(Ag++OH-)', '1/2Ag2O(Ag++OH-)', 'the source stacks the ½ as a bare sub- and superscript; the page writes 1/2'],
+      ['^1_2Ag_2O(Ag^++OH^-)', '1/2Ag_2O(Ag^++OH^-)', 'the source stacks the ½ as a bare sub- and superscript; the page writes 1/2'],
       ['1.5×10-15', '7.40×10-14', 'erratum 3495 (November 24, 2026): the solubility product of PbCO₃ is 7.40 × 10⁻¹⁴ (CRC Handbook, 84th ed.); the source’s value is about fifty times too small'],
       ['9×10-15', '3.6×10-17', 'erratum 3495 (November 24, 2026): the solubility product of Hg₂CO₃ is 3.6 × 10⁻¹⁷ (CRC Handbook, 84th ed.); the source’s value is about two hundred fifty times too large'],
     ],
@@ -181,6 +186,9 @@ export const TABLE_NOTES = Object.freeze({
   },
 });
 
+/** Where a scripted skeleton stands on the line, raised, and lowered, in order: `10^2^3kg` → `·^·`. */
+const scriptOrder = (scripts) => scripts.replace(/((?:\^|_)+)[^\^_]|[^\^_]/g, (whole, level) => (level ? level[0] : '·')).replace(/(.)\1+/g, '$1');
+
 /** A source entry split at its top-level `<newline/>`s: one pseudo-entry per printed line. */
 function entryLines(node) {
   const lines = [[]];
@@ -191,17 +199,35 @@ function entryLines(node) {
   return lines.map((children) => ({ name: node.name, attributes: node.attributes, children }));
 }
 
-/** A source table's body as the rows a page is expected to carry. */
-function expectedRows(table, notes, images) {
-  const skeletons = (node) => ({ plain: sourceSkeleton(node, { images }), marked: sourceSkeleton(node, { marks: true, images }) });
+/** A source table's body as the rows a page is expected to carry; `pageRows` says which rows keep a cell's lines together. */
+function expectedRows(table, notes, images, pageRows) {
+  const empty = { plain: '', marked: '', scripts: '' };
+  const skeletons = (node) => (node ? {
+    plain: sourceSkeleton(node, { images }), marked: sourceSkeleton(node, { marks: true, images }), scripts: sourceSkeleton(node, { scripts: true, images }),
+  } : empty);
   const rows = [];
+  // Fewer page rows than printed lines: some rows keep their lines in one
+  // cell. Such a row is expected whole unless the page row standing there
+  // reads as its first line alone. Whichever is expected, every line of it is
+  // compared, so a wrong choice can only fail.
+  const linesOf = (row) => row.cells.map((cell) => (cell?.node ? entryLines(cell.node) : [null]));
+  const printed = table.body.reduce((sum, row) => sum + Math.max(...linesOf(row).map((parts) => parts.length)), 0);
+  const mayKeepLines = !notes.unfold && !notes.anyOrder && pageRows.length < printed;
+  const reads = (cells) => {
+    const want = cells.filter((cell) => cell.plain).map((cell) => cell.scripts).join('\u0001');
+    return want === (pageRows[rows.length] ?? []).filter((text) => text.trim()).map((text) => pageSkeleton(text, { scripts: true })).join('\u0001');
+  };
   for (const row of table.body) {
-    const cells = row.cells.map((cell) => (cell?.node ? entryLines(cell.node) : [null]));
+    const cells = linesOf(row);
     const lines = Math.max(...cells.map((parts) => parts.length));
+    if (mayKeepLines && lines > 1 && !reads(cells.map((parts) => skeletons(parts[0])))) {
+      rows.push(row.cells.map((cell) => skeletons(cell?.node)));
+      continue;
+    }
     for (let line = 0; line < lines; line += 1) {
       rows.push(cells.map((parts) => {
         const node = parts.length === 1 ? parts[0] : parts[line];
-        return node ? skeletons(node) : { plain: '', marked: '' };
+        return skeletons(node);
       }));
     }
   }
@@ -248,7 +274,7 @@ export function compareTables(moduleXml, markdown, notes = {}) {
     errors.push(`the module has ${source.length} table(s) and the page ${page.length}${added.size ? ` (beside ${added.size} added)` : ''}`);
     return { cells, errors, usedDeviations: used };
   }
-  const pageText = pageSkeleton(markdown.replace(/^---[\s\S]*?\n---/, ''));
+  const pageText = pageSkeleton(markdown.replace(/^---[\s\S]*?\n---/, ''), { scripts: true });
 
   source.forEach((table, tableIndex) => {
     const local = page[tableIndex];
@@ -257,16 +283,17 @@ export function compareTables(moduleXml, markdown, notes = {}) {
 
     // Title: the spanning head row is the bold line above the table.
     for (const row of table.head.filter((head) => head.spanning)) {
-      const title = sourceSkeleton(row.cells[0].node);
-      if (title !== pageSkeleton(local.title)) errors.push(`${where}: the source titles it ${JSON.stringify(title)}, the page ${JSON.stringify(pageSkeleton(local.title))}`);
+      const title = sourceSkeleton(row.cells[0].node, { scripts: true });
+      const pageTitle = pageSkeleton(local.title, { scripts: true });
+      if (title !== pageTitle) errors.push(`${where}: the source titles it ${JSON.stringify(title)}, the page ${JSON.stringify(pageTitle)}`);
       else cells += 1;
     }
     // Header: the last head row, in order, inside the page's header.
     const headRow = table.head.filter((head) => !head.spanning).at(-1);
     if (headRow) {
-      let wanted = headRow.cells.map((cell) => (cell?.node ? sourceSkeleton(cell.node) : '')).filter((text) => text && !dropped.has(text));
+      let wanted = headRow.cells.map((cell) => (cell?.node ? sourceSkeleton(cell.node, { scripts: true }) : '')).filter((text) => text && !dropped.has(text));
       if (notes.unfold) wanted = wanted.slice(0, notes.unfold);
-      const have = local.header.map((text) => pageSkeleton(text));
+      const have = local.header.map((text) => pageSkeleton(text, { scripts: true }));
       let cursor = 0;
       for (const text of wanted) {
         const found = have.indexOf(text, cursor);
@@ -275,7 +302,7 @@ export function compareTables(moduleXml, markdown, notes = {}) {
       }
     }
     // Body: row for row.
-    let expected = expectedRows(table, notes, images);
+    let expected = expectedRows(table, notes, images, local.rows);
     let localRows = local.rows;
     if (expected.length !== localRows.length) {
       errors.push(`${where}: the source has ${expected.length} row(s), the page ${localRows.length}`);
@@ -314,9 +341,18 @@ export function compareTables(moduleXml, markdown, notes = {}) {
         const plain = pageSkeleton(text);
         const marked = pageSkeleton(text, { marks: true });
         const isMath = /\$/.test(text);
-        if (cell.plain === plain && (isMath || cell.marked === marked)) { cells += 1; return; }
-        if (deviates(isMath ? cell.plain : cell.marked, isMath ? plain : marked)) { cells += 1; return; }
-        errors.push(`${where} row ${index + 1}: the source reads ${JSON.stringify(isMath ? cell.plain : cell.marked)}, the page ${JSON.stringify(isMath ? plain : marked)} (${JSON.stringify(text)})`);
+        const scripts = pageSkeleton(text, { scripts: true });
+        if (cell.scripts === scripts) { cells += 1; return; }
+        // A listed correction changes what it names, never the rest of the
+        // cell: a math cell, whose plain reading says nothing of its scripts,
+        // raises and lowers in the source's order, or else the correction is
+        // written in the `scripts` reading itself.
+        if (deviates(cell.scripts, scripts)
+          || ((!isMath || scriptOrder(cell.scripts) === scriptOrder(scripts)) && deviates(isMath ? cell.plain : cell.marked, isMath ? plain : marked))) { cells += 1; return; }
+        // Said as a deviation is written, or in the reading that differs.
+        const [from, to] = isMath ? [cell.plain, plain] : [cell.marked, marked];
+        const listed = from === to || deviations.some(([one, other]) => one === from && other === to);
+        errors.push(`${where} row ${index + 1}: the source reads ${JSON.stringify(listed ? cell.scripts : from)}, the page ${JSON.stringify(listed ? scripts : to)} (${JSON.stringify(text)})`);
       });
     }
   });
@@ -326,7 +362,7 @@ export function compareTables(moduleXml, markdown, notes = {}) {
     for (const row of [...table.head, ...table.body]) {
       for (const cell of row.cells) {
         if (!cell?.node || cell.carried) continue;
-        for (const footnote of sourceFootnotes(cell.node)) {
+        for (const footnote of sourceFootnotes(cell.node, { scripts: true })) {
           if (pageText.includes(footnote)) cells += 1;
           else errors.push(`a table footnote is not on the page: ${JSON.stringify(footnote.slice(0, 60))}`);
         }
@@ -359,7 +395,8 @@ export function compareTables(moduleXml, markdown, notes = {}) {
  *     every NUMERIC cell (one that opens with a number, on either side)
  *     prints the source's numbers: column on column when the two rows have
  *     as many filled cells, else the numeric cells in order
- *     (`numericCellDifferences`; widened from the last numeric cell
+ *     (`numericCellDifferences`; an exponent of ten is read as one,
+ *     `withPowers`; widened from the last numeric cell
  *     December 12, 2026, when 21.4's corrected atomic number of meitnerium
  *     was found unread).
  * The rows are a set: a page may move a row (17.3 moves Zn²⁺ to its
@@ -369,7 +406,8 @@ export function compareTables(moduleXml, markdown, notes = {}) {
  * a `*Source note:*` directly under its table (`sourceNoteUnder`); a deviation
  * no row uses fails as stale.
  */
-export const SECTION_TABLE_BOOKS = Object.freeze(['chemistry']);
+// Physics 1 joined on December 23, 2026 (gate rulings): 45 tables, many numeric.
+export const SECTION_TABLE_BOOKS = Object.freeze(['chemistry', 'physics-1']);
 // Each entry is a correction the page's Source note under the table states
 // (measured December 3, 2026: these sixteen, and no other difference; 21.3's
 // Tc-99m added December 12, 2026). Measured again December 12, 2026, when the
@@ -451,13 +489,27 @@ export const SECTION_TABLE_NOTES = Object.freeze({
   },
 });
 
+/**
+ * A cell as the section pass reads it: plain, but for the exponent of a power
+ * of ten, `6.02×10^23` — the pass compares numbers, and plain, a dropped
+ * exponent read as the one number 1023 (December 23, 2026). Any other script
+ * is a formula's or a unit's, which a section page may set its own way.
+ */
+const withPowers = (scripts) => scripts
+  .replace(/(?<![\d.])10((?:\^[+\-\d])+)/g, (whole, run) => `10\ue020${run.replace(/\^/g, '')}`)
+  .replace(/[_^⏎]/g, '').replace(/\ue020/g, '^');
+const sourceCell = (node, images = {}) => withPowers(sourceSkeleton(node, { scripts: true, images }));
+const pageCell = (text) => withPowers(pageSkeleton(text, { scripts: true }));
+
 const NUMERIC_CELL = /^[~≈<>±+-]?\d/;
+/** A number, an exponent's `^` with it. */
+const NUMBERS = /\^?[+-]?\d+(?:\.\d+)?/g;
 /** The numbers of a row's last numeric cell, signs as printed, or null. */
 export const rowNumbers = (cells) => {
   const cell = [...cells].reverse().find((text) => NUMERIC_CELL.test(text));
-  return cell ? cell.match(/[+-]?\d+(?:\.\d+)?/g).join(' ') : null;
+  return cell ? cell.match(NUMBERS).join(' ') : null;
 };
-const numbersOf = (text) => (text.match(/[+-]?\d+(?:\.\d+)?/g) || []).join(' ');
+const numbersOf = (text) => (text.match(NUMBERS) || []).join(' ');
 const unsigned = (numbers) => numbers.split(' ').map((number) => number.replace(/^\+/, '')).join(' ');
 const sameNumbers = (a, b) => a !== null && b !== null && unsigned(a) === unsigned(b);
 /**
@@ -523,8 +575,8 @@ export function compareSectionTables(moduleXml, markdown, notes = {}) {
   let cellsHeld = 0;
   const page = pageTables(markdown).tables;
   const lines = markdown.split('\n');
-  const pageRows = page.map((local) => local.rows.map((cells) => cells.filter((text) => text.trim()).map((text) => pageSkeleton(text))));
-  const pageHeaders = page.map((local) => local.header.filter((text) => text.trim()).map((text) => pageSkeleton(text)));
+  const pageRows = page.map((local) => local.rows.map((cells) => cells.filter((text) => text.trim()).map(pageCell)));
+  const pageHeaders = page.map((local) => local.header.filter((text) => text.trim()).map(pageCell));
   const source = moduleTables(parseXml(moduleXml)).map((table) => {
     const titleRow = table.head.find((head) => head.spanning);
     const minimum = table.columns > 1 ? 2 : 1;
@@ -539,9 +591,9 @@ export function compareSectionTables(moduleXml, markdown, notes = {}) {
     // 2000 says morerows="3" over two rows and the note row "rem = RBE × rad"
     // after them, which a carried 2000 must not make a data row.
     const rows = table.body.map((row) => {
-      const cells = row.cells.map((cell) => (cell?.node && !cell.carried ? sourceSkeleton(cell.node, { images }) : '')).filter(Boolean);
+      const cells = row.cells.map((cell) => (cell?.node && !cell.carried ? sourceCell(cell.node, images) : '')).filter(Boolean);
       if (row.cells.some((cell) => cell?.node && cell.carried)) {
-        cells.repeated = row.cells.map((cell) => (cell?.node ? sourceSkeleton(cell.node, { images }) : '')).filter(Boolean);
+        cells.repeated = row.cells.map((cell) => (cell?.node ? sourceCell(cell.node, images) : '')).filter(Boolean);
       }
       return cells;
     }).filter((cells) => cells.length >= minimum);

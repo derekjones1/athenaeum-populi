@@ -24,14 +24,21 @@
  *
  * `--register` writes the committed register of the root's addresses that
  * are not ok (external-links-register.mjs: one sorted row per address, a
- * hand-set `browser` field kept). The one register is
- * data/verification/external-links.json, for content/physical-sciences/chemistry
- * only; tools/lint/chemistry-links.mjs reads it offline. The other books'
- * dead links were handled by errata at their completion audits.
+ * hand-set `browser` field kept). Each physical-sciences book has its own
+ * (`externalLinksRegister`, tools/lib/books.mjs), which
+ * tools/lint/chemistry-links.mjs reads offline:
+ *
+ *   … content/physical-sciences/chemistry --register data/verification/external-links.json
+ *   … content/physical-sciences/physics-1 --register data/verification/external-links-physics-1.json
+ *
+ * The file is replaced whole, so a register is written only from its own
+ * book's whole content root; any other pair is refused (exit 2) before a
+ * link is followed. The math and life-sciences books have no register:
+ * their dead links were handled by errata at their completion audits.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { walkFiles } from '../lib/content.mjs';
-import { classify, registerRows, retryAsGet, serializeRegister, shouldRetry } from './external-links-register.mjs';
+import { classify, registerRefusal, registerRows, retryAsGet, serializeRegister, shouldRetry } from './external-links-register.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(`--${name}`); return i === -1 ? undefined : (args[i + 1] ?? true); };
@@ -41,6 +48,11 @@ const strict = args.includes('--strict');
 const concurrency = Number(flag('concurrency') || 8);
 const jsonOut = typeof flag('json') === 'string' ? flag('json') : null;
 const registerOut = typeof flag('register') === 'string' ? flag('register') : null;
+const refusal = registerOut ? registerRefusal(root, registerOut) : null;
+if (refusal) {
+  console.error(`check-external-links: no register written — ${refusal}`);
+  process.exit(2);
+}
 
 // A backtick ends a URL: the corpus prints source URLs inside inline-code
 // spans in its footers (`https://openstax.org/l/22AntiMicrob`), and swallowing

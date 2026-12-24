@@ -221,7 +221,7 @@ OpenStax Microbiology was pinned on September 5, 2026 at
 `633850257fbd3ccf6187b9428c55e80b69236382` (the upstream head of that day,
 July 8, 2026). Its `authoredBaselineCommit` is the same commit with
 confidence `inferred-from-local-pdf-date`: the local
-`sources/microbiology_-_WEB.pdf` (generated September 2, 2026) prints no
+`sources/Life & Health Science/microbiology_-_WEB.pdf` (generated September 2, 2026) prints no
 revision number, so the pin and the PDF are taken to be the same edition
 until a section audit says otherwise. The book is `complete` — its last
 chapter (26) authored September 14, 2026 — and `verify-map` prints
@@ -235,7 +235,7 @@ map records no `units` key for it. The authoring log is in
 OpenStax Anatomy and Physiology 2e was pinned on September 22, 2026 at
 `5ae32b3f4bc24ed003e91dc38bf47dba80751044` (the upstream head of that day,
 September 8, 2026). The pin is *newer* than the local PDF
-(`sources/anatomy-and-physiology-2e_-_WEB.pdf`, generated September 2,
+(`sources/Life & Health Science/anatomy-and-physiology-2e_-_WEB.pdf`, generated September 2,
 2026): upstream errata on September 8 touched 19 modules (listed in
 `docs/subjects/anatomy-physiology.md`). The `authoredBaselineCommit` is
 therefore the last commit before the PDF,

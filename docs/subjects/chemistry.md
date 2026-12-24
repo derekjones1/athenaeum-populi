@@ -25,8 +25,8 @@ this file wins.
   scoped to the Chemistry 2e collection
   (`moduleScope: "mapped-collections"`, 149 modules);
   `npm run source:fetch -- --bundle chemistry-bundle` materializes it.
-- **Visual authority:** `sources/chemistry-2e_-_WEB.pdf` (generated
-  2026-04-20). The baseline is the last upstream commit before
+- **Visual authority:** `sources/Physical Science/chemistry-2e_-_WEB.pdf`
+  (generated 2026-04-20). The baseline is the last upstream commit before
   that date, `7d41ed00`.
 - **The pin postdates the PDF.** Where the PDF and the CNXML disagree in a
   module the commits since `7d41ed00` touch, run
@@ -1466,8 +1466,9 @@ digits, never states the shape of the result. The line is drawn by pairs:
   redirected to …, a University of Washington page that answered 404 (not
   found), and the link is kept as the source gives it"), with one
   erratum per module (lint: a dead or unreachable row of
-  `data/verification/external-links.json`, which `check:external-links
-  -- --register` writes). Where the same resource is found at another
+  `data/verification/external-links.json`, which
+  `node tools/build/check-external-links.mjs content/physical-sciences/chemistry --register data/verification/external-links.json`
+  writes). Where the same resource is found at another
   address the link is replaced and the clause names both (2.4). An address
   that only refuses a script (403, 406, 429) is not dead, and a dead
   address in a link this book added is fixed, not disclosed. A row opened

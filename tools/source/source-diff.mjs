@@ -91,7 +91,13 @@ export const MODEL_ANSWER_COVERAGE = 0.7;
 const EXCLUDED_END_MATTER_CLASSES = new Set([
   'multiple-choice', 'fill-in-the-blank', 'true-false', 'matching',
   'short-answer', 'critical-thinking',
+  // University Physics's four exercise sets: read as prose, every one of
+  // their sentences was reported missing from the page (Physics 1 gate
+  // rulings, December 23, 2026).
+  'review-conceptual-questions', 'review-problems', 'review-additional-problems', 'review-challenge',
 ]);
+/** University Physics's in-text question: an item on the page, no prose of it. */
+const isCheckUnderstanding = (node) => localName(node) === 'note' && node.attributes?.class === 'check-understanding';
 
 /** Split already-cleaned prose into naive sentences: good enough for a report
  * a human reads, not a linguistic parser. */
@@ -237,6 +243,7 @@ export function extractModuleProse(cnxml, { includeSolutions = false } = {}) {
       if (name === 'section' && EXCLUDED_END_MATTER_CLASSES.has((node.attributes?.class || '').toLowerCase())) {
         return;
       }
+      if (isCheckUnderstanding(node)) return;
       if (name === 'solution' && !inExample) return;
     }
     if (node.attributes?.alt) alts.push(node.attributes.alt);

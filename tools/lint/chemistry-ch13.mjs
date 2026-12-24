@@ -9,10 +9,12 @@
  * part is no year) extends the house digit-grouping lint instead
  * (`decimalBand` in lints.mjs).
  */
+import { BOOK_PROFILES, bookAppendixUrl, bookProfileOf, subjectOf } from '../lib/books.mjs';
 import { blankPreservingOffsets, mathSpans, parseFrontmatter, shortcodes } from '../lib/content.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ACCENTED_TEX, GREEK_TEX, TEX_GROUP } from './chemistry-ch13b.mjs';
 import { mappedCnxml } from './chemistry-ch14c.mjs';
 
 const labelOf = (item) => `${item.kind} (${String(item.params.question ?? '').slice(0, 40)}…)`;
@@ -48,40 +50,48 @@ const STEM_KINDS = ['fillin', 'textin', 'multiplechoice', 'selfcheck', 'sortbins
  * stand together in the pinned CNXML, read through the source map
  * (`mappedCnxml`), or — for a page not yet mapped — in any module of the
  * book's bundle. Read so only with the page's filename; without it, refused.
+ * The appendices and the bundle are those of the page's own book (December
+ * 23, 2026, Physics 1 gate rulings); Chemistry's where no page is named.
  */
-const APPENDIX_LINK = /\[(Appendix [A-Z])\]\(\/physical-sciences\/chemistry\/appendices\/[^)]*\)/g;
+const appendixLink = (book) => new RegExp(`\\[(Appendix [A-Z])\\]\\(${bookAppendixUrl(book)}[^)]*\\)`, 'g');
+/** The parenthesis the message shows, in the book's own terms. */
+const APPENDIX_EXAMPLE = { chemistry: 'The gas constant', physics: 'The mass of Earth' };
 const IMPERATIVE = /^(?:use|look\s+up|look|find|consult|take|get|obtain|check)\b/i;
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const flatSource = (cnxml) => String(cnxml).replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').toLowerCase();
-let bookText;
-/** Every module of the Chemistry bundle, flattened (a page not yet in the source map). */
-function chemistryBookText() {
-  if (bookText !== undefined) return bookText;
-  const modules = path.join(repositoryRoot, 'sources/openstax/osbooks-chemistry-bundle/modules');
-  bookText = existsSync(modules) ? readdirSync(modules).map((id) => path.join(modules, id, 'index.cnxml')).filter(existsSync).map((file) => flatSource(readFileSync(file, 'utf8'))).join(' \n ') : '';
+const bookTexts = new Map();
+/** Every module of the book's bundle, flattened (a page not yet in the source map). */
+function bundleText(book) {
+  if (bookTexts.has(book.bundleDir)) return bookTexts.get(book.bundleDir);
+  const modules = path.join(repositoryRoot, book.bundleDir, 'modules');
+  const bookText = existsSync(modules) ? readdirSync(modules).map((id) => path.join(modules, id, 'index.cnxml')).filter(existsSync).map((file) => flatSource(readFileSync(file, 'utf8'))).join(' \n ') : '';
+  bookTexts.set(book.bundleDir, bookText);
   return bookText;
 }
 const sourceText = new Map();
 /** Whether the source prints `clause` directly before "Appendix X" (its own link's text). */
 function sourcePrintsBefore(clause, appendix, filename) {
-  if (!filename || !/\/chemistry\//.test(String(filename))) return false;
+  const book = bookProfileOf(filename);
+  if (!book) return false;
   if (!sourceText.has(filename)) {
     let mapped = null;
     try { mapped = mappedCnxml(filename); } catch { mapped = null; }
-    sourceText.set(filename, mapped ? flatSource(mapped) : chemistryBookText());
+    sourceText.set(filename, mapped ? flatSource(mapped) : bundleText(book));
   }
   const words = clause.replace(/\$[^$]*\$/g, ' ').replace(/[*_]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
   return Boolean(words) && sourceText.get(filename).includes(`${words} ${appendix.toLowerCase()}`);
 }
 export function appendixLinkImperative(text, items, filename = '') {
   const hits = [];
+  const book = bookProfileOf(filename) ?? BOOK_PROFILES['physical-sciences/chemistry'];
+  const link = appendixLink(book);
   for (const item of items.filter((entry) => STEM_KINDS.includes(entry.kind))) {
     const q = String(item.params.question ?? '');
-    for (const m of q.matchAll(APPENDIX_LINK)) {
+    for (const m of q.matchAll(link)) {
       const before = q.slice(0, m.index);
       const start = Math.max(...['(', '.', '?', '!', ';', ':'].map((mark) => before.lastIndexOf(mark))) + 1;
       const clause = before.slice(start).trim();
-      if (IMPERATIVE.test(clause) && !sourcePrintsBefore(clause, m[1], filename)) hits.push({ index: item.index, message: `${labelOf(item)}: its stem sends the learner to ${m[1]} with an added imperative ("${clause.slice(0, 40)} [${m[1]}]") — link the source's own words, or add one parenthesis naming the thing: "(The gas constant is in [${m[1]}](…).)" (playbook page-skeleton rule 9)` });
+      if (IMPERATIVE.test(clause) && !sourcePrintsBefore(clause, m[1], filename)) hits.push({ index: item.index, message: `${labelOf(item)}: its stem sends the learner to ${m[1]} with an added imperative ("${clause.slice(0, 40)} [${m[1]}]") — link the source's own words, or add one parenthesis naming the thing: "(${APPENDIX_EXAMPLE[book.subject]} is in [${m[1]}](…).)" (playbook page-skeleton rule 9)` });
     }
   }
   return hits;
@@ -159,6 +169,16 @@ export function repeatedSentenceInStem(text, items) {
  * `answerDisplay`, or `accept`; a left side that is arithmetic (`2l + 1 = 5`,
  * `1660/4 = 415`); a right side that is a list, a fraction, or a symbol
  * (`n = 1, 2, 3`, `Q_c = K_c`) — those are expressions and stay all math.
+ *
+ * On a Physics page (`physicsSymbolGivenNumber`; December 23, 2026, Physics
+ * 1 gate rulings) the number may carry its unit, `$v = 4.0\ \text{m/s}$` →
+ * `$v$ = 4.0 m/s`, `$\theta = 30^\circ$` → `$\theta$ = 30°`, and the left
+ * side is one symbol by its own grammar: a letter, a Greek letter, or a
+ * vector, with its subscript, an optional Δ, an argument (`v(0)`), or bars
+ * about it. Anything else on the left is an equation and stays all math —
+ * `\sum F_x = 0`, `\int F\,dx = 5\ \text{J}`, `\sin\theta = 0.5`,
+ * `mg = 98\ \text{N}` — and so does a bare zero, which states a condition
+ * (`$t = 0$`, `$\vec{\mathbf{F}}_{\text{net}} = 0$`, `$v > 0$`).
  */
 // …and "much less" or "much greater" than a number, ≪ ≫ \ll \gg (14.3's
 // `$x \ll 0.25$` → `$x$ ≪ 0.25`; measured December 1, 2026: those two on
@@ -177,13 +197,62 @@ export function symbolGivenNumber(tex) {
   const fix = m[4] ? `$${symbol}$ ${RELATIONS[m[2]]} $${m[3]}${m[4].replace(/^\s*/, ' ')}$` : `$${symbol}$ ${RELATIONS[m[2]]} ${number}`;
   return { symbol, relation: RELATIONS[m[2]], number: m[3], power: m[4] ?? '', fix };
 }
+const SCRIPT = `\\s*[_^]\\s*(?:${TEX_GROUP}|\\\\(?:text|mathrm)${TEX_GROUP}|\\\\[A-Za-z]+|[A-Za-z0-9*])`;
+const ONE_SYMBOL = `(?:\\\\Delta(?![A-Za-z])\\s*)?(?:[A-Za-z]|\\\\ell(?![A-Za-z])|${GREEK_TEX}|${ACCENTED_TEX}|\\\\(?:text|mathrm)${TEX_GROUP})'*(?:${SCRIPT})*'*`;
+const PHYSICS_SYMBOL = new RegExp(`^(?:${ONE_SYMBOL}(?:\\([^()]*\\))?|(?:\\\\left)?\\|${ONE_SYMBOL}(?:\\\\right)?\\|)$`);
+const PHYSICS_RELATION_NUMBER = new RegExp(`${SYMBOL_RELATION_NUMBER.source.replace(/\\s\*\$$/, '')}(.*)$`);
+const SUPERSCRIPTS = { '-': '⁻', '−': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+/** Words set in `\text` after a number that are the sentence's, not a unit. */
+const NO_UNIT = /^(?:and|or|if|when|where|for|at|as|so|to|is|in|on|then|but|with|from)$/i;
+/**
+ * The TeX after a number as the unit prose prints: `\ \text{m/s}^2` →
+ * " m/s²", `\ \text{N}\cdot\text{m}` → " N·m", `^\circ` → "°". '' where
+ * nothing follows, null where what follows is no unit.
+ */
+export function unitInProse(tail) {
+  let rest = String(tail).trim();
+  if (!rest) return '';
+  let unit = '';
+  while (rest) {
+    const m = /^(?:\\[ ,;:!]|\\(?:quad|thinspace)(?![A-Za-z])|[~\s]|\{\})+/.exec(rest);
+    if (m) { rest = rest.slice(m[0].length); continue; }
+    const word = /^\\(?:text|mathrm|textrm)\{([^{}]*)\}/.exec(rest);
+    const degree = /^(?:\^\s*(?:\\circ(?![A-Za-z])|\{\s*\\circ\s*\})|\\degree(?![A-Za-z])|°)/.exec(rest);
+    const power = /^\^\s*(?:\{([-−]?\d+)\}|(\d))/.exec(rest);
+    const mark = /^(?:\\cdot(?![A-Za-z])|[·⋅/%]|\\%|\\mu(?![A-Za-z])|\\Omega(?![A-Za-z]))/.exec(rest);
+    if (word) {
+      const text = word[1].replace(/~/g, ' ').trim();
+      if (!text || /\s/.test(text) || !/^[\p{L}°%/·⋅()²³⁻¹\d^-]+$/u.test(text) || NO_UNIT.test(text)) return null;
+      unit += text.replace(/⋅/g, '·').replace(/\^(-?\d+)/g, (_, digits) => [...digits].map((d) => SUPERSCRIPTS[d]).join(''));
+    } else if (degree) unit += '°';
+    else if (power && unit) unit += [...(power[1] ?? power[2])].map((d) => SUPERSCRIPTS[d]).join('');
+    else if (mark) unit += { '\\cdot': '·', '⋅': '·', '\\%': '%', '\\mu': 'µ', '\\Omega': 'Ω' }[mark[0]] ?? mark[0];
+    else return null;
+    rest = rest.slice((word ?? degree ?? power ?? mark)[0].length);
+  }
+  if (!/[\p{L}°%]/u.test(unit)) return null;
+  return /^(?:°(?!C|F)|%)/.test(unit) ? unit : ` ${unit}`;
+}
+/** `symbolGivenNumber` as a Physics page reads it: the number with an optional unit, the left side one symbol. */
+export function physicsSymbolGivenNumber(tex) {
+  const m = PHYSICS_RELATION_NUMBER.exec(String(tex).trim());
+  if (!m) return null;
+  const symbol = m[1].trim();
+  const unit = unitInProse(m[5]);
+  if (unit === null || !PHYSICS_SYMBOL.test(symbol)) return null;
+  if (!unit && !m[4] && /^[+\-−]?0(?:\.0*)?$/.test(m[3])) return null;
+  const number = m[3].replace(/^-/, '−').replace(/\{,\}/g, ',');
+  const fix = m[4] ? `$${symbol}$ ${RELATIONS[m[2]]} $${m[3]}${m[4].replace(/^\s*/, ' ')}$${unit}` : `$${symbol}$ ${RELATIONS[m[2]]} ${number}${unit}`;
+  return { symbol, relation: RELATIONS[m[2]], number: m[3], power: m[4] ?? '', unit: unit.trim(), fix };
+}
 /** Every inline span of `text` that `symbolGivenNumber` reads, outside an answer, an `answerDisplay`, or an `accept`: `{ index, length, tex, fix }`. */
-export function symbolGivenNumberSpans(text) {
+export function symbolGivenNumberSpans(text, filename = '') {
+  const read = subjectOf(filename) === 'physics' ? physicsSymbolGivenNumber : symbolGivenNumber;
   const src = String(text);
   const spans = [];
   for (const span of mathSpans(src, { maskCode: true })) {
     if (span.display) continue;
-    const found = symbolGivenNumber(span.tex);
+    const found = read(span.tex);
     if (!found) continue;
     const lineStart = src.lastIndexOf('\n', span.index) + 1;
     const param = /(\w+)="(?:[^"\\]|\\.)*$/.exec(src.slice(lineStart, span.index))?.[1];
@@ -192,8 +261,8 @@ export function symbolGivenNumberSpans(text) {
   }
   return spans;
 }
-export function symbolGivenNumberInMath(text) {
-  return symbolGivenNumberSpans(text).map((span) => ({ index: span.index, message: `\`$${span.tex}$\` sets a symbol and its number in one math span — the symbol is math and the relation and the number are prose: \`${span.fix}\` (playbook "Notation"; an expression with a symbol on each side stays all math)` }));
+export function symbolGivenNumberInMath(text, items, filename = '') {
+  return symbolGivenNumberSpans(text, filename).map((span) => ({ index: span.index, message: `\`$${span.tex}$\` sets a symbol and its number in one math span — the symbol is math and the relation and the number are prose: \`${span.fix}\` (playbook "Notation"; an expression with a symbol on each side stays all math)` }));
 }
 
 /*
@@ -205,10 +274,56 @@ export function symbolGivenNumberInMath(text) {
  * a direction word (so "left" beside "top" in a figure question is not
  * read). Refused: a pair out of order, words of two pairs mixed, another
  * spelling ("to the left", "backward", "no change").
+ *
+ * Those pairs are the shifts of an equilibrium. On a Physics page (December
+ * 23, 2026, Physics 1 gate rulings) the options are the closed set the stem
+ * names, in the stem's order — "to the left or to the right?" → to the left,
+ * to the right — with "neither" or "no change" allowed last, named or not.
+ * The words read are left, right, up, down, clockwise, counterclockwise,
+ * forward, backward, and reverse, in either writing ("left", "to the left",
+ * "upward").
  */
 const DIRECTION_PAIRS = [['forward', 'reverse'], ['left', 'right'], ['toward the reactants', 'toward the products']];
 const DIRECTION_WORD = /^(?:forward|reverse|backward|left|right|(?:to|toward|towards) the (?:left|right|reactants?|products?)|toward (?:reactants|products)|no (?:shift|change|effect)|neither)$/i;
-export function directionOptions(text, items) {
+const PHYSICS_DIRECTION = /(?<![\p{L}-])(?:(?:to|toward|towards)\s+the\s+)?(left|right|up|down|clockwise|counterclockwise|counter-clockwise|anticlockwise|forward|backward|reverse)(?:wards?|(?<=ward)s)?(?![\p{L}-])/giu;
+const PHYSICS_NEUTRAL = /^(?:neither|no change)$/i;
+const directionName = (word) => word.toLowerCase().replace(/^(?:counter-|anti)clockwise$/, 'counterclockwise');
+/** The direction an option names whole, or null: "to the left" → "left". */
+const optionDirection = (option) => {
+  const m = [...option.matchAll(PHYSICS_DIRECTION)][0];
+  return m && m[0] === option ? directionName(m[1]) : null;
+};
+/**
+ * The sets of directions a stem offers, each in the stem's order: directions
+ * of one sentence joined by "or" or by commas ("up, down, or to the left").
+ * "The block moves to the right" offers nothing.
+ */
+export function namedDirections(question) {
+  const stem = String(question ?? '');
+  const runs = [];
+  let end = 0;
+  for (const m of stem.matchAll(PHYSICS_DIRECTION)) {
+    const gap = stem.slice(end, m.index);
+    if (runs.length && !/[.?!;]/.test(gap) && (/\bor\b/i.test(gap) || /^\s*,\s*$/.test(gap))) runs.at(-1).push(directionName(m[1]));
+    else runs.push([directionName(m[1])]);
+    end = m.index + m[0].length;
+  }
+  return runs.filter((run) => run.length > 1);
+}
+function physicsDirectionOptions(items) {
+  const hits = [];
+  for (const item of items.filter((entry) => entry.kind === 'multiplechoice')) {
+    const options = String(item.inner ?? '').split('\n').map((line) => line.trim()).filter(Boolean);
+    const directions = options.map(optionDirection);
+    if (directions.filter(Boolean).length < 2 || !options.every((option, i) => directions[i] || PHYSICS_NEUTRAL.test(option))) continue;
+    const offered = PHYSICS_NEUTRAL.test(options.at(-1)) ? directions.slice(0, -1) : directions;
+    if (namedDirections(item.params.question).some((run) => run.join() === offered.join())) continue;
+    hits.push({ index: item.index, message: `${labelOf(item)}: its options are ${options.map((option) => `"${option}"`).join(', ')} — a direction choice offers the closed set its stem names, in the stem's order ("Is it to the left or to the right?": to the left, to the right); "neither" or "no change" only last` });
+  }
+  return hits;
+}
+export function directionOptions(text, items, filename = '') {
+  if (subjectOf(filename) === 'physics') return physicsDirectionOptions(items);
   const hits = [];
   for (const item of items.filter((entry) => entry.kind === 'multiplechoice')) {
     const options = String(item.inner ?? '').split('\n').map((line) => line.trim()).filter(Boolean);

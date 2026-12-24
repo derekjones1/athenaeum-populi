@@ -118,9 +118,11 @@ import { readMassAction } from '../../assets/js/lib/text/check-mass.mjs';
 import { isOrganicName } from '../../assets/js/lib/text/organic-names.mjs';
 import { readNumeral, withinPercent, withinReading } from '../../assets/js/lib/math/significant-figures.mjs';
 import { loadElements } from '../lib/elements.mjs';
+import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
+import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
 import {
-  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked,
+  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, askedMeasures, closingMeasure, measuredQuantities, namesSymbol, sameMeasure, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked,
 } from '../lib/keyed-units.mjs';
 
 /** A page question must share this much of a source problem's vocabulary to
@@ -7317,7 +7319,173 @@ export function judgeImageLabel(item, unit, exercise, differs) {
   return { ...differs, detail: `textin keys ${JSON.stringify(item.answer)}${item.accept ? ` (accept ${JSON.stringify(item.accept)})` : ''} for the ${kind} of ${species.name}, which source ${unit.id}'s answer image labels ${names.map((name) => `“${name}”`).join(' or ')} (IMAGE_LABELS)` };
 }
 
-export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = null, abbreviations = [] } = {}) {
+/* ---- Physics: a measured answer ------------------------------------------ */
+
+/** `\langle a,b\rangle` or `(a,b)` as `{ kind: 'vector' | 'point', members }`, or null for any other key. */
+export function keyMembers(answer) {
+  const text = String(answer ?? '').replace(/\\left|\\right/g, '').trim();
+  const match = /^(?:\\langle(?![a-z])\s*(.+?)\s*\\rangle|\(\s*(.+)\s*\))$/.exec(text);
+  if (!match) return null;
+  const members = [''];
+  let depth = 0;
+  for (const char of (match[1] ?? match[2]).replace(/\{,\}/g, '')) {
+    if ('([{'.includes(char)) depth += 1;
+    if (')]}'.includes(char)) depth -= 1;
+    if (depth < 0) return null;
+    if (char === ',' && depth === 0) members.push('');
+    else members[members.length - 1] += char;
+  }
+  return members.length >= 2 ? { kind: match[1] === undefined ? 'point' : 'vector', members: members.map((member) => member.trim()) } : null;
+}
+
+/** The figures a form declares (`sig-figs:3`), or null. */
+const declaredFigures = (form) => Number(/(?:^|\s)sig-figs:(\d)(?:\s|$)/.exec(String(form || ''))?.[1]) || null;
+
+/**
+ * Whether two expressions are one by the page's own grader: `equal`,
+ * `differs`, or `unread` where the grader cannot read the source's — it does
+ * not grade that expression correct against itself.
+ */
+function gradedAlike(source, key, options) {
+  const verdict = (response, answer) => { try { return checkAnswer(response, answer, options); } catch { return 'invalid'; } };
+  if (verdict(source, key) === 'correct') return 'equal';
+  return verdict(source, source) === 'correct' && verdict(key, key) === 'correct' ? 'differs' : 'unread';
+}
+
+/**
+ * A fill-in on a Physics unit (`unit.measured`; Physics 1 gate rulings,
+ * December 23, 2026), held to the quantity its closing sentence asks
+ * (keyed-units.mjs `measuredQuantities`, `askedMeasures`):
+ *
+ *   - a vector or a point of numbers, member by member — order, sign, and
+ *     value to the figures the key declares. Before this a key that was not
+ *     one numeral was counted "symbolic" and never compared, and
+ *     `9.66i+5.00j` passed as `8.66i+5.00j` does;
+ *   - one number, by the unit, the symbol, the component, or the direction
+ *     the closing names: 65 under "Enter the distance, in kilometers." is
+ *     refused where the source answers "14.3 km, 65°";
+ *   - an expression in letters, through the grader itself.
+ *
+ * What could not be compared comes back `uncompared: true` with a `detail`
+ * that says why, and what was confirmed against one of several numbers the
+ * closing does not tell apart carries `several`: the gate prints both by
+ * name on every run.
+ */
+export function judgeMeasuredFillin(item, unit, exercise, file = '') {
+  const quantities = measuredQuantities(unit.measured);
+  const closing = askedClosing(item.question);
+  const answers = `source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}`;
+  const keys = `fillin keys ${JSON.stringify(item.answer)}`;
+  const differs = (detail) => ({ status: 'key-differs', exercise, detail });
+  const uncompared = (why) => ({ status: 'symbolic', exercise, uncompared: true, detail: `${keys}, not compared with the source: ${why} (${answers})` });
+  const figures = declaredFigures(item.form);
+  const tooMany = (numeral) => figures !== null && figures > numeral.sigMax;
+  const asked = closingMeasure(item.question);
+  /** The one of several named quantities the closing, or else the whole question, names; null when it is not one. */
+  const byName = (list) => {
+    const labels = new Set(list.map((entry) => entry.label));
+    if (list.length <= 1 || labels.size === 1) return list;
+    for (const text of [closing, item.question]) {
+      const named = list.filter((entry) => namesSymbol(text, entry.label));
+      if (named.length && new Set(named.map((entry) => entry.label)).size === 1) return named;
+    }
+    return null;
+  };
+
+  const listed = keyMembers(item.answer);
+  const members = listed?.members.map((member) => keyNumeral(member));
+  if (listed && members.every(Boolean)) {
+    const all = quantities.filter((entry) => (listed.kind === 'vector'
+      ? entry.kind === 'vector' && entry.basis.every((name) => ['i', 'j', 'k'].includes(name))
+      : entry.kind === 'point' && entry.members.every((member) => member.numeral)));
+    const final = all.some((entry) => !entry.step) ? all.filter((entry) => !entry.step) : all;
+    if (!final.length) {
+      if (!quantities.some((entry) => entry.kind === 'expression')) return uncompared(`it prints no ${listed.kind === 'vector' ? 'vector in unit vectors' : 'point'} the gate can read`);
+    } else {
+      const own = byName(final);
+      if (!own) return differs(`${answers}, ${final.length} ${listed.kind}s; the item's closing sentence must name the one it keys (${final.map((entry) => entry.label ?? 'unnamed').join(', ')})`);
+      const parts = (entry) => (entry.kind === 'point' ? entry.members.map((member) => member.numeral)
+        : members.map((_, at) => vectorComponent(entry, at)));
+      const mismatch = (entry) => {
+        const theirs = parts(entry);
+        if (entry.kind === 'point' && theirs.length !== members.length) return `${theirs.length} coordinates`;
+        if (entry.kind === 'vector' && members.length === 2 && (vectorComponent(entry, 2)?.mantissa ?? 0n) !== 0n) return 'three components';
+        for (const [at, member] of members.entries()) {
+          const printed = theirs[at];
+          const same = printed ? sameNumeral(printed, member) || (figures !== null && sameNumeral(roundedTo(printed, figures), member)) : member.mantissa === 0n;
+          if (!same) return `${printed ? printed.printed : 'none'} for its ${'xyz'[at] ?? `${at + 1}th`}-${entry.kind === 'point' ? 'coordinate' : 'component'}, where the key has ${listed.members[at]}`;
+        }
+        return null;
+      };
+      const right = own.filter((entry) => !mismatch(entry));
+      if (!right.length) return differs(`${keys}, and source ${unit.id} prints ${mismatch(own[0])}${own[0].label ? ` in ${own[0].label}` : ''} (${JSON.stringify(unit.answer.slice(0, 140))})`);
+      const unitOf = (entry) => (entry.kind === 'point' ? entry.members.find((member) => member.unit)?.unit : entry.unit) ?? null;
+      if (asked && right.every((entry) => unitOf(entry) && unitOf(entry) !== asked)) {
+        return differs(`${keys} under a closing that asks ${unitPrint(asked)}, and source ${unit.id} prints that ${listed.kind} in ${unitPrint(unitOf(right[0]))}`);
+      }
+      const over = parts(right[0]).find((printed) => printed && !printed.exact && printed.mantissa !== 0n && tooMany(printed));
+      if (over) return { status: 'figures-differ', exercise, detail: `fillin declares sig-figs:${figures}, but source ${unit.id} prints ${over.printed}` };
+      return { status: 'confirmed', exercise };
+    }
+  }
+
+  const key = keyNumeral(item.answer);
+  if (!key || (!quantities.some((entry) => ['number', 'vector', 'point'].includes(entry.kind)) && quantities.length)) {
+    const expressions = quantities.filter((entry) => entry.tex && /[A-Za-z\\\d]/.test(entry.tex) && !/(?<![\\A-Za-z{_])[A-Za-z]{3,}/.test(entry.tex));
+    if (!expressions.length) return uncompared('it prints no expression the gate can read');
+    // A closing that names one symbol holds the item to that symbol's equation.
+    const named = expressions.filter((entry) => namesSymbol(closing, entry.label));
+    const own = named.length ? named : expressions;
+    const options = { mode: item.mode, ...graderOptionsFor(file) };
+    const readings = own.map((entry) => ({ entry, verdict: gradedAlike(entry.tex, item.answer, options) }));
+    const equal = readings.filter(({ verdict }) => verdict === 'equal');
+    if (equal.length) {
+      const labels = [...new Set(own.map((entry) => entry.label))];
+      return { status: 'confirmed', exercise, ...(labels.length > 1 ? { several: `${keys}, the expression source ${unit.id} gives ${equal[0].entry.label ?? 'one quantity'}, under a closing that does not name it; the source gives one to each of ${labels.map((label) => label ?? 'an unnamed quantity').join(', ')}` } : {}) };
+    }
+    const unread = readings.filter(({ verdict }) => verdict === 'unread');
+    // A number the source leaves as an expression ("2/3 m/s²") is its value rounded: not the grader's to equate.
+    if (unread.length || key) return uncompared(unread.length ? `the grader cannot read ${JSON.stringify(unread[0].entry.tex)} against it` : `the source leaves the value as ${JSON.stringify(own.at(-1).tex)}`);
+    return differs(`${keys}, which the grader does not equate with source ${unit.id}'s ${own.map((entry) => JSON.stringify(entry.tex)).join(' or ')}`);
+  }
+
+  const { left, units: printedUnits } = askedMeasures(quantities, item.question);
+  if (printedUnits) {
+    return differs(`${keys} under a closing that asks a value in ${unitPrint(asked)}, and ${answers}, with none in it${printedUnits.length ? ` (it prints ${printedUnits.map(unitPrint).join(', ')})` : ''}`);
+  }
+  if (!left.length) {
+    const value = Number(`${key.negative ? '-' : ''}${key.mantissa}e${key.exponent}`);
+    if (numberWords(unit.answer).includes(value)) return { status: 'confirmed', exercise };
+    return uncompared('it prints no number');
+  }
+  const same = left.filter((entry) => sameNumeral(entry.numeral, key));
+  const said = [...new Set(left.map((entry) => `${entry.label ? `${entry.label} = ` : ''}${entry.numeral.printed}${entry.unit ? ` ${unitPrint(entry.unit)}` : ''}${entry.direction ? ` ${entry.direction}` : ''}`))].join(', ');
+  if (!same.length) {
+    const rounded = left.find((entry) => sameToFewerFigures(entry.numeral, key, figures));
+    if (rounded) return { status: 'figures-differ', exercise, detail: `${keys} (sig-figs:${figures}), and source ${unit.id} prints ${JSON.stringify(rounded.numeral.printed)} — the same number to other figures, a figure-count correction` };
+    return differs(`${keys} for what its closing asks, which source ${unit.id} gives as ${said} (${JSON.stringify(unit.answer.slice(0, 140))})`);
+  }
+  // "35.2 m/s = 126.7 km/h", "30.8 m, 35.7°": the closing must name the unit.
+  const others = left.filter((entry) => entry.unit && same[0].unit && entry.unit !== same[0].unit);
+  if (!asked && same.every((entry) => entry.unit) && others.length && !namesSymbol(closing, same[0].label)) {
+    return differs(`${answers}, in more than one unit; the item's closing sentence must name the one it keys ("Enter the speed in meters per second.")`);
+  }
+  // Compass components: the closing names which ("the displacement to the east").
+  if (same.every((entry) => entry.direction) && left.some((entry) => entry.direction !== same[0].direction)) {
+    return differs(`${answers}, one value per direction; the item's closing sentence must name the direction it keys ("Enter the displacement to the ${same[0].direction}, in kilometers.")`);
+  }
+  if (figures !== null && !same.some((entry) => entry.numeral.sigMin <= figures && figures <= entry.numeral.sigMax)) {
+    return { status: 'figures-differ', exercise, detail: `fillin declares sig-figs:${figures}, but source ${unit.id} prints ${JSON.stringify(same[0].numeral.printed)}` };
+  }
+  const places = /(?:^|\s)decimal-places:(\d)(?:\s|$)/.exec(String(item.form || ''));
+  if (places && !same.some((entry) => -entry.numeral.exponent === Number(places[1]))) {
+    return { status: 'figures-differ', exercise, detail: `fillin declares decimal-places:${places[1]}, but source ${unit.id} prints ${JSON.stringify(same[0].numeral.printed)}` };
+  }
+  const rivals = left.filter((entry) => !sameNumeral(entry.numeral, key) && !sameMeasure(entry, same[0]));
+  return { status: 'confirmed', exercise, ...(rivals.length ? { several: `${keys}, one of several numbers source ${unit.id} prints that its closing does not tell apart (${said})` } : {}) };
+}
+
+export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = null, abbreviations = [], file = '' } = {}) {
   if (!['multiplechoice', 'fillin', 'selfcheck', 'textin'].includes(linkedItem.type)) return null;
   // A link is not a word of the stem: the item is read without its targets.
   // A Greek letter set as math — "$\\pi$ bond", which the lint asks for
@@ -8322,6 +8490,9 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       if (typed === null || Math.abs(typed - asked.change) > 1e-9) return { ...differs, detail: `fill-in keys ${JSON.stringify(item.answer)} for the blank its closing names, whose change source ${unit.id} prints as ${asked.change}x` };
       return { status: 'confirmed', exercise };
     }
+    // A University Physics unit: its own reading of the quantity asked, a
+    // value read off a graph (`reading:`, below) aside.
+    if (unit.measured !== undefined && !/(?:^|\s)reading:/.test(String(item.form || ''))) return judgeMeasuredFillin(item, unit, exercise, file);
     const key = keyNumeral(item.answer);
     if (!key) return { status: 'symbolic', exercise };
     // A value read off a graph (`reading:<division>`, 9.2's syringe): the
@@ -9090,6 +9261,10 @@ export function gateState(repositoryRoot, deviations = DISCLOSED_DEVIATIONS) {
   // entry withheld).
   const undisclosed = [];
   const addedCount = { added: 0, describing: 0 };
+  // The Physics fill-ins a reader still has to hold to the source, by name
+  // (`judgeMeasuredFillin`): what the gate could not compare, and what it
+  // confirmed against one of several numbers.
+  const uncompared = [];
   // The entry of the KIND the item needs: one exercise may carry a `key`
   // entry for its fill-in and a `solution` entry for the self-check under it
   // (10.6's nickel Check Your Learning, both erratum 3304), and each is in
@@ -9106,7 +9281,7 @@ export function gateState(repositoryRoot, deviations = DISCLOSED_DEVIATIONS) {
       && (entry.key === undefined || itemAnswer === null || entry.key === itemAnswer),
   );
   return {
-    counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, deviationFor,
+    counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, uncompared, deviationFor,
     elements: () => (elementData ??= loadElements(repositoryRoot)),
   };
 }
@@ -9119,7 +9294,7 @@ export function gateState(repositoryRoot, deviations = DISCLOSED_DEVIATIONS) {
 export { linkedModule };
 
 export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
-  const { counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, deviationFor } = state;
+  const { counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, uncompared, deviationFor } = state;
   const source = readModule(moduleXml);
   // A keyed-only book's items are read against the unit each transcribes
   // first (an exercise part and its own answer segment); only an item that
@@ -9145,7 +9320,7 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
     // `judgeSortbins`'s table reading below.
     let keyedVerdict = !units ? null
       : item.type === 'sortbins' ? judgeKeyedSortbins(item, units, { aliases })
-        : judgeKeyedUnit(item, units, { aliases, elements, abbreviations });
+        : judgeKeyedUnit(item, units, { aliases, elements, abbreviations, file: section.localPath });
     if (keyedVerdict?.besideEquation && !equated.has(keyedVerdict.exercise.id)) {
       keyedVerdict = { status: 'diverges', exercise: keyedVerdict.exercise, detail: `the self-check shows the drawing of ${keyedVerdict.exercise.id} without its equation, and no equation text-in on this page keys that part's equation` };
     }
@@ -9245,6 +9420,12 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
       } else {
         counts[item.type][status] = (counts[item.type][status] || 0) + 1;
         if (!['confirmed', 'verbatim', 'reworded'].includes(status)) notes.push(`${where} ${item.type} ${status}: ${item.question.slice(0, 80)}`);
+        // A Physics key the gate did not compare, or could not pin to one number.
+        const open = keyedVerdict.uncompared ? keyedVerdict.detail : keyedVerdict.several;
+        if (open) {
+          uncompared.push({ page: section.localPath, line: item.line, exercise: keyedVerdict.exercise.id, compared: !keyedVerdict.uncompared, detail: open });
+          notes.push(`${where} ${keyedVerdict.uncompared ? 'not compared' : 'read it'}: ${open}`);
+        }
         // Confirmed by the label an image-only answer's alt quotes, or — where
         // the alt quotes none — the label the IMAGE_LABELS record
         // (tools/lib/image-labels.mjs) reads off the image: which member
@@ -9517,6 +9698,7 @@ export function checkCorpus(repositoryRoot, { contentRoot = 'content', verbose =
     differences,
     undisclosed,
     addedCount,
+    uncompared: state.uncompared,
     pagesRead: checked.map((section) => section.localPath),
     sections: checked.length,
     skipped,
@@ -9532,6 +9714,15 @@ export function skipLines(repositoryRoot, lock, skipped) {
     const dir = path.relative(repositoryRoot, bundleSourceDirectory(repositoryRoot, lock, bundle));
     return `⊘ ${count} mapped section(s) skipped: bundle ${bundle} is not checked out at ${dir}/ `
       + `(run npm run source:fetch -- --bundle ${bundle})`;
+  });
+}
+
+/** The Physics fill-ins left to a reader, each by name, under a count of each kind (`judgeMeasuredFillin`); empty when none is. */
+export function uncomparedLines(uncompared) {
+  const kinds = [[false, 'Physics fill-in key(s) NOT compared with the source'], [true, 'Physics fill-in key(s) confirmed against one of several numbers — read each']];
+  return kinds.flatMap(([compared, what]) => {
+    const rows = uncompared.filter((row) => row.compared === compared);
+    return rows.length ? [`  · ${rows.length} ${what}:`, ...rows.map((row) => `      ${row.page}:${row.line} ${row.detail}`)] : [];
   });
 }
 
@@ -9601,6 +9792,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url
   if (result.addedCount.added || result.addedCount.describing) {
     console.log(`  · ${result.addedCount.added} added sentence(s) in self-check model answers, ${result.addedCount.describing} drawing describing sentence(s)${verbose ? '' : ' (--verbose lists them)'}`);
   }
+  for (const line of uncomparedLines(result.uncompared)) console.log(line);
   if (result.differences.length) {
     console.log(`  · ${result.differences.length} fill-in key(s) stand a unit or two from the source’s print by the atomic masses behind them (${DATA_REGISTER})`);
   }

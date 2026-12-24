@@ -90,7 +90,7 @@ them.
    the author sets it from the image (playbook rule 4).
 3. **PDF pages.** Find the chapter's true PDF index range with `pdftotext`
    (printed folio = index − 16 held for chapters 1–2; re-check), then
-   `pdftoppm -f A -l B -r 110 -png sources/anatomy-and-physiology-2e_-_WEB.pdf $SP/pdf/chNN/p`.
+   `pdftoppm -f A -l B -r 110 -png "sources/Life & Health Science/anatomy-and-physiology-2e_-_WEB.pdf" $SP/pdf/chNN/p`.
    The parent's per-section ranges are a first read: the step-6 drafter
    verifies each one by viewing the boundary pages, and a section's last
    page must include its last figure (the parent's first read stopped one

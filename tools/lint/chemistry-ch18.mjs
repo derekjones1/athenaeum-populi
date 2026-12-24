@@ -12,7 +12,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadElements } from '../lib/elements.mjs';
 import { ceAsPrint as bookCe } from '../lib/keyed-units.mjs';
-import { keyNumbers, linkedChemistryFile } from './chemistry-ch16.mjs';
+import { BOOK_PROFILES, bookContentRoot, bookProfileOf, linkedBookFile } from '../lib/books.mjs';
+import { keyNumbers } from './chemistry-ch16.mjs';
 import { DISCLOSED_DEVIATIONS } from '../verify/verify-source-keys.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -428,15 +429,20 @@ export function footerDisclosesKey(text, number) {
   const section = new RegExp(`\\bSection ${number.replace('.', '\\.')}(?![\\d.]\\d)`);
   return footer.split(';').some((clause) => section.test(clause) && /\bprints? the key\b/.test(clause));
 }
-/** Every reading of one page: `{ item, link, file, appendix, label, line, context }`. */
+/**
+ * Every reading of one page: `{ item, link, file, appendix, label, line, context }`.
+ * A link resolves in the page's own book (December 23, 2026, Physics 1 gate
+ * rulings: resolved in Chemistry's only, a Physics page read nothing).
+ */
 export function linkedKeyReading(text, items, filename = '', { read = (file) => readFileSync(file, 'utf8'), contentRoot } = {}) {
   const out = [];
+  const book = bookProfileOf(filename) ?? BOOK_PROFILES['physical-sciences/chemistry'];
   const self = filename ? path.resolve(root, filename) : null;
   for (const item of items.filter((i) => ['fillin', 'textin', 'multiplechoice'].includes(i.kind))) {
     const spellings = keySpellings(item);
     if (!spellings.length) continue;
     for (const link of new Set([...String(item.params.question ?? '').matchAll(/\]\((\/[^)\s]+)\)/g)].map((m) => m[1]))) {
-      const file = contentRoot ? linkedChemistryFile(link, contentRoot) : linkedChemistryFile(link);
+      const file = linkedBookFile(link, book, contentRoot ?? bookContentRoot(book));
       if (!file || file === self) continue;
       const anchor = /#([^?]+)$/.exec(link)?.[1] ?? null;
       const page = read(file);

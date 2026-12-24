@@ -4,7 +4,7 @@
  * pinned CNXML, so that no cell of a data table is typed by hand.
  *
  *   node tools/source/appendix-draft.mjs --book chemistry --appendix G [--groups column|headings|rows] [--unfold N]
- *   node tools/source/appendix-draft.mjs --module <path/to/index.cnxml> …
+ *   node tools/source/appendix-draft.mjs --module <path/to/index.cnxml> [--book <book>] …
  *
  * It prints a DRAFT of the page body: each table's printed title as a bold
  * line, the header row, the data rows, and the table's footnotes as
@@ -32,10 +32,21 @@
  *     six columns that are one three-column list set twice) as one list, the
  *     left set first.
  * An image in a cell is written `[img:<stem>]` for the author to resolve.
+ *
+ * Two of these are Chemistry's alone. In any other book (Physics 1 gate
+ * rulings, December 23, 2026: Appendix C of University Physics came out as
+ * `$\ce{μB=eℏ/2me}$`, and its atomic mass unit's two values as one number):
+ *   - a MathML cell is plain TeX: `$\mu_\text{B}=\frac{e\hbar}{2m_e}$`,
+ *     `$9.109\,382\,15\,(45) \times 10^{-31}\ \text{kg}$`;
+ *   - a cell the source breaks across lines stays one cell: `<br>` between
+ *     lines of words, one `\begin{aligned}…\end{aligned}` span when a line
+ *     holds math (the table lint refuses `<br>` beside a math span).
+ * The book is `--book`'s, or with `--module` the bundle the path lies in.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { BOOK_PROFILES } from '../lib/books.mjs';
 import { parseCliArgs } from '../lib/cli.mjs';
 import {
   bundleSourceDirectory, descendants, loadSourceLock, localName, parseCollectionXml, parseXml,
@@ -80,6 +91,127 @@ export function mathToCe(node) {
   return ascii(flat(node)).replace(/\s+/g, ' ').trim();
 }
 
+/** One character → its TeX, inside math. A character not listed is typed as it is, and named to the author. */
+const TEX_CHARS = Object.freeze({
+  α: '\\alpha', β: '\\beta', γ: '\\gamma', δ: '\\delta', ε: '\\varepsilon', ϵ: '\\epsilon', ζ: '\\zeta', η: '\\eta',
+  θ: '\\theta', ι: '\\iota', κ: '\\kappa', λ: '\\lambda', μ: '\\mu', µ: '\\mu', ν: '\\nu', ξ: '\\xi', ο: '\\omicron', π: '\\pi',
+  ρ: '\\rho', σ: '\\sigma', τ: '\\tau', υ: '\\upsilon', φ: '\\varphi', ϕ: '\\phi', χ: '\\chi', ψ: '\\psi', ω: '\\omega',
+  Γ: '\\Gamma', Δ: '\\Delta', '∆': '\\Delta', Θ: '\\Theta', Λ: '\\Lambda', Ξ: '\\Xi', Π: '\\Pi', Σ: '\\Sigma', Υ: '\\Upsilon', ϒ: '\\Upsilon',
+  Φ: '\\Phi', Ψ: '\\Psi', Ω: '\\Omega', ℏ: '\\hbar', ℓ: '\\ell', '∂': '\\partial', '∇': '\\nabla', '∞': '\\infty',
+  '−': '-', '–': '-', '×': '\\times', '·': '\\cdot', '⋅': '\\cdot', '∙': '\\cdot', '÷': '\\div', '±': '\\pm', '∓': '\\mp', '=': '=',
+  '≠': '\\neq', '≈': '\\approx', '≤': '\\leq', '≥': '\\geq', '<': '<', '>': '>', '→': '\\to', '⟶': '\\to', '∝': '\\propto',
+  '∑': '\\sum', '∏': '\\prod', '∫': '\\int', '∮': '\\oint', '°': '^\\circ', '|': '\\vert', '…': '\\ldots', '⋯': '\\cdots', '′': "'", '%': '\\%',
+});
+const TEX_FUNCTIONS = new Set(['sin', 'cos', 'tan', 'sec', 'csc', 'cot', 'sinh', 'cosh', 'tanh', 'ln', 'log', 'exp', 'lim', 'max', 'min']);
+const TEX_ACCENTS = Object.freeze({ '→': '\\vec', '⟶': '\\vec', '\u20d7': '\\vec', '^': '\\hat', ˆ: '\\hat', '\u0302': '\\hat', '˙': '\\dot', '¨': '\\ddot' });
+const AFTER_OPERATOR = new RegExp(`(\\\\(?:times|cdot|pm|mp|approx|leq|geq|neq|to|${[...TEX_FUNCTIONS].join('|')}) |[=+]|^)␣`, 'g');
+/** A thin space the MathML sets (`<m:mspace>`), until what stands beside it is known. */
+const SPACE = '␣';
+
+/**
+ * MathML → the body of a `$…$` in a book that is not Chemistry: scripts,
+ * fractions, Greek, `\times 10^{n}`, units and words upright in `\text{…}`,
+ * a vector's arrow and hat with the bold the source sets. An `<m:mtable>`
+ * is an `aligned` block, one row per printed line.
+ */
+export function mathToTex(node, { warn = () => {} } = {}) {
+  const command = (tex) => (/\\[A-Za-z]+$/.test(tex) ? `${tex} ` : tex);
+  const symbols = (text) => [...text].map((char) => {
+    if (Object.hasOwn(TEX_CHARS, char)) return command(TEX_CHARS[char]);
+    if (char !== SPACE && /[^\x20-\x7e]/.test(char)) warn(`math character ${JSON.stringify(char)} has no TeX form here`);
+    return /[{}#&$_\\]/.test(char) ? `\\${char}` : char;
+  }).join('');
+  const words = (text) => {
+    const inner = text.trim();
+    if (TEX_FUNCTIONS.has(inner)) return `\\${inner} `;
+    if (/^[·⋅.]{3}$/.test(inner)) return inner.startsWith('.') ? '\\ldots ' : '\\cdots ';
+    // Upright words and units keep their letters; a symbol, a sign, or a
+    // number set as text is math (Ω, Δ, =, /, −12).
+    return inner.split(/([A-Za-zÅå][A-Za-zÅå./ -]*)/).map((part, index) => (index % 2 ? `\\text{${part}}` : symbols(part))).join('');
+  };
+  const number = (text) => symbols(text.trim().replace(/(?<=\d)\s+(?=\d)/g, SPACE)).replace(/(?<=\d),(?=\d{3})/g, '{,}');
+  const flat = (current, bold = false) => {
+    if (typeof current === 'string') return symbols(current.trim());
+    const name = localName(current);
+    const kids = (current.children || []).filter((child) => typeof child !== 'string' || child.trim());
+    const plain = kids.every((child) => typeof child === 'string') ? kids.join('') : null;
+    const strong = bold || current.attributes?.mathvariant === 'bold';
+    const kid = (index) => (kids[index] === undefined ? '' : flat(kids[index], strong)).trim();
+    const all = () => kids.map((child) => flat(child, strong)).join('');
+    const script = (index, wide = false) => {
+      const body = kid(index).replace(/^\^\\circ$/, '\\circ');
+      return !wide && (/^[A-Za-z0-9]$/.test(body) || /^\\(?:[A-Za-z]+|text\{[^{}]*\})$/.test(body)) ? body : `{${body}}`;
+    };
+    // A base that is more than one atom is grouped: (ab)² is not ab².
+    const base = () => {
+      const body = kid(0);
+      // `/s` squared is one over s², not (/s)².
+      if (/^\/\\text\{[^{}]*\}$/.test(body)) return body;
+      return /^(?:[A-Za-z0-9.()[\]]*|\\(?:text|vec|hat|mathbf|sqrt)\{(?:[^{}]|\{[^{}]*\})*\}|\\[A-Za-z]+)$/.test(body) ? body : `{${body}}`;
+    };
+    if (name === 'mspace') return SPACE;
+    if (name === 'mphantom') return '';
+    if (name === 'mn' && plain !== null) return number(plain);
+    if (name === 'mtext' && plain !== null) return words(plain);
+    if (name === 'mi' && plain !== null) {
+      const letter = plain.trim();
+      if (/^[A-Za-z]{2,}$/.test(letter)) return words(letter);
+      if (!strong) return symbols(letter);
+      return /^[A-Za-z]$/.test(letter) ? `\\mathbf{${letter}}` : `\\boldsymbol{${symbols(letter).trim()}}`;
+    }
+    if (name === 'mo' && plain !== null) return symbols(plain.replace(/[\u2061-\u2064\s]/g, ''));
+    if (name === 'mfrac') return `\\frac{${kid(0)}}{${kid(1)}}`;
+    if (name === 'msqrt') return `\\sqrt{${all().trim()}}`;
+    if (name === 'mroot') return `\\sqrt[${kid(1)}]{${kid(0)}}`;
+    if (name === 'msub') return `${base()}_${script(1)}`;
+    if (name === 'msup') {
+      const body = base();
+      return `${body}^${script(1, body === '10')}`;
+    }
+    // Superscript first, the order the table gate reads a base with both.
+    if (name === 'msubsup') return `${base()}^${script(2)}_${script(1)}`;
+    if (name === 'munderover') return `${base()}_${script(1)}^${script(2)}`;
+    if (name === 'munder') return `${base()}_${script(1)}`;
+    if (name === 'mover') {
+      const letters = (part) => (typeof part === 'string' ? part : (part?.children || []).map(letters).join(''));
+      const accent = letters(kids[1]).trim();
+      if (Object.hasOwn(TEX_ACCENTS, accent)) return `${TEX_ACCENTS[accent]}{${kid(0)}}`;
+      if (!/^[¯–—−_]$/.test(accent)) warn(`an accent ${JSON.stringify(accent)} was written as a bar`);
+      return `\\overline{${kid(0)}}`;
+    }
+    if (name === 'menclose') {
+      if ((current.attributes?.notation ?? '').includes('strike')) return `\\cancel{${all().trim()}}`;
+      warn(`<menclose notation="${current.attributes?.notation ?? ''}"> was written without its enclosure`);
+      return all();
+    }
+    if (name === 'mfenced') {
+      const fence = (mark, fallback) => symbols(current.attributes?.[mark] ?? fallback);
+      return `${fence('open', '(')}${kids.map((child) => flat(child, strong).trim()).join(symbols(current.attributes?.separators ?? ','))}${fence('close', ')')}`;
+    }
+    if (name === 'mtable') {
+      // Lines of one cell share their left edge; a two-column table is
+      // aligned where its columns meet, as the print aligns it at `=`.
+      const rows = kids.map((row) => (row.children || []).filter((child) => typeof child !== 'string').map((child) => flat(child, strong).trim()));
+      return `\\begin{aligned}${rows.map((cells) => (cells.length === 1 ? `&${cells[0]}` : cells.join('&'))).join(' \\\\ ')}\\end{aligned}`;
+    }
+    return all();
+  };
+  return flat(node)
+    // The thin space: none beside an operator, which TeX spaces itself, or
+    // after a function's name; a word space before a unit; else thin.
+    .replace(/␣+/g, SPACE)
+    .replace(AFTER_OPERATOR, '$1')
+    .replace(/␣(?=\\(?:times|cdot|pm|mp|approx|leq|geq|neq|to)(?![A-Za-z])|[=+]|$)/g, '')
+    .replace(/␣(?=\\text)/g, '\\ ')
+    .replace(/␣/g, '\\,')
+    // A unit's dot is set close, as the house writes it.
+    .replace(/((?:\\text\{[^{}]*\}|\\Omega )(?:\^(?:\w|\{[^{}]*\}))?)\\cdot (?=\\text|\\Omega)/g, '$1{\\cdot}')
+    .replace(/(?<=[\w.)}])\\times /g, ' \\times ')
+    // The space that ends a macro's name is needed only before a letter.
+    .replace(/(\\[A-Za-z]+) (?=[^A-Za-z\\]|$)/g, (whole, name) => (name === '\\times' ? whole : name))
+    .trim();
+}
+
 const isTimes = (node) => typeof node !== 'string' && localName(node) === 'math'
   && descendants(node, (child) => ['mi', 'mn', 'mtext', 'mfrac', 'msub', 'msup'].includes(localName(child))).length === 0;
 
@@ -88,7 +220,10 @@ const isTimes = (node) => typeof node !== 'string' && localName(node) === 'math'
  * superscript is ⟦_…⟧ / ⟦^…⟧ and an italic run is ⟦i…⟧, so the house
  * notation can be decided by what stands NEXT to what.
  */
-export function cellMarkdown(node, { warn = () => {}, footnoteMark = () => '*' } = {}) {
+export function cellMarkdown(node, { warn = () => {}, footnoteMark = () => '*', notation = 'ce' } = {}) {
+  // Plain TeX is set aside whole and put back at the end, so that no rule
+  // below for the cell's words reads inside it.
+  const spans = [];
   const linear = (current) => {
     if (typeof current === 'string') return current.replace(/\s+/g, ' ');
     const name = localName(current);
@@ -98,6 +233,11 @@ export function cellMarkdown(node, { warn = () => {}, footnoteMark = () => '*' }
     if (name === 'media') {
       const image = descendants(current, (child) => localName(child) === 'image')[0];
       return `[img:${mediaStem(image?.attributes.src)}]`;
+    }
+    if (name === 'math' && notation === 'tex') {
+      const body = mathToTex(current, { warn });
+      if (body === '\\times') return '×';
+      return body ? `⟦M:${spans.push(body) - 1}⟧` : '';
     }
     if (name === 'math') return isTimes(current) ? '×' : `⟦ce:${mathToCe(current)}⟧`;
     if (name === 'sub') return `⟦_${inner()}⟧`;
@@ -155,12 +295,38 @@ export function cellMarkdown(node, { warn = () => {}, footnoteMark = () => '*' }
   // A minus sign in a sentence is U+2212, whatever dash the source typed.
   text = text.split(/(\$[^$]*\$)/).map((part, index) => (index % 2 ? part : part.replace(/(^|[\s(=])[\u2013\u2212-](?=\d)/g, '$1\u2212'))).join('');
   text = text.replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+  text = text.replace(/⟦M:(\d+)⟧/g, (whole, index) => `$${spans[Number(index)]}$`);
+  if (notation === 'tex' && text.includes('<br>') && text.includes('$')) text = alignedCell(text, warn);
   if (/[⟦⟧]/.test(text)) warn(`unresolved markup in ${JSON.stringify(text)}`);
   return text;
 }
 
+/**
+ * A cell of several lines, one of which holds math, as one `aligned` span:
+ * `$h$<br>$\hbar=…$` is refused by the table lint (lints.mjs, "table cell
+ * joins math spans"). Words go into `\text{…}`; a line whose words carry
+ * markup math cannot hold is left as it is and named to the author.
+ */
+function alignedCell(text, warn) {
+  const lines = text.split('<br>').map((line) => line.trim().split(/(\$[^$]*\$)/).filter(Boolean));
+  if (lines.flat().some((part) => !part.startsWith('$') && /[*[\\{}]/.test(part))) {
+    warn(`lines with both math and markup: ${JSON.stringify(text)} — write one aligned span`);
+    return text;
+  }
+  const rows = lines.map((parts) => parts.map((part) => (part.startsWith('$') ? part.slice(1, -1) : `\\text{${part}}`)).join(''));
+  return `$\\begin{aligned}${rows.map((row) => `&${row}`).join(' \\\\ ')}\\end{aligned}$`;
+}
+
+/** Whose notation a book's tables are drafted in: `ce` for Chemistry, `tex` for every other book. */
+export function notationOf({ book = '', modulePath = '' } = {}) {
+  const chemistry = Object.values(BOOK_PROFILES).filter((profile) => profile.subject === 'chemistry');
+  if (book) return chemistry.some((profile) => profile.lockBook === book) ? 'ce' : 'tex';
+  const where = path.resolve(modulePath).replaceAll('\\', '/');
+  return chemistry.some((profile) => where.includes(`/${path.basename(profile.bundleDir)}/`)) ? 'ce' : 'tex';
+}
+
 /** A module's tables as a Markdown draft. */
-export function draftTables(xml, { groups = 'headings', unfold = 0, warn = () => {} } = {}) {
+export function draftTables(xml, { groups = 'headings', unfold = 0, warn = () => {}, notation = 'ce' } = {}) {
   const out = [];
   for (const [tableIndex, table] of moduleTables(xml).entries()) {
     // A table's notes are marked * † ‡ § in order of first appearance; a note
@@ -169,20 +335,20 @@ export function draftTables(xml, { groups = 'headings', unfold = 0, warn = () =>
     const notes = [];
     const where = (row) => (message) => warn(`table ${tableIndex + 1} row ${row}: ${message}`);
     const footnoteMark = (footnote) => {
-      const text = cellMarkdown({ name: 'entry', attributes: {}, children: footnote.children }, { warn: where('footnote') });
+      const text = cellMarkdown({ name: 'entry', attributes: {}, children: footnote.children }, { warn: where('footnote'), notation });
       let index = notes.indexOf(text);
       if (index === -1) { notes.push(text); index = notes.length - 1; }
       if (index >= FOOTNOTE_MARKS.length) warn(`table ${tableIndex + 1} has more than ${FOOTNOTE_MARKS.length} notes`);
       return FOOTNOTE_MARKS[index] ?? '?';
     };
-    const cell = (entry, row) => (entry?.node ? cellMarkdown(entry.node, { warn: where(row), footnoteMark }) : '');
+    const cell = (entry, row) => (entry?.node ? cellMarkdown(entry.node, { warn: where(row), footnoteMark, notation }) : '');
     const title = table.head.filter((row) => row.spanning).map((row) => cell(row.cells[0], 'title')).join(' ');
     const headRows = table.head.filter((row) => !row.spanning);
     let header = headRows.length ? headRows.at(-1).cells.map((entry) => cell(entry, 'header')) : [];
     let body = table.body.flatMap((row, index) => {
       const cells = row.cells.map((entry) => cell(entry, index + 1));
       const lines = Math.max(...cells.map((text) => text.split('<br>').length));
-      if (row.spanning || lines === 1) return [{ spanning: row.spanning, cells }];
+      if (row.spanning || lines === 1 || notation === 'tex') return [{ spanning: row.spanning, cells }];
       // One row per printed line; a cell with a single line repeats.
       return Array.from({ length: lines }, (unused, line) => ({
         spanning: false,
@@ -258,6 +424,7 @@ function main(argv) {
   const draft = draftTables(parseXml(readFileSync(modulePath, 'utf8')), {
     groups: flags.get('groups') || 'headings',
     unfold: Number(flags.get('unfold') || 0),
+    notation: notationOf({ book: flags.get('book'), modulePath }),
     warn: (message) => warnings.push(message),
   });
   process.stdout.write(`${draft}\n`);

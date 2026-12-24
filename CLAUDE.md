@@ -7,8 +7,9 @@ For content work read `docs/authoring-playbook.md` — the subject-neutral
 core — plus the subject playbook under `docs/subjects/` (`math.md`, plus `calculus.md` for
 the Calculus volumes, or
 `life-sciences.md` plus the book's `biology.md` / `microbiology.md` /
-`anatomy-physiology.md`, or `chemistry.md`, or `physics.md` — a scan-stage
-file until the Physics 1 pilot writes its rules); for cumulative assessments also read the
+`anatomy-physiology.md`, or `chemistry.md`, or `physics.md` — the decisions,
+the answer shapes, and the gate rulings; its authoring rules are written by
+the Physics 1 pilot, Sections 2.1 and 2.2); for cumulative assessments also read the
 subject's edition, `docs/knowledge-check-playbook-math.md`,
 `docs/knowledge-check-playbook-life-sciences.md`, or
 `docs/knowledge-check-playbook-chemistry.md`; for the OpenStax math books

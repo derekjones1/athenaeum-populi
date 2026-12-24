@@ -21,7 +21,7 @@
 import { blankPreservingOffsets, maskCode, shortcodes } from '../lib/content.mjs';
 
 /** The pages the lint is an error on; add another by its path. */
-export const FIGURE_HYPHEN_SCOPES = ['content/math/'];
+export const FIGURE_HYPHEN_SCOPES = ['content/math/', 'content/physical-sciences/physics-'];
 export const figureHyphenInScope = (filename) => FIGURE_HYPHEN_SCOPES.some((scope) => String(filename ?? '').replace(/\\/g, '/').includes(scope));
 
 /** Spec keys whose string value the engine draws through `mathMinus`. */

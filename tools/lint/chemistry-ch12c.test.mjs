@@ -7,7 +7,7 @@ import { lintLeaks } from './lints-leaks.mjs';
 
 const KINDS = ['fillin', 'multiplechoice', 'textin', 'selfcheck', 'sortbins'];
 const itemsOf = (text) => KINDS.flatMap((kind) => [...shortcodes(text, kind)].map((sc) => ({ kind, ...sc }))).sort((a, b) => a.index - b.index);
-const run = (lint, text, options) => lint(text, itemsOf(text), options);
+const run = (lint, text, options) => lint(text, itemsOf(text), CHEM, options);
 const fillin = (question, hint = 'h') => `{{< fillin\n  question="${question}"\n  answer="0.038"\n  answerForm="sig-figs:2 last-digit:0"\n  hint="${hint}"\n>}}\n`;
 const CHEM = 'content/physical-sciences/chemistry/12-kinetics/05-collision-theory.md';
 
@@ -82,13 +82,13 @@ the inline $x = 1.$ is the other lint's`), []);
 });
 
 test('a plain "Section N.M" whose page exists is a link in the body and a Source note', () => {
-  const sections = new Map([['12.6', 'Reaction Mechanisms'], ['4.2', 'Classifying Chemical Reactions']]);
+  const sections = new Map([['12.6', { title: 'Reaction Mechanisms', url: '/physical-sciences/chemistry/12-kinetics/06-reaction-mechanisms/' }], ['4.2', { title: 'Classifying Chemical Reactions', url: '/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/02-classifying-chemical-reactions/' }]]);
   const page = (body) => `---\ntitle: Rate Laws\nsource_section: "12.3"\n---\n\n${body}\n`;
   assert.equal(run(unlinkedSectionReferences, page('(Section 12.6 Reaction Mechanisms)'), { sections }).length, 1);
   assert.equal(run(unlinkedSectionReferences, page('*Source note:* the step is shown in Section 12.6 Reaction Mechanisms.'), { sections }).length, 1);
   assert.deepEqual(run(unlinkedSectionReferences, page('([Section 12.6 Reaction Mechanisms](/physical-sciences/chemistry/12-kinetics/06-reaction-mechanisms/)), Section 12.7 Catalysis'), { sections }), [], 'linked, and a page not yet written');
   assert.deepEqual(run(unlinkedSectionReferences, page(`${fillin('x', 'Reread Section 12.6 Reaction Mechanisms.')}\n<small>Section 12.6 Reaction Mechanisms in plain text.</small>`), { sections }), [], 'a hint and the footer');
-  assert.deepEqual(run(unlinkedSectionReferences, page('this example is not part of the source’s Section 4.2, nor of Section 12.3.'), { sections: new Map([...sections, ['12.3', 'Rate Laws']]) }), [], '4.2: the source\'s section, and the page\'s own');
+  assert.deepEqual(run(unlinkedSectionReferences, page('this example is not part of the source’s Section 4.2, nor of Section 12.3.'), { sections: new Map([...sections, ['12.3', { title: 'Rate Laws', url: '/physical-sciences/chemistry/12-kinetics/03-rate-laws/' }]]) }), [], '4.2: the source\'s section, and the page\'s own');
   assert.ok(chemistrySections().get('12.6') === 'Reaction Mechanisms', 'the book\'s sections are read from the pages');
 });
 

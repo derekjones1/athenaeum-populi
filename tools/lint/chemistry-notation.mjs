@@ -72,6 +72,11 @@ export function bareGreekMath(text) {
  * that is a hyphenated prefix of a name (`α-amino acid`, `β-carotene`: a
  * word a learner types that way), and a mu directly before a Latin letter
  * (the micro prefix of a unit, `μm`, where the page did not use U+00B5).
+ *
+ * `physics` (December 23, 2026, Physics 1 gate rulings) reads two more
+ * things as sound: the options of a `mode="graph"` choice, which are figure
+ * specs whose labels are Unicode by rule (`"label": "θ"`), and Ω the ohm,
+ * after a number or an SI prefix ("5 Ω", "$3$ kΩ"); Ω alone is a quantity.
  */
 const GREEK_NAME = {
   Α: 'A', Β: 'B', Γ: 'Gamma', Δ: 'Delta', Ε: 'E', Ζ: 'Z', Η: 'H', Θ: 'Theta', Ι: 'I', Κ: 'K', Λ: 'Lambda', Μ: 'M', Ν: 'N', Ξ: 'Xi', Ο: 'O', Π: 'Pi', Ρ: 'P',
@@ -79,18 +84,22 @@ const GREEK_NAME = {
   α: 'alpha', β: 'beta', γ: 'gamma', δ: 'delta', ε: 'epsilon', ζ: 'zeta', η: 'eta', θ: 'theta', ι: 'iota', κ: 'kappa', λ: 'lambda', μ: 'mu', ν: 'nu',
   ξ: 'xi', ο: 'o', π: 'pi', ρ: 'rho', σ: 'sigma', ς: 'varsigma', τ: 'tau', υ: 'upsilon', φ: 'phi', χ: 'chi', ψ: 'psi', ω: 'omega',
 };
-export function greekOutsideMathInGradedItems(text) {
+export function greekOutsideMathInGradedItems(text, { physics = false } = {}) {
   const source = body(text);
   const hits = [];
   for (const name of ['multiplechoice', 'fillin']) {
     for (const sc of shortcodes(source, name)) {
-      const end = sc.end ?? sc.index;
+      const graph = physics && name === 'multiplechoice' && sc.params.mode === 'graph';
+      const end = graph ? sc.openIndex + sc.open.length : sc.end ?? sc.index;
       // Math is blanked, offsets kept: `$\alpha$` is how the letter is written here.
       const item = source.slice(sc.index, end).replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*\$/g, blankPreservingOffsets);
       for (const match of item.matchAll(/[\u0391-\u03A9\u03B1-\u03C9]/gu)) {
         const after = item[match.index + 1] ?? '';
         if (after === '-' || after === '\u2010' || after === '\u2011') continue;
         if (match[0] === 'μ' && /[A-Za-z]/.test(after)) continue;
+        if (physics && match[0] === 'μ' && after === 'Ω') continue;
+        // Read on the page, not on the blanked item: the number may be math.
+        if (physics && match[0] === 'Ω' && /(?:\d\}?\$?\s*|(?<!\p{L})[kMGTmµμn])$/u.test(source.slice(sc.index, sc.index + match.index))) continue;
         hits.push({ index: sc.index + match.index, written: item.slice(Math.max(0, match.index - 14), match.index + 14).replace(/\s+/g, ' ').trim(), letter: match[0], tex: `$\\${GREEK_NAME[match[0]]}$` });
       }
     }

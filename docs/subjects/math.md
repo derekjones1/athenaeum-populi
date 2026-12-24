@@ -2156,7 +2156,8 @@ Each explains a lint error or a grader behavior an author will still meet:
   $7a^3b^2\sqrt{2ab}$), so the grader compares a radical at positive points
   alone. That took `\frac{1}{2\sqrt{|x|+4}}` for the calculus key
   `\frac{1}{2\sqrt{x+4}}`. `data/grader.json` lists, under
-  `realVariables`, the books graded over every real: there a pair must
+  `realVariables`, the books graded over every real (Precalculus, the
+  Calculus volumes, and Physics 1, which is calculus-based): there a pair must
   also agree at the mirrored points, wherever both sides are real
   (`checkAnswer(…, { variables: 'real' })`), so $x$ for $\sqrt{x^2}$ and
   `|x|` for `x` beside a radical are refused. The `fillin` shortcode reads

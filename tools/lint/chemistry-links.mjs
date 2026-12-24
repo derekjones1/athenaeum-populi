@@ -9,21 +9,33 @@
  * data/verification/external-links.json, which
  * `node tools/build/check-external-links.mjs content/physical-sciences/chemistry --register data/verification/external-links.json`
  * writes from the network; the lint never touches it, so `npm test` stays
- * offline.
+ * offline. Each book has its own register (`externalLinksRegister`,
+ * tools/lib/books.mjs; December 23, 2026, Physics 1 gate rulings): the
+ * writer replaces the file whole, so one file for two books would drop the
+ * other's rows. A register not yet written is an empty one.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { BOOK_PROFILES, bookContentPath, bookProfileOf, sectionOfPage } from '../lib/books.mjs';
 import { longDate, rowIsDead, withoutScheme } from '../build/external-links-register.mjs';
 
-const REGISTER_PATH = new URL('../../data/verification/external-links.json', import.meta.url);
-let registerCache = null;
-/** The committed register's rows. */
-export function registerRowsOnDisk() {
-  if (!registerCache) registerCache = JSON.parse(readFileSync(REGISTER_PATH, 'utf8')).rows ?? [];
-  return registerCache;
+const registerCache = new Map();
+/** The rows of a book's committed register (Chemistry's by default); none where the file is not written. */
+export function registerRowsOnDisk(book = BOOK_PROFILES['physical-sciences/chemistry']) {
+  const register = book.externalLinksRegister;
+  if (!registerCache.has(register)) {
+    const file = new URL(`../../${register}`, import.meta.url);
+    registerCache.set(register, existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).rows ?? [] : []);
+  }
+  return registerCache.get(register);
 }
 
-/** A page's path from the book on ("physical-sciences/chemistry/…"), however the caller spelled it. */
-const bookPath = (file) => /physical-sciences\/chemistry\/.*$/.exec(String(file).replace(/\\/g, '/'))?.[0] ?? null;
+/** A page's path from its book on ("physical-sciences/chemistry/…"), however the caller spelled it; null outside these books. */
+const bookPath = (file) => {
+  const book = bookProfileOf(file);
+  if (!book) return null;
+  const name = String(file).replace(/\\/g, '/');
+  return name.slice(name.lastIndexOf(`${book.key}/`));
+};
 
 /** The page's footer: its closing `<small>` paragraph, with where it starts. */
 export function footerOf(text) {
@@ -43,9 +55,12 @@ const DATE = /\b(?:January|February|March|April|May|June|July|August|September|O
  * `openstax.org/l/…` address returned or redirected, and does not say the
  * link was replaced, has a register row.
  */
-export function deadLinkUndisclosed(text, items, filename = '', { rows = registerRowsOnDisk() } = {}) {
+export function deadLinkUndisclosed(text, items, filename = '', { rows: given } = {}) {
   const page = bookPath(filename);
   if (!page) return [];
+  const book = bookProfileOf(filename);
+  const register = book.externalLinksRegister;
+  const rows = given ?? registerRowsOnDisk(book);
   const { start, footer } = footerOf(text);
   const clauses = footer.split(';');
   const hits = [];
@@ -53,30 +68,30 @@ export function deadLinkUndisclosed(text, items, filename = '', { rows = registe
   for (const row of mine) {
     const at = String(text).indexOf(row.url);
     if (at === -1) {
-      hits.push({ index: Math.max(start, 0), message: `${row.url} is in data/verification/external-links.json for this page, which no longer prints it: re-run \`node tools/build/check-external-links.mjs content/physical-sciences/chemistry --register data/verification/external-links.json\`` });
+      hits.push({ index: Math.max(start, 0), message: `${row.url} is in ${register} for this page, which no longer prints it: re-run \`node tools/build/check-external-links.mjs ${bookContentPath(book)} --register ${register}\`` });
       continue;
     }
     if (!rowIsDead(row)) continue;
     const short = withoutScheme(row.url);
     if (clauses.some((clause) => clause.includes(short) && DATE.test(clause))) continue;
     const returned = row.status ? `answered ${row.status}` : `did not answer (${row.error})`;
-    hits.push({ index: at, message: `${row.url} ${row.browser === 'dead' ? 'did not land in a browser' : `${row.finalUrl ? `redirected to ${withoutScheme(row.finalUrl)}, which ` : ''}${returned}`} (data/verification/external-links.json, checked ${row.checked}): keep the source's link and words, and say in one footer clause what the address (${short}) returned and on what date — "on ${longDate(row.checked)} it redirected to …, which …, and the link is kept as the source gives it"` });
+    hits.push({ index: at, message: `${row.url} ${row.browser === 'dead' ? 'did not land in a browser' : `${row.finalUrl ? `redirected to ${withoutScheme(row.finalUrl)}, which ` : ''}${returned}`} (${register}, checked ${row.checked}): keep the source's link and words, and say in one footer clause what the address (${short}) returned and on what date — "on ${longDate(row.checked)} it redirected to …, which …, and the link is kept as the source gives it"` });
   }
   const registered = new Set(rows.map((row) => withoutScheme(row.url)));
   let offset = start;
   for (const clause of clauses) {
     for (const m of clause.matchAll(/openstax\.org\/l\/[A-Za-z0-9_-]+/g)) {
       if (!/\b(?:returned|redirected)\b/.test(clause) || /\breplaced\b/.test(clause) || registered.has(m[0])) continue;
-      hits.push({ index: offset + m.index, message: `the footer says ${m[0]} returned or redirected, and data/verification/external-links.json has no row for it: the link was fixed (drop the clause) or the register was not rewritten (re-run check-external-links with --register)` });
+      hits.push({ index: offset + m.index, message: `the footer says ${m[0]} returned or redirected, and ${register} has no row for it: the link was fixed (drop the clause) or the register was not rewritten (re-run ${book.subject === 'chemistry' ? 'check-external-links with --register' : `\`node tools/build/check-external-links.mjs ${bookContentPath(book)} --register ${register}\``})` });
     }
     offset += clause.length + 1;
   }
   return hits;
 }
 
-/** A section page with a `mediafigure` says in its footer that its figures were re-encoded as WebP. */
+/** A section page with a `mediafigure` says in its footer that its figures were re-encoded as WebP. A redrawn graph (`apfigure`) is not a raster and is not counted. */
 export function webpFooterClause(text, items, filename = '') {
-  if (!/\/chemistry\/\d{2}-[^/]+\/\d{2}-[^/]+\.md$/.test(String(filename).replace(/\\/g, '/'))) return [];
+  if (!sectionOfPage(filename)) return [];
   const count = (String(text).match(/\{\{<\s*mediafigure\b/g) ?? []).length;
   if (!count) return [];
   const { start, footer } = footerOf(text);

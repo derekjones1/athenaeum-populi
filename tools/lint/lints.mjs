@@ -343,6 +343,7 @@ import {
   SHORTCODE_PARAMS, shortcodeParams, shortcodeParamSpans, shortcodes,
 } from '../lib/content.mjs';
 import { decodeHtmlEntities, hasFileBackedCssImage, htmlAttribute, openTagRe } from '../lib/html.mjs';
+import { bookProfileOf, subjectOf } from '../lib/books.mjs';
 import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { duplicatesOf, practiceItems, sameItem, isKnowledgeCheckPage } from '../lib/practice-index.mjs';
 // The figure/table binding the answer ledger builds identity from: a stem
@@ -475,6 +476,13 @@ export const BOOK_RULES = Object.freeze({
   // met it on every page); the Knowledge Check quota is a range, and its
   // items may be numeric fill-ins. See docs/subjects/chemistry.md.
   'physical-sciences/chemistry': {
+    knowledgeCheck: { perSection: { min: 2, max: 3 }, autoGraded: 1, fillins: true },
+  },
+  // University Physics Volume 1: the practice floor stays on `default` until
+  // the pilot measures what the keyed pool supports (docs/subjects/physics.md,
+  // "Open decisions", 1), and the Knowledge Check quota is Chemistry's until
+  // block 1 is authored (decision 5).
+  'physical-sciences/physics-1': {
     knowledgeCheck: { perSection: { min: 2, max: 3 }, autoGraded: 1, fillins: true },
   },
 });
@@ -3649,7 +3657,8 @@ export function lintHugo(src, filename = '', options = {}) {
       // "the noble gases" named a graph whose description says only Xe, Kr,
       // Ar, Ne, and He). Ten items cleared and the check turned on, December
       // 1, 2026; the finished books hold four such names and keep them.
-      if (namedPicture && bookKeyOf(filename) === 'physical-sciences/chemistry' && namedPictureUnbound(sc, blocks, reference)) {
+      // Physics has it from its first page (December 23, 2026).
+      if (namedPicture && bookProfileOf(filename) !== null && namedPictureUnbound(sc, blocks, reference)) {
         err(sc.index, `${sc.kind} ("${(sc.params.question || '').slice(0, 50)}"): "${reference.phrase}" names a picture by what it shows, but its words single out no one picture above it, so the item is bound to none — write the name in words that picture's description says (its alt, extended description, caption, or file name; two words at least), and where several pictures say them all, in words only its file name or its alt's first sentence says`);
       }
       if (reference && !namedPicture && !dependencyOf(sc, blocks, reference)) {
@@ -3863,7 +3872,9 @@ export function lintHugo(src, filename = '', options = {}) {
     // covered by the model part's own words — a checkpoint that brings new
     // words is a new claim in disguise.
     const checkParts = inner.split(/^[ \t]*===CHECKS===[ \t]*$/m);
-    const rubricIsWordRun = bookKeyOf(filename) === 'physical-sciences/chemistry';
+    // Chemistry's bar and, since December 23, 2026, Physics': each clause a
+    // verbatim run of the model answer's words (tools/lib/rubric-run.mjs).
+    const rubricIsWordRun = bookProfileOf(filename) !== null;
     // One line of prose with no sentence end inside it: a full stop, question
     // mark, or exclamation mark followed by a capital, a quotation mark, a
     // bracket, or math opens a second sentence ("e.g. the" does not).
@@ -4258,7 +4269,7 @@ export function lintHugo(src, filename = '', options = {}) {
     }
   }
 
-  // ---- attribution footer: one phrase per kind of item (Chemistry) ----------
+  // ---- attribution footer: one phrase per kind of item (Chemistry, Physics) -
   // docs/subjects/chemistry.md "The footer": "multiple-choice items",
   // "fill-ins", "text-recall items", "formula text-recall items",
   // "equation text-recall items", "rate-law text-recall items",
@@ -4272,14 +4283,19 @@ export function lintHugo(src, filename = '', options = {}) {
   // choices", "recall items (textin)", and "formula items" until the
   // consistency pass of November 14, 2026. The hyphenated adjective ("a
   // multiple-choice stem") is not an item's name and is left alone.
-  if (bookKeyOf(filename) === 'physical-sciences/chemistry') {
+  // Physics (December 23, 2026) has the five kinds with no chemical field, and
+  // its message names only those.
+  if (bookProfileOf(filename) !== null) {
+    const kinds = subjectOf(filename) === 'physics'
+      ? '"multiple-choice items", "fill-ins", "text-recall items", "self-checks", "sort-into-bins items"'
+      : '"multiple-choice items", "fill-ins", "text-recall items", "formula text-recall items", "equation text-recall items", "rate-law text-recall items", "expression text-recall items", "schematic text-recall items", "condensed-formula text-recall items", "nuclear-equation text-recall items", "self-checks", "sort-into-bins items"';
     // A rate law's field (12.3) is a "rate-law text-recall item", as an
     // equation's is an "equation text-recall item": never "rate-law items",
     // "rate law items", or "rate law text-recall items".
     const ITEM_KIND_SLIP = /\bmultiple choices?\b|\(textin\)|(?<!text-)\brecall items?\b|(?<!text-recall )\bformula items?\b|\brate[- ]law items?\b|\brate law text-recall items?\b|\bmass[- ]action (?:text-recall )?items?\b|(?<!text-recall )\bexpression items?\b|\b(?:cell[- ])?schematic items?\b|\bcell[- ]schematic text-recall items?\b|\bcell text-recall items?\b|\bnuclear(?:[- ]equations?)? items?\b|\bnuclear(?: equation)? text-recall items?\b|(?<!-)\bequation text-recall items? \(nuclear\)/g;
     for (const m of mediaSrc.matchAll(/<small>This\b[\s\S]*?<\/small>/g)) {
       for (const hit of m[0].matchAll(ITEM_KIND_SLIP)) {
-        err(m.index + hit.index, `footer names a kind of item as ${JSON.stringify(hit[0])} — the footer has one phrase per kind: "multiple-choice items", "fill-ins", "text-recall items", "formula text-recall items", "equation text-recall items", "rate-law text-recall items", "expression text-recall items", "schematic text-recall items", "condensed-formula text-recall items", "nuclear-equation text-recall items", "self-checks", "sort-into-bins items"`);
+        err(m.index + hit.index, `footer names a kind of item as ${JSON.stringify(hit[0])} — the footer has one phrase per kind: ${kinds}`);
       }
     }
   }
@@ -4358,7 +4374,7 @@ export function lintHugo(src, filename = '', options = {}) {
     // opens "Say …" lists what to say, which prints the rubric's outline
     // (Chemistry Knowledge Check 7, December 12, 2026: five stems across
     // three authors, and one on the landed check for chapters 16–17).
-    if (bookKeyOf(filename) === 'physical-sciences/chemistry') {
+    if (bookProfileOf(filename) !== null) {
       for (const m of src.matchAll(/\{\{<\s*selfcheck\s+question="([^"]*)"/g)) {
         if (/[.?!][”’)]*\s+Say\s/.test(m[1])) {
           err(m.index, 'self-check stem lists what to say ("… Say …") — on a Knowledge Check the stem asks the one question; the rubric holds the outline');

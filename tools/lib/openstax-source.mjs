@@ -456,8 +456,9 @@ function countWithin(nodes, wantedName, options = {}) {
 }
 
 // A source practice prompt inside the instructional text: the algebra books'
-// and Precalculus's `note.try`, and the Calculus volumes' `note.checkpoint`.
-const TRY_NOTE_CLASSES = new Set(['try', 'checkpoint']);
+// and Precalculus's `note.try`, the Calculus volumes' `note.checkpoint`, and
+// University Physics's `note.check-understanding` (December 23, 2026).
+const TRY_NOTE_CLASSES = new Set(['try', 'checkpoint', 'check-understanding']);
 const isTryNote = (node) => localName(node) === 'note' && TRY_NOTE_CLASSES.has(node.attributes.class);
 
 function instructionalTextFromSections(sections) {

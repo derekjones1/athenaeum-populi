@@ -11,6 +11,7 @@
  * as plain text — no `$` math (lints.mjs) — so lint 1 does not read it, and
  * lints 2–4 read nothing else.
  */
+import { subjectOf } from '../lib/books.mjs';
 import { blankPreservingOffsets, mathSpans, shortcodes } from '../lib/content.mjs';
 import { readPlain, readWords } from '../lib/rubric-run.mjs';
 
@@ -42,21 +43,37 @@ export function checkpointLines(text) {
  * rubric checkpoints (plain text: "2x" is their form). Not caught: a
  * hyphen of a compound word ("base-$e$", "$x$-$y$", "a 3.20-*M* solution")
  * and the italic units *M* and *m* after a number ("0.250 *M*").
+ *
+ * On a Physics page (December 23, 2026, Physics 1 gate rulings) `*M*` and
+ * `*m*` are masses, so "2*m*" is refused, and a variable is also a Greek
+ * letter, a vector, or a unit vector: "−$\vec{\mathbf{A}}$" and
+ * "5.0$\hat{\mathbf{i}}$" are `$-\vec{\mathbf{A}}$`, `$5.0\hat{\mathbf{i}}$`.
+ * "+$x$-direction" is `$+x$-direction`.
  */
 const VARIABLE_TEX = /^[A-Za-z](?:_(?:\{[^{}]*\}|[A-Za-z0-9]))?$/;
+/** A braced group, one level of braces inside it allowed: `{\mathbf{A}}`, `{\text{net}}`. */
+export const TEX_GROUP = String.raw`\{(?:[^{}]|\{[^{}]*\})*\}`;
+/** A lower-case or capital Greek letter as TeX writes it. */
+export const GREEK_TEX = String.raw`\\(?:var)?(?:alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|pi|rho|sigma|tau|upsilon|phi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega)(?![A-Za-z])`;
+/** A letter under an accent or in a face: `\vec{\mathbf{A}}`, `\hat{\mathbf{i}}`, `\vec A`, `\mathbf{F}`. */
+export const ACCENTED_TEX = String.raw`\\(?:vec|hat|bar|overline|overrightarrow|dot|ddot|tilde|mathbf|boldsymbol)(?![A-Za-z])\s*(?:${TEX_GROUP}|[A-Za-z])`;
+const PHYSICS_VARIABLE_TEX = new RegExp(`^(?:[A-Za-z]|${GREEK_TEX}|${ACCENTED_TEX})(?:_(?:${TEX_GROUP}|\\\\[A-Za-z]+(?:${TEX_GROUP})?|[A-Za-z0-9]))?$`);
 const SIGN_BEFORE = /(?:\d|[+−]|(?:^|(?<=[\s(=[]))-)$/;
 const ITALIC_VARIABLE = /(\d|[+−]|(?:^|(?<=[\s(=[]))-)\*(?!\*)([A-LN-Za-ln-z])\*(?!\*)/g;
+const PHYSICS_ITALIC_VARIABLE = new RegExp(ITALIC_VARIABLE.source.replace('A-LN-Za-ln-z', 'A-Za-z'), 'g');
 const readableText = (text) => {
   let out = String(text).replace(/^---\n[\s\S]*?\n---\n/, blankPreservingOffsets);
   out = out.replace(/`[^`\n]*`/g, blankPreservingOffsets).replace(/<small>[\s\S]*?<\/small>/g, blankPreservingOffsets);
   return out.replace(CHECKS_BLOCK, blankPreservingOffsets);
 };
-export function signOutsideVariableMath(text) {
+export function signOutsideVariableMath(text, items, filename = '') {
+  const physics = subjectOf(filename) === 'physics';
+  const variable = physics ? PHYSICS_VARIABLE_TEX : VARIABLE_TEX;
   const src = readableText(text);
   const hits = [];
   const spans = mathSpans(src, { allowNewlines: true });
   for (const span of spans) {
-    if (span.display || !VARIABLE_TEX.test(span.tex.trim())) continue;
+    if (span.display || !variable.test(span.tex.trim())) continue;
     const sign = SIGN_BEFORE.exec(src.slice(Math.max(0, span.index - 2), span.index));
     if (!sign) continue;
     const mark = sign[0].slice(-1);
@@ -67,7 +84,7 @@ export function signOutsideVariableMath(text) {
   }
   let blanked = src;
   for (const span of spans) blanked = blankRange(blanked, span.index, span.index + span.length);
-  for (const m of blanked.matchAll(ITALIC_VARIABLE)) {
+  for (const m of blanked.matchAll(physics ? PHYSICS_ITALIC_VARIABLE : ITALIC_VARIABLE)) {
     const digit = /\d/.test(m[1]);
     const coefficient = digit ? /[\d.]*\d$/.exec(blanked.slice(0, m.index + 1))[0] : m[1] === '+' ? '+' : '-';
     const at = m.index + 1 - (digit ? coefficient.length : 1);
@@ -81,12 +98,29 @@ export function signOutsideVariableMath(text) {
  * [C]²/([A][B]²) equal to"): a checkpoint whose last word, closing
  * punctuation aside, is one of the words a clause cannot end on, in lower
  * case (a capital "A" is a species: "an excess of A").
+ *
+ * On a Physics page a final "a" may be the acceleration (December 23, 2026,
+ * Physics 1 gate rulings): it is after a digit or an operator ("v² = 2a",
+ * "F = m·a") or after the word "acceleration". After "is" or "equals" it is
+ * read in the model answer the clause is cut from: the symbol where the
+ * answer sets it as one ("the slope is $a$", "is *a*"), the article where it
+ * goes on ("the path is a parabola").
  */
 const DANGLING = new Set(['to', 'of', 'the', 'a', 'an', 'than', 'that', 'is', 'are', 'for', 'with', 'and', 'or']);
-export function danglingCheckpoint(text) {
-  return checkpointLines(text).flatMap(({ index, line }) => {
+const ACCELERATION_BEFORE = /(?:[\d⁰-⁹₀-₉=+−\-·×*/(<>≈]|\bacceleration)\s*$/i;
+const SYMBOL_A_AFTER_VERB = /\b(?:is|equals)\s+(?:\*a\*|\$a(?![A-Za-z])[^$]*\$)/;
+/** Is the "a" that ends this checkpoint the acceleration? */
+function endsOnAcceleration(src, { line, group }) {
+  const before = line.replace(/a[\s.,;:]*$/, '');
+  if (ACCELERATION_BEFORE.test(before)) return true;
+  return /\b(?:is|equals)\s+$/.test(before) && SYMBOL_A_AFTER_VERB.test(src.slice(src.lastIndexOf('>}}', group), group));
+}
+export function danglingCheckpoint(text, items, filename = '') {
+  const physics = subjectOf(filename) === 'physics';
+  return checkpointLines(text).flatMap(({ index, line, group }) => {
     // Case kept: "an excess of A" ends on the species A, not the article.
     const last = /([\p{L}]+)[\s.,;:]*$/u.exec(line)?.[1];
+    if (physics && last === 'a' && endsOnAcceleration(String(text), { line, group })) return [];
     return last && DANGLING.has(last) ? [{ index, message: `checkpoint "${line}" ends on "${last}" — a clause ends on its point: copy the run of the model answer's words through the thing it names` }] : [];
   });
 }

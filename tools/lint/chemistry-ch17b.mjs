@@ -7,6 +7,7 @@
  */
 
 import { readFileSync } from 'node:fs';
+import { subjectOf } from '../lib/books.mjs';
 import { pageBody } from './chemistry-ch17.mjs';
 
 /*
@@ -144,7 +145,9 @@ export function footerPrintsChoiceKey(text, items) {
  *    no-member. A family of one yes-member is not read (one name in a
  *    sentence is not a key), nor a figure (its drawing is not text). The
  *    disclosure: a footer clause that says the body "prints the key(s) of"
- *    multiple-choice items.
+ *    multiple-choice items. The element names are read on a Chemistry page
+ *    only (December 23, 2026, Physics 1 gate rulings: "N" and "W" on a
+ *    Physics page are the newton and the watt, not nitrogen and tungsten).
  */
 const SUB = '₀₁₂₃₄₅₆₇₈₉';
 const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻' };
@@ -166,7 +169,7 @@ const yesNo = (item) => {
   const options = String(item.inner ?? '').split('\n').map((line) => line.trim().toLowerCase()).filter(Boolean);
   return item.kind === 'multiplechoice' && options.length === 2 && options.includes('yes') && options.includes('no');
 };
-export function listMembersKeyInBody(text, items) {
+export function listMembersKeyInBody(text, items, filename = '') {
   const raw = String(text);
   const families = new Map();
   for (const item of items.filter(yesNo)) {
@@ -181,7 +184,7 @@ export function listMembersKeyInBody(text, items) {
   const disclosed = /\bprints? the keys? of\b[^;]*\bmultiple-choice\b/i.test(footer);
   const body = ceAsProse(pageBody(raw));
   const sentences = [...body.matchAll(/[^.?!\n]+(?:[.?!]+|\n|$)/g)];
-  const names = namesOfElements();
+  const names = filename && subjectOf(filename) !== 'chemistry' ? new Map() : namesOfElements();
   const named = (sentence, member) => {
     const formula = new RegExp(`(?<![\\p{L}\\p{N}₀-₉⁰-⁹⁺⁻])${member.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}₀-₉⁰-⁹⁺⁻])`, 'u');
     return formula.test(sentence) || (names.has(member) && new RegExp(`\\b${names.get(member)}\\b`, 'i').test(sentence));

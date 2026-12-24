@@ -7,8 +7,7 @@
  * the ones lints-leaks.mjs runs on a Chemistry page. A lint named in
  * `CH18B_LINTS` and not in `CH18B_LINTS_ON` is measured and awaits its sweep.
  */
-import { existsSync, readdirSync } from 'node:fs';
-import path from 'node:path';
+import { sectionsForPage } from '../lib/books.mjs';
 import { blankPreservingOffsets, shortcodes } from '../lib/content.mjs';
 import { loadElements } from '../lib/elements.mjs';
 import { asPrinted } from './chemistry-ch18.mjs';
@@ -405,19 +404,12 @@ export function landingDescriptionSections(text, items, filename = '') {
  * on this site") after that page has landed (18.11–18.12: the footers of
  * 17.7 and 18.10 still said so of Section 18.11 while their bodies linked
  * it; the consistency reader found both). The clause names the section as
- * "Section N.M …"; the hit is a named section whose page is on disk.
+ * "Section N.M …"; the hit is a named section whose page is on disk, in the
+ * page's own book (December 23, 2026, Physics 1 gate rulings: the book was
+ * found by the folder name "chemistry", so a Physics page always passed).
  */
 const UNWRITTEN = /Section (\d+)\.(\d+)\b[^;.\n]{0,220}?\bnot yet (?:written|on (?:this|the) site)/g;
-export function sectionPageExists(filename, chapter, section) {
-  const marker = `${path.sep}chemistry${path.sep}`;
-  const at = String(filename).lastIndexOf(marker);
-  if (at < 0) return false;
-  const book = String(filename).slice(0, at + marker.length);
-  const two = (n) => String(n).padStart(2, '0');
-  if (!existsSync(book)) return false;
-  const folder = readdirSync(book).find((name) => name.startsWith(`${two(chapter)}-`));
-  return Boolean(folder) && readdirSync(path.join(book, folder)).some((name) => name.startsWith(`${two(section)}-`) && name.endsWith('.md'));
-}
+export const sectionPageExists = (filename, chapter, section) => sectionsForPage(filename).has(`${chapter}.${section}`);
 export function staleUnwrittenClause(text, items, filename = '', exists = sectionPageExists) {
   const hits = [];
   for (const match of String(text).matchAll(UNWRITTEN)) {

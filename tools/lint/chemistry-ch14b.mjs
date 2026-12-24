@@ -23,6 +23,7 @@
  *      `chapterWithoutSection` holds "the chapter on …" and "the
  *      earlier / later chapter".
  */
+import { subjectOf } from '../lib/books.mjs';
 import { normalizeText } from '../../assets/js/lib/text/check-text.mjs';
 import { equationCanon, equationMemberPrinted, printedEquations, reversedCanon, selfcheckForwardLeak } from './lints-leaks.mjs';
 import { unresolvedReferences } from './chemistry-notation.mjs';
@@ -131,14 +132,28 @@ export function disclosesAddedDrawClosing(clause) {
  * 'body' (a Check Your Learning or a worked example, and none of those), or
  * 'both' (neither, or both — "a sentence added after each stem that leaves
  * it open", 13.4).
+ *
+ * A Physics clause (December 23, 2026, Physics 1 gate rulings) names the
+ * body's items "Check Your Understanding" and the practice groups as the
+ * source does: Conceptual Questions, Problems, Additional Problems,
+ * Challenge Problems. "The Check Your Understanding exercises" are the
+ * body's, and a "Problem-Solving Strategy" box is no practice group.
  */
-export function clauseScope(clause) {
-  const practice = /\bPractice\b|end-of-section|\bexercises?\b|\bknowledge check\b|\bevery fill-in\b|\b(?:lettered )?parts?\b/i.test(clause);
+export function clauseScope(clause, subject = 'chemistry') {
+  if (subject === 'physics') {
+    const rest = String(clause).replace(/Check Your Understanding(?: (?:exercise|problem|question)s?)?/gi, 'CYU');
+    const inPractice = PRACTICE_WORDS.test(rest) || /\bconceptual questions?\b|\bproblems?\b(?![- ]solving)/i.test(rest);
+    const inBody = /\bCYU\b|\bworked examples?\b|\bthe (?:\w+ )?example\b/i.test(rest);
+    return inPractice === inBody ? 'both' : inPractice ? 'practice' : 'body';
+  }
+  const practice = PRACTICE_WORDS.test(clause);
   const body = /Check Your Learning|\bworked examples?\b|\bthe (?:\w+ )?example\b/i.test(clause);
   if (practice && !body) return 'practice';
   if (body && !practice) return 'body';
   return 'both';
 }
+
+const PRACTICE_WORDS = /\bPractice\b|end-of-section|\bexercises?\b|\bknowledge check\b|\bevery fill-in\b|\b(?:lettered )?parts?\b/i;
 
 /** The `Changes:` clauses of the page's footer, each `;`-separated clause on its own. */
 export function footerClauses(text) {
@@ -159,13 +174,25 @@ export function footerClauses(text) {
  * fill-ins had none). One hit per part, at its first such item. The footer
  * is read clause by clause, not item by item: a clause that names the
  * sentences of some items of a part is taken for all of that part's.
+ *
+ * On a Physics page (December 23, 2026, Physics 1 gate rulings) the body's
+ * items are its Check Your Understanding, and an item under a `##` heading
+ * that is one of the source's groups is a practice item on a page with no
+ * `## Practice` (the chapter's Additional and Challenge Problems). The
+ * "Draw …" reading is Chemistry's: a Physics stem's last sentence "Draw the
+ * reaction forces between the two blocks." is the source's own.
  */
-export function addedClosingUndisclosed(text, items) {
+const PHYSICS_GROUP = /^(?:Conceptual Questions|Problems|Additional Problems|Challenge Problems)$/;
+/** Is the `##` heading above `index` one of the source's exercise groups? */
+const underPhysicsGroup = (src, index) => PHYSICS_GROUP.test([...src.slice(0, index).matchAll(/^## ([^\n]*?)[ \t]*$/gm)].at(-1)?.[1] ?? '');
+export function addedClosingUndisclosed(text, items, filename = '') {
+  const subject = subjectOf(filename);
+  const physics = subject === 'physics';
   const src = String(text);
   if (!/<small>/.test(src)) return [];
   const range = practiceRange(src);
   const kc = isKnowledgeCheckText(src);
-  const partOf = (index) => (kc || (range && index > range[0] && index < range[1]) ? 'practice' : 'body');
+  const partOf = (index) => (kc || (range && index > range[0] && index < range[1]) || (physics && underPhysicsGroup(src, index)) ? 'practice' : 'body');
   const first = {};
   for (const item of items) {
     if (!addedClosing(item.params.question)) continue;
@@ -173,15 +200,17 @@ export function addedClosingUndisclosed(text, items) {
     first[part] ??= item;
   }
   const clauses = footerClauses(src);
-  const scopes = clauses.filter(disclosesAddedClosing).map(clauseScope);
-  const NAME = { body: 'the Check Your Learning items in the body', practice: kc ? 'the items' : 'the Practice items' };
-  const CLAUSE = { body: '"with a sentence added after each stem naming the quantity to enter" in the Check Your Learning clause', practice: '"with a sentence added after each fill-in stem saying what to enter" in the Practice clause' };
+  const scopes = clauses.filter(disclosesAddedClosing).map((clause) => clauseScope(clause, subject));
+  const check = physics ? 'Check Your Understanding' : 'Check Your Learning';
+  const NAME = { body: `the ${check} items in the body`, practice: kc || (physics && !range) ? 'the items' : 'the Practice items' };
+  const CLAUSE = { body: `"with a sentence added after each stem naming the quantity to enter" in the ${check} clause`, practice: `"with a sentence added after each fill-in stem saying what to enter" in the ${physics && !range && !kc ? 'exercises’' : 'Practice'} clause` };
   const hits = Object.entries(first)
     .filter(([part]) => !scopes.some((s) => s === 'both' || s === part))
     .map(([part, item]) => ({
       index: item.index,
       message: `${labelOf(item)}: ${NAME[part]} close with an added sentence (${JSON.stringify(addedClosing(item.params.question).slice(0, 50))}) and the footer names no such departure for them — add ${CLAUSE[part]} (playbook "The footer", "It names every departure from the source in one clause each")`,
     }));
+  if (physics) return hits.sort((a, b) => a.index - b.index);
   // The "Draw …" closings of self-checks, read the same way by part, each
   // part needing a clause that names THOSE sentences (`disclosesAddedDrawClosing`).
   const firstDraw = {};
@@ -189,7 +218,7 @@ export function addedClosingUndisclosed(text, items) {
     if (!addedDrawClosing(item)) continue;
     firstDraw[partOf(item.index)] ??= item;
   }
-  const drawScopes = clauses.filter(disclosesAddedDrawClosing).map(clauseScope);
+  const drawScopes = clauses.filter(disclosesAddedDrawClosing).map((clause) => clauseScope(clause));
   for (const [part, item] of Object.entries(firstDraw)) {
     if (drawScopes.some((s) => s === 'both' || s === part)) continue;
     hits.push({
@@ -380,7 +409,7 @@ export function inChapterReferenceWithoutSection(text) {
   };
   return unresolvedReferences(text, IN_CHAPTER_REFERENCE).filter((hit) => !sameSection(hit.index)).map((hit) => ({
     index: hit.index,
-    message: `"${hit.written}": a reference to another part of the book names the section meant — the source's words, then the section in parentheses, "later in this chapter ([Section 12.7 Catalysis](…))", or "(Section 14.4 Hydrolysis of Salts)" in plain text for a page not yet written (playbook "The section page, in order", rule 9, "A reference to a whole chapter is resolved to the section meant")`,
+    message: `"${hit.written}": a reference to another part of the book names the section meant — the source's words, then the section in parentheses, "later in this chapter ([Section N.M Title](…))", or "(Section N.M Title)" in plain text for a page not yet written (playbook "The section page, in order", rule 9, "A reference to a whole chapter is resolved to the section meant")`,
   }));
 }
 
@@ -407,7 +436,7 @@ export function nextSectionReferenceWithoutSection(text) {
   };
   return unresolvedReferences(text, NEXT_SECTION_REFERENCE).filter((hit) => !sameSection(hit.index)).map((hit) => ({
     index: hit.index,
-    message: `"${hit.written}": a reference to a neighbouring section names the section meant — "([Section 3.1 Formula Mass and the Mole Concept](…))", or, where the passage meant is on this page, "(later in this section)" / "(earlier in this section)" (playbook "The section page, in order", rule 9; 18.2's "In the next section (later in this section)")`,
+    message: `"${hit.written}": a reference to a neighbouring section names the section meant — "([Section N.M Title](…))", or, where the passage meant is on this page, "(later in this section)" / "(earlier in this section)" (playbook "The section page, in order", rule 9)`,
   }));
 }
 

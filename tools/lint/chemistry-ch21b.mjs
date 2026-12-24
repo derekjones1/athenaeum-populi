@@ -10,9 +10,10 @@
  * blanked, offsets kept), one line at a time: a paragraph, a list item, a
  * table row, and a shortcode parameter are each one line in this book.
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { BOOK_PROFILES, bookProfileOf, sectionOfPage, sectionsForPage, sectionsOfBook } from '../lib/books.mjs';
 import { blankPreservingOffsets } from '../lib/content.mjs';
 import { asPrinted } from './chemistry-ch18.mjs';
 import { nuclidesNamed, nuclidesOf } from './chemistry-ch21.mjs';
@@ -275,39 +276,21 @@ export function halfLifeAgainstAppendixM(text, items = [], filename = '', option
  * What it cannot see: "Sections 5.1 and 5.2" and "Sections 5.1–5.3" (a
  * plural names no one page); "section 5.1" in lower case; a reference by
  * title alone; and whether a link's text and target agree (other lints').
+ *
+ * The sections are the page's own book's (December 23, 2026, Physics 1 gate
+ * rulings: it returned nothing off a Chemistry path).
  */
-let sectionCache = null;
-/** The written section pages of the book: Map "5.1" → `{ file, url, title }`. */
-export function chemistrySections(contentRoot = CHEMISTRY_ROOT) {
-  if (contentRoot === CHEMISTRY_ROOT && sectionCache) return sectionCache;
-  const out = new Map();
-  if (existsSync(contentRoot)) {
-    for (const chapter of readdirSync(contentRoot).filter((d) => /^\d{2}-/.test(d)).sort()) {
-      const dir = path.join(contentRoot, chapter);
-      for (const page of readdirSync(dir).filter((f) => /^\d{2}-.*\.md$/.test(f)).sort()) {
-        const source = readFileSync(path.join(dir, page), 'utf8');
-        const title = /^title:\s*["']?(.*?)["']?\s*$/m.exec(source.split(/\n---\n/)[0])?.[1] ?? '';
-        out.set(`${Number(chapter.slice(0, 2))}.${Number(page.slice(0, 2))}`, { file: path.join(dir, page), url: `/physical-sciences/chemistry/${chapter}/${page.replace(/\.md$/, '')}/`, title });
-      }
-    }
-  }
-  if (contentRoot === CHEMISTRY_ROOT) sectionCache = out;
-  return out;
-}
+/** The written section pages of Chemistry: Map "5.1" → `{ file, url, title }` (books.mjs `sectionsOfBook`). */
+export const chemistrySections = (contentRoot) => sectionsOfBook(BOOK_PROFILES['physical-sciences/chemistry'], contentRoot);
 
-/** The section number a page's filename names ("21.5"), or null. */
-const ownSection = (filename) => {
-  const m = /\/(\d{2})-[^/]+\/(\d{2})-[^/]+\.md$/.exec(posix(filename));
-  return m ? `${Number(m[1])}.${Number(m[2])}` : null;
-};
 const NO_LINK_PARAMS = /\b(?:hint|alt|ariaLabel|aria-label|answer|accept|placeholder|answerForm|title)="[^"]*"/g;
 // A link's text and target, the text holding at most one level of brackets.
 const MARKDOWN_LINK = /\[(?:[^\[\]]|\[[^\[\]]*\])*\]\([^)\s]*(?:\s+"[^"]*")?\)/g;
 const SECTION_REF = /\bSection (\d{1,2})\.(\d{1,2})(?![\d.]\d)/g;
 
-export function sectionReferenceUnlinked(text, items = [], filename = '', { sections = chemistrySections(), footer: readFooter = false } = {}) {
-  if (!/physical-sciences\/chemistry\//.test(posix(filename))) return [];
-  const own = ownSection(filename);
+export function sectionReferenceUnlinked(text, items = [], filename = '', { sections = sectionsForPage(filename), footer: readFooter = false } = {}) {
+  if (!bookProfileOf(filename)) return [];
+  const own = sectionOfPage(filename);
   const src = String(text);
   const footer = /<small>([\s\S]*?)<\/small>\s*$/.exec(src.trimEnd())?.[1] ?? '';
   const unlinked = new Set();

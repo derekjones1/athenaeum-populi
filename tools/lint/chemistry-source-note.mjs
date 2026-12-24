@@ -23,12 +23,17 @@
  * against its item and its `DISCLOSED_DEVIATIONS` reason (eight figures
  * keys moved to `DATA_FIGURES_NOTE`, so 74 notes): 0 hits. On. The
  * life-sciences and math books carry no note of this kind (0 and 0).
+ *
+ * The appendix links and the significant-figures section are the page's own
+ * book's (December 23, 2026, Physics 1 gate rulings: a Physics note could
+ * link only Chemistry's). Outside Chemistry the section may also be named in
+ * plain text: Physics 1's pilot, chapter 2, precedes its Section 1.6, and a
+ * page not yet written is named, not linked (page-skeleton rule 9);
+ * `section-reference-unlinked` asks for the link once the page is on disk.
  */
+import { appendixLetterClass, BOOK_PROFILES, bookAppendixUrl, bookProfileOf, bookUrlRoot } from '../lib/books.mjs';
 import { DATA_FIGURES_NOTE } from './chemistry-readings.mjs';
 
-const HOME = String.raw`(?:the stem|the table|the figure|the example|\[Appendix [A-M]\]\(/physical-sciences/chemistry/appendices/[a-z0-9-]+/\))`;
-const HOMES = `${HOME}’s(?: and ${HOME}’s)? data`;
-const SECTION_1_5 = '[Section 1.5 Measurement Uncertainty, Accuracy, and Precision](/physical-sciences/chemistry/01-essential-ideas/05-measurement-uncertainty-accuracy-and-precision/)';
 const literal = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
@@ -36,29 +41,48 @@ const literal = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  * the pattern the lint reads, and the sentence as the playbook quotes it
  * (the test holds the playbook to `quoted`).
  */
-export const CORRECTED_KEY_CAUSES = Object.freeze({
-  data: { pattern: `the source’s (?:(?:value|order|unit) does|values do) not follow from ${HOMES}`, quoted: 'the source’s value does not follow from the stem’s data.' },
-  'rounded-intermediate': { pattern: `the source’s (?:value is|values are) worked from a rounded intermediate result, not from ${HOMES} carried unrounded`, quoted: 'the source’s value is worked from a rounded intermediate result, not from the stem’s data carried unrounded.' },
-  rounding: { pattern: literal(`the source’s printed answer is not rounded by the significant-figure rules of ${SECTION_1_5}`), quoted: 'the source’s printed answer is not rounded by the significant-figure rules of [Section 1.5 Measurement Uncertainty, Accuracy, and Precision](…).' },
-  'another-quantity': { pattern: 'the source’s (?:value answers|values answer) a different quantity than the question’s words ask for', quoted: 'the source’s value answers a different quantity than the question’s words ask for.' },
-  'equation-unbalanced': { pattern: 'the source’s equation does not balance', quoted: 'the source’s equation does not balance.' },
-  misprint: { pattern: 'the source’s answer misprints one letter of (?:an element symbol|the name)', quoted: 'the source’s answer misprints one letter of an element symbol.' },
-});
+export function correctedKeyCauses(book) {
+  const home = String.raw`(?:the stem|the table|the figure|the example|\[Appendix [${appendixLetterClass(book)}]\]\(${literal(bookAppendixUrl(book))}[a-z0-9-]+/\))`;
+  const HOMES = `${home}’s(?: and ${home}’s)? data`;
+  const section = book.significantFiguresSection;
+  const name = `Section ${section.number} ${section.title}`;
+  const link = literal(`[${name}](${bookUrlRoot(book)}${section.path}/)`);
+  const figures = book.subject === 'chemistry' ? link : `(?:${link}|${literal(name)})`;
+  return Object.freeze({
+    data: { pattern: `the source’s (?:(?:value|order|unit) does|values do) not follow from ${HOMES}`, quoted: 'the source’s value does not follow from the stem’s data.' },
+    'rounded-intermediate': { pattern: `the source’s (?:value is|values are) worked from a rounded intermediate result, not from ${HOMES} carried unrounded`, quoted: 'the source’s value is worked from a rounded intermediate result, not from the stem’s data carried unrounded.' },
+    rounding: { pattern: `the source’s printed answer is not rounded by the significant-figure rules of ${figures}`, quoted: `the source’s printed answer is not rounded by the significant-figure rules of [${name}](…).` },
+    'another-quantity': { pattern: 'the source’s (?:value answers|values answer) a different quantity than the question’s words ask for', quoted: 'the source’s value answers a different quantity than the question’s words ask for.' },
+    'equation-unbalanced': { pattern: 'the source’s equation does not balance', quoted: 'the source’s equation does not balance.' },
+    misprint: { pattern: 'the source’s answer misprints one letter of (?:an element symbol|the name)', quoted: 'the source’s answer misprints one letter of an element symbol.' },
+  });
+}
+const CHEMISTRY = BOOK_PROFILES['physical-sciences/chemistry'];
+export const CORRECTED_KEY_CAUSES = correctedKeyCauses(CHEMISTRY);
 
 const GRADED_NOTE = /^\*Source note:\* the answers? graded [^\n]*/gm;
 const CORRECTED = /^\*Source note:\* the answers? graded [^\n]*?\b(?:is|are) not the ones? the source prints([^\n]*)$/;
-const TEMPLATE = new RegExp(`^(?: for [^;,:\\n]{1,90}?)?(?:; (?:${Object.values(CORRECTED_KEY_CAUSES).map((cause) => cause.pattern).join('|')}))?\\.(?: [^\\n]*)?$`);
+const templates = new Map();
+/** The causes of a book, and the pattern of a corrected key's note after "is not the one the source prints". */
+function templateOf(book) {
+  if (!templates.has(book.key)) {
+    const causes = book === CHEMISTRY ? CORRECTED_KEY_CAUSES : correctedKeyCauses(book);
+    templates.set(book.key, { causes, template: new RegExp(`^(?: for [^;,:\\n]{1,90}?)?(?:; (?:${Object.values(causes).map((cause) => cause.pattern).join('|')}))?\\.(?: [^\\n]*)?$`) });
+  }
+  return templates.get(book.key);
+}
 const SHORT_FIGURES = /^\*Source note:\* the answers? graded [^.;\n]*\bwritten to the figures\b/;
 
-export function correctedKeyNoteTemplate(text) {
+export function correctedKeyNoteTemplate(text, items = [], filename = '') {
+  const { causes, template } = templateOf(bookProfileOf(filename) ?? CHEMISTRY);
   const visible = String(text).replace(/<small>[\s\S]*?<\/small>/g, (footer) => footer.replace(/[^\n]/g, ' '));
   const hits = [];
   for (const note of visible.matchAll(GRADED_NOTE)) {
     const written = note[0].trimEnd();
     const corrected = CORRECTED.exec(written);
     if (corrected) {
-      if (TEMPLATE.test(corrected[1])) continue;
-      hits.push({ index: note.index, message: `"${written.slice(0, 150)}…": a corrected key's Source note matches no template — after "is not the one the source prints" (and "for <what the item asks>") it closes with a period, or names one cause after a semicolon: ${Object.values(CORRECTED_KEY_CAUSES).map((cause) => `"${cause.quoted}"`).join(' / ')} The data's home is the stem, the table, the figure, the example, or an appendix by its link, two joined "the stem’s and [Appendix K](…)’s data"; a cause none of these names is a sentence of its own after the cause-free one (playbook "Source defects and Source notes")` });
+      if (template.test(corrected[1])) continue;
+      hits.push({ index: note.index, message: `"${written.slice(0, 150)}…": a corrected key's Source note matches no template — after "is not the one the source prints" (and "for <what the item asks>") it closes with a period, or names one cause after a semicolon: ${Object.values(causes).map((cause) => `"${cause.quoted}"`).join(' / ')} The data's home is the stem, the table, the figure, the example, or an appendix by its link, two joined "the stem’s and [Appendix ${bookProfileOf(filename)?.subject === 'physics' ? 'D' : 'K'}](…)’s data"; a cause none of these names is a sentence of its own after the cause-free one (playbook "Source defects and Source notes")` });
     } else if (SHORT_FIGURES.test(written)) {
       hits.push({ index: note.index, message: `"${written.slice(0, 150)}…": the figures sentence is written whole — ${JSON.stringify(DATA_FIGURES_NOTE)} (playbook "Source defects and Source notes")` });
     }

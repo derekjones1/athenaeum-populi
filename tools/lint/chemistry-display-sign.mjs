@@ -29,7 +29,14 @@
  *
  * The reverse is read too: a "+" on a display whose ask is not signed, and
  * a sign on a zero.
+ *
+ * On a Physics page only the zero is read (December 23, 2026, Physics 1 gate
+ * rulings): the book prints a positive component, displacement, velocity, or
+ * potential energy with no plus sign and the display follows its print, so
+ * neither the "+" demand ("What is $\Delta x$?" asked for one) nor its
+ * reverse is made there.
  */
+import { subjectOf } from '../lib/books.mjs';
 import { heatAsk } from '../lib/heat-ask.mjs';
 
 const sentencesOf = (text) => String(text ?? '').replace(/\s+/g, ' ').split(/(?<=[.?!][)”’"]?)\s+(?=[A-Z(¿$])/).map((sentence) => sentence.trim()).filter(Boolean);
@@ -72,8 +79,9 @@ const valueOf = (display) => {
 const isNegative = (answer) => /^\s*[-−–]/.test(String(answer ?? ''));
 const isZero = (answer) => /^\s*[-−+]?\s*0*(?:\.0*)?\s*$/.test(String(answer ?? '')) && /0/.test(String(answer ?? ''));
 
-export function displaySign(text, items) {
+export function displaySign(text, items, filename = '') {
   const hits = [];
+  const physics = subjectOf(filename) === 'physics';
   for (const item of items.filter((entry) => entry.kind === 'fillin')) {
     const display = item.params.answerDisplay;
     if (display == null) continue;
@@ -88,6 +96,7 @@ export function displaySign(text, items) {
       if (sign) hits.push({ index: item.index, message: `${label}: its key is zero and its display ${JSON.stringify(display)} prints a sign — a zero prints none (playbook "Numeric keys", \`answerDisplay\`)` });
       continue;
     }
+    if (physics) continue;
     if (signed && !isNegative(answer) && sign !== '+') {
       hits.push({ index: item.index, message: `${label}: "${closing.slice(0, 60)}" asks a signed quantity and its key is positive, but the display ${JSON.stringify(display)} prints no "+" — the display of a signed quantity prints "+" when the value is positive, whatever the source prints (playbook "Numeric keys", \`answerDisplay\`)` });
     } else if (!signed && sign === '+') {

@@ -304,7 +304,7 @@ function tryOnPage(repo, options, report) {
       const units = KEYED_ONLY_BOOKS.includes(section.book) ? keyedUnits(xml, { linked: linkedModule }) : null;
       const judgeOptions = {
         aliases: units ? moduleAliases(xml) : [], abbreviations: units ? printedAbbreviations(xml) : [],
-        elements: ELEMENT_DATA_BOOKS.includes(section.book) ? loadElements(repo) : null,
+        elements: ELEMENT_DATA_BOOKS.includes(section.book) ? loadElements(repo) : null, file: section.localPath,
       };
       report.list(fragmentItems.map((item) => {
         const exercise = pairing(item, units, judgeOptions);
@@ -414,7 +414,7 @@ function tryBeforePage(repo, options, report) {
   const units = KEYED_ONLY_BOOKS.includes(section.book) ? keyedUnits(xml, { linked: linkedModule }) : null;
   const judgeOptions = {
     aliases: units ? moduleAliases(xml) : [], abbreviations: units ? printedAbbreviations(xml) : [],
-    elements: ELEMENT_DATA_BOOKS.includes(section.book) ? loadElements(repo) : null,
+    elements: ELEMENT_DATA_BOOKS.includes(section.book) ? loadElements(repo) : null, file: section.localPath,
   };
   const items = pageItems(page).filter((item) => origin[item.line - 1]?.from === 'fragment');
   report.list(items.map((item) => {

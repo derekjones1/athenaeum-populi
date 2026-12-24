@@ -7,6 +7,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { blankPreservingOffsets, mathSpans } from '../lib/content.mjs';
+import { subjectOf } from '../lib/books.mjs';
 import { pageSkeleton, pageTables } from '../lib/source-tables.mjs';
 import { equationBalance, readSpecies } from '../../assets/js/lib/text/check-chem.mjs';
 import { readNuclear, readNuclearSpecies } from '../../assets/js/lib/text/check-nuclear.mjs';
@@ -550,16 +551,27 @@ export function bodyEquationBalances(text) {
  *    B". A hint whose opening word is the arithmetic is the opening-word
  *    lint's. Adding a species "to the side" or "to both sides" balances an
  *    equation and is not read.
+ *    On a Physics page, vector addition by its named graphical method is the
+ *    section's own operation, not the item's arithmetic, and is not read
+ *    (December 23, 2026, Physics 1 gate rulings: "add the vectors head to
+ *    tail" was read as "add A to B"): "add/subtract the vectors", and any
+ *    "add …" that ends "head to tail", "tip to tail", or "tail to tip". A
+ *    phrase that prints a number, or names magnitudes, lengths, or
+ *    components, is still read.
  */
 const OPERATION = /(?:^|[.;:]\s+|,\s*(?:then\s+|and\s+)?|\b(?:then|and)\s+)((subtract|add|divide|multiply)\s+((?:(?![.;:,]|\b(?:from|to|by|into|and)\b)\S+\s*){1,10}?)\b(from|to|by|into|and)\s+([^.;:,]+))/gi;
 const PAIRS = { subtract: ['from'], add: ['to', 'and'], divide: ['by', 'into'], multiply: ['by', 'and'] };
+const HEAD_TO_TAIL = String.raw`(?:head|tip|tail)[- ]to[- ](?:head|tip|tail)\b`;
+const VECTOR_ADDITION = new RegExp(String.raw`\b(?:add|subtract)\s+(?:(?:(?!\b(?:to|from|by|into)\b)[^.;:,])*?\b${HEAD_TO_TAIL}|the\s+(?:two\s+|three\s+)?vectors\b(?:(?!\b(?:then|multiply|divide|add|subtract)\b)[^.;:,])*)`, 'gi');
+const withoutVectorAddition = (hint) => hint.replace(VECTOR_ADDITION, (phrase) => (/\d|\b(?:magnitude|length|component)s?\b/i.test(phrase.replace(/_\{?\d+\}?/g, '')) ? phrase : ' '.repeat(phrase.length)));
 const OPENING_ARITHMETIC = /^(?:first,?\s+)?(?:multiply|divide|add|subtract|cube|square)\b/i;
-export function hintNamesOperation(text, items) {
+export function hintNamesOperation(text, items, filename = '') {
   const hits = [];
+  const physics = subjectOf(filename) === 'physics';
   for (const item of items.filter((entry) => entry.kind !== 'selfcheck')) {
     const hint = String(item.params.hint ?? '');
     if (!hint || OPENING_ARITHMETIC.test(hint)) continue;
-    for (const match of hint.matchAll(OPERATION)) {
+    for (const match of (physics ? withoutVectorAddition(hint) : hint).matchAll(OPERATION)) {
       const [, phrase, verb, , joint, second] = match;
       if (!PAIRS[verb.toLowerCase()].includes(joint.toLowerCase())) continue;
       if (/^(?:the|each|both|either)\s+sides?\b/i.test(second.trim())) continue;
@@ -638,8 +650,11 @@ const RECALL_NAMED = /\b(?:a|one|the added|added)\s+(?:filler\s+)?(?:text-recall
  *    of the source that repeats a Check Your Learning stands where the
  *    footer says it repeats (chemistry.md "A Check Your Learning item is
  *    not repeated in `## Practice`"; 14.4's K₂CO₃ part, 4.4's Freon-12).
+ *    A figure is a `mediafigure` or an `apfigure`, a redrawn graph (December
+ *    23, 2026, Physics 1 gate rulings: "in the graph above" under each of
+ *    two redrawn graphs is two asks).
  */
-const FIGURE = /\{\{<\s*mediafigure\b/g;
+const FIGURE = /\{\{<\s*(?:media|ap)figure\b/g;
 export function repeatedStem(text, items) {
   const hits = [];
   if (/<small>[^\n]*\brepeat(?:s|ing)\b[^\n]*\bsource/.test(String(text))) return hits;
@@ -721,15 +736,23 @@ export function questionAskedTwice(text, items) {
  *    figure below" for the rust diagram that follows; verify-section passed
  *    the sentence with no figure after it at all). Read in the body only —
  *    an item's stem is bound by the answer ledger — and a figure, photograph,
- *    diagram, or image "below" needs a `mediafigure` after it on the page.
- *    Which figure it is stays the reader's to check.
+ *    diagram, or image "below" needs a `mediafigure` or an `apfigure` (a
+ *    redrawn graph) after it on the page. Which figure it is stays the
+ *    reader's to check. On a Physics page a "below" that takes an object
+ *    says where a thing is and points at no figure (December 23, 2026,
+ *    Physics 1 gate rulings: "the image is below the axis").
  */
 const FIGURE_BELOW = /\b(?:the|a)\s+(?:figure|photograph|diagram|image)s?\b[^.\n]{0,80}?\bbelow\b/gi;
-export function figureBelowResolves(text) {
+const PLACED_BELOW = /\b(?:is|are|was|were|lies?|sits?|forms?|appears?|falls?|hangs?|located|formed)\b[^.\n]*\bbelow$/i;
+const BELOW_OBJECT = /^\s+(?:(?:the|an?|its|each)\s+(?!(?:figure|photograph|diagram|image|graph|text|paragraph|table)\b)\p{L}|(?:sea level|ground|zero)\b)/u;
+export function figureBelowResolves(text, items = [], filename = '') {
   const raw = String(text);
+  const physics = subjectOf(filename) === 'physics';
   const hits = [];
   for (const match of pageBody(raw).matchAll(FIGURE_BELOW)) {
-    if (!/\{\{<\s*mediafigure\b/.test(raw.slice(match.index + match[0].length))) {
+    const after = raw.slice(match.index + match[0].length);
+    if (physics && PLACED_BELOW.test(match[0]) && BELOW_OBJECT.test(after)) continue;
+    if (!/\{\{<\s*(?:media|ap)figure\b/.test(after)) {
       hits.push({ index: match.index, message: `"${match[0].slice(0, 60)}" points at a figure below, and no figure follows it on the page — put the figure after the sentence, or name the one it means by its place` });
     }
   }

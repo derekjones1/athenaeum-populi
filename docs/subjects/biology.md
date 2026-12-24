@@ -24,10 +24,10 @@ the Biology chapters that settled each rule.
   259 modules the Biology 2e collection references (the bundle also ships
   *Concepts of Biology* and *Biology for AP® Courses*, which this project
   does not use).
-- **Visual authority:** `sources/Biology-2e_-_WEB.pdf` (built 2026-06-09,
-  1,475 pages). Render a page with
-  `pdftoppm -f N -l N -r 110 -png sources/Biology-2e_-_WEB.pdf out` and read
-  the PNG; printed page numbers run 19 behind PDF page numbers in chapter 1
+- **Visual authority:** `sources/Life & Health Science/Biology-2e_-_WEB.pdf`
+  (built 2026-06-09, 1,475 pages). Render a page with
+  `pdftoppm -f N -l N -r 110 -png "sources/Life & Health Science/Biology-2e_-_WEB.pdf" out`
+  and read the PNG; printed page numbers run 19 behind PDF page numbers in chapter 1
   (printed 9 = PDF 28).
 - **Reading aid:** `python3 tools/source/cnxml-preview.py
   sources/openstax/osbooks-biology-bundle/modules/<id>/index.cnxml` (not the

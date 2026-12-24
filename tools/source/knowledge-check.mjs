@@ -683,9 +683,13 @@ const bodyOf = (markdown) => String(markdown).replace(/\{\{<[\s\S]*?>\}\}/g, ' '
  * SECTION PAGE prints: a key near the source's print is confirmed only when
  * the section's body prints that very number, so the check and the section
  * can never give two answers to one question.
- * @returns {{ confirmed: number, failures: { line: number, detail: string }[] }}
+ * A Physics key the gate could not compare with the Solution, or could not
+ * pin to one of several numbers it prints, is `named`, never counted silently
+ * (verify-source-keys `judgeMeasuredFillin`; December 23, 2026). `file` is
+ * the page's path, for the book's grader.
+ * @returns {{ confirmed: number, failures: { line: number, detail: string }[], named?: { line: number, detail: string }[] }}
  */
-export function checkSources(markdown, moduleOf, { elements = null, pageOf = () => null } = {}) {
+export function checkSources(markdown, moduleOf, { elements = null, pageOf = () => null, file = '' } = {}) {
   const sectionOf = sectionAtLine(markdown);
   const read = new Map();
   const unitsOf = (section) => {
@@ -696,6 +700,7 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = () 
     return read.get(section);
   };
   const failures = [];
+  const named = [];
   let confirmed = 0;
   const sorted = pageItems(markdown).filter((item) => mustBeSourced(item) || item.type === 'multiplechoice').sort((a, b) => a.line - b.line);
   for (const item of sorted) {
@@ -708,7 +713,7 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = () 
     if (item.type === 'multiplechoice') {
       const own = source ? unitFor(unlinked(item.question), source.units, item) : null;
       if (!own) continue;
-      const verdict = judgeKeyedUnit(item, source.units.map((unit) => (unit === own ? heldUnit(unit, item) : unit)), { aliases: source.aliases, elements });
+      const verdict = judgeKeyedUnit(item, source.units.map((unit) => (unit === own ? heldUnit(unit, item) : unit)), { aliases: source.aliases, elements, file });
       // A Solution whose prose names several of the options as it reasons
       // gives no one choice to hold the key to: the item is left to readers.
       if (verdict?.status === 'confirmed') confirmed += 1;
@@ -779,11 +784,13 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = () 
     }
     const found = unitFor(unlinked(item.question), source.units, item);
     const held = found ? heldUnit(found, item) : null;
-    const verdict = judgeKeyedUnit(item, source.units.map((unit) => (unit === found ? held : unit)), { aliases: source.aliases, elements });
+    const verdict = judgeKeyedUnit(item, source.units.map((unit) => (unit === found ? held : unit)), { aliases: source.aliases, elements, file });
     if (!verdict) {
       failures.push({ line: item.line, detail: notAnExample });
       continue;
     }
+    if (verdict.uncompared) { named.push({ line: item.line, detail: `NOT compared: ${verdict.detail}` }); continue; }
+    if (verdict.several) named.push({ line: item.line, detail: `read it: ${verdict.several}` });
     if (verdict.status === 'data-differs') {
       const key = keyNumeral(item.answer);
       const sectionPage = pageOf(section);
@@ -793,7 +800,7 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = () 
         continue;
       }
     } else if (verdict.status !== 'confirmed') {
-      const why = verdict.status === 'figures-differ' ? verdict.detail
+      const why = verdict.status === 'figures-differ' || (held?.measured !== undefined && verdict.detail) ? verdict.detail
         : `keys ${JSON.stringify(item.answer)}, which the Solution of worked example ${verdict.exercise.id} does not print (${verdict.status})`;
       failures.push({ line: item.line, detail: `${what} ${why}` });
       continue;
@@ -813,22 +820,24 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = () 
     // value the Solution gives THAT quantity — never a number it substitutes
     // on the way (13.4's 3.39 × 10⁻⁴ before K_c = 776, 14.3's [H₃O⁺] =
     // 0.0081 before 6.5%, 14.2's −2.92 before pH = 2.92).
-    const values = key && held && verdict.status === 'confirmed' ? askedQuantityValues(held.answer, item.question) : null;
+    // (A Physics key was held to the quantity its closing asks already.)
+    const chained = held?.measured === undefined;
+    const values = chained && key && held && verdict.status === 'confirmed' ? askedQuantityValues(held.answer, item.question) : null;
     if (values && !values.some((numeral) => sameNumeral(numeral, key))) {
       failures.push({ line: item.line, detail: `${what} keys ${JSON.stringify(item.answer)}, which the Solution of worked example ${unit?.id ?? verdict.exercise.id} prints on the way to the quantity the closing asks; it gives that quantity as ${values.map((numeral) => numeral.printed).join(' or ')}` });
       continue;
     }
     // A stem that names one case of several ("Answer for the aldehyde, CH₂O.", 20.3) is held to that case's value.
-    const named = key && held && verdict.status === 'confirmed' ? namedCaseValues(held.answer, item.question) : null;
-    if (named && !named.some((numeral) => sameNumeral(numeral, key))) {
-      failures.push({ line: item.line, detail: named.length
-        ? `${what} keys ${JSON.stringify(item.answer)}, which is not the value the Solution of worked example ${unit?.id ?? verdict.exercise.id} gives the case its stem names; it gives ${named.map((numeral) => numeral.printed).join(' or ')}`
+    const cases = chained && key && held && verdict.status === 'confirmed' ? namedCaseValues(held.answer, item.question) : null;
+    if (cases && !cases.some((numeral) => sameNumeral(numeral, key))) {
+      failures.push({ line: item.line, detail: cases.length
+        ? `${what} keys ${JSON.stringify(item.answer)}, which is not the value the Solution of worked example ${unit?.id ?? verdict.exercise.id} gives the case its stem names; it gives ${cases.map((numeral) => numeral.printed).join(' or ')}`
         : `${what}: its "Answer for …" sentence names no case the Solution of worked example ${unit?.id ?? verdict.exercise.id} names — name the case in the Solution's own word or formula ("Answer for the aldehyde, CH₂O.")` });
       continue;
     }
     confirmed += 1;
   }
-  return { confirmed, failures };
+  return { confirmed, failures, ...(named.length ? { named } : {}) };
 }
 
 /** Every `knowledge-check-XX-YY.md` at or under a path. */
@@ -948,7 +957,7 @@ function main() {
         const found = sections.get(section);
         return found && existsSync(found.modulePath) ? readFileSync(found.modulePath, 'utf8') : null;
       }, {
-        elements: ELEMENT_DATA_BOOKS.includes(book) ? loadElements(ROOT) : null,
+        elements: ELEMENT_DATA_BOOKS.includes(book) ? loadElements(ROOT) : null, file: path.relative(ROOT, path.resolve(page)),
         pageOf: (section) => {
           const found = sections.get(section);
           const file = found ? path.join(ROOT, found.localPath) : '';
@@ -958,6 +967,7 @@ function main() {
       confirmed += result.confirmed;
       failed += result.failures.length;
       for (const failure of result.failures) console.error(`✖ ${page}:${failure.line} ${failure.detail}`);
+      for (const note of result.named ?? []) console.log(`  · ${page}:${note.line} ${note.detail}`);
     }
     for (const directory of skipped) console.log(`  skipped: the source bundle is not checked out at ${directory}`);
     console.log(`${confirmed} worked-example item(s) confirmed on ${pages} keyed-only check(s); ${failed} failure(s)${passedOver ? `; ${passedOver} check(s) of other books passed over` : ''}`);

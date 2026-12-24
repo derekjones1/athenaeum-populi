@@ -35,7 +35,7 @@ correction that is not folded back into a rule will be made again.
   anatomy-physiology` materializes it. The pin is `5ae32b3f` ("errata
   29985", September 8, 2026).
 - **The pin is newer than the PDF, and the difference is substantive.**
-  `sources/anatomy-and-physiology-2e_-_WEB.pdf` (1,347 pages) was generated
+  `sources/Life & Health Science/anatomy-and-physiology-2e_-_WEB.pdf` (1,347 pages) was generated
   September 2, 2026; upstream errata of September 8, 2026 then changed 16
   modules. The lock's `authoredBaselineCommit` is the last commit before
   the PDF, `716383a4` (June 12, 2026), confidence

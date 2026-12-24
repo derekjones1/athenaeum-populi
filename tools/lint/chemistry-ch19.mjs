@@ -32,7 +32,8 @@
  * below") and that figure (19.2's two PubChem notes): the reader is sent to
  * the figure and meets the note; the note goes after the figure. Read: a
  * prose paragraph (no shortcode, table, or display) that says "below" of a
- * figure or of what is shown, then the note, then a `mediafigure`.
+ * figure or of what is shown, then the note, then a `mediafigure`
+ * or an `apfigure`, a redrawn graph (December 23, 2026, Physics 1 gate rulings).
  */
 const INTRODUCES_BELOW = /\b(?:shown|seen|illustrated|pictured|depicted|drawn|given)\s+(?:in\s+the\s+(?:figure|diagram|image|photo(?:graph)?|drawing)s?\s+)?below\b|\b(?:figure|diagram|image|photo(?:graph)?|drawing)s?\s+below\b/i;
 export function sourceNoteBeforeIntroducedFigure(text) {
@@ -41,7 +42,7 @@ export function sourceNoteBeforeIntroducedFigure(text) {
   const hits = [];
   for (let i = 1; i < blocks.length - 1; i += 1) {
     if (!/^\*Source note:?\*/.test(blocks[i][0])) continue;
-    if (!/^\{\{<\s*mediafigure\b/.test(blocks[i + 1][0])) continue;
+    if (!/^\{\{<\s*(?:media|ap)figure\b/.test(blocks[i + 1][0])) continue;
     const prev = blocks[i - 1][0];
     if (/^\s*(?:\{\{|\||\$\$|#|<)/.test(prev) || /[>%]\}\}\s*$/.test(prev)) continue;
     if (!INTRODUCES_BELOW.test(prev)) continue;

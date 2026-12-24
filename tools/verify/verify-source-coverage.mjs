@@ -112,17 +112,18 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   parseXml, parseModuleXml, descendants, elementChildren, firstElement, localName,
-  normalizeText, normalizeWhitespace, tokenSimilarity, loadSourceLock, bundleSourceDirectory, linkedModule,
+  normalizeText, normalizeWhitespace, tokenSimilarity, loadSourceLock, bundleSourceDirectory, linkedModule, parseCollectionXml,
 } from '../lib/openstax-source.mjs';
+import { BOOK_PROFILES, bookProfileOf } from '../lib/books.mjs';
 import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
 import { condensedPieces } from '../source/chemistry-shapes.mjs';
 import { nuclearEquations } from '../../assets/js/lib/text/check-nuclear.mjs';
 import { mathSpans, shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
-  KEYED_EXERCISE_CLASS, KEYED_ONLY_BOOKS, answerText, askedChange, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unlinked,
+  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, askedMeasures, closingMeasure, componentAsked, measuredQuantities, owedMeasures, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unlinked,
 } from '../lib/keyed-units.mjs';
-import { ASKS_YES_NO, JUDGED_VERBS, MATCH_FLOOR, REAGENT_ADDED, answerEquations, judgedVerdict, askedClosing, askedQuestionOf, ionsNamedInWords, keyNumeral, lawsForReaction, questionReplies, sameNumeral, sourceMassActions, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
+import { ASKS_YES_NO, JUDGED_VERBS, MATCH_FLOOR, REAGENT_ADDED, answerEquations, judgedVerdict, askedClosing, askedQuestionOf, ionsNamedInWords, keyMembers, keyNumeral, lawsForReaction, questionReplies, sameNumeral, sourceMassActions, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
 
 export { KEYED_ONLY_BOOKS, plain, sequentialParts };
 
@@ -169,8 +170,11 @@ export const EXERCISE_CLASSES = Object.freeze([
   'multiple-choice', 'fill-in-the-blank', 'true-false', 'matching',
   'short-answer', 'critical-thinking', 'free-response', 'visual-exercise',
   'interactive-exercise',
-  // Chemistry 2e's one end-of-section class (November 9, 2026).
-  'exercises',
+  // Chemistry 2e's one end-of-section class (November 9, 2026), and
+  // University Physics's two (Physics 1 gate rulings, December 23, 2026):
+  // before them every Physics page passed as "0 of 0". Its two
+  // chapter-level classes are not here (`chapterLevelExercises`).
+  ...KEYED_SECTION_CLASSES,
 ]);
 
 /** The shelves whose books this gate reads: the prose books, and Chemistry,
@@ -184,7 +188,7 @@ export const COVERAGE_SHELVES = Object.freeze(['content/life-health-sciences/', 
 // Your Learning must be rendered; an UNKEYED exercise must not be — it
 // reports `omitted` when no item transcribes it and fails as
 // `unkeyed-rendered` when one does.
-const PART_CLASSES = new Set([KEYED_EXERCISE_CLASS, 'check-your-learning']);
+const PART_CLASSES = new Set([...KEYED_SECTION_CLASSES, CHECK_UNDERSTANDING_CLASS, 'check-your-learning']);
 
 /**
  * Source exercises a page lawfully carries WITHOUT an item of its own, each
@@ -500,7 +504,7 @@ export function sourceExercises(xml) {
     if (typeof node === 'string') return;
     const name = localName(node);
     const nodeClass = node.attributes?.class || '';
-    const here = name === 'section' && EXERCISE_CLASSES.includes(nodeClass) ? nodeClass : cls;
+    const here = (name === 'section' && EXERCISE_CLASSES.includes(nodeClass)) || (name === 'note' && nodeClass === CHECK_UNDERSTANDING_CLASS) ? nodeClass : cls;
     if (name === 'exercise') {
       if (!here) return; // a body exercise (none in these books) is not end matter
       const problem = firstElement(node, 'problem');
@@ -559,8 +563,30 @@ export function sourceExercises(xml) {
   // The drawings each keyed unit's answer is (keyed-units `answerMedia`), by
   // unit id: a part answered by a drawing alone owes a self-check that shows
   // it (`piecesLacking`).
-  const answerMedia = new Map(keyedUnits(document).filter((unit) => unit.answerMedia?.length).map((unit) => [unit.id, unit.answerMedia]));
-  return { exercises: found, checkQuestions, answerMedia };
+  const keyed = keyedUnits(document);
+  const answerMedia = new Map(keyed.filter((unit) => unit.answerMedia?.length).map((unit) => [unit.id, unit.answerMedia]));
+  // A University Physics unit's measured answer, by unit id (`quantitiesLacking`).
+  const measured = new Map(keyed.filter((unit) => unit.measured !== undefined).map((unit) => [unit.id, unit.measured]));
+  return { exercises: found, checkQuestions, answerMedia, ...(measured.size ? { measured } : {}) };
+}
+
+/**
+ * A module's chapter-level exercises — University Physics's Additional and
+ * Challenge Problems, which the last module of a chapter holds — as
+ * `{ keyed, unkeyed }` counts (Physics 1 gate rulings, December 23, 2026).
+ * They go on the Chapter Review page, never on that module's section page:
+ * `sourceExercises` leaves them out, so the last section of a chapter is not
+ * failed for exercises it rightly does not hold, and `awaitingReview` counts
+ * them on every run, so they are not forgotten either.
+ */
+export function chapterLevelExercises(xml) {
+  const counts = { keyed: 0, unkeyed: 0 };
+  if (!CHAPTER_LEVEL_CLASSES.some((cls) => String(xml).includes(`class="${cls}"`))) return counts;
+  const sections = descendants(parseXml(xml), (node) => localName(node) === 'section' && CHAPTER_LEVEL_CLASSES.includes(node.attributes.class));
+  for (const exercise of sections.flatMap((section) => descendants(section, (node) => localName(node) === 'exercise'))) {
+    counts[firstElement(exercise, 'solution') ? 'keyed' : 'unkeyed'] += 1;
+  }
+  return counts;
 }
 
 /* ---- page side ------------------------------------------------------------ */
@@ -939,6 +965,14 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
     const segment = unit.partText !== undefined && unit.answer
       ? (letteredAnswer(unit.answer, labelsOf(unit))?.parts.find((part) => `${unit.group}(${part.label})` === unit.id)?.text ?? unit.answer)
       : unit.answer;
+    // Physics: one value the stem asks in two units and the answer prints in
+    // both ("35.2 m/s = 126.7 km/h", keyed-units `twoMeasures`).
+    const measured = keyedOnly ? source.measured?.get(unit.id) : undefined;
+    if (measured !== undefined) {
+      const units = twoMeasures(measured, `${unit.lead ?? ''} ${unit.stem}`);
+      const own = items.filter((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);
+      return { needed: units.map(unitPrint), lacking: units.filter((wanted) => !own.some((item) => closingMeasure(item.question) === wanted)).map(unitPrint) };
+    }
     const needed = twoUnitAnswer(segment, unit.stem);
     return { needed, lacking: needed.filter((wanted) => !items.some((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex
       && closingUnit(item.question) === wanted)) };
@@ -951,6 +985,12 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
   // the one a learner reads off a graph of their own drawing.
   const quantitiesLacking = (unit, unitIndex) => {
     if (!keyedOnly || !unit.answer) return [];
+    const measured = source.measured?.get(unit.id);
+    if (measured !== undefined) {
+      const own = items.filter((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);
+      return owedMeasures(measured).filter((entry) => !own.some((item) => carriesMeasure(entry, measured, item))
+        && !carriesComponents(entry, own)).map((entry) => ({ printed: measurePrint(entry) }));
+    }
     const segment = segmentOf(unit);
     const entries = labelledQuantities(segment);
     if (!entries.length) return [];
@@ -1244,6 +1284,52 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
   });
 }
 
+/* ---- Physics: one item per quantity --------------------------------------- */
+
+/** One quantity of a measured answer as an error message names it: "35.7° west of north", "D = ⟨−5.0, −3.0⟩ cm". */
+const measurePrint = (entry) => [
+  entry.label ? `${entry.label} =` : '',
+  entry.kind === 'vector' ? `⟨${[...entry.components].map(([axis, numeral]) => `${axis}: ${numeral.printed}`).join(', ')}⟩` : entry.numeral.printed,
+  entry.unit ? unitPrint(entry.unit) : '', entry.direction ?? '',
+].filter(Boolean).join(' ');
+
+const unsigned = (numeral) => ({ ...numeral, negative: false });
+
+/**
+ * Whether an item carries one quantity of a measured answer (keyed-units.mjs
+ * `owedMeasures`; Physics 1 gate rulings, December 23, 2026): a fill-in
+ * whose closing asks it, a vector fill-in keyed with it, or a self-check or a
+ * choice that prints it. "30.8 m, 35.7° west of north" carried by its length
+ * alone leaves the direction unasked, and before this nothing said so. Two
+ * numbers the closing does not tell apart ("1.94 km, 7.24 km") are told
+ * apart by the key; whether a key is RIGHT is the keys gate's to say.
+ */
+function carriesMeasure(entry, measured, item) {
+  const sameEntry = (other) => other.label === entry.label && other.unit === entry.unit && other.direction === entry.direction
+    && (entry.kind === 'vector' ? Boolean(other.along) : sameNumeral(other.numeral, entry.numeral));
+  if (item.type === 'fillin') {
+    if (entry.kind === 'vector') {
+      const members = keyMembers(item.answer)?.members.map((member) => keyNumeral(member));
+      if (members?.every(Boolean)) return members.every((member, at) => {
+        const theirs = vectorComponent(entry, at);
+        return theirs ? sameNumeral(theirs, member) : member.mantissa === 0n;
+      });
+    }
+    const { left } = askedMeasures(measuredQuantities(measured), item.question);
+    const key = keyNumeral(item.answer);
+    const asked = left.filter(sameEntry);
+    return asked.length > 0 && (new Set(left.map(measurePrint)).size === 1 || (key !== null && asked.some((other) => sameNumeral(other.numeral, key))));
+  }
+  const said = item.type === 'selfcheck' ? item.model : item.type === 'multiplechoice' ? item.options.join(' ; ') : '';
+  const printed = printedNumerals(texAsText(said));
+  const numbers = entry.kind === 'vector' ? [...entry.components.values()].filter((numeral) => numeral.mantissa !== 0n) : [entry.numeral];
+  return numbers.every((numeral) => printed.some((other) => sameNumeral(unsigned(other), unsigned(numeral))));
+}
+
+/** Whether a vector is carried as one fill-in per component, each closing with the one it asks. */
+const carriesComponents = (entry, items) => entry.kind === 'vector' && [...entry.components].every(([axis, numeral]) => items.some((item) => item.type === 'fillin'
+  && componentAsked(askedClosing(item.question)) === { i: 'x', j: 'y', k: 'z' }[axis] && keyNumeral(item.answer) && sameNumeral(keyNumeral(item.answer), numeral)));
+
 /* ---- unit-cancel strokes ------------------------------------------------ */
 
 /**
@@ -1257,12 +1343,18 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
 export function struckEquations(xml) {
   const text = String(xml ?? '');
   const omitted = [];
+  // University Physics strikes on a slant (`updiagonalstrike`,
+  // `downdiagonalstrike`; December 23, 2026: 14 strokes, none of them
+  // read before), and what goes on the Chapter Review page is not this page's.
+  for (const match of text.matchAll(/<section\b[^>]*\bclass="([^"]*)"[^>]*>[\s\S]*?<\/section>/g)) {
+    if (CHAPTER_LEVEL_CLASSES.includes(match[1])) omitted.push([match.index, match.index + match[0].length]);
+  }
   for (const match of text.matchAll(/<exercise\b[\s\S]*?<\/exercise>/g)) {
     if (!/<solution\b/.test(match[0])) omitted.push([match.index, match.index + match[0].length]);
   }
   let count = 0;
   for (const match of text.matchAll(/<equation\b[\s\S]*?<\/equation>|<m:math\b[\s\S]*?<\/m:math>/g)) {
-    if (!/notation="[^"]*horizontalstrike/.test(match[0])) continue;
+    if (!/notation="[^"]*(?:horizontal|updiagonal|downdiagonal)strike/.test(match[0])) continue;
     if (omitted.some(([from, to]) => match.index >= from && match.index < to)) continue;
     count += 1;
   }
@@ -1275,16 +1367,17 @@ export function cancelSpans(markdown) {
 }
 
 /**
- * The failure for a Chemistry page that carries fewer struck-out math blocks
- * than its module, or null: every source block with a stroke is printed by
+ * The failure for a page of a physical-sciences book that carries fewer
+ * struck-out math blocks than its module, or null (`playbook` is the book's
+ * own): every source block with a stroke is printed by
  * the page (worked examples, keyed solutions), and each keeps it as
  * `\cancel`. A count, not a binding: a page may split one source display in
  * two, never drop a stroke.
  */
-export function cancelShortfall(xml, markdown) {
+export function cancelShortfall(xml, markdown, playbook = 'docs/subjects/chemistry.md') {
   const source = struckEquations(xml);
   const page = cancelSpans(markdown);
-  return source > page ? `the source strikes out units in ${source} math block(s) and the page sets ${page} with \\cancel — restore each stroke as \\cancel{\\text{…}} (docs/subjects/chemistry.md "Notation")` : null;
+  return source > page ? `the source strikes out units in ${source} math block(s) and the page sets ${page} with \\cancel — restore each stroke as \\cancel{\\text{…}} (${playbook} "Notation")` : null;
 }
 
 /* ---- corpus walk ---------------------------------------------------------- */
@@ -1297,8 +1390,9 @@ export function checkCoveragePage(section, markdown, moduleXml) {
   const results = [];
   const failures = [];
   const source = sourceExercises(moduleXml);
-  // Chemistry: every unit-cancel stroke the source prints is kept (`cancelShortfall`).
-  const strokes = section.book === 'chemistry' ? cancelShortfall(moduleXml, markdown) : null;
+  // Chemistry and Physics: every unit-cancel stroke the source prints is kept (`cancelShortfall`).
+  const profile = bookProfileOf(section.localPath);
+  const strokes = section.book === 'chemistry' || profile ? cancelShortfall(moduleXml, markdown, profile?.playbook) : null;
   if (strokes) failures.push({ page: section.localPath, detail: `${section.sourceSection} ${section.moduleId}: ${strokes}` });
   // A page that says its source prints no objectives (`source_objectives:
   // none`, which lets it carry no callout) is held to its module: an
@@ -1346,6 +1440,33 @@ export function checkCoveragePage(section, markdown, moduleXml) {
   return { results, failures };
 }
 
+/**
+ * The keyed chapter-level exercises of each Physics book, counted from its
+ * whole pinned collection: `[{ book, keyed, mapped }]`, `mapped` those whose
+ * module already has a section page. A count, never a failure: the Chapter
+ * Review page they belong on is a page type not built yet (decided December
+ * 23, 2026), and until it is, no gate holds any page to them.
+ */
+export function awaitingReview(repositoryRoot, lock, sections, prefix) {
+  const mappedModules = new Set(sections.map((section) => section.moduleId));
+  return Object.values(BOOK_PROFILES).flatMap((profile) => {
+    const directory = profile.subject === 'physics' && lock.bundles[profile.bundle] ? bundleSourceDirectory(repositoryRoot, lock, profile.bundle) : null;
+    const collection = lock.bundles[profile.bundle]?.books[profile.lockBook]?.collectionPath;
+    if (!directory || !collection || !`content/${profile.key}/`.startsWith(prefix) || !existsSync(path.join(directory, collection))) return [];
+    const row = { book: profile.title, keyed: 0, mapped: 0 };
+    for (const moduleId of parseCollectionXml(readFileSync(path.join(directory, collection), 'utf8')).chapters.flatMap((chapter) => chapter.moduleIds)) {
+      const file = path.join(directory, 'modules', moduleId, 'index.cnxml');
+      const { keyed } = existsSync(file) ? chapterLevelExercises(readFileSync(file, 'utf8')) : { keyed: 0 };
+      row.keyed += keyed;
+      if (mappedModules.has(moduleId)) row.mapped += keyed;
+    }
+    return row.keyed ? [row] : [];
+  });
+}
+
+/** The line `awaitingReview` prints for one book. */
+export const awaitingLine = ({ book, keyed, mapped }) => `  · ${book}: ${keyed} keyed Additional and Challenge Problem(s) awaiting the Chapter Review page (${mapped} of them in modules whose section page is written) — a count, not a failure`;
+
 export function checkCoverage(repositoryRoot, { contentRoot = 'content' } = {}) {
   const lock = loadSourceLock(repositoryRoot);
   const map = JSON.parse(readFileSync(path.join(repositoryRoot, 'data/openstax/source-map.json'), 'utf8'));
@@ -1374,7 +1495,7 @@ export function checkCoverage(repositoryRoot, { contentRoot = 'content' } = {}) 
   // tallied, and left out of both sides of "covered of total".
   const owed = results.filter((row) => row.status !== 'omitted');
   const covered = owed.filter((row) => row.status !== 'missing' && row.status !== 'unkeyed-rendered').length;
-  return { results, failures, tally, covered, total: owed.length, skipped };
+  return { results, failures, tally, covered, total: owed.length, skipped, awaiting: awaitingReview(repositoryRoot, lock, sections, prefix) };
 }
 
 /** The per-page Interactive Link tally a footer must state: N in source, M
@@ -1444,6 +1565,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url
       console.error(`⊘ ${count} mapped section(s) skipped: bundle ${bundle} is not checked out (run npm run source:fetch -- --bundle ${bundle})`);
     }
     console.log(summaryLine(result));
+    for (const row of result.awaiting) console.log(awaitingLine(row));
   }
   const skippedCount = Object.keys(result.skipped).length;
   if (skippedCount && REQUIRE_SOURCES) {
