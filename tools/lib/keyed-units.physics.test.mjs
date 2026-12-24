@@ -11,6 +11,7 @@ import path from 'node:path';
 import {
   CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, askedMeasures, closingMeasure, exactCoordinate, keyedUnits, letteredAnswer,
   measuredQuantities, owedMeasures, sameMeasure, sequentialParts, twoMeasures, unitPrint, workedExampleUnits, workedExamples, angleOfAsked, listedReplies, listedReply, unitFor,
+  dimensionOf, prefixOf,
 } from './keyed-units.mjs';
 
 const modules = new URL('../../sources/openstax/osbooks-university-physics-bundle/modules/', import.meta.url).pathname;
@@ -183,4 +184,25 @@ test('2.1: "the direction angle of G" is θ_G, and the magnitude of G is G', pin
   assert.match(left('Enter the magnitude of $\\vec{\\mathbf{G}}$ in centimeters.').join(), /^(?!.*291).*28\.2/);
   // One vector's angle is never another's.
   assert.doesNotMatch(left('Enter the direction angle of $\\vec{\\mathbf{H}}$.').join(), /28\.2/);
+});
+
+test('a bare power of ten, a prefixed unit, and a letter that only looks like one', () => {
+  const read = (measured) => measuredQuantities(measured).map(said);
+  assert.deepEqual(measuredQuantities('$10^{28}$ atoms').map(({ numeral }) => [numeral.mantissa, numeral.exponent].join()), ['1,28']);
+  assert.deepEqual(read('957 ks'), ['957 ks']);
+  assert.deepEqual(read('75.9 Mm'), ['75.9 Mm']);
+  assert.notDeepEqual(read('75.9 Mm'), read('75.9 mm'));
+  // A weight is no megagram: "F = Mg tan θ" keeps its letters.
+  assert.match(JSON.stringify(measuredQuantities('$F = \\text{Mg} \\tan \\theta$').map((entry) => entry.tex ?? entry.unit)), /Mg/);
+  // One value written twice in one unit is one quantity, two values are two.
+  assert.equal(owedMeasures('$4.79 \\times 10^{2}$ Mg or 479 Mg').length <= 1, true);
+  assert.equal(owedMeasures('470 Mg, 479 Mg').length, 2);
+});
+
+test('prefixOf and dimensionOf read a unit and a dimension, whatever its order or spelling', () => {
+  assert.deepEqual(['ks', 'Ms', 'ms', 'Mm', 'cs', 'Eg', 'ng', 'Tm'].map((unit) => prefixOf(`${unit}1`)), ['kilo', 'mega', 'milli', 'mega', 'centi', 'exa', 'nano', 'tera']);
+  assert.deepEqual(['m1 s-1', 'min1', 'mol1', ''].map(prefixOf), [null, null, null, null]);
+  assert.equal(dimensionOf('LT^{-1}'), dimensionOf('T^{-1}L'));
+  assert.equal(dimensionOf('L^{0}'), dimensionOf('1'));
+  assert.notEqual(dimensionOf('LT^{-1}'), dimensionOf('LT^{-2}'));
 });

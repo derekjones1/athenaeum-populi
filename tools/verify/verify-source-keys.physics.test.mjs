@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { keyedUnits } from '../lib/keyed-units.mjs';
 import {
-  DISCLOSED_DEVIATIONS, DRAWN_CLAUSE, FIGURES_CLAUSE, atOtherFigures, gateState, judgeKeyedUnit, judgeSectionPage, keyMembers, keyNumeral, staleDeviations, summaryLine, uncomparedLines,
+  DISCLOSED_DEVIATIONS, DRAWN_CLAUSE, FIGURES_CLAUSE, atOtherFigures, gateState, judgeKeyedUnit, judgeSectionPage, keyMembers, keyNumeral, staleDeviations, summaryLine, uncomparedLines, pageItems,
 } from './verify-source-keys.mjs';
 import { moduleOutline } from './ledger-provenance.mjs';
 import { SECTION_TABLE_BOOKS } from './verify-source-tables.mjs';
@@ -474,4 +474,139 @@ test('a key measured on a drawing has its own footer clause, and each clause is 
   one(details(north('7.2', plain), FIGURES_CLAUSE, DRAWN_CLAUSE), /no item of the page declares `drawn`/);
   // The clause is owed by a drawn key that equals the print, too.
   one(details(fill(`${DRIVE} Enter the distance east in kilometers, to the nearest hundredth of a kilometer.`, '1.94', 'sig-figs:3 last-digit:2 drawn')), /lacks the clause/);
+});
+
+// ---- Chapter 1 (December 24, 2026) ------------------------------------------
+const unitsIn = (id) => keyedUnits(readFileSync(bundled(id), 'utf8'));
+const judged = (id, type, question, answer, { form = '', accept = '', model } = {}) => judgeKeyedUnit({
+  type, question, answer, accept, form, options: [], line: 1, ...(model === undefined ? {} : { model }),
+}, unitsIn(id), { file: 'content/physical-sciences/physics-1/01-units-and-measurement/02-units-and-standards.md' });
+
+const TIME = (given) => `The following time is given in seconds: ${given} s. Use metric prefixes to rewrite it so the numerical value is greater than one but less than 1000. For example, 7.9 × 10⁻² s could be written as either 7.9 cs or 79 ms.`;
+test('1.2: the name of a prefix is held to the units the source prints, and its number to that unit', pinned, () => {
+  const named = (given, answer, accept) => judged('m58270', 'textin', `${TIME(given)} Enter the name of the prefix.`, answer, { accept });
+  const number = (given, closing, answer, form) => judged('m58270', 'fillin', `${TIME(given)} ${closing}`, answer, { form });
+  assert.equal(named('9.57 × 10⁵', 'kilo').status, 'confirmed');
+  assert.equal(named('9.57 × 10⁵', 'mega').status, 'key-differs');
+  assert.equal(named('9.57 × 10⁵', 'kilo', 'mega').status, 'key-differs');
+  assert.equal(named('3.16 × 10⁷', 'mega').status, 'confirmed');
+  // The two prints of "4.5 cs or 45 ms": both, and never one alone.
+  assert.equal(named('0.045', 'centi', 'milli').status, 'confirmed');
+  assert.equal(named('0.045', 'centi').status, 'key-differs');
+  assert.match(named('0.045', 'milli').detail, /prefix is centi or milli/);
+  assert.equal(number('9.57 × 10⁵', 'Enter the time in kiloseconds.', '957', 'sig-figs:3 last-digit:0').status, 'confirmed');
+  assert.equal(number('9.57 × 10⁵', 'Enter the time in kiloseconds.', '95.7', 'sig-figs:3 last-digit:0').status, 'key-differs');
+  assert.equal(number('9.57 × 10⁵', 'Enter the time in megaseconds.', '957', 'sig-figs:3 last-digit:0').status, 'key-differs');
+});
+
+test('1.2: case tells Mm from mm', pinned, () => {
+  const LENGTH = 'The following length is given in meters: 7.59 × 10⁷ m. Use metric prefixes to rewrite it so the numerical value is bigger than one but less than 1000. For example, 7.9 × 10⁻² m could be written either as 7.9 cm or 79 mm. Enter the name of the prefix.';
+  assert.equal(judged('m58270', 'textin', LENGTH, 'mega').status, 'confirmed');
+  assert.equal(judged('m58270', 'textin', LENGTH, 'milli').status, 'key-differs');
+});
+
+test('1.2 Conceptual Question 9: the first of three parts, whose letter the source leaves out, keeps its own answer', pinned, () => {
+  const parts = unitsIn('m58270').filter((unit) => unit.group === 'fs-id1168329165634');
+  assert.deepEqual(parts.map((unit) => unit.label), ['a', 'b', 'c']);
+  assert.match(parts[0].answer, /^Base units are defined/);
+  assert.match(parts[1].answer, /^A base quantity is chosen/);
+  const verdict = (part, from) => judged('m58270', 'selfcheck', parts[part].stem, undefined, { model: parts[from].answer });
+  assert.equal(verdict(0, 0).status, 'verbatim');
+  assert.equal(verdict(0, 1).status, 'diverges');
+});
+
+test('1.1 and 1.5: a bare power of ten is its own number, 10²⁸ and not 10', pinned, () => {
+  const form = 'sig-figs:1 last-digit:0';
+  const water = (answer) => judged('m58273', 'fillin', 'Assuming the human body is primarily made of water, estimate the number of molecules in it. (Note that water has a molecular mass of 18 g/mol and there are roughly $10^{24}$ atoms in a mole.) Take the mass of a person from the table of orders of magnitude, and enter the number of molecules as a power of ten.', answer, { form });
+  assert.equal(water('10^{28}').status, 'confirmed');
+  for (const wrong of ['10^{27}', '10^{-28}', '10', '1\\times10^{27}']) assert.equal(water(wrong).status, 'key-differs', wrong);
+  const impulses = (answer) => judged('m58269', 'fillin', 'Assuming one nerve impulse must end before another can begin, what is the maximum number of nerve impulses that can be fired in 1 second? Enter the order of magnitude as a power of ten.', answer, { form });
+  assert.equal(impulses('10^{3}').status, 'confirmed');
+  assert.equal(impulses('10^{4}').status, 'key-differs');
+});
+
+const KINEMATICS = 'Suppose quantity $s$ is a length and quantity $t$ is a time. Suppose the quantities $v$ and $a$ are defined by $v = ds/dt$ and $a = dv/dt$.';
+const ARC = 'The arc length formula says the length $s$ of arc subtended by angle $\\theta$ in a circle of radius $r$ is given by the equation $s = r\\theta$.';
+const POWERS = (of) => `Enter the dimension of ${of} as a product of powers of L, M, and T.`;
+test('1.4: a dimension key, and each key it accepts, is held to the dimension the source prints', pinned, () => {
+  const v = (answer, accept) => judged('m58272', 'fillin', `${KINEMATICS} What is the dimension of $v$? ${POWERS('$v$')}`, answer, { accept });
+  assert.equal(v('LT^{-1}').status, 'confirmed');
+  for (const wrong of ['LT^{-2}', 'LT', 'L', 'MLT^{-1}']) assert.equal(v(wrong).status, 'key-differs', wrong);
+  assert.match(v('LT^{-1}', 'L').detail, /accepts the dimension "L"/);
+  const angle = (answer, accept) => judged('m58272', 'fillin', `${ARC} What are the dimensions of $\\theta$? ${POWERS('$\\theta$')}`, answer, { accept });
+  assert.equal(angle('L^{0}', '1').status, 'confirmed');
+  assert.equal(angle('1', 'L^{0};;M^{0}').status, 'confirmed', 'a fill-in\'s `;;` list, member by member');
+  assert.equal(angle('L').status, 'key-differs');
+  assert.equal(angle('L^{0}', '1;;L').status, 'key-differs');
+  // The integrals differ in one letter, and each is held to its own part.
+  const integral = (letter, answer) => judged('m58272', 'fillin', `${KINEMATICS} What are the dimensions of $\\int ${letter}\\,dt$? ${POWERS(`$\\int ${letter}\\,dt$`)}`, answer);
+  assert.equal(integral('v', 'L').status, 'confirmed');
+  assert.equal(integral('a', 'LT^{-1}').status, 'confirmed');
+  assert.equal(integral('v', 'LT^{-1}').status, 'key-differs');
+  assert.equal(integral('a', 'L').status, 'key-differs');
+});
+
+test('Chapter 1, printed 81: parts that differ by the case of a letter are each held to their own dimension and SI unit', pinned, () => {
+  const stem = (symbol) => `Consider the equation $s = s_0 + v_0t + a_0t^2/2 + j_0t^3/6 + S_0t^4/24 + ct^5/120$, where $s$ is a length and $t$ is a time. What are the dimensions and SI units of $${symbol}$?`;
+  const dimension = (symbol, answer) => judged('m58275', 'fillin', `${stem(symbol)} ${POWERS(`$${symbol}$`)}`, answer);
+  const units = ['m', 'm/s', 'm/s²', 'm/s³', 'm/s⁴', 'm/s⁵'];
+  // (The choice asks the units alone, and is the part's all the same.)
+  const unit = (symbol, answer, question = stem(symbol).replace('dimensions and SI units', 'SI units')) => judgeKeyedUnit({ type: 'multiplechoice', question, answer, accept: '', form: '', options: units, line: 1 },
+    unitsIn('m58275'), { file: FILE });
+  const keys = [['s_0', 'L', 'm'], ['v_0', 'LT^{-1}', 'm/s'], ['a_0', 'LT^{-2}', 'm/s²'], ['j_0', 'LT^{-3}', 'm/s³'], ['S_0', 'LT^{-4}', 'm/s⁴'], ['c', 'LT^{-5}', 'm/s⁵']];
+  keys.forEach(([symbol, key, si], k) => {
+    const [, otherKey, otherSi] = keys[(k + 1) % keys.length];
+    assert.equal(dimension(symbol, key).status, 'confirmed', symbol);
+    assert.equal(unit(symbol, si).status, 'confirmed', symbol);
+    assert.equal(unit(symbol, si, `${stem(symbol)} What are the SI units of $${symbol}$?`).status, 'confirmed', symbol);
+    assert.equal(dimension(symbol, otherKey).status, 'key-differs', symbol);
+    assert.notEqual(unit(symbol, otherSi).status, 'confirmed', symbol);
+  });
+});
+
+test('1.4: parts that are equations are each held to their own reply, one by one and in one self-check', pinned, () => {
+  const xml = readFileSync(bundled('m58272'), 'utf8');
+  const GIVEN = 'Consider the physical quantities $s$, $v$, $a$, and $t$ with dimensions $[s] = \\text{L}$, $[v] = \\text{LT}^{-1}$, $[a] = \\text{LT}^{-2}$, and $[t] = \\text{T}$.';
+  const equations = ['$v^2 = 2as$', '$s = vt^2 + 0.5at^2$', '$v = s/t$', '$a = v/t$'];
+  const items = (keys) => equations.map((equation, k) => `{{< multiplechoice question="${GIVEN} Determine whether the following equation is dimensionally consistent: ${equation}." answer="${keys[k]}" hint="h" >}}\nyes\nno\n{{< /multiplechoice >}}`).join('\n\n');
+  const L2 = '$\\text{L}^2\\text{T}^{-2}$';
+  const replies = [`Yes, both terms have dimension ${L2}.`, 'No.', 'Yes, both terms have dimension $\\text{LT}^{-1}$.', 'Yes, both terms have dimension $\\text{LT}^{-2}$.'];
+  const whole = (order) => `{{< selfcheck question="${GIVEN} Determine whether each of the following equations is dimensionally consistent. ${equations.map((equation, k) => `(${'abcd'[k]}) ${equation}`).join('; ')}." hint="h" >}}\n${order.map((from, k) => `(${'abcd'[k]}) ${replies[from]}`).join(' ')}\n{{< /selfcheck >}}`;
+  const failuresOf = (keys, order) => {
+    const state = gateState(process.cwd(), []);
+    judgeSectionPage(state, { ...section, sourceSection: '1.4', moduleId: 'm58272' }, pageOf(`${items(keys)}\n\n${whole(order)}`, false), xml);
+    return state.failures.map(({ detail }) => detail);
+  };
+  const right = ['yes', 'no', 'yes', 'yes'];
+  assert.deepEqual(failuresOf(right, [0, 1, 2, 3]), []);
+  assert.equal(failuresOf(['yes', 'yes', 'yes', 'yes'], [0, 1, 2, 3]).length, 1, 'a wrong choice');
+  assert.notDeepEqual(failuresOf(right, [1, 0, 2, 3]), [], 'two replies swapped');
+});
+
+test('1.5: a self-check on an estimate gives the source\'s as its sample, whole', pinned, () => {
+  const stem = 'A floating-point operation is a single arithmetic operation such as addition, subtraction, multiplication, or division. Estimate the maximum number of floating-point operations a human being could possibly perform in a lifetime.';
+  const xml = readFileSync(bundled('m58273'), 'utf8');
+  const failuresOf = (sample) => {
+    const state = gateState(process.cwd(), []);
+    judgeSectionPage(state, { ...section, sourceSection: '1.5', moduleId: 'm58273' }, pageOf(`{{< selfcheck question="${stem}" hint="h" >}}\nA good answer states a rate at which a person could perform the operations and gives the total as an order of magnitude.${sample}\n{{< /selfcheck >}}`, false), xml);
+    return state.failures.map(({ detail }) => detail).join('\n');
+  };
+  const sample = (power) => ` Sample answer: A reasonable estimate might be one operation per second for a total of $10^{${power}}$ in a lifetime.`;
+  assert.equal(failuresOf(sample(9)), '');
+  assert.match(failuresOf(sample(12)), /does not carry the estimate source fs-id1168326791766\(a\) gives/);
+  assert.match(failuresOf(''), /only \d+% of the model answer's words come from source solution/);
+});
+
+test('1.4: a part that asks its own equation, without the source\'s "Determine whether…", is held to that part, and an equation of no exercise is not', pinned, () => {
+  const units = unitsIn('m58272');
+  const GIVEN = 'Consider the physical quantities $s$, $v$, $a$, and $t$ with dimensions ${[s] = \\text{L}}$, ${[v] = \\text{LT}^{-1}}$, ${[a] = \\text{LT}^{-2}}$, and ${[t] = \\text{T}}$.';
+  const status = (equation, key) => judgeKeyedUnit(
+    pageItems(`{{< multiplechoice question="${GIVEN} Is the equation ${equation} dimensionally consistent?" answer="${key}" hint="h" >}}\nyes\nno\n{{< /multiplechoice >}}`)[0],
+    units, { file: 'content/physical-sciences/physics-1/01-units-and-measurement/04-dimensional-analysis.md' },
+  )?.status;
+  for (const [equation, key] of [['$v^2 = 2as$', 'yes'], ['$s = vt^2 + 0.5at^2$', 'no'], ['$v = s/t$', 'yes'], ['$a = v/t$', 'yes']]) {
+    assert.equal(status(equation, key), 'confirmed', equation);
+    assert.equal(status(equation, key === 'yes' ? 'no' : 'yes'), 'key-differs', equation);
+  }
+  assert.equal(status('$v^3 = 7as$', 'yes'), undefined, 'it is no part of the exercise');
 });

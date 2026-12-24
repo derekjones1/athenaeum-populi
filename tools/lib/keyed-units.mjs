@@ -1637,6 +1637,21 @@ export const closingStem = (lettered, part) => [lettered.lead, lettered.shared &
   lettered.shared || part === lettered.parts.at(-1) ? lettered.closing : '']
   .filter(Boolean).join(' ').trim();
 
+/**
+ * A Physics stem whose first part has lost its "(a)" — "What is the difference
+ * between a base unit and a derived unit? (b) What … (c) What …" (1.2's printed
+ * Conceptual Question 9) — read as `sequentialParts` reads one that keeps it,
+ * or null. Only where the source's answer letters exactly those parts from "a",
+ * and the text before "(b)" is one question: nothing says where a longer one's
+ * lead-in ends.
+ */
+export function unletteredFirstPart({ answer, measured }, marked) {
+  if (measured === undefined || !/^[^.?!]*\?\s*\(b\)\s/.test(String(marked ?? ''))) return null;
+  const read = sequentialParts(`(a) ${marked}`);
+  const answers = sequentialParts(answer, { answer: true });
+  return read && answers && read.parts.length === answers.parts.length && !answers.lead ? read : null;
+}
+
 /** Whole exercises as units: one each, or one per lettered part (`keyedUnits`). */
 function splitUnits(whole) {
   const units = [];
@@ -1647,7 +1662,7 @@ function splitUnits(whole) {
       units.push({ ...unit, group: unit.id, label: null, lead: closed.lead, partText: null, choices: closed.choices, chosen: closed.chosen, ...(closed.asked ? { asked: closed.asked } : {}), answerMedia: [] });
       continue;
     }
-    const lettered = sequentialParts(marked ?? unit.stem);
+    const lettered = sequentialParts(marked ?? unit.stem) ?? unletteredFirstPart(unit, marked);
     if (!lettered) {
       // `media`: the images the stem holds (20.1's Check Your Learnings
       // "Name the following molecule:", told apart only by their drawing —
@@ -1742,7 +1757,9 @@ const tight = (value) => String(value ?? '').normalize('NFKC').replace(/<=>/g, '
   .replace(/[\s${}^_\\]/g, '').replace(/[−–]/g, '-').toLowerCase();
 
 /** A question without the sentences the page adds after the source's stem to say what to enter. */
-const withoutClosing = (question) => question.replace(/(?:\s+(?:Enter|Type)\b(?:[^.?!]|\.(?=\d))*[.?!])+\s*$/, '');
+// …"Take the mass of Earth from the table …, and enter the number as a power of
+// ten." is one of them (Chapter 1's estimates): it opens with what to use.
+const withoutClosing = (question) => question.replace(/(?:\s+(?:(?:Enter|Type)\b|(?:Take|Use|Round|Give)\b(?=(?:[^.?!]|\.(?=\d))*\benter\b))(?:[^.?!]|\.(?=\d))*[.?!])+\s*$/, '');
 
 /** A Physics part's own words: its text without the "and" that leads on to the next part, "A → + B → and". */
 const ownPart = (unit) => (unit.measured === undefined ? unit.partText : String(unit.partText).replace(/[\s,;]+(?:and|or)[\s,;.]*$/, ''));
@@ -1757,7 +1774,32 @@ const signed = (value) => texChars(value)
   .replace(/\\(?:vec|hat|widehat|overrightarrow|mathbf|mathrm|boldsymbol|text|left|right|to)(?![a-zA-Z])|\\[,;:! ]/g, '')
   .replace(/\\bullet(?![a-zA-Z])/g, '\\cdot').replace(/\\[lr]?vert(?![a-zA-Z])/g, '|').replace(/\\circ(?![a-zA-Z])/g, '°').replace(/\\var(?=[a-z])/g, '\\')
   .replace(/[\s${}^_]/g, '');
-const OPERATION = /\\(?:times|cdot)|[+\-=|/]/;
+const OPERATION = /\\(?:times|cdot|int)|[+\-=|/]/;
+
+/**
+ * Whether a question prints a Physics part that is an expression — "v 2 = 2 a
+ * s ;", "∫ v d t ,", "Ɵ?" (1.4's printed 51, 53, and 55) — as one whole span of
+ * its math, `$v^2 = 2as$`, once more than the lead-in does; or, for a lone
+ * symbol, asks it in the lead-in's own last words ("What are the dimensions of
+ * $\theta$?"). `plain` splits the source's MathML letter by letter and reads
+ * the page's "2as" as one word, so such a part read as unprinted and its item
+ * was compared with nothing, or with a sibling (December 24, 2026).
+ */
+export function printsExpression(unit, question) {
+  if (unit.measured === undefined || !unit.partText) return false;
+  const bare = (text) => signed(text).replace(/[,;.?]+$/, '');
+  const own = bare(ownPart(unit));
+  if (!own) return false;
+  const asked = withoutClosing(unlinked(question));
+  if (OPERATION.test(own)) {
+    const spans = [...asked.matchAll(/\$([^$]+)\$/g)].filter(([, tex]) => bare(tex) === own).length;
+    return spans > signed(unit.lead ?? '').split(own).length - 1;
+  }
+  const ask = String(unit.lead ?? '').split(/(?<=[.?!])\s+/).pop();
+  // (`s_0` as `s`: the lead-in's equation prints "v 0 t" where the page's reads "v 0t", so the count above cannot tell. Printed 81.)
+  return /^(?:\\[A-Za-z]+|[A-Za-z])\d?$/.test(own) && ask.trim().split(/\s+/).length >= 3 && !/[.?!:]$/.test(ask.trim())
+    && bare(asked).endsWith(signed(ask) + own);
+}
 
 /**
  * Of a Physics exercise's parts, the one whose text the question prints sign
@@ -1797,8 +1839,22 @@ const occurrences = (needle, haystack) => {
   return count;
 };
 
+/**
+ * A Physics question that asks ONE of the two things its lead-in asks — "What
+ * are the SI units of s₀?" under "What are the dimensions and SI units of (a)
+ * s₀, …" (Chapter 1's printed 81, one item per quantity asked) — with the
+ * lead-in's own phrase set back, so that it is read as the part it is.
+ */
+function jointAsk(unit, question) {
+  if (unit.measured === undefined || !unit.lead) return question;
+  const joint = /\bthe (\p{L}[\p{L} ]*?) and (\p{L}[\p{L} ]*?) of\s*$/u.exec(unit.lead);
+  if (!joint || question.includes(joint[0].trim())) return question;
+  const half = joint.slice(1).map((one) => `the ${one} of `).find((ask) => question.includes(ask));
+  return half ? question.replace(half, `${joint[0].trim()} `) : question;
+}
+
 export function unitScore(unit, linkedQuestion, item = {}) {
-  const question = unlinked(linkedQuestion);
+  const question = jointAsk(unit, unlinked(linkedQuestion));
   const reading = ownScore(unit, question, item);
   if (!unit.refersTo) return reading;
   // A unit whose stem refers to another exercise. Its item restates that
@@ -1987,7 +2043,8 @@ function ownScore(unit, question, item = {}) {
     // character for character (13.3's [8], whose stems restate one of the
     // lead-in's two questions at a time).
     const reactionPrinted = exact > 0 && /⇌/.test(partText) && !(unit.lead && tight(unit.lead).includes(tight(partText)));
-    const printed = occurrences(padded(part), asked) > inLead || reactionPrinted || Boolean(narrowed);
+    const expression = printsExpression(unit, question);
+    const printed = occurrences(padded(part), asked) > inLead || reactionPrinted || Boolean(narrowed) || expression;
     if (!printed) {
       // A part the page had to restate — "the cube in part (a)" replaced by
       // that part's given data, a trailing "Explain." moved to the selfcheck
@@ -2556,7 +2613,7 @@ export function unitFor(linkedQuestion, units, item = {}) {
 const hyphens = (text) => String(text ?? '').replace(/[−–]/g, '-');
 
 const TEX_CHARS = {
-  α: 'alpha', β: 'beta', γ: 'gamma', δ: 'delta', ε: 'varepsilon', ϵ: 'epsilon', ζ: 'zeta', η: 'eta', θ: 'theta', κ: 'kappa', λ: 'lambda', μ: 'mu', ν: 'nu',
+  α: 'alpha', β: 'beta', γ: 'gamma', δ: 'delta', ε: 'varepsilon', ϵ: 'epsilon', ζ: 'zeta', η: 'eta', θ: 'theta', Ɵ: 'theta', ɵ: 'theta', κ: 'kappa', λ: 'lambda', μ: 'mu', ν: 'nu',
   ξ: 'xi', π: 'pi', ρ: 'rho', σ: 'sigma', τ: 'tau', φ: 'phi', ϕ: 'phi', χ: 'chi', ψ: 'psi', ω: 'omega', Γ: 'Gamma', Δ: 'Delta', Θ: 'Theta', Λ: 'Lambda',
   Σ: 'Sigma', Φ: 'Phi', Ψ: 'Psi', Ω: 'Omega', '×': 'times', '·': 'cdot', '⋅': 'cdot', '•': 'cdot', '∑': 'sum', '∫': 'int', '∂': 'partial', '∞': 'infty', '±': 'pm',
   '≈': 'approx', '≃': 'approx', '≅': 'approx', '⇒': 'Rightarrow', '→': 'to', '≤': 'le', '≥': 'ge', '≠': 'ne', '⊥': 'perp', '∥': 'parallel', '∝': 'propto',
@@ -2632,7 +2689,28 @@ export function measuredText(node) {
 }
 
 /* Units: a canonical name ("m1 s-2") read from a symbol or from words. */
+/**
+ * The units a metric prefix stands before, each with the prefixes the book
+ * writes there (Section 1.2's table): "957 ks", "75.9 Mm", "230 Eg", "10^{6}
+ * Mg/μL". A letter pair that is a word, a differential, or a dimension — "as",
+ * "am", "ds", "ML" — is left out, and case tells Mm from mm.
+ */
+export const METRIC_PREFIXES = Object.freeze({
+  yotta: ['Y', 1e24], zetta: ['Z', 1e21], exa: ['E', 1e18], peta: ['P', 1e15], tera: ['T', 1e12], giga: ['G', 1e9], mega: ['M', 1e6], kilo: ['k', 1e3], hecto: ['h', 1e2], deka: ['da', 1e1],
+  deci: ['d', 1e-1], centi: ['c', 1e-2], milli: ['m', 1e-3], micro: ['μ', 1e-6], nano: ['n', 1e-9], pico: ['p', 1e-12], femto: ['f', 1e-15], atto: ['a', 1e-18], zepto: ['z', 1e-21], yocto: ['y', 1e-24],
+});
+const PREFIXED = [
+  ['m', 'meter', 'Y Z E P T G M k c m μ n p f z y'], ['g', 'gram', 'Y Z E P T G M k c m μ n p f z y'], ['s', 'second', 'Y Z E P T G M k c m μ n p f z y'],
+  ['L', 'liter', 'k d c m μ n p'], ['N', 'newton', 'G M k m μ n'], ['J', 'joule', 'E P T G M k m μ n'], ['W', 'watt', 'P T G M k m μ n'], ['Pa', 'pascal', 'G M k h'],
+  ['Hz', 'hertz', 'T G M k'], ['V', 'volt', 'M k m μ'], ['eV', 'electronvolt', 'T G M k m'],
+];
+const PREFIX_SIZE = Object.fromEntries(Object.values(METRIC_PREFIXES));
+const PREFIX_NAME = Object.fromEntries(Object.entries(METRIC_PREFIXES).map(([name, [symbol]]) => [symbol, name]));
+const prefixedUnits = PREFIXED.flatMap(([base, name, prefixes]) => prefixes.split(' ').map((prefix) => ({ symbol: `${prefix}${base}`, name: `${PREFIX_NAME[prefix]}${name}`, prefix, base })));
+
 const UNIT_SYMBOLS = {
+  ...Object.fromEntries(prefixedUnits.flatMap(({ symbol, prefix, base }) => (prefix === 'μ' ? [symbol, `µ${base}`, `\\mu ${base}`] : [symbol]).map((written) => [written, symbol]))),
+  My: 'My', Myr: 'My', Gy: 'Gy', Gyr: 'Gy', 'mm Hg': 'mmHg', mmHg: 'mmHg',
   m: 'm', cm: 'cm', mm: 'mm', km: 'km', nm: 'nm', 'μm': 'μm', 'µm': 'μm', '\\mu m': 'μm', pm: 'pm', fm: 'fm', ft: 'ft', mi: 'mi', nmi: 'nmi', yd: 'yd', AU: 'AU', ly: 'ly',
   g: 'g', kg: 'kg', mg: 'mg', 'μg': 'μg', '\\mu g': 'μg', lb: 'lb', lbm: 'lbm', oz: 'oz', t: null,
   s: 's', ms: 'ms', 'μs': 'μs', '\\mu s': 'μs', ns: 'ns', min: 'min', h: 'h', hr: 'h', y: 'y', yr: 'y',
@@ -2641,6 +2719,8 @@ const UNIT_SYMBOLS = {
   knots: 'knot', knot: 'knot', mph: 'mi/h', rpm: 'rev/min', '%': '%',
 };
 const UNIT_NAMES = {
+  ...Object.fromEntries(prefixedUnits.map(({ symbol, name }) => [name, symbol])),
+  'million year': 'My', 'billion year': 'Gy', 'millimeter of mercury': 'mmHg', 'millimeters of mercury': 'mmHg',
   meter: 'm', metre: 'm', centimeter: 'cm', millimeter: 'mm', kilometer: 'km', nanometer: 'nm', micrometer: 'μm', foot: 'ft', feet: 'ft', mile: 'mi', 'nautical mile': 'nmi', yard: 'yd',
   'astronomical unit': 'AU', 'light-year': 'ly', gram: 'g', kilogram: 'kg', milligram: 'mg', microgram: 'μg', pound: 'lb', ounce: 'oz', second: 's', millisecond: 'ms', microsecond: 'μs',
   nanosecond: 'ns', minute: 'min', hour: 'h', day: 'd', year: 'y', radian: 'rad', revolution: 'rev', degree: '°', 'degrees celsius': '°C', 'degree celsius': '°C', 'degrees fahrenheit': '°F',
@@ -2702,6 +2782,36 @@ export function leadingUnit(text) {
   return unit ? { unit, rest: rest.trim() } : null;
 }
 
+/** The name of the metric prefix a canonical unit is written with ("ks1" → "kilo", "Mm1" → "mega"), or null where it has none. */
+export function prefixOf(unit) {
+  const symbol = String(unit ?? '').split(' ').map((part) => /^(.*?)(-?\d+)$/.exec(part)).find((part) => part && Number(part[2]) > 0)?.[1];
+  const found = prefixedUnits.find((entry) => entry.symbol === symbol);
+  return found ? PREFIX_NAME[found.prefix] : null;
+}
+
+/** The base quantities' symbols (Section 1.4's table), as a dimension writes them. */
+const DIMENSION_TERM = String.raw`(?:[LMTINJ]|\\Theta(?![a-z]))(?:\s*\^\s*-?\d+)?`;
+const DIMENSION = new RegExp(String.raw`^\s*((?:${DIMENSION_TERM}\s*)+|1)(?:/\s*\(?\s*((?:${DIMENSION_TERM}\s*)+)\)?\s*)?(?=$|\s|[;,.(])`);
+/**
+ * The dimension a text opens with, as its powers ("L1 T-2"; '' for the
+ * dimensionless `1` and `L^{0}`), or null: "LT^{-2}", "\text{LT}^{-2}",
+ * "L/T^2", "L and units are meters (m)" (Physics 1's `dimension` row, December
+ * 24, 2026). Its letters are never units: `\text{L}` is a length here, not a
+ * liter.
+ */
+export function dimensionOf(text) {
+  const read = DIMENSION.exec(hyphens(text).replace(/\\(?:text|mathrm|textrm)\s*\{([^{}]*)\}/g, '$1').replace(/[${}]/g, ''));
+  if (!read) return null;
+  const powers = new Map();
+  for (const [side, sign] of [[read[1], 1], [read[2] ?? '', -1]]) {
+    for (const [, letter, power] of side.matchAll(/([LMTINJ]|\\Theta)(?:\s*\^\s*(-?\d+))?/g)) powers.set(letter, (powers.get(letter) ?? 0) + sign * Number(power ?? 1));
+  }
+  return [...powers].filter(([, power]) => power).sort(([a], [b]) => (a < b ? -1 : 1)).map(([letter, power]) => `${letter}${power}`).join(' ');
+}
+
+/** Every dimension a measured answer prints: what follows its "=" ("[a] = LT^{-2}", "L^{0} = 1 (that is, …)"), or the whole of it. */
+export const answerDimensions = (measured) => [...new Set(String(measured ?? '').split('=').map(dimensionOf).filter((read) => read !== null))];
+
 /** A canonical unit as a message prints it: "m1 s-2" as "m·s⁻²", "km1" as "km". */
 export const unitPrint = (unit) => {
   const parts = String(unit ?? '').split(' ').filter(Boolean).map((part) => /^(.*?)(-?\d+)$/.exec(part));
@@ -2728,14 +2838,16 @@ export function closingMeasure(question) {
   const along = alongAsked(question);
   if (along) return along.unit;
   const closing = lastSentence(question);
-  if (!/\bEnter\b/.test(closing)) return null;
+  if (!/\benter\b/i.test(closing)) return null;
   const named = [...closing.matchAll(/\bin\s+(?:units of\s+)?/g)].map((match) => leadingUnit(closing.slice(match.index + match[0].length))).filter(Boolean);
   return named.at(-1)?.unit ?? null;
 }
 const lastSentence = (question) => String(question ?? '').trim().split(/(?<=[.?!][)”’"]?)\s+/).pop();
 
 const NUMBER = String.raw`(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+`;
-const MEASURE = new RegExp(String.raw`([+-]?)\s*(?:(${NUMBER})(?:\s*(?:\\times|×)\s*10\s*\^\{\s*(-?\d+)\s*\})?|10\s*\^\{\s*(-?\d+)\s*\})`);
+// (A bare power of ten, "10^{28} atoms", is never the number 10: the source
+// gates read Chapter 1's estimates as 10 until December 24, 2026.)
+const MEASURE = new RegExp(String.raw`([+-]?)\s*(?:(?!10\s*\^\{)(${NUMBER})(?:\s*(?:\\times|×)\s*10\s*\^\{\s*(-?\d+)\s*\})?|10\s*\^\{\s*(-?\d+)\s*\})`);
 const measureAt = new RegExp(`^${MEASURE.source}`);
 /** One written number as significant-figures.mjs reads it, `printed` beside it. */
 const measureNumeral = ([, sign, digits, power, bare], flip = false) => {
@@ -2981,9 +3093,9 @@ function looseNumbers(side) {
   return found;
 }
 
-/** An expression without the units set in it: a learner types none. */
+/** An expression without the units set in it: a learner types none. (`\text{Mg}` with no number before it is a weight, "F = Mg tan θ", never megagrams.) */
 export const unitless = (tex) => String(tex).replace(/\\frac\{\s*\\text\{[^{}]*\}\s*\}\{\s*\\text\{[^{}]*\}\s*\}/g, ' ')
-  .replace(/(?<![_^]\s*\{\s*)(?<![_^])\\text\{[^{}]*\}(?:\s*\^\{[^{}]*\})?(?:\s*(?:\/|\\cdot)?\s*\\text\{[^{}]*\}(?:\s*\^\{[^{}]*\})?)*/g, (run) => (leadingUnit(run)?.rest === '' ? ' ' : run))
+  .replace(/(?<![_^]\s*\{\s*)(?<![_^])\\text\{[^{}]*\}(?:\s*\^\{[^{}]*\})?(?:\s*(?:\/|\\cdot)?\s*\\text\{[^{}]*\}(?:\s*\^\{[^{}]*\})?)*/g, (run, at, whole) => (leadingUnit(run)?.rest === '' && !(/^\\text\{Mg\}$/.test(run) && !/[\d})]\s*$/.test(String(whole).slice(0, at))) ? ' ' : run))
   .replace(/\s+/g, ' ').trim();
 
 /** The component an item's closing asks: `x`, `y`, `z`, or null ("the $x$-component", "the horizontal component"). */
@@ -3145,7 +3257,9 @@ export function askedMeasures(quantities, question) {
 }
 
 /** What one of each unit is in a base unit of its kind, for `sameMeasure`. */
+const BASE_SIZE = { m: 1, g: 1e-3, s: 1, L: 1e-3, N: 1, J: 1, W: 1, Pa: 1, Hz: 1, V: 1, eV: 1.602e-19 };
 const UNIT_SIZE = {
+  ...Object.fromEntries(prefixedUnits.map(({ symbol, prefix, base }) => [symbol, PREFIX_SIZE[prefix] * BASE_SIZE[base]])), mmHg: 133.322,
   m: 1, cm: 1e-2, mm: 1e-3, km: 1e3, nm: 1e-9, 'μm': 1e-6, ft: 0.3048, mi: 1609.344, nmi: 1852, yd: 0.9144, kg: 1, g: 1e-3, mg: 1e-6, lb: 0.45359237,
   s: 1, ms: 1e-3, 'μs': 1e-6, min: 60, h: 3600, y: 3.156e7, rad: 1, '°': Math.PI / 180, rev: 2 * Math.PI, N: 1, kN: 1e3, mN: 1e-3, J: 1, kJ: 1e3, MJ: 1e6, cal: 4.186, kcal: 4186,
   W: 1, kW: 1e3, MW: 1e6, hp: 746, Pa: 1, kPa: 1e3, atm: 1.013e5, '%': 0.01,
@@ -3167,15 +3281,23 @@ export const sameMeasure = (a, b) => a.unit !== b.unit && magnitudeOf(a) !== 0 &
  * answer that is nothing but bare measures and vectors — "30.8 m, 35.7° west
  * of north", "3.8 km east, 3.2 km north, 7.0 km" (decided December 23, 2026:
  * one fill-in per quantity). One value in two units is one quantity
- * (`sameMeasure`), and what a parenthesis adds is none.
+ * (`sameMeasure`), and what a parenthesis adds is none. Nor is the percent
+ * beside a measure where the stem asks an uncertainty: "0.1 cm³ or 0.084%" is
+ * one uncertainty written both ways, and the item carries the one in the
+ * quantity's own unit (Chapter 1's printed 83(d) and 87(b), December 24, 2026).
  */
-export function owedMeasures(measured) {
+const PERCENT_UNIT = /^%1?$/;
+const UNCERTAINTY_ASK = /(?<!\bpercent )\buncertaint(?:y|ies)\b[^.?]*[.?]?\s*$/i;
+export function owedMeasures(measured, stem = '') {
   const quantities = measuredQuantities(measured).filter((entry) => !entry.aside);
   const bare = (entry) => entry.clean && ((entry.kind === 'number' && !entry.step) || entry.kind === 'vector');
   if (quantities.length < 2 || !quantities.every(bare) || quantities.some((entry) => entry.kind === 'number' && entry.label && !/^(?:[A-Z]|\\theta(?:_[A-Za-z])?)$/.test(entry.label))) return [];
   const pieces = splitOutside(hyphens(measured).replace(/\$/g, ' '), PIECE_ENDS).filter((piece) => piece.trim() && !/^\s*\(/.test(piece));
   if (pieces.length === 1) return [];
-  return quantities.filter((entry, index) => !(entry.kind === 'number' && quantities.slice(0, index).some((other) => other.kind === 'number' && sameMeasure(other, entry))));
+  // (One value written twice in one unit, "4.79 × 10² Mg or 479 Mg", is one quantity: 1.2's Check Your Understanding.)
+  const rewritten = (a, b) => a.unit === b.unit && /\sor\s/.test(String(measured)) && magnitudeOf(a) !== 0 && Math.abs(magnitudeOf(a) / magnitudeOf(b) - 1) < 1e-9;
+  return quantities.filter((entry, index) => !(entry.kind === 'number' && quantities.slice(0, index).some((other) => other.kind === 'number' && (sameMeasure(other, entry) || rewritten(other, entry))))
+    && !(PERCENT_UNIT.test(entry.unit ?? '') && quantities.length === 2 && UNCERTAINTY_ASK.test(String(stem)) && quantities.some((other) => other.kind === 'number' && other.unit && !PERCENT_UNIT.test(other.unit))));
 }
 
 /**

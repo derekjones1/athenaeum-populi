@@ -225,9 +225,11 @@ th .katex {
   white-space: nowrap;
 }
 
-/* A number in scientific notation never breaks at its "×": the passthrough
-   render hook wraps that one inline shape (layouts/_markup). */
-.ap-math-keep {
+/* A number in scientific notation never breaks at its "×": a short formula
+   that holds one is wrapped whole, and in a long one each number is, inside
+   the formula (layouts/_partials/math-breaks.html). */
+.ap-math-keep,
+.ap-math-number {
   white-space: nowrap;
 }
 

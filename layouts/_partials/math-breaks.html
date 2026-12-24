@@ -1,0 +1,60 @@
+{{- /*
+  Athenaeum Populi — where an inline formula may break.
+
+  KaTeX sets an inline formula as a row of `.base` pieces, one ending after
+  each operator, and a browser may break between any two. This partial puts a
+  `<wbr>` between the pieces (`_markup/render-passthrough.html` says what it
+  is for) and holds a number in scientific notation together, so that it never
+  reads as `1.93 ×` at the end of one line with its power on the next:
+
+  - a formula of 60 characters or fewer is held whole, in `.ap-math-keep`;
+  - in a longer one, which must stay free to wrap on a phone, each number is
+    held by itself: the piece that ends at the "×" and the piece that opens
+    with 10 and its power — with the unit set after it, and the rest of a unit
+    written with a dot — share an `.ap-math-number` span, with no `<wbr>`
+    inside. Until December 24, 2026 a longer formula was not held at all, and
+    Physics 1 §1.2 broke "1.93 ×" / "10¹⁶ g" on a phone.
+
+  Both classes are `white-space: nowrap` (custom.css). The wrapper goes round
+  the pieces, not inside them: a break after an inline-block is decided by the
+  inline-block's own parent.
+
+  Call:  {{ partial "math-breaks.html" (dict "html" $katex "tex" $tex) }}
+  Returns the formula's HTML as a string.
+*/ -}}
+{{- $base := `<span class="base">` -}}
+{{- $math := replace .html (printf `</span>%s` $base) (printf `</span><wbr>%s` $base) -}}
+{{- if findRE `\\times\s*10\s*\^` .tex 1 -}}
+  {{- if le (len .tex) 60 -}}
+    {{- $math = printf `<span class="ap-math-keep">%s</span>` $math -}}
+  {{- else -}}
+    {{- $parts := split .html $base -}}
+    {{- $tail := `</span></span>` -}}
+    {{- $out := index $parts 0 -}}
+    {{- $group := "" -}}
+    {{- $held := false -}}
+    {{- $before := "" -}}
+    {{- $first := true -}}
+    {{- $space := `(?:<span class="mspace"[^>]*></span>)*` -}}
+    {{- range $i, $part := after 1 $parts -}}
+      {{- $piece := $part -}}
+      {{- if eq (add $i 2) (len $parts) -}}{{- $piece = strings.TrimSuffix $tail $part -}}{{- end -}}
+      {{- $power := and (findRE (printf `<span class="mord">[0-9.,]*\d</span>%s<span class="mbin">×</span>%s</span>$` $space $space) $before 1) (findRE `^<span class="strut"[^>]*></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub">` $piece 1) -}}
+      {{- $unit := and $held (findRE (printf `<span class="mbin">⋅</span>%s</span>$` $space) $before 1) (findRE `^<span class="strut"[^>]*></span><span class="mord(?: text)?"><span class="mord` $piece 1) -}}
+      {{- if or $power $unit -}}
+        {{- $group = printf "%s%s%s" $group $base $piece -}}
+        {{- $held = true -}}
+      {{- else -}}
+        {{- if not $first -}}
+          {{- $out = printf "%s%s<wbr>" $out (cond $held (printf `<span class="ap-math-number">%s</span>` $group) $group) -}}
+        {{- end -}}
+        {{- $group = printf "%s%s" $base $piece -}}
+        {{- $held = false -}}
+        {{- $first = false -}}
+      {{- end -}}
+      {{- $before = $piece -}}
+    {{- end -}}
+    {{- $math = printf "%s%s%s" $out (cond $held (printf `<span class="ap-math-number">%s</span>` $group) $group) $tail -}}
+  {{- end -}}
+{{- end -}}
+{{- return $math -}}

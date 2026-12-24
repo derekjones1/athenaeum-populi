@@ -198,3 +198,15 @@ test('stem-prints-sibling-key: a particle key printed in a later part\'s equatio
   assert.equal(hits.length, 1, hits.map((hit) => hit.message).join('\n'));
   assert.match(hits[0].message, /³⁰₁₅P/, 'a nuclide key is still a tell');
 });
+
+test('a reply after its part\'s letter, or after a sentence, is a word and no symbol (Physics 1 §1.4)', () => {
+  const consistent = '(a) Yes, both terms have dimension L²T⁻². (b) No. The first term has dimension LT.';
+  assert.deepEqual(lowercasedSymbols('(b) no', consistent), []);
+  assert.deepEqual(lowercasedSymbols('(b) no', '(a) Yes; (b) No'), []);
+  assert.deepEqual(lowercasedSymbols('the terms differ no', 'The terms differ. No.'), []);
+  // The symbols keep their case: nobelium in a sentence, a formula after a part's letter, a state symbol, a symbol opening a sentence.
+  assert.equal(lowercasedSymbols('the element no decays', 'The element No decays.').length, 1);
+  assert.equal(lowercasedSymbols('(b) br2 and water', '(a) HBr (b) Br2 and water').length, 1);
+  assert.equal(lowercasedSymbols('solid na(s) cl atoms', 'solid Na(s) Cl atoms').length, 2);
+  assert.equal(lowercasedSymbols('it reacts br is oxidized', 'It reacts. Br is oxidized.').length, 1);
+});

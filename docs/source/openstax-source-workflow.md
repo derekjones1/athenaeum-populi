@@ -280,9 +280,9 @@ OpenStax University Physics Volume 1 was pinned on December 23, 2026 at
 `12ebc76dc68a2026b8f6a7b876234d438568836d` (the upstream head of that day,
 December 8, 2026) in the `university-physics-bundle`, and is `in-progress`:
 its cover, `content/physical-sciences/physics-1/_index.md`, lists the two
-chapters that have pages under Chapters (Chapter 2 is the first finished one,
-its Sections 2.1 and 2.2 authored by the pilot on December 23, 2026; Chapter 1
-has only its landing) and the other 15 under Planned contents, and
+finished chapters, eleven sections, under Chapters (Chapter 2 was the first
+finished, its Sections 2.1 and 2.2 authored by the pilot on December 23, 2026;
+Chapter 1 followed) and the other 15 under Planned contents, and
 `verify-map` prints
 its partial count on the `physics-1` line. Its
 `authoredBaselineCommit` is `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8`

@@ -3025,7 +3025,7 @@ test('on every Chemistry and Physics page a display row fits the column, scienti
   const routes = [...physicalSciencesSectionRoutes(), ...physicalSciencesAppendixRoutes()];
   expect(ofChemistry(routes).length, 'Chemistry section pages were discovered in public/').toBeGreaterThanOrEqual(6);
   test.setTimeout(60_000 + routes.length * 6_000);
-  const totals = { displays: 0, kept: 0, keptInStems: 0, scaled: 0 };
+  const totals = { displays: 0, kept: 0, numbers: 0, keptInStems: 0, scaled: 0 };
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of routes) {
@@ -3044,6 +3044,16 @@ test('on every Chemistry and Physics page a display row fits the column, scienti
           overflowing: displays.filter((el) => el.scrollWidth > el.clientWidth + 1)
             .map((el) => `${short(el.querySelector('annotation') ?? el)} (${el.scrollWidth} > ${el.clientWidth})`),
           split: kept.filter((el) => el.getClientRects().length > 1).map(short),
+          // …and a number no wrapper holds, which the line above cannot see:
+          // the piece that ends "1.93 ×" on one line and the "10¹⁶ g" on the
+          // next (Physics 1 §1.2 at 390 px, December 24, 2026).
+          parted: [...document.querySelectorAll('.content .katex-html')].filter((el) => !el.closest('.katex-display')).flatMap((el) => {
+            const pieces = [...el.querySelectorAll('.base')];
+            return pieces.filter((piece, i) => i > 0 && /\d\s*×\s*$/.test(pieces[i - 1].textContent) && /^10/.test(piece.textContent)
+              && piece.getBoundingClientRect().left < pieces[i - 1].getBoundingClientRect().left)
+              .map((piece) => `${piece.textContent.slice(0, 30)} in ${short(el)}`);
+          }),
+          numbers: document.querySelectorAll('.content .ap-math-number').length,
           // Half (or three tenths) of the native width, and never under
           // 26rem (14rem) — or, for a half-scale drawing narrower than that
           // floor, three quarters of native: assets/css/custom.css,
@@ -3066,6 +3076,7 @@ test('on every Chemistry and Physics page a display row fits the column, scienti
         };
       });
       expect(audit.split, `${route} at ${width} px: a number in scientific notation is split across lines`).toEqual([]);
+      expect(audit.parted, `${route} at ${width} px: a number in a long formula breaks at its ×`).toEqual([]);
       if (width === 1280) {
         // A phone scrolls a wide row by touch; at desktop width nothing
         // tells the learner the row goes on.
@@ -3074,6 +3085,7 @@ test('on every Chemistry and Physics page a display row fits the column, scienti
         expect(audit.squeezed, `${route}: a figure the source marks scaled-down is set under its share of its native width`).toEqual([]);
         totals.displays += audit.displays;
         totals.kept += audit.kept;
+        totals.numbers += audit.numbers;
         totals.keptInStems += audit.keptInStems;
         totals.scaled += audit.scaled;
       }
@@ -3087,6 +3099,7 @@ test('on every Chemistry and Physics page a display row fits the column, scienti
   // them in fill-in stems; an answer display's is in a <template> until the
   // item is answered and is not counted.
   expect(totals.kept, 'inline scientific notation is held together in prose and in stems').toBeGreaterThanOrEqual(30);
+  expect(totals.numbers, 'a number in a formula too long to hold whole is held by itself').toBeGreaterThanOrEqual(2);
   expect(totals.keptInStems, 'a fill-in stem\'s scientific notation is held together').toBeGreaterThanOrEqual(8);
   expect(totals.scaled, 'the manifest\'s scaled-down figures reached the page').toBeGreaterThanOrEqual(6);
 });

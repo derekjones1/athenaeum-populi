@@ -294,6 +294,14 @@ const REPRESENTATIVE_PAGES = [
     name: 'physics section (titled boxes, vector products)',
     path: '/physical-sciences/physics-1/02-vectors/04-products-of-vectors/',
   },
+  {
+    name: 'physics section (dimensional analysis)',
+    path: '/physical-sciences/physics-1/01-units-and-measurement/04-dimensional-analysis/',
+  },
+  {
+    name: 'physics chapter review (Chapter 1)',
+    path: '/physical-sciences/physics-1/02-vectors/chapter-review/',
+  },
   ...chapterReviewPages,
 ];
 

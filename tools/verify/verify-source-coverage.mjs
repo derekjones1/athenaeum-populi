@@ -123,7 +123,7 @@ import { nuclearEquations } from '../../assets/js/lib/text/check-nuclear.mjs';
 import { mathSpans, shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
-  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, alternativeVectors, askedMeasures, closingMeasure, componentAsked, measuredQuantities, namesSymbol, owedMeasures, partBySigns, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unlinked,
+  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, alternativeVectors, askedMeasures, closingMeasure, componentAsked, measuredQuantities, namesSymbol, owedMeasures, partBySigns, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unletteredFirstPart, unlinked,
 } from '../lib/keyed-units.mjs';
 import { ASKS_YES_NO, DISCLOSED_DEVIATIONS, JUDGED_VERBS, MATCH_FLOOR, REAGENT_ADDED, answerEquations, judgedVerdict, askedClosing, askedQuestionOf, atOtherFigures, declaredFigures, ionsNamedInWords, keyMembers, keyNumeral, lawsForReaction, questionReplies, sameNumeral, sourceMassActions, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
 
@@ -579,6 +579,8 @@ export function sourceExercises(xml, { scope = 'section' } = {}) {
   const answerMedia = new Map(keyed.filter((unit) => drawn(unit).length).map((unit) => [unit.id, drawn(unit)]));
   // A University Physics unit's measured answer, by unit id (`quantitiesLacking`).
   const measured = new Map(keyed.filter((unit) => unit.measured !== undefined).map((unit) => [unit.id, unit.measured]));
+  // A Physics stem that lost its "(a)" is divided as the keys gate divides it.
+  if (measured.size) for (const exercise of found) if (unletteredFirstPart({ answer: exercise.answer, measured: '' }, exercise.marked ?? exercise.stem)) exercise.marked = `(a) ${exercise.marked ?? exercise.stem}`;
   return { exercises: found, checkQuestions, answerMedia, ...(measured.size ? { measured } : {}) };
 }
 
@@ -1023,7 +1025,7 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
     if (measured !== undefined) {
       const own = items.filter((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);
       const either = alternativeVectors(measured);
-      const owed = owedMeasures(measured).filter((entry) => !own.some((item) => carriesMeasure(entry, measured, item) || acceptsAlternative(entry, either, measured, item))
+      const owed = owedMeasures(measured, unit.stem).filter((entry) => !own.some((item) => carriesMeasure(entry, measured, item) || acceptsAlternative(entry, either, measured, item))
         && !carriesComponents(entry, own));
       // A quantity whose key the page corrects on purpose, filed with its
       // erratum in the keys gate's DISCLOSED_DEVIATIONS (2.3's printed 61(a),

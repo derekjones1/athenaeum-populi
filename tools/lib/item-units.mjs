@@ -117,8 +117,9 @@ function unitOf(phrase) {
 }
 
 // What an answer display opens with before its unit: an optional "ΔH = ",
-// the number, and an optional power of ten.
-const DISPLAY_NUMBER = /^\$?\s*(?:[^=$]{1,40}=\s*)?[+\-−]?\s*(?:\d[\d,.]*|\.\d+)(?:\{,\}\d+)*(?:\.\d+)?\s*(?:\\times\s*10\s*\^\s*(?:\{[^{}]*\}|[-−]?\d+))?/;
+// the number, and an optional power of ten — or a bare power of ten, `10^{9}`
+// (Physics 1 §1.5, December 24, 2026: the display was read as "^9 m").
+const DISPLAY_NUMBER = /^\$?\s*(?:[^=$]{1,40}=\s*)?[+\-−]?\s*(?:10\s*\^\s*(?:\{[^{}]*\}|[-−]?\d+)|\d[\d,.]*|\.\d+)(?:\{,\}\d+)*(?:\.\d+)?\s*(?:\\times\s*10\s*\^\s*(?:\{[^{}]*\}|[-−]?\d+))?/;
 
 /**
  * The unit of a vector display, `$(-5.0\hat{\mathbf{i}} - 3.0\hat{\mathbf{j}})\ \text{cm}$`:

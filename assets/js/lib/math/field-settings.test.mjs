@@ -32,3 +32,11 @@ test('a measured quantity keeps its exponent open', () => {
   assert.equal(fieldSettings({ answer: '1', form: 'decimal' }).smartSuperscript, true);
   assert.equal(fieldSettings({ answer: '1' }).smartSuperscript, true);
 });
+
+test('a field that asks a dimension has no shortcut spelled in its letters (Physics 1 §1.4)', () => {
+  const defaults = { lt: '<', 'lt=': R`\leq`, gt: '>', mm: R`\operatorname{mm}`, '-lt': R`\prec`, theta: R`\theta`, '*': R`\cdot` };
+  const dimension = fieldSettings({ answer: 'LT^{-1}', question: 'Enter the dimension of $v$ as a product of powers of L, M, and T.' }, defaults).inlineShortcuts;
+  for (const name of ['lt', 'lt=', 'gt', 'mm', '-lt']) assert.equal(name in dimension, false, name);
+  for (const name of ['theta', '*']) assert.equal(dimension[name], defaults[name], name);
+  assert.equal(fieldSettings({ answer: 'x<3', question: 'Solve.' }, defaults).inlineShortcuts.lt, '<');
+});

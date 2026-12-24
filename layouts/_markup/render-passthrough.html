@@ -5,12 +5,12 @@
   as static HTML+MathML. There is intentionally no client-side/CDN fallback:
   an authoring error must fail the build instead of becoming a runtime fetch.
 
-  A short inline number in scientific notation is wrapped in `.ap-math-keep`
-  (white-space: nowrap). KaTeX lets inline math break after a binary
-  operator, so `1.497 \times 10^{-3}` could end one line at "×" and start the
-  next at "10⁻³", and a learner reads the given value as 1.497. Only that
-  shape is held together: a long inline expression stays free to wrap on a
-  phone.
+  A number in scientific notation never breaks at its "×". KaTeX lets inline
+  math break after a binary operator, so `1.497 \times 10^{-3}` could end one
+  line at "×" and start the next at "10⁻³", and a learner reads the given
+  value as 1.497. `_partials/math-breaks.html` holds a short formula whole
+  (`.ap-math-keep`) and, in a long one, each such number by itself
+  (`.ap-math-number`): the rest of it stays free to wrap on a phone.
 
   Punctuation after inline math. A browser may break a line between an
   inline-block and the text after it, and KaTeX sets every piece of a formula
@@ -46,10 +46,7 @@
       {{- if eq $.Type "block" -}}
         {{- .Value -}}
       {{- else -}}
-        {{- $math := replace (printf "%s" .Value) `</span><span class="base">` `</span><wbr><span class="base">` -}}
-        {{- if and (le (len $.Inner) 60) (findRE `\\times\s*10\^` $.Inner 1) -}}
-          {{- $math = printf `<span class="ap-math-keep">%s</span>` $math -}}
-        {{- end -}}
+        {{- $math := partial "math-breaks.html" (dict "html" (printf "%s" .Value) "tex" $.Inner) -}}
         {{- printf "<!--m-->%s<!--/m-->" $math | safeHTML -}}
       {{- end -}}
       {{- $.Page.Store.Set "hasMath" true -}}

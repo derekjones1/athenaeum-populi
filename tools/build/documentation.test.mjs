@@ -1517,9 +1517,15 @@ test('the docs layouts are the theme\'s, with the content passed through glue-ma
   assert.match(hook, /printf "<!--m-->%s<!--\/m-->"/);
   assert.match(partial, /`<!--m-->\(\(\?:\[\^<\]\|<\[\^!\]\)\*\)<!--\/m-->/, 'the body of the pattern admits no comment, so it cannot span two formulas');
   assert.match(partial, /replace \(replace \$html "<!--m-->" ""\) "<!--\/m-->" ""/, 'every marker is removed');
-  // Both renderers give a formula the <wbr> between its pieces that the glue span shows.
+  // Both renderers give a formula the <wbr> between its pieces that the glue span shows,
+  // and hold a number in scientific notation together, from the one partial.
+  const breaks = read('layouts/_partials/math-breaks.html');
+  assert.match(breaks, /replace \.html \(printf `<\/span>%s` \$base\) \(printf `<\/span><wbr>%s` \$base\)/);
+  assert.match(breaks, /class="ap-math-keep"/);
+  assert.match(breaks, /class="ap-math-number"/);
+  assert.match(read('assets/css/custom.css'), /\.ap-math-keep,\n\.ap-math-number \{\n\s*white-space: nowrap;/);
   for (const [name, text] of [['render-passthrough.html', hook], ['mathtext.html', mathtext]]) {
-    assert.match(text, /`<\/span><span class="base">` `<\/span><wbr><span class="base">`/, `${name} marks the breaks between a formula's pieces`);
+    assert.match(text, /partial "math-breaks\.html" \(dict "html" \(printf "%s" \.Value\) "tex" \$/, `${name} marks the breaks between a formula's pieces`);
   }
   assert.match(mathtext, /<span class="ap-math-glue">%s%s%s<\/span>/, 'mathtext glues in place: its output also reaches the rail and the sidebar');
   // A label before the formula and a value after it are one pattern in both partials.

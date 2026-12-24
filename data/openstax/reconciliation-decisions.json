@@ -24806,6 +24806,208 @@
       "status": "correct-local-source-defect",
       "errataEntry": 5484,
       "rationale": "The caption of the corkscrew figure prints “the plan defined by the two crossed vectors”; the word is “plane”, as in the paragraph above the figure. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/01-the-scope-and-scale-of-physics.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58269",
+      "sourceElementIds": [
+        "fs-id1168329113035"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5493,
+      "rationale": "NASA gives the Whirlpool Galaxy as 31 million light-years away, 1.8 × 10²⁰ mi; the printed 1.4 × 10²¹ mi is 7.7 times that. The words are kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/01-the-scope-and-scale-of-physics.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58269",
+      "sourceElementIds": [
+        "fs-id1168329460032"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5494,
+      "rationale": "A GPS receiver works from its distances to the satellites, not the distances between them. The words are kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/01-the-scope-and-scale-of-physics.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58269",
+      "sourceElementIds": [
+        "CNX_UPhysics_01_01_MagnitTb",
+        "fs-id1168329125765"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5495,
+      "rationale": "log₁₀(7.34 × 10²²) = 22.87, so the section’s rule gives the Moon’s mass order 10²³, not the 10²² of the table. The image is kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/01-the-scope-and-scale-of-physics.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58269",
+      "sourceElementIds": [
+        "CNX_UPhysics_01_01_MagnitTb",
+        "fs-id1168329125765"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5496,
+      "rationale": "The present distance to the edge of the observable universe, 4.4 × 10²⁶ m, has order 10²⁷ by the section’s rule, not the 10²⁶ of the table. The image is kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/01-the-scope-and-scale-of-physics.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58269",
+      "sourceElementIds": [
+        "fs-id1168329333544"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5497,
+      "rationale": "log₁₀250 = 2.39794, printed 2.397. Printed 2.398, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/02-units-and-standards.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58270",
+      "sourceElementIds": [
+        "CNX_UPhysics_01_02_AtomClock"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5501,
+      "rationale": "By its photographer’s account the photograph is of a rubidium atom interferometer at Stanford; it is not a cesium clock. The caption is kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/02-units-and-standards.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58270",
+      "sourceElementIds": [
+        "fs-id1168329116133"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5502,
+      "rationale": "The degree Celsius is an SI unit (SI Brochure, Table 4); the sentence lists it among the non-SI units. The words are kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/02-units-and-standards.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58270",
+      "sourceElementIds": [
+        "fs-id1168326860103",
+        "fs-id1168329151186"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5503,
+      "rationale": "The glossary lists the liter among the SI units; it is a non-SI unit accepted for use with the SI, as the body says. The words are kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/02-units-and-standards.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58270",
+      "sourceElementIds": [
+        "fs-id1168329079848"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5505,
+      "rationale": "The kilogram’s new definition was adopted in November 2018 and took effect on May 20, 2019. The words are kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/02-units-and-standards.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58270",
+      "sourceElementIds": [
+        "fs-id1168329079848"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5506,
+      "rationale": "The balance’s current is adjusted to the weight and is not proportional to Planck’s constant; h enters through the electrical power. The words are kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/02-units-and-standards.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58270",
+      "sourceElementIds": [
+        "fs-id1168329477884"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5507,
+      "rationale": "The speed of light became exact by the 1983 definition; it was not known exactly before it. The words are kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/03-unit-conversion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58271",
+      "sourceElementIds": [
+        "fs-id1168328025058"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5511,
+      "rationale": "Nuclear density is about 2 × 10¹⁷ kg/m³, not 10¹⁸. The stem and key are kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/03-unit-conversion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58271",
+      "sourceElementIds": [
+        "fs-id1168328295075"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5513,
+      "rationale": "29,028 ft is a 1950s survey height (2020: 29,032 ft), and Everest is the highest, not the tallest, mountain. The stem and key are kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/05-estimates-and-fermi-calculations.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58273",
+      "sourceElementIds": [
+        "fs-id1168329145968",
+        "fs-id1168329454222"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5517,
+      "rationale": "The question counts molecules; the stem’s parenthesis and the answer say atoms. Both corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/05-estimates-and-fermi-calculations.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58273",
+      "sourceElementIds": [
+        "fs-id1168329489376"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5521,
+      "rationale": "Raising the geometric mean by an order or two of magnitude passes the upper bound in the paragraph’s own case. The words are kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/06-significant-figures.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58274",
+      "sourceElementIds": [
+        "fs-id1168327954787"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5525,
+      "rationale": "The general rule is false for sums (9.7 + 8.6 = 18.3). The words are kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/06-significant-figures.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58274",
+      "sourceElementIds": [
+        "fs-id1168328071559"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5526,
+      "rationale": "The printed answer to Problem 79 (b) counts 55 kg as two figures, and the book’s worked examples do not all keep consistent figures. The words are kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58275",
+      "sourceElementIds": [
+        "fs-id1168329145968"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5527,
+      "rationale": "The pound is 0.4536 kg to four figures, printed 0.4539. The stem and keys are kept, with a Source note and a footer clause. Decided December 24, 2026."
     }
   ]
 }

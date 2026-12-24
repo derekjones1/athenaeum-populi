@@ -52,8 +52,11 @@ test('shownUnit reads what an answer display prints after its number', () => {
     ['$1{,}500\\ \\text{g}$ ($1.5\\ \\text{kg}$)', 'g'],
     ['$-1{,}615.0\\ \\text{kJ/mol}$', 'kJ/mol'],
     ['$25.0\\%$', '%'],
+    ['$10^{9}\\ \\text{m}$', 'm'],
+    ['$10^{8}\\ \\text{km}^2$', 'km²'],
+    ['$10^{-8}\\ \\text{s}$', 's'],
   ]) assert.equal(shownUnit(display), unit, display);
-  for (const display of ['$27$', '', undefined, '$\\tfrac{2.0\\ \\text{L}}{67.6\\ \\text{fl oz}}$', '$+3$']) assert.equal(shownUnit(display), null, String(display));
+  for (const display of ['$27$', '', undefined, '$\\tfrac{2.0\\ \\text{L}}{67.6\\ \\text{fl oz}}$', '$+3$', '$10^{28}$']) assert.equal(shownUnit(display), null, String(display));
 });
 
 test('the display shows the asked unit when it prints that unit, with or without a substance after it', () => {
@@ -68,4 +71,11 @@ test('the display shows the asked unit when it prints that unit, with or without
   assert.equal(showsAskedUnit('kJ', 'J'), false);
   assert.equal(showsAskedUnit('g', 'kg'), false);
   assert.equal(showsAskedUnit('J', 'J K'), false, 'a second unit symbol is a different unit');
+});
+
+test('a bare power of ten displayed in another unit than the closing\'s is still two units (Physics 1 §1.5)', () => {
+  const asked = askedUnit('Estimate the diameter of the Sun. Enter the diameter in meters, as a power of ten.');
+  assert.equal(asked, 'm');
+  assert.equal(showsAskedUnit(asked, shownUnit('$10^{9}\\ \\text{m}$')), true);
+  assert.equal(showsAskedUnit(asked, shownUnit('$10^{6}\\ \\text{km}$')), false);
 });

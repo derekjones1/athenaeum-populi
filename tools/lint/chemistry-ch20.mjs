@@ -35,9 +35,24 @@ import {
  * or formula — element symbols with any counts, "CH3", "Br2", "O", "Cl" —
  * and that the clause prints in another case is a hit. The clause's first
  * word is held only where it is plainly a formula (a digit, or two
- * capitals), since "An existing …" opens a clause as "an existing …".
+ * capitals), since "An existing …" opens a clause as "an existing …". The
+ * first word after a part's letter is a first word too: the reply "(b) No"
+ * written "(b) no" was read as nobelium (Physics 1 §1.4, December 24, 2026).
+ * So is a sentence's first word inside the run, where it is one of the
+ * English words that are spelled as symbols (`SPELLED_AS_SYMBOLS`).
  */
-const wordsAsPrinted = (text) => readPlain(text).match(/[\p{L}\p{N}+−]+/gu) ?? [];
+const WORD_AS_PRINTED = /[\p{L}\p{N}+−]+/gu;
+const wordsAsPrinted = (text) => readPlain(text).match(WORD_AS_PRINTED) ?? [];
+/** Per word of `wordsAsPrinted`: `part` after a part's letter, `sentence` after a sentence's end, or null. */
+const openingsAsPrinted = (text) => {
+  const plain = readPlain(text);
+  return [...plain.matchAll(WORD_AS_PRINTED)].map(({ index }) => {
+    const before = plain.slice(0, index);
+    if (/(?:^|\s)\([a-z]\)[\s“"]*$/.test(before)) return 'part';
+    return /(?:^|[.!?:;]["”]?\s+|\n\s*)[“"]?$/.test(before) ? 'sentence' : null;
+  });
+};
+const SPELLED_AS_SYMBOLS = /^(?:No|In|As|At|He|Be|I)$/;
 const SYMBOLS = /^(?:[A-Z][a-z]?\d*)+[+−]?$/;
 const isSymbolic = (word, first) => SYMBOLS.test(word) && (!first || /\d/.test(word) || (word.match(/[A-Z]/g) ?? []).length >= 2);
 
@@ -45,12 +60,14 @@ const isSymbolic = (word, first) => SYMBOLS.test(word) && (!first || /\d/.test(w
 export function lowercasedSymbols(clause, model) {
   const mine = wordsAsPrinted(clause);
   const theirs = wordsAsPrinted(model);
+  const openings = openingsAsPrinted(model);
   if (!mine.length) return [];
   const lower = (word) => word.toLowerCase();
   let best = null;
   for (let at = 0; at + mine.length <= theirs.length; at += 1) {
     if (!mine.every((word, k) => lower(word) === lower(theirs[at + k]))) continue;
-    const slips = mine.flatMap((word, k) => (word !== theirs[at + k] && isSymbolic(theirs[at + k], k === 0) ? [{ clause: word, model: theirs[at + k] }] : []));
+    const slips = mine.flatMap((word, k) => (word !== theirs[at + k] && isSymbolic(theirs[at + k], k === 0 || openings[at + k] === 'part')
+      && !(openings[at + k] === 'sentence' && SPELLED_AS_SYMBOLS.test(theirs[at + k])) ? [{ clause: word, model: theirs[at + k] }] : []));
     if (!slips.length) return [];
     if (!best) best = slips;
   }

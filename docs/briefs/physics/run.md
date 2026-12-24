@@ -209,6 +209,14 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
 - **A stem that asks for a vector in compass words names both axes** ("with
   the $x$-axis to the east and the $y$-axis to the north"), where the source
   names one: the blind solver flagged the one stem that did not.
+- **A fix-check's proposals come as OLD and NEW text, each OLD found once**,
+  so the parent applies them by script and re-verifies; two readers' clauses
+  for one footer are read together afterward (two footers of Chapter 1 took
+  the same clause twice).
+- **A page that fails `verify-section` on a form no other book has is not
+  reworded to pass**: the author names the tool and the line, and the gate
+  agent rules it (the unit of "10⁹ m"; the unit choices of a review problem
+  that ask once).
 - **`npm run verify:replay` before the solve.** A sound coincidence — a stem's
   7.2-km leg inside a drawing's allowance around 7.3 — is the parent's entry
   in `SOUND_COINCIDENCES`, with its reason, once the stem is final.
@@ -223,6 +231,16 @@ is stated; a quotation is opened. Here also:
 
 - **A Source note on a sum or a difference of vectors is read against every
   item on the greatest or smallest resultant** before it is sent.
+- **An example in a typing line, and a replacement item, are read against
+  every key of the chapter before they are sent** (Chapter 1): the parent's
+  typing line "LT^-2 or L/T^2" was the key of two items; its closing "or as 1"
+  gave away a dimensionless part; and the fill-in it ruled in place of a
+  choice asked for a number the body prints.
+- **A ruling's reason that names another page is opened on that page**: "the
+  word Section 1.4 uses" was not on that page.
+- **A checker's "open after solving" file is the only place that names the
+  run facts**; a checker handed them with the prompt is not blind (Chapter
+  2's review checker was).
 - **An allowance is ruled by a simulation or a computed route, and its reason
   is probed.** "So that the source's print still grades correct" was false for
   1.647π against 5.176.

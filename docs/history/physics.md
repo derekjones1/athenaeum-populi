@@ -616,3 +616,124 @@ a dimension, a prefixed quantity) are to be ruled on the grader first.
 Owed before Chapter 3: the part pairing of Section 3.5's Problem 67
 against its twin, and a lint that reads a footer for its page's `textin`
 keys.
+
+## Chapter 1: Units and Measurement (December 24, 2026)
+
+Chapter 1 is the book's second finished chapter: seven sections and its
+Chapter Review, authored in one wave in the session that finished Chapter 2,
+by `docs/briefs/physics/run.md`. The block of Chapters 1–4 is not closed, so
+no Knowledge Check follows yet.
+
+### Decided before the wave
+
+Eleven decisions in the run facts, each probed on the grader, and four
+amendments after the wave. Five are new answer-shape rows of `physics.md`:
+`order-of-magnitude`, `dimension`, `prefixed-quantity`,
+`one-figure-percent`, and `dimension-and-unit`. Three of the parent's own
+rulings were wrong and were amended: a typing-line example that was the key
+of two items, a closing ("or as 1") that gave away a dimensionless part,
+and a replacement fill-in whose key the body prints.
+
+### What was written
+
+| Page | Graded items | Self-checks |
+|---|---|---|
+| Section 1.1 The Scope and Scale of Physics | 12 (10 fill-ins, 1 choice, 1 text item) | 3 |
+| Section 1.2 Units and Standards | 31 (14 fill-ins, 1 choice, 16 text items) | 4 |
+| Section 1.3 Unit Conversion | 14 (13 fill-ins, 1 choice) | 2 |
+| Section 1.4 Dimensional Analysis | 14 (8 fill-ins, 6 choices) | 1 |
+| Section 1.5 Estimates and Fermi Calculations | 8 (7 fill-ins, 1 choice) | 2 |
+| Section 1.6 Significant Figures | 17 (13 fill-ins, 3 choices, 1 text item) | 3 |
+| Section 1.7 Solving Problems in Physics | 5 (2 choices, 3 text items) | 1 |
+| Chapter 1 Review | 20 (14 fill-ins, 6 choices), under 1 key equation | 1 |
+
+Each page had one author and up to three rulings rounds, and a checker who
+solved from a masked page without the run facts: every key of the eight
+pages matched. Two claim passes (twelve sourced findings on Sections
+1.1–1.4; three wrong source statements on the rest), the consistency
+reading (twelve findings), four render readers at 1,100 and 390 px (nothing
+wrong, some thirty things that would mislead), and two fix-check readers
+(28 exact changes and six judgment calls, all but one applied) found no
+wrong key. Section 1.7 has no keyed exercise and is practiced on fillers
+from its own text.
+
+### What the gates learned
+
+Two rounds of one gate agent, in `tools/`, `assets/`, and `layouts/` only.
+All 36 first failures of the source gates were the gates not reading a new
+form; none was a page fault.
+
+- **A pasted exponent without braces lost its factor**: `LT^-1` pasted as
+  text graded correct against the key `L`, in every book. Fixed, with a
+  browser test that pastes.
+- A dimension field keeps lower-case letters (`lt` was MathLive's shortcut
+  for <) and answers them "Use capital letters: L, M, and T."; a wrong
+  letter on a dimensionless key is plain `incorrect`, and `L^0=1` is
+  correct there.
+- A bare power of ten: `10^{28}` is no longer read as 10; an unrounded
+  estimate that rounds to the key's power is `form`, told to round to its
+  order of magnitude; no message speaks of a unit unless the closing names
+  one; an unfinished quotient is asked for "a single power of ten".
+- A prefix name is held to the printed unit's prefix, and a symbol or a
+  unit typed for it is told "Enter the name of the prefix alone."
+- The source gates read a unit choice that stands beside its dimension
+  fill-in, an uncertainty printed as a measure and as a percent, and the
+  word "(b) no" in every book; the closing-unit lint reads "10⁹ m".
+- In a formula over sixty characters a number stays with its power and
+  unit (`layouts/_partials/math-breaks.html`): eleven pages of the corpus
+  split one on a phone before.
+
+Left: coverage does not notice a dimension fill-in of review Problem 81
+dropped while its unit choice stands; in a section an item that matches no
+exercise is listed, not failed.
+
+### What the work turned up
+
+- 38 errata, 5493 to 5530, and 18 decisions entries: among them the
+  Whirlpool Galaxy's distance, two entries of the table of orders of
+  magnitude off the section's own rounding rule, log 250, the degree
+  Celsius and the liter beside the SI, the 2019 kilogram, Everest's height,
+  "atoms" for molecules in Problem 57, 1 lbm = 0.4539 kg, and the rule in
+  italics on significant figures that is false for sums.
+- A Source note under a figure reads as a correction of its caption; a hint
+  that names the one bold term hands over a recall key; two fix-check
+  readers gave one footer the same clause twice. Each is a rule now
+  (`physics.md`; `run.md`).
+
+### Verified at close-out
+
+The blind solve answered 121 items: 104 agree, 0 disagree, 17 "also
+defensible", every one an equivalent form the grader takes or the source's
+own keyed answer. `verify:source-keys` and `verify:source-coverage` 0
+failures; source tables ✓ 5,042 cells; lint 1,307 files, 0 errors; replay
+16,905 spans, none accepted; `npm test` 17,173 tests, 0 failures, 3 todo;
+build audit 9,001 of 20,000 files. Baselines: `--min-exercises` 25,495 →
+25,633, `--min-confirmed` 9,840 → 9,972, `--min-covered` 6,333 → 6,432.
+The browser suite and the typed-key runs are recorded in the commit
+message.
+
+### What it cost (subagent tokens)
+
+About 8 million, in some forty agents: the values reading 308k and the
+facts 106k (in Chapter 2's session count); the eight authors about 2.4
+million with their rounds; the eight checkers 1.79 million; the claim
+passes 416k; the consistency reading 309k; the render readers 1.03 million;
+the gate agent about 410k in two rounds; the fix-check 467k; the blind
+solve 159k; the errata drafter and verifier 420k; the pins Clerk 79k.
+
+### For Derek
+
+Six questions are open in `physics.md`, "Open, for Derek", each with its
+recommendation and the pages carrying it: worked estimates keep the
+source's rounded steps; an anchor on a figure, so that four items of
+Section 1.1 can link the table they read; "key equations" in the plural
+for a chapter with one; a root-of-squares answer refused in Section 1.6;
+"to one significant figure" said in the closing of an uncertainty; compound
+units as the source prints them.
+
+### Next
+
+Chapter 3, Motion Along a Straight Line. Owed before it, from Chapter 2:
+the part pairing of Section 3.5's Problem 67 against its twin, and a lint
+that reads a footer for its page's `textin` keys. From this run: the two
+coverage gaps above.

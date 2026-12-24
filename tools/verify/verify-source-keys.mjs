@@ -119,11 +119,11 @@ import { readMassAction } from '../../assets/js/lib/text/check-mass.mjs';
 import { isOrganicName } from '../../assets/js/lib/text/organic-names.mjs';
 import { readNumeral, withinPercent, withinReading } from '../../assets/js/lib/math/significant-figures.mjs';
 import { loadElements } from '../lib/elements.mjs';
-import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
+import { acceptedKeys, checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
 import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
 import {
-  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, askedMeasures, closingMeasure, exactValues, letteredAnswer, listedReply, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked,
+  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, askedMeasures, closingMeasure, exactValues, letteredAnswer, listedReply, answerDimensions, dimensionOf, prefixOf, printsExpression, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked,
 } from '../lib/keyed-units.mjs';
 
 /** A page question must share this much of a source problem's vocabulary to
@@ -7438,6 +7438,39 @@ function gradedAlike(source, key, options) {
   return verdict(source, source) === 'correct' && verdict(key, key) === 'correct' ? 'differs' : 'unread';
 }
 
+/** The closing of the `dimension` row: "Enter the dimension of $v$ as a product of powers of L, M, and T." */
+const DIMENSION_ASK = /\bdimensions? of\b.*\bproduct of powers of L, M, and T\b/i;
+/** The members of a text-in's `|` list (a fill-in's `;;` list is `acceptedKeys`). */
+const listMembersOf = (list) => String(list ?? '').split('|').map((member) => member.trim()).filter(Boolean);
+
+/** A dimension key (1.4's printed 53 and 55), and every `accept` beside it, held to the dimension the source prints (keyed-units.mjs `dimensionOf`). */
+function judgeDimension(item, unit, exercise) {
+  const answers = `source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}`;
+  const printed = answerDimensions(unit.measured);
+  if (printed.length !== 1) return { status: 'symbolic', exercise, uncompared: true, detail: `fillin keys ${JSON.stringify(item.answer)}, not compared with the source: it prints ${printed.length ? 'more than one dimension' : 'no dimension'} the gate can read (${answers})` };
+  const wrong = [item.answer, ...acceptedKeys(item.accept)].find((member) => dimensionOf(member) !== printed[0]);
+  return wrong === undefined ? { status: 'confirmed', exercise }
+    : { status: 'key-differs', exercise, detail: `fillin ${wrong === item.answer ? 'keys' : 'accepts'} the dimension ${JSON.stringify(wrong)}, and ${answers}` };
+}
+
+/** The closing of the `prefixed-quantity` row's first item. */
+const PREFIX_ASK = /\bthe name of the prefix\b/i;
+/**
+ * A text-in keyed with the name of a metric prefix (1.2: `kilo`, where the
+ * source prints "957 ks"), held to the prefixes of the units the source
+ * prints: the key is one of them, every `accept` another, and none is left
+ * out ("4.5 cs or 45 ms" is `centi` accepting `milli`). Case tells Mm from
+ * mm. Null for any other item.
+ */
+function judgePrefixName(item, unit, exercise) {
+  if (unit.measured === undefined || !PREFIX_ASK.test(askedClosing(item.question))) return null;
+  const units = measuredQuantities(unit.measured).filter((entry) => entry.kind === 'number' && entry.unit).map((entry) => entry.unit);
+  const printed = [...new Set(units.map((name) => prefixOf(name) ?? 'none'))];
+  const named = [item.answer, ...listMembersOf(item.accept)].map((member) => member.trim().toLowerCase());
+  if (printed.length && named.every((name) => printed.includes(name)) && printed.every((name) => named.includes(name))) return { status: 'confirmed', exercise };
+  return { status: 'key-differs', exercise, detail: `textin keys ${named.map((name) => JSON.stringify(name)).join(' and accepts ')}, and source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}, whose prefix is ${printed.join(' or ') || 'one the gate cannot read'}` };
+}
+
 /**
  * A fill-in on a Physics unit (`unit.measured`; Physics 1 gate rulings,
  * December 23, 2026), held to the quantity its closing sentence asks
@@ -7458,6 +7491,7 @@ function gradedAlike(source, key, options) {
  * name on every run.
  */
 export function judgeMeasuredFillin(item, unit, exercise, file = '') {
+  if (DIMENSION_ASK.test(askedClosing(item.question))) return judgeDimension(item, unit, exercise);
   const quantities = measuredQuantities(unit.measured);
   const closing = askedClosing(item.question);
   const answers = `source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}`;
@@ -7659,7 +7693,7 @@ function judgeWholeSelfcheck(item, unit, units, options) {
   if (unit.measured === undefined || !unit.label) return null;
   const parts = units.filter((other) => other.group === unit.group && other.cls === unit.cls);
   const asked = ` ${foldedPlain(texAsText(item.question))} `;
-  if (parts.length < 2 || !parts.every((part) => part.partText && asked.includes(` ${foldedPlain(texAsText(part.partText))} `))) return null;
+  if (parts.length < 2 || !parts.every((part) => part.partText && (asked.includes(` ${foldedPlain(texAsText(part.partText))} `) || printsExpression(part, item.question)))) return null;
   const replies = letteredAnswer(item.model, parts.map((part) => part.label))?.parts;
   if (!replies) return null;
   const exercise = { id: unit.group, group: unit.group };
@@ -7724,6 +7758,8 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // when its key or an accept member IS that label, folded as a word key
     // is below ("trigonal bipyramid" keyed, "trigonal bipyramidal" accepted
     // and quoted). The verdict names the member that matched (`labelled`).
+    const prefix = judgePrefixName(item, unit, exercise);
+    if (prefix) return prefix;
     const imageLabel = judgeImageLabel(item, unit, exercise, differs);
     if (imageLabel) return imageLabel;
     if (!item.form && !unit.answer.trim() && (unit.answerAlts || []).length) {
@@ -9371,13 +9407,18 @@ const VARIES_ONLY_RE = /^\W*(?:the )?answers? (?:may|will) vary\W*$/i;
 /** A stem that asks for one example of many: "Give a specific example of …". */
 const ASKS_FOR_AN_EXAMPLE_RE = /\bgive an? (?:[a-z]+ )?example of\b/i;
 
+/** A stem that asks for an estimate the source answers with one of many: "A reasonable estimate might be …". */
+const ASKS_FOR_AN_ESTIMATE_RE = /\bestimate\b/i;
+const ONE_ESTIMATE_RE = /^\W*(?:a|one) reasonable (?:estimate|guess)\b/i;
+
 /**
  * Three Physics self-checks the word measure cannot read (the pilot,
  * December 23, 2026), or null: a source answer that is the word "proof"
  * (`proof`: the model answer is the page's own argument, an argument of some
  * length, listed for the checker); one that only says answers vary
- * (`unkeyed`, as `OPEN_ANSWER_RE`'s); and a stem that asks for an example,
- * whose Sample-answer form must carry the source's example whole.
+ * (`unkeyed`, as `OPEN_ANSWER_RE`'s); and a stem that asks for an example, or
+ * an estimate the source calls "a reasonable estimate" (1.5's printed 65(a)),
+ * whose Sample-answer form must carry the source's own whole.
  */
 function physicsSelfcheck(item, unit, judged) {
   if (PROOF_ANSWER_RE.test(unit.answer)) {
@@ -9387,13 +9428,14 @@ function physicsSelfcheck(item, unit, judged) {
   }
   if (judged.status !== 'diverges') return null;
   if (VARIES_ONLY_RE.test(unit.answer)) return { status: 'unkeyed' };
-  if (!ASKS_FOR_AN_EXAMPLE_RE.test(item.question) || !/\bSample answer:/.test(item.model)) return null;
+  const estimate = ASKS_FOR_AN_ESTIMATE_RE.test(item.question) && ONE_ESTIMATE_RE.test(unit.answer);
+  if (!(ASKS_FOR_AN_EXAMPLE_RE.test(item.question) || estimate) || !/\bSample answer:/.test(item.model)) return null;
   const sample = String(item.model).replace(/^.*?\bSample answer:\s*/s, '');
   // (The word measure reads no letter standing alone: the $y$-axis is not the source's x-axis.)
   const symbols = (text) => [...new Set(texAsText(text).match(/(?<!\p{L})[B-Zb-z](?!\p{L})/gu) ?? [])].sort().join(' ');
-  return sampleCarried(unit.answer, sample) && symbols(sample) === symbols(unit.answer)
-    ? { status: 'reworded', coverage: judged.coverage, ...sampleChanges(unit.answer, item.model), detail: 'a "give an example of" exercise: the source\'s example carried whole as the sample in the model answer' }
-    : { status: 'diverges', coverage: judged.coverage, detail: `the sample after "Sample answer:" does not carry the example source ${unit.id} gives (${JSON.stringify(unit.answer.slice(0, 140))})` };
+  return sampleCarried(unit.answer, sample) && (estimate || symbols(sample) === symbols(unit.answer))
+    ? { status: 'reworded', coverage: judged.coverage, ...sampleChanges(unit.answer, item.model), detail: `a ${estimate ? 'reasonable estimate' : '"give an example of" exercise'}: the source's ${estimate ? 'estimate' : 'example'} carried whole as the sample in the model answer` }
+    : { status: 'diverges', coverage: judged.coverage, detail: `the sample after "Sample answer:" does not carry the ${estimate ? 'estimate' : 'example'} source ${unit.id} gives (${JSON.stringify(unit.answer.slice(0, 140))})` };
 }
 
 /* ---- corpus walk ---------------------------------------------------------- */

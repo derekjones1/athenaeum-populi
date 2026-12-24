@@ -48,14 +48,11 @@
       {{- with .Err -}}
         {{- errorf "mathtext: KaTeX failed on %q: %s" $tex . -}}
       {{- else -}}
-        {{- /* A short number in scientific notation is held on one line, as
-             the passthrough render hook holds it in body prose
-             (layouts/_markup/render-passthrough.html says why): a stem that
+        {{- /* A number in scientific notation is held on one line, as the
+             passthrough render hook holds it in body prose
+             (_partials/math-breaks.html says how): a stem that
              ended a line at "1.497 ×" was where the break was first seen. */ -}}
-        {{- $math := replace (printf "%s" .Value) `</span><span class="base">` `</span><wbr><span class="base">` -}}
-        {{- if and (le (len $tex) 60) (findRE `\\times\s*10\^` $tex 1) -}}
-          {{- $math = printf `<span class="ap-math-keep">%s</span>` $math -}}
-        {{- end -}}
+        {{- $math := partial "math-breaks.html" (dict "html" (printf "%s" .Value) "tex" $tex) -}}
         {{- if lt (add $i 1) (len $parts) -}}
           {{- /* A straight quote here is an apostrophe or a closing quote
                ("$b$'s"); markdownify would have curled it, so it is curled

@@ -496,3 +496,19 @@ test('a coordination name typed without its numeral, or with it as a number, is 
     assert.doesNotMatch(message, /zinc|cobalt|\(I|II\b|\b[2-8]\b/);
   }
 });
+
+test('a prefix\'s symbol, or a unit that begins with it, is asked for the prefix\'s name alone (Physics 1 §1.2)', () => {
+  const told = { status: 'form', message: 'Enter the name of the prefix alone.' };
+  for (const typed of ['k', 'ks', 'kilosecond', 'kiloseconds', '957 ks', 'kg', 'kilo second']) assert.deepEqual(gradeText(typed, 'kilo'), told, typed);
+  for (const typed of ['M', 'Mm', 'megameters', 'Mg']) assert.deepEqual(gradeText(typed, 'mega'), told, typed);
+  for (const typed of ['cs', '45 ms', 'milliseconds']) assert.deepEqual(gradeText(typed, 'centi', { accept: 'milli' }), told, typed);
+  for (const typed of ['µs', 'μm', 'us']) assert.deepEqual(gradeText(typed, 'micro'), told, typed);
+  // Another prefix is wrong and told nothing: Mm is not mm, and the case decides.
+  for (const [typed, key] of [['mm', 'mega'], ['Ms', 'kilo'], ['megaseconds', 'kilo'], ['M', 'milli'], ['s', 'kilo'], ['K', 'kilo'], ['kilopotato', 'kilo'], ['mega', 'kilo']]) {
+    assert.deepEqual(gradeText(typed, key), { status: 'incorrect' }, `${typed} for ${key}`);
+  }
+  // The name passes; a key that is no prefix is as it was.
+  for (const typed of ['kilo', 'Kilo', 'kilo-']) assert.equal(gradeText(typed, 'kilo').status, 'correct', typed);
+  assert.equal(gradeText('kg', 'kilogram', { accept: 'kg' }).status, 'correct');
+  assert.deepEqual(gradeText('k', 'potassium'), { status: 'incorrect' });
+});

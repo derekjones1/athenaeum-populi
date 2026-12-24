@@ -286,6 +286,12 @@ export const withoutOutcomeLegend = (question) => [OUTCOME_LEGEND, RADIUS_LEGEND
   .reduce((text, sentence) => text.split(sentence).join(''), String(question ?? '')).trimEnd();
 
 export const SOUND_COINCIDENCES = [
+  // Physics 1 §1.6 (December 24, 2026): a percent uncertainty of one figure that
+  // is the stated uncertainty's own digit. No form parts "1 percent" from the
+  // "1" the stem prints, and the source answers with these figures.
+  ['content/physical-sciences/physics-1/01-units-and-measurement/06-significant-figures.md', 'If the uncertainty in each of the numbers 99 and 100. is 1, what is the percent uncertainty in each? Enter the percent uncertainty in 99', '1', '1/99 is 1% to the one figure the uncertainty has (the source prints 1.00% for both numbers): near 100 the percent uncertainty and the uncertainty are one digit, and the next item compares the two numbers on exactly that'],
+  ['content/physical-sciences/physics-1/01-units-and-measurement/06-significant-figures.md', 'If the uncertainty in each of the numbers 99 and 100. is 1, what is the percent uncertainty in each? Enter the percent uncertainty in 100.', '1', '1/100. is 1% exactly: at 100 the percent uncertainty is the uncertainty’s own number'],
+  ['content/physical-sciences/physics-1/01-units-and-measurement/06-significant-figures.md', 'A person’s blood pressure is measured to be 120 ± 2 mm Hg. What is its percent uncertainty?', '2', '2/120 is 1.7%, which the source gives to the one figure its uncertainty has, 2%, the digit of the ± 2'],
   // Three Chemistry items found when a stem's numbers were first typed at the
   // key's figure count (Physics 1's pilot, December 23, 2026). Ruled sound.
   ['content/physical-sciences/chemistry/05-thermochemistry/03-enthalpy.md', 'Calculate the enthalpy of solution ($\\Delta H$ for the dissolution) per mole of NH₄NO₃', '24.9', 'the key 26 kJ/mol carries last-digit:1 for the molar-mass route (the temperature change has two figures, and the routes give 25.5 to 26.4), so 25 is inside the allowance on its own merits; the stem’s 24.9 is a temperature in °C that rounds to it by chance'],

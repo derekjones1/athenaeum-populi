@@ -283,11 +283,11 @@ test('formatTriesCoverage reports n/a rather than 0/0 for a book with no note.tr
   assert.equal(formatTriesCoverage(3, 5), '3/5');
 });
 
-test('committed provenance maps all 1027 local sections exactly once', () => {
+test('committed provenance maps all 1034 local sections exactly once', () => {
   const result = verifyCommittedSourceMap(repositoryRoot);
   assert.deepEqual(result.errors, []);
-  assert.equal(result.expectedCount, 1027);
-  assert.equal(result.actualCount, 1027);
+  assert.equal(result.expectedCount, 1034);
+  assert.equal(result.actualCount, 1034);
   const counts = Object.groupBy(result.map.sections, (entry) => entry.book);
   assert.equal(counts.prealgebra.length, 60);
   assert.equal(counts['elementary-algebra'].length, 71);
@@ -419,10 +419,10 @@ test('Calculus Volume 3 is pinned: its first chapter is Volume 2\'s last, mapped
   }
 });
 
-test('Physics 1 is pinned and in progress: two units, seventeen chapters, Chapter 2\'s four sections mapped', () => {
+test('Physics 1 is pinned and in progress: two units, seventeen chapters, Chapters 1 and 2\'s eleven sections mapped', () => {
   // University Physics Volume 1, pinned December 23, 2026. The counts are the
   // pinned collection's; `localChapters` counts the two chapter landings and
-  // `mappedSections` Chapter 2's four sections (the first finished chapter).
+  // `mappedSections` the eleven sections of Chapters 1 and 2.
   const lock = loadSourceLock(repositoryRoot);
   assert.equal(lock.books.get('physics-1').authoringStatus, 'in-progress');
   const result = verifyCommittedSourceMap(repositoryRoot);
@@ -434,11 +434,13 @@ test('Physics 1 is pinned and in progress: two units, seventeen chapters, Chapte
   assert.equal(book.upstreamChapters, 17);
   assert.equal(book.upstreamSections, 99);
   assert.equal(book.localChapters, 2);
-  assert.equal(book.mappedSections, 4);
+  assert.equal(book.mappedSections, 11);
   assert.equal(book.mappedAppendices, 7, 'the seven appendices are mapped, all or none');
   assert.equal(book.upstreamAppendices, 7);
   assert.deepEqual(result.map.sections.filter((entry) => entry.book === 'physics-1').map((entry) => entry.sourceTitle),
-    ['Scalars and Vectors', 'Coordinate Systems and Components of a Vector', 'Algebra of Vectors', 'Products of Vectors']);
+    ['The Scope and Scale of Physics', 'Units and Standards', 'Unit Conversion', 'Dimensional Analysis',
+      'Estimates and Fermi Calculations', 'Significant Figures', 'Solving Problems in Physics',
+      'Scalars and Vectors', 'Coordinate Systems and Components of a Vector', 'Algebra of Vectors', 'Products of Vectors']);
   assert.deepEqual(book.units.map((unit) => unit.title), ['Mechanics', 'Waves and Acoustics']);
 });
 
@@ -539,6 +541,7 @@ test('verify-map rejects a units list that drops, duplicates, or misorders a cha
       writeFileSync(path.join(dir, 'data/openstax/source-map.json'), JSON.stringify(copy));
       copy.sections = [];
       copy.appendices = [];
+      copy.reviews = [];
       for (const book of Object.values(copy.books)) {
         book.mappedSections = 0;
         delete book.mappedAppendices;

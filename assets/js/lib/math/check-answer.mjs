@@ -26,9 +26,9 @@
  */
 
 import { ComputeEngine } from '@cortex-js/compute-engine';
-import { holdsXi } from './field-settings.mjs';
+import { asksDimension, holdsXi } from './field-settings.mjs';
 import {
-  compareMeasured, numeralFromNumber, readNumeral, sameNumber, withinDivisions, withinReading,
+  compareMeasured, numeralFromNumber, orderOfMagnitude, readNumeral, sameNumber, withinDivisions, withinReading,
 } from './significant-figures.mjs';
 
 // One engine for the whole page. FillIn hands this same instance to
@@ -839,6 +839,12 @@ export function preprocess(raw) {
     // exists to refuse.
     .replace(/(?<!\\)\\(?:qquad|quad|thinspace|enspace|space| )(?![a-zA-Z])/g, ' ')
     .replace(/~/g, ' ')
+    // An exponent with a sign and no braces, `LT^-1`: what a paste of plain
+    // text leaves in the field (typing braces it). TeX raises the sign alone,
+    // the engine reads an operator it does not know and drops the factor, and
+    // `LT^-1` graded `correct` against the key `L` (Physics 1 §1.4, December
+    // 24, 2026). The sign and what follows it are the exponent.
+    .replace(/\^\s*([+\-−])\s*(\d+|[a-zA-Z]|\([^()]*\))/g, (match, sign, power) => `^{${sign === '+' ? '+' : '-'}${power}}`)
     // A bold single letter is the letter: the textbook writes its basis
     // vectors `\mathbf{i}`, `\mathbf{j}`, and the unit-vector key
     // `-\frac{3\sqrt{10}}{10}i-\frac{\sqrt{10}}{10}j` graded the bold
@@ -8434,19 +8440,32 @@ export function describeAnswerForm(spec) {
 const significantFiguresPhrase = (figures) => `to ${figures} significant figure${figures === 1 ? '' : 's'}`;
 const decimalPlacesPhrase = (places) => `to ${places} decimal place${places === 1 ? '' : 's'}`;
 
+/** A key that is a bare power of ten, `10^{28}`. */
+const isBarePower = (answerRaw) => readNumeral(bareLatex(answerRaw ?? ''))?.bare === true;
+/**
+ * Whether a question's last sentence names the unit of what it asks: "… enter
+ * the time in seconds, as a power of ten", "Give the density in Mg/µL, and
+ * enter …"; not "enter the number of molecules as a power of ten", nor the
+ * "in" of "the table of orders of magnitude in [Section 1.1](…)".
+ */
+const closingNamesUnit = (question) => /\bin\s+(?!\[|(?:the|an?|its|this|that|which|terms|words|scientific)\b)\S/
+  .test(String(question ?? '').trim().replace(/\bin\s+\[[^\]]*\]\([^)]*\)/g, '').split(/(?<=[.?!][)”"]?)\s+(?=[A-Z])/).pop());
+
 /**
  * The sentence for a measured-quantity response that earned `form`
  * (measuredVerdict's `reason`). Each names the one thing left to do: the
  * learner's chemistry was right.
  */
-function measuredFormFeedback(reason, spec) {
+function measuredFormFeedback(reason, spec, bare = false) {
   const { figures, places, drawn } = measuredSpec(spec);
   if (drawn && reason === 'too-many') return DRAWN_ROUND_FEEDBACK;
   if (drawn && reason === 'unworked') return 'That value is right — now finish the calculation and enter just the result, to the place the question names.';
   const to = places === undefined ? significantFiguresPhrase(figures) : decimalPlacesPhrase(places);
+  if (reason === 'order-of-magnitude') return ORDER_OF_MAGNITUDE_FEEDBACK;
   if (reason === 'too-many') return `That value is right — now round it ${to}.`;
   if (reason === 'too-few') return `That agrees with the answer as far as it goes — now give it ${to}.`;
-  if (reason === 'unworked') return `That value is right — now finish the calculation and enter just the result, ${to}.`;
+  // (A bare power of ten has no figures to count.)
+  if (reason === 'unworked') return `That value is right — now finish the calculation and enter just the result, ${bare ? 'as a single power of ten' : to}.`;
   if (reason === 'percent') return 'That value is right — now write it as a percent, with the % sign.';
   return describeAnswerForm(spec);
 }
@@ -8637,7 +8656,7 @@ function variableLeftInDenominator(studentRaw, spec, answerRaw) {
  * (`drawn`) has its own sentence. `tableExample` is the page's book's word
  * for a looked-up value (nearMissTableSentence).
  */
-export function describeIncorrectFeedback(studentRaw, spec, answerRaw, { tableExample } = {}) {
+export function describeIncorrectFeedback(studentRaw, spec, answerRaw, { tableExample, question } = {}) {
   studentRaw = withoutDerivativeLabels(readKeyboard(studentRaw, answerRaw), answerRaw, spec);
   const charge = answerRaw === undefined ? null : chargeVerdict(studentRaw, answerRaw, spec);
   if (charge) return charge.verdict === 'incorrect' ? charge.message : '';
@@ -8649,7 +8668,9 @@ export function describeIncorrectFeedback(studentRaw, spec, answerRaw, { tableEx
   const measured = answerRaw === undefined ? null : measuredVerdict(studentRaw, answerRaw, { form: spec });
   if (measured === null || measured.verdict !== 'incorrect') return '';
   if (measured.reason === 'sign') return WRONG_SIGN_FEEDBACK;
-  if (measured.reason === 'thousand') return THOUSAND_FEEDBACK;
+  // A power of ten that counts something has no unit to check, and no digits
+  // to be right: the sentence stands only where the closing names a unit.
+  if (measured.reason === 'thousand') return isBarePower(answerRaw) && !closingNamesUnit(question) ? '' : THOUSAND_FEEDBACK;
   if (measured.reason !== 'near') return '';
   const { drawn, lastDigit } = measuredSpec(spec);
   if (drawn) return DRAWN_NEAR_MISS_FEEDBACK;
@@ -8673,6 +8694,7 @@ function keyOfFormVerdict(studentRaw, answerRaw, spec, { accept, ...rest } = {})
 
 /** `options` are the item's own (mode, question, variables, accept), as checkAnswer takes them. */
 export function describeFormFeedback(studentRaw, spec, answerRaw, options = {}) {
+  if (isDimension(answerRaw) && dimensionInCapitals(studentRaw, options.question) !== null) return DIMENSION_CAPITALS_FEEDBACK;
   answerRaw = keyOfFormVerdict(studentRaw, answerRaw, spec, options);
   studentRaw = withoutDerivativeLabels(readKeyboard(studentRaw, answerRaw), answerRaw, spec);
   // A unit after a constant is no part of what its form sentence is about.
@@ -8718,8 +8740,8 @@ export function describeFormFeedback(studentRaw, spec, answerRaw, options = {}) 
   if (answerRaw !== undefined && signLastVerdict(studentRaw, answerRaw, spec) === 'form') return SIGN_LAST_FEEDBACK;
   // A measured quantity is told what its digits still need, before any other
   // reading: its `form` reasons are its own.
-  const measured = answerRaw === undefined ? null : measuredVerdict(studentRaw, answerRaw, { form: spec });
-  if (measured !== null && measured.verdict === 'form') return measuredFormFeedback(measured.reason, spec);
+  const measured = answerRaw === undefined ? null : measuredVerdict(studentRaw, answerRaw, { form: spec, question: options.question });
+  if (measured !== null && measured.verdict === 'form') return measuredFormFeedback(measured.reason, spec, isBarePower(answerRaw));
   if (answerRaw !== undefined && readingVerdict(studentRaw, answerRaw, { form: spec })?.verdict === 'form') return READING_UNWORKED_FEEDBACK;
   // The right solution set in the other notation is told which notation the
   // key uses, before any token's sentence: with no answerForm declared this
@@ -10843,6 +10865,9 @@ function wholeNumeralVerdict(studentRaw, answerRaw, options = {}) {
   return 'form';
 }
 
+const ORDER_OF_MAGNITUDE_ASK = /\borders? of magnitude\b/i;
+export const ORDER_OF_MAGNITUDE_FEEDBACK = 'Now round that number to its order of magnitude, and enter just the power of ten.';
+
 /**
  * The verdict for a response to a measured-quantity key, as
  * `{ verdict, reason? }`, or null when the form declares no `sig-figs`, or
@@ -10884,6 +10909,17 @@ function measuredVerdict(studentRaw, answerRaw, options = {}) {
   // By the same reading `0.0104` is not the factor "unrounded": it is another number.
   if (key.bare && spec.places === undefined && compared.verdict === 'form' && compared.reason === 'too-many') {
     compared = { verdict: sameNumber(writing.numeral, key) ? 'correct' : 'incorrect' };
+  }
+  // …and where the question speaks of orders of magnitude, the bare power is an
+  // estimate's order of magnitude (Physics 1's `order-of-magnitude` row): a
+  // number whose own order it is — 5.6 × 10²⁷ for 10²⁸, by the rule of Section
+  // 1.1 — is the right estimate left unrounded, and is asked for the rounding
+  // (December 24, 2026; it was a bare "Not quite"). 10²⁷ and 2 × 10²⁷ are other
+  // orders of magnitude, and stay `incorrect`. An SI prefix's factor
+  // (Chemistry 2e 1.4) is asked by no such question.
+  if (key.bare && !key.negative && spec.figures === 1 && compared.verdict === 'incorrect' && !writing.percent
+    && ORDER_OF_MAGNITUDE_ASK.test(String(options.question ?? '')) && orderOfMagnitude(writing.numeral) === key.exponent) {
+    return { verdict: 'form', reason: 'order-of-magnitude' };
   }
   if (compared.verdict !== 'correct') return compared;
   // A right number with its unit (or a percent sign the key does not carry)
@@ -13970,15 +14006,60 @@ function numeralArgumentClosed(studentRaw) {
   return closed === closeTrigArguments(text) ? null : closed;
 }
 
+/**
+ * A dimension (Physics 1's `dimension` row): a product of powers of the base
+ * quantities' capitals, `LT^{-1}`, `ML^{2}T^{-2}`, `L^{0}`.
+ */
+const DIMENSION_WRITING = /^(?:(?:[LMTINJ]|\\Theta(?![a-zA-Z]))(?:\^(?:\{-?\d+\}|-?\d+))?)+$/;
+const isDimension = (written) => DIMENSION_WRITING.test(String(written ?? '').replace(/\s+/g, ''));
+export const DIMENSION_CAPITALS_FEEDBACK = 'Use capital letters: L, M, and T.';
+/**
+ * A dimension typed in small letters, in capitals (`lt^{-1}` → `LT^{-1}`), on
+ * an item that asks one — or null where it has none of the three. A label
+ * before `=` is left as it is (`l^0=1` opens with a dimension, no label), and
+ * so is a command's name.
+ */
+function dimensionInCapitals(studentRaw, question) {
+  if (!asksDimension(question)) return null;
+  const [, label, written] = /^([^=^]*=)?([^]*)$/.exec(String(studentRaw ?? ''));
+  const capitals = written.replace(/\\[a-zA-Z]+|[lmt]/g, (match) => (match.length === 1 ? match.toUpperCase() : match));
+  return capitals === written ? null : (label ?? '') + capitals;
+}
+/**
+ * The sides of `L^0=1`, the writing the source prints for a dimensionless
+ * quantity, on an item that asks a dimension — or null for any other
+ * response. The first side is a dimension, so it is a statement and not a
+ * label (`v=LT^{-1}` keeps its own reading): `L=1` read as "L is 1" graded
+ * `correct` for a dimensionless quantity until December 24, 2026.
+ */
+function dimensionSides(studentRaw, question) {
+  if (!asksDimension(question)) return null;
+  const sides = String(studentRaw ?? '').split('=').map((side) => side.trim());
+  return sides.length > 1 && sides.every(Boolean) && isDimension(sides[0]) ? sides : null;
+}
+
 /** The key's verdict, or the best an accepted key gives: `correct` from any, else `form`/`unit` over `incorrect`. */
 function gradeAcceptedKeys(studentRaw, answerRaw, options) {
   const { accept, ...rest } = options;
-  const verdict = gradeAnswer(studentRaw, answerRaw, rest);
   const members = acceptedKeys(accept);
+  const dimension = [answerRaw, ...members].some(isDimension);
+  const sides = dimension ? dimensionSides(studentRaw, options.question) : null;
+  if (sides !== null) return sides.every((side) => gradeAcceptedKeys(side, answerRaw, options) === 'correct') ? 'correct' : 'incorrect';
+  // `L^{0}` accepts 1, and a wrong `L` was told "the answer is a number", which
+  // hands the 1 over: of a dimension that is wrong, nothing is said.
+  const gradeMember = (member) => {
+    const verdict = gradeAnswer(studentRaw, member, rest);
+    return dimension && verdict === 'form' && letterAgainstNumberKey(studentRaw, member, rest) ? 'incorrect' : verdict;
+  };
+  const verdict = gradeMember(answerRaw);
+  if (dimension) {
+    const capitals = dimensionInCapitals(studentRaw, options.question);
+    if (capitals !== null && gradeAcceptedKeys(capitals, answerRaw, options) === 'correct') return 'form';
+  }
   if (verdict === 'correct' || members.length === 0) return verdict;
   let best = verdict;
   for (const member of members) {
-    const other = gradeAnswer(studentRaw, member, rest);
+    const other = gradeMember(member);
     if (other === 'correct') return 'correct';
     if (best === 'incorrect' && (other === 'form' || other === 'unit')) best = other;
   }
@@ -14259,6 +14340,7 @@ function gradeUnlabelled(studentRaw, answerRaw, options = {}) {
   return verdict;
 }
 
+const LONE_SUPERSCRIPT = /\^\s*(?:[+\-*]|\{\s*[+\-*]\s*\})/;
 function gradeResponse(rawStudent, answerRaw, options = {}) {
   const studentRaw = bracketsAsParentheses(rawStudent);
   let student = preprocess(studentRaw);
@@ -14285,6 +14367,9 @@ function gradeResponse(rawStudent, answerRaw, options = {}) {
     return 'invalid';
   }
   if (!studentExpr.isValid) return 'invalid';
+  // A sign or a star left alone in an exponent (`T^-`, `T^*`) is an operator
+  // the engine drops from a product, so `LT^-` graded `correct` against `L`.
+  if (LONE_SUPERSCRIPT.test(student) && !LONE_SUPERSCRIPT.test(preprocess(answerRaw ?? ''))) return 'invalid';
 
   let answerExpr;
   try {

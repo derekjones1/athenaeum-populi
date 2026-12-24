@@ -184,3 +184,31 @@ test('2.1: an item that asks the direction angle of G carries θ_G, and the magn
   assert.equal(status(magnitude).status, 'missing');
   assert.match(status(magnitude).detail, /291/);
 });
+
+test('one uncertainty the source writes in the quantity\'s unit and as a percent is one item (Chapter 1, printed 83(d) and 87(b))', () => {
+  const stem = 'A piston sweeps a cylinder of 7.500 ± 0.002 cm in diameter over 3.250 ± 0.001 cm. Find the uncertainty in this volume.';
+  const xml = problems(stem, '0.1 cm<sup>3</sup> or 0.084%');
+  assert.equal(verdictOf(xml, fillin(`${stem} Enter the uncertainty in cubic centimeters.`, '0.1')).status, 'rendered');
+  // The one in the quantity's own unit is owed: the percent alone, or a wrong number, leaves it so.
+  const run = 'A runner completes a 42.188-km course in 2 h, 30 min, and 12 s. What is the uncertainty in the average speed?';
+  const speed = problems(run, '0.07%, 0.003 m/s');
+  assert.equal(verdictOf(speed, fillin(`${run} Enter the uncertainty in m/s.`, '0.003')).status, 'rendered');
+  assert.match(verdictOf(speed, fillin(`${run} Enter the uncertainty as a percent.`, '0.07')).detail, /"0\.003 m\/s"/);
+  // Where the stem asks something else, a percent beside a measure is its own quantity.
+  const float = 'A woman floats in fresh water with part of her body above the surface. Find her density and the part of her volume above seawater.';
+  const both = verdictOf(problems(float, '960 kg, 6.34%'), fillin(`${float} Enter the mass in kilograms.`, '960'));
+  assert.equal(both.status, 'missing');
+  assert.match(both.detail, /6\.34 ?%/);
+});
+
+test('1.2 Conceptual Question 9: a first part without its letter is a part, and one part\'s item dropped is named', pinned, () => {
+  const xml = moduleXml('m58270');
+  const parts = sourceExercises(xml).exercises.filter((exercise) => String(exercise.id).startsWith('fs-id1168329165634'));
+  assert.ok(parts.length >= 1);
+  const units = keyedUnits(xml).filter((unit) => unit.group === 'fs-id1168329165634');
+  assert.equal(units.length, 3);
+  const page = (list) => list.map((unit) => selfcheck({ stem: unit.stem, answer: unit.answer })).join('\n');
+  const statuses = (list) => coverage(page(list), sourceExercises(xml), { keyedOnly: true }).filter((row) => String(row.id).startsWith('fs-id1168329165634')).map((row) => row.status);
+  assert.ok(statuses(units).every((status) => status === 'rendered'), statuses(units).join());
+  assert.ok(statuses(units.slice(1)).some((status) => status !== 'rendered'));
+});

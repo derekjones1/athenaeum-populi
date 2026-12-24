@@ -205,6 +205,18 @@ export function lastFigureExponent(key, figures) {
 }
 
 /**
+ * The exponent of a positive numeral's order of magnitude, by the rule of
+ * Physics 1's Section 1.1: written `m\times10^{n}` with 1 ≤ m < 10, it is n
+ * where m is less than √10 and n + 1 where it is not. Read exactly (m² against
+ * 10), so 3.16 rounds down and 3.17 up. Null for zero and for a negative.
+ */
+export function orderOfMagnitude({ negative, mantissa, exponent }) {
+  if (negative || mantissa === 0n) return null;
+  const length = digitCount(mantissa);
+  return exponent + length - 1 + (mantissa * mantissa >= pow10(2 * length - 1) ? 1 : 0);
+}
+
+/**
  * Grade a numeral response against a numeral key under `figures`
  * significant figures and an allowance of `lastDigit` units in the last one.
  *

@@ -35,7 +35,7 @@ and sound.
 
 ## Chapters
 
-Vectors is published; Units and Measurement is being written.
+Units and Measurement and Vectors are published.
 
 ### Unit 1: Mechanics
 

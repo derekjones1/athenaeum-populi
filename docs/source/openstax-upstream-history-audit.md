@@ -19,10 +19,10 @@
 
 ## Coverage
 
-- Mapped local sections: 1027
-- Sections changed upstream: 149
-- Content-level changes: 93
-- Markup/metadata-only changes: 56
+- Mapped local sections: 1034
+- Sections changed upstream: 151
+- Content-level changes: 94
+- Markup/metadata-only changes: 57
 - Changed Try It records: 8
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
@@ -40,7 +40,7 @@
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
-- physics-1 (`university-physics-bundle`): `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8` — in-progress, 4 sections mapped
+- physics-1 (`university-physics-bundle`): `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8` — in-progress, 11 sections mapped
 
 ## Changed mapped sections
 
@@ -823,5 +823,15 @@ Module `m68824`; content-changed. Changed lanes: instructionalText.
 ### chemistry 21.6 — [content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md](../../content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md)
 
 Module `m68858`; content-changed. Changed lanes: instructionalText.
+
+
+### physics-1 1.1 — [content/physical-sciences/physics-1/01-units-and-measurement/01-the-scope-and-scale-of-physics.md](../../content/physical-sciences/physics-1/01-units-and-measurement/01-the-scope-and-scale-of-physics.md)
+
+Module `m58269`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### physics-1 1.2 — [content/physical-sciences/physics-1/01-units-and-measurement/02-units-and-standards.md](../../content/physical-sciences/physics-1/01-units-and-measurement/02-units-and-standards.md)
+
+Module `m58270`; content-changed. Changed lanes: instructionalText.
 
 

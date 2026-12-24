@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  compareMeasured, lastFigureExponent, numeralFromNumber, readNumeral, roundToFigures,
+  compareMeasured, lastFigureExponent, numeralFromNumber, orderOfMagnitude, readNumeral, roundToFigures,
 } from './significant-figures.mjs';
 
 test('readNumeral counts the significant figures a writing shows', async (t) => {
@@ -287,4 +287,10 @@ test('withinPercent is exact, and a key is one value with one allowance', async 
       assert.equal(result.reason, reason);
     });
   }
+});
+
+test('an order of magnitude rounds at the square root of ten (Physics 1 §1.1)', () => {
+  const orders = [['800', 3], ['450', 3], ['3.16', 0], ['3.17', 1], ['1', 0], ['10', 1], ['9.99', 1], ['0.0032', -2], ['0.0031', -3], ['5.6\\times10^{27}', 28], ['2\\times10^{27}', 27], ['10^{28}', 28], ['56\\times10^{26}', 28]];
+  for (const [written, order] of orders) assert.equal(orderOfMagnitude(readNumeral(written)), order, written);
+  for (const none of ['0', '-800']) assert.equal(orderOfMagnitude(readNumeral(none)), null, none);
 });

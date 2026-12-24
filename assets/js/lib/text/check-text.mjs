@@ -210,6 +210,7 @@ export function gradeText(input, answer, { accept = '', form = '' } = {}) {
     if (SHAPE_NAME.test(normalizeText(String(input ?? '').replace(ANGLE_AFTER, '')))) return { status: 'incorrect', message: HYBRID_SHAPE_MESSAGE };
     return { status };
   }
+  if (status === 'incorrect' && holdsPrefixAsked(input, answer, accept)) return { status: 'form', message: PREFIX_ALONE_MESSAGE };
   if (status === 'incorrect' && unitSymbolCaseMiss(input, answer, accept)) return { status: 'form', message: UNIT_SYMBOL_CASE_MESSAGE };
   // An organic compound's name (chapter 20) takes none of Section 2.7's
   // naming slips: no metal, no numeral, no Greek-prefix method.
@@ -438,6 +439,32 @@ function unitSymbolCaseMiss(input, answer, accept) {
   const writings = [typed, typed.replace(/s$/i, '')].filter(Boolean);
   if (writings.some((writing) => members.includes(writing))) return false;
   return writings.some((writing) => members.some((member) => member.toLowerCase() === writing.toLowerCase()));
+}
+
+/**
+ * The name of an SI prefix (Physics 1 §1.2, "Enter the name of the prefix"),
+ * answered with that prefix's symbol, or with a unit that begins with it:
+ * `k`, `ks`, `kiloseconds`, `957 ks` for `kilo` were a bare "Not quite", which
+ * told a learner who had the right prefix that it was the wrong one (December
+ * 24, 2026). Never `correct`: a symbol passes nowhere, since the grader folds
+ * case and Mm is not mm — so the symbol is read here in the case it is typed.
+ */
+const SI_PREFIXES = {
+  yotta: 'Y', zetta: 'Z', exa: 'E', peta: 'P', tera: 'T', giga: 'G', mega: 'M', kilo: 'k', hecto: 'h', deka: 'da', deca: 'da',
+  deci: 'd', centi: 'c', milli: 'm', micro: 'µ', nano: 'n', pico: 'p', femto: 'f', atto: 'a', zepto: 'z', yocto: 'y',
+};
+export const PREFIX_ALONE_MESSAGE = 'Enter the name of the prefix alone.';
+function holdsPrefixAsked(input, answer, accept) {
+  const asked = [answer, ...String(accept ?? '').split('|')].map((member) => String(member).trim().toLowerCase()).filter(Boolean);
+  if (!asked.length || !asked.every((name) => Object.hasOwn(SI_PREFIXES, name))) return false;
+  const typed = String(input ?? '').trim().replace(/^[\d.,\s]+/, '').replace(/[μu](?=$|[a-zA-Z])/, 'µ');
+  const units = [...UNIT_SYMBOLS, 'V'].filter((unit) => unit !== 'kg');
+  return asked.some((name) => {
+    const symbol = SI_PREFIXES[name];
+    if (typed === symbol || units.some((unit) => typed === symbol + unit)) return true;
+    const unit = typed.toLowerCase().startsWith(name) ? typed.toLowerCase().slice(name.length).replace(/^[\s-]+/, '').replace(/s$/, '') : '';
+    return UNIT_NAMES.has(unit);
+  });
 }
 
 export function checkText(input, answer, { accept = '', form = '' } = {}) {

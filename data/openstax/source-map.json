@@ -307,11 +307,11 @@
       "upstreamChapters": 17,
       "upstreamSections": 99,
       "localChapters": 2,
-      "mappedSections": 4,
+      "mappedSections": 11,
       "upstreamAppendices": 7,
       "mappedAppendices": 7,
       "upstreamReviews": 17,
-      "mappedReviews": 1,
+      "mappedReviews": 2,
       "units": [
         {
           "index": 1,
@@ -9554,6 +9554,69 @@
       "moduleSha256": "043baace10e49ecbc26521fed4e90e15fa5d36f952d5a7951495ca9b38759524"
     },
     {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/01-the-scope-and-scale-of-physics.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "1.1",
+      "moduleId": "m58269",
+      "sourceTitle": "The Scope and Scale of Physics",
+      "moduleSha256": "17d6d6ed668e15ec3d140d4780f4c673dd7f0b4cd50b79706dc4cfbd1d85f56e"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/02-units-and-standards.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "1.2",
+      "moduleId": "m58270",
+      "sourceTitle": "Units and Standards",
+      "moduleSha256": "f39bb8b70de4ca898bb6c0c67af75d149a23c51498c73ac743e36b4c40cfc430"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/03-unit-conversion.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "1.3",
+      "moduleId": "m58271",
+      "sourceTitle": "Unit Conversion",
+      "moduleSha256": "d29f5478b77cada00bdb769b4b87dd7f0e51ed39dffdba07a1d1a1dd1c283184"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/04-dimensional-analysis.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "1.4",
+      "moduleId": "m58272",
+      "sourceTitle": "Dimensional Analysis",
+      "moduleSha256": "ea6c3b0bc1942a32691d8ae39c9ded766900429ce8a567d504963e8c7ec66028"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/05-estimates-and-fermi-calculations.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "1.5",
+      "moduleId": "m58273",
+      "sourceTitle": "Estimates and Fermi Calculations",
+      "moduleSha256": "3ce8fd926c05a7479b685746bf7feea23c20dab6c909dc52ee920d04ca552494"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/06-significant-figures.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "1.6",
+      "moduleId": "m58274",
+      "sourceTitle": "Significant Figures",
+      "moduleSha256": "91a1f32c827e3993d02e5c2b69ab72204a33a69d894ad5694523a8e8b903aade"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/07-solving-problems-in-physics.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "1.7",
+      "moduleId": "m58275",
+      "sourceTitle": "Solving Problems in Physics",
+      "moduleSha256": "5a1b0fff5b0763a19f3ab2238614bd65a21e6fb769e7b9a53355dfbeb86b61a4"
+    },
+    {
       "localPath": "content/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors.md",
       "bundle": "university-physics-bundle",
       "book": "physics-1",
@@ -9773,6 +9836,17 @@
     }
   ],
   "reviews": [
+    {
+      "localPath": "content/physical-sciences/physics-1/01-units-and-measurement/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceChapter": "1",
+      "moduleId": "m58275",
+      "sourceTitle": "Units and Measurement",
+      "moduleSha256": "5a1b0fff5b0763a19f3ab2238614bd65a21e6fb769e7b9a53355dfbeb86b61a4",
+      "keyEquationsModuleId": "m58274",
+      "keyEquationsModuleSha256": "91a1f32c827e3993d02e5c2b69ab72204a33a69d894ad5694523a8e8b903aade"
+    },
     {
       "localPath": "content/physical-sciences/physics-1/02-vectors/chapter-review.md",
       "bundle": "university-physics-bundle",

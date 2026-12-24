@@ -189,3 +189,57 @@ test('what every calculus key is typed with: powers and bases of functions, a sp
     expect(await valueOf(field), keys).toBe(value);
   }
 });
+
+/** Paste plain text into the focused field, as the browser delivers it. */
+const paste = (field, text) => field.evaluate((el, plain) => {
+  const data = new DataTransfer();
+  data.setData('text/plain', plain);
+  const sink = el.shadowRoot?.querySelector('[part~="keyboard-sink"]') ?? el;
+  sink.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true, composed: true }));
+}, text);
+
+test('a dimension pasted as plain text is graded as the one typed (Physics 1 §1.4)', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/physics-1/01-units-and-measurement/04-dimensional-analysis/');
+  const speed = page.locator('fill-in[data-question*="Enter the dimension of $v$ as"]').first();
+  const radius = page.locator('fill-in[data-question*="Enter the dimension of $r$ as"]').first();
+  const verdict = async (card, text) => {
+    await page.reload();
+    const field = card.locator('math-field');
+    await focusMathField(page, field);
+    await paste(field, text);
+    await expect.poll(() => valueOf(field)).not.toBe('');
+    await card.locator('.ap-fillin-check').click();
+    return card.locator('.ap-fillin-feedback').textContent();
+  };
+  // The key of v is LT^{-1}; the key of r is L, which `LT^-1` once passed for.
+  expect(await verdict(speed, 'LT^-1')).toMatch(/^Correct/);
+  expect(await verdict(speed, 'LT^-2')).toBe('Not quite — try again.');
+  expect(await verdict(radius, 'LT^-1')).toBe('Not quite — try again.');
+  expect(await verdict(radius, 'LT^-2')).toBe('Not quite — try again.');
+  expect(await verdict(radius, 'L')).toMatch(/^Correct/);
+});
+
+test('a dimension typed in small letters keeps its letters, and is asked for capitals (Physics 1 §1.4)', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/physics-1/01-units-and-measurement/04-dimensional-analysis/');
+  const card = page.locator('fill-in[data-question*="Enter the dimension of $v$ as"]').first();
+  const typed = async (keystrokes) => {
+    await page.reload();
+    const field = card.locator('math-field');
+    await focusMathField(page, field);
+    await type(page, keystrokes);
+    const value = await valueOf(field);
+    await card.locator('.ap-fillin-check').click();
+    return [value, await card.locator('.ap-fillin-feedback').textContent()];
+  };
+  // `lt` was MathLive's "<", and the field `<^{-1}`.
+  expect(await typed('lt^-1')).toEqual(['lt^{-1}', 'Use capital letters: L, M, and T.']);
+  expect((await typed('l/t'))[1]).toBe('Use capital letters: L, M, and T.');
+  expect((await typed('lt^-2'))[1]).toBe('Not quite — try again.');
+  expect((await typed('LT^-1'))[1]).toMatch(/^Correct/);
+  // Every other field keeps the shortcut.
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  const other = page.locator('fill-in[data-question*="{3},2).$ Enter $(r,"] math-field');
+  await focusMathField(page, other);
+  await type(page, 'xlt3');
+  expect(await valueOf(other)).toBe('x<3');
+});

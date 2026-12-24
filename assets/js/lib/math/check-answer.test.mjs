@@ -9199,3 +9199,82 @@ test('a response right against an accepted key but for its form gets that key\'s
   told('(-4.0,3.0)', {}, VECTOR_FEEDBACK.point);
   told('2.50', { accept: '2.5;;7.25' }, describeAnswerForm('fraction'), R`\frac{5}{2}`, 'fraction');
 });
+
+test('an estimate left unrounded is asked for its order of magnitude, and only where the question asks one (Physics 1 §§1.1, 1.5)', () => {
+  const R = String.raw;
+  const form = 'sig-figs:1 last-digit:0';
+  const item = { form, question: 'Take the mass from the table of orders of magnitude, and enter the number of molecules as a power of ten.' };
+  for (const [typed, key] of [[R`5.6\times10^{27}`, '10^{28}'], [R`3.3\times10^{50}`, '10^{51}'], [R`3.17\times10^{27}`, '10^{28}'], [R`2.4\times10^{28}`, '10^{28}'], ['60', '10^{2}']]) {
+    assert.equal(checkAnswer(typed, key, item), 'form', typed);
+    assert.equal(describeFormFeedback(typed, form, key, item), 'Now round that number to its order of magnitude, and enter just the power of ten.', typed);
+  }
+  for (const typed of ['10^{27}', R`2\times10^{27}`, R`3.1\times10^{27}`, R`4\times10^{28}`, '10^{29}', R`-5.6\times10^{27}`, R`5.6\times10^{-27}`]) assert.equal(checkAnswer(typed, '10^{28}', item), 'incorrect', typed);
+  for (const typed of ['10^{28}', R`1\times10^{28}`]) assert.equal(checkAnswer(typed, '10^{28}', item), 'correct', typed);
+  // A number of the stem is refused, an SI prefix's factor has no such rounding, and a key with its coefficient is a measurement.
+  assert.equal(checkAnswer('80', '10^{2}', { form, question: 'A person lives 80 years. Enter the order of magnitude.' }), 'incorrect');
+  assert.equal(checkAnswer(R`5\times10^{-3}`, '10^{-2}', { form, question: 'Give the quantity indicated by “c”. Enter the quantity as a power of ten.' }), 'incorrect');
+  assert.equal(checkAnswer(R`5\times10^{-3}`, '10^{-2}', { form }), 'incorrect');
+  assert.equal(checkAnswer(R`8\times10^{3}`, R`1\times10^{4}`, item), 'incorrect');
+});
+
+test('a dimension: a wrong letter is told nothing, and "L⁰ = 1" is graded by its sides (Physics 1 §1.4)', () => {
+  const R = String.raw;
+  const item = { accept: '1', question: R`What are the dimensions of $\theta$? Enter the dimension of $\theta$ as a product of powers of L, M, and T.` };
+  for (const typed of ['1', 'L^0', 'L^{0}', 'L^0=1', 'L^0M^0T^0=1', R`\theta=1`, R`[\theta]=1`]) assert.equal(checkAnswer(typed, 'L^{0}', item), 'correct', typed);
+  for (const typed of ['L', 'T', 'LT^{-1}', '0', 'L=1', 'LT^{-1}=1', 'L^0=2', 'L^0=']) assert.notEqual(checkAnswer(typed, 'L^{0}', item), 'correct', typed);
+  for (const typed of ['L', 'T', 'LT^{-1}']) assert.equal(checkAnswer(typed, 'L^{0}', item), 'incorrect', `${typed} is wrong, and "the answer is a number" would say what is right`);
+  const speed = { question: R`What is the dimension of $v$? Enter the dimension of $v$ as a product of powers of L, M, and T.` };
+  for (const typed of ['LT^{-1}', 'v=LT^{-1}', R`[v]=LT^{-1}`, R`\frac{L}{T}`, R`LT^{-1}=\frac{L}{T}`]) assert.equal(checkAnswer(typed, 'LT^{-1}', speed), 'correct', typed);
+  assert.equal(checkAnswer('LT^{-1}=LT^{-2}', 'LT^{-1}', speed), 'incorrect');
+  // Outside the row a letter against a number is told so, as before.
+  assert.equal(checkAnswer('L', '1', {}), 'form');
+  assert.equal(describeFormFeedback('L', undefined, '1'), NUMBER_KEY_FEEDBACK);
+});
+
+test('an exponent pasted with its sign and no braces is the exponent, and a lone sign is no answer (Physics 1 §1.4)', () => {
+  const R = String.raw;
+  const item = { question: 'Enter the dimension of $v$ as a product of powers of L, M, and T.' };
+  for (const [typed, key, verdict] of [
+    ['LT^-1', 'L', 'incorrect'], ['LT^-2', 'L', 'incorrect'], ['T^-1L', 'L', 'incorrect'], ['LT^−1', 'L', 'incorrect'],
+    ['LT^-1', 'LT^{-1}', 'correct'], ['LT^−1', 'LT^{-1}', 'correct'], ['T^-1L', 'LT^{-1}', 'correct'], ['ML^-3', 'ML^{-3}', 'correct'], ['LT^-2', 'LT^{-1}', 'incorrect'],
+    ['LT^-', 'L', 'invalid'], ['LT^*', 'L', 'invalid'], [R`LT^-\frac12`, 'L', 'invalid'],
+  ]) assert.equal(checkAnswer(typed, key, item), verdict, `${typed} against ${key}`);
+  // In every book, not in this row alone.
+  for (const [typed, key, verdict] of [
+    ['x^-2', 'x^{-2}', 'correct'], ['x^-12', 'x^{-12}', 'correct'], ['e^-x', 'e^{-x}', 'correct'], ['2^-3', R`\frac18`, 'correct'], ['xy^-1', 'x', 'incorrect'], ['x^-2', 'x', 'incorrect'],
+  ]) assert.equal(checkAnswer(typed, key, {}), verdict, `${typed} against ${key}`);
+});
+
+test('a dimension right but for its capitals is asked for them (Physics 1 §1.4)', () => {
+  const R = String.raw;
+  const item = { question: 'Enter the dimension of $v$ as a product of powers of L, M, and T.' };
+  for (const typed of ['lt^{-1}', 'lt^-1', 'l/t', R`\frac{l}{t}`, 'Lt^{-1}', '[v]=lt^{-1}']) {
+    assert.equal(checkAnswer(typed, 'LT^{-1}', item), 'form', typed);
+    assert.equal(describeFormFeedback(typed, undefined, 'LT^{-1}', item), 'Use capital letters: L, M, and T.', typed);
+  }
+  for (const typed of ['lt^{-2}', 'l', 'm/s', R`\frac{m}{s}`, 'v']) assert.equal(checkAnswer(typed, 'LT^{-1}', item), 'incorrect', typed);
+  for (const typed of ['l^0', 'l^0=1']) assert.equal(checkAnswer(typed, 'L^{0}', { ...item, accept: '1' }), 'form', typed);
+  assert.equal(checkAnswer('l', 'L^{0}', { ...item, accept: '1' }), 'incorrect');
+  // A variable elsewhere keeps its case.
+  assert.equal(checkAnswer('lt^{-1}', 'LT^{-1}', {}), 'incorrect');
+});
+
+test('a bare power of ten: no unit talk where the closing names none, and no figures to count (Physics 1 §§1.1, 1.3, 1.5)', () => {
+  const R = String.raw;
+  const form = 'sig-figs:1 last-digit:0';
+  const count = 'Take the mass from the table of orders of magnitude in [Section 1.1 The Scope and Scale of Physics](/physical-sciences/physics-1/), and enter the number of molecules as a power of ten.';
+  const missed = (typed, key, question) => describeIncorrectFeedback(typed, form, key, { question });
+  for (const typed of ['10^{25}', '10^{31}', '10^{22}', '10^{34}', '10^{27}']) {
+    assert.equal(checkAnswer(typed, '10^{28}', { form, question: count }), 'incorrect');
+    assert.equal(missed(typed, '10^{28}', count), '', typed);
+  }
+  for (const question of ['Take the time from the table in [Section 1.1 The Scope](/x/), and enter the time in seconds, as a power of ten.', 'What is that in square kilometers? Give the surface area in square kilometers, and enter the number as a power of ten.', 'Give the density in Mg/µL, and enter the number as a power of ten.']) {
+    assert.match(missed('10^{25}', '10^{28}', question), /Check the unit the question asks for/, question);
+  }
+  assert.match(missed('1.31', '1310', 'Enter the heat.').concat(describeIncorrectFeedback('1.31', 'sig-figs:3 last-digit:0', '1310', {})), /thousand times off/, 'a measured quantity keeps its sentence');
+  for (const typed of [R`10^{9}/10^{-19}`, R`\frac{10^9}{10^{-19}}`, R`10^{9}\cdot10^{19}`]) {
+    assert.equal(checkAnswer(typed, '10^{28}', { form, question: count }), 'form', typed);
+    assert.equal(describeFormFeedback(typed, form, '10^{28}', { question: count }), 'That value is right — now finish the calculation and enter just the result, as a single power of ten.', typed);
+  }
+  assert.match(describeFormFeedback(R`4\times5`, form, '20', {}), /to 1 significant figure/);
+});

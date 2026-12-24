@@ -270,7 +270,7 @@ class FillInElement extends HTMLElement {
       status === 'form' && this._describeForm
         ? this._describeForm(latex, this.answerForm, this.answer, options) || this._formMessage
         : this._formMessage,
-      status === 'incorrect' && this._describeMiss ? this._describeMiss(latex, this.answerForm, this.answer, { tableExample: this.dataset.tableExample || '' }) : '',
+      status === 'incorrect' && this._describeMiss ? this._describeMiss(latex, this.answerForm, this.answer, { tableExample: this.dataset.tableExample || '', question: this.dataset.question || '' }) : '',
     );
   }
 

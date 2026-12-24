@@ -23,6 +23,9 @@ const SHORTCUTS = {
   tann: '\\tan n', arctann: '\\arctan n', lnn: '\\ln n',
 };
 
+/** Does this question ask for a dimension, by the closing every item of Physics 1's `dimension` row ends with? */
+export const asksDimension = (question) => /\bproduct of powers of L, M, and T\b/.test(String(question ?? ''));
+
 /** The key writes the number e (or a variable e): an `e` outside a command's name and an upright group. */
 const writesE = (key) => String(key ?? '')
   .replace(/\\(?:text[a-z]*|operatorname)\s*\{[^{}]*\}|\\[a-zA-Z]+/g, ' ').includes('e');
@@ -37,6 +40,14 @@ export function fieldSettings({ answer, accept, question, form } = {}, defaults 
   // i, j, k, stood in the field as ξ + yj (Calculus Volume 3 §6.1, December
   // 23, 2026).
   if (!holdsXi(answer, accept, question)) delete inlineShortcuts.xi;
+  // A dimension typed in small letters, `lt^-1`, stood in the field as `<^{-1}`
+  // and was told to fill in its empty boxes. No shortcut spelled with the
+  // letters of a dimension (`lt`, `gt`, `mm`, …) works in such a field, so the
+  // letters stay and the grader can ask for capitals (Physics 1 §1.4,
+  // December 24, 2026).
+  if (asksDimension(question)) {
+    for (const name of Object.keys(inlineShortcuts)) if (/^-?[glmt]+=?$/.test(name)) delete inlineShortcuts[name];
+  }
   return {
     inlineShortcuts,
     // A measured quantity is one numeral, and the only superscript in it is a
