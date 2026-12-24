@@ -102,7 +102,14 @@ Before writing:
        that prints the adjacent item's key and a footer that prints a
        fill-in's key or a multiple-choice key written as mathematics, on
        every book (December 20, 2026: 59 such clauses
-       in six finished books were reworded).
+       in six finished books were reworded). It refuses a footer that
+       prints a text item's answer on every book too
+       (`tools/lint/footer-text-key.mjs`; December 24, 2026, when the three
+       life-sciences books, which had listed their added items by answer,
+       were reworded and the lint's owed list emptied). A clause names an
+       added item by count, kind, and place, the place counted by
+       `tools/lint/footer-text-key-report.mjs`; the rules a rewording
+       follows are `docs/re-review/brief-footer-keys.md`.
      - **A note on its own line is written `*Source note:* The …`**: the
        label alone in italics, colon inside, then the sentence in roman.
        Any other form that starts a line (`*Source note: the …*`,

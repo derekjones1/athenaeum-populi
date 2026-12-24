@@ -875,3 +875,29 @@ Chapter 3, Motion Along a Straight Line, with nothing owed before it. At its
 values reading: "4.08 g", a multiple of gravity that the keys gate reads as
 grams, and a ruling on a working value coverage may ask for (3.4's
 `fs-id1168329462605` (c)). Before Knowledge Check 1: the quota.
+
+## The life-sciences footers reworded, and a footer reading owed at block 1 (December 24, 2026)
+
+Derek decided the one open question: the three life-sciences books' footers
+reworded now, not after block 1, "and then we'll process the physics part
+when the first block there is done". The run is recorded in
+`docs/history/anatomy-physiology.md`, `biology.md`, and `microbiology.md`:
+5,286 places on 492 pages, `FOOTER_TEXT_KEY_OWED` empty, every book held to
+the lint.
+
+**What this book owes from it.** The lint finds a text item's answer and
+nothing else. The life-sciences second readers changed about 600 clauses the
+lint passed: a key said in other words, a stated multiple-choice key or its
+list of distractors, a key in a figure's file name, a false place, a wrong
+count. Physics 1's footers have been under the lint from the first page and
+have had no such reading. It is owed for Chapters 1 to 4 when Chapter 4
+closes block 1, before Knowledge Check 1 (`physics.md`, "Owed, and when";
+`run.md`, step 11): one reader per chapter on
+`docs/re-review/brief-footer-keys-reader.md`. Whether the checker's brief
+should carry that reading for every later chapter is decided from what the
+block's reading finds.
+
+### Next
+
+Unchanged: Chapter 3, Motion Along a Straight Line. Before Knowledge Check 1:
+the quota, and the footer reading of Chapters 1 to 4.

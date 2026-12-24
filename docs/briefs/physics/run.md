@@ -371,7 +371,15 @@ draft.
     chapter that closes a block is followed by that block's Knowledge Check,
     whose kit is not written for this book. Chemistry's
     (`docs/briefs/chemistry/kc-run.md`) is the one to adapt; what the tool
-    still owes that kit is in `physics.md`, "Owed, and when".
+    still owes that kit is in `physics.md`, "Owed, and when". **A chapter
+    that closes block 1 (Chapter 4) is also followed by the footer reading
+    of Chapters 1 to 4** (Derek, December 24, 2026: the life-sciences
+    footers were reworded first, "and then we'll process the physics part
+    when the first block there is done"): one Author-kind reader per
+    chapter on `docs/re-review/brief-footer-keys-reader.md`, with
+    `node tools/lint/footer-text-key-report.mjs --choices` over the
+    chapter, before the block's Knowledge Check. It is in `physics.md`,
+    "Owed, and when".
 
 ## What a run cost
 

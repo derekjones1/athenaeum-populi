@@ -134,6 +134,21 @@ that is not a key, and must not give the key in other words.
   one the second item under the fourth heading asks for".
 - **A reason that needs the word** is rewritten around it, or kept without
   the word if it is still a reason.
+- **What the tool cannot find** (Microbiology's readers, December 24, 2026):
+  one word of a two-word key ("the trypanosomiasis fever graph"); a key run
+  together or shortened in a figure's file name ("the Ctrachomat alt"); a
+  disease named after its organism where the organism is the key, in a
+  clause you did not change too; a key's class word left behind in a
+  source-defect clause or a sort's bin name ("the marrow stem cell" → "the
+  cell that item asks for"); and a Matching item's key printed as letters
+  ("keyed C, D, E, B, A"), removed like any stated key.
+- **A removed key leaves nothing dangling**: "this test" or "that disease"
+  after the name is gone points at nothing — re-read the sentence. A source
+  sentence is named by its number in its paragraph, and "the paragraph
+  before the box" is checked on the page.
+- **A count the clause states is counted on the page** when you pass it
+  ("the four diagrams", "the other three source-printed phrasings", "nine
+  keyed source exercises"): a wrong one is corrected or reported.
 - **A clause the tool did not flag can still give the key's shape**: "the
   other potency terms are not recall items" tells a learner the recall
   item's key ends in "-potent". Once the hits are cleared, read the footer

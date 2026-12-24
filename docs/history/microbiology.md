@@ -1698,3 +1698,82 @@ of its own, after its paragraph, its figure or table, or its item. The lint
 that holds the form is an error on this book. The run, with the other two
 life-sciences books, is recorded in `docs/history/anatomy-physiology.md` under
 the same date: 67 notes on 50 pages here; 10.1's note left its item's stem, where it had given the answer, and the item was solved again, blind; one self-check record carried.
+
+## The footers reworded so that none prints a text item's answer (December 24, 2026)
+
+The third and last book of the run recorded in
+`docs/history/anatomy-physiology.md` and `docs/history/biology.md` under the
+same heading and date, by the same two briefs
+(`docs/re-review/brief-footer-keys.md`, `brief-footer-keys-reader.md`) as
+they stood after Biology.
+
+- **1,176 places on 120 pages** where a footer printed the answer or an
+  accept member of one of the page's 465 text items are reworded by count,
+  kind, and place; five more pages changed only for a multiple-choice key
+  their footers stated (1.2, 4.3, 4.5, 7.2, 7.5). Only `Changes:` clauses
+  changed (`footer-text-key-report.mjs --against`, 159 pages, one failing on
+  purpose: 24.4, below), so no ledger identity moved and nothing was
+  re-solved.
+- **`FOOTER_TEXT_KEY_OWED` is empty**: every book is held to the rule, and
+  the test says so by name for the three life-sciences books.
+- **Twelve rewording agents, twelve second readers**, the readers changing
+  117 clauses: 51 keys said in other words, 27 clauses that narrated the
+  page's own history (cut, `life-sciences.md` item 9, in Chapters 8, 9, 14,
+  15, 18, and 19), 10 facts the rewording had lost, 14 places and counts,
+  15 of prose. What the tools could not list, and the readers found: a
+  Matching item's key printed as letters (7.2, 8.4, 9.1, 9.4, 16.1, 16.2,
+  18.5, 26.1), one word of a two-word key, a key run together in a figure's
+  file name (23.3), a disease named after the organism an item asks for
+  (21.4), and three sort-bin labels that together were a multiple choice's
+  key (15.3). 152 multiple-choice keys in words remain in footers, each in
+  a clause about something else.
+- **Counts and claims false before the run, corrected:** 5.3 ("two groups
+  above it" for four), 5.4 ("two sentences earlier" for the sentence
+  before), 6.3 and 15.2 ("four" diagrams for five), 8.1 (what a sort was
+  built from), 12.2 (the count of source-printed phrasings, of accepted
+  wordings, and of keyed source exercises; and a cloze called a source Fill
+  in the Blank that is author-written), 13.1 (an `accept` member, and one
+  sentence for two), 14.2, 14.6, and 15.4 (`accept` claims), 14.6 (a
+  distractor count), 16.1 and 19.3 (places), 18.2 (four accepted forms for
+  two), 21.3 (a paragraph), 25.4 (an author-built text item the footer did
+  not disclose).
+- **24.4's cross-reference to Section 25.3 is now a link**, and its clause
+  says so: the footer said the section "has not been authored yet". This is
+  the run's one change above a footer.
+- **The same sweep on two Anatomy and Physiology pages** that had no
+  text-item hit and so were never read: 19.5 stated the keys and options of
+  its five Review Questions and quoted three key sentences (reworded); 6.2
+  needed nothing.
+
+### Left as they are, for Derek
+
+1. **Process bookkeeping stands in the footers of all three books** —
+   "disclosed here and in the ledger", "per the parent's decision", "on
+   checker review", "not authored in this run": about 90 places here, about
+   160 in Anatomy and Physiology, about 230 in Biology, by a loose pattern
+   that also counts innocent uses. `life-sciences.md` item 9 bars a footer's
+   bookkeeping and the lint reads only the erratum phrases. Recommended: add
+   the words to the footer-machinery lint, and a run per book on the two
+   briefs' method; a cross-reference left as plain text because its target
+   "is not authored" is linked in that run where the page now exists.
+2. **Corrections with no Source note, now named by kind and place only**:
+   22.3, 23.5, 26.2, 26.4, 5.4, 9.4, 17.3. Recommended: the Source-note pass
+   of the Biology entry's item 1, for the three books together.
+3. **14.6's text item** keys a trade name the grader takes with a hyphen and
+   refuses with a space. Recommended: add the spaced form to `accept` in the
+   next run that carries this book's ledger (an `accept` member is in the
+   item's identity).
+4. **Accepted wordings no footer has ever disclosed**: 13.1 (sixth item
+   under the second heading), 24.3, 24.6, 25.4. Recommended: leave them; a
+   footer says that an item accepts other wordings where the author judged
+   it a departure, and the lint's census of `accept` is the record.
+5. Self-check answers and sort items in footers (17.5 lists its sort by
+   bin; 22.4 names what a self-check asks for): as item 1 of the Anatomy
+   and Physiology entry.
+
+### Cost and close-out
+
+About 4.1 million subagent tokens (Opus): 2.1 million in the twelve
+rewording agents, 1.9 million in the twelve readers, 0.07 million in the
+two-page sweep. The three books together: about 13.2 million. `npm test`
+green on the final tree.

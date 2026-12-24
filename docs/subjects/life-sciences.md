@@ -181,7 +181,22 @@ restates a count; every other doc says "the committed section map".
    the errata file and `DISCLOSED_DEVIATIONS` carry the numbers. A source
    defect the page keeps as printed is "a source defect, kept as printed".
    The footer-machinery lint enforces it (it also covers inline Source
-   notes).
+   notes). **It names an added item by count, kind, and place, never by its
+   answer** (December 24, 2026, when the three finished books' footers were
+   reworded: 5,286 places on 492 pages): "three key-term recall items, the
+   first three under the second Practice heading", not the three terms. The
+   place is counted by `node tools/lint/footer-text-key-report.mjs <page>`,
+   never by eye. The sentence a filler is built from is named by where it
+   stands ("the second sentence of the paragraph after the first figure"),
+   and quoted only where the quotation holds no key. An accepted wording is
+   said to exist, with its source, and is not described — "a second
+   wording", never "the plural" or "the British spelling". A multiple-choice
+   key is not stated, and neither is its list of distractors, nor a
+   Matching item's key letters; a one-word correction whose word is a key is
+   named by kind and place. A figure's file name is words like any other.
+   `tools/lint/footer-text-key.mjs` refuses a footer that prints a text
+   item's answer, on every book; the rest is the checker's reading, by
+   `docs/re-review/brief-footer-keys-reader.md`.
 
 ## Notation
 

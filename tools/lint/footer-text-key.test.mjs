@@ -70,6 +70,11 @@ test('every book is held to the rule but the ones owed, and a book with nothing 
   for (const file of [PHYSICS, 'content/physical-sciences/physics-1/02-vectors/chapter-review.md', 'content/physical-sciences/physics-2/01-a/01-b.md', 'content/math/precalculus/01-a/01-b.md']) {
     assert.equal(footerTextKey(src, file).length, 1, file);
   }
+  for (const book of ['life-health-sciences/anatomy-physiology', 'life-health-sciences/biology', 'life-health-sciences/microbiology']) {
+    assert.equal(footerTextKey(src, `content/${book}/01-a/01-b.md`).length, 1, `${book} is held to the rule since December 24, 2026`);
+    assert.deepEqual(footerTextKey(src, `content/${book}/01-a/01-b.md`, { [book]: 1 }), [], 'a book on the owed list is not read');
+  }
+  assert.deepEqual(Object.keys(FOOTER_TEXT_KEY_OWED), [], 'no book is owed');
   for (const [book, count] of Object.entries(FOOTER_TEXT_KEY_OWED)) {
     assert.deepEqual(footerTextKey(src, `content/${book}/01-a/01-b.md`), [], book);
     assert.ok(count > 0, book);

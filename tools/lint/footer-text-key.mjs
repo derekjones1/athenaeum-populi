@@ -39,16 +39,16 @@ import { acceptedForms, checkText, closedForm, foldedForms, isHybridKey, normali
 import { isOrganicName } from '../../assets/js/lib/text/organic-names.mjs';
 
 /**
- * The finished books whose footers name their text items by their answers,
- * each with its count of such items on December 24, 2026. The life-sciences
- * footers list the key terms each added item is keyed to. Every other book
- * is held to the rule, a new one from its first page; a book comes off this
- * list when its footers are reworded (footer-text-key.test.mjs fails while a
- * book with no hit is still on it).
+ * The finished books whose footers still name their text items by their
+ * answers, each with its count of such items: none. The three life-sciences
+ * books, whose footers listed the key terms each added item was keyed to,
+ * stood here on December 24, 2026 (Anatomy and Physiology 880 items, Biology
+ * 1,118, Microbiology 465) and were reworded that day. Every book is held to
+ * the rule, a new one from its first page; a book put on this list comes off
+ * when its footers are reworded (footer-text-key.test.mjs fails while a book
+ * with no hit is still on it).
  */
-export const FOOTER_TEXT_KEY_OWED = Object.freeze({
-  'life-health-sciences/microbiology': 465,
-});
+export const FOOTER_TEXT_KEY_OWED = Object.freeze({});
 
 /**
  * A word: what stands between spaces, dashes, hyphens, slashes, and

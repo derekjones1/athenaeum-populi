@@ -1003,6 +1003,7 @@ the rest of its module.
 |---|---|
 | Units the source gates do not read: `d` for day, `mol`, the light-nanosecond, s/beat, mpg, "in.", "million km"; and "4.08 g", a multiple of gravity, read as grams by the keys gate (m58285) | at the values reading of the chapter that prints each; "g" at Chapter 3's |
 | The Knowledge Check quota, and whether the Additional and Challenge Problems feed the checks ("Decided", 7) | when block 1 is authored |
+| The footer reading of Chapters 1 to 4: every footer read whole for a key said in other words, a stated multiple-choice key or its distractor list, a figure file name that holds a key, a false place, and a count that is not the page's — what the lint cannot see and the three life-sciences books' second readers found (`docs/re-review/brief-footer-keys-reader.md`; `--choices` of `tools/lint/footer-text-key-report.mjs`). Derek, December 24, 2026: the life-sciences books first, the physics part when the first block is done | when block 1 is authored, before its Knowledge Check (`run.md`, step 11) |
 | A ruling on Section 9.6's example, which says "From Appendix D" and uses 3.82 × 10⁸ m for the Moon's distance; Appendix D gives 0.384 million km (erratum 5447) | at Chapter 9's values reading |
 | The coefficients of a wave function; and an unfinished sum of two waves, which grades `correct` against the product key (16.5's Problem 101, 16.6's Problem 107, the chapter's Challenge Problem 147), with no form token that asks for the product | at Chapter 16's values reading |
 | The axe list in `tests/accessibility.spec.mjs` | with each Knowledge Check, and Section 2.4's route for the titled boxes; a Chapter Review page joins it by itself |
@@ -1068,17 +1069,16 @@ pilot had not met were probed on the grader. What a later run needs from it:
 
 ## Open, for Derek
 
-One question is open, and it is about the three life-sciences books, not
-this one. Their footers print their text items' answers on purpose, as the
-list of what was added, and the lint that refuses that
-(`tools/lint/footer-text-key.mjs`) holds every other book: Anatomy and
-Physiology 880 items, Biology 1,118, Microbiology 465, in 5,286 places on 492
-pages. **Recommended:** reword them in a run of their own, one book at a
-time, after Physics 1's first block, each clause naming its items by count
-and place; until then the three stand in `FOOTER_TEXT_KEY_OWED`.
-**Decided December 24, 2026: now, before the block.** Anatomy and Physiology
-and Biology are done and off the list (`docs/history/anatomy-physiology.md`,
-`docs/history/biology.md`).
+No question about this book is open. The one that stood here, on the three
+life-sciences books whose footers printed their text items' answers, was
+decided on December 24, 2026 — now, before the block — and done that day:
+5,286 places on 492 pages reworded, each clause naming its items by count,
+kind, and place, and `FOOTER_TEXT_KEY_OWED` empty. The three runs, and what
+each left for Derek with its recommendation (process bookkeeping in those
+books' footers; corrections with no Source note; self-check answers and sort
+items a footer names), are in `docs/history/anatomy-physiology.md`,
+`docs/history/biology.md`, and `docs/history/microbiology.md`. The physics
+part — the footer reading of Chapters 1 to 4 — is in "Owed, and when".
 
 The ten questions of the runs that finished Chapter 2 and authored Chapter 1
 were decided on December 24, 2026, each as recommended.
@@ -1104,6 +1104,7 @@ The questions decided so far, each recorded where its rule is:
 | A percent uncertainty combined as a root of squares | `incorrect`, with the hint to the section's rule | December 24, 2026 | "Answer shapes", `one-figure-percent` |
 | The count of figures said in the closing of an uncertainty | said, for an uncertainty only | December 24, 2026 | "Answer shapes", `one-figure-percent` |
 | A compound unit the source prints closed up ("0°C") | as printed | December 24, 2026 | "Stems, closings, and displays" |
+| When the life-sciences footers that print their text items' answers are reworded | now, one book at a time; the physics part when block 1 is done | December 24, 2026 | "Owed, and when"; `docs/re-review/brief-footer-keys.md` |
 
 A run's new questions are listed here, each with its recommendation; the
 pages carry the recommended form until Derek decides.
