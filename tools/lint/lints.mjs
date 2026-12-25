@@ -23,6 +23,7 @@ import { buildFigure, buildGraph, buildNumberLine, buildSpace } from '../../asse
 import { measureTextWidth } from '../../assets/js/lib/math/text-metrics.mjs';
 import { footerLicense } from './footer-license.mjs';
 import { footerTextKey } from './footer-text-key.mjs';
+import { REASON_CLOSING } from './chemistry-readings.mjs';
 
 const APFIGURE_BUILDERS = Object.freeze({
   graph: buildGraph, numberline: buildNumberLine, figure: buildFigure, space: buildSpace,
@@ -3081,6 +3082,13 @@ export function lintHugo(src, filename = '', options = {}) {
     const [x, y] = [letter(left[differ[0]]), letter(right[differ[0]])];
     return x && y ? [x, y] : null;
   };
+  // A self-check that asks the stem of the choice directly before it, word for
+  // word, and closes with the house's demand for the reason (REASON_CLOSING)
+  // is the second half of one question, not a second question: it is read as
+  // the choice's stem (Physics 1 Section 3.2, December 24, 2026).
+  const oneSpaced = (text) => String(text ?? '').split(/\s+/).filter(Boolean).join(' ');
+  const reasonOfChoice = (question, previous) => (selfchecks.includes(question)
+    && oneSpaced(question.params?.question) === `${oneSpaced(previous)} ${REASON_CLOSING}` ? oneSpaced(previous) : null);
   const sentencesOf = (text) => String(text ?? '').split(/\s+/).filter(Boolean).join(' ')
     .split(/(?<=[.?;])\s+/).filter((sentence) => sentence.split(' ').length >= 8);
   const reasonOfParts = (selfcheck, letters, partQuestion) => {
@@ -3114,8 +3122,10 @@ export function lintHugo(src, filename = '', options = {}) {
   let letterRun = [];
   let consecutiveQuestions = 0;
   for (const question of practiceQuestions) {
-    const { index, end, params } = question;
+    const { index, end } = question;
     const adjacent = previousQuestionEnd >= 0 && src.slice(previousQuestionEnd, index).trim() === '';
+    const choiceStem = adjacent && previousQuestion ? reasonOfChoice(question, previousQuestion) : null;
+    const params = choiceStem === null ? question.params : { ...question.params, question: choiceStem };
     const leadIn = leadInOf(params?.question);
     const sharedStem = sharedStemOf(params?.question);
     const givenClause = givenClauseOf(params?.question);
@@ -3125,7 +3135,7 @@ export function lintHugo(src, filename = '', options = {}) {
     const samePart = adjacent && ((leadIn !== '' && leadIn === previousLeadIn)
       || (sharedStem !== '' && sharedStem === previousSharedStem)
       || (givenClause !== '' && givenClause === previousGivenClause)
-      || letters !== null || reason);
+      || letters !== null || reason || choiceStem !== null);
     if (!samePart) consecutiveQuestions = adjacent ? consecutiveQuestions + 1 : 1;
     if (!isKnowledgeCheck && !samePart && consecutiveQuestions === 4 && !inPracticeBlock(index)) {
       err(index, 'more than three consecutive interactive questions — keep each practice set to 2–3 questions');

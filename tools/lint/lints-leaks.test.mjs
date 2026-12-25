@@ -1,7 +1,7 @@
 import test from 'node:test';
 import { normalizeText } from '../../assets/js/lib/text/check-text.mjs';
 import assert from 'node:assert/strict';
-import { ceTrailingPunctuation, directlyAboveLeak, footerExpressionKey, footerExpressionKeyHits, footerOptionKey, handSetFormulas, lintLeaks, numericKey, selfcheckForwardLeak, sourceNoteKeyHits, symbolValueUnit, unicodeFormula } from './lints-leaks.mjs';
+import { ceTrailingPunctuation, directlyAboveLeak, footerExpressionKey, footerExpressionKeyHits, footerOptionKey, handSetFormulas, lintLeaks, numericKey, selfcheckForwardLeak, sourceNoteKeyHits, stemValueUnit, symbolValueUnit, unicodeFormula } from './lints-leaks.mjs';
 import { shortcodes } from '../lib/content.mjs';
 
 const BIO = 'content/life-health-sciences/biology/01-the-study-of-life/01-the-science-of-biology.md';
@@ -1209,4 +1209,14 @@ test('the footer never prints a multiple-choice key written as mathematics', () 
     assert.equal(footerOptionKey(option), false, option);
   }
   assert.deepEqual(printed(page(mc('How many solutions?', 'no solution', ['no solution', 'one solution']), 'Items offering no solution are multiple choice.')), []);
+});
+
+test('a coefficient with its unit that multiplies a variable is part of an expression (Physics 1, 3.2)', () => {
+  for (const tex of [String.raw`x(t) = (-3\ \text{m/s}^2)t^2`, String.raw`x(t) = \left(4.0\ \text{m/s}\right)t`, String.raw`\omega = (2.0\ \text{rad/s}^2)\tau`]) assert.equal(stemValueUnit(tex), false, tex);
+  for (const tex of [String.raw`a = -3\ \text{m/s}^2`, String.raw`x(t) = (-3\ \text{m/s}^2)t^2 + 5\ \text{m}`, String.raw`(2.0\ \text{km})\hat{\mathbf{i}}`, String.raw`(3\ \text{m})(4\ \text{m})`]) assert.equal(stemValueUnit(tex), true, tex);
+});
+
+test('an equation between two numbers gives no symbol a value (Physics 1, Example 3.1)', () => {
+  for (const tex of [String.raw`\lvert -0.75\rvert\ \text{km} = 0.75\ \text{km}`, String.raw`\left|-0.75\right|\ \text{km} = 0.75\ \text{km}`]) assert.equal(symbolValueUnit(tex), false, tex);
+  for (const tex of [String.raw`\lvert x\rvert = 0.75\ \text{km}`, String.raw`\Delta x = 0.75\ \text{km}`, String.raw`\theta = 0.75\ \text{rad}`]) assert.equal(symbolValueUnit(tex), true, tex);
 });

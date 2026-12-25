@@ -59,6 +59,8 @@
   {{- .Page.Store.Set "hasMath" true -}}
 {{- end -}}
 {{- $id := printf "ap-selfcheck-%s" (.Ordinal | string) -}}
+{{- /* Inside a followup the ordinal counts from zero again, so two follow-ups that each open with a self-check would share an id: the parent's ordinal goes in front. */ -}}
+{{- with .Parent }}{{ $id = printf "ap-selfcheck-%s-%s" (.Ordinal | string) ($.Ordinal | string) }}{{ end -}}
 {{- $qplain := replaceRE `\$` "" ($question | markdownify | plainify) -}}
 <self-check data-question="{{ $question }}">
   <div class="ap-selfcheck">

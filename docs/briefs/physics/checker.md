@@ -78,7 +78,8 @@ missing part is the defect this pass exists to catch.
 - **The value of $g$** (no lint can tell that a key needs it): for each item
   whose key you computed with $g$, the stem prints a value or carries
   `Use $g$ = 9.80 m/s².`; an item whose key does not need $g$ carries no such
-  sentence. Recompute with the value the item prints.
+  sentence. Recompute with the value the item prints. A `selfcheck` whose
+  answer lists $g$ among the knowns carries none: the sentence would print it.
 - **An answer measured on a drawing (`drawn`):** compute it, then simulate
   the drawing yourself — every length off by up to 0.5 mm at a scale that
   fits a page, every angle by up to 0.5°, the last reading included — and
@@ -105,7 +106,10 @@ missing part is the defect this pass exists to catch.
   that sentence to tell the numbers apart, and a stem that names two, or
   none, leaves a swapped pair to you alone.
 - **A symbolic key:** derive it, check its units, and test it at a limit (a
-  zero time, a zero angle). The closing names every letter the key holds.
+  zero time, a zero angle). The closing names every letter the key holds. **A
+  derivation in letters, in a model answer too, is run once with numbers**,
+  each step's two sides compared: Conceptual Question 21's last "=" had lost
+  its sign.
 - **A graph reading (`reading:<division>`):** open the figure itself. Read
   the value off it BEFORE looking at the key; then check that the figure is
   an `apfigure`, that the key is what the graph as drawn gives at the point
@@ -116,15 +120,23 @@ missing part is the defect this pass exists to catch.
   closely.
 - **Grade each fill-in through the real grader**: `node
   tools/verify/probe-answer.mjs --page <page>
-  '[["<response>","<key>","<form or empty>"]]'` (JSON, each backslash
-  doubled), always with `--page`. Try your own answer, the source's own
+  '[["<response>","<key>","<form or empty>","","<accept or empty>",null,"<the
+  item's question>"]]'` (JSON, each backslash doubled), always with `--page`.
+  **The seventh member is the item's whole question**: without it a right
+  answer typed with its unit (`-6t m/s`, `1s`) prints `incorrect` where the
+  page says `unit`. The fifth is its `accept`, members separated by `;;`. Try your own answer, the source's own
   writing, the unrounded readout, the answer with its unit, every number the
   stem prints **and the same number rounded to the key's figures**, and the
   likely blunders (sine for cosine, the opposite sign, a leg left out, two
   legs simply added); for a vector, `<a,b>` and `ai+bj` both. Your answer and the key
   must be `correct`; a number retyped from the stem must never be. Where an
   item's `last-digit:1` is there to keep the source's print right, probe that
-  print. A count declares `whole-number`, never `decimal`.
+  print. A count declares `whole-number`, never `decimal`; a measured key that
+  is a whole number of one digit declares `decimal`. **For each key compute
+  the value to one more figure than the key has**: a tie, or a value that
+  rounds twice across the boundary, needs the other rounding in `accept`
+  under `last-digit:0`, and under `last-digit:1` the value on the far side
+  grades correct (540 for 525).
 - **A multiple choice:** the options are exactly the set the source stem
   names, in its order; the key is the source's. A direction choice's options
   are the directions its stem names. A stem that asks two questions with two
@@ -132,7 +144,10 @@ missing part is the defect this pass exists to catch.
   that asks two quantities stands whole on both.
 - **A `selfcheck`:** the model answer is the source solution; each rubric
   clause is a run of the model answer's words (the lint holds that; read for
-  what it cannot — a clause that checks nothing). A proof's model answer is
+  what it cannot — a clause that checks nothing, a clause with no subject,
+  and no clause on the thing the question asks). **Read the model answer, a
+  "Sample answer:" too, against each clause**, and against every question the
+  stem asks. A proof's model answer is
   an argument: follow it step by step. An answer a `fillin` or a
   `multiplechoice` could have taken is a finding.
 - **A filler:** ONE module sentence or glossary entry fixes its key; no
@@ -339,6 +354,8 @@ groups, and the floor, which the page does not have. Also check:
 - **Each row of `## Key equations` against the raw CNXML**, symbol by symbol:
   subscripts, signs, vector arrows, hats. Judge the physics of each row too,
   since the table gate only shows that it matches the source.
+- **A hint that names a key equation** uses a name that only one row of the
+  table can answer to.
 - **A problem that leaned on another one** now has all its data in its stem,
   and prints no other item's answer.
 - **Each problem can be solved from the chapter's sections.** Name any that

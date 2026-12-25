@@ -901,3 +901,194 @@ block's reading finds.
 
 Unchanged: Chapter 3, Motion Along a Straight Line. Before Knowledge Check 1:
 the quota, and the footer reading of Chapters 1 to 4.
+
+## Chapter 3: Motion Along a Straight Line (December 24, 2026)
+
+Chapter 3 is the book's third finished chapter: six sections and its Chapter
+Review, by `docs/briefs/physics/run.md`. Block 1 (Chapters 1–4) is not
+closed, so no Knowledge Check follows yet.
+
+### Decided before the wave
+
+Ten numbered decisions in the run facts, each key probed on the grader, from
+a values reading of all seven pages' keyed answers, and ten amendments after
+the readers. New to the book: a multiple of $g$, lettered times sorted by the
+sign of the acceleration, the unit of a letter, an acceleration given in
+pieces, a tie keyed through `accept`, a working value with no item, and the
+first functions of time, keyed by the row ruled for them before the run. No
+graded item reads a value off a scale, so the chapter has no `apfigure`.
+
+**The parent's own decisions that were wrong, and what caught each:**
+
+| The decision | What was wrong | Caught by |
+|---|---|---|
+| Closings in "meters per second" | the author's brief says "m/s" | the first author, who followed the brief; five pages changed |
+| A tie keyed `last-digit:1` | 540 graded correct for 525, −8.24 for −8.225 | Section 3.4's rendered-page reader, on the first of the two |
+| One-figure whole-number keys under `sig-figs:1` | `-6.0`, honest from $t$ = 1.0 s, was refused | the consistency reader |
+| A sentence ruled into Section 3.1's model answer | it printed "length", the key of the page's cloze | the page's author |
+| A note on negative time linking Section 3.5's example | the example calls its own negative root "not physically meaningful" | the readers of Sections 3.1–3.2 and the consistency reader |
+| Conceptual Question 11's added sentence, ten words long | the keys gate could no longer pair the item | the gate; shortened |
+| Problems 79 (b), (c) with no unit in the closing | a right answer typed with its unit was `incorrect` | Section 3.6's checker |
+| Problem 53 (c) without the self-check its twin 55 (c) has | its stem asks for the working too | Section 3.4's checker |
+| Problem 101's reading in a note after the item | the stem could not be solved from its own words | the blind solver |
+
+The other amendments: a Source note about a model answer stands inside it;
+the bar of an average is `\overline`; "Give the reason for your answer.";
+"with … as the positive direction". The replaced decisions were not struck
+from the run facts, and the consistency reader listed them.
+
+### What was written
+
+| Page | Graded items | Self-checks |
+|---|---|---|
+| Section 3.1 Position, Displacement, and Average Velocity | 12 (10 fill-ins, 1 choice, 1 text item) | 2 |
+| Section 3.2 Instantaneous Velocity and Speed | 10 (8 fill-ins, 2 choices) | 5 |
+| Section 3.3 Average and Instantaneous Acceleration | 11 (4 fill-ins, 5 choices, 2 text items) | 4 |
+| Section 3.4 Motion with Constant Acceleration | 27 (22 fill-ins, 3 choices, 1 text item, 1 sort) | 9 |
+| Section 3.5 Free Fall | 24 (21 fill-ins, 3 choices) | 3 |
+| Section 3.6 Finding Velocity and Displacement from Acceleration | 16 (11 fill-ins, 3 choices, 2 text items) | 0 |
+| Chapter 3 Review | 35 fill-ins, under 18 key equations | 1 |
+
+135 graded items and 24 self-checks. Eleven are fillers: one in 3.1, five in
+3.3, two in 3.4, three in 3.6. Three upstream corrections postdate the PDF
+(two keys of 3.5, the stem of Problem 99) and were followed.
+
+**Finished pages changed:** Section 1.3 (a closing now "in km/My", and two
+footer counts), the footers of Sections 2.2 and 2.4 and of Appendix B (counts
+from 10 in digits), and the Chapter 2 Review (a Source note moved inside its
+model answer). Two of their ledger records, the closing of 1.3 and the
+self-check of the Review, were carried by hand.
+
+### What each reading found
+
+- **The seven checkers**, solving from masked pages: every key matched; 34
+  defects (5, 6, 4, 11, 4, 2, and 2 by page), most in rubrics, hints, and
+  closings.
+- **The claim passes**: 29 findings on the landing and the sections, 4 on the
+  Review, no key wrong. The heaviest were two converses (the zeros of the
+  velocity "give the minimum and maximum"; the same of the acceleration),
+  average velocity "under constant acceleration" in the key terms, negative
+  acceleration "sometimes called deceleration" in the Summary, $g$ called
+  negative in the problem-solving strategy, "stopping time" for stopping
+  distance, and a proton's acceleration four powers of ten too small. Six
+  findings were declined.
+- **The consistency reading**: 16 findings, all taken; the first two were the
+  two bars of an average and the one-figure keys.
+- **Five rendered-page readers** at 1,100 and 390 px: 1 wrong, 17 misleading,
+  29 cosmetic.
+- **The fix check**: 9 exact changes and five judgment calls, four of them
+  taken.
+- **The blind solve**: of 135 items, 105 agreed, none disagreed, and 30 were
+  flagged. Two stems it could not settle from their words, Problems 91 and
+  101, were reworded and their 4 items solved again by a fresh solver, all in
+  agreement: 109 agree, 0 disagree, 26 flagged and adjudicated, nearly all
+  another writing of the key or its count of figures.
+
+### What the gates learned
+
+Three rounds, the third by a fresh agent, in `tools/` and `assets/` only,
+with 20, 37, and 47 sabotages, each caught by its test.
+
+- **Round 1**, before the pages settled: "in multiples of $g$"; a printed
+  fraction and a printed quotient; an answer in pieces, one value per
+  interval; the unit of a letter; the sort of lettered times; the register of
+  working values; `ruling:try --module` reading the filed deviations.
+- **Round 2**: vectors told apart by their time; a Source note inside a model
+  answer left out of its share of the source's words; the unit after a
+  function; a derivation in symbols compared by its characters; a minus set
+  as text; a path that matches nothing now fails the coverage gate; the
+  closing-unit lint.
+- **Round 3**: the five page-form lints; "Give the reason for your answer."
+  allowed; the Review's four misreadings; a negative key refused where a size
+  is asked. In the grader, a one-letter unit, a unit on a coefficient, and an
+  answer in m/s² for a multiple of $g$ each get their own verdict or message,
+  and "If you looked up a value…" shows only where the item sends the learner
+  to a table.
+- **On every book's pages**: a display was cut by up to 7 px at its top and
+  bottom (2,574 displays on 104 sampled pages, now none), the invisible
+  permalink wrapped to a line of its own under 74 headings on a desktop and
+  210 on a phone (now none), and long breadcrumb names were cut with no
+  ellipsis (now none). All three are in `assets/css/custom.css`.
+- **The build audit found two things**, both fixed by the parent: a
+  `selfcheck` inside a `followup` printed the id of the page's first one
+  (Section 3.4; `layouts/shortcodes/selfcheck.html`), and the sign ⅛ was in
+  neither list of `data/math-symbols.json` (Section 3.6).
+
+### What the work turned up
+
+- 55 errata, 5531 to 5585, and 19 decisions entries (5531 to 5549). Eleven were numbered during the run for the
+  gates' entries (5531 to 5539, 5541, 5542): five corrected keys (Problems 77
+  (b), 81 (a), 89 (b), 103 (c), 109 (c)), five model answers, and the table of
+  speeds. 5540 and 5543 to 5549 are a model answer's reason and the body's
+  corrections.
+- **A held fault is not held if the authors can read it.** The values files
+  listed the body faults, and an author corrected one before the claim pass
+  had read it. They go in a file of their own now (`run.md`, step 7).
+- Two units printed for one speed disagree in three places of the chapter
+  (24.6 m/s and 56 mi/h, 26.8 m/s and 100 km/h, 54 m/s and 123 mph). The
+  values reading saw them, and the run facts decided none.
+- The keyed answers on the Moon and the text give its $g$ four values
+  (`physics.md`, "The value of $g$").
+- Problem 115's record, 295.38 km/h, is Burt Munro's 183.58 mph converted by
+  a rounded factor; Motorcycling New Zealand gives 295.453, corrected in 2014
+  to 296.2593. The stem and its key stay, with a note.
+- `tools/verify/rebuild-ledger-results.py` cannot read `3.review.json`; the
+  Review's results were merged by themselves.
+
+### Verified at close-out
+
+After the third gate round and the edits it asked for: lint 0 errors,
+`verify-section` on the chapter's eight files and the five finished pages it
+touched, `verify:source-keys` 10,110 confirmed with no failure (from 9,972),
+`verify:source-coverage` 6,552 of 6,552 (from 6,432), source tables 5,078
+cells on reference and Review pages, `verify:replay` with four sound
+coincidences recorded, 18 of 18 external links, 1,040 sections and 3 Chapter
+Reviews mapped. The blind solve: 135 items, 109 agree, none disagree, 26
+flagged and adjudicated. The answer ledger: 25,792 exercises, each with its
+record. The baselines moved to 25,792, 10,110, and 6,552. `npm test`: 17,276
+tests, 17,273 pass, 0 fail, 3 todo. The build audit passed after two fixes
+the parent made: a self-check inside a follow-up takes its parent's ordinal
+in its id (Section 3.4 had two with one id), and ⅛ joined the unnamed
+fraction signs. Typed into the real fields, all 135 keys grade correct; of
+141 variant writings, the three that do not are the ones the playbook says
+should not (a vector at too many figures, twice; a unit after an
+expression). The browser suite: 347 passed, 2 skipped, 0
+failed.
+
+### What it cost (subagent tokens)
+
+In thousands, the largest figure each agent's notifications gave: the facts
+92; the values reading 364; the authors, through all their rounds, 334 (3.1),
+337 (3.2), 332 (3.3), 364 (3.4), 316 (3.5), 356 (3.6), and 308 (the Review);
+the checkers 265, 281, 251, 335, 261, 269, and 282; the three gate rounds
+198, 168, and 309; the claim passes 278 and 122; the consistency reading 200;
+the rendered-page readers 271, 232, 292, 305, and 206; the fix check 365; the
+blind solve 161 and the second solver, on four items, 51; the pins 62; the
+errata drafter 204 and its verifier 233; this entry and the rules 342.
+**About 8.7 million.**
+
+### The rules
+
+The words of each document, before and after: `physics.md` 13,544 → 15,886;
+`author.md` 5,136 → 5,344; `checker.md` 3,793 → 3,990; `claim-pass.md` 1,650 → 1,930;
+`render-reader.md` 1,101 → 1,190; `run-facts-template.md` 1,173 → 1,271; `run.md`
+3,642 → 3,977. About 28 lessons became a lint, a gate, a grader rule, or a test;
+about 30 a rule in `physics.md`, eight of them held by one of those; about 30
+a check in a brief; and the rest, each on one item, are on their page or in
+this entry only.
+
+### For Derek
+
+Thirteen questions are open in `physics.md`, "Open, for Derek", each with its
+recommendation and the pages carrying it. The one that reaches past this book
+is the "Enlarge figure" link on a phone (436 figures of finished books).
+
+### The next run
+
+Chapter 4, Motion in Two and Three Dimensions: five sections and its Chapter
+Review, full of vector functions of time. **It closes block 1**, and is
+followed, in this order, by the footer reading of Chapters 1 to 4 and the
+block's Knowledge Check, whose quota and kit are still to be set
+(`physics.md`, "Owed, and when"; `run.md`, step 11). The documents the block's
+runs changed are consolidated after that Knowledge Check, in a session of its
+own (`docs/briefs/consolidate.md`).

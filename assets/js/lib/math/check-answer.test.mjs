@@ -16,7 +16,7 @@ import { execFileSync } from 'node:child_process';
 import {
   ce, foldPrimes,
   acceptedKeys, ANSWER_FORM_TOKENS, bracketsAsParentheses, checkAnswer, checkFormAsGraded, describeAnswerForm,
-  describeFormFeedback, describeIncorrectFeedback, READING_NEAR_MISS_FEEDBACK, READING_UNWORKED_FEEDBACK, readingKeyProblem, NEAR_MISS_FEEDBACK, NEAR_MISS_TABLE_SENTENCE, WRONG_SIGN_FEEDBACK, THOUSAND_FEEDBACK, measuredKeyProblem, parseAnswerForm,
+  describeFormFeedback, describeIncorrectFeedback, READING_NEAR_MISS_FEEDBACK, multipleUnitFeedback, READING_UNWORKED_FEEDBACK, readingKeyProblem, NEAR_MISS_FEEDBACK, NEAR_MISS_TABLE_SENTENCE, WRONG_SIGN_FEEDBACK, THOUSAND_FEEDBACK, measuredKeyProblem, parseAnswerForm,
   preprocess, checkForm, VECTOR_FEEDBACK, UNEVALUATED_DERIVATIVE_FEEDBACK, UNEVALUATED_LIMIT_FEEDBACK, UNEVALUATED_SERIES_FEEDBACK, EXACT_VALUE_FEEDBACK,
   readKeyboard,
 } from './check-answer.mjs';
@@ -9010,7 +9010,81 @@ test('the near-miss sentence names the kind of value the page\'s book has in its
   assert.equal(near(), NEAR_MISS_FEEDBACK + NEAR_MISS_TABLE_SENTENCE);
   assert.match(NEAR_MISS_TABLE_SENTENCE, /such as an atomic mass, use/);
   assert.equal(near({ tableExample: '' }), near(), 'a page that names none');
-  assert.equal(near({ tableExample: 'a constant from a table of this book' }), `${NEAR_MISS_FEEDBACK} If you looked up a value, such as a constant from a table of this book, use every digit the table prints.`);
+  // A book with its own word for it says so only on an item that sends the
+  // learner to a table; Section 3.5's stems give every datum and g.
+  const physics = (question, hint) => near({ tableExample: 'a constant from a table of this book', question, hint });
+  const told = `${NEAR_MISS_FEEDBACK} If you looked up a value, such as a constant from a table of this book, use every digit the table prints.`;
+  assert.equal(physics('Take the mass of Earth from the table of astronomical data in [Appendix D](/x/). Enter the force in newtons.'), told);
+  assert.equal(physics('What is its density? Enter it in kg/m³.', 'Use the table of densities in Section 14.1.'), told, 'the hint names it');
+  assert.equal(physics('How long a time will a tourist have? Use $g$ = 9.80 m/s². Enter the time in seconds.', 'Draw a time line.'), NEAR_MISS_FEEDBACK);
+  assert.equal(physics('A ball rolls off a table 1.20 m high. Enter the time in seconds.', 'Put the origin at the edge of the table.'), NEAR_MISS_FEEDBACK, 'a table to stand on');
+  assert.equal(physics(), NEAR_MISS_FEEDBACK);
+});
+
+test('one unit letter after a decimal key\'s number is `unit`, as `km` is (Physics 1 §§3.1, 3.6)', () => {
+  const R = String.raw;
+  const asked = (question, form = 'decimal') => ({ form, variables: 'real', question });
+  const seconds = asked(R`A particle has an acceleration $a(t) = \left(5 - \left(10\ \frac{1}{\text{s}}\right)t\right)\ \frac{\text{m}}{\text{s}^2}$. Enter the other time at which the velocity is zero, in seconds.`);
+  const newtons = asked('Enter the force in newtons.');
+  gradesAs([
+    ...['1s', '1 s', R`1\ s`, R`1\,s`, '1.0s', 't=1s', '1m', R`1\text{ s}`, '1h', '1 km'].map((typed) => [typed, '1', seconds, 'unit']),
+    ...['2s', R`2\ s`, '-1s', '1x', '1t'].map((typed) => [typed, '1', seconds, 'incorrect']),
+    ...['5N', '5J', '5W', '5m^2', '5Nm'].map((typed) => [typed, '5', newtons, 'unit']),
+    ['-5m', '-5', asked('Enter the displacement in kilometers.', undefined), 'unit'],
+    ['5h', '5', asked('Enter the time in hours.'), 'unit'],
+    ['5K', '5', asked('Enter the temperature in kelvins.'), 'unit'],
+    [R`\frac{1}{2}h`, R`\frac{1}{2}`, asked('Enter the time in hours.', 'fraction'), 'unit'],
+    // The unit asked for is a unit even where its letter names something else.
+    ['5m', '5', asked('A crate of mass $m$ slides. Enter the distance in meters.'), 'unit'],
+    // A letter of the question is the letter it was, and so is any with no unit named.
+    ['5m', '5', asked('A crate of mass $m$ slides. Enter the time in seconds.'), 'incorrect'],
+    ['5m', '5', asked('Enter the coefficient.'), 'incorrect'],
+    ['5m', '5', { form: 'decimal' }, 'incorrect'],
+    ['5m', 'x', newtons, 'incorrect'],
+  ]);
+});
+
+test('an item that asks a multiple of g calls no value in another unit right (Physics 1 §§3.3, 3.4)', () => {
+  const R = String.raw;
+  const form = 'sig-figs:3 last-digit:0';
+  const question = 'What is its average acceleration in meters per second squared and in multiples of $g$ (9.80 m/s²)? Enter the average acceleration in multiples of $g$.';
+  const graded = (typed) => [checkAnswer(typed, '11.1', { form, question }), describeIncorrectFeedback(typed, form, '11.1', { question })];
+  for (const typed of ['11.1m/s^2', R`\frac{11.1m}{s^2}`, R`11.1\text{ m/s}^2`, '11.06m/s^2', R`\frac{108m}{s^2}`, '11.1m']) assert.deepEqual(graded(typed), ['incorrect', multipleUnitFeedback('g')], typed);
+  assert.doesNotMatch(multipleUnitFeedback('g'), /right/);
+  assert.equal(checkAnswer('11.1g', '11.1', { form, question }), 'unit');
+  assert.equal(checkAnswer('11.1', '11.1', { form, question }), 'correct');
+  assert.deepEqual(graded('108'), ['incorrect', '']);
+  // The other half of the same source question asks the value in m/s².
+  const metric = question.replace('Enter the average acceleration in multiples of $g$.', 'Enter the average acceleration in m/s².');
+  assert.equal(checkAnswer('108m/s^2', '108', { form, question: metric }), 'unit');
+});
+
+test('a function of time with the units of its coefficients is `unit` (Physics 1 §3.2)', () => {
+  const R = String.raw;
+  const item = { variables: 'real', question: R`The position is $x(t) = (-3\ \text{m/s}^2)t^2$. Enter the velocity $v(t)$ in m/s, as an expression in $t$.` };
+  gradesAs([
+    ...['(-6m/s^2)t', '(-6 m/s^2)t', R`\left(\frac{-6m}{s^2}\right)t`, R`\left(-\frac{6m}{s^{2}}\right)t`, R`(-6\ \text{m/s}^2)t`, R`-\left(\frac{6m}{s^2}\right)t`, R`v(t)=\left(\frac{-6m}{s^2}\right)t`].map((typed) => [typed, '-6t', item, 'unit']),
+    ...['(-5m/s^2)t', '(-6m/s^2)t^2', '(-6m/s^2)', '(-6t)t', '(-6x)t'].map((typed) => [typed, '-6t', item, 'incorrect']),
+    // Each coefficient has its own unit.
+    [R`(5.0m/s)t-(10m/s^2)t^2`, '5.0t-10t^{2}', item, 'unit'],
+    [R`(5.0m/s)t-(11m/s^2)t^2`, '5.0t-10t^{2}', item, 'incorrect'],
+    // A letter of the question is no unit, and none is read where no unit is asked.
+    ['(6m)t', '6t', { variables: 'real', question: 'A crate has mass $m$. Enter the force in newtons, as an expression in $t$.' }, 'incorrect'],
+    ['(-6m/s^2)t', '-6t', { variables: 'real' }, 'incorrect'],
+  ]);
+});
+
+test('one number between angle brackets gets the number\'s sentence (Physics 1 §3.1, Problem 25)', () => {
+  const R = String.raw;
+  const key = R`\langle -2.0,0\rangle`;
+  const options = { form: 'sig-figs:2 last-digit:0' };
+  for (const typed of ['<-2.0>', R`\langle-2.0\rangle`, R`\left\langle-2.0\right\rangle`, '<-3.0>']) {
+    assert.equal(checkAnswer(typed, key, options), 'form', typed);
+    assert.equal(describeFormFeedback(typed, options.form, key, options), describeFormFeedback('-2.0', options.form, key, options), typed);
+  }
+  assert.match(describeFormFeedback('<-2.0>', options.form, key, options), /That is a number, and the answer is a vector/);
+  for (const typed of ['<>', '<-2.0,>']) assert.equal(checkAnswer(typed, key, options), 'invalid', typed);
+  assert.equal(checkAnswer('<-2.0,0>', key, options), 'correct');
 });
 
 test('a unit after an expression in letters is `unit` (Physics 1, a function of time)', () => {

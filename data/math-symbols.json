@@ -86,7 +86,7 @@
     {"why": "punctuation and the marks of typography", "chars": "—–‑‐‘’“”…•·†‡§¶©®™¢£€ªº«»¡¿"},
     {"why": "spaces and joiners no reader sees, and the invisible operators of the MathML layer", "codes": ["00A0", "00AD", "FEFF"], "ranges": [["2000", "200F"], ["2028", "202F"], ["205F", "2064"]]},
     {"why": "raised and lowered digits and signs: read as the plain character", "chars": "¹²³", "ranges": [["2070", "209F"]]},
-    {"why": "arithmetic every reader of the library already reads, and the dots of “and so on”", "chars": "−×÷⋅∙∗⨯½¼¾⅓⅔⋯⋮⋱"},
+    {"why": "arithmetic every reader of the library already reads, and the dots of “and so on”", "chars": "−×÷⋅∙∗⨯½¼¾⅓⅔⅛⋯⋮⋱"},
     {"why": "read by their place, which the page's own words give: a bar, a pointing arrow, the caret of a calculator key", "chars": "∣‖←⟵↑↓↕↔⟷∧"},
     {"why": "the pieces KaTeX builds a tall brace or an accent from, and its private glyphs", "chars": "¨´‾", "ranges": [["02C6", "02DC"], ["0300", "036F"], ["20D0", "20FF"], ["239B", "23B3"], ["23DC", "23E1"], ["E000", "F8FF"]]},
     {"why": "labels and marks of the page itself: part letters, step numbers, a check mark, counters drawn in a table", "chars": "✓✗●○", "ranges": [["2460", "24FF"]]}

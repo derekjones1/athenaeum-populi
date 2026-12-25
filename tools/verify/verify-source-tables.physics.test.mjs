@@ -14,7 +14,7 @@ import { pageSkeleton, sourceSkeleton } from '../lib/source-tables.mjs';
 import { parseXml } from '../lib/openstax-source.mjs';
 import { draftTables } from '../source/appendix-draft.mjs';
 import { constantDeviations, loadConstants } from '../source/constants-table.mjs';
-import { TABLE_NOTES, compareSectionTables, compareTables } from './verify-source-tables.mjs';
+import { SECTION_TABLE_NOTES, TABLE_NOTES, compareSectionTables, compareTables } from './verify-source-tables.mjs';
 
 const modules = new URL('../../sources/openstax/osbooks-university-physics-bundle/modules/', import.meta.url).pathname;
 const pinned = {
@@ -194,4 +194,14 @@ test('Appendices A, C, and G hold their corrections, and a source\'s error put b
     assert.deepEqual(differences(own), [], slug);
     assert.notDeepEqual(differences(own, from, to), [], `${from} → ${to}`);
   }
+});
+
+test('3.2’s speed table: the corrected speed limit is disclosed, and only with its Source note', pinned, () => {
+  const xml = readFileSync(`${modules}m58283/index.cnxml`, 'utf8');
+  const page = readFileSync(new URL('../../content/physical-sciences/physics-1/03-motion-along-a-straight-line/02-instantaneous-velocity-and-speed.md', import.meta.url), 'utf8');
+  const notes = SECTION_TABLE_NOTES['university-physics-bundle:m58283'];
+  assert.deepEqual(compareSectionTables(xml, page, notes).errors, []);
+  assert.match(compareSectionTables(xml, page, {}).errors[0], /the source prints 56, the page 55/);
+  assert.equal(compareSectionTables(xml, page.replace(/\*Source note:\* the source’s table gives the rural speed limit[^\n]*\n/, ''), notes).errors.length, 1);
+  assert.match(compareSectionTables(xml, changed(page, '| 24.6 | 55 |', '| 24.6 | 54 |'), notes).errors.join('\n'), /54/);
 });

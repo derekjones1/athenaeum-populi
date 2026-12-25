@@ -315,6 +315,17 @@ export function stemPremises(question) {
   }
   return premises;
 }
+/*
+ * "List the knowns in this problem." (Physics 1 Section 3.4, Problems 53 and
+ * 55; December 24, 2026) asks for the stem's own data, each under its symbol:
+ * "a = 2.40 m/s²" is the answer there, and the words the comparison reads
+ * ("a" the article dropped, 2.40, m, s²) are the stem's by construction. A
+ * clause that is nothing but symbols with their values passes under such an
+ * ask; a clause in words, and any clause under another ask, is read as before.
+ */
+const KNOWNS_ASK = /\b(?:list|identify|state|name|give|write(?: down)?) (?:all )?(?:of )?the knowns?\b/i;
+const SYMBOL_VALUE = /^[\p{L}Δ][\p{L}\p{N}₀-₉ₐ-ₜ′]{0,3} = [+−-]?\d[\d,.]*(?: ?× ?10[⁻⁰¹²³⁴-⁹]+)?(?: ?(?:°|%|[\p{L}Ωμ°][\p{L}Ωμ·/²³⁻¹⁴]*))?$/u;
+const isSymbolValue = (line) => line.split(/, (?:and )?| and /).every((part) => SYMBOL_VALUE.test(part.trim()));
 export function stemPremiseCheckpoint(text) {
   const hits = [];
   for (const sc of shortcodes(String(text), 'selfcheck')) {
@@ -322,7 +333,9 @@ export function stemPremiseCheckpoint(text) {
     if (!tail) continue;
     // A link's text names another page, not a premise: "(STP is defined in [Section 9.2 …](…).)".
     const premises = stemPremises(readPlain(String(sc.params.question ?? '').replace(/\[[^\]]*\]\([^)]*\)/g, ' '))).map((words) => new Set(words));
+    const knowns = KNOWNS_ASK.test(String(sc.params.question ?? ''));
     for (const line of tail.split('\n').map((l) => l.trim()).filter(Boolean)) {
+      if (knowns && isSymbolValue(line)) continue;
       const words = premiseWords(readPlain(line));
       if (words.filter((w) => w !== 'not').length < 2) continue;
       const premise = premises.find((p) => words.every((w) => p.has(w)) && p.has('not') === words.includes('not'));

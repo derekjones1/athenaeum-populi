@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { shortcodes } from '../lib/content.mjs';
 import { italicQuantityInHeadings, italicSpeciesInItems, unlinkedSectionReferences } from './chemistry-ch12c.mjs';
-import { appendixLinkImperative, directionOptions, namedDirections, physicsSymbolGivenNumber, symbolGivenNumberInMath } from './chemistry-ch13.mjs';
+import { appendixLinkImperative, directionOptions, namedDirections, physicsSymbolGivenNumber, symbolGivenNumberInMath, symbolGivenNumberSpans } from './chemistry-ch13.mjs';
 import { danglingCheckpoint, signOutsideVariableMath } from './chemistry-ch13b.mjs';
 import { addedClosingUndisclosed, clauseScope, inChapterReferenceWithoutSection, nextSectionReferenceWithoutSection } from './chemistry-ch14b.mjs';
 import { headingDepthsOff, hintPrintsKeyWord } from './chemistry-ch14c.mjs';
@@ -224,4 +224,11 @@ test('hint-prints-key-word, heading-depth-off-source, and sub-in-textin-question
   const [sub] = run(subInTextinQuestion, textin('What is v<sub>0</sub> called?', 'initial velocity'));
   assert.match(sub.message, /"v0"/);
   assert.equal(count(subInTextinQuestion, textin('What is v0 called?', 'initial velocity')), 0);
+});
+
+test('a zero alone in a table cell is a datum, held to the form of its column; in a sentence it states a condition (3.1)', () => {
+  const PAGE = 'content/physical-sciences/physics-1/03-motion-along-a-straight-line/01-position-displacement-and-average-velocity.md';
+  const fixes = (text) => symbolGivenNumberSpans(text, PAGE).map(({ fix }) => fix);
+  assert.deepEqual(fixes('| $t_0 = 0$ | $x_0 = 0$ | $\\Delta x_1 = x_1 - x_0 = 0.5$ |\n| $t_1 = 9$ | $x_1$ = 0.5 | $v > 0$ |\n'), ['$t_0$ = 0', '$x_0$ = 0', '$t_1$ = 9', '$v$ > 0']);
+  assert.deepEqual(fixes('| $t_0$ = 0 | starts at $t = 0$ |\nThe car starts at $t = 0$, where $v > 0$.\n'), []);
 });

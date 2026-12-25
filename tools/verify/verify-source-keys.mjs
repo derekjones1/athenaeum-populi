@@ -124,7 +124,7 @@ import { acceptedKeys, checkAnswer } from '../../assets/js/lib/math/check-answer
 import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
 import {
-  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, askedMeasures, closingMeasure, exactValues, letteredAnswer, listedReply, answerDimensions, dimensionOf, prefixOf, printsExpression, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked, withoutClosing,
+  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, letterUnits, listedLetters, sortedLetters, timesAsked, unitOfAsked, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, askedMeasures, closingMeasure, exactValues, letteredAnswer, listedReplies, listedReply, leadingUnit, printsEveryQuestion, timesNamed, answerDimensions, dimensionOf, prefixOf, printsExpression, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked, withoutClosing,
 } from '../lib/keyed-units.mjs';
 
 /** A page question must share this much of a source problem's vocabulary to
@@ -3494,6 +3494,91 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     sourcePrint: '12.278',
     reason: 'the answer to Problem 61(a) prints R_B = (12.278 î + 7.089 ĵ + 2.500 k̂) km; the Boeing moves 30° north of west, so with x to the east its x-component is −(2.500/tan 10°) cos 30° = −12.279 km, and the source\'s own part (b), 23.131 km, needs the negative value, so the fill-in for that component keys −12 at two significant figures',
   },
+  {
+    page: 'content/physical-sciences/physics-1/03-motion-along-a-straight-line/05-free-fall.md',
+    exercise: 'fs-id1168325780878(b)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5531,
+    key: '6.10',
+    sourcePrint: '6.09',
+    reason: 'the answer to Problem 77(b) prints 6.09 s; the rock takes √(2(250)/9.80) = 7.143 s to fall, the sound 250/335.0 = 0.746 s to arrive, and the tourist 0.300 s to react, which leaves 6.097 s, so the fill-in keys 6.10 at three significant figures',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/03-motion-along-a-straight-line/06-finding-velocity-and-displacement-from-acceleration.md',
+    exercise: 'fs-id1168054988599(a)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5532,
+    key: '-1.5',
+    sourcePrint: '1.5',
+    reason: 'the answer to Problem 81(a) prints 1.5 m/s² for the acceleration between 5.0 s and 11.0 s; the velocity the stem gives there, 16.0 − 1.5(t − 5.0), has the derivative −1.5, and the source\'s own part (b) integrates it as decreasing, so the fill-in for that interval keys −1.5',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/03-motion-along-a-straight-line/01-position-displacement-and-average-velocity.md',
+    exercise: 'fs-id1168327144875',
+    kind: 'solution',
+    erratum: 5536,
+    reason: 'Conceptual Question 1 asks for an example and says "Identify each quantity in your example specifically", and the source\'s sample gives the drive alone; the model answer carries that sample whole and adds three sentences that say what the distance traveled, the displacement, and the magnitude of the displacement are in it; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/03-motion-along-a-straight-line/05-free-fall.md',
+    exercise: 'fs-id1168328296713',
+    kind: 'solution',
+    erratum: 5537,
+    reason: 'the answer to Conceptual Question 21 ends its derivation "= −6(½gt²) = −6y"; its own expression for the fall on Earth is y = −½gt², so −6(½gt²) is 6y, and the model answer\'s last step says so; a Source note on the page says the step is not as printed',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/03-motion-along-a-straight-line/04-motion-with-constant-acceleration.md',
+    exercise: 'fs-id1168327145366(c)',
+    kind: 'solution',
+    erratum: 5538,
+    reason: 'the answer to Problem 53(c) works "½at² = 2.40 m/s² (12.0 s)² = 172.80 m", which drops the ½ it has just written (2.40 × 12.0² is 345.6); the model answer restores it, ½(2.40 m/s²)(12.0 s)² = 172.80 m; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/03-motion-along-a-straight-line/04-motion-with-constant-acceleration.md',
+    exercise: 'fs-id1168329462605(b)',
+    kind: 'solution',
+    erratum: 5539,
+    reason: 'the answer to Problem 55(b) lists as the knowns v = 30.0 cm/s and x = 1.80 cm alone, though the stem says the blood starts from rest and the source\'s sketch for part (a) lists the values at the start; the model answer adds v₀ = 0 cm/s and x₀ = 0 cm; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/03-motion-along-a-straight-line/04-motion-with-constant-acceleration.md',
+    exercise: 'fs-id1168329462605(c)',
+    kind: 'solution',
+    erratum: 5541,
+    reason: 'Problem 55(c) asks for the unknown, how the equation was chosen, the steps, and a check of the units, and the source answers "a = 250 cm/s², t = 0.12 s" alone; the model answer keeps the two results, the time as 0.120 s at the three figures of the data, and adds what the stem asks for: v² = v₀² + 2a(x − x₀) gives (30.0 cm/s)²/(2 × 1.80 cm) = 250 cm/s², and v = v₀ + at gives 30.0/250 = 0.120 s; a Source note on the page says the working was added',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md',
+    exercise: 'fs-id1168055478200(b)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5533,
+    key: '7.9\\times10^{-8}',
+    sourcePrint: '7.8 × 10⁻⁸',
+    reason: 'the answer to Additional Problem 89(b) prints 7.8 × 10⁻⁸ s; the electron leaves the region at √((4.0 × 10⁵)² + 2(6.0 × 10¹²)(0.050)) = 8.718 × 10⁵ m/s, and (8.718 − 4.0) × 10⁵/(6.0 × 10¹²) = 7.86 × 10⁻⁸ s, so the fill-in keys 7.9 × 10⁻⁸ at two significant figures',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md',
+    exercise: 'fs-id1168055388728(c)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5534,
+    key: '2880',
+    sourcePrint: '2874.28',
+    reason: 'the answer to Additional Problem 103(c) prints 2874.28 m/s², worked from the two speeds already rounded to 5.42 m/s and 4.64 m/s; unrounded, (5.4222 + 4.6433)/(3.50 × 10⁻³) = 2875.8 m/s², which is 2880 at three significant figures, so the fill-in keys 2880',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md',
+    exercise: 'fs-id1168055309639(c)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5535,
+    key: '33.4',
+    sourcePrint: '−33.3',
+    reason: 'the answer to Additional Problem 109(c) prints −33.3 m for a distance; the fall from 75.0 m takes 3.912 s, and 75.0 − 4.90(2.912)² = 33.4 m is what is left for its last second, so the fill-in keys 33.4',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -3688,6 +3773,7 @@ export function readModule(xml) {
 
 /* ---- page side ------------------------------------------------------------ */
 
+const SOURCE_NOTE_PARAGRAPH = /^[ \t]*\*Source note:\*[^\n]*(?:\n(?![ \t]*(?:\n|===))[^\n]+)*/m;
 export function pageItems(markdown) {
   const items = [];
   // The source image each item is bound to ("the figure above"), by which a
@@ -3758,6 +3844,10 @@ export function pageItems(markdown) {
       // part only: the checkpoints repeat its words, and counting them twice
       // would distort phraseCoverage against the source solution.
       model: normalizeWhitespace(sc.inner.split(/^[ \t]*===CHECKS===[ \t]*$/m)[0]),
+      // …and the same without its `*Source note:*` paragraphs, where it has
+      // one: the page's own words about the answer, read apart in a Physics
+      // unit (`judgeKeyedUnit`; 3.2's two, December 24, 2026).
+      ...(SOURCE_NOTE_PARAGRAPH.test(sc.inner) ? { unnoted: normalizeWhitespace(sc.inner.split(/^[ \t]*===CHECKS===[ \t]*$/m)[0].replace(new RegExp(SOURCE_NOTE_PARAGRAPH.source, 'gm'), ' ')) } : {}),
       // The images the model answer shows, by file stem: a drawing the
       // source answers with is confirmed by the page showing that image.
       figures: [...sc.inner.matchAll(/\{\{<\s*mediafigure\b[^>]*?\bsrc="([^"]*)"/g)].map((match) => match[1].split('/').pop()),
@@ -4686,11 +4776,14 @@ export function keyNumeral(answer) {
  * sign on its number, however either side spaces it: the source's space made
  * the minus an operator, the page's `4.0\hat{i}-3.0\hat{j}` a negative
  * number, and a faithful answer read as a change (University Physics Volume
- * 1's Chapter 2, printed 85; December 24, 2026).
+ * 1's Chapter 2, printed 85; December 24, 2026). A minus that follows a
+ * relation has nothing to be taken from, so it is its number's sign too,
+ * however it is spaced ("a = − 9.8", the source's minus set as text: 3.5's
+ * printed 69(a)).
  */
 export function changedNumbers(model, answer) {
   const component = /((?:\\hat\s*\{\s*(?:\\mathbf\s*\{\s*)?(?:\\[ij]math|[ijk])\s*\}?\s*\}|(?<![a-zA-Z])[ijk]\s*\^)\s*)[−–-]\s*(?=\d)/g;
-  const signed = (text) => String(text ?? '').replace(component, '$1 −');
+  const signed = (text) => String(text ?? '').replace(component, '$1 −').replace(/([=≈<>≤≥]\s*)[−–-]\s+(?=\d)/g, '$1−');
   const read = (text) => printedNumerals(text).filter((numeral) => /\./.test(numeral.printed) || numeral.mantissa.toString().length + Math.max(0, numeral.exponent) >= 2);
   const source = read(signed(answer));
   const page = read(texAsText(signed(model)));
@@ -6686,7 +6779,7 @@ export function optionsNamedThrough(aliases, answer, options) {
 export function judgeKeyedSortbins(item, units, { aliases = [] } = {}) {
   const labels = item.items.map((entry) => entry.label);
   const sorted = sortedExercise(item.question, units, { type: 'sortbins', labels });
-  if (!sorted) return null;
+  if (!sorted) return judgeSortedLetters(item, units, labels);
   const exercise = { id: sorted.group, group: sorted.group };
   if (!sorted.parts.some((unit) => unit.keyed)) {
     return { status: 'unkeyed-unit', exercise, detail: `source ${sorted.group} prints no answer, and this book renders only keyed exercises — remove the item` };
@@ -6714,6 +6807,45 @@ export function judgeKeyedSortbins(item, units, { aliases = [] } = {}) {
   return problems.length
     ? { status: 'key-differs', exercise, detail: `sortbins sorts source ${sorted.group}: ${problems.join('; ')}` }
     : { status: 'confirmed', exercise };
+}
+
+/**
+ * A sortbins of the letters a Physics exercise's parts list (keyed-units.mjs
+ * `sortedLetters`; Physics 1's printed 3.47: "(c) At which times is it zero?
+ * (d) At which times is it negative?", answered "zero at t_e and t_h" and
+ * "negative at t_i, t_j, t_k, t_l"), or null. Each printed list is held whole:
+ * every letter it names is a label in the bin of its word, and that bin holds
+ * no other. A bin no list names is the page's own reading, told to the checker
+ * by name (`several`) and held only to what another part says in passing ("has
+ * the greatest positive value at t_a": a is positive). A letter in no list may
+ * be left out.
+ */
+function judgeSortedLetters(item, units, labels) {
+  const found = units.filter((unit) => unit.measured !== undefined).map((unit) => ({ unit, read: sortedLetters(unit, item.question, { labels, bins: item.bins }) })).filter(({ read }) => read);
+  if (!found.length) return null;
+  const group = found[0].unit.group;
+  const parts = found.filter(({ unit }) => unit.group === group);
+  const exercise = { id: group, group };
+  const binOf = (letter) => item.items.find((entry) => entry.label === letter)?.bin;
+  const inBin = (index) => item.items.filter((entry) => entry.bin === index).map((entry) => entry.label);
+  const problems = parts.flatMap(({ unit, read }) => {
+    const said = `source ${unit.id} answers ${JSON.stringify(unit.answer)}`;
+    const extra = inBin(read.bin).filter((label) => !read.letters.includes(label));
+    return [
+      ...read.letters.filter((letter) => binOf(letter) !== read.bin).map((letter) => (binOf(letter) === undefined ? `${said}, and ${letter} is not a label` : `label ${JSON.stringify(letter)} is in bin ${JSON.stringify(item.bins[binOf(letter)])}, but ${said}`)),
+      ...(extra.length ? [`bin ${JSON.stringify(item.bins[read.bin])} holds ${extra.join(', ')}, and ${said}`] : []),
+    ];
+  });
+  for (const unit of units.filter((other) => other.group === group)) {
+    const read = listedLetters(unit);
+    if (!read || read.word) continue;
+    const named = item.bins.findIndex((bin) => ` ${foldedPlain(read.says)} `.includes(` ${foldedPlain(bin)} `));
+    if (named === -1) continue;
+    for (const letter of read.letters) if (binOf(letter) !== undefined && binOf(letter) !== named) problems.push(`label ${JSON.stringify(letter)} is in bin ${JSON.stringify(item.bins[binOf(letter)])}, but source ${unit.id} answers ${JSON.stringify(unit.answer)}`);
+  }
+  if (problems.length) return { status: 'key-differs', exercise, detail: `sortbins sorts the letters source ${group} lists: ${problems.join('; ')}` };
+  const own = item.bins.map((bin, index) => ({ bin, index })).filter(({ index }) => !parts.some(({ read }) => read.bin === index));
+  return { status: 'confirmed', exercise, ...(own.length ? { several: `sortbins keys ${own.map(({ bin, index }) => `${JSON.stringify(bin)} for ${inBin(index).join(', ')}`).join(' and ')}, which source ${group} prints in no list` } : {}) };
 }
 
 /** The sets of quantum numbers an answer prints after letter labels ("x. 4 0 0 ½, y. …"), as `{ label, canon }`; [] when it labels none. */
@@ -7439,6 +7571,13 @@ function gradedAlike(source, key, options) {
   return verdict(source, source) === 'correct' && verdict(key, key) === 'correct' ? 'differs' : 'unread';
 }
 
+/** An expression's TeX without the unit printed after it, where that is the unit its closing asks (`closingMeasure`). */
+function withoutUnit(tex, asked) {
+  const match = asked ? /^(.*\S)\s+((?:\\text\s*\{[^{}]*\}|[A-Za-zµ]+(?:\s*\/\s*[A-Za-z]+)?)(?:\s*\^\s*(?:\{[^{}]*\}|\d))?)$/.exec(String(tex).trim()) : null;
+  const unit = match ? leadingUnit(match[2]) : null;
+  return unit && !String(unit.rest ?? '').trim() && unit.unit === asked ? match[1] : tex;
+}
+
 /** The closing of the `dimension` row: "Enter the dimension of $v$ as a product of powers of L, M, and T." */
 const DIMENSION_ASK = /\bdimensions? of\b.*\bproduct of powers of L, M, and T\b/i;
 /** The members of a text-in's `|` list (a fill-in's `;;` list is `acceptedKeys`). */
@@ -7471,6 +7610,27 @@ function judgePrefixName(item, unit, exercise) {
   if (printed.length && named.every((name) => printed.includes(name)) && printed.every((name) => named.includes(name))) return { status: 'confirmed', exercise };
   return { status: 'key-differs', exercise, detail: `textin keys ${named.map((name) => JSON.stringify(name)).join(' and accepts ')}, and source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}, whose prefix is ${printed.join(' or ') || 'one the gate cannot read'}` };
 }
+
+/**
+ * The one of several values of one symbol that belongs to the time a closing
+ * names: "Determine the object's velocities at $t$ = 1.0 s and $t$ = 6.0 s."
+ * is answered "v = −7.0 cm/s, v = −1.0 cm/s", the nth time taking the nth
+ * value (Chapter 3's review, December 24, 2026). The times are those of the
+ * sentence before the closing; the values, those under one symbol, a starting
+ * value (v₀) and the working's steps aside. Otherwise the list as it came.
+ */
+function byMoment(list, question, closing) {
+  const [moment, ...more] = timesNamed(closing);
+  if (moment === undefined || more.length || list.length < 2) return list;
+  const before = String(question).slice(0, String(question).lastIndexOf(closing));
+  const times = timesNamed(before.split(/(?<=[.?!])\s+(?=[A-Z])/).filter((sentence) => sentence.trim()).at(-1));
+  const results = list.filter((entry) => !entry.step && entry.label && !/_\{?0/.test(entry.label));
+  if (times.length < 2 || !times.includes(moment) || results.length !== times.length || new Set(results.map((entry) => entry.label)).size !== 1) return list;
+  return [results[times.indexOf(moment)]];
+}
+
+/** What a closing asks that has a size and no sign: "Enter the height in meters." (A position, a displacement, and a velocity have one.) */
+const UNSIGNED_ASK = /\bEnter the (?:(?!and\b)[a-z]+ ){0,3}?(?:height|distance|depth|length|speed|magnitude|duration|time)\b/i;
 
 /**
  * A fill-in on a Physics unit (`unit.measured`; Physics 1 gate rulings,
@@ -7533,7 +7693,15 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
       }
       if (!quantities.some((entry) => entry.kind === 'expression')) return uncompared(`it prints no ${listed.kind === 'vector' ? 'vector in unit vectors' : 'point'} the gate can read`);
     } else {
-      const own = byName(final);
+      // Vectors the source names and the stem does not ("What are the car's
+      // position vectors at these two times?", answered x⃗₁, x⃗₂: 3.1's printed
+      // 25(a)): the closing names one of the stem's times, and the nth time
+      // takes the nth vector.
+      const times = listed.kind === 'vector' ? timesNamed(item.question.slice(0, item.question.lastIndexOf(closing))) : [];
+      const moment = timesNamed(closing);
+      const byTime = final.length > 1 && times.length === final.length && moment.length === 1 && times.includes(moment[0]) && !final.some((entry) => namesSymbol(item.question, entry.label))
+        ? [final[times.indexOf(moment[0])]] : null;
+      const own = byTime ?? byName(final);
       const parts = (entry) => (entry.kind === 'point' ? entry.members.map((member) => member.numeral)
         : members.map((_, at) => vectorComponent(entry, at)));
       const alike = (printed, member) => sameNumeral(printed, member) || (footer ? atOtherFigures(printed, member, figures) : figures !== null && sameNumeral(roundedTo(printed, figures), member));
@@ -7588,25 +7756,32 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
     return footer ? otherFigures(numeral.printed) : { status: 'confirmed', exercise };
   }
   if (!key || (!quantities.some((entry) => ['number', 'vector', 'point'].includes(entry.kind)) && quantities.length)) {
+    // "How many times higher …?", answered "y′ = −6y": the size of the multiple.
+    const multiple = key ? timesAsked(quantities.filter((entry) => !entry.step).at(-1) ?? {}, closing) : null;
+    if (multiple) return sameNumeral(multiple, key) ? { status: 'confirmed', exercise } : differs(`${keys}, and ${answers}: ${quantities.at(-1).tex}`);
     const expressions = quantities.filter((entry) => entry.tex && /[A-Za-z\\\d]/.test(entry.tex) && !/(?<![\\A-Za-z{_])[A-Za-z]{3,}/.test(entry.tex));
     if (!expressions.length) return uncompared('it prints no expression the gate can read');
     // A closing that names one symbol holds the item to that symbol's equation.
     const named = expressions.filter((entry) => namesSymbol(closing, entry.label));
     const own = named.length ? named : expressions;
     const options = { mode: item.mode, ...graderOptionsFor(file) };
-    const readings = own.map((entry) => ({ entry, verdict: gradedAlike(entry.tex, item.answer, options) }));
+    // (The unit printed after a function, "−6t m/s", is the closing's, not a factor: 3.2.)
+    const readings = own.map((entry) => ({ entry, verdict: gradedAlike(withoutUnit(entry.tex, asked), item.answer, options) }));
     const equal = readings.filter(({ verdict }) => verdict === 'equal');
     if (equal.length) {
       const labels = [...new Set(own.map((entry) => entry.label))];
       return { status: 'confirmed', exercise, ...(labels.length > 1 ? { several: `${keys}, the expression source ${unit.id} gives ${equal[0].entry.label ?? 'one quantity'}, under a closing that does not name it; the source gives one to each of ${labels.map((label) => label ?? 'an unnamed quantity').join(', ')}` } : {}) };
     }
     const unread = readings.filter(({ verdict }) => verdict === 'unread');
+    // (A bare number under a closing that asks an expression is none.)
+    if (!unread.length && key && /\bas an? (?:expression|function)\b/i.test(closing)) return differs(`${keys} under a closing that asks an expression, and ${answers}`);
     // A number the source leaves as an expression ("2/3 m/s²") is its value rounded: not the grader's to equate.
     if (unread.length || key) return uncompared(unread.length ? `the grader cannot read ${JSON.stringify(unread[0].entry.tex)} against it` : `the source leaves the value as ${JSON.stringify(own.at(-1).tex)}`);
     return differs(`${keys}, which the grader does not equate with source ${unit.id}'s ${own.map((entry) => JSON.stringify(entry.tex)).join(' or ')}`);
   }
 
-  const { left, units: printedUnits } = askedMeasures(quantities, item.question);
+  const { left: narrowed, units: printedUnits } = askedMeasures(quantities, item.question);
+  const left = byMoment(narrowed, item.question, closing);
   if (printedUnits) {
     return differs(`${keys} under a closing that asks a value in ${unitPrint(asked)}, and ${answers}, with none in it${printedUnits.length ? ` (it prints ${printedUnits.map(unitPrint).join(', ')})` : ''}`);
   }
@@ -7619,6 +7794,9 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
   if (left.some((entry) => entry.point) && new Set(left.map((entry) => entry.label)).size > 1) {
     return differs(`${answers}, one pair of coordinates per point; the item's closing sentence must name the point it keys (${left.map((entry) => entry.label).join(', ')})`);
   }
+  // The source prints the size and the coordinate both ("y = −18.4 m … 18.4 m",
+  // 3.69(b)), and a key with the coordinate's sign confirmed against the second.
+  if (key.negative && key.mantissa !== 0n && UNSIGNED_ASK.test(closing)) return differs(`${keys}, a negative number, for what has a size and no sign (${JSON.stringify(closing)}); ${answers}`);
   const equal = left.filter((entry) => sameNumeral(entry.numeral, key));
   const same = equal.length || !footer ? equal : left.filter((entry) => atOtherFigures(entry.numeral, key, figures));
   const said = [...new Set(left.map((entry) => `${entry.label ? `${entry.label} = ` : ''}${entry.numeral.printed}${entry.unit ? ` ${unitPrint(entry.unit)}` : ''}${entry.direction ? ` ${entry.direction}` : ''}`))].join(', ');
@@ -7664,6 +7842,16 @@ function wordedMagnitude(reply, stem) {
   const kind = /^(?:the )?(sum|difference) of (?:the |their )?magnitudes$/i.exec(reply)?.[1].toLowerCase();
   if (!kind || names.length !== 2) return null;
   return kind === 'sum' ? names.join('+') : `\\left|${names.join('-')}\\right|`;
+}
+
+/** A multiple choice of the unit of one letter (keyed-units.mjs `letterUnits`; 3.79(a), one item per letter), held to the unit the source gives that letter, or null. */
+function judgeLetterUnit(item, unit, exercise) {
+  const letter = unitOfAsked(askedClosing(item.question));
+  const printed = letter ? letterUnits(unit.measured).get(letter) : undefined;
+  if (printed === undefined) return null;
+  const offered = item.options.filter((option) => symbolName(option) === printed).length;
+  if (offered === 1 && symbolName(item.answer) === printed) return { status: 'confirmed', exercise };
+  return { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}, which gives ${letter} the unit ${printed}${offered === 1 ? '' : ` — ${offered ? 'more than one' : 'none'} of the options`}; page keys ${JSON.stringify(item.answer)}` };
 }
 
 /** An item that asks one question of a stem answered by a list (keyed-units.mjs `listedReply`), held to that question's reply. */
@@ -7712,7 +7900,27 @@ function judgeWholeSelfcheck(item, unit, units, options) {
   return { status, exercise, whole: true, ...(swaps.length ? { swaps } : {}) };
 }
 
-export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = null, abbreviations = [], file = '' } = {}) {
+/** The symbols a model answer gives a number in a Physics list the source opens "Knowns:", and the source does not list ("v_0 = 0"). */
+function addedKnowns(model, unit) {
+  if (unit?.measured === undefined || !/^\s*Knowns\b/i.test(unit.answer ?? '')) return [];
+  const symbol = (tex) => tex.replace(/\\(?:text|mathrm)\s*|[{}\s$]/g, '');
+  const given = (text) => [...String(text ?? '').replace(/\$/g, ' ').matchAll(/((?:\\[A-Za-z]+\s*)?[A-Za-z](?:\s*_\s*(?:\{[^{}]*\}|\\text\s*\{[^{}]*\}|\w))?)\s*=\s*([−–-]?\s*\d[\d.,]*\d|[−–-]?\s*\d)/g)].map(([, tex, value]) => [symbol(tex), value]);
+  const listed = new Set(given(unit.measured).map(([name]) => name));
+  return given(model).filter(([name]) => !listed.has(name)).map(([name, value]) => `${name} = ${value}`);
+}
+
+/** Whether a text prints every word of another, in its order (`foldedPlain`). */
+function everyWordOf(answer, text) {
+  const said = foldedPlain(texAsText(text)).split(' ');
+  let at = 0;
+  return foldedPlain(answer).split(' ').filter(Boolean).every((word) => {
+    const found = said.indexOf(word, at);
+    at = found + 1;
+    return found !== -1;
+  });
+}
+
+export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = null, abbreviations = [], file = '', place = null } = {}) {
   if (!['multiplechoice', 'fillin', 'selfcheck', 'textin'].includes(linkedItem.type)) return null;
   // A link is not a word of the stem: the item is read without its targets.
   // A Greek letter set as math — "$\\pi$ bond", which the lint asks for
@@ -7736,12 +7944,29 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
   const unit = unitFor(greek(unlinked(withoutAppendixParenthesis(linkedItem.question))), units, item);
   if (!unit) return null;
   const exercise = { id: unit.id, group: unit.group };
+  // A `*Source note:*` in a Physics model answer is the page's, not the
+  // source's: the answer is read without it, and is then the source's whole
+  // (`everyWordOf`), since the note is no longer there to excuse a shortfall.
+  if (unit.keyed && unit.measured !== undefined && item.type === 'selfcheck' && item.unnoted !== undefined) {
+    const { unnoted, ...rest } = linkedItem;
+    const verdict = judgeKeyedUnit({ ...rest, model: unnoted }, units, { aliases, elements, abbreviations, file, place });
+    if (!verdict || !['confirmed', 'verbatim', 'reworded'].includes(verdict.status) || verdict.swaps?.length || everyWordOf(unit.answer, unnoted)) return verdict;
+    return { status: 'diverges', exercise, coverage: verdict.coverage ?? 0, detail: `the model answer, read without its Source note, does not carry every word of source ${unit.id} (${JSON.stringify(unit.answer.slice(0, 140))})` };
+  }
   if (!unit.keyed) {
     return { status: 'unkeyed-unit', exercise, detail: `source ${unit.id} prints no answer, and this book renders only keyed exercises — remove the item` };
+  }
+  if (unit.measured !== undefined && item.type === 'multiplechoice') {
+    const unitOf = judgeLetterUnit(item, unit, exercise);
+    if (unitOf) return unitOf;
   }
   if (unit.measured !== undefined && ['multiplechoice', 'fillin'].includes(item.type)) {
     const reply = listedReply(unit, item.question);
     if (reply !== null) return judgeListedReply(item, unit, reply, exercise, file);
+    // Every question printed on each item: the nth of them asks the nth ("What
+    // is the sign …? Of a positive velocity?", answered "Plus, minus", 3.3).
+    const replies = place && item.type === 'multiplechoice' && printsEveryQuestion(unit, item.question) ? listedReplies(unit).replies : null;
+    if (replies && replies.length === place.of) return judgeListedReply(item, unit, replies[place.at], exercise, file);
   }
   if (item.type === 'selfcheck') {
     const whole = judgeWholeSelfcheck(item, unit, units, { aliases, elements, abbreviations, file });
@@ -9405,12 +9630,42 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
 const PROOF_ANSWER_RE = /^\W*proof\W*$/i;
 /** … or only says that answers vary. */
 const VARIES_ONLY_RE = /^\W*(?:the )?answers? (?:may|will) vary\W*$/i;
-/** A stem that asks for one example of many: "Give a specific example of …". */
-const ASKS_FOR_AN_EXAMPLE_RE = /\bgive an? (?:[a-z]+ )?example of\b/i;
+/** A stem that asks for one example of many: "Give a specific example of …", "Give an example in which …" (3.3). */
+const ASKS_FOR_AN_EXAMPLE_RE = /\bgive an? (?:[a-z]+ )?example (?:of|in which|where|that)\b/i;
 
 /** A stem that asks for an estimate the source answers with one of many: "A reasonable estimate might be …". */
 const ASKS_FOR_AN_ESTIMATE_RE = /\bestimate\b/i;
 const ONE_ESTIMATE_RE = /^\W*(?:a|one) reasonable (?:estimate|guess)\b/i;
+
+/** A derivation as the characters it prints, in order: no space, brace, or stop. */
+const symbolPrint = (text) => String(text ?? '')
+  .replace(/\\(?:left|right|displaystyle|[dt]?frac(?![A-Za-z])|text|mathrm|[,;:! ])/g, '').replace(/\^\s*\{?\s*(?:'|\\prime|′)\s*\}?/g, "'")
+  .replace(/′/g, "'").replace(/[−–]/g, '-').replace(/[\s${}^_*;,.]/g, '');
+/** The least share of a derivation's characters its model answer keeps, both ways. */
+const DERIVATION_FLOOR = 0.95;
+/**
+ * What a model answer changes in a derivation the source prints in symbols
+ * (Conceptual Question 3.21: "v = v₀ − gt = −gt; …"), as `[[source, page], …]`
+ * — each the whole side of its equation — or null where the two are not one
+ * derivation. The word measure reads "gt" and "g t" as different words, and
+ * reads no sign.
+ */
+function symbolChanges(model, measured) {
+  const [a, b] = [symbolPrint(measured), symbolPrint(model)];
+  if ((a.match(/=/g) ?? []).length < 3 || !b || a.length * b.length > 4e6) return null;
+  const lcs = Array.from({ length: a.length + 1 }, () => new Uint16Array(b.length + 1));
+  for (let i = a.length - 1; i >= 0; i -= 1) for (let j = b.length - 1; j >= 0; j -= 1) lcs[i][j] = a[i] === b[j] ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1]);
+  if ((2 * lcs[0][0]) / (a.length + b.length) < DERIVATION_FLOOR) return null;
+  const sideAt = (text, at) => text.slice(text.lastIndexOf('=', at - 1) + 1, text.indexOf('=', at) === -1 ? undefined : text.indexOf('=', at)).replace(/-/g, '−');
+  const changes = new Map();
+  for (let i = 0, j = 0; i < a.length || j < b.length;) {
+    if (i < a.length && j < b.length && a[i] === b[j]) { i += 1; j += 1; continue; }
+    const pair = [sideAt(a, i), sideAt(b, j)];
+    changes.set(pair.join('→'), pair);
+    if (j >= b.length || (i < a.length && lcs[i + 1][j] >= lcs[i][j + 1])) i += 1; else j += 1;
+  }
+  return [...changes.values()];
+}
 
 /**
  * Three Physics self-checks the word measure cannot read (the pilot,
@@ -9428,14 +9683,18 @@ function physicsSelfcheck(item, unit, judged) {
       : { status: 'diverges', coverage: 0, detail: `source ${unit.id} answers only "proof", and the model answer is no argument (${words.length} words) — write the argument the stem asks for` };
   }
   if (judged.status !== 'diverges') return null;
+  const derivation = symbolChanges(item.model, unit.measured);
+  if (derivation) return { status: 'reworded', coverage: judged.coverage, ...(derivation.length ? { swaps: derivation } : {}), detail: 'a derivation in symbols, read by the characters it prints' };
   if (VARIES_ONLY_RE.test(unit.answer)) return { status: 'unkeyed' };
   const estimate = ASKS_FOR_AN_ESTIMATE_RE.test(item.question) && ONE_ESTIMATE_RE.test(unit.answer);
   if (!(ASKS_FOR_AN_EXAMPLE_RE.test(item.question) || estimate) || !/\bSample answer:/.test(item.model)) return null;
   const sample = String(item.model).replace(/^.*?\bSample answer:\s*/s, '');
   // (The word measure reads no letter standing alone: the $y$-axis is not the source's x-axis.)
   const symbols = (text) => [...new Set(texAsText(text).match(/(?<!\p{L})[B-Zb-z](?!\p{L})/gu) ?? [])].sort().join(' ');
+  // (What the page adds to the source's own example is said for the checker, or by its deviation: 3.1's three quantities.)
+  const added = estimate ? [] : addedSentences(sample, unit.answer, item.question);
   return sampleCarried(unit.answer, sample) && (estimate || symbols(sample) === symbols(unit.answer))
-    ? { status: 'reworded', coverage: judged.coverage, ...sampleChanges(unit.answer, item.model), detail: `a ${estimate ? 'reasonable estimate' : '"give an example of" exercise'}: the source's ${estimate ? 'estimate' : 'example'} carried whole as the sample in the model answer` }
+    ? { status: 'reworded', coverage: judged.coverage, ...sampleChanges(unit.answer, item.model), ...(added.length ? { addedSentences: added } : {}), detail: `a ${estimate ? 'reasonable estimate' : '"give an example of" exercise'}: the source's ${estimate ? 'estimate' : 'example'} carried whole as the sample in the model answer` }
     : { status: 'diverges', coverage: judged.coverage, detail: `the sample after "Sample answer:" does not carry the ${estimate ? 'estimate' : 'example'} source ${unit.id} gives (${JSON.stringify(unit.answer.slice(0, 140))})` };
 }
 
@@ -9671,7 +9930,16 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
   // comparing its key — a multiple choice they call `prose-key` — was read as
   // no part of it. One they tie to a worked example is that example's.)
   const readAs = ({ exercise, status }) => (exercise && (!['prose-key', 'unkeyed', 'figure', 'symbolic'].includes(status) || !units?.some((unit) => (unit.group ?? unit.id) === exercise.id)) ? exercise.id : null);
-  for (const item of pageItems(pageMarkdown)) {
+  const onPage = pageItems(pageMarkdown);
+  const listing = (units ?? []).filter((unit) => listedReplies(unit));
+  /** An item's place among the page's multiple choices that print every question of one stem answered by a list, `{ at, of }`, or null. */
+  const placeOf = (item) => {
+    const unit = item.type === 'multiplechoice' ? listing.find((own) => printsEveryQuestion(own, item.question)) : null;
+    if (!unit) return null;
+    const alike = onPage.filter((other) => other.type === 'multiplechoice' && printsEveryQuestion(unit, other.question));
+    return { at: alike.indexOf(item), of: alike.length };
+  };
+  for (const item of onPage) {
     const where = `${section.localPath}:${item.line}`;
     const row = { item, exercise: null };
     rows.push(row);
@@ -9680,7 +9948,11 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
     // `judgeSortbins`'s table reading below.
     let keyedVerdict = !units ? null
       : item.type === 'sortbins' ? judgeKeyedSortbins(item, units, { aliases })
-        : judgeKeyedUnit(item, units, { aliases, elements, abbreviations, file: section.localPath });
+        : judgeKeyedUnit(item, units, { aliases, elements, abbreviations, file: section.localPath, place: placeOf(item) });
+    // A known the page adds to the source's list is the page's own, as an added
+    // sentence is: listed for the checker, or disclosed (3.4's printed 55(b)).
+    const knowns = keyedVerdict && item.type === 'selfcheck' ? addedKnowns(item.unnoted ?? item.model, (units ?? []).find((unit) => unit.id === keyedVerdict.exercise?.id)) : [];
+    if (knowns.length) keyedVerdict.addedSentences = [...(keyedVerdict.addedSentences ?? []), `Knowns: ${knowns.join(', ')}`];
     if (keyedVerdict?.besideEquation && !equated.has(keyedVerdict.exercise.id)) {
       keyedVerdict = { status: 'diverges', exercise: keyedVerdict.exercise, detail: `the self-check shows the drawing of ${keyedVerdict.exercise.id} without its equation, and no equation text-in on this page keys that part's equation` };
     }
@@ -10207,6 +10479,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url
   const repositoryRoot = process.cwd();
   const result = checkCorpus(repositoryRoot, { contentRoot, verbose, register: writeRegister ? 'ignore' : 'check' });
   const { confirmed, failures, notes, skipped, sectionsSkipped } = result;
+  // A run that matched nothing has checked nothing: it is no pass, and prints no tick.
+  if (!sectionsSkipped && !Object.keys(skipped).length && !result.pagesRead.length && !failures.length) {
+    console.error(`✖ source-key cross-check: ${contentRoot} holds no mapped page this gate reads, so nothing was checked — give a content directory or a mapped page's path`);
+    process.exit(2);
+  }
   if (writeRegister) {
     const rows = writeDataRegister(repositoryRoot, result.differences, result.pagesRead);
     console.log(`✓ wrote ${DATA_REGISTER}: ${rows} key(s) that differ from the source’s print by the atomic masses behind them`);

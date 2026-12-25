@@ -128,6 +128,8 @@ import { LINK_LINTS, LINK_LINTS_ON } from './chemistry-links.mjs';
 import { DISPLAY_SIGN_LINTS, DISPLAY_SIGN_LINTS_ON } from './chemistry-display-sign.mjs';
 import { SOURCE_NOTE_LINTS, SOURCE_NOTE_LINTS_ON } from './chemistry-source-note.mjs';
 import { PAGE_LINTS, PAGE_LINTS_ON } from './chemistry-page.mjs';
+import { closingUnitHits } from './physics-closing-unit.mjs';
+import { physicsPageFormHits } from './physics-page-form.mjs';
 import { runsOnPhysics } from './physics-rulings.mjs';
 import { physicsBoxHits } from './physics-boxes.mjs';
 import { runsOnReviewPage } from './physics-review-rulings.mjs';
@@ -1022,12 +1024,26 @@ export const STEM_POWER_UNIT = /\\times\s*10\s*\^\s*(?:\{[^{}]*\}|-?\d)\s*(?:\\ 
 export const STEM_NUMBER_UNIT = /\d(?:\{,\}\d)*\s*(?:\\ |\\,)\s*\\(?:text|mathrm)\s*\{(?!\s*(?:and|or|of|for|to|in)\b)/;
 
 /**
+ * A parenthesized coefficient with its unit that multiplies a variable:
+ * `(-3\ \text{m/s}^2)t^2` (Physics 1's Check Your Understanding 3.2). It is
+ * part of an expression, and its unit cannot leave the math. A unit vector
+ * after the parenthesis is no variable: `(2.0\ \text{km})\hat{\mathbf{i}}`
+ * is a value with its direction.
+ */
+const COEFFICIENT_UNIT = /(?:\left\s*)?\(\s*[+\-−]?\s*[\d.]+(?:\{,\}\d+)*\s*(?:\\ |\\,)\s*\\(?:text|mathrm)\s*\{[^{}]*\}(?:\s*\^\s*(?:\{[^{}]*\}|-?\d))?\s*(?:\\right\s*)?\)(?=\s*(?:[A-Za-z]|\\(?:alpha|beta|gamma|delta|theta|phi|omega|tau|lambda|mu|rho)(?![A-Za-z])))/g;
+/** `STEM_NUMBER_UNIT` on a span without such coefficients: a value set with its unit inside a stem's math. */
+export const stemValueUnit = (tex) => STEM_NUMBER_UNIT.test(String(tex).replace(COEFFICIENT_UNIT, ' '));
+
+/**
  * Is this inline math nothing but a symbol set equal to a value with its
  * unit — `q = -2.9\ \text{kJ}`, `T_\text{i} = 248\ {}^\circ\text{C}`? In
  * running text that is the symbol in math and the value and unit in prose
  * (`$q$ = −2.9 kJ`), body and stem alike (Derek, November 14, 2026).
  * Arithmetic stays math: a fraction, a product, a relation between two
  * quantities (`1\ \text{ppm} = 10^{3}\ \text{ppb}`), a formula in words.
+ * So does an equation between numbers, whatever signs or bars are about
+ * them: `\lvert -0.75\rvert\ \text{km} = 0.75\ \text{km}` gives no symbol
+ * a value (Physics 1's Example 3.1).
  */
 export function symbolValueUnit(tex) {
   const sides = String(tex).split('=');
@@ -1036,6 +1052,8 @@ export function symbolValueUnit(tex) {
   if (!left || /^[\d+\-−(]|\\t?frac|\\times|\\div|\\cdot/.test(left) || STEM_NUMBER_UNIT.test(left)) return false;
   // A symbol, not a quantity named in words ("percent yield = …").
   if (/^\\(?:text|mathrm)\s*\{/.test(left) || /^\\%/.test(left)) return false;
+  // …and a symbol has a letter of its own: bars, units, and spaces are none.
+  if (!/[A-Za-zΑ-Ωα-ω]/.test(left.replace(/\\(?:text|mathrm)\s*\{[^{}]*\}|\\(?:left|right|[lr]?vert|[lr]Vert|bigl?|bigr|[,;:! ])/g, ' '))) return false;
   const value = /^[+\-−]?\d[\d.]*(?:\{,\}\d+)*\s*(?:\\times\s*10\s*\^\s*(?:\{[^{}]*\}|-?\d)\s*)?(?:\\ |\\,)\s*(.+)$/.exec(right);
   if (!value) return false;
   const unit = value[1];
@@ -1827,7 +1845,7 @@ export function lintLeaks(src, filename = '') {
     for (const span of mathSpans(src, { maskCode: true })) {
       const texStart = span.index + (span.display ? 2 : 1);
       for (const hit of italicDescriptiveSubscripts(span.tex, { initial: chemistry })) {
-        err(texStart + hit.index, `\`${hit.written}\` in \`$${span.tex.slice(0, 40)}$\` is an italic subscript — "final" and "initial" are words, and a descriptive subscript is upright: \`${hit.upright}\` (an index a sum runs over stays italic)`);
+        err(texStart + hit.index, `\`${hit.written}\` in \`$${span.tex.slice(0, 40)}$\` is an italic subscript — "final" and "initial" are words, and a descriptive subscript is upright: \`${hit.upright}\` (an index a sum runs over stays italic; a letter that names a point on a graph is a label, and upright too, with every other letter of its row: \`$t_\\text{a}$\` … \`$t_\\text{f}$\`)`);
       }
     }
     if (chemistry) {
@@ -1911,8 +1929,14 @@ export function lintLeaks(src, filename = '') {
       ...[...text.matchAll(/<small>[\s\S]*?<\/small>/g)].map((match) => ({ what: 'the footer', index: match.index, words: match[0] })),
       ...sourceNotes.map((match) => ({ what: 'a Source note', index: match.index, words: match[0] })),
     ];
+    // A note inside the item's own model answer is read when the learner
+    // reveals it, with the rubric beside it: it is part of the reveal
+    // (Physics 1 Section 3.2, December 24, 2026). In another item's model
+    // answer, or in the open page, it is read before the item is answered.
+    const revealedWith = (item, index) => index > item.index && index < item.end;
     for (const { what, index, words } of said) {
       for (const { item, clause } of clauses) {
+        if (revealedWith(item, index)) continue;
         if (isWordRun(clause, words)) {
           err(index, `${what} repeats ${JSON.stringify(clause)}, a point of the rubric of ${labelOf('selfcheck', item.params)} — it is read on the page the item is answered on; say THAT the answer differs from the source's, or where the item is, never what the answer is`);
         }
@@ -2092,7 +2116,7 @@ export function lintLeaks(src, filename = '') {
         const unit = STEM_POWER_UNIT.exec(span[1]);
         if (unit) {
           err(item.index, `${labelOf(item.kind, item.params)}: the stem's math \`${span[1].slice(0, 50)}\` sets a unit after its power of ten inside the math — close the math before the unit: \`$1.00 \\times 10^{3}$ kg\``);
-        } else if (STEM_NUMBER_UNIT.test(span[1])) {
+        } else if (stemValueUnit(span[1])) {
           // The same for any value (chapter 5's ΔH): a symbol with its value
           // is the symbol in math and the value and unit in prose,
           // `$\Delta H^\circ$ = −314 kJ`, as `($d$ = 0.7134 g/mL)`.
@@ -2130,6 +2154,11 @@ export function lintLeaks(src, filename = '') {
     // A Chapter Review page's own form, and its landing's bullet (physics-review.mjs).
     for (const lint of Object.values(REVIEW_LINTS)) for (const hit of lint(text, items, filename)) err(hit.index, hit.message);
   }
+
+  // Physics: a closing names a quotient or product unit by its symbol (physics-closing-unit.mjs).
+  if (physics) for (const hit of closingUnitHits(items)) err(hit.index, hit.message);
+  // …and five forms the Chapter 3 readings asked for (physics-page-form.mjs).
+  if (physics) for (const hit of physicsPageFormHits(text, items, filename)) err(hit.index, hit.message);
 
   // The titled box (every book), and Physics' box counts and value of g (physics-boxes.mjs).
   for (const hit of physicsBoxHits(text, items, filename)) err(hit.index, hit.message);

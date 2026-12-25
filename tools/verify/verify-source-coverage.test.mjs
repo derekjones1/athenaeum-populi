@@ -255,6 +255,19 @@ test('the CLI rejects an unknown flag with exit code 2', () => {
   assert.match(run.stderr, /usage: node tools\/verify\/verify-source-coverage\.mjs/);
 });
 
+test('the CLI reads one page by its path, and a path that matches nothing is no pass', () => {
+  const run = (target) => spawnSync(process.execPath, [TOOL, target], { cwd: repositoryRoot, encoding: 'utf8' });
+  for (const nowhere of ['content/nowhere', 'content/physical-sciences/physics-1/_index.md', 'README.md']) {
+    const { status, stdout, stderr } = run(nowhere);
+    assert.equal(status, 2, nowhere);
+    assert.match(stderr, /holds no mapped page this gate reads, so nothing was checked/);
+    assert.doesNotMatch(stdout, /✓/);
+  }
+  const page = 'content/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors.md';
+  if (!existsSync(path.join(repositoryRoot, 'sources/openstax/osbooks-university-physics-bundle/modules'))) return;
+  for (const target of [page, `./${page}`]) assert.match(run(target).stdout, /✓ source-exercise coverage: [1-9]\d* of [1-9]\d* source exercises rendered/, target);
+});
+
 /* ---- Chemistry 2e: keyed-only, lettered parts, Check Your Learning ---------- */
 
 // A Chemistry exercise: lettered parts are paragraphs, and only the odd

@@ -25008,6 +25008,249 @@
       "status": "correct-local-source-defect",
       "errataEntry": 5527,
       "rationale": "The pound is 0.4536 kg to four figures, printed 0.4539. The stem and keys are kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/05-free-fall.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58286",
+      "sourceElementIds": [
+        "fs-id1168327989884",
+        "fs-id1168327930574"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5531,
+      "rationale": "The data give 6.097 s for the time the tourist has, printed 6.09 from rounded times and labeled as the time to reach the ground. The fill-in keys 6.10, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/06-finding-velocity-and-displacement-from-acceleration.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58287",
+      "sourceElementIds": [
+        "fs-id1168057418955",
+        "fs-id1168055121299"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5532,
+      "rationale": "The velocity on the second interval decreases, so the acceleration is −1.5 m/s², printed +1.5. The fill-in keys −1.5, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58287",
+      "sourceElementIds": [
+        "fs-id1168055120320",
+        "fs-id1168055302556"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5533,
+      "rationale": "The time is 7.86 × 10⁻⁸ s, printed 7.8 from a rounded velocity. The fill-in keys 7.9 × 10⁻⁸, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58287",
+      "sourceElementIds": [
+        "fs-id1168057522470",
+        "fs-id1168055309415"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5534,
+      "rationale": "Unrounded the acceleration is 2875.8 m/s², printed 2874.28 from rounded speeds. The fill-in keys 2880, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58287",
+      "sourceElementIds": [
+        "fs-id1168055309644",
+        "fs-id1168055273685"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5535,
+      "rationale": "The distance in the last second is 33.4 m, printed −33.3. The fill-in keys 33.4, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/01-position-displacement-and-average-velocity.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58282",
+      "sourceElementIds": [
+        "fs-id1168329137112",
+        "fs-id1168326857976"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5536,
+      "rationale": "The sample answer does not identify the quantities the stem asks for. Three sentences are added to the model answer, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/05-free-fall.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58286",
+      "sourceElementIds": [
+        "fs-id1168328200254",
+        "fs-id1168328070568"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5537,
+      "rationale": "The last step is 6y, printed −6y. Corrected in the model answer, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/04-motion-with-constant-acceleration.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58285",
+      "sourceElementIds": [
+        "fs-id1168327145370",
+        "fs-id1168327145388"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5538,
+      "rationale": "The working drops the ½ its result includes. Restored in the model answer, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/04-motion-with-constant-acceleration.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58285",
+      "sourceElementIds": [
+        "fs-id1168329462609",
+        "fs-id1168329325657"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5539,
+      "rationale": "The knowns omit v₀ = 0 and x₀ = 0. Added to the model answer, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/02-instantaneous-velocity-and-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58283",
+      "sourceElementIds": [
+        "fs-id1168329124574",
+        "fs-id1168329105566"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5540,
+      "rationale": "Time can be negative; the “no” holds for a motion that begins at t = 0. The answer is kept, with a note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/04-motion-with-constant-acceleration.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58285",
+      "sourceElementIds": [
+        "fs-id1168329462609",
+        "fs-id1168329325657"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5541,
+      "rationale": "The answer gives two values where the stem asks for the working. Added to the model answer, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/02-instantaneous-velocity-and-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58283",
+      "sourceElementIds": [
+        "fs-id1168329070697"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5542,
+      "rationale": "24.6 m/s is 55 mi/h, printed 56. Corrected, with a note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/01-position-displacement-and-average-velocity.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58282",
+      "sourceElementIds": [
+        "fs-id1168329400870"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5543,
+      "rationale": "Average velocity does not require constant acceleration. The condition is removed, with a note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/02-instantaneous-velocity-and-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58283",
+      "sourceElementIds": [
+        "fs-id1168326795408"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5544,
+      "rationale": "A zero of the velocity need not be a maximum or minimum of the position. The sentence is corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/03-average-and-instantaneous-acceleration.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58284",
+      "sourceElementIds": [
+        "fs-id1168327944154"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5545,
+      "rationale": "A zero of the acceleration need not be a maximum or minimum of the velocity. The sentence is corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/03-average-and-instantaneous-acceleration.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58284",
+      "sourceElementIds": [
+        "fs-id1168328194532"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5546,
+      "rationale": "Negative acceleration is not deceleration. The parenthesis is left out, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/04-motion-with-constant-acceleration.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58285",
+      "sourceElementIds": [
+        "fs-id1168326966417"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5547,
+      "rationale": "A distance is added to the stopping distance, printed “time”. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/04-motion-with-constant-acceleration.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58285",
+      "sourceElementIds": [
+        "fs-id1168329284875",
+        "fs-id1168326827792"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5548,
+      "rationale": "The time is put in without its unit. Supplied, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/05-free-fall.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58286",
+      "sourceElementIds": [
+        "fs-id1168328364214"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5549,
+      "rationale": "g is a magnitude; the sign belongs to the acceleration. The step is corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/02-instantaneous-velocity-and-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58283",
+      "sourceElementIds": [
+        "fs-id1168329150787"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5557,
+      "rationale": "The Strategy of the example on instantaneous and average velocity refers, for the average velocity, to the equation for instantaneous speed. The reference names the equation the solution uses, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/06-finding-velocity-and-displacement-from-acceleration.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58287",
+      "sourceElementIds": [
+        "fs-id1168055146576"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5580,
+      "rationale": "The display of part (d) of the motorboat example carries leftover letters and the unit m/s^s. The display is set as its working reads, with a Source note and a footer clause. Decided December 24, 2026."
     }
   ]
 }

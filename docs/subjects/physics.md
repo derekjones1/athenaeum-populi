@@ -8,7 +8,7 @@ carries no mark is one of those, and Derek may change it. A line that says
 **Recommended** is a proposal waiting for him, listed under "Open, for Derek";
 the pages follow it meanwhile. The pilot's five were decided on December 23,
 2026, and the readiness scan's two and the ten of Chapters 2 and 1 on
-December 24, 2026; none is open. A
+December 24, 2026; Chapter 3's are open. A
 chapter is run from `docs/briefs/physics/run.md`.
 
 `docs/authoring-playbook.md` is the shared core. Physics is the second
@@ -283,8 +283,8 @@ Chemistry's shape rows (`chemistry.md`, "Shape rows") are taken by name:
 rows below are this book's own. Each was probed on the real grader
 (`tools/verify/probe-answer.mjs`) and stands on a page of Chapter 2 — seven
 rows were ruled in the run that finished the chapter, December 24, 2026 — or,
-the last five, of Chapter 1 (December 24, 2026), but `function-of-time`, which was ruled from a survey of the book's keyed answers
-on December 24, 2026 and meets its first page in Chapter 3.
+the last seven, of Chapter 1 (five) and Chapter 3 (two), but `function-of-time`, which was ruled from a survey of the book's keyed answers
+and stands on Sections 3.2 and 3.6 and the Chapter 3 Review.
 
 | Row | The keyed answer is | Built as |
 |---|---|---|
@@ -293,8 +293,8 @@ on December 24, 2026 and meets its first page in Chapter 3.
 | `magnitude-and-direction` | a magnitude and an angle ("5.83 cm, 211°"; "30.8 m, 35.7° west of north") | one `fillin` per quantity, the magnitude first; the angle's closing pins the reference the source's first print uses, or, for a bare angle, the one the stem's words and the section give ("Stems, closings, and displays"). Under "use a graphical method" the keys are the next row's |
 | `graphical-method` | numbers, under a stem that says to use a graphical method, or a ruler and a protractor | "Answers measured on a drawing", below |
 | `compass-components` | components named by compass direction ("3.8 km east, 3.2 km north") | one `fillin` each, the closing naming which ("Enter the displacement to the east, in kilometers.") |
-| `symbolic` | an expression in the stem's own letters | a `fillin` with no `answerForm` unless the stem asks a form; the closing names the letters and what they stand for where the stem does not ("Enter the distance in terms of $v_0$, $a$, and $t$."; "Enter the maximum magnitude of the resultant in terms of the magnitudes $A$ and $B$."). Where the closing names a unit, a unit typed after the right expression is `unit`; a letter of the key or of the question's math is never read as a unit, so `mg m` against `mg` is `incorrect`, and so is `mg N` where the stem calls a force $N$. |
-| `function-of-time` | a function of time, or of a place | one `fillin` with no `answerForm`. Scalar closing: "Enter the velocity $v(t)$ in meters per second, as an expression in $t$." Vector closing: "Enter the velocity $\vec{\mathbf{v}}(t)$ as a vector, in meters per second, with its components as expressions in $t$." Add "with $t$ in seconds" only where the stem does not give the variable's unit, and ", with exact coefficients" where a coefficient is a fraction that does not end. The key holds a printed coefficient as printed, an exact result at the datum's figures where its decimal ends and as a fraction where it does not, and a letter as printed. A coefficient that must be rounded is not keyed inside a function: the closing prints the form and each rounded coefficient is its own `fillin` under `sig-figs`. The `answerDisplay` is the function in parentheses with its unit, `$(10t - 12t^2)\ \text{m/s}$`; one term needs no parentheses. A function that stands only in the working of a printed answer is not asked. Where a sine or a cosine, a sign, or a phase is free, the closing prints the form (`$x(t) = A\cos(\omega t)$`), since the grader marks `2\sin(0.52t)` wrong against `2\cos(0.52t)`. |
+| `symbolic` | an expression in the stem's own letters | a `fillin` with no `answerForm` unless the stem asks a form; the closing names the letters and what they stand for where the stem does not ("Enter the distance in terms of $v_0$, $a$, and $t$."; "Enter the maximum magnitude of the resultant in terms of the magnitudes $A$ and $B$."). Where the closing names a unit, a unit typed after the right expression is `unit`; a letter of the key or of the question's math is never read as a unit, so `mg m` against `mg` is `incorrect`, and so is `mg N` where the stem calls a force $N$. **The closing names the unit wherever the stem fixes one** ("Enter the velocity at time $t_0$ in m/s, in terms of $A$, $B$, and $t_0$, with exact coefficients."): without it the right expression typed with its unit is `incorrect`. The display takes no unit where the letters carry their own (3.6's $A$ and $B$). **An answer the source gives at a named instant is keyed there**, in that instant's letter ($t_0$), though the stem asks for a function (open, for Derek). |
+| `function-of-time` | a function of time, or of a place | one `fillin` with no `answerForm`. Scalar closing: "Enter the velocity $v(t)$ in m/s, as an expression in $t$." Vector closing: "Enter the velocity $\vec{\mathbf{v}}(t)$ as a vector, in m/s, with its components as expressions in $t$." Add "with $t$ in seconds" only where the stem does not give the variable's unit, and ", with exact coefficients" where a coefficient is a fraction that does not end. The key holds a printed coefficient as printed, an exact result at the datum's figures where its decimal ends and as a fraction where it does not, and a letter as printed. A coefficient that must be rounded is not keyed inside a function: the closing prints the form and each rounded coefficient is its own `fillin` under `sig-figs`. The `answerDisplay` is the function in parentheses with its unit, `$(10t - 12t^2)\ \text{m/s}$`; one term needs no parentheses. A function that stands only in the working of a printed answer is not asked. Where a sine or a cosine, a sign, or a phase is free, the closing prints the form (`$x(t) = A\cos(\omega t)$`), since the grader marks `2\sin(0.52t)` wrong against `2\cos(0.52t)`. An answer given in pieces with one value each (3.6's acceleration) is one number `fillin` per interval, each closing with its interval ("Enter the acceleration between $t$ = 5.0 s and $t$ = 11.0 s in m/s²."). |
 | `point` | a point with measured coordinates ("$P_1$(2.165 m, 1.250 m)") | one `fillin` per coordinate, each naming the point and the axis: a pair is not measured coordinate by coordinate (lint: `sig-figs` on a pair key is refused) |
 | `polar-coordinates` | a point's polar coordinates ("$A(2\sqrt{5}$ m, $1.647\pi)$") | one `fillin` per coordinate. The radial coordinate is a measured number in its unit, at the data's figures, whatever radical the source prints. The angle is entered in radians as a decimal, at the figures (c) below gives the angle in degrees, under `sig-figs:<n> last-digit:<k> decimal`: "Enter the angle coordinate of point $A$ in radians, as a decimal, measured counterclockwise from the positive $x$-axis, between 0 and $2\pi$." k is `0`, and `1` **only where the angle rounded in degrees at its own figures converts one unit away**: 296.6° gives 5.177 against the key 5.176, so `1`; 135.0° gives 2.356 exactly, so `0`. The display is the key with its unit, alone (`$5.176\ \text{rad}$`): "(or $1.648\pi$)" would join two unequal numbers. A multiple of π typed there is `form`, so the closing says "as a decimal" |
 | `proof` | "proof" | a `selfcheck` whose model answer is the argument (`calculus.md`, the proof rulings), written for the page where the source prints only the word, with a footer clause |
@@ -309,7 +309,9 @@ on December 24, 2026 and meets its first page in Chapter 3.
 | `dimension` | a dimension ("LT⁻¹", "ML²T⁻²") | a `fillin` with no `answerForm`, keyed in bare capitals, `LT^{-1}`, display `$\text{LT}^{-1}$`; closing "Enter the dimension of $v$ as a product of powers of L, M, and T." — never "or as 1". Above the page's first such item, once: `*To enter a dimension, type capital letters with their powers, as in ML^-3 or M/L^3. A dimensionless quantity has dimension 1.*` — an example that is no item's key. A dimensionless answer is keyed `L^{0}` with `accept="1"`. `L/T` and `T^{-1}L` are correct; a lower-case answer is told to use capitals. "Is the equation dimensionally consistent?" is a `multiplechoice` of Yes and No per part, each stem printing its own equation |
 | `prefixed-quantity` | a quantity restated with a metric prefix ("957 ks") | a `textin` closing "Enter the name of the prefix." keyed with the name (`kilo`), then in a `followup` a `fillin` closing "Enter the time in kiloseconds." **A prefix's or a unit's symbol is never a `textin` key or `accept`** (the text grader folds case: m and M, p and P). A symbol or a unit name typed for the prefix is told "Enter the name of the prefix alone." |
 | `one-figure-percent` | a percent uncertainty, or an uncertainty, of one figure ("1%", "±2 mm Hg") | a `fillin` under `sig-figs:1 last-digit:0` closing "Enter the percent uncertainty as a number, without the percent sign, to one significant figure." — the figure count is said, the one place this book says it, because the section teaches that an uncertainty has one (decided December 24, 2026, Derek: without it 1.6 for 2 is refused with no reason a learner could find). A response that combines percents as a root of squares (5 for the keyed 7, Section 1.6) is `incorrect`, with the hint to the section's rule of adding them: the book never teaches the root of squares (decided December 24, 2026, Derek). A print of more figures for the same value ("1.00%") is figures only. Where a rounded intermediate gives another key, the closing says which to use |
-| `dimension-and-unit` | a dimension and its SI unit, per part | the `dimension` fill-in, then a `multiplechoice` of the exercise's own units, the options in one order on every part, each asking once ("What is the SI unit of …?") |
+| `dimension-and-unit` | a dimension and its SI unit, per part | the `dimension` fill-in, then a `multiplechoice` of the exercise's own units, the options in one order on every part, each asking once ("What is the SI unit of …?"). A question that asks only the units of letters is the choice alone, one per letter ("What is the unit of $A$?") |
+| `multiple-of-g` | an acceleration as a multiple of $g$ ("11.1g") | ONE `fillin` keyed with the bare number under `sig-figs:<n> last-digit:0`, closing "Enter the average acceleration in multiples of $g$."; the display is `$11.1g$`. `11.1g` typed is `unit`; the value in m/s² is `incorrect`, with a sentence that says a multiple of g is asked. A stem that also names m/s² where the source answers only in $g$ is asked in $g$ alone, and the footer says so |
+| `sorted-times` | lettered times of a graph listed by the sign of a quantity there ("e, h"; "i, j, k, l") | ONE `sortbins` for the parts together, the bins the signs, the labels the graph's bare letters in its order; the question ends "Sort each lettered time by the sign of the acceleration there." **A sort that leaves out a part says so in its question** ("The time labeled d is left out."), not in the footer alone |
 
 What the grader does with a `vector` item, against `\langle -5.0,-3.0\rangle`
 under `sig-figs:2 last-digit:0`:
@@ -343,6 +345,7 @@ grader gives no unit reading, and `(10-4t) m/s` is `incorrect`.
 | `10-4t`, `10.0-4.00t`, `2(5-2t)`, `v(t)=10-4t` | `10-4t` | `correct` (a coefficient's figures are not marked) |
 | `(10-4t) m/s`, `10-4t m/s`, `(10-4t) kg` | `10-4t` | `unit` (any SI unit, right or wrong, as after a number) |
 | `(10-5t) m/s`, `10m/s-4tm/s^2` | `10-4t` | `incorrect` |
+| `-6t m/s`, `(-6 m/s^2)t` | `-6t` | `unit` (a coefficient in parentheses may carry its own unit; not in a vector) |
 | `1.67t^3` | `\frac{5}{3}t^{3}` | `incorrect` (so the closing says "with exact coefficients") |
 | `8ti+6t^2k` | `\langle 8.0t,0,6.0t^{2}\rangle` | `correct` |
 | `(8ti+6t^2k) m/s` | the same | `unit` |
@@ -421,6 +424,17 @@ delivery driver's 134 km and 0.1 km on the castaway's 7.3 km.
   no it answers. A later item whose answer only repeats an earlier one (49
   after −49) is not that and stands in the open. The footer names nothing
   the follow-up hides.
+- **A `selfcheck` that repeats the stem of the choice above it closes "Give
+  the reason for your answer."**, its last sentence, word for word (lint: no
+  other added sentence passes), and the footer names it: without it the
+  rubric wants a reason the stem never asks for.
+- **A part that points back ("at these times", "at this same time") keeps the
+  source's words and has the values after them**: without the words the item
+  pairs with its sibling part at the source gate.
+- **A stem that asks for the working** ("show your steps", "discuss how you
+  chose the equation") takes, after its fill-in, a `selfcheck` in a
+  `followup` with the stem whole and the source's working completed. A
+  working value no question asks has no item ("The gates", the register).
 - **Where the stem says "Explain" and the source's answer explains nothing,
   the explanation is not asked** ("Decided", 3): "Explain." is left out, and
   the footer says so once. No `selfcheck` is written whose model answer
@@ -431,6 +445,19 @@ delivery driver's 134 km and 0.1 km on the castaway's 7.3 km.
 - **A closing has one order: quantity, unit, place or form, reference,
   range.** "Enter the direction angle in degrees, measured counterclockwise
   from the positive $x$-axis, between $0^\circ$ and $360^\circ$."
+- **A quotient or product unit in a closing is its symbol** — "in m/s", "in
+  m/s²", "in km/h" — and one named unit is spelled out (lint: "<unit> per
+  <unit>").
+- **The positive direction of a signed answer is said one way: "with upward as
+  the positive direction"** (lint: "as positive" in any other wording).
+- **A downward velocity the source prints positive is asked as a size: "Enter
+  the magnitude of the velocity in m/s."** No Source note; the footer says
+  that the source's answer prints no direction (open, for Derek).
+- **A reading that makes an item solvable goes in its stem, not in a note
+  after it**, as a sentence after the source's own: which kilometer took
+  which time (Review Problem 91), which passing of the window the 1.30 s ends
+  at (Problem 101). A Source note then says what is wrong and that the
+  sentence was added.
 - **An angle's reference is one the section has.** A compass problem says
   "measured north of east"; a section with an $x$-axis, "measured
   counterclockwise from the positive $x$-axis"; Section 2.1, which has no
@@ -453,6 +480,14 @@ delivery driver's 134 km and 0.1 km on the castaway's 7.3 km.
   that sentence's clauses.
 - **An exact zero is a count**: `0` under `whole-number`, its display with
   the unit (`$0\ \text{m}$`).
+- **The bar of an average is `\overline`**: `$\overline{v}$` (lint: `\bar`).
+- **A function's value is whole in math**: `$x(1.0\ \text{s})$`, never
+  `$x$(1.0 s)`.
+- **A lettered time or point of a graph is upright, `$t_\text{a}$`**, all
+  letters alike (lint: an italic `f` or `i` only).
+- **A display that a phone (390 px) cuts so that the part in view reads as
+  complete is broken into rows**, the result on its own row ("= −44." with
+  the rest out of sight). A row visibly cut in mid-symbol scrolls and stays.
 - **A hint that sends the learner to the direction-angle rule adds "and give
   the angle in the range the question names"**, since the body teaches a
   negative angle in the fourth quadrant.
@@ -490,7 +525,20 @@ this book adds four:
   figure, the key keeps two: −1.3 where the components' places give −1, −34
   km where a 5° climb gives −3 × 10¹. The one-figure answer typed is `form`,
   never `incorrect`. The blind solver counted each of these keys at one
-  figure and flagged it; the footer's figures clause covers them.
+  figure and flagged it; the footer's figures clause covers them. **So does a
+  one-figure datum beside two-figure data** ($t$ = 5 s with 30 m/s gives 180
+  m/s; a 0.3-m jump gives 0.49 s) (open, for Derek).
+- **(e), the exception: a measured key whose unrounded value is a whole number
+  of one digit takes `answerForm="decimal"`** — −1 km from 3 km and 2 km, 2 m/s
+  from $10 - 4t$ at 2 s — so that `-6` and `-6.0` are both correct, `-3-3` is
+  `form`, and `-6 m/s` is `unit`. `sig-figs:1` refuses the honest `-6.0`, and
+  `whole-number` stays for counts (open, for Derek).
+- **A tie, and a value that rounds twice across a boundary, are keyed under
+  `last-digit:0` with the other rounding in `accept`**: 525 is `530` with
+  `accept="520"`, −8.225 is `-8.23` with `-8.22`, 0.4949 is `0.49` with `0.50`
+  (0.495 on the way), 59.47 is `59` with `60`. Without the member the value at
+  one more figure is `incorrect`: 0.495, and the source's own 59.5. Never
+  `last-digit:1`, against Chemistry's rule for a tie: it takes 540 too.
 - **A printed negative angle is keyed negative.** Where the source prints a
   direction as a negative angle (−63.5°), the key is that angle and the
   closing gives its range ("measured counterclockwise from the positive
@@ -498,14 +546,15 @@ this book adds four:
   key to the print's sign.
 - **`last-digit:1` is never set on a vector.** It would loosen every
   component, and a response wrong in one component by a unit in the last
-  place would pass. Where one component's print stands at a tie, the vector
-  is one `fillin` per component and only that component takes `last-digit:1`.
+  place would pass. Where one component needs an allowance or stands at a
+  tie, the vector is one `fillin` per component and only that component takes
+  its `last-digit:1` or its `accept`.
 
 `last-digit` is `0` where every datum is in the stem or the figure. It is `1`
 on a key that corrects the source's own misrounding by one unit, so that the
 source's print is still right (3.291 for the printed 3.290), once the print is
-seen to grade so; `polar-coordinates` and `graphical-method` have their own
-rules above.
+seen to grade so (6.10 for the printed 6.09); `polar-coordinates` and
+`graphical-method` have their own rules above.
 
 **A key that differs from the print only in its figures is not a correction
 (decided December 23, 2026, Derek):** it takes no Source note, no erratum, and
@@ -570,6 +619,15 @@ only that the answer is wrong.
 - **The key is computed with 9.80**, whatever value the source's working used.
 - Worked examples and body text keep the value the source prints, and Section
   3.5's sentence is transcribed as printed.
+- **$g$ is a magnitude and stays positive**; the sign written in front of it
+  gives the direction. A body sentence that calls $g$ negative is corrected,
+  with a Source note (3.5's problem-solving strategy).
+- **The Moon's $g$ is printed four ways in this book**: 1.67 m/s² in 3.5
+  (m58286), 1.62 and 1.67 in 5.4 (m58298), 1.6 in the text and 1.62 in an
+  answer of 13.2 (m58346), and 1.63 in 15.6 (m58366). NASA gives 1.62. An item
+  keeps the value its stem prints; 1.67 in a body sentence or a caption stays
+  as printed, with Section 3.5's note. The values readings of Chapters 5, 13,
+  and 15 list each.
 - **A print the source worked with 9.81 is not a correction**: a key that
   differs from it in the last digit for that reason alone takes no Source note
   and no erratum. No case is known: the keyed solutions that show their
@@ -625,6 +683,19 @@ only that the answer is wrong.
   where a figure comes between, it opens by naming what it corrects** ("The
   paragraph above the photograph says that…"): under a figure a bare note
   reads as a correction of the caption (three notes of Sections 1.1 and 1.2).
+- **A Source note about a model answer stands inside it, after the source's
+  words; a note about a stem stands outside, after the item** (lint: a note
+  after a `selfcheck` or a `followup` that speaks of its answer). This
+  replaces `chemistry.md`'s place for it: outside, it is read before the item
+  is answered, or while its `followup` is still hidden. No note tells an
+  unanswered item's answer or its knowns.
+- **A value in a `followup`'s model answer that the exercise's own fill-in
+  keys is printed at the key's figures**, or followed by "(173 m to three
+  significant figures)" (lint).
+- **A stem that prints one speed in two units that do not agree keeps both**;
+  the key is worked from the SI value, and a Source note says that the two are
+  not the same speed and which one the graded answer uses (3.4's 26.8 m/s and
+  100 km/h).
 - **A worked order-of-magnitude estimate keeps the source's rounded steps
   (decided December 24, 2026, Derek)** (Example 1.6): rounding at each step is the method the section teaches, so
   `chemistry.md`'s rule against carrying a rounded value is not applied to it.
@@ -706,7 +777,7 @@ key, and one phrase per kind of item. A footer that prints a text item's
 answer or a member of its `accept` is a lint error
 (`tools/lint/footer-text-key.mjs`); the fix-check reader still reads for a
 key said in other words. **Counts are words below ten and digits
-from 10.** The clauses both pilot pages carry, each where the page has the
+from 10** (lint). The clauses both pilot pages carry, each where the page has the
 thing:
 
 | The page has | The clause says |
@@ -714,8 +785,12 @@ thing:
 | boxed equations | how many, kept in boxes ("its nine boxed equations kept in boxes"); for one, "its boxed equation kept in a box" (lint) |
 | worked examples | how many, set as prose, with the parts the source titles |
 | keyed exercises | how many of each set, carried as how many items of each kind; how many without a printed answer are omitted |
-| Check Your Understanding items | how many, as how many items, at their source positions, without their label, the printed answers serving as the keys |
+| Check Your Understanding items | how many, as how many items, at their source positions, without their label, "their printed answers serving as the keys rather than appearing as text" |
 | added closings | a sentence added after each FILL-IN stem naming what to enter |
+| a question or a sentence added to another kind of item | which items, and what it does: "a question added to each of the two multiple-choice items on units naming the constant it asks about"; "a sentence asking for the reason added to that self-check’s stem" |
+| a sentence added to a stem to settle its reading | each, by its exercise and what it says, with no value that is a key |
+| a size asked for a printed direction | "the magnitude alone asked for …, where the source’s answers print no direction" |
+| a sort that leaves out a part | the parts joined, and the one left out |
 | divided exercises | one item per question or per quantity, and what each stem keeps |
 | "Explain" left out | the questions whose printed answers give no explanation |
 | a `followup` | the further item appears once the one before it is answered correctly, and any change of source order, naming nothing it hides |
@@ -765,8 +840,20 @@ book's rows.
 a figure: a sketched graph, a free-body diagram, a vector construction.
 Chemistry's `drawing` row is the form (`chemistry.md`, "Shape rows": a
 `selfcheck` whose model answer shows the source's answer figure with its
-description, the rubric naming what the drawing must show). The pilot met no
-such answer. An exercise that asks for a construction and is keyed with
+description, the rubric naming what the drawing must show). Six stand on
+Sections 3.2, 3.3, and 3.4:
+
+- **The model answer is the source's answer figure, its description, and a
+  sentence or two that give what the drawing shows**: each level with its
+  interval where the graph has a scale, the shape in relationships where it
+  has none. No interval is graded on its own (open, for Derek).
+- **The answer figure is checked against the stem's graph before it is
+  shown.** Where the two differ, a Source note inside the model answer gives
+  what the stem's graph gives (3.3's level drawn at −0.1 for −0.13).
+- **"The following graph" becomes "the … graph in the figure above"**, and the
+  graph stands directly above the item.
+
+An exercise that asks for a construction and is keyed with
 numbers is the `graphical-method` row, not this one, and "Illustrate your
 solution by graphing" is left out of a stem whose source answer shows no
 graph, with a footer clause.
@@ -774,8 +861,8 @@ graph, with a footer clause.
 ## The Chapter Review page
 
 The last page of each chapter, `chapter-review.md`, titled "Chapter N Review"
-(decided December 23, 2026, Derek; built December 24, 2026; Chapters 1 and
-2 have theirs). It holds the chapter's Key Equations as one table and every keyed
+(decided December 23, 2026, Derek; built December 24, 2026; Chapters 1 to
+3 have theirs). It holds the chapter's Key Equations as one table and every keyed
 Additional and Challenge Problem in the source's order, as fill-ins wherever
 the answer can be typed (decided December 24, 2026, Derek).
 
@@ -815,6 +902,9 @@ the answer can be typed (decided December 24, 2026, Derek).
   row leaves out ($\theta_A = \tan^{-1}(A_y/A_x)$, Chapter 2, with no
   condition on the quadrant): the table is the source's summary, and no answer
   depends on a row.
+- **A hint that names a key equation uses a name no other row of the table
+  can be taken for**: "velocity from acceleration" stands in two rows of
+  Chapter 3's.
 - **A wide row scrolls sideways inside the table (decided December 24, 2026,
   Derek)**, the site's form for every wide table; nothing passes the page's
   edge on a phone.
@@ -867,6 +957,13 @@ ending, the link register) and the helpers a gate takes them from; Physics
   own. **No lint knows that a key needs $g$**: an item that lacks the sentence
   is the checker's to find. No gate compares a page's boxes with the module's
   notes: that is the checker's too.
+- **`tools/lint/physics-closing-unit.mjs`** refuses a spelled-out quotient unit
+  in a closing, and **`tools/lint/physics-page-form.mjs`** holds five forms:
+  the bar of an average, the positive direction, a footer count from 10 up in
+  digits, a Source note inside the model answer it speaks of, and a
+  `followup`'s value at its fill-in's figures.
+- **A "List the knowns" rubric may hold a symbol and its value as a clause**
+  ("a = 2.40 m/s²"), one known to a clause.
 - **The vector typing line** is held on every numbered section and every
   Chapter Review page of the book: once, word for word, directly above the
   page's first vector item (`vector-typing-line`,
@@ -923,8 +1020,11 @@ ending, the link register) and the helpers a gate takes them from; Physics
   carries: v_1 = −18.9 m/s").
 - **Where the solution sets its working as a bare measure of the kind the
   question asks, coverage may ask for the working value.** A self-check that
-  prints the working clears it; the parent rules on the first case met (3.4's
-  `fs-id1168329462605` (c) is the first in the book's order).
+  prints the working clears it, where the stem asks for the working (3.4's
+  blood exercise). Any other is an entry of `WORKING_VALUES`
+  (`tools/verify/verify-source-coverage.mjs`) with its reason, and has no item
+  (3.5's 0.75 s, 3.1's "about Mach 2"); an entry fails when an item carries
+  the value or the source prints none such (open, for Derek).
 - **Lettered parts are paired by their own words and by what the source
   prints after the last part** (`sharedEnding`): a closing all the parts
   share, and the noun that follows a pair of parts ("the (a) initial and (b)
@@ -946,6 +1046,11 @@ ending, the link register) and the helpers a gate takes them from; Physics
   may be listed as unmatched, so nothing compares it; a radical or a multiple
   of π is read inside a point only; an Additional or Challenge Problem set on
   a section page is listed as unmatched, not failed.
+- **More of the same, from Chapter 3:** against a print of one figure the keys
+  gate cannot tell near values apart (0.45 passes the printed 0.5 s as 0.49
+  does), and it lists the keys of two like cases without saying which is
+  which; a `solution` entry in `DISCLOSED_DEVIATIONS` takes that model answer
+  out of the gate altogether, so the parent reads it.
 - A key written at other figures than its `sig-figs` declares (`22.20` under
   `sig-figs:3`) passes `npm run lint` and is refused by `verify-section`.
 
@@ -1001,9 +1106,13 @@ the rest of its module.
 
 | What | When |
 |---|---|
-| Units the source gates do not read: `d` for day, `mol`, the light-nanosecond, s/beat, mpg, "in.", "million km"; and "4.08 g", a multiple of gravity, read as grams by the keys gate (m58285) | at the values reading of the chapter that prints each; "g" at Chapter 3's |
+| Units the source gates do not read: `d` for day, `mol`, the light-nanosecond, s/beat, mpg, "in.", "million km" | at the values reading of the chapter that prints each |
+| The "Enlarge figure" link on a phone, for a drawing wider than the phone's column (342 px): today the link shows only on a file over 704 px or one the source scales down. `layouts/shortcodes/mediafigure.html` writes it for a `diagram` over 342 px, marked `data-narrow` when it is 704 px or less; `custom.css` hides a `data-narrow` link from 48rem up; the `shrunk` test in `tests/browser-check.spec.mjs` follows. 51 drawings on 12 pages of Physics, 436 in finished books (Biology 256, Chemistry 66, Anatomy and Physiology 57, Microbiology 57) | when Derek decides ("Open, for Derek", 11) |
+| A verdict that changes from run to run: three Elementary Algebra items and one Intermediate Algebra item (keys such as `-\frac{9}{a^5 b}`) grade the key with `\text{m/s}` typed after it `correct` in some runs and `incorrect` in others | at the next grader work |
+| `tools/verify/rebuild-ledger-results.py` stops on a results file named `3.review.json`: it reads `N.M` names only. A Chapter Review's results are merged from a folder of their own (`run.md` §5, step 6) | before the next Chapter Review, or as `run.md` says |
+| No gate reads body text or key terms against the source, so a corrected body sentence rests on its Source note and its erratum alone | no date; the fix-check reader and the errata verifier read each one |
 | The Knowledge Check quota, and whether the Additional and Challenge Problems feed the checks ("Decided", 7) | when block 1 is authored |
-| The footer reading of Chapters 1 to 4: every footer read whole for a key said in other words, a stated multiple-choice key or its distractor list, a figure file name that holds a key, a false place, and a count that is not the page's — what the lint cannot see and the three life-sciences books' second readers found (`docs/re-review/brief-footer-keys-reader.md`; `--choices` of `tools/lint/footer-text-key-report.mjs`). Derek, December 24, 2026: the life-sciences books first, the physics part when the first block is done | when block 1 is authored, before its Knowledge Check (`run.md`, step 11) |
+| The footer reading of Chapters 1 to 4: every footer read whole for a key said in other words, a stated multiple-choice key or its distractor list, a figure file name that holds a key, a false place, and a count that is not the page's — what the lint cannot see and the three life-sciences books' second readers found (`docs/re-review/brief-footer-keys-reader.md`; `--choices` of `tools/lint/footer-text-key-report.mjs`). Derek, December 24, 2026: the life-sciences books first, the physics part when the first block is done; Chapter 3's footers are in it, unread | when block 1 is authored, before its Knowledge Check (`run.md`, step 11) |
 | A ruling on Section 9.6's example, which says "From Appendix D" and uses 3.82 × 10⁸ m for the Moon's distance; Appendix D gives 0.384 million km (erratum 5447) | at Chapter 9's values reading |
 | The coefficients of a wave function; and an unfinished sum of two waves, which grades `correct` against the product key (16.5's Problem 101, 16.6's Problem 107, the chapter's Challenge Problem 147), with no form token that asks for the product | at Chapter 16's values reading |
 | The axe list in `tests/accessibility.spec.mjs` | with each Knowledge Check, and Section 2.4's route for the titled boxes; a Chapter Review page joins it by itself |
@@ -1052,7 +1161,7 @@ pilot had not met were probed on the grader. What a later run needs from it:
 - **A drawing is the answer of 31** (Chapters 3, 4, 5, and 16 hold 26 of
   them), and 124 keyed stems hold an image, most in Chapters 5, 6, 10, and
   12; eight of those stems speak of a graph, four of them in Chapter 3,
-  where the first `apfigure` of the book is drawn.
+  which needed no `apfigure`: no graded item there reads a value off a scale.
 - **One table stands in an exercise** (Chapter 12) and one in an example
   (Chapter 3); the other 43 are body tables.
 - **Scientific notation** is in 116 keyed answers, a percent in 24, radians
@@ -1065,13 +1174,65 @@ pilot had not met were probed on the grader. What a later run needs from it:
   Chapter 5 Additional Problem 83 (a power), 9.6 Problem 65, Chapter 9
   Additional Problem 90 (a sign), Chapter 16 Additional Problem 127 (0.15 for
   0.015), and 17 Problem 127 (two last digits). Each chapter's values reading
-  confirms its own and the run logs the erratum.
+  confirms its own and the run logs the erratum (3.6's is erratum 5532).
 
 ## Open, for Derek
 
-No question about this book is open. The one that stood here, on the three
-life-sciences books whose footers printed their text items' answers, was
-decided on December 24, 2026 — now, before the block — and done that day:
+Chapter 3 leaves thirteen questions. **The pages carry the recommended form of
+each.**
+
+1. **A one-figure whole-number key of a measured quantity** (−6 m/s, 1 km):
+   `decimal`, which takes `-6` and `-6.0`, or `sig-figs:1`, which refuses
+   `-6.0`? *Recommended: `decimal`.* ("The figures of a measured key", (e), the
+   exception)
+2. **Rule (e) extended to a one-figure datum beside two-figure data** (5 s
+   with 30 m/s): two figures keyed, where the blind solver counted one.
+   *Recommended: keep two*, as (e) already decides for a strict one-figure key.
+3. **A "sketch the graph" answer** stays a self-check that shows the source's
+   answer figure, with no graded item on an interval of it. *Recommended: as it
+   is*; a graded interval would ask what the source does not.
+4. **Section 3.4's Problem 47 (c) and (d) as one sort, with the time d left
+   out**: the graph is nearly level there and the source's answer names d in
+   neither list. *Recommended: as it is.* If d is ever sorted, it is
+   "positive".
+5. **A working value the source's answer prints and no question asks** (0.75 s,
+   "about Mach 2") stands in a register of the coverage gate, with no item.
+   *Recommended: as it is.* ("The gates")
+6. **Section 3.6's Problem 79 keyed at $t_0$**, in terms of $A$, $B$, and $t_0$,
+   where the stem asks how the velocity varies and the source answers at
+   $t_0$. *Recommended: as it is*, the source's own key.
+7. **A downward velocity the source prints positive** is asked as a magnitude
+   (Problems 71 (c), 103 (a), 107 (b)). *Recommended: as it is*; the
+   alternative corrects three keys for a sign their stems never fix.
+8. **Problem 101, impossible as the source tells it** (a ball cannot take
+   1.30 s to rise past a 2.00-m window), is kept, with the reading that gives
+   the source's answer in its stem and a Source note. *Recommended: keep*, over
+   leaving it out.
+9. **Sentences added to stems**: Problem 99 (the two final velocities), Problem
+   91 (which kilometer took which time), Conceptual Question 11 ("Consider
+   motion in one dimension."), Check Your Understanding 3.8 (the initial
+   position; the first of the two times), and "Give the reason for your
+   answer." *Recommended: as they stand*, each named in its footer.
+10. **World claims.** A false or dated one keeps the source's words and has a
+    note. Four have none: the landing's "from Tokyo to Kyoto" (that line is
+    planned to Osaka), the numbers of the Chelyabinsk exercise, the range of
+    $g$ over the Earth, and the spelling of the Verrazzano bridge.
+    *Recommended: leave the four*; the Chelyabinsk keys follow from the stem
+    as it is printed, and no key rests on the other three.
+11. **The "Enlarge figure" link on a phone** for drawings over 342 px, which
+    changes 436 figures of finished books. *Recommended: apply the patch in a
+    run of its own, with a render check of a sample of the 436.* Until then
+    the pages have the old link ("Owed, and when").
+12. **Problem 107 (b) accepts 60 beside its key 59**, and 60 is also "one
+    minute" in seconds, from the stem. *Recommended: keep it*; without it the
+    source's own 59.5 is marked wrong.
+13. **The Chapter Review's lead sentence promises key terms for every
+    section**, and Section 3.6, like 1.7, has none. *Recommended: leave the
+    template.*
+
+The question on the three life-sciences books whose footers printed their
+text items' answers was decided on December 24, 2026 — now, before the
+block — and done that day:
 5,286 places on 492 pages reworded, each clause naming its items by count,
 kind, and place, and `FOOTER_TEXT_KEY_OWED` empty. The three runs, and what
 each left for Derek with its recommendation (process bookkeeping in those

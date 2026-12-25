@@ -41,7 +41,11 @@ const PICTURE_NOUN = '(?:figure|table|diagram|image|micrograph|photo|photograph|
 // across it, 15.3's "the figure of the pupillary reflex pathways and the last
 // sentence of the paragraph just above the figure of the fiber tracts" bound
 // the fiber tracts (November 30, 2026).
-const PICTURE_NAME_ENDS = '\\b(?:paragraph|sentence|caption)s?\\b|\\b(?:the|this) (?:figure|photograph|photo|diagram|chart|graph|image|drawing|illustration|micrograph) of\\b';
+// …nor through the clause that says where the picture is: "the graph of
+// velocity versus time given in the figure above" (Physics 1's printed 3.47
+// (a), and 3.31, 3.33, 3.39) names "the figure above", not a picture of
+// "velocity versus time given in the figure".
+const PICTURE_NAME_ENDS = '\\b(?:paragraph|sentence|caption)s?\\b|\\b(?:the|this) (?:figure|photograph|photo|diagram|chart|graph|image|drawing|illustration|micrograph) of\\b|\\b(?:given|shown|pictured|displayed|drawn|plotted) (?:in|on) (?:the|this) (?:(?:same|following|preceding) )?' + PICTURE_NOUN;
 const NAMED_PICTURE_ABOVE = `|(?:the|this) (?:figure|photograph|photo|diagram|chart|graph|image|drawing|illustration|micrograph) of (?:(?!${PICTURE_NAME_ENDS})[^.?!;]){1,90}?,? above\\b`;
 export const CONTEXT_PHRASE_RE = new RegExp(
   '\\b(?:'

@@ -428,7 +428,9 @@ function tryBeforePage(repo, options, report) {
     return `${label(origin[item.line - 1])} ${item.type}${item.form ? ` (${item.form})` : ''}: ${short(outcomeAt(state, section.localPath, item.line), 150)} — ${exercise ? `paired with ${exercise}` : 'no keyed unit'}`;
   }), 10);
   report.list(state.failures.filter((entry) => !entry.line).map((entry) => `+ ${short(entry.detail.split('\n')[0], 200)}`), 3);
-  const judged = coverage(page, sourceExercises(xml, { scope: pageScope(section) }), { keyedOnly: KEYED_ONLY_BOOKS.includes(section.book) });
+  // (A key filed in DISCLOSED_DEVIATIONS carries the value it corrects, as on the page: `checkCoveragePage`.)
+  const corrected = DISCLOSED_DEVIATIONS.filter((entry) => entry.page === section.localPath);
+  const judged = coverage(page, sourceExercises(xml, { scope: pageScope(section) }), { keyedOnly: KEYED_ONLY_BOOKS.includes(section.book), corrected });
   const rows = judged.filter((row) => ['rendered', 'folded', 'graded-il'].includes(row.status));
   // A unit an item of the fragment reads as its own, still owed an item of its own kind.
   const partly = judged.filter((row) => row.status === 'missing' && row.detail);

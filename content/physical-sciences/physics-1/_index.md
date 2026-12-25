@@ -35,7 +35,8 @@ and sound.
 
 ## Chapters
 
-Units and Measurement and Vectors are published.
+Units and Measurement, Vectors, and Motion Along a Straight Line are
+published.
 
 ### Unit 1: Mechanics
 
@@ -44,15 +45,15 @@ Units and Measurement and Vectors are published.
   calculations, significant figures, and solving problems in physics.
 - **Vectors** — scalars and vectors, coordinate systems and components of a
   vector, the algebra of vectors, and products of vectors.
+- **Motion Along a Straight Line** — position, displacement, and average
+  velocity, instantaneous velocity and speed, average and instantaneous
+  acceleration, motion with constant acceleration, free fall, and finding
+  velocity and displacement from acceleration.
 
 ## Planned contents
 
 ### Unit 1: Mechanics
 
-- **Motion Along a Straight Line** — position, displacement, and average
-  velocity, instantaneous velocity and speed, average and instantaneous
-  acceleration, motion with constant acceleration, free fall, and finding
-  velocity and displacement from acceleration.
 - **Motion in Two and Three Dimensions** — displacement and velocity
   vectors, the acceleration vector, projectile motion, uniform and
   nonuniform circular motion, and relative motion in one and two dimensions.

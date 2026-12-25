@@ -306,12 +306,12 @@
       "authoringStatus": "in-progress",
       "upstreamChapters": 17,
       "upstreamSections": 99,
-      "localChapters": 2,
-      "mappedSections": 11,
+      "localChapters": 3,
+      "mappedSections": 17,
       "upstreamAppendices": 7,
       "mappedAppendices": 7,
       "upstreamReviews": 17,
-      "mappedReviews": 2,
+      "mappedReviews": 3,
       "units": [
         {
           "index": 1,
@@ -9651,6 +9651,60 @@
       "moduleId": "m58280",
       "sourceTitle": "Products of Vectors",
       "moduleSha256": "ea9ae700aa4a47517fda9ff985f9190bb0e4e809f07f66a96e80088b676f3803"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/01-position-displacement-and-average-velocity.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "3.1",
+      "moduleId": "m58282",
+      "sourceTitle": "Position, Displacement, and Average Velocity",
+      "moduleSha256": "9d10d89ac7fb5be90bf4b5eecac2d7ef39505069f934d4484983c93dd7edfeed"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/02-instantaneous-velocity-and-speed.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "3.2",
+      "moduleId": "m58283",
+      "sourceTitle": "Instantaneous Velocity and Speed",
+      "moduleSha256": "0562da89760c5d4b1ec572ae4dcdf3070694e11844925bb6213acb082e9793aa"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/03-average-and-instantaneous-acceleration.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "3.3",
+      "moduleId": "m58284",
+      "sourceTitle": "Average and Instantaneous Acceleration",
+      "moduleSha256": "3d37834eb4de95572cee22e1affc1cb31c8a0951372656dfaa9801d37e4b5d2a"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/04-motion-with-constant-acceleration.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "3.4",
+      "moduleId": "m58285",
+      "sourceTitle": "Motion with Constant Acceleration",
+      "moduleSha256": "4d039708193f8fe970115237fd4d9be9eb90fb378ac2ca91c95c900475862be6"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/05-free-fall.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "3.5",
+      "moduleId": "m58286",
+      "sourceTitle": "Free Fall",
+      "moduleSha256": "689fd2deb32bfee01caa034cb56d1ade8e508e1e46d2f2296b6dbcf6463317b1"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/06-finding-velocity-and-displacement-from-acceleration.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "3.6",
+      "moduleId": "m58287",
+      "sourceTitle": "Finding Velocity and Displacement from Acceleration",
+      "moduleSha256": "8527c255479c32030a5804c0524b8d7256050ac28e4ecd6df48ef826f80a6e45"
     }
   ],
   "appendices": [
@@ -9855,6 +9909,15 @@
       "moduleId": "m58280",
       "sourceTitle": "Vectors",
       "moduleSha256": "ea9ae700aa4a47517fda9ff985f9190bb0e4e809f07f66a96e80088b676f3803"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceChapter": "3",
+      "moduleId": "m58287",
+      "sourceTitle": "Motion Along a Straight Line",
+      "moduleSha256": "8527c255479c32030a5804c0524b8d7256050ac28e4ecd6df48ef826f80a6e45"
     }
   ]
 }

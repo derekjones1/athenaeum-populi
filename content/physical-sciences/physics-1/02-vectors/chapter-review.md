@@ -235,14 +235,14 @@ $$\vert(\vec{\mathbf{B}} \times \vec{\mathbf{C}}) \cdot \vec{\mathbf{A}}\vert = 
 The right side is the area of the base times the height, which is the volume of the parallelepiped.
 
 The sign depends on the order of the vectors. In the figure, $\vec{\mathbf{C}}$ points to the right and $\vec{\mathbf{B}}$ points back, so by the right-hand rule $\vec{\mathbf{B}} \times \vec{\mathbf{C}}$ points down, while $\vec{\mathbf{A}}$ points up from the base. Then $\cos\varphi$ is negative, and $(\vec{\mathbf{B}} \times \vec{\mathbf{C}}) \cdot \vec{\mathbf{A}}$ is the negative of the volume. The product in the other order, $(\vec{\mathbf{C}} \times \vec{\mathbf{B}}) \cdot \vec{\mathbf{A}}$, is the volume itself.
+
+*Source note:* the question keeps the source’s words. Its statement holds for the magnitude of the product, and this answer says which sign the product has for the vectors as they are drawn.
 ===CHECKS===
 the magnitude of the vector product is the area of the base
 the direction of the vector product is perpendicular to the base
 the height h of the parallelepiped is measured perpendicular to the base
 the area of the base times the height, which is the volume of the parallelepiped
 {{< /selfcheck >}}
-
-*Source note:* the question keeps the source’s words. Its statement holds for the magnitude of the product, and the model answer says which sign the product has for the vectors as they are drawn.
 
 ## Challenge problems
 

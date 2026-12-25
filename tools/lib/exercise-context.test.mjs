@@ -233,3 +233,13 @@ test('"using the <name> graph above" binds, the picture named between the articl
   assert.equal(read('Using the formula above, find the domain.'), null, 'a formula is no page block');
   assert.equal(read('Using the values in the problem, sketch a graph above the axis.'), null, 'a sentence that only mentions a graph');
 });
+
+// Physics 1's printed 3.47(a), 3.31, 3.33, and 3.39: the picture named is "the
+// figure above", not one of "velocity versus time given in the figure".
+test('a picture\'s name ends at the clause that says where the picture is', () => {
+  const phrase = (question) => referencesContext({ kind: 'selfcheck', params: { question } })?.phrase;
+  assert.equal(phrase('Sketch a graph of acceleration versus time corresponding to the graph of velocity versus time given in the figure above.'), 'in the figure');
+  assert.equal(phrase('Sketch the velocity for the graph of position versus time shown in the figure above.'), 'in the figure');
+  assert.equal(phrase('Read the graph of velocity versus time above.'), 'the graph of velocity versus time above');
+  assert.equal(phrase('Look at the figure of ethanol drawn in zigzag above.'), 'the figure of ethanol drawn in zigzag above', 'a manner of drawing is part of the name');
+});

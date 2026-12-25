@@ -88,7 +88,7 @@
  * the exercise must still be unrendered by any item of its own, and every
  * page question the entry names must still be on the page.
  *
- * Usage: node tools/verify/verify-source-coverage.mjs [content-root] [--min-covered N] [--verbose] [--json]
+ * Usage: node tools/verify/verify-source-coverage.mjs [content-root | page.md] [--min-covered N] [--verbose] [--json]
  *
  *   content-root   default content/life-health-sciences
  *   --min-covered  fail unless the covered count is EXACTLY N (the ratchet
@@ -123,7 +123,7 @@ import { nuclearEquations } from '../../assets/js/lib/text/check-nuclear.mjs';
 import { mathSpans, shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
-  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, alternativeVectors, askedMeasures, closingMeasure, componentAsked, measuredQuantities, namesSymbol, owedMeasures, exactCoordinate, listedReplies, listedReplyAt, prefixOf, symbolName, partBySigns, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, answerDimensions, dimensionOf, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, sharedEnding, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unletteredFirstPart, unlinked,
+  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, alternativeVectors, askedMeasures, closingMeasure, componentAsked, measuredQuantities, namesSymbol, owedMeasures, sameMeasure, exactCoordinate, letterUnits, listedReplies, listedReplyAt, prefixOf, timesAsked, unitOfAsked, symbolName, partBySigns, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, answerDimensions, dimensionOf, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, sharedEnding, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unletteredFirstPart, unlinked,
 } from '../lib/keyed-units.mjs';
 import { ASKS_YES_NO, DISCLOSED_DEVIATIONS, JUDGED_VERBS, MATCH_FLOOR, REAGENT_ADDED, answerEquations, judgedVerdict, askedClosing, askedQuestionOf, atOtherFigures, declaredFigures, ionsNamedInWords, keyMembers, keyNumeral, lawsForReaction, questionReplies, sameNumeral, sourceMassActions, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
 
@@ -455,6 +455,65 @@ export const LISTED_EXERCISES = Object.freeze([
   },
 ]);
 
+/**
+ * Values a Physics answer prints on the way to the one its part asks, which no
+ * item carries: `owedMeasures` tells most of the working from the result, and
+ * these it cannot, because they are of the kind the question asks or stand
+ * under its symbol (Physics 1, Chapter 3, the parent's decisions of December
+ * 24, 2026). Never a place for a value the stem asks: a stem that asks for the
+ * working itself ("show your steps") takes a self-check that prints it.
+ *
+ *   exercise  the CNXML id
+ *   part      its letter, or null for an exercise with no parts
+ *   printed   the value, word for word as this gate's own message prints it
+ *             ("a = −40.0 m/s²")
+ *   reason    why no item asks for it
+ *
+ * An entry is a reviewed decision and is checked on every page of its module
+ * (`staleWorking`, `coverage`): it fails when the source does not print the
+ * value in that part, and when an item of the page carries it.
+ */
+export const WORKING_VALUES = Object.freeze([
+  {
+    module: 'm58282', exercise: 'fs-id1168329063635', part: 'b', printed: '2',
+    reason: 'printed 3.29(b) compares the blast wave with the speed of sound as "263% … or about Mach 2": one comparison said twice, and the data give Mach 2.6, so the item keys the percent',
+  },
+  {
+    module: 'm58285', exercise: 'fs-id1168326972751', part: 'c', printed: 'a = −40.0 m/s²',
+    reason: 'printed 3.61(c) asks the acceleration in multiples of g alone; the source works it out in meters per second squared first',
+  },
+  {
+    module: 'm58286', exercise: 'fs-id1168325780878', part: 'b', printed: '0.75 s',
+    reason: 'printed 3.77(b) asks how long the tourist has; the time at which the sound is heard is subtracted on the way there',
+  },
+  {
+    module: 'm58286', exercise: 'fs-id1168327942440', part: 'b', printed: '0.82 s',
+    reason: 'printed 3.71(b) asks how long the diver is in the air; 0.82 s is the time up and back down to the board, which the source works through on the way to 1.14 s',
+  },
+  {
+    module: 'm58287', exercise: 'fs-id1168055190126', part: 'c', printed: 'x = 1.16 m',
+    reason: 'Challenge Problem (c) asks the time at which the position is a maximum; the source compares the positions at its two times to choose one, and part (e) asks for the maximum position',
+  },
+]);
+
+/** The id of the unit a `WORKING_VALUES` entry is of. */
+const workingUnit = ({ exercise, part }) => (part ? `${exercise}(${part})` : exercise);
+
+/**
+ * The entries of `working` for a module that name no part of it: an exercise
+ * the module does not print, or a part the exercise does not have. An
+ * exercise of the module's other page (its section, or its Chapter Review) is
+ * that page's to judge.
+ */
+export function staleWorking(section, source, moduleXml, working = WORKING_VALUES) {
+  return working.filter((entry) => entry.module === section.moduleId).flatMap((entry) => {
+    if (!new RegExp(`\\bid="${entry.exercise}"`).test(moduleXml)) return [`WORKING_VALUES names ${entry.exercise}, which ${section.moduleId} does not print — drop the stale entry`];
+    const own = source.exercises.find((exercise) => exercise.id === entry.exercise);
+    if (!own || unitsOf(own).some((unit) => unit.id === workingUnit(entry))) return [];
+    return [`WORKING_VALUES names ${workingUnit(entry)}, which is no part of ${entry.exercise} — drop the stale entry`];
+  });
+}
+
 /* ---- source side ---------------------------------------------------------- */
 
 /** Prose of a node with its option lists left out (the stem). */
@@ -646,6 +705,8 @@ export function pageTexts(markdown) {
         question,
         options,
         text: [question, ...options].join(' \n '),
+        // A sortbins' bins, for a part that lists its letters (keyed-units.mjs `sortedLetters`).
+        ...(name === 'sortbins' ? { bins: sortedBins(sc.inner) } : {}),
         line: body.slice(0, sc.index).split('\n').length,
         // The source image the item is bound to ("the figure above").
         figure: figures.get(`${name}:${sc.index}`) || '',
@@ -663,6 +724,11 @@ export function pageTexts(markdown) {
   }
   const callouts = [...shortcodes(body, 'callout')].map((sc) => sc.inner);
   return { items, callouts, footer };
+}
+
+/** A sortbins' bin names, or [] where its config does not parse (the lint's to name). */
+function sortedBins(inner) {
+  try { return JSON.parse(String(inner).trim()).bins ?? []; } catch { return []; }
 }
 
 /* ---- matching ------------------------------------------------------------- */
@@ -878,7 +944,7 @@ function unitsOf(exercise, orientation = 0) {
  * callout or its selfcheck with the note's own question, so it is judged
  * outside the assignment.
  */
-export function coverage(markdown, source, { listed = [], keyedOnly = false, corrected = [] } = {}) {
+export function coverage(markdown, source, { listed = [], keyedOnly = false, corrected = [], working = WORKING_VALUES } = {}) {
   const { items, callouts } = pageTexts(markdown);
   const units = [];
   for (const exercise of source.exercises) {
@@ -1039,13 +1105,26 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
   // when each has its item: a fill-in whose closing sentence names it
   // (`askedQuantity`), or a self-check whose model answer prints its number —
   // the one a learner reads off a graph of their own drawing.
+  // …and none for a value of the working filed in WORKING_VALUES.
+  const workingOf = (unit) => working.filter((entry) => workingUnit(entry) === unit.id);
+  /** What is wrong with a unit's WORKING_VALUES entries: a value the source does not print there, or one an item carries. */
+  const workingWrong = (unit, unitIndex) => {
+    const measured = source.measured?.get(unit.id) ?? '';
+    const own = items.filter((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);
+    return workingOf(unit).flatMap((entry) => {
+      const printed = [...owedMeasures(measured, unit.stem), ...measuredQuantities(measured)].find((other) => measurePrint(other) === entry.printed);
+      if (!printed) return [`WORKING_VALUES files ${JSON.stringify(entry.printed)} for ${unit.id}, and the source prints no such value there — copy the value as this gate prints it, or drop the entry`];
+      const carrier = own.find((item) => carriesWorking(printed, measured, item));
+      return carrier ? [`WORKING_VALUES files ${JSON.stringify(entry.printed)} for ${unit.id} as working no item asks for, and the item at line ${carrier.line} carries it — drop the entry, or the item`] : [];
+    });
+  };
   const quantitiesLacking = (unit, unitIndex) => {
     if (!keyedOnly || !unit.answer) return [];
     const measured = source.measured?.get(unit.id);
     if (measured !== undefined) {
       const own = items.filter((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);
       const either = alternativeVectors(measured);
-      const owes = owedMeasures(measured, unit.stem);
+      const owes = owedMeasures(measured, unit.stem).filter((entry) => !workingOf(unit).some((other) => other.printed === measurePrint(entry)));
       // A key the page corrects on purpose, filed with its erratum in the keys
       // gate's DISCLOSED_DEVIATIONS (2.3's printed 61(a), a component printed
       // with the wrong sign), is no quantity the source prints: its item
@@ -1157,6 +1236,14 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
       const both = (item) => item.type === 'selfcheck' && /\bdimensions?\b|\\text\{[LMT]+\}/.test(item.model) && /\bunits?\b/i.test(item.model);
       if (!has(both) && !has((item) => fillin(item) && asks('dimension')(item))) lacking.push('the dimension as a dimension fill-in');
       if (!has(both) && !has((item) => asks('unit')(item) && !asks('dimension')(item))) lacking.push('the unit as a multiple choice of the exercise’s units');
+    }
+    // …and the unit of each letter of a formula ("A = m/s², B = m/s^{5/2}",
+    // 3.79(a)): one multiple choice per letter, or a self-check that prints it.
+    const lettersOwed = measured === undefined ? new Map() : letterUnits(measured);
+    if (lettersOwed.size >= 2) {
+      for (const [letter, printed] of lettersOwed) {
+        if (!has((item) => (item.type === 'selfcheck' ? symbolName(item.model).includes(printed) : unitOfAsked(askedClosing(item.question)) === letter))) lacking.push(`the unit of ${letter} as a multiple choice of the exercise’s units`);
+      }
     }
     // …and a dimension a yes or a no is explained with ("Yes, both terms have
     // dimension L²T⁻²", 1.4's printed 57): a self-check that prints it, or its fill-in.
@@ -1361,6 +1448,8 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
       if (lacking.length) {
         return { ...verdict, status: 'missing', how: 'unit', detail: `the source answers it in ${needed.join(' and ')}, and no item for it closes naming ${lacking.join(' or ')} ("Enter the heat in calories.") — one fill-in per unit` };
       }
+      const misfiled = workingWrong(unit, unitIndex);
+      if (misfiled.length) return { ...verdict, status: 'missing', how: 'working', detail: misfiled.join('; ') };
       const unasked = quantitiesLacking(unit, unitIndex);
       if (unasked.length && unasked.every((entry) => entry.either)) {
         return { ...verdict, status: 'missing', how: 'quantity', detail: `the source's answer is either of two or more vectors, joined by "or", and no item takes ${unasked.map((entry) => JSON.stringify(entry.printed.slice(0, 60))).join(', ')} — one fill-in keyed with one of them, the others in its \`accept\`` };
@@ -1448,6 +1537,7 @@ function carriesMeasure(entry, measured, item) {
     // names it, or names none; a self-check that prints it. Whether the key
     // is right is the keys gate's to say.
     if (item.type === 'selfcheck') return namesSymbol(item.model, entry.label) || symbolName(item.model).includes(symbolName(entry.tex));
+    if (item.type === 'fillin' && keyNumeral(item.answer) && timesAsked(entry, askedClosing(item.question))) return true;
     if (item.type !== 'fillin' || keyNumeral(item.answer)) return false;
     const closing = askedClosing(item.question);
     const labels = measuredQuantities(measured).filter((other) => other.label && !other.step).map((other) => other.label);
@@ -1457,7 +1547,10 @@ function carriesMeasure(entry, measured, item) {
     // ("|A − B| = 2√2": a value left exact, keyed as it stands or as a decimal.)
     if (entry.numeral?.exact && entry.coordinate === undefined) {
       const key = keyNumeral(item.answer) ?? exactCoordinate(item.answer)?.numeral;
-      return Boolean(key) && (keysNumeral(entry.numeral, key, item) || sameNumeral(entry.numeral, key));
+      // (A fraction keyed as the fraction, and a quotient turned into the unit the closing asks: "−0.1/2400.0 km/s²" keyed −0.042 m/s².)
+      if (!key) return Boolean(entry.quotient) && symbolName(item.answer) === symbolName(entry.tex);
+      const turned = askedMeasures(measuredQuantities(measured), item.question).left.filter((other) => other.turned === entry.numeral.printed && other.label === entry.label);
+      return [entry, ...turned].some((other) => keysNumeral(other.numeral, key, item) || sameNumeral(other.numeral, key));
     }
     if (entry.kind === 'vector') {
       const members = keyMembers(item.answer)?.members.map((member) => keyNumeral(member));
@@ -1471,13 +1564,33 @@ function carriesMeasure(entry, measured, item) {
     if (members?.kind === 'vector') return !entry.unit && entry.numeral.mantissa === 0n && members.members.every((member) => keyNumeral(member)?.mantissa === 0n);
     const { left } = askedMeasures(measuredQuantities(measured), item.question);
     const key = keyNumeral(item.answer);
-    const asked = left.filter(sameEntry);
-    return asked.length > 0 && (new Set(left.map(measurePrint)).size === 1 || (key !== null && asked.some((other) => keysNumeral(other.numeral, key, item))));
+    // (…or the same value printed again in the unit the closing asks: "v₀ = 0.014167 km/s, which is 51.0 km/h", the Chapter 3 review's printed 91(b).)
+    const asked = left.filter((other) => sameEntry(other) || (entry.kind === 'number' && entry.coordinate === undefined && other.kind === 'number' && sameMeasure(other, entry)));
+    if (asked.length > 0 && (new Set(left.map(measurePrint)).size === 1 || (key !== null && asked.some((other) => keysNumeral(other.numeral, key, item))))) return true;
+    // (…or its size, where the source prints both, the height after the
+    // coordinate it is the size of: "y = … = −18.4 m and … 18.4 m above the
+    // water", 3.5's printed 69(b), keyed 18. The key must be that print's.)
+    return key !== null && entry.kind === 'number' && left.some((other) => other.kind === 'number' && !other.label && other.unit === entry.unit
+      && sameNumeral(unsigned(other.numeral), unsigned(entry.numeral)) && keysNumeral(other.numeral, key, item));
   }
   const said = item.type === 'selfcheck' ? item.model : item.type === 'multiplechoice' ? item.options.join(' ; ') : '';
+  if (entry.quotient && symbolName(said).includes(symbolName(entry.tex))) return true;
   const printed = printedNumerals(texAsText(said));
   const numbers = entry.kind === 'vector' ? [...entry.components.values()].filter((numeral) => numeral.mantissa !== 0n) : [entry.numeral];
   return numbers.every((numeral) => printed.some((other) => sameNumeral(unsigned(other), unsigned(numeral))));
+}
+
+/**
+ * Whether an item carries a value WORKING_VALUES files as working: a
+ * self-check or a choice that prints it, or a fill-in keyed with that value
+ * and no other — `carriesMeasure` also takes the one fill-in a closing leaves
+ * for a quantity, whatever its key.
+ */
+function carriesWorking(entry, measured, item) {
+  if (item.type !== 'fillin') return carriesMeasure(entry, measured, item);
+  if (entry.kind === 'expression') return symbolName(item.answer) === symbolName(entry.tex);
+  const key = keyNumeral(item.answer);
+  return Boolean(key && entry.numeral) && keysNumeral(unsigned(entry.numeral), unsigned(key), item) && carriesMeasure(entry, measured, item);
 }
 
 /**
@@ -1586,7 +1699,7 @@ export function cancelShortfall(xml, markdown, playbook = 'docs/subjects/chemist
  * Judge one mapped page (`markdown`), a section's or a Chapter Review,
  * against its module (`moduleXml`): the rows and failures `checkCoverage` adds for it.
  */
-export function checkCoveragePage(section, markdown, moduleXml, { deviations = DISCLOSED_DEVIATIONS } = {}) {
+export function checkCoveragePage(section, markdown, moduleXml, { deviations = DISCLOSED_DEVIATIONS, working = WORKING_VALUES } = {}) {
   const results = [];
   const failures = [];
   const scope = pageScope(section);
@@ -1605,7 +1718,8 @@ export function checkCoveragePage(section, markdown, moduleXml, { deviations = D
   }
   const listed = LISTED_EXERCISES.filter((entry) => entry.page === section.localPath);
   const corrected = profile ? deviations.filter((entry) => entry.page === section.localPath) : [];
-  const verdicts = coverage(markdown, source, { listed, keyedOnly: KEYED_ONLY_BOOKS.includes(section.book), corrected });
+  const verdicts = coverage(markdown, source, { listed, keyedOnly: KEYED_ONLY_BOOKS.includes(section.book), corrected, working });
+  failures.push(...staleWorking(section, source, moduleXml, working).map((detail) => ({ page: section.localPath, detail })));
   for (const verdict of verdicts) {
     const row = { page: section.localPath, section: section.sourceSection, module: section.moduleId, ...verdict };
     results.push(row);
@@ -1674,8 +1788,10 @@ export const awaitingLine = ({ book, keyed, mapped }) => `  · ${book}: ${keyed}
 export function checkCoverage(repositoryRoot, { contentRoot = 'content' } = {}) {
   const lock = loadSourceLock(repositoryRoot);
   const map = JSON.parse(readFileSync(path.join(repositoryRoot, 'data/openstax/source-map.json'), 'utf8'));
-  const prefix = `${contentRoot.replace(/\/+$/, '')}/`;
-  const sections = itemPages(map).filter((section) => section.localPath.startsWith(prefix)
+  // A directory, or one page by its path ("…/05-free-fall.md").
+  const at = path.posix.normalize(contentRoot).replace(/\/+$/, '');
+  const prefix = `${at}/`;
+  const sections = itemPages(map).filter((section) => (section.localPath.startsWith(prefix) || section.localPath === at)
     && COVERAGE_SHELVES.some((shelf) => section.localPath.startsWith(shelf)));
   const skipped = {};
   const results = [];
@@ -1745,11 +1861,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url
     minCovered = integerFlag(cli, 'min-covered');
   } catch (error) {
     console.error(`verify-source-coverage: ${error.message}`);
-    console.error('usage: node tools/verify/verify-source-coverage.mjs [content-root] [--min-covered N] [--verbose] [--json]');
+    console.error('usage: node tools/verify/verify-source-coverage.mjs [content-root | page.md] [--min-covered N] [--verbose] [--json]');
     process.exit(2);
   }
   const repositoryRoot = process.cwd();
   const result = checkCoverage(repositoryRoot, { contentRoot });
+  // A run that matched nothing has checked nothing: it is no pass, and prints no tick.
+  if (!Object.keys(result.skipped).length && !result.results.length && !result.failures.length) {
+    console.error(`✖ source-exercise coverage: ${contentRoot} holds no mapped page this gate reads, so nothing was checked — give a content directory or a mapped page's path`);
+    process.exit(2);
+  }
   if (json) {
     console.log(JSON.stringify({ ...result, interactive: interactiveTally(result.results) }, null, 1));
   } else {

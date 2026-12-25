@@ -196,3 +196,23 @@ test('the corpus is clean', () => {
   }
   assert.deepEqual(found, []);
 });
+
+test('Chapter 3: the lint asks no sentence of an item that names g and needs none, and refuses one beside a printed 9.80', () => {
+  const missile = 'Assume an intercontinental ballistic missile goes from rest to a suborbital speed of 6.50 km/s in 60.0 s (the actual speed and time are classified). What is its average acceleration in meters per second squared and in multiples of $g$ (9.80 m/s²)?';
+  const pecking = 'While pecking on a tree, the woodpecker’s head comes to a stop from an initial velocity of 0.600 m/s in a distance of only 2.00 mm.';
+  const printed = [
+    [missile, '11.1'],
+    [`${pecking} Find the acceleration in meters per second squared and in multiples of $g$, where $g$ = 9.80 m/s².`, '9.18'],
+    [`${pecking} What is the brain’s acceleration, expressed in multiples of $g$, where $g$ = 9.80 m/s²?`, '4.08'],
+  ];
+  const closing = 'Enter the magnitude of the acceleration in multiples of $g$.';
+  for (const [stem, answer] of printed) {
+    assert.deepEqual(hits(fillin(`${stem} ${closing}`, answer)), [], answer);
+    one(hits(fillin(`${stem} ${GRAVITY_SENTENCE} ${closing}`, answer) + NAMED), /the stem prints its own value of g/, answer);
+  }
+  // 3.69(a) lists a = −9.8 m/s² among the knowns; Conceptual Question 3.21 compares two values of g and needs neither.
+  assert.deepEqual(hits('{{< selfcheck question="A rescuer throws a life preserver straight down with an initial velocity of 1.40 m/s. List the knowns in this problem." >}}\nKnowns: $a$ = −9.8 m/s², $v_0$ = −1.4 m/s.\n===CHECKS===\na = −9.8 m/s²\n{{< /selfcheck >}}\n'), []);
+  assert.deepEqual(hits(fillin('How many times higher could a safe fall occur on the Moon than on Earth (gravitational acceleration on the Moon is about one-sixth that of the Earth)? Enter how many times higher, as a whole number.', '6', 'answerForm="whole-number"')), []);
+  // Review 3.109(a): half of 9.80 is not 9.80.
+  assert.deepEqual(hits(fillin(`An object is dropped from a height of 75.0 m above ground level. Determine the distance traveled during the first second. ${GRAVITY_SENTENCE} Enter the distance in meters.`, '4.90') + NAMED), []);
+});

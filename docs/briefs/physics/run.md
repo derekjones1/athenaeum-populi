@@ -11,10 +11,9 @@ both briefs.
 
 The kit descends from Chemistry's (`docs/briefs/chemistry/`), with two
 readings moved: the VALUES reading comes before the run facts, and the
-checker solves from a masked page the parent hands it. It was written from
-one run, the pilot (Sections 2.1 and 2.2): no whole chapter, no Chapter
-Review page authored (the page type was built on December 24, 2026), and no
-Knowledge Check has been run from it.
+checker solves from a masked page the parent hands it. Chapters 1, 2, and 3,
+each with its Chapter Review page, have been run from it; no Knowledge Check
+has.
 
 ## 0. Shape, and why
 
@@ -83,8 +82,17 @@ here adds or changes:
    and for each vector its components and its angle from +x. It names each
    answer's shape row, each datum only a figure gives, each angle printed
    bare, each example step worked from a rounded value, and each figure whose
-   drawn angles or lengths leave their labels. What the rules do not settle it
-   writes as a PROPOSAL; the run facts say which stand. It also lists every
+   drawn angles or lengths leave their labels. It runs every derivation in
+   letters once with numbers, converts every quantity a stem or a table prints
+   in two units, gives each value to one more figure than its key (a tie, a
+   double rounding), and lists each key that equals a number of its own stem.
+   What the rules do not settle it
+   writes as a PROPOSAL; the run facts say which stand, and **each proposal
+   and each fault it lists gets a line: a decision, or the notes' held list**.
+   **A fault of the body or of a worked example goes in a file of its own**,
+   `$SP/values-faults.md`, which the parent moves into `$SP/parent-only/`
+   before the wave: the authors read `values-N.M.md`, and one of Chapter 3's
+   corrected a held fault it had read there. It also lists every
    item whose key needs $g$ and whether its stem prints a value
    (`physics.md`, "The value of $g$"), and every answer that is a function,
    with each coefficient's class (`physics.md`, the `function-of-time` row).
@@ -104,6 +112,11 @@ here adds or changes:
      writing, the source's print, the neighbours one and two units away, **the
      stem's own numbers at the KEY's figures, and the likely blunder** (a leg
      left out). An `answerForm` the grader does not know is answered as such.
+   - **A closing is copied from `author.md` §4 or from its row in
+     `physics.md`, word for word**, never written from memory: the parent's
+     "meters per second" went onto five pages of Chapter 3 and came off each.
+   - **A sentence a decision adds to a stem is tried with `npm run ruling:try`
+     before the wave**: ten added words on a short stem unpaired the item.
    - **An answer measured on a drawing is simulated before it is keyed**, not
      given an allowance by rule of thumb.
    - **A shape no row covers is ruled here, never by an author.** It goes
@@ -183,11 +196,13 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
   shapes new to the chapter among them. None is told what the parent suspects
   or what another reader found.
 - **Rulings round 2 gathers all of them**, in `$SP/rulings-N.M-r2.md`, one
-  file per author. **An author gets rounds, never one reader at a time**, and
+  file per author, with what binds every page once in
+  `$SP/rulings-r2-common.md`. **An author gets rounds, never one reader at a time**, and
   edits only its own page. The held body faults are ruled here, from two or
   more independent readings.
 - **An amendment to a decision is written into the run facts in the same
-  hour**, naming the decision it replaces, and the consistency reader reads
+  hour**, naming the decision it replaces, which is struck from the list, and
+  the consistency reader reads
   the amendments against the playbooks: the pilot's rule on follow-ups was
   first written backwards, and only that reader saw it.
 - **An image two pages use** is described once: the second page's author
@@ -235,9 +250,21 @@ is stated; a quotation is opened. Here also:
   every key of the chapter before they are sent** (Chapter 1): the parent's
   typing line "LT^-2 or L/T^2" was the key of two items; its closing "or as 1"
   gave away a dimensionless part; and the fill-in it ruled in place of a
-  choice asked for a number the body prints.
+  choice asked for a number the body prints. **So is every sentence a ruling
+  adds, against every `textin` key and `accept` of its page**: a sentence the
+  parent ruled into a model answer printed "length", the key of the page's one
+  cloze.
 - **A ruling's reason that names another page is opened on that page**: "the
-  word Section 1.4 uses" was not on that page.
+  word Section 1.4 uses" was not on that page. A note that links an example is
+  read against the whole example: the one Section 3.2's note cited for the
+  meaning of a negative time calls its own negative root "not physically
+  meaningful".
+- **A Source note that says "does not follow from the stem's data" is tested
+  from rounded intermediate results first**; where one gives the source's
+  number, the note says that instead.
+- **A Source note or a stem that gives a stem's time a new reading names the
+  direction of each passing**, and the velocity is computed at both ends of
+  the interval: a thrown object passes every height below its top twice.
 - **A checker's "open after solving" file is the only place that names the
   run facts**; a checker handed them with the prompt is not blind (Chapter
   2's review checker was).
@@ -346,7 +373,10 @@ draft.
    docs/source/openstax-upstream-history-audit.md`.
 6. **Ledger.** `docs/briefs/anatomy-physiology/run.md` §4 step 5, with
    `--book physical-sciences/physics-1` for the rebuild and
-   `content/physical-sciences/physics-1` for `ledger:provenance`.
+   `content/physical-sciences/physics-1` for `ledger:provenance`. The Chapter
+   Review's results are merged by themselves, from `$SP/ledger-review/`
+   (`physics.md`, "Owed, and when"); a finished page the run edited has its
+   records carried.
 7. `npm run baseline:update`; `npm test > $SP/test-final.log 2>&1`; `npm run
    verify:replay`; `npm run source:verify`; `npm run build && npm run
    check:build`; `PLAYWRIGHT_SKIP_BUILD=1 npm run test:browser`. With the

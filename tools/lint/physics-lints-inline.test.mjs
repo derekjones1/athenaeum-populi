@@ -226,3 +226,8 @@ test('Physics 1 has the default practice floor and Chemistry\'s Knowledge Check 
   const one = `## Chapter 2\n\n### 2.1 Scalars and Vectors\n\n${mc({ question: 'Which way?', answer: 'north' })}`;
   assert.equal(hits(hugo(one, CHECK), /quota is 2 to 3 per section/).length, 1);
 });
+
+test('a letter that names a point on a graph is an upright label, f among them (3.4)', () => {
+  for (const letter of 'abcdefghijkl') assert.deepEqual(italicDescriptiveSubscripts(`t_\\text{${letter}}`, { initial: false }), [], letter);
+  assert.equal(italicDescriptiveSubscripts('t_f', { initial: false })[0].upright, '_\\text{f}');
+});

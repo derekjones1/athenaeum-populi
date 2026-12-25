@@ -171,7 +171,8 @@ playbooks'. What follows is what they do not print or what goes wrong.
    text, and so is an appendix until its page is on disk (the run facts say
    which are).
 8. `## Summary`, `## Key terms` (the module's `<glossary>`, source order,
-   each entry `- **term** — definition.`), `## Practice`, then `---` and the
+   each entry `- **term** — definition.`; a module with no glossary has no
+   such heading), `## Practice`, then `---` and the
    `<small>` footer whose `Changes:` clause names every adaptation and is
    true of the page (`physics.md`, "The footer", lists the clauses; its two
    figures clauses are copied word for word, each only where the page has
@@ -243,10 +244,13 @@ four problems.
   string is math (`$45.0^\circ$`). A datum the source assumes and the module
   never states goes in the stem in parentheses. A lettered part's stem is
   the lead-in followed by that part, with the letter dropped. One named unit
-  is spelled out, a quotient or product unit is its symbol ("m/s", "N·m");
-  "with its sign" is never written (lint); a part that leans on an earlier
+  is spelled out, a quotient or product unit is its symbol ("m/s", "N·m")
+  (lint); "with its sign" is never written (lint); a part that leans on an earlier
   part restates that part's given data inline, never its answer.
   `chemistry.md`, "Stems", has each rule once.
+- **Every sentence you add** — to a stem, a note, a model answer, the
+  footer — is read against every `textin` key and `accept` list of the page
+  before you file it, a sentence a ruling gave you word for word included.
 - **An answer with several quantities or replies** is one item for each
   (`physics.md`, "Several questions in one stem"). **Separate question
   sentences are divided**: each item keeps the givens and its own question.
@@ -309,7 +313,8 @@ four problems.
   `a\times10^{n}`, braced. Only the final result is rounded.
   An angle, a magnitude from components, an arctangent, and a vector's
   components are counted by `physics.md`, "The figures of a measured key",
-  (a) to (d).
+  (a) to (e), which also gives the form of a one-digit whole-number key and
+  the `accept` of a tie.
   **A key that differs from the source's print only in its count of
   figures** is keyed at the data's count, with no Source note; the footer
   carries the one clause that section gives. List every one in your ledger
@@ -380,7 +385,13 @@ four problems.
   letter capitalized and a closing period added and nothing else reworded,
   and 2–6 lowercase `===CHECKS===` clauses (one where the answer is one
   sentence making one point), each COPIED from the model answer as a run of
-  its words (lint), each a whole statement that checks something. The
+  its words (lint), each a whole statement, with its subject, that checks
+  something. **One clause checks the thing the question asks**, and a "Give
+  an example of … and identify …" sample is read against each clause, not its
+  opening sentence alone: where the source's sample skips half the question,
+  complete it, with a Source note inside the model answer. "List the knowns"
+  has a clause for every known, those the stem gives in words (from rest)
+  among them. The
   bare-value and "answers may vary" forms are `chemistry.md`'s
   ("Selfchecks"). A drawing's model answer shows the source's answer figure
   with its description; its clauses state relationships — tail to head,
@@ -441,7 +452,9 @@ four problems.
   A longer row is broken onto its own aligned row. A browser test measures
   every row; you cannot see it in the Markdown.
 - **An item bound to a figure** says "the figure above" and stands under
-  that figure. Where the figure is higher on the page, with other figures or
+  that figure, the source's own words for the picture kept beside it ("the
+  velocity-versus-time graph in the figure above"): fewer of them, and the
+  source gate may not pair the item. Where the figure is higher on the page, with other figures or
   a heading between, give its `mediafigure` an `id` and make the stem's words
   for it the link: `[the table of orders of magnitude
   above](#orders-of-magnitude)` (`physics.md`, "Figures"). A part that is only an image has its `mediafigure` directly
@@ -462,7 +475,9 @@ four problems.
   ✗; run it again immediately before you report. **A rule that fires on
   sound content is REPORTED, not worked around**: most lints were written
   for Chemistry and adapted before any Physics page existed, and one that
-  misreads physics is exactly what the parent needs to hear.
+  misreads physics is exactly what the parent needs to hear. A crash inside
+  tool code while the gate agent is editing a lint is no verdict: run it once
+  more.
   `verify-section` does not run the source gates, so the parent matches your
   items to the source's exercises by their STEMS after you report: keep each
   stem the source's words, and say which items you could not shape as the
@@ -482,7 +497,9 @@ four problems.
   error. End with a **tally**: keyed exercises and parts, Check Your
   Understanding items, unkeyed exercises omitted, fillers by kind. The
   footer's numbers are copied from the tally.
-- **Answer-ledger results** `$SP/ledger-results/N.M.json`, shaped
+- **Answer-ledger results** `$SP/ledger-results/N.M.json` — for the Chapter
+  Review page `$SP/ledger-review/N.review.json`, a folder of its own, since
+  the rebuild tool reads `N.M` names only — shaped
   `{"results":[{"hash":"…","verdict":"ok","note":"…"}]}`; hashes from
   `node tools/verify/answer-ledger.mjs list content --unverified` (a JSON
   array; filter to your page; copy the FULL hash). `ok` only after

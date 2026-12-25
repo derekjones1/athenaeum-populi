@@ -1076,6 +1076,871 @@
       "transparent": false,
       "alt": "Figure a: a wrench grips a nut. A force F is applied to the wrench at a distance R from the center of the nut. The vector R is the vector from the center of the nut to the location where the force is being applied. The force direction is at an angle phi, measured counterclockwise from the direction of the vector R. Figure b: a wrench grips a nut. A force F is applied to the wrench at a distance R from the center of the nut. The vector R is the vector from the center of the nut to the location where the force is being applied. The force direction is at an angle phi, measured clockwise from the direction of the vector R.",
       "caption": "A wrench provides grip and mechanical advantage in applying torque to turn a nut. (a) Turn counterclockwise to loosen the nut. (b) Turn clockwise to tighten the nut."
+    },
+    "CNX_UPhysics_03_00_MaglvTrain": {
+      "source": "media/CNX_UPhysics_03_00_MaglvTrain.jpg",
+      "sourceSha256": "152eba6a94f058d0113da0604ea50f5e5389cb6998e6bff56b77e5a7afb78c1c",
+      "module": "m58281",
+      "kind": "photo",
+      "width": 975,
+      "height": 450,
+      "variants": [
+        {
+          "width": 800,
+          "height": 369,
+          "file": "CNX_UPhysics_03_00_MaglvTrain-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 450,
+          "file": "CNX_UPhysics_03_00_MaglvTrain-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Picture shows a moving magnetic levitation train.",
+      "caption": "A JR Central L0 series five-car maglev (magnetic levitation) train undergoing a test run on the Yamanashi Test Track. The maglev train’s motion can be described using kinematics, the subject of this chapter. (credit: modification of work by “Maryland GovPics”/Flickr)"
+    },
+    "CNX_UPhysics_03_01_CYU1_img": {
+      "source": "media/CNX_UPhysics_03_01_CYU1_img.jpg",
+      "sourceSha256": "45c840ce27dfeed64e357e575ecd92ff5712639243b802a4071811a67a3c8741",
+      "module": "m58282",
+      "kind": "photo",
+      "width": 681,
+      "height": 206,
+      "variants": [
+        {
+          "width": 681,
+          "height": 206,
+          "file": "CNX_UPhysics_03_01_CYU1_img-681.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows timeline of cyclist’s movement. First displacement is to the left by 3.0 kilometers. Second displacement is from the final point to the right by 2.0 kilometers.",
+      "caption": ""
+    },
+    "CNX_UPhysics_03_01_Chalkboard": {
+      "source": "media/CNX_UPhysics_03_01_Chalkboard.jpg",
+      "sourceSha256": "234c878592314261facc13a65ddf9a67cc9ce2cda19d332c9c8233c390c85f86",
+      "module": "m58282",
+      "kind": "photo",
+      "width": 689,
+      "height": 544,
+      "variants": [
+        {
+          "width": 689,
+          "height": 544,
+          "file": "CNX_UPhysics_03_01_Chalkboard-689.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Illustration shows professor at two different locations. The first location is marked as 1.5 meters at the x axis; the second location is marked as 3.5 meters at the x axis. The displacement between the two locations is 2 meters.",
+      "caption": "A professor paces left and right while lecturing. Her position relative to Earth is given by x . The +2.0-m displacement of the professor relative to Earth is represented by an arrow pointing to the right."
+    },
+    "CNX_UPhysics_03_01_Cyclists": {
+      "source": "media/CNX_UPhysics_03_01_Cyclists.jpg",
+      "sourceSha256": "af8bae7ebafe4c361c2c2196b6ca0f642d7395118e1f7bdf5d85fb5808f16293",
+      "module": "m58282",
+      "kind": "photo",
+      "width": 487,
+      "height": 366,
+      "variants": [
+        {
+          "width": 487,
+          "height": 366,
+          "file": "CNX_UPhysics_03_01_Cyclists-487.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Picture shows three people riding bicycles next to a canal.",
+      "caption": "These cyclists in Vietnam can be described by their position relative to buildings or a canal. Their motion can be described by their change in position, or displacement, in a frame of reference. (credit: modification of work by Suzan Black)"
+    },
+    "CNX_UPhysics_03_01_Flyers": {
+      "source": "media/CNX_UPhysics_03_01_Flyers.jpg",
+      "sourceSha256": "7d4d949a0eb27a0a58d1b7fa0bd7ff470d2c0d5783720847ab8fc6fe1c166eea",
+      "module": "m58282",
+      "kind": "photo",
+      "width": 785,
+      "height": 333,
+      "variants": [
+        {
+          "width": 785,
+          "height": 333,
+          "file": "CNX_UPhysics_03_01_Flyers-785.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a timeline of a person’s movement. First displacement is from the home to the right by 0.5 kilometers. Second displacement is back to the starting point. Third displacement is to the right by 1.0 kilometer. Fourth displacement is from the final point to the left by 1.75 kilometers.",
+      "caption": "Timeline of Jill’s movements."
+    },
+    "CNX_UPhysics_03_01_Pos": {
+      "source": "media/CNX_UPhysics_03_01_Pos.jpg",
+      "sourceSha256": "df16d6083bc17c17b9630cb6cdddd3739fec32721356babc406e2c934994e90f",
+      "module": "m58282",
+      "kind": "photo",
+      "width": 413,
+      "height": 395,
+      "variants": [
+        {
+          "width": 413,
+          "height": 395,
+          "file": "CNX_UPhysics_03_01_Pos-413.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph shows position in kilometers plotted as a function of time in minutes.",
+      "caption": "This graph depicts Jill’s position versus time. The average velocity is the slope of a line connecting the initial and final points."
+    },
+    "CNX_UPhysics_03_02_InstVel": {
+      "source": "media/CNX_UPhysics_03_02_InstVel.jpg",
+      "sourceSha256": "bf196282fc070ae95f5fa26ac2a89eb5075dbdaeab151932258d74a3167ed408",
+      "module": "m58283",
+      "kind": "photo",
+      "width": 414,
+      "height": 352,
+      "variants": [
+        {
+          "width": 414,
+          "height": 352,
+          "file": "CNX_UPhysics_03_02_InstVel-414.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph shows position plotted versus time. Position increases from t1 to t2 and reaches maximum at t0. It decreases to at and continues to decrease at t4. The slope of the tangent line at t0 is indicated as the instantaneous velocity.",
+      "caption": "In a graph of position versus time, the instantaneous velocity is the slope of the tangent line at a given point. The average velocities v – = Δ x Δ t = x f − x i t f − t i between times Δ t = t 6 − t 1 , Δ t = t 5 − t 2 , and Δ t = t 4 − t 3 are shown. When Δ t → 0 , the average velocity approaches the instantaneous velocity at t = t 0 ."
+    },
+    "CNX_UPhysics_03_02_PosGraph": {
+      "source": "media/CNX_UPhysics_03_02_PosGraph.jpg",
+      "sourceSha256": "01d6dd11cc6cc85daaea7918ead56743e834ecc2b19d34e4de4b0cf164337b7c",
+      "module": "m58283",
+      "kind": "photo",
+      "width": 446,
+      "height": 421,
+      "variants": [
+        {
+          "width": 446,
+          "height": 421,
+          "file": "CNX_UPhysics_03_02_PosGraph-446.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph shows position in kilometers plotted as a function of time at minutes. It starts at the origin, reaches 0.5 kilometers at 0.5 minutes, remains constant between 0.5 and 0.9 minutes, and decreases to 0 at 2.0 minutes.",
+      "caption": "The object starts out in the positive direction, stops for a short time, and then reverses direction, heading back toward the origin. Notice that the object comes to rest instantaneously, which would require an infinite force. Thus, the graph is an approximation of motion in the real world. (The concept of force is discussed in Newton’s Laws of Motion .)"
+    },
+    "CNX_UPhysics_03_02_PosVelSp": {
+      "source": "media/CNX_UPhysics_03_02_PosVelSp.jpg",
+      "sourceSha256": "7d5686bfd198e6cc75bccc4e18cb1b89957d97228c43fb7b5fdd4af85dc22ec7",
+      "module": "m58283",
+      "kind": "photo",
+      "width": 897,
+      "height": 274,
+      "variants": [
+        {
+          "width": 800,
+          "height": 244,
+          "file": "CNX_UPhysics_03_02_PosVelSp-800.webp"
+        },
+        {
+          "width": 897,
+          "height": 274,
+          "file": "CNX_UPhysics_03_02_PosVelSp-897.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph A shows position in meters plotted versus time in seconds. It starts at the origin, reaches maximum at 0.5 seconds, and then start to decrease crossing x axis at 1 second. Graph B shows velocity in meters per second plotted as a function of time at seconds. Velocity linearly decreases from the left to the right. Graph C shows absolute velocity in meters per second plotted as a function of time at seconds. Graph has a V-leeter shape. Velocity decreases till 0.5 seconds; then it starts to increase.",
+      "caption": "(a) Position: x ( t ) versus time. (b) Velocity: v ( t ) versus time. The slope of the position graph is the velocity. A rough comparison of the slopes of the tangent lines in (a) at 0.25 s, 0.5 s, and 1.0 s with the values for velocity at the corresponding times indicates they are the same values. (c) Speed: | v ( t ) | versus time. Speed is always a positive number."
+    },
+    "CNX_UPhysics_03_02_Prob6_img": {
+      "source": "media/CNX_UPhysics_03_02_Prob6_img.jpg",
+      "sourceSha256": "4db28e3676fbb7dddd74afd56716a71313a42427ae77fd83c1ac60325a1bd300",
+      "module": "m58283",
+      "kind": "photo",
+      "width": 438,
+      "height": 426,
+      "variants": [
+        {
+          "width": 438,
+          "height": 426,
+          "file": "CNX_UPhysics_03_02_Prob6_img-438.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph shows position in meters plotted versus time in seconds. It starts at the origin, reaches 4 meters at 0.4 seconds; decreases to -2 meters at 0.6 seconds, reaches minimum of -6 meters at 1 second, increases to -4 meters at 1.6 seconds, and reaches 2 meters at 2 seconds.",
+      "caption": ""
+    },
+    "CNX_UPhysics_03_02_Prob6ans_img": {
+      "source": "media/CNX_UPhysics_03_02_Prob6ans_img.jpg",
+      "sourceSha256": "1f30de692db27ce63e22b5a9256e7813e210e0519ae3dd48ff7af049fa81e8ba",
+      "module": "m58283",
+      "kind": "photo",
+      "width": 438,
+      "height": 424,
+      "variants": [
+        {
+          "width": 438,
+          "height": 424,
+          "file": "CNX_UPhysics_03_02_Prob6ans_img-438.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph shows velocity in meters per second plotted as a function of time at seconds. Velocity starts as 10 meters per second, decreases to -30 at 0.4 seconds; increases to -10 meters at 0.6 seconds, increases to 5 at 1 second, increases to 15 at 1.6 seconds.",
+      "caption": ""
+    },
+    "CNX_UPhysics_03_02_Prob7_img": {
+      "source": "media/CNX_UPhysics_03_02_Prob7_img.jpg",
+      "sourceSha256": "a367cb4bcffca0912523c074635c2471aefb64d53005527a0b7d20f976b10f6a",
+      "module": "m58283",
+      "kind": "photo",
+      "width": 421,
+      "height": 306,
+      "variants": [
+        {
+          "width": 421,
+          "height": 306,
+          "file": "CNX_UPhysics_03_02_Prob7_img-421.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph shows position plotted versus time in seconds. Graph has a sinusoidal shape. It starts with the positive value at zero time, changes to negative, and then starts to increase.",
+      "caption": ""
+    },
+    "CNX_UPhysics_03_02_Prob8_img": {
+      "source": "media/CNX_UPhysics_03_02_Prob8_img.jpg",
+      "sourceSha256": "15353cf47576031621a76cf514203fd4a92f767e19d07599efe150bba35cecb8",
+      "module": "m58283",
+      "kind": "photo",
+      "width": 433,
+      "height": 329,
+      "variants": [
+        {
+          "width": 433,
+          "height": 329,
+          "file": "CNX_UPhysics_03_02_Prob8_img-433.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph shows velocity plotted versus time. It starts with the positive value at zero time, decreases to the negative value and remains constant.",
+      "caption": ""
+    },
+    "CNX_UPhysics_03_02_Prob8ans_img": {
+      "source": "media/CNX_UPhysics_03_02_Prob8ans_img.jpg",
+      "sourceSha256": "769ab8a1fcb50ee37c9263ce942d3f47c5c26dacae30813ac1267491d77b15d0",
+      "module": "m58283",
+      "kind": "photo",
+      "width": 429,
+      "height": 317,
+      "variants": [
+        {
+          "width": 429,
+          "height": 317,
+          "file": "CNX_UPhysics_03_02_Prob8ans_img-429.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph shows position plotted versus time. It starts at the origin, increases reaching maximum, and then decreases close to zero.",
+      "caption": ""
+    },
+    "CNX_UPhysics_03_02_VelGraph": {
+      "source": "media/CNX_UPhysics_03_02_VelGraph.jpg",
+      "sourceSha256": "dce2390a7359673df62bf473832f72abc46dcae23d054b477a316d7f5e3b068d",
+      "module": "m58283",
+      "kind": "photo",
+      "width": 414,
+      "height": 315,
+      "variants": [
+        {
+          "width": 414,
+          "height": 315,
+          "file": "CNX_UPhysics_03_02_VelGraph-414.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph shows velocity in meters per second plotted as a function of time at seconds. The velocity is 1 meter per second between 0 and 0.5 seconds, zero between 0.5 and 1.0 seconds, and -0.5 between 1.0 and 2.0 seconds.",
+      "caption": "The velocity is positive for the first part of the trip, zero when the object is stopped, and negative when the object reverses direction."
+    },
+    "CNX_UPhysics_03_03_AccTime": {
+      "source": "media/CNX_UPhysics_03_03_AccTime.jpg",
+      "sourceSha256": "a37cc4e7541e5277465a52b4a2336c20feb9dcfceccb85019a8de4ebe3fcef32",
+      "module": "m58284",
+      "kind": "photo",
+      "width": 901,
+      "height": 412,
+      "variants": [
+        {
+          "width": 800,
+          "height": 366,
+          "file": "CNX_UPhysics_03_03_AccTime-800.webp"
+        },
+        {
+          "width": 901,
+          "height": 412,
+          "file": "CNX_UPhysics_03_03_AccTime-901.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph A shows velocity in meters per second plotted versus time in seconds. Graph is linear and has a negative constant slope. Graph B shows acceleration in meters per second square plotted versus time in seconds. Graph is linear and has a zero slope with the acceleration being equal to -6.",
+      "caption": "(a, b) The velocity-versus-time graph is linear and has a negative constant slope (a) that is equal to acceleration, shown in (b)."
+    },
+    "CNX_UPhysics_03_03_CompAcc": {
+      "source": "media/CNX_UPhysics_03_03_CompAcc.jpg",
+      "sourceSha256": "1fba182c4d01667a9e95689cd685d08524957cf385b23cf3328d2d54dbcf1045",
+      "module": "m58284",
+      "kind": "photo",
+      "width": 950,
+      "height": 473,
+      "variants": [
+        {
+          "width": 800,
+          "height": 398,
+          "file": "CNX_UPhysics_03_03_CompAcc-800.webp"
+        },
+        {
+          "width": 950,
+          "height": 473,
+          "file": "CNX_UPhysics_03_03_CompAcc-950.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph A shows acceleration in meters per second squared plotted versus time in seconds. Acceleration varies only slightly and is always in the same direction, since it is positive. The average over the interval is nearly the same as the acceleration at any given time. Graph B shows acceleration in meters per second squared plotted versus time in seconds. Acceleration varies greatly: from -4 meters per second squared to 5 meters per second squared.",
+      "caption": "Graphs of instantaneous acceleration versus time for two different one-dimensional motions. (a) Acceleration varies only slightly and is always in the same direction, since it is positive. The average over the interval is nearly the same as the acceleration at any given time. (b) Acceleration varies greatly, perhaps representing a package on a post office conveyor belt that is accelerated forward and backward as it bumps along. It is necessary to consider small time intervals (such as from 0–1.0 s) with constant or nearly constant acceleration in such a situation."
+    },
+    "CNX_UPhysics_03_03_ExGraphs": {
+      "source": "media/CNX_UPhysics_03_03_ExGraphs.jpg",
+      "sourceSha256": "6435a65cc0a05cdbffb5e8bdbac7b7251b95d71bd86fd029152366c12086bf82",
+      "module": "m58284",
+      "kind": "photo",
+      "width": 712,
+      "height": 155,
+      "variants": [
+        {
+          "width": 712,
+          "height": 155,
+          "file": "CNX_UPhysics_03_03_ExGraphs-712.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows three vectors: a has the unknown value ans is directed to the west, vf is equal to – 15 m/s and is directed to the west, vo is equal to zero.",
+      "caption": "Identify the coordinate system, the given information, and what you want to determine."
+    },
+    "CNX_UPhysics_03_03_InstAcc": {
+      "source": "media/CNX_UPhysics_03_03_InstAcc.jpg",
+      "sourceSha256": "7771c2ae35c332caf2b31bfd615965b955892822d5d45a4d5e47d7c8b089dd5f",
+      "module": "m58284",
+      "kind": "photo",
+      "width": 879,
+      "height": 388,
+      "variants": [
+        {
+          "width": 800,
+          "height": 353,
+          "file": "CNX_UPhysics_03_03_InstAcc-800.webp"
+        },
+        {
+          "width": 879,
+          "height": 388,
+          "file": "CNX_UPhysics_03_03_InstAcc-879.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph A shows velocity plotted versus time. Velocity increases from t1 to t2 and t3. It reaches maximum at t0. It decreases to t4 and continues to decrease to t5 and t6. The slope of the tangent line at t0 is indicated as the instantaneous velocity. Graph B shows velocity plotted versus time. Velocity decreases from t1 to t2 and t3. It reaches minimum at t0. It increases to t4 and continues to increase to t5 and t6. The slope of the tangent line at t0 is indicated as the instantaneous velocity.",
+      "caption": "In a graph of velocity versus time, instantaneous acceleration is the slope of the tangent line. (a) Shown is average acceleration a – = Δ v Δ t = v f − v i t f − t i between times Δ t = t 6 − t 1 , Δ t = t 5 − t 2 , and Δ t = t 4 − t 3 . When Δ t → 0 , the average acceleration approaches instantaneous acceleration at time t 0 . In view (a), instantaneous acceleration is shown for the point on the velocity curve at maximum velocity. At this point, instantaneous acceleration is the slope of the tangent line, which is zero. At any other time, the slope of the tangent line—and thus instantaneous acceleration—would not be zero. (b) Same as (a) but shown for instantaneous acceleration at minimum velocity."
+    },
+    "CNX_UPhysics_03_03_NegAcc": {
+      "source": "media/CNX_UPhysics_03_03_NegAcc.jpg",
+      "sourceSha256": "c32ca484750777fffb3ee266fa93e99aa647ad518abb01cb93f7cd8d2299477a",
+      "module": "m58284",
+      "kind": "photo",
+      "width": 648,
+      "height": 198,
+      "variants": [
+        {
+          "width": 648,
+          "height": 198,
+          "file": "CNX_UPhysics_03_03_NegAcc-648.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows three vectors: a directed to the west, vf directed to the west, and vo directed to the east.",
+      "caption": "An object in motion with a velocity vector toward the east under negative acceleration comes to a rest and reverses direction. It passes the origin going in the opposite direction after a long enough time."
+    },
+    "CNX_UPhysics_03_03_Prob8_img": {
+      "source": "media/CNX_UPhysics_03_03_Prob8_img.jpg",
+      "sourceSha256": "81512e83a5acb75dba5d910161e95015abd03a19b4e92d8da274b6c8a09744fc",
+      "module": "m58284",
+      "kind": "photo",
+      "width": 409,
+      "height": 440,
+      "variants": [
+        {
+          "width": 409,
+          "height": 440,
+          "file": "CNX_UPhysics_03_03_Prob8_img-409.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph shows velocity in meters per second plotted versus time in seconds. Velocity is zero and zero seconds, increases to 6 meters per second at 20 seconds, decreases to 2 meters per second at 50 and remains constant until 70 seconds, increases to 4 meters per second at 90 seconds, and decreases to –2 meters per second at 100 seconds.",
+      "caption": ""
+    },
+    "CNX_UPhysics_03_03_Prob8ans_img": {
+      "source": "media/CNX_UPhysics_03_03_Prob8ans_img.jpg",
+      "sourceSha256": "6811c0d83ebbc8793c1b586cd8a1f53ccde7d70baa659ec95fec365ae2277afd",
+      "module": "m58284",
+      "kind": "photo",
+      "width": 420,
+      "height": 377,
+      "variants": [
+        {
+          "width": 420,
+          "height": 377,
+          "file": "CNX_UPhysics_03_03_Prob8ans_img-420.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph shows acceleration in meters per second squared plotted versus time in seconds. Acceleration is 0.3 meters per second squared between 0 and 20 seconds, -0.1 meters per second squared between 20 and 50 seconds, zero between 50 and 70 seconds, -0.6 between 90 and 100 seconds.",
+      "caption": ""
+    },
+    "CNX_UPhysics_03_03_RaceHorse": {
+      "source": "media/CNX_UPhysics_03_03_RaceHorse.jpg",
+      "sourceSha256": "a034e0abbd487f9047d052629d804011459e4da90a6c49233ebdfc1dc9ce9eb6",
+      "module": "m58284",
+      "kind": "photo",
+      "width": 488,
+      "height": 322,
+      "variants": [
+        {
+          "width": 488,
+          "height": 322,
+          "file": "CNX_UPhysics_03_03_RaceHorse-488.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Picture shows two racehorses with riders accelerating out of the gate.",
+      "caption": "Racehorses accelerating out of the gate. (credit: modification of work by Jon Sullivan)"
+    },
+    "CNX_UPhysics_03_03_SubTrain": {
+      "source": "media/CNX_UPhysics_03_03_SubTrain.jpg",
+      "sourceSha256": "d6b9be789e4abcdaf62507dcaf88ad0141d8992c5b486c92c7cea37211d4bc51",
+      "module": "m58284",
+      "kind": "photo",
+      "width": 488,
+      "height": 323,
+      "variants": [
+        {
+          "width": 488,
+          "height": 323,
+          "file": "CNX_UPhysics_03_03_SubTrain-488.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Picture shows a subway train coming into a station.",
+      "caption": "A subway train in Sao Paulo, Brazil, accelerates opposite to the motion as it comes into a station. It is accelerating in a direction opposite to its direction of motion. (credit: modification of work by Yusuke Kawasaki)"
+    },
+    "CNX_UPhysics_03_03_VelAcc": {
+      "source": "media/CNX_UPhysics_03_03_VelAcc.jpg",
+      "sourceSha256": "44293d7ccf5ebc51202ebc7908af4d2fa0c7447cde71418a02b3cbfd0a0213e2",
+      "module": "m58284",
+      "kind": "photo",
+      "width": 449,
+      "height": 883,
+      "variants": [
+        {
+          "width": 449,
+          "height": 883,
+          "file": "CNX_UPhysics_03_03_VelAcc-449.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph A shows velocity in meters per second plotted versus time in seconds. Velocity starts at zero, increases to 15 at 1 second, and reaches maximum of 20 at 2 seconds. It decreases to 15 at 3 seconds and continues to decrease to -25 at 5 seconds. Graph B shows acceleration in meters per second squared plotted versus time in seconds. Graph is linear and has a negative constant slope. Acceleration starts at 20 when time is zero, decreases to 10 at 1 second, to zero at 2 seconds, to -10 at 3 seconds, and to -30 and 5 seconds.",
+      "caption": "(a) Velocity versus time. Tangent lines are indicated at times 1, 2, and 3 s. The slopes of the tangent lines are the accelerations. At t = 3 s, velocity is positive. At t = 5 s, velocity is negative, indicating the particle has reversed direction. (b) Acceleration versus time. Comparing the values of accelerations given by the black dots with the corresponding slopes of the tangent lines (slopes of lines through black dots) in (a), we see they are identical."
+    },
+    "CNX_UPhysics_03_04_AvgVel": {
+      "source": "media/CNX_UPhysics_03_04_AvgVel.jpg",
+      "sourceSha256": "335e6e25e23b5486ccb18207b3ef1b740acdbc963a81aacf2391277cef6ef68e",
+      "module": "m58285",
+      "kind": "photo",
+      "width": 935,
+      "height": 414,
+      "variants": [
+        {
+          "width": 800,
+          "height": 354,
+          "file": "CNX_UPhysics_03_04_AvgVel-800.webp"
+        },
+        {
+          "width": 935,
+          "height": 414,
+          "file": "CNX_UPhysics_03_04_AvgVel-935.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph A shows velocity in kilometers per hour plotted versus time in hour. Velocity increases linearly from 40 kilometers per hour at 1 hour, point vo, to 80 kilometers per hour at 2 hours, point v. Graph B shows velocity in kilometers per hour plotted versus time in hour. Velocity increases from 40 kilometers per hour at 1 hour, point vo, to 80 kilometers per hour at 2 hours, point v. Increase is not linear – first velocity increases very fast, then increase slows down.",
+      "caption": "(a) Velocity-versus-time graph with constant acceleration showing the initial and final velocities v 0 and v . The average velocity is 1 2 ( v 0 + v ) = 60 km / h . (b) Velocity-versus-time graph with an acceleration that changes with time. The average velocity is not given by 1 2 ( v 0 + v ) , but is greater than 60 km/h."
+    },
+    "CNX_UPhysics_03_04_CarHalt": {
+      "source": "media/CNX_UPhysics_03_04_CarHalt.jpg",
+      "sourceSha256": "2c4d4ca914d2a5fdbf6cd980c4443aac5b8c42db829071414c3259175b74793b",
+      "module": "m58285",
+      "kind": "photo",
+      "width": 885,
+      "height": 311,
+      "variants": [
+        {
+          "width": 800,
+          "height": 281,
+          "file": "CNX_UPhysics_03_04_CarHalt-800.webp"
+        },
+        {
+          "width": 885,
+          "height": 311,
+          "file": "CNX_UPhysics_03_04_CarHalt-885.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Top figure shows cars located at 64.3 meters and 90 meters from the starting point for dry and wet conditions, respectively. Bottom figure shows cars located at 79.3 meters and 105 meters from the starting point for dry and wet conditions, respectively.",
+      "caption": "The distance necessary to stop a car varies greatly, depending on road conditions and driver reaction time. Shown here are the braking distances for dry and wet pavement, as calculated in this example, for a car traveling initially at 30.0 m/s. Also shown are the total distances traveled from the point when the driver first sees a light turn red, assuming a 0.500-s reaction time."
+    },
+    "CNX_UPhysics_03_04_DragRace": {
+      "source": "media/CNX_UPhysics_03_04_DragRace.jpg",
+      "sourceSha256": "3f2509b434b8d90c61cbbebd00383b5bfaacbe5f1f9ad47c076116a7ce4e2b0b",
+      "module": "m58285",
+      "kind": "photo",
+      "width": 488,
+      "height": 393,
+      "variants": [
+        {
+          "width": 488,
+          "height": 393,
+          "file": "CNX_UPhysics_03_04_DragRace-488.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Picture shows a race car with smoke coming off of its back tires.",
+      "caption": "U.S. Army Top Fuel pilot Tony “The Sarge” Schumacher begins a race with a controlled burnout. (credit: Lt. Col. William Thurmond. Photo Courtesy of U.S. Army.)"
+    },
+    "CNX_UPhysics_03_04_Ex1plane": {
+      "source": "media/CNX_UPhysics_03_04_Ex1plane.jpg",
+      "sourceSha256": "a9724cb1d07e8b17ac42f9d9b63110f89192ed70e82559bd7c6bebf4a565a92f",
+      "module": "m58285",
+      "kind": "photo",
+      "width": 883,
+      "height": 167,
+      "variants": [
+        {
+          "width": 800,
+          "height": 151,
+          "file": "CNX_UPhysics_03_04_Ex1plane-800.webp"
+        },
+        {
+          "width": 883,
+          "height": 167,
+          "file": "CNX_UPhysics_03_04_Ex1plane-883.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows airplane at two different time periods. At t equal zero seconds it has velocity of 70 meters per second and acceleration of -1.5 meters per second squared. At t equal 40 seconds it has velocity of 10 meters per second and acceleration of -1.5 meters per second squared.",
+      "caption": "The airplane lands with an initial velocity of 70.0 m/s and slows to a final velocity of 10.0 m/s before heading for the terminal. Note the acceleration is negative because its direction is opposite to its velocity, which is positive."
+    },
+    "CNX_UPhysics_03_04_Ex2Sketch": {
+      "source": "media/CNX_UPhysics_03_04_Ex2Sketch.jpg",
+      "sourceSha256": "106c1d6770e068d188670759df9cc02d5caf39af313879e01ff0a8134268d354",
+      "module": "m58285",
+      "kind": "photo",
+      "width": 777,
+      "height": 244,
+      "variants": [
+        {
+          "width": 777,
+          "height": 244,
+          "file": "CNX_UPhysics_03_04_Ex2Sketch-777.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows race car with acceleration of 26 meters per second squared.",
+      "caption": "Sketch of an accelerating dragster."
+    },
+    "CNX_UPhysics_03_04_Ex4Sketch": {
+      "source": "media/CNX_UPhysics_03_04_Ex4Sketch.jpg",
+      "sourceSha256": "962e61150192061e2a24e9f80fbf4fc7375f4c80317209954c675f2fd0779b72",
+      "module": "m58285",
+      "kind": "photo",
+      "width": 699,
+      "height": 278,
+      "variants": [
+        {
+          "width": 699,
+          "height": 278,
+          "file": "CNX_UPhysics_03_04_Ex4Sketch-699.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows motor vehicle that moved with the speed of 30 meters per second. A stop light is located at the unknown distance delta x from the motor vehicle. Speed of motor vehicle is zero meters per second when it reaches stop light.",
+      "caption": "Sample sketch to visualize acceleration opposite to the motion and stopping distance of a car."
+    },
+    "CNX_UPhysics_03_04_Ex5Sketch": {
+      "source": "media/CNX_UPhysics_03_04_Ex5Sketch.jpg",
+      "sourceSha256": "d8a4aa7d67ee7c68ac74a172e35e9e14f500542a783d3c45048080f295779aad",
+      "module": "m58285",
+      "kind": "photo",
+      "width": 671,
+      "height": 234,
+      "variants": [
+        {
+          "width": 671,
+          "height": 234,
+          "file": "CNX_UPhysics_03_04_Ex5Sketch-671.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows car accelerating from the speed of 10 meters per second at a rate of 2 meters per second squared. Acceleration distance is 200 meters.",
+      "caption": "Sketch of a car accelerating on a freeway ramp."
+    },
+    "CNX_UPhysics_03_04_Prob10_img": {
+      "source": "media/CNX_UPhysics_03_04_Prob10_img.jpg",
+      "sourceSha256": "bf163b7b6853ecb422b3ae87489035abe0bb21661f8438a1582a1328f48dad01",
+      "module": "m58287",
+      "kind": "photo",
+      "width": 467,
+      "height": 644,
+      "variants": [
+        {
+          "width": 467,
+          "height": 644,
+          "file": "CNX_UPhysics_03_04_Prob10_img-467.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Top drawing shows passenger car with a speed of 80 kilometers per hour in front of the truck with the speed of 97 kilometers per hour. Middle drawing shows passenger car with a speed of 80 kilometers per hour parallel to the truck with the speed of 97 kilometers per hour. Bottom drawing shows passenger car with a speed of 80 kilometers per hour behind the truck with a speed of 97 kilometers per hour.",
+      "caption": ""
+    },
+    "CNX_UPhysics_03_04_Prob4_img": {
+      "source": "media/CNX_UPhysics_03_04_Prob4_img.jpg",
+      "sourceSha256": "76cc48b6526d01bb594173346926f0e66b67789e2311a0079c7ad571ababd215",
+      "module": "m58285",
+      "kind": "photo",
+      "width": 437,
+      "height": 330,
+      "variants": [
+        {
+          "width": 437,
+          "height": 330,
+          "file": "CNX_UPhysics_03_04_Prob4_img-437.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph is a plot of position x as a function of time t. Graph is non-linear and position is always positive.",
+      "caption": ""
+    },
+    "CNX_UPhysics_03_04_Prob5_img": {
+      "source": "media/CNX_UPhysics_03_04_Prob5_img.jpg",
+      "sourceSha256": "6bcd0930c96b16cf454f490f5ba3d179d04dbac9c8bf2589389597d08c4d3616",
+      "module": "m58285",
+      "kind": "photo",
+      "width": 431,
+      "height": 291,
+      "variants": [
+        {
+          "width": 431,
+          "height": 291,
+          "file": "CNX_UPhysics_03_04_Prob5_img-431.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph is a plot of velocity v as a function of time t. Graph is non-linear with velocity being equal to zero and the beginning point a and the last point l.",
+      "caption": ""
+    },
+    "CNX_UPhysics_03_04_Prob5ans_img": {
+      "source": "media/CNX_UPhysics_03_04_Prob5ans_img.jpg",
+      "sourceSha256": "6933773b5df533bd595c7cb0a7f829a9d52ec1c03b8630584cf66cdc2457a767",
+      "module": "m58285",
+      "kind": "photo",
+      "width": 438,
+      "height": 329,
+      "variants": [
+        {
+          "width": 438,
+          "height": 329,
+          "file": "CNX_UPhysics_03_04_Prob5ans_img-438.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph is a plot of acceleration a as a function of time t. Graph is non-linear with acceleration being positive at the beginning, negative at the end, and crossing x axis between points d and e and at points e and h.",
+      "caption": ""
+    },
+    "CNX_UPhysics_03_04_Prob6_img": {
+      "source": "media/CNX_UPhysics_03_04_Prob6_img.jpg",
+      "sourceSha256": "dcf26dd3e79c65f527e970f521f9dfd99485df089fcbf534cfbb28c9febc9f06",
+      "module": "m58285",
+      "kind": "photo",
+      "width": 458,
+      "height": 155,
+      "variants": [
+        {
+          "width": 458,
+          "height": 155,
+          "file": "CNX_UPhysics_03_04_Prob6_img-458.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows object with speed equal to 0 meters per second and acceleration equal to 2.4 meters per second squared at zero point. When time is equal to 12 seconds, acceleration remains equal to 2.4 meters per second. Speed and position of the object are unknown.",
+      "caption": ""
+    },
+    "CNX_UPhysics_03_04_Prob7_img": {
+      "source": "media/CNX_UPhysics_03_04_Prob7_img.jpg",
+      "sourceSha256": "e84eff61374c209b8d126b16cca19931452680738e99f3ce70bb603756fbf2bd",
+      "module": "m58285",
+      "kind": "photo",
+      "width": 450,
+      "height": 144,
+      "variants": [
+        {
+          "width": 450,
+          "height": 144,
+          "file": "CNX_UPhysics_03_04_Prob7_img-450.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows object with zero speed and unknown acceleration at the beginning. After unknown time, object reaches speed of 30 centimeters per second and is at distance of 1.8 centimeters from the starting point. Acceleration of the object at this point is unknown.",
+      "caption": ""
+    },
+    "CNX_UPhysics_03_04_Prob8_img": {
+      "source": "media/CNX_UPhysics_03_04_Prob8_img.jpg",
+      "sourceSha256": "9f6dc95ddf6057d074a764c7aec4b914abfe2f49174c4a04c16c2c1395c4b3cc",
+      "module": "m58287",
+      "kind": "photo",
+      "width": 465,
+      "height": 246,
+      "variants": [
+        {
+          "width": 465,
+          "height": 246,
+          "file": "CNX_UPhysics_03_04_Prob8_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a train moving up a hill.",
+      "caption": ""
+    },
+    "CNX_UPhysics_03_04_TwoBody": {
+      "source": "media/CNX_UPhysics_03_04_TwoBody.jpg",
+      "sourceSha256": "b94aa530261eab6e3a4b8e4a2d10aceb249f170808619f394d774c7477cbfcd2",
+      "module": "m58285",
+      "kind": "photo",
+      "width": 692,
+      "height": 150,
+      "variants": [
+        {
+          "width": 692,
+          "height": 150,
+          "file": "CNX_UPhysics_03_04_TwoBody-692.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Left figure shows red car accelerating towards the blue car. Right figure shows red car catching blue car.",
+      "caption": "A two-body pursuit scenario where car 2 has a constant velocity and car 1 is behind with a constant acceleration. Car 1 catches up with car 2 at a later time."
+    },
+    "CNX_UPhysics_03_05_Batter": {
+      "source": "media/CNX_UPhysics_03_05_Batter.jpg",
+      "sourceSha256": "63edb5229a1043d4e3a2297fd7010af8711b76e84cd31f380e394399507dcd4b",
+      "module": "m58286",
+      "kind": "photo",
+      "width": 817,
+      "height": 433,
+      "variants": [
+        {
+          "width": 800,
+          "height": 424,
+          "file": "CNX_UPhysics_03_05_Batter-800.webp"
+        },
+        {
+          "width": 817,
+          "height": 433,
+          "file": "CNX_UPhysics_03_05_Batter-817.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Left picture shows a baseball player hitting the ball at time equal zero seconds. Right picture shows a baseball player catching the ball at time equal five seconds.",
+      "caption": "A baseball hit straight up is caught by the catcher 5.0 s later."
+    },
+    "CNX_UPhysics_03_05_Building": {
+      "source": "media/CNX_UPhysics_03_05_Building.jpg",
+      "sourceSha256": "fbacf3786b210775f5f2495aeddfc86b0f1dc7bdaef25f740ec40742b30717f8",
+      "module": "m58286",
+      "kind": "photo",
+      "width": 282,
+      "height": 344,
+      "variants": [
+        {
+          "width": 282,
+          "height": 344,
+          "file": "CNX_UPhysics_03_05_Building-282.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows the ball thrown downward from a tall building at a speed of - 4.9 meters per second. After one second, ball is lower by 9.8 meters and has a speed of -14.7 meters per second. After two seconds, ball is lower by 29.4 meters and has a speed of -24.5 meters per second. After three seconds, ball is lower by 58.8 meters and has a speed of -34.5 meters per second.",
+      "caption": "The positions and velocities at 1-s intervals of a ball thrown downward from a tall building at 4.9 m/s."
+    },
+    "CNX_UPhysics_03_05_Gravity": {
+      "source": "media/CNX_UPhysics_03_05_Gravity.jpg",
+      "sourceSha256": "6c03949e382fa4b2cb496bb341db1e6374c4f5c055e901311ee9812b00286738",
+      "module": "m58286",
+      "kind": "photo",
+      "width": 997,
+      "height": 479,
+      "variants": [
+        {
+          "width": 800,
+          "height": 384,
+          "file": "CNX_UPhysics_03_05_Gravity-800.webp"
+        },
+        {
+          "width": 997,
+          "height": 479,
+          "file": "CNX_UPhysics_03_05_Gravity-997.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Left figure shows a hammer and a feather falling down in air. Hammer is below the feather. Middle figure shows a hammer and a feather falling down in vacuum. Hammer and feather are at the same level. Right figure shows astronaut on the surface of the moon with hammer and a feather lying on the ground.",
+      "caption": "A hammer and a feather fall with the same constant acceleration if air resistance is negligible. This is a general characteristic of gravity not unique to Earth, as astronaut David R. Scott demonstrated in 1971 on the Moon, where the acceleration from gravity is only 1.67 m/s 2 and there is no atmosphere."
+    },
+    "CNX_UPhysics_03_05_Rocket": {
+      "source": "media/CNX_UPhysics_03_05_Rocket.jpg",
+      "sourceSha256": "c7e5260126880c3f742dca0d875b6ad8a8bcef6c61fd62ee5cfd848c16a99d59",
+      "module": "m58286",
+      "kind": "photo",
+      "width": 153,
+      "height": 624,
+      "variants": [
+        {
+          "width": 153,
+          "height": 624,
+          "file": "CNX_UPhysics_03_05_Rocket-153.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a rocket releasing a booster.",
+      "caption": "A rocket releases its booster at a given height and velocity. How high and how fast does the booster go?"
+    },
+    "CNX_UPhysics_03_06_Ex1": {
+      "source": "media/CNX_UPhysics_03_06_Ex1.jpg",
+      "sourceSha256": "5886db4e37db259c1bca919cafc33d8aec5065815c96fc57e3f1302d5cca6b08",
+      "module": "m58287",
+      "kind": "photo",
+      "width": 871,
+      "height": 500,
+      "variants": [
+        {
+          "width": 800,
+          "height": 459,
+          "file": "CNX_UPhysics_03_06_Ex1-800.webp"
+        },
+        {
+          "width": 871,
+          "height": 500,
+          "file": "CNX_UPhysics_03_06_Ex1-871.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Graph A is a plot of velocity in meters per second as a function of time in seconds. Velocity is five meters per second at the beginning and decreases to zero. Graph B is a plot of position in meters as a function of time in seconds. Position is zero at the beginning, increases reaching maximum between six and seven seconds, and then starts to decrease.",
+      "caption": "(a) Velocity of the motorboat as a function of time. The motorboat decreases its velocity to zero in 6.3 s. At times greater than this, velocity becomes negative—meaning, the boat is reversing direction. (b) Position of the motorboat as a function of time. At t = 6.3 s, the velocity is zero and the boat has stopped. At times greater than this, the velocity becomes negative—meaning, if the boat continues to move with the same acceleration, it reverses direction and heads back toward where it originated."
     }
   }
 }

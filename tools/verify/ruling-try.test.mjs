@@ -114,6 +114,16 @@ test('before the page exists, the fragment is judged against the module', { skip
   assert.match(wrong.text, /fragment L1 fillin \(sig-figs:1 last-digit:0\): FAILS: /);
 });
 
+test('a key filed in DISCLOSED_DEVIATIONS carries the value it corrects, against the module too', { skip: !existsSync(path.join(REPO, 'sources/openstax/osbooks-university-physics-bundle/modules/m58279/index.cnxml')) && 'the pinned Physics checkout is absent' }, () => {
+  // Physics 1's printed 2.61(a): the page keys −12 for a component the source prints as 12.278 (erratum 5465).
+  const page = readFileSync(path.join(REPO, 'content/physical-sciences/physics-1/02-vectors/03-algebra-of-vectors.md'), 'utf8');
+  const items = [...page.matchAll(/^\{\{< fillin\n[\s\S]*?\n>\}\}$/gm)].map(([item]) => item).filter((item) => item.includes('air traffic controller'));
+  const { text } = tryIt(['--module', 'm58279', '--book', 'physical-sciences/physics-1', '--fragment', fragment(items.join('\n\n'))]);
+  assert.match(text, /keys against the source on purpose \(erratum 5465\)/);
+  assert.match(text, /fs-id1167132465129\(a\) rendered/);
+  assert.doesNotMatch(text, /in part:/);
+});
+
 test('a run leaves the working tree byte-for-byte unchanged', { skip: noSources }, () => {
   const watched = [
     ...readdirSync(path.join(REPO, CHAPTER)).map((name) => `${CHAPTER}/${name}`),

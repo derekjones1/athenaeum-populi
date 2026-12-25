@@ -19,10 +19,10 @@
 
 ## Coverage
 
-- Mapped local sections: 1034
-- Sections changed upstream: 151
+- Mapped local sections: 1040
+- Sections changed upstream: 153
 - Content-level changes: 94
-- Markup/metadata-only changes: 57
+- Markup/metadata-only changes: 59
 - Changed Try It records: 8
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
@@ -40,7 +40,7 @@
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
-- physics-1 (`university-physics-bundle`): `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8` — in-progress, 11 sections mapped
+- physics-1 (`university-physics-bundle`): `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8` — in-progress, 17 sections mapped
 
 ## Changed mapped sections
 
@@ -833,5 +833,20 @@ Module `m58269`; markup-or-metadata-only. Changed lanes: raw XML only.
 ### physics-1 1.2 — [content/physical-sciences/physics-1/01-units-and-measurement/02-units-and-standards.md](../../content/physical-sciences/physics-1/01-units-and-measurement/02-units-and-standards.md)
 
 Module `m58270`; content-changed. Changed lanes: instructionalText.
+
+
+### physics-1 3.5 — [content/physical-sciences/physics-1/03-motion-along-a-straight-line/05-free-fall.md](../../content/physical-sciences/physics-1/03-motion-along-a-straight-line/05-free-fall.md)
+
+Module `m58286`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### physics-1 3.6 — [content/physical-sciences/physics-1/03-motion-along-a-straight-line/06-finding-velocity-and-displacement-from-acceleration.md](../../content/physical-sciences/physics-1/03-motion-along-a-straight-line/06-finding-velocity-and-displacement-from-acceleration.md)
+
+Module `m58287`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### physics-1 Chapter 3 Review — [content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md](../../content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md)
+
+Module `m58287`; content-changed. Changed lanes: chapterLevelMaterial.
 
 

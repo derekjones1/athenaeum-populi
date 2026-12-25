@@ -54,8 +54,13 @@ Search the repository, never the scratchpad.
 - **Display rows**: clipped or scrolling at this width, a brace or an
   alignment lost. On the phone tiles a wide row scrolls inside its own box,
   which is right; a row cut off, or a page that itself scrolls sideways, is a
-  finding. With no phone tiles, report each row longer than about 60 rendered
-  characters.
+  finding. **So is a row whose part in view reads as complete** ("= −44."
+  with the rest of the line out of sight): name the line, so that it can be
+  broken there. With no phone tiles, report each row longer than about 60
+  rendered characters.
+- **A Source note that shows before it can be understood**: one that speaks
+  of a model answer not yet revealed, or of a `followup` still hidden, or
+  that tells an unanswered item's knowns.
 - **Worked examples**: the run-in **Strategy.**, **Solution.**, and
   **Significance.** can be told from the text around them, and it is clear
   where the example ends; no step print shows is lacking.
@@ -81,11 +86,13 @@ Search the repository, never the scratchpad.
 - **The grader's own words, for each answer shape the task calls new.** For
   one item of the shape, call the grader on a near miss (one unit outside the
   allowance), on **a wrong value ending in zero** (40 for 36, 130 for 134),
-  on the source's print, on the book's own writing (`-16\hat{u}`, `3\pi/4`),
+  on the source's print, on the value one unit past the key on each side (a
+  tie under `last-digit:1` takes a wrong one), on the book's own writing (`-16\hat{u}`, `3\pi/4`),
   and on the answer with its unit, and read each message beside the stem as a
   learner would: does it name something the item does not have, or call a
   wrong answer right? The verdicts: `node tools/verify/probe-answer.mjs
-  --page <page> '[["<response>","<key>","<form or empty>"]]'`. The near-miss
+  --page <page> '[["<response>","<key>","<form or empty>","","<accept or
+  empty>",null,"<the item's question>"]]'`. The near-miss
   sentence is `describeIncorrectFeedback` in
   `assets/js/lib/math/check-answer.mjs`; the learner sees it only after an
   answer, so no tile shows it.

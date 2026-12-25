@@ -4,7 +4,7 @@ description: >-
   The seven appendices of Physics 1 — units, conversion factors, fundamental
   constants, astronomical data, mathematical formulas, the periodic table, and
   the Greek alphabet — adapted from OpenStax University Physics Volume 1.
-weight: 3
+weight: 4
 ---
 
 The chapters refer to these reference pages by letter: “Appendix B” is the tables of conversion factors, “Appendix D” the table of astronomical data. Each page carries the data of the book’s own appendix.

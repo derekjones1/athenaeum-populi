@@ -376,8 +376,14 @@ export function sequentialParts(whole, { answer = false } = {}) {
     // (In an answer read out of MathML the label is spaced, "( a ) BaSO 4 ( s
     // ) ⇌ …; ( b ) …": 15.1's Example 1 Check Your Learning — and then it
     // opens the answer or follows a semicolon, as a state "( g )" never does.)
+    // …and a STEM that opens "(a)" may drop a later label's first parenthesis:
+    // "(a) What was the average velocity of the blast wave? b) Compare this
+    // with the speed of sound …" (Physics 1's printed 3.29, and 3.89 on the
+    // Chapter Review). Only after a sentence's end and before a capital: read
+    // whole, either of two parts' values was confirmed for the other.
     const found = new RegExp(`${before}\\(${label}\\)${after}`).exec(stem.slice(from))
-      ?? (answer ? new RegExp(`(?:^|;)\\s*\\(\\s+${label}\\s+\\)\\s+`).exec(stem.slice(from)) : null);
+      ?? (answer ? new RegExp(`(?:^|;)\\s*\\(\\s+${label}\\s+\\)\\s+`).exec(stem.slice(from))
+        : marks.length ? new RegExp(`(?<=[.?!])\\s+${label}\\)\\s+(?=[A-Z])`).exec(stem.slice(from)) : null);
     if (!found) break;
     marks.push({ label, start: from + found.index, end: from + found.index + found[0].length });
     from = from + found.index + found[0].length;
@@ -2061,7 +2067,10 @@ function ownScore(unit, question, item = {}) {
   // like the lead-in whole — a one-word label ("gold") says nothing about
   // which exercise it belongs to, so the lead-in is held to the whole-stem
   // floor, not the lettered part's.
-  if (item.type === 'sortbins') return sortedPartScore(unit, question, item);
+  if (item.type === 'sortbins') {
+    const listed = unit.measured === undefined ? null : sortedLetters(unit, question, item);
+    return listed ? { score: 1, words: listed.letters.length, near: 1, exact: listed.letters.length } : sortedPartScore(unit, question, item);
+  }
   // One of a closed set (`closedSet`): the item asks the lead-in and offers
   // every part, and nothing else, as its options. A missing option is a miss.
   if (unit.choices) {
@@ -2485,6 +2494,38 @@ export function withoutAddedParenthesis(question, sourceStem) {
 
 /** A sortbins item's labels: `labels` (verify-source-keys `pageItems`) or `options` (verify-source-coverage `pageTexts`). */
 export const sortLabels = (item = {}) => item.labels ?? item.options ?? [];
+
+const LISTED_LETTERS = /^(.*?)\s+at\s+((?:[A-Za-z]_\{?[a-z]\}?[\s,]*(?:and\s+)?)+)\.?$/;
+/**
+ * A Physics part answered with a list of lettered symbols — "The acceleration
+ * is zero at t_e and t_h" (Physics 1's printed 3.47(c)) — as `{ says, word,
+ * letters }`: `says` the sentence before the list, `letters` what follows,
+ * and `word` the one word the sentence gives them ("zero"), null where it says
+ * something else ("has the greatest positive value"). Null for any other
+ * answer.
+ */
+export function listedLetters(unit) {
+  const match = LISTED_LETTERS.exec(String(unit?.measured ?? '').replace(/[$;]/g, ' ').replace(/\s+/g, ' ').trim());
+  if (!match) return null;
+  return { says: match[1], word: /\b(?:is|are)\s+([A-Za-z]+)$/.exec(match[1])?.[1].toLowerCase() ?? null, letters: [...match[2].matchAll(/_\{?([a-z])\}?/g)].map((found) => found[1]) };
+}
+
+/**
+ * Whether a sortbins sorts the letters a part lists into the bin the part's
+ * own word names: labels the bare letters, a bin of that word, every listed
+ * letter a label, and a question that names what the sentence is about ("the
+ * acceleration"). Returns `listedLetters`' reading with the bin's index, or
+ * null.
+ */
+export function sortedLetters(unit, question, item = {}) {
+  const read = listedLetters(unit);
+  const labels = sortLabels(item);
+  if (!read?.word || labels.length < 4 || !labels.every((label) => /^[a-z]$/.test(String(label).trim()))) return null;
+  const bin = (item.bins ?? []).findIndex((name) => plain(name) === plain(read.word));
+  const about = plain(read.says).split(' ').filter((word) => word.length > 3 && word !== plain(read.word));
+  const asked = padded(plain(question));
+  return bin !== -1 && about.length && about.every((word) => asked.includes(padded(word))) && read.letters.some((letter) => labels.includes(letter)) ? { ...read, bin } : null;
+}
 
 /** `ownScore` for a sortbins: score 1 when a label IS the unit's lettered part under a lead-in the question reads like whole. */
 function sortedPartScore(unit, question, item) {
@@ -2961,18 +3002,33 @@ export function alongAsked(question) {
   return match && /\benter that number\b/i.test(lastSentence(question)) ? { basis: match[2], unit: leadingUnit(match[1])?.unit ?? null } : null;
 }
 
+/**
+ * The unit of an acceleration told in multiples of gravity, "4.08 g"
+ * (Physics 1's printed 3.41 and 3.61, December 24, 2026): never grams. A
+ * number is in it where its symbol is an acceleration's (`measuredQuantities`),
+ * and a closing asks it in the words "in multiples of $g$" — or "in $g$": a
+ * unit is never set as a symbol, so `$g$` is gravity and not the gram.
+ */
+const GRAVITY_UNIT = '×g1';
+const MULTIPLES_OF_G = /\bin\s+(?:multiples of\s+)?\$g\$(?![A-Za-z])/;
+
 /** The unit an item's added "Enter … in <unit>." sentence names, canonical (`leadingUnit`), or null. */
 export function closingMeasure(question) {
   const along = alongAsked(question);
   if (along) return along.unit;
   const closing = lastSentence(question);
   if (!/\benter\b/i.test(closing)) return null;
+  // ("Enter the average velocity as a percent of the speed of sound …, as a
+  // number, without the percent sign.": 3.29(b).)
+  if (/\bwithout the percent sign\b/i.test(closing)) return '%1';
+  if (MULTIPLES_OF_G.test(closing)) return GRAVITY_UNIT;
   const named = [...closing.matchAll(/\bin\s+(?:units of\s+)?/g)].map((match) => leadingUnit(closing.slice(match.index + match[0].length))).filter(Boolean);
   return named.at(-1)?.unit ?? null;
 }
 const lastSentence = (question) => String(question ?? '').trim().split(/(?<=[.?!][)”’"]?)\s+/).pop();
 
 const NUMBER = String.raw`(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+|\.(?=\s+(?:\\text\{\s*)?(?:m|s|kg|N|J|W|Pa|rad|cm|km|Hz)(?![A-Za-z])))?|\.\d+`;
+const QUOTIENT = new RegExp(String.raw`^([+-]?)\s*\\[dt]?frac\s*\{\s*(${NUMBER})\s*\}\s*\{\s*(${NUMBER})\s*\}(.*)$`);
 // (A bare power of ten, "10^{28} atoms", is never the number 10: the source
 // gates read Chapter 1's estimates as 10 until December 24, 2026.)
 const MEASURE = new RegExp(String.raw`([+-]?)\s*(?:(?!10\s*\^\{)(${NUMBER})(?:\s*(?:\\times|×)\s*10\s*\^\{\s*(-?\d+)\s*\})?|10\s*\^\{\s*(-?\d+)\s*\})`);
@@ -3094,8 +3150,14 @@ export const compassOf = (text) => COMPASS.exec(String(text ?? ''))?.[0].toLower
  */
 export function measuredQuantities(measured) {
   const out = [];
+  const namesY = /(?<![\\A-Za-z_{])y(?:\s*[_^]\s*\{[^{}]*\})?\s*=/.test(String(measured ?? ''));
   // (Outside its math, a yes, a no, and a part's own "b." are no expression.)
-  const said = hyphens(measured).replace(/\$ \$(?=\s*(?:[^=+)$-][^$]*)?=)(?!\s*=)/g, '$ \u241F $').split('$').map((run, index) => (index % 2 ? run : run.replace(/(^|[\s;,])(?:[a-z]\.|\([a-z]\))(?=[\s,]|$)/g, '$1 ; ').replace(/\b(?:yes|no)\b/gi, ' '))).join(' ');
+  // (Nor is "145.5 m. Other root …" a part "m.": the letter after a number is
+  // its unit. And measures of one unit with nothing between them, "0.9 s 0.5
+  // s", the source's own lines, are two: Chapter 3's review, December 24, 2026.)
+  const said = hyphens(measured).replace(/\$ \$(?=\s*(?:[^=+)$-][^$]*)?=)(?!\s*=)/g, '$ \u241F $').split('$').map((run, index) => (index % 2 ? run : run
+    .replace(/(\d [ms])\.(?=\s|$)/g, '$1 ;').replace(/((?<![\d.])\d+(?:\.\d+)? ([A-Za-z]+)) (?=\d+(?:\.\d+)? \2(?![\w/^·]))/g, '$1 ; ')
+    .replace(/(^|[\s;,])(?:[a-z]\.|\([a-z]\))(?=[\s,]|$)/g, '$1 ; ').replace(/\b(?:yes|no)\b/gi, ' '))).join(' ');
   // (Two runs of math side by side, each an equation, are two equations.)
   let text = ` ${said.replace(/\u241F/g, ' ; ').replace(/×/g, ' \\times ').replace(/(?<=\d)\s*°/g, ' ° ').replace(/\s+/g, ' ')
     // (An exponent set in pieces, "10^{- 8}", "10^{1 0}", is one number.)
@@ -3138,7 +3200,13 @@ export function measuredQuantities(measured) {
         const values = own.flatMap((side) => sideQuantities(side));
         values.forEach((value, index) => {
           const twoUnits = values.length === 2 && value.kind === 'number' && values[1].kind === 'number' && value.unit && values[1].unit && value.unit !== values[1].unit;
-          out.push({ ...value, label: value.label ?? label, step: Boolean(value.step) || (own.length > 1 && index < values.length - 1 && !twoUnits), aside });
+          const inG = value.kind === 'number' && value.unit === 'g1' && symbolKind(value.label ?? label) === 'L1 T-2';
+          // ("y′ = −6y", the Moon's fall told in the Earth's: a multiple of the y the answer has named, never six years.)
+          if (value.kind === 'number' && value.unit === 'y1' && namesY && value.tex) {
+            out.push({ kind: 'expression', tex: value.tex, label: value.label ?? label, step: own.length > 1 && index < values.length - 1, aside, clean: true });
+            return;
+          }
+          out.push({ ...value, ...(inG ? { unit: GRAVITY_UNIT } : {}), label: value.label ?? label, step: Boolean(value.step) || (own.length > 1 && index < values.length - 1 && !twoUnits), aside });
         });
       }
     }
@@ -3178,7 +3246,53 @@ export function exactCoordinate(member) {
   return numeral && { numeral: { ...numeral, exact: true, printed: `${sign === '-' ? '−' : ''}${factor ?? ''}${radical ? `√${tail[0]}` : 'π'}` }, unit: unit?.unit ?? (turn ? 'rad1' : null) };
 }
 
+/**
+ * A side that is one quotient of two written numbers and its unit — "2/3
+ * m/s²" (Physics 1's Check Your Understanding 3.6), "−0.1/2400.0 km/s²" (its
+ * Chapter 3 review's printed 91(a)) — as a number whose value is exact
+ * (`exact`: no figures are claimed; `quotient`: `askedMeasures` may turn it
+ * into the unit a closing asks), or null. Read as an expression, a decimal
+ * key was compared with nothing, or with a number of the working.
+ */
+function printedQuotient(side) {
+  const match = QUOTIENT.exec(side);
+  if (!match || !Number(match[3].replaceAll(',', ''))) return null;
+  const [over, under] = [match[2], match[3]].map((part) => Number(part.replaceAll(',', '')));
+  const unit = match[4].trim() ? leadingUnit(match[4]) : null;
+  if (match[4].trim() && (!unit || unit.rest)) return null;
+  const numeral = numeralFromNumber((match[1] === '-' ? -1 : 1) * (over / under));
+  return numeral && { kind: 'number', numeral: { ...numeral, exact: true, printed: `${match[1] === '-' ? '−' : ''}${match[2]}/${match[3]}` }, unit: unit?.unit ?? null, direction: null, clean: true, quotient: true };
+}
+
+/** A printed quotient (`printedQuotient`) in another unit of its kind, or [] where the two are not of one kind. */
+function turnedInto(entry, unit) {
+  if (!entry.quotient || !entry.unit || kindOf(entry.unit) === null || kindOf(entry.unit) !== kindOf(unit)) return [];
+  const value = magnitudeOf(entry) / magnitudeOf({ numeral: readNumeral('1'), unit });
+  const numeral = Number.isFinite(value) ? numeralFromNumber(value) : null;
+  return numeral ? [{ ...entry, unit, numeral: { ...numeral, exact: true, printed: `${entry.numeral.printed} ${unitPrint(entry.unit)} (${String(Number(value.toPrecision(4))).replace('-', '−')})` }, turned: entry.numeral.printed }] : [];
+}
+
+/** A condition printed after a value, "t \\le 5.0 \\text{s}" or "5.0 \\text{s} \\le t \\le 11.0 \\text{s}", as the numbers it names. */
+const WHEN_UNIT = String.raw`\s*(?:\\text\{[^{}]*\}\s*)?`;
+const WHEN = new RegExp(String.raw`^(.*?\S)\s+((?:(?:${NUMBER})${WHEN_UNIT}(?:\\le(?![a-z])|<)\s*)?[a-z]\s*(?:\\[lg]e(?![a-z])|[<>])\s*(?:${NUMBER})${WHEN_UNIT})$`);
+
+/**
+ * One case of a function given piece by piece — "a(t) = 1.5 m/s² 5.0 s ≤ t ≤
+ * 11.0 s" (Physics 1's printed 3.81(a)) — as its value, with the numbers of
+ * its condition (`when`), or null. `askedMeasures` tells the cases apart by
+ * the interval a closing names; read as an expression, each was compared with
+ * nothing.
+ */
+function pieceOfFunction(side) {
+  const match = WHEN.exec(side);
+  if (!match) return null;
+  const [value, ...more] = sideValues(match[1]);
+  return !more.length && value?.kind === 'number' && value.clean ? { ...value, when: [...match[2].replace(/\\text\{[^{}]*\}/g, ' ').matchAll(/\d+(?:\.\d+)?/g)].map(([digits]) => Number(digits)) } : null;
+}
+
 function sideValues(side) {
+  const piece = pieceOfFunction(side);
+  if (piece) return [piece];
   const vector = vectorOf(side);
   if (vector) return [{ kind: 'vector', ...vector, clean: true }];
   if (/\\hat|\\vec/.test(side)) return [{ kind: 'expression', clean: true }];
@@ -3191,6 +3305,8 @@ function sideValues(side) {
     });
     return [{ kind: 'point', members, tex: `(${splitOutside(point[2], matchAt(/,(?!\d{3}(?!\d))/y)).map(unitless).join(',')})`, ...(point[1] ? { label: symbolName(point[1]) } : {}), clean: true }];
   }
+  const quotient = printedQuotient(side);
+  if (quotient) return [quotient];
   const opening = measureAt.exec(side);
   if (opening) {
     const after = side.slice(opening[0].length);
@@ -3246,6 +3362,29 @@ function looseNumbers(side) {
 export const unitless = (tex) => String(tex).replace(/\\frac\{\s*\\text\{[^{}]*\}\s*\}\{\s*\\text\{[^{}]*\}(?:\s*\^\{[^{}]*\})?\s*\}/g, ' ')
   .replace(/(?<![_^]\s*\{\s*)(?<![_^])\\text\{[^{}]*\}(?:\s*\^\{[^{}]*\})?(?:\s*(?:\/|\\cdot)?\s*\\text\{[^{}]*\}(?:\s*\^\{[^{}]*\})?)*/g, (run, at, whole) => (leadingUnit(run)?.rest === '' && !(/^\\text\{Mg\}$/.test(run) && !/[\d})]\s*$/.test(String(whole).slice(0, at))) ? ' ' : run))
   .replace(/\s+/g, ' ').trim();
+
+/** The multiple a closing asks for ("Enter how many times higher") of an answer that is a number times a symbol ("−6 y"): its size as a numeral, or null. */
+export function timesAsked(entry, closing) {
+  if (entry.kind !== 'expression' || !/\bhow many times\b/i.test(String(closing ?? ''))) return null;
+  const match = new RegExp(String.raw`^[+-]?\s*(${NUMBER})\s*(?:\\[a-z]+|[A-Za-z])(?:_\{[^{}]*\})?$`).exec(String(entry.tex ?? '').trim());
+  return match ? readNumeral(match[1]) : null;
+}
+
+/**
+ * The unit a Physics answer gives each letter of a formula, by letter —
+ * "A = m/s², B = m/s^{5/2}" (Physics 1's printed 3.79(a)) — each as
+ * `symbolName` writes it. A letter with a number is a quantity, and none of them.
+ */
+export function letterUnits(measured) {
+  const found = [...hyphens(measured).matchAll(/(?<![A-Za-z\\_{])([A-Za-z](?:_\{[^{}]*\})?)\s*=\s*(\\text\{[^{}]*\}(?:\s*\^\{[^{}]*\})?)(?=\s*(?:$|[$;,.]|[A-Za-z](?:_\{[^{}]*\})?\s*=))/g)];
+  return new Map(found.filter(([, , unit]) => leadingUnit(unit)).map(([, letter, unit]) => [symbolName(letter), symbolName(unit)]));
+}
+
+/** The letter whose unit an item's closing asks ("What is the unit of $A$?"), or null. */
+export function unitOfAsked(closing) {
+  const match = /\bunits? of \$([^$]+)\$\s*\??\s*$/i.exec(String(closing ?? ''));
+  return match ? symbolName(match[1]) : null;
+}
 
 /** The component an item's closing asks: `x`, `y`, `z`, or null ("the $x$-component", "the horizontal component"). */
 export function componentAsked(closing) {
@@ -3312,6 +3451,18 @@ export function listedReplyAt(unit, question) {
   return printed.length === 1 ? printed[0] : null;
 }
 
+/** Whether an item prints every question of a stem answered by a list (`listedReplies`): its place on the page then says which it asks. */
+export function printsEveryQuestion(unit, question) {
+  const said = new Set(sentencesOf(question).map(questionWords));
+  return listedReplies(unit)?.questions.every((own) => said.has(questionWords(own))) ?? false;
+}
+
+/** The times a text gives the symbol t, in its order and once each: "at $t = 0$ and … at $t$ = 6.0 min" → ['0', '6 min']. */
+export function timesNamed(text) {
+  const found = [...String(text ?? '').matchAll(/\$t(?:\$\s*=\s*|\s*=\s*)(\d+(?:\.\d+)?)(?:\s|\\ |\\text\{)*(ms|s|min|h)?(?![A-Za-z])/g)];
+  return [...new Set(found.map(([, digits, unit]) => (Number(digits) === 0 ? '0' : `${Number(digits)}${unit ? ` ${unit}` : ''}`)))];
+}
+
 /**
  * The one unit answered by a list (`listedReplies`) whose own words an item
  * prints — everything the source says before its first question, and one of
@@ -3346,6 +3497,7 @@ export function angleOfAsked(closing) {
  * unit is never held to a number printed in another. `units` is the units
  * the answer prints where the closing's is none of them.
  */
+const CONDITION = /\bat \$[^$=]+(?:\$\s*=\s*[−+-]?\d|=\s*[−+-]?\d[^$]*\$)/g;
 export function askedMeasures(quantities, question) {
   const closing = lastSentence(question);
   const all = quantities.flatMap((entry) => {
@@ -3387,19 +3539,29 @@ export function askedMeasures(quantities, question) {
     const bare = left.filter((entry) => ['°1', 'rad1'].includes(entry.unit) && (!entry.label || entry.label === '\\theta'));
     if (own.length || bare.length) left = own.length ? own : bare;
   }
-  const named = left.filter((entry) => namesSymbol(closing, entry.label));
+  // (A symbol the closing gives a value is the condition, not what it asks:
+  // "Enter the velocity at $t$ = 1.0 s" asks no t. Chapter 3's review.)
+  const conditions = closing.replace(CONDITION, ' ');
+  const named = left.filter((entry) => namesSymbol(conditions, entry.label));
   if (named.length) left = named;
   else if (!axis && polar === null) {
     if (/\bmagnitudes?\b/i.test(closing)) left = narrowed(left, (entry) => !entry.along && entry.unit !== '°1');
     else if (/\b(?:direction|angle)\b/i.test(closing)) left = narrowed(left, (entry) => entry.unit === '°1' || entry.unit === 'rad1');
   }
+  // One case of a function given piece by piece: the one whose interval the closing names.
+  const said = [...closing.matchAll(/\d+(?:\.\d+)?/g)].map(([digits]) => Number(digits));
+  const within = (entry) => (entry.when?.every((bound) => said.includes(bound)) ? entry.when.length : 0);
+  const nearest = Math.max(0, ...left.map(within));
+  if (nearest) left = left.filter((entry) => within(entry) === nearest);
   const unit = closingMeasure(question);
   let units = null;
   if (unit) {
     const under = left.filter((entry) => entry.unit === unit);
     const bare = left.filter((entry) => !entry.unit);
-    if (!under.length && !bare.length && left.length) units = [...new Set(left.map((entry) => entry.unit))];
-    left = under.length ? under : bare;
+    // (A quotient left in another unit is worth turning; a number printed in another is not the one asked.)
+    const turned = under.length ? [] : left.flatMap((entry) => turnedInto(entry, unit));
+    if (!under.length && !turned.length && !bare.length && left.length) units = [...new Set(left.map((entry) => entry.unit))];
+    left = under.length ? under : turned.length ? turned : bare;
   }
   const direction = compassOf(closing);
   if (direction) left = narrowed(left, (entry) => entry.direction === direction);
@@ -3417,7 +3579,7 @@ const UNIT_SIZE = {
   ...Object.fromEntries(prefixedUnits.map(({ symbol, prefix, base }) => [symbol, PREFIX_SIZE[prefix] * BASE_SIZE[base]])), mmHg: 133.322,
   m: 1, cm: 1e-2, mm: 1e-3, km: 1e3, nm: 1e-9, 'μm': 1e-6, ft: 0.3048, mi: 1609.344, nmi: 1852, yd: 0.9144, kg: 1, g: 1e-3, mg: 1e-6, lb: 0.45359237,
   s: 1, ms: 1e-3, 'μs': 1e-6, min: 60, h: 3600, y: 3.156e7, rad: 1, '°': Math.PI / 180, rev: 2 * Math.PI, N: 1, kN: 1e3, mN: 1e-3, J: 1, kJ: 1e3, MJ: 1e6, cal: 4.186, kcal: 4186,
-  W: 1, kW: 1e3, MW: 1e6, hp: 746, Pa: 1, kPa: 1e3, atm: 1.013e5, '%': 0.01,
+  W: 1, kW: 1e3, MW: 1e6, hp: 746, Pa: 1, kPa: 1e3, atm: 1.013e5, '%': 0.01, '×g': 9.80,
 };
 const magnitudeOf = ({ numeral, unit }) => {
   let value = Number(`${numeral.negative ? '-' : ''}${numeral.mantissa}e${numeral.exponent}`);
@@ -3462,11 +3624,11 @@ const UNIT_KIND = {
   ...Object.fromEntries(['g', 'kg', 'mg', 'μg', 'lbm'].map((name) => [name, 'M'])),
   ...Object.fromEntries(['rad', 'rev', '°'].map((name) => [name, 'A'])),
   N: 'N', kN: 'N', mN: 'N', lb: 'N', oz: 'N', J: 'J', kJ: 'J', MJ: 'J', eV: 'J', cal: 'J', kcal: 'J', W: 'W', kW: 'W', MW: 'W', hp: 'W',
-  Pa: 'Pa', kPa: 'Pa', atm: 'Pa', psi: 'Pa', bar: 'Pa', torr: 'Pa', mmHg: 'Pa', Hz: 'Hz', kHz: 'Hz', MHz: 'Hz', L: 'L3', mL: 'L3', knot: 'L1 T-1',
+  Pa: 'Pa', kPa: 'Pa', atm: 'Pa', psi: 'Pa', bar: 'Pa', torr: 'Pa', mmHg: 'Pa', Hz: 'Hz', kHz: 'Hz', MHz: 'Hz', L: 'L3', mL: 'L3', knot: 'L1 T-1', '×g': 'L1 T-2',
 };
 const KIND_WORDS = {
   '': /\bhow many\b|\bratio\b|\bfactors?\b|\bcoefficients?\b|\bfractions?\b|\btimes\b|\bnumber of\b|\bwhat (?:is the )?number\b|\befficien|\bmultiples?\b|\bcompare/i,
-  '%1': /\bpercent|\bfractions?\b|\buncertaint|\berror\b|\befficien|\bhow much\b|\bdiscrepanc/i,
+  '%1': /\bpercent|\bfractions?\b|\buncertaint|\berror\b|\befficien|\bhow much\b|\bdiscrepanc|\bcompare/i,
   L1: /\bdistances?\b|\bdisplacements?\b|\bfar\b|\bfarther\b|\bheights?\b|\bhigh(?:er|est)?\b|\btall|\blengths?\b|\bhow (?:much )?long(?:er)? (?:is|are|was|were|should|must)\b|\bradi(?:us|i)\b|\bdiameters?\b|\bpositions?\b|\bwavelengths?\b|\bamplitudes?\b|\bdepths?\b|\bdeep|\bwid(?:th|e)|\bthick|\bwhere\b|\bseparat|\bstretch|\bcompress|\belongat|\baltitudes?\b|\belevations?\b|\bcoordinates?\b|\brange\b|\bland|\bcenter of (?:mass|gravity)\b|\bfocus\b|\baxis\b|\bnodes?\b|\blever arm\b|\bsize\b|\bclose\b|\bnear\b/i,
   T1: /\btimes?\b|\bhow long\b|\bwhen\b|\bperiods?\b|\bintervals?\b|\bduration\b|\blifetime\b|\bage\b|\bhow (?:soon|quickly)\b/i,
   M1: /\bmass(?:es)?\b|\bhow much\b(?!.*\bweigh)|\bkilograms?\b|\bheav/i,
@@ -3497,6 +3659,7 @@ const KIND_WORDS = {
 /** What a symbol stands for, as a unit's kind, for an answer in letters ("v(t) = 10t − 12t²"). */
 const SYMBOL_KIND = { v: 'L1 T-1', a: 'L1 T-2', x: 'L1', y: 'L1', r: 'L1', s: 'L1', d: 'L1', h: 'L1', R: 'L1', D: 'L1', F: 'N1', T: 'N1', N: 'N1', w: 'N1', t: 'T1', m: 'M1', K: 'J1', U: 'J1', W: 'J1', E: 'J1', p: 'L1 M1 T-1', P: 'W1',
   '\\theta': 'A1', '\\phi': 'A1', '\\omega': 'A1 T-1', '\\alpha': 'A1 T-2', '\\tau': 'L1 N1', L: 'L2 M1 T-1', l: 'L2 M1 T-1', I: 'L2 M1', f: 'Hz1', '\\lambda': 'L1' };
+const symbolKind = (label) => SYMBOL_KIND[/^\|?(\\[a-z]+|[A-Za-z])(?:_\w+)?(?:\([a-z](?:_\w+)?(?:,[a-z])?\))?\|?$/.exec(label ?? '')?.[1]];
 const valueOf = (numeral) => Number(`${numeral.negative ? '-' : ''}${numeral.mantissa}e${numeral.exponent}`);
 const kindOf = (unit) => {
   const powers = new Map();
@@ -3519,7 +3682,7 @@ const askingText = (stem) => sentencesOf(stem).map((sentence) => {
 }).filter(Boolean).join(' ') || String(stem);
 
 /** Words of an asking sentence that ask several things, or one thing several times. */
-const MANY = /\b(?:and|each|both|these|those|every|two|three|four|five|respectively|following|versus)\b/i;
+const MANY = /\b(?:and|each|both|these|those|every|two|three|four|five|respectively|following|versus)\b|\bcompare the\b.*\bwith that of\b/i;
 
 /**
  * The quantities of a Physics answer a page owes an item each, or []: every
@@ -3554,7 +3717,8 @@ export function owedMeasures(measured, stem = '') {
     const [numeral] = printedNumerals(match[0].replace(/×\s*10\s*\^?\{?\s*([−–-]?\d+)\}?/, '× 10^{$1}'));
     return numeral ? [{ numeral, unit: leadingUnit(String(stem).slice(match.index + match[0].length).replace(/^-(?=[A-Za-z])/, ''))?.unit ?? null }] : [];
   });
-  const isGiven = (entry) => given.some((other) => Math.abs(valueOf(other.numeral)) === Math.abs(valueOf(entry.numeral)) && (!other.unit || !entry.unit || names(other.unit) === names(entry.unit)));
+  // (A case of a function given piece by piece is what is asked, though the stem's own function prints its number.)
+  const isGiven = (entry) => !entry.when && given.some((other) => Math.abs(valueOf(other.numeral)) === Math.abs(valueOf(entry.numeral)) && (!other.unit || !entry.unit || names(other.unit) === names(entry.unit)));
   const read = measuredQuantities(measured).filter((entry) => !entry.aside && !entry.step).flatMap((entry) => {
     if (entry.kind === 'point') return entry.members.flatMap((member, at) => (member.numeral ? [{ ...entry, kind: 'number', numeral: member.numeral, unit: member.unit, direction: null, coordinate: at }] : []));
     if (entry.kind !== 'expression') return [entry];
@@ -3563,12 +3727,10 @@ export function owedMeasures(measured, stem = '') {
     // (An expression in no letter, "−tan^{-1}(2)", is a value left exact, never a function.)
     return entry.label ? [{ ...entry, constant: !/[A-Za-z]/.test(String(entry.tex).replace(/\\[A-Za-z]+/g, '')) }] : [];
   });
-  const symbolKind = (label) => SYMBOL_KIND[/^\|?(\\[a-z]+|[A-Za-z])(?:_\w+)?(?:\([a-z](?:_\w+)?(?:,[a-z])?\))?\|?$/.exec(label ?? '')?.[1]];
   const kind = (entry) => {
     if (entry.kind === 'expression') return symbolKind(entry.label) ?? 'none';
     if (entry.coordinate !== undefined) return null;
-    // ("a = 4.08 g" is an acceleration in multiples of g, never grams.)
-    return entry.unit === 'g1' && symbolKind(entry.label) === 'L1 T-2' ? 'L1 T-2' : kindOf(entry.unit);
+    return kindOf(entry.unit);
   };
   // (A vector or a length with no unit of measure is asked as one: "find A + B
   // and its magnitude", 2.3's printed 47.)
@@ -3593,7 +3755,10 @@ export function owedMeasures(measured, stem = '') {
   if (!knowns) results = results.filter((entry) => !(entry.kind === 'number' && isGiven(entry) && (!named || results.some((other) => other.kind === 'number' && kind(other) === kind(entry) && !isGiven(other)))));
   results = results.filter((entry) => !entry.sentence || !results.some((other) => !other.sentence && kind(other) === kind(entry)));
   // An expression beside a measure is the working of it ("v(t) = 9.0t² î, so v(3.0 s) = 81.0 î m/s").
-  if (read.some((entry) => entry.kind !== 'expression' && entry.unit)) results = results.filter((entry) => entry.kind !== 'expression' || entry.constant);
+  // (Not where a function is asked and no measure of its kind is a result: Check
+  // Your Understanding 3.8(a), whose list ends at part (c)'s "t = 1 s".)
+  const functionAsked = /\bfunctions?\b/i.test(asks) && !results.some((entry) => entry.kind !== 'expression' && entry.unit);
+  if (!functionAsked && read.some((entry) => entry.kind !== 'expression' && entry.unit)) results = results.filter((entry) => entry.kind !== 'expression' || entry.constant);
   // What a vector says already is no second quantity: its components in words
   // ("the fly moved 5.0 cm to the left and 3.0 cm down", 2.2), or the length
   // of one along an axis ("or, equivalently, |A × B| = 40.1", 2.4) — unless
@@ -3622,7 +3787,7 @@ export function owedMeasures(measured, stem = '') {
     if (knowns || !words || MANY.test(asks)) return true;
     return [...asks.matchAll(/[A-Za-z]+(?:s|ies)\b/g)].some(([word]) => !/ss$|^(?:is|does|was|has|its|this|as|us|radius|focus|times)$/i.test(word) && words.test(word));
   };
-  return owed.map((entry) => (named && asked(entry) && !several(entry) && owed.some((other) => other !== entry && kind(other) === kind(entry)) ? { ...entry, oneOf: kind(entry) } : entry));
+  return owed.map((entry) => (named && asked(entry) && !entry.when && !several(entry) && owed.some((other) => other !== entry && kind(other) === kind(entry)) ? { ...entry, oneOf: kind(entry) } : entry));
 }
 
 /**

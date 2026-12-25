@@ -142,17 +142,77 @@
 }
 
 /* Keep wide display equations inside the article instead of letting their
-   intrinsic KaTeX width paint over the right-hand table of contents. */
+   intrinsic KaTeX width paint over the right-hand table of contents.
+   A box that scrolls sideways clips at its padding edge above and below as
+   well, and KaTeX's own box is up to 7px shorter than what it draws: the
+   "dt" under a fraction bar and the subscripts of "t₂ − t₁" lost their feet
+   (Physics 1 §§3.1 and 3.2, December 24, 2026). Half an em of padding holds
+   them, and the same half em comes off the margins, so no line moves: the
+   box still stands 1em from what is above it, and below it either 1em or
+   the next block's own margin, whichever is more. The second is the
+   negative margin: a margin collapses into the next one, and padding does
+   not. `overflow-y` stays hidden, so no vertical scrollbar comes back.
+   (tools/build/display-clip.test.mjs) */
 .content .katex-display {
   max-width: 100%;
+  box-sizing: border-box;
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-inline: contain;
+  padding-block: 0.5em;
+  margin-block: 0.5em;
 }
+.content .katex-display:has(+ :is(p, ul, ol, h2, h3, h4, h5, h6, figure, ap-figure, table, div, .katex-display,
+  fill-in, multiple-choice, text-in, self-check, sort-bins, graph-plot)) {
+  margin-bottom: -0.5em;
+}
+/* A figure and a table have a margin of their own below them, and an empty
+   paragraph's collapses through it: the display's gives way to either in the same way.
+   Two negative margins that meet collapse into one, so between two displays
+   with an empty paragraph the second takes both halves. */
+.content :is(p:empty, figure, ap-figure, table) + .katex-display { margin-top: -0.5em; }
+.content .katex-display + p:empty + .katex-display { margin-top: -1em; }
+/* The last line of a list's last item: the margin leaves the list with it. */
+.content li:last-child > .katex-display:last-child { margin-bottom: -0.5em; }
 
 .content .katex-display > .katex {
   width: max-content;
   min-width: 100%;
+}
+
+/* The theme puts an invisible "#" permalink after a heading's words. When
+   the words nearly fill the line it wrapped to a line of its own, and an
+   empty line stood under the heading (Physics 1 §§3.3 and 3.4, December 24,
+   2026). The negative margin takes its width out of the line, so it stays
+   after the last word, and the offset sets it back where it stood. The
+   margin is the one before the link: a browser breaks the line before it
+   counts the one after. */
+.content .subheading-anchor.subheading-anchor {
+  position: relative;
+  margin-inline-start: calc(0.25rem - 3rem);
+  inset-inline-start: 3rem;
+}
+/* After a full line it stands in the page's gutter, which on a phone is
+   1.5rem: nothing past the gutter, or the whole page scrolls sideways. */
+@media (max-width: 47.99rem) {
+  .content :is(h2, h3, h4, h5, h6):has(> .subheading-anchor) { overflow-x: clip; overflow-clip-margin: 1.5rem; }
+}
+
+/* A breadcrumb's name that does not fit ends in an ellipsis. The theme sets
+   the ellipsis on the box round the link, and the link is an inline-block,
+   which a browser cuts without one: "Physics 1" stood as "Physics". The
+   page's own name, the last, gives way after the others are at their
+   least. */
+.hx\:text-ellipsis > a.hx\:inline-block {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hx\:text-ellipsis:has(> a.hx\:inline-block) { flex-shrink: 1000; }
+:has(> .hx\:text-ellipsis > a.hx\:inline-block) > .hx\:whitespace-nowrap:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* A Key equations line — a list entry that is one formula, under the
@@ -928,6 +988,8 @@ sort-bins:not(:defined) .ap-sortbins-check {
   font-size: 15px;
 }
 .ap-selfcheck-model > :first-child { margin-top: 0; }
+.content .ap-selfcheck-model > .katex-display:first-child { margin-top: -0.5em; }
+.content .ap-selfcheck-model > .katex-display:last-child { margin-bottom: -0.5em; }
 .ap-selfcheck-model > :last-child { margin-bottom: 0; }
 .ap-selfcheck-marks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .ap-selfcheck-mark[aria-pressed="true"] { border-color: currentColor; font-weight: 600; }
@@ -1304,14 +1366,16 @@ html:not(.dark) .content [class~="hx:bg-blue-100"] a:not(:where([class~="not-pro
   color: var(--hx-color-blue-200, #bfdbfe);
 }
 /* KaTeX gives a display 1em above and below; inside the box's own padding
-   that left a one-line equation in a box three lines tall. */
+   that left a one-line equation in a box three lines tall. The half em is
+   the display's own padding (above), so its margins are none. */
 .content .ap-equation-box .katex-display,
-.content .ap-titled-box .katex-display { margin: 0.5em 0; }
+.content .ap-titled-box .katex-display { margin: 0; }
 /* In a titled box a display stands between paragraphs, and a paragraph
    brings the theme's 1.5rem above it: 8px over the equation and 24px under
    it (Physics 1 §2.4's readers, December 24, 2026). One space on both sides. */
-.content .ap-titled-box > .katex-display { margin: 0.75rem 0; }
-.content .ap-titled-box > .katex-display + p { margin-top: 0.75rem; }
+.content .ap-titled-box > .katex-display { margin: 0.5rem 0; }
+.content .ap-titled-box > .katex-display:has(+ .katex-display) { margin-bottom: -0.5em; }
+.content .ap-titled-box > .katex-display + p { margin-top: 0.5rem; }
 /* A link in a titled box takes the info callout's darker blue on the light
    ground (above): the theme's link blue is too light on blue-100. */
 html:not(.dark) .content .ap-titled-box a { color: #1e40af; }

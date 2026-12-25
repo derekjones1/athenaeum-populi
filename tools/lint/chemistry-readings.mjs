@@ -272,6 +272,16 @@ export function stemSentences(question) {
 const REASON_DEMAND = /^(?:explain|discuss|justify|why(?: not)?\?$|give (?:a |the |your )?reasons?\b|support your|illustrate your)/i;
 
 /**
+ * The sentence a self-check closes with when the choice before it has already
+ * asked its stem ("Is the velocity ever positive?" is a question a button
+ * answers; the self-check asks the reason for it, Physics 1 Sections 3.2 and
+ * 3.3, December 24, 2026). It is the page's, not the source's, so the choice
+ * does not repeat it. Word for word; a source's own "Explain your answer."
+ * stays a sentence of the stem both items keep.
+ */
+export const REASON_CLOSING = 'Give the reason for your answer.';
+
+/**
  * Whether a `multiplechoice` and the `selfcheck` after it ask ONE source
  * stem, and if so what differs (F4, chapter 10). The rule settled on the
  * whole book (47 adjacent choice/self-check pairs read):
@@ -306,8 +316,11 @@ export function sharedStemPair(choice, selfcheck) {
   if (added.length > 1 || (added.length === 1 && added[0] !== ours[ours.length - 1])) return null;
   // Nothing shared but sentences the choice may add or drop is no pair.
   if (!ours.some((sentence) => theirs.includes(sentence))) return null;
+  // The house's own closing on the self-check, and only as its last sentence,
+  // is no sentence of the stem the choice drops.
+  const closing = theirs.at(-1) === REASON_CLOSING ? theirs.length - 1 : -1;
   return {
-    dropped: unmatched.filter((sentence) => !isOptionList(sentence)),
+    dropped: unmatched.filter((sentence) => !isOptionList(sentence) && theirs.indexOf(sentence) !== closing),
     hintDiffers: String(choice.hint ?? '').trim() !== String(selfcheck.hint ?? '').trim(),
   };
 }

@@ -49,7 +49,13 @@ stands included: a report that says only "read, sound" cannot be weighed.
   Say which case each one describes; one can be right where another is not.
 - **"Always", "never", "any", "only", "cannot"** are tested on the special
   cases: a zero vector, equal magnitudes, a scalar of −1, an angle of 0°,
-  90°, or 180°, an object at rest.
+  90°, or 180°, an object at rest. **Search each page for "always positive"**:
+  a magnitude and a speed can be zero.
+- **A converse is a claim of its own.** That the slope is zero at a maximum
+  does not make every zero of the slope a maximum: test each "thus the zeros
+  of … give …" with $t^3$ and with a constant.
+- **$g$ is a magnitude.** A sentence that calls $g$ negative, or an equation
+  that holds the minus sign and takes $g$ = −9.8 as well, is a finding.
 - **An equation is checked for its units and at a limit**, and against the
   condition the prose puts on it (constant acceleration, no friction, a
   closed system). An equation used outside its condition is a finding, and
@@ -93,6 +99,16 @@ plainly makes up (a block of 2.0 kg) is not one; a number given to a named
 thing (an aircraft, a city, an animal, an event) is. Where a stem's number
 is wrong, say whether the item's key depends on it.
 
+- **Two units for one quantity are converted, every time**: each row of a
+  table with two unit columns, and each stem that prints a second unit in
+  parentheses (24.6 m/s and 56 mi/h; 26.8 m/s and 100 km/h). Say whether a
+  key rests on either.
+- **A value in a table is computed at its order of magnitude** from a line of
+  mechanics where one gives it ($v^2/r$ for a proton in a ring), above all in
+  a table credited to an encyclopedia.
+- **A record in metric units may be a converted figure**: convert the
+  original from the federation's or the operator's page, compare every
+  printed digit, and say whether the key's last figure moves.
 - **A constant or a conversion factor** is read against the book's own
   appendices, then NIST. The page's constants are CODATA 2022's
   (`physics.md`, "Decided", 6), so a module's older value is an expected
@@ -114,7 +130,10 @@ is wrong, say whether the item's key depends on it.
 - **A Summary sentence is re-derived from the body**, above all one that
   states a direction ("greater", "lower", "opposite"), and a glossary entry
   is read against the body's definition of the same term and the entry of
-  its synonym.
+  its synonym. Read every line of both, and against the section's keyed
+  answers too: a condition the body does not have ("under constant
+  acceleration"), a term the body declines to use ("deceleration"), and
+  "continuous" of a quantity a graph shows jumping all stood there.
 - **A rule followed by "For example" is tested against its example**, and a
   rule on the page's own table, row by row.
 - **A count or "and so on" in prose is set beside the figure**; a list in
@@ -150,7 +169,10 @@ is wrong, say whether the item's key depends on it.
    finding that rests on a rule you remember says "from memory, not opened".
 4. **Your own computation is evidence** for a claim of mechanics: give the
    numbers you put in and what came out, so the parent can run it again.
-5. A claim that is defensible as printed — a rounded constant, a
+5. **"Does not follow from the stem's data" is said only after the source's
+   number has been tried from rounded intermediate results.** Where one gives
+   it, the finding says so: "worked from a rounded intermediate result".
+6. A claim that is defensible as printed — a rounded constant, a
    simplification the book flags, an ordinary way of speaking — is NOT a
    finding; list it under "Reviewed, stands" with one line and what you
    computed.

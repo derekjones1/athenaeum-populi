@@ -1,0 +1,117 @@
+/**
+ * Five forms a Physics page is held to, asked for by the readings of
+ * Chapter 3 (December 24, 2026):
+ *
+ *   averageBarHits      the bar of an average is `\overline{v}`; `\bar{v}`
+ *                       draws a short macron the book does not use
+ *   positiveDirection   a closing that takes a direction as positive says so
+ *                       one way: "with upward as the positive direction"
+ *   footerCountHits     a count in the footer from ten up is in figures
+ *                       ("13 items"); "powers of ten" is no count
+ *   answerNoteHits      a Source note about a model answer stands INSIDE it;
+ *                       after the `selfcheck` or `followup` it is read before
+ *                       the item is answered, and its answer is not on the page
+ *   followupValueHits   a follow-up's model answer prints its exercise's
+ *                       result as the exercise's own fill-in takes it: "0.12 s"
+ *                       above a field that answers 0.12 with "enter it to
+ *                       three significant figures" teaches the figures twice
+ *
+ * `physicsPageFormHits(text, items, filename)` runs all five. Measured on the
+ * whole book the same day: averageBarHits, positiveDirection, and
+ * followupValueHits 0; footerCountHits 5, on finished pages (1.3 twice, 2.2,
+ * 2.4, Appendix B); answerNoteHits 1 (the Chapter 2 Review page).
+ */
+import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
+import { shortcodes } from '../lib/content.mjs';
+import { graderOptionsFor } from '../lib/grader-options.mjs';
+
+const squash = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
+const sentencesOf = (question) => squash(question).split(/(?<=[.?!][)”’"]?)\s+/);
+
+export function averageBarHits(text) {
+  return [...String(text).matchAll(/\\bar(?![a-zA-Z])/g)].map((m) => ({ index: m.index, message: 'the average bar is `\\overline{…}` (`$\\overline{v}$`) — `\\bar` draws a short macron over the letter, and the book has one bar' }));
+}
+
+export function positiveDirection(items) {
+  return items.flatMap((item) => sentencesOf(item.params?.question)
+    .filter((sentence) => /^\(?(?:Enter|Choose|Select)\b/.test(sentence) && /\bas (?:the )?positive\b/i.test(sentence) && !/\bwith (?:[^,.;]+ )as the positive direction\b/.test(sentence))
+    .map((sentence) => ({ index: item.index, message: `${item.kind}: the closing ${JSON.stringify(sentence)} takes a direction as positive in its own words — write "…, with <the direction> as the positive direction."` })));
+}
+
+const TENS = '(?:twen|thir|for|fif|six|seven|eigh|nine)ty';
+const FROM_TEN = `(?:ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|${TENS}(?:-(?:one|two|three|four|five|six|seven|eight|nine))?)`;
+const FOOTER_COUNT = new RegExp(`(?<!\\b(?:powers? of|base|nearest|factors? of) )\\b${FROM_TEN}\\b(?= [\\p{L}“])(?! times\\b)`, 'giu');
+export function footerCountHits(text) {
+  return [...String(text).matchAll(/<small>[\s\S]*?<\/small>/g)].flatMap((footer) => {
+    // Quoted words are the source's.
+    const said = footer[0].replace(/“[^”]*”/g, (quote) => `“${' '.repeat(quote.length - 2)}”`);
+    return [...said.matchAll(FOOTER_COUNT)].map((m) => ({ index: footer.index + m.index, message: `the footer spells out the count "${squash(said.slice(m.index, m.index + 40))}…" — a count from ten up is in figures` }));
+  });
+}
+
+const NAMES_ANSWER = /\b(?:the|this|its) model answer\b|\bmodel answers?\b|\bthis answer\b|\bthe answer above\b/i;
+export function answerNoteHits(text) {
+  const src = String(text);
+  const hits = [];
+  for (const close of src.matchAll(/\{\{<\s*\/(selfcheck|followup)\s*>\}\}/g)) {
+    let at = close.index + close[0].length;
+    // Every note of the run that stands directly after it.
+    for (let note = /^\s*\n(\*Source note:\*[^\n]*)/.exec(src.slice(at)); note; note = /^\s*\n(\*Source note:\*[^\n]*)/.exec(src.slice(at))) {
+      const named = NAMES_ANSWER.exec(note[1]);
+      const index = at + note[0].length - note[1].length;
+      if (named) hits.push({ index, message: `the Source note after the ${close[1]} speaks of "${named[0]}", which the learner has not revealed — put it inside the model answer, before \`===CHECKS===\`` });
+      at += note[0].length;
+    }
+  }
+  return hits;
+}
+
+/* ---- a follow-up's value against its exercise's field ---------------------- */
+
+const SUPER = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+/** Math and prose flattened to one spelling: `$172.80\ \text{m}$` and "172.80 m"; `\text{m/s}^2` and "m/s²". */
+const plain = (value) => String(value ?? '')
+  .replace(/\\(?:text|mathrm)\{([^{}]*)\}/g, '$1').replace(/\\(?:left|right)(?![a-zA-Z])/g, '')
+  .replace(/\\[ ,;:!]|~/g, ' ').replace(/\\times\s*/g, '× ').replace(/\\cdot\s*/g, '·')
+  .replace(/\^\{?(-?\d+)\}?/g, '^$1').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (run) => `^${[...run].map((c) => SUPER[c]).join('')}`)
+  .replace(/\$/g, '').replace(/−/g, '-').replace(/[ \t]+/g, ' ');
+const MEASURED = /(?<![\d.\w^])([+-]?\d[\d,]*(?:\.\d+)?)(?: ?× ?10\^(-?\d+))? ?((?:[a-zA-ZΩμ°%][a-zA-Zμ]*)(?:\^-?\d+)?(?:[/·][a-zA-ZΩμ]+(?:\^-?\d+)?)*)/gu;
+const measures = (value) => [...plain(value).matchAll(MEASURED)].map(([written, numeral, power, unit]) => {
+  const digits = numeral.replace(/,/g, '').replace(/^\+/, '');
+  return { written: written.trim(), typed: power ? `${digits}\\times10^{${power}}` : digits, value: Number(digits) * 10 ** Number(power ?? 0), unit };
+});
+/** Two writings of one result: 0.12 and 0.120, 172.80 and 173. The next quantity of a problem is farther off than this. */
+const SAME_RESULT = 0.02;
+
+export function followupValueHits(text, items, filename) {
+  const hits = [];
+  const book = graderOptionsFor(filename);
+  const fillins = items.filter((item) => item.kind === 'fillin' && item.params?.answer);
+  for (const box of shortcodes(String(text), 'followup')) {
+    for (const check of shortcodes(String(box.inner ?? ''), 'selfcheck')) {
+      const lead = sentencesOf(check.params.question)[0];
+      if (lead.split(' ').length < 5) continue;
+      const printed = measures(String(check.inner ?? '').split(/^[ \t]*===CHECKS===/m)[0]);
+      for (const item of fillins.filter((entry) => sentencesOf(entry.params.question)[0] === lead)) {
+        const { answer, answerForm: form, answerMode: mode, accept, question } = item.params;
+        const [key] = measures(item.params.answerDisplay);
+        if (!key || !key.value) continue;
+        const near = printed.filter((entry) => entry.unit === key.unit && Math.abs(entry.value - key.value) <= SAME_RESULT * Math.abs(key.value));
+        const graded = near.map((entry) => {
+          try { return { ...entry, verdict: checkAnswer(entry.typed, answer, { form, mode, accept, question, ...book }) }; } catch { return { ...entry, verdict: 'invalid' }; }
+        });
+        // A working that ends at its unrounded value and then gives the rounded
+        // one prints the result as the field takes it (3.53 (c): "172.8 m (173 m …)").
+        if (!graded.length || graded.some((entry) => entry.verdict === 'correct')) continue;
+        hits.push({ index: box.index, message: `followup: its model answer prints "${graded[0].written}", which its exercise's own fill-in (key ${answer}) grades \`${graded[0].verdict}\` — print the result to the figures the field takes, and say in a Source note what the source prints` });
+      }
+    }
+  }
+  return hits;
+}
+
+export function physicsPageFormHits(text, items, filename) {
+  return [
+    ...averageBarHits(text), ...positiveDirection(items), ...footerCountHits(text), ...answerNoteHits(text), ...followupValueHits(text, items, filename),
+  ];
+}

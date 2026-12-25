@@ -178,7 +178,9 @@ export function repeatedSentenceInStem(text, items) {
  * about it. Anything else on the left is an equation and stays all math —
  * `\sum F_x = 0`, `\int F\,dx = 5\ \text{J}`, `\sin\theta = 0.5`,
  * `mg = 98\ \text{N}` — and so does a bare zero, which states a condition
- * (`$t = 0$`, `$\vec{\mathbf{F}}_{\text{net}} = 0$`, `$v > 0$`).
+ * (`$t = 0$`, `$\vec{\mathbf{F}}_{\text{net}} = 0$`, `$v > 0$`). Alone in a
+ * table's cell a zero is a datum like the cells beside it, so the one rule
+ * holds a whole column: `| $t_0$ = 0 |` over `| $t_1$ = 9 |` (3.1's table).
  */
 // …and "much less" or "much greater" than a number, ≪ ≫ \ll \gg (14.3's
 // `$x \ll 0.25$` → `$x$ ≪ 0.25`; measured December 1, 2026: those two on
@@ -234,13 +236,13 @@ export function unitInProse(tail) {
   return /^(?:°(?!C|F)|%)/.test(unit) ? unit : ` ${unit}`;
 }
 /** `symbolGivenNumber` as a Physics page reads it: the number with an optional unit, the left side one symbol. */
-export function physicsSymbolGivenNumber(tex) {
+export function physicsSymbolGivenNumber(tex, { datum = false } = {}) {
   const m = PHYSICS_RELATION_NUMBER.exec(String(tex).trim());
   if (!m) return null;
   const symbol = m[1].trim();
   const unit = unitInProse(m[5]);
   if (unit === null || !PHYSICS_SYMBOL.test(symbol)) return null;
-  if (!unit && !m[4] && /^[+\-−]?0(?:\.0*)?$/.test(m[3])) return null;
+  if (!datum && !unit && !m[4] && /^[+\-−]?0(?:\.0*)?$/.test(m[3])) return null;
   const number = m[3].replace(/^-/, '−').replace(/\{,\}/g, ',');
   const fix = m[4] ? `$${symbol}$ ${RELATIONS[m[2]]} $${m[3]}${m[4].replace(/^\s*/, ' ')}$${unit}` : `$${symbol}$ ${RELATIONS[m[2]]} ${number}${unit}`;
   return { symbol, relation: RELATIONS[m[2]], number: m[3], power: m[4] ?? '', unit: unit.trim(), fix };
@@ -252,7 +254,9 @@ export function symbolGivenNumberSpans(text, filename = '') {
   const spans = [];
   for (const span of mathSpans(src, { maskCode: true })) {
     if (span.display) continue;
-    const found = read(span.tex);
+    const lineAt = src.lastIndexOf('\n', span.index) + 1;
+    const datum = /^[ \t]*\|/.test(src.slice(lineAt, span.index)) && /\|\s*$/.test(src.slice(lineAt, span.index)) && /^\s*\|/.test(src.slice(span.index + span.length));
+    const found = read(span.tex, { datum });
     if (!found) continue;
     const lineStart = src.lastIndexOf('\n', span.index) + 1;
     const param = /(\w+)="(?:[^"\\]|\\.)*$/.exec(src.slice(lineStart, span.index))?.[1];

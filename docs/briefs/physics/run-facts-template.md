@@ -121,12 +121,17 @@ line of a brief that this run settles is answered here by name.
    on a drawing").
 3. **Stems that ask several things**: per exercise, divided or repeated
    whole, the item and shape of each reply, and any question that goes in a
-   `followup`.
+   `followup`. **A closing written here is `author.md` §4's or the row's in
+   `physics.md`, word for word**, the unit included ("in m/s"); a sentence
+   added to a stem has been through `npm run ruling:try`.
 4. **"Explain" with no explanation in the source's answer**: the exercises
    where it is not asked.
 5. **Angles**: per bare angle, the reference and range its closing pins.
 6. **Keys whose VALUE differs from the print**: the key, its `last-digit`
-   and what that lets through, the Source note, the erratum. A body or
+   and what that lets through, the Source note, the erratum. Ties, and values
+   that round twice across a boundary: the key and its `accept`. Stems that
+   print one quantity in two units that disagree: which one the key uses, and
+   the note. Stems that cannot be solved as told: the sentence added. A body or
    example fault the parent suspects is NOT listed here (`run.md` §2).
 7. **Worked examples**: each number that does not reproduce, marked computed
    (corrected) or read from a drawing (kept, with a note).
@@ -134,7 +139,9 @@ line of a brief that this run settles is answered here by name.
    item owes or the stem's figure again.
 9. **Vectors**: the page's first vector item, which carries the typing line;
    any vector whose components have different figure counts.
-10. **New shapes**, each probed.
+10. **New shapes**, each probed; each working value that has no item, for the
+    coverage gate's register; each key that equals a number of its own stem,
+    for `SOUND_COINCIDENCES`.
 
 **Amendments after the readers** go at the end of this file under that
 heading, each naming the decision it replaces, and the decision it replaces

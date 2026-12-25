@@ -491,6 +491,7 @@ export const SECTION_TABLE_BOOKS = Object.freeze(['chemistry', 'physics-1']);
 // nine cell differences in earlier columns, on 3.1, 10.4, 12.4, 14.7, 18.5,
 // and 21.4, each a disclosed correction, and listed here.
 export const SECTION_TABLE_NOTES = Object.freeze({
+  'university-physics-bundle:m58283': { deviations: [['56', '55', '3.2: erratum 5542, the rural speed limit in miles per hour; 24.6 m/s is 55.0 mi/h (Source note)']] },
   // 3.1's table of the elements prints the atomic and molar masses of this
   // book's periodic table (Appendix A; the chemistry playbook's atomic-mass
   // rule), where the source rounds to four figures. Not a source defect.

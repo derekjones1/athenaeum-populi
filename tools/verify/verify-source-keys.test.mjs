@@ -712,6 +712,15 @@ test('a checkout that is present is read in full: a module missing from it is st
   });
 });
 
+test('the CLI given a path that matches nothing prints no tick and exits 2', () => {
+  for (const nowhere of ['content/nowhere', 'README.md']) {
+    const { status, stdout, stderr } = spawnSync(process.execPath, [TOOL, nowhere], { cwd: repositoryRoot, encoding: 'utf8' });
+    assert.equal(status, 2, nowhere);
+    assert.match(stderr, /holds no mapped page this gate reads, so nothing was checked/);
+    assert.doesNotMatch(stdout, /✓/);
+  }
+});
+
 test('ATHENAEUM_REQUIRE_SOURCES turns an absent-bundle skip into a CLI failure that names the variable', () => {
   withBareRepository(() => {}, (root) => {
     const strict = spawnSync(process.execPath, [TOOL, 'content'], {

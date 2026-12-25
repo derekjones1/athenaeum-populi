@@ -8500,6 +8500,8 @@ export const READING_UNWORKED_FEEDBACK = 'That value agrees with the graph — n
 // (Physics 1, December 23, 2026).
 export const nearMissTableSentence = (example = 'an atomic mass') => ` If you looked up a value, such as ${example}, use every digit the table prints.`;
 export const NEAR_MISS_TABLE_SENTENCE = nearMissTableSentence();
+/** A table or an appendix the item sends its learner to, not the table a ball rolls off. */
+const NAMES_TABLE = /\bAppendix\b|\btables?\s+(?:of|above|below|in\s+\[?(?:Section|Appendix))\b/;
 
 // The sentences for a measured quantity right but for its sign, or right in
 // its digits and a thousand times off (compareMeasured's `sign` and
@@ -8656,7 +8658,9 @@ function variableLeftInDenominator(studentRaw, spec, answerRaw) {
  * (`drawn`) has its own sentence. `tableExample` is the page's book's word
  * for a looked-up value (nearMissTableSentence).
  */
-export function describeIncorrectFeedback(studentRaw, spec, answerRaw, { tableExample, question } = {}) {
+export function describeIncorrectFeedback(studentRaw, spec, answerRaw, { tableExample, question, hint } = {}) {
+  const multiple = multipleInAnotherUnit(readKeyboard(studentRaw, answerRaw), question);
+  if (multiple) return multipleUnitFeedback(multiple);
   studentRaw = withoutDerivativeLabels(readKeyboard(studentRaw, answerRaw), answerRaw, spec);
   const charge = answerRaw === undefined ? null : chargeVerdict(studentRaw, answerRaw, spec);
   if (charge) return charge.verdict === 'incorrect' ? charge.message : '';
@@ -8674,7 +8678,14 @@ export function describeIncorrectFeedback(studentRaw, spec, answerRaw, { tableEx
   if (measured.reason !== 'near') return '';
   const { drawn, lastDigit } = measuredSpec(spec);
   if (drawn) return DRAWN_NEAR_MISS_FEEDBACK;
-  return NEAR_MISS_FEEDBACK + (lastDigit >= 1 ? nearMissTableSentence(tableExample || undefined) : '');
+  // A book that names its own looked-up value sends its learner to a table by
+  // name, in the stem or the hint; an item that does not gives every datum it
+  // needs, and its near miss is a matter of rounding alone (Physics 1 Section
+  // 3.5, December 24, 2026: a stem with every datum and $g$ was told "If you
+  // looked up a value …"). A book that names none is Chemistry, whose atomic
+  // masses are looked up unasked: its allowance of a unit says so.
+  const looksUp = lastDigit >= 1 && (!tableExample || NAMES_TABLE.test(`${question ?? ''} ${hint ?? ''}`));
+  return NEAR_MISS_FEEDBACK + (looksUp ? nearMissTableSentence(tableExample || undefined) : '');
 }
 
 /**
@@ -13615,6 +13626,14 @@ function groupedMembersFit(members, count) {
   return fits(0, count);
 }
 
+/** The one number a writing holds between angle brackets, `<-2.0>` or `\langle-2.0\rangle`, or null. */
+function loneBracketedNumber(written) {
+  const { text } = vectorWriting(written);
+  const inside = /^(?:\u27E8([^\u27E8\u27E9<>,]+)\u27E9|<([^\u27E8\u27E9<>,]+)>)$/.exec(text);
+  const number = (inside?.[1] ?? inside?.[2] ?? '').trim();
+  return number && isNumericScalar(number) && readable(number) ? number : null;
+}
+
 function unitlessVectorVerdict(studentRaw, answerRaw, options) {
   if (answerRaw == null) return null;
   const { tokens, valid } = parseAnswerForm(options.form);
@@ -13622,6 +13641,12 @@ function unitlessVectorVerdict(studentRaw, answerRaw, options) {
   const written = String(studentRaw ?? '');
   if (declared.length === 0 && !VECTOR_MARK.test(String(answerRaw)) && !VECTOR_MARK.test(written)) return null;
   const key = vectorKey(answerRaw, declared);
+  // `<-2.0>` for `\langle -2.0,0\rangle` (Physics 1 Section 3.1, Problem 25
+  // (a), December 24, 2026): one number between angle brackets is a number
+  // where a vector is asked, and gets the number's sentence. It did not parse,
+  // so the field spoke of empty boxes, and there is none.
+  const alone = key === null ? null : loneBracketedNumber(written);
+  if (alone !== null) return unitlessVectorVerdict(alone, answerRaw, options);
   const response = key === null ? written : coefficientCommasRead(written, key.letters);
   const typed = vectorWriting(response);
   const matches = (members, components) => members.length === components.length
@@ -13940,11 +13965,90 @@ function expressionWithUnit(studentRaw, answerRaw, options) {
   if (swept !== null && (!vector || /^$|=\s*$/.test(swept.prefix))) {
     splits.push(...unitSplits(swept.numerator).map(([expression, unit]) => [`${swept.prefix} ${expression}`, `${unit}/${swept.unit}`]));
   }
-  if (splits.length === 0) return false;
   const known = new Set([answerRaw, ...acceptedKeys(options.accept)].flatMap(writtenLetters).concat(questionLetters(options.question)));
-  return splits.some(([expression, unit]) => (unit.search(UPRIGHT_WORDS) >= 0 || writtenLetters(unit).some((letter) => !known.has(letter)))
-    && gradeWithAccepted(expression, answerRaw, options) === 'correct');
+  const isUnit = (unit) => unit.search(UPRIGHT_WORDS) >= 0 || writtenLetters(unit).some((letter) => !known.has(letter));
+  if (splits.some(([expression, unit]) => isUnit(unit) && gradeWithAccepted(expression, answerRaw, options) === 'correct')) return true;
+  // A vector's components share one unit, and vectorUnitsInside has read it.
+  const inside = vector ? null : coefficientUnitsTaken(response, isUnit);
+  return inside !== null && gradeWithAccepted(inside, answerRaw, options) === 'correct';
 }
+
+/**
+ * A response with the unit of each parenthesized coefficient taken out, or
+ * null when there is none: `(-6\ \text{m/s}^2)t` is how the book writes −6t
+ * with its units, its own stem `x(t) = (-3\ \text{m/s}^2)t^2` among them, and
+ * against `-6t` it was a bare "Not quite" (Physics 1 Section 3.2, December
+ * 24, 2026). Each coefficient has its own unit, `(5.0 m/s)t-(10 m/s^2)t^2`, so
+ * they may differ. The field sweeps the number into the numerator when `/` is
+ * typed, `\left(\frac{-6m}{s^2}\right)t`, and that is read back.
+ */
+const COEFFICIENT = String.raw`[+-]?\s*(?:\d+(?:\.\d*)?|\.\d+)`;
+const COEFFICIENT_GROUP = /(?:\\left\s*)?\(((?:[^()])*?)(?:\\right\s*)?\)/g;
+const COEFFICIENT_THEN_UNIT = new RegExp(String.raw`^\s*(${COEFFICIENT})((?:\s|\\[,;:! ])*\S[^]*)$`);
+const COEFFICIENT_OVER_UNIT = new RegExp(String.raw`^\s*([+-]?)\s*\\[tdc]?frac\s*\{\s*(${COEFFICIENT})((?:[^{}]|\{[^{}]*\})*)\}\s*\{((?:[^{}]|\{[^{}]*\})*)\}\s*$`);
+function coefficientUnitsTaken(response, isUnit) {
+  let taken = false;
+  const bare = response.replace(COEFFICIENT_GROUP, (group, body) => {
+    const over = COEFFICIENT_OVER_UNIT.exec(body);
+    const after = over ? null : COEFFICIENT_THEN_UNIT.exec(body);
+    if (!over && !after) return group;
+    const number = over ? `${over[1]}${over[2]}` : after[1];
+    const unit = over ? `${over[3]}/${over[4]}` : after[2];
+    if (!EXPRESSION_UNIT.test(unwrapUpright(unit)) || !isUnit(unit)) return group;
+    taken = true;
+    return `(${number})`;
+  });
+  return taken ? bare : null;
+}
+
+/**
+ * A number with an SI unit typed after it as plain letters, `1s` or `5m`,
+ * as `{ number }`, or null. Under `sig-figs` and `whole-number` any letter
+ * after the number is its unit; under every other form a lone letter was a
+ * variable (`140x`), so `1 km` was `unit` and `1 s` "Not quite" on one page
+ * (Physics 1 Sections 3.1 and 3.6, December 24, 2026). Read only where the
+ * question's closing names a unit for the answer, and where the letter is
+ * none of the question's own, unless it is the symbol of the unit named:
+ * against 5 in "the value of $m$", `5m` is the product it was.
+ */
+const NUMBER_THEN_UNIT = /^((?:\s*[A-Za-z]\s*=)?\s*[+-]?\s*(?:\d[\d,]*(?:\.\d*)?|\.\d+|\d*\s*\\[tdc]?frac\s*\{\s*\d+\s*\}\s*\{\s*\d+\s*\}))(?:\s|\\[,;:! ])*([^\s\d.,][^]*)$/;
+const PLAIN_UNIT = /^\s*(?:[hKVACLd]|min)\s*$/;
+const NUMBER_CLOSING_UNIT = /\bin\s+(?:minutes?|hours?|days?|years?|kelvins?|volts?|amperes?|coulombs?|lit(?:er|re)s?|feet|inches|miles?|yards?|pounds?)\b/;
+const UNIT_NAMED = /\bin\s+(?:units\s+of\s+)?(?:(?:square|cubic)\s+)?(?:(met(?:er|re))|(second)|(gram)|(hour)|(newton)|(joule)|(watt)|(kelvin)|(volt)|(ampere)|(coulomb)|(lit(?:er|re))|(day))s?\b/;
+const UNIT_SYMBOLS = ['m', 's', 'g', 'h', 'N', 'J', 'W', 'K', 'V', 'A', 'C', 'L', 'd'];
+function numberWithPlainUnit(response, answerRaw, options) {
+  const closing = /\bEnter\b[^]*$/.exec(String(options.question ?? ''))?.[0] ?? '';
+  if (!namesAnswerUnit(options.question) && !NUMBER_CLOSING_UNIT.test(closing)) return null;
+  const key = preprocess(answerRaw ?? '').trim();
+  if (!PLAIN_NUMBER_KEY.test(key) && asFraction(key) === null && asMixedNumber(key) === null) return null;
+  const typed = NUMBER_THEN_UNIT.exec(String(response ?? ''));
+  if (!typed) return null;
+  const unit = unwrapUpright(typed[2]);
+  if (!EXPRESSION_UNIT.test(unit) && !PLAIN_UNIT.test(unit)) return null;
+  const named = UNIT_NAMED.exec(closing);
+  const symbol = named ? UNIT_SYMBOLS[named.slice(1).findIndex(Boolean)] : null;
+  const known = new Set(questionLetters(options.question));
+  const letters = writtenLetters(unit);
+  return letters.some((letter) => letter === symbol || !known.has(letter)) ? { number: typed[1] } : null;
+}
+
+/**
+ * The letter of the quantity a closing asks a multiple of — "Enter the average
+ * acceleration in multiples of $g$." — when the response is a number with any
+ * other unit, else null. `11.1 m/s²` for 11.1g was told "That value is right —
+ * enter it without the unit", and the value in m/s² is 108 (Physics 1 Section
+ * 3.3, December 24, 2026). `11.1g` is the number labelled, and stays `unit`.
+ */
+const MULTIPLE_CLOSING = /\bEnter\b[^.?!]*\bmultiples?\s+of\s+\$\s*([A-Za-z])\s*\$[^]*$/;
+function multipleInAnotherUnit(response, question) {
+  const letter = MULTIPLE_CLOSING.exec(String(question ?? ''))?.[1];
+  if (!letter) return null;
+  const writing = readMeasuredWriting(response);
+  if (!writing.unit) return null;
+  const rest = readNumeral(bareLatex(String(response ?? '')).replace(LEADING_VARIABLE_LABEL, '').trim())?.rest ?? '';
+  return unwrapUpright(rest).replace(/\\mathbf|[{}\s]/g, '') === letter ? null : letter;
+}
+export const multipleUnitFeedback = (letter) => `The question asks for a multiple of ${letter}, which is a number with no unit. Find how many times ${letter} the value is, and enter that number alone.`;
 
 export function checkAnswer(studentRaw, answerRaw, options = {}) {
   if (gradingDepth === 0) {
@@ -13958,6 +14062,15 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
     if (gradingDepth !== 1) return gradeWithAccepted(studentRaw, answerRaw, options);
     const response = readKeyboard(studentRaw, answerRaw, `${options.accept ?? ''} ${options.question ?? ''}`);
     const verdict = gradeWithAccepted(response, answerRaw, options);
+    if ((verdict === 'unit' || verdict === 'form') && multipleInAnotherUnit(response, options.question)) return 'incorrect';
+    if (verdict === 'correct' || verdict === 'unit' || verdict === 'empty') return verdict;
+    const plain = numberWithPlainUnit(response, answerRaw, options);
+    if (plain !== null) {
+      const bare = gradeWithAccepted(plain.number, answerRaw, options);
+      if (bare === 'correct') return 'unit';
+      // `2\ s` against 1: the letter is a unit, not an unfinished formula.
+      if (verdict === 'form' && bare === 'incorrect') return bare;
+    }
     return (verdict === 'incorrect' || verdict === 'invalid') && expressionWithUnit(response, answerRaw, options) ? 'unit' : verdict;
   } finally {
     gradingDepth -= 1;
