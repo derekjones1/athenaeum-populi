@@ -2568,6 +2568,80 @@ test('the ion items of an ionic compound appear only once the compound is answer
   expect(await followups.evaluateAll((all) => all.filter((el) => !el.hidden).length)).toBe(1);
 });
 
+// Every figure of the page, and whether it is shown under its size: `shrunk`
+// at every width (wider than the 704 px column, or scaled down by the
+// source), `narrow` on a phone only (a diagram wider than the 342 px column
+// of a 390 px screen). `linked` is the link written, `marked` its
+// `data-narrow`, `shown` the link drawn at this width, and `under` a narrow
+// figure this width draws below nine tenths of its file (the script's mark).
+const figureLinks = () => [...document.querySelectorAll('.ap-mediafigure')].map((figure) => {
+  const image = figure.querySelector(':scope > img');
+  const width = Number(image.getAttribute('width'));
+  const shrunk = width > 704 || 'scale' in figure.dataset;
+  const actions = figure.querySelector(':scope > .ap-mediafigure-actions');
+  const link = actions?.querySelector(':scope > a.ap-mediafigure-enlarge');
+  return {
+    stem: figure.dataset.stem,
+    shrunk,
+    narrow: !shrunk && figure.dataset.kind === 'diagram' && width > 342,
+    linked: Boolean(link),
+    marked: Boolean(actions?.hasAttribute('data-narrow')),
+    shown: Boolean(link?.getClientRects().length),
+    under: image.getBoundingClientRect().width < width * 0.9,
+  };
+});
+
+// A drawing 343 to 704 px wide is at its own pixels in the desk's column and
+// under them on a phone, where its labels shrink with it. It has the link on
+// the phone only; on the desk neither the link nor a click on the image
+// opens the viewer.
+test('a diagram wider than a phone\'s column can be enlarged on a phone, and is left alone on a desk', async ({ page }) => {
+  const route = '/physical-sciences/physics-1/03-motion-along-a-straight-line/01-position-displacement-and-average-velocity/';
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await gotoBuiltPage(page, route);
+  const desk = await page.evaluate(figureLinks);
+  const narrow = desk.filter((figure) => figure.narrow);
+  expect(narrow.length, 'the page has a diagram between the two columns').toBeGreaterThan(0);
+  expect(desk.filter((figure) => (figure.shrunk || figure.narrow) !== figure.linked || figure.narrow !== figure.marked).map((figure) => figure.stem)).toEqual([]);
+  expect(desk.filter((figure) => figure.shrunk !== figure.shown).map((figure) => figure.stem), 'the desk shows no link on a figure at its own size').toEqual([]);
+  expect(narrow.filter((figure) => figure.under).map((figure) => figure.stem)).toEqual([]);
+
+  const figure = page.locator(`.ap-mediafigure[data-stem="${narrow[0].stem}"]`);
+  const inline = figure.locator(':scope > img');
+  await inline.scrollIntoViewIfNeeded();
+  expect(await inline.evaluate((img) => getComputedStyle(img).cursor)).not.toBe('zoom-in');
+  await inline.click();
+  await expect(page.locator('dialog.ap-figure-viewer[open]')).toHaveCount(0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const phone = await page.evaluate(figureLinks);
+  expect(phone.filter((entry) => (entry.shrunk || entry.narrow) !== entry.shown).map((entry) => entry.stem), 'the phone shows the link on every figure under its size').toEqual([]);
+  expect(await inline.evaluate((img) => img.getBoundingClientRect().width < Number(img.getAttribute('width')))).toBe(true);
+  const link = figure.locator('a.ap-mediafigure-enlarge');
+  await link.scrollIntoViewIfNeeded();
+  expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(24);
+  await link.click();
+  const dialog = page.locator('dialog.ap-figure-viewer[open]');
+  await expect(dialog).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+
+  // A drawing in a narrower block (a self-check's model answer) is under its
+  // size on the desk too (625 px drawn at 487), and keeps its link there.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/20-organic-chemistry/03-aldehydes-ketones-carboxylic-acids-and-esters/');
+  // (They are in the model answers of self-checks, which are closed.)
+  await page.evaluate(() => { for (const details of document.querySelectorAll('main details')) details.open = true; });
+  await expect.poll(async () => (await page.evaluate(figureLinks)).filter((entry) => entry.narrow && entry.under !== entry.shown).map((entry) => entry.stem)).toEqual([]);
+  const indented = (await page.evaluate(figureLinks)).filter((entry) => entry.narrow && entry.under);
+  expect(indented.length, 'the page has a narrow diagram the desk draws under its size').toBeGreaterThan(0);
+  const drawing = page.locator(`.ap-mediafigure[data-stem="${indented[0].stem}"] > img`);
+  await drawing.scrollIntoViewIfNeeded();
+  await drawing.click();
+  await expect(dialog).toBeVisible();
+});
+
 // The periodic table is 1566 px wide and set in a 704 px column: its names
 // and masses are a few pixels tall. A figure shown smaller than its file has
 // an "Enlarge figure" link — a real link to the full-size file — which the
@@ -2578,14 +2652,11 @@ test('a figure shown smaller than its file can be enlarged in place: fit, the fi
   await gotoBuiltPage(page, route);
 
   // Which figures get the link: the ones wider than the column or scaled
-  // down, and no others.
-  const links = await page.evaluate(() => [...document.querySelectorAll('.ap-mediafigure')].map((figure) => ({
-    stem: figure.dataset.stem,
-    shrunk: Number(figure.querySelector(':scope > img').getAttribute('width')) > 704 || 'scale' in figure.dataset,
-    linked: Boolean(figure.querySelector(':scope > .ap-mediafigure-actions > a.ap-mediafigure-enlarge')),
-  })));
+  // down, and no others — but for the phone's link, which this width hides.
+  const links = await page.evaluate(figureLinks);
   expect(links.length).toBeGreaterThan(0);
-  expect(links.filter((figure) => figure.shrunk !== figure.linked).map((figure) => figure.stem), 'the link is on exactly the figures shown under their size').toEqual([]);
+  expect(links.filter((figure) => (figure.shrunk || figure.narrow) !== figure.linked || figure.narrow !== figure.marked).map((figure) => figure.stem), 'the link is on exactly the figures shown under their size').toEqual([]);
+  expect(links.filter((figure) => figure.shrunk !== figure.shown).map((figure) => figure.stem), 'at this width the link shows on the figures wider than the column or scaled down').toEqual([]);
 
   // Section 2.5's periodic table: since November 13, 2026 this book's own
   // drawing (1566 px wide), where the source's raster (1300 px) stood.
@@ -2894,7 +2965,8 @@ test('Chemistry keeps the periodic table at hand: the rail control and a body li
   await bodyLink.evaluate((el, href) => el.setAttribute('href', href), appendix);
   await expect(field).toHaveValue('typed before looking');
   // An ordinary figure opened afterwards carries no page link.
-  const enlarge = page.locator('a.ap-mediafigure-enlarge').first();
+  // (Not a phone-only link, which this width does not draw.)
+  const enlarge = page.locator('.ap-mediafigure-actions:not([data-narrow]) > a.ap-mediafigure-enlarge').first();
   await enlarge.scrollIntoViewIfNeeded();
   await enlarge.click();
   await expect(dialog).toBeVisible();

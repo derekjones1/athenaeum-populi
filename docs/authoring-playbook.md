@@ -691,8 +691,11 @@ source prints scaled down, is shown smaller than its pixels, and the
 template puts an **Enlarge figure** link under its caption on its own:
 without JavaScript it opens the full-size file; with it, the link and the
 image open a viewer in place (fit to the window, the file's own pixels, up
-to three times that; `assets/js/figure-enlarge.js`). There is nothing to
-author and no param. So a hint or a stem may send the learner to "the
+to three times that; `assets/js/figure-enlarge.js`). A diagram wider than a
+phone's column (342 px) and no wider than 704 px has the link on a phone
+only (`data-narrow`; a photo has none), and on a desk where the page draws
+it below nine tenths of its width, as inside an indented block.
+There is nothing to author and no param. So a hint or a stem may send the learner to "the
 periodic table above" even where its smallest print cannot be read in the
 column — and a table of the same facts in an appendix is still worth the
 link (`docs/subjects/chemistry.md`, appendix links).

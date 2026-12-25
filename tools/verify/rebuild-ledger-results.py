@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Rebuild stale hashes in per-section author ledger results.
 
-An author writes `<results dir>/<N.M>.json` for their page. When the parent
+An author writes `<results dir>/<N.M>.json` for their page (`<N>.review.json`
+for a Chapter Review page). When the parent
 edits the page afterwards (a checker fix, a claim correction), the edited
 items re-hash and the author's entries for them go stale. This maps each
 stale entry onto the page's uncovered hash by set difference — exactly one
@@ -25,10 +26,19 @@ import sys
 
 
 def page_for(section, paths):
-    chapter, num = section.split(".")
-    want_dir = f"/{int(chapter):02d}-"
-    want_file = f"/{int(num):02d}-"
-    hits = [p for p in paths if want_dir in p and os.path.basename(p).startswith(want_file[1:])]
+    """The page of a results file named `N.M` (a section) or `N.review` (the
+    chapter's Chapter Review page, `chapter-review.md`)."""
+    chapter, _, num = section.partition(".")
+    if not chapter.isdigit() or not (num.isdigit() or num == "review"):
+        sys.exit(f"{section}: a results file is named N.M.json or N.review.json")
+    # The chapter is the page's own folder: "/01-" is also in the path of
+    # chapter 13's first section.
+    want_dir = f"{int(chapter):02d}-"
+    in_chapter = [p for p in paths if os.path.basename(os.path.dirname(p)).startswith(want_dir)]
+    if num == "review":
+        hits = [p for p in in_chapter if os.path.basename(p) == "chapter-review.md"]
+    else:
+        hits = [p for p in in_chapter if os.path.basename(p).startswith(f"{int(num):02d}-")]
     if len(hits) != 1:
         sys.exit(f"{section}: expected one page, found {hits}")
     return hits[0]
@@ -36,7 +46,7 @@ def page_for(section, paths):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--results", required=True, help="directory of <N.M>.json author results")
+    ap.add_argument("--results", required=True, help="directory of <N.M>.json (and <N>.review.json) author results")
     ap.add_argument("--out", required=True, help="directory to write the fixed files to (recreated)")
     ap.add_argument("--book", required=True, help="content path prefix, e.g. life-health-sciences/microbiology")
     a = ap.parse_args()

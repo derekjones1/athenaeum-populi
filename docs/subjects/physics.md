@@ -7,8 +7,8 @@ pilot, Sections 2.1 and 2.2, by the parent of that run: a rule here that
 carries no mark is one of those, and Derek may change it. A line that says
 **Recommended** is a proposal waiting for him, listed under "Open, for Derek";
 the pages follow it meanwhile. The pilot's five were decided on December 23,
-2026, and the readiness scan's two and the ten of Chapters 2 and 1 on
-December 24, 2026; Chapter 3's are open. A
+2026, and the readiness scan's two, the ten of Chapters 2 and 1, and the
+thirteen of Chapter 3 on December 24, 2026; nothing is open. A
 chapter is run from `docs/briefs/physics/run.md`.
 
 `docs/authoring-playbook.md` is the shared core. Physics is the second
@@ -452,7 +452,7 @@ delivery driver's 134 km and 0.1 km on the castaway's 7.3 km.
   the positive direction"** (lint: "as positive" in any other wording).
 - **A downward velocity the source prints positive is asked as a size: "Enter
   the magnitude of the velocity in m/s."** No Source note; the footer says
-  that the source's answer prints no direction (open, for Derek).
+  that the source's answer prints no direction (Derek, December 24, 2026).
 - **A reading that makes an item solvable goes in its stem, not in a note
   after it**, as a sentence after the source's own: which kilometer took
   which time (Review Problem 91), which passing of the window the 1.30 s ends
@@ -527,12 +527,12 @@ this book adds four:
   never `incorrect`. The blind solver counted each of these keys at one
   figure and flagged it; the footer's figures clause covers them. **So does a
   one-figure datum beside two-figure data** ($t$ = 5 s with 30 m/s gives 180
-  m/s; a 0.3-m jump gives 0.49 s) (open, for Derek).
+  m/s; a 0.3-m jump gives 0.49 s) (Derek, December 24, 2026).
 - **(e), the exception: a measured key whose unrounded value is a whole number
   of one digit takes `answerForm="decimal"`** — −1 km from 3 km and 2 km, 2 m/s
   from $10 - 4t$ at 2 s — so that `-6` and `-6.0` are both correct, `-3-3` is
   `form`, and `-6 m/s` is `unit`. `sig-figs:1` refuses the honest `-6.0`, and
-  `whole-number` stays for counts (open, for Derek).
+  `whole-number` stays for counts (Derek, December 24, 2026).
 - **A tie, and a value that rounds twice across a boundary, are keyed under
   `last-digit:0` with the other rounding in `accept`**: 525 is `530` with
   `accept="520"`, −8.225 is `-8.23` with `-8.22`, 0.4949 is `0.49` with `0.50`
@@ -763,6 +763,17 @@ and two in 2.2 filled them.
   form, that it is one of a kind on its page, and that a stem's link names a
   figure above the item; `ledger-carry` reads the link as its words and the
   `id` as no change to the figure. The shortcode is every book's.
+- **A diagram wider than a phone's column has an "Enlarge figure" link on a
+  phone (decided December 24, 2026, Derek).** The template writes it, in
+  every book, for a `diagram` 343 to 704 px wide — at its own pixels in the
+  desk's column, under them on a 390 px screen — marked `data-narrow`, which
+  the stylesheet hides from 48rem up; a photo has none. Where the desk draws
+  such a drawing below nine tenths of its width (one inside a self-check's
+  model answer: 625 px at 487), the script marks the link `data-under` and it
+  stays. Nothing is authored (`docs/authoring-playbook.md`, `mediafigure`;
+  two browser tests). 52 drawings on 12 pages of Physics and 437 in the
+  finished books (Biology 257, Chemistry 66, Anatomy and Physiology 57,
+  Microbiology 57), every one read at both widths on December 24, 2026.
 - **One image file has one alt**, wherever the book shows it: the second page
   copies the first's, word for word, after the first's last round.
 - **An image inside a keyed answer that is the stem's own figure again is not
@@ -846,7 +857,7 @@ Sections 3.2, 3.3, and 3.4:
 - **The model answer is the source's answer figure, its description, and a
   sentence or two that give what the drawing shows**: each level with its
   interval where the graph has a scale, the shape in relationships where it
-  has none. No interval is graded on its own (open, for Derek).
+  has none. No interval is graded on its own (Derek, December 24, 2026).
 - **The answer figure is checked against the stem's graph before it is
   shown.** Where the two differ, a Source note inside the model answer gives
   what the stem's graph gives (3.3's level drawn at −0.1 for −0.13).
@@ -1024,7 +1035,7 @@ ending, the link register) and the helpers a gate takes them from; Physics
   blood exercise). Any other is an entry of `WORKING_VALUES`
   (`tools/verify/verify-source-coverage.mjs`) with its reason, and has no item
   (3.5's 0.75 s, 3.1's "about Mach 2"); an entry fails when an item carries
-  the value or the source prints none such (open, for Derek).
+  the value or the source prints none such (Derek, December 24, 2026).
 - **Lettered parts are paired by their own words and by what the source
   prints after the last part** (`sharedEnding`): a closing all the parts
   share, and the noun that follows a pair of parts ("the (a) initial and (b)
@@ -1107,9 +1118,6 @@ the rest of its module.
 | What | When |
 |---|---|
 | Units the source gates do not read: `d` for day, `mol`, the light-nanosecond, s/beat, mpg, "in.", "million km" | at the values reading of the chapter that prints each |
-| The "Enlarge figure" link on a phone, for a drawing wider than the phone's column (342 px): today the link shows only on a file over 704 px or one the source scales down. `layouts/shortcodes/mediafigure.html` writes it for a `diagram` over 342 px, marked `data-narrow` when it is 704 px or less; `custom.css` hides a `data-narrow` link from 48rem up; the `shrunk` test in `tests/browser-check.spec.mjs` follows. 51 drawings on 12 pages of Physics, 436 in finished books (Biology 256, Chemistry 66, Anatomy and Physiology 57, Microbiology 57) | when Derek decides ("Open, for Derek", 11) |
-| A verdict that changes from run to run: three Elementary Algebra items and one Intermediate Algebra item (keys such as `-\frac{9}{a^5 b}`) grade the key with `\text{m/s}` typed after it `correct` in some runs and `incorrect` in others | at the next grader work |
-| `tools/verify/rebuild-ledger-results.py` stops on a results file named `3.review.json`: it reads `N.M` names only. A Chapter Review's results are merged from a folder of their own (`run.md` §5, step 6) | before the next Chapter Review, or as `run.md` says |
 | No gate reads body text or key terms against the source, so a corrected body sentence rests on its Source note and its erratum alone | no date; the fix-check reader and the errata verifier read each one |
 | The Knowledge Check quota, and whether the Additional and Challenge Problems feed the checks ("Decided", 7) | when block 1 is authored |
 | The footer reading of Chapters 1 to 4: every footer read whole for a key said in other words, a stated multiple-choice key or its distractor list, a figure file name that holds a key, a false place, and a count that is not the page's — what the lint cannot see and the three life-sciences books' second readers found (`docs/re-review/brief-footer-keys-reader.md`; `--choices` of `tools/lint/footer-text-key-report.mjs`). Derek, December 24, 2026: the life-sciences books first, the physics part when the first block is done; Chapter 3's footers are in it, unread | when block 1 is authored, before its Knowledge Check (`run.md`, step 11) |
@@ -1178,57 +1186,10 @@ pilot had not met were probed on the grader. What a later run needs from it:
 
 ## Open, for Derek
 
-Chapter 3 leaves thirteen questions. **The pages carry the recommended form of
-each.**
-
-1. **A one-figure whole-number key of a measured quantity** (−6 m/s, 1 km):
-   `decimal`, which takes `-6` and `-6.0`, or `sig-figs:1`, which refuses
-   `-6.0`? *Recommended: `decimal`.* ("The figures of a measured key", (e), the
-   exception)
-2. **Rule (e) extended to a one-figure datum beside two-figure data** (5 s
-   with 30 m/s): two figures keyed, where the blind solver counted one.
-   *Recommended: keep two*, as (e) already decides for a strict one-figure key.
-3. **A "sketch the graph" answer** stays a self-check that shows the source's
-   answer figure, with no graded item on an interval of it. *Recommended: as it
-   is*; a graded interval would ask what the source does not.
-4. **Section 3.4's Problem 47 (c) and (d) as one sort, with the time d left
-   out**: the graph is nearly level there and the source's answer names d in
-   neither list. *Recommended: as it is.* If d is ever sorted, it is
-   "positive".
-5. **A working value the source's answer prints and no question asks** (0.75 s,
-   "about Mach 2") stands in a register of the coverage gate, with no item.
-   *Recommended: as it is.* ("The gates")
-6. **Section 3.6's Problem 79 keyed at $t_0$**, in terms of $A$, $B$, and $t_0$,
-   where the stem asks how the velocity varies and the source answers at
-   $t_0$. *Recommended: as it is*, the source's own key.
-7. **A downward velocity the source prints positive** is asked as a magnitude
-   (Problems 71 (c), 103 (a), 107 (b)). *Recommended: as it is*; the
-   alternative corrects three keys for a sign their stems never fix.
-8. **Problem 101, impossible as the source tells it** (a ball cannot take
-   1.30 s to rise past a 2.00-m window), is kept, with the reading that gives
-   the source's answer in its stem and a Source note. *Recommended: keep*, over
-   leaving it out.
-9. **Sentences added to stems**: Problem 99 (the two final velocities), Problem
-   91 (which kilometer took which time), Conceptual Question 11 ("Consider
-   motion in one dimension."), Check Your Understanding 3.8 (the initial
-   position; the first of the two times), and "Give the reason for your
-   answer." *Recommended: as they stand*, each named in its footer.
-10. **World claims.** A false or dated one keeps the source's words and has a
-    note. Four have none: the landing's "from Tokyo to Kyoto" (that line is
-    planned to Osaka), the numbers of the Chelyabinsk exercise, the range of
-    $g$ over the Earth, and the spelling of the Verrazzano bridge.
-    *Recommended: leave the four*; the Chelyabinsk keys follow from the stem
-    as it is printed, and no key rests on the other three.
-11. **The "Enlarge figure" link on a phone** for drawings over 342 px, which
-    changes 436 figures of finished books. *Recommended: apply the patch in a
-    run of its own, with a render check of a sample of the 436.* Until then
-    the pages have the old link ("Owed, and when").
-12. **Problem 107 (b) accepts 60 beside its key 59**, and 60 is also "one
-    minute" in seconds, from the stem. *Recommended: keep it*; without it the
-    source's own 59.5 is marked wrong.
-13. **The Chapter Review's lead sentence promises key terms for every
-    section**, and Section 3.6, like 1.7, has none. *Recommended: leave the
-    template.*
+Nothing is open. Chapter 3's thirteen questions were decided on December 24,
+2026, each as recommended ("apply your recommendations"); twelve left the
+pages as they stood, and the thirteenth, the "Enlarge figure" link on a
+phone, was built that day ("Figures").
 
 The question on the three life-sciences books whose footers printed their
 text items' answers was decided on December 24, 2026 — now, before the
@@ -1266,6 +1227,19 @@ The questions decided so far, each recorded where its rule is:
 | The count of figures said in the closing of an uncertainty | said, for an uncertainty only | December 24, 2026 | "Answer shapes", `one-figure-percent` |
 | A compound unit the source prints closed up ("0°C") | as printed | December 24, 2026 | "Stems, closings, and displays" |
 | When the life-sciences footers that print their text items' answers are reworded | now, one book at a time; the physics part when block 1 is done | December 24, 2026 | "Owed, and when"; `docs/re-review/brief-footer-keys.md` |
+| A one-figure whole-number key of a measured quantity (−6 m/s, 1 km) | `decimal`, which takes `-6` and `-6.0` | December 24, 2026 | "The figures of a measured key", (e), the exception |
+| A one-figure datum beside two-figure data (5 s with 30 m/s) | two figures keyed, as (e) decides for a strict one-figure key | December 24, 2026 | "The figures of a measured key", (e) |
+| A "sketch the graph" answer | a self-check that shows the source's answer figure; no interval of it is graded | December 24, 2026 | "Answers that are a drawing" |
+| Section 3.4's Problem 47 (c) and (d) | one sort, with the time d left out; if d is ever sorted, it is "positive" | December 24, 2026 | the page's footer |
+| A working value the source's answer prints and no question asks (0.75 s, "about Mach 2") | an entry of the coverage gate's register, with no item | December 24, 2026 | "The gates", `WORKING_VALUES` |
+| Section 3.6's Problem 79 | keyed at $t_0$, in terms of $A$, $B$, and $t_0$: the source's own key | December 24, 2026 | the page's footer |
+| A downward velocity the source prints positive (Problems 71 (c), 103 (a), 107 (b)) | asked as a magnitude; no key corrected | December 24, 2026 | "Stems, closings, and displays" |
+| Problem 101, impossible as the source tells it | kept, with the reading that gives the source's answer in its stem and a Source note | December 24, 2026 | "Stems, closings, and displays"; the page |
+| Sentences added to stems (Problems 99 and 91, Conceptual Question 11, Check Your Understanding 3.8, "Give the reason for your answer.") | as they stand, each named in its footer | December 24, 2026 | the pages' footers |
+| A world claim with no note (Tokyo to Kyoto, the Chelyabinsk numbers, the range of $g$, the Verrazzano spelling) | the four are left; no key rests on three, and the Chelyabinsk keys follow from the stem as printed | December 24, 2026 | "Worked examples and body claims" |
+| The "Enlarge figure" link on a phone | built: a `diagram` 343 to 704 px wide has it on a phone, and on a desk where it is drawn under nine tenths of its width | December 24, 2026 | "Figures" |
+| Problem 107 (b), which accepts 60 beside its key 59 | kept; without it the source's own 59.5 is marked wrong | December 24, 2026 | the page |
+| The Chapter Review's lead sentence, where a section has no key terms (3.6, 1.7) | the template is left | December 24, 2026 | "The Chapter Review page" |
 
 A run's new questions are listed here, each with its recommendation; the
 pages carry the recommended form until Derek decides.

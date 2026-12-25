@@ -374,9 +374,9 @@ draft.
 6. **Ledger.** `docs/briefs/anatomy-physiology/run.md` §4 step 5, with
    `--book physical-sciences/physics-1` for the rebuild and
    `content/physical-sciences/physics-1` for `ledger:provenance`. The Chapter
-   Review's results are merged by themselves, from `$SP/ledger-review/`
-   (`physics.md`, "Owed, and when"); a finished page the run edited has its
-   records carried.
+   Review's results are `<N>.review.json` in the same folder as the
+   sections' `<N.M>.json` (the rebuild reads both names; December 24, 2026);
+   a finished page the run edited has its records carried.
 7. `npm run baseline:update`; `npm test > $SP/test-final.log 2>&1`; `npm run
    verify:replay`; `npm run source:verify`; `npm run build && npm run
    check:build`; `PLAYWRIGHT_SKIP_BUILD=1 npm run test:browser`. With the

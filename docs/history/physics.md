@@ -1092,3 +1092,97 @@ block's Knowledge Check, whose quota and kit are still to be set
 (`physics.md`, "Owed, and when"; `run.md`, step 11). The documents the block's
 runs changed are consolidated after that Knowledge Check, in a session of its
 own (`docs/briefs/consolidate.md`).
+
+## Chapter 3's thirteen decisions, and what the playbook owed (December 24, 2026)
+
+Derek read the close-out of Chapter 3 and said: "Let's apply your
+recommendations and complete anything owed for the physics playbook."
+Thirteen questions were open, and "Owed, and when" held three rows that no
+later chapter has to print first. No section was authored.
+
+### Decided
+
+All thirteen as recommended, each in the table of `physics.md`, "Open, for
+Derek", and at its rule. Twelve left the pages as they stood: `decimal` for a
+one-figure whole-number key; two figures beside a one-figure datum; a
+sketched graph as a self-check; Problem 47's one sort without the time d; a
+working value in the coverage gate's register; Problem 79 keyed at $t_0$; a
+downward velocity asked as a magnitude; Problem 101 kept with its reading;
+the sentences added to stems; the four world claims left; 60 beside 59 on
+Problem 107 (b); the Chapter Review's lead sentence.
+
+### What was done
+
+**The thirteenth was built: the "Enlarge figure" link on a phone**, in every
+book. `mediafigure.html` writes the link for a `diagram` 343 to 704 px wide,
+marked `data-narrow`; `custom.css` hides it from 48rem up, with the zoom
+cursor; `figure-enlarge.js` leaves a click on an image alone where its link
+is not drawn. 489 figures on 244 pages have it: Physics 52 on 12 pages,
+Biology 257, Chemistry 66, Anatomy and Physiology 57, Microbiology 57 (the
+playbook had counted 51 and 436).
+
+- **Every one of the 489 was read at both widths**, not a sample: a script
+  loaded each of the 244 pages at 1,280 and 390 px with every answer opened,
+  and checked that the phone draws the link, 24 px tall or more, on a figure
+  under its size with no sideways scroll, and that the desk draws none on a
+  figure at its own size. Two figures of each book were opened in the viewer
+  and their screenshots read.
+- **The reading changed the design.** 38 of the 489 are under their size on
+  the desk too — all in Chemistry, 37 of them drawings about 625 px wide set
+  at 487 inside a self-check's model answer — and hiding their link by the
+  width of the window alone would have been wrong. The script now marks a
+  phone-only link `data-under` while its image is drawn below nine tenths of
+  its width, and the stylesheet keeps such a link at every width. A 700 px
+  drawing in the 672 px column of a 1,280 px window is not under nine
+  tenths and has no link there.
+- Two browser tests: the link's presence, mark, and visibility on every
+  figure of a page at both widths, and a click on the image that opens
+  nothing on the desk and the viewer where the drawing is marked.
+- The rule is in `physics.md`, "Figures", and the shared playbook's
+  `mediafigure` entry.
+
+**`rebuild-ledger-results.py` reads `N.review.json`** as the chapter's
+`chapter-review.md`, and any other name stops with a sentence. The test
+found a second fault: the chapter was matched anywhere in the path, so
+Section 1.1 would have been two pages once Chapter 13's first section
+existed. It is matched on the page's own folder. `run.md` and the author's
+brief send the Review's results to the sections' folder.
+
+**The verdict that changed from run to run** was a false `correct`, and wider
+than its row said. The engine's "equal" compares at random points in ±1000
+to an absolute $10^{-10}$, and a quotient over a fifth power is under that at
+every point: not only the key with `\text{m/s}` after it, but
+`-\frac{9}{a^4b^2}` — the exponents wrong — was `correct` against
+`-\frac{9}{a^5b}` on some calls. At the grader's last step an "equal" is now
+refused where both sides have a finite, nonzero value at two fixed points and
+stand apart there (`apartAtFixedPoint()`). The first form of it, one point
+and zero allowed, refused two true equalities that the suite holds
+($b^9\cdot b^8$ against $b^{17}$: the engine gives $0.23^{17}$ as 0), which is
+why a side that comes out 0 says nothing. 24 probes at 100 to 150 calls each
+give one verdict; the rule is in `math.md` beside the engine's other guesses.
+
+### Found, and not in this book
+
+- Microbiology 22.1 scrolls sideways on a phone (455 px in a 390 px window)
+  once its self-check answers are opened: a three-column table inside a
+  model answer does not scroll inside itself. No figure is involved.
+
+### Verified at close-out
+
+`npm test` green (17,438 tests pass, none fail); `verify:replay` ✓ (17,170
+spans, none accepted); the build and `check:build` ✓ (9,075 files); the whole
+browser suite ✓ on the final build (353 passed, 2 skipped), the two new tests
+among them. The render reading of the 489 figures has no finding on a figure.
+
+### For Derek
+
+Nothing is open in `physics.md`. One question from the finding above: the
+table in Microbiology 22.1's model answer. Recommended: fix it in the
+stylesheet for every book's model answers, with a browser test, in a run of
+its own.
+
+### The next run
+
+Unchanged: Chapter 4, Motion in Two and Three Dimensions, which closes block
+1, then the footer reading of Chapters 1 to 4 and the block's Knowledge
+Check. Nothing is owed before it.

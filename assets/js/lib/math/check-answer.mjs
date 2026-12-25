@@ -1974,6 +1974,49 @@ function samplePointVerdict(studentExpr, answerExpr, assignment, { commonDomain 
   return nearMiss && apart <= NEAR_MISS_TOLERANCE * scale ? 'skip' : 'disagree';
 }
 
+/** A hundred times what the engine drops (apartAtFixedPoint). */
+const DROPPED_FACTOR_GAP = 1e-8;
+
+/**
+ * Are the two sides plainly different numbers at two of the fixed points? Only
+ * a point where BOTH have a finite, nonzero value counts, and only a gap past
+ * the near-miss tolerance, relative to the larger value: this refutes an "equal"
+ * the engine guessed (equivalent(), the last step) and decides nothing else —
+ * a pair with no such point keeps the engine's reading.
+ */
+function apartAtFixedPoint(studentExpr, answerExpr) {
+  const vars = [...new Set([...studentExpr.unknowns, ...answerExpr.unknowns])];
+  if (vars.length === 0) return false;
+  const finite = (value) => Number.isFinite(value.re) && Number.isFinite(value.im);
+  let differing = 0;
+  for (let i = 0; i < SAMPLE_POINTS.length; i += 1) {
+    const assignment = {};
+    vars.forEach((name, j) => {
+      assignment[name] = SAMPLE_POINTS[(i + 2 * j) % SAMPLE_POINTS.length];
+    });
+    let student;
+    let answer;
+    try {
+      student = sampleValue(studentExpr, assignment);
+      answer = sampleValue(answerExpr, assignment);
+    } catch {
+      continue;
+    }
+    if (!finite(student) || !finite(answer)) continue;
+    // The engine drops a factor below its own 1e-10 while it multiplies:
+    // `b^{17}` is 0 at b = 0.23 where `b^9\cdot b^8` is 1.4e-11, and
+    // `\frac{2x^{20}}{x^{15}x^6}` is 0 where `\frac{2}{x}` is 8.7. A side
+    // that came out 0, and a gap that small, say nothing.
+    const zero = (value) => value.re === 0 && value.im === 0;
+    if (zero(student) || zero(answer)) continue;
+    const scale = Math.max(Math.abs(student.re), Math.abs(student.im), Math.abs(answer.re), Math.abs(answer.im));
+    const apart = Math.max(Math.abs(student.re - answer.re), Math.abs(student.im - answer.im));
+    if (apart > NEAR_MISS_TOLERANCE * scale && apart > DROPPED_FACTOR_GAP) differing += 1;
+    if (differing >= 2) return true;
+  }
+  return false;
+}
+
 /**
  * The fixed points sit in (0, 10), so a radicand whose real domain starts
  * further out left too few of them inside it: the composition key
@@ -3089,8 +3132,16 @@ function equivalent(studentExpr, answerExpr) {
       && !negativeBasePower(studentExpr) && !negativeBasePower(answerExpr)) {
       return numericallyEquivalent(studentExpr, answerExpr);
     }
+    // The engine's "equal" over letters is a comparison at random points in
+    // ±1000 to an ABSOLUTE 1e-10, and a quotient over a high power is under
+    // that at every one of them: `-\frac{9}{a^4b^2}` — the exponents wrong —
+    // and the key with `\text{m/s}` typed after it were `correct` against
+    // `-\frac{9}{a^5b}` on some calls and `incorrect` on others (three
+    // Elementary Algebra items and one of Intermediate Algebra, found by the
+    // Physics 1 unit survey; December 24, 2026). So an "equal" is not taken
+    // where the two sides are plainly apart at two of the fixed points.
     if (!holdsSubscript(studentExpr.json) && !holdsSubscript(answerExpr.json)
-      && studentExpr.isEqual(answerExpr) === true) return true;
+      && studentExpr.isEqual(answerExpr) === true) return !apartAtFixedPoint(studentExpr, answerExpr);
     const diff = ce.box(['Subtract', studentExpr, answerExpr]).simplify();
     return diff.isSame(ce.number(0));
   } catch {

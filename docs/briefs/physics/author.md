@@ -498,8 +498,7 @@ four problems.
   Understanding items, unkeyed exercises omitted, fillers by kind. The
   footer's numbers are copied from the tally.
 - **Answer-ledger results** `$SP/ledger-results/N.M.json` — for the Chapter
-  Review page `$SP/ledger-review/N.review.json`, a folder of its own, since
-  the rebuild tool reads `N.M` names only — shaped
+  Review page `N.review.json` in the same folder — shaped
   `{"results":[{"hash":"…","verdict":"ok","note":"…"}]}`; hashes from
   `node tools/verify/answer-ledger.mjs list content --unverified` (a JSON
   array; filter to your page; copy the FULL hash). `ok` only after

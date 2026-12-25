@@ -9353,3 +9353,33 @@ test('a bare power of ten: no unit talk where the closing names none, and no fig
   }
   assert.match(describeFormFeedback(R`4\times5`, form, '20', {}), /to 1 significant figure/);
 });
+
+// The engine's "equal" over letters compares at random points in ±1000 to an
+// absolute 1e-10, and a quotient over a high power is under that at every one
+// of them. So a response with the exponents wrong, or with a stray factor of
+// one letter over another (a unit typed after the key), was `correct` on some
+// calls and `incorrect` on others: three Elementary Algebra items and one of
+// Intermediate Algebra, found by the Physics 1 unit survey and owed in
+// `physics.md` until December 24, 2026. An "equal" is now refused where the
+// sides are apart at a fixed point. Many calls each: one call proves nothing.
+test('a wrong response over a high power is refused on every call, and a right one taken', () => {
+  const wrong = [
+    [R`-\frac{9}{a^4 b^2}`, R`-\frac{9}{a^5 b}`],
+    [R`-\frac{9}{a^5 b}\cdot\frac{a}{b}`, R`-\frac{9}{a^5 b}`],
+    [R`-\frac{9}{a^5 b}\text{m/s}`, R`-\frac{9}{a^5 b}`],
+    [R`-\frac{9m}{a^5 b s}`, R`-\frac{9}{a^5 b}`],
+    [R`\frac{1}{x^5 y^2}`, R`\frac{1}{x^4 y^3}`],
+    [R`\frac{y}{x^5 y^3}`, R`\frac{1}{x^4 y^3}`],
+    [R`\frac{c}{x^4 y^3 d}`, R`\frac{1}{x^4 y^3}`],
+  ];
+  const right = [
+    [R`-9a^{-5}b^{-1}`, R`-\frac{9}{a^5 b}`],
+    [R`-\frac{9b}{a^5 b^2}`, R`-\frac{9}{a^5 b}`],
+    [R`\frac{x}{x^5 y^3}`, R`\frac{1}{x^4 y^3}`],
+    [R`\frac{1}{x^4}\cdot\frac{1}{y^3}`, R`\frac{1}{x^4 y^3}`],
+  ];
+  for (let i = 0; i < 40; i += 1) {
+    for (const [typed, key] of wrong) assert.equal(checkAnswer(typed, key), 'incorrect', `${typed} against ${key}, call ${i}`);
+    for (const [typed, key] of right) assert.notEqual(checkAnswer(typed, key), 'incorrect', `${typed} against ${key}, call ${i}`);
+  }
+});

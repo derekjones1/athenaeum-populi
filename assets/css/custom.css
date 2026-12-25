@@ -1143,6 +1143,17 @@ self-check:not(:defined) .ap-selfcheck-checkpoint input { pointer-events: none; 
 /* A 24 px target (WCAG 2.2): the line of text alone is 17 px tall. */
 .ap-mediafigure-enlarge { display: inline-block; padding: 4px 0; }
 .ap-mediafigure:has(> .ap-mediafigure-actions) > img { cursor: zoom-in; }
+/* A diagram between a phone's column (342 px) and the 44rem one is under its
+   size only below the breakpoint: its link (`data-narrow`, from the
+   shortcode) is for a phone, and from 48rem up neither the link nor the
+   zoom cursor is shown. The script reads the link's box, so the image there
+   is not a control either. The exception is a drawing the desk's page also
+   draws well under its size — one inside an indented block — which the
+   script marks `data-under` (figure-enlarge.js) and which keeps its link. */
+@media (min-width: 48rem) {
+  .ap-mediafigure-actions[data-narrow]:not([data-under]) { display: none; }
+  .ap-mediafigure:has(> .ap-mediafigure-actions[data-narrow]:not([data-under])) > img { cursor: auto; }
+}
 @media print {
   .ap-mediafigure-actions { display: none; }
 }

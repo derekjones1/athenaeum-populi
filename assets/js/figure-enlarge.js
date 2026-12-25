@@ -5,7 +5,8 @@
  * printed page and set here in a 44rem column, where its smallest labels are
  * a few pixels tall. The mediafigure shortcode puts an "Enlarge figure" link
  * under every figure whose file is wider than the column (or that the source
- * prints scaled down). The link is real: without this script it opens the
+ * prints scaled down), and, on a phone only, under a diagram wider than the
+ * phone's column. The link is real: without this script it opens the
  * full-size file. With it, the link — and a plain click on the figure's own
  * image — opens ONE native <dialog>, built on first use, that shows the same
  * file at any size from "fits the window" to three times its pixels.
@@ -280,6 +281,35 @@ export function samePage(a, b) {
   return page(a) === page(b);
 }
 
+// A phone-only link (`data-narrow`: a diagram between the phone's column and
+// the desk's) is hidden from 48rem up by the stylesheet, where the drawing is
+// at its own pixels — unless it is not: inside an indented block the desk
+// draws a 625 px drawing at 487. The link is marked `data-under`, and so
+// stays, while its image is drawn below nine tenths of its width. (A column
+// of 672 px under a 700 px drawing is not worth a control.)
+const NARROW = '.ap-mediafigure-actions[data-narrow]';
+const UNDER = 0.9;
+if (typeof ResizeObserver === 'function') {
+  const watch = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      const full = Number(target.getAttribute('width'));
+      const drawn = target.getBoundingClientRect().width;
+      const actions = target.parentElement?.querySelector(':scope > ' + NARROW);
+      // Not drawn at all (inside a closed <details>): nothing to say yet.
+      if (!actions || !full || !drawn) continue;
+      actions.toggleAttribute('data-under', drawn < full * UNDER);
+    }
+  });
+  const start = () => {
+    for (const actions of document.querySelectorAll(NARROW)) {
+      const image = actions.parentElement.querySelector(':scope > img');
+      if (image) watch.observe(image);
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+}
+
 document.addEventListener('click', (event) => {
   // A modified click is the browser's: open the file in a new tab or window.
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -297,7 +327,9 @@ document.addEventListener('click', (event) => {
   const figure = target?.closest('.ap-mediafigure');
   if (!figure) return;
   const link = figure.querySelector(':scope > .ap-mediafigure-actions > ' + LINK);
-  if (!link) return;
+  // A link the stylesheet does not draw (`data-narrow` and not `data-under`,
+  // from 48rem up) marks a figure at its own size: a click on its image is not a control.
+  if (!link || link.getClientRects().length === 0) return;
   const onLink = target.closest(LINK) === link;
   const onImage = target.matches('.ap-mediafigure > img');
   if (!onLink && !onImage) return;

@@ -2162,6 +2162,17 @@ Each explains a lint error or a grader behavior an author will still meet:
   (`\cos(kx-t)+\cos(kx-t+y)` against $2\cos\frac{y}{2}\cos(kx-t+\frac{y}{2})$;
   Physics 1, December 24, 2026). A pair that holds a sine, cosine, or tangent
   over a variable is decided at the grader's fixed points.
+- **Its "equal" is refuted at a fixed point.** That tolerance is absolute,
+  and a quotient over a high power is under it at every random point, so a
+  wrong response was `correct` on some calls: `-\frac{9}{a^4b^2}` against
+  `-\frac{9}{a^5b}`, and that key with `\text{m/s}` typed after it (three
+  Elementary Algebra items and one of Intermediate Algebra; December 24,
+  2026). At the grader's last step an "equal" is not taken where both sides
+  have a finite, nonzero value at two fixed points and stand apart there
+  (`apartAtFixedPoint()`); it decides nothing else. A side the engine gives
+  as 0 says nothing: it drops a factor under $10^{-10}$, so $b^{17}$ is 0 at
+  $b=0.23$ where $b^9\cdot b^8$ is not. A wrong exponent is
+  probed many times on any key with a fifth power or higher below the bar.
 - **A bar written on one side only is read past its kink and below zero.**
   The sampler stops at its first three agreeing points (four under
   `plus-constant`), all below 9, so `\frac{1}{2\sqrt{x+4}}+|x-9|-(9-x)`

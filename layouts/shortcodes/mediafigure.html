@@ -43,6 +43,16 @@
   JavaScript the link opens the file; with it, the link and the image open
   the viewer dialog (assets/js/figure-enlarge.js). The link is kept out of
   the search index: it is a control, the same words on every figure.
+
+  A diagram wider than a phone's column (342 px: a 390 px screen less its
+  margins) but no wider than the 44rem one is shown at its own pixels on a
+  desk and smaller than them on a phone, so it gets the same link marked
+  `data-narrow`, which the stylesheet hides from 48rem up — where the
+  script, finding the link not drawn, leaves a click on the image alone.
+  Some of these are under their size on a desk too (a 625 px drawing in an
+  indented block 487 px wide): the script marks the link `data-under` while
+  the image is drawn below nine tenths of its width, and the link stays. A
+  photo has no small lettering to lose and gets no such link.
 */ -}}
 {{- $src := .Get "src" | default "" -}}
 {{- $alt := trim (.Get "alt" | default "") " " -}}
@@ -90,8 +100,10 @@
   {{- with $caption }}
   <figcaption class="ap-mediafigure-caption">{{ . | markdownify }}</figcaption>
   {{- end }}
-  {{- if or (gt (int $largest.width) 704) $entry.scale }}
-  <p class="ap-mediafigure-actions" data-pagefind-ignore><a class="ap-mediafigure-enlarge" href="/media/{{ $book }}/{{ $largest.file }}">Enlarge figure</a></p>
+  {{- $shrunk := or (gt (int $largest.width) 704) $entry.scale -}}
+  {{- $narrow := and (not $shrunk) (eq $kind "diagram") (gt (int $largest.width) 342) -}}
+  {{- if or $shrunk $narrow }}
+  <p class="ap-mediafigure-actions"{{ if $narrow }} data-narrow{{ end }} data-pagefind-ignore><a class="ap-mediafigure-enlarge" href="/media/{{ $book }}/{{ $largest.file }}">Enlarge figure</a></p>
   {{- end }}
   {{- with .Get "longdesc" }}
   <details class="ap-mediafigure-longdesc">
