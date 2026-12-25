@@ -5404,3 +5404,76 @@ reads `correct`; three new ones were typed in Chrome.
 
 Calculus Volumes 1 to 3 are complete. No run is queued on the math shelf.
 Errata begin at 5420 and rulings at 333.
+
+## Calculus Volumes 1 to 3: the outside review's 734 corrections (December 24, 2026)
+
+Derek asked for the corrections an outside reviewer (Duet) had found: 488 on
+the text, keys, hints, and checker, and 246 on how the pages look. Each was
+read as a claim to test, against the pinned CNXML, the arithmetic, and the
+live grader. Section agents edited, the parent read every changed key,
+stem, and claim, and the items whose question, key, or `accept` changed were
+solved again blind. The 21 derived pages were written from their origins.
+
+### Keys whose meaning changed
+
+- **V1 3.2, the flu graph:** the rate rises to about $t=2$ weeks and then
+  falls toward 0; the old key had it level off.
+- **V1 4.4, the Mean Value Theorem:** the intervals take in $-2$ and $2.$
+- **V2 3.2 to 3.5, four antiderivatives:** bars where the argument of the
+  logarithm can be negative. The source's writing stays in `accept`; one with
+  a sign wrong is refused (`calculus.md`, rulings 56 and 87).
+- **V2 4.3:** $y=x$ for $y=-\ln(e^{-x}),$ the same function.
+- Reworded, the same choice: two on concessions (V1 3.2), one on bacteria
+  (V1 3.4). Reset with a space or a line break: two in V3 5.4.
+
+### The grader
+
+- A key in an unnamed function (`3x^{2}f(x)+x^{3}f'(x)`) took wrong answers;
+  each `f(…)` and `f'(…)` is now one unknown number.
+- A fast exponential is compared unchopped: right factored forms were
+  refused, and `7e^{-100t}` was taken for `5e^{-100t}`.
+- `4^{t^4}`, a numeral tower, or a long factorial no longer stops the page.
+  This is a guard on that class, not a time limit.
+- Several refusals now say what is left to do. `\mathbb{R}` against
+  `(-\infty,\infty)` is `form`, where it was `incorrect`.
+- 68,906 graded cases, old grader against new: only the intended verdicts
+  moved. New file: `check-answer.calculus-review.test.mjs`.
+
+### The layouts (every book)
+
+- The Chapters and Sections lists link to their pages (`landing-links.html`);
+  the three covers list their Knowledge Checks, and `validate-content` holds
+  that a cover listing one lists them all, in place.
+- A blank in a stem is a line, not a rule across the card. A short formula
+  stays on one line. A mark after `\right)` stands beside it. The box that
+  ends a proof is at the right edge. An empty table heading is not drawn.
+- **Graph choices stand two to a row** where each gets 290 px, so a question
+  and its graphs fit one screen; one to a row on a phone.
+- No display of the three volumes is wider than its column at 760 px, and no
+  page scrolls sideways at 390 px. `tests/calculus-corrections.spec.mjs`.
+
+### Checks
+
+- **Blind solve** (Fable, keys hidden): 206 items, then 8 changed after it.
+  None disagreed with its key. Two stems were ambiguous and are pinned: the
+  shell volume of $x=\sqrt[3]{27y}$ and $x=\tfrac{3y}{4}$ (V1 6.3) says the
+  first quadrant, and the Sierpinski perimeter (V2 5.2) says the outer edge
+  counts. Seven self-checks were read by the parent; 34 records carried.
+- **Two floors lowered by hand:** source keys confirmed by 5 and printed
+  spans replayed by 6. Each comes from a stem reworded here; those keys are
+  unchanged and carry a solve or a source reading.
+- **Errata 5600 to 5916** (317), and 105 older entries amended at their end:
+  judgments of “not errata” that these corrections overturn. Not yet checked
+  against the live edition, and not submitted.
+
+### Not applied
+
+- **#549** (V1 3.4): the label has no better place; every other one crosses
+  the curve or the axis.
+- **#492 at V3 3.3's second display**: it is 258 px wide and fits.
+- **#421 and #441**: a decimal under “exact” stays `form`, by the rule; the
+  message now says to write fractions.
+
+### Next
+
+No run is queued on the math shelf. Errata begin at 5917 and rulings at 333.

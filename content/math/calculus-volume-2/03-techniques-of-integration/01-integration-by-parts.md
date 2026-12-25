@@ -26,7 +26,7 @@ This gives us
 
 $$h(x)=f(x)g(x)=\int g(x)f'(x)\,dx+\int f(x)g'(x)\,dx.$$
 
-Now we solve for $\int f(x)g'(x)\,dx:$
+Now we solve for $\int f(x)g'(x)\,dx$:
 
 $$\int f(x)g'(x)\,dx=f(x)g(x)-\int g(x)f'(x)\,dx.$$
 
@@ -68,7 +68,7 @@ At this point, there are probably a few items that need clarification. First of 
 
 *Source note:* the source prints the alternative choice of $dv$ in this paragraph without its $dx$; it is added here.
 
-Second, you may wonder why, when we find $v=\int\sin x\,dx=-\cos x,$ we do not use $v=-\cos x+K.$ To see that it makes no difference, we can rework the problem using $v=-\cos x+K:$
+Second, you may wonder why, when we find $v=\int\sin x\,dx=-\cos x,$ we do not use $v=-\cos x+K.$ To see that it makes no difference, we can rework the problem using $v=-\cos x+K$:
 
 $$
 \begin{aligned}\int x\sin x\,dx&=(x)(-\cos x+K)-\int(-\cos x+K)(1\,dx)\\[4pt]&=-x\cos x+Kx+\int\cos x\,dx-\int K\,dx\\[4pt]&=-x\cos x+Kx+\sin x-Kx+C\\[4pt]&=-x\cos x+\sin x+C.\end{aligned}
@@ -76,7 +76,7 @@ $$
 
 As you can see, it makes no difference in the final solution.
 
-Last, we can check to make sure that our antiderivative is correct by differentiating $-x\cos x+\sin x+C:$
+Last, we can check to make sure that our antiderivative is correct by differentiating $-x\cos x+\sin x+C$:
 
 $$
 \begin{aligned}\tfrac{d}{dx}(-x\cos x+\sin x+C)&=(-1)\cos x+(-x)(-\sin x)+\cos x\\[4pt]&=x\sin x.\end{aligned}
@@ -121,7 +121,7 @@ $$
 Substituting into the integration-by-parts formula gives
 
 $$
-\begin{aligned}\int\tfrac{\ln x}{x^3}\,dx&=\int x^{-3}\ln x\,dx=(\ln x)\left(-\tfrac{1}{2}x^{-2}\right)-\int\left(-\tfrac{1}{2}x^{-2}\right)\left(\tfrac{1}{x}\,dx\right)\\[4pt]&=-\tfrac{1}{2}x^{-2}\ln x+\int\tfrac{1}{2}x^{-3}\,dx&&\text{Simplify.}\\[4pt]&=-\tfrac{1}{2}x^{-2}\ln x-\tfrac{1}{4}x^{-2}+C&&\text{Integrate.}\\[4pt]&=-\tfrac{1}{2x^2}\ln x-\tfrac{1}{4x^2}+C.&&\text{Rewrite with positive exponents.}\end{aligned}
+\begin{aligned}\int\tfrac{\ln x}{x^3}\,dx&=\int x^{-3}\ln x\,dx\\[4pt]&=(\ln x)\left(-\tfrac{1}{2}x^{-2}\right)-\int\left(-\tfrac{1}{2}x^{-2}\right)\left(\tfrac{1}{x}\,dx\right)\\[4pt]&=-\tfrac{1}{2}x^{-2}\ln x+\int\tfrac{1}{2}x^{-3}\,dx&&\text{Simplify.}\\[4pt]&=-\tfrac{1}{2}x^{-2}\ln x-\tfrac{1}{4}x^{-2}+C&&\text{Integrate.}\\[4pt]&=-\tfrac{1}{2x^2}\ln x-\tfrac{1}{4x^2}+C.&&\text{Rewrite with positive exponents.}\end{aligned}
 $$
 
 *Source note:* the source labels the last step “Rewrite with positive integers”; what the step makes positive is the exponents.
@@ -218,9 +218,11 @@ Substituting $I=\int\sin(\ln x)\,dx$ again, we have
 
 $$\int\sin(\ln x)\,dx=\frac{1}{2}x\sin(\ln x)-\frac{1}{2}x\cos(\ln x).$$
 
-From this we see that $(1/2)x\sin(\ln x)-(1/2)x\cos(\ln x)$ is an antiderivative of $\sin(\ln x)\,dx.$ For the most general antiderivative, add $+C:$
+From this we see that $(1/2)x\sin(\ln x)-(1/2)x\cos(\ln x)$ is an antiderivative of $\sin(\ln x).$ For the most general antiderivative, add $+C$:
 
 $$\int\sin(\ln x)\,dx=\frac{1}{2}x\sin(\ln x)-\frac{1}{2}x\cos(\ln x)+C.$$
+
+*Source note:* the source writes a $dx$ after the function whose antiderivative this is; an antiderivative belongs to the function alone, so it is dropped here.
 
 **Analysis**
 
@@ -284,10 +286,10 @@ Find the volume of the solid obtained by revolving the region bounded by the gra
 
 **Solution**
 
-The best option to solving this problem is to use the shell method. Begin by sketching the region to be revolved, along with a typical rectangle (see the following graph).
+The best option for solving this problem is to use the shell method. Begin by sketching the region to be revolved, along with a typical rectangle (see the following graph).
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The curve y = e⁻ˣ falling from a dot at (0, 1) to x = 2, with its mirror image in the y-axis drawn from x = −2 up to the same dot. The region under the curve from x = 0 to x = 1 is shaded, and a thin upright rectangle stands in it at about x = 0.5, its top meeting the curve. A cylinder of radius 1 centred on the y-axis is drawn under the two curves: its vertical sides at x = −1 and x = 1 reach up to the curves, its top rim is an ellipse with the back half dashed, and the front half of its base is drawn.","xMin":-2.25,"xMax":2.25,"yMin":-0.38,"yMax":1.35,"xUnit":62,"yUnit":124,"grid":false,"tickLabels":true,"xTickStep":0.5,"yTickStep":0.25,"xBareTicks":[-2,-1.5,-1,-0.5,0.5,1.5,2],"yBareTicks":[-0.25,0.25,0.5,0.75,1.25],"curves":[{"kind":"exp","b":0.36787944117144233,"from":0,"to":2,"arrows":false},{"kind":"exp","b":2.718281828459045,"from":-2,"to":0,"arrows":false}],"areas":[{"top":{"curve":{"kind":"exp","b":0.36787944117144233}},"from":0,"to":1},{"top":0.6065,"from":0.38,"to":0.62}],"segments":[{"from":[-1,0],"to":[-1,0.3679]},{"from":[1,0],"to":[1,0.3679]},{"from":[0.38,0],"to":[0.38,0.6065]},{"from":[0.62,0],"to":[0.62,0.6065]},{"from":[0.38,0.6065],"to":[0.62,0.6065]}],"circles":[{"at":[0,0.3679],"rx":1,"ry":0.0465,"from":180,"to":360},{"at":[0,0.3679],"rx":1,"ry":0.0505,"from":0,"to":51.7,"dashed":true},{"at":[0,0.3679],"rx":1,"ry":0.0505,"from":67.7,"to":180,"dashed":true},{"at":[0,0],"rx":1,"ry":0.0465,"from":180,"to":360}],"points":[{"at":[0,1]}],"texts":[{"at":[1.35,0.42],"text":"y = e⁻ˣ","italic":true}]}
+{"ariaLabel":"The curve y = e⁻ˣ falling from a dot at (0, 1) to x = 2, with its mirror image in the y-axis drawn from x = −2 up to the same dot. The region under the curve from x = 0 to x = 1 is shaded, and a thin upright rectangle stands in it at about x = 0.5, its top meeting the curve. A cylinder of radius 1 centered on the y-axis is drawn under the two curves: its vertical sides at x = −1 and x = 1 reach up to the curves, its top rim is an ellipse with the back half dashed, and the front half of its base is drawn.","xMin":-2.25,"xMax":2.25,"yMin":-0.38,"yMax":1.35,"xUnit":62,"yUnit":124,"grid":false,"tickLabels":true,"xTickStep":0.5,"yTickStep":0.25,"xBareTicks":[-2,-1.5,-1,-0.5,0.5,1.5,2],"yBareTicks":[-0.25,0.25,0.5,0.75,1.25],"curves":[{"kind":"exp","b":0.36787944117144233,"from":0,"to":2,"arrows":false},{"kind":"exp","b":2.718281828459045,"from":-2,"to":0,"arrows":false}],"areas":[{"top":{"curve":{"kind":"exp","b":0.36787944117144233}},"from":0,"to":1},{"top":0.6065,"from":0.38,"to":0.62}],"segments":[{"from":[-1,0],"to":[-1,0.3679]},{"from":[1,0],"to":[1,0.3679]},{"from":[0.38,0],"to":[0.38,0.6065]},{"from":[0.62,0],"to":[0.62,0.6065]},{"from":[0.38,0.6065],"to":[0.62,0.6065]}],"circles":[{"at":[0,0.3679],"rx":1,"ry":0.0465,"from":180,"to":360},{"at":[0,0.3679],"rx":1,"ry":0.0505,"from":0,"to":51.7,"dashed":true},{"at":[0,0.3679],"rx":1,"ry":0.0505,"from":67.7,"to":180,"dashed":true},{"at":[0,0],"rx":1,"ry":0.0465,"from":180,"to":360}],"points":[{"at":[0,1]}],"texts":[{"at":[1.35,0.42],"text":"y = e⁻ˣ","italic":true}]}
 {{< /apfigure >}}
 
 *We can use the shell method to find a volume of revolution.*
@@ -295,7 +297,7 @@ The best option to solving this problem is to use the shell method. Begin by ske
 To find the volume using shells, we must evaluate $2\pi\int_0^1xe^{-x}\,dx.$ To do this, let $u=x$ and $dv=e^{-x}\,dx.$ These choices lead to $du=dx$ and $v=\int e^{-x}\,dx=-e^{-x}.$ Substituting into the integration-by-parts formula for definite integrals, we obtain
 
 $$
-\begin{aligned}\text{Volume}&=2\pi\int_0^1xe^{-x}\,dx=2\pi\left(-xe^{-x}\Big|_0^1+\int_0^1e^{-x}\,dx\right)&&\text{Use integration by parts.}\\[4pt]&=-2\pi xe^{-x}\Big|_0^1-2\pi e^{-x}\Big|_0^1&&\text{Evaluate }\int_0^1e^{-x}\,dx=-e^{-x}\Big|_0^1.\\[4pt]&=2\pi-\tfrac{4\pi}{e}.&&\text{Evaluate and simplify.}\end{aligned}
+\begin{aligned}\text{Volume}&=2\pi\int_0^1xe^{-x}\,dx=2\pi\left(-xe^{-x}\Big|_0^1+\int_0^1e^{-x}\,dx\right)&&\text{Use integration by parts.}\\[4pt]&=-2\pi xe^{-x}\Big|_0^1-2\pi e^{-x}\Big|_0^1&&\text{Evaluate the integral.}\\[4pt]&=2\pi-\tfrac{4\pi}{e}.&&\text{Evaluate and simplify.}\end{aligned}
 $$
 
 *Source note:* the source prints $dv$ and the integral for $v$ in this solution without $dx$; it is added here.
@@ -355,6 +357,7 @@ In using the technique of integration by parts, you must carefully choose which 
 {{< fillin
   question="$\int e^{3x}\sin(2x)\,dx.$ Enter the expression you choose for $u.$"
   answer="\sin(2x)"
+  accept="e^{3x}"
   answerDisplay="$u=\sin(2x)$"
   hint="Name the type of each factor, then see which type comes first in LIATE."
 >}}
@@ -600,4 +603,4 @@ Find the integral by using the simplest method. Not all problems require integra
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 3.1: Integration by Parts](https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Both source graphs are recreated as apfigure specs on the source window. The theorems’ equation numbers are dropped, cross-references to numbered examples, figures, and equations are reworded to name the thing or point to it in place, and the hints of two checkpoints name an example and a formula instead of their numbers. Examples that share a title are numbered 1 and 2. Each checkpoint is an interactive component. The $dx$ the source leaves off $dv$ in the first example’s analysis, and off $dv$ and the integral for $v$ in the volume example, is added; the last step of the example on $\tfrac{\ln x}{x^3}$ is labeled with exponents where the source says integers; a stray comma after the “If” that opens the derivation of the formula is dropped; a long dash that stands for a minus sign in the example on $\sin(\ln x)$ is set as one; and the evaluation bar after the absolute value in the area example, which the source runs together with it in one line, is printed separately. Selected end-of-section exercises are adapted into interactive practice: the exercises on choosing $u$ ask for the expression alone; the indefinite integral of $x^2\sin x,$ which repeats a checkpoint, and the exercises on $\tan^{-1}x$ and $xe^{-x},$ whose integrals the area and volume examples work out, are not asked; the exercise on $\int2x\sqrt{2x-3}\,dx$ asks once for the antiderivative its two methods share; the derivation of a reduction formula, for which the source prints no model answer, is not asked; the exercises on whether to use integration by parts ask only for the technique, not for $u$ and $dv$ or the details of the substitution; one item on choosing a technique was written for this page; each question of the definite-integral set carries the set’s instruction, and the area exercise on $e^{-x}\sin(\pi x)$ and the exercise on rotating about $x=1$ carry the instruction of theirs without its general sentence on exact or rounded answers, each keeping its own note on the form of the answer; the sketch in the area exercise on $e^{-x}\sin(\pi x)$ is not asked and the source’s answer graph is not drawn; the commas missing from the list of curves in the exercise on rotating about $x=1$ are added; and the exercise on $\sec^3x$ asks for two decimal places where the source says two significant digits. The exercise on $x\sec^{-1}x$ is keyed as the source prints its answer, and also accepts the common form that holds only for $x>1.$</small>
+<small>This section is adapted from [Calculus Volume 2, Section 3.1: Integration by Parts](https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Both source graphs are recreated as apfigure specs on the source window. The theorems’ equation numbers are dropped, cross-references to numbered examples, figures, and equations are reworded to name the thing or point to it in place, and the hints of two checkpoints name an example and a formula instead of their numbers. Examples that share a title are numbered 1 and 2. One long display is broken over an extra line, and a note beside the volume calculation is shortened. Each checkpoint is an interactive component. The $dx$ the source leaves off $dv$ in the first example’s analysis, and off $dv$ and the integral for $v$ in the volume example, is added; the last step of the example on $\tfrac{\ln x}{x^3}$ is labeled with exponents where the source says integers; a stray comma after the “If” that opens the derivation of the formula is dropped; the $dx$ printed after the function in “is an antiderivative of $\sin(\ln x)$” is dropped, and “option to solving” reads “option for solving”; a long dash that stands for a minus sign in the example on $\sin(\ln x)$ is set as one; and the evaluation bar after the absolute value in the area example, which the source runs together with it in one line, is printed separately. Selected end-of-section exercises are adapted into interactive practice: the exercises on choosing $u$ ask for the expression alone, and the one whose integrand is an exponential times a sine also accepts the other factor, since the section says that either choice works there; the indefinite integral of $x^2\sin x,$ which repeats a checkpoint, and the exercises on $\tan^{-1}x$ and $xe^{-x},$ whose integrals the area and volume examples work out, are not asked; the exercise on $\int2x\sqrt{2x-3}\,dx$ asks once for the antiderivative its two methods share; the derivation of a reduction formula, for which the source prints no model answer, is not asked; the exercises on whether to use integration by parts ask only for the technique, not for $u$ and $dv$ or the details of the substitution; one item on choosing a technique was written for this page; each question of the definite-integral set carries the set’s instruction, and the area exercise on $e^{-x}\sin(\pi x)$ and the exercise on rotating about $x=1$ carry the instruction of theirs without its general sentence on exact or rounded answers, each keeping its own note on the form of the answer; the sketch in the area exercise on $e^{-x}\sin(\pi x)$ is not asked and the source’s answer graph is not drawn; the commas missing from the list of curves in the exercise on rotating about $x=1$ are added; and the exercise on $\sec^3x$ asks for two decimal places where the source says two significant digits. The exercise on $x\sec^{-1}x$ is keyed as the source prints its answer, and also accepts the common form that holds only for $x>1.$</small>

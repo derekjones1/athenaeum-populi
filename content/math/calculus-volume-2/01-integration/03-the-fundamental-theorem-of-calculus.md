@@ -97,7 +97,7 @@ At $c=2,$ $f(2)=4.$
   answer="1.5"
   answerForm="decimal-or-fraction"
   answerDisplay="Average value $=1.5$"
-  hint="Use the procedures from the example Finding the Average Value of a Function to solve the problem"
+  hint="Use the procedures from the example Finding the Average Value of a Function to solve the problem."
 >}}
 
 {{< fillin
@@ -105,7 +105,7 @@ At $c=2,$ $f(2)=4.$
   answer="3"
   answerForm="decimal-or-fraction"
   answerDisplay="$c=3$"
-  hint="Use the procedures from the example Finding the Average Value of a Function to solve the problem"
+  hint="Use the procedures from the example Finding the Average Value of a Function to solve the problem."
 >}}
 
 ### Example: Finding the Point Where a Function Takes on Its Average Value
@@ -154,21 +154,23 @@ then $F'(x)=f(x)$ over $(a,b).$
 
 Before we delve into the proof, a couple of subtleties are worth mentioning here. First, a comment on the notation. Note that we have defined a function, $F(x),$ as the definite integral of another function, $f(t),$ from the point $a$ to the point $x.$ At first glance, this is confusing, because we have said several times that a definite integral is a number, and here it looks like it’s a function. The key here is to notice that for any particular value of $x,$ the definite integral is a number. So the function $F(x)$ returns a number (the value of the definite integral) for each value of $x.$
 
-Second, it is worth commenting on some of the key implications of this theorem. There is a reason it is called the *Fundamental* Theorem of Calculus. Not only does it establish a relationship between integration and differentiation, but also it guarantees that any integrable function has an antiderivative.
+Second, it is worth commenting on some of the key implications of this theorem. There is a reason it is called the *Fundamental* Theorem of Calculus. Not only does it establish a relationship between integration and differentiation, but also it guarantees that any continuous function has an antiderivative.
+
+*Source note:* the source says “any integrable function”; the theorem assumes that $f$ is continuous, and a function with a jump can be integrable without having an antiderivative.
 
 **Proof**
 
 Applying the definition of the derivative, we have
 
-$$\begin{aligned}F'(x)&=\lim\limits_{h\to0}\tfrac{F(x+h)-F(x)}{h}\\[4pt]&=\lim\limits_{h\to0}\tfrac{1}{h}\left[\int_a^{x+h}f(t)\,dt-\int_a^xf(t)\,dt\right]\\[4pt]&=\lim\limits_{h\to0}\tfrac{1}{h}\left[\int_a^{x+h}f(t)\,dt+\int_x^af(t)\,dt\right]\\[4pt]&=\lim\limits_{h\to0}\tfrac{1}{h}\int_x^{x+h}f(t)\,dt.\end{aligned}$$
+$$\begin{aligned}F'(x)&=\lim\limits_{h\to0}\tfrac{F(x+h)-F(x)}{h}\\[10pt]&=\lim\limits_{h\to0}\tfrac{1}{h}\left[\int_a^{x+h}f(t)\,dt-\int_a^xf(t)\,dt\right]\\[10pt]&=\lim\limits_{h\to0}\tfrac{1}{h}\left[\int_a^{x+h}f(t)\,dt+\int_x^af(t)\,dt\right]\\[10pt]&=\lim\limits_{h\to0}\tfrac{1}{h}\int_x^{x+h}f(t)\,dt.\end{aligned}$$
 
 Looking carefully at this last expression, we see $\tfrac{1}{h}\int_x^{x+h}f(t)\,dt$ is just the average value of the function $f(x)$ over the interval $[x,x+h].$ Therefore, by the Mean Value Theorem for Integrals above, there is some number $c$ in $[x,x+h]$ such that
 
-$$\tfrac{1}{h}\int_x^{x+h}f(x)\,dx=f(c).$$
+$$\tfrac{1}{h}\int_x^{x+h}f(t)\,dt=f(c).$$
 
 In addition, since $c$ is between $x$ and $x+h,$ $c$ approaches $x$ as $h$ approaches zero. Also, since $f(x)$ is continuous, we have $\lim\limits_{h\to0}f(c)=\lim\limits_{c\to x}f(c)=f(x).$ Putting all these pieces together, we have
 
-$$\begin{aligned}F'(x)&=\lim\limits_{h\to0}\tfrac{1}{h}\int_x^{x+h}f(x)\,dx\\[4pt]&=\lim\limits_{h\to0}f(c)\\[4pt]&=f(x),\end{aligned}$$
+$$\begin{aligned}F'(x)&=\lim\limits_{h\to0}\tfrac{1}{h}\int_x^{x+h}f(t)\,dt\\[10pt]&=\lim\limits_{h\to0}f(c)\\[10pt]&=f(x),\end{aligned}$$
 
 and the proof is complete.
 
@@ -263,9 +265,11 @@ Let $P=\{x_i\},$ $i=0,1,\ldots,n$ be a regular partition of $[a,b].$ Then, we ca
 
 $$\begin{aligned}F(b)-F(a)&=F(x_n)-F(x_0)\\[4pt]&=[F(x_n)-F(x_{n-1})]+[F(x_{n-1})-F(x_{n-2})]+\cdots+[F(x_1)-F(x_0)]\\[4pt]&=\sum_{i=1}^n[F(x_i)-F(x_{i-1})].\end{aligned}$$
 
-Now, we know $F$ is an antiderivative of $f$ over $[a,b],$ so by the Mean Value Theorem (see [The Mean Value Theorem](/math/calculus-volume-1/04-applications-of-derivatives/04-the-mean-value-theorem/)) for $i=0,1,\ldots,n$ we can find $c_i$ in $[x_{i-1},x_i]$ such that
+Now, we know $F$ is an antiderivative of $f$ over $[a,b],$ so by the Mean Value Theorem (see [The Mean Value Theorem](/math/calculus-volume-1/04-applications-of-derivatives/04-the-mean-value-theorem/)) for $i=1,2,\ldots,n$ we can find $c_i$ in $[x_{i-1},x_i]$ such that
 
 $$F(x_i)-F(x_{i-1})=F'(c_i)(x_i-x_{i-1})=f(c_i)\,\Delta x.$$
+
+*Source note:* the source starts this list at $i=0;$ the subintervals $[x_{i-1},x_i]$ are numbered from $1$ to $n,$ and there is no $x_{-1}.$
 
 Then, substituting into the previous equation, we have
 
@@ -287,7 +291,9 @@ $$\int_{-2}^2(t^2-4)\,dt.$$
 
 Recall the power rule for [Antiderivatives](/math/calculus-volume-1/04-applications-of-derivatives/10-antiderivatives/):
 
-$$\text{If }y=x^n,\ \int x^n\,dx=\tfrac{x^{n+1}}{n+1}+C.$$
+$$\text{If }y=x^n,\ n\ne-1,\ \int x^n\,dx=\tfrac{x^{n+1}}{n+1}+C.$$
+
+*Source note:* the source recalls the rule without the condition $n\ne-1;$ for $n=-1$ the formula would divide by zero.
 
 Use this rule to find the antiderivative of the function and then apply the theorem. We have
 
@@ -300,7 +306,7 @@ Notice that we did not include the “+ $C$” term when we wrote the antideriva
 The region of the area we just calculated is depicted in the figure below. Note that the region between the curve and the $x$-axis is all below the $x$-axis. Area is always positive, but a definite integral can still produce a negative number (a net signed area). For example, if this were a profit function, a negative number indicates the company is operating at a loss over the given interval.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of the parabola f(t) = t² − 4 from about t = −2.83 to t = 2.83, crossing the t-axis at −2 and 2, with its lowest point at (0, −4). The region between the curve and the t-axis over [−2, 2], which lies below the axis, is shaded.","xMin":-4.6,"xMax":6.8,"yMin":-4.6,"yMax":4.6,"unit":22,"xLabel":"t","grid":false,"tickLabels":true,"xTickStep":2,"quadratics":[{"a":1,"c":-4,"from":-2.8284,"to":2.8284,"arrows":false}],"areas":[{"top":0,"bottom":{"quadratic":{"a":1,"c":-4}},"from":-2,"to":2}],"texts":[{"at":[2.9,2.6],"text":"f(t) = t² − 4","italic":true,"anchor":"start"}]}
+{"ariaLabel":"The graph of the parabola f(t) = t² − 4 from about t = −2.83 to t = 2.83, crossing the t-axis at −2 and 2, with its lowest point at (0, −4). The region between the curve and the t-axis over [−2, 2], which lies below the axis, is shaded.","xMin":-4.6,"xMax":6.8,"yMin":-4.6,"yMax":4.6,"unit":22,"xLabel":"t","grid":false,"tickLabels":true,"xTickStep":2,"xTickSides":[{"at":-2,"side":"ne"},{"at":2,"side":"nw"}],"yTickSides":[{"at":-4,"side":"sw"}],"quadratics":[{"a":1,"c":-4,"from":-2.8284,"to":2.8284,"arrows":false}],"areas":[{"top":0,"bottom":{"quadratic":{"a":1,"c":-4}},"from":-2,"to":2}],"texts":[{"at":[3.2,2.6],"text":"f(t) = t² − 4","italic":true,"anchor":"start"}]}
 {{< /apfigure >}}
 
 *The evaluation of a definite integral can produce a negative value, even though area is always positive.*
@@ -323,7 +329,7 @@ $$\int_1^9\left(\tfrac{x}{x^{1/2}}-\tfrac{1}{x^{1/2}}\right)dx=\int_1^9\left(x^{
 
 Now, integrate using the power rule:
 
-$$\begin{aligned}\int_1^9\left(x^{1/2}-x^{-1/2}\right)dx&=\left(\tfrac{x^{3/2}}{\frac{3}{2}}-\tfrac{x^{1/2}}{\frac{1}{2}}\right)\Bigg|_1^9\\[4pt]&=\left[\tfrac{(9)^{3/2}}{\frac{3}{2}}-\tfrac{(9)^{1/2}}{\frac{1}{2}}\right]-\left[\tfrac{(1)^{3/2}}{\frac{3}{2}}-\tfrac{(1)^{1/2}}{\frac{1}{2}}\right]\\[4pt]&=\left[\tfrac{2}{3}(27)-2(3)\right]-\left[\tfrac{2}{3}(1)-2(1)\right]\\[4pt]&=18-6-\tfrac{2}{3}+2\\[4pt]&=\tfrac{40}{3}.\end{aligned}$$
+$$\begin{aligned}\int_1^9\left(x^{1/2}-x^{-1/2}\right)dx&=\left(\frac{x^{3/2}}{\tfrac{3}{2}}-\frac{x^{1/2}}{\tfrac{1}{2}}\right)\Bigg|_1^9\\[8pt]&=\left[\frac{(9)^{3/2}}{\tfrac{3}{2}}-\frac{(9)^{1/2}}{\tfrac{1}{2}}\right]-\left[\frac{(1)^{3/2}}{\tfrac{3}{2}}-\frac{(1)^{1/2}}{\tfrac{1}{2}}\right]\\[8pt]&=\left[\tfrac{2}{3}(27)-2(3)\right]-\left[\tfrac{2}{3}(1)-2(1)\right]\\[4pt]&=18-6-\tfrac{2}{3}+2\\[4pt]&=\tfrac{40}{3}.\end{aligned}$$
 
 See the figure below.
 
@@ -357,11 +363,11 @@ $$\begin{aligned}\int_0^5(5+2t)\,dt&=\left(5t+t^2\right)\Big|_0^5\\[4pt]&=(25+25
 
 Thus, James has skated 50 ft after 5 sec. Turning now to Kathy, we want to calculate
 
-$$\int_0^510+\cos\left(\tfrac{\pi}{2}t\right)dt.$$
+$$\int_0^5\left(10+\cos\left(\tfrac{\pi}{2}t\right)\right)dt.$$
 
 We know $\sin t$ is an antiderivative of $\cos t,$ so it is reasonable to expect that an antiderivative of $\cos\left(\tfrac{\pi}{2}t\right)$ would involve $\sin\left(\tfrac{\pi}{2}t\right).$ However, when we differentiate $\sin\left(\tfrac{\pi}{2}t\right),$ we get $\tfrac{\pi}{2}\cos\left(\tfrac{\pi}{2}t\right)$ as a result of the chain rule, so we have to account for this additional coefficient when we integrate. We obtain
 
-$$\begin{aligned}\int_0^510+\cos\left(\tfrac{\pi}{2}t\right)dt&=\left(10t+\tfrac{2}{\pi}\sin\left(\tfrac{\pi}{2}t\right)\right)\Big|_0^5\\[4pt]&=\left(50+\tfrac{2}{\pi}\right)-\left(0+\tfrac{2}{\pi}\sin0\right)\\[4pt]&\approx50.6.\end{aligned}$$
+$$\begin{aligned}\int_0^5\left(10+\cos\left(\tfrac{\pi}{2}t\right)\right)dt&=\left(10t+\tfrac{2}{\pi}\sin\left(\tfrac{\pi}{2}t\right)\right)\Big|_0^5\\[4pt]&=\left(50+\tfrac{2}{\pi}\right)-\left(0+\tfrac{2}{\pi}\sin0\right)\\[4pt]&\approx50.6.\end{aligned}$$
 
 *Source note:* the source writes the value at the lower limit as $\left(0-\tfrac{2}{\pi}\sin0\right);$ the antiderivative $10t+\tfrac{2}{\pi}\sin\left(\tfrac{\pi}{2}t\right)$ at $t=0$ is $0+\tfrac{2}{\pi}\sin0,$ and the sign is written so here. Both are $0,$ so the result is unchanged.
 
@@ -488,7 +494,7 @@ $10^9\left(11.21-\tfrac{1}{6}\int_0^6\cos\left(\tfrac{\pi t}{6}\right)dt\right)$
 $10^9\left(11.21-\tfrac{1}{12}\int_3^9\cos\left(\tfrac{\pi t}{6}\right)dt\right)$
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Explain why, if $f$ is continuous over $[a,b]$ and is not equal to a constant, there is at least one point $M\in[a,b]$ such that $f(M)>\tfrac{1}{b-a}\int_a^bf(t)\,dt$ and at least one point $m\in[a,b]$ such that $f(m)<\tfrac{1}{b-a}\int_a^bf(t)\,dt.$" hint="Compare the average value of $f$ with the largest and smallest values $f$ takes on $[a,b].$" >}}
+{{< selfcheck question="Explain why, if $f$ is continuous over $[a,b]$ and is not equal to a constant, there is at least one point $M\in[a,b]$ such that ${\displaystyle f(M)>\frac{1}{b-a}\int_a^bf(t)\,dt}$ and at least one point $m\in[a,b]$ such that ${\displaystyle f(m)<\frac{1}{b-a}\int_a^bf(t)\,dt}.$" hint="Compare the average value of $f$ with the largest and smallest values $f$ takes on $[a,b].$" >}}
 If $f$ is not constant, then its average is strictly smaller than the maximum and larger than the minimum, which are attained over $[a,b]$ by the extreme value theorem.
 ===CHECKS===
 its average is strictly smaller than the maximum and larger than the minimum
@@ -498,11 +504,13 @@ which are attained over [a,b] by the extreme value theorem
 A point on an ellipse with major axis length $2a$ and minor axis length $2b$ has the coordinates $(a\cos\theta,b\sin\theta),$ $0\le\theta\le2\pi.$
 
 {{< selfcheck question="Show that the distance from this point to the focus at $(-c,0)$ is $d(\theta)=a+c\cos\theta,$ where $c=\sqrt{a^2-b^2}.$" hint="Write the square of the distance with the distance formula, then replace $b^2$ with $a^2-c^2.$" >}}
-$$d^2\theta=(a\cos\theta+c)^2+b^2\sin^2\theta=a^2+c^2\cos^2\theta+2ac\cos\theta=(a+c\cos\theta)^2$$
+$$\begin{aligned}[d(\theta)]^2&=(a\cos\theta+c)^2+b^2\sin^2\theta\\[4pt] &=a^2+c^2\cos^2\theta+2ac\cos\theta\\[4pt] &=(a+c\cos\theta)^2\end{aligned}$$
 ===CHECKS===
-d²θ = (a cos θ + c)² + b² sin²θ
+[d(θ)]² = (a cos θ + c)² + b² sin²θ
 = a² + c² cos²θ + 2ac cos θ = (a + c cos θ)²
 {{< /selfcheck >}}
+
+*Source note:* the source writes the square of the distance as $d^2\theta;$ it is the square of $d(\theta),$ and is written $[d(\theta)]^2$ here.
 
 {{< selfcheck question="Use these coordinates to show that the average distance $\overline{d}$ from a point on the ellipse to the focus at $(-c,0),$ with respect to angle $\theta,$ is $a.$" hint="Average the distance $d(\theta)=a+c\cos\theta$ over $[0,2\pi]$ with the average value formula." >}}
 $$\overline{d}=\tfrac{1}{2\pi}\int_0^{2\pi}(a+c\cos\theta)\,d\theta=a$$
@@ -692,7 +700,7 @@ none
 >}}
 
 {{< fillin
-  question="Use a calculator to estimate the area under the curve $\int\tfrac{4}{x^2}\,dx$ over $[1,4]$ by computing $T_{10},$ the average of the left- and right-endpoint Riemann sums using $N=10$ rectangles. Round to three decimal places."
+  question="Use a calculator to estimate the area under the curve $y=\tfrac{4}{x^2}$ over $[1,4]$ by computing $T_{10},$ the average of the left- and right-endpoint Riemann sums using $N=10$ rectangles. Round to three decimal places."
   answer="3.058"
   answerForm="decimal"
   answerDisplay="$T_{10}=3.058$"
@@ -700,7 +708,7 @@ none
 >}}
 
 {{< fillin
-  question="Using the Fundamental Theorem of Calculus, Part 2, determine the exact area under the curve $\int\tfrac{4}{x^2}\,dx$ over $[1,4].$"
+  question="Using the Fundamental Theorem of Calculus, Part 2, determine the exact area under the curve $y=\tfrac{4}{x^2}$ over $[1,4].$"
   answer="3"
   answerForm="decimal-or-fraction"
   answerDisplay="$\int_1^4\tfrac{4}{x^2}\,dx=3$"
@@ -719,7 +727,7 @@ none
   question="Evaluate the definite integral using the Fundamental Theorem of Calculus, Part 2: $\int_2^3(t^2-9)(4-t^2)\,dt.$ Enter the exact value."
   answer="\frac{62}{15}"
   answerForm="decimal-or-fraction"
-  answerDisplay="$F(x)=-\tfrac{t^5}{5}+\tfrac{13t^3}{3}-36t,$ $F(3)-F(2)=\tfrac{62}{15}$"
+  answerDisplay="$F(t)=-\tfrac{t^5}{5}+\tfrac{13t^3}{3}-36t,$ $F(3)-F(2)=\tfrac{62}{15}$"
   hint="Multiply out the integrand first, then find an antiderivative $F$ with the power rule and compute $F(3)-F(2).$"
 >}}
 
@@ -735,7 +743,7 @@ none
   question="Evaluate the definite integral using the Fundamental Theorem of Calculus, Part 2: $\int_1^{16}\tfrac{dt}{t^{1/4}}.$ Enter the exact value."
   answer="\frac{28}{3}"
   answerForm="decimal-or-fraction"
-  answerDisplay="$F(x)=\tfrac{4}{3}t^{3/4},$ $F(16)-F(1)=\tfrac{28}{3}$"
+  answerDisplay="$F(t)=\tfrac{4}{3}t^{3/4},$ $F(16)-F(1)=\tfrac{28}{3}$"
   hint="Write the integrand as $t^{-1/4},$ find an antiderivative $F$ with the power rule, then compute $F(16)-F(1).$"
 >}}
 
@@ -837,4 +845,4 @@ none
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 1.3: The Fundamental Theorem of Calculus](https://openstax.org/books/calculus-volume-2/pages/1-3-the-fundamental-theorem-of-calculus) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Every source graph is recreated as an apfigure spec on the source window, drawn in one colour. The $y$-axis of the graph of $f(t)=t^2-4$ is numbered at every unit, where the source numbers $1$ to $4,$ $-2,$ and $-4.$ The two photographs of the Student Project are omitted, and its reference to the wingsuit photograph is dropped. Theorem and equation numbers are dropped, and cross-references to numbered examples, figures, and theorems are reworded to point to them in place or by title. In the roller-skating example, the value of the antiderivative at $t=0$ is written $0+\tfrac{2}{\pi}\sin0$ where the source prints $0-\tfrac{2}{\pi}\sin0$ (see the source note there). Each checkpoint is an interactive component: the average value and the point $c$ are asked as separate items, and the rematch checkpoint asks each skater’s distance, Kathy’s rounded to four decimal places, before whether the outcome changes. Selected end-of-section exercises are adapted into interactive practice: the exercises that find derivatives with the Fundamental Theorem of Calculus, Part 1, print each integral as a function $F(x)$ and ask for $F'(x);$ the exercises on the graphs of $\int_0^xf(t)\,dt$ and $\int_0^x\ell(t)\,dt$ ask each set of intervals in interval notation, except where $f$ and $\ell$ are zero and where $\ell$ is decreasing, which are each a choice among descriptions with “none” last; the gasoline exercise asks its average and its total consumption in scientific notation, asks the times in one year of the model, and asks its integral as a choice among four; the gravitational-force exercise is asked as a choice among four integrals; the ellipse exercise and the explanation exercise on a nonconstant function are self-checks; the mountain-climber exercise asks yes or no, without an explanation; and a rounding instruction is added to the two $T_{10}$ estimates and the yearly gasoline total the source rounds. The [T] technology marker is dropped.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 1.3: The Fundamental Theorem of Calculus](https://openstax.org/books/calculus-volume-2/pages/1-3-the-fundamental-theorem-of-calculus) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Every source graph is recreated as an apfigure spec on the source window, drawn in one color. The $y$-axis of the graph of $f(t)=t^2-4$ is numbered at every unit, where the source numbers $1$ to $4,$ $-2,$ and $-4.$ The two photographs of the Student Project are omitted, and its reference to the wingsuit photograph is dropped. Theorem and equation numbers are dropped, and cross-references to numbered examples, figures, and theorems are reworded to point to them in place or by title. In the roller-skating example, the value of the antiderivative at $t=0$ is written $0+\tfrac{2}{\pi}\sin0$ where the source prints $0-\tfrac{2}{\pi}\sin0$ (see the source note there). Each checkpoint is an interactive component: the average value and the point $c$ are asked as separate items, and the rematch checkpoint asks each skater’s distance, Kathy’s rounded to four decimal places, before whether the outcome changes. Selected end-of-section exercises are adapted into interactive practice: the exercises that find derivatives with the Fundamental Theorem of Calculus, Part 1, print each integral as a function $F(x)$ and ask for $F'(x);$ the exercises on the graphs of $\int_0^xf(t)\,dt$ and $\int_0^x\ell(t)\,dt$ ask each set of intervals in interval notation, except where $f$ and $\ell$ are zero and where $\ell$ is decreasing, which are each a choice among descriptions with “none” last; the gasoline exercise asks its average and its total consumption in scientific notation, asks the times in one year of the model, and asks its integral as a choice among four; the gravitational-force exercise is asked as a choice among four integrals; the ellipse exercise and the explanation exercise on a nonconstant function are self-checks; the mountain-climber exercise asks yes or no, without an explanation; and a rounding instruction is added to the two $T_{10}$ estimates and the yearly gasoline total the source rounds. The [T] technology marker is dropped. Further corrections have a source note at their place: the function that Part 1 guarantees an antiderivative is continuous, the list of points $c_i$ in the proof of Part 2 starts at $i=1,$ the power rule carries its condition $n\ne-1,$ and the square of the distance on the ellipse is written $[d(\theta)]^2.$ In the proof of Part 1 the variable of integration is $t$ throughout, where the source changes it to $x;$ the integrand of Kathy’s distance is set in parentheses; two hints take their missing period; the two exercises on the area for $\tfrac{4}{x^2}$ name the curve as $y=\tfrac{4}{x^2},$ where the source writes an indefinite integral; and an antiderivative found in $t$ is named $F(t).$</small>

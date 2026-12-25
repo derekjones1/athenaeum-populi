@@ -35,4 +35,6 @@
   {{- $html = replaceRE (printf `(%s)%s` $re.open $math) `<span class="ap-math-glue">${1}${2}</span>` $html -}}
   {{- $html = replace (replace $html "<!--m-->" "") "<!--/m-->" "" -}}
 {{- end -}}
+{{- /* The end-of-proof box, typed as a paragraph of its own, stands at the right margin under the proof (custom.css). */ -}}
+{{- $html = replace $html "<p>□</p>" `<p class="ap-qed">□</p>` -}}
 {{- return ($html | safeHTML) -}}

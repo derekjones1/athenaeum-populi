@@ -4,7 +4,7 @@ description: The first semester of calculus — a review of functions, limits an
 prerequisites: [Precalculus]
 license: CC BY-NC-SA 4.0
 source: OpenStax Calculus Volume 1
-linkTitle: "Overview"
+linkTitle: "Calculus Volume 1"
 cascade:
   type: docs
 ---
@@ -35,6 +35,8 @@ volume, and physical problems.
   trigonometric functions, the chain rule, derivatives of inverse functions,
   implicit differentiation, and derivatives of exponential and logarithmic
   functions.
+- **Knowledge Check: Chapters 1–3** — a cumulative self-test on functions and graphs, limits, and
+  derivatives.
 - **Applications of Derivatives** — related rates, linear approximations and
   differentials, maxima and minima, the Mean Value Theorem, derivatives and
   the shape of a graph, limits at infinity and asymptotes, applied
@@ -50,6 +52,8 @@ volume, and physical problems.
   centers of mass, integrals, exponential functions, and logarithms,
   exponential growth and decay, and the calculus of the hyperbolic
   functions.
+- **Knowledge Check: Chapters 4–6** — a cumulative self-test on applications of derivatives,
+  integration, and applications of integration.
 
 ## About this edition
 

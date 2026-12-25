@@ -15,7 +15,7 @@ dollars today would allow you to invest the money.
 
 Alternatively, what if you were guaranteed to receive 1 million dollars every
 year indefinitely (extending to your heirs) or receive 20 million dollars
-today. Which would be the better deal? To answer these questions, you need to
+today? Which would be the better deal? To answer these questions, you need to
 know how to use infinite series to calculate the value of periodic payments
 over time in terms of today’s dollars.
 
@@ -42,4 +42,4 @@ techniques.
 
 ---
 
-<small>The sections above are adapted from [Calculus Volume 2, Chapter 6](https://openstax.org/books/calculus-volume-2/pages/6-introduction) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). The chapter opener’s photograph of \$100 bills is omitted with its caption, and its cross-reference to a later example is dropped; its introduction is reproduced above.</small>
+<small>The sections above are adapted from [Calculus Volume 2, Chapter 6](https://openstax.org/books/calculus-volume-2/pages/6-introduction) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). The chapter opener’s photograph of \$100 bills is omitted with its caption, and its cross-reference to a later example is dropped, and the question about 1 million dollars every year ends in a question mark; its introduction is reproduced above.</small>

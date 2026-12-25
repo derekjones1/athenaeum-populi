@@ -363,7 +363,7 @@ We call this the characteristic equation of the differential equation.
 The characteristic equation is very important in finding solutions to differential equations of this form. We can solve the characteristic equation either by factoring or by using the quadratic formula
 
 $$
-\lambda=\tfrac{-b\pm\sqrt{b^2-4ac}}{2a}.
+\lambda=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.
 $$
 
 This gives three cases. The characteristic equation has (1) distinct real roots; (2) a single, repeated real root; or (3) complex conjugate roots. We consider each of these cases separately.
@@ -389,7 +389,7 @@ $$
 Things are a little more complicated if the characteristic equation has a repeated real root, $\lambda.$ In this case, we know $e^{\lambda x}$ is a solution to $ay''+by'+cy=0,$ but it is only one solution and we need two linearly independent solutions to determine the general solution. We might be tempted to try a function of the form $ke^{\lambda x},$ where $k$ is some constant, but it would not be linearly independent of $e^{\lambda x}.$ Therefore, let’s try $xe^{\lambda x}$ as the second solution. First, note that by the quadratic formula,
 
 $$
-\lambda=\tfrac{-b\pm\sqrt{b^2-4ac}}{2a}.
+\lambda=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.
 $$
 
 But, $\lambda$ is a repeated root, so $b^2-4ac=0$ and $\lambda=\tfrac{-b}{2a}.$ Thus, if $y=xe^{\lambda x},$ we have
@@ -683,14 +683,14 @@ c_1&=0\\[4pt]
 \end{aligned}
 $$
 
-Therefore, $c_1=0,$ $c_2=1,$ and the solution to the initial value problem is shown in the following graph.
+Therefore, $c_1=0,$ $c_2=1,$ and the solution to the initial-value problem is shown in the following graph.
 
 $$
 y=e^{-3x}\sin2x.
 $$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of y(x) = e^(−3x) sin 2x for x from about −0.13 to 1.6. The curve climbs steeply from y = −0.4 through the origin, turns at a height of about 0.23 near x = 0.3, and then falls slowly to the x-axis, which it reaches near x = 1.6.","xMin":-0.25,"xMax":1.65,"yMin":-0.5,"yMax":0.9,"xUnit":360,"yUnit":250,"grid":false,"tickLabels":"x","xTickStep":0.1,"yMarks":[{"at":-0.4,"label":"-0.4","italic":false,"side":"right"},{"at":-0.2,"label":"-0.2","italic":false,"side":"right"},{"at":0.2,"label":"0.2","italic":false},{"at":0.4,"label":"0.4","italic":false},{"at":0.6,"label":"0.6","italic":false},{"at":0.8,"label":"0.8","italic":false}],"functions":[{"f":"e^(-3x)*sin(2x)","from":-0.135,"to":1.6,"arrows":false}],"texts":[{"at":[0.12,0.3],"text":"\\mathit{y}(\\mathit{x}) = \\mathit{e}^{−3\\mathit{x}} sin 2\\mathit{x}"}]}
+{"ariaLabel":"The graph of y(x) = e^(−3x) sin 2x for x from about −0.13 to 1.6. The curve climbs steeply from y = −0.4 through the origin, turns at a height of about 0.23 near x = 0.3, and then falls slowly to the x-axis, which it reaches near x = 1.6.","xMin":-0.25,"xMax":1.65,"yMin":-0.5,"yMax":0.9,"xUnit":360,"yUnit":250,"grid":false,"tickLabels":"x","xTickStep":0.2,"yMarks":[{"at":-0.4,"label":"-0.4","italic":false,"side":"right"},{"at":-0.2,"label":"-0.2","italic":false,"side":"right"},{"at":0.2,"label":"0.2","italic":false},{"at":0.4,"label":"0.4","italic":false},{"at":0.6,"label":"0.6","italic":false},{"at":0.8,"label":"0.8","italic":false}],"functions":[{"f":"e^(-3x)*sin(2x)","from":-0.135,"to":1.6,"arrows":false}],"texts":[{"at":[0.12,0.3],"text":"\\mathit{y}(\\mathit{x}) = \\mathit{e}^{−3\\mathit{x}} sin 2\\mathit{x}"}]}
 {{< /apfigure >}}
 
 {{< fillin
@@ -733,7 +733,7 @@ c_1&=1\\[4pt]
 \end{aligned}
 $$
 
-Thus, $c_1=1,$ $c_2=1,$ and the solution to the initial value problem is
+Thus, $c_1=1,$ $c_2=1,$ and the solution to the initial-value problem is
 
 $$
 y(t)=e^{-t}+te^{-t}.
@@ -742,7 +742,7 @@ $$
 This solution is represented in the following graph. At time $t=2,$ the mass is at position $y(2)=e^{-2}+2e^{-2}=3e^{-2}\approx0.406$ m below equilibrium.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of y(t) = e^(−t) + te^(−t) for t from −0.2 to 4. The curve is nearly level at a height of 1 where it crosses the y-axis, then falls ever more gently toward the t-axis and stands at a height of about 0.09 at t = 4.","xMin":-0.3,"xMax":4.1,"yMin":-1.8,"yMax":1.8,"xUnit":156,"yUnit":80,"grid":false,"tickLabels":true,"xTickStep":0.2,"yTickStep":0.5,"xBareTicks":[0.2,0.6,1,1.4,1.8,2.2,2.6,3,3.4,3.8],"yTickSides":[{"at":1,"side":"ne"}],"xLabel":"t","functions":[{"f":"e^(-t)+t*e^(-t)","var":"t","from":-0.2,"to":4,"arrows":false}],"texts":[{"at":[1.5,0.95],"text":"\\mathit{y}(\\mathit{t}) = \\mathit{e}^{−\\mathit{t}} + \\mathit{te}^{−\\mathit{t}}"}]}
+{"ariaLabel":"The graph of y(t) = e^(−t) + te^(−t) for t from −0.2 to 4. The curve is nearly level at a height of 1 where it crosses the y-axis, then falls ever more gently toward the t-axis and stands at a height of about 0.09 at t = 4.","xMin":-0.3,"xMax":4.1,"yMin":-0.3,"yMax":1.3,"xUnit":156,"yUnit":130,"grid":false,"tickLabels":true,"xTickStep":0.2,"yTickStep":0.5,"xBareTicks":[-0.2,0.2,0.6,1,1.4,1.8,2.2,2.6,3,3.4,3.8],"yTickSides":[{"at":1,"side":"ne"}],"xLabel":"t","functions":[{"f":"e^(-t)+t*e^(-t)","var":"t","from":-0.2,"to":4,"arrows":false}],"texts":[{"at":[1.5,0.95],"text":"\\mathit{y}(\\mathit{t}) = \\mathit{e}^{−\\mathit{t}} + \\mathit{te}^{−\\mathit{t}}"}]}
 {{< /apfigure >}}
 
 To calculate the velocity at time $t=1,$ we need to find the derivative. We have $y(t)=e^{-t}+te^{-t},$ so
@@ -1077,4 +1077,4 @@ no solution
 
 ---
 
-<small>This section is adapted from [Calculus Volume 3, Section 7.1: Second-Order Linear Equations](https://openstax.org/books/calculus-volume-3/pages/7-1-second-order-linear-equations) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). Changes: The source figures are recreated as apfigure specs in one color; in the graph for the example on a spring-mass system, every other tick on the *t*-axis is numbered, and in the graph for the example on solving an initial-value problem and graphing the solution three numbers, and in the graph for the spring-mass system one, are moved to the other side of their axis, clear of the curve. The table’s title is set beneath it. In the example on classifying second-order equations, the first term of the standard form in part f is corrected to $8ty'',$ in the proof about two linearly dependent functions, “Assume … are linearly independent” is “Assume … are linearly dependent,” in the example on solving second-order equations with constant coefficients, the missing $=0$ is supplied in part d and the solutions in parts b, c, and f are written as functions of $x,$ not $t,$ and the words “not all zero” are supplied in the key term *linearly independent,* each with a note in place. The source cites the general form of a linear equation where it means the equation with constant coefficients, and cites an example once in the same way; here each of those places names $ay''+by'+cy=0.$ Other cross-references to equations, examples, and the table are reworded to name what they point to. Small slips of punctuation are corrected: a period that broke a sentence is a comma, and missing commas are supplied in three lists of constants. Each checkpoint is an interactive component: those that ask to show that a function is a solution ask for a derivative used in showing it, the one on linear dependence speaks of its one pair of functions in the singular, the graphs that two of them ask for are not asked, and the one on a spring-mass system is asked in four parts, the last of which states which side of equilibrium is positive, with a note in place. Selected end-of-section exercises are adapted into interactive practice, each with its set’s instruction in its own question. The questions that ask to classify an equation do not ask for the reason, and a misspelling of “homogeneous” in the source’s answers is corrected. Each boundary-value problem asks first how many solutions there are, and then for the solutions where there are any; the free constant in one of them is renamed $C.$ The graphs that two initial-value exercises ask for are not asked, and one answer is corrected, with a note in place. The hints on the practice questions and on three parts of the spring-mass checkpoint, the instructions on how to enter an answer, and the sentences in the hints on typing are added, as is one question written for this page.</small>
+<small>This section is adapted from [Calculus Volume 3, Section 7.1: Second-Order Linear Equations](https://openstax.org/books/calculus-volume-3/pages/7-1-second-order-linear-equations) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). Changes: The source figures are recreated as apfigure specs in one color; in the graph for the example on a spring-mass system, every other tick on the *t*-axis is numbered and the vertical axis ends a little below 0, and in the graph for the example on solving an initial-value problem and graphing the solution every other tick on the *x*-axis is numbered and two numbers, and in the graph for the spring-mass system one, are moved to the other side of their axis, clear of the curve. The table’s title is set beneath it. In the example on classifying second-order equations, the first term of the standard form in part f is corrected to $8ty'',$ in the proof about two linearly dependent functions, “Assume … are linearly independent” is “Assume … are linearly dependent,” in the example on solving second-order equations with constant coefficients, the missing $=0$ is supplied in part d and the solutions in parts b, c, and f are written as functions of $x,$ not $t,$ and the words “not all zero” are supplied in the key term *linearly independent,* each with a note in place. The source cites the general form of a linear equation where it means the equation with constant coefficients, and cites an example once in the same way; here each of those places names $ay''+by'+cy=0.$ Other cross-references to equations, examples, and the table are reworded to name what they point to. Small slips of punctuation are corrected: a period that broke a sentence is a comma, and missing commas are supplied in three lists of constants. Each checkpoint is an interactive component: those that ask to show that a function is a solution ask for a derivative used in showing it, the one on linear dependence speaks of its one pair of functions in the singular, the graphs that two of them ask for are not asked, and the one on a spring-mass system is asked in four parts, the last of which states which side of equilibrium is positive, with a note in place. Selected end-of-section exercises are adapted into interactive practice, each with its set’s instruction in its own question. The questions that ask to classify an equation do not ask for the reason, and a misspelling of “homogeneous” in the source’s answers is corrected. Each boundary-value problem asks first how many solutions there are, and then for the solutions where there are any; the free constant in one of them is renamed $C.$ The graphs that two initial-value exercises ask for are not asked, and one answer is corrected, with a note in place. The hints on the practice questions and on three parts of the spring-mass checkpoint, the instructions on how to enter an answer, and the sentences in the hints on typing are added, as is one question written for this page.</small>

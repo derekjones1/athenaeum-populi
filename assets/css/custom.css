@@ -289,8 +289,23 @@ th .katex {
    that holds one is wrapped whole, and in a long one each number is, inside
    the formula (layouts/_partials/math-breaks.html). */
 .ap-math-keep,
+.ap-math-short,
 .ap-math-number {
   white-space: nowrap;
+}
+
+/* The box that ends a proof, a paragraph of its own (glue-math.html marks
+   it), stands at the right margin close under the last line, where a printed
+   book has it; at the left margin it read as a character that failed to load. */
+.content .ap-qed {
+  margin-top: 0.25rem;
+  text-align: right;
+}
+
+/* A Key equations table has no column names, and Markdown gives every table
+   a header row: the empty one showed as a thin gray band. */
+.content table > thead:not(:has(th:not(:empty))) {
+  display: none;
 }
 
 /* The punctuation typed straight after an inline formula stays on the
@@ -524,14 +539,21 @@ ap-figure { display: block; }
    height gives a chain that wraps on a phone room for its second row of
    fractions. */
 .ap-mc-option-formula { flex: 1 1 100%; max-width: 100%; text-align: left; line-height: 3.6; padding-block: 0; }
-/* Graph options carry an inline SVG per choice. The old flex-basis(150px) /
-   max-width(210px) let three of them share one row inside the ~560px card,
-   so each figure rendered ~153px wide and its 11px axis labels shrank to
-   ~6–7px — illegible for 39 of 43 graph-choice questions. Stack them ONE PER
-   ROW at full card width instead; `.ap-mc-option-graph` is the marker the
-   shortcode already emits only for graph options (multiplechoice.html), so
-   plain text options (`.ap-mc-option` without this class) are untouched. */
-.ap-mc-option-graph { flex: 1 1 100%; max-width: 100%; padding: 6px; }
+/* Graph options carry an inline SVG per choice, two to a row where each gets
+   290px or more, and one to a row below that; their card takes the whole
+   column, since the 560px of the others leaves 250px a graph. The figures are 230 to 470px
+   wide in their own units, so at 290px and up an axis number still stands at
+   10px or more. (Three to a row, about 153px each, once shrank the labels to
+   6 or 7px, and one to a row, the rule until December 24, 2026, spread a
+   question and its four graphs over two or three screens: the Calculus
+   review, #495.) `.ap-mc-option-graph` is the marker the shortcode emits only
+   for graph options (multiplechoice.html), so text options are untouched. */
+.ap-mc-options:has(> .ap-mc-option-graph) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+}
+.ap-mc:has(.ap-mc-option-graph) { max-width: 720px; }
+.ap-mc-option-graph { max-width: 100%; padding: 6px; }
 .ap-mc-option-graph svg { width: 100%; height: auto; display: block; }
 .ap-mc-option.is-correct { border-color: var(--ap-success, #1a7f37); background: #eaf6ec; }
 .ap-mc-option.is-incorrect { border-color: var(--ap-error, #b42318); background: #fbeae8; }

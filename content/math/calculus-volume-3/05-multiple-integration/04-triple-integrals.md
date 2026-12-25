@@ -20,7 +20,7 @@ In [Double Integrals over Rectangular Regions](/math/calculus-volume-3/05-multip
 
 ## Integrable Functions of Three Variables
 
-We can define a rectangular box $B$ in $\mathbb{R}^3$ as $B=\{(x,y,z)\mid a\le x\le b,c\le y\le d,e\le z\le f\}.$ We follow a similar procedure to what we did in [Double Integrals over Rectangular Regions](/math/calculus-volume-3/05-multiple-integration/01-double-integrals-over-rectangular-regions/). We divide the interval $[a,b]$ into $l$ subintervals $[x_{i-1},x_i]$ of equal length $\Delta x=\tfrac{b-a}{l},$ divide the interval $[c,d]$ into $m$ subintervals $[y_{j-1},y_j]$ of equal length $\Delta y=\tfrac{d-c}{m},$ and divide the interval $[e,f]$ into $n$ subintervals $[z_{k-1},z_k]$ of equal length $\Delta z=\tfrac{f-e}{n}.$ Then the rectangular box $B$ is subdivided into $lmn$ subboxes $B_{ijk}=[x_{i-1},x_i]\times[y_{j-1},y_j]\times[z_{k-1},z_k],$ as shown in the following figure.
+We can define a rectangular box $B$ in $\mathbb{R}^3$ as $B=\{(x,y,z)\mid a\le x\le b,\,c\le y\le d,\,e\le z\le f\}.$ We follow a similar procedure to what we did in [Double Integrals over Rectangular Regions](/math/calculus-volume-3/05-multiple-integration/01-double-integrals-over-rectangular-regions/). We divide the interval $[a,b]$ into $l$ subintervals $[x_{i-1},x_i]$ of equal length $\Delta x=\tfrac{b-a}{l},$ divide the interval $[c,d]$ into $m$ subintervals $[y_{j-1},y_j]$ of equal length $\Delta y=\tfrac{d-c}{m},$ and divide the interval $[e,f]$ into $n$ subintervals $[z_{k-1},z_k]$ of equal length $\Delta z=\tfrac{f-e}{n}.$ Then the rectangular box $B$ is subdivided into $lmn$ subboxes $B_{ijk}=[x_{i-1},x_i]\times[y_{j-1},y_j]\times[z_{k-1},z_k],$ as shown in the following figure.
 
 {{< apfigure kind="space" >}}
 {"ariaLabel":"A rectangular box B in space with one corner at the origin and edges along the x-, y-, and z-axes. A small box inside it is circled, and an arrow leads to an enlarged view of the small box, labeled B with subscript ijk, with sides Δx, Δy, and Δz.","unit":28,"projection":{"x":[213.5,1.186],"y":[-6,1],"z":[90,1]},"axes":{"x":{"from":0,"to":4},"y":{"from":0,"to":10},"z":{"from":0,"to":5.5,"dashed":[[0,4]]}},"boxes":[{"from":[0,0,0],"to":[2,8,4],"fill":0.08,"hidden":"show","opaque":"glass","omit":["00*"]},{"from":[1,2.91,1.79],"to":[1.34,3.6,2.48],"fill":0.25,"hidden":"show"},{"from":[1,5.26,11.04],"to":[2.28,7.9,13.72],"fill":0.25,"hidden":"show"}],"circles":[{"at":[1,3.102,2.004],"u":[0,0.91,0.095],"v":[0,0,0.905],"hidden":"show"},{"at":[1,6.359,11.63],"u":[0,3.737,0.391],"v":[0,0,3.714],"hidden":"show"}],"segments":[{"from":[1,3.437,2.872],"to":[1,5.329,7.927],"hidden":"show","arrows":"end","width":"thin"},{"from":[1,8.371,13.722],"to":[1,8.371,11.056],"hidden":"show","arrows":true,"width":"thin"},{"from":[1,8.132,13.697],"to":[1,8.611,13.747],"hidden":"show","width":"thin"},{"from":[1,8.132,11.03],"to":[1,8.611,11.081],"hidden":"show","width":"thin"},{"from":[1,4.06,9.532],"to":[1,6.695,9.499],"hidden":"show","arrows":true,"width":"thin"},{"from":[1,4.084,9.773],"to":[1,4.036,9.268],"hidden":"show","width":"thin"},{"from":[1,6.719,9.763],"to":[1,6.671,9.258],"hidden":"show","width":"thin"},{"from":[1,7.03,9.606],"to":[1,8.204,10.681],"hidden":"show","arrows":true,"width":"thin"},{"from":[1,6.862,9.778],"to":[1,7.198,9.433],"hidden":"show","width":"thin"},{"from":[1,8.036,10.854],"to":[1,8.371,10.508],"hidden":"show","width":"thin"}],"texts":[{"at":[1,6.599,14.179],"text":"B_{ijk}","italic":true,"anchor":"middle","dy":0},{"at":[1,8.515,5.285],"text":"Box \\mathit{B}","anchor":"middle"},{"at":[1,8.754,12.453],"text":"Δ\\mathit{z}","anchor":"start","dy":5},{"at":[1,5.281,8.803],"text":"Δ\\mathit{y}","anchor":"middle"},{"at":[1,7.796,9.638],"text":"Δ\\mathit{x}","anchor":"start"}]}
@@ -28,7 +28,7 @@ We can define a rectangular box $B$ in $\mathbb{R}^3$ as $B=\{(x,y,z)\mid a\le x
 
 *A rectangular box in $\mathbb{R}^3$ divided into subboxes by planes parallel to the coordinate planes.*
 
-For each $i,j,$ and $k,$ consider a sample point $(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)$ in each sub-box $B_{ijk}.$ We see that its volume is $\Delta V=\Delta x\Delta y\Delta z.$ Form the triple Riemann sum
+For each $i,j,$ and $k,$ consider a sample point $(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)$ in each subbox $B_{ijk}.$ We see that its volume is $\Delta V=\Delta x\Delta y\Delta z.$ Form the triple Riemann sum
 
 $$
 \sum_{i=1}^{l}\sum_{j=1}^{m}\sum_{k=1}^{n}f(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)\Delta x\Delta y\Delta z.
@@ -46,7 +46,9 @@ $$
 if this limit exists.
 {{< /callout >}}
 
-When the triple integral exists on $B,$ the function $f(x,y,z)$ is said to be integrable on $B.$ Also, the triple integral exists if $f(x,y,z)$ is continuous on $B.$ Therefore, we will use continuous functions for our examples. However, continuity is sufficient but not necessary; in other words, $f$ is bounded on $B$ and continuous except possibly on the boundary of $B.$ The sample point $(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)$ can be any point in the rectangular sub-box $B_{ijk}$ and all the properties of a double integral apply to a triple integral. Just as the double integral has many practical applications, the triple integral also has many applications, which we discuss in later sections.
+When the triple integral exists on $B,$ the function $f(x,y,z)$ is said to be integrable on $B.$ Also, the triple integral exists if $f(x,y,z)$ is continuous on $B.$ Therefore, we will use continuous functions for our examples. However, continuity is sufficient but not necessary; for example, it is enough that $f$ is bounded on $B$ and continuous except possibly on the boundary of $B.$ The sample point $(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)$ can be any point in the rectangular subbox $B_{ijk}$ and all the properties of a double integral apply to a triple integral. Just as the double integral has many practical applications, the triple integral also has many applications, which we discuss in later sections.
+
+*Source note:* The source joins the two halves of the sentence on continuity with “in other words.” The second half is a weaker condition that is still enough, not the first half said again.
 
 Now that we have developed the concept of the triple integral, we need to know how to compute it. Just as in the case of the double integral, we can have an iterated triple integral, and consequently, a version of **Fubini’s theorem** for triple integrals exists.
 
@@ -68,7 +70,9 @@ $$
 \begin{aligned}\int_r^s\int_c^d\int_a^b f(x,y,z)\,dx\,dy\,dz&=\int_r^s\left(\int_c^d\left(\int_a^b f(x,y,z)\,dx\right)dy\right)dz\\[4pt]&=\int_c^d\left(\int_r^s\left(\int_a^b f(x,y,z)\,dx\right)dz\right)dy\\[4pt]&=\int_a^b\left(\int_r^s\left(\int_c^d f(x,y,z)\,dy\right)dz\right)dx\\[4pt]&=\int_r^s\left(\int_a^b\left(\int_c^d f(x,y,z)\,dy\right)dx\right)dz\\[4pt]&=\int_c^d\left(\int_a^b\left(\int_r^s f(x,y,z)\,dz\right)dx\right)dy\\[4pt]&=\int_a^b\left(\int_c^d\left(\int_r^s f(x,y,z)\,dz\right)dy\right)dx.\end{aligned}
 $$
 
-For a rectangular box, the order of integration does not make any significant difference in the level of difficulty in computation. We compute triple integrals using Fubini’s Theorem rather than using the Riemann sum definition. We follow the order of integration in the same way as we did for double integrals (that is, from inside to outside).
+For a rectangular box, the limits are constants in every order, so the order of integration often makes little difference in the level of difficulty in computation, though for some integrands, such as $x\sin(xy),$ one order is much easier. We compute triple integrals using Fubini’s Theorem rather than using the Riemann sum definition. We follow the order of integration in the same way as we did for double integrals (that is, from inside to outside).
+
+*Source note:* The source says that the order never makes a significant difference for a rectangular box. The double integral of $x\sin(xy)$ over a rectangle, in [Double Integrals over Rectangular Regions](/math/calculus-volume-3/05-multiple-integration/01-double-integrals-over-rectangular-regions/), shows that it can.
 
 ### Example: Evaluating a Triple Integral
 
@@ -84,7 +88,7 @@ $$
 
 ### Example: Evaluating a Triple Integral
 
-Evaluate the triple integral $\iiint_B x^2yz\,dV$ where $B=\{(x,y,z)\mid-2\le x\le1,0\le y\le3,1\le z\le5\}$ as shown in the following figure.
+Evaluate the triple integral $\iiint_B x^2yz\,dV$ where $B=\{(x,y,z)\mid-2\le x\le1,\,0\le y\le3,\,1\le z\le5\}$ as shown in the following figure.
 
 {{< apfigure kind="space" >}}
 {"ariaLabel":"A box in space with corners (1, 0, 5), (1, 0, 1), (1, 3, 1), (1, 3, 5), (−2, 0, 5), (−2, 0, 1), (−2, 3, 1), and (−2, 3, 5).","unit":46,"projection":{"x":[214,0.49],"y":[0,1],"z":[90,0.72]},"axes":{"x":{"from":-1.65,"to":2.8},"y":{"from":0,"to":4.8},"z":{"from":0,"to":6.8}},"boxes":[{"from":[-2,0,1],"to":[1,3,5],"fill":0.15,"hidden":"show"}],"texts":[{"at":[1,0,5],"text":"(1, 0, 5)","anchor":"end","dx":-6,"dy":4},{"at":[1,0,1],"text":"(1, 0, 1)","anchor":"end","dx":-6,"dy":4},{"at":[-2,0,5],"text":"(−2, 0, 5)","dx":4,"dy":-8},{"at":[-2,3,5],"text":"(−2, 3, 5)","dx":6,"dy":4},{"at":[1,3,5],"text":"(1, 3, 5)","dx":6,"dy":15},{"at":[-2,0,1],"text":"(−2, 0, 1)","dx":4,"dy":-7},{"at":[-2,3,1],"text":"(−2, 3, 1)","dx":6,"dy":4},{"at":[1,3,1],"text":"(1, 3, 1)","dx":4,"dy":15}]}
@@ -107,7 +111,7 @@ $$
 $$
 
 {{< fillin
-  question="Evaluate the triple integral $\iiint_B z\sin x\cos y\,dV$ where $B=\{(x,y,z)\mid0\le x\le\pi,\tfrac{3\pi}{2}\le y\le2\pi,1\le z\le3\}.$"
+  question="Evaluate the triple integral $\iiint_B z\sin x\cos y\,dV$ where $B=\{(x,y,z)\mid0\le x\le\pi,\,\tfrac{3\pi}{2}\le y\le2\pi,\,1\le z\le3\}.$"
   answer="8"
   answerForm="decimal"
   answerDisplay="$8$"
@@ -119,7 +123,7 @@ $$
 We now expand the definition of the triple integral to compute a triple integral over a more **general bounded region** $E$ in $\mathbb{R}^3.$ The general bounded regions we will consider are of three types. First, let $D$ be the bounded region that is a projection of $E$ onto the $xy$-plane. Suppose the region $E$ in $\mathbb{R}^3$ has the form
 
 $$
-E=\{(x,y,z)\mid(x,y)\in D,u_1(x,y)\le z\le u_2(x,y)\}
+E=\{(x,y,z)\mid(x,y)\in D,\,u_1(x,y)\le z\le u_2(x,y)\}
 $$
 
 for two functions $z=u_1(x,y)$ and $z=u_2(x,y),$ such that $u_1(x,y)\le u_2(x,y)$ for all $(x,y)$ in $D$ as shown in the following figure.
@@ -136,7 +140,7 @@ for two functions $z=u_1(x,y)$ and $z=u_2(x,y),$ such that $u_1(x,y)\le u_2(x,y)
 The triple integral of a continuous function $f(x,y,z)$ over a general three-dimensional region
 
 $$
-E=\{(x,y,z)\mid(x,y)\in D,u_1(x,y)\le z\le u_2(x,y)\}
+E=\{(x,y,z)\mid(x,y)\in D,\,u_1(x,y)\le z\le u_2(x,y)\}
 $$
 
 in $\mathbb{R}^3,$ where $D$ is the projection of $E$ onto the $xy$-plane, is
@@ -149,7 +153,7 @@ $$
 Similarly, we can consider a general bounded region $D$ in the $xz$-plane and two functions $y=u_1(x,z)$ and $y=u_2(x,z)$ such that $u_1(x,z)\le u_2(x,z)$ for all $(x,z)$ in $D.$ Then we can describe the solid region $E$ in $\mathbb{R}^3$ as
 
 $$
-E=\{(x,y,z)\mid(x,z)\in D,u_1(x,z)\le y\le u_2(x,z)\}
+E=\{(x,y,z)\mid(x,z)\in D,\,u_1(x,z)\le y\le u_2(x,z)\}
 $$
 
 where $D$ is the projection of $E$ onto the $xz$-plane and the triple integral is
@@ -161,7 +165,7 @@ $$
 Finally, if $D$ is a general bounded region in the $yz$-plane and we have two functions $x=u_1(y,z)$ and $x=u_2(y,z)$ such that $u_1(y,z)\le u_2(y,z)$ for all $(y,z)$ in $D,$ then the solid region $E$ in $\mathbb{R}^3$ can be described as
 
 $$
-E=\{(x,y,z)\mid(y,z)\in D,u_1(y,z)\le x\le u_2(y,z)\}
+E=\{(x,y,z)\mid(y,z)\in D,\,u_1(y,z)\le x\le u_2(y,z)\}
 $$
 
 where $D$ is the projection of $E$ onto the $yz$-plane and the triple integral is
@@ -173,7 +177,7 @@ $$
 Note that the region $D$ in any of the planes may be of Type I or Type II as described in [Double Integrals over General Regions](/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions/). If $D$ in the $xy$-plane is of Type I (shown in the following figure), then
 
 $$
-E=\{(x,y,z)\mid a\le x\le b,g_1(x)\le y\le g_2(x),u_1(x,y)\le z\le u_2(x,y)\}.
+E=\{(x,y,z)\mid a\le x\le b,\,g_1(x)\le y\le g_2(x),\,u_1(x,y)\le z\le u_2(x,y)\}.
 $$
 
 {{< apfigure kind="space" >}}
@@ -193,7 +197,7 @@ $$
 If $D$ in the $xy$-plane is of Type II (shown in the following figure), then
 
 $$
-E=\{(x,y,z)\mid c\le y\le d,h_1(y)\le x\le h_2(y),u_1(x,y)\le z\le u_2(x,y)\}.
+E=\{(x,y,z)\mid c\le y\le d,\,h_1(y)\le x\le h_2(y),\,u_1(x,y)\le z\le u_2(x,y)\}.
 $$
 
 {{< apfigure kind="space" >}}
@@ -210,7 +214,7 @@ $$
 
 ### Example: Evaluating a Triple Integral over a General Bounded Region
 
-Evaluate the triple integral of the function $f(x,y,z)=5x-3y$ over the solid tetrahedron bounded by the planes $x=0,y=0,z=0,$ and $x+y+z=1.$
+Evaluate the triple integral of the function $f(x,y,z)=5x-3y$ over the solid tetrahedron bounded by the planes $x=0,\,y=0,\,z=0,$ and $x+y+z=1.$
 
 **Solution**
 
@@ -229,7 +233,7 @@ The following figures show the solid tetrahedron $E$ and its projection $D$ on t
 We can describe the solid region tetrahedron as
 
 $$
-E=\{(x,y,z)\mid0\le x\le1,0\le y\le1-x,0\le z\le1-x-y\}.
+E=\{(x,y,z)\mid0\le x\le1,\,0\le y\le1-x,\,0\le z\le1-x-y\}.
 $$
 
 Hence, the triple integral is
@@ -279,7 +283,7 @@ Find the volume of a right pyramid that has the square base in the $xy$-plane $[
 In this pyramid the value of $z$ changes from $0$ to $1,$ and at each height $z,$ the cross section of the pyramid for any value of $z$ is the square $[-1+z,1-z]\times[-1+z,1-z].$ Hence, the volume of the pyramid is $\iiint_E 1\,dV$ where
 
 $$
-E=\{(x,y,z)\mid0\le z\le1,-1+z\le y\le1-z,-1+z\le x\le1-z\}.
+E=\{(x,y,z)\mid0\le z\le1,\,-1+z\le y\le1-z,\,-1+z\le x\le1-z\}.
 $$
 
 Thus, we have
@@ -292,13 +296,13 @@ Hence, the volume of the pyramid is $\tfrac43$ cubic units.
 
 {{< multiplechoice
   question="Consider the solid sphere $E=\{(x,y,z)\mid x^2+y^2+z^2\le9\}.$ Write the triple integral $\iiint_E f(x,y,z)\,dV$ for an arbitrary function $f$ as an iterated integral."
-  answer="$\int_{x=-3}^{x=3}\int_{y=-\sqrt{9-x^2}}^{y=\sqrt{9-x^2}}\int_{z=-\sqrt{9-x^2-y^2}}^{z=\sqrt{9-x^2-y^2}}f(x,y,z)\,dz\,dy\,dx$"
+  answer="$\int_{x=-3}^{x=3}\int_{y=-\sqrt{9-x^2}}^{y=\sqrt{9-x^2}}\int_{z=-\sqrt{9-x^2-y^2}}^{z=\sqrt{9-x^2-y^2}}\allowbreak f(x,y,z)\,dz\,dy\,dx$"
   hint="Follow the steps in the previous example. Use symmetry."
 >}}
-$\int_{x=-3}^{x=3}\int_{y=-\sqrt{9-x^2}}^{y=\sqrt{9-x^2}}\int_{z=0}^{z=\sqrt{9-x^2-y^2}}f(x,y,z)\,dz\,dy\,dx$
-$\int_{x=-3}^{x=3}\int_{y=-\sqrt{9-x^2}}^{y=\sqrt{9-x^2}}\int_{z=-\sqrt{9-x^2-y^2}}^{z=\sqrt{9-x^2-y^2}}f(x,y,z)\,dz\,dy\,dx$
-$\int_{x=-3}^{x=3}\int_{y=0}^{y=\sqrt{9-x^2}}\int_{z=0}^{z=\sqrt{9-x^2-y^2}}f(x,y,z)\,dz\,dy\,dx$
-$\int_{x=-3}^{x=3}\int_{y=0}^{y=\sqrt{9-x^2}}\int_{z=-\sqrt{9-x^2-y^2}}^{z=\sqrt{9-x^2-y^2}}f(x,y,z)\,dz\,dy\,dx$
+$\int_{x=-3}^{x=3}\int_{y=-\sqrt{9-x^2}}^{y=\sqrt{9-x^2}}\int_{z=0}^{z=\sqrt{9-x^2-y^2}}\allowbreak f(x,y,z)\,dz\,dy\,dx$
+$\int_{x=-3}^{x=3}\int_{y=-\sqrt{9-x^2}}^{y=\sqrt{9-x^2}}\int_{z=-\sqrt{9-x^2-y^2}}^{z=\sqrt{9-x^2-y^2}}\allowbreak f(x,y,z)\,dz\,dy\,dx$
+$\int_{x=-3}^{x=3}\int_{y=0}^{y=\sqrt{9-x^2}}\int_{z=0}^{z=\sqrt{9-x^2-y^2}}\allowbreak f(x,y,z)\,dz\,dy\,dx$
+$\int_{x=-3}^{x=3}\int_{y=0}^{y=\sqrt{9-x^2}}\int_{z=-\sqrt{9-x^2-y^2}}^{z=\sqrt{9-x^2-y^2}}\allowbreak f(x,y,z)\,dz\,dy\,dx$
 {{< /multiplechoice >}}
 
 {{< fillin
@@ -311,7 +315,7 @@ $\int_{x=-3}^{x=3}\int_{y=0}^{y=\sqrt{9-x^2}}\int_{z=-\sqrt{9-x^2-y^2}}^{z=\sqrt
 
 ## Changing the Order of Integration
 
-As we have already seen in double integrals over general bounded regions, changing the order of the integration is done quite often to simplify the computation. With a triple integral over a rectangular box, the order of integration does not change the level of difficulty of the calculation. However, with a triple integral over a general bounded region, choosing an appropriate order of integration can simplify the computation quite a bit. Sometimes making the change to polar coordinates can also be very helpful. We demonstrate two examples here.
+As we have already seen in double integrals over general bounded regions, changing the order of the integration is done quite often to simplify the computation. With a triple integral over a rectangular box, the order of integration often does not change the level of difficulty of the calculation. However, with a triple integral over a general bounded region, choosing an appropriate order of integration can simplify the computation quite a bit. Sometimes making the change to polar coordinates can also be very helpful. We demonstrate two examples here.
 
 ### Example: Changing the Order of Integration
 
@@ -328,7 +332,7 @@ The order of integration here is first with respect to $z,$ then $y,$ and then $
 The best way to do this is to sketch the region $E$ and its projections onto each of the three coordinate planes. Thus, let
 
 $$
-E=\{(x,y,z)\mid0\le x\le1,0\le y\le x^2,0\le z\le y^2\}
+E=\{(x,y,z)\mid0\le x\le1,\,0\le y\le x^2,\,0\le z\le y^2\}
 $$
 
 and
@@ -345,11 +349,11 @@ $$
 
 Knowing the region $E$ we can draw the following projections (shown in the figures below):
 
-on the $xy$-plane is $D_1=\{(x,y)\mid0\le x\le1,0\le y\le x^2\}=\{(x,y)\mid0\le y\le1,\sqrt y\le x\le1\},$
+on the $xy$-plane is $D_1=\{(x,y)\mid0\le x\le1,\,0\le y\le x^2\}=\{(x,y)\mid0\le y\le1,\,\sqrt y\le x\le1\},$
 
-on the $yz$-plane is $D_2=\{(y,z)\mid0\le y\le1,0\le z\le y^2\},$ and
+on the $yz$-plane is $D_2=\{(y,z)\mid0\le y\le1,\,0\le z\le y^2\},$ and
 
-on the $xz$-plane is $D_3=\{(x,z)\mid0\le x\le1,0\le z\le x^4\}.$
+on the $xz$-plane is $D_3=\{(x,z)\mid0\le x\le1,\,0\le z\le x^4\}.$
 
 {{< apfigure kind="graph" >}}
 {"ariaLabel":"In the xy‐plane, the region D₁ bounded by the x-axis, the line x = 1, and the curve y = x², which is also x = √y. Its corners are (0, 0), (1, 0), and (1, 1).","xMin":-0.35,"xMax":1.45,"yMin":-0.32,"yMax":1.25,"unit":165,"grid":false,"tickLabels":true,"xTickStep":1,"yTickStep":1,"xLabel":"x","yLabel":"y","functions":[{"f":"x^2","from":0,"to":1,"arrows":false}],"areas":[{"top":{"function":{"f":"x^2"}},"from":0,"to":1}],"segments":[{"from":[1,0],"to":[1,1]}],"points":[{"at":[0,0],"label":"(0, 0)","labelSide":"nw"},{"at":[1,0],"label":"(1, 0)","labelSide":"ne"},{"at":[1,1],"label":"(1, 1)","labelSide":"n"}],"texts":[{"at":[0.24,0.56],"text":"\\mathit{x} = √\\mathit{y}"},{"at":[0.24,0.43],"text":"\\mathit{y} = \\mathit{x}^{2}"},{"at":[0.72,0.16],"text":"\\mathit{D}_{1}"},{"at":[1.05,0.45],"text":"\\mathit{x} = 1"}]}
@@ -363,9 +367,11 @@ on the $xz$-plane is $D_3=\{(x,z)\mid0\le x\le1,0\le z\le x^4\}.$
 {"ariaLabel":"In the xz‐plane, the region D₃ bounded by the x-axis, the line x = 1, and the curve z = x⁴. Its corners are (0, 0), (1, 0), and (1, 1).","xMin":-0.35,"xMax":1.45,"yMin":-0.32,"yMax":1.25,"unit":165,"grid":false,"tickLabels":true,"xTickStep":1,"yTickStep":1,"xLabel":"x","yLabel":"z","functions":[{"f":"x^4","from":0,"to":1,"arrows":false}],"areas":[{"top":{"function":{"f":"x^4"}},"from":0,"to":1}],"segments":[{"from":[1,0],"to":[1,1]}],"points":[{"at":[0,0],"label":"(0, 0)","labelSide":"nw"},{"at":[1,0],"label":"(1, 0)","labelSide":"ne"},{"at":[1,1],"label":"(1, 1)","labelSide":"n"}],"texts":[{"at":[0.4,0.43],"text":"\\mathit{z} = \\mathit{x}^{4}"},{"at":[0.82,0.14],"text":"\\mathit{D}_{3}"}]}
 {{< /apfigure >}}
 
-*The three cross sections of $E$ on the three coordinate planes.*
+*The projections of $E$ onto the three coordinate planes.*
 
-Now we can describe the same region $E$ as $\{(x,y,z)\mid0\le y\le1,0\le z\le y^2,\sqrt y\le x\le1\},$ and consequently, the triple integral becomes
+*Source note:* The source’s caption calls these regions cross sections of $E.$ They are its projections, as the text before the figures says.
+
+Now we can describe the same region $E$ as $\{(x,y,z)\mid0\le y\le1,\,0\le z\le y^2,\,\sqrt y\le x\le1\},$ and consequently, the triple integral becomes
 
 $$
 \int_{y=c}^{y=d}\int_{z=v_1(y)}^{z=v_2(y)}\int_{x=u_1(y,z)}^{x=u_2(y,z)}f(x,y,z)\,dx\,dz\,dy=\int_{y=0}^{y=1}\int_{z=0}^{z=y^2}\int_{x=\sqrt y}^{x=1}f(x,y,z)\,dx\,dz\,dy.
@@ -382,7 +388,7 @@ The answers match.
 {{< multiplechoice
   question="Write an iterated integral equal to the given integral $\int_{z=0}^{z=4}\int_{y=0}^{y=4-z}\int_{x=0}^{x=\sqrt y}f(x,y,z)\,dx\,dy\,dz.$ Integrate first with respect to $y,$ then $x,$ and then $z.$"
   answer="$\int_{z=0}^{z=4}\int_{x=0}^{x=\sqrt{4-z}}\int_{y=x^2}^{y=4-z}f(x,y,z)\,dy\,dx\,dz$"
-  hint="Follow the steps in the previous example, using the region $E$ as $\{(x,y,z)\mid0\le z\le4,0\le y\le4-z,0\le x\le\sqrt y\},$ and describe and sketch the projections onto each of the three planes."
+  hint="Follow the steps in the previous example, using the region $E$ as $\{(x,y,z)\mid0\le z\le4,\,0\le y\le4-z,\,0\le x\le\sqrt y\},$ and describe and sketch the projections onto each of the three planes."
 >}}
 $\int_{z=0}^{z=4}\int_{x=0}^{x=2}\int_{y=x^2}^{y=4-z}f(x,y,z)\,dy\,dx\,dz$
 $\int_{z=0}^{z=4}\int_{x=0}^{x=\sqrt{4-z}}\int_{y=0}^{y=4-z}f(x,y,z)\,dy\,dx\,dz$
@@ -413,7 +419,7 @@ The projection of the solid region $E$ onto the $xy$-plane is the region bounded
 Thus, we have
 
 $$
-E=\{(x,y,z)\mid-2\le x\le2,x^2\le y\le4,-\sqrt{y-x^2}\le z\le\sqrt{y-x^2}\}.
+E=\{(x,y,z)\mid-2\le x\le2,\,x^2\le y\le4,\,-\sqrt{y-x^2}\le z\le\sqrt{y-x^2}\}.
 $$
 
 The triple integral becomes
@@ -434,7 +440,7 @@ $$
 \begin{aligned}&\int_{x=-2}^{x=2}\int_{z=-\sqrt{4-x^2}}^{z=\sqrt{4-x^2}}\int_{y=x^2+z^2}^{y=4}\sqrt{x^2+z^2}\,dy\,dz\,dx\\[4pt]&\quad=\int_{x=-2}^{x=2}\int_{z=-\sqrt{4-x^2}}^{z=\sqrt{4-x^2}}(4-x^2-z^2)\sqrt{x^2+z^2}\,dz\,dx.\end{aligned}
 $$
 
-Now use the polar substitution $x=r\cos\theta,z=r\sin\theta,$ and $dz\,dx=r\,dr\,d\theta$ in the $xz$-plane. This is essentially the same thing as when we used polar coordinates in the $xy$-plane, except we are replacing $y$ by $z.$ Consequently the limits of integration change and we have, by using $r^2=x^2+z^2,$
+Now use the polar substitution $x=r\cos\theta,\,z=r\sin\theta,$ and $dz\,dx=r\,dr\,d\theta$ in the $xz$-plane. This is essentially the same thing as when we used polar coordinates in the $xy$-plane, except we are replacing $y$ by $z.$ Consequently the limits of integration change and we have, by using $r^2=x^2+z^2,$
 
 $$
 \begin{aligned}&\int_{x=-2}^{x=2}\int_{z=-\sqrt{4-x^2}}^{z=\sqrt{4-x^2}}(4-x^2-z^2)\sqrt{x^2+z^2}\,dz\,dx\\[4pt]&\quad=\int_{\theta=0}^{\theta=2\pi}\int_{r=0}^{r=2}(4-r^2)rr\,dr\,d\theta\\[4pt]&\quad=\int_0^{2\pi}\left[\tfrac{4r^3}{3}-\tfrac{r^5}{5}\Big|_0^2\right]d\theta=\int_0^{2\pi}\tfrac{64}{15}\,d\theta=\tfrac{128\pi}{15}.\end{aligned}
@@ -465,7 +471,7 @@ The temperature at a point $(x,y,z)$ of a solid $E$ bounded by the coordinate pl
 Use the theorem given above and the triple integral to find the numerator and the denominator. Then do the division. Notice that the plane $x+y+z=1$ has intercepts $(1,0,0),(0,1,0),$ and $(0,0,1).$ The region $E$ looks like
 
 $$
-E=\{(x,y,z)\mid0\le x\le1,0\le y\le1-x,0\le z\le1-x-y\}.
+E=\{(x,y,z)\mid0\le x\le1,\,0\le y\le1-x,\,0\le z\le1-x-y\}.
 $$
 
 Hence the triple integral of the temperature is
@@ -523,7 +529,7 @@ Hence the average value is $T_{\text{ave}}=\tfrac{147/40}{1/6}=\tfrac{6(147)}{40
 ### Recognize when a function of three variables is integrable over a rectangular box
 
 {{< multiplechoice
-  question="Let $B=\{(x,y,z)\mid1\le x\le2,0\le y\le2,1\le z\le3\}.$ Which function is continuous at every point of $B,$ and therefore certain to be integrable on $B?$"
+  question="Let $B=\{(x,y,z)\mid1\le x\le2,\,0\le y\le2,\,1\le z\le3\}.$ Which function is continuous at every point of $B,$ and therefore certain to be integrable on $B?$"
   answer="$f(x,y,z)=\tfrac{z}{x^2+y}$"
   hint="Look for a point of the box at which the formula has no value."
 >}}
@@ -545,7 +551,7 @@ $[-1,1]\times[0,3]\times[0,4]$
 {{< /multiplechoice >}}
 
 {{< fillin
-  question="The midpoint rule for the triple integral $\iiint_B f(x,y,z)\,dV$ over the rectangular solid box $B$ is a generalization of the midpoint rule for double integrals. The region $B$ is divided into subboxes of equal sizes and the integral is approximated by the triple Riemann sum $\sum_{i=1}^{l}\sum_{j=1}^{m}\sum_{k=1}^{n}f(\overline{x_i},\overline{y_j},\overline{z_k})\Delta V,$ where $(\overline{x_i},\overline{y_j},\overline{z_k})$ is the center of the box $B_{ijk}$ and $\Delta V$ is the volume of each subbox. Apply the midpoint rule to approximate $\iiint_B x^2\,dV$ over the solid $B=\{(x,y,z)\mid0\le x\le1,0\le y\le1,0\le z\le1\}$ by using a partition of eight cubes of equal size. Round your answer to three decimal places."
+  question="The midpoint rule for the triple integral $\iiint_B f(x,y,z)\,dV$ over the rectangular solid box $B$ is a generalization of the midpoint rule for double integrals. The region $B$ is divided into subboxes of equal sizes and the integral is approximated by the triple Riemann sum $\sum_{i=1}^{l}\sum_{j=1}^{m}\sum_{k=1}^{n}f(\overline{x_i},\overline{y_j},\overline{z_k})\Delta V,$ where $(\overline{x_i},\overline{y_j},\overline{z_k})$ is the center of the box $B_{ijk}$ and $\Delta V$ is the volume of each subbox. Apply the midpoint rule to approximate $\iiint_B x^2\,dV$ over the solid $B=\{(x,y,z)\mid0\le x\le1,\,0\le y\le1,\,0\le z\le1\}$ by using a partition of eight cubes of equal size. Round your answer to three decimal places."
   answer="0.313"
   accept="0.3125"
   answerForm="decimal"
@@ -554,7 +560,7 @@ $[-1,1]\times[0,3]\times[0,4]$
 >}}
 
 {{< fillin
-  question="Evaluate the triple integral over the rectangular solid box $B\text{:}$ $\iiint_B(2x+3y^2+4z^3)\,dV,$ where $B=\{(x,y,z)\mid0\le x\le1,0\le y\le2,0\le z\le3\}.$"
+  question="Evaluate the triple integral over the rectangular solid box $B\text{:}$ $\iiint_B(2x+3y^2+4z^3)\,dV,$ where $B=\{(x,y,z)\mid0\le x\le1,\,0\le y\le2,\,0\le z\le3\}.$"
   answer="192"
   answerForm="decimal"
   answerDisplay="$192$"
@@ -562,7 +568,7 @@ $[-1,1]\times[0,3]\times[0,4]$
 >}}
 
 {{< fillin
-  question="Evaluate the triple integral over the rectangular solid box $B\text{:}$ $\iiint_B(x\cos y+z)\,dV,$ where $B=\{(x,y,z)\mid0\le x\le1,0\le y\le\pi,-1\le z\le1\}.$"
+  question="Evaluate the triple integral over the rectangular solid box $B\text{:}$ $\iiint_B(x\cos y+z)\,dV,$ where $B=\{(x,y,z)\mid0\le x\le1,\,0\le y\le\pi,\,-1\le z\le1\}.$"
   answer="0"
   answerForm="decimal"
   answerDisplay="$0$"
@@ -572,7 +578,7 @@ $[-1,1]\times[0,3]\times[0,4]$
 ### Evaluate a triple integral by expressing it as an iterated integral
 
 {{< fillin
-  question="Evaluate the triple integral over the bounded region $E\text{:}$ $\iiint_E(2x+5y+7z)\,dV,$ where $E=\{(x,y,z)\mid0\le x\le1,0\le y\le-x+1,1\le z\le2\}.$ Enter the exact value."
+  question="Evaluate the triple integral over the bounded region $E\text{:}$ $\iiint_E(2x+5y+7z)\,dV,$ where $E=\{(x,y,z)\mid0\le x\le1,\,0\le y\le-x+1,\,1\le z\le2\}.$ Enter the exact value."
   answer="\frac{77}{12}"
   answerForm="decimal-or-fraction"
   answerDisplay="$\tfrac{77}{12}$"
@@ -580,7 +586,7 @@ $[-1,1]\times[0,3]\times[0,4]$
 >}}
 
 {{< fillin
-  question="Evaluate the triple integral over the bounded region $E\text{:}$ $\iiint_E(\sin x+\sin y)\,dV,$ where $E=\left\{(x,y,z)\mid0\le x\le\tfrac{\pi}{2},-\cos x\le y\le\cos x,-1\le z\le1\right\}.$"
+  question="Evaluate the triple integral over the bounded region $E\text{:}$ $\iiint_E(\sin x+\sin y)\,dV,$ where $E=\{(x,y,z)\mid0\le x\le\tfrac{\pi}{2},\,-\cos x\le y\le\cos x,\,-1\le z\le1\}.$"
   answer="2"
   answerForm="decimal"
   answerDisplay="$2$"
@@ -588,7 +594,7 @@ $[-1,1]\times[0,3]\times[0,4]$
 >}}
 
 {{< fillin
-  question="Evaluate the triple integral over the indicated bounded region $E\text{:}$ $\iiint_E(x+2yz)\,dV,$ where $E=\{(x,y,z)\mid0\le x\le1,0\le y\le x,0\le z\le5-x-y\}.$ Enter the exact value."
+  question="Evaluate the triple integral over the indicated bounded region $E\text{:}$ $\iiint_E(x+2yz)\,dV,$ where $E=\{(x,y,z)\mid0\le x\le1,\,0\le y\le x,\,0\le z\le5-x-y\}.$ Enter the exact value."
   answer="\frac{439}{120}"
   answerForm="decimal-or-fraction"
   answerDisplay="$\tfrac{439}{120}$"
@@ -596,7 +602,7 @@ $[-1,1]\times[0,3]\times[0,4]$
 >}}
 
 {{< fillin
-  question="Evaluate the triple integral over the indicated bounded region $E\text{:}$ $\iiint_E y\,dV,$ where $E=\{(x,y,z)\mid-1\le x\le1,-\sqrt{1-x^2}\le y\le\sqrt{1-x^2},0\le z\le1-x^2-y^2\}.$"
+  question="Evaluate the triple integral over the indicated bounded region $E\text{:}$ $\iiint_E y\,dV,$ where $E=\{(x,y,z)\mid-1\le x\le1,\,-\sqrt{1-x^2}\le y\le\sqrt{1-x^2},\,0\le z\le1-x^2-y^2\}.$"
   answer="0"
   answerForm="decimal"
   answerDisplay="$0$"
@@ -612,7 +618,7 @@ $[-1,1]\times[0,3]\times[0,4]$
 >}}
 
 {{< fillin
-  question="Evaluate the triple integral $\iint_D\left(\int_0^{10-x-y}(x+2z)\,dz\right)dA,$ where $D=\{(x,y)\mid y\ge0,x\ge0,x+y\le10\}$ is the projection of the bounded region $E$ onto the $xy$-plane."
+  question="Evaluate the triple integral $\iint_D\left(\int_0^{10-x-y}(x+2z)\,dz\right)dA,$ where $D=\{(x,y)\mid y\ge0,\,x\ge0,\,x+y\le10\}$ is the projection of the bounded region $E$ onto the $xy$-plane."
   answer="1250"
   answerForm="decimal"
   answerDisplay="$1{,}250$"
@@ -637,22 +643,22 @@ $[-1,1]\times[0,3]\times[0,4]$
 $\{(x,y,z)\mid x^2+y^2+z^2\le4\}$
 $\{(x,y,z)\mid x^2+y^2+z^2\ge1\}$
 $\{(x,y,z)\mid1\le x^2+y^2+z^2\le4\}$
-$\{(x,y,z)\mid x^2+y^2\le4,-1\le z\le1\}$
+$\{(x,y,z)\mid x^2+y^2\le4,\,-1\le z\le1\}$
 {{< /multiplechoice >}}
 
 {{< multiplechoice
   question="The function $f(x,y,z)=e^{x+y+z}$ is continuous at every point of $\mathbb{R}^3.$ Which region is closed and bounded, so that $f$ is certain to be integrable over it?"
-  answer="$\{(x,y,z)\mid x^2+y^2\le1,0\le z\le1-x^2-y^2\}$"
+  answer="$\{(x,y,z)\mid x^2+y^2\le1,\,0\le z\le1-x^2-y^2\}$"
   hint="Check whether each of the three variables is held between two numbers."
 >}}
-$\{(x,y,z)\mid x^2+y^2\le1,0\le z\le1-x^2-y^2\}$
-$\{(x,y,z)\mid x^2+y^2\le1,z\ge x^2+y^2\}$
-$\{(x,y,z)\mid0\le y\le1,0\le z\le1-y\}$
-$\{(x,y,z)\mid x^2+z^2\le4,y\ge0\}$
+$\{(x,y,z)\mid x^2+y^2\le1,\,0\le z\le1-x^2-y^2\}$
+$\{(x,y,z)\mid x^2+y^2\le1,\,z\ge x^2+y^2\}$
+$\{(x,y,z)\mid0\le y\le1,\,0\le z\le1-y\}$
+$\{(x,y,z)\mid x^2+z^2\le4,\,y\ge0\}$
 {{< /multiplechoice >}}
 
 {{< fillin
-  question="Evaluate the triple integral over the bounded region $E\text{:}$ $\iiint_E x^2\,dV,$ where $E=\{(x,y,z)\mid y^2-1\le x\le1-y^2,-1\le y\le1,1\le z\le2\}.$ Enter the exact value."
+  question="Evaluate the triple integral over the bounded region $E\text{:}$ $\iiint_E x^2\,dV,$ where $E=\{(x,y,z)\mid y^2-1\le x\le1-y^2,\,-1\le y\le1,\,1\le z\le2\}.$ Enter the exact value."
   answer="\frac{64}{105}"
   answerForm="decimal-or-fraction"
   answerDisplay="$\tfrac{64}{105}$"
@@ -662,7 +668,7 @@ $\{(x,y,z)\mid x^2+z^2\le4,y\ge0\}$
 *Source note:* The source prints the two bounds of $x$ in this exercise in the opposite order. For $-1<y<1$ no number $x$ lies between them in that order, so they are interchanged here.
 
 {{< fillin
-  question="Evaluate the triple integral over the bounded region $E\text{:}$ $\iiint_E(x-yz)\,dV,$ where $E=\{(x,y,z)\mid-y^6\le x\le\sqrt y,0\le y\le1,-1\le z\le1\}.$ Enter the exact value."
+  question="Evaluate the triple integral over the bounded region $E\text{:}$ $\iiint_E(x-yz)\,dV,$ where $E=\{(x,y,z)\mid-y^6\le x\le\sqrt y,\,0\le y\le1,\,-1\le z\le1\}.$ Enter the exact value."
   answer="\frac{11}{26}"
   answerForm="decimal-or-fraction"
   answerDisplay="$\tfrac{11}{26}$"
@@ -670,7 +676,7 @@ $\{(x,y,z)\mid x^2+z^2\le4,y\ge0\}$
 >}}
 
 {{< fillin
-  question="Evaluate the triple integral over the bounded region $E\text{:}$ $\iiint_E z\,dV,$ where $E=\{(x,y,z)\mid-y\le x\le y,0\le y\le1,0\le z\le1-x^4-y^4\}.$ Enter the exact value."
+  question="Evaluate the triple integral over the bounded region $E\text{:}$ $\iiint_E z\,dV,$ where $E=\{(x,y,z)\mid-y\le x\le y,\,0\le y\le1,\,0\le z\le1-x^4-y^4\}.$ Enter the exact value."
   answer="\frac{113}{450}"
   answerForm="decimal-or-fraction"
   answerDisplay="$\tfrac{113}{450}$"
@@ -678,7 +684,7 @@ $\{(x,y,z)\mid x^2+z^2\le4,y\ge0\}$
 >}}
 
 {{< fillin
-  question="Evaluate the triple integral over the bounded region $E\text{:}$ $\iiint_E(x-z)\,dV,$ where $E=\left\{(x,y,z)\mid-\sqrt{1-y^2}\le x\le0,0\le y\le\tfrac12,0\le z\le1-x^2-y^2\right\}.$ Round to five decimal places."
+  question="Evaluate the triple integral over the bounded region $E\text{:}$ $\iiint_E(x-z)\,dV,$ where $E=\{(x,y,z)\mid-\sqrt{1-y^2}\le x\le0,\,0\le y\le\tfrac12,\,0\le z\le1-x^2-y^2\}.$ Round to five decimal places."
   answer="-0.21431"
   answerForm="decimal"
   answerDisplay="$-0.21431$"
@@ -686,12 +692,14 @@ $\{(x,y,z)\mid x^2+z^2\le4,y\ge0\}$
 >}}
 
 {{< fillin
-  question="Find the volume of the solid $E$ that lies under the plane $x+y+z=9$ and whose projection onto the $xy$-plane is bounded by $x=\sqrt{y-1},x=0,$ and $x+y=7.$ Enter the exact value."
+  question="Find the volume of the solid $E$ that lies under the plane $x+y+z=9,$ above the $xy$-plane, and whose projection onto the $xy$-plane is bounded by $x=\sqrt{y-1},\,x=0,$ and $x+y=7.$ Enter the exact value."
   answer="\frac{156}{5}"
   answerForm="decimal-or-fraction"
   answerDisplay="$\tfrac{156}{5}$"
   hint="Sketch the projection. Solve the first equation for $y,$ and find where the parabola meets the line $x+y=7.$"
 >}}
+
+*Source note:* The source does not name the lower surface of the solid. The words “above the $xy$-plane” are added.
 
 {{< fillin
   question="Consider the pyramid with the base in the $xy$-plane of $[-2,2]\times[-2,2]$ and the vertex at the point $(0,0,8).$ The equations of the planes of the lateral faces of the pyramid are $4y+z=8,$ $4y-z=-8,$ $4x+z=8,$ and $-4x+z=8.$ Find the volume of the pyramid. Enter the exact value."
@@ -744,7 +752,7 @@ $\{(x,y,z)\mid x^2+z^2\le4,y\ge0\}$
 {{< /apfigure >}}
 
 {{< fillin
-  question="The solid $E$ bounded by $y^2+z^2=9,z=0,x=0,$ and $x=5$ is shown in the figure above. Evaluate the integral $\iiint_E z\,dV$ by integrating first with respect to $z,$ then $y,$ and then $x.$"
+  question="The solid $E$ bounded by $y^2+z^2=9,\,z=0,\,x=0,$ and $x=5$ is shown in the figure above. Evaluate the integral $\iiint_E z\,dV$ by integrating first with respect to $z,$ then $y,$ and then $x.$"
   answer="90"
   answerForm="decimal"
   answerDisplay="$90$"
@@ -808,7 +816,7 @@ $\int_0^r\int_{-\sqrt{r^2-x^2}}^{\sqrt{r^2-x^2}}\int_{-\sqrt{r^2-x^2-y^2}}^{\sqr
 ### Calculate the average value of a function of three variables
 
 {{< fillin
-  question="Find the average value of the function $f(x,y,z)=x+y+z$ over the parallelepiped determined by $x=0,x=1,y=0,y=3,z=0,$ and $z=5.$ Enter the exact value."
+  question="Find the average value of the function $f(x,y,z)=x+y+z$ over the parallelepiped determined by $x=0,\,x=1,\,y=0,\,y=3,\,z=0,$ and $z=5.$ Enter the exact value."
   answer="\frac{9}{2}"
   answerForm="decimal-or-fraction"
   answerDisplay="$\tfrac92$"
@@ -825,4 +833,4 @@ $\int_0^r\int_{-\sqrt{r^2-x^2}}^{\sqrt{r^2-x^2}}\int_{-\sqrt{r^2-x^2-y^2}}^{\sqr
 
 ---
 
-<small>This section is adapted from [Calculus Volume 3, Section 5.4: Triple Integrals](https://openstax.org/books/calculus-volume-3/pages/5-4-triple-integrals) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). Changes: The source figures are recreated as apfigure specs in one color, and those in space are redrawn in parallel projection. The three general solids, which the source draws without formulas, are formulas fitted to its drawings, and a source figure with more than one panel is drawn as separate figures, one under another. Two captions call the general solids $E$ solids and not boxes, with a note in place. The spelling of “theorem” is corrected in the sentence that introduces Fubini’s theorem. Cross-references to figures are reworded to name what they point to, and the solution to the example on the tetrahedron opens with “The following figures show.” Some long calculations are broken over more lines, and a period after one displayed set is dropped where the sentence goes on. Each checkpoint is an interactive component: the one on the solid sphere is asked in two parts, and the one on five other orders of integration asks for one of them, with “five different times” dropped from its hint. Selected end-of-section exercises are adapted into interactive practice, each with its set’s instruction in its own question, without the general form of the region that some instructions print. The bounds of $x$ in the exercise on $\iiint_E x^2\,dV$ are put in order, with a note in place. The exercises on a new order of integration for a box ask for the value alone. The exercises on circular permutations ask for one new integral each and speak of an arrangement of the letters, where the source has “numbers,” with a note in place, and another note says that the source’s answer to the second is wrong. The exercise on the pyramid states the equations of its lateral faces and does not ask for a proof of them. The exercise on the eighth of a sphere does not ask for the five other orders, and its caption is added. The $[\mathrm{T}]$ marker is dropped, and the graph that its exercise asks for is not asked. The answer to the exercise on $\iiint_E(x-z)\,dV$ is asked as a rounded value. Four practice questions are written for this page from the section’s own text. Instructions on the form of an answer, and hints for the practice exercises, are added.</small>
+<small>This section is adapted from [Calculus Volume 3, Section 5.4: Triple Integrals](https://openstax.org/books/calculus-volume-3/pages/5-4-triple-integrals) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). Changes: The source figures are recreated as apfigure specs in one color, and those in space are redrawn in parallel projection. The three general solids, which the source draws without formulas, are formulas fitted to its drawings, and a source figure with more than one panel is drawn as separate figures, one under another. Two captions call the general solids $E$ solids and not boxes, with a note in place. The spelling of “theorem” is corrected in the sentence that introduces Fubini’s theorem. Cross-references to figures are reworded to name what they point to, and the solution to the example on the tetrahedron opens with “The following figures show.” Some long calculations are broken over more lines, and a period after one displayed set is dropped where the sentence goes on. Each checkpoint is an interactive component: the one on the solid sphere is asked in two parts, and the one on five other orders of integration asks for one of them, with “five different times” dropped from its hint. Selected end-of-section exercises are adapted into interactive practice, each with its set’s instruction in its own question, without the general form of the region that some instructions print. The bounds of $x$ in the exercise on $\iiint_E x^2\,dV$ are put in order, with a note in place. The exercises on a new order of integration for a box ask for the value alone. The exercises on circular permutations ask for one new integral each and speak of an arrangement of the letters, where the source has “numbers,” with a note in place, and another note says that the source’s answer to the second is wrong. The exercise on the pyramid states the equations of its lateral faces and does not ask for a proof of them. The exercise on the eighth of a sphere does not ask for the five other orders, and its caption is added. The $[\mathrm{T}]$ marker is dropped, and the graph that its exercise asks for is not asked. The answer to the exercise on $\iiint_E(x-z)\,dV$ is asked as a rounded value. Four practice questions are written for this page from the section’s own text. Instructions on the form of an answer, and hints for the practice exercises, are added. The sentences on continuity and on the order of integration over a box, and the caption of the three projections, are corrected, and the lower surface of one solid is named, each with a note in place. “Subbox” is spelled one way.</small>

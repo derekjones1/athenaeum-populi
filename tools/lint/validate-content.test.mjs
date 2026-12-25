@@ -183,6 +183,19 @@ test('content validator: Knowledge Check and landing drift regressions rejected'
     assert.notEqual(staleLanding.status, 0, 'a stale book landing must fail');
     assert.match(staleLanding.stderr, /chapters list .* must match authored titles/i);
 
+    // A cover may list its Knowledge Checks: then every one, in its place.
+    prepare();
+    const cover = readFileSync(bookIndex, 'utf8');
+    const one = '- **Knowledge Check: Chapters 1–1** — a self-test.\n';
+    const two = '- **Knowledge Check: Chapters 2–2** — a self-test.';
+    const listing = cover.replace(/^- \*\*Two\*\*.*$/m, (line) => `${one}${line}\n${two}`);
+    writeFileSync(bookIndex, listing);
+    assert.doesNotMatch(validate().stderr, /chapters list/i, 'the checks in their places');
+    writeFileSync(bookIndex, listing.replace(`\n${two}`, ''));
+    assert.match(validate().stderr, /chapters list .* must match authored titles/i, 'one check left out');
+    writeFileSync(bookIndex, listing.replace(one, '').replace(two, `${two}\n${one.trim()}`));
+    assert.match(validate().stderr, /chapters list .* must match authored titles/i, 'a check out of its place');
+
     prepare();
     const chapterTwo = join(book, '02-two', '_index.md');
     writeFileSync(

@@ -107,7 +107,7 @@ Evaluate the integral $\iint_R 3x\,dA$ over the region $R=\{(r,\theta)\mid 1\le 
 
 First we sketch a figure similar to the one in the previous example but with outer radius $2.$ From the figure we can see that we have
 
-$$\begin{aligned}\iint_R 3x\,dA&=\int_{\theta=0}^{\theta=\pi}\int_{r=1}^{r=2}3r\cos\theta\,r\,dr\,d\theta&&\text{Use an iterated integral with correct limits of integration.}\\[4pt]&=\int_{\theta=0}^{\theta=\pi}\cos\theta\left[r^3\Big|_{r=1}^{r=2}\right]d\theta&&\text{Integrate first with respect to }r.\\[4pt]&=\int_{\theta=0}^{\theta=\pi}7\cos\theta\,d\theta=7\sin\theta\Big|_{\theta=0}^{\theta=\pi}=0.\end{aligned}$$
+$$\begin{aligned}\iint_R 3x\,dA&=\int_{\theta=0}^{\theta=\pi}\int_{r=1}^{r=2}3r\cos\theta\,r\,dr\,d\theta&&\text{Use the correct limits.}\\[4pt]&=\int_{\theta=0}^{\theta=\pi}\cos\theta\left[r^3\Big|_{r=1}^{r=2}\right]d\theta&&\text{Integrate over }r\text{ first.}\\[4pt]&=\int_{\theta=0}^{\theta=\pi}7\cos\theta\,d\theta=7\sin\theta\Big|_{\theta=0}^{\theta=\pi}=0.\end{aligned}$$
 
 {{< fillin
   question="Sketch the region $R=\{(r,\theta)\mid 1\le r\le2,\,-\tfrac{\pi}{2}\le\theta\le\tfrac{\pi}{2}\}$ on paper, and evaluate $\iint_R x\,dA.$ Enter the exact value."
@@ -147,11 +147,13 @@ Hence, using the conversion $x=r\cos\theta,$ $y=r\sin\theta,$ and $dA=r\,dr\,d\t
 $$\begin{aligned}\iint_R(x+y)\,dA&=\int_{\theta=\pi/2}^{\theta=3\pi/2}\int_{r=1}^{r=2}(r\cos\theta+r\sin\theta)\,r\,dr\,d\theta\\[4pt]&=\left(\int_{r=1}^{r=2}r^2\,dr\right)\left(\int_{\pi/2}^{3\pi/2}(\cos\theta+\sin\theta)\,d\theta\right)\\[4pt]&=\left[\tfrac{r^3}{3}\right]_1^2\left[\sin\theta-\cos\theta\right]\Big|_{\pi/2}^{3\pi/2}\\[4pt]&=-\tfrac{14}{3}.\end{aligned}$$
 
 {{< fillin
-  question="Evaluate the integral $\iint_R(4-x^2-y^2)\,dA$ where $R$ is the circle of radius $2$ on the $xy$-plane. Enter the exact value."
+  question="Evaluate the integral $\iint_R(4-x^2-y^2)\,dA$ where $R$ is the disk of radius $2$ centered at the origin of the $xy$-plane. Enter the exact value."
   answer="8\pi"
   answerForm="evaluated-trig radians single-term"
   hint="Follow the steps in the previous example."
 >}}
+
+*Source note:* The source calls the region a circle and does not say where its center is. The region of integration is the disk inside the circle, centered at the origin.
 
 ## General Polar Regions of Integration
 
@@ -226,7 +228,7 @@ This integration was shown before in the first example on converting from rectan
 
 ### Example: Finding a Volume Using Double Integration
 
-Find the volume of the solid that lies under the paraboloid $z=4-x^2-y^2$ and above the disk $(x-1)^2+y^2=1$ on the $xy$-plane. See the paraboloid in the figure below intersecting the cylinder $(x-1)^2+y^2=1$ above the $xy$-plane.
+Find the volume of the solid that lies under the paraboloid $z=4-x^2-y^2$ and above the disk $(x-1)^2+y^2\le1$ on the $xy$-plane. See the paraboloid in the figure below intersecting the cylinder $(x-1)^2+y^2=1$ above the $xy$-plane.
 
 {{< apfigure kind="space" >}}
 {"ariaLabel":"The paraboloid z = 4 − x² − y², a dome above the disk of radius 2 in the xy-plane, with the cylinder (x − 1)² + y² = 1 standing inside its front part and rising through it. The base of the cylinder is a disk that touches the origin and reaches x = 2 on the edge of the dome.","unit":46,"projection":{"x":[218,0.75],"y":[-9.3,1],"z":[90,0.92]},"axes":{"x":[0,4.2],"y":[0,3.1],"z":[0,5.3]},"quadrics":[{"kind":"paraboloid","at":[0,0,4],"a":1,"b":1,"c":-1,"to":0,"fill":0.08,"opaque":"glass"},{"kind":"cylinder","at":[1,0,0],"r":1,"from":0,"to":4.1}],"circles":[{"at":[0,0,0],"r":2,"plane":"xy","fill":0.08,"hidden":"omit"},{"at":[1,0,0],"r":1,"plane":"xy"}],"segments":[{"from":[0,1.95,3.95],"to":[0,1.12,2.75],"arrows":"end","width":"thin","hidden":"show"},{"from":[2.9,1.5,0],"to":[1.8,0.62,0],"arrows":"end","width":"thin","hidden":"show"}],"curves":[{"x":"1+cos(t)","y":"sin(t)","z":"2-2cos(t)","hidden":"omit","from":0,"to":"2pi"}],"texts":[{"at":[0,1.95,3.95],"text":"\\mathit{z} = 4 − \\mathit{x}^{2} − \\mathit{y}^{2}","dx":0,"dy":-6},{"at":[2,0,0],"text":"2","dx":2,"dy":20},{"at":[0,0,0],"text":"0","dx":4,"dy":14},{"at":[2.9,1.5,0],"text":"(\\mathit{x} − 1)^{2} + \\mathit{y}^{2} = 1","dx":6,"dy":14,"anchor":"middle"}]}
@@ -234,9 +236,11 @@ Find the volume of the solid that lies under the paraboloid $z=4-x^2-y^2$ and ab
 
 *Finding the volume of a solid with a paraboloid cap and a circular base.*
 
+*Source note:* The source writes the disk with an equals sign, which describes only the circle around it.
+
 **Solution**
 
-First change the disk $(x-1)^2+y^2=1$ to polar coordinates. Expanding the square term, we have $x^2-2x+1+y^2=1.$ Then simplify to get $x^2+y^2=2x,$ which in polar coordinates becomes $r^2=2r\cos\theta$ and then either $r=0$ or $r=2\cos\theta.$ Similarly, the equation of the paraboloid changes to $z=4-r^2.$ Therefore we can describe the disk $(x-1)^2+y^2=1$ on the $xy$-plane as the region
+First change the circle $(x-1)^2+y^2=1,$ the edge of the disk, to polar coordinates. Expanding the square term, we have $x^2-2x+1+y^2=1.$ Then simplify to get $x^2+y^2=2x,$ which in polar coordinates becomes $r^2=2r\cos\theta$ and then either $r=0$ or $r=2\cos\theta.$ Similarly, the equation of the paraboloid changes to $z=4-r^2.$ Therefore we can describe the disk $(x-1)^2+y^2\le1$ on the $xy$-plane as the region
 
 $$D=\{(r,\theta)\mid-\tfrac{\pi}{2}\le\theta\le\tfrac{\pi}{2},\,0\le r\le2\cos\theta\}.$$
 
@@ -244,7 +248,7 @@ Hence the volume of the solid below the paraboloid $z=4-x^2-y^2$ and above $r=2\
 
 $$\begin{aligned}V&=\iint_D f(r,\theta)\,r\,dr\,d\theta=\int_{\theta=-\pi/2}^{\theta=\pi/2}\int_{r=0}^{r=2\cos\theta}(4-r^2)\,r\,dr\,d\theta\\[4pt]&=\int_{\theta=-\pi/2}^{\theta=\pi/2}\left[4\tfrac{r^2}{2}-\tfrac{r^4}{4}\Big|_0^{2\cos\theta}\right]d\theta\\[4pt]&=\int_{-\pi/2}^{\pi/2}\left[8\cos^2\theta-4\cos^4\theta\right]d\theta\\[4pt]&=\left[\tfrac{5}{2}\theta+\sin2\theta-\tfrac{1}{8}\sin4\theta\right]_{-\pi/2}^{\pi/2}=\tfrac{5}{2}\pi.\end{aligned}$$
 
-Notice in the next example that integration is not always easy with polar coordinates. Complexity of integration depends on the function and also on the region over which we need to perform the integration. If the region has a more natural expression in polar coordinates or if $f$ has a simpler antiderivative in polar coordinates, then the change in polar coordinates is appropriate; otherwise, use rectangular coordinates.
+Notice in the next example that integration is not always easy with polar coordinates. Complexity of integration depends on the function and also on the region over which we need to perform the integration. If the region has a more natural expression in polar coordinates or if $f$ has a simpler antiderivative in polar coordinates, then the change to polar coordinates is appropriate; otherwise, use rectangular coordinates.
 
 ### Example: Finding a Volume over a Triangle Using a Double Integral
 
@@ -404,8 +408,10 @@ $$\begin{aligned}\iint_{\mathbb{R}^2}e^{-10(x^2+y^2)}\,dx\,dy&=\int_{\theta=0}^{
 - To apply a double integral to a situation with circular symmetry, it is often convenient to use a double integral in polar coordinates. We can apply these double integrals over a polar rectangular region or a general polar region, using an iterated integral similar to those used with rectangular double integrals.
 - The area $dA$ in polar coordinates becomes $r\,dr\,d\theta.$
 - Use $x=r\cos\theta,$ $y=r\sin\theta,$ and $dA=r\,dr\,d\theta$ to convert an integral in rectangular coordinates to an integral in polar coordinates.
-- Use $r^2=x^2+y^2$ and $\theta=\tan^{-1}\left(\tfrac{y}{x}\right)$ to convert an integral in polar coordinates to an integral in rectangular coordinates, if needed.
+- Use $r^2=x^2+y^2$ and $\tan\theta=\tfrac{y}{x}$ to convert an integral in polar coordinates to an integral in rectangular coordinates, if needed.
 - To find the volume in polar coordinates bounded above by a surface $z=f(r,\theta)$ over a region on the $xy$-plane, use a double integral in polar coordinates.
+
+*Source note:* The source gives $\theta$ as $\tan^{-1}\left(\tfrac{y}{x}\right)$ in the fourth item. That is the angle only where $x>0.$
 
 ## Key equations
 
@@ -707,7 +713,7 @@ $$\begin{aligned}\iint_{\mathbb{R}^2}e^{-10(x^2+y^2)}\,dx\,dy&=\int_{\theta=0}^{
 >}}
 
 {{< fillin
-  question="Find the volume of the solid that lies under the plane $2x+y+2z=8$ and above the unit disk $x^2+y^2=1.$ Enter the exact value."
+  question="Find the volume of the solid that lies under the plane $2x+y+2z=8$ and above the unit disk $x^2+y^2\le1.$ Enter the exact value."
   answer="4\pi"
   answerForm="evaluated-trig radians single-term"
   hint="Solve the plane’s equation for $z,$ and notice what the terms in $x$ and $y$ contribute over a full disk."
@@ -715,4 +721,4 @@ $$\begin{aligned}\iint_{\mathbb{R}^2}e^{-10(x^2+y^2)}\,dx\,dy&=\int_{\theta=0}^{
 
 ---
 
-<small>This section is adapted from [Calculus Volume 3, Section 5.3: Double Integrals in Polar Coordinates](https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). Changes: The source figures are recreated as apfigure specs in one color, the solids in a parallel projection, and each figure with three parts is given as three figures with their own captions; the arrow that joins two of the parts is left out. In the figure of a divided polar rectangle, the second coordinate of the marked point is corrected, with a note in place. The region is shaded and labeled in the graph of the left half of an annulus, the surface in the figure of the thin box is drawn from a formula of our own, the curve where the cylinder meets the paraboloid is drawn from their equations, and the general polar region is drawn from curves fitted to the source’s. Cross-references to numbered examples and figures are reworded to name what they point to. Three worked examples that share a title with another have titles that say what they are about. Parentheses are added around the integrand in the volume over a triangle, a period is added after an equation, and the words of the sentence on symmetry in the example with a circle and a cardioid are put in order. Each checkpoint is an interactive component; the sketch in the first is left to paper, and the one on two paraboloids asks for the volume and not for the iterated integral. Selected end-of-section exercises are adapted into interactive practice, each with its set’s instruction in its own question; a region is asked as an inequality for each coordinate. The set of double integrals over a polar rectangular region names that region with one letter where the source uses two. The two exercises whose integrals the source has already converted ask for the value and not for a check of the conversion; one of them leaves out the converted integral and asks the reader to convert. The exercises that apply the result of the one before carry that result in the question; in one of these the function is described as depending on the angle only, with a note in place. The rose with four petals and the spherical ring stand above the exercises that use them. One term of the source’s answer to the integral with an exponential and an arctangent is corrected, and a bound is added to the solid inside a double cone, each with a note in place. A restriction on the angle is added to one region. Instructions on the form of an answer and on typing a Greek letter, and hints for the practice exercises, are added.</small>
+<small>This section is adapted from [Calculus Volume 3, Section 5.3: Double Integrals in Polar Coordinates](https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). Changes: The source figures are recreated as apfigure specs in one color, the solids in a parallel projection, and each figure with three parts is given as three figures with their own captions; the arrow that joins two of the parts is left out. In the figure of a divided polar rectangle, the second coordinate of the marked point is corrected, with a note in place. The region is shaded and labeled in the graph of the left half of an annulus, the surface in the figure of the thin box is drawn from a formula of our own, the curve where the cylinder meets the paraboloid is drawn from their equations, and the general polar region is drawn from curves fitted to the source’s. Cross-references to numbered examples and figures are reworded to name what they point to. Three worked examples that share a title with another have titles that say what they are about. Parentheses are added around the integrand in the volume over a triangle, a period is added after an equation, and the words of the sentence on symmetry in the example with a circle and a cardioid are put in order. Each checkpoint is an interactive component; the sketch in the first is left to paper, and the one on two paraboloids asks for the volume and not for the iterated integral. Selected end-of-section exercises are adapted into interactive practice, each with its set’s instruction in its own question; a region is asked as an inequality for each coordinate. The set of double integrals over a polar rectangular region names that region with one letter where the source uses two. The two exercises whose integrals the source has already converted ask for the value and not for a check of the conversion; one of them leaves out the converted integral and asks the reader to convert. The exercises that apply the result of the one before carry that result in the question; in one of these the function is described as depending on the angle only, with a note in place. The rose with four petals and the spherical ring stand above the exercises that use them. One term of the source’s answer to the integral with an exponential and an arctangent is corrected, and a bound is added to the solid inside a double cone, each with a note in place. A restriction on the angle is added to one region. Instructions on the form of an answer and on typing a Greek letter, and hints for the practice exercises, are added. The disks that the source calls a circle or writes with an equals sign are corrected, as is the formula for $\theta$ in the key concepts, each with a note in place, except that the disk in the last practice question has no note. “The change in polar coordinates” is corrected to “the change to polar coordinates,” and two reasons beside worked steps are shortened.</small>

@@ -46,9 +46,11 @@ To prove this, we look at the sequence of partial sums $\{S_k\}$ (see the first 
 
 **Proof**
 
-Consider the odd terms $S_{2k+1}$ for $k\ge0.$ Since $1/(2k+1)<1/2k,$
+Consider the odd terms $S_{2k+1}$ for $k\ge0.$ Since $1/(2k+1)<1/(2k)$ for $k\ge1,$
 
 $$S_{2k+1}=S_{2k-1}-\tfrac{1}{2k}+\tfrac{1}{2k+1}<S_{2k-1}.$$
+
+*Source note:* the source does not say that this comparison starts at $k=1;$ at $k=0$ it would divide by zero.
 
 Therefore, $\{S_{2k+1}\}$ is a decreasing sequence. Also,
 
@@ -178,7 +180,9 @@ Use the remainder estimate to determine a bound on the error $R_{10}$ if we appr
 
 From the theorem stated above,
 
-$$|R_{10}|\le b_{11}=\tfrac{1}{11^2}\approx0.008265.$$
+$$|R_{10}|\le b_{11}=\tfrac{1}{11^2}\approx0.008264.$$
+
+*Source note:* the source rounds this value to $0.008265;$ it is $0.0082644\ldots.$
 
 {{< fillin
   question="Find a bound for $R_{20}$ when approximating $\sum_{n=1}^{\infty}(-1)^{n+1}/n$ by $S_{20}.$ Enter the bound the remainder estimate gives. Round to five decimal places."
@@ -274,7 +278,9 @@ Then subtract $1/4.$ Continuing in this way, we have found a way of rearranging 
 
 The terms in the alternating harmonic series can also be rearranged so that the new series converges to a different value. In the next example, we show how to rearrange the terms to create a new series that converges to $3\ln(2)/2.$ We point out that the alternating harmonic series can be rearranged to create a series that converges to any real number $r;$ however, the proof of that fact is beyond the scope of this text.
 
-In general, any series $\sum_{n=1}^{\infty}a_n$ that converges conditionally can be rearranged so that the new series diverges or converges to a different real number. A series that converges absolutely does not have this property. For any series $\sum_{n=1}^{\infty}a_n$ that converges absolutely, the value of $\sum_{n=1}^{\infty}a_n$ is the same for any rearrangement of the terms. This result is known as the Riemann Rearrangement Theorem, which is beyond the scope of this book.
+In general, any series $\sum_{n=1}^{\infty}a_n$ that converges conditionally can be rearranged so that the new series diverges or converges to a different real number. This result is known as the Riemann Rearrangement Theorem, and its proof is beyond the scope of this book. A series that converges absolutely does not have this property. For any series $\sum_{n=1}^{\infty}a_n$ that converges absolutely, the value of $\sum_{n=1}^{\infty}a_n$ is the same for any rearrangement of the terms.
+
+*Source note:* the source gives the theorem’s name to the last statement of this paragraph, about series that converge absolutely; the name belongs to the statement about series that converge conditionally.
 
 ### Example: Rearranging Series
 
@@ -323,14 +329,16 @@ Therefore, we have found a rearrangement of the alternating harmonic series havi
 
 | | |
 | :--- | :--- |
-| **Alternating series** | $\sum\limits_{n=1}^{\infty}(-1)^{n+1}b_n=b_1-b_2+b_3-b_4+\cdots$ or $\sum\limits_{n=1}^{\infty}(-1)^nb_n=-b_1+b_2-b_3+b_4-\cdots$ |
+| **Alternating series** | $\begin{aligned}&\sum\limits_{n=1}^{\infty}(-1)^{n+1}b_n=b_1-b_2+b_3-b_4+\cdots\text{ or}\\[10pt]&\sum\limits_{n=1}^{\infty}(-1)^nb_n=-b_1+b_2-b_3+b_4-\cdots\end{aligned}$ |
 
 ## Key terms
 
 - **absolute convergence** — if the series $\sum_{n=1}^{\infty}|a_n|$ converges, the series $\sum_{n=1}^{\infty}a_n$ is said to converge absolutely
-- **alternating series** — a series of the form $\sum_{n=1}^{\infty}(-1)^{n+1}b_n$ or $\sum_{n=1}^{\infty}(-1)^nb_n,$ where $b_n\ge0,$ is called an alternating series
+- **alternating series** — a series of the form $\sum_{n=1}^{\infty}(-1)^{n+1}b_n$ or $\sum_{n=1}^{\infty}(-1)^nb_n,$ where $b_n>0,$ is called an alternating series
 - **alternating series test** — for an alternating series of either form, if $b_{n+1}\le b_n$ for all integers $n\ge1$ and $b_n\to0,$ then an alternating series converges
 - **conditional convergence** — if the series $\sum_{n=1}^{\infty}a_n$ converges, but the series $\sum_{n=1}^{\infty}|a_n|$ diverges, the series $\sum_{n=1}^{\infty}a_n$ is said to converge conditionally
+
+*Source note:* in the key term for an alternating series the source has $b_n\ge0;$ the condition here is that of the definition in the section, without which the terms need not alternate in sign.
 
 ## Practice
 
@@ -557,7 +565,7 @@ no
 *Source note:* the source’s answer key drops a digit from this partial sum; the answer here is the sum of the terms.
 
 {{< fillin
-  question="The following alternating series converges to the given multiple of $\pi:$ $\tfrac{\pi}{\sqrt{12}}=\sum_{k=0}^{\infty}\tfrac{(-3)^{-k}}{2k+1}.$ With $S_N=\sum_{k=0}^N\tfrac{(-3)^{-k}}{2k+1},$ find the value of $N$ predicted by the remainder estimate such that $S_N$ accurately approximates the left-hand side to within the given error, error $<0.0001.$ Enter the minimum $N$ for which the error bound holds."
+  question="The following alternating series converges to the given multiple of $\pi$: $\tfrac{\pi}{\sqrt{12}}=\sum_{k=0}^{\infty}\tfrac{(-3)^{-k}}{2k+1}.$ With $S_N=\sum_{k=0}^N\tfrac{(-3)^{-k}}{2k+1},$ find the value of $N$ predicted by the remainder estimate such that $S_N$ accurately approximates the left-hand side to within the given error, error $<0.0001.$ Enter the minimum $N$ for which the error bound holds."
   answer="6"
   answerForm="whole-number"
   answerDisplay="$6$"
@@ -684,7 +692,7 @@ false
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Let $a_n^+=a_n$ if $a_n\ge0$ and $a_n^-=-a_n$ if $a_n<0.$ (Also, $a_n^+=0$ if $a_n<0$ and $a_n^-=0$ if $a_n\ge0.)$ Indicate whether the following statement is true or false. If $\sum_{n=1}^{\infty}a_n$ converges conditionally but not absolutely, then neither $\sum_{n=1}^{\infty}a_n^+$ nor $\sum_{n=1}^{\infty}a_n^-$ converge."
+  question="Let $a_n^+=a_n$ if $a_n\ge0$ and $a_n^-=-a_n$ if $a_n<0.$ (Also, $a_n^+=0$ if $a_n<0$ and $a_n^-=0$ if $a_n\ge0.)$ Indicate whether the following statement is true or false. If $\sum_{n=1}^{\infty}a_n$ converges conditionally but not absolutely, then neither $\sum_{n=1}^{\infty}a_n^+$ nor $\sum_{n=1}^{\infty}a_n^-$ converges."
   answer="true"
   hint="Write $a_n$ and $|a_n|$ in terms of $a_n^+$ and $a_n^-.$"
 >}}
@@ -742,4 +750,4 @@ The rearranged series diverges.
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 5.5: Alternating Series](https://openstax.org/books/calculus-volume-2/pages/5-5-alternating-series) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Both source graphs are recreated as apfigure specs, with fractions in the labels set on one line; in the graph for the alternating harmonic series, $S$ is placed at its true value, which the source’s art sets slightly to the left. Cross-references to numbered series, equations, figures, and examples are reworded to name the thing or point to it in place, and the reference to Theorem 5.13 in the example on absolute versus conditional convergence, which in the source is the number of the alternating series test, names the definition of absolute convergence. The two conditions of the alternating series test are numbered 1 and 2, a capital in the middle of the definition of an alternating series is lowercase, and a comma after a display in the example on absolute versus conditional convergence is a period. A subscript in the line that introduces the remainder is corrected, with a note, and the long display in the rearrangement example is broken across lines. Each checkpoint is an interactive component; the rounding of the bound for $R_{20}$ is stated. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped. The reasons for a verdict of absolute convergence, conditional convergence, or divergence are not asked for, nor are the examples and explanations for the true or false statements and the yes or no question; the exercises on a hypothesis that fails say what $b_n$ stands for. The proof about the positive terms of an absolutely convergent series is a self-check question. The hint printed with the exercise on $n(1-\cos(1/n))$ has a missing factor of $2$ restored; the other two hints printed in that set are the source’s, and most of the other hints were written for this page. The exercises that ask for a value of $N$ ask for the smallest whole number that puts the next term below the stated error, because any larger number also works; the partial sums are asked separately, to a stated number of decimal places. In the exercise with $1/\ln(n)$ the partial sum is written out from $n=2.$ Three printed partial sums are corrected or carried to one more place, each with a note. The three error bounds for $\cos\theta$ are asked as exact values, without the decimals the source also prints. The series for $\pi/\sqrt{12}$ has its $N\text{th}$ partial sum written out, and the digits of $\pi$ printed above it are left out. The formula for the Euler transform and the exercise on $1-\tfrac{1}{2^2}+\tfrac{1}{3^2}-\cdots$ are corrected, with notes, and the comparison of numbers of terms is asked as a second number. The value of the rearranged alternating harmonic series is asked as a choice. One series with its two questions, one true or false statement, and one yes or no question were written for this page.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 5.5: Alternating Series](https://openstax.org/books/calculus-volume-2/pages/5-5-alternating-series) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Both source graphs are recreated as apfigure specs, with fractions in the labels set on one line; in the graph for the alternating harmonic series, $S$ is placed at its true value, which the source’s art sets slightly to the left. Cross-references to numbered series, equations, figures, and examples are reworded to name the thing or point to it in place, and the reference to Theorem 5.13 in the example on absolute versus conditional convergence, which in the source is the number of the alternating series test, names the definition of absolute convergence. The two conditions of the alternating series test are numbered 1 and 2, a capital in the middle of the definition of an alternating series is lowercase, and a comma after a display in the example on absolute versus conditional convergence is a period. A subscript in the line that introduces the remainder is corrected, with a note, and the long display in the rearrangement example is broken across lines. Each checkpoint is an interactive component; the rounding of the bound for $R_{20}$ is stated. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped. The reasons for a verdict of absolute convergence, conditional convergence, or divergence are not asked for, nor are the examples and explanations for the true or false statements and the yes or no question; the exercises on a hypothesis that fails say what $b_n$ stands for. The proof about the positive terms of an absolutely convergent series is a self-check question. The hint printed with the exercise on $n(1-\cos(1/n))$ has a missing factor of $2$ restored; the other two hints printed in that set are the source’s, and most of the other hints were written for this page. The exercises that ask for a value of $N$ ask for the smallest whole number that puts the next term below the stated error, because any larger number also works; the partial sums are asked separately, to a stated number of decimal places. In the exercise with $1/\ln(n)$ the partial sum is written out from $n=2.$ Three printed partial sums are corrected or carried to one more place, each with a note. The three error bounds for $\cos\theta$ are asked as exact values, without the decimals the source also prints. The series for $\pi/\sqrt{12}$ has its $N\text{th}$ partial sum written out, and the digits of $\pi$ printed above it are left out. The formula for the Euler transform and the exercise on $1-\tfrac{1}{2^2}+\tfrac{1}{3^2}-\cdots$ are corrected, with notes, and the comparison of numbers of terms is asked as a second number. The value of the rearranged alternating harmonic series is asked as a choice. One series with its two questions, one true or false statement, and one yes or no question were written for this page. The range of $k$ in the proof for the alternating harmonic series, the rounded bound on $R_{10},$ the statement that the Riemann Rearrangement Theorem names, and the condition in the key term for an alternating series are corrected, each with a note, and a verb in one of the true or false statements agrees with its subject.</small>

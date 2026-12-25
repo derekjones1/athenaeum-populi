@@ -96,7 +96,7 @@ Thus, the two antiderivatives are identical.
 We may also use a CAS to compare the graphs of the two functions, as shown in the following figure.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"One wave drawn from x = −30 to x = 30, labeled with both formulas, y = (1/3)cos³x − cos x and y = (1/12)(cos(3x) − 9cos x). It rises and falls between about −0.67 and 0.67, with a low point at x = 0, and repeats about every 6.3 units.","xMin":-32,"xMax":32,"yMin":-0.9,"yMax":0.9,"xUnit":9,"yUnit":170,"grid":false,"tickLabels":true,"xTickStep":5,"yTickStep":0.2,"xBareTicks":[-25,-15,-5,5,15,25],"functions":[{"f":"(1/3)cos(x)^3-cos(x)","from":-30,"to":30,"arrows":false}],"texts":[{"at":[-26,0.79],"text":"y = ⅓cos³x − cos x","italic":true},{"at":[4,0.79],"text":"y = (1/12)(cos(3x) − 9cos x)","italic":true}]}
+{"ariaLabel":"One wave drawn from x = −7 to x = 7, labeled with both formulas, y = (1/3)cos³x − cos x and y = (1/12)(cos(3x) − 9cos x). It rises and falls between about −0.67 and 0.67, with a low point at x = 0, and repeats about every 6.3 units.","xMin":-7.4,"xMax":7.4,"yMin":-0.9,"yMax":0.9,"xUnit":30,"yUnit":130,"maxWidth":500,"grid":false,"tickLabels":true,"xTickStep":2,"yTickStep":0.4,"functions":[{"f":"(1/3)cos(x)^3-cos(x)","from":-7,"to":7,"arrows":false}],"texts":[{"at":[-7,0.79],"text":"y = ⅓cos³x − cos x","italic":true},{"at":[0.6,0.79],"text":"y = (1/12)(cos(3x) − 9cos x)","italic":true}]}
 {{< /apfigure >}}
 
 *The graphs of $y=\tfrac{1}{3}\cos^3x-\cos x$ and $y=\tfrac{1}{12}(\cos(3x)-9\cos x)$ are identical.*
@@ -128,8 +128,10 @@ We may also use a CAS to compare the graphs of the two functions, as shown in th
 The exercises of this group use the following formulas from the table of integrals, written with the table’s own letters. Take $a>0$ in each formula that holds $a,$ except the last, where $a\ne0.$
 
 $$
-\begin{aligned}\int u^n\,du&=\tfrac{u^{n+1}}{n+1}+C,\ n\ne-1\\[6pt]\int\tfrac{du}{u}&=\ln|u|+C\\[6pt]\int a^u\,du&=\tfrac{a^u}{\ln a}+C\\[6pt]\int\csc^2u\,du&=-\cot u+C\\[6pt]\int\csc u\cot u\,du&=-\csc u+C\\[6pt]\int\tan u\,du&=\ln|\sec u|+C\\[6pt]\int\tfrac{du}{\sqrt{a^2-u^2}}&=\sin^{-1}\tfrac{u}{a}+C\\[6pt]\int\tfrac{du}{a^2+u^2}&=\tfrac{1}{a}\tan^{-1}\tfrac{u}{a}+C\\[6pt]\int\tan^2u\,du&=\tan u-u+C\\[6pt]\int\tan^nu\,du&=\tfrac{1}{n-1}\tan^{n-1}u-\int\tan^{n-2}u\,du\\[6pt]\int u^n\tan^{-1}u\,du&=\tfrac{1}{n+1}\left[u^{n+1}\tan^{-1}u-\int\tfrac{u^{n+1}\,du}{1+u^2}\right],\ n\ne-1\\[6pt]\int\sqrt{a^2+u^2}\,du&=\tfrac{u}{2}\sqrt{a^2+u^2}+\tfrac{a^2}{2}\ln\left(u+\sqrt{a^2+u^2}\right)+C\\[6pt]\int\tfrac{\sqrt{a^2+u^2}}{u}\,du&=\sqrt{a^2+u^2}-a\ln\left|\tfrac{a+\sqrt{a^2+u^2}}{u}\right|+C\\[6pt]\int\tfrac{du}{\sqrt{a^2+u^2}}&=\ln\left(u+\sqrt{a^2+u^2}\right)+C\\[6pt]\int\tfrac{du}{\sqrt{u^2-a^2}}&=\ln\left|u+\sqrt{u^2-a^2}\right|+C\\[6pt]\int\tfrac{du}{u(a+bu)}&=\tfrac{1}{a}\ln\left|\tfrac{u}{a+bu}\right|+C\end{aligned}
+\begin{aligned}\int u^n\,du&=\tfrac{u^{n+1}}{n+1}+C,\ n\ne-1\\[6pt]\int\tfrac{du}{u}&=\ln|u|+C\\[6pt]\int a^u\,du&=\tfrac{a^u}{\ln a}+C,\ a\ne1\\[6pt]\int\csc^2u\,du&=-\cot u+C\\[6pt]\int\csc u\cot u\,du&=-\csc u+C\\[6pt]\int\tan u\,du&=\ln|\sec u|+C\\[6pt]\int\tfrac{du}{\sqrt{a^2-u^2}}&=\sin^{-1}\tfrac{u}{a}+C\\[6pt]\int\tfrac{du}{a^2+u^2}&=\tfrac{1}{a}\tan^{-1}\tfrac{u}{a}+C\\[6pt]\int\tan^2u\,du&=\tan u-u+C\\[6pt]\int\tan^nu\,du&=\tfrac{1}{n-1}\tan^{n-1}u-\int\tan^{n-2}u\,du,\ n\ne1\\[6pt]\int u^n\tan^{-1}u\,du&=\tfrac{1}{n+1}\left[u^{n+1}\tan^{-1}u-\int\tfrac{u^{n+1}\,du}{1+u^2}\right],\ n\ne-1\\[6pt]\int\sqrt{a^2+u^2}\,du&=\tfrac{u}{2}\sqrt{a^2+u^2}+\tfrac{a^2}{2}\ln\left(u+\sqrt{a^2+u^2}\right)+C\\[6pt]\int\tfrac{\sqrt{a^2+u^2}}{u}\,du&=\sqrt{a^2+u^2}-a\ln\left|\tfrac{a+\sqrt{a^2+u^2}}{u}\right|+C\\[6pt]\int\tfrac{du}{\sqrt{a^2+u^2}}&=\ln\left(u+\sqrt{a^2+u^2}\right)+C\\[6pt]\int\tfrac{du}{\sqrt{u^2-a^2}}&=\ln\left|u+\sqrt{u^2-a^2}\right|+C\\[6pt]\int\tfrac{du}{u(a+bu)}&=\tfrac{1}{a}\ln\left|\tfrac{u}{a+bu}\right|+C\end{aligned}
 $$
+
+*Source note:* the source’s table states neither $a\ne1$ in the formula for $\int a^u\,du$ nor $n\ne1$ in the formula for $\int\tan^nu\,du;$ each formula divides by zero there, so the conditions are added.
 
 Use a table of integrals to evaluate the following integrals.
 
@@ -220,11 +222,14 @@ Use tables to evaluate the integrals. You may need to complete the square or cha
 
 {{< fillin
   question="$\int\tfrac{\arctan(x^3)}{x^4}\,dx$"
-  answer="\ln x-\frac{1}{6}\ln(x^{6}+1)-\frac{\arctan(x^{3})}{3x^{3}}+C"
+  answer="\ln|x|-\frac{1}{6}\ln(x^{6}+1)-\frac{\arctan(x^{3})}{3x^{3}}+C"
+  accept="\ln x-\frac{1}{6}\ln(x^{6}+1)-\frac{\arctan(x^{3})}{3x^{3}}+C"
   answerForm="plus-constant"
-  answerDisplay="$\ln x-\tfrac{1}{6}\ln\left(x^6+1\right)-\tfrac{\arctan(x^3)}{3x^3}+C$"
+  answerDisplay="$\ln|x|-\tfrac{1}{6}\ln\left(x^6+1\right)-\tfrac{\arctan(x^3)}{3x^3}+C$"
   hint="Let $u=x^3$ and write the whole integrand in terms of $u;$ the power of $u$ that results is negative. The integral the formula leaves takes a second substitution."
 >}}
+
+*Source note:* the source prints the logarithm in this answer without absolute value bars, which leaves the answer undefined on part of the integrand’s domain; the key here has them, and the source’s form is also accepted.
 
 Use tables to perform the integration.
 
@@ -297,12 +302,14 @@ Use tables to perform the integration.
 >}}
 
 {{< fillin
-  question="Evaluate $\int_0^t\tfrac{dt}{4\cos t+3\sin t}.$ Enter the answer in terms of $t.$"
+  question="Evaluate $\int_0^t\tfrac{ds}{4\cos s+3\sin s}.$ Enter the answer in terms of $t.$"
   answer="\frac{1}{5}\ln\left|\frac{2(5+4\sin t-3\cos t)}{4\cos t+3\sin t}\right|"
   accept="\frac{1}{5}\ln(\frac{2(5+4\sin t-3\cos t)}{4\cos t+3\sin t})"
   answerDisplay="$\tfrac{1}{5}\ln\left|\tfrac{2(5+4\sin t-3\cos t)}{4\cos t+3\sin t}\right|$"
-  hint="The substitution $z=\tan\left(\tfrac{t}{2}\right)$ turns the integrand into a rational function. Evaluate the antiderivative at both limits."
+  hint="The substitution $z=\tan\left(\tfrac{s}{2}\right)$ turns the integrand into a rational function. Evaluate the antiderivative at both limits."
 >}}
+
+*Source note:* the source uses $t$ both for the upper limit and for the variable of integration; the variable of integration is $s$ here.
 
 {{< fillin
   question="Evaluate $\int\tfrac{dx}{x^{1/2}+x^{1/3}}.$"
@@ -363,4 +370,4 @@ Use tables to perform the integration.
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 3.5: Other Strategies for Integration](https://openstax.org/books/calculus-volume-2/pages/3-5-other-strategies-for-integration) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The source’s appendix with its table of integrals is not reproduced: the introduction calls the appendices those of the book this page is adapted from, the first example’s reference to the formula by its number in Appendix A is dropped, the formula being written out there, and Practice opens with the formulas of the table that its exercises need. The source graph is recreated as an apfigure spec on the source window, its curve in one colour and the fractions in its two labels written on one line. The checkpoint is an interactive component that accepts both forms the source prints, and its hint, which in the source says only that answers may vary, is replaced by one that names a method. Selected end-of-section exercises are adapted into interactive practice: the technology marker is dropped; the exercises the source sets for a CAS or a calculator say “Evaluate” and can also be worked by hand; instructions to enter an exact value, or an answer in terms of $t,$ are added, and the average-value exercise asks for the exact value only, not the decimal the source prints beside it; the exercise on $\sqrt{x^2+6x}$ is keyed in a form that holds on the whole domain, and also accepts the source’s form; the exercise on $\tfrac{x}{1+e^{-x^2}}$ also accepts the form its substitution gives directly; the exercise on $\tfrac{1}{4\cos t+3\sin t}$ also accepts its answer written without absolute value bars, which change nothing where the integral from $0$ to $t$ exists; and the answer to the exercise on the surface generated by $y=e^x$ is corrected.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 3.5: Other Strategies for Integration](https://openstax.org/books/calculus-volume-2/pages/3-5-other-strategies-for-integration) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The source’s appendix with its table of integrals is not reproduced: the introduction calls the appendices those of the book this page is adapted from, the first example’s reference to the formula by its number in Appendix A is dropped, the formula being written out there, and Practice opens with the formulas of the table that its exercises need, two of them with a condition the table does not state. The source graph is recreated as an apfigure spec on a narrower window than the source’s, so that its numbers stand clear of the curve, with the curve in one color and the fractions in its two labels written on one line. The checkpoint is an interactive component that accepts both forms the source prints, and its hint, which in the source says only that answers may vary, is replaced by one that names a method. Selected end-of-section exercises are adapted into interactive practice: the technology marker is dropped; the exercises the source sets for a CAS or a calculator say “Evaluate” and can also be worked by hand; instructions to enter an exact value, or an answer in terms of $t,$ are added, and the average-value exercise asks for the exact value only, not the decimal the source prints beside it; the exercise on $\sqrt{x^2+6x}$ is keyed in a form that holds on the whole domain, and also accepts the source’s form; the exercise on $\tfrac{\arctan(x^3)}{x^4}$ is keyed with absolute value bars, and also accepts the source’s form without them; the exercise on $\tfrac{x}{1+e^{-x^2}}$ also accepts the form its substitution gives directly; the exercise on $\tfrac{1}{4\cos s+3\sin s},$ whose variable of integration is $s$ because the source uses $t$ both for it and for the upper limit, also accepts its answer written without absolute value bars, which change nothing where the integral from $0$ to $t$ exists; and the answer to the exercise on the surface generated by $y=e^x$ is corrected.</small>

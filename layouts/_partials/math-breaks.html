@@ -8,6 +8,9 @@
   reads as `1.93 ×` at the end of one line with its power on the next:
 
   - a formula of 60 characters or fewer is held whole, in `.ap-math-keep`;
+  - a formula of any other kind is held whole when it is short, twenty signs
+    or fewer, by the class `ap-math-short`: the definition of a limit ended a line at "|f(x) −" and began
+    the next with "L| < ε" (the Calculus review of December 24, 2026, #494);
   - in a longer one, which must stay free to wrap on a phone, each number is
     held by itself: the piece that ends at the "×" and the piece that opens
     with 10 and its power — with the unit set after it, and the rest of a unit
@@ -15,7 +18,7 @@
     inside. Until December 24, 2026 a longer formula was not held at all, and
     Physics 1 §1.2 broke "1.93 ×" / "10¹⁶ g" on a phone.
 
-  Both classes are `white-space: nowrap` (custom.css). The wrapper goes round
+  All three classes are `white-space: nowrap` (custom.css). A wrapper goes round
   the pieces, not inside them: a break after an inline-block is decided by the
   inline-block's own parent.
 
@@ -55,6 +58,20 @@
       {{- $before = $piece -}}
     {{- end -}}
     {{- $math = printf "%s%s%s" $out (cond $held (printf `<span class="ap-math-number">%s</span>` $group) $group) $tail -}}
+  {{- end -}}
+{{- end -}}
+{{- /* A short formula is held whole whatever it holds. Its length is counted as
+       it is read — a command is one sign, a function's name three, braces, spaces, and the sizing pairs
+       are none — and twenty signs fit a phone's line. The class goes on the
+       formula's own span, so that no wrapper stands between a list item or a
+       cell and its formula. */ -}}
+{{- if and (in $math "<wbr>") (not (in $math "ap-math-keep")) -}}
+  {{- $signs := replaceRE `\\(?:left|right|[bB]ig+[lrm]?|mathbf|mathrm|text|operatorname|limits|displaystyle)([^a-zA-Z]|$)|\\[,;:! ]` "${1}" .tex -}}
+  {{- $signs = replaceRE `\\(?:sin|cos|tan|cot|sec|csc|sinh|cosh|tanh|ln|log|lim|exp|max|min|curl|div)([^a-zA-Z]|$)` "xxx${1}" $signs -}}
+  {{- $signs = replaceRE `\\[a-zA-Z]+` "x" $signs -}}
+  {{- $signs = replaceRE `[{}\s^_]` "" $signs -}}
+  {{- if le (strings.RuneCount $signs) 20 -}}
+    {{- $math = replace .html `<span class="katex">` `<span class="katex ap-math-short">` 1 -}}
   {{- end -}}
 {{- end -}}
 {{- return $math -}}

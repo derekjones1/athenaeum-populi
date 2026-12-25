@@ -107,6 +107,11 @@
       {{- if gt $i 0 -}}
         {{- $md = replaceRE `^(\s*)([-+*>#])(\s|$)` `${1}\${2}${3}` $md -}}
         {{- $md = replaceRE `^(\s*\d+)([.)])(\s|$)` `${1}\${2}${3}` $md -}}
+        {{- /* A blank between two formulas, "$x=$ ________ $\theta$", is a
+             piece of underscores alone: goldmark read a thematic break, and a
+             gray rule crossed the box (Calculus Volume 2 §3.2, December 24,
+             2026). */ -}}
+        {{- $md = replaceRE `^(\s*)_(_{2,}\s*)$` `${1}\_${2}` $md -}}
       {{- end -}}
       {{- $rendered := printf "%s" ($md | markdownify) -}}
       {{- $sb = $sb | append (printf "%s%s%s" $lead (replace $rendered $NUL "$") $trail) -}}

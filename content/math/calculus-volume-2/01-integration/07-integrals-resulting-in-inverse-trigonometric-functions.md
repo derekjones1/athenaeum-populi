@@ -11,7 +11,7 @@ weight: 7
 {{< callout type="info" >}}
 **By the end of this section, you will be able to:**
 
-- Integrate functions resulting in inverse trigonometric functions
+- Integrate functions resulting in inverse trigonometric functions.
 {{< /callout >}}
 
 In this section we focus on integrals that result in inverse trigonometric functions. We have worked with these functions before. Recall from [Functions and Graphs](/math/calculus-volume-1/01-functions-and-graphs/) that trigonometric functions are not one-to-one unless the domains are restricted. When working with inverses of trigonometric functions, we always need to be careful to take these restrictions into account. Also in [Derivatives](/math/calculus-volume-1/03-derivatives/), we developed formulas for derivatives of inverse trigonometric functions. The formulas developed there give rise directly to integration formulas involving inverse trigonometric functions.
@@ -44,9 +44,11 @@ $$
 \begin{aligned}\tfrac{1}{a\cos y}&=\tfrac{1}{a\sqrt{1-\sin^2y}}\\[4pt]&=\tfrac{1}{\sqrt{a^2-a^2\sin^2y}}\\[4pt]&=\tfrac{1}{\sqrt{a^2-x^2}}.\end{aligned}
 $$
 
-Then for $-a\le x\le a,$ and generalizing to *u*, we have
+Then for $-a<x<a,$ and generalizing to $u,$ we have
 
 $$\int\frac{1}{\sqrt{a^2-u^2}}\,du=\sin^{-1}\left(\frac{u}{a}\right)+C.$$
+
+*Source note:* the source writes $-a\le x\le a;$ at $x=\pm a$ the fraction $\tfrac{1}{\sqrt{a^2-x^2}}$ is not defined, so the endpoints are left out here.
 
 □
 
@@ -67,7 +69,7 @@ $$
   answer="\frac{1}{4}\sin^{-1}(4x)+C"
   answerForm="plus-constant"
   answerDisplay="$\tfrac{1}{4}\sin^{-1}(4x)+C$"
-  hint="Substitute $u=4x$"
+  hint="Substitute $u=4x.$"
 >}}
 
 ### Example: Finding an Antiderivative Involving an Inverse Trigonometric Function
@@ -178,9 +180,7 @@ $$
 
 | | |
 | :--- | :--- |
-| **Integrals That Produce Inverse Trigonometric Functions** | $\int\tfrac{du}{\sqrt{a^2-u^2}}=\sin^{-1}\left(\tfrac{u}{a}\right)+C$ |
-| | $\int\tfrac{du}{a^2+u^2}=\tfrac{1}{a}\tan^{-1}\left(\tfrac{u}{a}\right)+C$ |
-| | $\int\tfrac{du}{u\sqrt{u^2-a^2}}=\tfrac{1}{a}\sec^{-1}\left(\tfrac{\lvert u\rvert}{a}\right)+C$ |
+| **Integrals That Produce Inverse Trigonometric Functions** | $\begin{aligned}&\int\tfrac{du}{\sqrt{a^2-u^2}}=\sin^{-1}\left(\tfrac{u}{a}\right)+C\\[4pt]&\int\tfrac{du}{a^2+u^2}=\tfrac{1}{a}\tan^{-1}\left(\tfrac{u}{a}\right)+C\\[4pt]&\int\tfrac{du}{u\sqrt{u^2-a^2}}=\tfrac{1}{a}\sec^{-1}\left(\tfrac{\lvert u\rvert}{a}\right)+C\end{aligned}$ |
 
 *Source note:* the source’s table writes the inverse secant formula with $\tfrac{u}{a}$ where the rule above writes $\tfrac{\lvert u\rvert}{a};$ without the absolute value the formula fails for $u<-a,$ so the table follows the rule.
 
@@ -222,7 +222,7 @@ Find each indefinite integral, using appropriate substitutions.
   answer="\frac{1}{3}\sec^{-1}\left(\frac{x}{3}\right)+C"
   answerForm="plus-constant"
   answerDisplay="$\tfrac{1}{3}\sec^{-1}\left(\tfrac{x}{3}\right)+C$"
-  hint="Match the integrand to the inverse secant formula and read off $a.$"
+  hint="The integrand has $|x|$ where the inverse secant formula has $u.$ Read off $a,$ then differentiate to check whether the answer needs an absolute value."
 >}}
 
 {{< multiplechoice
@@ -240,7 +240,7 @@ $\sqrt{1-t^2}$ is not defined as a real number when $t>1.$
 is not defined as a real number
 {{< /selfcheck >}}
 
-Solve for the antiderivative $\int f$ of $f$ with $C=0,$ then use a calculator to graph $f$ and the antiderivative over the given interval $[a,b].$ Identify a value of $C$ such that adding $C$ to the antiderivative recovers the definite integral $F(x)=\int_a^xf(t)\,dt.$
+Find the general antiderivative over the given interval.
 
 {{< fillin
   question="$\int\tfrac{\cos x}{4+\sin^2x}\,dx$ over $[-6,6].$ Enter the general antiderivative, ending in $+C.$"
@@ -276,7 +276,7 @@ Compute the antiderivative using appropriate substitutions.
   hint="Let $u=\sec^{-1}\left(\tfrac{t}{2}\right)$ and use the chain rule to find $du.$"
 >}}
 
-Use a calculator to graph the antiderivative $\int f$ with $C=0$ over the given interval $[a,b].$ Approximate a value of $C,$ if possible, such that adding $C$ to the antiderivative gives the same value as the definite integral $F(x)=\int_a^xf(t)\,dt.$
+Find the general antiderivative over the given interval.
 
 {{< fillin
   question="$\int\tfrac{1}{x\sqrt{x^2-4}}\,dx$ over $[2,6].$ Enter the general antiderivative, ending in $+C.$"
@@ -393,4 +393,4 @@ Compute each definite integral.
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 1.7: Integrals Resulting in Inverse Trigonometric Functions](https://openstax.org/books/calculus-volume-2/pages/1-7-integrals-resulting-in-inverse-trigonometric-functions) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The rule’s equation numbers are dropped, and the checkpoints’ hints name the preceding example instead of its number. Each checkpoint is an interactive component. The Key concepts’ pointer to the section where the inverse trigonometric derivatives were developed is corrected from Derivatives of Exponential and Logarithmic Functions to Derivatives of Inverse Functions, which the source’s own link names, and the Key equations table’s inverse secant formula takes the absolute value the rule writes. Selected end-of-section exercises are adapted into interactive practice, with the [T] technology marker dropped: the exercises that repeat a worked example or a checkpoint of the section are not asked; the exercise on $\cos^{-1}t$ and $\sin^{-1}t$ asks the yes-or-no question only, not the explanation; the antiderivative-and-graph exercises ask the general antiderivative only, not the graphs or the value of $C$; the inverse secant antiderivative of $\tfrac{1}{x\sqrt{x^2-4}}$ is keyed with the absolute value the rule writes, where the source’s answer omits it, and the source’s writing is accepted too; the improper-area exercise asks $I(A)$ and its limit as two items and writes the interval $(-\infty,\infty)$ where the source writes $[-\infty,\infty];$ the substitution exercise on $\tfrac{1}{1+\cos^2x}$ asks the antiderivative in terms of $\cot x$ and keeps a minus sign its source solution drops; and the intersection exercise asks the intersection points and the area as two items. One yes-or-no item, on $\cot^{-1}x,$ is written from the section’s statement that the remaining inverse trigonometric integrals are negative versions of the three in the rule, so the page’s yes-or-no items are not all one verdict. The section has no key terms. The answer graphs of the antiderivative-and-graph exercises are not drawn.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 1.7: Integrals Resulting in Inverse Trigonometric Functions](https://openstax.org/books/calculus-volume-2/pages/1-7-integrals-resulting-in-inverse-trigonometric-functions) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The rule’s equation numbers are dropped, and the checkpoints’ hints name the preceding example instead of its number. Each checkpoint is an interactive component. The Key concepts’ pointer to the section where the inverse trigonometric derivatives were developed is corrected from Derivatives of Exponential and Logarithmic Functions to Derivatives of Inverse Functions, which the source’s own link names, and the Key equations table’s inverse secant formula takes the absolute value the rule writes. Selected end-of-section exercises are adapted into interactive practice, with the [T] technology marker dropped: the exercises that repeat a worked example or a checkpoint of the section are not asked; the exercise on $\cos^{-1}t$ and $\sin^{-1}t$ asks the yes-or-no question only, not the explanation; the antiderivative-and-graph exercises ask the general antiderivative only, not the graphs or the value of $C,$ and their instruction lines say so; the inverse secant antiderivative of $\tfrac{1}{x\sqrt{x^2-4}}$ is keyed with the absolute value the rule writes, where the source’s answer omits it, and the source’s writing is accepted too; the improper-area exercise asks $I(A)$ and its limit as two items and writes the interval $(-\infty,\infty)$ where the source writes $[-\infty,\infty];$ the substitution exercise on $\tfrac{1}{1+\cos^2x}$ asks the antiderivative in terms of $\cot x$ and keeps a minus sign its source solution drops; and the intersection exercise asks the intersection points and the area as two items. One yes-or-no item, on $\cot^{-1}x,$ is written from the section’s statement that the remaining inverse trigonometric integrals are negative versions of the three in the rule, so the page’s yes-or-no items are not all one verdict. The section has no key terms. The answer graphs of the antiderivative-and-graph exercises are not drawn. In the proof of the inverse sine formula the interval is the open one, $-a<x<a,$ with a source note, and the missing periods after the objective and one hint are supplied.</small>

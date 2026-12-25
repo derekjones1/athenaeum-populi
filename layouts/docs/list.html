@@ -1,9 +1,10 @@
 {{- /*
-  Athenaeum Populi — the theme's `docs/list.html` with TWO changes: the page's
+  Athenaeum Populi — the theme's `docs/list.html` with THREE changes: the page's
   content passes through `_partials/glue-math.html`, which holds the
   punctuation after an inline formula on the formula's line, and above it
   `_partials/symbol-intro.html` names the Greek letters and the signs the
-  book first prints on this page. Everything else
+  book first prints on this page; and `_partials/landing-links.html` links the
+  titles of the Chapters or Sections list to their pages. Everything else
   is the vendored Hextra 0.12.3 template, character for character
   (tools/build/documentation.test.mjs compares the two), so a theme upgrade
   that changes the original fails that test until this copy follows it.
@@ -23,7 +24,7 @@
           </div>
           {{ end }}
           {{ partial "symbol-intro.html" . }}
-          {{ partial "glue-math.html" .Content }}
+          {{ partial "landing-links.html" (dict "page" . "html" (partial "glue-math.html" .Content)) }}
         </div>
         {{ partial "components/last-updated.html" . }}
         {{- if (site.Params.page.displayPagination | default true) -}}

@@ -392,6 +392,8 @@
       {{- range . }}
         {{- with .Headings }}
           {{- range . -}}
+            {{- /* Athenaeum: a page whose first heading is an h3 gives a nameless h2 above it; it has no line (toc.html skips it too). */ -}}
+            {{- if .Title }}
             <li>
               <a
                 href="#{{ anchorize .ID }}"
@@ -401,6 +403,7 @@
                 {{- partial "mathtext" (.Title | safeHTML | plainify | htmlUnescape) -}}
               </a>
             </li>
+            {{- end -}}
           {{ end -}}
         {{ end -}}
       {{ end -}}

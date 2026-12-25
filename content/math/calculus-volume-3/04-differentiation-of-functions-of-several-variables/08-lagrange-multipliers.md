@@ -42,7 +42,7 @@ As mentioned previously, the maximum profit occurs when the level curve is as fa
 {{< callout type="info" >}}
 **Method of Lagrange Multipliers: One Constraint**
 
-Let $f$ and $g$ be functions of two variables with continuous partial derivatives at every point of some open set containing the smooth curve $g(x,y)=0.$ Suppose that $f,$ when restricted to points on the curve $g(x,y)=0,$ has a local extremum at the point $(x_0,y_0)$ and that $\nabla g(x_0,y_0)\ne0.$ Then there is a number $\lambda$ called a **Lagrange multiplier**, for which
+Let $f$ and $g$ be functions of two variables with continuous partial derivatives at every point of some open set containing the smooth curve $g(x,y)=0.$ Suppose that $f,$ when restricted to points on the curve $g(x,y)=0,$ has a local extremum at the point $(x_0,y_0)$ and that $\nabla g(x_0,y_0)\ne\mathbf{0}.$ Then there is a number $\lambda$ called a **Lagrange multiplier**, for which
 
 $$\nabla f(x_0,y_0)=\lambda\nabla g(x_0,y_0).$$
 {{< /callout >}}
@@ -55,13 +55,13 @@ $$x=x(s)\ \text{and}\ y=y(s)$$
 
 where $s$ is an arc length parameter with reference point $(x_0,y_0)$ at $s=0.$ Therefore, the quantity $z=f(x(s),y(s))$ has a relative maximum or relative minimum at $s=0,$ and this implies that $\tfrac{dz}{ds}=0$ at that point. From the chain rule,
 
-$$\tfrac{dz}{ds}=\tfrac{\partial f}{\partial x}\cdot\tfrac{dx}{ds}+\tfrac{\partial f}{\partial y}\cdot\tfrac{dy}{ds}=\left(\tfrac{\partial f}{\partial x}\hat{\mathbf{i}}+\tfrac{\partial f}{\partial y}\hat{\mathbf{j}}\right)\cdot\left(\tfrac{dx}{ds}\hat{\mathbf{i}}+\tfrac{dy}{ds}\hat{\mathbf{j}}\right)=0,$$
+$$\tfrac{dz}{ds}=\tfrac{\partial f}{\partial x}\cdot\tfrac{dx}{ds}+\tfrac{\partial f}{\partial y}\cdot\tfrac{dy}{ds}=\left(\tfrac{\partial f}{\partial x}\mathbf{i}+\tfrac{\partial f}{\partial y}\mathbf{j}\right)\cdot\left(\tfrac{dx}{ds}\mathbf{i}+\tfrac{dy}{ds}\mathbf{j}\right)=0,$$
 
 where the derivatives are all evaluated at $s=0.$ However, the first factor in the dot product is the gradient of $f,$ and the second factor is the unit tangent vector $\mathbf{T}(0)$ to the constraint curve. Since the point $(x_0,y_0)$ corresponds to $s=0,$ it follows from this equation that
 
 $$\nabla f(x_0,y_0)\cdot\mathbf{T}(0)=0,$$
 
-which implies that the gradient is either $\mathbf{0}$ or is normal to the constraint curve at a constrained relative extremum. However, the constraint curve $g(x,y)=0$ is a level curve for the function $g(x,y)$ so that if $\nabla g(x_0,y_0)\ne0$ then $\nabla g(x_0,y_0)$ is normal to this curve at $(x_0,y_0).$ It follows, then, that there is some scalar $\lambda$ such that
+which implies that the gradient is either $\mathbf{0}$ or is normal to the constraint curve at a constrained relative extremum. However, the constraint curve $g(x,y)=0$ is a level curve for the function $g(x,y)$ so that if $\nabla g(x_0,y_0)\ne\mathbf{0}$ then $\nabla g(x_0,y_0)$ is normal to this curve at $(x_0,y_0).$ It follows, then, that there is some scalar $\lambda$ such that
 
 $$\nabla f(x_0,y_0)=\lambda\nabla g(x_0,y_0).$$
 
@@ -201,7 +201,7 @@ Again, we follow the problem-solving strategy:
 
    $$\begin{aligned}f(10.8,0)&=48(10.8)+96(0)-10.8^2-2(10.8)(0)-9(0^2)=401.76\\[4pt]f(0,54)&=48(0)+96(54)-0^2-2(0)(54)-9(54^2)=-21{,}060.\end{aligned}$$
 
-   The second value represents a loss, since no golf balls are produced. Neither of these values exceed $540,$ so it seems that our extremum is a maximum value of $f.$
+   The second value represents a loss, since no golf balls are produced. Neither of these values exceeds $540,$ so it seems that our extremum is a maximum value of $f.$
 
 {{< fillin
   question="A company has determined that its production level is given by the Cobb-Douglas function $f(x,y)=2.5x^{0.45}y^{0.55}$ where $x$ represents the total number of labor hours in $1$ year and $y$ represents the total capital input for the company, in units. Suppose $1$ unit of labor costs \$40 and $1$ unit of capital costs \$50. Use the method of Lagrange multipliers to find the maximum value of $f(x,y)=2.5x^{0.45}y^{0.55}$ subject to a budgetary constraint of \$500,000 per year. Enter the maximum production level, rounded to the nearest whole number."
@@ -247,13 +247,13 @@ Find the minimum of the function $f(x,y,z)=x^2+y^2+z^2$ subject to the constrain
 
    $$\begin{aligned}2x_0&=\lambda\\[4pt]2y_0&=\lambda\\[4pt]2z_0&=\lambda\\[4pt]x_0+y_0+z_0-1&=0.\end{aligned}$$
 
-3. Since each of the first three equations has $\lambda$ on the right-hand side, we know that $2x_0=2y_0=2z_0$ and all three variables are equal to each other. Substituting $y_0=x_0$ and $z_0=x_0$ into the last equation yields $3x_0-1=0,$ so $x_0=\tfrac13$ and $y_0=\tfrac13$ and $z_0=\tfrac13$ which corresponds to a critical point on the constraint curve.
+3. Since each of the first three equations has $\lambda$ on the right-hand side, we know that $2x_0=2y_0=2z_0$ and all three variables are equal to each other. Substituting $y_0=x_0$ and $z_0=x_0$ into the last equation yields $3x_0-1=0,$ so $x_0=\tfrac13$ and $y_0=\tfrac13$ and $z_0=\tfrac13$ which corresponds to a critical point on the constraint plane.
 
 4. Then, we evaluate $f$ at the point $\left(\tfrac13,\tfrac13,\tfrac13\right)\text{:}$
 
    $$f\left(\tfrac13,\tfrac13,\tfrac13\right)=\left(\tfrac13\right)^2+\left(\tfrac13\right)^2+\left(\tfrac13\right)^2=\tfrac39=\tfrac13.$$
 
-   Therefore, an extremum of the function is $\tfrac13.$ To verify it is a minimum, choose other points that satisfy the constraint and calculate $f$ at that point. For example,
+   Therefore, an extremum of the function is $\tfrac13.$ To verify it is a minimum, choose other points that satisfy the constraint and calculate $f$ at those points. For example,
 
    $$\begin{aligned}f(1,0,0)&=1^2+0^2+0^2=1\\[4pt]f(0,-2,3)&=0^2+(-2)^2+3^2=13.\end{aligned}$$
 
@@ -350,11 +350,11 @@ Let’s follow the problem-solving strategy:
 
 4. We substitute $\left(-1+\tfrac{\sqrt2}{2},-1+\tfrac{\sqrt2}{2},-1+\sqrt2\right)$ into $f(x,y,z)=x^2+y^2+z^2,$ which gives
 
-   $$\begin{aligned}f\left(-1+\tfrac{\sqrt2}{2},-1+\tfrac{\sqrt2}{2},-1+\sqrt2\right)&=\left(-1+\tfrac{\sqrt2}{2}\right)^2+\left(-1+\tfrac{\sqrt2}{2}\right)^2+(-1+\sqrt2)^2\\[4pt]&=\left(1-\sqrt2+\tfrac12\right)+\left(1-\sqrt2+\tfrac12\right)+(1-2\sqrt2+2)\\[4pt]&=6-4\sqrt2.\end{aligned}$$
+   $$\begin{aligned}&f\left(-1+\tfrac{\sqrt2}{2},-1+\tfrac{\sqrt2}{2},-1+\sqrt2\right)\\[4pt]&\quad=\left(-1+\tfrac{\sqrt2}{2}\right)^2+\left(-1+\tfrac{\sqrt2}{2}\right)^2+(-1+\sqrt2)^2\\[4pt]&\quad=\left(1-\sqrt2+\tfrac12\right)+\left(1-\sqrt2+\tfrac12\right)+(1-2\sqrt2+2)\\[4pt]&\quad=6-4\sqrt2.\end{aligned}$$
 
    Then, we substitute $\left(-1-\tfrac{\sqrt2}{2},-1-\tfrac{\sqrt2}{2},-1-\sqrt2\right)$ into $f(x,y,z)=x^2+y^2+z^2,$ which gives
 
-   $$\begin{aligned}f\left(-1-\tfrac{\sqrt2}{2},-1-\tfrac{\sqrt2}{2},-1-\sqrt2\right)&=\left(-1-\tfrac{\sqrt2}{2}\right)^2+\left(-1-\tfrac{\sqrt2}{2}\right)^2+(-1-\sqrt2)^2\\[4pt]&=\left(1+\sqrt2+\tfrac12\right)+\left(1+\sqrt2+\tfrac12\right)+(1+2\sqrt2+2)\\[4pt]&=6+4\sqrt2.\end{aligned}$$
+   $$\begin{aligned}&f\left(-1-\tfrac{\sqrt2}{2},-1-\tfrac{\sqrt2}{2},-1-\sqrt2\right)\\[4pt]&\quad=\left(-1-\tfrac{\sqrt2}{2}\right)^2+\left(-1-\tfrac{\sqrt2}{2}\right)^2+(-1-\sqrt2)^2\\[4pt]&\quad=\left(1+\sqrt2+\tfrac12\right)+\left(1+\sqrt2+\tfrac12\right)+(1+2\sqrt2+2)\\[4pt]&\quad=6+4\sqrt2.\end{aligned}$$
 
    $6+4\sqrt2$ and $6-4\sqrt2$ are the local extreme values of $f(x,y,z),$ subject to the given constraints.
 
@@ -629,4 +629,4 @@ Let’s follow the problem-solving strategy:
 
 ---
 
-<small>This section is adapted from [Calculus Volume 3, Section 4.8: Lagrange Multipliers](https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). Changes: The source figures are recreated as apfigure specs in one color, and the words that named the color of the constraint line are reworded. Cross-references to numbered examples, theorems, and figures are reworded to name what they point to. The sentence on profit with no restriction names the maximum that the earlier example finds, the caption of the second figure gives the levels of the curves that are drawn, the larger level curve in the first worked example is drawn and labeled at the level that touches the line, and a missing term is restored in the golf ball example, each with a note in place. The Cobb-Douglas function of three variables is given as an example of its own, not as one from the previous example, with a note in place. The word “of” is added in “thousands of golf balls” and the word “which” before a value of $f$ in the first worked example, the unit tangent vector is set in bold, an exponent printed on the line is raised, a capital letter inside a sentence is made small, missing periods and a comma are added, and a stray period after a set of equations is dropped. The checkpoint on the Cobb-Douglas function says that capital input is counted in units, with a note in place. Each checkpoint is an interactive component; those whose answers give a value and a point are asked in two parts. Selected end-of-section exercises are adapted into interactive practice, each with its set’s instruction in its own question and its function and constraint joined in one sentence; those with several answers are asked in parts, and where the source prints a point together with the value of the function, the point is asked by its own coordinates. The two contour plots drawn with software are not asked, and a technology marker is dropped. The exercise that repeats the worked example with three variables is omitted. Instructions on the form of an answer and hints for the practice exercises are added.</small>
+<small>This section is adapted from [Calculus Volume 3, Section 4.8: Lagrange Multipliers](https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). Changes: The source figures are recreated as apfigure specs in one color, and the words that named the color of the constraint line are reworded. Cross-references to numbered examples, theorems, and figures are reworded to name what they point to. The sentence on profit with no restriction names the maximum that the earlier example finds, the caption of the second figure gives the levels of the curves that are drawn, the larger level curve in the first worked example is drawn and labeled at the level that touches the line, and a missing term is restored in the golf ball example, each with a note in place. The Cobb-Douglas function of three variables is given as an example of its own, not as one from the previous example, with a note in place. The word “of” is added in “thousands of golf balls” and the word “which” before a value of $f$ in the first worked example, the unit tangent vector and a zero vector are set in bold, the unit vectors $\mathbf{i}$ and $\mathbf{j}$ have no hats, “exceed” is “exceeds,” “at that point” is “at those points,” the plane $x+y+z=1$ is called the constraint plane and not a curve, an exponent printed on the line is raised, a capital letter inside a sentence is made small, missing periods and a comma are added, and a stray period after a set of equations is dropped. The checkpoint on the Cobb-Douglas function says that capital input is counted in units, with a note in place. Each checkpoint is an interactive component; those whose answers give a value and a point are asked in two parts. Selected end-of-section exercises are adapted into interactive practice, each with its set’s instruction in its own question and its function and constraint joined in one sentence; those with several answers are asked in parts, and where the source prints a point together with the value of the function, the point is asked by its own coordinates. The two contour plots drawn with software are not asked, and a technology marker is dropped. The exercise that repeats the worked example with three variables is omitted. Instructions on the form of an answer and hints for the practice exercises are added.</small>

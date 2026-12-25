@@ -20,7 +20,7 @@ weight: 10
 
 At this point, we have seen how to calculate derivatives of many functions and have been introduced to a variety of their applications. We now ask a question that turns this process around: Given a function $f,$ how do we find a function with the derivative $f$ and why would we be interested in such a function?
 
-We answer the first part of this question by defining antiderivatives. The antiderivative of a function $f$ is a function with a derivative $f.$ Why are we interested in antiderivatives? The need for antiderivatives arises in many situations, and we look at various examples throughout the remainder of the text. Here we examine one specific example that involves rectilinear motion. In our examination in Derivatives of rectilinear motion, we showed that given a position function $s(t)$ of an object, then its velocity function $v(t)$ is the derivative of $s(t)$—that is, $v(t)=s'(t).$ Furthermore, the acceleration $a(t)$ is the derivative of the velocity $v(t)$—that is, $a(t)=v'(t)=s''(t).$ Now suppose we are given an acceleration function $a,$ but not the velocity function $v$ or the position function $s.$ Since $a(t)=v'(t),$ determining the velocity function requires us to find an antiderivative of the acceleration function. Then, since $v(t)=s'(t),$ determining the position function requires us to find an antiderivative of the velocity function. Rectilinear motion is just one case in which the need for antiderivatives arises. We will see many more examples throughout the remainder of the text. For now, let’s look at the terminology and notation for antiderivatives, and determine the antiderivatives for several types of functions. We examine various techniques for finding antiderivatives of more complicated functions later in the text (Introduction to Techniques of Integration).
+We answer the first part of this question by defining antiderivatives. The antiderivative of a function $f$ is a function with a derivative $f.$ Why are we interested in antiderivatives? The need for antiderivatives arises in many situations, and we look at various examples throughout the remainder of the text. Here we examine one specific example that involves rectilinear motion. In our examination of rectilinear motion in [Derivatives](/math/calculus-volume-1/03-derivatives/), we showed that given a position function $s(t)$ of an object, then its velocity function $v(t)$ is the derivative of $s(t)$—that is, $v(t)=s'(t).$ Furthermore, the acceleration $a(t)$ is the derivative of the velocity $v(t)$—that is, $a(t)=v'(t)=s''(t).$ Now suppose we are given an acceleration function $a,$ but not the velocity function $v$ or the position function $s.$ Since $a(t)=v'(t),$ determining the velocity function requires us to find an antiderivative of the acceleration function. Then, since $v(t)=s'(t),$ determining the position function requires us to find an antiderivative of the velocity function. Rectilinear motion is just one case in which the need for antiderivatives arises. We will see many more examples throughout the remainder of the text. For now, let’s look at the terminology and notation for antiderivatives, and determine the antiderivatives for several types of functions. We examine various techniques for finding antiderivatives of more complicated functions later in the text (see [Techniques of Integration](/math/calculus-volume-2/03-techniques-of-integration/) in Volume 2).
 
 ## The Reverse of Differentiation
 
@@ -70,11 +70,11 @@ $$\tfrac{d}{dx}(x^3)=3x^2$$
 
 then $F(x)=x^3$ is an antiderivative of $3x^2.$ Therefore, every antiderivative of $3x^2$ is of the form $x^3+C$ for some constant $C,$ and every function of the form $x^3+C$ is an antiderivative of $3x^2.$
 
-b. Let $f(x)=\ln\lvert x\rvert.$ For $x>0,$ $f(x)=\ln(x)$ and
+b. Let $F(x)=\ln\lvert x\rvert.$ For $x>0,$ $F(x)=\ln(x)$ and
 
 $$\tfrac{d}{dx}(\ln x)=\tfrac{1}{x}.$$
 
-For $x<0,$ $f(x)=\ln(-x)$ and
+For $x<0,$ $F(x)=\ln(-x)$ and
 
 $$\tfrac{d}{dx}(\ln(-x))=-\tfrac{1}{-x}=\tfrac{1}{x}.$$
 
@@ -126,14 +126,14 @@ The expression $f(x)$ is called the *integrand* and the variable $x$ is the *var
 
 Given the terminology introduced in this definition, the act of finding the antiderivatives of a function $f$ is usually referred to as *integrating* $f.$
 
-For a function $f$ and an antiderivative $F,$ the functions $F(x)+C,$ where $C$ is any real number, is often referred to as *the family of antiderivatives of* $f.$ For example, since $x^2$ is an antiderivative of $2x$ and any antiderivative of $2x$ is of the form $x^2+C,$ we write
+For a function $f$ and an antiderivative $F,$ the functions $F(x)+C,$ where $C$ is any real number, are often referred to as *the family of antiderivatives of* $f.$ For example, since $x^2$ is an antiderivative of $2x$ and any antiderivative of $2x$ is of the form $x^2+C,$ we write
 
 $$\int 2x\,dx=x^2+C.$$
 
 The collection of all functions of the form $x^2+C,$ where $C$ is any real number, is known as the *family of antiderivatives of* $2x.$ The figure below shows a graph of this family of antiderivatives.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graphs of y = x² + 2, y = x² + 1, y = x², y = x² − 1, and y = x² − 2: five parabolas opening upward, one inside the next, with their lowest points on the y-axis at 2, 1, 0, −1, and −2. Each is drawn up to a height of about 4.5. The parabola y = x² − 1 crosses the x-axis at −1 and 1, and y = x² − 2 crosses it at about −1.41 and 1.41.","xMin":-4.3,"xMax":4.4,"yMin":-2.6,"yMax":4.9,"unit":74.0,"maxWidth":644,"grid":false,"tickLabels":true,"tickStep":1,"quadratics":[{"a":1,"c":2,"from":-1.5811,"to":1.5811,"arrows":false},{"a":1,"c":1,"from":-1.8708,"to":1.8708,"arrows":false},{"a":1,"c":0,"from":-2.1213,"to":2.1213,"arrows":false},{"a":1,"c":-1,"from":-2.3452,"to":2.3452,"arrows":false},{"a":1,"c":-2,"from":-2.5495,"to":2.5495,"arrows":false}],"xMarks":[{"at":-3.5},{"at":-2.5},{"at":-1.5},{"at":-0.5},{"at":0.5},{"at":1.5},{"at":2.5},{"at":3.5}],"yMarks":[{"at":-2.5},{"at":-1.5},{"at":-0.5},{"at":0.5},{"at":1.5},{"at":2.5},{"at":3.5},{"at":4.5}],"texts":[{"at":[0.06,2.7199999999999998],"text":"y = x² + 2","italic":true},{"at":[0.06,1.72],"text":"y = x² + 1","italic":true},{"at":[0.06,0.72],"text":"y = x²","italic":true},{"at":[0.06,-0.28],"text":"y = x² − 1","italic":true},{"at":[0.06,-1.28],"text":"y = x² − 2","italic":true}]}
+{"ariaLabel":"The graphs of y = x² + 2, y = x² + 1, y = x², y = x² − 1, and y = x² − 2: five parabolas opening upward, one inside the next, with their lowest points on the y-axis at 2, 1, 0, −1, and −2. Each is drawn up to a height of about 4.5. The parabola y = x² − 1 crosses the x-axis at −1 and 1, and y = x² − 2 crosses it at about −1.41 and 1.41.","xMin":-4.3,"xMax":4.4,"yMin":-2.6,"yMax":4.9,"unit":74.0,"maxWidth":644,"grid":false,"tickLabels":true,"tickStep":1,"quadratics":[{"a":1,"c":2,"from":-1.5811,"to":1.5811,"arrows":false},{"a":1,"c":1,"from":-1.8708,"to":1.8708,"arrows":false},{"a":1,"c":0,"from":-2.1213,"to":2.1213,"arrows":false},{"a":1,"c":-1,"from":-2.3452,"to":2.3452,"arrows":false},{"a":1,"c":-2,"from":-2.5495,"to":2.5495,"arrows":false}],"xMarks":[{"at":-3.5},{"at":-2.5},{"at":-1.5},{"at":-0.5},{"at":0.5},{"at":1.5},{"at":2.5},{"at":3.5}],"yMarks":[{"at":-2.5},{"at":-1.5},{"at":-0.5},{"at":0.5},{"at":1.5},{"at":2.5},{"at":3.5},{"at":4.5}],"texts":[{"at":[0.06,2.7199999999999998],"text":"y = x² + 2","italic":true,"fontSize":11},{"at":[0.06,1.72],"text":"y = x² + 1","italic":true,"fontSize":11},{"at":[0.06,0.72],"text":"y = x²","italic":true,"fontSize":11},{"at":[0.06,-0.28],"text":"y = x² − 1","italic":true,"fontSize":11},{"at":[0.06,-1.28],"text":"y = x² − 2","italic":true,"fontSize":11}]}
 {{< /apfigure >}}
 
 *The family of antiderivatives of $2x$ consists of all functions of the form $x^2+C,$ where $C$ is any real number.*
@@ -156,7 +156,7 @@ For $n\ne-1,$
 $$\int x^n\,dx=\tfrac{x^{n+1}}{n+1}+C.$$
 {{< /callout >}}
 
-Evaluating indefinite integrals for some other functions is also a straightforward calculation. The following table lists the indefinite integrals for several common functions. A more complete list appears in Appendix A.
+Evaluating indefinite integrals for some other functions is also a straightforward calculation. The following table lists the indefinite integrals for several common functions.
 
 | Differentiation Formula | Indefinite Integral |
 | :--- | :--- |
@@ -172,9 +172,11 @@ Evaluating indefinite integrals for some other functions is also a straightforwa
 | $\tfrac{d}{dx}(\cot x)=-\csc^2x$ | $\int\csc^2x\,dx=-\cot x+C$ |
 | $\tfrac{d}{dx}(\sin^{-1}x)=\tfrac{1}{\sqrt{1-x^2}}$ | $\int\tfrac{1}{\sqrt{1-x^2}}\,dx=\sin^{-1}x+C$ |
 | $\tfrac{d}{dx}(\tan^{-1}x)=\tfrac{1}{1+x^2}$ | $\int\tfrac{1}{1+x^2}\,dx=\tan^{-1}x+C$ |
-| $\tfrac{d}{dx}(\sec^{-1}x)=\tfrac{1}{x\sqrt{x^2-1}}$ | $\int\tfrac{1}{x\sqrt{x^2-1}}\,dx=\sec^{-1}x+C$ |
+| $\tfrac{d}{dx}(\sec^{-1}\lvert x\rvert)=\tfrac{1}{x\sqrt{x^2-1}}$ | $\int\tfrac{1}{x\sqrt{x^2-1}}\,dx=\sec^{-1}\lvert x\rvert+C$ |
 
 *Integration Formulas*
+
+*Source note:* the source’s last row has $\sec^{-1}x$ in both columns, which is right only for $x>1;$ with $\lvert x\rvert$ both formulas also hold for $x<-1.$
 
 From the definition of indefinite integral of $f,$ we know
 
@@ -268,7 +270,7 @@ Constant Multiples
 $$\int kf(x)\,dx=kF(x)+C$$
 {{< /callout >}}
 
-From this theorem, we can evaluate any integral involving a sum, difference, or constant multiple of functions with antiderivatives that are known. Evaluating integrals involving products, quotients, or compositions is more complicated (see part b. of the example on verifying an indefinite integral for an example involving an antiderivative of a product.) We look at and address integrals involving these more complicated functions in Introduction to Integration. In the next example, we examine how to use this theorem to calculate the indefinite integrals of several functions.
+From this theorem, we can evaluate any integral involving a sum, difference, or constant multiple of functions with antiderivatives that are known. Evaluating integrals involving products, quotients, or compositions is more complicated (see part b. of the example on verifying an indefinite integral for an example involving an antiderivative of a product.) We look at and address integrals involving these more complicated functions in [Integration](/math/calculus-volume-1/05-integration/). In the next example, we examine how to use this theorem to calculate the indefinite integrals of several functions.
 
 ### Example: Evaluating Indefinite Integrals
 
@@ -290,7 +292,7 @@ $$\int(5x^3-7x^2+3x+4)\,dx=\int5x^3\,dx-\int7x^2\,dx+\int3x\,dx+\int4\,dx.$$
 
 From the second part of the properties of indefinite integrals, each coefficient can be written in front of the integral sign, which gives
 
-$$\int5x^3\,dx-\int7x^2\,dx+\int3x\,dx+\int4\,dx=5\int x^3\,dx-7\int x^2\,dx+3\int x\,dx+4\int1\,dx.$$
+$$\begin{aligned}&\int5x^3\,dx-\int7x^2\,dx+\int3x\,dx+\int4\,dx\\[6pt]&\qquad=5\int x^3\,dx-7\int x^2\,dx+3\int x\,dx+4\int1\,dx.\end{aligned}$$
 
 Using the power rule for integrals, we conclude that
 
@@ -391,7 +393,7 @@ $$C=5+\cos(0)=6.$$
 The solution of the initial-value problem is $y=-\cos x+6.$
 
 {{< fillin
-  question="Solve the initial value problem $\tfrac{dy}{dx}=3x^{-2},$ $y(1)=2.$ Enter the answer in terms of $x.$"
+  question="Solve the initial-value problem $\tfrac{dy}{dx}=3x^{-2},$ $y(1)=2.$ Enter the answer in terms of $x.$"
   answer="-\frac{3}{x}+5"
   answerDisplay="$y=-\tfrac{3}{x}+5$"
   hint="Find all antiderivatives of $f(x)=3x^{-2}.$"
@@ -450,7 +452,7 @@ $$s(t)=-\tfrac{15}{2}t^2+88t.$$
 After $t=\tfrac{88}{15}$ sec, the position is $s\left(\tfrac{88}{15}\right)\approx258.133$ ft.
 
 {{< fillin
-  question="Suppose the car is traveling at the rate of $44$ ft/sec. How long does it take for the car to stop? Enter the time in seconds. Round to 2 decimal places."
+  question="Suppose the car in the example above, still decelerating at $15$ ft/sec², is traveling at the rate of $44$ ft/sec when the brakes are applied. How long does it take for the car to stop? Enter the time in seconds. Round to 2 decimal places."
   answer="2.93"
   answerForm="decimal"
   answerDisplay="$2.93$ sec"
@@ -458,7 +460,7 @@ After $t=\tfrac{88}{15}$ sec, the position is $s\left(\tfrac{88}{15}\right)\appr
 >}}
 
 {{< fillin
-  question="Suppose the car is traveling at the rate of $44$ ft/sec. How far will the car travel? Enter the distance in feet. Round to 1 decimal place."
+  question="Suppose the car in the example above, still decelerating at $15$ ft/sec², is traveling at the rate of $44$ ft/sec when the brakes are applied. How far will the car travel? Enter the distance in feet. Round to 1 decimal place."
   answer="64.5"
   answerForm="decimal"
   answerDisplay="$64.5$ ft"
@@ -478,7 +480,7 @@ After $t=\tfrac{88}{15}$ sec, the position is $s\left(\tfrac{88}{15}\right)\appr
 
 - **antiderivative** — a function $F$ such that $F'(x)=f(x)$ for all $x$ in the domain of $f$ is an antiderivative of $f$
 - **indefinite integral** — the most general antiderivative of $f(x)$ is the indefinite integral of $f;$ we use the notation $\int f(x)\,dx$ to denote the indefinite integral of $f$
-- **initial value problem** — a problem that requires finding a function $y$ that satisfies the differential equation $\tfrac{dy}{dx}=f(x)$ together with the initial condition $y(x_0)=y_0$
+- **initial-value problem** — a problem that requires finding a function $y$ that satisfies the differential equation $\tfrac{dy}{dx}=f(x)$ together with the initial condition $y(x_0)=y_0$
 
 ## Practice
 
@@ -627,21 +629,21 @@ false
 ### Use antidifferentiation to solve simple initial-value problems
 
 {{< fillin
-  question="Solve the initial value problem $f'(x)=x^{-3},$ $f(1)=1.$ Enter the answer in terms of $x.$"
+  question="Solve the initial-value problem $f'(x)=x^{-3},$ $f(1)=1.$ Enter the answer in terms of $x.$"
   answer="-\frac{1}{2x^{2}}+\frac{3}{2}"
   answerDisplay="$f(x)=-\tfrac{1}{2x^2}+\tfrac{3}{2}$"
   hint="Find all antiderivatives of $x^{-3},$ then use the initial condition to find the constant."
 >}}
 
 {{< fillin
-  question="Solve the initial value problem $f'(x)=\cos x+\sec^2(x),$ $f\left(\tfrac{\pi}{4}\right)=2+\tfrac{\sqrt{2}}{2}.$ Enter the answer in terms of $x.$"
+  question="Solve the initial-value problem $f'(x)=\cos x+\sec^2(x),$ $f\left(\tfrac{\pi}{4}\right)=2+\tfrac{\sqrt{2}}{2}.$ Enter the answer in terms of $x.$"
   answer="\sin x+\tan x+1"
   answerDisplay="$f(x)=\sin x+\tan x+1$"
   hint="Find all antiderivatives from the table of integration formulas, then use the initial condition to find the constant."
 >}}
 
 {{< fillin
-  question="Solve the initial value problem $f'(x)=\tfrac{2}{x^2}-\tfrac{x^2}{2},$ $f(1)=0.$ Enter the answer in terms of $x.$"
+  question="Solve the initial-value problem $f'(x)=\tfrac{2}{x^2}-\tfrac{x^2}{2},$ $f(1)=0.$ Enter the answer in terms of $x.$"
   answer="-\frac{1}{6}x^{3}-\frac{2}{x}+\frac{13}{6}"
   answerDisplay="$f(x)=-\tfrac{1}{6}x^3-\tfrac{2}{x}+\tfrac{13}{6}$"
   hint="Apply the power rule for integrals to each term, then use the initial condition to find the constant."
@@ -692,4 +694,6 @@ false
   hint="Write $f(x)$ as a power of $(x+1)$ and reverse the power rule, then choose the constant so that $F(0)=0.$"
 >}}
 
-<small>This section is adapted from [Calculus Volume 1, Section 4.10: Antiderivatives](https://openstax.org/books/calculus-volume-1/pages/4-10-antiderivatives) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Both source graphs are recreated as apfigure specs on the source window; their curve labels, which the source prints across the $y$-axis, are set beside it, and the figures are drawn wider so the labels fit between the curves. Cross-references to numbered figures, the table, examples, a theorem, and a numbered equation are reworded to point to them in place, and the equation numbers are dropped. The checkpoint that asks to verify an indefinite integral is a self-check whose model answer is the source’s solution; the other checkpoints are interactive components, and the one on the car traveling at 44 ft/sec asks its time and its distance as two items, each with a rounding instruction. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped. The exercises that ask to show that $F$ is an antiderivative of $f$ ask for $F'(x),$ and their stems print $F$ only, since $f$ is the answer. The true-or-false exercises are asked for their verdict; the proof or counterexample is not asked. The exercises that ask for a time or an initial-value solution add an instruction naming what to enter and, where the source rounds, to how many decimal places. The exercises that ask for two possible functions with a given higher derivative are not asked, since their answers vary. The chapter review exercises are not included. In the fourth part of the example on evaluating indefinite integrals, the two integrals the source prints without $dx$ are written with it. In the decelerating-car example, “feet per seconds squared” is corrected to “feet per second squared.”</small>
+---
+
+<small>This section is adapted from [Calculus Volume 1, Section 4.10: Antiderivatives](https://openstax.org/books/calculus-volume-1/pages/4-10-antiderivatives) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Both source graphs are recreated as apfigure specs on the source window; their curve labels, which the source prints across the $y$-axis, are set beside it, and the figures are drawn wider so the labels fit between the curves. Cross-references to numbered figures, the table, examples, a theorem, a numbered equation, and chapters are reworded to point to them in place, and the equation numbers are dropped. The checkpoint that asks to verify an indefinite integral is a self-check whose model answer is the source’s solution; the other checkpoints are interactive components, and the one on the car traveling at 44 ft/sec asks its time and its distance as two items, each with a rounding instruction and with the deceleration and the braking, which the source leaves to the example, stated. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped. The exercises that ask to show that $F$ is an antiderivative of $f$ ask for $F'(x),$ and their stems print $F$ only, since $f$ is the answer. The true-or-false exercises are asked for their verdict; the proof or counterexample is not asked. The exercises that ask for a time or an initial-value solution add an instruction naming what to enter and, where the source rounds, to how many decimal places. The exercises that ask for two possible functions with a given higher derivative are not asked, since their answers vary. The chapter review exercises are not included. In the fourth part of the example on evaluating indefinite integrals, the two integrals the source prints without $dx$ are written with it. In the decelerating-car example, “feet per seconds squared” is corrected to “feet per second squared.” The inverse-secant row of the integration table is written with $\lvert x\rvert,$ with a note at the place; in the second part of the example on finding antiderivatives, $\ln\lvert x\rvert$ is named $F$ from the start, since $f$ is the given function; and a slip of grammar is corrected. The sentence that points to the appendix of integrals, which is not part of this site, is dropped, and “initial-value problem” is hyphenated throughout.</small>

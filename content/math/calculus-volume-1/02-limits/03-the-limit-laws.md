@@ -78,7 +78,7 @@ Use the limit laws to evaluate $\lim_{x\to-3}(4x+2).$
 
 Let’s apply the limit laws one step at a time to be sure we understand how they work. We need to keep in mind the requirement that, at each application of a limit law, the new limits must exist for the limit law to be applied.
 
-$$\begin{array}{rcll}\lim\limits_{x\to-3}(4x+2)&=&\lim\limits_{x\to-3}4x+\lim\limits_{x\to-3}2&\quad\text{Apply the sum law.}\\[4pt] &=&4\cdot\lim\limits_{x\to-3}x+\lim\limits_{x\to-3}2&\quad\text{Apply the constant multiple law.}\\[4pt] &=&4\cdot(-3)+2=-10.&\quad\text{Apply the basic limit results and simplify.}\end{array}$$
+$$\begin{aligned}\lim\limits_{x\to-3}(4x+2)&=\lim\limits_{x\to-3}4x+\lim\limits_{x\to-3}2&&\quad\text{Apply the sum law.}\\[10pt] &=4\cdot\lim\limits_{x\to-3}x+\lim\limits_{x\to-3}2&&\quad\text{Apply the constant multiple law.}\\[10pt] &=4\cdot(-3)+2=-10.&&\quad\text{Apply the basic limit results; simplify.}\end{aligned}$$
 
 ### Example: Using Limit Laws Repeatedly
 
@@ -88,7 +88,7 @@ Use the limit laws to evaluate $\lim_{x\to2}\tfrac{2x^2-3x+1}{x^3+4}.$
 
 To find this limit, we need to apply the limit laws several times. Again, we need to keep in mind that as we rewrite the limit in terms of other limits, each new limit must exist for the limit law to be applied.
 
-$$\begin{array}{rcll}\lim\limits_{x\to2}\tfrac{2x^2-3x+1}{x^3+4}&=&\tfrac{\lim_{x\to2}(2x^2-3x+1)}{\lim_{x\to2}(x^3+4)}&\quad\text{Apply the quotient law, making sure that }(2)^3+4\ne0.\\[8pt] &=&\tfrac{2\cdot\lim_{x\to2}x^2-3\cdot\lim_{x\to2}x+\lim_{x\to2}1}{\lim_{x\to2}x^3+\lim_{x\to2}4}&\quad\text{Apply the sum law and constant multiple law.}\\[8pt] &=&\tfrac{2\cdot\left(\lim_{x\to2}x\right)^2-3\cdot\lim_{x\to2}x+\lim_{x\to2}1}{\left(\lim_{x\to2}x\right)^3+\lim_{x\to2}4}&\quad\text{Apply the power law.}\\[8pt] &=&\tfrac{2(4)-3(2)+1}{(2)^3+4}=\tfrac{1}{4}.&\quad\text{Apply the basic limit laws and simplify.}\end{array}$$
+$$\begin{aligned}\lim\limits_{x\to2}\tfrac{2x^2-3x+1}{x^3+4}&=\tfrac{\lim_{x\to2}(2x^2-3x+1)}{\lim_{x\to2}(x^3+4)}&&\quad\text{quotient law, as }(2)^3+4\ne0\\[10pt] &=\tfrac{2\cdot\lim_{x\to2}x^2-3\cdot\lim_{x\to2}x+\lim_{x\to2}1}{\lim_{x\to2}x^3+\lim_{x\to2}4}&&\quad\text{sum and constant multiple laws}\\[10pt] &=\tfrac{2\cdot\left(\lim_{x\to2}x\right)^2-3\cdot\lim_{x\to2}x+\lim_{x\to2}1}{\left(\lim_{x\to2}x\right)^3+\lim_{x\to2}4}&&\quad\text{power law}\\[10pt] &=\tfrac{2(4)-3(2)+1}{(2)^3+4}=\tfrac{1}{4}&&\quad\text{basic limit laws; simplify}\end{aligned}$$
 
 {{< fillin
   question="Use the limit laws to evaluate $\lim_{x\to6}(2x-1)\sqrt{x+4}.$ In each step, indicate the limit law applied. Enter the exact value."
@@ -112,7 +112,7 @@ $$\lim\limits_{x\to a}\tfrac{p(x)}{q(x)}=\tfrac{p(a)}{q(a)}\ \text{when}\ q(a)\n
 
 To see that this theorem holds, consider the polynomial $p(x)=c_nx^n+c_{n-1}x^{n-1}+\cdots+c_1x+c_0.$ By applying the sum, constant multiple, and power laws, we end up with
 
-$$\begin{array}{rcl}\lim\limits_{x\to a}p(x)&=&\lim\limits_{x\to a}(c_nx^n+c_{n-1}x^{n-1}+\cdots+c_1x+c_0)\\[4pt] &=&c_n\left(\lim\limits_{x\to a}x\right)^n+c_{n-1}\left(\lim\limits_{x\to a}x\right)^{n-1}+\cdots+c_1\left(\lim\limits_{x\to a}x\right)+\lim\limits_{x\to a}c_0\\[4pt] &=&c_na^n+c_{n-1}a^{n-1}+\cdots+c_1a+c_0\\[4pt] &=&p(a).\end{array}$$
+$$\begin{array}{rcl}\lim\limits_{x\to a}p(x)&=&\lim\limits_{x\to a}(c_nx^n+c_{n-1}x^{n-1}+\cdots+c_1x+c_0)\\[10pt] &=&c_n\left(\lim\limits_{x\to a}x\right)^n+c_{n-1}\left(\lim\limits_{x\to a}x\right)^{n-1}+\cdots+c_1\left(\lim\limits_{x\to a}x\right)+\lim\limits_{x\to a}c_0\\[10pt] &=&c_na^n+c_{n-1}a^{n-1}+\cdots+c_1a+c_0\\[10pt] &=&p(a).\end{array}$$
 
 It now follows from the quotient law that if $p(x)$ and $q(x)$ are polynomials for which $q(a)\ne0,$ then
 
@@ -122,7 +122,7 @@ The next example applies this result.
 
 ### Example: Evaluating a Limit of a Rational Function
 
-Evaluate the $\lim_{x\to3}\tfrac{2x^2-3x+1}{5x+4}.$
+Evaluate $\lim_{x\to3}\tfrac{2x^2-3x+1}{5x+4}.$
 
 **Solution**
 
@@ -164,7 +164,7 @@ and the function $g(x)=x+1$ are identical for all values of $x\ne1.$ The graphs 
 
 We see that
 
-$$\begin{array}{rcl}\lim\limits_{x\to1}\tfrac{x^2-1}{x-1}&=&\lim\limits_{x\to1}\tfrac{(x-1)(x+1)}{x-1}\\[4pt] &=&\lim\limits_{x\to1}(x+1)\\[4pt] &=&2.\end{array}$$
+$$\begin{array}{rcl}\lim\limits_{x\to1}\tfrac{x^2-1}{x-1}&=&\lim\limits_{x\to1}\tfrac{(x-1)(x+1)}{x-1}\\[10pt] &=&\lim\limits_{x\to1}(x+1)\\[10pt] &=&2.\end{array}$$
 
 The limit has the form $\lim_{x\to a}\tfrac{f(x)}{g(x)},$ where $\lim_{x\to a}f(x)=0$ and $\lim_{x\to a}g(x)=0.$ (In this case, we say that $f(x)/g(x)$ has the indeterminate form $0/0.$) The following Problem-Solving Strategy provides a general outline for evaluating limits of this type.
 
@@ -289,7 +289,7 @@ $$\begin{array}{rcl}\tfrac{1}{x}+\tfrac{5}{x(x-5)}&=&\tfrac{x-5+5}{x(x-5)}\\[4pt
 
 Thus,
 
-$$\begin{array}{rcl}\lim\limits_{x\to0}\left(\tfrac{1}{x}+\tfrac{5}{x(x-5)}\right)&=&\lim\limits_{x\to0}\tfrac{x}{x(x-5)}\\[4pt] &=&\lim\limits_{x\to0}\tfrac{1}{x-5}\\[4pt] &=&-\tfrac{1}{5}.\end{array}$$
+$$\begin{array}{rcl}\lim\limits_{x\to0}\left(\tfrac{1}{x}+\tfrac{5}{x(x-5)}\right)&=&\lim\limits_{x\to0}\tfrac{x}{x(x-5)}\\[10pt] &=&\lim\limits_{x\to0}\tfrac{1}{x-5}\\[10pt] &=&-\tfrac{1}{5}.\end{array}$$
 
 {{< fillin
   question="Evaluate $\lim_{x\to3}\left(\tfrac{1}{x-3}-\tfrac{4}{x^2-2x-3}\right).$ Enter it as a fraction or a decimal."
@@ -327,7 +327,7 @@ In the next example we look at one-sided limits of a piecewise-defined function 
 
 ### Example: Evaluating a Two-Sided Limit Using the Limit Laws
 
-For $f(x)=\begin{cases}4x-3 & \text{if } x<2\\ (x-3)^2 & \text{if } x\ge2\end{cases},$ evaluate each of the following limits:
+For ${f(x)=\begin{cases}4x-3 & \text{if } x<2\\ (x-3)^2 & \text{if } x\ge2\end{cases}},$ evaluate each of the following limits:
 
 a. $\lim_{x\to2^-}f(x)$
 
@@ -356,7 +356,7 @@ $$\lim\limits_{x\to2^+}f(x)=\lim\limits_{x\to2^+}(x-3)^2=1.$$
 c. Since $\lim_{x\to2^-}f(x)=5$ and $\lim_{x\to2^+}f(x)=1,$ we conclude that $\lim_{x\to2}f(x)$ does not exist.
 
 {{< fillin
-  question="Graph $f(x)=\begin{cases}-x-2 & \text{if } x<-1\\ 2 & \text{if } x=-1\\ x^3 & \text{if } x>-1\end{cases}$ and evaluate $\lim_{x\to-1^-}f(x).$"
+  question="Graph ${f(x)=\begin{cases}-x-2 & \text{if } x<-1\\ 2 & \text{if } x=-1\\ x^3 & \text{if } x>-1\end{cases}}$ and evaluate $\lim_{x\to-1^-}f(x).$"
   answer="-1"
   answerForm="decimal"
   answerDisplay="$\lim_{x\to-1^-}f(x)=-1$"
@@ -371,7 +371,7 @@ Evaluate $\lim_{x\to2^-}\tfrac{x-3}{x^2-2x}.$
 
 **Solution**
 
-**Step 1.** After substituting in $x=2,$ we see that this limit has the form $-1/0.$ That is, as $x$ approaches 2 from the left, the numerator approaches $-1$; and the denominator approaches 0. Consequently, the magnitude of $\tfrac{x-3}{x(x-2)}$ becomes infinite. To get a better idea of what the limit is, we need to factor the denominator:
+**Step 1.** After substituting in $x=2,$ we see that this limit has the form $-1/0.$ That is, as $x$ approaches 2 from the left, the numerator approaches $-1,$ and the denominator approaches 0. Consequently, the magnitude of $\tfrac{x-3}{x(x-2)}$ becomes infinite. To get a better idea of what the limit is, we need to factor the denominator:
 
 $$\lim\limits_{x\to2^-}\tfrac{x-3}{x^2-2x}=\lim\limits_{x\to2^-}\tfrac{x-3}{x(x-2)}.$$
 
@@ -437,7 +437,7 @@ Because $-1\le\cos x\le1$ for all $x$, we have $-|x|\le x\cos x\le|x|$. Since $\
 We now use the squeeze theorem to tackle several very important limits. Although this discussion is somewhat lengthy, these limits prove invaluable for the development of the material in both the next section and the next chapter. The first of these limits is $\lim_{\theta\to0}\sin\theta.$ Consider the unit circle shown below. In the figure, we see that $\sin\theta$ is the $y$-coordinate on the unit circle and it corresponds to the line segment labeled $\sin\theta$. The radian measure of angle $\theta$ is the length of the arc it subtends on the unit circle. Therefore, we see that for $0<\theta<\tfrac{\pi}{2},$ $0<\sin\theta<\theta.$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The unit circle centered at the origin. A ray from the origin at angle θ, about 60°, meets the circle at the filled point (cos θ, sin θ), and a vertical segment labeled sin θ drops from that point to the x-axis. The point (1, 0) is marked where the circle meets the positive x-axis, and a solid double-headed arc labeled θ runs just outside the circle from near (1, 0) to near (cos θ, sin θ). Beneath the circle: For 0 < θ < π/2, 0 < sin θ < θ.","xMin":-1.39,"xMax":1.39,"yMin":-1.39,"yMax":1.39,"unit":110,"grid":false,"tickLabels":false,"circles":[{"at":[0,0],"r":1}],"segments":[{"from":[0,0],"to":[0.7,1.2124]},{"from":[0.5,0],"to":[0.5,0.866]}],"points":[{"at":[0.5,0.866],"label":"(cos \\mathit{θ}, sin \\mathit{θ})","labelSide":"ne"},{"at":[1,0],"label":"(1, 0)","labelSide":"se"}],"polylines":[{"through":[[1.0885,0.057],[1.0866,0.0855],[1.084,0.1139],[1.0807,0.1423],[1.0766,0.1705],[1.0717,0.1986],[1.0662,0.2266],[1.0599,0.2545],[1.0529,0.2821],[1.0451,0.3096],[1.0367,0.3368],[1.0275,0.3638],[1.0176,0.3906],[1.007,0.4171],[0.9958,0.4433],[0.9838,0.4693],[0.9712,0.4948],[0.9579,0.5201],[0.944,0.545],[0.9294,0.5695],[0.9142,0.5937],[0.8983,0.6174],[0.8818,0.6407],[0.8648,0.6635],[0.8471,0.686],[0.8288,0.7079],[0.81,0.7294],[0.7907,0.7503],[0.7707,0.7707],[0.7503,0.7907],[0.7294,0.81],[0.7079,0.8288],[0.686,0.8471],[0.6635,0.8648],[0.6407,0.8818],[0.6174,0.8983],[0.5937,0.9142]],"arrows":true}],"texts":[{"at":[0.13,0.06],"text":"θ","italic":true},{"at":[0.62,0.4],"text":"sin θ","italic":true},{"at":[1.1,0.64],"text":"θ","italic":true},{"at":[0.02,-1.2],"text":"For 0 < \\mathit{θ} < \\mathit{π}/2, 0 < sin \\mathit{θ} < \\mathit{θ}.","anchor":"start"}]}
+{"ariaLabel":"The unit circle centered at the origin. A ray from the origin at angle θ, about 60°, meets the circle at the filled point (cos θ, sin θ), and a vertical segment labeled sin θ drops from that point to the x-axis. The point (1, 0) is marked where the circle meets the positive x-axis, and a solid double-headed arc labeled θ runs just outside the circle from near (1, 0) to near (cos θ, sin θ). Beneath the circle: For 0 < θ < π/2, 0 < sin θ < θ.","xMin":-1.39,"xMax":1.39,"yMin":-1.39,"yMax":1.39,"unit":110,"grid":false,"tickLabels":false,"circles":[{"at":[0,0],"r":1}],"segments":[{"from":[0,0],"to":[0.7,1.2124]},{"from":[0.5,0],"to":[0.5,0.866]}],"points":[{"at":[0.5,0.866],"label":"(cos \\mathit{θ}, sin \\mathit{θ})","labelSide":"ne","labelNudge":[6,0]},{"at":[1,0],"label":"(1, 0)","labelSide":"se"}],"polylines":[{"through":[[1.0885,0.057],[1.0866,0.0855],[1.084,0.1139],[1.0807,0.1423],[1.0766,0.1705],[1.0717,0.1986],[1.0662,0.2266],[1.0599,0.2545],[1.0529,0.2821],[1.0451,0.3096],[1.0367,0.3368],[1.0275,0.3638],[1.0176,0.3906],[1.007,0.4171],[0.9958,0.4433],[0.9838,0.4693],[0.9712,0.4948],[0.9579,0.5201],[0.944,0.545],[0.9294,0.5695],[0.9142,0.5937],[0.8983,0.6174],[0.8818,0.6407],[0.8648,0.6635],[0.8471,0.686],[0.8288,0.7079],[0.81,0.7294],[0.7907,0.7503],[0.7707,0.7707],[0.7503,0.7907],[0.7294,0.81],[0.7079,0.8288],[0.686,0.8471],[0.6635,0.8648],[0.6407,0.8818],[0.6174,0.8983],[0.5937,0.9142]],"arrows":true}],"texts":[{"at":[0.13,0.06],"text":"θ","italic":true},{"at":[0.54,0.3],"text":"sin θ","italic":true},{"at":[1.1,0.64],"text":"θ","italic":true},{"at":[0.02,-1.2],"text":"For 0 < \\mathit{θ} < \\mathit{π}/2, 0 < sin \\mathit{θ} < \\mathit{θ}.","anchor":"start"}]}
 {{< /apfigure >}}
 
 *The sine function is shown as a line on the unit circle.*
@@ -457,7 +457,7 @@ $$\lim\limits_{\theta\to0}\cos\theta=\lim\limits_{\theta\to0}\sqrt{1-\sin^2\thet
 We now take a look at a limit that plays an important role in later chapters—namely, $\lim_{\theta\to0}\tfrac{\sin\theta}{\theta}.$ To evaluate this limit, we use the unit circle in the figure below. Notice that this figure adds one additional triangle to the previous figure. We see that the length of the side opposite angle $\theta$ in this new triangle is $\tan\theta.$ Thus, we see that for $0<\theta<\tfrac{\pi}{2},$ $\sin\theta<\theta<\tan\theta.$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The unit circle centered at the origin, as in the previous figure, with a second triangle added. A ray from the origin at angle θ, about 60°, passes through the filled point where it meets the circle and continues to the point (1, tan θ). A vertical segment labeled sin θ drops from the point on the circle to the x-axis, and a longer vertical segment labeled tan θ rises from the filled point (1, 0) to the end of the ray. A solid double-headed arc labeled θ runs just outside the circle, between the tan θ segment and the ray. Beneath the circle: For 0 < θ < π/2, sin θ < θ < tan θ.","xMin":-1.39,"xMax":1.39,"yMin":-1.39,"yMax":1.39,"unit":110,"grid":false,"tickLabels":false,"circles":[{"at":[0,0],"r":1}],"segments":[{"from":[0,0],"to":[1,1.7321]},{"from":[0.5,0],"to":[0.5,0.866]},{"from":[1,0],"to":[1,1.7321]}],"points":[{"at":[0.5,0.866]},{"at":[1,0],"label":"(1, 0)","labelSide":"se"}],"polylines":[{"through":[[0.9797,0.4778],[0.9712,0.4948],[0.9624,0.5117],[0.9533,0.5284],[0.944,0.545],[0.9343,0.5614],[0.9244,0.5776],[0.9142,0.5937],[0.9037,0.6095],[0.8929,0.6252],[0.8818,0.6407],[0.8705,0.656],[0.8589,0.6711],[0.8471,0.686],[0.835,0.7006],[0.8226,0.7151],[0.81,0.7294],[0.7972,0.7434],[0.7841,0.7572],[0.7707,0.7707],[0.7572,0.7841],[0.7434,0.7972],[0.7294,0.81],[0.7151,0.8226],[0.7006,0.835],[0.686,0.8471],[0.6711,0.8589],[0.656,0.8705],[0.6407,0.8818],[0.6252,0.8929],[0.6095,0.9037],[0.5937,0.9142]],"arrows":true}],"texts":[{"at":[0.13,0.06],"text":"θ","italic":true},{"at":[0.62,0.4],"text":"sin θ","italic":true},{"at":[0.9,0.9],"text":"θ","italic":true},{"at":[1.08,1.15],"text":"tan θ","italic":true,"anchor":"start"},{"at":[0.02,-1.2],"text":"For 0 < \\mathit{θ} < \\mathit{π}/2, sin \\mathit{θ} < \\mathit{θ} < tan \\mathit{θ}.","anchor":"start"}]}
+{"ariaLabel":"The unit circle centered at the origin, as in the previous figure, with a second triangle added. A ray from the origin at angle θ, about 60°, passes through the filled point where it meets the circle and continues to the point (1, tan θ). A vertical segment labeled sin θ drops from the point on the circle to the x-axis, and a longer vertical segment labeled tan θ rises from the filled point (1, 0) to the end of the ray. A solid double-headed arc labeled θ runs just outside the circle, between the tan θ segment and the ray. Beneath the circle: For 0 < θ < π/2, sin θ < θ < tan θ.","xMin":-1.39,"xMax":1.39,"yMin":-1.39,"yMax":1.39,"unit":110,"grid":false,"tickLabels":false,"circles":[{"at":[0,0],"r":1}],"segments":[{"from":[0,0],"to":[1,1.7321]},{"from":[0.5,0],"to":[0.5,0.866]},{"from":[1,0],"to":[1,1.7321]}],"points":[{"at":[0.5,0.866]},{"at":[1,0],"label":"(1, 0)","labelSide":"se"}],"polylines":[{"through":[[0.9797,0.4778],[0.9712,0.4948],[0.9624,0.5117],[0.9533,0.5284],[0.944,0.545],[0.9343,0.5614],[0.9244,0.5776],[0.9142,0.5937],[0.9037,0.6095],[0.8929,0.6252],[0.8818,0.6407],[0.8705,0.656],[0.8589,0.6711],[0.8471,0.686],[0.835,0.7006],[0.8226,0.7151],[0.81,0.7294],[0.7972,0.7434],[0.7841,0.7572],[0.7707,0.7707],[0.7572,0.7841],[0.7434,0.7972],[0.7294,0.81],[0.7151,0.8226],[0.7006,0.835],[0.686,0.8471],[0.6711,0.8589],[0.656,0.8705],[0.6407,0.8818],[0.6252,0.8929],[0.6095,0.9037],[0.5937,0.9142]],"arrows":true}],"texts":[{"at":[0.13,0.06],"text":"θ","italic":true},{"at":[0.54,0.3],"text":"sin θ","italic":true},{"at":[0.9,0.9],"text":"θ","italic":true},{"at":[1.08,1.15],"text":"tan θ","italic":true,"anchor":"start"},{"at":[0.02,-1.2],"text":"For 0 < \\mathit{θ} < \\mathit{π}/2, sin \\mathit{θ} < \\mathit{θ} < tan \\mathit{θ}.","anchor":"start"}]}
 {{< /apfigure >}}
 
 *The sine and tangent functions are shown as lines on the unit circle.*
@@ -484,7 +484,7 @@ Evaluate $\lim_{\theta\to0}\tfrac{1-\cos\theta}{\theta}.$
 
 In the first step, we multiply by the conjugate so that we can use a trigonometric identity to convert the cosine in the numerator to a sine:
 
-$$\begin{array}{rcl}\lim\limits_{\theta\to0}\tfrac{1-\cos\theta}{\theta}&=&\lim\limits_{\theta\to0}\tfrac{1-\cos\theta}{\theta}\cdot\tfrac{1+\cos\theta}{1+\cos\theta}\\[4pt] &=&\lim\limits_{\theta\to0}\tfrac{1-\cos^2\theta}{\theta(1+\cos\theta)}\\[4pt] &=&\lim\limits_{\theta\to0}\tfrac{\sin^2\theta}{\theta(1+\cos\theta)}\\[4pt] &=&\lim\limits_{\theta\to0}\tfrac{\sin\theta}{\theta}\cdot\tfrac{\sin\theta}{1+\cos\theta}\\[4pt] &=&1\cdot\tfrac{0}{2}=0.\end{array}$$
+$$\begin{array}{rcl}\lim\limits_{\theta\to0}\tfrac{1-\cos\theta}{\theta}&=&\lim\limits_{\theta\to0}\tfrac{1-\cos\theta}{\theta}\cdot\tfrac{1+\cos\theta}{1+\cos\theta}\\[10pt] &=&\lim\limits_{\theta\to0}\tfrac{1-\cos^2\theta}{\theta(1+\cos\theta)}\\[10pt] &=&\lim\limits_{\theta\to0}\tfrac{\sin^2\theta}{\theta(1+\cos\theta)}\\[10pt] &=&\lim\limits_{\theta\to0}\tfrac{\sin\theta}{\theta}\cdot\tfrac{\sin\theta}{1+\cos\theta}\\[10pt] &=&1\cdot\tfrac{0}{2}=0.\end{array}$$
 
 Therefore,
 
@@ -500,7 +500,7 @@ $$\lim\limits_{\theta\to0}\tfrac{1-\cos\theta}{\theta}=0.$$
 
 ### Student Project: Deriving the Formula for the Area of a Circle
 
-Some of the geometric formulas we take for granted today were first derived by methods that anticipate some of the methods of calculus. The Greek mathematician Archimedes (ca. 287−212 BCE) was particularly inventive, using polygons inscribed within circles to approximate the area of the circle as the number of sides of the polygon increased. He never came up with the idea of a limit, but we can use this idea to see what his geometric constructions could have predicted about the limit.
+Some of the geometric formulas we take for granted today were first derived by methods that anticipate some of the methods of calculus. The Greek mathematician Archimedes (ca. 287–212 BCE) was particularly inventive, using polygons inscribed within circles to approximate the area of the circle as the number of sides of the polygon increased. He never came up with the idea of a limit, but we can use this idea to see what his geometric constructions could have predicted about the limit.
 
 We can estimate the area of a circle by computing the area of an inscribed regular polygon. Think of the regular polygon as being made up of $n$ triangles. By taking the limit as the vertex angle of these triangles goes to zero, you can obtain the area of the circle. To see this, carry out the following steps:
 
@@ -515,14 +515,16 @@ We can estimate the area of a circle by computing the area of an inscribed regul
 4. Find an expression for the area of the $n$-sided polygon in terms of $r$ and $\theta$.
 5. To find a formula for the area of the circle, find the limit of the expression in step 4 as $\theta$ goes to zero. (*Hint:* $\lim_{\theta\to0}\tfrac{(\sin\theta)}{\theta}=1$).
 
-The technique of estimating areas of regions by using polygons is revisited in Introduction to Integration.
+The technique of estimating areas of regions by using polygons is revisited in the chapter [Integration](/math/calculus-volume-1/05-integration/).
 
 ## Key concepts
 
 - The limit laws allow us to evaluate limits of functions without having to go through step-by-step processes each time.
-- For polynomials and rational functions, $\lim_{x\to a}f(x)=f(a).$
+- For polynomials, and for rational functions at every $a$ in their domain, $\lim_{x\to a}f(x)=f(a).$
 - You can evaluate the limit of a function by factoring and canceling, by multiplying by a conjugate, or by simplifying a complex fraction.
 - The squeeze theorem allows you to find the limit of a function if the function is always greater than one function and less than another function with limits that are known.
+
+*Source note:* the source states the rule for polynomials and rational functions without a condition; “at every $a$ in their domain” is added here, as the theorem in this section requires.
 
 ## Key equations
 
@@ -539,9 +541,11 @@ The technique of estimating areas of regions by using polygons is revisited in I
 - **power law for limits** — the limit law $\lim_{x\to a}(f(x))^n=\left(\lim_{x\to a}f(x)\right)^n=L^n$ for every positive integer $n$
 - **product law for limits** — the limit law $\lim_{x\to a}(f(x)\cdot g(x))=\lim_{x\to a}f(x)\cdot\lim_{x\to a}g(x)=L\cdot M$
 - **quotient law for limits** — the limit law $\lim_{x\to a}\tfrac{f(x)}{g(x)}=\tfrac{\lim_{x\to a}f(x)}{\lim_{x\to a}g(x)}=\tfrac{L}{M}$ for $M\ne0$
-- **root law for limits** — the limit law $\lim_{x\to a}\sqrt[n]{f(x)}=\sqrt[n]{\lim_{x\to a}f(x)}=\sqrt[n]{L}$ for all $L$ if $n$ is odd and for $L\ge0$ if $n$ is even
+- **root law for limits** — the limit law $\lim_{x\to a}\sqrt[n]{f(x)}=\sqrt[n]{\lim_{x\to a}f(x)}=\sqrt[n]{L}$ for all $L$ if $n$ is odd and for $L\ge0$ if $n$ is even and $f(x)\ge0$
 - **squeeze theorem** — states that if $f(x)\le g(x)\le h(x)$ for all $x\ne a$ over an open interval containing $a$ and $\lim_{x\to a}f(x)=L=\lim_{x\to a}h(x)$ where $L$ is a real number, then $\lim_{x\to a}g(x)=L$
 - **sum law for limits** — The limit law $\lim_{x\to a}(f(x)+g(x))=\lim_{x\to a}f(x)+\lim_{x\to a}g(x)=L+M$
+
+*Source note:* the source’s glossary entry for the root law leaves out the condition $f(x)\ge0$ for even $n$; it is stated here, as the Limit Laws box above states it.
 
 ## Practice
 
@@ -610,7 +614,7 @@ In the following exercises, assume that $\lim_{x\to6}f(x)=4,$ $\lim_{x\to6}g(x)=
 In the following exercises, use a calculator to draw the graph of each piecewise-defined function and study the graph to evaluate the given limits.
 
 {{< fillin
-  question="Use a calculator to draw the graph of $f(x)=\begin{cases}x^2, & x\le3\\ x+4, & x>3\end{cases}$ and study the graph to evaluate $\lim_{x\to3^-}f(x).$ Enter a number, $\infty$, or $-\infty$."
+  question="Use a calculator to draw the graph of ${f(x)=\begin{cases}x^2, & x\le3\\ x+4, & x>3\end{cases}}$ and study the graph to evaluate $\lim_{x\to3^-}f(x).$ Enter a number, $\infty$, or $-\infty$."
   answer="9"
   answerForm="decimal"
   answerDisplay="$\lim_{x\to3^-}f(x)=9$"
@@ -618,7 +622,7 @@ In the following exercises, use a calculator to draw the graph of each piecewise
 >}}
 
 {{< fillin
-  question="Use a calculator to draw the graph of $f(x)=\begin{cases}x^2, & x\le3\\ x+4, & x>3\end{cases}$ and study the graph to evaluate $\lim_{x\to3^+}f(x).$ Enter a number, $\infty$, or $-\infty$."
+  question="Use a calculator to draw the graph of ${f(x)=\begin{cases}x^2, & x\le3\\ x+4, & x>3\end{cases}}$ and study the graph to evaluate $\lim_{x\to3^+}f(x).$ Enter a number, $\infty$, or $-\infty$."
   answer="7"
   answerForm="decimal"
   answerDisplay="$\lim_{x\to3^+}f(x)=7$"
@@ -626,7 +630,7 @@ In the following exercises, use a calculator to draw the graph of each piecewise
 >}}
 
 {{< fillin
-  question="Use a calculator to draw the graph of $h(x)=\begin{cases}x^2-2x+1, & x<2\\ 3-x, & x\ge2\end{cases}$ and study the graph to evaluate $\lim_{x\to2^-}h(x).$ Enter a number, $\infty$, or $-\infty$."
+  question="Use a calculator to draw the graph of ${h(x)=\begin{cases}x^2-2x+1, & x<2\\ 3-x, & x\ge2\end{cases}}$ and study the graph to evaluate $\lim_{x\to2^-}h(x).$ Enter a number, $\infty$, or $-\infty$."
   answer="1"
   answerForm="decimal"
   answerDisplay="$\lim_{x\to2^-}h(x)=1$"
@@ -634,7 +638,7 @@ In the following exercises, use a calculator to draw the graph of each piecewise
 >}}
 
 {{< fillin
-  question="Use a calculator to draw the graph of $h(x)=\begin{cases}x^2-2x+1, & x<2\\ 3-x, & x\ge2\end{cases}$ and study the graph to evaluate $\lim_{x\to2^+}h(x).$ Enter a number, $\infty$, or $-\infty$."
+  question="Use a calculator to draw the graph of ${h(x)=\begin{cases}x^2-2x+1, & x<2\\ 3-x, & x\ge2\end{cases}}$ and study the graph to evaluate $\lim_{x\to2^+}h(x).$ Enter a number, $\infty$, or $-\infty$."
   answer="1"
   answerForm="decimal"
   answerDisplay="$\lim_{x\to2^+}h(x)=1$"
@@ -797,4 +801,4 @@ For the following problems, evaluate the limit using the squeeze theorem. Use a 
 
 ---
 
-<small>This section is adapted from [Calculus Volume 1, Section 2.3: The Limit Laws](https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec on the source window: the three curves of the squeeze-theorem figure are fitted to polynomials read off the source art, the curve $x\cos x$ is drawn from its equation on the source’s window $[-2.7,2.7],$ with its tick labels at the integers, where the source art’s evenly spaced ticks carry “1” and “2” at about $0.69$ and $2.07$ units, and tick labels are added where the source draws unlabelled ticks (the graphs of $g(x)=x+1$ and $f(x)=\tfrac{x^2-1}{x-1},$ set as two panels, the graph of $\sqrt{x-3},$ and the graph of the piecewise function). The figures are drawn in one colour, so the sentence that names the sine segment as the one “shown in blue” names it by its label. Cross-references to numbered figures, examples, and theorems are reworded to point to them in place; in the paragraph before the sine-and-tangent figure, the reference that the source points at that figure itself is pointed at the sine figure before it. Equation numbers are dropped. The Student Project is transcribed in place; its polygon is drawn as a regular octagon and its curved arrow as a straight one. In the quotient-law step of the example Using Limit Laws Repeatedly, a period printed before $(2)^3+4\ne0$ is moved to the end of the sentence, and in the Student Project a semicolon printed inside Archimedes’ dates (“287−212; BCE”) is removed. Each checkpoint is an interactive component. Selected end-of-section exercises are adapted into interactive practice: an exercise that asks for the limit laws that justify each step is graded on its value, and one step whose printed solution names a single law is asked as a choice among the laws of the Limit Laws theorem; each lettered part of a piecewise exercise is its own item; and the Coulomb’s-law exercise asks for the limit of part b as a fill-in and for its physical meaning as a self-check, carrying the charge $q=10^{-10}$ from its graphing part a, which is not asked. The answer graphs printed with the checkpoint on the piecewise function and with the piecewise exercises are not shown. The objective on the squeeze theorem, whose exercises carry one printed answer once the Coulomb’s-law exercise is placed under the limit-laws objective, takes one further item written by applying the theorem to bounds of its own. In each practice group that holds a limit equal to $\infty$ or $-\infty$, every limit fill-in ends with “Enter a number, ∞, or −∞”. The exercise on $\sqrt[3]{f(x)-g(x)}$ at $x=1$ is not asked: its printed answer and the source’s description of the graph of $g$ give $g(1)=-5,$ while the drawn curve passes near $-6.$ The printed solution of the exercise on $\tfrac{t-9}{\sqrt{t}-3}$ writes $x\to9$ in its first limit; the answer shown here writes $t\to9.$</small>
+<small>This section is adapted from [Calculus Volume 1, Section 2.3: The Limit Laws](https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec on the source window: the three curves of the squeeze-theorem figure are fitted to polynomials read off the source art, the curve $x\cos x$ is drawn from its equation on the source’s window $[-2.7,2.7],$ with its tick labels at the integers, where the source art’s evenly spaced ticks carry “1” and “2” at about $0.69$ and $2.07$ units, and tick labels are added where the source draws unlabeled ticks (the graphs of $g(x)=x+1$ and $f(x)=\tfrac{x^2-1}{x-1},$ set as two panels, the graph of $\sqrt{x-3},$ and the graph of the piecewise function). The figures are drawn in one color, so the sentence that names the sine segment as the one “shown in blue” names it by its label. Cross-references to numbered figures, examples, and theorems are reworded to point to them in place; in the paragraph before the sine-and-tangent figure, the reference that the source points at that figure itself is pointed at the sine figure before it. Equation numbers are dropped. The Student Project is transcribed in place; its polygon is drawn as a regular octagon and its curved arrow as a straight one. In the quotient-law step of the example Using Limit Laws Repeatedly, a period printed before $(2)^3+4\ne0$ is dropped; in the Student Project a semicolon printed inside Archimedes’ dates (“287−212; BCE”) is removed and the minus sign between them is set as a dash. The reasons beside the steps of the two examples on applying the limit laws are shortened. “Evaluate the” before the limit in the example on a rational function reads “Evaluate,” and a semicolon before “and the denominator approaches 0” is a comma. In Key concepts the rule for rational functions, and in Key terms the root law, carry the condition that the section states for each. The pointer to the later chapter on areas gives this site’s name for it. Each checkpoint is an interactive component. Selected end-of-section exercises are adapted into interactive practice: an exercise that asks for the limit laws that justify each step is graded on its value, and one step whose printed solution names a single law is asked as a choice among the laws of the Limit Laws theorem; each lettered part of a piecewise exercise is its own item; and the Coulomb’s-law exercise asks for the limit of part b as a fill-in and for its physical meaning as a self-check, carrying the charge $q=10^{-10}$ from its graphing part a, which is not asked. The answer graphs printed with the checkpoint on the piecewise function and with the piecewise exercises are not shown. The objective on the squeeze theorem, whose exercises carry one printed answer once the Coulomb’s-law exercise is placed under the limit-laws objective, takes one further item written by applying the theorem to bounds of its own. In each practice group that holds a limit equal to $\infty$ or $-\infty$, every limit fill-in ends with “Enter a number, ∞, or −∞”. The exercise on $\sqrt[3]{f(x)-g(x)}$ at $x=1$ is not asked: its printed answer and the source’s description of the graph of $g$ give $g(1)=-5,$ while the drawn curve passes near $-6.$ The printed solution of the exercise on $\tfrac{t-9}{\sqrt{t}-3}$ writes $x\to9$ in its first limit; the answer shown here writes $t\to9.$</small>

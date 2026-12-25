@@ -36,13 +36,15 @@ For small enough values of $h,$ $f'(a)\approx\tfrac{f(a+h)-f(a)}{h}.$ We can the
 
 $$f(a+h)\approx f(a)+f'(a)h.$$
 
-We can use this formula if we know only $f(a)$ and $f'(a)$ and wish to estimate the value of $f(a+h).$ For example, we may use the current population of a city and the rate at which it is growing to estimate its population in the near future. As we can see in the figure below, we are approximating $f(a+h)$ by the $y$ coordinate at $a+h$ on the line tangent to $f(x)$ at $x=a.$ Observe that the accuracy of this estimate depends on the value of $h$ as well as the value of $f'(a).$
+We can use this formula if we know only $f(a)$ and $f'(a)$ and wish to estimate the value of $f(a+h).$ For example, we may use the current population of a city and the rate at which it is growing to estimate its population in the near future. As we can see in the figure below, we are approximating $f(a+h)$ by the $y$ coordinate at $a+h$ on the line tangent to $f(x)$ at $x=a.$ Observe that the accuracy of this estimate depends on the value of $h$ as well as on how quickly the slope of $f$ changes near $a.$
 
 {{< apfigure kind="graph" >}}
 {"ariaLabel":"A decreasing curve f, concave up, falling from the upper left to the lower right. The point (a, f(a)) on the curve is marked, and the line tangent to f at that point falls more steeply and crosses the x-axis. Above x = a + h, the curve passes through the marked point (a + h, f(a + h)), and the tangent line passes below it through the marked point (a + h, f(a) + f′(a)h). A vertical segment joins these two points, and a leader from the words error in using f(a) + f′(a)h to estimate f(a + h) runs down and then left as an arrow that points to it.","xMin":-1.5,"xMax":11.5,"yMin":-1.2,"yMax":11,"unit":20,"grid":false,"tickLabels":false,"rationals":[{"num":[25.9,-1],"den":[3.1,1],"from":-0.5,"to":10.85,"arrows":false}],"segments":[{"from":[-1.2,9.4215],"to":[5.5,-0.8467]},{"from":[4,1.4521],"to":[4,3.0845]},{"from":[9.5,4.1],"to":[9.5,2.3]},{"from":[9.5,2.3],"to":[4.15,2.3],"arrows":"end"}],"points":[{"at":[1.25,5.6667],"label":"(\\mathit{a}, \\mathit{f}(\\mathit{a}))"},{"at":[4,3.0845],"label":"(\\mathit{a} + \\mathit{h}, \\mathit{f}(\\mathit{a} + \\mathit{h}))"},{"at":[4,1.4521],"label":"(\\mathit{a} + \\mathit{h}, \\mathit{f}(\\mathit{a}) + \\mathit{f}′(\\mathit{a})\\mathit{h})","labelSide":"se","labelNudge":[10,2]}],"xMarks":[{"at":1.25,"label":"a"},{"at":4,"label":"a + h"}],"texts":[{"at":[8.6,5.2],"text":"error in using \\mathit{f}(\\mathit{a}) + \\mathit{f}′(\\mathit{a})\\mathit{h}","anchor":"middle"},{"at":[8.6,4.4],"text":"to estimate \\mathit{f}(\\mathit{a} + \\mathit{h})","anchor":"middle"},{"at":[10.6,1.9],"text":"f","italic":true,"anchor":"middle"}]}
 {{< /apfigure >}}
 
 *The new value of a changed quantity equals the original value plus the rate of change times the interval of change: $f(a+h)\approx f(a)+f'(a)h.$*
+
+*Source note:* the source says that the accuracy depends on $h$ and on the value of $f'(a).$ The slope itself does not matter: for a linear function the estimate is exact for every $h,$ however steep the line. What matters is how the slope changes between $a$ and $a+h.$
 
 Here is an interesting [demonstration](http://www.openstax.org/l/20_chainrule) of rate of change.
 
@@ -98,7 +100,7 @@ a. The instantaneous velocity of the ball as it strikes the ground is $v(2).$ Si
 
 b. The average velocity of the ball during its fall is
 
-$$v_{ave}=\tfrac{s(2)-s(0)}{2-0}=\tfrac{0-64}{2}=-32\text{ ft/s}.$$
+$$v_{\text{ave}}=\tfrac{s(2)-s(0)}{2-0}=\tfrac{0-64}{2}=-32\text{ ft/s}.$$
 
 *Source note:* the source prints “we obtain $v(t)=-64$ ft/s” in part a; the value $-64$ ft/s is the velocity at $t=2,$ as the sentence before it says, so $v(2)$ is written here.
 
@@ -144,8 +146,8 @@ b. The particle is at rest when $v(t)=0,$ so set $3t^2-18t+24=0.$ Factoring the 
 
 c. The particle is moving from left to right when $v(t)>0$ and from right to left when $v(t)<0.$ The figure below gives the analysis of the sign of $v(t)$ for $t\ge0,$ but it does not represent the axis along which the particle is moving.
 
-{{< apfigure kind="numberline" >}}
-{"ariaLabel":"A number line for t with closed dots at 0, 2, and 4. Above it, a row of signs labelled v(t) reads plus between 0 and 2, zero at 2, minus between 2 and 4, zero at 4, and plus after 4. The axis is labelled t at its right end.","min":0,"max":5,"labelEvery":2,"points":[{"at":0},{"at":2},{"at":4}],"annotations":[{"kind":"text","side":"below","at":5,"label":"\\mathit{t}"}],"rows":[{"label":"\\mathit{v}(\\mathit{t})","signs":[{"at":1,"text":"+"},{"at":2,"text":"0"},{"at":3,"text":"−"},{"at":4,"text":"0"},{"at":5,"text":"+"}]}]}
+{{< apfigure kind="figure" >}}
+{"ariaLabel":"A line for t that starts at a closed dot at 0 and ends in an arrow at the right, with closed dots also at 2 and 4 and unnumbered ticks at 1, 3, and 5. Above it, a row of signs labeled v(t) reads plus between 0 and 2, zero at 2, minus between 2 and 4, zero at 4, and plus after 4. The line is lettered t at its right end.","unit":52,"segments":[{"from":[0,0],"to":[5.7,0],"arrow":true},{"from":[1,-0.1],"to":[1,0.1]},{"from":[3,-0.1],"to":[3,0.1]},{"from":[5,-0.1],"to":[5,0.1]}],"points":[{"at":[0,0]},{"at":[2,0]},{"at":[4,0]}],"texts":[{"at":[0,-0.48],"text":"0","anchor":"middle"},{"at":[2,-0.48],"text":"2","anchor":"middle"},{"at":[4,-0.48],"text":"4","anchor":"middle"},{"at":[5.85,-0.09],"text":"t","italic":true},{"at":[-0.35,0.6],"text":"v(t)","italic":true,"anchor":"end"},{"at":[1,0.6],"text":"+","anchor":"middle"},{"at":[2,0.6],"text":"0","anchor":"middle"},{"at":[3,0.6],"text":"−","anchor":"middle"},{"at":[4,0.6],"text":"0","anchor":"middle"},{"at":[5,0.6],"text":"+","anchor":"middle"}]}
 {{< /apfigure >}}
 
 *The sign of $v(t)$ determines the direction of the particle.*
@@ -154,10 +156,10 @@ Since $3t^2-18t+24>0$ on $[0,2)\cup(4,+\infty),$ the particle is moving from lef
 
 Since $3t^2-18t+24<0$ on $(2,4),$ the particle is moving from right to left on this interval.
 
-d. Before we can sketch the graph of the particle, we need to know its position at the time it starts moving $(t=0)$ and at the times that it changes direction $(t=2,4).$ We have $s(0)=4,$ $s(2)=24,$ and $s(4)=20.$ This means that the particle begins on the coordinate axis at 4 and changes direction at 24 and 20 on the coordinate axis. The path of the particle is shown on a coordinate axis in the figure below.
+d. Before we can sketch the path of the particle, we need to know its position at the time it starts moving $(t=0)$ and at the times that it changes direction $(t=2,4).$ We have $s(0)=4,$ $s(2)=24,$ and $s(4)=20.$ This means that the particle begins on the coordinate axis at 4 and changes direction at 24 and 20 on the coordinate axis. The path of the particle is shown on a coordinate axis in the figure below.
 
 {{< apfigure kind="numberline" >}}
-{"ariaLabel":"A coordinate axis from −8 to 24, numbered every 4. Above it, the particle's path: a dot at 4 labelled t = 0, a path running right to 24, where it turns around at a dot labelled t = 2, runs left to 20, turns around again at a dot labelled t = 4, and runs right past the end of the axis.","min":-8,"max":24,"step":4,"path":{"stops":[{"at":4,"label":"\\mathit{t} = 0"},{"at":24,"label":"\\mathit{t} = 2"},{"at":20,"label":"\\mathit{t} = 4"}],"beyond":true}}
+{"ariaLabel":"A coordinate axis from −8 to 24, numbered every 4. Above it, the particle's path: a dot at 4 labeled t = 0, a path running right to 24, where it turns around at a dot labeled t = 2, runs left to 20, turns around again at a dot labeled t = 4, and runs right past the end of the axis.","min":-8,"max":24,"step":4,"path":{"stops":[{"at":4,"label":"\\mathit{t} = 0"},{"at":24,"label":"\\mathit{t} = 2"},{"at":20,"label":"\\mathit{t} = 4"}],"beyond":true}}
 {{< /apfigure >}}
 
 *The path of the particle can be determined by analyzing $v(t).$*
@@ -261,7 +263,7 @@ The marginal revenue is a fairly good estimate in this case and has the advantag
 ## Key terms
 
 - **acceleration** — is the rate of change of the velocity, that is, the derivative of velocity
-- **amount of change** — the amount of a function $f(x)$ over an interval $[x,x+h]$ is $f(x+h)-f(x)$
+- **amount of change** — the amount of change of a function $f(x)$ over an interval $[x,x+h]$ is $f(x+h)-f(x)$
 - **average rate of change** — the average rate of change of a function $f(x)$ over an interval $[x,x+h]$ is $\tfrac{f(x+h)-f(x)}{h}$
 - **marginal cost** — is the derivative of the cost function, or the approximate cost of producing one more item
 - **marginal revenue** — is the derivative of the revenue function, or the approximate revenue obtained by selling one more item
@@ -396,7 +398,7 @@ A potato is launched vertically upward with an initial velocity of 100 ft/s from
 The following graph shows the position $y=s(t)$ of an object moving along a straight line.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"A graph of position against time on axes numbered 1 to 10 across and 0.5 to 4.5 up in steps of 0.5. From the origin the graph rises along a parabola to a peak at (1.5, 2.25) and falls to (2, 2); it is then a horizontal segment at height 2 from (2, 2) to (5, 2); then a parabola falls to a low point at (6, 1) and rises to (7, 2), where the graph ends.","xMin":0,"xMax":10.5,"yMin":0,"yMax":4.8,"xUnit":26,"yUnit":44,"grid":false,"tickLabels":true,"xTickStep":1,"yTickStep":0.5,"quadratics":[{"a":-1,"b":3,"c":0,"from":0,"to":2,"arrows":false},{"a":1,"b":-12,"c":37,"from":5,"to":7,"arrows":false}],"segments":[{"from":[2,2],"to":[5,2]}]}
+{"ariaLabel":"A graph of position against time on axes numbered 1 to 10 across and 0.5 to 4.5 up in steps of 0.5. From the origin the graph rises along a parabola to a peak at (1.5, 2.25) and falls to (2, 2); it is then a horizontal segment at height 2 from (2, 2) to (5, 2); then a parabola falls to a low point at (6, 1) and rises to (7, 2), where the graph ends.","xMin":0,"xMax":10.5,"yMin":0,"yMax":4.8,"xUnit":26,"yUnit":44,"grid":false,"tickLabels":true,"xTickStep":1,"yTickStep":0.5,"quadratics":[{"a":-1,"b":3,"c":0,"from":0,"to":2,"arrows":false},{"a":1,"b":-12,"c":37,"from":5,"to":7,"arrows":false}],"segments":[{"from":[2,2],"to":[5,2]}],"xLabel":"t"}
 {{< /apfigure >}}
 
 {{< fillin
@@ -494,19 +496,19 @@ The bacteria population increases at every time, and it grows more slowly after 
 
 {{< multiplechoice
   question="What do the values of $N''(0),$ $N''(10),$ $N''(20),$ and $N''(30)$ imply about the bacteria population growth?"
-  answer="The rate at which the bacteria is increasing is decreasing during the first 10 hours. At 20 and 30 hours, the bacteria population is decreasing at a decreasing rate."
+  answer="The rate at which the bacteria population is increasing is decreasing during the first 10 hours. At 20 and 30 hours, the bacteria population is decreasing at a decreasing rate."
   hint="Read the sign of $N''$ together with the sign of $N'$ on each stretch of time."
 >}}
-The rate at which the bacteria is increasing is increasing during the first 10 hours. At 20 and 30 hours, the bacteria population is decreasing at an increasing rate.
+The rate at which the bacteria population is increasing is increasing during the first 10 hours. At 20 and 30 hours, the bacteria population is decreasing at an increasing rate.
 The bacteria population is decreasing during the first 10 hours. At 20 and 30 hours, the bacteria population is increasing.
-The rate at which the bacteria is increasing is decreasing during the first 10 hours. At 20 and 30 hours, the bacteria population is decreasing at a decreasing rate.
+The rate at which the bacteria population is increasing is decreasing during the first 10 hours. At 20 and 30 hours, the bacteria population is decreasing at a decreasing rate.
 {{< /multiplechoice >}}
 
 *Source note:* the source's answer speaks of all the time after 10 hours. What it says of that time holds only from about $t=17.3$ hours on, where $N''$ changes sign, so each choice here speaks of the times 20 and 30 hours.
 
 ### Use derivatives to calculate marginal cost and revenue in a business situation
 
-In general, the profit function is the difference between the revenue and cost functions: $P(x)=R(x)-C(x).$ Suppose the price-demand and cost functions for the production of cordless drills is given respectively by $p=143-0.03x$ and $C(x)=75{,}000+65x,$ where $x$ is the number of cordless drills that are sold at a price of $p$ dollars per drill and $C(x)$ is the cost of producing $x$ cordless drills.
+In general, the profit function is the difference between the revenue and cost functions: $P(x)=R(x)-C(x).$ Suppose the price-demand and cost functions for the production of cordless drills are given respectively by $p=143-0.03x$ and $C(x)=75{,}000+65x,$ where $x$ is the number of cordless drills that are sold at a price of $p$ dollars per drill and $C(x)$ is the cost of producing $x$ cordless drills.
 
 {{< fillin
   question="Find the marginal cost function."
@@ -580,4 +582,4 @@ At a production level of 1,000 cordless drills, profit is decreasing with each a
 At a production level of 1,000 cordless drills, profit is increasing with each additional drill; at a production level of 4,000 cordless drills, profit is decreasing with each additional drill.
 {{< /multiplechoice >}}
 
-<small>This section is adapted from [Calculus Volume 1, Section 3.4: Derivatives as Rates of Change](https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec; the curve of the amount-of-change figure is fitted to a formula read off the source art. The sign chart labels its sign row at the left of the line and draws unnumbered ticks at 1, 3, and 5. The equation number of the amount of change formula is dropped, and cross-references to numbered figures and equations are reworded to point to them in place. In the ball-drop example, the velocity at impact is written $v(2)$ where the source prints $v(t)$ (a note marks it), and “it take 2 seconds” reads “it takes 2 seconds”. Each checkpoint is an interactive component. Selected end-of-section exercises are adapted into interactive practice, with their lettered parts asked one at a time, every interval of speeding up or slowing down asked in interval notation, each set of values asked as one ordered list, and each interpretation asked as one multiple choice among descriptions; the [T] technology marker is dropped. The keys for the potato’s speeds and accelerations list the value once for each time, where the source prints it once for both. In the exercise on the growth of a bacteria population, the choices on the second derivative speak of 20 and 30 hours where the source’s answer speaks of all the time after 10 hours (a note marks it). In the graph-reading exercise on an object’s position, the velocity sketch is not asked, nor the part that reads it. The exercises that ask for a best-fit curve from calculator or computer regression are not used. The glossary entry for average rate of change, which mixes $x$ and $a,$ is written to match the section’s definition (a note marks it). The first two objectives, which no exercise with a printed answer serves, take two items each written from the section’s amount of change formula and its average rate of change, and the population objective, whose one exercise with a printed answer asks no prediction, takes two items written from the amount of change formula, one of them on that exercise’s bacteria.</small>
+<small>This section is adapted from [Calculus Volume 1, Section 3.4: Derivatives as Rates of Change](https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec; the curve of the amount-of-change figure is fitted to a formula read off the source art. The sign chart labels its sign row at the left of the line and draws unnumbered ticks at 1, 3, and 5. The equation number of the amount of change formula is dropped, and cross-references to numbered figures and equations are reworded to point to them in place. In the ball-drop example, the velocity at impact is written $v(2)$ where the source prints $v(t)$ (a note marks it), and “it take 2 seconds” reads “it takes 2 seconds”. The accuracy of the amount of change estimate is said to depend on how quickly the slope changes, where the source names the slope (a note marks it). Small slips of wording are corrected: the position example sketches the path of the particle, not its graph; the glossary entry for amount of change has the words “of change”; “population” is supplied after “bacteria” in the choices on the second derivative; and the price-demand and cost functions “are given”. The horizontal axis of the position graph is lettered $t$ where the source has $x.$ Each checkpoint is an interactive component. Selected end-of-section exercises are adapted into interactive practice, with their lettered parts asked one at a time, every interval of speeding up or slowing down asked in interval notation, each set of values asked as one ordered list, and each interpretation asked as one multiple choice among descriptions; the [T] technology marker is dropped. The keys for the potato’s speeds and accelerations list the value once for each time, where the source prints it once for both. In the exercise on the growth of a bacteria population, the choices on the second derivative speak of 20 and 30 hours where the source’s answer speaks of all the time after 10 hours (a note marks it). In the graph-reading exercise on an object’s position, the velocity sketch is not asked, nor the part that reads it. The exercises that ask for a best-fit curve from calculator or computer regression are not used. The glossary entry for average rate of change, which mixes $x$ and $a,$ is written to match the section’s definition (a note marks it). The first two objectives, which no exercise with a printed answer serves, take two items each written from the section’s amount of change formula and its average rate of change, and the population objective, whose one exercise with a printed answer asks no prediction, takes two items written from the amount of change formula, one of them on that exercise’s bacteria.</small>

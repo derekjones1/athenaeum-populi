@@ -3469,7 +3469,8 @@ test('punctuation typed after an inline formula stays on the formula\'s line', a
   expect(totals.hyphened, 'formulas with a hyphened word after them were measured').toBeGreaterThanOrEqual(20);
   expect(totals.hyphenedInStems, 'some of them in item stems').toBeGreaterThanOrEqual(5);
   // The no-wrap span took nothing from a long formula: on a phone some still break inside…
-  expect(totals.wrapped, 'on a phone a glued formula still wraps between its pieces').toBeGreaterThanOrEqual(10);
+  // (7 on December 24, 2026, when a formula of twenty signs or fewer began to be held whole.)
+  expect(totals.wrapped, 'on a phone a glued formula still wraps between its pieces').toBeGreaterThanOrEqual(5);
   // …and a stem formula too wide for its card scrolls together with its question mark.
   expect(totals.wideWithPunctuation, 'on a phone a wide stem formula scrolls with its punctuation').toBeGreaterThanOrEqual(3);
 });

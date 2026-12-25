@@ -22,7 +22,7 @@ We saw in the chapter introduction that second-order linear differential equatio
 Consider a mass suspended from a spring attached to a rigid support. (This is commonly called a spring-mass system.) Gravity is pulling the mass downward and the restoring force of the spring is pulling the mass upward. As shown in the following figure, when these two forces are equal, the mass is said to be at the equilibrium position. If the mass is displaced from equilibrium, it oscillates up and down. This behavior can be modeled by a second-order constant-coefficient differential equation.
 
 {{< apfigure kind="figure" >}}
-{"ariaLabel":"Three springs hang side by side from three supports at one height. (a) A spring in its natural position, with length L. (b) The same spring at equilibrium with a mass m on its lower end, where mg = ks. The spring is longer than L by s. (c) The spring in motion. A dashed line from the equilibrium level of (b) is labeled x = 0. It lies L + s below the support, and the mass is x below it.","unit":30,"maxWidth":560,"polygons":[{"points":[[1.425,10.3],[5.075,10.3],[5.075,10.025],[1.425,10.025]],"fill":true},{"points":[[6.1,10.3],[9.75,10.3],[9.75,10.025],[6.1,10.025]],"fill":true},{"points":[[10.75,10.3],[14.4,10.3],[14.4,10.025],[10.75,10.025]],"fill":true},{"points":[[7.25,4.3],[8.6,4.3],[8.6,3.325],[7.25,3.325]],"fill":true},{"points":[[11.9,2.35],[13.25,2.35],[13.25,1.375],[11.9,1.375]],"fill":true}],"segments":[{"from":[3.25,10.025],"to":[3.25,9.85]},{"from":[3.25,9.85],"to":[3.825,9.747]},{"from":[3.825,9.747],"to":[2.675,9.543]},{"from":[2.675,9.543],"to":[3.825,9.338]},{"from":[3.825,9.338],"to":[2.675,9.133]},{"from":[2.675,9.133],"to":[3.825,8.928]},{"from":[3.825,8.928],"to":[2.675,8.723]},{"from":[2.675,8.723],"to":[3.825,8.518]},{"from":[3.825,8.518],"to":[2.675,8.312]},{"from":[2.675,8.312],"to":[3.825,8.107]},{"from":[3.825,8.107],"to":[2.675,7.903]},{"from":[2.675,7.903],"to":[3.825,7.697]},{"from":[3.825,7.697],"to":[2.675,7.492]},{"from":[2.675,7.492],"to":[3.825,7.287]},{"from":[3.825,7.287],"to":[2.675,7.083]},{"from":[2.675,7.083],"to":[3.825,6.878]},{"from":[3.825,6.878],"to":[2.675,6.672]},{"from":[2.675,6.672],"to":[3.825,6.468]},{"from":[3.825,6.468],"to":[2.675,6.263]},{"from":[2.675,6.263],"to":[3.825,6.058]},{"from":[3.825,6.058],"to":[2.675,5.853]},{"from":[2.675,5.853],"to":[3.25,5.75]},{"from":[3.25,5.75],"to":[3.25,5.475]},{"from":[7.925,10.025],"to":[7.925,9.85]},{"from":[7.925,9.85],"to":[8.5,9.719]},{"from":[8.5,9.719],"to":[7.35,9.456]},{"from":[7.35,9.456],"to":[8.5,9.194]},{"from":[8.5,9.194],"to":[7.35,8.931]},{"from":[7.35,8.931],"to":[8.5,8.669]},{"from":[8.5,8.669],"to":[7.35,8.406]},{"from":[7.35,8.406],"to":[8.5,8.144]},{"from":[8.5,8.144],"to":[7.35,7.881]},{"from":[7.35,7.881],"to":[8.5,7.619]},{"from":[8.5,7.619],"to":[7.35,7.356]},{"from":[7.35,7.356],"to":[8.5,7.094]},{"from":[8.5,7.094],"to":[7.35,6.831]},{"from":[7.35,6.831],"to":[8.5,6.569]},{"from":[8.5,6.569],"to":[7.35,6.306]},{"from":[7.35,6.306],"to":[8.5,6.044]},{"from":[8.5,6.044],"to":[7.35,5.781]},{"from":[7.35,5.781],"to":[8.5,5.519]},{"from":[8.5,5.519],"to":[7.35,5.256]},{"from":[7.35,5.256],"to":[8.5,4.994]},{"from":[8.5,4.994],"to":[7.35,4.731]},{"from":[7.35,4.731],"to":[7.925,4.6]},{"from":[7.925,4.6],"to":[7.925,4.3]},{"from":[12.575,10.025],"to":[12.575,9.85]},{"from":[12.575,9.85],"to":[13.15,9.67]},{"from":[13.15,9.67],"to":[12,9.31]},{"from":[12,9.31],"to":[13.15,8.95]},{"from":[13.15,8.95],"to":[12,8.59]},{"from":[12,8.59],"to":[13.15,8.23]},{"from":[13.15,8.23],"to":[12,7.87]},{"from":[12,7.87],"to":[13.15,7.51]},{"from":[13.15,7.51],"to":[12,7.15]},{"from":[12,7.15],"to":[13.15,6.79]},{"from":[13.15,6.79],"to":[12,6.43]},{"from":[12,6.43],"to":[13.15,6.07]},{"from":[13.15,6.07],"to":[12,5.71]},{"from":[12,5.71],"to":[13.15,5.35]},{"from":[13.15,5.35],"to":[12,4.99]},{"from":[12,4.99],"to":[13.15,4.63]},{"from":[13.15,4.63],"to":[12,4.27]},{"from":[12,4.27],"to":[13.15,3.91]},{"from":[13.15,3.91],"to":[12,3.55]},{"from":[12,3.55],"to":[13.15,3.19]},{"from":[13.15,3.19],"to":[12,2.83]},{"from":[12,2.83],"to":[12.575,2.65]},{"from":[12.575,2.65],"to":[12.575,2.35]},{"from":[4.35,10.025],"to":[4.35,5.475],"arrow":"both"},{"from":[9.1,10.025],"to":[9.1,5.475],"arrow":"both"},{"from":[9.1,5.475],"to":[9.1,4.3],"arrow":"both"},{"from":[13.6,10.025],"to":[13.6,2.35],"arrow":"both"},{"from":[14.05,10.025],"to":[14.05,4.3],"arrow":"both"},{"from":[14.05,4.3],"to":[14.05,2.35],"arrow":"both"},{"from":[3.25,5.475],"to":[9.65,5.475],"dashed":true},{"from":[8.6,4.3],"to":[15.35,4.3],"dashed":true},{"from":[13.25,2.35],"to":[14.5,2.35],"dashed":true}],"texts":[{"at":[4.55,7.625],"text":"L","italic":true},{"at":[9.3,7.625],"text":"L","italic":true},{"at":[9.3,4.75],"text":"s","italic":true},{"at":[14.25,7.05],"text":"L + s","italic":true},{"at":[14.25,3.175],"text":"x","italic":true},{"at":[15.55,4.175],"text":"x = 0","italic":true},{"at":[7.925,3.675],"text":"m","anchor":"middle","italic":true},{"at":[12.575,1.725],"text":"m","anchor":"middle","italic":true},{"at":[3.25,4.75],"text":"natural position","anchor":"middle"},{"at":[3.25,4.2],"text":"of spring","anchor":"middle"},{"at":[7.925,2.675],"text":"equilibrium:","anchor":"middle"},{"at":[7.925,2.125],"text":"mg = ks","anchor":"middle","italic":true},{"at":[12.575,0.725],"text":"in motion","anchor":"middle"},{"at":[3.25,-0.125],"text":"(a)","anchor":"middle"},{"at":[7.925,-0.125],"text":"(b)","anchor":"middle"},{"at":[12.575,-0.125],"text":"(c)","anchor":"middle"}]}
+{"ariaLabel":"Three springs hang side by side from three supports at one height. (a) A spring in its natural position, with length L. (b) The same spring at equilibrium with a mass m on its lower end, where mg = ks. The spring is longer than L by s. (c) The spring in motion. A dashed line from the equilibrium level of (b) is labeled x = 0. It lies L + s below the support, and the mass is x below it.","unit":30,"maxWidth":560,"polygons":[{"points":[[1.425,10.3],[5.075,10.3],[5.075,10.025],[1.425,10.025]],"fill":true},{"points":[[6.1,10.3],[9.75,10.3],[9.75,10.025],[6.1,10.025]],"fill":true},{"points":[[10.75,10.3],[14.4,10.3],[14.4,10.025],[10.75,10.025]],"fill":true},{"points":[[7.25,4.3],[8.6,4.3],[8.6,3.325],[7.25,3.325]],"fill":true},{"points":[[11.9,2.35],[13.25,2.35],[13.25,1.375],[11.9,1.375]],"fill":true}],"segments":[{"from":[3.25,10.025],"to":[3.25,9.85]},{"from":[3.25,9.85],"to":[3.825,9.747]},{"from":[3.825,9.747],"to":[2.675,9.543]},{"from":[2.675,9.543],"to":[3.825,9.338]},{"from":[3.825,9.338],"to":[2.675,9.133]},{"from":[2.675,9.133],"to":[3.825,8.928]},{"from":[3.825,8.928],"to":[2.675,8.723]},{"from":[2.675,8.723],"to":[3.825,8.518]},{"from":[3.825,8.518],"to":[2.675,8.312]},{"from":[2.675,8.312],"to":[3.825,8.107]},{"from":[3.825,8.107],"to":[2.675,7.903]},{"from":[2.675,7.903],"to":[3.825,7.697]},{"from":[3.825,7.697],"to":[2.675,7.492]},{"from":[2.675,7.492],"to":[3.825,7.287]},{"from":[3.825,7.287],"to":[2.675,7.083]},{"from":[2.675,7.083],"to":[3.825,6.878]},{"from":[3.825,6.878],"to":[2.675,6.672]},{"from":[2.675,6.672],"to":[3.825,6.468]},{"from":[3.825,6.468],"to":[2.675,6.263]},{"from":[2.675,6.263],"to":[3.825,6.058]},{"from":[3.825,6.058],"to":[2.675,5.853]},{"from":[2.675,5.853],"to":[3.25,5.75]},{"from":[3.25,5.75],"to":[3.25,5.475]},{"from":[7.925,10.025],"to":[7.925,9.85]},{"from":[7.925,9.85],"to":[8.5,9.719]},{"from":[8.5,9.719],"to":[7.35,9.456]},{"from":[7.35,9.456],"to":[8.5,9.194]},{"from":[8.5,9.194],"to":[7.35,8.931]},{"from":[7.35,8.931],"to":[8.5,8.669]},{"from":[8.5,8.669],"to":[7.35,8.406]},{"from":[7.35,8.406],"to":[8.5,8.144]},{"from":[8.5,8.144],"to":[7.35,7.881]},{"from":[7.35,7.881],"to":[8.5,7.619]},{"from":[8.5,7.619],"to":[7.35,7.356]},{"from":[7.35,7.356],"to":[8.5,7.094]},{"from":[8.5,7.094],"to":[7.35,6.831]},{"from":[7.35,6.831],"to":[8.5,6.569]},{"from":[8.5,6.569],"to":[7.35,6.306]},{"from":[7.35,6.306],"to":[8.5,6.044]},{"from":[8.5,6.044],"to":[7.35,5.781]},{"from":[7.35,5.781],"to":[8.5,5.519]},{"from":[8.5,5.519],"to":[7.35,5.256]},{"from":[7.35,5.256],"to":[8.5,4.994]},{"from":[8.5,4.994],"to":[7.35,4.731]},{"from":[7.35,4.731],"to":[7.925,4.6]},{"from":[7.925,4.6],"to":[7.925,4.3]},{"from":[12.575,10.025],"to":[12.575,9.85]},{"from":[12.575,9.85],"to":[13.15,9.67]},{"from":[13.15,9.67],"to":[12,9.31]},{"from":[12,9.31],"to":[13.15,8.95]},{"from":[13.15,8.95],"to":[12,8.59]},{"from":[12,8.59],"to":[13.15,8.23]},{"from":[13.15,8.23],"to":[12,7.87]},{"from":[12,7.87],"to":[13.15,7.51]},{"from":[13.15,7.51],"to":[12,7.15]},{"from":[12,7.15],"to":[13.15,6.79]},{"from":[13.15,6.79],"to":[12,6.43]},{"from":[12,6.43],"to":[13.15,6.07]},{"from":[13.15,6.07],"to":[12,5.71]},{"from":[12,5.71],"to":[13.15,5.35]},{"from":[13.15,5.35],"to":[12,4.99]},{"from":[12,4.99],"to":[13.15,4.63]},{"from":[13.15,4.63],"to":[12,4.27]},{"from":[12,4.27],"to":[13.15,3.91]},{"from":[13.15,3.91],"to":[12,3.55]},{"from":[12,3.55],"to":[13.15,3.19]},{"from":[13.15,3.19],"to":[12,2.83]},{"from":[12,2.83],"to":[12.575,2.65]},{"from":[12.575,2.65],"to":[12.575,2.35]},{"from":[4.35,10.025],"to":[4.35,5.475],"arrow":"both"},{"from":[9.1,10.025],"to":[9.1,5.475],"arrow":"both"},{"from":[9.1,5.475],"to":[9.1,4.3],"arrow":"both"},{"from":[14.05,10.025],"to":[14.05,4.3],"arrow":"both"},{"from":[14.05,4.3],"to":[14.05,2.35],"arrow":"both"},{"from":[3.25,5.475],"to":[9.65,5.475],"dashed":true},{"from":[8.6,4.3],"to":[15.35,4.3],"dashed":true},{"from":[13.25,2.35],"to":[14.5,2.35],"dashed":true}],"texts":[{"at":[4.55,7.625],"text":"L","italic":true},{"at":[9.3,7.625],"text":"L","italic":true},{"at":[9.3,4.75],"text":"s","italic":true},{"at":[14.25,7.05],"text":"L + s","italic":true},{"at":[14.25,3.175],"text":"x","italic":true},{"at":[15.55,4.175],"text":"x = 0","italic":true},{"at":[7.925,3.675],"text":"m","anchor":"middle","italic":true},{"at":[12.575,1.725],"text":"m","anchor":"middle","italic":true},{"at":[3.25,4.75],"text":"natural position","anchor":"middle"},{"at":[3.25,4.2],"text":"of spring","anchor":"middle"},{"at":[7.925,2.675],"text":"equilibrium:","anchor":"middle"},{"at":[7.925,2.125],"text":"mg = ks","anchor":"middle","italic":true},{"at":[12.575,0.725],"text":"in motion","anchor":"middle"},{"at":[3.25,-0.125],"text":"(a)","anchor":"middle"},{"at":[7.925,-0.125],"text":"(b)","anchor":"middle"},{"at":[12.575,-0.125],"text":"(c)","anchor":"middle"}]}
 {{< /apfigure >}}
 
 *A spring in its natural position (a), at equilibrium with a mass $m$ attached (b), and in oscillatory motion (c).*
@@ -130,11 +130,11 @@ $$A=\sqrt{c_1^2+c_2^2}.$$
 
 Now, to find $\phi,$ go back to the equations for $c_1$ and $c_2,$ but this time, divide the first equation by the second equation to get
 
-$$\begin{aligned}\tfrac{c_1}{c_2}&=\tfrac{A\sin\phi}{A\cos\phi}\\[4pt]&=\tan\phi.\end{aligned}$$
+$$\begin{aligned}\frac{c_1}{c_2}&=\frac{A\sin\phi}{A\cos\phi}\\[8pt]&=\tan\phi.\end{aligned}$$
 
 Then,
 
-$$\tan\phi=\tfrac{c_1}{c_2}.$$
+$$\tan\phi=\frac{c_1}{c_2}.$$
 
 We summarize this finding in the following theorem.
 
@@ -168,7 +168,7 @@ $$A=\sqrt{c_1^2+c_2^2}=\sqrt{2^2+1^2}=\sqrt{5}$$
 
 and
 
-$$\tan\phi=\tfrac{c_1}{c_2}=\tfrac{2}{1}=2.$$
+$$\tan\phi=\frac{c_1}{c_2}=\tfrac{2}{1}=2.$$
 
 Note that both $c_1$ and $c_2$ are positive, so $\phi$ is in the first quadrant. Thus,
 
@@ -186,7 +186,7 @@ $$A=\sqrt{c_1^2+c_2^2}=\sqrt{3^2+2^2}=\sqrt{13}$$
 
 and
 
-$$\tan\phi=\tfrac{c_1}{c_2}=\tfrac{3}{-2}=-\tfrac{3}{2}.$$
+$$\tan\phi=\frac{c_1}{c_2}=\frac{3}{-2}=-\tfrac{3}{2}.$$
 
 Note that $c_1$ is positive but $c_2$ is negative, so $\phi$ is in the second quadrant. Thus,
 
@@ -243,7 +243,7 @@ $$m\lambda^2+b\lambda+k=0.$$
 
 Applying the quadratic formula, we have
 
-$$\lambda=\tfrac{-b\pm\sqrt{b^2-4mk}}{2m}.$$
+$$\lambda=\frac{-b\pm\sqrt{b^2-4mk}}{2m}.$$
 
 Just as in [Second-Order Linear Equations](/math/calculus-volume-3/07-second-order-differential-equations/01-second-order-linear-equations/) we consider three cases, based on whether the characteristic equation has distinct real roots, a repeated real root, or complex conjugate roots.
 
@@ -436,7 +436,7 @@ $$x(t)=-\tfrac{3}{2}e^{-8t}+\tfrac{11}{6}e^{-12t}.$$
 c. The graph is shown in the following figure.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of x(t) = −3/2 e^(−8t) + 11/6 e^(−12t) for t from 0 to 1.6. It starts at one third on the vertical axis, falls steeply, and crosses the t-axis at about t = 0.05. It is lowest, at about −0.15, near t = 0.15, then rises and approaches the t-axis from below. From about t = 1 on it can hardly be told from the axis.","xMin":-0.12,"xMax":1.66,"yMin":-0.24,"yMax":0.44,"xUnit":360,"yUnit":600,"maxWidth":680,"grid":false,"tickLabels":true,"gridStep":0.1,"xTickStep":0.1,"yTickStep":0.05,"xLabel":"t","yLabel":"x","functions":[{"f":"-3/2*e^(-8t)+11/6*e^(-12t)","var":"t","from":0,"to":1.6,"arrows":false}],"texts":[{"at":[0.4,0.25],"text":"x(t) = -\\frac{3}{2}e^{-8t} + \\frac{11}{6}e^{-12t}","italic":true}]}
+{"ariaLabel":"The graph of x(t) = −3/2 e^(−8t) + 11/6 e^(−12t) for t from 0 to 1. It starts at one third on the vertical axis, falls steeply, and crosses the t-axis at about t = 0.05. It is lowest, at about −0.15, near t = 0.15, then rises and approaches the t-axis from below. At t = 1 it can hardly be told from the axis.","xMin":-0.12,"xMax":1.05,"yMin":-0.24,"yMax":0.44,"xUnit":540,"yUnit":600,"maxWidth":680,"grid":false,"tickLabels":true,"gridStep":0.1,"xTickStep":0.1,"yTickStep":0.05,"xLabel":"t","yLabel":"x","functions":[{"f":"-3/2*e^(-8t)+11/6*e^(-12t)","var":"t","from":0,"to":1,"arrows":false}],"texts":[{"at":[0.4,0.25],"text":"x(t) = -\\frac{3}{2}e^{-8t} + \\frac{11}{6}e^{-12t}","italic":true}]}
 {{< /apfigure >}}
 
 *Graph of the equation of motion over a time of one second.*
@@ -533,7 +533,9 @@ The frequency of the resulting motion, given by $f=\tfrac{1}{T}=\tfrac{\omega}{2
 1. Consider the differential equation $x''+x=0.$ Find the general solution. What is the natural frequency of the system?
 2. Now suppose this system is subjected to an external force given by $f(t)=5\cos t.$ Solve the initial-value problem $x''+x=5\cos t,$ $x(0)=0,$ $x'(0)=1.$
 3. Graph the solution. What happens to the behavior of the system over time?
-4. In the real world, there is always some damping. However, if the damping force is weak, and the external force is strong enough, real-world systems can still exhibit resonance. One of the most famous examples of resonance is the collapse of the Tacoma Narrows Bridge on November 7, 1940. The bridge had exhibited strange behavior ever since it was built. The roadway had a strange “bounce” to it. On the day it collapsed, a strong windstorm caused the roadway to twist and ripple violently. The bridge was unable to withstand these forces and it ultimately collapsed. Experts believe the windstorm exerted forces on the bridge that were very close to its natural frequency, and the resulting resonance ultimately shook the bridge apart.
+4. In the real world, there is always some damping. However, if the damping force is weak, and the external force is strong enough, real-world systems can still exhibit resonance. An example often given is the collapse of the Tacoma Narrows Bridge on November 7, 1940. The bridge had exhibited strange behavior ever since it was built. The roadway had a strange “bounce” to it. On the day it collapsed, a strong windstorm caused the roadway to twist and ripple violently. The bridge was unable to withstand these forces and it ultimately collapsed. For many years the collapse was explained by resonance: the wind was said to push on the bridge at a frequency very close to its natural frequency. Engineers now explain it by *aeroelastic flutter*, in which the twisting of the roadway itself draws energy from a steady wind, so that the twisting grows until the bridge fails.
+
+   *Source note:* The source gives resonance with the wind as the experts’ explanation. K. Y. Billah and R. H. Scanlan showed in the *American Journal of Physics* in 1991 that the bridge’s own motion, not a wind that matched its natural frequency, drove the twisting.
 
    This [website](http://www.openstax.org/l/20_TacomaNarrow) contains more information about the collapse of the Tacoma Narrows Bridge.
 
@@ -552,7 +554,7 @@ Kirchhoff’s voltage rule states that the sum of the voltage drops around any c
 
 We present the formulas below without further development. Those of you interested in the derivation of these formulas should consult a physics text. Using Faraday’s law and Lenz’s law, the voltage drop across an inductor can be shown to be proportional to the instantaneous rate of change of current, with proportionality constant $L.$ Thus,
 
-$$E_L=L\tfrac{dI}{dt}.$$
+$$E_L=L\frac{dI}{dt}.$$
 
 Next, according to Ohm’s law, the voltage drop across a resistor is proportional to the current passing through the resistor, with proportionality constant $R.$ Therefore,
 
@@ -560,15 +562,15 @@ $$E_R=RI.$$
 
 Last, the voltage drop across a capacitor is proportional to the charge, $q,$ on the capacitor, with proportionality constant $1/C.$ Thus,
 
-$$E_C=\tfrac{1}{C}q.$$
+$$E_C=\frac{1}{C}q.$$
 
 Adding these terms together, we get
 
-$$L\tfrac{dI}{dt}+RI+\tfrac{1}{C}q=E(t).$$
+$$L\frac{dI}{dt}+RI+\frac{1}{C}q=E(t).$$
 
-Noting that $I=(dq)/(dt),$ this becomes
+Noting that $I=\tfrac{dq}{dt},$ this becomes
 
-$$L\tfrac{d^2q}{dt^2}+R\tfrac{dq}{dt}+\tfrac{1}{C}q=E(t).$$
+$$L\frac{d^2q}{dt^2}+R\frac{dq}{dt}+\frac{1}{C}q=E(t).$$
 
 Mathematically, this system is analogous to the spring-mass systems we have been examining in this section.
 
@@ -586,7 +588,7 @@ Find the charge on the capacitor in an *RLC* series circuit where $L=5/3$ H, $R=
 
 We have
 
-$$\begin{aligned}L\tfrac{d^2q}{dt^2}+R\tfrac{dq}{dt}+\tfrac{1}{C}q&=E(t)\\[4pt]\tfrac{5}{3}\tfrac{d^2q}{dt^2}+10\tfrac{dq}{dt}+30q&=300\\[4pt]\tfrac{d^2q}{dt^2}+6\tfrac{dq}{dt}+18q&=180.\end{aligned}$$
+$$\begin{aligned}L\frac{d^2q}{dt^2}+R\frac{dq}{dt}+\frac{1}{C}q&=E(t)\\[8pt]\tfrac{5}{3}\frac{d^2q}{dt^2}+10\frac{dq}{dt}+30q&=300\\[8pt]\frac{d^2q}{dt^2}+6\frac{dq}{dt}+18q&=180.\end{aligned}$$
 
 The general solution to the complementary equation is
 
@@ -596,7 +598,7 @@ Assume a particular solution of the form $q_p=A,$ where $A$ is a constant. Using
 
 $$q(t)=e^{-3t}(c_1\cos(3t)+c_2\sin(3t))+10.$$
 
-Applying the initial conditions $q(0)=0$ and $I(0)=((dq)/(dt))(0)=9,$ we find $c_1=-10$ and $c_2=-7.$ So the charge on the capacitor is
+Applying the initial conditions $q(0)=0$ and $I(0)=q'(0)=9,$ we find $c_1=-10$ and $c_2=-7.$ So the charge on the capacitor is
 
 $$q(t)=-10e^{-3t}\cos(3t)-7e^{-3t}\sin(3t)+10.$$
 
@@ -623,7 +625,7 @@ Looking closely at this function, we see the first two terms will decay over tim
 - If $f(t)\ne0,$ the solution to the differential equation is the sum of a transient solution and a steady-state solution. The steady-state solution governs the long-term behavior of the system.
 - The charge on the capacitor in an *RLC* series circuit can also be modeled with a second-order constant-coefficient differential equation of the form
 
-  $$L\tfrac{d^2q}{dt^2}+R\tfrac{dq}{dt}+\tfrac{1}{C}q=E(t),$$
+  $$L\frac{d^2q}{dt^2}+R\frac{dq}{dt}+\frac{1}{C}q=E(t),$$
 
   where $L$ is the inductance, $R$ is the resistance, $C$ is the capacitance, and $E(t)$ is the voltage source.
 
@@ -635,7 +637,7 @@ Looking closely at this function, we see the first two terms will decay over tim
 | **Solution for simple harmonic motion** | $x(t)=c_1\cos(\omega t)+c_2\sin(\omega t)$ |
 | **Alternative form of solution for SHM** | $x(t)=A\sin(\omega t+\phi)$ |
 | **Forced harmonic motion** | $mx''+bx'+kx=f(t)$ |
-| **Charge in a *RLC* series circuit** | $L\tfrac{d^2q}{dt^2}+R\tfrac{dq}{dt}+\tfrac{1}{C}q=E(t)$ |
+| **Charge in an *RLC* series circuit** | $L\tfrac{d^2q}{dt^2}+R\tfrac{dq}{dt}+\tfrac{1}{C}q=E(t)$ |
 
 ## Key terms
 
@@ -791,4 +793,4 @@ below
 
 ---
 
-<small>This section is adapted from [Calculus Volume 3, Section 7.3: Applications](https://openstax.org/books/calculus-volume-3/pages/7-3-applications) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). Changes: The source figures are recreated as apfigure specs in one color. The curves of damped motion and of simple harmonic motion with a phase shift, which the source draws without a formula, are formulas fitted to its drawings, and each source figure with two graphs is drawn as two figures, one under another. The empty space above and below some curves is shorter than in the source. The springs are drawn as zigzags with the same number of turns before and after they stretch or shrink, the dashpot is drawn flat and without shading, and the long arrow beside the third spring has the weight of the others. In the example on a motorcycle’s suspension, the sign of the initial velocity and the equation of motion in part b. are corrected, the reason for the sign is given, and the graph is drawn from the corrected equation on a window that fits it, with a note in place. In the diagram of the lander, the length $L$ ends at the landing surface, where the spring ends; the source’s arrow runs on through the surface. The photographs of a shock absorber and of a lander are omitted, with the photo credits. Theorem and equation numbers are dropped, and cross-references to numbered figures are reworded to point to them; two that pointed to the drawing of the motorcycle’s spring now point to the circuit. In the example on a phase shift, the quadrant and the value of $\phi$ in part b. are corrected, with a note in place. A period inside a sentence and a stray dash are removed, parentheses are added in one limit, and the initial current in the example with a circuit is written $I(0)$ where the source writes $i(0).$ The two Student Projects are kept as reading and discussion, without graded questions. Each checkpoint is an interactive component: a checkpoint that asks for more than one thing is asked in parts, each with the data in its own question, and the one on a phase shift asks for the amplitude, the phase shift, and the frequency in place of the whole expression. The source’s frequencies are asked as exact values. Selected end-of-section exercises are adapted into interactive practice, in parts in the same way. Two answers to the exercise with a spring stretched 61.25 cm and the answer to the exercise with an external force of $8\sin(4t)$ lb are corrected, each with a note in place, and the second of these exercises says that the mass is released from rest. The instructions to sketch or graph a solution are dropped, the block’s time is asked after it is released, and the exercise on a circuit with $E(t)=12\sin10t$ is placed with forced motion. Instructions on the form, the unit, and the positive direction of an answer, hints for the practice exercises, a sentence in two checkpoint hints on the terms that tend to $0,$ and two sentences on typing an answer are added.</small>
+<small>This section is adapted from [Calculus Volume 3, Section 7.3: Applications](https://openstax.org/books/calculus-volume-3/pages/7-3-applications) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). Changes: The source figures are recreated as apfigure specs in one color. The curves of damped motion and of simple harmonic motion with a phase shift, which the source draws without a formula, are formulas fitted to its drawings, and each source figure with two graphs is drawn as two figures, one under another. The empty space above and below some curves is shorter than in the source. The springs are drawn as zigzags with the same number of turns before and after they stretch or shrink, the dashpot is drawn flat and without shading, and the long arrow beside the third spring, which has no label and measures the sum of the two beside it, is left out. In the example on a motorcycle’s suspension, the sign of the initial velocity and the equation of motion in part b. are corrected, the reason for the sign is given, and the graph is drawn from the corrected equation, over the one second that its caption names, on a window that fits it, with a note in place. In the diagram of the lander, the length $L$ ends at the landing surface, where the spring ends; the source’s arrow runs on through the surface. The photographs of a shock absorber and of a lander are omitted, with the photo credits. Theorem and equation numbers are dropped, and cross-references to numbered figures are reworded to point to them; two that pointed to the drawing of the motorcycle’s spring now point to the circuit. In the example on a phase shift, the quadrant and the value of $\phi$ in part b. are corrected, with a note in place. A period inside a sentence and a stray dash are removed, parentheses are added in one limit, and the initial current in the example with a circuit is written $I(0)$ where the source writes $i(0).$ The two Student Projects are kept as reading and discussion, without graded questions; in the second, the account of the collapse of the Tacoma Narrows Bridge is corrected, with a note in place. An article in the key equations is corrected. Each checkpoint is an interactive component: a checkpoint that asks for more than one thing is asked in parts, each with the data in its own question, and the one on a phase shift asks for the amplitude, the phase shift, and the frequency in place of the whole expression. The source’s frequencies are asked as exact values. Selected end-of-section exercises are adapted into interactive practice, in parts in the same way. Two answers to the exercise with a spring stretched 61.25 cm and the answer to the exercise with an external force of $8\sin(4t)$ lb are corrected, each with a note in place, and the second of these exercises says that the mass is released from rest. The instructions to sketch or graph a solution are dropped, the block’s time is asked after it is released, and the exercise on a circuit with $E(t)=12\sin10t$ is placed with forced motion. Instructions on the form, the unit, and the positive direction of an answer, hints for the practice exercises, a sentence in two checkpoint hints on the terms that tend to $0,$ and two sentences on typing an answer are added.</small>

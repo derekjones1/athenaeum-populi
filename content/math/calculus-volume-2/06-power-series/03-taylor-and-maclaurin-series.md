@@ -14,7 +14,7 @@ weight: 3
 - Estimate the remainder for a Taylor series approximation of a given function.
 {{< /callout >}}
 
-In the previous two sections we discussed how to find power series representations for certain types of functions––specifically, functions related to geometric series. Here we discuss power series representations for other types of functions. In particular, we address the following questions: Which functions can be represented by power series and how do we find such representations? If we can find a power series representation for a particular function $f$ and the series converges on some interval, how do we prove that the series actually converges to $f?$
+In the previous two sections we discussed how to find power series representations for certain types of functions—specifically, functions related to geometric series. Here we discuss power series representations for other types of functions. In particular, we address the following questions: Which functions can be represented by power series and how do we find such representations? If we can find a power series representation for a particular function $f$ and the series converges on some interval, how do we prove that the series actually converges to $f?$
 
 ## Overview of Taylor/Maclaurin Series
 
@@ -79,7 +79,9 @@ This power series for $f$ is known as the Taylor series for $f$ at $a.$ If $a=0,
 {{< callout type="info" >}}
 **Definition.** If $f$ has derivatives of all orders at $x=a,$ then the **Taylor series** for the function $f$ at $a$ is
 
-$$\sum_{n=0}^{\infty}\tfrac{f^{(n)}(a)}{n!}(x-a)^n=f(a)+f'(a)(x-a)+\tfrac{f''(a)}{2!}(x-a)^2+\cdots+\tfrac{f^{(n)}(a)}{n!}(x-a)^n+\cdots.$$
+$$
+\begin{aligned}\sum_{n=0}^{\infty}\tfrac{f^{(n)}(a)}{n!}(x-a)^n&=f(a)+f'(a)(x-a)+\tfrac{f''(a)}{2!}(x-a)^2+\cdots\\[4pt]&\quad+\tfrac{f^{(n)}(a)}{n!}(x-a)^n+\cdots.\end{aligned}
+$$
 
 The Taylor series for $f$ at $0$ is known as the **Maclaurin series** for $f.$
 {{< /callout >}}
@@ -116,7 +118,9 @@ respectively. These partial sums are known as the 0th, 1st, 2nd, and 3rd Taylor 
 {{< callout type="info" >}}
 **Definition.** If $f$ has $n$ derivatives at $x=a,$ then the $n$th Taylor polynomial for $f$ at $a$ is
 
-$$p_n(x)=f(a)+f'(a)(x-a)+\tfrac{f''(a)}{2!}(x-a)^2+\tfrac{f'''(a)}{3!}(x-a)^3+\cdots+\tfrac{f^{(n)}(a)}{n!}(x-a)^n.$$
+$$
+\begin{aligned}p_n(x)&=f(a)+f'(a)(x-a)+\tfrac{f''(a)}{2!}(x-a)^2\\[4pt]&\quad+\tfrac{f'''(a)}{3!}(x-a)^3+\cdots+\tfrac{f^{(n)}(a)}{n!}(x-a)^n.\end{aligned}
+$$
 
 The $n$th Taylor polynomial for $f$ at $0$ is known as the $n$th Maclaurin polynomial for $f.$
 {{< /callout >}}
@@ -152,7 +156,7 @@ p_3(x) &=& f(1)+f'(1)(x-1)+\tfrac{f''(1)}{2}(x-1)^2+\tfrac{f'''(1)}{3!}(x-1)^3 \
 \end{array}
 $$
 
-The graphs of $y=f(x)$ and the first three Taylor polynomials are shown below.
+The graphs of $y=f(x)$ and the Taylor polynomials $p_0,p_1,p_2$ and $p_3$ are shown below.
 
 {{< apfigure kind="graph" >}}
 {"ariaLabel":"Five graphs that meet at (1, 0). The curve f(x) = ln(x) rises from about (0.14, −2) to about (4, 1.39). The line p₀(x) = 0 runs along the x-axis from −1 to 4. The line p₁(x) = x − 1 rises from (−1, −2) to (3, 2). The parabola p₂ rises from about (−0.24, −2) to its highest point (2, 0.5), crosses the x-axis again at 3, and falls to (4, −1.5). The cubic p₃ rises from about (−0.05, −2) to about (2.75, 2). Near x = 1 the curves lie very close together.","xMin":-1.2,"xMax":4.4,"yMin":-2.2,"yMax":2.3,"unit":76,"grid":false,"tickLabels":true,"yTickOffset":16,"xTickStep":0.5,"yTickStep":0.5,"xBareTicks":[-0.5,0.5,1.5,2.5,3.5],"yBareTicks":[-1.5,-0.5,0.5,1.5],"segments":[{"from":[-1,0],"to":[4,0]},{"from":[-1,-2],"to":[3,2]}],"curves":[{"kind":"log","from":0.13534,"to":4,"arrows":false}],"quadratics":[{"a":-0.5,"b":2,"c":-1.5,"from":-0.23607,"to":4,"arrows":false}],"cubics":[{"a":0.3333333333,"b":-1.5,"c":3,"d":-1.8333333333,"from":-0.0545,"to":2.7475,"arrows":false}],"texts":[{"at":[0.3,2.12],"text":"p₃(x) = (x − 1) − ½(x − 1)² + ⅓(x − 1)³","italic":true},{"at":[2.82,1.6],"text":"p₁(x) = x − 1","italic":true},{"at":[3.3,0.98],"text":"f(x) = ln(x)","italic":true},{"at":[3.2,0.17],"text":"p₀(x) = 0","italic":true},{"at":[0.8,-1.75],"text":"p₂(x) = (x − 1) − ½(x − 1)²","italic":true}]}
@@ -200,10 +204,10 @@ p_n(x) &=& f(0)+f'(0)x+\tfrac{f''(0)}{2}x^2+\tfrac{f'''(0)}{3!}x^3+\cdots+\tfrac
 \end{array}
 $$
 
-The function and the first three Maclaurin polynomials are shown below.
+The function and the Maclaurin polynomials $p_0,p_1,p_2$ and $p_3$ are shown below.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Five graphs that meet at (0, 1). The curve f(x) = eˣ rises from just above the x-axis at x = −4 to about (1.61, 5). The line p₀ is horizontal at height 1 from x = −4 to 6. The line p₁ rises from (−3, −2) to (4, 5). The parabola p₂ falls from (−4, 5) to its lowest point (−1, 0.5) and rises to (2, 5). The cubic p₃ rises from (−3, −2), crosses the x-axis near −1.6, and reaches height 5 near x = 1.71. Near x = 0 the curves lie very close together.","xMin":-4.5,"xMax":6.5,"yMin":-2.5,"yMax":5.4,"unit":50,"grid":false,"tickLabels":true,"xTickOffset":15,"segments":[{"from":[-4,1],"to":[6,1]},{"from":[-3,-2],"to":[4,5]}],"curves":[{"kind":"exp","from":-4,"to":1.60944,"arrows":false}],"quadratics":[{"a":0.5,"b":1,"c":1,"from":-4,"to":2,"arrows":false}],"cubics":[{"a":0.1666666667,"b":0.5,"c":1,"d":1,"from":-3,"to":1.7087,"arrows":false}],"texts":[{"at":[0.62,5.25],"text":"f(x) = eˣ","italic":true},{"at":[-3.85,-1.35],"text":"p₃(x)","italic":true},{"at":[2.1,4.4],"text":"p₂(x)","italic":true},{"at":[3.45,3.9],"text":"p₁(x)","italic":true},{"at":[3.1,1.35],"text":"p₀(x)","italic":true}]}
+{"ariaLabel":"Five graphs that meet at (0, 1). The curve f(x) = eˣ rises from just above the x-axis at x = −4 to about (1.61, 5). The line p₀ is horizontal at height 1 from x = −4 to 6. The line p₁ rises from (−3, −2) to (4, 5). The parabola p₂ falls from (−4, 5) to its lowest point (−1, 0.5) and rises to (2, 5). The cubic p₃ rises from (−3, −2), crosses the x-axis near −1.6, and reaches height 5 near x = 1.71. Near x = 0 the curves lie very close together.","xMin":-4.5,"xMax":6.5,"yMin":-2.5,"yMax":5.4,"unit":50,"grid":false,"tickLabels":true,"xBareTicks":[-2],"xTickSides":[{"at":-1,"side":"se"}],"yTickSides":[{"at":1,"side":"nw"}],"segments":[{"from":[-4,1],"to":[6,1]},{"from":[-3,-2],"to":[4,5]}],"curves":[{"kind":"exp","from":-4,"to":1.60944,"arrows":false}],"quadratics":[{"a":0.5,"b":1,"c":1,"from":-4,"to":2,"arrows":false}],"cubics":[{"a":0.1666666667,"b":0.5,"c":1,"d":1,"from":-3,"to":1.7087,"arrows":false}],"texts":[{"at":[0.62,5.25],"text":"f(x) = eˣ","italic":true},{"at":[-3.85,-1.35],"text":"p₃(x)","italic":true},{"at":[2.1,4.4],"text":"p₂(x)","italic":true},{"at":[3.45,3.9],"text":"p₁(x)","italic":true},{"at":[3.1,1.35],"text":"p₀(x)","italic":true}]}
 {{< /apfigure >}}
 
 *The graph shows the function $y=e^x$ and the Maclaurin polynomials $p_0,p_1,p_2$ and $p_3.$*
@@ -295,7 +299,7 @@ $$
 Graphs of the function and the Maclaurin polynomials appear below.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Four graphs that pass through (0, 1). The curve f(x) = cos(x) runs from x = −4 to 6, with low points near (−3.14, −1) and (3.14, −1). The line p₀ is horizontal at height 1 from x = −4 to 6. The parabola p₂ opens downward from its highest point (0, 1) to about (−2.83, −3) and (2.83, −3). The curve p₄ falls on each side of (0, 1) to low points near (−2.45, −0.5) and (2.45, −0.5), then rises to about (−4, 3.67) and (4, 3.67).","xMin":-4.5,"xMax":6.5,"yMin":-3.5,"yMax":4.4,"unit":50,"grid":false,"tickLabels":"y","xTickOffset":14,"xMarks":[{"at":-4,"label":"-4","italic":false,"side":"above"},{"at":-3,"label":"-3","italic":false},{"at":-2,"label":"-2","italic":false,"side":"above"},{"at":-1,"label":"-1","italic":false},{"at":1,"label":"1","italic":false},{"at":2,"label":"2","italic":false,"side":"above"},{"at":3,"label":"3","italic":false},{"at":4,"label":"4","italic":false,"side":"above"},{"at":5,"label":"5","italic":false},{"at":6,"label":"6","italic":false}],"segments":[{"from":[-4,1],"to":[6,1]}],"curves":[{"kind":"cosine","from":-4,"to":6,"arrows":false}],"quadratics":[{"a":-0.5,"c":1,"from":-2.8284,"to":2.8284,"arrows":false}],"polynomials":[{"coeffs":[1,0,-0.5,0,0.0416666667],"from":-4,"to":4,"arrows":false}],"texts":[{"at":[2.7,3.7],"text":"p₄(x)","italic":true},{"at":[5,1.4],"text":"p₀(x)","italic":true},{"at":[2.95,-2.7],"text":"p₂(x)","italic":true},{"at":[3.2,-1.45],"text":"f(x) = cos(x)","italic":true}]}
+{"ariaLabel":"Four graphs that pass through (0, 1). The curve f(x) = cos(x) runs from x = −4 to 6, with low points near (−3.14, −1) and (3.14, −1). The line p₀ is horizontal at height 1 from x = −4 to 6. The parabola p₂ opens downward from its highest point (0, 1) to about (−2.83, −3) and (2.83, −3). The curve p₄ falls on each side of (0, 1) to low points near (−2.45, −0.5) and (2.45, −0.5), then rises to about (−4, 3.67) and (4, 3.67).","xMin":-4.5,"xMax":6.5,"yMin":-3.5,"yMax":4.4,"unit":50,"grid":false,"tickLabels":true,"xTickSides":[{"at":-3,"side":"sw"},{"at":3,"side":"se"}],"yTickSides":[{"at":1,"side":"nw"}],"segments":[{"from":[-4,1],"to":[6,1]}],"curves":[{"kind":"cosine","from":-4,"to":6,"arrows":false}],"quadratics":[{"a":-0.5,"c":1,"from":-2.8284,"to":2.8284,"arrows":false}],"polynomials":[{"coeffs":[1,0,-0.5,0,0.0416666667],"from":-4,"to":4,"arrows":false}],"texts":[{"at":[2.7,3.7],"text":"p₄(x)","italic":true},{"at":[5,1.4],"text":"p₀(x)","italic":true},{"at":[2.95,-2.7],"text":"p₂(x)","italic":true},{"at":[3.2,-1.45],"text":"f(x) = cos(x)","italic":true}]}
 {{< /apfigure >}}
 
 *The function $y=\cos x$ and the Maclaurin polynomials $p_0,p_2$ and $p_4$ are plotted on this graph.*
@@ -375,13 +379,16 @@ for all $x$ in $I.$
 
 Fix a point $x\in I$ and introduce the function $g$ such that
 
-$$g(t)=f(x)-f(t)-f'(t)(x-t)-\tfrac{f''(t)}{2!}(x-t)^2-\cdots-\tfrac{f^{(n)}(t)}{n!}(x-t)^n-R_n(x)\tfrac{(x-t)^{n+1}}{(x-a)^{n+1}}.$$
+$$
+\begin{aligned}g(t)&=f(x)-f(t)-f'(t)(x-t)-\tfrac{f''(t)}{2!}(x-t)^2-\cdots\\[4pt]&\quad-\tfrac{f^{(n)}(t)}{n!}(x-t)^n-R_n(x)\tfrac{(x-t)^{n+1}}{(x-a)^{n+1}}.\end{aligned}
+$$
 
 We claim that $g$ satisfies the criteria of Rolle’s theorem. Since $f,f',\ldots,f^{(n)}$ are differentiable and the other factors are polynomials (in $t$), $g$ is a differentiable function. Also, $g$ is zero at $t=a$ and $t=x$ because
 
 $$
 \begin{array}{rcl}
-g(a) &=& f(x)-f(a)-f'(a)(x-a)-\tfrac{f''(a)}{2!}(x-a)^2-\cdots-\tfrac{f^{(n)}(a)}{n!}(x-a)^n-R_n(x) \\[4pt]
+g(a) &=& f(x)-f(a)-f'(a)(x-a)-\tfrac{f''(a)}{2!}(x-a)^2-\cdots \\[4pt]
+ &&\quad{}-\tfrac{f^{(n)}(a)}{n!}(x-a)^n-R_n(x) \\[4pt]
  &=& f(x)-p_n(x)-R_n(x) \\[4pt]
  &=& 0, \\[4pt]
 g(x) &=& f(x)-f(x)-0-\cdots-0 \\[4pt]
@@ -481,7 +488,7 @@ c. By Taylor’s theorem with remainder, there exists a $c$ in the interval $(8,
 
 $$R_1(11)=\tfrac{f''(c)}{2!}(11-8)^2.$$
 
-We do not know the exact value of $c,$ so we find an upper bound on $R_1(11)$ by determining the maximum value of $f''$ on the interval $(8,11).$ Since $f''(x)=-\tfrac{2}{9x^{5/3}},$ the largest value for $|f''(x)|$ on that interval occurs at $x=8.$ Using the fact that $f''(8)=-\tfrac{1}{144},$ we obtain
+We do not know the exact value of $c,$ so we find an upper bound on $|R_1(11)|$ by determining the maximum value of $|f''|$ on the interval $[8,11].$ Since $f''(x)=-\tfrac{2}{9x^{5/3}},$ the largest value for $|f''(x)|$ on that interval occurs at $x=8.$ Using the fact that $f''(8)=-\tfrac{1}{144},$ we obtain
 
 $$|R_1(11)|\le\tfrac{1}{144\cdot2!}(11-8)^2=0.03125.$$
 
@@ -489,11 +496,11 @@ Similarly, to estimate $R_2(11),$ we use the fact that
 
 $$R_2(11)=\tfrac{f'''(c)}{3!}(11-8)^3.$$
 
-Since $f'''(x)=\tfrac{10}{27x^{8/3}},$ the maximum value of $f'''$ on the interval $(8,11)$ is $f'''(8)\approx0.0014468.$ Therefore, we have
+Since $f'''(x)=\tfrac{10}{27x^{8/3}},$ the maximum value of $f'''$ on the interval $[8,11]$ is $f'''(8)\approx0.0014468.$ Therefore, we have
 
 $$|R_2(11)|\le\tfrac{0.0014468}{3!}(11-8)^3\approx0.0065104.$$
 
-*Source note:* in the last line the source prints $0.0011468$ for the value of $f'''(8)$ it has just found; its final bound is the one that $0.0014468$ gives.
+*Source note:* for the first bound, the source asks for the maximum of $f''$ itself, which is negative here; the bound needs the maximum of $|f''|,$ the value the next sentence uses. In the last line the source prints $0.0011468$ for the value of $f'''(8)$ it has just found; its final bound is the one that $0.0014468$ gives.
 
 {{< fillin
   question="Find the first and second Taylor polynomials for $f(x)=\sqrt{x}$ at $x=4.$ Enter $p_2(x).$"
@@ -563,7 +570,9 @@ b. We need to find the values of $x$ such that
 
 $$\tfrac{1}{7!}|x|^7\le0.0001.$$
 
-Solving this inequality for $x,$ we have that the fifth Maclaurin polynomial gives an estimate to within $0.0001$ as long as $|x|<0.907.$
+Solving this inequality for $x,$ we have that the fifth Maclaurin polynomial gives an estimate to within $0.0001$ as long as $|x|\le0.906.$
+
+*Source note:* the source prints $|x|<0.907.$ The inequality gives $|x|\le(0.504)^{1/7}=0.90676\ldots,$ and a limit of this kind is rounded down.
 
 {{< fillin
   question="Use the fourth Maclaurin polynomial for $\cos x$ to approximate $\cos\left(\tfrac{\pi}{12}\right).$ Enter the value the polynomial gives. Round to seven decimal places."
@@ -770,15 +779,17 @@ In this project, we use the Maclaurin polynomials for $e^x$ to prove that $e$ is
 
 | | |
 | :--- | :--- |
-| **Taylor series for the function $f$ at the point $x=a$** | $\sum_{n=0}^{\infty}\tfrac{f^{(n)}(a)}{n!}(x-a)^n=f(a)+f'(a)(x-a)+\tfrac{f''(a)}{2!}(x-a)^2+\cdots+\tfrac{f^{(n)}(a)}{n!}(x-a)^n+\cdots$ |
+| **Taylor series for the function $f$ at the point $x=a$** | $\begin{aligned}&\sum_{n=0}^{\infty}\tfrac{f^{(n)}(a)}{n!}(x-a)^n\\[4pt]&\quad=f(a)+f'(a)(x-a)+\tfrac{f''(a)}{2!}(x-a)^2\\[4pt]&\qquad+\cdots+\tfrac{f^{(n)}(a)}{n!}(x-a)^n+\cdots\end{aligned}$ |
 
 ## Key terms
 
 - **Maclaurin polynomial** — a Taylor polynomial centered at $0;$ the $n$th Taylor polynomial for $f$ at $0$ is the $n$th Maclaurin polynomial for $f$
 - **Maclaurin series** — a Taylor series for a function $f$ at $x=0$ is known as a Maclaurin series for $f$
 - **Taylor polynomials** — the $n$th Taylor polynomial for $f$ at $x=a$ is $p_n(x)=f(a)+f'(a)(x-a)+\tfrac{f''(a)}{2!}(x-a)^2+\cdots+\tfrac{f^{(n)}(a)}{n!}(x-a)^n$
-- **Taylor series** — a power series at $a$ that converges to a function $f$ on some open interval containing $a$
+- **Taylor series** — for a function $f$ with derivatives of all orders at $x=a,$ the power series $\sum_{n=0}^{\infty}\tfrac{f^{(n)}(a)}{n!}(x-a)^n$
 - **Taylor’s theorem with remainder** — for a function $f$ and the $n$th Taylor polynomial for $f$ at $x=a,$ the remainder $R_n(x)=f(x)-p_n(x)$ satisfies $R_n(x)=\tfrac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$ for some $c$ between $x$ and $a;$ if there exists an interval $I$ containing $a$ and a real number $M$ such that $|f^{(n+1)}(x)|\le M$ for all $x$ in $I,$ then $|R_n(x)|\le\tfrac{M}{(n+1)!}|x-a|^{n+1}$
+
+*Source note:* the source’s entry for Taylor series asks that the series converge to $f$ on an open interval. The definition in this section asks only for the derivatives, and whether the series converges to $f$ is a separate question.
 
 ## Practice
 
@@ -1036,4 +1047,4 @@ In the following exercises, the maximum of the right-hand side of the remainder 
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 6.3: Taylor and Maclaurin Series](https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Every source graph is recreated as an apfigure spec on a window equal or close to the source window, and cross-references to numbered equations, figures, examples, and theorems are reworded to point to them in place or by name. The third Maclaurin polynomial of $e^x$ and the fifth of $\sin x$ are drawn from their formulas, which the source’s curves do not follow. In the example on finding Maclaurin polynomials, the missing $(0)$ in the pattern for the cosine’s derivatives is supplied and the letter in “for $m\ge0$” is matched to the formula; the misspelling “utilty” in the same example is corrected. The number of derivatives required in the paragraph before Taylor’s theorem is corrected. In the proof, the reason that $g$ is differentiable is corrected, and so are two signs in the first line for $g(a).$ In the example on linear and quadratic approximations, a misprinted digit in the last line is corrected. In the example on approximating $\sin x,$ the reference for the remainder formula is to Taylor’s theorem with remainder, where the source points to the theorem on uniqueness. Each checkpoint is an interactive component. The checkpoints that ask for several polynomials ask for the one of highest degree, and the checkpoint on $\sqrt{x}$ asks for the estimate and the error bound from the second polynomial only; the others are shown with the answers. The checkpoint on $\cos\left(\tfrac{\pi}{12}\right)$ asks for more decimal places than the source prints, enough to tell the polynomial’s value from the cosine’s. The answer to the checkpoint on $\tfrac{1}{2x}$ is corrected, and its hint, which has the same error and gives the coefficients, is replaced. The checkpoint on the Maclaurin series for $\cos x$ asks for the series and then for the two arguments as a self-check. The student project is not graded. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped. Where the function is itself a polynomial, the exercises ask for the coefficients. The exercises that check a given $n$ in the remainder estimate ask for the value of the polynomial, or for $\ln(2)$ the bound, and not for the check itself. The exercises on the smallest $n$ write out the inequality that defines it, and ask also for the bound at that $n,$ which the source states in its answers. The exercises that name a series as a value of a Maclaurin series state the function and the value of $x,$ which the source leaves to be found. The exercise on $\cos^2x-(C_4(x))^2$ asks only for the remainder estimate, not the plot or the comparison, and names $M.$ The exercise on Newton’s method asks for the positive solutions, to more places than the source prints; its two explanations are not asked. The exercises on the largest $R$ add the instruction to round down and do not ask for the plot. The starting index of the sum in the instruction for the limit exercises is corrected. The formula for the $n$th Maclaurin polynomial of $\tfrac{1}{1+x},$ and the Taylor series of one exercise, are asked as choices among sums, and rounding instructions are added. The objective on the meaning of Taylor’s theorem, which has no exercise of its own, takes two items written for this page.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 6.3: Taylor and Maclaurin Series](https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Every source graph is recreated as an apfigure spec on a window equal or close to the source window, and cross-references to numbered equations, figures, examples, and theorems are reworded to point to them in place or by name. The third Maclaurin polynomial of $e^x$ and the fifth of $\sin x$ are drawn from their formulas, which the source’s curves do not follow. In the example on finding Maclaurin polynomials, the missing $(0)$ in the pattern for the cosine’s derivatives is supplied and the letter in “for $m\ge0$” is matched to the formula; the misspelling “utilty” in the same example is corrected. The number of derivatives required in the paragraph before Taylor’s theorem is corrected. In the proof, the reason that $g$ is differentiable is corrected, and so are two signs in the first line for $g(a).$ In the example on linear and quadratic approximations, a misprinted digit in the last line is corrected, and the first bound is taken from the maximum of the absolute value of the second derivative, on the closed interval. In the example on approximating $\sin x,$ the reference for the remainder formula is to Taylor’s theorem with remainder, where the source points to the theorem on uniqueness, and the limit on $|x|$ is rounded down, with a note. The key term for Taylor series is matched to the section’s definition, with a note. The sentences that introduce two of the graphs name the four polynomials drawn, where the source counts three; two en dashes are set as an em dash; and five long formulas are broken over lines. Each checkpoint is an interactive component. The checkpoints that ask for several polynomials ask for the one of highest degree, and the checkpoint on $\sqrt{x}$ asks for the estimate and the error bound from the second polynomial only; the others are shown with the answers. The checkpoint on $\cos\left(\tfrac{\pi}{12}\right)$ asks for more decimal places than the source prints, enough to tell the polynomial’s value from the cosine’s. The answer to the checkpoint on $\tfrac{1}{2x}$ is corrected, and its hint, which has the same error and gives the coefficients, is replaced. The checkpoint on the Maclaurin series for $\cos x$ asks for the series and then for the two arguments as a self-check. The student project is not graded. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped. Where the function is itself a polynomial, the exercises ask for the coefficients. The exercises that check a given $n$ in the remainder estimate ask for the value of the polynomial, or for $\ln(2)$ the bound, and not for the check itself. The exercises on the smallest $n$ write out the inequality that defines it, and ask also for the bound at that $n,$ which the source states in its answers. The exercises that name a series as a value of a Maclaurin series state the function and the value of $x,$ which the source leaves to be found. The exercise on $\cos^2x-(C_4(x))^2$ asks only for the remainder estimate, not the plot or the comparison, and names $M.$ The exercise on Newton’s method asks for the positive solutions, to more places than the source prints; its two explanations are not asked. The exercises on the largest $R$ add the instruction to round down and do not ask for the plot. The starting index of the sum in the instruction for the limit exercises is corrected. The formula for the $n$th Maclaurin polynomial of $\tfrac{1}{1+x},$ and the Taylor series of one exercise, are asked as choices among sums, and rounding instructions are added. The objective on the meaning of Taylor’s theorem, which has no exercise of its own, takes two items written for this page.</small>

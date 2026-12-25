@@ -22,7 +22,7 @@ In this section, we use some basic integration formulas studied previously to so
 
 ## Basic Integration Formulas
 
-Recall the integration formulas given in the table in Antiderivatives and the rule on properties of definite integrals. Let’s look at a few examples of how to apply these rules.
+Recall the integration formulas given in the table in [Antiderivatives](/math/calculus-volume-1/04-applications-of-derivatives/10-antiderivatives/) and the rule on properties of definite integrals. Let’s look at a few examples of how to apply these rules.
 
 ### Example: Integrating a Function Using the Power Rule
 
@@ -80,7 +80,9 @@ We looked at a simple example of this in The Definite Integral. Suppose a car is
 {"ariaLabel":"A graph of v against t. The level v = 40 runs from t = 2 to t = 4 and the level v = −30 from t = 4 to t = 5; the rectangle between v = 40 and the t-axis over [2, 4] and the rectangle between the t-axis and v = −30 over [4, 5] are shaded.","xMin":0,"xMax":6.6,"yMin":-36,"yMax":46,"xUnit":40,"yUnit":3.6,"grid":false,"tickLabels":true,"xTickStep":1,"yTickStep":10,"xLabel":"t","yLabel":"v","segments":[{"from":[2,0],"to":[2,40]},{"from":[2,40],"to":[4,40]},{"from":[4,40],"to":[4,-30]},{"from":[4,-30],"to":[5,-30]},{"from":[5,-30],"to":[5,0]}],"areas":[{"top":40,"from":2,"to":4},{"top":0,"bottom":-30,"from":4,"to":5}]}
 {{< /apfigure >}}
 
-*The graph shows speed versus time for the given motion of a car.*
+*The graph shows velocity versus time for the given motion of a car.*
+
+*Source note:* the source’s caption says speed; the graph has negative values, and what it shows is velocity.
 
 Just as we did before, we can use definite integrals to calculate the net displacement as well as the total distance traveled. The net displacement is given by
 
@@ -135,7 +137,7 @@ $$
 The two subintervals are $\left[0,\tfrac{5}{3}\right]$ and $\left[\tfrac{5}{3},3\right].$ To find the total distance traveled, integrate the absolute value of the function. Since the function is negative over the interval $\left[0,\tfrac{5}{3}\right],$ we have $|v(t)|=-v(t)$ over that interval. Over $\left[\tfrac{5}{3},3\right],$ the function is positive, so $|v(t)|=v(t).$ Thus, we have
 
 $$
-\begin{aligned}\int_0^3|v(t)|\,dt&=\int_0^{5/3}-v(t)\,dt+\int_{5/3}^3v(t)\,dt\\[4pt]&=\int_0^{5/3}5-3t\,dt+\int_{5/3}^33t-5\,dt\\[4pt]&=\left(5t-\tfrac{3t^2}{2}\right)\Big|_0^{5/3}+\left(\tfrac{3t^2}{2}-5t\right)\Big|_{5/3}^3\\[4pt]&=\left[5\left(\tfrac{5}{3}\right)-\tfrac{3(5/3)^2}{2}\right]-0+\left[\tfrac{27}{2}-15\right]-\left[\tfrac{3(5/3)^2}{2}-\tfrac{25}{3}\right]\\[4pt]&=\tfrac{25}{3}-\tfrac{25}{6}+\tfrac{27}{2}-15-\tfrac{25}{6}+\tfrac{25}{3}\\[4pt]&=\tfrac{41}{6}.\end{aligned}
+\begin{aligned}\int_0^3|v(t)|\,dt&=\int_0^{5/3}-v(t)\,dt+\int_{5/3}^3v(t)\,dt\\[4pt]&=\int_0^{5/3}(5-3t)\,dt+\int_{5/3}^3(3t-5)\,dt\\[4pt]&=\left(5t-\tfrac{3t^2}{2}\right)\Big|_0^{5/3}+\left(\tfrac{3t^2}{2}-5t\right)\Big|_{5/3}^3\\[4pt]&=\left[5\left(\tfrac{5}{3}\right)-\tfrac{3(5/3)^2}{2}\right]-0+\left[\tfrac{27}{2}-15\right]-\left[\tfrac{3(5/3)^2}{2}-\tfrac{25}{3}\right]\\[4pt]&=\tfrac{25}{3}-\tfrac{25}{6}+\tfrac{27}{2}-15-\tfrac{25}{6}+\tfrac{25}{3}\\[4pt]&=\tfrac{41}{6}.\end{aligned}
 $$
 
 So, the total distance traveled is $\tfrac{41}{6}$ m.
@@ -212,7 +214,7 @@ Andrew is 25 mi from his starting point after 1 hour.
 
 ## Integrating Even and Odd Functions
 
-We saw in Functions and Graphs that an even function is a function in which $f(-x)=f(x)$ for all $x$ in the domain—that is, the graph of the curve is unchanged when $x$ is replaced with $-x.$ The graphs of even functions are symmetric about the $y$-axis. An odd function is one in which $f(-x)=-f(x)$ for all $x$ in the domain, and the graph of the function is symmetric about the origin.
+We saw in [Functions and Graphs](/math/calculus-volume-1/01-functions-and-graphs/) that an even function is a function in which $f(-x)=f(x)$ for all $x$ in the domain—that is, the graph of the curve is unchanged when $x$ is replaced with $-x.$ The graphs of even functions are symmetric about the $y$-axis. An odd function is one in which $f(-x)=-f(x)$ for all $x$ in the domain, and the graph of the function is symmetric about the origin.
 
 Integrals of even functions, when the limits of integration are from $-a$ to $a,$ involve two equal areas, because they are symmetric about the $y$-axis. Integrals of odd functions, when the limits of integration are similarly $[-a,a],$ evaluate to zero because the areas above and below the $x$-axis are equal.
 
@@ -238,7 +240,7 @@ Integrate the even function $\int_{-2}^2\left(3x^8-2\right)dx$ and verify that t
 
 **Solution**
 
-The symmetry appears in the graphs below. Graph (a) shows the region below the curve and above the $x$-axis. We have to zoom in to this graph by a huge amount to see the region. Graph (b) shows the region above the curve and below the $x$-axis. The signed area of this region is negative. Both views illustrate the symmetry about the $y$-axis of an even function. We have
+The symmetry appears in the graphs below. Graph (a) shows the region below the curve and above the $x$-axis. Graph (b) shows the region above the curve and below the $x$-axis; we have to zoom in to the graph by a huge amount to see this region. The signed area of this region is negative. Both views illustrate the symmetry about the $y$-axis of an even function. We have
 
 $$
 \begin{aligned}\int_{-2}^2\left(3x^8-2\right)dx&=\left(\tfrac{x^9}{3}-2x\right)\Big|_{-2}^2\\[4pt]&=\left[\tfrac{(2)^9}{3}-2(2)\right]-\left[\tfrac{(-2)^9}{3}-2(-2)\right]\\[4pt]&=\left(\tfrac{512}{3}-4\right)-\left(-\tfrac{512}{3}+4\right)\\[4pt]&=\tfrac{1000}{3}.\end{aligned}
@@ -257,10 +259,12 @@ Since $2\cdot\tfrac{500}{3}=\tfrac{1000}{3},$ we have verified the formula for e
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (b): the graph of f(x) = 3x⁸ − 2 zoomed in, on a window from −2 to 5 vertically, with dashed vertical lines at x = −2 and x = 2. The curve runs flat at y = −2 near the origin, crosses the x-axis near −0.95 and 0.95, and rises steeply to leave the top of the window near x = ±1.11. The region between the x-axis and the curve over the interval between its two zeros is shaded.","caption":"(b)","xMin":-2.5,"xMax":2.5,"yMin":-2.6,"yMax":5.4,"unit":28,"grid":false,"tickLabels":true,"xLabel":"x","yLabel":"y","polynomials":[{"coeffs":[-2,0,0,0,0,0,0,0,3],"from":-1.1117,"to":1.1117,"arrows":false}],"segments":[{"from":[-2,-2.5],"to":[-2,5.3],"dashed":true},{"from":[2,-2.5],"to":[2,5.3],"dashed":true}],"areas":[{"top":0,"bottom":{"polynomial":{"coeffs":[-2,0,0,0,0,0,0,0,3]}},"from":-0.9506,"to":0.9506}],"texts":[{"at":[1.7,5.6],"text":"f(x) = 3x⁸ − 2","italic":true}]}
+{"ariaLabel":"Panel (b): the graph of f(x) = 3x⁸ − 2 zoomed in, on a window from −2 to 5 vertically, with dashed vertical lines at x = −2 and x = 2. The curve runs flat at y = −2 near the origin, crosses the x-axis near −0.95 and 0.95, and rises steeply to leave the top of the window near x = ±1.11. The region between the x-axis and the curve over the interval between its two zeros is shaded.","caption":"(b)","xMin":-2.5,"xMax":2.5,"yMin":-2.6,"yMax":5.4,"unit":50,"grid":false,"tickLabels":true,"xTickSides":[{"at":-2,"side":"sw"},{"at":-1,"side":"ne"},{"at":1,"side":"nw"},{"at":2,"side":"se"}],"yTickSides":[{"at":-2,"side":"se"}],"xLabel":"x","yLabel":"y","polynomials":[{"coeffs":[-2,0,0,0,0,0,0,0,3],"from":-1.1117,"to":1.1117,"arrows":false}],"segments":[{"from":[-2,-2.5],"to":[-2,5.3],"dashed":true},{"from":[2,-2.5],"to":[2,5.3],"dashed":true}],"areas":[{"top":0,"bottom":{"polynomial":{"coeffs":[-2,0,0,0,0,0,0,0,3]}},"from":-0.9506,"to":0.9506}],"texts":[{"at":[1.7,5.6],"text":"f(x) = 3x⁸ − 2","italic":true}]}
 {{< /apfigure >}}
 
 *Graph (a) shows the positive area between the curve and the $x$-axis, whereas graph (b) shows the negative area between the curve and the $x$-axis. Both views show the symmetry about the $y$-axis.*
+
+*Source note:* the source’s sentence about zooming in stands with graph (a); it is the region of graph (b) that needs the zoom, so the sentence stands there here.
 
 ### Example: Integrating an Odd Function
 
@@ -275,7 +279,7 @@ $$
 $$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = −5 sin x from x = −3π/2 to 3π/2. It rises to 5 at −π/2, crosses the x-axis at −π, 0, and π, and falls to −5 at π/2. The region between the curve and the x-axis is shaded over [−π, 0], above the axis, and over [0, π], below it.","xMin":-5.2,"xMax":5.4,"yMin":-5.8,"yMax":6,"xUnit":26,"yUnit":22,"grid":false,"tickLabels":true,"xTickFormat":"pi","xTickStep":1,"yTickStep":5,"xLabel":"x","yLabel":"y","curves":[{"kind":"sine","a":-5,"from":-4.7124,"to":4.7124,"arrows":false}],"areas":[{"top":{"curve":{"kind":"sine","a":-5}},"from":-3.14159,"to":3.14159}],"texts":[{"at":[2.6,5.4],"text":"f(x) = −5 sin x","italic":true}]}
+{"ariaLabel":"The graph of f(x) = −5 sin x from x = −3π/2 to 3π/2. It rises to 5 at −π/2, crosses the x-axis at −π, 0, and π, and falls to −5 at π/2. The region between the curve and the x-axis is shaded over [−π, 0], above the axis, and over [0, π], below it.","xMin":-5.2,"xMax":5.4,"yMin":-5.8,"yMax":6,"xUnit":26,"yUnit":22,"grid":false,"tickLabels":true,"xTickFormat":"pi","xTickStep":1,"xTickSides":[{"at":-1,"side":"se"},{"at":1,"side":"se"}],"yTickStep":5,"xLabel":"x","yLabel":"y","curves":[{"kind":"sine","a":-5,"from":-4.7124,"to":4.7124,"arrows":false}],"areas":[{"top":{"curve":{"kind":"sine","a":-5}},"from":-3.14159,"to":3.14159}],"texts":[{"at":[2.6,5.4],"text":"f(x) = −5 sin x","italic":true}]}
 {{< /apfigure >}}
 
 *The graph shows areas between a curve and the $x$-axis for an odd function.*
@@ -349,9 +353,11 @@ Use basic integration formulas to compute the following antiderivatives or defin
   question="The area of a regular pentagon with side length $a>0$ is $pa^2$ with $p=\tfrac{1}{4}\sqrt{5\left(5+2\sqrt{5}\right)}.$ A dodecahedron is a Platonic solid with a surface that consists of 12 pentagons, each of equal area. By how much does the surface area of a dodecahedron increase as the side length of each pentagon doubles from 1 unit to 2 units? Enter the answer in terms of $p.$"
   answer="36p"
   answerForm="single-term"
-  answerDisplay="$36p$ units"
+  answerDisplay="$36p$ square units"
   hint="Find the increase in the area of one pentagon as its side goes from 1 to 2, then account for every face."
 >}}
+
+*Source note:* the source’s answer gives the increase in units; an area is measured in square units.
 
 {{< fillin
   question="Write an integral that quantifies the change in the area of the surface of a cube when its side length doubles from $s$ unit to $2s$ units and evaluate the integral. Enter the value of the integral in terms of $s.$"
@@ -372,7 +378,7 @@ Use basic integration formulas to compute the following antiderivatives or defin
 ### Use the net change theorem to solve applied problems
 
 {{< fillin
-  question="The area $A(t)$ of a circular shape is growing at a constant rate. If the area increases from $4\pi$ units to $9\pi$ units between times $t=2$ and $t=3,$ find the net change in the radius during that time. Enter the net change in units."
+  question="The area $A(t)$ of a circular shape is growing at a constant rate. If the area increases from $4\pi$ square units to $9\pi$ square units between times $t=2$ and $t=3,$ find the net change in the radius during that time. Enter the net change in units."
   answer="1"
   answerForm="decimal-or-fraction"
   answerDisplay="$1$ unit"
@@ -380,7 +386,7 @@ Use basic integration formulas to compute the following antiderivatives or defin
 >}}
 
 {{< fillin
-  question="Sandra is a 25-year old woman who weighs 120 lb. She burns $300-50t$ cal/hr while walking on her treadmill. Her caloric intake from drinking Gatorade is $100t$ calories/hour during the $t$th hour. What is her net decrease in calories after walking for 3 hours? Enter the net decrease in calories."
+  question="Sandra is a 25-year-old woman who weighs 120 lb. She burns $300-50t$ cal/hr while walking on her treadmill. Her caloric intake from drinking Gatorade is $100t$ calories/hour during the $t$th hour. What is her net decrease in calories after walking for 3 hours? Enter the net decrease in calories."
   answer="225"
   answerForm="decimal-or-fraction"
   answerDisplay="$225$ cal"
@@ -544,12 +550,14 @@ The following table lists the electrical power in gigawatts—the rate at which 
 | 12 | 46 | 24 | 34 |
 
 {{< fillin
-  question="Find the total amount of energy in gigawatt-hours (gW-h) consumed by the city in a typical 24-hour period."
+  question="Find the total amount of energy in gigawatt-hours (GWh) consumed by the city in a typical 24-hour period."
   answer="911"
   answerForm="decimal"
-  answerDisplay="$911$ gW-h"
+  answerDisplay="$911$ GWh"
   hint="Each hour’s power, used for one hour, is that hour’s energy; add up the hours."
 >}}
+
+*Source note:* the source abbreviates gigawatt-hours as gW-h; the symbol for the prefix giga is a capital G, so GWh is written here.
 
 The data in the following table are used to estimate the average power output produced by Peter Sagan for each of the last 18 sec of Stage 1 of the 2012 Tour de France.
 
@@ -586,7 +594,7 @@ As a car accelerates, it does not accelerate at a constant rate; rather, the acc
 | 5 | 0 |
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The parabola a(t) = −0.70t² + 1.44t + 10.44 drawn from t = 0, where it starts near 10.4, to t = 5, where it reaches about 0.1, with the data points (1, 11.2), (2, 10.6), (3, 8.1), (4, 5.4), and (5, 0) plotted and labelled.","xMin":0,"xMax":5.4,"yMin":0,"yMax":12.6,"xUnit":56,"yUnit":16,"grid":false,"tickLabels":true,"xTickStep":0.5,"yTickStep":2,"xLabel":"x","yLabel":"y","quadratics":[{"a":-0.7,"b":1.44,"c":10.44,"from":0,"to":5,"arrows":false}],"points":[{"at":[1,11.2],"label":"(1, 11.2)"},{"at":[2,10.6],"label":"(2, 10.6)"},{"at":[3,8.1],"label":"(3, 8.1)"},{"at":[4,5.4],"label":"(4, 5.4)"},{"at":[5,0],"label":"(5, 0)"}]}
+{"ariaLabel":"The parabola a(t) = −0.70t² + 1.44t + 10.44 drawn from t = 0, where it starts near 10.4, to t = 5, where it reaches about 0.1, with the data points (1, 11.2), (2, 10.6), (3, 8.1), (4, 5.4), and (5, 0) plotted and labeled.","xMin":0,"xMax":5.4,"yMin":0,"yMax":12.6,"xUnit":56,"yUnit":16,"grid":false,"tickLabels":true,"xTickStep":0.5,"yTickStep":2,"xLabel":"t","yLabel":"a","quadratics":[{"a":-0.7,"b":1.44,"c":10.44,"from":0,"to":5,"arrows":false}],"points":[{"at":[1,11.2],"label":"(1, 11.2)"},{"at":[2,10.6],"label":"(2, 10.6)"},{"at":[3,8.1],"label":"(3, 8.1)"},{"at":[4,5.4],"label":"(4, 5.4)"},{"at":[5,0],"label":"(5, 0)"}]}
 {{< /apfigure >}}
 
 {{< fillin
@@ -608,7 +616,7 @@ An athlete runs by a motion detector, which records her speed, as displayed in t
 | 40 | 2.5 |
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The line ℓ(t) = −0.068t + 5.14 drawn from t = 0 to t = 40, falling from about 5.14 to about 2.42, with the data points (0, 5), (10, 4.8), (20, 3.6), (30, 3), and (40, 2.5) plotted and labelled.","xMin":0,"xMax":43,"yMin":0,"yMax":5.8,"xUnit":7,"yUnit":36,"grid":false,"tickLabels":true,"xTickStep":5,"yTickStep":0.5,"xLabel":"x","yLabel":"y","segments":[{"from":[0,5.14],"to":[40,2.42]}],"points":[{"at":[0,5],"label":"(0, 5)"},{"at":[10,4.8],"label":"(10, 4.8)"},{"at":[20,3.6],"label":"(20, 3.6)"},{"at":[30,3],"label":"(30, 3)"},{"at":[40,2.5],"label":"(40, 2.5)"}]}
+{"ariaLabel":"The line ℓ(t) = −0.068t + 5.14 drawn from t = 0 to t = 40, falling from about 5.14 to about 2.42, with the data points (0, 5), (10, 4.8), (20, 3.6), (30, 3), and (40, 2.5) plotted and labeled.","xMin":0,"xMax":43,"yMin":0,"yMax":5.8,"xUnit":7,"yUnit":36,"grid":false,"tickLabels":true,"xTickStep":5,"yTickStep":0.5,"xLabel":"t","yLabel":"ℓ","segments":[{"from":[0,5.14],"to":[40,2.42]}],"points":[{"at":[0,5],"label":"(0, 5)"},{"at":[10,4.8],"label":"(10, 4.8)"},{"at":[20,3.6],"label":"(20, 3.6)"},{"at":[30,3],"label":"(30, 3)"},{"at":[40,2.5],"label":"(40, 2.5)"}]}
 {{< /apfigure >}}
 
 {{< fillin
@@ -639,4 +647,4 @@ An athlete runs by a motion detector, which records her speed, as displayed in t
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 1.4: Integration Formulas and the Net Change Theorem](https://openstax.org/books/calculus-volume-2/pages/1-4-integration-formulas-and-the-net-change-theorem) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Every source graph is recreated as an apfigure spec on the source window, shaded regions drawn with the area primitive; the two panels of the even-function graph are set as two figures, their dashed guide lines drawn in one colour, and panel (a) keeps the source’s two numbered heights, 200 and 500, with its other ticks bare. The odd-function graph’s label is corrected from $f(x)=5\sin x$ to $f(x)=-5\sin x,$ the function the curve and the example are. The iceboat photograph is omitted, and the iceboat example’s pointer to the chapter’s opening photograph is dropped. Cross-references to numbered examples, figures, and equations are reworded to point to them in place, and the checkpoints’ hints name the examples above instead of their numbers. Each checkpoint is an interactive component: the net displacement and total distance checkpoint is asked as two fill-ins keyed to the exact values, and the iceboat checkpoint’s sentence names the wind speed $-10t+15$ that its piecewise definition and answer use, where the source writes $-10t+20.$ Selected end-of-section exercises are adapted into interactive practice, with the unit of each answer named in its question and the [T] technology marker dropped; the fuel-efficiency exercise’s “at given a horsepower” is written “at a given horsepower”; a “write an integral … and evaluate” exercise asks for the value of the integral; the dodecahedron exercise states the pentagon-area formula of the exercise before it; exercises with several asks state their given data once above their items; the braking-distance and average-acceleration items add the rounding the source’s answers use; the displacement for $t>3$ under $v(t)=|2t-6|$ is keyed with the upper limit $t$ where the source’s solution evaluates it with the fixed upper limit $6;$ the ball’s height is given in meters where the source’s answer writes m/s; the Tour de France exercise asks for the net energy only, not the average power; and the graphs of the acceleration and running-speed exercises are drawn, the running-speed graph with its vertical axis unbroken where the source breaks it below 2. The objective on integrals of odd and even functions, which no end-of-section exercise serves, takes two items written from the section’s rule for those integrals.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 1.4: Integration Formulas and the Net Change Theorem](https://openstax.org/books/calculus-volume-2/pages/1-4-integration-formulas-and-the-net-change-theorem) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Every source graph is recreated as an apfigure spec on the source window, shaded regions drawn with the area primitive; the two panels of the even-function graph are set as two figures, their dashed guide lines drawn in one color, and panel (a) keeps the source’s two numbered heights, 200 and 500, with its other ticks bare. The odd-function graph’s label is corrected from $f(x)=5\sin x$ to $f(x)=-5\sin x,$ the function the curve and the example are. The iceboat photograph is omitted, and the iceboat example’s pointer to the chapter’s opening photograph is dropped. Cross-references to numbered examples, figures, and equations are reworded to point to them in place, and the checkpoints’ hints name the examples above instead of their numbers. Each checkpoint is an interactive component: the net displacement and total distance checkpoint is asked as two fill-ins keyed to the exact values, and the iceboat checkpoint’s sentence names the wind speed $-10t+15$ that its piecewise definition and answer use, where the source writes $-10t+20.$ Selected end-of-section exercises are adapted into interactive practice, with the unit of each answer named in its question and the [T] technology marker dropped; the fuel-efficiency exercise’s “at given a horsepower” is written “at a given horsepower”; a “write an integral … and evaluate” exercise asks for the value of the integral; the dodecahedron exercise states the pentagon-area formula of the exercise before it; exercises with several asks state their given data once above their items; the braking-distance and average-acceleration items add the rounding the source’s answers use; the displacement for $t>3$ under $v(t)=|2t-6|$ is keyed with the upper limit $t$ where the source’s solution evaluates it with the fixed upper limit $6;$ the ball’s height is given in meters where the source’s answer writes m/s; the Tour de France exercise asks for the net energy only, not the average power; and the graphs of the acceleration and running-speed exercises are drawn, the running-speed graph with its vertical axis unbroken where the source breaks it below 2. The objective on integrals of odd and even functions, which no end-of-section exercise serves, takes two items written from the section’s rule for those integrals. Corrections with a source note at their place: the caption of the car’s graph says velocity; the sentence about zooming in stands with graph (b) of the even function; the increase in the dodecahedron’s surface is in square units; and gigawatt-hours are abbreviated GWh. The areas of the growing circle are given in square units too, two integrands in the total-distance example are set in parentheses, “25-year old” is written “25-year-old,” and the graphs of the acceleration and running-speed exercises name their axes $t$ and $a$ and $t$ and $\ell.$</small>

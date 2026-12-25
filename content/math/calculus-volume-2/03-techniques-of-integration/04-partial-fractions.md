@@ -33,9 +33,11 @@ Consequently,
 
 $$\int\tfrac{3x}{x^2-x-2}\,dx=\int\left(\tfrac{1}{x+1}+\tfrac{2}{x-2}\right)dx.$$
 
-In this section, we examine the method of **partial fraction decomposition**, which allows us to decompose rational functions into sums of simpler, more easily integrated rational functions. Using this method, we can rewrite an expression such as: $\tfrac{3x}{x^2-x-2}$ as an expression such as $\tfrac{1}{x+1}+\tfrac{2}{x-2}.$
+In this section, we examine the method of **partial fraction decomposition**, which allows us to decompose rational functions into sums of simpler, more easily integrated rational functions. Using this method, we can rewrite an expression such as $\tfrac{3x}{x^2-x-2}$ as an expression such as $\tfrac{1}{x+1}+\tfrac{2}{x-2}.$
 
 The key to the method of partial fraction decomposition is being able to anticipate the form that the decomposition of a rational function will take. As we shall see, this form is both predictable and highly dependent on the factorization of the denominator of the rational function. It is also extremely important to keep in mind that partial fraction decomposition can be applied to a rational function $\tfrac{P(x)}{Q(x)}$ only if $\deg(P(x))<\deg(Q(x)).$ In the case when $\deg(P(x))\ge\deg(Q(x)),$ we must first perform long division to rewrite the quotient $\tfrac{P(x)}{Q(x)}$ in the form $A(x)+\tfrac{R(x)}{Q(x)},$ where $\deg(R(x))<\deg(Q(x)).$ We then do a partial fraction decomposition on $\tfrac{R(x)}{Q(x)}.$ The following example, although not requiring partial fraction decomposition, illustrates our approach to integrals of rational functions of the form $\int\tfrac{P(x)}{Q(x)}\,dx,$ where $\deg(P(x))\ge\deg(Q(x)).$
+
+## Dividing First
 
 ### Example: Integrating $\int\tfrac{P(x)}{Q(x)}\,dx,$ where $\deg(P(x))\ge\deg(Q(x))$
 
@@ -116,12 +118,14 @@ $$
 
 Multiplying the second equation by $-1$ and adding the resulting equation to the first produces
 
-$$-3C=1,$$
+$$3C=-1,$$
 
 which in turn implies that $C=-\tfrac{1}{3}.$ Substituting this value into the equation $B+C=1$ yields $B=\tfrac{4}{3}.$ Thus, solving these equations yields $A=-1,$ $B=\tfrac{4}{3},$ and $C=-\tfrac{1}{3}.$
 
 It is important to note that the system produced by this method is consistent if and only if we have set up the decomposition correctly. If the system is inconsistent, there is an error in our decomposition.
 {{< /callout >}}
+
+*Source note:* the source prints the equation for $C$ alone with both of its signs reversed, which is not what the step described gives; the value of $C$ is the same.
 
 {{< callout type="info" >}}
 **Rule: Method of Strategic Substitution**
@@ -181,7 +185,7 @@ Let’s begin by letting $u=\sin x.$ Consequently, $du=\cos x\,dx.$ After making
 
 $$\int\tfrac{\cos x}{\sin^2x-\sin x}\,dx=\int\tfrac{du}{u^2-u}=\int\tfrac{du}{u(u-1)}.$$
 
-Applying partial fraction decomposition to $1/u(u-1)$ gives $\tfrac{1}{u(u-1)}=-\tfrac{1}{u}+\tfrac{1}{u-1}.$
+Applying partial fraction decomposition to $\tfrac{1}{u(u-1)}$ gives $\tfrac{1}{u(u-1)}=-\tfrac{1}{u}+\tfrac{1}{u-1}.$
 
 Thus,
 
@@ -225,7 +229,7 @@ $$x-2=(2A+4C)x^2+(-3A+B-4C)x+(A-B+C).$$
 
 Equating coefficients yields $2A+4C=0,$ $-3A+B-4C=1,$ and $A-B+C=-2.$ Solving this system yields $A=2,$ $B=3,$ and $C=-1.$
 
-Alternatively, we can use the method of strategic substitution. In this case, substituting $x=1$ and $x=1/2$ into the equation $x-2=A(2x-1)(x-1)+B(x-1)+C(2x-1)^2$ easily produces the values $B=3$ and $C=-1.$ At this point, it may seem that we have run out of good choices for $x,$ however, since we already have values for $B$ and $C,$ we can substitute in these values and choose any value for $x$ not previously used. The value $x=0$ is a good option. In this case, we obtain the equation $-2=A(-1)(-1)+3(-1)+(-1)(-1)^2$ or, equivalently, $A=2.$
+Alternatively, we can use the method of strategic substitution. In this case, substituting $x=1$ and $x=1/2$ into the equation $x-2=A(2x-1)(x-1)+B(x-1)+C(2x-1)^2$ easily produces the values $B=3$ and $C=-1.$ At this point, it may seem that we have run out of good choices for $x;$ however, since we already have values for $B$ and $C,$ we can substitute in these values and choose any value for $x$ not previously used. The value $x=0$ is a good option. In this case, we obtain the equation $-2=A(-1)(-1)+3(-1)+(-1)(-1)^2$ or, equivalently, $A=2.$
 
 Now that we have the values for $A,$ $B,$ and $C,$ we rewrite the original integral and evaluate it:
 
@@ -272,8 +276,8 @@ To decompose the rational function $P(x)/Q(x),$ use the following steps:
 
       $$\tfrac{A_1x+B_1}{ax^2+bx+c}+\tfrac{A_2x+B_2}{\left(ax^2+bx+c\right)^2}+\cdots+\tfrac{A_nx+B_n}{\left(ax^2+bx+c\right)^n}.$$
 
-   5. After the appropriate decomposition is determined, solve for the constants.
-   6. Last, rewrite the integral in its decomposed form and evaluate it using previously developed techniques or integration formulas.
+4. After the appropriate decomposition is determined, solve for the constants.
+5. Last, rewrite the integral in its decomposed form and evaluate it using previously developed techniques or integration formulas.
 {{< /callout >}}
 
 ## Simple Quadratic Factors
@@ -353,7 +357,7 @@ Find the volume of the solid of revolution obtained by revolving the region encl
 Let’s begin by sketching the region to be revolved (see the following figure). From the sketch, we see that the shell method is a good choice for solving this problem.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = x² over the square of x² + 1, for x from −1 to 2. The curve falls from a height of 0.25 at x = −1 to the origin, rises to a height of 0.25 at x = 1, and then falls slowly to a height of 0.16 at x = 2. The region under the curve and above the x-axis from x = 0 to x = 1 is shaded, and a vertical segment closes it at x = 1.","xMin":-1,"xMax":2,"yMin":-0.5,"yMax":3,"unit":88,"tickLabels":true,"tickStep":0.5,"gridStep":0.5,"rationals":[{"num":[0,0,1],"den":[1,0,2,0,1],"from":-1,"to":2,"arrows":false}],"areas":[{"top":{"rational":{"num":[0,0,1],"den":[1,0,2,0,1]}},"from":0,"to":1}],"segments":[{"from":[1,0],"to":[1,0.25]}]}
+{"ariaLabel":"The graph of f(x) = x² over the square of x² + 1, for x from −1 to 2. The curve falls from a height of 0.25 at x = −1 to the origin, rises to a height of 0.25 at x = 1, and then falls slowly to a height of 0.16 at x = 2. The region under the curve and above the x-axis from x = 0 to x = 1 is shaded, and a vertical segment closes it at x = 1.","xMin":-1,"xMax":2,"yMin":-0.1,"yMax":0.5,"xUnit":120,"yUnit":400,"tickLabels":true,"xTickStep":0.5,"yTickStep":0.25,"xGridStep":0.5,"yGridStep":0.25,"rationals":[{"num":[0,0,1],"den":[1,0,2,0,1],"from":-1,"to":2,"arrows":false}],"areas":[{"top":{"rational":{"num":[0,0,1],"den":[1,0,2,0,1]}},"from":0,"to":1}],"segments":[{"from":[1,0],"to":[1,0.25]}]}
 {{< /apfigure >}}
 
 *We can use the shell method to find the volume of revolution obtained by revolving the region shown about the $y$-axis.*
@@ -402,7 +406,7 @@ $\tfrac{A}{x+2}+\tfrac{B}{(x-3)^2}+\tfrac{Cx+D}{\left(x^2+4\right)^2}$
 ### Integrate a rational function using the method of partial fractions
 
 {{< fillin
-  question="Express the rational function as a sum or difference of simpler rational expressions. $\tfrac{2x^4}{x^2-2x}$ Enter the partial fraction decomposition."
+  question="Express the rational function as a sum or difference of simpler rational expressions. $\tfrac{2x^4}{x^2-2x}.$ Enter the partial fraction decomposition."
   answer="2x^{2}+4x+8+\frac{16}{x-2}"
   answerForm="expanded no-like-terms"
   answerDisplay="$2x^2+4x+8+\tfrac{16}{x-2}$"
@@ -450,12 +454,14 @@ $\tfrac{A}{x+2}+\tfrac{B}{(x-3)^2}+\tfrac{Cx+D}{\left(x^2+4\right)^2}$
 >}}
 
 {{< fillin
-  question="Use substitution to convert the integral to an integral of a rational function. Then use partial fractions to evaluate the integral. $\int_1^2\tfrac{1}{x^2\sqrt{4-x^2}}\,dx$ Enter the exact value."
+  question="Use a trigonometric substitution to evaluate the integral. $\int_1^2\tfrac{1}{x^2\sqrt{4-x^2}}\,dx.$ Enter the exact value."
   answer="\frac{\sqrt{3}}{4}"
   answerForm="simplified-radical"
   answerDisplay="$\tfrac{\sqrt{3}}{4}$"
   hint="Choose the trigonometric substitution that removes the radical, and account for the limits of integration."
 >}}
+
+*Source note:* the source sets this integral among those to convert to rational functions and evaluate by partial fractions; the substitution it needs gives a trigonometric integral, so its instruction here names that substitution.
 
 {{< fillin
   question="Use the given substitution to convert the integral to an integral of a rational function, then evaluate. $\int\tfrac{1}{\sqrt{x}+\sqrt[3]{x}}\,dx;$ $x=u^6$"
@@ -475,16 +481,19 @@ $\tfrac{A}{x+2}+\tfrac{B}{(x-3)^2}+\tfrac{Cx+D}{\left(x^2+4\right)^2}$
 
 {{< fillin
   question="Evaluate $\int\tfrac{\sqrt[3]{x-8}}{x}\,dx.$"
-  answer="3(-8+x)^{\frac{1}{3}}-2\sqrt{3}\arctan\left(\frac{-1+(-8+x)^{\frac{1}{3}}}{\sqrt{3}}\right)-2\ln(2+(-8+x)^{\frac{1}{3}})+\ln(4-2(-8+x)^{\frac{1}{3}}+(-8+x)^{\frac{2}{3}})+C"
+  answer="3(-8+x)^{\frac{1}{3}}-2\sqrt{3}\arctan\left(\frac{-1+(-8+x)^{\frac{1}{3}}}{\sqrt{3}}\right)-2\ln|2+(-8+x)^{\frac{1}{3}}|+\ln(4-2(-8+x)^{\frac{1}{3}}+(-8+x)^{\frac{2}{3}})+C"
+  accept="3(-8+x)^{\frac{1}{3}}-2\sqrt{3}\arctan\left(\frac{-1+(-8+x)^{\frac{1}{3}}}{\sqrt{3}}\right)-2\ln(2+(-8+x)^{\frac{1}{3}})+\ln(4-2(-8+x)^{\frac{1}{3}}+(-8+x)^{\frac{2}{3}})+C"
   answerForm="plus-constant"
-  answerDisplay="$3(-8+x)^{1/3}-2\sqrt{3}\arctan\left(\tfrac{-1+(-8+x)^{1/3}}{\sqrt{3}}\right)-2\ln\left(2+(-8+x)^{1/3}\right)+\ln\left(4-2(-8+x)^{1/3}+(-8+x)^{2/3}\right)+C$"
+  answerDisplay="$3(-8+x)^{1/3}-2\sqrt{3}\arctan\left(\tfrac{-1+(-8+x)^{1/3}}{\sqrt{3}}\right)-2\ln\left|2+(-8+x)^{1/3}\right|+\ln\left(4-2(-8+x)^{1/3}+(-8+x)^{2/3}\right)+C$"
   hint="Let $u=\sqrt[3]{x-8},$ so that $x=u^3+8.$ Divide first, then factor the sum of cubes."
 >}}
+
+*Source note:* the source prints both logarithms in this answer without absolute value bars, and one of them needs bars where $x<0;$ the key here has them, and the source’s form is also accepted.
 
 ### Recognize simple linear factors in a rational function
 
 {{< fillin
-  question="Express the rational function as a sum or difference of simpler rational expressions. $\tfrac{x^2+1}{x(x+1)(x+2)}$ Enter the partial fraction decomposition."
+  question="Express the rational function as a sum or difference of simpler rational expressions. $\tfrac{x^2+1}{x(x+1)(x+2)}.$ Enter the partial fraction decomposition."
   answer="-\frac{2}{x+1}+\frac{5}{2(x+2)}+\frac{1}{2x}"
   answerForm="expanded no-like-terms"
   answerDisplay="$-\tfrac{2}{x+1}+\tfrac{5}{2(x+2)}+\tfrac{1}{2x}$"
@@ -492,7 +501,7 @@ $\tfrac{A}{x+2}+\tfrac{B}{(x-3)^2}+\tfrac{Cx+D}{\left(x^2+4\right)^2}$
 >}}
 
 {{< fillin
-  question="Express the rational function as a sum or difference of simpler rational expressions. $\tfrac{1}{x(x-1)(x-2)(x-3)}$ Enter the partial fraction decomposition."
+  question="Express the rational function as a sum or difference of simpler rational expressions. $\tfrac{1}{x(x-1)(x-2)(x-3)}.$ Enter the partial fraction decomposition."
   answer="-\frac{1}{2(x-2)}+\frac{1}{2(x-1)}-\frac{1}{6x}+\frac{1}{6(x-3)}"
   answerForm="expanded no-like-terms"
   answerDisplay="$-\tfrac{1}{2(x-2)}+\tfrac{1}{2(x-1)}-\tfrac{1}{6x}+\tfrac{1}{6(x-3)}$"
@@ -550,7 +559,7 @@ $\tfrac{A}{x+2}+\tfrac{B}{(x-3)^2}+\tfrac{Cx+D}{\left(x^2+4\right)^2}$
 ### Recognize repeated linear factors in a rational function
 
 {{< fillin
-  question="Express the rational function as a sum or difference of simpler rational expressions. $\tfrac{3x+1}{x^2}$ Enter the partial fraction decomposition."
+  question="Express the rational function as a sum or difference of simpler rational expressions. $\tfrac{3x+1}{x^2}.$ Enter the partial fraction decomposition."
   answer="\frac{1}{x^{2}}+\frac{3}{x}"
   answerForm="expanded no-like-terms"
   answerDisplay="$\tfrac{1}{x^2}+\tfrac{3}{x}$"
@@ -558,7 +567,7 @@ $\tfrac{A}{x+2}+\tfrac{B}{(x-3)^2}+\tfrac{Cx+D}{\left(x^2+4\right)^2}$
 >}}
 
 {{< fillin
-  question="Express the rational function as a sum or difference of simpler rational expressions. $\tfrac{1}{x^2(x-1)}$ Enter the partial fraction decomposition."
+  question="Express the rational function as a sum or difference of simpler rational expressions. $\tfrac{1}{x^2(x-1)}.$ Enter the partial fraction decomposition."
   answer="-\frac{1}{x^{2}}-\frac{1}{x}+\frac{1}{x-1}"
   answerForm="expanded no-like-terms"
   answerDisplay="$-\tfrac{1}{x^2}-\tfrac{1}{x}+\tfrac{1}{x-1}$"
@@ -586,7 +595,7 @@ $\tfrac{A}{x+2}+\tfrac{B}{(x-3)^2}+\tfrac{Cx+D}{\left(x^2+4\right)^2}$
 ### Recognize quadratic factors in a rational function
 
 {{< fillin
-  question="Express the rational function as a sum or difference of simpler rational expressions. $\tfrac{3x^2}{x^3-1}=\tfrac{3x^2}{(x-1)\left(x^2+x+1\right)}$ Enter the partial fraction decomposition."
+  question="Express the rational function as a sum or difference of simpler rational expressions. $\tfrac{3x^2}{x^3-1}=\tfrac{3x^2}{(x-1)\left(x^2+x+1\right)}.$ Enter the partial fraction decomposition."
   answer="\frac{1}{x-1}+\frac{2x+1}{x^{2}+x+1}"
   answerForm="expanded no-like-terms"
   answerDisplay="$\tfrac{1}{x-1}+\tfrac{2x+1}{x^2+x+1}$"
@@ -594,7 +603,7 @@ $\tfrac{A}{x+2}+\tfrac{B}{(x-3)^2}+\tfrac{Cx+D}{\left(x^2+4\right)^2}$
 >}}
 
 {{< fillin
-  question="Express the rational function as a sum or difference of simpler rational expressions. $\tfrac{3x^4+x^3+20x^2+3x+31}{(x+1)\left(x^2+4\right)^2}$ Enter the partial fraction decomposition."
+  question="Express the rational function as a sum or difference of simpler rational expressions. $\tfrac{3x^4+x^3+20x^2+3x+31}{(x+1)\left(x^2+4\right)^2}.$ Enter the partial fraction decomposition."
   answer="\frac{2}{x+1}+\frac{x}{x^{2}+4}-\frac{1}{(x^{2}+4)^{2}}"
   answerForm="expanded no-like-terms"
   answerDisplay="$\tfrac{2}{x+1}+\tfrac{x}{x^2+4}-\tfrac{1}{\left(x^2+4\right)^2}$"
@@ -651,4 +660,4 @@ $\tfrac{A}{x+2}+\tfrac{B}{(x-3)^2}+\tfrac{Cx+D}{\left(x^2+4\right)^2}$
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 3.4: Partial Fractions](https://openstax.org/books/calculus-volume-2/pages/3-4-partial-fractions) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The two numbered equations lose their numbers and are written out where the text refers to them, the lettered parts of the problem-solving strategy are numbered, and a comma missing from two lists of constants is supplied. A long display is broken across lines. The figure is redrawn. Each checkpoint is an interactive component; the two that set up a decomposition are choices among complete right-hand sides, and the hint of the first names the example above instead of its number. The hint of the checkpoint on $\int\tfrac{x-3}{x+2}\,dx,$ which prints the finished division, is replaced by one that names the step. Selected end-of-section exercises are adapted into interactive practice, the instruction of each set carried in its items and hints added; the instruction to write a sum or difference of two simpler rational expressions drops the word “two,” since some of the answers have three or four fractions; the exercise on $\int\tfrac{\cos x}{\sin x(1-\sin x)}\,dx,$ whose integrand is a worked example’s with its sign changed, is not asked; the exercise on $\int\tfrac{x^3+6x^2+3x+6}{x^3+2x^2}\,dx$ is not described as having an irreducible quadratic factor; the two initial-value problems also accept logarithms without absolute value bars, which are right on the interval of the solution; and instructions to enter a partial fraction decomposition, an exact value or constant, a variable, or a unit are added.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 3.4: Partial Fractions](https://openstax.org/books/calculus-volume-2/pages/3-4-partial-fractions) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The two numbered equations lose their numbers and are written out where the text refers to them, the lettered parts of the problem-solving strategy are numbered, its last two steps standing beside the first three and not under the third, and a comma missing from two lists of constants is supplied. A heading is added above the first example. The equation for $C$ in the method of equating coefficients is corrected, the fraction $\tfrac{1}{u(u-1)}$ is written with its whole denominator under the bar, a stray colon after “such as” is dropped, and a semicolon replaces the comma before “however” in the example with a repeated factor. A long display is broken across lines. The figure is redrawn in a window cut to the height of its curve. Each checkpoint is an interactive component; the two that set up a decomposition are choices among complete right-hand sides, and the hint of the first names the example above instead of its number. The hint of the checkpoint on $\int\tfrac{x-3}{x+2}\,dx,$ which prints the finished division, is replaced by one that names the step. Selected end-of-section exercises are adapted into interactive practice, the instruction of each set carried in its items and hints added; the instruction to write a sum or difference of two simpler rational expressions drops the word “two,” since some of the answers have three or four fractions; the exercise on $\int\tfrac{\cos x}{\sin x(1-\sin x)}\,dx,$ whose integrand is a worked example’s with its sign changed, is not asked; the exercise on $\int\tfrac{x^3+6x^2+3x+6}{x^3+2x^2}\,dx$ is not described as having an irreducible quadratic factor; the exercise on $\int_1^2\tfrac{1}{x^2\sqrt{4-x^2}}\,dx$ asks for a trigonometric substitution instead of partial fractions; the exercise on $\int\tfrac{\sqrt[3]{x-8}}{x}\,dx$ is keyed with absolute value bars on the logarithm that needs them, and also accepts the source’s form; the two initial-value problems also accept logarithms without absolute value bars, which are right on the interval of the solution; and instructions to enter a partial fraction decomposition, an exact value or constant, a variable, or a unit are added.</small>

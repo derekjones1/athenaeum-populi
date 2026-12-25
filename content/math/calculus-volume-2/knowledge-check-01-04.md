@@ -4,15 +4,16 @@ description: >-
   A cumulative self-test covering integration, applications of integration,
   techniques of integration, and differential equations — adapted from the
   Chapter Review Exercises of OpenStax Calculus Volume 2 and graded against
-  the book's official Answer Key.
+  the book's official Answer Key, corrected where the printed answer is wrong.
 source_chapters: "1-4"
 weight: 5
 ---
 
 {{< callout type="info" >}}
   **Test yourself on Chapters 1–4.** The questions come from the source
-  textbook's Chapter Review Exercises and are graded against the book's
-  official Answer Key; the two exceptions, in Sections 2.7 and 3.2, are
+  textbook's Chapter Review Exercises, with two exceptions, in Sections 2.7
+  and 3.2, and are graded against the book's official Answer Key, corrected
+  where the printed answer is wrong. The exceptions and the corrections are
   described at the foot of the page. There are no hints — treat it like a
   test. Questions are grouped by the section they cover, so a miss tells
   you exactly which section to review.
@@ -474,7 +475,7 @@ false
 >}}
 
 {{< fillin
-  question="Find the solution to the initial value problem $y'=3x-\cos x+2,$ $y(0)=4.$ Enter the solution as an expression in $x.$"
+  question="Find the solution to the initial-value problem $y'=3x-\cos x+2,$ $y(0)=4.$ Enter the solution as an expression in $x.$"
   answer="4+\frac{3}{2}x^{2}+2x-\sin x"
   answerDisplay="$y(x)=4+\tfrac{3}{2}x^2+2x-\sin x$"
 >}}
@@ -491,7 +492,7 @@ false
 ### 4.2 Direction Fields and Numerical Methods
 
 {{< multiplechoice
-  question="Which graph shows the directional field associated with the differential equation $y'=\tfrac{1}{x}+\ln x-y,$ for $x>0,$ with a sample solution drawn on it?"
+  question="Which graph shows the direction field associated with the differential equation $y'=\tfrac{1}{x}+\ln x-y,$ for $x>0,$ with a sample solution drawn on it?"
   mode="graph"
   answerIndex="2"
 >}}
@@ -539,7 +540,7 @@ false
 >}}
 
 {{< fillin
-  question="Find the solution to the initial value problem $y'=3y^2(x+\cos x),$ $y(0)=-2.$ Enter the solution as an expression in $x.$"
+  question="Find the solution to the initial-value problem $y'=3y^2(x+\cos x),$ $y(0)=-2.$ Enter the solution as an expression in $x.$"
   answer="-\frac{2}{1+3(x^{2}+2\sin x)}"
   answerDisplay="$y(x)=-\tfrac{2}{1+3(x^2+2\sin x)}$"
 >}}
@@ -563,7 +564,7 @@ false
 ### 4.5 First-Order Linear Equations
 
 {{< fillin
-  question="Find the solution to the initial value problem $y'=3y-x+6x^2,$ $y(0)=-1.$ Enter the solution as an expression in $x.$"
+  question="Find the solution to the initial-value problem $y'=3y-x+6x^2,$ $y(0)=-1.$ Enter the solution as an expression in $x.$"
   answer="-2x^{2}-x-\frac{1}{3}-\frac{2}{3}e^{3x}"
   answerDisplay="$y(x)=-2x^2-x-\tfrac{1}{3}-\tfrac{2}{3}e^{3x}$"
 >}}

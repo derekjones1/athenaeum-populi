@@ -80,7 +80,7 @@ Follow the five-step method of separation of variables.
 
    $$\begin{aligned}e^{\ln|3y+2|}&=e^{x^3-12x+C_1}\\[4pt]|3y+2|&=e^{C_1}e^{x^3-12x}\end{aligned}$$
 
-   Again define a new constant $C_2=e^{C_1}$ (note that $C_2>0):$
+   Again define a new constant $C_2=e^{C_1}$ (note that $C_2>0$):
 
    $$|3y+2|=C_2e^{x^3-12x}.$$
 
@@ -134,7 +134,7 @@ Follow the five-step method of separation of variables.
 
    $$\begin{aligned}\ln|y-2|-\ln|y+2|&=4x^2+12x+C_1\\[4pt]\ln\left|\tfrac{y-2}{y+2}\right|&=4x^2+12x+C_1.\end{aligned}$$
 
-4. It is possible to solve this equation for $y.$ First exponentiate both sides of the equation and define $C_2=e^{C_1}:$
+4. It is possible to solve this equation for $y.$ First exponentiate both sides of the equation and define $C_2=e^{C_1}$:
 
    $$\left|\tfrac{y-2}{y+2}\right|=C_2e^{4x^2+12x}.$$
 
@@ -142,17 +142,17 @@ Follow the five-step method of separation of variables.
 
    $$\begin{aligned}y-2&=C_2(y+2)e^{4x^2+12x}\\[4pt]y-2&=C_2ye^{4x^2+12x}+2C_2e^{4x^2+12x}.\end{aligned}$$
 
-   Now collect all terms involving $y$ on one side of the equation, and solve for $y:$
+   Now collect all terms involving $y$ on one side of the equation, and solve for $y$:
 
-   $$\begin{aligned}y-C_2ye^{4x^2+12x}&=2+2C_2e^{4x^2+12x}\\[4pt]y(1-C_2e^{4x^2+12x})&=2+2C_2e^{4x^2+12x}\\[4pt]y&=\tfrac{2+2C_2e^{4x^2+12x}}{1-C_2e^{4x^2+12x}}.\end{aligned}$$
+   $$\begin{aligned}y-C_2ye^{4x^2+12x}&=2+2C_2e^{4x^2+12x}\\[4pt]y(1-C_2e^{4x^2+12x})&=2+2C_2e^{4x^2+12x}\\[4pt]y&=\cfrac{2+2C_2e^{4x^2+12x}}{1-C_2e^{4x^2+12x}}.\end{aligned}$$
 
-5. To determine the value of $C_2,$ substitute $x=0$ and $y=-1$ into the general solution. Alternatively, we can put the same values into an earlier equation, namely the equation $\tfrac{y-2}{y+2}=C_2e^{4x^2+12x}.$ This is much easier to solve for $C_2:$
+5. To determine the value of $C_2,$ substitute $x=0$ and $y=-1$ into the general solution. Alternatively, we can put the same values into an earlier equation, namely the equation $\tfrac{y-2}{y+2}=C_2e^{4x^2+12x}.$ This is much easier to solve for $C_2$:
 
    $$\begin{aligned}\tfrac{y-2}{y+2}&=C_2e^{4x^2+12x}\\[4pt]\tfrac{-1-2}{-1+2}&=C_2e^{4(0)^2+12(0)}\\[4pt]C_2&=-3.\end{aligned}$$
 
    Therefore the solution to the initial-value problem is
 
-   $$y=\tfrac{2-6e^{4x^2+12x}}{1+3e^{4x^2+12x}}.$$
+   $$y=\cfrac{2-6e^{4x^2+12x}}{1+3e^{4x^2+12x}}.$$
 
 *Source note:* where step 5 first names the earlier equation, the source leaves the $x$ off the $12x$ in its exponent; it is supplied here.
 
@@ -175,7 +175,7 @@ A graph of this solution appears in the following figure.
 
 Many interesting problems can be described by separable equations. We illustrate two types of problems: solution concentrations and Newton’s law of cooling.
 
-## Solution concentrations
+### Solution concentrations
 
 Consider a tank being filled with a salt solution. We would like to determine the amount of salt present in the tank as a function of time. We can apply the process of separation of variables to solve this problem and similar problems involving **solution concentrations**.
 
@@ -211,7 +211,7 @@ Step 2. Rewrite the equation as
 
 $$\tfrac{du}{dt}=\tfrac{50-u}{50}.$$
 
-Then multiply both sides by $dt$ and divide both sides by $50-u:$
+Then multiply both sides by $dt$ and divide both sides by $50-u$:
 
 $$\tfrac{du}{50-u}=\tfrac{dt}{50}.$$
 
@@ -219,7 +219,7 @@ Step 3. Integrate both sides:
 
 $$\begin{aligned}\int\tfrac{du}{50-u}&=\int\tfrac{dt}{50}\\[4pt]-\ln|50-u|&=\tfrac{t}{50}+C.\end{aligned}$$
 
-Step 4. Solve for $u(t):$
+Step 4. Solve for $u(t)$:
 
 $$\begin{aligned}\ln|50-u|&=-\tfrac{t}{50}-C\\[4pt]e^{\ln|50-u|}&=e^{-(t/50)-C}\\[4pt]|50-u|&=C_1e^{-t/50}.\end{aligned}$$
 
@@ -227,15 +227,15 @@ Eliminate the absolute value by allowing the constant to be either positive or n
 
 $$50-u=C_1e^{-t/50}.$$
 
-Finally, solve for $u(t):$
+Finally, solve for $u(t)$:
 
 $$u(t)=50-C_1e^{-t/50}.$$
 
-Step 5. Solve for $C_1:$
+Step 5. Solve for $C_1$:
 
 $$\begin{aligned}u(0)&=50-C_1e^{-0/50}\\[4pt]4&=50-C_1\\[4pt]C_1&=46.\end{aligned}$$
 
-The solution to the initial value problem is $u(t)=50-46e^{-t/50}.$ To find the limiting amount of salt in the tank, take the limit as $t$ approaches infinity:
+The solution to the initial-value problem is $u(t)=50-46e^{-t/50}.$ To find the limiting amount of salt in the tank, take the limit as $t$ approaches infinity:
 
 $$\begin{aligned}\lim_{t\to\infty}u(t)&=\lim_{t\to\infty}\left(50-46e^{-t/50}\right)\\[4pt]&=50-46(0)\\[4pt]&=50.\end{aligned}$$
 
@@ -259,7 +259,7 @@ Note that this was the constant solution to the differential equation. If the in
 
 *Source note:* the source’s answer to this checkpoint labels the amount of salt in the tank, in kilograms, as its concentration; the two are asked separately here.
 
-## Newton’s law of cooling
+### Newton’s law of cooling
 
 **Newton’s law of cooling** states that the rate of change of an object’s temperature is proportional to the difference between its own temperature and the ambient temperature (i.e., the temperature of its surroundings). If we let $T(t)$ represent the temperature of an object as a function of time, then $\tfrac{dT}{dt}$ represents the rate at which that temperature changes. The temperature of the object’s surroundings can be represented by $T_s.$ Then Newton’s law of cooling can be written in the form
 
@@ -295,7 +295,7 @@ To solve the differential equation, we use the five-step technique for solving s
 
 1. Setting the right-hand side equal to zero gives $T=75$ as a constant solution. Since the pizza starts at $200^\circ\text{F},$ this is not the solution we are seeking.
 
-2. Rewrite the differential equation by multiplying both sides by $dt$ and dividing both sides by $T-75:$
+2. Rewrite the differential equation by multiplying both sides by $dt$ and dividing both sides by $T-75$:
 
    $$\tfrac{dT}{T-75}=k\,dt.$$
 
@@ -307,7 +307,7 @@ To solve the differential equation, we use the five-step technique for solving s
 
    $$\begin{aligned}e^{\ln|T-75|}&=e^{kt+C}\\[4pt]|T-75|&=C_1e^{kt}\\[4pt]T-75&=C_1e^{kt}\\[4pt]T(t)&=75+C_1e^{kt}.\end{aligned}$$
 
-5. Solve for $C_1$ by using the initial condition $T(0)=200:$
+5. Solve for $C_1$ by using the initial condition $T(0)=200$:
 
    $$\begin{aligned}T(t)&=75+C_1e^{kt}\\[4pt]T(0)&=75+C_1e^{k(0)}\\[4pt]200&=75+C_1\\[4pt]C_1&=125.\end{aligned}$$
 
@@ -442,8 +442,8 @@ $\tfrac{dT}{dt}=k(T-450),$ $T(0)=450$
 
 {{< fillin
   question="Find the solution to the initial-value problem $y'=e^{y-x},$ $y(0)=0.$ Enter the solution as an expression in $x.$"
-  answer="-\ln(e^{-x})"
-  answerDisplay="$y=-\ln(e^{-x})$"
+  answer="x"
+  answerDisplay="$y=x$"
   hint="Write $e^{y-x}$ as a product of a function of $y$ and a function of $x,$ then separate the variables."
 >}}
 
@@ -603,4 +603,4 @@ $\tfrac{dT}{dt}=k(T-450),$ $T(0)=450$
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 4.3: Separable Equations](https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The three source figures are recreated as apfigure specs, drawn in one colour; the graph is drawn from the solution’s own formula, and the pizza is drawn as a plain disk without its toppings. Equation numbers are dropped, and cross-references to numbered figures, equations, and examples are reworded to name the thing or point to it in place; two of them, in the pizza example and in the hint to the cake checkpoint, cite the integral of an earlier example in the source and point to the initial-value problem for Newton’s law of cooling here. In the first example the constant in the exponent that defines $C_2$ is set as a capital letter, and a stray period after “Step 4” in the strategy is dropped. In the initial-value example a missing $x$ in one exponent is supplied, in the brine-tank example a missing limit sign is supplied, and in the pizza example the waiting time is rounded correctly and the decimals are written with a leading zero. Each checkpoint is an interactive component, and the checkpoint on the cake is three items, its initial-value problem asked as a multiple choice. In the checkpoint on the salt tank and the exercise like it, the amount of salt and its concentration are asked separately, since the source’s answers give the amount where the concentration is asked. Selected end-of-section exercises are adapted into interactive practice, grouped under the section’s objectives, each exercise’s instruction carried in its own stem, with a note on the form of the answer, a rounding instruction where the answer is rounded, and the [T] technology marker dropped. Graphs of solutions, direction fields, solution curves for several initial conditions, and the question about critical initial conditions are not asked, and the source’s answer graphs are not drawn. The answer to the exercise on $\tfrac{dy}{dt}=-y+1$ uses the initial condition its set states, which the source’s answer does not; the exercise on $y'=y^3e^x$ asks for the positive solutions, the only ones the source’s answer gives. The exercise on the drug uses the letter $d$ only for the constant of proportionality, as the source’s answer does, where the source’s question sets it beside the amount of drug in the body. The exercises on the tank fed by two solutions and on Torricelli’s law carry the setting of the unanswered exercise before them, the second with the unit of the tank’s radius and a value for $g$ added. The exercise on the freezer, whose time the source prints in hours and minutes, is asked in hours to two decimal places and keyed from the exact cooling constant. The exercise on coffee drops the letter $k$ from its cooling rate, since its set gives $k$ a negative value; the exercise on coffee with milk states the room temperature given two exercises earlier. The exercise on leaf litter states that the ground starts bare, as the exercise before it does, and asks for the solution and the steady value, not for the differential equation itself. The exercises the source leaves without an answer are not included.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 4.3: Separable Equations](https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The three source figures are recreated as apfigure specs, drawn in one color; the graph is drawn from the solution’s own formula, and the pizza is drawn as a plain disk without its toppings. Equation numbers are dropped, and cross-references to numbered figures, equations, and examples are reworded to name the thing or point to it in place; two of them, in the pizza example and in the hint to the cake checkpoint, cite the integral of an earlier example in the source and point to the initial-value problem for Newton’s law of cooling here. In the first example the constant in the exponent that defines $C_2$ is set as a capital letter, and a stray period after “Step 4” in the strategy is dropped. In the initial-value example a missing $x$ in one exponent is supplied, in the brine-tank example a missing limit sign is supplied, and in the pizza example the waiting time is rounded correctly and the decimals are written with a leading zero. Each checkpoint is an interactive component, and the checkpoint on the cake is three items, its initial-value problem asked as a multiple choice. In the checkpoint on the salt tank and the exercise like it, the amount of salt and its concentration are asked separately, since the source’s answers give the amount where the concentration is asked. Selected end-of-section exercises are adapted into interactive practice, grouped under the section’s objectives, each exercise’s instruction carried in its own stem, with a note on the form of the answer, a rounding instruction where the answer is rounded, and the [T] technology marker dropped. Graphs of solutions, direction fields, solution curves for several initial conditions, and the question about critical initial conditions are not asked, and the source’s answer graphs are not drawn. The answer to the exercise on $\tfrac{dy}{dt}=-y+1$ uses the initial condition its set states, which the source’s answer does not; the exercise on $y'=y^3e^x$ asks for the positive solutions, the only ones the source’s answer gives. The exercise on the drug uses the letter $d$ only for the constant of proportionality, as the source’s answer does, where the source’s question sets it beside the amount of drug in the body. The exercises on the tank fed by two solutions and on Torricelli’s law carry the setting of the unanswered exercise before them, the second with the unit of the tank’s radius and a value for $g$ added. The exercise on the freezer, whose time the source prints in hours and minutes, is asked in hours to two decimal places and keyed from the exact cooling constant. The exercise on coffee drops the letter $k$ from its cooling rate, since its set gives $k$ a negative value; the exercise on coffee with milk states the room temperature given two exercises earlier. The exercise on leaf litter states that the ground starts bare, as the exercise before it does, and asks for the solution and the steady value, not for the differential equation itself. The exercises the source leaves without an answer are not included. A missing hyphen in “initial-value problem” is supplied, and the answer to the exercise on $y'=e^{y-x}$ is written in simplest form.</small>

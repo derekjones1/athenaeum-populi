@@ -20,7 +20,7 @@
     {"chars": "⊇", "name": "superset-or-equal sign", "read": ["is a superset of or equal to"], "tex": {"⊇": "\\supseteq"}, "box": true},
     {"chars": "∪⋃", "name": "union sign", "read": ["union"], "tex": {"∪": "\\cup", "⋃": "\\bigcup"}, "box": true},
     {"chars": "∩⋂", "name": "intersection sign", "read": ["intersect"], "tex": {"∩": "\\cap", "⋂": "\\bigcap"}, "box": true},
-    {"chars": "∅", "name": "empty-set sign", "read": ["the empty set"], "tex": {"∅": "\\emptyset"}, "box": true},
+    {"chars": "∅", "name": "empty-set sign", "read": ["the empty set"], "tex": {"∅": "\\varnothing"}, "box": true},
     {"chars": "∖", "name": "set-difference sign", "read": ["without"], "note": "A ∖ B is what is in A and not in B", "tex": {"∖": "\\setminus"}, "box": true},
     {"chars": "∀", "name": "for-all sign", "read": ["for all"], "tex": {"∀": "\\forall"}, "box": true},
     {"chars": "∃", "name": "there-exists sign", "read": ["there exists"], "tex": {"∃": "\\exists"}, "box": true},

@@ -52,7 +52,7 @@ Evaluate $\int\cos^2x\sin^3x\,dx.$
 To convert this integral to integrals of the form $\int\cos^jx\sin x\,dx,$ rewrite $\sin^3x=\sin^2x\sin x$ and make the substitution $\sin^2x=1-\cos^2x.$ Thus,
 
 $$
-\begin{aligned}\int\cos^2x\sin^3x\,dx&=\int\cos^2x\left(1-\cos^2x\right)\sin x\,dx&&\text{Let }u=\cos x;\text{ then }du=-\sin x\,dx.\\[4pt]&=-\int u^2\left(1-u^2\right)du\\[4pt]&=\int\left(u^4-u^2\right)du\\[4pt]&=\tfrac{1}{5}u^5-\tfrac{1}{3}u^3+C\\[4pt]&=\tfrac{1}{5}\cos^5x-\tfrac{1}{3}\cos^3x+C.\end{aligned}
+\begin{aligned}\int\cos^2x\sin^3x\,dx&=\int\cos^2x\left(1-\cos^2x\right)\sin x\,dx&&\begin{matrix*}[l]\text{Let }u=\cos x;\\\text{then }du=-\sin x\,dx.\end{matrix*}\\[4pt]&=-\int u^2\left(1-u^2\right)du\\[4pt]&=\int\left(u^4-u^2\right)du\\[4pt]&=\tfrac{1}{5}u^5-\tfrac{1}{3}u^3+C\\[4pt]&=\tfrac{1}{5}\cos^5x-\tfrac{1}{3}\cos^3x+C.\end{aligned}
 $$
 
 {{< fillin
@@ -114,7 +114,7 @@ Evaluate $\int\cos^8x\sin^5x\,dx.$
 Since the power on $\sin x$ is odd, use strategy 1. Thus,
 
 $$
-\begin{aligned}\int\cos^8x\sin^5x\,dx&=\int\cos^8x\sin^4x\sin x\,dx&&\text{Break off }\sin x.\\[4pt]&=\int\cos^8x\left(\sin^2x\right)^2\sin x\,dx&&\text{Rewrite }\sin^4x=\left(\sin^2x\right)^2.\\[4pt]&=\int\cos^8x\left(1-\cos^2x\right)^2\sin x\,dx&&\text{Substitute }\sin^2x=1-\cos^2x.\\[4pt]&=\int u^8\left(1-u^2\right)^2(-du)&&\text{Let }u=\cos x\text{ and }du=-\sin x\,dx.\\[4pt]&=\int\left(-u^8+2u^{10}-u^{12}\right)du&&\text{Expand.}\\[4pt]&=-\tfrac{1}{9}u^9+\tfrac{2}{11}u^{11}-\tfrac{1}{13}u^{13}+C&&\text{Evaluate the integral.}\\[4pt]&=-\tfrac{1}{9}\cos^9x+\tfrac{2}{11}\cos^{11}x-\tfrac{1}{13}\cos^{13}x+C.&&\text{Substitute }u=\cos x.\end{aligned}
+\begin{aligned}\int\cos^8x\sin^5x\,dx&=\int\cos^8x\sin^4x\sin x\,dx&&\text{Break off }\sin x.\\[4pt]&=\int\cos^8x\left(\sin^2x\right)^2\sin x\,dx&&\text{Rewrite }\sin^4x.\\[4pt]&=\int\cos^8x\left(1-\cos^2x\right)^2\sin x\,dx&&\begin{matrix*}[l]\text{Substitute}\\\sin^2x=1-\cos^2x.\end{matrix*}\\[4pt]&=\int u^8\left(1-u^2\right)^2(-du)&&\begin{matrix*}[l]\text{Let }u=\cos x\\\text{and }du=-\sin x\,dx.\end{matrix*}\\[4pt]&=\int\left(-u^8+2u^{10}-u^{12}\right)du&&\text{Expand.}\\[4pt]&=-\tfrac{1}{9}u^9+\tfrac{2}{11}u^{11}-\tfrac{1}{13}u^{13}+C&&\text{Evaluate the integral.}\\[4pt]&=-\tfrac{1}{9}\cos^9x+\tfrac{2}{11}\cos^{11}x-\tfrac{1}{13}\cos^{13}x+C.&&\text{Substitute }u=\cos x.\end{aligned}
 $$
 
 ### Example: Integrating $\int\cos^jx\sin^kx\,dx$ where $k$ and $j$ are Even
@@ -126,13 +126,13 @@ Evaluate $\int\sin^4x\,dx.$
 Since the power on $\sin x$ is even $(k=4)$ and the power on $\cos x$ is even $(j=0),$ we must use strategy 3. Thus,
 
 $$
-\begin{aligned}\int\sin^4x\,dx&=\int\left(\sin^2x\right)^2dx&&\text{Rewrite }\sin^4x=\left(\sin^2x\right)^2.\\[4pt]&=\int\left(\tfrac{1}{2}-\tfrac{1}{2}\cos(2x)\right)^2dx&&\text{Substitute }\sin^2x=\tfrac{1}{2}-\tfrac{1}{2}\cos(2x).\\[4pt]&=\int\left(\tfrac{1}{4}-\tfrac{1}{2}\cos(2x)+\tfrac{1}{4}\cos^2(2x)\right)dx&&\text{Expand }\left(\tfrac{1}{2}-\tfrac{1}{2}\cos(2x)\right)^2.\\[4pt]&=\int\left(\tfrac{1}{4}-\tfrac{1}{2}\cos(2x)+\tfrac{1}{4}\left(\tfrac{1}{2}+\tfrac{1}{2}\cos(4x)\right)\right)dx.\end{aligned}
+\begin{aligned}\int\sin^4x\,dx&=\int\left(\sin^2x\right)^2dx&&\text{Rewrite }\sin^4x=\left(\sin^2x\right)^2.\\[4pt]&=\int\left(\tfrac{1}{2}-\tfrac{1}{2}\cos(2x)\right)^2dx&&\begin{matrix*}[l]\text{Substitute}\\\sin^2x=\tfrac{1}{2}-\tfrac{1}{2}\cos(2x).\end{matrix*}\\[4pt]&=\int\left(\tfrac{1}{4}-\tfrac{1}{2}\cos(2x)+\tfrac{1}{4}\cos^2(2x)\right)dx.&&\text{Expand the square.}\end{aligned}
 $$
 
 Since $\cos^2(2x)$ has an even power, substitute $\cos^2(2x)=\tfrac{1}{2}+\tfrac{1}{2}\cos(4x)$:
 
 $$
-\begin{aligned}&=\int\left(\tfrac{3}{8}-\tfrac{1}{2}\cos(2x)+\tfrac{1}{8}\cos(4x)\right)dx&&\text{Simplify.}\\[4pt]&=\tfrac{3}{8}x-\tfrac{1}{4}\sin(2x)+\tfrac{1}{32}\sin(4x)+C&&\text{Evaluate the integral.}\end{aligned}
+\begin{aligned}&=\int\left(\tfrac{1}{4}-\tfrac{1}{2}\cos(2x)+\tfrac{1}{4}\left(\tfrac{1}{2}+\tfrac{1}{2}\cos(4x)\right)\right)dx\\[4pt]&=\int\left(\tfrac{3}{8}-\tfrac{1}{2}\cos(2x)+\tfrac{1}{8}\cos(4x)\right)dx&&\text{Simplify.}\\[4pt]&=\tfrac{3}{8}x-\tfrac{1}{4}\sin(2x)+\tfrac{1}{32}\sin(4x)+C.&&\text{Evaluate the integral.}\end{aligned}
 $$
 
 {{< fillin
@@ -148,7 +148,7 @@ $$
   answer="\frac{1}{2}x+\frac{1}{12}\sin(6x)+C"
   answerForm="plus-constant"
   answerDisplay="$\tfrac{1}{2}x+\tfrac{1}{12}\sin(6x)+C$"
-  hint="Use strategy 3. Substitute $\cos^2(3x)=\tfrac{1}{2}+\tfrac{1}{2}\cos(6x)$"
+  hint="Use strategy 3. Substitute $\cos^2(3x)=\tfrac{1}{2}+\tfrac{1}{2}\cos(6x).$"
 >}}
 
 In some areas of physics, such as quantum mechanics, signal processing, and the computation of Fourier series, it is often necessary to integrate products that include $\sin(ax),$ $\sin(bx),$ $\cos(ax),$ and $\cos(bx).$ These integrals are evaluated by applying trigonometric identities, as outlined in the following rule.
@@ -207,7 +207,7 @@ Evaluate $\int\sec^5x\tan x\,dx.$
 Start by rewriting $\sec^5x\tan x$ as $\sec^4x\sec x\tan x.$
 
 $$
-\begin{aligned}\int\sec^5x\tan x\,dx&=\int\sec^4x\sec x\tan x\,dx&&\text{Let }u=\sec x;\text{ then, }du=\sec x\tan x\,dx.\\[4pt]&=\int u^4\,du&&\text{Evaluate the integral.}\\[4pt]&=\tfrac{1}{5}u^5+C&&\text{Substitute }\sec x=u.\\[4pt]&=\tfrac{1}{5}\sec^5x+C\end{aligned}
+\begin{aligned}\int\sec^5x\tan x\,dx&=\int\sec^4x\sec x\tan x\,dx&&\begin{matrix*}[l]\text{Let }u=\sec x;\\\text{then, }du=\sec x\tan x\,dx.\end{matrix*}\\[4pt]&=\int u^4\,du&&\text{Evaluate the integral.}\\[4pt]&=\tfrac{1}{5}u^5+C&&\text{Substitute }\sec x=u.\\[4pt]&=\tfrac{1}{5}\sec^5x+C\end{aligned}
 $$
 
 You can read some interesting information at this [website](http://www.openstax.org/l/20_intseccube) to learn about a common integral involving the secant.
@@ -242,7 +242,7 @@ Evaluate $\int\tan^6x\sec^4x\,dx.$
 Since the power on $\sec x$ is even, rewrite $\sec^4x=\sec^2x\sec^2x$ and use $\sec^2x=\tan^2x+1$ to rewrite the first $\sec^2x$ in terms of $\tan x.$ Thus,
 
 $$
-\begin{aligned}\int\tan^6x\sec^4x\,dx&=\int\tan^6x\left(\tan^2x+1\right)\sec^2x\,dx&&\text{Let }u=\tan x\text{ and }du=\sec^2x\,dx.\\[4pt]&=\int u^6\left(u^2+1\right)du&&\text{Expand.}\\[4pt]&=\int\left(u^8+u^6\right)du&&\text{Evaluate the integral.}\\[4pt]&=\tfrac{1}{9}u^9+\tfrac{1}{7}u^7+C&&\text{Substitute }\tan x=u.\\[4pt]&=\tfrac{1}{9}\tan^9x+\tfrac{1}{7}\tan^7x+C.\end{aligned}
+\begin{aligned}\int\tan^6x\sec^4x\,dx&=\int\tan^6x\left(\tan^2x+1\right)\sec^2x\,dx&&\begin{matrix*}[l]\text{Let }u=\tan x\\\text{and }du=\sec^2x\,dx.\end{matrix*}\\[4pt]&=\int u^6\left(u^2+1\right)du&&\text{Expand.}\\[4pt]&=\int\left(u^8+u^6\right)du&&\text{Evaluate the integral.}\\[4pt]&=\tfrac{1}{9}u^9+\tfrac{1}{7}u^7+C&&\text{Substitute }\tan x=u.\\[4pt]&=\tfrac{1}{9}\tan^9x+\tfrac{1}{7}\tan^7x+C.\end{aligned}
 $$
 
 ### Example: Integrating $\int\tan^kx\sec^jx\,dx$ when $k$ is Odd
@@ -254,7 +254,7 @@ Evaluate $\int\tan^5x\sec^3x\,dx.$
 Since the power on $\tan x$ is odd, begin by rewriting $\tan^5x\sec^3x=\tan^4x\sec^2x\sec x\tan x.$ Thus,
 
 $$
-\begin{aligned}\tan^5x\sec^3x&=\tan^4x\sec^2x\sec x\tan x.&&\text{Write }\tan^4x=\left(\tan^2x\right)^2.\\[4pt]\int\tan^5x\sec^3x\,dx&=\int\left(\tan^2x\right)^2\sec^2x\sec x\tan x\,dx&&\text{Use }\tan^2x=\sec^2x-1.\\[4pt]&=\int\left(\sec^2x-1\right)^2\sec^2x\sec x\tan x\,dx&&\text{Let }u=\sec x\text{ and }du=\sec x\tan x\,dx.\\[4pt]&=\int\left(u^2-1\right)^2u^2\,du&&\text{Expand.}\\[4pt]&=\int\left(u^6-2u^4+u^2\right)du&&\text{Integrate.}\\[4pt]&=\tfrac{1}{7}u^7-\tfrac{2}{5}u^5+\tfrac{1}{3}u^3+C&&\text{Substitute }\sec x=u.\\[4pt]&=\tfrac{1}{7}\sec^7x-\tfrac{2}{5}\sec^5x+\tfrac{1}{3}\sec^3x+C.\end{aligned}
+\begin{aligned}\tan^5x\sec^3x&=\tan^4x\sec^2x\sec x\tan x.&&\begin{matrix*}[l]\text{Write}\\\tan^4x=\left(\tan^2x\right)^2.\end{matrix*}\\[4pt]\int\tan^5x\sec^3x\,dx&=\int\left(\tan^2x\right)^2\sec^2x\sec x\tan x\,dx&&\text{Use }\tan^2x=\sec^2x-1.\\[4pt]&=\int\left(\sec^2x-1\right)^2\sec^2x\sec x\tan x\,dx&&\begin{matrix*}[l]\text{Let }u=\sec x\\\text{and }du=\sec x\tan x\,dx.\end{matrix*}\\[4pt]&=\int\left(u^2-1\right)^2u^2\,du&&\text{Expand.}\\[4pt]&=\int\left(u^6-2u^4+u^2\right)du&&\text{Integrate.}\\[4pt]&=\tfrac{1}{7}u^7-\tfrac{2}{5}u^5+\tfrac{1}{3}u^3+C&&\text{Substitute }\sec x=u.\\[4pt]&=\tfrac{1}{7}\sec^7x-\tfrac{2}{5}\sec^5x+\tfrac{1}{3}\sec^3x+C.\end{aligned}
 $$
 
 ### Example: Integrating $\int\tan^kx\,dx$ where $k$ is Odd and $k\ge3$
@@ -280,7 +280,7 @@ Integrate $\int\sec^3x\,dx.$
 This integral requires integration by parts. To begin, let $u=\sec x$ and $dv=\sec^2x\,dx.$ These choices make $du=\sec x\tan x\,dx$ and $v=\tan x.$ Thus,
 
 $$
-\begin{aligned}\int\sec^3x\,dx&=\sec x\tan x-\int\tan x\sec x\tan x\,dx\\[4pt]&=\sec x\tan x-\int\tan^2x\sec x\,dx&&\text{Simplify.}\\[4pt]&=\sec x\tan x-\int\left(\sec^2x-1\right)\sec x\,dx&&\text{Substitute }\tan^2x=\sec^2x-1.\\[4pt]&=\sec x\tan x+\int\sec x\,dx-\int\sec^3x\,dx&&\text{Rewrite.}\\[4pt]&=\sec x\tan x+\ln|\sec x+\tan x|-\int\sec^3x\,dx.&&\text{Evaluate }\int\sec x\,dx.\end{aligned}
+\begin{aligned}\int\sec^3x\,dx&=\sec x\tan x-\int\tan x\sec x\tan x\,dx\\[4pt]&=\sec x\tan x-\int\tan^2x\sec x\,dx&&\text{Simplify.}\\[4pt]&=\sec x\tan x-\int\left(\sec^2x-1\right)\sec x\,dx&&\begin{matrix*}[l]\text{Substitute}\\\tan^2x=\sec^2x-1.\end{matrix*}\\[4pt]&=\sec x\tan x+\int\sec x\,dx-\int\sec^3x\,dx&&\text{Rewrite.}\\[4pt]&=\sec x\tan x+\ln|\sec x+\tan x|-\int\sec^3x\,dx.&&\text{Evaluate }\int\sec x\,dx.\end{aligned}
 $$
 
 We now have
@@ -312,12 +312,14 @@ Evaluating $\int\sec^nx\,dx$ for values of $n$ where $n$ is odd requires integra
 {{< callout type="info" >}}
 **Rule: Reduction Formulas for $\int\sec^nx\,dx$ and $\int\tan^nx\,dx$**
 
-$$\int\sec^nx\,dx=\tfrac{1}{n-1}\sec^{n-2}x\tan x+\tfrac{n-2}{n-1}\int\sec^{n-2}x\,dx$$
+$$\int\sec^nx\,dx=\tfrac{1}{n-1}\sec^{n-2}x\tan x+\tfrac{n-2}{n-1}\int\sec^{n-2}x\,dx,\quad n\ne1$$
 
-$$\int\tan^nx\,dx=\tfrac{1}{n-1}\tan^{n-1}x-\int\tan^{n-2}x\,dx$$
+$$\int\tan^nx\,dx=\tfrac{1}{n-1}\tan^{n-1}x-\int\tan^{n-2}x\,dx,\quad n\ne1$$
 
 The first power reduction rule may be verified by applying integration by parts. The second may be verified by following the strategy outlined for integrating odd powers of $\tan x.$
 {{< /callout >}}
+
+*Source note:* both formulas divide by $n-1,$ so neither holds at $n=1.$ The source states this only in its list of key equations, and there only for the secant; the condition is written with both formulas here and in the key equations.
 
 ### Example: Revisiting $\int\sec^3x\,dx$
 
@@ -340,7 +342,7 @@ Evaluate $\int\tan^4x\,dx.$
 Applying the reduction formula for $\int\tan^4x\,dx$ we have
 
 $$
-\begin{aligned}\int\tan^4x\,dx&=\tfrac{1}{3}\tan^3x-\int\tan^2x\,dx\\[4pt]&=\tfrac{1}{3}\tan^3x-\left(\tan x-\int\tan^0x\,dx\right)&&\text{Apply the reduction formula to }\int\tan^2x\,dx.\\[4pt]&=\tfrac{1}{3}\tan^3x-\tan x+\int1\,dx&&\text{Simplify.}\\[4pt]&=\tfrac{1}{3}\tan^3x-\tan x+x+C.&&\text{Evaluate }\int1\,dx.\end{aligned}
+\begin{aligned}\int\tan^4x\,dx&=\tfrac{1}{3}\tan^3x-\int\tan^2x\,dx\\[4pt]&=\tfrac{1}{3}\tan^3x-\left(\tan x-\int\tan^0x\,dx\right)&&\begin{matrix*}[l]\text{Apply the reduction}\\\text{formula to }\int\tan^2x\,dx.\end{matrix*}\\[4pt]&=\tfrac{1}{3}\tan^3x-\tan x+\int1\,dx&&\text{Simplify.}\\[4pt]&=\tfrac{1}{3}\tan^3x-\tan x+x+C.&&\text{Evaluate }\int1\,dx.\end{aligned}
 $$
 
 {{< multiplechoice
@@ -374,7 +376,7 @@ To integrate products involving $\sin(ax),$ $\sin(bx),$ $\cos(ax),$ and $\cos(bx
 | **Sine and Cosine Products** | $\sin(ax)\cos(bx)=\tfrac{1}{2}\sin((a-b)x)+\tfrac{1}{2}\sin((a+b)x)$ |
 | **Cosine Products** | $\cos(ax)\cos(bx)=\tfrac{1}{2}\cos((a-b)x)+\tfrac{1}{2}\cos((a+b)x)$ |
 | **Power Reduction Formula** | $\int\sec^nx\,dx=\tfrac{\sec^{n-2}x\tan x}{n-1}+\tfrac{n-2}{n-1}\int\sec^{n-2}x\,dx;\ n\ne1$ |
-| **Power Reduction Formula** | $\int\tan^nx\,dx=\tfrac{1}{n-1}\tan^{n-1}x-\int\tan^{n-2}x\,dx$ |
+| **Power Reduction Formula** | $\int\tan^nx\,dx=\tfrac{1}{n-1}\tan^{n-1}x-\int\tan^{n-2}x\,dx;\ n\ne1$ |
 
 ## Key terms
 
@@ -537,7 +539,9 @@ Solve the differential equation.
   hint="Integrate both sides with respect to $\theta,$ reducing the even power twice."
 >}}
 
-Use this information: The inner product of two functions $f$ and $g$ over $[a,b]$ is defined by $f(x)\cdot g(x)=\langle f,g\rangle=\int_a^bf\cdot g\,dx.$ Two distinct functions $f$ and $g$ are said to be orthogonal if $\langle f,g\rangle=0.$
+Use this information: The inner product of two functions $f$ and $g$ over $[a,b]$ is defined by $\langle f,g\rangle=\int_a^bf(x)g(x)\,dx.$ Two distinct functions $f$ and $g$ are said to be orthogonal if $\langle f,g\rangle=0.$
+
+*Source note:* the source also writes the inner product as $f(x)\cdot g(x),$ the notation of the ordinary product under the integral; that writing is left out here.
 
 {{< multiplechoice
   question="Show that $\{\sin(2x),\cos(3x)\}$ are orthogonal over the interval $[-\pi,\pi].$ Which sum does the integrand $\sin(2x)\cos(3x)$ become?"
@@ -570,11 +574,14 @@ $-\sin x+\sin(5x)$
 
 {{< fillin
   question="Compute the integral using the guidelines for integrating powers of trigonometric functions. $\int\tan^2x\sec x\,dx$"
-  answer="\frac{1}{2}\sec x\tan x-\frac{1}{2}\ln(\sec x+\tan x)+C"
+  answer="\frac{1}{2}\sec x\tan x-\frac{1}{2}\ln|\sec x+\tan x|+C"
+  accept="\frac{1}{2}\sec x\tan x-\frac{1}{2}\ln(\sec x+\tan x)+C"
   answerForm="plus-constant"
-  answerDisplay="$\tfrac{1}{2}\sec x\tan x-\tfrac{1}{2}\ln(\sec x+\tan x)+C$"
+  answerDisplay="$\tfrac{1}{2}\sec x\tan x-\tfrac{1}{2}\ln|\sec x+\tan x|+C$"
   hint="Use strategy 4: write the integrand in powers of $\sec x$ alone, then integrate each term."
 >}}
+
+*Source note:* the source prints the logarithm in this answer without absolute value bars, which leaves the answer undefined on part of the integrand’s domain; the key here has them, and the source’s form is also accepted.
 
 {{< fillin
   question="Compute the integral using the guidelines for integrating powers of trigonometric functions. $\int\sec^4x\,dx$"
@@ -639,4 +646,4 @@ the second integral
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 3.2: Trigonometric Integrals](https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The equation numbers of the two rules are dropped. Each checkpoint is an interactive component; the one on $\int\sec^5x\,dx$ is a choice among complete right-hand sides, its hint names the first reduction formula instead of reduction formula 1, and its choices write the $dx$ the source’s answer leaves out. The checkpoint with no hint in the source is given one. In the example on $\int\sec^3x\,dx$ and in the hint of the checkpoint on $\int\tan^5x\sec^2x\,dx,$ the $dx$ missing from $du$ is supplied, and a missing closing parenthesis is supplied in the example on $\int\sin^4x\,dx.$ Selected end-of-section exercises are adapted into interactive practice: the exercises on $\int\sec x\tan x\,dx$ and $\int\cos^23x\,dx,$ which repeat an integral the section lists and a checkpoint, are not asked, nor is the one on $\int_0^{2\pi}\cos x\sin2x\,dx,$ which is of the same kind and has the same answer as another exercise asked; the two exercises that complete an identity are choices among identities; the exercise on $y'=\sqrt{\tan x}\sec^4x$ puts the exponent in its answer on the secant; the differential equation asks for $y$ where the source’s answer is labelled $f(x);$ the exercise on orthogonal functions asks which sum the integrand becomes, not the value of the integral; the exercise comparing two integrals asks which is more difficult, not the explanation; and instructions to enter an exact value, a general solution, or a general antiderivative are added. The two items on reduction formulas are written for this page.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 3.2: Trigonometric Integrals](https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The equation numbers of the two rules are dropped. Each checkpoint is an interactive component; the one on $\int\sec^5x\,dx$ is a choice among complete right-hand sides, its hint names the first reduction formula instead of reduction formula 1, and its choices write the $dx$ the source’s answer leaves out. The checkpoint with no hint in the source is given one. In the example on $\int\sec^3x\,dx$ and in the hint of the checkpoint on $\int\tan^5x\sec^2x\,dx,$ the $dx$ missing from $du$ is supplied, and a missing closing parenthesis is supplied in the example on $\int\sin^4x\,dx,$ where the line that makes the second substitution is moved to follow the sentence that announces it. The condition $n\ne1$ is written with both reduction formulas, and the inner product is no longer also written as a product of the two functions. Periods missing after the last line of that example and in the hint of the checkpoint on $\int\cos^2(3x)\,dx$ are added. Long notes beside the displayed work are shortened or broken over two lines. Selected end-of-section exercises are adapted into interactive practice: the exercises on $\int\sec x\tan x\,dx$ and $\int\cos^23x\,dx,$ which repeat an integral the section lists and a checkpoint, are not asked, nor is the one on $\int_0^{2\pi}\cos x\sin2x\,dx,$ which is of the same kind and has the same answer as another exercise asked; the two exercises that complete an identity are choices among identities; the exercise on $y'=\sqrt{\tan x}\sec^4x$ puts the exponent in its answer on the secant; the exercise on $\int\tan^2x\sec x\,dx$ is keyed with absolute value bars, and also accepts the source’s form without them; the differential equation asks for $y$ where the source’s answer is labeled $f(x);$ the exercise on orthogonal functions asks which sum the integrand becomes, not the value of the integral; the exercise comparing two integrals asks which is more difficult, not the explanation; and instructions to enter an exact value, a general solution, or a general antiderivative are added. The two items on reduction formulas are written for this page.</small>

@@ -15,7 +15,7 @@ weight: 5
 
 Earlier in this chapter we showed how to convert a double integral in rectangular coordinates into a double integral in polar coordinates in order to deal more conveniently with problems involving circular symmetry. A similar situation occurs with triple integrals, but here we need to distinguish between cylindrical symmetry and spherical symmetry. In this section we convert triple integrals in rectangular coordinates into a triple integral in either cylindrical or spherical coordinates.
 
-Also recall the chapter opener, which showed the opera house l’Hemisphèric in Valencia, Spain. It has four sections with one of the sections being a theater in a five-story-high sphere (ball) under an oval roof as long as a football field. Inside is an IMAX screen that changes the sphere into a planetarium with a sky full of $9{,}000$ twinkling stars. Using triple integrals in spherical coordinates, we can find the volumes of different geometric shapes like these.
+Also recall the chapter opener, which showed the opera house l’Hemisfèric in Valencia, Spain. It has four sections with one of the sections being a theater in a five-story-high sphere (ball) under an oval roof as long as a football field. Inside is an IMAX screen that changes the sphere into a planetarium with a sky full of $9{,}000$ twinkling stars. Using triple integrals in spherical coordinates, we can find the volumes of different geometric shapes like these.
 
 ## Review of Cylindrical Coordinates
 
@@ -33,7 +33,9 @@ To convert from rectangular to cylindrical coordinates, we use the conversion $x
 
 In the two-dimensional plane with a rectangular coordinate system, when we say $x=k$ (constant) we mean an unbounded vertical line parallel to the $y$-axis and when $y=l$ (constant) we mean an unbounded horizontal line parallel to the $x$-axis. With the polar coordinate system, when we say $r=c$ (constant), we mean a circle of radius $c$ units and when $\theta=\alpha$ (constant) we mean an infinite ray making an angle $\alpha$ with the positive $x$-axis.
 
-Similarly, in three-dimensional space with rectangular coordinates $(x,y,z),$ the equations $x=k,y=l,$ and $z=m,$ where $k,l,$ and $m$ are constants, represent unbounded planes parallel to the $yz$-plane, $xz$-plane and $xy$-plane, respectively. With cylindrical coordinates $(r,\theta,z),$ by $r=c,\theta=\alpha,$ and $z=m,$ where $c,\alpha,$ and $m$ are constants, we mean an unbounded vertical cylinder with the $z$-axis as its radial axis; a plane making a constant angle $\alpha$ with the $xz$-plane; and an unbounded horizontal plane parallel to the $xy$-plane, respectively. This means that the circular cylinder $x^2+y^2=c^2$ in rectangular coordinates can be represented simply as $r=c$ in cylindrical coordinates. (Refer to [Cylindrical and Spherical Coordinates](/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/) for more review.)
+Similarly, in three-dimensional space with rectangular coordinates $(x,y,z),$ the equations $x=k,\,y=l,$ and $z=m,$ where $k,l,$ and $m$ are constants, represent unbounded planes parallel to the $yz$-plane, $xz$-plane and $xy$-plane, respectively. With cylindrical coordinates $(r,\theta,z),$ by $r=c,\,\theta=\alpha,$ and $z=m,$ where $c,\alpha,$ and $m$ are constants, we mean an unbounded vertical cylinder with the $z$-axis as its radial axis; a half-plane with its edge on the $z$-axis, making a constant angle $\alpha$ with the $xz$-plane; and an unbounded horizontal plane parallel to the $xy$-plane, respectively. This means that the circular cylinder $x^2+y^2=c^2$ in rectangular coordinates can be represented simply as $r=c$ in cylindrical coordinates. (Refer to [Cylindrical and Spherical Coordinates](/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/) for more review.)
+
+*Source note:* The source says that $\theta=\alpha$ is a plane. It is a half-plane that starts at the $z$-axis, as $\theta=\alpha$ in the plane is a ray.
 
 ## Integration in Cylindrical Coordinates
 
@@ -42,11 +44,13 @@ Triple integrals can often be more readily evaluated by using cylindrical coordi
 | | Circular cylinder | Circular cone | Sphere | Paraboloid |
 | --- | --- | --- | --- | --- |
 | Rectangular | $x^2+y^2=c^2$ | $z^2=c^2(x^2+y^2)$ | $x^2+y^2+z^2=c^2$ | $z=c(x^2+y^2)$ |
-| Cylindrical | $r=c$ | $z=cr$ | $r^2+z^2=c^2$ | $z=cr^2$ |
+| Cylindrical | $r=c$ | $z^2=c^2r^2$ | $r^2+z^2=c^2$ | $z=cr^2$ |
 
 *Equations of Some Common Shapes*
 
-As before, we start with the simplest bounded region $B$ in $\mathbb{R}^3,$ to describe in cylindrical coordinates, in the form of a cylindrical box, $B=\{(r,\theta,z)\mid a\le r\le b,\alpha\le\theta\le\beta,c\le z\le d\}$ (see the following figure). Suppose we divide each interval into $l,m,$ and $n$ subdivisions such that $\Delta r=\tfrac{b-a}{l},\Delta\theta=\tfrac{\beta-\alpha}{m},$ and $\Delta z=\tfrac{d-c}{n}.$ Then we can state the following definition for a triple integral in cylindrical coordinates.
+*Source note:* The source gives the cone as $z=cr$ in cylindrical coordinates. With $c>0$ and $r\ge0,$ that is only the upper half of the cone $z^2=c^2(x^2+y^2).$
+
+As before, we start with the simplest bounded region $B$ in $\mathbb{R}^3,$ to describe in cylindrical coordinates, in the form of a cylindrical box, $B=\{(r,\theta,z)\mid a\le r\le b,\,\alpha\le\theta\le\beta,\,c\le z\le d\}$ (see the following figure). Suppose we divide each interval into $l,m,$ and $n$ subdivisions such that $\Delta r=\tfrac{b-a}{l},\,\Delta\theta=\tfrac{\beta-\alpha}{m},$ and $\Delta z=\tfrac{d-c}{n}.$ Then we can state the following definition for a triple integral in cylindrical coordinates.
 
 {{< apfigure kind="space" >}}
 {"ariaLabel":"A cylindrical box B with a grid on its faces. It lies between the heights z = c and z = d and between the angles θ = α and θ = β. Below it in the xy‐plane is the shaded region between the circles of radius a and b and between those two angles. One subbox is labeled B with subscript ijk = [r sub i−1, r sub i] × [θ sub j−1, θ sub j] × [z sub k−1, z sub k]. A sample point (r*, θ*, z*) with subscript ijk is marked on top.","unit":44,"projection":{"x":[240,0.8],"y":[-4,1],"z":[90,1]},"axes":{"x":[0,6],"y":{"from":0,"to":6.9,"hidden":"show"},"z":[0,6.3]},"quadrics":[{"kind":"cylinder","r":4.9,"from":1.7,"to":4.2,"turn":[50,84],"mesh":[4,3],"fill":0.2}],"surfaces":[{"x":"u*cos(50pi/180)","y":"u*sin(50pi/180)","z":"v","u":[1.7,4.9],"v":[1.7,4.2],"mesh":[5,3],"samples":[2,2],"fill":0.15}],"circles":[{"at":[0,0,4.2],"r":4.9,"inner":1.7,"plane":"xy","from":50,"to":84,"fill":0.1,"mesh":[4,5]},{"r":4.9,"inner":1.7,"plane":"xy","from":50,"to":84,"fill":0.3},{"r":4.9,"plane":"xy","from":30,"to":50},{"at":[0,0,1.7],"r":1.7,"plane":"xy","from":50,"to":84,"dashed":true,"hidden":"show"}],"segments":[{"from":[0,0,1.7],"to":[1.093,1.302,1.7],"dashed":true,"width":"thin"},{"from":[0,0,1.7],"to":[0.178,1.691,1.7],"dashed":true,"width":"thin"},{"from":[0,0,4.2],"to":[1.093,1.302,4.2],"dashed":true,"width":"thin"},{"from":[0,0,4.2],"to":[0.178,1.691,4.2],"dashed":true,"width":"thin"},{"from":[0,0,0],"to":[1.093,1.302,0],"dashed":true,"width":"thin"},{"from":[0,0,0],"to":[0.178,1.691,0],"dashed":true,"width":"thin"},{"from":[1.093,1.302,0],"to":[1.093,1.302,1.7],"dashed":true,"width":"thin"},{"from":[3.15,3.754,0],"to":[3.15,3.754,1.7],"dashed":true,"width":"thin"},{"from":[0.512,4.873,0],"to":[0.512,4.873,1.7],"dashed":true,"width":"thin"},{"from":[0,0,0],"to":[0.232,0.575,0],"width":"thin"},{"from":[0.412,1.02,0],"to":[0.637,1.576,0],"arrows":"end","width":"thin"},{"from":[0,0,0],"to":[3.754,3.15,0],"arrows":"end","width":"thin"},{"from":[3.15,3.754,0],"to":[3.632,4.328,0],"width":"thin"},{"from":[0.512,4.873,0],"to":[0.596,5.669,0],"width":"thin"},{"from":[0,1.6,5.3],"to":[1.824,3.504,4.2],"hidden":"show","width":"thin"},{"from":[0,6.4,3.3],"to":[2.115,3.77,4.155],"hidden":"show","arrows":"end","width":"thin"}],"points":[{"at":[2.226,3.632,4.2]}],"texts":[{"at":[0,0,1.7],"text":"c","italic":true,"anchor":"end","dx":-7,"dy":4},{"at":[0,0,4.2],"text":"d","italic":true,"anchor":"end","dx":-7,"dy":4},{"at":[0,0,0],"text":"0","anchor":"end","dx":-7,"dy":0},{"at":[0.341,0.844,0],"text":"a","italic":true,"anchor":"middle","dy":3},{"at":[2.068,1.736,0],"text":"b","italic":true,"anchor":"end","dx":-6,"dy":8},{"at":[3.632,4.328,0],"text":"\\mathit{θ} = \\mathit{α}","anchor":"middle","dy":15},{"at":[0.596,5.669,0],"text":"\\mathit{θ} = \\mathit{β}","anchor":"middle","dx":6,"dy":15},{"at":[0,1.6,5.3],"text":"\\mathit{B}_{\\mathit{ijk}} = [\\mathit{r}_{\\mathit{i}−1}, \\mathit{r}_{\\mathit{i}}] × [\\mathit{θ}_{\\mathit{j}−1}, \\mathit{θ}_{\\mathit{j}}] × [\\mathit{z}_{\\mathit{k}−1}, \\mathit{z}_{\\mathit{k}}]","dx":-40,"dy":-8},{"at":[0,6.4,3.3],"text":"(\\mathit{r}_{\\mathit{ijk}}^{*}, \\mathit{θ}_{\\mathit{ijk}}^{*}, \\mathit{z}_{\\mathit{ijk}}^{*})","dx":4,"dy":5}]}
@@ -58,7 +62,7 @@ As before, we start with the simplest bounded region $B$ in $\mathbb{R}^3,$ to d
 **Definition.** Consider the cylindrical box (expressed in cylindrical coordinates)
 
 $$
-B=\{(r,\theta,z)\mid a\le r\le b,\alpha\le\theta\le\beta,c\le z\le d\}.
+B=\{(r,\theta,z)\mid a\le r\le b,\,\alpha\le\theta\le\beta,\,c\le z\le d\}.
 $$
 
 If the function $f(r,\theta,z)$ is continuous on $B$ and if $(r_{ijk}^*,\theta_{ijk}^*,z_{ijk}^*)$ is any sample point in the cylindrical subbox $B_{ijk}=[r_{i-1},r_i]\times[\theta_{j-1},\theta_j]\times[z_{k-1},z_k]$ (see the figure above), then we can define the **triple integral in cylindrical coordinates** as the limit of a triple Riemann sum, provided the following limit exists:
@@ -79,7 +83,7 @@ As mentioned in the preceding section, all the properties of a double integral w
 {{< callout type="info" >}}
 **Fubini’s Theorem in Cylindrical Coordinates**
 
-Suppose that $g(x,y,z)$ is continuous on a portion of a circular cylinder $B,$ which when described in cylindrical coordinates looks like $B=\{(r,\theta,z)\mid a\le r\le b,\alpha\le\theta\le\beta,c\le z\le d\}.$
+Suppose that $g(x,y,z)$ is continuous on a portion of a circular cylinder $B,$ which when described in cylindrical coordinates looks like $B=\{(r,\theta,z)\mid a\le r\le b,\,\alpha\le\theta\le\beta,\,c\le z\le d\}.$
 
 Then $g(x,y,z)=g(r\cos\theta,r\sin\theta,z)=f(r,\theta,z)$ and
 
@@ -94,7 +98,7 @@ Cylindrical coordinate systems work well for solids that are symmetric around an
 
 ### Example: Evaluating a Triple Integral over a Cylindrical Box
 
-Evaluate the triple integral $\iiint_B(zr\sin\theta)r\,dr\,d\theta\,dz$ where the cylindrical box $B$ is $B=\{(r,\theta,z)\mid0\le r\le2,0\le\theta\le\pi/2,0\le z\le4\}.$
+Evaluate the triple integral $\iiint_B(zr\sin\theta)r\,dr\,d\theta\,dz$ where the cylindrical box $B$ is $B=\{(r,\theta,z)\mid0\le r\le2,\,0\le\theta\le\pi/2,\,0\le z\le4\}.$
 
 **Solution**
 
@@ -122,13 +126,13 @@ $$
   hint="Follow the same steps as in the previous example."
 >}}
 
-If the cylindrical region over which we have to integrate is a general solid, we look at the projections onto the coordinate planes. Hence the triple integral of a continuous function $f(r,\theta,z)$ over a general solid region $E=\{(r,\theta,z)\mid(r,\theta)\in D,u_1(r,\theta)\le z\le u_2(r,\theta)\}$ in $\mathbb{R}^3,$ where $D$ is the projection of $E$ onto the $r\theta$-plane, is
+If the cylindrical region over which we have to integrate is a general solid, we look at the projections onto the coordinate planes. Hence the triple integral of a continuous function $f(r,\theta,z)$ over a general solid region $E=\{(r,\theta,z)\mid(r,\theta)\in D,\,u_1(r,\theta)\le z\le u_2(r,\theta)\}$ in $\mathbb{R}^3,$ where $D$ is the projection of $E$ onto the $r\theta$-plane, is
 
 $$
 \iiint_E f(r,\theta,z)r\,dr\,d\theta\,dz=\iint_D\left[\int_{u_1(r,\theta)}^{u_2(r,\theta)}f(r,\theta,z)\,dz\right]r\,dr\,d\theta.
 $$
 
-In particular, if $D=\{(r,\theta)\mid g_1(\theta)\le r\le g_2(\theta),\alpha\le\theta\le\beta\},$ then we have
+In particular, if $D=\{(r,\theta)\mid g_1(\theta)\le r\le g_2(\theta),\,\alpha\le\theta\le\beta\},$ then we have
 
 $$
 \iiint_E f(r,\theta,z)r\,dr\,d\theta\,dz=\int_{\theta=\alpha}^{\theta=\beta}\int_{r=g_1(\theta)}^{r=g_2(\theta)}\int_{z=u_1(r,\theta)}^{z=u_2(r,\theta)}f(r,\theta,z)r\,dz\,dr\,d\theta.
@@ -151,7 +155,7 @@ Consider the region $E$ inside the right circular cylinder with equation $r=2\si
 First, identify that the equation for the sphere is $r^2+z^2=16.$ We can see that the limits for $z$ are from $0$ to $z=\sqrt{16-r^2}.$ Then the limits for $r$ are from $0$ to $r=2\sin\theta.$ Finally, the limits for $\theta$ are from $0$ to $\pi.$ Hence the region is
 
 $$
-E=\{(r,\theta,z)\mid0\le\theta\le\pi,0\le r\le2\sin\theta,0\le z\le\sqrt{16-r^2}\}.
+E=\{(r,\theta,z)\mid0\le\theta\le\pi,\,0\le r\le2\sin\theta,\,0\le z\le\sqrt{16-r^2}\}.
 $$
 
 Therefore, the triple integral is
@@ -162,13 +166,13 @@ $$
 
 {{< multiplechoice
   question="Consider the region $E$ inside the right circular cylinder with equation $r=2\sin\theta,$ bounded below by the $r\theta$-plane and bounded above by $z=4-y.$ Set up a triple integral with a function $f(r,\theta,z)$ in cylindrical coordinates."
-  answer="$\int_{\theta=0}^{\theta=\pi}\int_{r=0}^{r=2\sin\theta}\int_{z=0}^{z=4-r\sin\theta}f(r,\theta,z)r\,dz\,dr\,d\theta$"
+  answer="$\int_{\theta=0}^{\theta=\pi}\int_{r=0}^{r=2\sin\theta}\int_{z=0}^{z=4-r\sin\theta}\allowbreak f(r,\theta,z)r\,dz\,dr\,d\theta$"
   hint="Analyze the region, and draw a sketch."
 >}}
-$\int_{\theta=0}^{\theta=\pi}\int_{r=0}^{r=2\sin\theta}\int_{z=0}^{z=4-r\cos\theta}f(r,\theta,z)r\,dz\,dr\,d\theta$
-$\int_{\theta=0}^{\theta=\pi}\int_{r=0}^{r=2\sin\theta}\int_{z=0}^{z=4-r\cos\theta}f(r,\theta,z)\,dz\,dr\,d\theta$
-$\int_{\theta=0}^{\theta=\pi}\int_{r=0}^{r=2\sin\theta}\int_{z=0}^{z=4-r\sin\theta}f(r,\theta,z)r\,dz\,dr\,d\theta$
-$\int_{\theta=0}^{\theta=\pi}\int_{r=0}^{r=2\sin\theta}\int_{z=0}^{z=4-r\sin\theta}f(r,\theta,z)\,dz\,dr\,d\theta$
+$\int_{\theta=0}^{\theta=\pi}\int_{r=0}^{r=2\sin\theta}\int_{z=0}^{z=4-r\cos\theta}\allowbreak f(r,\theta,z)r\,dz\,dr\,d\theta$
+$\int_{\theta=0}^{\theta=\pi}\int_{r=0}^{r=2\sin\theta}\int_{z=0}^{z=4-r\cos\theta}\allowbreak f(r,\theta,z)\,dz\,dr\,d\theta$
+$\int_{\theta=0}^{\theta=\pi}\int_{r=0}^{r=2\sin\theta}\int_{z=0}^{z=4-r\sin\theta}\allowbreak f(r,\theta,z)r\,dz\,dr\,d\theta$
+$\int_{\theta=0}^{\theta=\pi}\int_{r=0}^{r=2\sin\theta}\int_{z=0}^{z=4-r\sin\theta}\allowbreak f(r,\theta,z)\,dz\,dr\,d\theta$
 {{< /multiplechoice >}}
 
 ### Example: Setting up a Triple Integral in Two Ways
@@ -192,7 +196,7 @@ a. The cone is of radius $1$ where it meets the paraboloid. Since $z=2-x^2-y^2=2
 Thus, we can describe the region as
 
 $$
-E=\{(r,\theta,z)\mid0\le\theta\le2\pi,0\le r\le1,r\le z\le2-r^2\}.
+E=\{(r,\theta,z)\mid0\le\theta\le2\pi,\,0\le r\le1,\,r\le z\le2-r^2\}.
 $$
 
 Hence the integral for the volume is
@@ -205,8 +209,8 @@ b. We can also write the cone surface as $r=z$ and the paraboloid as $r^2=2-z.$ 
 
 $$
 \begin{aligned}
-E&=\{(r,\theta,z)\mid0\le\theta\le2\pi,0\le z\le1,0\le r\le z\}\\[4pt]
-&\quad\cup\{(r,\theta,z)\mid0\le\theta\le2\pi,1\le z\le2,0\le r\le\sqrt{2-z}\}.
+E&=\{(r,\theta,z)\mid0\le\theta\le2\pi,\,0\le z\le1,\,0\le r\le z\}\\[4pt]
+&\quad\cup\{(r,\theta,z)\mid0\le\theta\le2\pi,\,1\le z\le2,\,0\le r\le\sqrt{2-z}\}.
 \end{aligned}
 $$
 
@@ -258,7 +262,7 @@ $$
 Thus, we have for the region $E$
 
 $$
-E=\{(r,\theta,z)\mid0\le z\le\sqrt{4-r^2},0\le r\le1,0\le\theta\le2\pi\}.
+E=\{(r,\theta,z)\mid0\le z\le\sqrt{4-r^2},\,0\le r\le1,\,0\le\theta\le2\pi\}.
 $$
 
 Hence the integral for the volume is
@@ -274,13 +278,13 @@ $$
 b. Since the sphere is $x^2+y^2+z^2=4,$ which is $r^2+z^2=4,$ and the cylinder is $x^2+y^2=1,$ which is $r^2=1,$ we have $1+z^2=4,$ that is, $z^2=3.$ Thus we have two regions, since the sphere and the cylinder intersect at $(1,\sqrt{3})$ in the $rz$-plane
 
 $$
-E_1=\{(r,\theta,z)\mid0\le r\le\sqrt{4-z^2},\sqrt{3}\le z\le2,0\le\theta\le2\pi\}
+E_1=\{(r,\theta,z)\mid0\le r\le\sqrt{4-z^2},\,\sqrt{3}\le z\le2,\,0\le\theta\le2\pi\}
 $$
 
 and
 
 $$
-E_2=\{(r,\theta,z)\mid0\le r\le1,0\le z\le\sqrt{3},0\le\theta\le2\pi\}.
+E_2=\{(r,\theta,z)\mid0\le r\le1,\,0\le z\le\sqrt{3},\,0\le\theta\le2\pi\}.
 $$
 
 Hence the integral for the volume is
@@ -288,11 +292,11 @@ Hence the integral for the volume is
 $$
 \begin{aligned}
 V(E)&=\int_{\theta=0}^{\theta=2\pi}\int_{z=\sqrt{3}}^{z=2}\int_{r=0}^{r=\sqrt{4-z^2}}r\,dr\,dz\,d\theta+\int_{\theta=0}^{\theta=2\pi}\int_{z=0}^{z=\sqrt{3}}\int_{r=0}^{r=1}r\,dr\,dz\,d\theta\\[4pt]
-&=\sqrt{3}\pi+\left(\tfrac{16}{3}-3\sqrt{3}\right)\pi=2\pi\left(\tfrac{8}{3}-\sqrt{3}\right)\text{ cubic units.}
+&=\left(\tfrac{16}{3}-3\sqrt{3}\right)\pi+\sqrt{3}\pi=2\pi\left(\tfrac{8}{3}-\sqrt{3}\right)\text{ cubic units.}
 \end{aligned}
 $$
 
-*Source note:* The source prints the upper limit of $r$ in the first integral of part b as $\sqrt{4-r^2}.$ The limit here is the one in its own description of $E_1.$
+*Source note:* The source prints the upper limit of $r$ in the first integral of part b as $\sqrt{4-r^2}.$ The limit here is the one in its own description of $E_1.$ The source also prints the values of the two integrals in the opposite order.
 
 {{< multiplechoice
   question="Redo the previous example with the order of integration $d\theta\,dz\,dr.$"
@@ -309,7 +313,7 @@ $V=\int_{r=0}^{r=1}\int_{z=0}^{z=\sqrt{4-r^2}}\int_{\theta=0}^{\theta=2\pi}r\,d\
 
 ## Review of Spherical Coordinates
 
-In three-dimensional space $\mathbb{R}^3$ in the spherical coordinate system, we specify a point $P$ by its distance $\rho$ from the origin, the polar angle $\theta$ from the positive $x$-axis (same as in the cylindrical coordinate system), and the angle $\varphi$ from the positive $z$-axis and the line $OP$ (see the following figure). Note that $\rho\ge0$ and $0\le\varphi\le\pi.$ (Refer to [Cylindrical and Spherical Coordinates](/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/) for a review.) Spherical coordinates are useful for triple integrals over regions that are symmetric with respect to the origin.
+In three-dimensional space $\mathbb{R}^3$ in the spherical coordinate system, we specify a point $P$ by its distance $\rho$ from the origin, the polar angle $\theta$ from the positive $x$-axis (same as in the cylindrical coordinate system), and the angle $\varphi$ between the positive $z$-axis and the line $OP$ (see the following figure). Note that $\rho\ge0$ and $0\le\varphi\le\pi.$ (Refer to [Cylindrical and Spherical Coordinates](/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/) for a review.) Spherical coordinates are useful for triple integrals over regions that are symmetric with respect to the origin.
 
 {{< apfigure kind="space" >}}
 {"ariaLabel":"The point P(x, y, z), also P(ρ, θ, φ), above the xy‐plane. A solid line of length ρ joins the origin to P and makes the angle φ with the z-axis. A dashed vertical line of length z drops from P to the plane, and a dashed line of length r joins its foot to the origin at a right angle to it. The angle from the x-axis to the line of length r is θ.","unit":42,"projection":{"x":[241,0.9],"y":[-3.5,1],"z":[90,1]},"axes":{"x":[0,2.7],"y":[0,6.9],"z":[0,5.5]},"segments":[{"from":[0,0,0],"to":[2,5.9,4.9],"label":"ρ","italic":true,"labelOffset":[-6,-9]},{"from":[0,0,0],"to":[2,5.9,0],"dashed":true,"label":"r","italic":true,"labelOffset":[-4,16]},{"from":[2,5.9,0],"to":[2,5.9,4.9],"dashed":true,"label":"z","italic":true,"labelOffset":[11,4]}],"points":[{"at":[2,5.9,4.9]}],"texts":[{"at":[2,5.9,4.9],"text":"\\mathit{P}(\\mathit{x}, \\mathit{y}, \\mathit{z})","dx":-4,"dy":-28},{"at":[2,5.9,4.9],"text":"\\mathit{P}(\\mathit{ρ}, \\mathit{θ}, \\mathit{φ})","dx":-4,"dy":-11}],"angles":[{"from":[0,0,1],"to":[2,5.9,4.9],"r":1,"label":"φ","arrows":"end","labelOffset":[2,-8],"italic":true},{"from":[1,0,0],"to":[2,5.9,0],"r":0.75,"label":"θ","arrows":"end","labelOffset":[1,14],"italic":true},{"at":[2,5.9,0],"from":[-2,-5.9,0],"to":[0,0,1],"r":0.38,"rightAngle":true}]}
@@ -322,13 +326,13 @@ Recall the relationships that connect rectangular coordinates with spherical coo
 From spherical coordinates to rectangular coordinates:
 
 $$
-x=\rho\sin\varphi\cos\theta,y=\rho\sin\varphi\sin\theta,\text{ and }z=\rho\cos\varphi.
+x=\rho\sin\varphi\cos\theta,\,y=\rho\sin\varphi\sin\theta,\,\text{ and }z=\rho\cos\varphi.
 $$
 
 From rectangular coordinates to spherical coordinates:
 
 $$
-\rho^2=x^2+y^2+z^2,\tan\theta=\tfrac{y}{x},\varphi=\arccos\left(\tfrac{z}{\sqrt{x^2+y^2+z^2}}\right).
+\rho^2=x^2+y^2+z^2,\,\tan\theta=\tfrac{y}{x},\,\varphi=\arccos\left(\tfrac{z}{\sqrt{x^2+y^2+z^2}}\right).
 $$
 
 Other relationships that are important to know for conversions are
@@ -377,9 +381,9 @@ The following figures show a few solid regions that are convenient to express in
 
 ## Integration in Spherical Coordinates
 
-We now establish a triple integral in the spherical coordinate system, as we did before in the cylindrical coordinate system. Let the function $f(\rho,\theta,\varphi)$ be continuous in a bounded spherical box, $B=\{(\rho,\theta,\varphi)\mid a\le\rho\le b,\alpha\le\theta\le\beta,\gamma\le\varphi\le\psi\}.$ We then divide each interval into $l,m,$ and $n$ subdivisions such that $\Delta\rho=\tfrac{b-a}{l},\Delta\theta=\tfrac{\beta-\alpha}{m},\Delta\varphi=\tfrac{\psi-\gamma}{n}.$
+We now establish a triple integral in the spherical coordinate system, as we did before in the cylindrical coordinate system. Let the function $f(\rho,\theta,\varphi)$ be continuous in a bounded spherical box, $B=\{(\rho,\theta,\varphi)\mid a\le\rho\le b,\,\alpha\le\theta\le\beta,\,\gamma\le\varphi\le\psi\}.$ We then divide each interval into $l,m,$ and $n$ subdivisions such that $\Delta\rho=\tfrac{b-a}{l},\,\Delta\theta=\tfrac{\beta-\alpha}{m},\,\Delta\varphi=\tfrac{\psi-\gamma}{n}.$
 
-Now we can illustrate the following theorem for triple integrals in spherical coordinates with $(\rho_{ijk}^*,\theta_{ijk}^*,\varphi_{ijk}^*)$ being any sample point in the spherical subbox $B_{ijk}.$ For the volume element of the subbox $\Delta V$ in spherical coordinates, we have $\Delta V=(\Delta\rho)(\rho\Delta\varphi)(\rho\sin\varphi\Delta\theta),$ as shown in the following figures.
+Now we can state the following definition for triple integrals in spherical coordinates with $(\rho_{ijk}^*,\theta_{ijk}^*,\varphi_{ijk}^*)$ being any sample point in the spherical subbox $B_{ijk}.$ For the volume element of the subbox $\Delta V$ in spherical coordinates, we have $\Delta V=(\Delta\rho)(\rho\Delta\varphi)(\rho\sin\varphi\Delta\theta),$ as shown in the following figures.
 
 {{< apfigure kind="space" >}}
 {"ariaLabel":"A small box in spherical coordinates. Two of its faces lie on spheres around the origin that are Δρ apart, two are Δφ apart in the angle from the z-axis, and two are Δθ apart in the angle around it. Its upward edge is labeled ρ*Δφ, and its sideways edge and the arc below it in the xy‐plane are labeled ρ* sin(φ*)Δθ. The dashed lines from the origin to that arc are labeled ρ* sin(φ*). One corner is marked as the sample point (ρ*, θ*, φ*). Each starred letter has subscript ijk.","unit":78,"projection":{"azimuth":25,"elevation":20},"axes":{"x":[0,5],"y":[0,5.6],"z":[0,5]},"quadrics":[{"kind":"sphere","r":4,"from":"4cos(1.17)","to":"4cos(0.82)","turn":[52,76],"fill":0.2,"samples":[16,8],"hidden":"dashed"},{"kind":"sphere","r":3,"from":"3cos(1.17)","to":"3cos(0.82)","turn":[52,76],"fill":0.2,"samples":[16,8],"hidden":"dashed"},{"kind":"cone","a":"tan(0.82)","b":"tan(0.82)","from":"3cos(0.82)","to":"4cos(0.82)","turn":[52,76],"fill":0.12,"inside":0.12,"hidden":"dashed"},{"kind":"cone","a":"tan(1.17)","b":"tan(1.17)","from":"3cos(1.17)","to":"4cos(1.17)","turn":[52,76],"fill":0.12}],"surfaces":[{"x":"v*sin(u)*cos(52pi/180)","y":"v*sin(u)*sin(52pi/180)","z":"v*cos(u)","u":[0.82,1.17],"v":[3,4],"fill":0.28,"samples":[16,2],"hidden":"dashed"},{"x":"v*sin(u)*cos(76pi/180)","y":"v*sin(u)*sin(76pi/180)","z":"v*cos(u)","u":[0.82,1.17],"v":[3,4],"fill":0.28,"samples":[16,2],"hidden":"dashed"}],"circles":[{"r":"4sin(1.17)","plane":"xy","from":52,"to":76}],"curves":[{"x":"(-0.471)*(1-t)^2+(-0.734)*2*t*(1-t)+(-0.281)*t^2","y":"(0.2)*(1-t)^2+(0.927)*2*t*(1-t)+(0.36)*t^2","z":"(0.94)*(1-t)^2+(0.752)*2*t*(1-t)+(0.282)*t^2","from":0,"to":1,"arrows":"end","hidden":"show"},{"x":"3*sin(t)*cos(52pi/180)","y":"3*sin(t)*sin(52pi/180)","z":"3*cos(t)","from":0,"to":0.82,"dashed":true},{"x":"3*sin(t)*cos(76pi/180)","y":"3*sin(t)*sin(76pi/180)","z":"3*cos(t)","from":0,"to":0.82,"dashed":true},{"x":"4*sin(t)*cos(52pi/180)","y":"4*sin(t)*sin(52pi/180)","z":"4*cos(t)","from":0,"to":0.82,"dashed":true},{"x":"4*sin(t)*cos(76pi/180)","y":"4*sin(t)*sin(76pi/180)","z":"4*cos(t)","from":0,"to":0.82,"dashed":true}],"segments":[{"from":[0,0,0],"to":[1.35,1.728,2.047],"dashed":true,"width":"thin"},{"from":[0,0,0],"to":[0.531,2.128,2.047],"dashed":true,"width":"thin"},{"from":[0,0,0],"to":[1.701,2.177,1.17],"dashed":true,"width":"thin"},{"from":[0,0,0],"to":[0.668,2.68,1.17],"dashed":true,"width":"thin"},{"from":[0,0,0],"to":[2.267,2.902,0],"dashed":true,"width":"thin"},{"from":[2.267,2.902,1.561],"to":[2.267,2.902,0],"dashed":true,"width":"thin"},{"from":[0,0,0],"to":[0.891,3.574,0],"dashed":true,"width":"thin"},{"from":[0.891,3.574,1.561],"to":[0.891,3.574,0],"dashed":true,"width":"thin"},{"from":[-0.663,-0.861,2.649],"to":[-0.874,-0.407,2.649],"hidden":"show","width":"thin"},{"from":[-0.954,-0.996,3.532],"to":[-1.165,-0.543,3.532],"hidden":"show","width":"thin"},{"from":[-0.747,-0.679,2.649],"to":[-0.847,-0.726,2.951],"hidden":"show","width":"thin"},{"from":[-0.933,-0.766,3.214],"to":[-1.038,-0.815,3.532],"hidden":"show","width":"thin"},{"from":[-1.78,2.543,1.479],"to":[-1.512,2.171,1.244],"hidden":"show","arrows":"end","width":"thin"},{"from":[-1.36,2.86,0.064],"to":[-1.13,2.029,0.459],"hidden":"show","arrows":"end","width":"thin"},{"from":[-1.36,2.86,0.064],"to":[1.615,3.31,0],"hidden":"show","arrows":"end","width":"thin"},{"from":[0.411,-0.561,-0.372],"to":[-0.238,0.791,-0.325],"hidden":"show","arrows":"end","width":"thin"},{"from":[0.318,0.24,-1.07],"to":[1.97,2.522,0],"hidden":"show","arrows":"end","width":"thin"},{"from":[0.318,0.24,-1.07],"to":[0.46,1.844,0],"hidden":"show","arrows":"end","width":"thin"}],"angles":[{"from":[0.45,0.576,0.682],"to":[0.567,0.726,0.39],"r":1.15},{"from":[0.616,0.788,0],"to":[0.242,0.97,0],"r":1.3},{"at":[2.267,2.902,0],"from":[-0.616,-0.788,0],"to":[0,0,1],"r":0.22,"rightAngle":true},{"at":[0.891,3.574,0],"from":[-0.242,-0.97,0],"to":[0,0,1],"r":0.22,"rightAngle":true}],"points":[{"at":[0.891,3.574,1.561]}],"texts":[{"at":[-0.893,-0.747,3.092],"text":"Δ\\mathit{ρ}","anchor":"middle","dy":4},{"at":[-1.78,2.543,1.479],"text":"\\mathit{ρ}_{\\mathit{ijk}}^{*}Δ\\mathit{φ}","dx":4,"dy":2},{"at":[0.891,3.574,1.561],"text":"(\\mathit{ρ}_{\\mathit{ijk}}^{*}, \\mathit{θ}_{\\mathit{ijk}}^{*}, \\mathit{φ}_{\\mathit{ijk}}^{*})","dx":8,"dy":4},{"at":[-1.36,2.86,0.064],"text":"\\mathit{ρ}_{\\mathit{ijk}}^{*} sin(\\mathit{φ}_{\\mathit{ijk}}^{*}) Δ\\mathit{θ}","dx":4,"dy":8},{"at":[-0.468,0.179,0.958],"text":"Δ\\mathit{φ}","anchor":"middle","dy":-5},{"at":[0.411,-0.561,-0.372],"text":"Δ\\mathit{θ}","anchor":"end","dx":-4,"dy":4},{"at":[0.318,0.24,-1.07],"text":"\\mathit{ρ}_{\\mathit{ijk}}^{*} sin(\\mathit{φ}_{\\mathit{ijk}}^{*})","anchor":"end","dx":-4,"dy":5}]}
@@ -441,16 +445,17 @@ The concept of triple integration in spherical coordinates can be extended to in
 The triple integral of a continuous function $f(\rho,\theta,\varphi)$ over a general solid region
 
 $$
-E=\{(\rho,\theta,\varphi)\mid(\rho,\theta)\in D,u_1(\rho,\theta)\le\varphi\le u_2(\rho,\theta)\}
+E=\{(\rho,\theta,\varphi)\mid(\rho,\theta)\in D,\,u_1(\rho,\theta)\le\varphi\le u_2(\rho,\theta)\}
 $$
 
 in $\mathbb{R}^3,$ where $D$ is the projection of $E$ onto the $\rho\theta$-plane, is
 
 $$
-\iiint_E f(\rho,\theta,\varphi)\,dV=\iint_D\left[\int_{u_1(\rho,\theta)}^{u_2(\rho,\theta)}f(\rho,\theta,\varphi)\,d\varphi\right]dA.
+\iiint_E f(\rho,\theta,\varphi)\,dV=\iint_D\left[\int_{u_1(\rho,\theta)}^{u_2(\rho,\theta)}f(\rho,\theta,\varphi)\rho^2\sin\varphi\,d\varphi\right]d\rho\,d\theta.
 $$
 
-In particular, if $D=\{(\rho,\theta)\mid g_1(\theta)\le\rho\le g_2(\theta),\alpha\le\theta\le\beta\},$ then we have
+*Source note:* The source leaves the factor $\rho^2\sin\varphi$ of the volume element out of this formula and ends it with $dA.$ The factor stands inside the inner integral, since $\sin\varphi$ depends on its variable.
+In particular, if $D=\{(\rho,\theta)\mid g_1(\theta)\le\rho\le g_2(\theta),\,\alpha\le\theta\le\beta\},$ then we have
 
 $$
 \iiint_E f(\rho,\theta,\varphi)\,dV=\int_\alpha^\beta\int_{g_1(\theta)}^{g_2(\theta)}\int_{u_1(\rho,\theta)}^{u_2(\rho,\theta)}f(\rho,\theta,\varphi)\rho^2\sin\varphi\,d\varphi\,d\rho\,d\theta.
@@ -701,16 +706,16 @@ $\int_{\varphi=\pi/6}^{\varphi=5\pi/6}\int_{\theta=0}^{\theta=2\pi}\int_{\rho=\c
 
 Now that we are familiar with the spherical coordinate system, let’s find the volume of some known geometric figures, such as spheres and ellipsoids.
 
-### Example: Chapter Opener: Finding the Volume of l’Hemisphèric
+### Example: Chapter Opener: Finding the Volume of l’Hemisfèric
 
-Find the volume of the spherical planetarium in l’Hemisphèric in Valencia, Spain, which is five stories tall and has a radius of approximately $50$ ft, using the equation $x^2+y^2+z^2=r^2.$
+Find the volume of the spherical planetarium in l’Hemisfèric in Valencia, Spain, which is five stories tall and has a radius of approximately $50$ ft, using the equation $x^2+y^2+z^2=r^2.$
 
 **Solution**
 
-We calculate the volume of the ball in the first octant, where $x\ge0,y\ge0,$ and $z\ge0,$ using spherical coordinates, and then multiply the result by $8$ for symmetry. Since we consider the region $D$ as the first octant in the integral, the ranges of the variables are
+We calculate the volume of the ball in the first octant, where $x\ge0,\,y\ge0,$ and $z\ge0,$ using spherical coordinates, and then multiply the result by $8$ for symmetry. Since we consider the region $D$ as the first octant in the integral, the ranges of the variables are
 
 $$
-0\le\varphi\le\tfrac{\pi}{2},0\le\rho\le r,0\le\theta\le\tfrac{\pi}{2}.
+0\le\varphi\le\tfrac{\pi}{2},\,0\le\rho\le r,\,0\le\theta\le\tfrac{\pi}{2}.
 $$
 
 Therefore,
@@ -736,18 +741,18 @@ Find the volume of the ellipsoid $\tfrac{x^2}{a^2}+\tfrac{y^2}{b^2}+\tfrac{z^2}{
 
 **Solution**
 
-We again use symmetry and evaluate the volume of the ellipsoid using spherical coordinates. As before, we use the first octant $x\ge0,y\ge0,$ and $z\ge0$ and then multiply the result by $8.$
+We again use symmetry and evaluate the volume of the ellipsoid using spherical coordinates. As before, we use the first octant $x\ge0,\,y\ge0,$ and $z\ge0$ and then multiply the result by $8.$
 
 In this case the ranges of the variables are
 
 $$
-0\le\varphi\le\tfrac{\pi}{2},0\le\rho\le1,\text{ and }0\le\theta\le\tfrac{\pi}{2}.
+0\le\varphi\le\tfrac{\pi}{2},\,0\le\rho\le1,\,\text{ and }0\le\theta\le\tfrac{\pi}{2}.
 $$
 
 Also, we need to change the rectangular to spherical coordinates in this way:
 
 $$
-x=a\rho\cos\theta\sin\varphi,y=b\rho\sin\theta\sin\varphi,\text{ and }z=c\rho\cos\varphi.
+x=a\rho\cos\theta\sin\varphi,\,y=b\rho\sin\theta\sin\varphi,\,\text{ and }z=c\rho\cos\varphi.
 $$
 
 Then the volume of the ellipsoid becomes
@@ -768,7 +773,7 @@ Find the volume of the space inside the ellipsoid $\tfrac{x^2}{75^2}+\tfrac{y^2}
 
 **Solution**
 
-This problem is directly related to the l’Hemisphèric structure. The volume of space inside the ellipsoid and outside the sphere might be useful to find the expense of heating or cooling that space. We can use the preceding two examples for the volume of the sphere and ellipsoid and then subtract.
+This problem is directly related to the l’Hemisfèric structure. The volume of space inside the ellipsoid and outside the sphere might be useful to find the expense of heating or cooling that space. We can use the preceding two examples for the volume of the sphere and ellipsoid and then subtract.
 
 First we find the volume of the ellipsoid using $a=75\text{ ft},$ $b=80\text{ ft},$ and $c=90\text{ ft}$ in the result from the example on the ellipsoid. Hence the volume of the ellipsoid is
 
@@ -776,7 +781,7 @@ $$
 V_{\text{ellipsoid}}=\tfrac{4}{3}\pi(75)(80)(90)\approx2{,}262{,}000\text{ ft}^3.
 $$
 
-From the example on l’Hemisphèric, the volume of the sphere is
+From the example on l’Hemisfèric, the volume of the sphere is
 
 $$
 V_{\text{sphere}}\approx523{,}600\text{ ft}^3.
@@ -785,7 +790,7 @@ $$
 Therefore, the volume of the space inside the ellipsoid $\tfrac{x^2}{75^2}+\tfrac{y^2}{80^2}+\tfrac{z^2}{90^2}=1$ and outside the sphere $x^2+y^2+z^2=50^2$ is approximately
 
 $$
-V_{\text{Hemisferic}}=V_{\text{ellipsoid}}-V_{\text{sphere}}=1{,}738{,}400\text{ ft}^3.
+V_{\text{Hemisfèric}}=V_{\text{ellipsoid}}-V_{\text{sphere}}=1{,}738{,}400\text{ ft}^3.
 $$
 
 ### Student Project: Hot air balloons
@@ -875,8 +880,8 @@ $$
 
 ## Key terms
 
-- **triple integral in cylindrical coordinates** — the limit of a triple Riemann sum, provided the following limit exists: $\lim_{l,m,n\to\infty}\sum_{i=1}^{l}\sum_{j=1}^{m}\sum_{k=1}^{n}f(r_{ijk}^*,\theta_{ijk}^*,z_{ijk}^*)r_{ijk}^*\Delta r\Delta\theta\Delta z$
-- **triple integral in spherical coordinates** — the limit of a triple Riemann sum, provided the following limit exists: $\lim_{l,m,n\to\infty}\sum_{i=1}^{l}\sum_{j=1}^{m}\sum_{k=1}^{n}f(\rho_{ijk}^*,\theta_{ijk}^*,\varphi_{ijk}^*)(\rho_{ijk}^*)^2\sin\varphi_{ijk}^*\Delta\rho\Delta\theta\Delta\varphi$
+- **triple integral in cylindrical coordinates** — the limit of a triple Riemann sum, provided the following limit exists: $\lim_{l,m,n\to\infty}\sum_{i=1}^{l}\sum_{j=1}^{m}\sum_{k=1}^{n}\allowbreak f(r_{ijk}^*,\theta_{ijk}^*,z_{ijk}^*)r_{ijk}^*\allowbreak\Delta r\Delta\theta\Delta z$
+- **triple integral in spherical coordinates** — the limit of a triple Riemann sum, provided the following limit exists: $\lim_{l,m,n\to\infty}\sum_{i=1}^{l}\sum_{j=1}^{m}\sum_{k=1}^{n}\allowbreak f(\rho_{ijk}^*,\theta_{ijk}^*,\varphi_{ijk}^*)\allowbreak(\rho_{ijk}^*)^2\sin\varphi_{ijk}^*\allowbreak\Delta\rho\Delta\theta\Delta\varphi$
 
 ## Practice
 
@@ -889,7 +894,7 @@ $$
 {{< /apfigure >}}
 
 {{< fillin
-  question="Evaluate the triple integral $\iiint_B f(x,y,z)\,dV$ over the solid $B,$ where $f(x,y,z)=z$ and $B=\{(x,y,z)\mid x^2+y^2\le9,x\ge0,y\ge0,0\le z\le1\},$ shown above. Enter the exact value."
+  question="Evaluate the triple integral $\iiint_B f(x,y,z)\,dV$ over the solid $B,$ where $f(x,y,z)=z$ and $B=\{(x,y,z)\mid x^2+y^2\le9,\,x\ge0,\,y\ge0,\,0\le z\le1\},$ shown above. Enter the exact value."
   answer="\frac{9\pi}{8}"
   answerForm="evaluated-trig radians single-term"
   answerDisplay="$\tfrac{9\pi}{8}$"
@@ -901,7 +906,7 @@ $$
 {{< /apfigure >}}
 
 {{< fillin
-  question="Evaluate the triple integral $\iiint_B f(x,y,z)\,dV$ over the solid $B,$ where $f(x,y,z)=xy$ and $B=\{(x,y,z)\mid x^2+y^2\le1,x\ge0,y\ge0,x\le y,-1\le z\le1\},$ shown above. Enter the exact value."
+  question="Evaluate the triple integral $\iiint_B f(x,y,z)\,dV$ over the solid $B,$ where $f(x,y,z)=xy$ and $B=\{(x,y,z)\mid x^2+y^2\le1,\,x\ge0,\,y\ge0,\,x\le y,\,-1\le z\le1\},$ shown above. Enter the exact value."
   answer="\frac{1}{8}"
   answerForm="decimal-or-fraction"
   answerDisplay="$\tfrac{1}{8}$"
@@ -909,7 +914,7 @@ $$
 >}}
 
 {{< fillin
-  question="Evaluate the triple integral $\iiint_B f(x,y,z)\,dV$ over the solid $B,$ where $f(x,y,z)=e^{\sqrt{x^2+y^2}}$ and $B=\{(x,y,z)\mid 1\le x^2+y^2\le4,y\le0,x\le y\sqrt{3},2\le z\le3\}.$ Enter the exact value."
+  question="Evaluate the triple integral $\iiint_B f(x,y,z)\,dV$ over the solid $B,$ where $f(x,y,z)=e^{\sqrt{x^2+y^2}}$ and $B=\{(x,y,z)\mid 1\le x^2+y^2\le4,\,y\le0,\,x\le y\sqrt{3},\,2\le z\le3\}.$ Enter the exact value."
   answer="\frac{\pi e^{2}}{6}"
   answerForm="single-term"
   answerDisplay="$\tfrac{\pi e^{2}}{6}$"
@@ -944,14 +949,14 @@ $\int_0^{\pi}\int_0^{4}\int_0^{\sqrt{16-r^2}}f(r,\theta,z)\,dz\,dr\,d\theta$
 >}}
 
 {{< fillin
-  question="Let $g(x,y,z)=\tfrac{1}{x+3}$ and $E=\{(x,y,z)\mid0\le x^2+y^2\le9,x\ge0,y\ge0,0\le z\le x+3\}.$ Express the function $g$ in cylindrical coordinates. Enter $f(r,\theta,z).$"
+  question="Let $g(x,y,z)=\tfrac{1}{x+3}$ and $E=\{(x,y,z)\mid0\le x^2+y^2\le9,\,x\ge0,\,y\ge0,\,0\le z\le x+3\}.$ Express the function $g$ in cylindrical coordinates. Enter $f(r,\theta,z).$"
   answer="\frac{1}{r\cos\theta+3}"
   answerDisplay="$\tfrac{1}{r\cos\theta+3}$"
   hint="Replace $x$ by its expression in $r$ and $\theta.$"
 >}}
 
 {{< fillin
-  question="Let $g(x,y,z)=\tfrac{1}{x+3}$ and $E=\{(x,y,z)\mid0\le x^2+y^2\le9,x\ge0,y\ge0,0\le z\le x+3\}.$ Express the region $E$ in cylindrical coordinates: enter the inequality for $z$ in terms of $r$ and $\theta,$ in the form $a\le z\le b.$"
+  question="Let $g(x,y,z)=\tfrac{1}{x+3}$ and $E=\{(x,y,z)\mid0\le x^2+y^2\le9,\,x\ge0,\,y\ge0,\,0\le z\le x+3\}.$ Express the region $E$ in cylindrical coordinates: enter the inequality for $z$ in terms of $r$ and $\theta,$ in the form $a\le z\le b.$"
   answer="0\le z\le r\cos\theta+3"
   answerForm="no-like-terms"
   answerDisplay="$0\le z\le r\cos\theta+3$"
@@ -959,7 +964,7 @@ $\int_0^{\pi}\int_0^{4}\int_0^{\sqrt{16-r^2}}f(r,\theta,z)\,dz\,dr\,d\theta$
 >}}
 
 {{< fillin
-  question="Let $g(x,y,z)=\tfrac{1}{x+3}$ and $E=\{(x,y,z)\mid0\le x^2+y^2\le9,x\ge0,y\ge0,0\le z\le x+3\}.$ Convert the integral $\iiint_E g(x,y,z)\,dV$ to cylindrical coordinates and evaluate it. Enter the exact value."
+  question="Let $g(x,y,z)=\tfrac{1}{x+3}$ and $E=\{(x,y,z)\mid0\le x^2+y^2\le9,\,x\ge0,\,y\ge0,\,0\le z\le x+3\}.$ Convert the integral $\iiint_E g(x,y,z)\,dV$ to cylindrical coordinates and evaluate it. Enter the exact value."
   answer="\frac{9\pi}{4}"
   answerForm="evaluated-trig radians single-term"
   answerDisplay="$\tfrac{9\pi}{4}$"
@@ -967,7 +972,7 @@ $\int_0^{\pi}\int_0^{4}\int_0^{\sqrt{16-r^2}}f(r,\theta,z)\,dz\,dr\,d\theta$
 >}}
 
 {{< fillin
-  question="Let $g(x,y,z)=x$ and $E=\{(x,y,z)\mid1\le y^2+z^2\le9,0\le x\le9-y^2-z^2\}.$ Use cylindrical coordinates around the $x$-axis, with $y=r\cos\theta$ and $z=r\sin\theta.$ Express the region $E$ in these coordinates: enter the inequality for $x$ in terms of $r,$ in the form $a\le x\le b.$"
+  question="Let $g(x,y,z)=x$ and $E=\{(x,y,z)\mid1\le y^2+z^2\le9,\,0\le x\le9-y^2-z^2\}.$ Use cylindrical coordinates around the $x$-axis, with $y=r\cos\theta$ and $z=r\sin\theta.$ Express the region $E$ in these coordinates: enter the inequality for $x$ in terms of $r,$ in the form $a\le x\le b.$"
   answer="0\le x\le9-r^{2}"
   answerForm="no-like-terms"
   answerDisplay="$0\le x\le9-r^{2}$"
@@ -975,7 +980,7 @@ $\int_0^{\pi}\int_0^{4}\int_0^{\sqrt{16-r^2}}f(r,\theta,z)\,dz\,dr\,d\theta$
 >}}
 
 {{< fillin
-  question="Let $g(x,y,z)=x$ and $E=\{(x,y,z)\mid1\le y^2+z^2\le9,0\le x\le9-y^2-z^2\}.$ Use cylindrical coordinates around the $x$-axis, with $y=r\cos\theta$ and $z=r\sin\theta.$ Convert the integral $\iiint_E g(x,y,z)\,dV$ to these coordinates and evaluate it. Enter the exact value."
+  question="Let $g(x,y,z)=x$ and $E=\{(x,y,z)\mid1\le y^2+z^2\le9,\,0\le x\le9-y^2-z^2\}.$ Use cylindrical coordinates around the $x$-axis, with $y=r\cos\theta$ and $z=r\sin\theta.$ Convert the integral $\iiint_E g(x,y,z)\,dV$ to these coordinates and evaluate it. Enter the exact value."
   answer="\frac{256\pi}{3}"
   answerForm="evaluated-trig radians single-term"
   answerDisplay="$\tfrac{256\pi}{3}$"
@@ -1049,11 +1054,11 @@ $\int_0^{2\pi}\int_2^4\int_{-\sqrt{16-r^2}}^{\sqrt{16-r^2}}dz\,dr\,d\theta$
 ### Evaluate a triple integral by changing to spherical coordinates
 
 {{< apfigure kind="space" >}}
-{"ariaLabel":"The upper half of a ball centered at the origin, with a radius between 9 and 10, in a box with x and y from about −9.5 to 9.5. Its flat bottom lies in the plane z = 0.","unit":15.5,"projection":{"azimuth":28,"elevation":16},"boxes":[{"from":[-9.5,-9.5,0],"to":[9.5,9.5,9.5],"hidden":"dashed","ticks":[{"edge":"1*0","step":1,"along":"-z","labels":false,"from":-9,"to":9},{"edge":"1*0","step":9,"from":-9,"to":-9,"along":"-z","length":7,"labels":true},{"edge":"1*0","step":4,"from":-4,"to":-4,"along":"-z","length":7,"labels":true},{"edge":"1*0","step":1,"from":1,"to":1,"along":"-z","length":7,"labels":true},{"edge":"1*0","step":6,"from":6,"to":6,"along":"-z","length":7,"labels":true},{"edge":"1*0","step":1,"from":0,"to":0,"along":"-z","length":0,"labels":false,"label":"y"},{"edge":"*10","step":1,"along":"y","labels":false,"from":-9,"to":9},{"edge":"*10","step":9,"from":-9,"to":-9,"along":"y","length":7,"labels":true},{"edge":"*10","step":1,"from":1,"to":1,"along":"y","length":7,"labels":true},{"edge":"*10","step":1,"from":0,"to":0,"along":"y","length":0,"labels":false,"label":"x"},{"edge":"10*","step":0.5,"along":"-y","labels":false},{"edge":"10*","step":5,"along":"-y","labels":true,"label":"z","from":0,"to":5,"length":7}]}],"quadrics":[{"kind":"sphere","r":"sqrt(90)","from":0,"samples":[36,9]}],"circles":[{"r":"sqrt(90)","plane":"xy","from":118,"to":298,"dashed":true,"hidden":"show"}]}
+{"ariaLabel":"The upper half of a ball centered at the origin, with a radius between 9 and 10, in a box with x and y from about −9.5 to 9.5. Its flat bottom lies in the plane z = 0.","unit":15.5,"projection":{"azimuth":28,"elevation":16},"boxes":[{"from":[-9.5,-9.5,0],"to":[9.5,9.5,9.5],"hidden":"dashed","ticks":[{"edge":"1*0","step":1,"along":"-z","labels":false,"from":-9,"to":9},{"edge":"1*0","step":5,"from":-5,"to":5,"along":"-z","length":7,"labels":true,"label":"y"},{"edge":"*10","step":1,"along":"y","labels":false,"from":-9,"to":9},{"edge":"*10","step":5,"from":-5,"to":5,"along":"y","length":7,"labels":true,"label":"x"},{"edge":"10*","step":0.5,"along":"-y","labels":false},{"edge":"10*","step":5,"along":"-y","labels":true,"label":"z","from":0,"to":5,"length":7}]}],"quadrics":[{"kind":"sphere","r":"sqrt(90)","from":0,"samples":[36,9]}],"circles":[{"r":"sqrt(90)","plane":"xy","from":118,"to":298,"dashed":true,"hidden":"show"}]}
 {{< /apfigure >}}
 
 {{< fillin
-  question="Evaluate the triple integral $\iiint_B f(x,y,z)\,dV$ over the solid $B,$ where $f(x,y,z)=1$ and $B=\{(x,y,z)\mid x^2+y^2+z^2\le90,z\ge0\},$ shown above. Enter the exact value."
+  question="Evaluate the triple integral $\iiint_B f(x,y,z)\,dV$ over the solid $B,$ where $f(x,y,z)=1$ and $B=\{(x,y,z)\mid x^2+y^2+z^2\le90,\,z\ge0\},$ shown above. Enter the exact value."
   answer="180\pi\sqrt{10}"
   answerForm="evaluated-trig radians exact"
   answerDisplay="$180\pi\sqrt{10}$"
@@ -1069,14 +1074,14 @@ $\int_0^{2\pi}\int_2^4\int_{-\sqrt{16-r^2}}^{\sqrt{16-r^2}}dz\,dr\,d\theta$
 >}}
 
 {{< fillin
-  question="Let $g(x,y,z)=x+y$ and $E=\{(x,y,z)\mid1\le x^2+y^2+z^2\le4,z\ge0,y\ge0\}.$ Express the function $g$ in spherical coordinates. Enter $f(\rho,\theta,\varphi).$"
+  question="Let $g(x,y,z)=x+y$ and $E=\{(x,y,z)\mid1\le x^2+y^2+z^2\le4,\,z\ge0,\,y\ge0\}.$ Express the function $g$ in spherical coordinates. Enter $f(\rho,\theta,\varphi).$"
   answer="\rho\sin\varphi(\cos\theta+\sin\theta)"
   answerDisplay="$\rho\sin\varphi(\cos\theta+\sin\theta)$"
   hint="Replace $x$ and $y$ by their expressions in $\rho,$ $\theta,$ and $\varphi.$"
 >}}
 
 {{< fillin
-  question="Let $g(x,y,z)=x+y$ and $E=\{(x,y,z)\mid1\le x^2+y^2+z^2\le4,z\ge0,y\ge0\}.$ Express the region $E$ in spherical coordinates: enter the inequality for $\theta$ in the form $a\le\theta\le b.$"
+  question="Let $g(x,y,z)=x+y$ and $E=\{(x,y,z)\mid1\le x^2+y^2+z^2\le4,\,z\ge0,\,y\ge0\}.$ Express the region $E$ in spherical coordinates: enter the inequality for $\theta$ in the form $a\le\theta\le b.$"
   answer="0\le\theta\le\pi"
   answerForm="evaluated-trig radians single-term"
   answerDisplay="$0\le\theta\le\pi$"
@@ -1084,7 +1089,7 @@ $\int_0^{2\pi}\int_2^4\int_{-\sqrt{16-r^2}}^{\sqrt{16-r^2}}dz\,dr\,d\theta$
 >}}
 
 {{< fillin
-  question="Let $g(x,y,z)=x+y$ and $E=\{(x,y,z)\mid1\le x^2+y^2+z^2\le4,z\ge0,y\ge0\}.$ Convert the integral $\iiint_E g(x,y,z)\,dV$ to spherical coordinates and evaluate it. Enter the exact value."
+  question="Let $g(x,y,z)=x+y$ and $E=\{(x,y,z)\mid1\le x^2+y^2+z^2\le4,\,z\ge0,\,y\ge0\}.$ Convert the integral $\iiint_E g(x,y,z)\,dV$ to spherical coordinates and evaluate it. Enter the exact value."
   answer="\frac{15\pi}{8}"
   answerForm="evaluated-trig radians single-term"
   answerDisplay="$\tfrac{15\pi}{8}$"
@@ -1092,14 +1097,14 @@ $\int_0^{2\pi}\int_2^4\int_{-\sqrt{16-r^2}}^{\sqrt{16-r^2}}dz\,dr\,d\theta$
 >}}
 
 {{< fillin
-  question="Let $g(x,y,z)=z$ and $E=\{(x,y,z)\mid x^2+y^2+z^2-2z\le0,\sqrt{x^2+y^2}\le z\}.$ Express the function $g$ in spherical coordinates. Enter $f(\rho,\theta,\varphi).$"
+  question="Let $g(x,y,z)=z$ and $E=\{(x,y,z)\mid x^2+y^2+z^2-2z\le0,\,\sqrt{x^2+y^2}\le z\}.$ Express the function $g$ in spherical coordinates. Enter $f(\rho,\theta,\varphi).$"
   answer="\rho\cos\varphi"
   answerDisplay="$\rho\cos\varphi$"
   hint="Replace $z$ by its expression in $\rho$ and $\varphi.$"
 >}}
 
 {{< fillin
-  question="Let $g(x,y,z)=z$ and $E=\{(x,y,z)\mid x^2+y^2+z^2-2z\le0,\sqrt{x^2+y^2}\le z\}.$ Express the region $E$ in spherical coordinates: enter the inequality for $\rho$ in terms of $\varphi,$ in the form $a\le\rho\le b.$"
+  question="Let $g(x,y,z)=z$ and $E=\{(x,y,z)\mid x^2+y^2+z^2-2z\le0,\,\sqrt{x^2+y^2}\le z\}.$ Express the region $E$ in spherical coordinates: enter the inequality for $\rho$ in terms of $\varphi,$ in the form $a\le\rho\le b.$"
   answer="0\le\rho\le2\cos\varphi"
   answerForm="no-like-terms"
   answerDisplay="$0\le\rho\le2\cos\varphi$"
@@ -1107,7 +1112,7 @@ $\int_0^{2\pi}\int_2^4\int_{-\sqrt{16-r^2}}^{\sqrt{16-r^2}}dz\,dr\,d\theta$
 >}}
 
 {{< fillin
-  question="Let $g(x,y,z)=z$ and $E=\{(x,y,z)\mid x^2+y^2+z^2-2z\le0,\sqrt{x^2+y^2}\le z\}.$ Express the region $E$ in spherical coordinates: enter the inequality for $\varphi$ in the form $a\le\varphi\le b.$"
+  question="Let $g(x,y,z)=z$ and $E=\{(x,y,z)\mid x^2+y^2+z^2-2z\le0,\,\sqrt{x^2+y^2}\le z\}.$ Express the region $E$ in spherical coordinates: enter the inequality for $\varphi$ in the form $a\le\varphi\le b.$"
   answer="0\le\varphi\le\frac{\pi}{4}"
   answerForm="evaluated-trig radians single-term"
   answerDisplay="$0\le\varphi\le\tfrac{\pi}{4}$"
@@ -1115,7 +1120,7 @@ $\int_0^{2\pi}\int_2^4\int_{-\sqrt{16-r^2}}^{\sqrt{16-r^2}}dz\,dr\,d\theta$
 >}}
 
 {{< fillin
-  question="Let $g(x,y,z)=z$ and $E=\{(x,y,z)\mid x^2+y^2+z^2-2z\le0,\sqrt{x^2+y^2}\le z\}.$ Convert the integral $\iiint_E g(x,y,z)\,dV$ to spherical coordinates and evaluate it. Enter the exact value."
+  question="Let $g(x,y,z)=z$ and $E=\{(x,y,z)\mid x^2+y^2+z^2-2z\le0,\,\sqrt{x^2+y^2}\le z\}.$ Convert the integral $\iiint_E g(x,y,z)\,dV$ to spherical coordinates and evaluate it. Enter the exact value."
   answer="\frac{7\pi}{6}"
   answerForm="evaluated-trig radians single-term"
   answerDisplay="$\tfrac{7\pi}{6}$"
@@ -1123,7 +1128,7 @@ $\int_0^{2\pi}\int_2^4\int_{-\sqrt{16-r^2}}^{\sqrt{16-r^2}}dz\,dr\,d\theta$
 >}}
 
 {{< fillin
-  question="Find the volume of the solid $E=\{(x,y,z)\mid x^2+y^2+z^2-2z\le0,\sqrt{x^2+y^2}\le z\}.$ Enter the exact value."
+  question="Find the volume of the solid $E=\{(x,y,z)\mid x^2+y^2+z^2-2z\le0,\,\sqrt{x^2+y^2}\le z\}.$ Enter the exact value."
   answer="\pi"
   answerForm="evaluated-trig radians single-term"
   answerDisplay="$\pi$"
@@ -1188,4 +1193,4 @@ $\int_{\pi/6}^{5\pi/6}\int_0^{2\pi}\int_{2}^4\rho^2\sin\varphi\,d\rho\,d\theta\,
 
 ---
 
-<small>This section is adapted from [Calculus Volume 3, Section 5.5: Triple Integrals in Cylindrical and Spherical Coordinates](https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). Changes: The source figures are recreated as apfigure specs in one color, and the solids are redrawn in parallel projection. A source figure with more than one panel is drawn as separate figures, one under another, without the arrow between the two views of the spherical box; the label of the enlarged box is given the square that its volume needs, its $\Delta\rho$ is printed without the sample index and star of the art, and a caption is added to that view. Points are marked where a sphere or a half sphere meets the axes, and whole numbers on the tick labels are printed without a decimal point. The two photographs, of l’Hemisphèric and of balloons at a festival, are omitted. Cross-references to figures, the table, and examples are reworded to name what they point to. Some long calculations are broken over more lines, one inline integral is set as a display, and small slips of punctuation, spelling, and wording are corrected. The missing $dz$ in the formula for an integral over a general region in cylindrical coordinates is supplied, as is the letter $\rho$ in the limit of one integral. The letters $\theta$ and $\varphi$ are exchanged in two examples, with a note in place, and a stray $0$ is dropped from the ranges in the second of them. The limits in the key concept and the key equation for spherical coordinates are put in the variables and the order of their integrals. The key term for spherical coordinates is given the sample angle in its sine, as in the definition. Corrected formulas in three other examples have notes in place. Each checkpoint is an interactive component: those that ask for a triple integral offer four, and the one on the region between a sphere and a cylinder is asked in two parts, without the integral in rectangular coordinates, with a caption for its figure and with hints added. Notes in place say where the answer to one checkpoint and the limits in one exercise differ from the source’s. Selected end-of-section exercises are adapted into interactive practice, each with its set’s instruction in its own question. Exercises that ask for a region and an integral ask for some of the bounds, the function, the integral, or its value: the exercise on the cylinder $r=4\sin\theta$ asks for the integral and not the region, and the one on the paraboloid $z=9-3r^2$ asks for the bounds of $\theta$ and $z$ and not the bounds of $r$ or the integral. A note in place says which letter one exercise keeps for the coordinate along its axis. The $[\mathrm{T}]$ marker is dropped, and the graphs that its exercises ask for are not asked. The exercise on a sphere and a cylinder is asked in two parts, one under each objective. Instructions on the form of an answer, a line on how to type Greek letters, and hints for the practice exercises are added.</small>
+<small>This section is adapted from [Calculus Volume 3, Section 5.5: Triple Integrals in Cylindrical and Spherical Coordinates](https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). Changes: The source figures are recreated as apfigure specs in one color, and the solids are redrawn in parallel projection. A source figure with more than one panel is drawn as separate figures, one under another, without the arrow between the two views of the spherical box; the label of the enlarged box is given the square that its volume needs, its $\Delta\rho$ is printed without the sample index and star of the art, and a caption is added to that view. Points are marked where a sphere or a half sphere meets the axes, and whole numbers on the tick labels are printed without a decimal point. The two photographs, of l’Hemisfèric and of balloons at a festival, are omitted. Cross-references to figures, the table, and examples are reworded to name what they point to. Some long calculations are broken over more lines, one inline integral is set as a display, and small slips of punctuation, spelling, and wording are corrected. The missing $dz$ in the formula for an integral over a general region in cylindrical coordinates is supplied, as is the letter $\rho$ in the limit of one integral. The letters $\theta$ and $\varphi$ are exchanged in two examples, with a note in place, and a stray $0$ is dropped from the ranges in the second of them. The limits in the key concept and the key equation for spherical coordinates are put in the variables and the order of their integrals. The key term for spherical coordinates is given the sample angle in its sine, as in the definition. Corrected formulas in three other examples have notes in place. Each checkpoint is an interactive component: those that ask for a triple integral offer four, and the one on the region between a sphere and a cylinder is asked in two parts, without the integral in rectangular coordinates, with a caption for its figure and with hints added. Notes in place say where the answer to one checkpoint and the limits in one exercise differ from the source’s. Selected end-of-section exercises are adapted into interactive practice, each with its set’s instruction in its own question. Exercises that ask for a region and an integral ask for some of the bounds, the function, the integral, or its value: the exercise on the cylinder $r=4\sin\theta$ asks for the integral and not the region, and the one on the paraboloid $z=9-3r^2$ asks for the bounds of $\theta$ and $z$ and not the bounds of $r$ or the integral. A note in place says which letter one exercise keeps for the coordinate along its axis. The $[\mathrm{T}]$ marker is dropped, and the graphs that its exercises ask for are not asked. The exercise on a sphere and a cylinder is asked in two parts, one under each objective. Instructions on the form of an answer, a line on how to type Greek letters, and hints for the practice exercises are added. The surface $\theta=\alpha,$ the cylindrical equation of the cone, the order of two values in the example on a sphere and a cylinder, and the volume element in one formula in spherical coordinates are corrected, each with a note in place. The name of l’Hemisfèric is spelled in one way, and the box around the half ball is numbered at $-5,$ $0,$ and $5.$</small>

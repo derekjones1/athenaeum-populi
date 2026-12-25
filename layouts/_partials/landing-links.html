@@ -1,0 +1,22 @@
+{{- /*
+  Athenaeum Populi — the names in a book's "Chapters" list and a chapter's
+  "Sections" list link to their pages.
+
+  A cover and a chapter landing list their pages as `- **Title** — what it
+  covers`. The titles were bold text only, and below the sidebar's breakpoint
+  the one way on was the pager at the foot of the page (the Calculus review of
+  December 24, 2026, #490). The link is made here, from the page tree, so no
+  list can name an address that has moved. A bullet whose bold words are not
+  the exact title of a child page is left as it was.
+
+  Call:  {{ partial "landing-links.html" (dict "page" . "html" $html) }}
+  Returns trusted HTML.
+*/ -}}
+{{- $html := printf "%s" .html -}}
+{{- range .page.Pages -}}
+  {{- $bold := printf `<strong>%s</strong>` (.Title | htmlEscape) -}}
+  {{- $link := printf `<strong><a href="%s">%s</a></strong>` .RelPermalink (.Title | htmlEscape) -}}
+  {{- $html = replace $html (printf `<li>%s` $bold) (printf `<li>%s` $link) -}}
+  {{- $html = replace $html (printf "<li>\n<p>%s" $bold) (printf "<li>\n<p>%s" $link) -}}
+{{- end -}}
+{{- return ($html | safeHTML) -}}

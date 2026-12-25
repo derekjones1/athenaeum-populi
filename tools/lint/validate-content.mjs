@@ -353,6 +353,16 @@ function checkDir(dir, depth) {
           .filter((entry) => entry.isFile() && (inAppendices ? /^[a-z]-.*\.md$/ : /^\d{2}-.*\.md$/).test(entry.name))
           .map((entry) => entry.name));
       if (hasReview) expected.push('Chapter Review');
+      // A cover may list its Knowledge Checks (the Calculus volumes do), and
+      // then lists them all, each in its place: the children by weight.
+      if (depth === 2 && listed?.some((title) => /^Knowledge Check\b/.test(title))) {
+        const children = [...folders.filter((name) => /^\d{2}-/.test(name)).map((name) => join(name, '_index.md')),
+          ...pages.filter((page) => isKC(page, depth)).map((page) => `${page}.md`)]
+          .map((name) => frontOf(readFileSync(join(dir, name), 'utf8')))
+          .map((fm) => ({ title: val(fm, 'title'), weight: Number(val(fm, 'weight')) }))
+          .sort((a, b) => a.weight - b.weight);
+        expected.splice(0, expected.length, ...children.map((child) => child.title));
+      }
       if (listed == null) {
         errors.push(`${rel}/_index.md: missing \`## ${heading}\` list`);
       } else if (JSON.stringify(listed) !== JSON.stringify(expected)) {

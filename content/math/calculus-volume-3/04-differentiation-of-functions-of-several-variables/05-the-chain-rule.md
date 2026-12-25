@@ -53,7 +53,7 @@ $$\tfrac{z(t)-z(t_0)}{t-t_0}=f_x(x_0,y_0)\left(\tfrac{x(t)-x(t_0)}{t-t_0}\right)
 Then we take the limit as $t$ approaches $t_0\text{:}$
 
 $$
-\begin{aligned}\lim\limits_{t\to t_0}\tfrac{z(t)-z(t_0)}{t-t_0}&=f_x(x_0,y_0)\lim\limits_{t\to t_0}\left(\tfrac{x(t)-x(t_0)}{t-t_0}\right)+f_y(x_0,y_0)\lim\limits_{t\to t_0}\left(\tfrac{y(t)-y(t_0)}{t-t_0}\right)\\[4pt]&\quad+\lim\limits_{t\to t_0}\tfrac{E(x(t),y(t))}{t-t_0}.\end{aligned}
+\begin{aligned}\lim\limits_{t\to t_0}\tfrac{z(t)-z(t_0)}{t-t_0}&=f_x(x_0,y_0)\lim\limits_{t\to t_0}\left(\tfrac{x(t)-x(t_0)}{t-t_0}\right)+f_y(x_0,y_0)\lim\limits_{t\to t_0}\left(\tfrac{y(t)-y(t_0)}{t-t_0}\right)\\[10pt]&\quad+\lim\limits_{t\to t_0}\tfrac{E(x(t),y(t))}{t-t_0}.\end{aligned}
 $$
 
 The left-hand side of this equation is equal to $dz/dt,$ which leads to
@@ -63,7 +63,7 @@ $$\tfrac{dz}{dt}=f_x(x_0,y_0)\tfrac{dx}{dt}+f_y(x_0,y_0)\tfrac{dy}{dt}+\lim\limi
 The last term can be rewritten as
 
 $$
-\begin{aligned}\lim\limits_{t\to t_0}\tfrac{E(x(t),y(t))}{t-t_0}&=\lim\limits_{t\to t_0}\left(\tfrac{E(x,y)}{\sqrt{(x-x_0)^2+(y-y_0)^2}}\,\tfrac{\sqrt{(x-x_0)^2+(y-y_0)^2}}{t-t_0}\right)\\[4pt]&=\lim\limits_{t\to t_0}\left(\tfrac{E(x,y)}{\sqrt{(x-x_0)^2+(y-y_0)^2}}\right)\lim\limits_{t\to t_0}\left(\tfrac{\sqrt{(x-x_0)^2+(y-y_0)^2}}{t-t_0}\right).\end{aligned}
+\begin{aligned}\lim\limits_{t\to t_0}\tfrac{E(x(t),y(t))}{t-t_0}&=\lim\limits_{t\to t_0}\left(\tfrac{E(x,y)}{\sqrt{(x-x_0)^2+(y-y_0)^2}}\,\tfrac{\sqrt{(x-x_0)^2+(y-y_0)^2}}{t-t_0}\right)\\[10pt]&=\lim\limits_{t\to t_0}\left(\tfrac{E(x,y)}{\sqrt{(x-x_0)^2+(y-y_0)^2}}\right)\lim\limits_{t\to t_0}\left(\tfrac{\sqrt{(x-x_0)^2+(y-y_0)^2}}{t-t_0}\right).\end{aligned}
 $$
 
 As $t$ approaches $t_0,$ $(x(t),y(t))$ approaches $(x(t_0),y(t_0)),$ so we can rewrite the last product as
@@ -73,7 +73,7 @@ $$\lim\limits_{(x,y)\to(x_0,y_0)}\left(\tfrac{E(x,y)}{\sqrt{(x-x_0)^2+(y-y_0)^2}
 Since the first limit is equal to zero, we need only show that the second limit is finite:
 
 $$
-\begin{aligned}\lim\limits_{(x,y)\to(x_0,y_0)}\left(\tfrac{\sqrt{(x-x_0)^2+(y-y_0)^2}}{t-t_0}\right)&=\lim\limits_{(x,y)\to(x_0,y_0)}\left(\sqrt{\tfrac{(x-x_0)^2+(y-y_0)^2}{(t-t_0)^2}}\right)\\[4pt]&=\lim\limits_{(x,y)\to(x_0,y_0)}\left(\sqrt{\left(\tfrac{x-x_0}{t-t_0}\right)^2+\left(\tfrac{y-y_0}{t-t_0}\right)^2}\right)\\[4pt]&=\sqrt{\left(\lim\limits_{(x,y)\to(x_0,y_0)}\left(\tfrac{x-x_0}{t-t_0}\right)\right)^2+\left(\lim\limits_{(x,y)\to(x_0,y_0)}\left(\tfrac{y-y_0}{t-t_0}\right)\right)^2}.\end{aligned}
+\begin{aligned}\lim\limits_{(x,y)\to(x_0,y_0)}\left(\tfrac{\sqrt{(x-x_0)^2+(y-y_0)^2}}{t-t_0}\right)&=\lim\limits_{(x,y)\to(x_0,y_0)}\left(\sqrt{\tfrac{(x-x_0)^2+(y-y_0)^2}{(t-t_0)^2}}\right)\\[10pt]&=\lim\limits_{(x,y)\to(x_0,y_0)}\left(\sqrt{\left(\tfrac{x-x_0}{t-t_0}\right)^2+\left(\tfrac{y-y_0}{t-t_0}\right)^2}\right)\\[10pt]&=\sqrt{\left(\lim\limits_{(x,y)\to(x_0,y_0)}\left(\tfrac{x-x_0}{t-t_0}\right)\right)^2+\left(\lim\limits_{(x,y)\to(x_0,y_0)}\left(\tfrac{y-y_0}{t-t_0}\right)\right)^2}.\end{aligned}
 $$
 
 *Source note:* The first step above holds only for $t>t_0;$ for $t<t_0,$ the quotient on the left is the negative of the radical, so the two sides differ and the limit on the left may not exist. The theorem still holds, because the quotient is bounded near $t_0,$ and a bounded factor times a factor that tends to zero tends to zero.
@@ -94,7 +94,7 @@ b. $z=f(x,y)=\sqrt{x^2-y^2},\ x=x(t)=e^{2t},\ y=y(t)=e^{-t}$
 
 **Solution**
 
-a. To use the chain rule, we need four quantities— $\partial z/\partial x,$ $\partial z/\partial y,$ $dx/dt,$ and $dy/dt\text{:}$
+a. To use the chain rule, we need four quantities—$\partial z/\partial x,$ $\partial z/\partial y,$ $dx/dt,$ and $dy/dt\text{:}$
 
 $$
 \begin{aligned}\tfrac{\partial z}{\partial x}&=8x&\quad\tfrac{\partial z}{\partial y}&=6y\\[4pt]\tfrac{dx}{dt}&=\cos t&\quad\tfrac{dy}{dt}&=-\sin t\end{aligned}
@@ -126,7 +126,7 @@ $$
 
 which is the same solution. However, it may not always be this easy to differentiate in this form.
 
-b. To use the chain rule, we again need four quantities— $\partial z/\partial x,$ $\partial z/\partial y,$ $dx/dt,$ and $dy/dt\text{:}$
+b. To use the chain rule, we again need four quantities—$\partial z/\partial x,$ $\partial z/\partial y,$ $dx/dt,$ and $dy/dt\text{:}$
 
 $$
 \begin{aligned}\tfrac{\partial z}{\partial x}&=\tfrac{x}{\sqrt{x^2-y^2}}&\quad\tfrac{\partial z}{\partial y}&=\tfrac{-y}{\sqrt{x^2-y^2}}\\[4pt]\tfrac{dx}{dt}&=2e^{2t}&\quad\tfrac{dy}{dt}&=-e^{-t}.\end{aligned}
@@ -213,7 +213,7 @@ $$z=f(x,y)=3x^2-2xy+y^2,\quad x=x(u,v)=3u+2v,\quad y=y(u,v)=4u-v.$$
 
 **Solution**
 
-To implement the chain rule for two variables, we need six partial derivatives— $\partial z/\partial x,$ $\partial z/\partial y,$ $\partial x/\partial u,$ $\partial x/\partial v,$ $\partial y/\partial u,$ and $\partial y/\partial v\text{:}$
+To implement the chain rule for two variables, we need six partial derivatives—$\partial z/\partial x,$ $\partial z/\partial y,$ $\partial x/\partial u,$ $\partial x/\partial v,$ $\partial y/\partial u,$ and $\partial y/\partial v\text{:}$
 
 $$
 \begin{aligned}\tfrac{\partial z}{\partial x}&=6x-2y&\quad\tfrac{\partial z}{\partial y}&=-2x+2y\\[4pt]\tfrac{\partial x}{\partial u}&=3&\quad\tfrac{\partial x}{\partial v}&=2\\[4pt]\tfrac{\partial y}{\partial u}&=4&\quad\tfrac{\partial y}{\partial v}&=-1.\end{aligned}

@@ -9,7 +9,7 @@ The Hennessey Venom GT is one of the fastest cars in the world. In 2014, it
 reached a record-setting speed of 270.49 mph. It can go from 0 to 200 mph in
 14.51 seconds. The techniques in this chapter can be used to calculate the
 acceleration the Venom achieves in this feat (see an example later in this
-chapter.)
+chapter).
 
 Calculating velocity and changes in velocity are important uses of calculus,
 but it is far more widespread than that. Calculus is important in all
@@ -33,4 +33,4 @@ chapter so that we can then explore applications of these techniques.
 
 ---
 
-<small>The sections above are adapted from [Calculus Volume 1, Chapter 3](https://openstax.org/books/calculus-volume-1/pages/3-introduction) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). The chapter opener’s picture of a sports car is omitted, and its cross-reference to a later example reads “an example later in this chapter”; its introduction is reproduced above.</small>
+<small>The sections above are adapted from [Calculus Volume 1, Chapter 3](https://openstax.org/books/calculus-volume-1/pages/3-introduction) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). The chapter opener’s picture of a sports car is omitted, and its cross-reference to a later example reads “an example later in this chapter”, with the sentence’s period set outside the parenthesis; its introduction is reproduced above.</small>

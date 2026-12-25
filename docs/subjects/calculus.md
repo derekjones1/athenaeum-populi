@@ -258,7 +258,7 @@ author writes nothing for it.
     range in interval notation.` — one item each, never both in one field,
     each finite endpoint under the value form. The grader reads an
     inequality, `x\ne4`, `x\ne0,-4`, and `x\ne\pm3` as the set and answers
-    `form`; `\mathbb{R}` is not read and is never keyed. The body keeps the
+    `form`, and so is `\mathbb{R}` against $(-\infty,\infty)$; it is never keyed. The body keeps the
     source's notation, and the footer says Practice asks for intervals. A
     finite set of numbers is an unordered list. A domain "of
     consideration" the source keys closed, where the open interval is as
@@ -575,7 +575,8 @@ author writes nothing for it.
     32. "Find two possible functions" is not asked. **An indefinite
     integral** (5.5 to 5.7) is the same item, keyed as the source prints
     it — with `\ln|x|` where the source writes the bars, without where it
-    does not (`\ln(x\cos x)+C` takes `\ln|x\cos x|+C` too; the reverse does
+    does not and the argument is positive wherever the integrand is defined
+    (ruling 87 has the other case; `\ln(x\cos x)+C` takes `\ln|x\cos x|+C` too; the reverse does
     not hold, ruling 68). Probe the source's writing, one writing that
     differs by a constant (an expanded power, $\tfrac14\sin^2$ for
     $-\tfrac14\cos^2$), and the key without `+C` (`form`). A source key
@@ -1012,9 +1013,10 @@ author writes nothing for it.
     and its inverse-hyperbolic writing. A key whose FORM is undefined on
     part of the integrand's domain (3.5's 247, $\cosh^{-1}\frac{x+3}{3}$
     for $x<-6$) is ruling 56's inverse-secant case: a corrected key. A
-    logarithm merely printed without bars stays ruling 56, keyed as
-    printed (3.3's 155, 3.4's 243, 3.5's 283) — an author and a checker
-    each argued for bars on 243; the question is open with Derek. An
+    logarithm printed without bars whose argument is negative on part of
+    the integrand's domain (3.2's $\sec^3$ item, 3.3's 155, 3.4's 243,
+    3.5's 283) is a corrected key too: keyed with the bars, the printed
+    form in `accept`. An
     initial-value problem's `accept` takes its logarithms without bars
     where they are right on the solution's interval.
 88. **Partial fractions** (3.4). A decomposition is a `fillin` under
@@ -2628,7 +2630,7 @@ author writes nothing for it.
      in interval notation." on every one, because `0\le z\le6` is `form`:
      4.1's CP 4.1 `[0,6]`, 11 `[0,4]`, and 4.2's 105f `[0,3]` under
      `decimal`; 13 `(-\infty,\infty)` with no form (`\mathbb{R}` is
-     `incorrect`).
+     `form`).
 225. **Level curves** (4.1). The equation $f(x,y)=c$ is the stem's own
      expression (ruling 33), so what is asked is what the learner works
      out.
@@ -3025,7 +3027,7 @@ author writes nothing for it.
      | Key | Form | Examples |
      |---|---|---|
      | an integer, or a rounded value | `decimal` | 5.1's 1 `27`; 5.2's 83 `-63`; 5.4's 181 `192`, 205 `-0.21431` |
-     | a fraction | `decimal-or-fraction` | 5.1's CP 5.3 `-\frac{1340}{3}`; 5.2's 101 `\frac{464}{4095}`; 5.4's 203 `\frac{113}{450}` |
+     | a fraction, or a decimal a learner may leave as one (5.1's average depth 1.75, 21.3, 56.5) | `decimal-or-fraction` | 5.1's CP 5.3 `-\frac{1340}{3}`; 5.2's 101 `\frac{464}{4095}`; 5.4's 203 `\frac{113}{450}` |
      | one multiple of $\pi$ or $\pi^2$ | `evaluated-trig radians single-term` | 5.3's 139 `\frac{3367\pi}{18}`, 141 `\frac{35\pi^{2}}{576}`; 5.5's 289 `\frac{243\pi}{32}` |
      | $\pi$ beside a number, a root, or a logarithm | `evaluated-trig radians exact` | 5.1's 27; 5.2's 67 `\frac{1}{6}(8+3\pi)`, 115c `\frac{6\pi-4}{3}`; 5.3's CP 5.21 `8\pi+9\sqrt{3}`, 157, 175; 5.5's 269, 271, 283 |
      | $\pi$ in a denominator | `no-like-terms` | 5.3's 159 `\frac{16}{3\pi}` |
@@ -3325,6 +3327,7 @@ author writes nothing for it.
      - An inverse the source writes as equations is a labelled list,
        `answerMode="unordered"`, no form, "in the form $u=\ldots,$
        $v=\ldots,$ separated by commas": 369, 371 `u=e^{x},v=e^{y-x}`, 373.
+       The same expressions as an ordered pair or triple are in `accept`.
      - A region is the inequality. **375 `u^{2}+v^{2}\le1` and 377
        `u^{2}-v^{2}-w^{2}\le1` carry `no-like-terms`**: under `decimal` the
        substitution left unsimplified,
@@ -4210,7 +4213,9 @@ author writes nothing for it.
   not show a plateau, kink, or crossing the source art lacks, at its tips
   included — check the slope at both ends of the drawn interval.
 - An angle arc is a solid circular arc of the radius the source draws; two
-  marked intervals the source draws unequal are drawn unequal.
+  marked intervals the source draws unequal are drawn unequal, unless one
+  letter names both (2.5's $\varepsilon$ and $\delta$ bands): then they are
+  drawn equal.
 - A mapping diagram (sets as boxes or rounded boxes, arrows between
   elements) is a `kind="figure"` drawing with the source's shapes: a
   rounded corner or an oval is a closed polyline sampled from its equation

@@ -5,8 +5,9 @@ source_chapter: "4"
 weight: 4
 ---
 
-In Introduction to Applications of Derivatives, we studied how to determine the
-maximum and minimum of a function of one variable over a closed interval. This
+In [Applications of Derivatives](/math/calculus-volume-1/04-applications-of-derivatives/)
+in Volume 1, we studied how to determine the maximum and
+minimum of a function of one variable over a closed interval. This
 function might represent the temperature over a given time interval, the
 position of a car as a function of time, or the altitude of a jet plane as it
 travels from New York to San Francisco. In each of these examples, the function
@@ -20,7 +21,7 @@ that produces golf balls. We develop a profit model and, under various
 restrictions, we find that the optimal level of production and advertising
 dollars spent determines the maximum possible profit. Depending on the nature
 of the restrictions, both the method of solution and the solution itself
-changes (see a later example in this chapter).
+change (see a later example in this chapter).
 
 When dealing with a function of more than one independent variable, several
 questions naturally arise. For example, how do we calculate limits of functions
@@ -43,4 +44,4 @@ this chapter.
 
 ---
 
-<small>The sections above are adapted from [Calculus Volume 3, Chapter 4](https://openstax.org/books/calculus-volume-3/pages/4-introduction) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). The chapter opener’s photograph of golf balls is omitted with its caption, and its cross-reference to a later example reads “a later example in this chapter”; its introduction is reproduced above.</small>
+<small>The sections above are adapted from [Calculus Volume 3, Chapter 4](https://openstax.org/books/calculus-volume-3/pages/4-introduction) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). The chapter opener’s photograph of golf balls is omitted with its caption, and its cross-reference to a later example reads “a later example in this chapter”; the chapter it names on applications of derivatives is a link to that chapter of Volume 1, and “changes” is “change” after “both the method of solution and the solution itself”; its introduction is reproduced above.</small>

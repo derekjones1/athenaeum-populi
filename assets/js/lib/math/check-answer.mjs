@@ -245,7 +245,7 @@ function parseLatex(written) {
     .replace(/\\coth\s*\^\s*(?:\{\s*-\s*1\s*\}|-\s*1)/g, '\\operatorname{arcoth}');
   let expr;
   try {
-    expr = ce.parse(spelled);
+    expr = parseWithoutRunaways(spelled) ?? ce.parse(spelled);
   } catch (error) {
     expr = parseZeroTerms(spelled);
     if (expr === null) throw error;
@@ -256,6 +256,47 @@ function parseLatex(written) {
   if (parseCache.size >= PARSE_CACHE_LIMIT) parseCache.clear();
   parseCache.set(source, expr);
   return expr;
+}
+
+/**
+ * A numeral power or factorial with more digits than can be written out —
+ * `10^{10^{10}}`, `9^{9^9}`, `1000000!` — is worked out in full by the engine
+ * as soon as it is read, and the page stood still for minutes. It is no key's
+ * value: it is read as no number (NaN), which equals nothing, before the
+ * engine sees it. null when the writing holds none, which is every ordinary
+ * response: only a second caret, a long exponent, or a long factorial is
+ * looked at (the December 24, 2026 review).
+ */
+const MAY_RUN_AWAY = /\^[^]*\^|\^\s*\{?[^{}]*\d{4,}|\d{4,}\s*\}?\s*\)?\s*!|\)\s*!|!\s*[!)]/;
+const RUNAWAY_POWER = 1e5;
+const RUNAWAY_FACTORIAL = 3000;
+function parseWithoutRunaways(latex) {
+  if (!MAY_RUN_AWAY.test(latex)) return null;
+  const value = (json) => { try { return realFunction(factorials(json))({}); } catch { return NaN; } };
+  const factorials = (json) => {
+    if (!Array.isArray(json)) return json;
+    if (json[0] !== 'Factorial') return json.map(factorials);
+    const n = value(json[1]);
+    let product = 1;
+    for (let k = 2; k <= Math.min(n, 171); k += 1) product *= k;
+    return Number.isFinite(product) ? product : Number.MAX_VALUE;
+  };
+  let found = false;
+  const read = (json) => {
+    if (!Array.isArray(json)) return json;
+    const [head, ...ops] = json;
+    const runaway = (head === 'Power' && ops.length === 2
+        && Math.abs(value(ops[1]) * Math.log(Math.abs(value(ops[0])))) > RUNAWAY_POWER)
+      || (head === 'Exp' && Math.abs(value(ops[0])) > RUNAWAY_POWER)
+      || ((head === 'Factorial' || head === 'Factorial2') && value(ops[0]) > RUNAWAY_FACTORIAL);
+    if (runaway) {
+      found = true;
+      return 'NaN';
+    }
+    return [head, ...ops.map(read)];
+  };
+  const json = read(ce.parse(latex, { canonical: false }).json);
+  return found ? ce.box(json) : null;
 }
 
 /**
@@ -1700,6 +1741,17 @@ function numericallyEquivalent(studentExpr, answerExpr) {
     if (verdict === 'disagree') return false;
     if (verdict === 'agree') agreed += 1;
   }
+  if (variableExponent(studentExpr) || variableExponent(answerExpr)) {
+    for (let i = 0; i < FAST_EXPONENTIAL_POINTS.length && agreed < SAMPLES_REQUIRED; i += 1) {
+      const assignment = {};
+      vars.forEach((name, j) => {
+        assignment[name] = FAST_EXPONENTIAL_POINTS[(i + 3 * j) % FAST_EXPONENTIAL_POINTS.length];
+      });
+      const verdict = samplePointVerdict(studentExpr, answerExpr, assignment, options);
+      if (verdict === 'disagree') return false;
+      if (verdict === 'agree') agreed += 1;
+    }
+  }
   if (agreed < SAMPLES_REQUIRED) return false;
   if (!agreesBeyondABar(vars, studentExpr, answerExpr, options)) return false;
   return !(realVariables || negativesInScope(answerExpr)) || agreesAtNegativePoints(vars, studentExpr, answerExpr);
@@ -1909,6 +1961,8 @@ const DOMAIN_SEARCH_POINTS = [0.37, 0.13, 0.52, 0.83, 0.29, 0.71, 0.07, 0.94, 1.
  *   points grow the values); a complex key compares both parts.
  */
 function samplePointVerdict(studentExpr, answerExpr, assignment, { commonDomain = false, unionDomain = false, nearMiss = false } = {}) {
+  if (beyondReach(studentExpr, assignment) || beyondReach(answerExpr, assignment)) return 'skip';
+  if (faintPower(studentExpr, assignment) || faintPower(answerExpr, assignment)) return 'skip';
   const [student, answer] = [studentExpr, answerExpr].map((side) => sampleValue(side, assignment));
   const defined = (value, side) => Number.isFinite(value.re) && Number.isFinite(value.im)
     && !outsideRealDomain(side, assignment);
@@ -1943,8 +1997,10 @@ const SAMPLE_SHIFTS = [0, 10, 100];
  * and fails the comparison as before.
  */
 function sampleValue(side, assignment) {
+  if (beyondReach(side, assignment)) return NO_VALUE;
+  const value = (expr) => (variableExponent(side) ? unchoppedValue(expr) : expr.N());
   try {
-    return side.subs(assignment).N();
+    return value(side.subs(assignment));
   } catch {
     const fold = (e) => {
       if (e.isNumberLiteral || e.symbol) return e;
@@ -1954,9 +2010,60 @@ function sampleValue(side, assignment) {
       }
       return e.ops ? ce.box([e.operator, ...e.ops.map(fold)]) : e;
     };
-    return fold(side).subs(assignment).N();
+    return value(fold(side).subs(assignment));
   }
 }
+
+/**
+ * Is a power in `side` too large or too small to be worked out at
+ * `assignment`? The engine multiplies out every digit: `4^{t^4}` at t = 102.47
+ * has 66 million of them, and beside a logarithm, whose pair is read at every
+ * shifted point, `4t^3\ln(4)4^{t^4}` never answered (Calculus Volume 1 §6.7,
+ * the December 24, 2026 review); 4^{t^4}\ln 4 at t = 60 alone took 12 seconds.
+ * A power past e^{±POWER_REACH} is no ordinary number, so the point is passed
+ * over: sampleValue() gives NO_VALUE, read as undefined, and
+ * samplePointVerdict() skips the point whichever side holds the power.
+ */
+const POWER_REACH = 5000;
+const NO_VALUE = Object.freeze({ re: NaN, im: NaN });
+function beyondReach(expr, assignment) {
+  if (!expr.ops) return false;
+  if (expr.ops.some((op) => beyondReach(op, assignment))) return true;
+  const exponential = expr.operator === 'Exp';
+  if (!exponential && !(expr.operator === 'Power' && expr.ops[1])) return false;
+  const exponent = expr.ops[exponential ? 0 : 1];
+  if (exponent.isNumberLiteral && Math.abs(exponent.re) < 100) return false;
+  const at = (op) => { const { re, im } = op.subs(assignment).N(); return Math.hypot(re, im); };
+  const size = at(exponent);
+  if (exponential) return size > POWER_REACH;
+  const base = at(expr.ops[0]);
+  return base > 0 && base !== 1 && size * Math.abs(Math.log(base)) > POWER_REACH;
+}
+
+/**
+ * Does `expr` hold an exponential too small at `assignment` for the engine to
+ * compare by? N() drops every factor below 1e-10, and with that switched off
+ * (unchoppedValue) e^{-u} is still worked out to 40 decimal PLACES, so
+ * e^{-78} has six figures. `6e^{-3x}(2e^x+9)` was 0 at x = 7.83 and graded
+ * `incorrect` against `12e^{-2x}+54e^{-3x}`, as did every solution of a
+ * linear equation with its exponential factored out (Calculus Volume 3 §7.1–7.3
+ * and Volume 2 §4.1–4.5, the December 24, 2026 review). And two values that
+ * are both nearly 0 agree whatever they are: `7e^{-100t}` was `correct`
+ * against `5e^{-100t}`. A point where a power with a variable exponent is
+ * below FAINT_POWER neither refutes a pair nor counts for it.
+ */
+const FAINT_POWER = 1e-10;
+function faintPower(expr, assignment) {
+  const powers = (expr.operator === 'Power' && (expr.ops[1]?.unknowns?.length ?? 0) > 0)
+    || (expr.operator === 'Exp' && expr.unknowns.length > 0);
+  if (powers) {
+    const { re, im } = unchoppedValue(expr.subs(assignment));
+    if (Math.hypot(re, im) < FAINT_POWER) return true;
+  }
+  return (expr.ops ?? []).some((op) => faintPower(op, assignment));
+}
+/** Points for a pair whose exponentials are faint at the fixed ones: `e^{-500t}`, on both sides of zero. */
+const FAST_EXPONENTIAL_POINTS = [0.017, -0.013, 0.0041, -0.0067, 0.0011, -0.0019, 0.00031, -0.00047, 0.000053, -0.000071];
 
 /**
  * Is `expr` outside its real domain at `assignment` — a square root, an
@@ -1970,6 +2077,7 @@ function outsideRealDomain(expr, assignment) {
     || (expr.operator === 'Root' && expr.ops[1]?.isNumberLiteral && expr.ops[1].re % 2 === 0)
     || (Array.isArray(exponent) && exponent[0] === 'Rational' && exponent[2] % 2 === 0);
   if (evenRoot) {
+    if (beyondReach(expr.ops[0], assignment)) return false;
     const radicand = expr.ops[0].subs(assignment).N();
     // A radicand of NEGATIVE zero is a negative number that underflowed:
     // `\frac{1}{\sqrt{2-e^{x^{2}}}}` is boxed as the root of 1/(2 − e^{x²}),
@@ -1987,6 +2095,7 @@ function outsideRealDomain(expr, assignment) {
   // `\ln(-x)` and `\log_2(x-1)` equal to the key `\log_2(-(x-1))`
   // (Precalculus 4.4, October 4, 2026).
   if (['Ln', 'Log', 'Lb', 'Lg'].includes(expr.operator)) {
+    if (beyondReach(expr, assignment)) return false;
     const real = (op) => {
       const value = op.subs(assignment).N();
       return Number.isFinite(value.re) && Math.abs(value.im ?? 0) <= SAMPLE_TOLERANCE ? value.re : null;
@@ -2125,7 +2234,7 @@ function agreesAtNegativePoints(vars, studentExpr, answerExpr) {
         && Math.abs(v.im) <= SAMPLE_TOLERANCE)) continue;
       const [student, answer] = values.map((v) => v.re);
       if (Math.abs(student - answer) > NEAR_MISS_TOLERANCE * Math.max(1, Math.abs(student), Math.abs(answer))) {
-        if ([studentExpr, answerExpr].some((side) => evenRootOfNegative(side, assignment))) continue;
+        if ([studentExpr, answerExpr].some((side) => evenRootOfNegative(side, assignment) || faintPower(side, assignment))) continue;
         return false;
       }
     }
@@ -2511,7 +2620,7 @@ function proportionalSides(sides, vars) {
     vars.forEach((name, j) => {
       assignment[name] = SAMPLE_POINTS[(i + 2 * j) % SAMPLE_POINTS.length];
     });
-    const values = sides.map((side) => side.subs(assignment).N());
+    const values = sides.map((side) => sampleValue(side, assignment));
     if (!values.every((v) => Number.isFinite(v.re) && Number.isFinite(v.im))) continue; // singularity — try another point
     const vanished = values.map(sampleIsZero);
     if (vanished[0] !== vanished[1]) return false;
@@ -2555,7 +2664,7 @@ function proportionalSides(sides, vars) {
           assignment[name] = (negative ? -1 : 1) * (SAMPLE_POINTS[(i + 2 * j) % SAMPLE_POINTS.length] + shift);
         });
         if (sides.some((side) => outsideRealDomain(side, assignment))) continue;
-        const values = sides.map((side) => side.subs(assignment).N());
+        const values = sides.map((side) => sampleValue(side, assignment));
         if (!values.every((v) => Number.isFinite(v.re) && Number.isFinite(v.im))) continue;
         const vanished = values.map(sampleIsZero);
         if (vanished[0] !== vanished[1]) return false;
@@ -2700,9 +2809,67 @@ function tinyConstantsDisagree(studentExpr, answerExpr) {
     > SAMPLE_TOLERANCE * Math.max(Math.abs(student.re), Math.abs(answer.re));
 }
 
+/* ---------------------------------------------------------------------------
+ * Functions the question never names by a formula
+ *
+ * "Find the derivative of $k(x)=3f(x)-2g(x)$" is keyed `3f'(x)-2g'(x)`. The
+ * engine has no value for `f` at a point: `isEqual` could not compile the
+ * pair, and its fallback called differing expressions equal, so `f'(x)`,
+ * `3x^2f'(x)` and `x^3+f'(x)` each graded `correct` against
+ * `3x^2f(x)+x^3f'(x)`, and the quotient rule's key was passed with a sign
+ * flipped or its denominator not squared (Calculus Volume 1 §3.3, the
+ * December 24, 2026 review). Each application, `f(x)` or `f'(x)`, is one
+ * unknown number: it is replaced by a letter of its own, the same for the same
+ * function of an equal argument, and the pair is compared as any other.
+ *
+ * The engine reads `f(x)` as a product or as an application by what it has
+ * seen before, and the two readings of one letter in one pair can never
+ * agree, so the letters the KEY applies are declared functions before
+ * anything is parsed (declareKeyFunctions).
+ * ------------------------------------------------------------------------ */
+const PRIMED_APPLICATION = /(?<![\\a-zA-Z])([a-zA-Z])_\{p+\}\s*(?:\\left\s*)?\(/g;
+/** `f(x)`, `g(t)`: a letter that names functions, of one letter. `a(x+1)` and `g(\sin\theta-1)` are products. */
+const PLAIN_APPLICATION = /(?<![\\a-zA-Z])([fghFGH])\s*(?:\\left\s*)?\(\s*(?:[a-zA-Z]|\\theta)\s*(?:\\right\s*)?\)/g;
+function declareKeyFunctions(answerRaw, accept) {
+  const text = [answerRaw, ...acceptedKeys(accept)].map((key) => foldPrimes(key)).join(' ; ');
+  const letters = new Set([PRIMED_APPLICATION, PLAIN_APPLICATION].flatMap((pattern) => [...text.matchAll(pattern)].map((match) => match[1])));
+  // A label (`P(t)=…`) is dropped before the value is parsed.
+  if (letters.size === 0 || /=/.test(text)) return;
+  for (const letter of letters) {
+    for (const name of [letter, `${letter}_p`, `${letter}_pp`, `${letter}_ppp`]) {
+      try { ce.declare(name, 'function'); } catch { /* already a function */ }
+    }
+  }
+}
+/** An application of a letter: `f(x)`, `f'(x)`, `f_x(x,y)`, `V(x)`. No engine function is one letter but the derivative, `D`. */
+const appliesLetter = (expr) => (expr.ops?.length ?? 0) > 0 && /^[a-zA-Z](?:_[a-zA-Z0-9]+)?$/.test(expr.operator ?? '') && expr.operator !== 'D';
+const holdsAppliedLetter = (expr) => appliesLetter(expr) || (expr.ops ?? []).some(holdsAppliedLetter);
+function applicationsReplaced(sides) {
+  const seen = [];
+  const replaced = (expr) => {
+    if (!holdsAppliedLetter(expr)) return expr;
+    // The derivative of an application is one more unknown number.
+    if (appliesLetter(expr) || expr.operator === 'D') {
+      const ops = expr.ops.map(replaced);
+      let known = seen.find((entry) => entry.operator === expr.operator && entry.ops.length === ops.length
+        && entry.ops.every((op, i) => equivalent(ops[i], op)));
+      if (!known) {
+        known = { operator: expr.operator, ops, letter: ce.box(`applied_${seen.length + 1}`) };
+        seen.push(known);
+      }
+      return known.letter;
+    }
+    return ce.box([expr.operator, ...expr.ops.map(replaced)]);
+  };
+  return sides.map(replaced);
+}
+
 function equivalent(studentExpr, answerExpr) {
   try {
     if (studentExpr.isSame(answerExpr)) return true;
+    if (holdsAppliedLetter(studentExpr) || holdsAppliedLetter(answerExpr)) {
+      return equivalent(...applicationsReplaced([studentExpr, answerExpr]));
+    }
     // A container compares MEMBER BY MEMBER, through this same function.
     //
     // Nothing below can decide one. `isEqual` on two tuples only reports what
@@ -2915,8 +3082,10 @@ function equivalent(studentExpr, answerExpr) {
     // against `1-(\frac{8}{9})^n` gave `correct` and `incorrect` from call to
     // call, and `4+\frac{4(8^n-3^n)}{5\cdot3^n}` was refused against
     // `4+\frac{4}{5}((\frac{8}{3})^n-1)` every time (Calculus Volume 2 §5.2,
-    // December 21, 2026). Sampling decides the pair.
-    if (variableExponent(studentExpr) && variableExponent(answerExpr)
+    // December 21, 2026). Sampling decides the pair. So it does where the
+    // exponential is on ONE side: `e^{-5x}(e^{5x}(x_n-1))` was `correct` on one
+    // call and `incorrect` on the next against `x_n-1` (December 24, 2026).
+    if ((variableExponent(studentExpr) || variableExponent(answerExpr))
       && !negativeBasePower(studentExpr) && !negativeBasePower(answerExpr)) {
       return numericallyEquivalent(studentExpr, answerExpr);
     }
@@ -3552,7 +3721,7 @@ function dotsAreNotation(bare) {
  * variable appearing once. `(5y^7)(-7y^4)` fails on both counts, which is
  * exactly what separates it from its own product `-35y^{11}`.
  */
-function monomialParts(expr) {
+function monomialParts(expr, { splitRadical = false } = {}) {
   const factors = [];
   const flatten = (e) => {
     if (e.operator === 'Multiply') e.ops.forEach(flatten);
@@ -3561,12 +3730,33 @@ function monomialParts(expr) {
   };
   flatten(expr);
   let coefficient = 1;
+  // One coefficient may be split round a letter, its root on one side and its
+  // fraction on the other: `\frac{\pi}{4}\sqrt2` boxes as √2 and 1/4,
+  // `\frac{\sqrt2}{4}\pi` as an undivided √2/4, and `\frac14\sqrt2\pi`,
+  // the same finished term, as one number (Calculus Volume 3 §6.6, the
+  // December 24, 2026 review). `splitRadical` counts them so.
   let numerics = 0;
+  let roots = 0;
+  const irrational = (number) => Number(number.numericValue?.radical ?? 1) > 1;
+  const pureRoot = (number) => irrational(number) && [1n, 1].includes(number.numericValue.rational?.[0]) && [1n, 1].includes(number.numericValue.rational?.[1]);
   const bases = new Set();
   for (const factor of factors) {
     if (factor.isNumberLiteral) {
-      numerics += 1;
+      if (splitRadical && pureRoot(factor)) roots += 1;
+      else {
+        numerics += 1;
+        if (irrational(factor)) roots += 1;
+      }
       coefficient *= Math.abs(factor.re);
+      continue;
+    }
+    if (splitRadical && factor.operator === 'Divide' && factor.ops.every((op) => op.isNumberLiteral) && !irrational(factor.ops[1])) {
+      // The bar is undivided, so its own reduction is read here: `\frac{2\sqrt2}{8}\pi`.
+      const top = Number(factor.ops[0].numericValue?.rational?.[0] ?? factor.ops[0].re);
+      if (!Number.isInteger(top) || gcd(top, factor.ops[1].re) !== 1) return null;
+      numerics += 1;
+      if (irrational(factor.ops[0])) roots += 1;
+      coefficient *= Math.abs(factor.ops[0].re / factor.ops[1].re);
       continue;
     }
     const base = powerLikeBase(factor);
@@ -3574,8 +3764,19 @@ function monomialParts(expr) {
     if (!name || bases.has(name)) return null;
     bases.add(name);
   }
-  return numerics <= 1 ? { coefficient, bases } : null;
+  return numerics <= 1 && (!splitRadical || roots <= 1) ? { coefficient, bases } : null;
 }
+/**
+ * `\sqrt2\cdot\frac{\pi}{4}`: a sign between a root of a numeral and a letter's
+ * fraction (or a letter and a root's), over a numeral. Nothing is left to
+ * multiply, as in dotsAreNotation(); `270\cdot\frac{\pi}{180}` has a numeral
+ * outside the bar and is a product still.
+ */
+const LONE_ROOT = String.raw`\\sqrt\s*(?:\{\s*\d+\s*\}|\d)`;
+const LONE_LETTER = String.raw`(?:\\pi|(?<![\\a-zA-Z])[a-zA-Z])(?![a-zA-Z])(?:\s*\^\s*(?:\{\s*\d+\s*\}|\d))?`;
+const over = (top) => String.raw`\\[tdc]?frac\s*\{\s*${top}\s*\}\s*\{\s*\d+\s*\}`;
+const SPLIT_PRODUCT = new RegExp(`^(?:${[[LONE_ROOT, over(LONE_LETTER)], [over(LONE_LETTER), LONE_ROOT], [LONE_LETTER, over(LONE_ROOT)], [over(LONE_ROOT), LONE_LETTER]]
+  .map(([a, b]) => String.raw`${a}\s*\\(?:cdot|times)\s*${b}`).join('|')})$`);
 
 /**
  * The same flattening, but *combining* repeats instead of rejecting them:
@@ -7051,12 +7252,12 @@ const FORM_PREDICATES = {
       else if (bare[i] === '}' || bare[i] === ')') depth -= 1;
       else if (depth === 0 && (bare[i] === '+' || bare[i] === '-')) return false;
       else if (depth === 0 && (bare.startsWith('\\cdot', i) || bare.startsWith('\\times', i))
-        && !dotsAreNotation(bare)) return false;
+        && !dotsAreNotation(bare) && !SPLIT_PRODUCT.test(bare.trim())) return false;
     }
     try {
       const expr = parseLatex(preprocess(latex));
       if (!expr.isValid) return false;
-      const parts = monomialParts(expr);
+      const parts = monomialParts(expr, { splitRadical: !/[()]/.test(bare) && bare.split('\\sqrt').length === 2 });
       if (parts === null) return false;
       // A pure imaginary term is one term — the unit i is its base — when the
       // i is written once: the keys `i` and `-i` graded `form` against
@@ -8434,7 +8635,10 @@ export function describeAnswerForm(spec) {
   // `last-digit:<k>` alone names no shape (the lint refuses it without its
   // `sig-figs`), and "now write it ." is not a sentence.
   if (phrases.length === 0) return '';
-  return `That value is right — now write it ${phrases.join(' ')}.`;
+  // A phrase that holds a comma is closed by one before the next begins:
+  // "…in radians, not degrees as a single term" ran two together.
+  const joined = phrases.reduce((sentence, phrase, i) => `${sentence}${phrases[i - 1].includes(',') && !/^to \d/.test(phrase) ? ',' : ''} ${phrase}`);
+  return `That value is right — now write it ${joined}.`;
 }
 
 const significantFiguresPhrase = (figures) => `to ${figures} significant figure${figures === 1 ? '' : 's'}`;
@@ -8703,6 +8907,65 @@ function keyOfFormVerdict(studentRaw, answerRaw, spec, { accept, ...rest } = {})
   return gives(answerRaw) ? answerRaw : members.find(gives) ?? answerRaw;
 }
 
+const IDLE_WHEN_MET = new Set(['evaluated-trig', 'radians']);
+/** A numeral with this many decimal places is a rounding, not an exact decimal. */
+const LONG_DECIMAL = /\.\d{8,}/;
+/**
+ * The sentence for the last step of a value that is right, where the token's
+ * own phrase does not name the step; '' where it does. (The December 24, 2026
+ * review of the Calculus volumes.)
+ */
+function finishingFeedback(studentRaw, tokens, answerRaw) {
+  const bare = bareLatex(studentRaw ?? '');
+  // `e-1.5` for `e-\frac32` is exact, and was told it was "a decimal
+  // approximation". The value has been compared to nine figures by now, so a
+  // short decimal in it is a fraction written another way.
+  if (tokens.includes('exact') && WRITES_A_DECIMAL.test(bare) && !LONG_DECIMAL.test(bare)) {
+    return 'That value is right — now write it with fractions in place of the decimals.';
+  }
+  if (tokens.length === 1 && tokens[0] === 'circle-standard-form') return unfinishedCircle(studentRaw);
+  if (tokens.every((token) => token === 'single-term' || IDLE_WHEN_MET.has(token)) && tokens.includes('single-term')
+    && tokens.every((token) => !IDLE_WHEN_MET.has(token) || FORM_PREDICATES[token](studentRaw ?? ''))
+    && !/[=<>]|\\(?:le|ge|lt|gt|sum|int|lim)(?![a-zA-Z])/.test(bare)) {
+    const members = splitTopLevelCommas(bare).filter((member) => member.trim());
+    const sums = members.some((member) => signedTopLevelTerms(member.replace(/^\s*[[(]|[\])]\s*$/g, '')).length > 1);
+    const pi = answerRaw !== undefined && splitTopLevelCommas(String(answerRaw)).every((member) => MULTIPLE_OF_PI.test(member.replace(/\s+/g, '')));
+    const step = sums ? 'combine the terms' : 'multiply out every product and reduce every fraction';
+    const goal = pi ? 'one number times π' : 'a single term';
+    return `That value is right — now ${step}, so that ${members.length > 1 ? 'each answer' : 'it'} is ${goal}.`;
+  }
+  return '';
+}
+/** `8\pi`, `\frac{\pi}{6}`, `-\frac{32}{3}\pi`: a rational number times π. */
+const MULTIPLE_OF_PI = /^-?(?:\d*(?:\.\d+)?\\pi|\\[tdc]?frac\{-?\d*\\pi\}\{\d+\}|\\[tdc]?frac\{-?\d+\}\{\d+\}\\pi)$/;
+/**
+ * `(x-3)^2+(y+1)^2=5^2` and `(x-3)^2+(y-(-1))^2=25` are in standard form but
+ * for a number left to work out, and were told to write "the squared radius on
+ * the right", which they had (Calculus Volume 3 §4.1).
+ */
+function unfinishedCircle(studentRaw) {
+  const sides = splitEquationSides(studentRaw ?? '');
+  if (!sides) return '';
+  const holds = FORM_PREDICATES['circle-standard-form'];
+  const signs = (side) => side.replace(/([+-])\s*(?:\\left\s*)?\(\s*([+-])\s*(\d+(?:\.\d+)?)\s*(?:\\right\s*)?\)/g, (match, outer, inner, number) => `${outer === inner ? '+' : '-'}${number}`);
+  const worked = (side) => {
+    if (/[a-zA-Z]/.test(side.replace(/\\(?:[tdc]?frac|cdot|times|left|right|sqrt)(?![a-zA-Z])/g, ''))) return side;
+    try {
+      const value = parseLatex(preprocess(side)).simplify();
+      const [over, under] = value.isNumberLiteral ? [value.numerator?.re, value.denominator?.re] : [];
+      if (!Number.isInteger(over) || !Number.isInteger(under) || under < 1) return side;
+      return under === 1 ? String(over) : `\\frac{${over}}{${under}}`;
+    } catch {
+      return side;
+    }
+  };
+  const joined = (change) => sides.map(change).join('=');
+  if (holds(joined(worked))) return 'That equation is right — now work out the number on the side by itself, the squared radius.';
+  if (holds(joined(signs))) return 'That equation is right — now write each double sign as one sign: subtracting a negative number is adding.';
+  if (holds(joined((side) => worked(signs(side))))) return 'That equation is right — now work out the squared radius, and write each double sign as one sign.';
+  return '';
+}
+
 /** `options` are the item's own (mode, question, variables, accept), as checkAnswer takes them. */
 export function describeFormFeedback(studentRaw, spec, answerRaw, options = {}) {
   if (isDimension(answerRaw) && dimensionInCapitals(studentRaw, options.question) !== null) return DIMENSION_CAPITALS_FEEDBACK;
@@ -8715,6 +8978,11 @@ export function describeFormFeedback(studentRaw, spec, answerRaw, options = {}) 
     if (list.count === 2 && checkFormAsGraded(list.inner, spec, answerRaw)) return WRAPPED_PAIR_FEEDBACK;
     studentRaw = list.inner;
   }
+  if (answerRaw !== undefined) {
+    if (rightIntervalForChain(studentRaw, answerRaw, { ...options, form: spec })) return NOTATION_FEEDBACK.inequality;
+    const tuple = rightUnnamedTuple(studentRaw, answerRaw, { ...options, form: spec });
+    if (tuple !== null) return unnamedTupleFeedback(tuple.names);
+  }
   // A vector in the wrong writing is told which writing; a component left
   // unfinished gets the sentence of the per-component form it missed.
   const vector = answerRaw === undefined ? null : vectorVerdict(studentRaw, answerRaw, { form: spec });
@@ -8722,7 +8990,9 @@ export function describeFormFeedback(studentRaw, spec, answerRaw, options = {}) 
     if (vector.verdict !== 'form') return '';
     if (vector.reason !== 'component') return VECTOR_FEEDBACK[vector.reason];
     const rest = componentForm(parseAnswerForm(spec).tokens);
-    return (vector.member === undefined ? '' : describeFormFeedback(vector.member, componentSpec(rest, vector.component), vector.component))
+    const component = vector.member === undefined ? '' : describeFormFeedback(vector.member, componentSpec(rest, vector.component), vector.component);
+    // "The answer is a number" was said of a vector (Calculus Volume 3 §6.5).
+    return (component === NUMBER_KEY_FEEDBACK ? VECTOR_LETTER_FEEDBACK : component)
       || describeAnswerForm(rest) || VECTOR_FEEDBACK.component;
   }
   if (answerRaw !== undefined && (exactValueOfRoundedKey(studentRaw, answerRaw, spec)
@@ -8769,6 +9039,15 @@ export function describeFormFeedback(studentRaw, spec, answerRaw, options = {}) 
   const { tokens, valid } = parseAnswerForm(spec);
   const general = describeAnswerForm(spec);
   if (!valid || !tokens.length) return general;
+  const finish = finishingFeedback(studentRaw, tokens, answerRaw);
+  if (finish) return finish;
+  // `evaluated-trig` and `radians` ask for a trigonometric function worked out
+  // and a degree mark dropped. A response that writes neither is told only
+  // what is left: `\frac{4\pi}{4}` for π was told of "the trigonometric function
+  // evaluated in radians, not degrees" on items about areas and volumes
+  // (Calculus Volume 3 chapters 5–7, the December 24, 2026 review).
+  const left = tokens.filter((token) => !IDLE_WHEN_MET.has(token) || !FORM_PREDICATES[token](studentRaw ?? ''));
+  if (left.length > 0 && left.length < tokens.length) return describeFormFeedback(studentRaw, left.join(' '), answerRaw, options);
   // A `solved:<v>` composition whose response is already solved for v is told
   // only what the side still needs: `r=\frac{24}{4+6\sin\theta}` was told
   // "now write it solved for r, with r alone on one side with like terms
@@ -9330,6 +9609,62 @@ function sameSolutionSet(left, right) {
   });
 }
 
+const THE_REALS = /^(?:[a-zA-Z]\s*\\in\s*)?(?:\\(?:mathbb|mathbf|Bbb)\s*(?:\{\s*R\s*\}|R)|\\(?:R|reals|Reals|real)(?![a-zA-Z])|ℝ)$/;
+/**
+ * The interval typed for a chained inequality whose ends are not plain
+ * numbers, or whose variable is a Greek letter, written as that inequality —
+ * `[0,\frac{\pi}{2}]` against `0\le\theta\le\frac{\pi}{2}`, `[0,9-r^2]` against
+ * `0\le z\le9-r^{2}` — or null. The set reading above takes one Latin letter
+ * between numbers, so these were `incorrect` where `[0,3]` for `0\le r\le3`
+ * was told to write an inequality (Calculus Volume 3 §5.5, the December 24,
+ * 2026 review). gradeAnswer() reads it only once the response is refused, and
+ * a right one is `form`.
+ */
+function intervalAsChain(studentRaw, answerRaw) {
+  const members = delimitedMembers(setWriting(studentRaw));
+  if (members?.length !== 2) return null;
+  const relations = [];
+  const sides = splitAtTopLevel(setWriting(answerRaw), ORDER_RELATION, relations);
+  if (sides.length !== 3 || !/^(?:[a-zA-Z]|\\[a-zA-Z]+)$/.test(sides[1].trim())) return null;
+  const kinds = relations.map(relationKind);
+  if (!kinds.every((kind) => kind === 'lt' || kind === 'le')) return null;
+  const text = setWriting(studentRaw);
+  const sign = (closed) => (closed ? '\\le ' : '<');
+  return `${members[0]}${sign(text[0] === '[')}${sides[1]}${sign(text.at(-1) === ']')}${members[1]}`;
+}
+const rightIntervalForChain = (studentRaw, answerRaw, { form, ...options } = {}) => {
+  const chain = intervalAsChain(studentRaw, answerRaw);
+  return chain !== null && gradeUnlabelled(chain, answerRaw, options) === 'correct';
+};
+
+/**
+ * The right values in one pair of parentheses where the key names each,
+ * `(e^x,e^{y-x})` against `u=e^{x},v=e^{y-x}`: `incorrect` until the December
+ * 24, 2026 review of Calculus Volume 3 §5.7, where the same two without the
+ * parentheses, or after `T^{-1}(x,y)=`, are `correct`. It is `form`, never
+ * `correct`: a pair is a point. The names must differ, and the key must write
+ * a letter: `(1,2)` typed for the asymptotes `x=1,y=2` names neither. Returns
+ * { names, inner } or null.
+ */
+function unnamedTuple(studentRaw, answerRaw, options = {}) {
+  if (studentRaw == null || answerRaw == null || options.mode === 'unordered' || options.unordered === true) return null;
+  const keys = splitTopLevelCommas(String(answerRaw)).map((member) => LABELLED_MEMBER.exec(member.trim()));
+  if (keys.length < 2 || !keys.every(Boolean) || new Set(keys.map((key) => key[1])).size !== keys.length) return null;
+  // Numbers alone name nothing: `(1,5)` for the line `y=1,z=5` stays `incorrect`.
+  if (keys.every((key) => writtenLetters(key[2]).every((letter) => letter === 'e'))) return null;
+  const text = String(studentRaw).replace(/\\(?:left|right)(?![a-zA-Z])\s*/g, '').trim();
+  if (text[0] !== '(' || text.includes('=')) return null;
+  const members = delimitedMembers(text);
+  return members?.length === keys.length ? { names: keys.map((key) => key[1]), inner: keys.map((key, i) => `${key[1]}=${members[i]}`).join(',') } : null;
+}
+const rightUnnamedTuple = (studentRaw, answerRaw, options) => {
+  const tuple = unnamedTuple(studentRaw, answerRaw, options);
+  if (tuple === null) return null;
+  const verdict = gradeUnlabelled(tuple.inner, answerRaw, options);
+  return verdict === 'correct' || verdict === 'form' ? tuple : null;
+};
+export const unnamedTupleFeedback = (names) => `Those are the right expressions — now enter them as a list, each after its name: ${names.map((name) => `${name.replace(/[{}\\]/g, '')} = …`).join(', ')}.`;
+
 /**
  * 'interval' when the response writes the key's interval-notation set as an
  * inequality, 'inequality' when it writes the key's inequality as intervals,
@@ -9343,6 +9678,11 @@ function notationMismatch(studentRaw, answerRaw) {
   }
   const keyIntervals = intervalNotationSet(answerRaw);
   if (!keyIntervals) return null;
+  // `\mathbb{R}` is the set the key `(-\infty,\infty)` writes as an interval
+  // (Calculus Volume 3 §4.1, the December 24, 2026 review).
+  if (THE_REALS.test(String(studentRaw ?? '').trim())) {
+    return keyIntervals.length === 1 && keyIntervals[0].lo.value === -Infinity && keyIntervals[0].hi.value === Infinity ? 'interval' : null;
+  }
   const typed = inequalitySet(bracketsAsParentheses(studentRaw));
   return typed && sameSolutionSet(typed.intervals, keyIntervals) ? 'interval' : null;
 }
@@ -12589,6 +12929,7 @@ export function solutionPin(answerRaw, spec) {
  * list, an equation or inequality other than a label (`2x=10`), and every
  * item graded as a measured quantity, a graph reading, or a charge.
  * ------------------------------------------------------------------------ */
+export const VECTOR_LETTER_FEEDBACK = 'That still has a letter in it — the answer is a vector, and each of its components is a number.';
 export const NUMBER_KEY_FEEDBACK = 'That still has a letter in it — the answer is a number. Evaluate it and enter the number.';
 const NUMBER_KEY_EXEMPT_FORM = /(?:^|\s)(?:sig-figs:|decimal-places:|last-digit:|reading:|stem-value|drawn|charge|differential|plus-constant|general-solution)/;
 /** The value of a key that is one finite number, or null (the paragraph above says which keys). */
@@ -13886,15 +14227,16 @@ function lineVerdict(studentRaw, answerRaw, options = {}) {
  * - the key is one expression in a letter, or a vector.
  *
  * Any SI unit is `unit`, right or wrong, as after a number: the question names
- * it. Another word (`x\text{ miles}`) keeps the `incorrect` it had.
+ * it. So is the foot, the Calculus volumes' other unit of length (Volume 3
+ * chapter 7, December 24, 2026). Another word (`x\text{ miles}`) keeps the `incorrect` it had.
  * The field sweeps what stands before a typed `/` into the numerator, so
  * `(10-4t) m/s` comes as `\frac{(10-4t)m}{s}` and `10-4t m/s` as
  * `10-\frac{4tm}{s}`; both are read back. After a vector only the first is:
  * `3i-\frac{4jm}{s}` keeps the `incorrect` it had.
  * ------------------------------------------------------------------------ */
 const SIGNED_POWER = String.raw`(?:\s*\^\s*(?:\{\s*-?\s*\d\s*\}|\d)|[²³])?`;
-const UNIT_NAME = '(?:(?:kilo|centi|milli)?(?:meters?|grams?|newtons?|joules?|watts?|pascals?)|seconds?|hours?|hertz|radians?)(?![a-zA-Z])(?:\\s+(?:squared|cubed))?';
-const UNIT_SYMBOL = String.raw`(?:${UNIT_NAME}|(?:rad|(?:[kMGmcn\u00B5\u03BC]|\\mu\s*)?(?:Pa|Hz|m|s|g|N|J|W))${SIGNED_POWER})`;
+const UNIT_NAME = '(?:(?:kilo|centi|milli)?(?:meters?|grams?|newtons?|joules?|watts?|pascals?)|seconds?|hours?|hertz|radians?|feet|foot)(?![a-zA-Z])(?:\\s+(?:squared|cubed))?';
+const UNIT_SYMBOL = String.raw`(?:${UNIT_NAME}|(?:rad|ft|(?:[kMGmcn\u00B5\u03BC]|\\mu\s*)?(?:Pa|Hz|m|s|g|N|J|W))${SIGNED_POWER})`;
 const UNIT_JOIN = String.raw`\s*(?:\\cdot(?![a-zA-Z])|\u00B7|\*)?\s*`;
 const UNIT_RUN = String.raw`${UNIT_SYMBOL}(?:${UNIT_JOIN}${UNIT_SYMBOL})*`;
 const UNIT_BELOW = String.raw`(?:${UNIT_RUN}|h(?:r|our)?)`;
@@ -13951,13 +14293,15 @@ function unitSplits(text) {
  * scalar key with a variable takes no unit, and `2x\text{ m}` stays
  * `incorrect`. A unit given to a variable ("with $t$ in seconds") is not it.
  */
-const CLOSING_UNIT = /(?<!\b(?:with|where)\s+\$[^$]*\$\s+(?:is\s+)?(?:measured\s+)?)\bin\s+(?:units\s+of\s+)?(?:(?:square|cubic)\s+)?(?:kilo|centi|milli|micro|nano|mega|giga)?(?:met(?:er|re)|gram|newton|joule|watt|pascal|second|hour|hertz|radian)s?\b|(?<!\b(?:with|where)\s+\$[^$]*\$\s+(?:is\s+)?(?:measured\s+)?)\bin\s+(?:k?m|cm|kg|k?N|k?J|W|Pa|Hz|rad)(?![a-zA-Z])/;
+const CLOSING_UNIT = /(?<!\b(?:with|where)\s+\$[^$]*\$\s+(?:is\s+)?(?:measured\s+)?)\bin\s+(?:units\s+of\s+)?(?:(?:square|cubic)\s+)?(?:kilo|centi|milli|micro|nano|mega|giga)?(?:met(?:er|re)|gram|newton|joule|watt|pascal|second|hour|hertz|radian)s?\b|(?<!\b(?:with|where)\s+\$[^$]*\$\s+(?:is\s+)?(?:measured\s+)?)\bin\s+(?:feet|ft)\b|(?<!\b(?:with|where)\s+\$[^$]*\$\s+(?:is\s+)?(?:measured\s+)?)\bin\s+(?:k?m|cm|kg|k?N|k?J|W|Pa|Hz|rad)(?![a-zA-Z])/;
 const namesAnswerUnit = (question) => CLOSING_UNIT.test(/\bEnter\b[^]*$/.exec(String(question ?? ''))?.[0] ?? '');
+/** "models the position (in feet) of a mass": the unit of the function asked for, named in the stem. */
+const MODEL_UNIT = /\(in\s+(?:feet|(?:centi|kilo)?met(?:er|re)s)\)/;
 function expressionWithUnit(studentRaw, answerRaw, options) {
   if (studentRaw == null || answerRaw == null) return false;
   const { tokens, valid } = parseAnswerForm(options.form);
   const vector = vectorKey(answerRaw, valid ? tokens.filter((token) => VECTOR_FORM_TOKENS.has(token)) : []) !== null;
-  if (!vector && !namesAnswerUnit(options.question)) return false;
+  if (!vector && !namesAnswerUnit(options.question) && !MODEL_UNIT.test(String(options.question ?? ''))) return false;
   if (!vector && (!writtenLetters(answerRaw).some((letter) => letter !== 'e' && letter !== 'i') || !scalarKey(answerRaw))) return false;
   const response = String(studentRaw).trim();
   const swept = sweptUnit(response);
@@ -14056,6 +14400,7 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
     realVariables = options.variables === 'real';
     keyVariableLetters = keyVariables(answerRaw, options.accept);
     keyGreekLetters = keyGreek(answerRaw, options.accept);
+    declareKeyFunctions(answerRaw, options.accept);
   }
   gradingDepth += 1;
   try {
@@ -14232,6 +14577,8 @@ function gradeAnswer(studentRaw, answerRaw, options = {}) {
       if (inner === 'correct' || inner === 'form') return 'form';
     }
   }
+  if ((verdict === 'incorrect' || verdict === 'invalid')
+    && (rightIntervalForChain(unlabelled, answerRaw, options) || rightUnnamedTuple(unlabelled, answerRaw, options) !== null)) return 'form';
   return verdict === 'incorrect' && unsolvedBehindExponential(unlabelled, answerRaw, options) ? 'form' : verdict;
 }
 

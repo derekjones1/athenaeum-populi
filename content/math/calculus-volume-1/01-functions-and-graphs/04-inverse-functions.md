@@ -31,18 +31,18 @@ We begin with an example. Given a function $f$ and an output $y=f(x),$ we are of
 $$f^{-1}(f(x))=x\ \text{for all}\ x\ \text{in}\ D,\ \text{and}\ f(f^{-1}(y))=y\ \text{for all}\ y\ \text{in}\ R.$$
 {{< /callout >}}
 
-Note that $f^{-1}$ is read as “f inverse.” Here, the $-1$ is not used as an exponent and $f^{-1}(x)\ne1/f(x).$ The figure below shows the relationship between the domain and range of *f* and the domain and range of $f^{-1}.$
+Note that $f^{-1}$ is read as “f inverse.” Here, the $-1$ is not used as an exponent and $f^{-1}(x)\ne1/f(x).$ The figure below shows the relationship between the domain and range of $f$ and the domain and range of $f^{-1}.$
 
 <div class="ap-figure">
-<svg data-pictorial role="img" aria-label="Two rounded boxes side by side. The left box holds x; above it is the label Domain of f and below it Range of f inverse. The right box holds y; above it is the label Range of f and below it Domain of f inverse. An arrow labelled f curves along the bottom from the left box to the right box, and an arrow labelled f inverse curves along the top from the right box back to the left box." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 176" width="380" height="176" font-family="Helvetica, Arial, sans-serif">
+<svg data-pictorial role="img" aria-label="Two rounded boxes side by side. The left box holds x; above it is the label Domain of f and below it Range of f inverse. The right box holds y; above it is the label Range of f and below it Domain of f inverse. An arrow labeled f curves along the bottom from the left box to the right box, and an arrow labeled f inverse curves along the top from the right box back to the left box." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 176" width="380" height="176" font-family="Helvetica, Arial, sans-serif">
   <rect x="60" y="58" width="60" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
   <rect x="260" y="58" width="60" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
   <text x="90" y="93" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">x</text>
   <text x="290" y="93" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">y</text>
-  <text x="90" y="44" font-size="12" fill="currentColor" text-anchor="middle">Domain of <tspan font-style="italic">f</tspan></text>
-  <text x="290" y="44" font-size="12" fill="currentColor" text-anchor="middle">Range of <tspan font-style="italic">f</tspan></text>
-  <text x="90" y="146" font-size="12" fill="currentColor" text-anchor="middle">Range of <tspan font-style="italic">f</tspan><tspan font-size="9" dy="-5">−1</tspan></text>
-  <text x="290" y="146" font-size="12" fill="currentColor" text-anchor="middle">Domain of <tspan font-style="italic">f</tspan><tspan font-size="9" dy="-5">−1</tspan></text>
+  <text x="90" y="44" font-size="12" fill="currentColor" text-anchor="middle">Domain of&#160;<tspan font-style="italic">f</tspan></text>
+  <text x="290" y="44" font-size="12" fill="currentColor" text-anchor="middle">Range of&#160;<tspan font-style="italic">f</tspan></text>
+  <text x="90" y="146" font-size="12" fill="currentColor" text-anchor="middle">Range of&#160;<tspan font-style="italic">f</tspan><tspan font-size="9" dy="-5">−1</tspan></text>
+  <text x="290" y="146" font-size="12" fill="currentColor" text-anchor="middle">Domain of&#160;<tspan font-style="italic">f</tspan><tspan font-size="9" dy="-5">−1</tspan></text>
   <path d="M 268 64 Q 190 4 120.5 66.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
   <polygon points="113,73 118.6,62.3 124.8,69.4" fill="currentColor"/>
   <path d="M 112 112 Q 190 172 259.5 109.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -180,7 +180,7 @@ Note that for $f^{-1}(x)$ to be the inverse of $f(x),$ both $f^{-1}(f(x))=x$ and
 Let’s consider the relationship between the graph of a function $f$ and the graph of its inverse. Consider the graph of $f$ shown in the figure below and a point $(a,b)$ on the graph. Since $b=f(a),$ then $f^{-1}(b)=a.$ Therefore, when we graph $f^{-1},$ the point $(b,a)$ is on the graph. As a result, the graph of $f^{-1}$ is a reflection of the graph of $f$ about the line $y=x.$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (a): the graph of an increasing function y = f(x), nearly flat far to the left and rising more and more steeply to the right; a marked point (a, b) lies on it in the first quadrant, with a marked on the x-axis.","caption":"(a)","xMin":-7.5,"xMax":7.5,"yMin":-7.5,"yMax":7.5,"unit":16,"grid":false,"tickLabels":false,"curves":[{"kind":"exp","a":2,"b":1.462285,"h":0,"k":-5,"from":-6.8,"to":4.85,"arrows":false}],"points":[{"at":[3.2,1.7473],"label":"(\\mathit{a}, \\mathit{b})","labelSide":"se"}],"xMarks":[{"at":3.2,"label":"a"}],"texts":[{"at":[4.3,4.6],"text":"y = f(x)","italic":true,"anchor":"start"}]}
+{"ariaLabel":"Panel (a): the graph of an increasing function y = f(x), nearly flat far to the left and rising more and more steeply to the right; a marked point (a, b) lies on it in the first quadrant, with a marked on the x-axis and b on the y-axis.","caption":"(a)","xMin":-7.5,"xMax":7.5,"yMin":-7.5,"yMax":7.5,"unit":16,"grid":false,"tickLabels":false,"curves":[{"kind":"exp","a":2,"b":1.462285,"h":0,"k":-5,"from":-6.8,"to":4.85,"arrows":false}],"points":[{"at":[3.2,1.7473],"label":"(\\mathit{a}, \\mathit{b})","labelSide":"se"}],"xMarks":[{"at":3.2,"label":"a"}],"texts":[{"at":[4.8,4.6],"text":"y = f(x)","italic":true,"anchor":"start"}],"yMarks":[{"at":1.7473,"label":"b"}]}
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
@@ -211,13 +211,13 @@ Reflect the graph about the line $y=x.$ The domain of $f^{-1}$ is $[0,\infty).$ 
   answerIndex="0"
   hint="The graphs are symmetric about the line $y=x.$"
 >}}
-{"ariaLabel":"The line f(x) = 2x + 3, the dashed line y = x, and a second line rising gently from (−4, −3.5) through (0, −1.5) and (3, 0) to (5, 1).","xMin":-4,"xMax":5,"yMin":-4,"yMax":5,"unit":24,"grid":false,"tickLabels":true,"segments":[{"from":[-3.5,-4],"to":[1,5]},{"from":[-4,-4],"to":[5,5],"dashed":true},{"from":[-4,-3.5],"to":[5,1]}],"texts":[{"at":[0.25,4.4],"text":"f","italic":true,"anchor":"middle"}]}
+{"ariaLabel":"The line f(x) = 2x + 3, the dashed line y = x, and a second line rising gently from (−4, −3.5) through (0, −1.5) and (3, 0) to (5, 1).","xMin":-4,"xMax":5,"yMin":-4,"yMax":5,"unit":24,"grid":false,"tickLabels":true,"segments":[{"from":[-3.5,-4],"to":[1,5]},{"from":[-4,-4],"to":[5,5],"dashed":true},{"from":[-4,-3.5],"to":[5,1]}],"texts":[{"at":[1.3,4.5],"text":"f","italic":true,"anchor":"start"},{"at":[5.15,5],"text":"y = x","italic":true,"anchor":"start"}]}
 ===OPT===
-{"ariaLabel":"The line f(x) = 2x + 3, the dashed line y = x, and a second line rising gently from (−4, −0.5) through (−3, 0) and (0, 1.5) to (5, 4).","xMin":-4,"xMax":5,"yMin":-4,"yMax":5,"unit":24,"grid":false,"tickLabels":true,"segments":[{"from":[-3.5,-4],"to":[1,5]},{"from":[-4,-4],"to":[5,5],"dashed":true},{"from":[-4,-0.5],"to":[5,4]}],"texts":[{"at":[0.25,4.4],"text":"f","italic":true,"anchor":"middle"}]}
+{"ariaLabel":"The line f(x) = 2x + 3, the dashed line y = x, and a second line rising gently from (−4, −0.5) through (−3, 0) and (0, 1.5) to (5, 4).","xMin":-4,"xMax":5,"yMin":-4,"yMax":5,"unit":24,"grid":false,"tickLabels":true,"segments":[{"from":[-3.5,-4],"to":[1,5]},{"from":[-4,-4],"to":[5,5],"dashed":true},{"from":[-4,-0.5],"to":[5,4]}],"texts":[{"at":[1.3,4.5],"text":"f","italic":true,"anchor":"start"},{"at":[5.15,5],"text":"y = x","italic":true,"anchor":"start"}]}
 ===OPT===
-{"ariaLabel":"The line f(x) = 2x + 3, the dashed line y = x, and a second line falling steeply from (−1, 5) through (0, 3) and (1.5, 0) to (3.5, −4).","xMin":-4,"xMax":5,"yMin":-4,"yMax":5,"unit":24,"grid":false,"tickLabels":true,"segments":[{"from":[-3.5,-4],"to":[1,5]},{"from":[-4,-4],"to":[5,5],"dashed":true},{"from":[-1,5],"to":[3.5,-4]}],"texts":[{"at":[0.25,4.4],"text":"f","italic":true,"anchor":"middle"}]}
+{"ariaLabel":"The line f(x) = 2x + 3, the dashed line y = x, and a second line falling steeply from (−1, 5) through (0, 3) and (1.5, 0) to (3.5, −4).","xMin":-4,"xMax":5,"yMin":-4,"yMax":5,"unit":24,"grid":false,"tickLabels":true,"segments":[{"from":[-3.5,-4],"to":[1,5]},{"from":[-4,-4],"to":[5,5],"dashed":true},{"from":[-1,5],"to":[3.5,-4]}],"texts":[{"at":[1.3,4.5],"text":"f","italic":true,"anchor":"start"},{"at":[5.15,5],"text":"y = x","italic":true,"anchor":"start"}]}
 ===OPT===
-{"ariaLabel":"The line f(x) = 2x + 3, the dashed line y = x, and a second line falling steeply from (−4, 5) through (−1.5, 0) and (0, −3) to (0.5, −4).","xMin":-4,"xMax":5,"yMin":-4,"yMax":5,"unit":24,"grid":false,"tickLabels":true,"segments":[{"from":[-3.5,-4],"to":[1,5]},{"from":[-4,-4],"to":[5,5],"dashed":true},{"from":[-4,5],"to":[0.5,-4]}],"texts":[{"at":[0.25,4.4],"text":"f","italic":true,"anchor":"middle"}]}
+{"ariaLabel":"The line f(x) = 2x + 3, the dashed line y = x, and a second line falling steeply from (−4, 5) through (−1.5, 0) and (0, −3) to (0.5, −4).","xMin":-4,"xMax":5,"yMin":-4,"yMax":5,"unit":24,"grid":false,"tickLabels":true,"segments":[{"from":[-3.5,-4],"to":[1,5]},{"from":[-4,-4],"to":[5,5],"dashed":true},{"from":[-4,5],"to":[0.5,-4]}],"texts":[{"at":[1.3,4.5],"text":"f","italic":true,"anchor":"start"},{"at":[5.15,5],"text":"y = x","italic":true,"anchor":"start"}]}
 {{< /multiplechoice >}}
 
 ## Restricting Domains
@@ -225,7 +225,7 @@ Reflect the graph about the line $y=x.$ The domain of $f^{-1}$ is $[0,\infty).$ 
 As we have seen, $f(x)=x^2$ does not have an inverse function because it is not one-to-one. However, we can choose a subset of the domain of $f$ such that the function is one-to-one. This subset is called a **restricted domain**. By restricting the domain of $f,$ we can define a new function $g$ such that the domain of $g$ is the restricted domain of $f$ and $g(x)=f(x)$ for all $x$ in the domain of $g.$ Then we can define an inverse function for $g$ on that domain. For example, since $f(x)=x^2$ is one-to-one on the interval $[0,\infty),$ we can define a new function $g$ such that the domain of $g$ is $[0,\infty)$ and $g(x)=x^2$ for all $x$ in its domain. Since $g$ is a one-to-one function, it has an inverse function, given by the formula $g^{-1}(x)=\sqrt{x}.$ On the other hand, the function $f(x)=x^2$ is also one-to-one on the domain $(-\infty,0].$ Therefore, we could also define a new function $h$ such that the domain of $h$ is $(-\infty,0]$ and $h(x)=x^2$ for all $x$ in the domain of $h.$ Then $h$ is a one-to-one function and must also have an inverse. Its inverse is given by the formula $h^{-1}(x)=-\sqrt{x}$ (see the figure below).
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (a): the graph of g(x) = x² for x ≥ 0, rising steeply from the origin, and the graph of g⁻¹(x) = √x, rising more and more slowly from the origin, with the dashed line y = x between them; the two graphs are mirror images across it.","caption":"(a)","xMin":-2.4,"xMax":5.4,"yMin":-2.8,"yMax":5.9,"unit":26,"grid":false,"tickLabels":true,"quadratics":[{"a":1,"from":0,"to":2.236,"arrows":false}],"curves":[{"kind":"sqrt","from":0,"to":5,"arrows":false}],"segments":[{"from":[0,0],"to":[5,5],"dashed":true}],"texts":[{"at":[0.4,5.55],"text":"g(x) = x²","italic":true,"anchor":"start"},{"at":[2.5,0.9],"text":"g⁻¹(x) = √x","italic":true,"anchor":"start"}]}
+{"ariaLabel":"Panel (a): the graph of g(x) = x² for x ≥ 0, rising steeply from the origin, and the graph of g⁻¹(x) = √x, rising more and more slowly from the origin, with the dashed line y = x between them; the two graphs are mirror images across it.","caption":"(a)","xMin":-2.4,"xMax":5.4,"yMin":-2.8,"yMax":5.9,"unit":26,"grid":false,"tickLabels":true,"quadratics":[{"a":1,"from":0,"to":2.236,"arrows":false}],"curves":[{"kind":"sqrt","from":0,"to":5,"arrows":false}],"segments":[{"from":[0,0],"to":[5,5],"dashed":true}],"texts":[{"at":[1.6,5.55],"text":"g(x) = x²","italic":true,"anchor":"start"},{"at":[2.5,0.9],"text":"g⁻¹(x) = √x","italic":true,"anchor":"start"}]}
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
@@ -385,21 +385,21 @@ d. Since $\cos(2\pi/3)=-1/2,$ we need to evaluate $\sin^{-1}(-1/2).$ That is, we
 
 In many areas of science, engineering, and mathematics, it is useful to know the maximum value a function can obtain, even if we don’t know its exact value at a given instant. For instance, if we have a function describing the strength of a roof beam, we would want to know the maximum weight the beam can support without breaking. If we have a function that describes the speed of a train, we would want to know its maximum speed before it jumps off the rails. Safe design often depends on knowing maximum values.
 
-This project describes a simple example of a function with a maximum value that depends on two equation coefficients. We will see that maximum values can depend on several factors other than the independent variable *x*.
+This project describes a simple example of a function with a maximum value that depends on two equation coefficients. We will see that maximum values can depend on several factors other than the independent variable $x$.
 
 1. Consider the graph below of the function $y=\sin x+\cos x.$ Describe its overall shape. Is it periodic? How do you know?
 
-{{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of y = sin x + cos x for x from −4 to 4: a wave through (0, 1) with a high point of about 1.4 near x = 0.8 and a low point of about −1.4 near x = −2.4, crossing the x-axis near −3.9, −0.8, and 2.4.","xMin":-4,"xMax":4,"yMin":-4,"yMax":4,"unit":26,"grid":true,"tickLabels":true,"curves":[{"kind":"sine","a":1.414214,"h":-0.785398,"from":-4,"to":4,"arrows":false}],"texts":[{"at":[0.7,2],"text":"y = sin x + cos x","italic":true,"anchor":"start"}]}
-{{< /apfigure >}}
+   {{< apfigure kind="graph" >}}
+   {"ariaLabel":"The graph of y = sin x + cos x for x from −4 to 4: a wave through (0, 1) with a high point of about 1.4 near x = 0.8 and a low point of about −1.4 near x = −2.4, crossing the x-axis near −3.9, −0.8, and 2.4.","xMin":-4,"xMax":4,"yMin":-4,"yMax":4,"unit":26,"grid":true,"tickLabels":true,"curves":[{"kind":"sine","a":1.414214,"h":-0.785398,"from":-4,"to":4,"arrows":false}],"texts":[{"at":[0.7,2],"text":"y = sin x + cos x","italic":true,"anchor":"start"}]}
+   {{< /apfigure >}}
 
-*The graph of $y=\sin x+\cos x.$*
+   *The graph of $y=\sin x+\cos x.$*
 
-Using a graphing calculator or other graphing device, estimate the $x$- and $y$-values of the maximum point for the graph (the first such point where *x* > 0). It may be helpful to express the $x$-value as a multiple of π.
+   Using a graphing calculator or other graphing device, estimate the $x$- and $y$-values of the maximum point for the graph (the first such point where $x>0$). It may be helpful to express the $x$-value as a multiple of π.
 
-2. Now consider other graphs of the form $y=A\sin x+B\cos x$ for various values of *A* and *B*. Sketch the graph when *A* = 2 and *B* = 1, and find the $x$- and *y*-values for the maximum point. (Remember to express the *x*-value as a multiple of π, if possible.) Has it moved?
-3. Repeat for *A* = 1, *B* = 2. Is there any relationship to what you found in part (2)?
-4. Complete the following table, adding a few choices of your own for *A* and *B*:
+2. Now consider other graphs of the form $y=A\sin x+B\cos x$ for various values of $A$ and $B$. Sketch the graph when $A=2$ and $B=1$, and find the $x$- and $y$-values for the maximum point. (Remember to express the $x$-value as a multiple of π, if possible.) Has it moved?
+3. Repeat for $A=1$, $B=2$. Is there any relationship to what you found in part (2)?
+4. Complete the following table, adding a few choices of your own for $A$ and $B$:
 
 | $A$ | $B$ | $x$ | $y$ | | $A$ | $B$ | $x$ | $y$ |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -412,7 +412,7 @@ Using a graphing calculator or other graphing device, estimate the $x$- and $y$-
 | $3$ | $4$ | | | | | | | |
 | $4$ | $3$ | | | | | | | |
 
-5. Try to figure out the formula for the *y*-values.
+5. Try to figure out the formula for the $y$-values.
 6. The formula for the $x$-values is a little harder. The most helpful points from the table are $(1,1),$ $(1,\sqrt{3}),$ $(\sqrt{3},1).$ (*Hint*: Consider inverse trigonometric functions.)
 7. If you found formulas for parts (5) and (6), show that they work together. That is, substitute the $x$-value formula you found into $y=A\sin x+B\cos x$ and simplify it to arrive at the $y$-value formula you found.
 
@@ -485,7 +485,7 @@ not one-to-one
 {{< /multiplechoice >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The upper half of a circle of radius 3 centred at the origin, on a grid from −4 to 4: it starts at (−3, 0), rises to (0, 3), and falls to (3, 0).","xMin":-4,"xMax":4,"yMin":-4,"yMax":4,"unit":24,"grid":true,"tickLabels":true,"circles":[{"at":[0,0],"r":3,"from":0,"to":180}]}
+{"ariaLabel":"The upper half of a circle of radius 3 centered at the origin, on a grid from −4 to 4: it starts at (−3, 0), rises to (0, 3), and falls to (3, 0).","xMin":-4,"xMax":4,"yMin":-4,"yMax":4,"unit":24,"grid":true,"tickLabels":true,"circles":[{"at":[0,0],"r":3,"from":0,"to":180}]}
 {{< /apfigure >}}
 
 {{< multiplechoice
@@ -545,7 +545,8 @@ not one-to-one
 {{< fillin
   question="For $f(x)=\sqrt{x-1},$ find the inverse function."
   answer="x^2+1"
-  answerDisplay="$f^{-1}(x)=x^2+1$"
+  accept="x^2+1,x\ge0"
+  answerDisplay="$f^{-1}(x)=x^2+1,$ for $x\ge0$"
   hint="Square both sides of $y=\sqrt{x-1}$ to solve for $x,$ then interchange $x$ and $y.$"
 >}}
 
@@ -582,7 +583,7 @@ not one-to-one
 ### Draw the graph of an inverse function
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of a function f on a grid from −4 to 4: a straight line labelled f, rising from (−4, −1) through (−2, 0) and (0, 1) to (4, 3).","xMin":-4,"xMax":4,"yMin":-4,"yMax":4,"unit":24,"grid":true,"tickLabels":true,"segments":[{"from":[-4,-1],"to":[4,3]}],"texts":[{"at":[1.8,2.3],"text":"f","italic":true,"anchor":"middle"}]}
+{"ariaLabel":"The graph of a function f on a grid from −4 to 4: a straight line labeled f, rising from (−4, −1) through (−2, 0) and (0, 1) to (4, 3).","xMin":-4,"xMax":4,"yMin":-4,"yMax":4,"unit":24,"grid":true,"tickLabels":true,"segments":[{"from":[-4,-1],"to":[4,3]}],"texts":[{"at":[1.8,2.3],"text":"f","italic":true,"anchor":"middle"}]}
 {{< /apfigure >}}
 
 {{< multiplechoice
@@ -694,4 +695,4 @@ cos⁻¹(cos(2.1)) = 2.1, since 2.1 is in the restricted domain of cos x
 
 ---
 
-<small>This section is adapted from [Calculus Volume 1, Section 1.4: Inverse Functions](https://openstax.org/books/calculus-volume-1/pages/1-4-inverse-functions) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: The definition of a one-to-one function reads “We say $f$ is” where the source prints “We say a $f$ is.” Every source graph is recreated as an apfigure spec on the source window, drawn in one colour; the generic increasing function of the figure on graphing inverses is fitted to $f(x)=2e^{0.38x}-5$ (its inverse drawn from $f^{-1}(x)=\tfrac{1}{0.38}\ln\tfrac{x+5}{2}$), the inverse cosecant and inverse secant are drawn from $\sin^{-1}(1/x)$ and $\cos^{-1}(1/x),$ and tick labels are added where the source prints none: both axes of the staircase graphs of the one-to-one example, of the checkpoint graph of $x^3-x,$ and of the graphs of $(x+1)^2$ (where the source numbers only $10$); the $y$-axes of the $1/x$ graphs (their $x$-axes keep the source’s unlabelled ticks); every unit of both axes of the two graphs of the sketching example (the source numbers $-2,$ $-1,$ $1,$ $2$ and $1,$ $2$); the $x$-axes of the inverse sine and inverse cosine graphs beyond $\pm1;$ and the $x$-axes of the inverse tangent, inverse cotangent, inverse cosecant, and inverse secant graphs. The graphs of $x^2$ and $x^3$ that illustrate the horizontal line test draw no $x$-axis ticks. The diagram of a function and its inverse mapping between domain and range is drawn with rounded boxes and arcs. Cross-references to numbered figures are reworded to point to them in place, and the reference to the sine graph names the section that holds it; equation numbers are dropped. The Student Project is transcribed in place, its table set as one table with an empty gutter column. Each checkpoint is an interactive component: a formula, a domain, and a range are asked as separate items, the domain and range in interval notation where the source writes set-builder notation; the checkpoint on $f(x)=1/x^2$ does not ask for its verification that $f$ is one-to-one; the checkpoint figure on $x^3-x$ stands above its question, which says “graphed above”; and the sketching checkpoint is asked as a choice among four graphs, the source’s answer graph and three a real mistake reaches. Selected end-of-section exercises are adapted into interactive practice: the domain and range of an inverse are asked in interval notation where the source writes inequalities; the sketch-the-inverse exercises are asked as a choice among graphs, the given graph of $f$ printed above each; the exercise on the cost of removing a toxin asks for the inverse function and the amount removed for \$50,000, the blood-velocity exercise for its part a only, and the Mach-angle exercise for its parts b and c only, without its diagram of the airplane; the average-temperature exercise asks for the values of $x$ its printed answer gives, not the month and day; and the calculator exercise on $\tan^{-1}(\tan(2.1))$ asks for its first value and then for the explanation as a self-check. The [T] technology marker is dropped.</small>
+<small>This section is adapted from [Calculus Volume 1, Section 1.4: Inverse Functions](https://openstax.org/books/calculus-volume-1/pages/1-4-inverse-functions) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: The definition of a one-to-one function reads “We say $f$ is” where the source prints “We say a $f$ is.” Every source graph is recreated as an apfigure spec on the source window, drawn in one color; the generic increasing function of the figure on graphing inverses is fitted to $f(x)=2e^{0.38x}-5$ (the value $b$ marked on the $y$-axis of both graphs; its inverse drawn from $f^{-1}(x)=\tfrac{1}{0.38}\ln\tfrac{x+5}{2}$), the inverse cosecant and inverse secant are drawn from $\sin^{-1}(1/x)$ and $\cos^{-1}(1/x),$ and tick labels are added where the source prints none: both axes of the staircase graphs of the one-to-one example, of the checkpoint graph of $x^3-x,$ and of the graphs of $(x+1)^2$ (where the source numbers only $10$); the $y$-axes of the $1/x$ graphs (their $x$-axes keep the source’s unlabeled ticks); every unit of both axes of the two graphs of the sketching example (the source numbers $-2,$ $-1,$ $1,$ $2$ and $1,$ $2$); the $x$-axes of the inverse sine and inverse cosine graphs beyond $\pm1;$ and the $x$-axes of the inverse tangent, inverse cotangent, inverse cosecant, and inverse secant graphs. The graphs of $x^2$ and $x^3$ that illustrate the horizontal line test draw no $x$-axis ticks. The diagram of a function and its inverse mapping between domain and range is drawn with rounded boxes and arcs. Cross-references to numbered figures are reworded to point to them in place, and the reference to the sine graph names the section that holds it; equation numbers are dropped. The Student Project is transcribed in place, its table set as one table with an empty gutter column. Each checkpoint is an interactive component: a formula, a domain, and a range are asked as separate items, the domain and range in interval notation where the source writes set-builder notation; the checkpoint on $f(x)=1/x^2$ does not ask for its verification that $f$ is one-to-one; the checkpoint figure on $x^3-x$ stands above its question, which says “graphed above”; and the sketching checkpoint is asked as a choice among four graphs, the source’s answer graph and three a real mistake reaches. Selected end-of-section exercises are adapted into interactive practice: the domain and range of an inverse are asked in interval notation where the source writes inequalities; the sketch-the-inverse exercises are asked as a choice among graphs, the given graph of $f$ printed above each; the exercise on the cost of removing a toxin asks for the inverse function and the amount removed for \$50,000, the blood-velocity exercise for its part a only, and the Mach-angle exercise for its parts b and c only, without its diagram of the airplane; the average-temperature exercise asks for the values of $x$ its printed answer gives, not the month and day; and the calculator exercise on $\tan^{-1}(\tan(2.1))$ asks for its first value and then for the explanation as a self-check. The [T] technology marker is dropped.</small>

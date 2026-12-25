@@ -6,13 +6,16 @@ weight: 1
 ---
 
 In the past few years, major earthquakes have occurred in several countries
-around the world. In January 2010, an earthquake of magnitude 7.3 hit Haiti.
+around the world. In January 2010, an earthquake of magnitude 7.0 hit Haiti.
 A magnitude 9 earthquake shook northeastern Japan in March 2011. In April
 2014, an 8.2-magnitude earthquake struck off the coast of northern Chile.
 What do these numbers mean? In particular, how does a magnitude 9 earthquake
-compare with an earthquake of magnitude 8.2? Or 7.3? Later in this chapter,
+compare with an earthquake of magnitude 8.2? Or 7.0? Later in this chapter,
 we show how logarithmic functions are used to compare the relative intensity
 of two earthquakes based on the magnitude of each earthquake.
+
+*Source note:* the source gives the Haiti earthquake a magnitude of 7.3;
+the U.S. Geological Survey lists it at 7.0, the value used here.
 
 Calculus is the mathematics that describes changes in functions. In this
 chapter, we review all the functions necessary to study calculus. We define
@@ -34,4 +37,4 @@ proceeding to the formal introduction of calculus in the next chapter.
 
 ---
 
-<small>The sections above are adapted from [Calculus Volume 1, Chapter 1](https://openstax.org/books/calculus-volume-1/pages/1-introduction) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). The chapter opener’s photograph of the San Andreas Fault is omitted, and its cross-reference to a later example reads “later in this chapter”; its introduction is reproduced above.</small>
+<small>The sections above are adapted from [Calculus Volume 1, Chapter 1](https://openstax.org/books/calculus-volume-1/pages/1-introduction) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). The chapter opener’s photograph of the San Andreas Fault is omitted, and its cross-reference to a later example reads “later in this chapter”; its introduction is reproduced above, with the magnitude of the Haiti earthquake corrected from 7.3 to 7.0 in a source note.</small>

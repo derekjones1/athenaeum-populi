@@ -14,7 +14,7 @@ weight: 6
 - Describe a strategy for testing the convergence of a given series.
 {{< /callout >}}
 
-In this section, we prove the last two series convergence tests: the ratio test and the root test. These tests are particularly nice because they do not require us to find a comparable series. The ratio test will be especially useful in the discussion of power series in the next chapter.
+In this section, we present the last two series convergence tests: the ratio test and the root test. These tests are particularly nice because they do not require us to find a comparable series. The ratio test will be especially useful in the discussion of power series in the next chapter.
 
 Throughout this chapter, we have seen that no single convergence test works for all series. Therefore, at the end of this section we discuss a strategy for choosing which convergence test to use for a given series.
 
@@ -174,7 +174,9 @@ To evaluate this limit, we use the natural logarithm function. Doing so, we see 
 
 $$\ln\rho=\ln\left(\lim_{n\to\infty}\tfrac{1}{n^{p/n}}\right)=\lim_{n\to\infty}\ln\left(\tfrac{1}{n}\right)^{p/n}=\lim_{n\to\infty}\tfrac{p}{n}\cdot\ln\left(\tfrac{1}{n}\right)=\lim_{n\to\infty}\tfrac{p\ln(1/n)}{n}.$$
 
-Using L’Hôpital’s rule, it follows that $\ln\rho=0,$ and therefore $\rho=1$ for all $p.$ However, we know that the *p*-series only converges if $p>1$ and diverges if $p<1.$
+Using L’Hôpital’s rule, it follows that $\ln\rho=0,$ and therefore $\rho=1$ for all $p.$ However, we know that the *p*-series only converges if $p>1$ and diverges if $p\le1.$
+
+*Source note:* the source leaves $p=1,$ the harmonic series, out of the values for which the series diverges.
 
 {{< callout type="info" >}}
 **Root Test**
@@ -316,7 +318,7 @@ Step 2. It is not an alternating series.
 
 Step 3. There is no obvious series with which to compare this series.
 
-Step 4. Since each term is a power of $n,$ we can apply the root test. Since
+Step 4. Since each term is an $n\text{th}$ power, we can apply the root test. Since
 
 $$\lim_{n\to\infty}\sqrt[n]{\left(\tfrac{3}{n+1}\right)^n}=\lim_{n\to\infty}\tfrac{3}{n+1}=0,$$
 
@@ -340,7 +342,7 @@ In the table below, we summarize the convergence tests and when each can be appl
 | **Divergence Test.** For any series $\sum_{n=1}^{\infty}a_n,$ evaluate $\lim_{n\to\infty}a_n.$ | If $\lim_{n\to\infty}a_n=0,$ the test is inconclusive. If $\lim_{n\to\infty}a_n\ne0,$ the series diverges. | This test cannot prove convergence of a series. |
 | **Geometric Series** $\sum_{n=1}^{\infty}ar^{n-1}$ | If $\lvert r\rvert<1,$ the series converges to $a/(1-r).$ If $\lvert r\rvert\ge1,$ the series diverges. | Any geometric series can be reindexed to be written in the form $a+ar+ar^2+\cdots,$ where $a$ is the initial term and $r$ is the ratio. |
 | ***p*-Series** $\sum_{n=1}^{\infty}\tfrac{1}{n^p}$ | If $p>1,$ the series converges. If $p\le1,$ the series diverges. | For $p=1,$ we have the harmonic series $\sum_{n=1}^{\infty}1/n.$ |
-| **Comparison Test.** For $\sum_{n=1}^{\infty}a_n$ with nonnegative terms, compare with a known series $\sum_{n=1}^{\infty}b_n.$ | If $a_n\le b_n$ for all $n\ge N$ and $\sum_{n=1}^{\infty}b_n$ converges, then $\sum_{n=1}^{\infty}a_n$ converges. If $a_n\ge b_n$ for all $n\ge N$ and $\sum_{n=1}^{\infty}b_n$ diverges, then $\sum_{n=1}^{\infty}a_n$ diverges. | Typically used for a series similar to a geometric or *p*-series. It can sometimes be difficult to find an appropriate series. |
+| **Comparison Test.** For $\sum_{n=1}^{\infty}a_n$ with nonnegative terms, compare with a known series $\sum_{n=1}^{\infty}b_n$ with nonnegative terms. | If $a_n\le b_n$ for all $n\ge N$ and $\sum_{n=1}^{\infty}b_n$ converges, then $\sum_{n=1}^{\infty}a_n$ converges. If $a_n\ge b_n$ for all $n\ge N$ and $\sum_{n=1}^{\infty}b_n$ diverges, then $\sum_{n=1}^{\infty}a_n$ diverges. | Typically used for a series similar to a geometric or *p*-series. It can sometimes be difficult to find an appropriate series. |
 | **Limit Comparison Test.** For $\sum_{n=1}^{\infty}a_n$ with positive terms, compare with a series $\sum_{n=1}^{\infty}b_n$ by evaluating $L=\lim_{n\to\infty}\tfrac{a_n}{b_n}.$ | If $L$ is a real number and $L\ne0,$ then $\sum_{n=1}^{\infty}a_n$ and $\sum_{n=1}^{\infty}b_n$ both converge or both diverge. If $L=0$ and $\sum_{n=1}^{\infty}b_n$ converges, then $\sum_{n=1}^{\infty}a_n$ converges. If $L=\infty$ and $\sum_{n=1}^{\infty}b_n$ diverges, then $\sum_{n=1}^{\infty}a_n$ diverges. | Typically used for a series similar to a geometric or *p*-series. Often easier to apply than the comparison test. |
 | **Integral Test.** If there exists a positive, continuous, decreasing function $f$ such that $a_n=f(n)$ for all $n\ge N,$ evaluate $\int_N^{\infty}f(x)\,dx.$ | $\int_N^{\infty}f(x)\,dx$ and $\sum_{n=1}^{\infty}a_n$ both converge or both diverge. | Limited to those series for which the corresponding function $f$ can be easily integrated. |
 | **Alternating Series** $\sum_{n=1}^{\infty}(-1)^{n+1}b_n$ or $\sum_{n=1}^{\infty}(-1)^nb_n$ | If $b_{n+1}\le b_n$ for all $n\ge1$ and $b_n\to0,$ then the series converges. | Only applies to alternating series. |
@@ -348,6 +350,8 @@ In the table below, we summarize the convergence tests and when each can be appl
 | **Root Test.** For any series $\sum_{n=1}^{\infty}a_n,$ let $\rho=\lim_{n\to\infty}\sqrt[n]{\lvert a_n\rvert}.$ | If $0\le\rho<1,$ the series converges absolutely. If $\rho>1$ or $\rho=\infty,$ the series diverges. If $\rho=1,$ the test is inconclusive. | Often used for series where $\lvert a_n\rvert=b_n^n.$ |
 
 *Summary of Convergence Tests*
+
+*Source note:* in the row for the comparison test the source does not say that the terms $b_n$ are nonnegative, a condition of the theorem.
 
 ### Student Project: Series Converging to $\pi$ and $1/\pi$
 
@@ -370,7 +374,7 @@ Dozens of series exist that converge to $\pi$ or an algebraic expression contain
 2. The series
 
    $$
-   \begin{aligned}\pi&=6\sum_{n=0}^{\infty}\tfrac{(2n)!}{2^{4n+1}(n!)^2(2n+1)}\\[4pt]&=6\left(\tfrac{1}{2}+\tfrac{1}{2\cdot3}\left(\tfrac{1}{2}\right)^3+\tfrac{1\cdot3}{2\cdot4\cdot5}\cdot\left(\tfrac{1}{2}\right)^5+\tfrac{1\cdot3\cdot5}{2\cdot4\cdot6\cdot7}\left(\tfrac{1}{2}\right)^7+\cdots\right)\end{aligned}
+   \begin{aligned}\pi&=6\sum_{n=0}^{\infty}\tfrac{(2n)!}{2^{4n+1}(n!)^2(2n+1)}\\[4pt]&=6\left(\tfrac{1}{2}+\tfrac{1}{2\cdot3}\left(\tfrac{1}{2}\right)^3+\tfrac{1\cdot3}{2\cdot4\cdot5}\left(\tfrac{1}{2}\right)^5+\tfrac{1\cdot3\cdot5}{2\cdot4\cdot6\cdot7}\left(\tfrac{1}{2}\right)^7+\cdots\right)\end{aligned}
    $$
 
    has been attributed to Newton in the late 1600s. The proof of this result uses the Maclaurin series for $f(x)=\sin^{-1}x.$
@@ -389,7 +393,9 @@ Dozens of series exist that converge to $\pi$ or an algebraic expression contain
 
    a. Prove that this series converges.
 
-   b. Evaluate the first term in this series. Compare this number with the value of $\pi$ from a calculating utility. To how many decimal places do these two numbers agree? What if we add the first two terms in the series?
+   b. Use the first term of this series to approximate $1/\pi,$ and take the reciprocal. Compare this number with the value of $\pi$ from a calculating utility. To how many decimal places do these two numbers agree? What if we add the first two terms in the series?
+
+   *Source note:* the source compares the first term itself with $\pi,$ but the series is for $1/\pi.$
 
    c. Investigate the life of Srinivasa Ramanujan (1887–1920) and write a brief summary. Ramanujan is one of the most fascinating stories in the history of mathematics. He was basically self-taught, with no formal training in mathematics, yet he contributed in highly original ways to many advanced areas of mathematics.
 
@@ -825,7 +831,7 @@ The following series converge by the ratio test. Use summation by parts, $\sum_{
   question="Find the sum of $\sum_{k=1}^{\infty}\tfrac{k}{c^k},$ where $c>1.$ Enter the sum as an expression in $c.$"
   answer="\frac{c}{(c-1)^{2}}"
   answerDisplay="$\tfrac{c}{(c-1)^2}$"
-  hint="Take $a_k=k$ and $b_k=c^{1-k}/(c-1).$"
+  hint="Take $a_k=k$ and $b_k=c^{1-k}/(c-1).$ Then $b_{k+1}-b_k=-1/c^k,$ so the formula gives the negative of the sum."
 >}}
 
 {{< fillin
@@ -833,9 +839,9 @@ The following series converge by the ratio test. Use summation by parts, $\sum_{
   answer="11"
   answerForm="decimal"
   answerDisplay="$11$"
-  hint="Take $a_n=(n+1)^2$ and $b_n=2^{1-n}.$ The series that remains can be summed the same way."
+  hint="Take $a_n=(n+1)^2$ and $b_n=2^{1-n}.$ Here $b_{n+1}-b_n=-1/2^n.$ The series that remains can be summed the same way."
 >}}
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 5.6: Ratio and Root Tests](https://openstax.org/books/calculus-volume-2/pages/5-6-ratio-and-root-tests) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Cross-references to the numbered table are reworded to point to it in place, and each test in the summary table has one row, its conclusions set together. In the proof of the ratio test, the limit signs and subscripts missing from part ii. and the opening words of its last sentence are supplied, and the absolute value bars in the line that begins “It follows that” are removed. In the paragraph that introduces the root test, the condition for divergence is corrected. In part b. of the example on choosing a test, the series of absolute values and the ratio formed from it are corrected, and a missing space after “Step 1.” is added. Each checkpoint is an interactive component; the ratio-test and root-test checkpoints each ask for the limit and then for the verdict, the root-test hint no longer calls for L’Hôpital’s rule, which that limit does not need, and the checkpoint on choosing a test is asked as a choice among tests with reasons, with a new hint, since the source’s names the series to compare with; its answer’s remark that a second test also works is left out. The student project is not graded. Selected end-of-section exercises are adapted into interactive practice. Each ratio-test and root-test exercise asks for the limit and then for the verdict, and the index of a sum is matched to the index of its terms; where the source prints the series as a sum, in these exercises and in the limit questions of the ratio-test and root-test checkpoints, the terms are given as a formula for $a_n;$ the root-test exercises add the instruction to state if the test is inconclusive, which the source gives only for the ratio test and for the exercises that offer either test; one of the ratio-test exercises is written for this page, and the source’s answer to another prints its ratio upside down. The exercises on a range of $x$ ask for an interval; the answer to the first of them is corrected. The exercise on $r^na_n$ states that $p$ is positive. The exercise with terms defined by a recursive sequence asks for the limit of that sequence and then for the root test’s verdict; the limit comparison test is not asked. The exercises that offer either test, and those that ask for an appropriate test, ask for the verdict and not the test used or the reason; whether the alternating series among them converges absolutely, which the source’s answer also states, is not asked. The exercise whose terms are $2^k$ over a binomial coefficient carries the definition of that coefficient from an earlier exercise of its set. The justification in the exercise on the greatest integer function is not asked. In the exercise on the generalized ratio test, the source’s introduction to its set of advanced exercises is shortened to the statement of the test, the condition that the terms are positive and decreasing is added, since the test can fail without it; the inequality the source asks to show, which does not hold for every $n,$ is left out; and the hint says “no larger than” where the source says “smaller than.” Questions about which values of a number make a series converge are asked as choices.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 5.6: Ratio and Root Tests](https://openstax.org/books/calculus-volume-2/pages/5-6-ratio-and-root-tests) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Cross-references to the numbered table are reworded to point to it in place, and each test in the summary table has one row, its conclusions set together. In the proof of the ratio test, the limit signs and subscripts missing from part ii. and the opening words of its last sentence are supplied, and the absolute value bars in the line that begins “It follows that” are removed. In the paragraph that introduces the root test, the condition for divergence is corrected. In part b. of the example on choosing a test, the series of absolute values and the ratio formed from it are corrected, and a missing space after “Step 1.” is added. Each checkpoint is an interactive component; the ratio-test and root-test checkpoints each ask for the limit and then for the verdict, the root-test hint no longer calls for L’Hôpital’s rule, which that limit does not need, and the checkpoint on choosing a test is asked as a choice among tests with reasons, with a new hint, since the source’s names the series to compare with; its answer’s remark that a second test also works is left out. The student project is not graded. Selected end-of-section exercises are adapted into interactive practice. Each ratio-test and root-test exercise asks for the limit and then for the verdict, and the index of a sum is matched to the index of its terms; where the source prints the series as a sum, in these exercises and in the limit questions of the ratio-test and root-test checkpoints, the terms are given as a formula for $a_n;$ the root-test exercises add the instruction to state if the test is inconclusive, which the source gives only for the ratio test and for the exercises that offer either test; one of the ratio-test exercises is written for this page, and the source’s answer to another prints its ratio upside down. The exercises on a range of $x$ ask for an interval; the answer to the first of them is corrected. The exercise on $r^na_n$ states that $p$ is positive. The exercise with terms defined by a recursive sequence asks for the limit of that sequence and then for the root test’s verdict; the limit comparison test is not asked. The exercises that offer either test, and those that ask for an appropriate test, ask for the verdict and not the test used or the reason; whether the alternating series among them converges absolutely, which the source’s answer also states, is not asked. The exercise whose terms are $2^k$ over a binomial coefficient carries the definition of that coefficient from an earlier exercise of its set. The justification in the exercise on the greatest integer function is not asked. In the exercise on the generalized ratio test, the source’s introduction to its set of advanced exercises is shortened to the statement of the test, the condition that the terms are positive and decreasing is added, since the test can fail without it; the inequality the source asks to show, which does not hold for every $n,$ is left out; and the hint says “no larger than” where the source says “smaller than.” Questions about which values of a number make a series converge are asked as choices. The values of $p$ for which a $p$-series diverges, in the discussion of the root test, the terms of the known series in the summary table, and the comparison with $\pi$ in the student project are corrected, each with a note; the hints on summation by parts say what sign the formula gives; the opening paragraph says that the two tests are presented, since only the first is proved; and in part d. of the example on choosing a test “a power of $n$” is “an $n\text{th}$ power.”</small>

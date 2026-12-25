@@ -24,11 +24,11 @@ We have shown how to use the first and second derivatives of a function to descr
 
 ## Limits at Infinity
 
-We begin by examining what it means for a function to have a finite limit at infinity. Then we study the idea of a function with an infinite limit at infinity. Back in [Introduction to Functions and Graphs](/math/calculus-volume-1/01-functions-and-graphs/), we looked at vertical asymptotes; in this section we deal with horizontal and oblique asymptotes.
+We begin by examining what it means for a function to have a finite limit at infinity. Then we study the idea of a function with an infinite limit at infinity. Back in [The Limit of a Function](/math/calculus-volume-1/02-limits/02-the-limit-of-a-function/), we looked at vertical asymptotes; in this section we deal with horizontal and oblique asymptotes.
 
 ## Limits at Infinity and Horizontal Asymptotes
 
-Recall that $\lim_{x\to a}f(x)=L$ means $f(x)$ becomes arbitrarily close to $L$ as long as $x$ is sufficiently close to $a.$ We can extend this idea to limits at infinity. For example, consider the function $f(x)=2+\tfrac{1}{x}.$ As can be seen graphically in the graph below and numerically in the table below it, as the values of $x$ get larger, the values of $f(x)$ approach $2.$ We say the limit as $x$ approaches $\infty$ of $f(x)$ is $2$ and write $\lim_{x\to\infty}f(x)=2.$ Similarly, for $x<0,$ as the values $|x|$ get larger, the values of $f(x)$ approaches $2.$ We say the limit as $x$ approaches $-\infty$ of $f(x)$ is $2$ and write $\lim_{x\to-\infty}f(x)=2.$
+Recall that $\lim_{x\to a}f(x)=L$ means $f(x)$ becomes arbitrarily close to $L$ as long as $x$ is sufficiently close to $a.$ We can extend this idea to limits at infinity. For example, consider the function $f(x)=2+\tfrac{1}{x}.$ As can be seen graphically in the graph below and numerically in the table below it, as the values of $x$ get larger, the values of $f(x)$ approach $2.$ We say the limit as $x$ approaches $\infty$ of $f(x)$ is $2$ and write $\lim_{x\to\infty}f(x)=2.$ Similarly, for $x<0,$ as the values $|x|$ get larger, the values of $f(x)$ approach $2.$ We say the limit as $x$ approaches $-\infty$ of $f(x)$ is $2$ and write $\lim_{x\to-\infty}f(x)=2.$
 
 {{< apfigure kind="graph" >}}
 {"ariaLabel":"The graph of f(x) = 2 + 1/x for x from −9 to 9, with a dashed horizontal line at y = 2. To the left of the y-axis the curve runs just below the dashed line from x = −9 and then drops steeply as x nears 0, crossing the x-axis at −0.5. To the right of the y-axis the curve comes down steeply from the top of the window near x = 0 and levels off just above the dashed line as x increases to 9.","xMin":-9.6,"xMax":9.6,"yMin":-5.5,"yMax":5.5,"unit":24,"grid":false,"tickLabels":true,"xTickStep":1,"yTickStep":1,"curves":[{"kind":"reciprocal","k":2,"from":-9,"to":-0.14286,"arrows":false},{"kind":"reciprocal","k":2,"from":0.33333,"to":9,"arrows":false}],"segments":[{"from":[-9,2],"to":[9,2],"dashed":true}],"texts":[{"at":[1.4,4.1],"text":"f(x) = 2 + 1/x","italic":true,"anchor":"start"},{"at":[7.6,1.35],"text":"y = 2","italic":true}]}
@@ -51,7 +51,7 @@ More generally, for any function $f,$ we say the limit as $x\to\infty$ of $f(x)$
 
 $$\lim\limits_{x\to\infty}f(x)=L.$$
 
-If the values of $f(x)$ becomes arbitrarily close to $L$ for $x<0$ as $|x|$ becomes sufficiently large, we say that the function $f$ has a limit at negative infinity and write
+If the values of $f(x)$ become arbitrarily close to $L$ for $x<0$ as $|x|$ becomes sufficiently large, we say that the function $f$ has a limit at negative infinity and write
 
 $$\lim\limits_{x\to-\infty}f(x)=L.$$
 {{< /callout >}}
@@ -63,11 +63,11 @@ If the values $f(x)$ are getting arbitrarily close to some finite value $L$ as $
 {{< /callout >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (a): a curve f(x) that starts on the y-axis above a dashed horizontal line at height L and decreases gently to the right, getting closer and closer to the dashed line from above without touching it.","xMin":-0.8,"xMax":11.6,"yMin":-0.5,"yMax":7.3,"unit":20,"grid":false,"tickLabels":false,"rationals":[{"num":[4.7,0,0.06744674,0,0.0029544164],"den":[1,0,0.02452609,0,0.0010743332],"from":0,"to":11,"arrows":false}],"segments":[{"from":[0,2.75],"to":[11,2.75],"dashed":true}],"yMarks":[{"at":2.75,"label":"L"}],"texts":[{"at":[5.4,4.45],"text":"f(x)","italic":true}]}
+{"caption":"(a)","ariaLabel":"Panel (a): a curve f(x) that starts on the y-axis above a dashed horizontal line at height L and decreases gently to the right, getting closer and closer to the dashed line from above without touching it.","xMin":-0.8,"xMax":11.6,"yMin":-0.5,"yMax":7.3,"unit":20,"grid":false,"tickLabels":false,"rationals":[{"num":[4.7,0,0.06744674,0,0.0029544164],"den":[1,0,0.02452609,0,0.0010743332],"from":0,"to":11,"arrows":false}],"segments":[{"from":[0,2.75],"to":[11,2.75],"dashed":true}],"yMarks":[{"at":2.75,"label":"L"}],"texts":[{"at":[5.4,4.45],"text":"f(x)","italic":true}]}
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (b): the y-axis stands at the right edge, with a dashed horizontal line at height M. A curve f(x) runs just below the dashed line at the far left and falls away from it to the right, so that it gets closer and closer to the dashed line from below as x moves to the left.","xMin":-13.6,"xMax":0.6,"yMin":-0.5,"yMax":7.3,"unit":20,"grid":false,"tickLabels":false,"curves":[{"kind":"exp","a":-3.15,"b":1.197217,"k":5.55,"from":-12.45,"to":-0.4,"arrows":false}],"segments":[{"from":[-12.45,5.55],"to":[0,5.55],"dashed":true}],"yMarks":[{"at":5.55,"label":"M","side":"right"}],"texts":[{"at":[-6.0,3.6],"text":"f(x)","italic":true}]}
+{"caption":"(b)","ariaLabel":"Panel (b): the y-axis stands at the right edge, with a dashed horizontal line at height M. A curve f(x) runs just below the dashed line at the far left and falls away from it to the right, so that it gets closer and closer to the dashed line from below as x moves to the left.","xMin":-13.6,"xMax":0.6,"yMin":-0.5,"yMax":7.3,"unit":20,"grid":false,"tickLabels":false,"curves":[{"kind":"exp","a":-3.15,"b":1.197217,"k":5.55,"from":-12.45,"to":-0.4,"arrows":false}],"segments":[{"from":[-12.45,5.55],"to":[0,5.55],"dashed":true}],"yMarks":[{"at":5.55,"label":"M","side":"right"}],"texts":[{"at":[-6.0,3.6],"text":"f(x)","italic":true}]}
 {{< /apfigure >}}
 
 *(a) As $x\to\infty,$ the values of $f$ are getting arbitrarily close to $L.$ The line $y=L$ is a horizontal asymptote of $f.$ (b) As $x\to-\infty,$ the values of $f$ are getting arbitrarily close to $M.$ The line $y=M$ is a horizontal asymptote of $f.$*
@@ -80,7 +80,7 @@ A function cannot cross a vertical asymptote because the graph must approach inf
 
 *The graph of $f(x)=(\cos x)/x+1$ crosses its horizontal asymptote $y=1$ an infinite number of times.*
 
-The algebraic limit laws and squeeze theorem we introduced in [Introduction to Limits](/math/calculus-volume-1/02-limits/) also apply to limits at infinity. We illustrate how to use these laws to compute several limits at infinity.
+The algebraic limit laws and squeeze theorem we introduced in [Limits](/math/calculus-volume-1/02-limits/) also apply to limits at infinity. We illustrate how to use these laws to compute several limits at infinity.
 
 ### Example: Computing Limits at Infinity
 
@@ -108,7 +108,7 @@ b. Since $-1\le\sin x\le1$ for all $x,$ we have
 
 $$\tfrac{-1}{x}\le\tfrac{\sin x}{x}\le\tfrac{1}{x}$$
 
-for all $x\ne0.$ Also, since
+for all $x>0.$ Also, since
 
 $$\lim\limits_{x\to\infty}\tfrac{-1}{x}=0=\lim\limits_{x\to\infty}\tfrac{1}{x},$$
 
@@ -116,9 +116,11 @@ we can apply the squeeze theorem to conclude that
 
 $$\lim\limits_{x\to\infty}\tfrac{\sin x}{x}=0.$$
 
-Similarly,
+For $x<0$ the inequalities are reversed, and the squeeze theorem gives, in the same way,
 
 $$\lim\limits_{x\to-\infty}\tfrac{\sin x}{x}=0.$$
+
+*Source note:* the source states the inequalities above for all $x\ne0;$ dividing by a negative $x$ reverses them, so they are stated here for $x>0.$
 
 Thus, $f(x)=\tfrac{\sin x}{x}$ has a horizontal asymptote of $y=0$ and $f(x)$ approaches this horizontal asymptote as $x\to\pm\infty$ as shown in the following graph.
 
@@ -155,7 +157,7 @@ $$\lim\limits_{x\to-\infty}\tan^{-1}(x)=-\tfrac{\pi}{2}.$$
 As a result, $y=\tfrac{\pi}{2}$ and $y=-\tfrac{\pi}{2}$ are horizontal asymptotes of $f(x)=\tan^{-1}(x)$ as shown in the following graph.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = tan⁻¹(x) for x from −6 to 6, with dashed horizontal lines at y = π/2 and y = −π/2. The curve rises from just above the lower dashed line at the left, passes through the origin, and levels off just below the upper dashed line at the right.","xMin":-6.6,"xMax":6.6,"yMin":-2.4,"yMax":2.4,"xUnit":28,"yUnit":34,"grid":false,"tickLabels":true,"xTickStep":2,"yTickStep":1,"xMarks":[{"at":-5},{"at":-3},{"at":-1},{"at":1},{"at":3},{"at":5}],"curves":[{"kind":"arctangent","from":-6,"to":6,"arrows":false}],"segments":[{"from":[-6,1.5708],"to":[6,1.5708],"dashed":true},{"from":[-6,-1.5708],"to":[6,-1.5708],"dashed":true}],"texts":[{"at":[4.4,2.05],"text":"y = π/2","italic":true},{"at":[-4.6,-2.05],"text":"y = −π/2","italic":true},{"at":[1.9,0.8],"text":"f(x) = tan⁻¹(x)","italic":true,"anchor":"start"}]}
+{"ariaLabel":"The graph of f(x) = tan⁻¹(x) for x from −6 to 6, with dashed horizontal lines at y = π/2 and y = −π/2. The curve rises from just above the lower dashed line at the left, passes through the origin, and levels off just below the upper dashed line at the right.","xMin":-6.6,"xMax":6.6,"yMin":-2.4,"yMax":2.4,"xUnit":28,"yUnit":34,"grid":false,"tickLabels":true,"xTickStep":2,"yTickStep":1,"xMarks":[{"at":-5},{"at":-3},{"at":-1},{"at":1},{"at":3},{"at":5}],"curves":[{"kind":"arctangent","from":-6,"to":6,"arrows":false}],"segments":[{"from":[-6,1.5708],"to":[6,1.5708],"dashed":true},{"from":[-6,-1.5708],"to":[6,-1.5708],"dashed":true}],"texts":[{"at":[4.4,2.05],"text":"y = π/2","italic":true},{"at":[-4.6,-2.05],"text":"y = −π/2","italic":true},{"at":[2.0,0.5],"text":"f(x) = tan⁻¹(x)","italic":true,"anchor":"start"}]}
 {{< /apfigure >}}
 
 *This function has two horizontal asymptotes.*
@@ -202,16 +204,18 @@ For example, consider the function $f(x)=x^3.$ As seen in the table and graph be
 {"ariaLabel":"The graph of f(x) = x³ for x from about −4.2 to 4.2. The curve rises from the bottom of the window near (−4.2, −75), flattens as it passes through the origin, and climbs steeply to the top of the window near (4.2, 75).","xMin":-8.6,"xMax":8.6,"yMin":-85,"yMax":85,"xUnit":27,"yUnit":1.2,"grid":false,"tickLabels":true,"xTickStep":1,"yTickStep":25,"polynomials":[{"coeffs":[0,0,0,1],"from":-4.21716,"to":4.21716,"arrows":false}],"texts":[{"at":[1.4,62],"text":"f(x) = x³","italic":true,"anchor":"start"}]}
 {{< /apfigure >}}
 
-*For this function, the functional values approach infinity as $x\to\pm\infty.$*
+*For this function, the functional values approach $\infty$ as $x\to\infty$ and $-\infty$ as $x\to-\infty.$*
+
+*Source note:* the source’s caption says that the values approach infinity as $x\to\pm\infty;$ as $x\to-\infty$ they approach $-\infty,$ as the text above says.
 
 {{< callout type="info" >}}
 **Definition.** (Informal) We say a function $f$ has an infinite limit at infinity and write
 
-$$\lim\limits_{x\to\infty}f(x)=\infty.$$
+$$\lim\limits_{x\to\infty}f(x)=\infty$$
 
 if $f(x)$ becomes arbitrarily large for $x$ sufficiently large. We say a function has a negative infinite limit at infinity and write
 
-$$\lim\limits_{x\to\infty}f(x)=-\infty.$$
+$$\lim\limits_{x\to\infty}f(x)=-\infty$$
 
 if $f(x)<0$ and $|f(x)|$ becomes arbitrarily large for $x$ sufficiently large. Similarly, we can define infinite limits as $x\to-\infty.$
 {{< /callout >}}
@@ -248,7 +252,7 @@ $$\lim\limits_{x\to-\infty}f(x)=L.$$
 
 Earlier in this section, we used graphical evidence in the graph of $f(x)=2+\tfrac{1}{x}$ and numerical evidence in the table of its values to conclude that $\lim_{x\to\infty}\left(2+\tfrac{1}{x}\right)=2.$ Here we use the formal definition of limit at infinity to prove this result rigorously.
 
-### Example: A Finite Limit at Infinity Example
+### Example: A Finite Limit at Infinity
 
 Use the formal definition of limit at infinity to prove that $\lim_{x\to\infty}\left(2+\tfrac{1}{x}\right)=2.$
 
@@ -429,7 +433,7 @@ c. $f(x)=\tfrac{3x^2+4x}{x+2}$ (*Note:* The degree of numerator is greater than 
 
 a. The highest power of $x$ in the denominator is $x.$ Therefore, dividing the numerator and denominator by $x$ and applying the algebraic limit laws, we see that
 
-$$\begin{aligned}\lim\limits_{x\to\pm\infty}\tfrac{3x-1}{2x+5}&=\lim\limits_{x\to\pm\infty}\tfrac{3-1/x}{2+5/x}\\[4pt]&=\tfrac{\lim_{x\to\pm\infty}(3-1/x)}{\lim_{x\to\pm\infty}(2+5/x)}\\[4pt]&=\tfrac{\lim_{x\to\pm\infty}3-\lim_{x\to\pm\infty}1/x}{\lim_{x\to\pm\infty}2+\lim_{x\to\pm\infty}5/x}\\[4pt]&=\tfrac{3-0}{2+0}=\tfrac{3}{2}.\end{aligned}$$
+$$\begin{aligned}\lim\limits_{x\to\pm\infty}\cfrac{3x-1}{2x+5}&=\lim\limits_{x\to\pm\infty}\cfrac{3-1/x}{2+5/x}\\[10pt]&=\cfrac{\lim_{x\to\pm\infty}(3-1/x)}{\lim_{x\to\pm\infty}(2+5/x)}\\[10pt]&=\cfrac{\lim_{x\to\pm\infty}3-\lim_{x\to\pm\infty}1/x}{\lim_{x\to\pm\infty}2+\lim_{x\to\pm\infty}5/x}\\[10pt]&=\cfrac{3-0}{2+0}=\cfrac{3}{2}.\end{aligned}$$
 
 Since $\lim_{x\to\pm\infty}f(x)=\tfrac{3}{2},$ we know that $y=\tfrac{3}{2}$ is a horizontal asymptote for this function as shown in the following graph.
 
@@ -458,7 +462,7 @@ $$\lim\limits_{x\to\pm\infty}\tfrac{3x^2+4x}{x+2}=\lim\limits_{x\to\pm\infty}\tf
 As $x\to\pm\infty,$ the denominator approaches $1.$ As $x\to\infty,$ the numerator approaches $+\infty.$ As $x\to-\infty,$ the numerator approaches $-\infty.$ Therefore $\lim_{x\to\infty}f(x)=\infty,$ whereas $\lim_{x\to-\infty}f(x)=-\infty$ as shown in the following figure.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = (3x² + 4x)/(x + 2) for x from about −14 to 14. Left of x = −2 the curve rises from the bottom of the window to a high point near (−3.2, −15) and then plunges downward as x nears −2. Right of x = −2 it comes down from the top of the window, dips just below the x-axis between −4/3 and 0, passes through the origin, and rises to the upper right along a nearly straight path.","xMin":-14.8,"xMax":14.8,"yMin":-31.5,"yMax":31.5,"xUnit":13,"yUnit":5,"grid":false,"tickLabels":true,"xTickStep":2,"yTickStep":5,"rationals":[{"num":[0,4,3],"den":[2,1],"from":-14,"to":14,"arrows":false}],"texts":[{"at":[-14.2,22.0],"text":"f(x) = (3x² + 4x)/(x + 2)","italic":true,"anchor":"start"}]}
+{"ariaLabel":"The graph of f(x) = (3x² + 4x)/(x + 2) on an x-axis running from about −14 to 14; the curve is visible from about x = −9.6 to x = 11. Left of x = −2 the curve rises from the bottom of the window to a high point near (−3.2, −15) and then plunges downward as x nears −2. Right of x = −2 it comes down from the top of the window, dips just below the x-axis between −4/3 and 0, passes through the origin, and rises to the upper right along a nearly straight path.","xMin":-14.8,"xMax":14.8,"yMin":-31.5,"yMax":31.5,"xUnit":13,"yUnit":5,"grid":false,"tickLabels":true,"xTickStep":2,"yTickStep":5,"rationals":[{"num":[0,4,3],"den":[2,1],"from":-14,"to":14,"arrows":false}],"texts":[{"at":[-14.2,22.0],"text":"f(x) = (3x² + 4x)/(x + 2)","italic":true,"anchor":"start"}]}
 {{< /apfigure >}}
 
 *As $x\to\infty,$ the values $f(x)\to\infty.$ As $x\to-\infty,$ the values $f(x)\to-\infty.$*
@@ -515,7 +519,7 @@ $$\sqrt{4x^2+5}\approx\sqrt{4x^2}=2|x|$$
 
 for large values of $x$ in effect $x$ appears just to the first power in the denominator. Therefore, we divide the numerator and denominator by $|x|.$ Then, using the fact that $|x|=x$ for $x>0,$ $|x|=-x$ for $x<0,$ and $|x|=\sqrt{x^2}$ for all $x,$ we calculate the limits as follows:
 
-$$\begin{aligned}\lim\limits_{x\to\infty}\tfrac{3x-2}{\sqrt{4x^2+5}}&=\lim\limits_{x\to\infty}\tfrac{(1/|x|)(3x-2)}{(1/|x|)\sqrt{4x^2+5}}\\[4pt]&=\lim\limits_{x\to\infty}\tfrac{(1/x)(3x-2)}{\sqrt{(1/x^2)(4x^2+5)}}\\[4pt]&=\lim\limits_{x\to\infty}\tfrac{3-2/x}{\sqrt{4+5/x^2}}=\tfrac{3}{\sqrt{4}}=\tfrac{3}{2}\\[4pt]\lim\limits_{x\to-\infty}\tfrac{3x-2}{\sqrt{4x^2+5}}&=\lim\limits_{x\to-\infty}\tfrac{(1/|x|)(3x-2)}{(1/|x|)\sqrt{4x^2+5}}\\[4pt]&=\lim\limits_{x\to-\infty}\tfrac{(-1/x)(3x-2)}{\sqrt{(1/x^2)(4x^2+5)}}\\[4pt]&=\lim\limits_{x\to-\infty}\tfrac{-3+2/x}{\sqrt{4+5/x^2}}=\tfrac{-3}{\sqrt{4}}=\tfrac{-3}{2}.\end{aligned}$$
+$$\begin{aligned}\lim\limits_{x\to\infty}\tfrac{3x-2}{\sqrt{4x^2+5}}&=\lim\limits_{x\to\infty}\tfrac{(1/|x|)(3x-2)}{(1/|x|)\sqrt{4x^2+5}}\\[10pt]&=\lim\limits_{x\to\infty}\tfrac{(1/x)(3x-2)}{\sqrt{(1/x^2)(4x^2+5)}}\\[10pt]&=\lim\limits_{x\to\infty}\tfrac{3-2/x}{\sqrt{4+5/x^2}}=\tfrac{3}{\sqrt{4}}=\tfrac{3}{2}\\[10pt]\lim\limits_{x\to-\infty}\tfrac{3x-2}{\sqrt{4x^2+5}}&=\lim\limits_{x\to-\infty}\tfrac{(1/|x|)(3x-2)}{(1/|x|)\sqrt{4x^2+5}}\\[10pt]&=\lim\limits_{x\to-\infty}\tfrac{(-1/x)(3x-2)}{\sqrt{(1/x^2)(4x^2+5)}}\\[10pt]&=\lim\limits_{x\to-\infty}\tfrac{-3+2/x}{\sqrt{4+5/x^2}}=\tfrac{-3}{\sqrt{4}}=\tfrac{-3}{2}.\end{aligned}$$
 
 Therefore, $f(x)$ approaches the horizontal asymptote $y=\tfrac{3}{2}$ as $x\to\infty$ and the horizontal asymptote $y=-\tfrac{3}{2}$ as $x\to-\infty$ as shown in the following graph.
 
@@ -546,7 +550,7 @@ The six basic trigonometric functions are periodic and do not approach a finite 
 *The function $f(x)=\sin x$ oscillates between $1$ and $-1$ as $x\to\pm\infty$*
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = tan(x) for x from −3π/2 to 3π/2: three identical rising branches, each rising from y = −2 to y = 4 between consecutive odd multiples of π/2 and crossing the x-axis at −π, 0, and π.","xMin":-5.0,"xMax":5.1,"yMin":-2.4,"yMax":4.4,"xUnit":34,"yUnit":28,"grid":false,"tickLabels":true,"xTickFormat":"pi","xTickStep":0.5,"yTickStep":2,"yMarks":[{"at":1},{"at":3},{"at":-1}],"curves":[{"kind":"tangent","from":-4.24874,"to":-1.81577,"arrows":false},{"kind":"tangent","from":-1.10715,"to":1.32582,"arrows":false},{"kind":"tangent","from":2.03444,"to":4.46741,"arrows":false}],"texts":[{"at":[2.3,3.6],"text":"f(x) = tan(x)","italic":true,"anchor":"start"}]}
+{"ariaLabel":"The graph of f(x) = tan(x) for x from −3π/2 to 3π/2: three identical rising branches, each rising from y = −2 to y = 4 between consecutive odd multiples of π/2 and crossing the x-axis at −π, 0, and π.","xMin":-5.0,"xMax":5.1,"yMin":-2.4,"yMax":4.4,"xUnit":34,"yUnit":28,"grid":false,"tickLabels":true,"xTickFormat":"pi","xTickStep":0.5,"yTickStep":2,"yMarks":[{"at":1},{"at":3},{"at":-1}],"curves":[{"kind":"tangent","from":-4.24874,"to":-1.81577,"arrows":false},{"kind":"tangent","from":-1.10715,"to":1.32582,"arrows":false},{"kind":"tangent","from":2.03444,"to":4.46741,"arrows":false}],"texts":[{"at":[1.95,3.6],"text":"f(x) = tan(x)","italic":true,"anchor":"start"}]}
 {{< /apfigure >}}
 
 *The function $f(x)=\tan x$ does not approach a limit and does not approach $\pm\infty$ as $x\to\pm\infty$*
@@ -587,7 +591,7 @@ Find the limits as $x\to\infty$ and $x\to-\infty$ for $f(x)=\tfrac{(2+3e^x)}{(7-
 
 To find the limit as $x\to\infty,$ divide the numerator and denominator by $e^x$:
 
-$$\begin{aligned}\lim\limits_{x\to\infty}f(x)&=\lim\limits_{x\to\infty}\tfrac{2+3e^x}{7-5e^x}\\[4pt]&=\lim\limits_{x\to\infty}\tfrac{(2/e^x)+3}{(7/e^x)-5}.\end{aligned}$$
+$$\begin{aligned}\lim\limits_{x\to\infty}f(x)&=\lim\limits_{x\to\infty}\tfrac{2+3e^x}{7-5e^x}\\[10pt]&=\lim\limits_{x\to\infty}\tfrac{(2/e^x)+3}{(7/e^x)-5}.\end{aligned}$$
 
 As shown in the graph of $f(x)=e^x$ above, $e^x\to\infty$ as $x\to\infty.$ Therefore,
 
@@ -646,7 +650,7 @@ Sketch a graph of $f(x)=(x-1)^2(x+2).$
 
 Step 1. Since $f$ is a polynomial, the domain is the set of all real numbers.
 
-Step 2. When $x=0,$ $f(x)=2.$ Therefore, the $y$-intercept is $(0,2).$ To find the $x$-intercepts, we need to solve the equation $(x-1)^2(x+2)=0,$ gives us the $x$-intercepts $(1,0)$ and $(-2,0)$
+Step 2. When $x=0,$ $f(x)=2.$ Therefore, the $y$-intercept is $(0,2).$ To find the $x$-intercepts, we need to solve the equation $(x-1)^2(x+2)=0,$ which gives us the $x$-intercepts $(1,0)$ and $(-2,0).$
 
 Step 3. We need to evaluate the end behavior of $f.$ As $x\to\infty,$ $(x-1)^2\to\infty$ and $(x+2)\to\infty.$ Therefore, $\lim_{x\to\infty}f(x)=\infty.$ As $x\to-\infty,$ $(x-1)^2\to\infty$ and $(x+2)\to-\infty.$ Therefore, $\lim_{x\to-\infty}f(x)=-\infty.$ To get even more information about the end behavior of $f,$ we can multiply the factors of $f.$ When doing so, we see that
 
@@ -686,7 +690,7 @@ We note that the information in the preceding table confirms the fact, found in 
 Combining this information, we arrive at the graph of $f(x)=(x-1)^2(x+2)$ shown in the following graph.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = (x − 1)²(x + 2) for y from −2.5 to 6.3. The curve rises from the bottom of the window, crosses the x-axis at −2, reaches a high point at (−1, 4), falls through (0, 2) to touch the x-axis at a low point at (1, 0), and rises steeply to the top of the window.","xMin":-4.4,"xMax":4.5,"yMin":-2.6,"yMax":6.6,"unit":28,"grid":false,"tickLabels":true,"xTickStep":2,"yTickStep":2,"xMarks":[{"at":-3},{"at":-1},{"at":1},{"at":3}],"yMarks":[{"at":-1},{"at":1},{"at":3},{"at":5}],"cubics":[{"a":1,"c":-3,"d":2,"from":-2.2384,"to":2.2216,"arrows":false}],"texts":[{"at":[-4.4,5.3],"text":"f(x) = (x − 1)²(x + 2)","italic":true,"anchor":"start"}]}
+{"ariaLabel":"The graph of f(x) = (x − 1)²(x + 2) for y from −2.5 to 6.3. The curve rises from the bottom of the window, crosses the x-axis at −2, reaches a high point at (−1, 4), falls through (0, 2) to touch the x-axis at a low point at (1, 0), and rises steeply to the top of the window.","xMin":-4.4,"xMax":4.5,"yMin":-2.6,"yMax":6.6,"unit":28,"grid":false,"tickLabels":true,"xTickStep":2,"yTickStep":2,"xTickSides":[{"at":-2,"side":"se"}],"xMarks":[{"at":-3},{"at":-1},{"at":1},{"at":3}],"yMarks":[{"at":-1},{"at":1},{"at":3},{"at":5}],"cubics":[{"a":1,"c":-3,"d":2,"from":-2.2384,"to":2.2216,"arrows":false}],"texts":[{"at":[-4.4,5.3],"text":"f(x) = (x − 1)²(x + 2)","italic":true,"anchor":"start"}]}
 {{< /apfigure >}}
 
 {{< multiplechoice
@@ -753,7 +757,7 @@ To determine the intervals where $f$ is concave up and where $f$ is concave down
 | $(-1,1)$ | $x=0$ | $+/+=+$ | $f$ is concave up. |
 | $(1,\infty)$ | $x=2$ | $+/-=-$ | $f$ is concave down. |
 
-*Source note:* the source writes the middle interval as $(-1,-1)$ in the sentence and the table above; the interval between the test points' neighbours $x=-1$ and $x=1$ is $(-1,1).$
+*Source note:* the source writes the middle interval as $(-1,-1)$ in the sentence and the table above; the middle interval runs from $x=-1$ to $x=1,$ so it is $(-1,1).$
 
 Combining all this information, we arrive at the graph of $f$ shown below. Note that, although $f$ changes concavity at $x=-1$ and $x=1,$ there are no inflection points at either of these places because $f$ is not continuous at $x=-1$ or $x=1.$
 
@@ -776,7 +780,7 @@ Combining all this information, we arrive at the graph of $f$ shown below. Note 
 
 ### Example: Sketching a Rational Function with an Oblique Asymptote
 
-Sketch the graph of $f(x)=\tfrac{x^2}{(x-1)}$
+Sketch the graph of $f(x)=\tfrac{x^2}{(x-1)}.$
 
 **Solution**
 
@@ -871,17 +875,19 @@ Step 6: To determine concavity, we calculate the second derivative of $f$:
 
 $$f''(x)=-\tfrac{2}{9}(x-1)^{-4/3}=\tfrac{-2}{9(x-1)^{4/3}}.$$
 
-We find that $f''(x)$ is defined for all $x,$ but is undefined when $x=1.$ Therefore, divide the interval $(-\infty,\infty)$ into the smaller intervals $(-\infty,1)$ and $(1,\infty),$ and choose test points to evaluate the sign of $f''(x)$ in each of these intervals. As we did earlier, let $x=0$ and $x=2$ be test points as shown in the following table.
+We find that $f''(x)$ is defined for all $x$ except $x=1.$ Therefore, divide the interval $(-\infty,\infty)$ into the smaller intervals $(-\infty,1)$ and $(1,\infty),$ and choose test points to evaluate the sign of $f''(x)$ in each of these intervals. As we did earlier, let $x=0$ and $x=2$ be test points as shown in the following table.
 
 | Interval | Test Point | Sign of $f''(x)=\tfrac{-2}{9(x-1)^{4/3}}$ | Conclusion |
 | :--- | :--- | :--- | :--- |
 | $(-\infty,1)$ | $x=0$ | $-/+=-$ | $f$ is concave down. |
 | $(1,\infty)$ | $x=2$ | $-/+=-$ | $f$ is concave down. |
 
-From this table, we conclude that $f$ is concave down everywhere. Combining all of this information, we arrive at the following graph for $f.$
+From this table, we conclude that $f$ is concave down on $(-\infty,1)$ and on $(1,\infty).$ Combining all of this information, we arrive at the following graph for $f.$
+
+*Source note:* the source says that $f$ is concave down everywhere; it is concave down on each side of the cusp at $x=1,$ but not on an interval that contains it.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = (x − 1)^(2/3) for x from −10 to 20. The curve falls from about (−10, 4.9) to a sharp point, a cusp, on the x-axis at (1, 0), and rises from there to about (20, 7.1), bending downward on both sides.","xMin":-10.8,"xMax":21.2,"yMin":-2.2,"yMax":10.6,"unit":13.7,"grid":false,"tickLabels":true,"xTickStep":10,"yTickStep":10,"xMarks":[{"at":-8},{"at":-6},{"at":-4},{"at":-2},{"at":2},{"at":4},{"at":6},{"at":8},{"at":12},{"at":14},{"at":16},{"at":18}],"yMarks":[{"at":-2},{"at":2},{"at":4},{"at":6},{"at":8}],"polylines":[{"through":[[-10.0,4.9461],[-9.875,4.9085],[-9.75,4.8709],[-9.625,4.833],[-9.5,4.795],[-9.375,4.7569],[-9.25,4.7186],[-9.125,4.6802],[-9.0,4.6416],[-8.875,4.6028],[-8.75,4.5639],[-8.625,4.5248],[-8.5,4.4856],[-8.375,4.4461],[-8.25,4.4065],[-8.125,4.3667],[-8.0,4.3267],[-7.875,4.2866],[-7.75,4.2462],[-7.625,4.2057],[-7.5,4.165],[-7.375,4.124],[-7.25,4.0829],[-7.125,4.0416],[-7.0,4.0],[-6.875,3.9582],[-6.75,3.9162],[-6.625,3.874],[-6.5,3.8315],[-6.375,3.7889],[-6.25,3.7459],[-6.125,3.7027],[-6.0,3.6593],[-5.875,3.6156],[-5.75,3.5717],[-5.625,3.5274],[-5.5,3.4829],[-5.375,3.4381],[-5.25,3.393],[-5.125,3.3476],[-5.0,3.3019],[-4.875,3.2559],[-4.75,3.2096],[-4.625,3.1629],[-4.5,3.1158],[-4.375,3.0684],[-4.25,3.0207],[-4.125,2.9726],[-4.0,2.924],[-3.875,2.8751],[-3.75,2.8257],[-3.625,2.7759],[-3.5,2.7257],[-3.375,2.675],[-3.25,2.6238],[-3.125,2.5721],[-3.0,2.5198],[-2.875,2.4671],[-2.75,2.4137],[-2.625,2.3598],[-2.5,2.3052],[-2.375,2.25],[-2.25,2.1941],[-2.125,2.1375],[-2.0,2.0801],[-1.875,2.0219],[-1.75,1.9629],[-1.625,1.9029],[-1.5,1.842],[-1.375,1.7801],[-1.25,1.7171],[-1.125,1.6529],[-1.0,1.5874],[-0.875,1.5206],[-0.75,1.4522],[-0.625,1.3822],[-0.5,1.3104],[-0.375,1.2365],[-0.25,1.1604],[-0.125,1.0817],[0.0,1.0],[0.0731,0.9507],[0.125,0.9148],[0.1426,0.9025],[0.2085,0.8557],[0.25,0.8255],[0.271,0.81],[0.3301,0.7656],[0.375,0.731],[0.3859,0.7225],[0.4385,0.6806],[0.488,0.64],[0.5,0.63],[0.5345,0.6006],[0.5781,0.5625],[0.6189,0.5256],[0.625,0.52],[0.657,0.49],[0.6925,0.4556],[0.7254,0.4225],[0.75,0.3969],[0.7559,0.3906],[0.784,0.36],[0.8099,0.3306],[0.8336,0.3025],[0.8553,0.2756],[0.875,0.25],[0.8928,0.2257],[0.9089,0.2025],[0.9232,0.1807],[0.936,0.16],[0.9473,0.1406],[0.9571,0.1225],[0.9657,0.1056],[0.973,0.09],[0.9792,0.0756],[0.9844,0.0624],[0.9886,0.0507],[0.992,0.04],[0.9946,0.0308],[0.9966,0.0226],[0.998,0.0159],[0.999,0.01],[0.9996,0.0054],[0.9999,0.0022],[1.0,0.0],[1.0001,0.0022],[1.0004,0.0054],[1.001,0.01],[1.002,0.0159],[1.0034,0.0226],[1.0054,0.0308],[1.008,0.04],[1.0114,0.0507],[1.0156,0.0624],[1.0208,0.0756],[1.027,0.09],[1.0343,0.1056],[1.0429,0.1225],[1.0527,0.1406],[1.064,0.16],[1.0768,0.1807],[1.0911,0.2025],[1.1072,0.2257],[1.125,0.25],[1.1447,0.2756],[1.1664,0.3025],[1.1901,0.3306],[1.216,0.36],[1.2441,0.3906],[1.25,0.3969],[1.2746,0.4225],[1.3075,0.4556],[1.343,0.49],[1.375,0.52],[1.3811,0.5256],[1.4219,0.5625],[1.4655,0.6006],[1.5,0.63],[1.512,0.64],[1.5615,0.6806],[1.6141,0.7225],[1.625,0.731],[1.6699,0.7656],[1.729,0.81],[1.75,0.8255],[1.7915,0.8557],[1.8574,0.9025],[1.875,0.9148],[1.9269,0.9507],[2.0,1.0],[2.125,1.0817],[2.25,1.1604],[2.375,1.2365],[2.5,1.3104],[2.625,1.3822],[2.75,1.4522],[2.875,1.5206],[3.0,1.5874],[3.125,1.6529],[3.25,1.7171],[3.375,1.7801],[3.5,1.842],[3.625,1.9029],[3.75,1.9629],[3.875,2.0219],[4.0,2.0801],[4.125,2.1375],[4.25,2.1941],[4.375,2.25],[4.5,2.3052],[4.625,2.3598],[4.75,2.4137],[4.875,2.4671],[5.0,2.5198],[5.125,2.5721],[5.25,2.6238],[5.375,2.675],[5.5,2.7257],[5.625,2.7759],[5.75,2.8257],[5.875,2.8751],[6.0,2.924],[6.125,2.9726],[6.25,3.0207],[6.375,3.0684],[6.5,3.1158],[6.625,3.1629],[6.75,3.2096],[6.875,3.2559],[7.0,3.3019],[7.125,3.3476],[7.25,3.393],[7.375,3.4381],[7.5,3.4829],[7.625,3.5274],[7.75,3.5717],[7.875,3.6156],[8.0,3.6593],[8.125,3.7027],[8.25,3.7459],[8.375,3.7889],[8.5,3.8315],[8.625,3.874],[8.75,3.9162],[8.875,3.9582],[9.0,4.0],[9.125,4.0416],[9.25,4.0829],[9.375,4.124],[9.5,4.165],[9.625,4.2057],[9.75,4.2462],[9.875,4.2866],[10.0,4.3267],[10.125,4.3667],[10.25,4.4065],[10.375,4.4461],[10.5,4.4856],[10.625,4.5248],[10.75,4.5639],[10.875,4.6028],[11.0,4.6416],[11.125,4.6802],[11.25,4.7186],[11.375,4.7569],[11.5,4.795],[11.625,4.833],[11.75,4.8709],[11.875,4.9085],[12.0,4.9461],[12.125,4.9835],[12.25,5.0207],[12.375,5.0579],[12.5,5.0949],[12.625,5.1317],[12.75,5.1684],[12.875,5.205],[13.0,5.2415],[13.125,5.2778],[13.25,5.314],[13.375,5.3501],[13.5,5.3861],[13.625,5.4219],[13.75,5.4577],[13.875,5.4933],[14.0,5.5288],[14.125,5.5642],[14.25,5.5994],[14.375,5.6346],[14.5,5.6696],[14.625,5.7046],[14.75,5.7394],[14.875,5.7742],[15.0,5.8088],[15.125,5.8433],[15.25,5.8777],[15.375,5.9121],[15.5,5.9463],[15.625,5.9804],[15.75,6.0144],[15.875,6.0484],[16.0,6.0822],[16.125,6.1159],[16.25,6.1496],[16.375,6.1832],[16.5,6.2166],[16.625,6.25],[16.75,6.2833],[16.875,6.3165],[17.0,6.3496],[17.125,6.3826],[17.25,6.4156],[17.375,6.4484],[17.5,6.4812],[17.625,6.5139],[17.75,6.5465],[17.875,6.579],[18.0,6.6115],[18.125,6.6439],[18.25,6.6761],[18.375,6.7084],[18.5,6.7405],[18.625,6.7726],[18.75,6.8045],[18.875,6.8365],[19.0,6.8683],[19.125,6.9],[19.25,6.9317],[19.375,6.9634],[19.5,6.9949],[19.625,7.0264],[19.75,7.0578],[19.875,7.0891],[20.0,7.1204]]}],"texts":[{"at":[5.0,7.6],"text":"f(x) = (x − 1)^(2/3)","italic":true,"anchor":"start"}]}
+{"ariaLabel":"The graph of f(x) = (x − 1)^(2/3) for x from −10 to 20. The curve falls from about (−10, 4.9) to a sharp point, a cusp, on the x-axis at (1, 0), and rises from there to about (20, 7.1), bending downward on both sides.","xMin":-10.8,"xMax":21.2,"yMin":-2.2,"yMax":10.6,"unit":13.7,"grid":false,"tickLabels":true,"xTickStep":10,"yTickStep":10,"xMarks":[{"at":-8},{"at":-6},{"at":-4},{"at":-2},{"at":2},{"at":4},{"at":6},{"at":8},{"at":12},{"at":14},{"at":16},{"at":18}],"yMarks":[{"at":-2},{"at":2},{"at":4},{"at":6},{"at":8}],"polylines":[{"through":[[-10.0,4.9461],[-9.875,4.9085],[-9.75,4.8709],[-9.625,4.833],[-9.5,4.795],[-9.375,4.7569],[-9.25,4.7186],[-9.125,4.6802],[-9.0,4.6416],[-8.875,4.6028],[-8.75,4.5639],[-8.625,4.5248],[-8.5,4.4856],[-8.375,4.4461],[-8.25,4.4065],[-8.125,4.3667],[-8.0,4.3267],[-7.875,4.2866],[-7.75,4.2462],[-7.625,4.2057],[-7.5,4.165],[-7.375,4.124],[-7.25,4.0829],[-7.125,4.0416],[-7.0,4.0],[-6.875,3.9582],[-6.75,3.9162],[-6.625,3.874],[-6.5,3.8315],[-6.375,3.7889],[-6.25,3.7459],[-6.125,3.7027],[-6.0,3.6593],[-5.875,3.6156],[-5.75,3.5717],[-5.625,3.5274],[-5.5,3.4829],[-5.375,3.4381],[-5.25,3.393],[-5.125,3.3476],[-5.0,3.3019],[-4.875,3.2559],[-4.75,3.2096],[-4.625,3.1629],[-4.5,3.1158],[-4.375,3.0684],[-4.25,3.0207],[-4.125,2.9726],[-4.0,2.924],[-3.875,2.8751],[-3.75,2.8257],[-3.625,2.7759],[-3.5,2.7257],[-3.375,2.675],[-3.25,2.6238],[-3.125,2.5721],[-3.0,2.5198],[-2.875,2.4671],[-2.75,2.4137],[-2.625,2.3598],[-2.5,2.3052],[-2.375,2.25],[-2.25,2.1941],[-2.125,2.1375],[-2.0,2.0801],[-1.875,2.0219],[-1.75,1.9629],[-1.625,1.9029],[-1.5,1.842],[-1.375,1.7801],[-1.25,1.7171],[-1.125,1.6529],[-1.0,1.5874],[-0.875,1.5206],[-0.75,1.4522],[-0.625,1.3822],[-0.5,1.3104],[-0.375,1.2365],[-0.25,1.1604],[-0.125,1.0817],[0.0,1.0],[0.0731,0.9507],[0.125,0.9148],[0.1426,0.9025],[0.2085,0.8557],[0.25,0.8255],[0.271,0.81],[0.3301,0.7656],[0.375,0.731],[0.3859,0.7225],[0.4385,0.6806],[0.488,0.64],[0.5,0.63],[0.5345,0.6006],[0.5781,0.5625],[0.6189,0.5256],[0.625,0.52],[0.657,0.49],[0.6925,0.4556],[0.7254,0.4225],[0.75,0.3969],[0.7559,0.3906],[0.784,0.36],[0.8099,0.3306],[0.8336,0.3025],[0.8553,0.2756],[0.875,0.25],[0.8928,0.2257],[0.9089,0.2025],[0.9232,0.1807],[0.936,0.16],[0.9473,0.1406],[0.9571,0.1225],[0.9657,0.1056],[0.973,0.09],[0.9792,0.0756],[0.9844,0.0624],[0.9886,0.0507],[0.992,0.04],[0.9946,0.0308],[0.9966,0.0226],[0.998,0.0159],[0.999,0.01],[0.9996,0.0054],[0.9999,0.0022],[1.0,0.0],[1.0001,0.0022],[1.0004,0.0054],[1.001,0.01],[1.002,0.0159],[1.0034,0.0226],[1.0054,0.0308],[1.008,0.04],[1.0114,0.0507],[1.0156,0.0624],[1.0208,0.0756],[1.027,0.09],[1.0343,0.1056],[1.0429,0.1225],[1.0527,0.1406],[1.064,0.16],[1.0768,0.1807],[1.0911,0.2025],[1.1072,0.2257],[1.125,0.25],[1.1447,0.2756],[1.1664,0.3025],[1.1901,0.3306],[1.216,0.36],[1.2441,0.3906],[1.25,0.3969],[1.2746,0.4225],[1.3075,0.4556],[1.343,0.49],[1.375,0.52],[1.3811,0.5256],[1.4219,0.5625],[1.4655,0.6006],[1.5,0.63],[1.512,0.64],[1.5615,0.6806],[1.6141,0.7225],[1.625,0.731],[1.6699,0.7656],[1.729,0.81],[1.75,0.8255],[1.7915,0.8557],[1.8574,0.9025],[1.875,0.9148],[1.9269,0.9507],[2.0,1.0],[2.125,1.0817],[2.25,1.1604],[2.375,1.2365],[2.5,1.3104],[2.625,1.3822],[2.75,1.4522],[2.875,1.5206],[3.0,1.5874],[3.125,1.6529],[3.25,1.7171],[3.375,1.7801],[3.5,1.842],[3.625,1.9029],[3.75,1.9629],[3.875,2.0219],[4.0,2.0801],[4.125,2.1375],[4.25,2.1941],[4.375,2.25],[4.5,2.3052],[4.625,2.3598],[4.75,2.4137],[4.875,2.4671],[5.0,2.5198],[5.125,2.5721],[5.25,2.6238],[5.375,2.675],[5.5,2.7257],[5.625,2.7759],[5.75,2.8257],[5.875,2.8751],[6.0,2.924],[6.125,2.9726],[6.25,3.0207],[6.375,3.0684],[6.5,3.1158],[6.625,3.1629],[6.75,3.2096],[6.875,3.2559],[7.0,3.3019],[7.125,3.3476],[7.25,3.393],[7.375,3.4381],[7.5,3.4829],[7.625,3.5274],[7.75,3.5717],[7.875,3.6156],[8.0,3.6593],[8.125,3.7027],[8.25,3.7459],[8.375,3.7889],[8.5,3.8315],[8.625,3.874],[8.75,3.9162],[8.875,3.9582],[9.0,4.0],[9.125,4.0416],[9.25,4.0829],[9.375,4.124],[9.5,4.165],[9.625,4.2057],[9.75,4.2462],[9.875,4.2866],[10.0,4.3267],[10.125,4.3667],[10.25,4.4065],[10.375,4.4461],[10.5,4.4856],[10.625,4.5248],[10.75,4.5639],[10.875,4.6028],[11.0,4.6416],[11.125,4.6802],[11.25,4.7186],[11.375,4.7569],[11.5,4.795],[11.625,4.833],[11.75,4.8709],[11.875,4.9085],[12.0,4.9461],[12.125,4.9835],[12.25,5.0207],[12.375,5.0579],[12.5,5.0949],[12.625,5.1317],[12.75,5.1684],[12.875,5.205],[13.0,5.2415],[13.125,5.2778],[13.25,5.314],[13.375,5.3501],[13.5,5.3861],[13.625,5.4219],[13.75,5.4577],[13.875,5.4933],[14.0,5.5288],[14.125,5.5642],[14.25,5.5994],[14.375,5.6346],[14.5,5.6696],[14.625,5.7046],[14.75,5.7394],[14.875,5.7742],[15.0,5.8088],[15.125,5.8433],[15.25,5.8777],[15.375,5.9121],[15.5,5.9463],[15.625,5.9804],[15.75,6.0144],[15.875,6.0484],[16.0,6.0822],[16.125,6.1159],[16.25,6.1496],[16.375,6.1832],[16.5,6.2166],[16.625,6.25],[16.75,6.2833],[16.875,6.3165],[17.0,6.3496],[17.125,6.3826],[17.25,6.4156],[17.375,6.4484],[17.5,6.4812],[17.625,6.5139],[17.75,6.5465],[17.875,6.579],[18.0,6.6115],[18.125,6.6439],[18.25,6.6761],[18.375,6.7084],[18.5,6.7405],[18.625,6.7726],[18.75,6.8045],[18.875,6.8365],[19.0,6.8683],[19.125,6.9],[19.25,6.9317],[19.375,6.9634],[19.5,6.9949],[19.625,7.0264],[19.75,7.0578],[19.875,7.0891],[20.0,7.1204]]}],"texts":[{"at":[5.0,7.6],"text":"f(x) = (x − 1)^{2/3}","italic":true,"anchor":"start"}]}
 {{< /apfigure >}}
 
 {{< fillin
@@ -910,7 +916,7 @@ From this table, we conclude that $f$ is concave down everywhere. Combining all 
 
 - **end behavior** — the behavior of a function as $x\to\infty$ and $x\to-\infty$
 - **horizontal asymptote** — if $\lim_{x\to\infty}f(x)=L$ or $\lim_{x\to-\infty}f(x)=L,$ then $y=L$ is a horizontal asymptote of $f$
-- **infinite limit at infinity** — a function that becomes arbitrarily large as *x* becomes large
+- **infinite limit at infinity** — a function that becomes arbitrarily large as $x$ becomes large
 - **limit at infinity** — the limiting value, if it exists, of a function as $x\to\infty$ or $x\to-\infty$
 - **oblique asymptote** — the line $y=mx+b$ if $f(x)$ approaches it as $x\to\infty$ or $x\to-\infty$
 
@@ -1085,7 +1091,7 @@ none
 ### Estimate the end behavior of a function as $x$ increases or decreases without bound
 
 {{< fillin
-  question="For $f(x)=\tfrac{1}{x+10},$ calculate the actual horizontal asymptote or limit. Enter the equation of the horizontal asymptote."
+  question="Find the horizontal asymptote of $f(x)=\tfrac{1}{x+10}.$ Enter the equation of the horizontal asymptote."
   answer="y=0"
   answerForm="solved:y decimal"
   answerDisplay="$y=0$"
@@ -1093,14 +1099,14 @@ none
 >}}
 
 {{< fillin
-  question="Calculate the actual limit $\lim_{x\to-\infty}x^2+10x+25.$ Enter a number, $\infty$, or $-\infty$."
+  question="Calculate the limit $\lim_{x\to-\infty}(x^2+10x+25).$ Enter a number, $\infty$, or $-\infty$."
   answer="\infty"
   answerDisplay="$\infty$"
   hint="The end behavior of a polynomial is determined by its term with the largest exponent."
 >}}
 
 {{< fillin
-  question="Calculate the actual limit $\lim_{x\to\infty}\tfrac{3x+2}{x+5}.$ Enter a number, $\infty$, or $-\infty$."
+  question="Calculate the limit $\lim_{x\to\infty}\tfrac{3x+2}{x+5}.$ Enter a number, $\infty$, or $-\infty$."
   answer="3"
   answerForm="decimal"
   answerDisplay="$3$"
@@ -1184,7 +1190,7 @@ no
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="For $f(x)=\tfrac{P(x)}{Q(x)}$ to have an asymptote at $x=0,$ then the polynomials $P(x)$ and $Q(x)$ must have what relation?"
+  question="For $f(x)=\tfrac{P(x)}{Q(x)},$ where the polynomials $P(x)$ and $Q(x)$ have no common factor, to have an asymptote at $x=0,$ what relation must $P(x)$ and $Q(x)$ have?"
   answer="$P(0)\ne0$ and $Q(0)=0$"
   hint="For a vertical asymptote at $x=0,$ a one-sided limit of $f(x)$ at $0$ must be infinite; look at what the numerator and the denominator do at $x=0.$"
 >}}
@@ -1192,6 +1198,8 @@ $P(0)=0$ and $Q(0)\ne0$
 $P(0)\ne0$ and $Q(0)=0$
 $P(0)\ne0$ and $Q(0)\ne0$
 {{< /multiplechoice >}}
+
+*Source note:* the source does not say that $P(x)$ and $Q(x)$ have no common factor; without that, more than one relation is possible.
 
 {{< multiplechoice
   question="Both $f(x)=\tfrac{1}{(x-1)}$ and $g(x)=\tfrac{1}{(x-1)^2}$ have asymptotes at $x=1$ and $y=0.$ What is the most obvious difference between these two functions?"
@@ -1204,4 +1212,6 @@ $\lim_{x\to1^-}f(x)=-\infty$ and $\lim_{x\to1^-}g(x)=-\infty$
 $\lim_{x\to1^-}f(x)=-\infty$ and $\lim_{x\to1^-}g(x)=\infty$
 {{< /multiplechoice >}}
 
-<small>This section is adapted from [Calculus Volume 1, Section 4.6: Limits at Infinity and Asymptotes](https://openstax.org/books/calculus-volume-1/pages/4-6-limits-at-infinity-and-asymptotes) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec on the source window and drawn in one colour, the source's coloured asymptotes dashed and its guide lines (the lines at $L\pm\varepsilon$ and $M$ and the segments at $N$) solid; the generic curves (the two-panel horizontal-asymptote figure and the two formal-definition figures) are fitted to formulas read off the source art, and the two-panel figure is set as two graphs under one caption. Cross-references to numbered figures, tables, examples, and earlier chapters are reworded to point to them in place. In the transcendental end-behavior example, the limit the source writes as $\lim_{x\to\infty}f(x)=\tfrac{2}{7}$ reads $\lim_{x\to-\infty}f(x)=\tfrac{2}{7},$ as the sentence's own argument gives, and “the graph of approaches” reads “the graph of $f$ approaches”; in the rational-function sketch the interval the source prints as $(-1,-1)$ in the text and the concavity table reads $(-1,1);$ each correction is noted on the page. A stray backtick before three intervals, $(-\infty,\infty)$ twice and $(0,\infty)$ once, is dropped, a stray period after $f''(x)$ in the rational-function sketch's concavity step is dropped, and a product the power-function example's source sets with a period is set with $\cdot.$ Each checkpoint is an interactive component: a proof's choice of $N$ is asked as the smallest $N$ that works; limits are asked one at a time, an infinite limit entered as $\infty$ or $-\infty$; a horizontal or oblique asymptote is asked as its equation; the checkpoint whose answer is $\pm\sqrt{3}$ asks only the limit its question names, as $x\to\infty,$ keyed $\sqrt{3},$ with a source note; the checkpoint hint that writes $x\to\infty$ under both limits of $e^x$ reads $x\to-\infty$ under the second, with a source note; the two sketch checkpoints are each one multiple choice among three graphs; the cusp checkpoint asks the cusp as a point and its end behavior as the limit as $x\to\pm\infty;$ and the hints that give a checkpoint's result are rewritten to give the method. Selected end-of-section exercises are adapted into interactive practice: vertical asymptotes read off a graph are asked as their equations; each yes-or-no exercise asks only for the verdict, not the justification; the horizontal and the vertical asymptotes of each function in the asymptote set are each one multiple choice ending in “none”; the [T] exercises are asked for the actual asymptote or limit, without the calculator estimate, and the one keyed $y=3$ for a limit is keyed $3;$ a stray period after $Q(x)$ is dropped; and the two conceptual exercises are each one multiple choice. Two questions are added by the adapter: the oblique asymptote of $f(x)=\tfrac{x^2+3x}{x-1},$ and whether $f(x)=\tfrac{x^3+2}{x-1}$ has an oblique asymptote. The exercises keyed “Answers will vary” and the sketch exercises are not used.</small>
+---
+
+<small>This section is adapted from [Calculus Volume 1, Section 4.6: Limits at Infinity and Asymptotes](https://openstax.org/books/calculus-volume-1/pages/4-6-limits-at-infinity-and-asymptotes) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec on the source window and drawn in one color, the source's colored asymptotes dashed and its guide lines (the lines at $L\pm\varepsilon$ and $M$ and the segments at $N$) solid; the generic curves (the two-panel horizontal-asymptote figure and the two formal-definition figures) are fitted to formulas read off the source art, and the two-panel figure is set as two graphs under one caption. Cross-references to numbered figures, tables, examples, and earlier chapters are reworded to point to them in place. In the transcendental end-behavior example, the limit the source writes as $\lim_{x\to\infty}f(x)=\tfrac{2}{7}$ reads $\lim_{x\to-\infty}f(x)=\tfrac{2}{7},$ as the sentence's own argument gives, and “the graph of approaches” reads “the graph of $f$ approaches”; in the rational-function sketch the interval the source prints as $(-1,-1)$ in the text and the concavity table reads $(-1,1);$ each correction is noted on the page. Four more claims are corrected, each with a note at the place: the inequalities for $\tfrac{\sin x}{x}$ are stated for $x>0,$ with the reversal for $x<0;$ the caption of the graph of $x^3$ gives a limit at each end; the graph with a cusp is called concave down on each side of the cusp, not everywhere; and the exercise on $\tfrac{P(x)}{Q(x)}$ says that the polynomials have no common factor. The reference for vertical asymptotes points to the section that defines them, the limit of $x^2+10x+25$ is written with parentheses, and small slips of grammar and punctuation are corrected. A stray backtick before three intervals, $(-\infty,\infty)$ twice and $(0,\infty)$ once, is dropped, a stray period after $f''(x)$ in the rational-function sketch's concavity step is dropped, and a product the power-function example's source sets with a period is set with $\cdot.$ Each checkpoint is an interactive component: a proof's choice of $N$ is asked as the smallest $N$ that works; limits are asked one at a time, an infinite limit entered as $\infty$ or $-\infty$; a horizontal or oblique asymptote is asked as its equation; the checkpoint whose answer is $\pm\sqrt{3}$ asks only the limit its question names, as $x\to\infty,$ keyed $\sqrt{3},$ with a source note; the checkpoint hint that writes $x\to\infty$ under both limits of $e^x$ reads $x\to-\infty$ under the second, with a source note; the two sketch checkpoints are each one multiple choice among three graphs; the cusp checkpoint asks the cusp as a point and its end behavior as the limit as $x\to\pm\infty;$ and the hints that give a checkpoint's result are rewritten to give the method. Selected end-of-section exercises are adapted into interactive practice: vertical asymptotes read off a graph are asked as their equations; each yes-or-no exercise asks only for the verdict, not the justification; the horizontal and the vertical asymptotes of each function in the asymptote set are each one multiple choice ending in “none”; the [T] exercises are asked for the asymptote or limit itself, without the calculator estimate, and the one keyed $y=3$ for a limit is keyed $3;$ a stray period after $Q(x)$ is dropped; and the two conceptual exercises are each one multiple choice. Two questions are added by the adapter: the oblique asymptote of $f(x)=\tfrac{x^2+3x}{x-1},$ and whether $f(x)=\tfrac{x^3+2}{x-1}$ has an oblique asymptote. The exercises keyed “Answers will vary” and the sketch exercises are not used.</small>

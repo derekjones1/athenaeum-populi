@@ -87,7 +87,7 @@ Now let’s apply this strategy to maximize the volume of an open-top box given 
 
 ### Example: Maximizing the Volume of a Box
 
-An open-top box is to be made from a $24$ in. by $36$ in. piece of cardboard by removing a square from each corner of the box and folding up the flaps on each side. What size square should be cut out of each corner to get a box with the maximum volume?
+An open-top box is to be made from a $24$ in. by $36$ in. piece of cardboard by removing a square from each corner of the cardboard and folding up the flaps on each side. What size square should be cut out of each corner to get a box with the maximum volume?
 
 **Solution**
 
@@ -212,7 +212,9 @@ Therefore, the possibilities for critical points are
 
 $$x=6\pm\tfrac{6}{\sqrt{55}}.$$
 
-Since $x=6+6/\sqrt{55}$ is not in the domain, it is not a possibility for a critical point. On the other hand, $x=6-6/\sqrt{55}$ is in the domain. Since we squared both sides of the equation $3\sqrt{(6-x)^2+4}=8(6-x)$ to arrive at the possible critical points, it remains to verify that $x=6-6/\sqrt{55}$ satisfies that equation. Since $x=6-6/\sqrt{55}$ does satisfy that equation, we conclude that $x=6-6/\sqrt{55}$ is a critical point, and it is the only one. To justify that the time is minimized for this value of $x,$ we just need to check the values of $T(x)$ at the endpoints $x=0$ and $x=6,$ and compare them with the value of $T(x)$ at the critical point $x=6-6/\sqrt{55}.$ We find that $T(0)\approx2.108\text{ h}$ and $T(6)\approx1.417\text{ h},$ whereas $T(6-6/\sqrt{55})\approx1.368\text{ h}.$ Therefore, we conclude that $T$ has a local minimum at $x\approx5.19$ mi.
+Since $x=6+6/\sqrt{55}$ is not in the domain, it is not a possibility for a critical point. On the other hand, $x=6-6/\sqrt{55}$ is in the domain. Since we squared both sides of the equation $3\sqrt{(6-x)^2+4}=8(6-x)$ to arrive at the possible critical points, it remains to verify that $x=6-6/\sqrt{55}$ satisfies that equation. Since $x=6-6/\sqrt{55}$ does satisfy that equation, we conclude that $x=6-6/\sqrt{55}$ is a critical point, and it is the only one. To justify that the time is minimized for this value of $x,$ we just need to check the values of $T(x)$ at the endpoints $x=0$ and $x=6,$ and compare them with the value of $T(x)$ at the critical point $x=6-6/\sqrt{55}.$ We find that $T(0)\approx2.108\text{ h}$ and $T(6)\approx1.417\text{ h},$ whereas $T(6-6/\sqrt{55})\approx1.368\text{ h}.$ Therefore, we conclude that $T$ has an absolute minimum at $x\approx5.19$ mi.
+
+*Source note:* the source says “a local minimum” here; comparing the value at the critical point with the values at both endpoints shows an absolute minimum over $[0,6].$
 
 {{< fillin
   question="Suppose the island is $1$ mi from shore, and the distance from the cabin to the point on the shore closest to the island is $15\text{ mi}.$ Suppose a visitor swims at the rate of $2.5\text{ mph}$ and runs at a rate of $6\text{ mph}.$ Let $x$ denote the distance the visitor will run before swimming, and find a function for the time it takes the visitor to get from the cabin to the island. Enter the time $T(x),$ in hours, as a function of $x.$"
@@ -270,7 +272,7 @@ What should the dimensions of the rectangle be to maximize its area? What is the
 Step 1: For a rectangle to be inscribed in the ellipse, the sides of the rectangle must be parallel to the axes. Let $L$ be the length of the rectangle and $W$ be its width. Let $A$ be the area of the rectangle.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The ellipse x²/4 + y² = 1, crossing the x-axis at −2 and 2 and the y-axis at −1 and 1. A rectangle with sides parallel to the axes is inscribed in it, its four corners on the ellipse; the corner in the first quadrant is a dot labeled (x, y). The top side of the rectangle is labeled L and its right side W.","xMin":-2.5,"xMax":2.6,"yMin":-1.5,"yMax":1.5,"unit":82,"grid":false,"tickLabels":true,"xTickStep":1,"yTickStep":1,"xTickOffset":20,"xMarks":[{"at":-2.3333},{"at":-1.6667},{"at":-1.3333},{"at":-0.6667},{"at":-0.3333},{"at":0.3333},{"at":0.6667},{"at":1.3333},{"at":1.6667},{"at":2.3333}],"yMarks":[{"at":-1.3333},{"at":-0.6667},{"at":-0.3333},{"at":0.3333},{"at":0.6667},{"at":1.3333}],"circles":[{"at":[0,0],"rx":2,"ry":1}],"polylines":[{"through":[[1.5,0.6614],[-1.5,0.6614],[-1.5,-0.6614],[1.5,-0.6614],[1.5,0.6614]]}],"points":[{"at":[1.5,0.6614],"label":"(\\mathit{x}, \\mathit{y})","labelSide":"ne"}],"texts":[{"at":[-0.2,0.7614],"text":"L","italic":true,"anchor":"end"},{"at":[1.38,0.33],"text":"W","italic":true,"anchor":"end"},{"at":[0.55,1.2],"text":"x²/4 + y² = 1","italic":true,"anchor":"start"}]}
+{"ariaLabel":"The ellipse x²/4 + y² = 1, crossing the x-axis at −2 and 2 and the y-axis at −1 and 1. A rectangle with sides parallel to the axes is inscribed in it, its four corners on the ellipse; the corner in the first quadrant is a dot labeled (x, y). The top side of the rectangle is labeled L and its right side W.","xMin":-2.5,"xMax":2.6,"yMin":-1.5,"yMax":1.5,"unit":82,"grid":false,"tickLabels":true,"xTickStep":1,"yTickStep":1,"xTickSides":[{"at":2,"side":"se"},{"at":-2,"side":"sw"}],"yTickSides":[{"at":1,"side":"nw"},{"at":-1,"side":"sw"}],"xMarks":[{"at":-2.3333},{"at":-1.6667},{"at":-1.3333},{"at":-0.6667},{"at":-0.3333},{"at":0.3333},{"at":0.6667},{"at":1.3333},{"at":1.6667},{"at":2.3333}],"yMarks":[{"at":-1.3333},{"at":-0.6667},{"at":-0.3333},{"at":0.3333},{"at":0.6667},{"at":1.3333}],"circles":[{"at":[0,0],"rx":2,"ry":1}],"polylines":[{"through":[[1.5,0.6614],[-1.5,0.6614],[-1.5,-0.6614],[1.5,-0.6614],[1.5,0.6614]]}],"points":[{"at":[1.5,0.6614],"label":"(\\mathit{x}, \\mathit{y})","labelSide":"ne"}],"texts":[{"at":[-0.2,0.7614],"text":"L","italic":true,"anchor":"end"},{"at":[1.38,0.33],"text":"W","italic":true,"anchor":"end"},{"at":[0.55,1.2],"text":"x²/4 + y² = 1","italic":true,"anchor":"start"}]}
 {{< /apfigure >}}
 
 *We want to maximize the area of a rectangle inscribed in an ellipse.*
@@ -330,7 +332,7 @@ Therefore, the dimensions of the rectangle are $L=2x=2\sqrt{2}$ and $W=2y=\tfrac
 
 In the previous examples, we considered functions on closed, bounded domains. Consequently, by the extreme value theorem, we were guaranteed that the functions had absolute extrema. Let’s now consider functions for which the domain is neither closed nor bounded.
 
-Many functions still have at least one absolute extrema, even if the domain is not closed or the domain is unbounded. For example, the function $f(x)=x^2+4$ over $(-\infty,\infty)$ has an absolute minimum of $4$ at $x=0.$ Therefore, we can still consider functions over unbounded domains or open intervals and determine whether they have any absolute extrema. In the next example, we try to minimize a function over an unbounded domain. We will see that, although the domain of consideration is $(0,\infty),$ the function has an absolute minimum.
+Many functions still have at least one absolute extremum, even if the domain is not closed or the domain is unbounded. For example, the function $f(x)=x^2+4$ over $(-\infty,\infty)$ has an absolute minimum of $4$ at $x=0.$ Therefore, we can still consider functions over unbounded domains or open intervals and determine whether they have any absolute extrema. In the next example, we try to minimize a function over an unbounded domain. We will see that, although the domain of consideration is $(0,\infty),$ the function has an absolute minimum.
 
 In the following example, we look at constructing a box of least surface area with a prescribed volume. It is not difficult to show that for a closed-top box, by symmetry, among all boxes with a specified volume, a cube will have the smallest surface area. Consequently, we consider the modified problem of determining which open-topped box with a specified volume has the smallest surface area.
 
@@ -375,7 +377,7 @@ Therefore, $S'(x)=0$ when $2x=\tfrac{864}{x^2}.$ Solving this equation for $x,$ 
 $$S(6\sqrt[3]{2})=\tfrac{864}{6\sqrt[3]{2}}+(6\sqrt[3]{2})^2=108\sqrt[3]{4}\text{ in.}^2$$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of S(x) = 864/x + x² for x > 0: the curve falls steeply from a height of about 600 near x = 1.45 to its lowest point near (7.6, 171), then rises to a height of about 600 near x = 23.7. A dashed horizontal line runs at the height of the lowest point, above the text “Minimum surface area of 108 times the cube root of 4 square inches when x = 6 times the cube root of 2 inches.” The x-axis is numbered from 5 to 25 by fives and the vertical axis from 100 to 600 by hundreds.","xMin":0,"xMax":28,"yMin":0,"yMax":620,"xUnit":13,"yUnit":0.32,"grid":false,"tickLabels":true,"xTickStep":5,"yTickStep":100,"yLabel":"S(x)","rationals":[{"num":[864,0,0,1],"den":[0,1],"from":1.448,"to":23.74,"arrows":false}],"segments":[{"from":[0,171.44],"to":[28,171.44],"dashed":true}],"texts":[{"at":[13.5,120],"text":"Minimum surface area of 108∛4 square inches","anchor":"middle"},{"at":[13.5,80],"text":"when \\mathit{x} = 6∛2 inches","anchor":"middle"},{"at":[12,560],"text":"S(x) = 864/x + x²","italic":true,"anchor":"start"}]}
+{"ariaLabel":"The graph of S(x) = 864/x + x² for x > 0: the curve falls steeply from a height of about 600 near x = 1.45 to its lowest point near (7.6, 171), then rises to a height of about 600 near x = 23.7. A dashed horizontal line runs at the height of the lowest point, above the text “Minimum surface area of 108 times the cube root of 4 square inches when x = 6 times the cube root of 2 inches.” The x-axis is numbered from 5 to 25 by fives and the vertical axis from 100 to 600 by hundreds.","xMin":0,"xMax":28,"yMin":0,"yMax":620,"xUnit":13,"yUnit":0.32,"grid":false,"tickLabels":true,"xTickStep":5,"yTickStep":100,"yLabel":"S(x)","rationals":[{"num":[864,0,0,1],"den":[0,1],"from":1.448,"to":23.74,"arrows":false}],"segments":[{"from":[0,171.44],"to":[28,171.44],"dashed":true}],"texts":[{"at":[13.5,120],"text":"Minimum surface area of 108 ∛4 square inches","anchor":"middle"},{"at":[13.5,60],"text":"when \\mathit{x} = 6 ∛2 inches","anchor":"middle"},{"at":[12,560],"text":"S(x) = 864/x + x²","italic":true,"anchor":"start"}]}
 {{< /apfigure >}}
 
 *We can use a graph to determine the dimensions of a box of the given volume and the minimum surface area.*
@@ -432,7 +434,7 @@ false
   answer="1"
   answerForm="decimal-or-fraction"
   answerDisplay="$1$"
-  hint="Write the sum as a function of the number, find its critical points for positive values, and compare with the neighbouring integers."
+  hint="Write the sum as a function of the number, find its critical points for positive values, and compare with the neighboring integers."
 >}}
 
 {{< fillin
@@ -485,6 +487,7 @@ false
 {{< fillin
   question="A truck uses gas as $g(v)=av+\tfrac{b}{v},$ where $v$ represents the speed of the truck and $g$ represents the gallons of fuel per mile. Assuming $a$ and $b$ are positive, at what speed is fuel consumption minimized? Enter the speed in terms of $a$ and $b.$"
   answer="\sqrt{\frac{b}{a}}"
+  accept="\frac{\sqrt{ab}}{a}"
   answerDisplay="$v=\sqrt{\tfrac{b}{a}}$"
   hint="Set $g'(v)=0$ and solve for the positive speed $v.$"
 >}}
@@ -498,7 +501,7 @@ false
 >}}
 
 {{< fillin
-  question="Consider a pizzeria that sell pizzas for a revenue of $R(x)=ax$ and costs $C(x)=b+cx+dx^2,$ where $x$ represents the number of pizzas; $a>c.$ Assume that $R(x)=10x$ and $C(x)=2x+x^2.$ How many pizzas sold maximizes the profit?"
+  question="Consider a pizzeria that sells pizzas for a revenue of $R(x)=ax$ and costs $C(x)=b+cx+dx^2,$ where $x$ represents the number of pizzas; $a>c.$ Assume that $R(x)=10x$ and $C(x)=2x+x^2.$ How many pizzas sold maximizes the profit?"
   answer="4"
   answerForm="decimal-or-fraction"
   answerDisplay="$4$"
@@ -532,7 +535,7 @@ For the following exercises, draw the given optimization problem and solve.
 >}}
 
 {{< fillin
-  question="Find the dimensions of the closed cylinder volume $V=16\pi$ that has the least amount of surface area. Enter the radius $r.$"
+  question="Find the dimensions of the closed cylinder of volume $V=16\pi$ that has the least amount of surface area. Enter the radius $r.$"
   answer="2"
   answerForm="decimal-or-fraction"
   answerDisplay="$r=2$"
@@ -540,7 +543,7 @@ For the following exercises, draw the given optimization problem and solve.
 >}}
 
 {{< fillin
-  question="Find the dimensions of the closed cylinder volume $V=16\pi$ that has the least amount of surface area. Enter the height $h.$"
+  question="Find the dimensions of the closed cylinder of volume $V=16\pi$ that has the least amount of surface area. Enter the height $h.$"
   answer="4"
   answerForm="decimal-or-fraction"
   answerDisplay="$h=4$"
@@ -565,7 +568,7 @@ For the following exercises, consider the points on the given graphs. Use a calc
   hint="Minimize the square of the distance from $(2,0)$ to the point $(x,x^2);$ the critical point solves a cubic equation, which a calculator can solve."
 >}}
 
-For the following exercises, write an equation that models each related-rates situation. Do not solve.
+For the following exercises, write a function that models each optimization situation. Do not solve.
 
 {{< fillin
   question="You are constructing a box for your cat to sleep in. The plush material for the square bottom of the box costs \$5/ft² and the material for the sides costs \$2/ft². You need a box with volume $4\text{ ft}^3.$ Find the dimensions of the box that minimize cost. Use $x$ to represent the length of the side of the box. Enter the cost $C(x),$ in dollars, as a function of $x.$"
@@ -580,6 +583,8 @@ For the following exercises, write an equation that models each related-rates si
   answerDisplay="$P(x)=(50-x)(800+25x-50)$"
   hint="Multiply the number of apartments rented by the profit each one brings: its rent minus its maintenance cost."
 >}}
+
+*Source note:* the source’s instruction for the two exercises above asks for an equation that models each “related-rates situation”; both are optimization problems, and each asks for a function.
 
 For the following exercises, consider two nonnegative numbers $x$ and $y$ such that $x+y=10.$ Maximize and minimize the quantities.
 
@@ -620,4 +625,4 @@ For the following problems, consider a lifeguard at a circular pool with diamete
 
 ---
 
-<small>This section is adapted from [Calculus Volume 1, Section 4.7: Applied Optimization Problems](https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph and diagram is redrawn in one colour, graphs on the source window. The garden is drawn as a rectangle with the rock wall as a shaded strip, its plants and stones not drawn; the cabin, the island, and the beach are drawn as dots, segments, and word labels, the scenery not drawn; the shading of the pool in the lifeguard exercises is not drawn, and the hallway is drawn to scale. The box folded from the cardboard is drawn to scale for a square of side 4 in., and the open-top box with a square base is drawn with its open top shaded. Four-digit numbers are written with a thousands separator, in the figures too, and the revenue graph’s text writes its amounts in dollars as words. Cross-references to numbered examples, figures, and equations are reworded to point to them in place, and equation numbers are dropped. A period missing after “the critical point is $p=100$” is supplied; the hint of the checkpoint on the rectangle inscribed in the unit circle says rectangle where the source says square; and the caption of the surface-area graph reads “a box of the given volume” where the source has “a box of given the volume.” Each checkpoint is an interactive component, the unit named in its question; the two checkpoints that ask for a function and its domain of consideration ask for each separately, the domain as a closed interval. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped: the explanation exercise is a self-check; the suitcase exercise grades the height, not the show-that step; each pen’s dimensions are entered as two numbers, and the cylinder’s radius and height as two answers; the second pulse exercise carries the setup of the exercise before it in its own question; the maxima and minima of $xy$ and $y-\tfrac{1}{x}$ are asked as one choice among complete descriptions; one true-or-false item, on $C(x)=2x+\tfrac{50}{x},$ is written for this page; the limousine, pizzeria, and wire exercises carry their set’s data in their own questions; the hallway, limousine, and closest-point exercises carry rounding instructions; the set on two nonnegative numbers with $x+y=10$ (two exercises) and the lifeguard set (one exercise with its figure) stand, in that order, after the other exercises, and the truck exercise, printed after the lifeguard set but using none of its data, stands in source order before the limousine exercise; the drawings asked for in the cylinder and rectangle exercises are not graded; the cat-box exercise asks for the cost function the source answers with; and the apartment exercise asks for the profit function the source answers with, naming its variable $x$ as the number of \$25 increases in rent.</small>
+<small>This section is adapted from [Calculus Volume 1, Section 4.7: Applied Optimization Problems](https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph and diagram is redrawn in one color, graphs on the source window. The garden is drawn as a rectangle with the rock wall as a shaded strip, its plants and stones not drawn; the cabin, the island, and the beach are drawn as dots, segments, and word labels, the scenery not drawn; the shading of the pool in the lifeguard exercises is not drawn, and the hallway is drawn to scale. The box folded from the cardboard is drawn to scale for a square of side 4 in., and the open-top box with a square base is drawn with its open top shaded. Four-digit numbers are written with a thousands separator, in the figures too, and the revenue graph’s text writes its amounts in dollars as words. Cross-references to numbered examples, figures, and equations are reworded to point to them in place, and equation numbers are dropped. A period missing after “the critical point is $p=100$” is supplied; the hint of the checkpoint on the rectangle inscribed in the unit circle says rectangle where the source says square; and the caption of the surface-area graph reads “a box of the given volume” where the source has “a box of given the volume.” The visitor’s travel time is said to have an absolute minimum where the source says local, and the instruction for the cat-box and apartment exercises asks for a function that models an optimization situation where the source asks for an equation that models a related-rates situation, each with a note at the place; the squares are cut from the corners of the cardboard, not of the box, and small slips of grammar are corrected. Each checkpoint is an interactive component, the unit named in its question; the two checkpoints that ask for a function and its domain of consideration ask for each separately, the domain as a closed interval. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped: the explanation exercise is a self-check; the suitcase exercise grades the height, not the show-that step; each pen’s dimensions are entered as two numbers, and the cylinder’s radius and height as two answers; the second pulse exercise carries the setup of the exercise before it in its own question; the maxima and minima of $xy$ and $y-\tfrac{1}{x}$ are asked as one choice among complete descriptions; one true-or-false item, on $C(x)=2x+\tfrac{50}{x},$ is written for this page; the limousine, pizzeria, and wire exercises carry their set’s data in their own questions; the hallway, limousine, and closest-point exercises carry rounding instructions; the set on two nonnegative numbers with $x+y=10$ (two exercises) and the lifeguard set (one exercise with its figure) stand, in that order, after the other exercises, and the truck exercise, printed after the lifeguard set but using none of its data, stands in source order before the limousine exercise; the drawings asked for in the cylinder and rectangle exercises are not graded; the cat-box exercise asks for the cost function the source answers with; and the apartment exercise asks for the profit function the source answers with, naming its variable $x$ as the number of \$25 increases in rent.</small>

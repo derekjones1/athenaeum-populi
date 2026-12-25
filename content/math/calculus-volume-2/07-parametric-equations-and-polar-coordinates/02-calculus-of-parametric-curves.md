@@ -266,7 +266,7 @@ $$\tfrac{d^2y}{dx^2}=\tfrac{(d/dt)(dy/dx)}{dx/dt}=\tfrac{(d/dt)(1/t)}{2t}=\tfrac
 Now that we have seen how to calculate the derivative of a plane curve, the next question is this: How do we find the area under a curve defined parametrically? Recall the cycloid defined by the equations $x(t)=t-\sin t,$ $y(t)=1-\cos t.$ Suppose we want to find the area of the shaded region in the following graph.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Arches of a cycloid above the x-axis from x = −3π to 3π. Each arch is 2 units high, and the arches meet the x-axis in cusps at −2π, 0, and 2π. The arch from 0 to 2π is shaded.","xMin":-10,"xMax":10,"yMin":-5.3,"yMax":8.2,"unit":28,"grid":false,"tickLabels":true,"xTickFormat":"pi","xTickStep":0.5,"yTickStep":3,"yMarks":[{"at":-4.5},{"at":-1.5},{"at":1.5},{"at":4.5},{"at":7.5}],"parametric":[{"x":"t-sin(t)","y":"1-cos(t)","from":"-3pi","to":"3pi"}],"areas":[{"parametric":{"x":"t-sin(t)","y":"1-cos(t)","from":0,"to":"2pi"}}],"texts":[{"at":[2.4,6.0],"text":"x(t) = t - sin t","italic":true},{"at":[2.4,5.05],"text":"y(t) = 1 - cos t","italic":true}]}
+{"ariaLabel":"Arches of a cycloid above the x-axis from x = −3π to 3π. Each arch is 2 units high, and the arches meet the x-axis in cusps at −2π, 0, and 2π. The arch from 0 to 2π is shaded.","xMin":-10,"xMax":10,"yMin":-5.3,"yMax":8.2,"unit":28,"grid":false,"tickLabels":true,"xTickFormat":"pi","xTickStep":0.5,"xBareTicks":[-2.5,-1.5,-0.5,0.5,1.5,2.5],"yTickStep":3,"yMarks":[{"at":-4.5},{"at":-1.5},{"at":1.5},{"at":4.5},{"at":7.5}],"parametric":[{"x":"t-sin(t)","y":"1-cos(t)","from":"-3pi","to":"3pi"}],"areas":[{"parametric":{"x":"t-sin(t)","y":"1-cos(t)","from":0,"to":"2pi"}}],"texts":[{"at":[2.4,6.0],"text":"x(t) = t - sin t","italic":true},{"at":[2.4,5.05],"text":"y(t) = 1 - cos t","italic":true}]}
 {{< /apfigure >}}
 
 *Graph of a cycloid with the arch over $[0,2\pi]$ highlighted.*
@@ -354,7 +354,7 @@ $$
 In addition to finding the area under a parametric curve, we sometimes need to find the arc length of a parametric curve. In the case of a line segment, arc length is the same as the distance between the endpoints. If a particle travels from point $A$ to point $B$ along a curve, then the distance that particle travels is the arc length. To develop a formula for arc length, we start with an approximation by line segments as shown in the following graph.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"An arch-shaped curve in the first quadrant from a point A up to a high point and down to a point B at the same height as A. Five points are marked along it, A and B among them, equally spaced from left to right.","xMin":-1.5,"xMax":6.5,"yMin":-1.5,"yMax":5.5,"unit":32,"grid":false,"tickLabels":false,"quadratics":[{"a":-0.2,"b":1.2,"c":1.2,"from":1,"to":5,"arrows":false}],"points":[{"at":[1,2.2],"label":"\\mathit{A}","labelSide":"nw"},{"at":[2,2.8]},{"at":[3,3]},{"at":[4,2.8]},{"at":[5,2.2],"label":"\\mathit{B}","labelSide":"ne"}]}
+{"ariaLabel":"An arch-shaped curve in the first quadrant from a point A up to a high point and down to a point B at the same height as A. Five points are marked along it, A and B among them, equally spaced from left to right and joined by four line segments that run just under the curve.","xMin":-1.5,"xMax":6.5,"yMin":-1.5,"yMax":5.5,"unit":32,"grid":false,"tickLabels":false,"quadratics":[{"a":-0.8,"b":4.8,"c":-3,"from":1,"to":5,"arrows":false}],"segments":[{"from":[1,1],"to":[2,3.4]},{"from":[2,3.4],"to":[3,4.2]},{"from":[3,4.2],"to":[4,3.4]},{"from":[4,3.4],"to":[5,1]}],"points":[{"at":[1,1],"label":"\\mathit{A}","labelSide":"nw"},{"at":[2,3.4]},{"at":[3,4.2]},{"at":[4,3.4]},{"at":[5,1],"label":"\\mathit{B}","labelSide":"ne"}]}
 {{< /apfigure >}}
 
 *Approximation of a curve by line segments.*
@@ -367,7 +367,9 @@ $$
 
 Then add these up. We let $s$ denote the exact arc length and $s_n$ denote the approximation by $n$ line segments:
 
-$$s\approx\sum_{k=1}^{n}s_k=\sum_{k=1}^{n}\sqrt{(x(t_k)-x(t_{k-1}))^2+(y(t_k)-y(t_{k-1}))^2}.$$
+$$s\approx s_n=\sum_{k=1}^{n}d_k=\sum_{k=1}^{n}\sqrt{(x(t_k)-x(t_{k-1}))^2+(y(t_k)-y(t_{k-1}))^2}.$$
+
+*Source note:* the source writes $s_k$ for the length of the $k$th segment in this sum and in the two derivations below, although $s_n$ is the total of all the lengths. The lengths are $d_k$ here, as in the display before this one.
 
 If we assume that $x(t)$ and $y(t)$ are differentiable functions of $t,$ then [the Mean Value Theorem](/math/calculus-volume-1/04-applications-of-derivatives/04-the-mean-value-theorem/) applies, so in each subinterval $[t_{k-1},t_k]$ there exist $\hat{t}_k$ and $\tilde{t}_k$ such that
 
@@ -378,13 +380,13 @@ $$
 Therefore the approximation of $s$ becomes
 
 $$
-\begin{aligned}s&\approx\sum_{k=1}^{n}s_k\\[4pt]&=\sum_{k=1}^{n}\sqrt{(x'(\hat{t}_k)\Delta t)^2+(y'(\tilde{t}_k)\Delta t)^2}\\[4pt]&=\sum_{k=1}^{n}\sqrt{(x'(\hat{t}_k))^2(\Delta t)^2+(y'(\tilde{t}_k))^2(\Delta t)^2}\\[4pt]&=\left(\sum_{k=1}^{n}\sqrt{(x'(\hat{t}_k))^2+(y'(\tilde{t}_k))^2}\right)\Delta t.\end{aligned}
+\begin{aligned}s&\approx\sum_{k=1}^{n}d_k\\[4pt]&=\sum_{k=1}^{n}\sqrt{(x'(\hat{t}_k)\Delta t)^2+(y'(\tilde{t}_k)\Delta t)^2}\\[4pt]&=\sum_{k=1}^{n}\sqrt{(x'(\hat{t}_k))^2(\Delta t)^2+(y'(\tilde{t}_k))^2(\Delta t)^2}\\[4pt]&=\left(\sum_{k=1}^{n}\sqrt{(x'(\hat{t}_k))^2+(y'(\tilde{t}_k))^2}\right)\Delta t.\end{aligned}
 $$
 
 This is a Riemann sum that approximates the arc length over a partition of the interval $[a,b].$ If we further assume that the derivatives are continuous and let the number of points in the partition increase without bound, the approximation approaches the exact arc length. This gives
 
 $$
-\begin{aligned}s&=\lim_{n\to\infty}\sum_{k=1}^{n}s_k\\[4pt]&=\lim_{n\to\infty}\left(\sum_{k=1}^{n}\sqrt{(x'(\hat{t}_k))^2+(y'(\tilde{t}_k))^2}\right)\Delta t\\[4pt]&=\int_a^b\sqrt{(x'(t))^2+(y'(t))^2}\,dt.\end{aligned}
+\begin{aligned}s&=\lim_{n\to\infty}\sum_{k=1}^{n}d_k\\[4pt]&=\lim_{n\to\infty}\left(\sum_{k=1}^{n}\sqrt{(x'(\hat{t}_k))^2+(y'(\tilde{t}_k))^2}\right)\Delta t\\[4pt]&=\int_a^b\sqrt{(x'(t))^2+(y'(t))^2}\,dt.\end{aligned}
 $$
 
 When taking the limit, the values of $\hat{t}_k$ and $\tilde{t}_k$ are both contained within the same ever-shrinking interval of width $\Delta t,$ so they must converge to the same value.
@@ -466,13 +468,13 @@ $$\int\sqrt{a^2+u^2}\,du=\tfrac{u}{2}\sqrt{a^2+u^2}+\tfrac{a^2}{2}\ln\left|u+\sq
 We set $a=140$ and $u=-32v+2.$ This gives $du=-32\,dv,$ so $dv=-\tfrac{1}{32}du.$ Therefore
 
 $$
-\begin{aligned}\int\sqrt{140^2+(-32v+2)^2}\,dv&=-\tfrac{1}{32}\int\sqrt{a^2+u^2}\,du\\[4pt]&=-\tfrac{1}{32}\left[\begin{array}{l}\tfrac{(-32v+2)}{2}\sqrt{140^2+(-32v+2)^2}\\[4pt]+\tfrac{140^2}{2}\ln\left|(-32v+2)+\sqrt{140^2+(-32v+2)^2}\right|\end{array}\right]+C\end{aligned}
+\begin{aligned}&\int\sqrt{140^2+(-32v+2)^2}\,dv\\[4pt]&\quad=-\tfrac{1}{32}\int\sqrt{a^2+u^2}\,du\\[4pt]&\quad=-\tfrac{1}{32}\left[\begin{array}{l}\tfrac{(-32v+2)}{2}\sqrt{140^2+(-32v+2)^2}\\[4pt]+\tfrac{140^2}{2}\ln\left|(-32v+2)+\sqrt{140^2+(-32v+2)^2}\right|\end{array}\right]+C\end{aligned}
 $$
 
 and
 
 $$
-\begin{aligned}s(t)&=-\tfrac{1}{32}\left[\tfrac{(-32t+2)}{2}\sqrt{140^2+(-32t+2)^2}+\tfrac{140^2}{2}\ln\left|(-32t+2)+\sqrt{140^2+(-32t+2)^2}\right|\right]\\[4pt]&\quad+\tfrac{1}{32}\left[\sqrt{140^2+2^2}+\tfrac{140^2}{2}\ln\left|2+\sqrt{140^2+2^2}\right|\right]\\[4pt]&=\left(\tfrac{t}{2}-\tfrac{1}{32}\right)\sqrt{1{,}024t^2-128t+19{,}604}-\tfrac{1{,}225}{4}\ln\left|(-32t+2)+\sqrt{1{,}024t^2-128t+19{,}604}\right|\\[4pt]&\quad+\tfrac{\sqrt{19{,}604}}{32}+\tfrac{1{,}225}{4}\ln\left(2+\sqrt{19{,}604}\right).\end{aligned}
+\begin{aligned}s(t)&=-\tfrac{1}{32}\left[\begin{array}{l}\tfrac{(-32t+2)}{2}\sqrt{140^2+(-32t+2)^2}\\[4pt]+\tfrac{140^2}{2}\ln\left|(-32t+2)+\sqrt{140^2+(-32t+2)^2}\right|\end{array}\right]\\[4pt]&\quad+\tfrac{1}{32}\left[\sqrt{140^2+2^2}+\tfrac{140^2}{2}\ln\left|2+\sqrt{140^2+2^2}\right|\right]\\[4pt]&=\left(\tfrac{t}{2}-\tfrac{1}{32}\right)\sqrt{1{,}024t^2-128t+19{,}604}\\[4pt]&\quad-\tfrac{1{,}225}{4}\ln\left|(-32t+2)+\sqrt{1{,}024t^2-128t+19{,}604}\right|\\[4pt]&\quad+\tfrac{\sqrt{19{,}604}}{32}+\tfrac{1{,}225}{4}\ln\left(2+\sqrt{19{,}604}\right).\end{aligned}
 $$
 
 This function represents the distance traveled by the ball as a function of time. To calculate the speed, take the derivative of this function with respect to $t.$ While this may seem like a daunting task, it is possible to obtain the answer directly from the Fundamental Theorem of Calculus:
@@ -497,7 +499,9 @@ $$s'\left(\tfrac{1}{3}\right)=2\sqrt{256\left(\tfrac{1}{3}\right)^2-32\left(\tfr
 
 *Source note:* the source prints $16\left(\tfrac{1}{3}\right)$ in place of $32\left(\tfrac{1}{3}\right)$ in this line, and so a speed of $140.34$ ft/s. The formula for $s'(t)$ above has $-32t.$
 
-This speed translates to approximately 95 mph—a major-league fastball.
+This speed translates to approximately 96 mph—a major-league fastball.
+
+*Source note:* the source prints 95 mph; $140.27$ ft/s is about $95.6$ mph.
 
 ## Surface Area Generated by a Parametric Curve
 
@@ -665,7 +669,7 @@ none
 >}}
 
 {{< fillin
-  question="For $x=\sin(2t),$ $y=2\sin t$ where $0\le t<2\pi.$ Find all values of $t$ at which a vertical tangent line exists. Enter the exact value(s), separated by commas."
+  question="For $x=\sin(2t),$ $y=2\sin t,$ where $0\le t<2\pi,$ find all values of $t$ at which a vertical tangent line exists. Enter the exact value(s), separated by commas."
   answer="\frac{\pi}{4},\frac{3\pi}{4},\frac{5\pi}{4},\frac{7\pi}{4}"
   answerMode="unordered"
   answerForm="evaluated-trig radians single-term"
@@ -760,7 +764,7 @@ none
 >}}
 
 {{< fillin
-  question="Find points on the curve at which tangent line is horizontal or vertical: $x=t(t^2-3),$ $y=3(t^2-3).$ Enter every point at which the tangent line is horizontal as an ordered pair. If there is more than one, separate them with commas."
+  question="Find points on the curve at which the tangent line is horizontal or vertical: $x=t(t^2-3),$ $y=3(t^2-3).$ Enter every point at which the tangent line is horizontal as an ordered pair. If there is more than one, separate them with commas."
   answer="(0,-9)"
   answerForm="decimal"
   answerDisplay="$(0,-9)$"
@@ -768,7 +772,7 @@ none
 >}}
 
 {{< fillin
-  question="Find points on the curve at which tangent line is horizontal or vertical: $x=t(t^2-3),$ $y=3(t^2-3).$ Enter every point at which the tangent line is vertical as an ordered pair. If there is more than one, separate them with commas."
+  question="Find points on the curve at which the tangent line is horizontal or vertical: $x=t(t^2-3),$ $y=3(t^2-3).$ Enter every point at which the tangent line is vertical as an ordered pair. If there is more than one, separate them with commas."
   answer="(2,-6),(-2,-6)"
   answerMode="unordered"
   answerForm="decimal"
@@ -885,4 +889,4 @@ neither
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 7.2: Calculus of Parametric Curves](https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The source graphs are recreated as apfigure specs, the parametric curves from the equations the text states and the three generic curves (under the rectangles, through the points from $A$ to $B,$ and along the surface of revolution) from formulas fitted to the source art; the surface is drawn as an outline with light shading. Cross-references to numbered equations, figures, and examples are reworded to name what they point to, and the references to chapter introductions and to a section on curve length now link to the sections that hold the Mean Value Theorem and the arc length and surface area formulas. The reference to Appendix A reads “a table of integrals.” In the semicircle example the source sends the reader to a red curve in the figure before it; the sentence here points to the example’s own graph and names no color. The height in two of the sums for the area under a curve, the limits on the second integral for a decreasing $x(t),$ and one coefficient and the resulting speed in the baseball example are corrected, each with a note in place. A stray space and a missing period in the derivation of the area are set right. Each checkpoint is an interactive component; the graph in the answer to the first is not drawn, that checkpoint asks for the parameter values of the critical points, and the checkpoint on the second derivative asks for the points themselves. The hints that cite a numbered equation name the formula instead, and the hint for the second derivative points to the checkpoint that found the first derivative, not to the one just before it. The answer to the hypocycloid checkpoint gives the interval on which $x(t)$ decreases as the checkpoint’s own, where the source prints a longer one. Selected end-of-section exercises are adapted into interactive practice, each with its set’s instruction in its own question, and the [T] technology marker is dropped. Slopes in the set that includes a vertical tangent, the points with a given slope, the horizontal tangents of the curve $x=\sec\theta,$ $y=\tan\theta,$ and concavity are asked as multiple choice; for concavity, no explanation is asked, and the exercise with $\ln t$ states the domain $t>0.$ The area exercise on $x=2\sin^2\theta,$ $y=2\sin^2\theta\tan\theta$ is left out, because the curve does not by itself enclose a region and the source names no other boundary. The exercises with letters say that the letters are positive constants. Instructions on the form of an answer and on rounding are added. The surface area exercise that repeats the last checkpoint is left out.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 7.2: Calculus of Parametric Curves](https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The source graphs are recreated as apfigure specs, the parametric curves from the equations the text states and the three generic curves (under the rectangles, through the points from $A$ to $B,$ and along the surface of revolution) from formulas, the first and the last fitted to the source art; the curve through the points from $A$ to $B$ is more steeply arched than the source’s, so that the line segments its caption names can be told from it; the surface is drawn as an outline with light shading. Cross-references to numbered equations, figures, and examples are reworded to name what they point to, and the references to chapter introductions and to a section on curve length now link to the sections that hold the Mean Value Theorem and the arc length and surface area formulas. The reference to Appendix A reads “a table of integrals.” In the semicircle example the source sends the reader to a red curve in the figure before it; the sentence here points to the example’s own graph and names no color. The height in two of the sums for the area under a curve, the limits on the second integral for a decreasing $x(t),$ one coefficient and the resulting speed in the baseball example, and that speed in miles per hour are corrected, and the length of one segment is written $d_k$ throughout the derivation of the arc length formula, each with a note in place. Two long formulas in the baseball example are broken over lines. A stray space and a missing period in the derivation of the area are set right, as are a sentence broken in two in one exercise and a missing “the” in the instruction for the horizontal and vertical tangent lines. Each checkpoint is an interactive component; the graph in the answer to the first is not drawn, that checkpoint asks for the parameter values of the critical points, and the checkpoint on the second derivative asks for the points themselves. The hints that cite a numbered equation name the formula instead, and the hint for the second derivative points to the checkpoint that found the first derivative, not to the one just before it. The answer to the hypocycloid checkpoint gives the interval on which $x(t)$ decreases as the checkpoint’s own, where the source prints a longer one. Selected end-of-section exercises are adapted into interactive practice, each with its set’s instruction in its own question, and the [T] technology marker is dropped. Slopes in the set that includes a vertical tangent, the points with a given slope, the horizontal tangents of the curve $x=\sec\theta,$ $y=\tan\theta,$ and concavity are asked as multiple choice; for concavity, no explanation is asked, and the exercise with $\ln t$ states the domain $t>0.$ The area exercise on $x=2\sin^2\theta,$ $y=2\sin^2\theta\tan\theta$ is left out, because the curve does not by itself enclose a region and the source names no other boundary. The exercises with letters say that the letters are positive constants. Instructions on the form of an answer and on rounding are added. The surface area exercise that repeats the last checkpoint is left out.</small>

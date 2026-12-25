@@ -26,10 +26,12 @@ This model assumes that the only force acting on the ball is gravity. Now we add
 Air resistance always acts in the direction opposite to motion. Therefore if an object is rising, air resistance acts in a downward direction. If the object is falling, air resistance acts in an upward direction (see the figure below). There is no exact relationship between the velocity of an object and the air resistance acting on it. For very small objects, air resistance is proportional to velocity; that is, the force due to air resistance is numerically equal to some constant $k$ times $v.$ For larger (e.g., baseball-sized) objects, depending on the shape, air resistance can be approximately proportional to the square of the velocity. In fact, air resistance may be proportional to $v^{1.5},$ or $v^{0.9},$ or some other power of $v.$
 
 {{< apfigure kind="figure" >}}
-{"ariaLabel":"A baseball with two vertical arrows. An arrow pointing up from above the ball is labeled Air resistance, −kv. An arrow pointing down from below the ball is labeled g = −9.8 m/sec².","unit":24,"circles":[{"at":[0,0],"r":1},{"at":[1.28,0.62],"r":1.02,"from":161.17,"to":250.52},{"at":[-1.28,-0.62],"r":1.02,"from":-18.83,"to":70.52}],"segments":[{"from":[0,1.4],"to":[0,5.3],"arrow":true},{"from":[0,-1.3],"to":[0,-5.25],"arrow":true}],"texts":[{"at":[0.4,2.85],"text":"Air resistance"},{"at":[0.4,2.1],"text":"-kv"},{"at":[0.4,-3.2],"text":"\\mathit{g} = -9.8 m/sec²"}]}
+{"ariaLabel":"A baseball with two vertical arrows. An arrow pointing up from above the ball is labeled Air resistance, −kv. An arrow pointing down from below the ball is labeled g = 9.8 m/sec².","unit":24,"circles":[{"at":[0,0],"r":1},{"at":[1.28,0.62],"r":1.02,"from":161.17,"to":250.52},{"at":[-1.28,-0.62],"r":1.02,"from":-18.83,"to":70.52}],"segments":[{"from":[0,1.4],"to":[0,5.3],"arrow":true},{"from":[0,-1.3],"to":[0,-5.25],"arrow":true}],"texts":[{"at":[0.4,2.85],"text":"Air resistance"},{"at":[0.4,2.1],"text":"-kv"},{"at":[0.4,-3.2],"text":"\\mathit{g} = 9.8 m/sec²"}]}
 {{< /apfigure >}}
 
 *Forces acting on a moving baseball: gravity acts in a downward direction and air resistance acts in a direction opposite to the direction of motion.*
+
+*Source note:* the source’s figure labels the downward arrow $g=-9.8\text{ m/sec}^2.$ In the text $g$ is the positive number $9.8,$ and the arrow shows the direction.
 
 We will work with the linear approximation for air resistance. If we assume $k>0,$ then the expression for the force $F_A$ due to air resistance is given by $F_A=-kv.$ Therefore the sum of the forces acting on the object is equal to the sum of the gravitational force and the force due to air resistance. This, in turn, is equal to the mass of the object multiplied by its acceleration at time $t$ (Newton’s second law). This gives us the differential equation
 
@@ -52,21 +54,21 @@ where $a(x),b(x),$ and $c(x)$ are arbitrary functions of $x.$
 Remember that the unknown function $y$ depends on the variable $x;$ that is, $x$ is the independent variable and $y$ is the dependent variable. Some examples of first-order linear differential equations are
 
 $$
-\begin{array}{rcl}
-(3x^2-4)y'+(x-3)y &=& \sin x \\[4pt]
-(\sin x)y'-(\cos x)y &=& \cot x \\[4pt]
-4xy'+(3\ln x)y &=& x^3-4x.
-\end{array}
+\begin{aligned}
+(3x^2-4)y'+(x-3)y &= \sin x \\[4pt]
+(\sin x)y'-(\cos x)y &= \cot x \\[4pt]
+4xy'+(3\ln x)y &= x^3-4x.
+\end{aligned}
 $$
 
 Examples of first-order nonlinear differential equations include
 
 $$
-\begin{array}{rcl}
-(y')^4-(y')^3 &=& (3x-2)(y+4) \\[4pt]
-4y'+3y^3 &=& 4x-5 \\[4pt]
-(y')^2 &=& \sin y+\cos x.
-\end{array}
+\begin{aligned}
+(y')^4-(y')^3 &= (3x-2)(y+4) \\[4pt]
+4y'+3y^3 &= 4x-5 \\[4pt]
+(y')^2 &= \sin y+\cos x.
+\end{aligned}
 $$
 
 These equations are nonlinear because of terms like $(y')^4,y^3,$ etc. Due to these terms, it is impossible to put these equations into the same form as the equation in the definition above.
@@ -112,12 +114,12 @@ In this equation, $p(x)=4$ and $q(x)=3x.$
 b. Multiply both sides by $4y-3,$ then subtract $8y$ from each side:
 
 $$
-\begin{array}{rcl}
-\tfrac{3xy'}{4y-3} &=& 2 \\[4pt]
-3xy' &=& 2(4y-3) \\[4pt]
-3xy' &=& 8y-6 \\[4pt]
-3xy'-8y &=& -6.
-\end{array}
+\begin{aligned}
+\tfrac{3xy'}{4y-3} &= 2 \\[4pt]
+3xy' &= 2(4y-3) \\[4pt]
+3xy' &= 8y-6 \\[4pt]
+3xy'-8y &= -6.
+\end{aligned}
 $$
 
 Finally, divide both sides by $3x$ to make the coefficient of $y'$ equal to $1\text{:}$
@@ -173,14 +175,14 @@ $$\mu'(x)=\mu(x)p(x).$$
 This is a first-order, separable differential equation for $\mu(x).$ We know $p(x)$ because it appears in the differential equation we are solving. Separating variables and integrating yields
 
 $$
-\begin{array}{rcl}
-\tfrac{\mu'(x)}{\mu(x)} &=& p(x) \\[4pt]
-\int\tfrac{\mu'(x)}{\mu(x)}\,dx &=& \int p(x)\,dx \\[4pt]
-\ln|\mu(x)| &=& \int p(x)\,dx+C \\[4pt]
-e^{\ln|\mu(x)|} &=& e^{\int p(x)\,dx+C} \\[4pt]
-|\mu(x)| &=& C_1e^{\int p(x)\,dx} \\[4pt]
-\mu(x) &=& C_2e^{\int p(x)\,dx}.
-\end{array}
+\begin{aligned}
+\tfrac{\mu'(x)}{\mu(x)} &= p(x) \\[4pt]
+\int\tfrac{\mu'(x)}{\mu(x)}\,dx &= \int p(x)\,dx \\[4pt]
+\ln|\mu(x)| &= \int p(x)\,dx+C \\[4pt]
+e^{\ln|\mu(x)|} &= e^{\int p(x)\,dx+C} \\[4pt]
+|\mu(x)| &= C_1e^{\int p(x)\,dx} \\[4pt]
+\mu(x) &= C_2e^{\int p(x)\,dx}.
+\end{aligned}
 $$
 
 Here $C_2$ can be an arbitrary (positive or negative) constant. This leads to a general method for solving a first-order linear differential equation. We first multiply both sides of the standard form by the **integrating factor** $\mu(x).$ This gives
@@ -194,10 +196,10 @@ $$\tfrac{d}{dx}(\mu(x)y)=\mu(x)q(x).$$
 Next integrate both sides of this equation with respect to $x.$
 
 $$
-\begin{array}{rcl}
-\int\tfrac{d}{dx}(\mu(x)y)\,dx &=& \int\mu(x)q(x)\,dx \\[4pt]
-\mu(x)y &=& \int\mu(x)q(x)\,dx.
-\end{array}
+\begin{aligned}
+\int\tfrac{d}{dx}(\mu(x)y)\,dx &= \int\mu(x)q(x)\,dx \\[4pt]
+\mu(x)y &= \int\mu(x)q(x)\,dx.
+\end{aligned}
 $$
 
 Divide both sides of the last equation by $\mu(x)\text{:}$
@@ -233,21 +235,21 @@ Find a general solution for the differential equation $xy'+3y=4x^2-3x.$ Assume $
 3. Multiplying both sides of the differential equation by $\mu(x)$ gives us
 
    $$
-   \begin{array}{rcl}
-   x^3y'+x^3\left(\tfrac{3}{x}\right)y &=& x^3(4x-3) \\[4pt]
-   x^3y'+3x^2y &=& 4x^4-3x^3 \\[4pt]
-   \tfrac{d}{dx}(x^3y) &=& 4x^4-3x^3.
-   \end{array}
+   \begin{aligned}
+   x^3y'+x^3\left(\tfrac{3}{x}\right)y &= x^3(4x-3) \\[4pt]
+   x^3y'+3x^2y &= 4x^4-3x^3 \\[4pt]
+   \tfrac{d}{dx}(x^3y) &= 4x^4-3x^3.
+   \end{aligned}
    $$
 
 4. Integrate both sides of the equation.
 
    $$
-   \begin{array}{rcl}
-   \int\tfrac{d}{dx}(x^3y)\,dx &=& \int4x^4-3x^3\,dx \\[4pt]
-   x^3y &=& \tfrac{4x^5}{5}-\tfrac{3x^4}{4}+C \\[4pt]
-   y &=& \tfrac{4x^2}{5}-\tfrac{3x}{4}+Cx^{-3}.
-   \end{array}
+   \begin{aligned}
+   \int\tfrac{d}{dx}(x^3y)\,dx &= \int4x^4-3x^3\,dx \\[4pt]
+   x^3y &= \tfrac{4x^5}{5}-\tfrac{3x^4}{4}+C \\[4pt]
+   y &= \tfrac{4x^2}{5}-\tfrac{3x}{4}+Cx^{-3}.
+   \end{aligned}
    $$
 
 5. There is no initial value, so the problem is complete.
@@ -285,33 +287,33 @@ $$y'+3y=2x-1,\quad y(0)=3.$$
 3. Multiplying both sides of the differential equation by $\mu(x)$ gives
 
    $$
-   \begin{array}{rcl}
-   e^{3x}y'+3e^{3x}y &=& (2x-1)e^{3x} \\[4pt]
-   \tfrac{d}{dx}[ye^{3x}] &=& (2x-1)e^{3x}.
-   \end{array}
+   \begin{aligned}
+   e^{3x}y'+3e^{3x}y &= (2x-1)e^{3x} \\[4pt]
+   \tfrac{d}{dx}[ye^{3x}] &= (2x-1)e^{3x}.
+   \end{aligned}
    $$
 
    Integrate both sides of the equation:
 
    $$
-   \begin{array}{rcl}
-   \int\tfrac{d}{dx}[ye^{3x}]\,dx &=& \int(2x-1)e^{3x}\,dx \\[4pt]
-   ye^{3x} &=& \tfrac{e^{3x}}{3}(2x-1)-\int\tfrac{2}{3}e^{3x}\,dx \\[4pt]
-   ye^{3x} &=& \tfrac{e^{3x}(2x-1)}{3}-\tfrac{2e^{3x}}{9}+C \\[4pt]
-   y &=& \tfrac{2x-1}{3}-\tfrac{2}{9}+Ce^{-3x} \\[4pt]
-   y &=& \tfrac{2x}{3}-\tfrac{5}{9}+Ce^{-3x}.
-   \end{array}
+   \begin{aligned}
+   \int\tfrac{d}{dx}[ye^{3x}]\,dx &= \int(2x-1)e^{3x}\,dx \\[4pt]
+   ye^{3x} &= \tfrac{e^{3x}}{3}(2x-1)-\int\tfrac{2}{3}e^{3x}\,dx \\[4pt]
+   ye^{3x} &= \tfrac{e^{3x}(2x-1)}{3}-\tfrac{2e^{3x}}{9}+C \\[4pt]
+   y &= \tfrac{2x-1}{3}-\tfrac{2}{9}+Ce^{-3x} \\[4pt]
+   y &= \tfrac{2x}{3}-\tfrac{5}{9}+Ce^{-3x}.
+   \end{aligned}
    $$
 
 4. Now substitute $x=0$ and $y=3$ into the general solution and solve for $C\text{:}$
 
    $$
-   \begin{array}{rcl}
-   y &=& \tfrac{2}{3}x-\tfrac{5}{9}+Ce^{-3x} \\[4pt]
-   3 &=& \tfrac{2}{3}(0)-\tfrac{5}{9}+Ce^{-3(0)} \\[4pt]
-   3 &=& -\tfrac{5}{9}+C \\[4pt]
-   C &=& \tfrac{32}{9}.
-   \end{array}
+   \begin{aligned}
+   y &= \tfrac{2}{3}x-\tfrac{5}{9}+Ce^{-3x} \\[4pt]
+   3 &= \tfrac{2}{3}(0)-\tfrac{5}{9}+Ce^{-3(0)} \\[4pt]
+   3 &= -\tfrac{5}{9}+C \\[4pt]
+   C &= \tfrac{32}{9}.
+   \end{aligned}
    $$
 
    Therefore the solution to the initial-value problem is
@@ -329,7 +331,7 @@ $$y'+3y=2x-1,\quad y(0)=3.$$
 
 We look at two different applications of first-order linear differential equations. The first involves air resistance as it relates to objects that are rising or falling; the second involves an electrical circuit. Other applications are numerous, but most are solved in a similar fashion.
 
-## Free fall with air resistance
+### Free Fall with Air Resistance
 
 We discussed air resistance at the beginning of this section. The next example shows how to apply this concept for a ball in vertical motion. Other factors can affect the force of air resistance, such as the size and shape of the object, but we ignore them here.
 
@@ -355,38 +357,38 @@ $$\tfrac{dv}{dt}=-11.7096v-9.8,\quad v_0=2.$$
 
 The differential equation is linear. Using the problem-solving strategy for linear differential equations:
 
-Step 1. Rewrite the differential equation as $\tfrac{dv}{dt}+11.7096v=-9.8.$ This gives $p(t)=11.7096$ and $q(t)=-9.8$
+Step 1. Rewrite the differential equation as $\tfrac{dv}{dt}+11.7096v=-9.8.$ This gives $p(t)=11.7096$ and $q(t)=-9.8.$
 
 Step 2. The integrating factor is $\mu(t)=e^{\int11.7096\,dt}=e^{11.7096t}.$
 
 Step 3. Multiply the differential equation by $\mu(t)\text{:}$
 
 $$
-\begin{array}{rcl}
-e^{11.7096t}\tfrac{dv}{dt}+11.7096ve^{11.7096t} &=& -9.8e^{11.7096t} \\[4pt]
-\tfrac{d}{dt}[ve^{11.7096t}] &=& -9.8e^{11.7096t}.
-\end{array}
+\begin{aligned}
+e^{11.7096t}\tfrac{dv}{dt}+11.7096ve^{11.7096t} &= -9.8e^{11.7096t} \\[4pt]
+\tfrac{d}{dt}[ve^{11.7096t}] &= -9.8e^{11.7096t}.
+\end{aligned}
 $$
 
 Step 4. Integrate both sides:
 
 $$
-\begin{array}{rcl}
-\int\tfrac{d}{dt}[ve^{11.7096t}]\,dt &=& \int-9.8e^{11.7096t}\,dt \\[4pt]
-ve^{11.7096t} &=& \tfrac{-9.8}{11.7096}e^{11.7096t}+C \\[4pt]
-v(t) &=& -0.8369+Ce^{-11.7096t}.
-\end{array}
+\begin{aligned}
+\int\tfrac{d}{dt}[ve^{11.7096t}]\,dt &= \int-9.8e^{11.7096t}\,dt \\[4pt]
+ve^{11.7096t} &= \tfrac{-9.8}{11.7096}e^{11.7096t}+C \\[4pt]
+v(t) &= -0.8369+Ce^{-11.7096t}.
+\end{aligned}
 $$
 
 Step 5. Solve for $C$ using the initial condition $v_0=v(0)=2\text{:}$
 
 $$
-\begin{array}{rcl}
-v(t) &=& -0.8369+Ce^{-11.7096t} \\[4pt]
-v(0) &=& -0.8369+Ce^{-11.7096(0)} \\[4pt]
-2 &=& -0.8369+C \\[4pt]
-C &=& 2.8369.
-\end{array}
+\begin{aligned}
+v(t) &= -0.8369+Ce^{-11.7096t} \\[4pt]
+v(0) &= -0.8369+Ce^{-11.7096(0)} \\[4pt]
+2 &= -0.8369+C \\[4pt]
+C &= 2.8369.
+\end{aligned}
 $$
 
 Therefore the solution to the initial-value problem is $v(t)=2.8369e^{-11.7096t}-0.8369.$
@@ -394,14 +396,14 @@ Therefore the solution to the initial-value problem is $v(t)=2.8369e^{-11.7096t}
 b. The ball reaches its maximum height when the velocity is equal to zero. The reason is that when the velocity is positive, it is rising, and when it is negative, it is falling. Therefore when it is zero, it is neither rising nor falling, and is at its maximum height:
 
 $$
-\begin{array}{rcl}
-2.8369e^{-11.7096t}-0.8369 &=& 0 \\[4pt]
-2.8369e^{-11.7096t} &=& 0.8369 \\[4pt]
-e^{-11.7096t} &=& \tfrac{0.8369}{2.8369}\approx0.295 \\[4pt]
-\ln e^{-11.7096t} &=& \ln0.295\approx-1.221 \\[4pt]
--11.7096t &=& -1.221 \\[4pt]
-t &\approx& 0.104.
-\end{array}
+\begin{aligned}
+2.8369e^{-11.7096t}-0.8369 &= 0 \\[4pt]
+2.8369e^{-11.7096t} &= 0.8369 \\[4pt]
+e^{-11.7096t} &= \tfrac{0.8369}{2.8369}\approx0.295 \\[4pt]
+\ln e^{-11.7096t} &= \ln0.295\approx-1.221 \\[4pt]
+-11.7096t &= -1.221 \\[4pt]
+t &\approx 0.104.
+\end{aligned}
 $$
 
 Therefore it takes approximately $0.104$ second to reach maximum height.
@@ -413,22 +415,22 @@ $$h'(t)=2.8369e^{-11.7096t}-0.8369,\quad h(0)=1.$$
 Integrating both sides of the differential equation with respect to $t$ gives
 
 $$
-\begin{array}{rcl}
-\int h'(t)\,dt &=& \int2.8369e^{-11.7096t}-0.8369\,dt \\[4pt]
-h(t) &=& -\tfrac{2.8369}{11.7096}e^{-11.7096t}-0.8369t+C \\[4pt]
-h(t) &=& -0.2423e^{-11.7096t}-0.8369t+C.
-\end{array}
+\begin{aligned}
+\int h'(t)\,dt &= \int2.8369e^{-11.7096t}-0.8369\,dt \\[4pt]
+h(t) &= -\tfrac{2.8369}{11.7096}e^{-11.7096t}-0.8369t+C \\[4pt]
+h(t) &= -0.2423e^{-11.7096t}-0.8369t+C.
+\end{aligned}
 $$
 
 Solve for $C$ by using the initial condition:
 
 $$
-\begin{array}{rcl}
-h(t) &=& -0.2423e^{-11.7096t}-0.8369t+C \\[4pt]
-h(0) &=& -0.2423e^{-11.7096(0)}-0.8369(0)+C \\[4pt]
-1 &=& -0.2423+C \\[4pt]
-C &=& 1.2423.
-\end{array}
+\begin{aligned}
+h(t) &= -0.2423e^{-11.7096t}-0.8369t+C \\[4pt]
+h(0) &= -0.2423e^{-11.7096(0)}-0.8369(0)+C \\[4pt]
+1 &= -0.2423+C \\[4pt]
+C &= 1.2423.
+\end{aligned}
 $$
 
 Therefore
@@ -441,7 +443,7 @@ $$h(0.104)=-0.2423e^{-11.7096(0.104)}-0.8369(0.104)+1.2423\approx1.0836\text{ me
 
 *Source note:* the source leaves the variable $t$ on the right-hand side of this last line; the time $0.104$ is substituted for it here.
 
-The weight of a penny is $2.5$ grams (United States Mint, “Coin Specifications,” accessed April 9, 2015, http://www.usmint.gov/about_the_mint/?action=coin_specifications), and the upper observation deck of the Empire State Building is $369$ meters above the street. Since the penny is a small and relatively smooth object, air resistance acting on the penny is actually quite small. We assume the air resistance is numerically equal to $0.0025v.$ Furthermore, the penny is dropped with no initial velocity imparted to it. As in the racquetball example, take the upward direction as positive and use the same value of $g.$
+The weight of a penny is $2.5$ grams (United States Mint, “Coin Specifications,” accessed April 9, 2015, <http://www.usmint.gov/about_the_mint/?action=coin_specifications>), and the upper observation deck of the Empire State Building is $369$ meters above the street. Since the penny is a small and relatively smooth object, air resistance acting on the penny is actually quite small. We assume the air resistance is numerically equal to $0.0025v.$ Furthermore, the penny is dropped with no initial velocity imparted to it. As in the racquetball example, take the upward direction as positive and use the same value of $g.$
 
 {{< fillin
   question="Set up an initial-value problem that represents the falling penny. The initial condition is $v(0)=0.$ Enter the expression that $\tfrac{dv}{dt}$ is equal to, in terms of $v.$"
@@ -465,7 +467,7 @@ The weight of a penny is $2.5$ grams (United States Mint, “Coin Specifications
   hint="Look at what the exponential term of $v(t)$ does as $t$ grows without bound."
 >}}
 
-## Electrical Circuits
+### Electrical Circuits
 
 A source of electromotive force (e.g., a battery or generator) produces a flow of current in a closed circuit, and this current produces a voltage drop across each resistor, inductor, and capacitor in the circuit. Kirchhoff’s Loop Rule states that the sum of the voltage drops across resistors, inductors, and capacitors is equal to the total electromotive force in a closed circuit. We have the following three results:
 
@@ -485,12 +487,12 @@ A source of electromotive force (e.g., a battery or generator) produces a flow o
 
    $$E_C=\tfrac{1}{C}q,$$
 
-where $C$ is a constant of proportionality called the *capacitance*, and $q$ is the instantaneous charge on the capacitor. The relationship between $i$ and $q$ is $i=q'.$
+   where $C$ is a constant of proportionality called the *capacitance*, and $q$ is the instantaneous charge on the capacitor. The relationship between $i$ and $q$ is $i=q'.$
 
 We use units of volts $(\text{V})$ to measure voltage $E,$ amperes $(\text{A})$ to measure current $i,$ coulombs $(\text{C})$ to measure charge $q,$ ohms $(\Omega)$ to measure resistance $R,$ henrys $(\text{H})$ to measure inductance $L,$ and farads $(\text{F})$ to measure capacitance $C.$ Consider the circuit in the figure below.
 
 {{< apfigure kind="figure" >}}
-{"ariaLabel":"A closed electric circuit drawn as a rectangle. A capacitor C, two parallel plates, is in the top side; an inductor L, a coil, is in the right side; a resistor R, a zigzag, is in the bottom side; and a voltage generator Vₛ, a circle with a plus sign and a wave inside, is in the left side.","unit":22,"circles":[{"at":[1.78,4.04],"r":1.35},{"at":[13.65,5.09],"r":0.36,"from":-90,"to":90},{"at":[13.65,4.37],"r":0.36,"from":-90,"to":90},{"at":[13.65,3.65],"r":0.36,"from":-90,"to":90},{"at":[13.65,2.93],"r":0.36,"from":-90,"to":90}],"segments":[{"from":[1.78,5.39],"to":[1.78,7.32]},{"from":[1.78,7.32],"to":[7.63,7.32]},{"from":[8.33,7.32],"to":[13.65,7.32]},{"from":[13.65,7.32],"to":[13.65,5.45]},{"from":[7.63,6.42],"to":[7.63,8.22]},{"from":[8.33,6.42],"to":[8.33,8.22]},{"from":[13.65,2.57],"to":[13.65,0.9]},{"from":[13.65,0.9],"to":[9.67,0.9]},{"from":[9.67,0.9],"to":[9.42,0.4]},{"from":[9.42,0.4],"to":[8.93,1.4]},{"from":[8.93,1.4],"to":[8.47,0.4]},{"from":[8.47,0.4],"to":[7.96,1.4]},{"from":[7.96,1.4],"to":[7.5,0.4]},{"from":[7.5,0.4],"to":[7.02,1.4]},{"from":[7.02,1.4],"to":[6.82,0.9]},{"from":[6.82,0.9],"to":[1.78,0.9]},{"from":[1.78,0.9],"to":[1.78,2.69]},{"from":[1.48,4.6],"to":[2.08,4.6]},{"from":[1.78,4.3],"to":[1.78,4.9]},{"from":[1.02,3.69],"to":[1.0833,3.778]},{"from":[1.0833,3.778],"to":[1.1467,3.86]},{"from":[1.1467,3.86],"to":[1.21,3.9304]},{"from":[1.21,3.9304],"to":[1.2733,3.9844]},{"from":[1.2733,3.9844],"to":[1.3367,4.0184]},{"from":[1.3367,4.0184],"to":[1.4,4.03]},{"from":[1.4,4.03],"to":[1.4633,4.0184]},{"from":[1.4633,4.0184],"to":[1.5267,3.9844]},{"from":[1.5267,3.9844],"to":[1.59,3.9304]},{"from":[1.59,3.9304],"to":[1.6533,3.86]},{"from":[1.6533,3.86],"to":[1.7167,3.778]},{"from":[1.7167,3.778],"to":[1.78,3.69]},{"from":[1.78,3.69],"to":[1.8433,3.602]},{"from":[1.8433,3.602],"to":[1.9067,3.52]},{"from":[1.9067,3.52],"to":[1.97,3.4496]},{"from":[1.97,3.4496],"to":[2.0333,3.3956]},{"from":[2.0333,3.3956],"to":[2.0967,3.3616]},{"from":[2.0967,3.3616],"to":[2.16,3.35]},{"from":[2.16,3.35],"to":[2.2233,3.3616]},{"from":[2.2233,3.3616],"to":[2.2867,3.3956]},{"from":[2.2867,3.3956],"to":[2.35,3.4496]},{"from":[2.35,3.4496],"to":[2.4133,3.52]},{"from":[2.4133,3.52],"to":[2.4767,3.602]},{"from":[2.4767,3.602],"to":[2.54,3.69]}],"texts":[{"at":[7.98,8.6],"text":"C","italic":true,"anchor":"middle"},{"at":[14.5,3.8],"text":"L","italic":true},{"at":[8.22,1.85],"text":"R","italic":true,"anchor":"middle"},{"at":[3.45,3.8],"text":"Vₛ","italic":true}]}
+{"ariaLabel":"A closed electric circuit drawn as a rectangle. A capacitor C, two parallel plates, is in the top side; an inductor L, a coil, is in the right side; a resistor R, a zigzag, is in the bottom side; and a voltage generator V_S, a circle with a plus sign and a wave inside, is in the left side.","unit":22,"circles":[{"at":[1.78,4.04],"r":1.35},{"at":[13.65,5.09],"r":0.36,"from":-90,"to":90},{"at":[13.65,4.37],"r":0.36,"from":-90,"to":90},{"at":[13.65,3.65],"r":0.36,"from":-90,"to":90},{"at":[13.65,2.93],"r":0.36,"from":-90,"to":90}],"segments":[{"from":[1.78,5.39],"to":[1.78,7.32]},{"from":[1.78,7.32],"to":[7.63,7.32]},{"from":[8.33,7.32],"to":[13.65,7.32]},{"from":[13.65,7.32],"to":[13.65,5.45]},{"from":[7.63,6.42],"to":[7.63,8.22]},{"from":[8.33,6.42],"to":[8.33,8.22]},{"from":[13.65,2.57],"to":[13.65,0.9]},{"from":[13.65,0.9],"to":[9.67,0.9]},{"from":[9.67,0.9],"to":[9.42,0.4]},{"from":[9.42,0.4],"to":[8.93,1.4]},{"from":[8.93,1.4],"to":[8.47,0.4]},{"from":[8.47,0.4],"to":[7.96,1.4]},{"from":[7.96,1.4],"to":[7.5,0.4]},{"from":[7.5,0.4],"to":[7.02,1.4]},{"from":[7.02,1.4],"to":[6.82,0.9]},{"from":[6.82,0.9],"to":[1.78,0.9]},{"from":[1.78,0.9],"to":[1.78,2.69]},{"from":[1.48,4.6],"to":[2.08,4.6]},{"from":[1.78,4.3],"to":[1.78,4.9]},{"from":[1.02,3.69],"to":[1.0833,3.778]},{"from":[1.0833,3.778],"to":[1.1467,3.86]},{"from":[1.1467,3.86],"to":[1.21,3.9304]},{"from":[1.21,3.9304],"to":[1.2733,3.9844]},{"from":[1.2733,3.9844],"to":[1.3367,4.0184]},{"from":[1.3367,4.0184],"to":[1.4,4.03]},{"from":[1.4,4.03],"to":[1.4633,4.0184]},{"from":[1.4633,4.0184],"to":[1.5267,3.9844]},{"from":[1.5267,3.9844],"to":[1.59,3.9304]},{"from":[1.59,3.9304],"to":[1.6533,3.86]},{"from":[1.6533,3.86],"to":[1.7167,3.778]},{"from":[1.7167,3.778],"to":[1.78,3.69]},{"from":[1.78,3.69],"to":[1.8433,3.602]},{"from":[1.8433,3.602],"to":[1.9067,3.52]},{"from":[1.9067,3.52],"to":[1.97,3.4496]},{"from":[1.97,3.4496],"to":[2.0333,3.3956]},{"from":[2.0333,3.3956],"to":[2.0967,3.3616]},{"from":[2.0967,3.3616],"to":[2.16,3.35]},{"from":[2.16,3.35],"to":[2.2233,3.3616]},{"from":[2.2233,3.3616],"to":[2.2867,3.3956]},{"from":[2.2867,3.3956],"to":[2.35,3.4496]},{"from":[2.35,3.4496],"to":[2.4133,3.52]},{"from":[2.4133,3.52],"to":[2.4767,3.602]},{"from":[2.4767,3.602],"to":[2.54,3.69]}],"texts":[{"at":[7.98,8.6],"text":"C","italic":true,"anchor":"middle"},{"at":[14.5,3.8],"text":"L","italic":true},{"at":[8.22,1.85],"text":"R","italic":true,"anchor":"middle"},{"at":[3.45,3.8],"text":"V_{S}","italic":true}]}
 {{< /apfigure >}}
 
 *A typical electric circuit, containing a voltage generator $(V_S),$ capacitor $(C),$ inductor $(L),$ and resistor $(R).$*
@@ -538,31 +540,31 @@ Step 2. The integrating factor is $\mu(t)=e^{\int12.5\,dt}=e^{12.5t}.$
 Step 3. Multiply the differential equation by $\mu(t)\text{:}$
 
 $$
-\begin{array}{rcl}
-e^{12.5t}i'+12.5e^{12.5t}i &=& 125e^{12.5t}\sin20t \\[4pt]
-\tfrac{d}{dt}[ie^{12.5t}] &=& 125e^{12.5t}\sin20t.
-\end{array}
+\begin{aligned}
+e^{12.5t}i'+12.5e^{12.5t}i &= 125e^{12.5t}\sin20t \\[4pt]
+\tfrac{d}{dt}[ie^{12.5t}] &= 125e^{12.5t}\sin20t.
+\end{aligned}
 $$
 
 Step 4. Integrate both sides:
 
 $$
-\begin{array}{rcl}
-\int\tfrac{d}{dt}[ie^{12.5t}]\,dt &=& \int125e^{12.5t}\sin20t\,dt \\[4pt]
-ie^{12.5t} &=& \left(\tfrac{250\sin20t-400\cos20t}{89}\right)e^{12.5t}+C \\[4pt]
-i(t) &=& \tfrac{250\sin20t-400\cos20t}{89}+Ce^{-12.5t}.
-\end{array}
+\begin{aligned}
+\int\tfrac{d}{dt}[ie^{12.5t}]\,dt &= \int125e^{12.5t}\sin20t\,dt \\[4pt]
+ie^{12.5t} &= \left(\tfrac{250\sin20t-400\cos20t}{89}\right)e^{12.5t}+C \\[4pt]
+i(t) &= \tfrac{250\sin20t-400\cos20t}{89}+Ce^{-12.5t}.
+\end{aligned}
 $$
 
 Step 5. Solve for $C$ using the initial condition $i(0)=0\text{:}$
 
 $$
-\begin{array}{rcl}
-i(t) &=& \tfrac{250\sin20t-400\cos20t}{89}+Ce^{-12.5t} \\[4pt]
-i(0) &=& \tfrac{250\sin20(0)-400\cos20(0)}{89}+Ce^{-12.5(0)} \\[4pt]
-0 &=& -\tfrac{400}{89}+C \\[4pt]
-C &=& \tfrac{400}{89}.
-\end{array}
+\begin{aligned}
+i(t) &= \tfrac{250\sin20t-400\cos20t}{89}+Ce^{-12.5t} \\[4pt]
+i(0) &= \tfrac{250\sin20(0)-400\cos20(0)}{89}+Ce^{-12.5(0)} \\[4pt]
+0 &= -\tfrac{400}{89}+C \\[4pt]
+C &= \tfrac{400}{89}.
+\end{aligned}
 $$
 
 *Source note:* the source names the initial condition in step 5 as $v(0)=2,$ which belongs to the racquetball example; the condition of this example, which the work below the label uses, is $i(0)=0.$
@@ -572,19 +574,19 @@ Therefore the solution to the initial-value problem is $i(t)=\tfrac{250\sin20t-4
 The first term can be rewritten as a single cosine function. First, multiply and divide by $\sqrt{250^2+400^2}=50\sqrt{89}\text{:}$
 
 $$
-\begin{array}{rcl}
-\tfrac{250\sin20t-400\cos20t}{89} &=& \tfrac{50\sqrt{89}}{89}\left(\tfrac{250\sin20t-400\cos20t}{50\sqrt{89}}\right) \\[8pt]
-&=& -\tfrac{50\sqrt{89}}{89}\left(\tfrac{8\cos20t}{\sqrt{89}}-\tfrac{5\sin20t}{\sqrt{89}}\right).
-\end{array}
+\begin{aligned}
+\tfrac{250\sin20t-400\cos20t}{89} &= \tfrac{50\sqrt{89}}{89}\left(\tfrac{250\sin20t-400\cos20t}{50\sqrt{89}}\right) \\[8pt]
+ &= -\tfrac{50\sqrt{89}}{89}\left(\tfrac{8\cos20t}{\sqrt{89}}-\tfrac{5\sin20t}{\sqrt{89}}\right).
+\end{aligned}
 $$
 
 Next, define $\varphi$ to be an acute angle such that $\cos\varphi=\tfrac{8}{\sqrt{89}}.$ Then $\sin\varphi=\tfrac{5}{\sqrt{89}}$ and
 
 $$
-\begin{array}{rcl}
--\tfrac{50\sqrt{89}}{89}\left(\tfrac{8\cos20t}{\sqrt{89}}-\tfrac{5\sin20t}{\sqrt{89}}\right) &=& -\tfrac{50\sqrt{89}}{89}(\cos\varphi\cos20t-\sin\varphi\sin20t) \\[8pt]
-&=& -\tfrac{50\sqrt{89}}{89}\cos(20t+\varphi).
-\end{array}
+\begin{aligned}
+-\tfrac{50\sqrt{89}}{89}\left(\tfrac{8\cos20t}{\sqrt{89}}-\tfrac{5\sin20t}{\sqrt{89}}\right) &= -\tfrac{50\sqrt{89}}{89}(\cos\varphi\cos20t-\sin\varphi\sin20t) \\[8pt]
+ &= -\tfrac{50\sqrt{89}}{89}\cos(20t+\varphi).
+\end{aligned}
 $$
 
 Therefore the solution can be written as
@@ -594,7 +596,7 @@ $$i(t)=-\tfrac{50\sqrt{89}}{89}\cos(20t+\varphi)+\tfrac{400e^{-12.5t}}{89}.$$
 The second term is called the *attenuation* term, because it disappears rapidly as *t* grows larger. The phase shift is given by $\varphi,$ and the amplitude of the steady-state current is given by $\tfrac{50\sqrt{89}}{89}.$ The graph of this solution appears in the figure below:
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of the current i(t) for t from 0 to 5.5. The curve starts at the origin, rises to a first peak of about 6.2 near t = 0.12, and then oscillates between about −5.3 and 5.3, completing about three oscillations in each unit of time.","xMin":0,"xMax":5.7,"yMin":-6.4,"yMax":6.9,"xUnit":64,"yUnit":24,"grid":false,"tickLabels":true,"xTickStep":0.5,"yTickStep":1,"xBareTicks":[0.5,1.5,2.5,3.5,4.5,5.5],"functions":[{"f":"(250sin(20x)-400cos(20x)+400e^(-12.5x))/89","from":0,"to":5.5,"arrows":false}],"texts":[{"at":[0.6,6.1],"text":"i(t) = -(50√89/89) cos(20t + φ) + (400/89)e","italic":true},{"at":[4.72,6.63],"text":"-12.5t","italic":true,"fontSize":9}]}
+{"ariaLabel":"The graph of the current i(t) for t from 0 to 5.5. The curve starts at the origin, rises to a first peak of about 6.2 near t = 0.12, and then oscillates between about −5.3 and 5.3, completing about three oscillations in each unit of time.","xMin":0,"xMax":5.7,"yMin":-6.4,"yMax":6.9,"xUnit":64,"yUnit":24,"grid":false,"tickLabels":true,"xTickStep":0.5,"yTickStep":1,"xBareTicks":[0.5,1.5,2.5,3.5,4.5,5.5],"functions":[{"f":"(250sin(20t)-400cos(20t)+400e^(-12.5t))/89","from":0,"to":5.5,"arrows":false,"var":"t"}],"texts":[{"at":[0.6,6.1],"text":"i(t) = -(50√89/89) cos(20t + φ) + (400/89)e^{-12.5t}","italic":true}],"xLabel":"t","yLabel":"i","xTickOffset":154}
 {{< /apfigure >}}
 
 {{< fillin
@@ -850,4 +852,4 @@ not linear
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 4.5: First-Order Linear Equations](https://openstax.org/books/calculus-volume-2/pages/4-5-first-order-linear-equations) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The three source figures are recreated as apfigure specs, the baseball as a circle with two seams. The graph of the current is drawn from the solution the example finds: the source’s graph leaves out the exponential term, so it starts near $-4.7$ instead of at the origin and its first peak is no higher than the others. Equation numbers are dropped, and cross-references to numbered equations, figures, and examples are reworded to name the thing or point to it in place; where a reference in the source leads to a neighboring equation instead of the one its sentence describes (in the derivation of the solution formula, in the analysis of the first solved equation, and in the circuits passage and its example), it is worded here for the equation meant. The hint of the penny checkpoint names the racquetball example, where the source’s link leads to the example on standard form, and the hint of the circuit checkpoint names the equation of an $RC$ circuit, where the source’s link leads to that of an $LR$ circuit. In the analysis of the first solved equation an equals sign the source sets inside an exponent is set on the line; in the racquetball example the time is substituted in the last line, where the source leaves the variable; and in the circuit example the initial condition named in step 5 is corrected. A comma is added between the equation and the initial condition of the initial-value checkpoint. Each checkpoint is an interactive component, its parts asked one at a time; the penny checkpoint states its initial condition, the positive direction, and the value of $g$ to use. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped. The exercises on whether an equation is linear ask only for the verdict, not the explanation, and one item of that kind was written for this page. The standard-form exercises ask for $p(x)$ and $q(x)$ separately. The answer printed for the integrating factor of the equation with the hyperbolic tangent is not an integrating factor, and the key is corrected. The family of solutions to draw, and the questions on which initial conditions change a solution’s behavior, on how varying $a$ changes it, and on what happens as $k$ approaches $1,$ are not asked; the exercise with $k$ states the assumption $k\ne1.$ The exercise on the time to fall $5{,}000$ meters carries the setting of the exercise before it, and works from the equation for the object’s velocity where the source says the equation for terminal velocity; the exercise on drag proportional to the square of velocity carries the exercise it builds on; the positive direction and the rounding instruction are added. The two exercises whose equations mix the variables $x$ and $t$ are not used.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 4.5: First-Order Linear Equations](https://openstax.org/books/calculus-volume-2/pages/4-5-first-order-linear-equations) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The three source figures are recreated as apfigure specs, the baseball as a circle with two seams. The graph of the current is drawn from the solution the example finds: the source’s graph leaves out the exponential term, so it starts near $-4.7$ instead of at the origin and its first peak is no higher than the others; the axes are lettered $t$ and $i,$ where the source has $x$ and $y,$ and the numbers of the $t$-axis stand below the curve. Equation numbers are dropped, and cross-references to numbered equations, figures, and examples are reworded to name the thing or point to it in place; where a reference in the source leads to a neighboring equation instead of the one its sentence describes (in the derivation of the solution formula, in the analysis of the first solved equation, and in the circuits passage and its example), it is worded here for the equation meant. The hint of the penny checkpoint names the racquetball example, where the source’s link leads to the example on standard form, and the hint of the circuit checkpoint names the equation of an $RC$ circuit, where the source’s link leads to that of an $LR$ circuit. In the analysis of the first solved equation an equals sign the source sets inside an exponent is set on the line; in the racquetball example the time is substituted in the last line, where the source leaves the variable; and in the circuit example the initial condition named in step 5 is corrected. A comma is added between the equation and the initial condition of the initial-value checkpoint. Each checkpoint is an interactive component, its parts asked one at a time; the penny checkpoint states its initial condition, the positive direction, and the value of $g$ to use. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped. The exercises on whether an equation is linear ask only for the verdict, not the explanation, and one item of that kind was written for this page. The standard-form exercises ask for $p(x)$ and $q(x)$ separately. The answer printed for the integrating factor of the equation with the hyperbolic tangent is not an integrating factor, and the key is corrected. The family of solutions to draw, and the questions on which initial conditions change a solution’s behavior, on how varying $a$ changes it, and on what happens as $k$ approaches $1,$ are not asked; the exercise with $k$ states the assumption $k\ne1.$ The exercise on the time to fall $5{,}000$ meters carries the setting of the exercise before it, and works from the equation for the object’s velocity where the source says the equation for terminal velocity; the exercise on drag proportional to the square of velocity carries the exercise it builds on; the positive direction and the rounding instruction are added. The two exercises whose equations mix the variables $x$ and $t$ are not used. In the figure of the moving baseball the value of $g$ is written as a positive number, as the text uses it, with a note, and a missing period is supplied after the values of $p(t)$ and $q(t)$ in the racquetball example.</small>

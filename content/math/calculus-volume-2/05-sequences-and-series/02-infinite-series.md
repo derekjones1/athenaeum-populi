@@ -63,7 +63,7 @@ $$
 Plotting some of these values in the graph below, it appears that the sequence $\{S_k\}$ could be approaching 2.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Five points of the sequence of partial sums, plotted at n = 1, 2, 3, 4, and 5 with heights 1, 1.5, 1.75, 1.875, and 1.9375. The points rise by smaller and smaller steps toward the height 2.","xMin":-0.5,"xMax":5.9,"yMin":-0.3,"yMax":2.6,"xUnit":42,"yUnit":80,"grid":false,"tickLabels":true,"xLabel":"n","yLabel":"Sₙ","points":[{"at":[1,1.0]},{"at":[2,1.5]},{"at":[3,1.75]},{"at":[4,1.875]},{"at":[5,1.9375]}]}
+{"ariaLabel":"Five points of the sequence of partial sums, plotted at n = 1, 2, 3, 4, and 5 with heights 1, 1.5, 1.75, 1.875, and 1.9375. The points rise by smaller and smaller steps toward the height 2.","xMin":-0.5,"xMax":5.9,"yMin":-0.3,"yMax":2.6,"xUnit":42,"yUnit":80,"grid":false,"tickLabels":true,"xLabel":"n","yLabel":"S_{n}","points":[{"at":[1,1.0]},{"at":[2,1.5]},{"at":[3,1.75]},{"at":[4,1.875]},{"at":[5,1.9375]}]}
 {{< /apfigure >}}
 
 *The graph shows the sequence of partial sums $\{S_k\}.$ It appears that the sequence is approaching the value $2.$*
@@ -236,11 +236,11 @@ $$S_4>1+\tfrac{1}{2}+\left(\tfrac{1}{4}+\tfrac{1}{4}\right)=1+\tfrac{1}{2}+\tfra
 Using the same idea for $S_8,$ we see that
 
 $$
-\begin{array}{rl}
+\begin{aligned}
 S_8 & =1+\tfrac{1}{2}+\tfrac{1}{3}+\tfrac{1}{4}+\tfrac{1}{5}+\tfrac{1}{6}+\tfrac{1}{7}+\tfrac{1}{8} \\[4pt]
 & >1+\tfrac{1}{2}+\left(\tfrac{1}{4}+\tfrac{1}{4}\right)+\left(\tfrac{1}{8}+\tfrac{1}{8}+\tfrac{1}{8}+\tfrac{1}{8}\right) \\[4pt]
 & =1+\tfrac{1}{2}+\tfrac{1}{2}+\tfrac{1}{2}=1+3\left(\tfrac{1}{2}\right).
-\end{array}
+\end{aligned}
 $$
 
 From this pattern, we see that $S_1=1,$ $S_2=1+1/2,$ $S_4>1+2(1/2),$ and $S_8>1+3(1/2).$ More generally, it can be shown that $S_{2^j}>1+j(1/2)$ for all $j>1.$ Since $1+j(1/2)\to\infty,$ we conclude that the sequence $\{S_k\}$ is unbounded and therefore diverges. In the previous section, we stated that convergent sequences are bounded. Consequently, since $\{S_k\}$ is unbounded, it diverges. Thus, the harmonic series diverges.
@@ -284,10 +284,10 @@ $$\sum_{n=1}^{\infty}\left[\tfrac{3}{n(n+1)}+\left(\tfrac{1}{2}\right)^{n-2}\rig
 Then, using the constant multiple rule and the sums above, we can conclude that
 
 $$
-\begin{array}{rl}
+\begin{aligned}
 \sum_{n=1}^{\infty}\tfrac{3}{n(n+1)}+\sum_{n=1}^{\infty}\left(\tfrac{1}{2}\right)^{n-2} & =3\sum_{n=1}^{\infty}\tfrac{1}{n(n+1)}+\left(\tfrac{1}{2}\right)^{-1}\sum_{n=1}^{\infty}\left(\tfrac{1}{2}\right)^{n-1} \\[4pt]
 & =3(1)+\left(\tfrac{1}{2}\right)^{-1}(2)=3+2(2)=7.
-\end{array}
+\end{aligned}
 $$
 
 {{< fillin
@@ -324,11 +324,11 @@ $$S_k=a+a(1)+a(1)^2+\cdots+a(1)^{k-1}=ak.$$
 Since $a>0,$ we know $ak\to\infty$ as $k\to\infty.$ Therefore, the sequence of partial sums is unbounded and thus diverges. Consequently, the infinite series diverges for $r=1.$ For $r\ne1,$ to find the limit of $\{S_k\},$ multiply the equation for $S_k$ by $1-r.$ Doing so, we see that
 
 $$
-\begin{array}{rl}
+\begin{aligned}
 (1-r)S_k & =a(1-r)\left(1+r+r^2+r^3+\cdots+r^{k-1}\right) \\[4pt]
 & =a\left[\left(1+r+r^2+r^3+\cdots+r^{k-1}\right)-\left(r+r^2+r^3+\cdots+r^k\right)\right] \\[4pt]
 & =a\left(1-r^k\right).
-\end{array}
+\end{aligned}
 $$
 
 All the other terms cancel out.
@@ -366,10 +366,10 @@ $$\sum_{n=0}^{\infty}\left(\tfrac{2}{3}\right)^{n+2}.$$
 To see that this is a geometric series, we write out the first several terms:
 
 $$
-\begin{array}{rl}
+\begin{aligned}
 \sum_{n=0}^{\infty}\left(\tfrac{2}{3}\right)^{n+2} & =\left(\tfrac{2}{3}\right)^2+\left(\tfrac{2}{3}\right)^3+\left(\tfrac{2}{3}\right)^4+\cdots \\[4pt]
 & =\tfrac{4}{9}+\tfrac{4}{9}\cdot\left(\tfrac{2}{3}\right)+\tfrac{4}{9}\cdot\left(\tfrac{2}{3}\right)^2+\cdots.
-\end{array}
+\end{aligned}
 $$
 
 We see that the initial term is $a=4/9$ and the ratio is $r=2/3.$ Therefore, the series can be written as
@@ -393,11 +393,11 @@ b. $\sum_{n=1}^{\infty}e^{2n}$
 a. Writing out the first several terms in the series, we have
 
 $$
-\begin{array}{rl}
+\begin{aligned}
 \sum_{n=1}^{\infty}\tfrac{(-3)^{n+1}}{4^{n-1}} & =\tfrac{(-3)^2}{4^0}+\tfrac{(-3)^3}{4}+\tfrac{(-3)^4}{4^2}+\cdots \\[4pt]
 & =(-3)^2+(-3)^2\cdot\left(\tfrac{-3}{4}\right)+(-3)^2\cdot\left(\tfrac{-3}{4}\right)^2+\cdots \\[4pt]
 & =9+9\cdot\left(\tfrac{-3}{4}\right)+9\cdot\left(\tfrac{-3}{4}\right)^2+\cdots.
-\end{array}
+\end{aligned}
 $$
 
 The initial term $a=9$ and the ratio $r=-3/4.$ Since $|r|=3/4<1,$ the series converges to
@@ -439,10 +439,10 @@ Use a geometric series to write $3.\overline{26}$ as a fraction of integers.
 Since $3.\overline{26}=3.262626\ldots,$ first we write
 
 $$
-\begin{array}{rl}
+\begin{aligned}
 3.262626\ldots & =3+\tfrac{26}{100}+\tfrac{26}{10{,}000}+\tfrac{26}{1{,}000{,}000}+\cdots \\[4pt]
 & =3+\tfrac{26}{10^2}+\tfrac{26}{10^4}+\tfrac{26}{10^6}+\cdots.
-\end{array}
+\end{aligned}
 $$
 
 Ignoring the term 3, the rest of this expression is a geometric series with initial term $a=26/10^2$ and ratio $r=1/10^2.$ Therefore, the sum of this series is
@@ -515,23 +515,23 @@ $$T_n=\left(\tfrac{1}{3}\right)^2T_{n-1}=\tfrac{1}{9}\cdot T_{n-1}.$$
 Therefore, $T_n=\left(\tfrac{1}{9}\right)^n\cdot\tfrac{\sqrt{3}}{4}.$ Since a new triangle is formed on each side of $F_{n-1},$
 
 $$
-\begin{array}{rl}
+\begin{aligned}
 A_n & =A_{n-1}+N_{n-1}\cdot T_n \\[4pt]
 & =A_{n-1}+\left(3\cdot4^{n-1}\right)\cdot\left(\tfrac{1}{9}\right)^n\cdot\tfrac{\sqrt{3}}{4} \\[4pt]
 & =A_{n-1}+\tfrac{3}{4}\cdot\left(\tfrac{4}{9}\right)^n\cdot\tfrac{\sqrt{3}}{4}.
-\end{array}
+\end{aligned}
 $$
 
 Writing out the first few terms $A_0,A_1,A_2,$ we see that
 
 $$
-\begin{array}{rl}
+\begin{aligned}
 A_0 & =\tfrac{\sqrt{3}}{4} \\[4pt]
 A_1 & =A_0+\tfrac{3}{4}\cdot\left(\tfrac{4}{9}\right)\cdot\tfrac{\sqrt{3}}{4}=\tfrac{\sqrt{3}}{4}+\tfrac{3}{4}\cdot\left(\tfrac{4}{9}\right)\cdot\tfrac{\sqrt{3}}{4} \\[4pt]
 & =\tfrac{\sqrt{3}}{4}\left[1+\tfrac{3}{4}\cdot\left(\tfrac{4}{9}\right)\right] \\[4pt]
 A_2 & =A_1+\tfrac{3}{4}\cdot\left(\tfrac{4}{9}\right)^2\cdot\tfrac{\sqrt{3}}{4}=\tfrac{\sqrt{3}}{4}\left[1+\tfrac{3}{4}\cdot\left(\tfrac{4}{9}\right)\right]+\tfrac{3}{4}\cdot\left(\tfrac{4}{9}\right)^2\cdot\tfrac{\sqrt{3}}{4} \\[4pt]
 & =\tfrac{\sqrt{3}}{4}\left[1+\tfrac{3}{4}\cdot\left(\tfrac{4}{9}\right)+\tfrac{3}{4}\cdot\left(\tfrac{4}{9}\right)^2\right].
-\end{array}
+\end{aligned}
 $$
 
 More generally,
@@ -549,10 +549,10 @@ $$1+\tfrac{4}{9}+\left(\tfrac{4}{9}\right)^2+\cdots+\left(\tfrac{4}{9}\right)^{n
 Substituting this expression into the expression above and simplifying, we conclude that
 
 $$
-\begin{array}{rl}
+\begin{aligned}
 A_n & =\tfrac{\sqrt{3}}{4}\left[1+\tfrac{1}{3}\left(\tfrac{1-(4/9)^n}{1-(4/9)}\right)\right] \\[4pt]
 & =\tfrac{\sqrt{3}}{4}\left[\tfrac{8}{5}-\tfrac{3}{5}\left(\tfrac{4}{9}\right)^n\right].
-\end{array}
+\end{aligned}
 $$
 
 Therefore, the area of Koch’s snowflake is
@@ -636,12 +636,12 @@ converges or diverges. If it converges, find its sum.
 By writing out terms in the sequence of partial sums, we can see that
 
 $$
-\begin{array}{rcl}
-S_1 &=& \cos(1)-\cos\left(\tfrac{1}{2}\right) \\[4pt]
-S_2 &=& \left(\cos(1)-\cos\left(\tfrac{1}{2}\right)\right)+\left(\cos\left(\tfrac{1}{2}\right)-\cos\left(\tfrac{1}{3}\right)\right)=\cos(1)-\cos\left(\tfrac{1}{3}\right) \\[4pt]
-S_3 &=& \left(\cos(1)-\cos\left(\tfrac{1}{2}\right)\right)+\left(\cos\left(\tfrac{1}{2}\right)-\cos\left(\tfrac{1}{3}\right)\right)+\left(\cos\left(\tfrac{1}{3}\right)-\cos\left(\tfrac{1}{4}\right)\right) \\[4pt]
-&=& \cos(1)-\cos\left(\tfrac{1}{4}\right).
-\end{array}
+\begin{aligned}
+S_1 &= \cos(1)-\cos\left(\tfrac{1}{2}\right) \\[4pt]
+S_2 &= \left(\cos(1)-\cos\left(\tfrac{1}{2}\right)\right)+\left(\cos\left(\tfrac{1}{2}\right)-\cos\left(\tfrac{1}{3}\right)\right)=\cos(1)-\cos\left(\tfrac{1}{3}\right) \\[4pt]
+S_3 &= \left(\cos(1)-\cos\left(\tfrac{1}{2}\right)\right)+\left(\cos\left(\tfrac{1}{2}\right)-\cos\left(\tfrac{1}{3}\right)\right)+\left(\cos\left(\tfrac{1}{3}\right)-\cos\left(\tfrac{1}{4}\right)\right) \\[4pt]
+ &= \cos(1)-\cos\left(\tfrac{1}{4}\right).
+\end{aligned}
 $$
 
 In general,
@@ -782,7 +782,7 @@ This constant $\gamma$ is known as **Euler’s constant**.
 >}}
 
 {{< multiplechoice
-  question="A series has the partial sum $S_n=1-\tfrac{1}{n},$ $n\ge2.$ If the sequence of partial sums converges, find its limit $S.$ Does the sequence of partial sums converge or diverge?"
+  question="A series has the partial sum $S_n=1-\tfrac{1}{n},$ $n\ge2.$ Does the sequence of partial sums converge or diverge?"
   answer="converges"
   hint="Look at what $S_n$ does as $n$ grows without bound."
 >}}
@@ -806,7 +806,7 @@ diverges
 >}}
 
 {{< multiplechoice
-  question="A series has the partial sum $S_n=\sqrt{n},$ $n\ge2.$ If the sequence of partial sums converges, find its limit $S.$ Does the sequence of partial sums converge or diverge?"
+  question="A series has the partial sum $S_n=\sqrt{n},$ $n\ge2.$ Does the sequence of partial sums converge or diverge?"
   answer="diverges"
   hint="Look at what $S_n$ does as $n$ grows without bound."
 >}}
@@ -1001,7 +1001,7 @@ diverges
 >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"A right triangle with vertices (0, 0), (1, 0), and (1, 1), and a dashed staircase inside it. The staircase starts at (0.5, 0) and goes up to the hypotenuse at (0.5, 0.5), right to (0.75, 0.5), up to the hypotenuse at (0.75, 0.75), right to (0.875, 0.75), up to the hypotenuse at (0.875, 0.875), and on in the same way toward (1, 1). Each horizontal step ends halfway between the hypotenuse and the vertical side.","xMin":-0.06,"xMax":1.08,"yMin":-0.06,"yMax":1.08,"unit":300,"maxWidth":440,"grid":false,"tickLabels":true,"tickStep":0.125,"xBareTicks":[0.25,0.5,0.75],"yBareTicks":[0.25,0.5,0.75],"segments":[{"from":[0,0],"to":[1,1]},{"from":[1,0],"to":[1,1]}],"polylines":[{"through":[[0.5,0],[0.5,0.5],[0.75,0.5],[0.75,0.75],[0.875,0.75],[0.875,0.875],[0.9375,0.875],[0.9375,0.9375],[0.96875,0.9375],[0.96875,0.96875],[0.984375,0.96875],[0.984375,0.984375],[0.9921875,0.984375],[0.9921875,0.9921875],[0.99609375,0.9921875],[0.99609375,0.99609375]],"dashed":true}]}
+{"ariaLabel":"A right triangle with vertices (0, 0), (1, 0), and (1, 1), and a dashed staircase inside it. The staircase starts at (0.5, 0) and goes up to the hypotenuse at (0.5, 0.5), right to (0.75, 0.5), up to the hypotenuse at (0.75, 0.75), right to (0.875, 0.75), up to the hypotenuse at (0.875, 0.875), and on in the same way toward (1, 1). Each horizontal step ends halfway between the hypotenuse and the vertical side.","xMin":-0.06,"xMax":1.08,"yMin":-0.06,"yMax":1.08,"unit":300,"maxWidth":440,"grid":false,"tickLabels":true,"tickStep":0.125,"xBareTicks":[0.125,0.25,0.375,0.625],"yBareTicks":[0.125,0.25,0.375,0.625],"segments":[{"from":[0,0],"to":[1,1]},{"from":[1,0],"to":[1,1]}],"polylines":[{"through":[[0.5,0],[0.5,0.5],[0.75,0.5],[0.75,0.75],[0.875,0.75],[0.875,0.875],[0.9375,0.875],[0.9375,0.9375],[0.96875,0.9375],[0.96875,0.96875],[0.984375,0.96875],[0.984375,0.984375],[0.9921875,0.984375],[0.9921875,0.9921875],[0.99609375,0.9921875],[0.99609375,0.99609375]],"dashed":true}]}
 {{< /apfigure >}}
 
 {{< fillin
@@ -1012,18 +1012,18 @@ diverges
 >}}
 
 {{< fillin
-  question="The Sierpinski gasket is obtained by dividing the unit square into nine equal sub-squares, removing the middle square, then doing the same at each stage to the remaining sub-squares. Compute the total area removed after $n$ stages. Enter the area in closed form, as an expression in $n.$"
+  question="The Sierpinski carpet is obtained by dividing the unit square into nine equal sub-squares, removing the middle square, then doing the same at each stage to the remaining sub-squares. Compute the total area removed after $n$ stages. Enter the area in closed form, as an expression in $n.$"
   answer="1-\left(\frac{8}{9}\right)^{n}"
   hint="Find how many squares are removed at each stage and the area of each, and add the stages as a finite geometric sum."
 >}}
 
 {{< fillin
-  question="The Sierpinski gasket is obtained by dividing the unit square into nine equal sub-squares, removing the middle square, then doing the same at each stage to the remaining sub-squares. Compute the total perimeter of the remaining set after $n$ stages, counting the edges of the holes. Enter the perimeter in closed form, as an expression in $n.$"
+  question="The Sierpinski carpet is obtained by dividing the unit square into nine equal sub-squares, removing the middle square, then doing the same at each stage to the remaining sub-squares. Compute the total perimeter of the remaining set after $n$ stages, counting the outer edge of the square and the edges of the holes. Enter the perimeter in closed form, as an expression in $n.$"
   answer="4+\frac{4}{5}\left(\left(\frac{8}{3}\right)^{n}-1\right)"
   hint="Start with the perimeter of the unit square, and add the perimeters of all the squares removed at each stage."
 >}}
 
-*Source note:* the source’s printed total for the removed area has a wrong factor in front of it, and its printed sum for the perimeter has no upper limit. The answers to these two questions are worked out from the number and size of the squares removed at each stage.
+*Source note:* the source calls this figure the Sierpinski gasket, which is the name of the triangle with its middle triangles removed; the square figure is the Sierpinski carpet. The source’s printed total for the removed area has a wrong factor in front of it, and its printed sum for the perimeter has no upper limit. The answers to these two questions are worked out from the number and size of the squares removed at each stage.
 
 ### Evaluate a telescoping series
 
@@ -1118,4 +1118,4 @@ $c_0+c_4=0$
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 5.2: Infinite Series](https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The source graphs are recreated as apfigure specs. The graph of the partial sums plots the values listed in the text, which the source’s graph shifts by one. The Koch snowflake figure draws the four figures its caption names; the source’s art continues for two more. Cross-references to numbered examples, figures, and equations are reworded to name the thing or point to it in place; the one that says which form a geometric series can be rewritten in, which in the source leads to the harmonic series, points to the definition of a geometric series, and the one that says which equation is multiplied by $1-r,$ which in the source leads to the infinite series, points to the equation for $S_k.$ Three statements are corrected, each with a note: the range of $k$ in the inequality for the partial sums of $\sum\tfrac{n}{n+1},$ the values of $r$ for which the sequence $r^k$ diverges, and the number of partial sums written out in the first example. Long displays in the harmonic series and the snowflake example are broken across lines, and in the student project a period after “part 1” is a comma. Each checkpoint is an interactive component; one that asks for convergence and for a sum asks first whether the series converges and then for the sum. Selected end-of-section exercises are adapted into interactive practice in the same way. Explanations are not asked for, except in one self-check question. Where the source’s answer gives a formula for the partial sums, the formula is asked for before the verdict; the telescoping form of a series is not asked for, and in the two exercises on series with logarithms the source’s $n\text{th}$ partial sum is named $S_k.$ The sum in terms of values of $f,$ and the second question on the sequence defined by $S_{n+1}=a_{n+1}+S_n,$ are asked as choices. The source’s [T] technology markers are dropped, and in the exercise on the coefficients $c_0,\ldots,c_4,$ “make” is “makes.” The number of hours between doses and the number of stages of the Sierpinski gasket are renamed from $N$ to $p$ and $n,$ and the drug exercise states that the first dose is given at hour $0$ and that a dose given at hour $n$ is counted. The picture of the Sierpinski gasket is omitted, its perimeter question is reworded and says that the edges of the holes count, and both of its answers are corrected, with a note. Parentheses are added around the terms of the telescoping series in powers of $2,$ and a misprinted fraction in the series with logarithms is restored. The exercises on series for multiples of $\pi$ and $1/\pi$ are not asked, because the number of terms the source prints does not agree with the error it states or the equation itself is misprinted. Instructions to enter an exact value, a closed form, or an expression in a named variable are added, the source’s hint for the sequence defined by $S_{n+1}=a_{n+1}+S_n$ is replaced, and most of the other hints were written for this page. The source’s answer for the expected number of heads names summation by parts; the hint here uses a telescoping series.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 5.2: Infinite Series](https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The source graphs are recreated as apfigure specs. The graph of the partial sums plots the values listed in the text, which the source’s graph shifts by one. The Koch snowflake figure draws the four figures its caption names; the source’s art continues for two more. Cross-references to numbered examples, figures, and equations are reworded to name the thing or point to it in place; the one that says which form a geometric series can be rewritten in, which in the source leads to the harmonic series, points to the definition of a geometric series, and the one that says which equation is multiplied by $1-r,$ which in the source leads to the infinite series, points to the equation for $S_k.$ Three statements are corrected, each with a note: the range of $k$ in the inequality for the partial sums of $\sum\tfrac{n}{n+1},$ the values of $r$ for which the sequence $r^k$ diverges, and the number of partial sums written out in the first example. Long displays in the harmonic series and the snowflake example are broken across lines, and in the student project a period after “part 1” is a comma. Each checkpoint is an interactive component; one that asks for convergence and for a sum asks first whether the series converges and then for the sum. Selected end-of-section exercises are adapted into interactive practice in the same way. Explanations are not asked for, except in one self-check question. Where the source’s answer gives a formula for the partial sums, the formula is asked for before the verdict; the telescoping form of a series is not asked for, and in the two exercises on series with logarithms the source’s $n\text{th}$ partial sum is named $S_k.$ The sum in terms of values of $f,$ and the second question on the sequence defined by $S_{n+1}=a_{n+1}+S_n,$ are asked as choices. The source’s [T] technology markers are dropped, and in the exercise on the coefficients $c_0,\ldots,c_4,$ “make” is “makes.” The number of hours between doses and the number of stages of the Sierpinski carpet are renamed from $N$ to $p$ and $n,$ and the drug exercise states that the first dose is given at hour $0$ and that a dose given at hour $n$ is counted. The picture of the Sierpinski carpet is omitted, the name “gasket” in the source is corrected with a note, its perimeter question is reworded and says that the outer edge and the edges of the holes count, and both of its answers are corrected, with a note. Parentheses are added around the terms of the telescoping series in powers of $2,$ and a misprinted fraction in the series with logarithms is restored. The exercises on series for multiples of $\pi$ and $1/\pi$ are not asked, because the number of terms the source prints does not agree with the error it states or the equation itself is misprinted. Instructions to enter an exact value, a closed form, or an expression in a named variable are added, the source’s hint for the sequence defined by $S_{n+1}=a_{n+1}+S_n$ is replaced, and most of the other hints were written for this page. The source’s answer for the expected number of heads names summation by parts; the hint here uses a telescoping series.</small>

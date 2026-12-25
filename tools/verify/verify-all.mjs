@@ -69,7 +69,9 @@ function overviewCount(source, heading) {
   const tail = source.slice(match.index + match[0].length);
   const end = /^##\s/m.exec(tail);
   const block = tail.slice(0, end?.index ?? tail.length);
-  return [...block.matchAll(/^- \*\*[^*]+\*\*/gm)].length;
+  // A cover may list its Knowledge Checks among the chapters; they are pages,
+  // not chapters, and validate-content holds their titles and places.
+  return [...block.matchAll(/^- \*\*(?!Knowledge Check\b)[^*]+\*\*/gm)].length;
 }
 
 // Every shelf's every book, not just content/math/*. `docs` is a

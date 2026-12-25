@@ -99,7 +99,7 @@ Let’s begin by trying to calculate $f(2).$ We can see that $f(2)=0/0,$ which i
 
 ### Example: Determining Continuity at a Point, Condition 2
 
-Using the definition, determine whether the function $f(x)=\begin{cases}-x^2+4 & \text{if } x\le3\\ 4x-8 & \text{if } x>3\end{cases}$ is continuous at $x=3.$ Justify the conclusion.
+Using the definition, determine whether the function ${f(x)=\begin{cases}-x^2+4 & \text{if } x\le3\\ 4x-8 & \text{if } x>3\end{cases}}$ is continuous at $x=3.$ Justify the conclusion.
 
 **Solution**
 
@@ -118,14 +118,14 @@ $$\lim\limits_{x\to3^+}f(x)=4(3)-8=4.$$
 Therefore, $\lim_{x\to3}f(x)$ does not exist. Thus, $f(x)$ is not continuous at 3. The graph of $f(x)$ is shown below.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = −x² + 4 if x ≤ 3 and 4x − 8 if x > 3. A downward-opening parabola with its vertex at (0, 4) runs from (−3, −5) to a filled dot at (3, −5); a steep line starts at an open circle at (3, 4) and rises to (4, 8).","xMin":-5.6,"xMax":5.6,"yMin":-6.5,"yMax":8.6,"unit":22,"grid":false,"tickLabels":true,"quadratics":[{"a":-1,"b":0,"c":4,"from":-3,"to":3,"arrows":false}],"segments":[{"from":[3,4],"to":[4,8]}],"points":[{"at":[3,-5]},{"at":[3,4],"open":true}],"texts":[{"at":[4.3,5.4],"text":"f(x)","italic":true}]}
+{"ariaLabel":"The graph of f(x) = −x² + 4 if x ≤ 3 and 4x − 8 if x > 3. A downward-opening parabola with its vertex at (0, 4) runs from (−3, −5) to a filled dot at (3, −5); a steep line starts at an open circle at (3, 4) and rises to (4, 8).","xMin":-5.6,"xMax":5.6,"yMin":-6.5,"yMax":8.6,"unit":22,"grid":false,"tickLabels":true,"quadratics":[{"a":-1,"b":0,"c":4,"from":-3,"to":3,"arrows":false}],"segments":[{"from":[3,4],"to":[4,8]}],"points":[{"at":[3,-5]},{"at":[3,4],"open":true}],"texts":[{"at":[4.3,5.4],"text":"f(x)","italic":true}],"xTickSides":[{"at":-2,"side":"nw"},{"at":2,"side":"ne"}],"yTickSides":[{"at":4,"side":"ne"}]}
 {{< /apfigure >}}
 
 *The function $f(x)$ is not continuous at 3 because $\lim_{x\to3}f(x)$ does not exist.*
 
 ### Example: Determining Continuity at a Point, Condition 3
 
-Using the definition, determine whether the function $f(x)=\begin{cases}\tfrac{\sin x}{x} & \text{if } x\ne0\\ 1 & \text{if } x=0\end{cases}$ is continuous at $x=0.$
+Using the definition, determine whether the function ${f(x)=\begin{cases}\tfrac{\sin x}{x} & \text{if } x\ne0\\ 1 & \text{if } x=0\end{cases}}$ is continuous at $x=0.$
 
 **Solution**
 
@@ -144,7 +144,7 @@ $$f(0)=1=\lim\limits_{x\to0}f(x).$$
 Since all three of the conditions in the definition of continuity are satisfied, $f(x)$ is continuous at $x=0.$
 
 {{< multiplechoice
-  question="Using the definition, determine whether the function $f(x)=\begin{cases}2x+1 & \text{if } x<1\\ 2 & \text{if } x=1\\ -x+4 & \text{if } x>1\end{cases}$ is continuous at $x=1.$ If the function is not continuous at 1, indicate the condition for continuity at a point that fails to hold."
+  question="Using the definition, determine whether the function ${f(x)=\begin{cases}2x+1 & \text{if } x<1\\ 2 & \text{if } x=1\\ -x+4 & \text{if } x>1\end{cases}}$ is continuous at $x=1.$ If the function is not continuous at 1, indicate the condition for continuity at a point that fails to hold."
   answer="$\lim_{x\to1}f(x)$ exists but differs from $f(1)$"
   hint="Check each condition of the definition."
 >}}
@@ -208,7 +208,7 @@ These three discontinuities are formally defined as follows:
 **Definition.** If $f(x)$ is discontinuous at $a,$ then
 
 1. $f$ has a **removable discontinuity** at $a$ if $\lim_{x\to a}f(x)$ exists. (Note: When we state that $\lim_{x\to a}f(x)$ exists, we mean that $\lim_{x\to a}f(x)=L,$ where $L$ is a real number.)
-2. $f$ has a **jump discontinuity** at $a$ if $\lim_{x\to a^-}f(x)$ and $\lim_{x\to a^+}f(x)$ both exist, but $\lim_{x\to a^-}f(x)\ne\lim_{x\to a^+}f(x).$ (Note: When we state that $\lim_{x\to a^-}f(x)$ and $\lim_{x\to a^+}f(x)$ both exist, we mean that both are real-valued and that neither take on the values $\pm\infty.$)
+2. $f$ has a **jump discontinuity** at $a$ if $\lim_{x\to a^-}f(x)$ and $\lim_{x\to a^+}f(x)$ both exist, but $\lim_{x\to a^-}f(x)\ne\lim_{x\to a^+}f(x).$ (Note: When we state that $\lim_{x\to a^-}f(x)$ and $\lim_{x\to a^+}f(x)$ both exist, we mean that both are real-valued and that neither takes on the values $\pm\infty.$)
 3. $f$ has an **infinite discontinuity** at $a$ if $\lim_{x\to a^-}f(x)=\pm\infty$ and/or $\lim_{x\to a^+}f(x)=\pm\infty.$
 {{< /callout >}}
 
@@ -220,13 +220,13 @@ In the example Determining Continuity at a Point, Condition 1, we showed that $f
 
 To classify the discontinuity at 2 we must evaluate $\lim_{x\to2}f(x):$
 
-$$\begin{array}{rcl}\lim\limits_{x\to2}f(x)&=&\lim\limits_{x\to2}\tfrac{x^2-4}{x-2}\\[4pt] &=&\lim\limits_{x\to2}\tfrac{(x-2)(x+2)}{x-2}\\[4pt] &=&\lim\limits_{x\to2}(x+2)\\[4pt] &=&4.\end{array}$$
+$$\begin{array}{rcl}\lim\limits_{x\to2}f(x)&=&\lim\limits_{x\to2}\tfrac{x^2-4}{x-2}\\[10pt] &=&\lim\limits_{x\to2}\tfrac{(x-2)(x+2)}{x-2}\\[10pt] &=&\lim\limits_{x\to2}(x+2)\\[10pt] &=&4.\end{array}$$
 
 Since $f$ is discontinuous at 2 and $\lim_{x\to2}f(x)$ exists, $f$ has a removable discontinuity at $x=2.$
 
 ### Example: Classifying a Discontinuity
 
-In the example Determining Continuity at a Point, Condition 2, we showed that $f(x)=\begin{cases}-x^2+4 & \text{if } x\le3\\ 4x-8 & \text{if } x>3\end{cases}$ is discontinuous at $x=3.$ Classify this discontinuity as removable, jump, or infinite.
+In the example Determining Continuity at a Point, Condition 2, we showed that ${f(x)=\begin{cases}-x^2+4 & \text{if } x\le3\\ 4x-8 & \text{if } x>3\end{cases}}$ is discontinuous at $x=3.$ Classify this discontinuity as removable, jump, or infinite.
 
 **Solution**
 
@@ -241,7 +241,7 @@ Determine whether $f(x)=\tfrac{x+2}{x+1}$ is continuous at $-1.$ If the function
 The function value $f(-1)$ is undefined. Therefore, the function is not continuous at $-1.$ To determine the type of discontinuity, we must determine the limit at $-1.$ We see that $\lim_{x\to-1^-}\tfrac{x+2}{x+1}=-\infty$ and $\lim_{x\to-1^+}\tfrac{x+2}{x+1}=+\infty.$ Therefore, the function has an infinite discontinuity at $-1.$
 
 {{< multiplechoice
-  question="For $f(x)=\begin{cases}x^2 & \text{if } x\ne1\\ 3 & \text{if } x=1\end{cases},$ decide whether $f$ is continuous at 1. If $f$ is not continuous at 1, classify the discontinuity as removable, jump, or infinite."
+  question="For ${f(x)=\begin{cases}x^2 & \text{if } x\ne1\\ 3 & \text{if } x=1\end{cases}},$ decide whether $f$ is continuous at 1. If $f$ is not continuous at 1, classify the discontinuity as removable, jump, or infinite."
   answer="removable discontinuity"
   hint="Follow the steps in the Problem-Solving Strategy, Determining Continuity at a Point. If the function is discontinuous at $1,$ look at $\lim_{x\to1}f(x)$ and use the definition to determine the type of discontinuity."
 >}}
@@ -261,7 +261,7 @@ Now that we have explored the concept of continuity at a point, we extend that i
 A function $f(x)$ is said to be **continuous from the left** at $a$ if $\lim_{x\to a^-}f(x)=f(a).$
 {{< /callout >}}
 
-A function is continuous over an open interval if it is continuous at every point in the interval. A function $f(x)$ is continuous over a closed interval of the form $[a,b]$ if it is continuous at every point in $(a,b)$ and is continuous from the right at $a$ and is continuous from the left at $b.$ Analogously, a function $f(x)$ is continuous over an interval of the form $(a,b]$ if it is continuous over $(a,b)$ and is continuous from the left at $b.$ Continuity over other types of intervals are defined in a similar fashion.
+A function is continuous over an open interval if it is continuous at every point in the interval. A function $f(x)$ is continuous over a closed interval of the form $[a,b]$ if it is continuous at every point in $(a,b)$ and is continuous from the right at $a$ and is continuous from the left at $b.$ Analogously, a function $f(x)$ is continuous over an interval of the form $(a,b]$ if it is continuous over $(a,b)$ and is continuous from the left at $b.$ Continuity over other types of intervals is defined in a similar fashion.
 
 Requiring that $\lim_{x\to a^+}f(x)=f(a)$ and $\lim_{x\to b^-}f(x)=f(b)$ ensures that we can trace the graph of the function from the point $(a,f(a))$ to the point $(b,f(b))$ without lifting the pencil. If, for example, $\lim_{x\to a^+}f(x)\ne f(a),$ we would need to lift our pencil to jump from $f(a)$ to the graph of the rest of the function over $(a,b].$
 
@@ -327,7 +327,7 @@ The proof of the next theorem uses the composite function theorem as well as the
 
 We begin by demonstrating that $\cos x$ is continuous at every real number. To do this, we must show that $\lim_{x\to a}\cos x=\cos a$ for all values of $a.$
 
-$$\begin{array}{rcll}\lim\limits_{x\to a}\cos x&=&\lim\limits_{x\to a}\cos((x-a)+a)&\quad\text{rewrite }x=x-a+a\\[4pt] &=&\lim\limits_{x\to a}(\cos(x-a)\cos a-\sin(x-a)\sin a)&\quad\text{apply the identity for the cosine of the sum of two angles}\\[4pt] &=&\cos\left(\lim\limits_{x\to a}(x-a)\right)\cos a-\sin\left(\lim\limits_{x\to a}(x-a)\right)\sin a&\quad\lim\limits_{x\to a}(x-a)=0,\text{ and }\sin x\text{ and }\cos x\text{ are continuous at }0\\[4pt] &=&\cos(0)\cos a-\sin(0)\sin a&\quad\text{evaluate }\cos(0)\text{ and }\sin(0)\text{ and simplify}\\[4pt] &=&1\cdot\cos a-0\cdot\sin a=\cos a.&\end{array}$$
+$$\begin{aligned}\lim\limits_{x\to a}\cos x&=\lim\limits_{x\to a}\cos((x-a)+a)&&x=x-a+a\\[10pt] &=\lim\limits_{x\to a}(\cos(x-a)\cos a-\sin(x-a)\sin a)&&\text{cosine of a sum}\\[10pt] &=\cos\bigl(\lim\limits_{x\to a}(x-a)\bigr)\cos a-\sin\bigl(\lim\limits_{x\to a}(x-a)\bigr)\sin a&&\text{continuity at }0\\[10pt] &=\cos(0)\cos a-\sin(0)\sin a&&\lim\limits_{x\to a}(x-a)=0\\[10pt] &=1\cdot\cos a-0\cdot\sin a=\cos a&&\text{evaluate and simplify}\end{aligned}$$
 
 The proof that $\sin x$ is continuous at every real number is analogous. Because the remaining trigonometric functions may be expressed in terms of $\sin x$ and $\cos x,$ their continuity follows from the quotient limit law.
 
@@ -340,7 +340,7 @@ As you can see, the composite function theorem is invaluable in demonstrating th
 Functions that are continuous over intervals of the form $[a,b],$ where $a$ and $b$ are real numbers, exhibit many useful properties. Throughout our study of calculus, we will encounter many powerful theorems concerning such functions. The first of these theorems is the **Intermediate Value Theorem**.
 
 {{< callout type="info" >}}
-**The Intermediate Value Theorem.** Let $f$ be continuous over a closed, bounded interval $[a,b].$ If $z$ is any real number between $f(a)$ and $f(b),$ then there is a number $c$ in $[a,b]$ satisfying $f(c)=z$ in the figure below.
+**The Intermediate Value Theorem.** Let $f$ be continuous over a closed, bounded interval $[a,b].$ If $z$ is any real number between $f(a)$ and $f(b),$ then there is a number $c$ in $[a,b]$ satisfying $f(c)=z,$ as the figure below shows.
 
 {{< apfigure kind="graph" >}}
 {"ariaLabel":"A continuous curve f(x) that rises from the left to a peak just right of the y-axis, falls through the point (a, f(a)) to a low point, and then climbs steeply through (c, z) and (b, f(b)). Dashed lines run from a, c, and b on the x-axis up to the curve and across to f(a), z, and f(b) on the y-axis; c lies between a and b, and z lies between f(a) and f(b).","xMin":-2.6,"xMax":8.4,"yMin":-0.6,"yMax":9.9,"unit":40,"grid":false,"tickLabels":false,"xLabel":"","yLabel":"","polynomials":[{"coeffs":[3.08714,0.232437,-0.484679,-0.0390548,0.036653,0.00256517,-0.00143528,9.48067e-05],"from":-2.08,"to":7.59,"arrows":false}],"segments":[{"from":[1.5,0],"to":[1.5,2.4],"dashed":true},{"from":[0,2.4],"to":[1.5,2.4],"dashed":true},{"from":[6.07,0],"to":[6.07,5.8],"dashed":true},{"from":[0,5.8],"to":[6.07,5.8],"dashed":true},{"from":[6.85,0],"to":[6.85,7.58],"dashed":true},{"from":[0,7.58],"to":[6.85,7.58],"dashed":true}],"xMarks":[{"at":1.5,"label":"a"},{"at":6.07,"label":"c"},{"at":6.85,"label":"b"}],"yMarks":[{"at":2.4,"label":"f(a)"},{"at":5.8,"label":"z"},{"at":7.58,"label":"f(b)"}],"texts":[{"at":[7.75,7.9],"text":"f(x)","italic":true}]}
@@ -426,7 +426,7 @@ infinite discontinuity
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Decide if the function is continuous at the given point. If it is discontinuous, what type of discontinuity is it? $g(u)=\begin{cases}\tfrac{6u^2+u-2}{2u-1} & \text{if } u\ne\tfrac{1}{2}\\ \tfrac{7}{2} & \text{if } u=\tfrac{1}{2}\end{cases},$ at $u=\tfrac{1}{2}$"
+  question="Decide if the function is continuous at the given point. If it is discontinuous, what type of discontinuity is it? ${g(u)=\begin{cases}\tfrac{6u^2+u-2}{2u-1} & \text{if } u\ne\tfrac{1}{2}\\[6pt] \tfrac{7}{2} & \text{if } u=\tfrac{1}{2}\end{cases}},$ at $u=\tfrac{1}{2}$"
   answer="continuous"
   hint="Factor the numerator of the first piece, find the limit as $u\to\tfrac{1}{2},$ and compare it with $g\left(\tfrac{1}{2}\right).$"
 >}}
@@ -437,7 +437,7 @@ infinite discontinuity
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Decide if the function is continuous at the given point. If it is discontinuous, what type of discontinuity is it? $f(x)=\begin{cases}x^2-e^x & \text{if } x<0\\ x-1 & \text{if } x\ge0\end{cases},$ at $x=0$"
+  question="Decide if the function is continuous at the given point. If it is discontinuous, what type of discontinuity is it? ${f(x)=\begin{cases}x^2-e^x & \text{if } x<0\\ x-1 & \text{if } x\ge0\end{cases}},$ at $x=0$"
   answer="continuous"
   hint="Compute $\lim_{x\to0^-}f(x)$ from the first piece and $\lim_{x\to0^+}f(x)$ and $f(0)$ from the second, then check the three conditions."
 >}}
@@ -457,12 +457,14 @@ false
 {{< /multiplechoice >}}
 
 {{< fillin
-  question="The following problems consider the scalar form of Coulomb’s law, which describes the electrostatic force between two point charges, such as electrons. It is given by the equation $F(r)=k_e\tfrac{|q_1q_2|}{r^2},$ where $k_e$ is Coulomb’s constant, $q_i$ are the magnitudes of the charges of the two particles, and $r$ is the distance between the two particles. To simplify the calculation of a model with many interacting particles, after some threshold value $r=R,$ we approximate $F$ as zero. Instead of making the force 0 at $R,$ instead we let the force be $10^{-20}$ for $r\ge R.$ Assume two protons, which have a magnitude of charge $1.6022\times10^{-19}\text{ C},$ and the Coulomb constant $k_e=8.988\times10^9\text{ Nm}^2/\text{C}^2.$ Is there a value $R$ that can make this system continuous? If so, find it. Enter $R$ in meters as a decimal, rounded to four significant figures."
+  question="The following problems consider the scalar form of Coulomb’s law, which describes the electrostatic force between two point charges, such as electrons. It is given by the equation $F(r)=k_e\tfrac{|q_1q_2|}{r^2},$ where $k_e$ is Coulomb’s constant, $q_i$ are the magnitudes of the charges of the two particles, and $r$ is the distance between the two particles. To simplify the calculation of a model with many interacting particles, after some threshold value $r=R,$ we approximate $F$ as zero. Instead of making the force 0 at $R,$ we let the force be $10^{-20}\text{ N}$ for $r\ge R.$ Assume two protons, which have a magnitude of charge $1.6022\times10^{-19}\text{ C},$ and the Coulomb constant $k_e=8.988\times10^9\text{ Nm}^2/\text{C}^2.$ Is there a value $R$ that can make this system continuous? If so, find it. Enter $R$ in meters as a decimal, rounded to four significant figures."
   answer="0.0001519"
   answerForm="decimal"
   answerDisplay="$R=0.0001519\text{ m}$"
-  hint="For continuity at $R,$ Coulomb’s law at $r=R$ must equal $10^{-20}.$ Set $k_e\tfrac{q^2}{R^2}=10^{-20}$ and solve for $R.$"
+  hint="For continuity at $R,$ Coulomb’s law at $r=R$ must equal $10^{-20}\text{ N}.$ Set $k_e\tfrac{q^2}{R^2}=10^{-20}$ and solve for $R.$"
 >}}
+
+*Source note:* the source gives the constant force beyond $R$ without a unit; it is in newtons, the unit Coulomb’s law gives here.
 
 {{< selfcheck question="Prove the following function is continuous everywhere: $f(\theta)=\sin\theta.$" hint="Check each of the three conditions in the definition of continuity at an arbitrary point $a.$" >}}
 For all values of $a,$ $f(a)$ is defined, $\lim_{\theta\to a}f(\theta)$ exists, and $\lim_{\theta\to a}f(\theta)=f(a).$ Therefore, $f(\theta)$ is continuous everywhere.
@@ -473,7 +475,7 @@ lim f(θ) = f(a)
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Where is $f(x)=\begin{cases}0 & \text{if } x\text{ is irrational}\\ 1 & \text{if } x\text{ is rational}\end{cases}$ continuous?"
+  question="Where is ${f(x)=\begin{cases}0 & \text{if } x\text{ is irrational}\\ 1 & \text{if } x\text{ is rational}\end{cases}}$ continuous?"
   answer="nowhere"
   hint="At an arbitrary point $a,$ test condition ii of the definition of continuity, looking at the values $f(x)$ takes at rational and at irrational $x$ near $a.$"
 >}}
@@ -527,7 +529,7 @@ infinite discontinuities at $x=\tfrac{k\pi}{2},$ for $k=0,\pm1,\pm2,\pm3,\ldots$
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Let $f(x)=\begin{cases}3x, & x>1\\ x^3, & x<1\end{cases}.$ Is it possible to find a value $k$ such that $f(1)=k,$ which makes $f(x)$ continuous for all real numbers?"
+  question="Let ${f(x)=\begin{cases}3x, & x>1\\ x^3, & x<1\end{cases}}.$ Is it possible to find a value $k$ such that $f(1)=k,$ which makes $f(x)$ continuous for all real numbers?"
   answer="no"
   hint="Compute $\lim_{x\to1^-}f(x)$ and $\lim_{x\to1^+}f(x)$ and decide what type of discontinuity $f$ has at $1.$"
 >}}
@@ -538,7 +540,7 @@ no
 ### Define continuity on an interval
 
 {{< fillin
-  question="Find the value(s) of $k$ that makes $f(x)=\begin{cases}3x+2, & x<k\\ 2x-3, & k\le x\le8\end{cases}$ continuous over the given interval."
+  question="Find the value(s) of $k$ that makes ${f(x)=\begin{cases}3x+2, & x<k\\ 2x-3, & k\le x\le8\end{cases}}$ continuous over the given interval."
   answer="-5"
   answerForm="decimal"
   answerDisplay="$k=-5$"
@@ -546,7 +548,7 @@ no
 >}}
 
 {{< fillin
-  question="Find the value(s) of $k$ that makes $f(x)=\begin{cases}\tfrac{x^2+3x+2}{x+2}, & x\ne-2\\ k, & x=-2\end{cases}$ continuous over the given interval."
+  question="Find the value(s) of $k$ that makes ${f(x)=\begin{cases}\tfrac{x^2+3x+2}{x+2}, & x\ne-2\\ k, & x=-2\end{cases}}$ continuous over the given interval."
   answer="-1"
   answerForm="decimal"
   answerDisplay="$k=-1$"
@@ -554,7 +556,7 @@ no
 >}}
 
 {{< fillin
-  question="Find the value(s) of $k$ that makes $f(x)=\begin{cases}\sqrt{kx}, & 0\le x\le3\\ x+1, & 3<x\le10\end{cases}$ continuous over the given interval."
+  question="Find the value(s) of $k$ that makes ${f(x)=\begin{cases}\sqrt{kx}, & 0\le x\le3\\ x+1, & 3<x\le10\end{cases}}$ continuous over the given interval."
   answer="\frac{16}{3}"
   answerForm="lowest-terms"
   answerDisplay="$k=\tfrac{16}{3}$"
@@ -633,4 +635,4 @@ false
 
 ---
 
-<small>This section is adapted from [Calculus Volume 1, Section 2.4: Continuity](https://openstax.org/books/calculus-volume-1/pages/2-4-continuity) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec. The generic graphs that illustrate the three conditions and the three types of discontinuity are drawn with lines of a chosen slope and the point $a$ at a chosen place, the infinite-discontinuity branches and the Intermediate Value Theorem curve are fitted to formulas read off the source art, the two colours of the source art are drawn in one, and tick labels are added to the graphs of the Condition 1 and Condition 2 examples, whose source art has no ticks. Cross-references to numbered figures, examples, and theorems are reworded to point to them in place. Each checkpoint is an interactive component: the condition that fails is asked as one multiple choice among the three conditions of the definition and continuity, a classification as one multiple choice among continuous and the three types, and the Intermediate Value Theorem checkpoint as a self-check against its printed solution. Selected end-of-section exercises are adapted into interactive practice, each item carrying its exercise set’s instruction in its own stem: each continuity-at-a-point exercise is one multiple choice among continuous and the three types; an exercise whose answer names two points or a family of points is one multiple choice among complete descriptions, and the one whose answer names one point asks for the point and then the type; true-or-false exercises ask only for the verdict, not the justification; the yes-or-no exercise on redefining $f(1)$ and the exercise on $2^x=x^3$ ask only for the answer, not the brief explanation, and the sketch the first asks for is not asked; the Coulomb’s-law exercise carries the set’s instruction and the setup of the exercise before it in its stem and asks for $R$ as a decimal rounded to four significant figures; and the particle exercise and the proof that $\sin\theta$ is continuous are self-checks against their printed solutions, the proof asked of the one function $\sin\theta$ (“the following function”) rather than the set’s “the following functions”. The first exercise, $f(x)=\tfrac{1}{\sqrt{x}},$ is not asked, because its printed answer names no classification; the rocket exercise is not asked; and the sketch exercises whose printed answers vary are not asked. The objective on the theorem for limits of composite functions, which no exercise with a printed answer serves, takes two items written from the section’s Composite Function Theorem: which continuity the theorem requires to evaluate $\lim_{x\to1}\sqrt{x+3},$ and a limit in the pattern of its composite cosine example. A missing word is restored in the instruction “decide if the function is continuous at the given point”.</small>
+<small>This section is adapted from [Calculus Volume 1, Section 2.4: Continuity](https://openstax.org/books/calculus-volume-1/pages/2-4-continuity) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec. The generic graphs that illustrate the three conditions and the three types of discontinuity are drawn with lines of a chosen slope and the point $a$ at a chosen place, the infinite-discontinuity branches and the Intermediate Value Theorem curve are fitted to formulas read off the source art, the two colors of the source art are drawn in one, and tick labels are added to the graphs of the Condition 1 and Condition 2 examples, whose source art has no ticks. Cross-references to numbered figures, examples, and theorems are reworded to point to them in place. Each checkpoint is an interactive component: the condition that fails is asked as one multiple choice among the three conditions of the definition and continuity, a classification as one multiple choice among continuous and the three types, and the Intermediate Value Theorem checkpoint as a self-check against its printed solution. Selected end-of-section exercises are adapted into interactive practice, each item carrying its exercise set’s instruction in its own stem: each continuity-at-a-point exercise is one multiple choice among continuous and the three types; an exercise whose answer names two points or a family of points is one multiple choice among complete descriptions, and the one whose answer names one point asks for the point and then the type; true-or-false exercises ask only for the verdict, not the justification; the yes-or-no exercise on redefining $f(1)$ and the exercise on $2^x=x^3$ ask only for the answer, not the brief explanation, and the sketch the first asks for is not asked; the Coulomb’s-law exercise carries the set’s instruction and the setup of the exercise before it in its stem and asks for $R$ as a decimal rounded to four significant figures; and the particle exercise and the proof that $\sin\theta$ is continuous are self-checks against their printed solutions, the proof asked of the one function $\sin\theta$ (“the following function”) rather than the set’s “the following functions”. The first exercise, $f(x)=\tfrac{1}{\sqrt{x}},$ is not asked, because its printed answer names no classification; the rocket exercise is not asked; and the sketch exercises whose printed answers vary are not asked. The objective on the theorem for limits of composite functions, which no exercise with a printed answer serves, takes two items written from the section’s Composite Function Theorem: which continuity the theorem requires to evaluate $\lim_{x\to1}\sqrt{x+3},$ and a limit in the pattern of its composite cosine example. A missing word is restored in the instruction “decide if the function is continuous at the given point”. The reasons beside the steps of the proof that $\cos x$ is continuous are shortened, and the limit of $x-a$ is named at the step that uses it. In the Coulomb’s-law exercise the constant force is given its unit and a doubled “instead” is dropped. “Neither take on” reads “neither takes on,” and “Continuity over other types of intervals are defined” reads “is defined.”</small>

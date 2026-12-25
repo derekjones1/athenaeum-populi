@@ -26,7 +26,7 @@ To model population growth using a differential equation, we first need to intro
 In [Exponential Growth and Decay](/math/calculus-volume-2/02-applications-of-integration/08-exponential-growth-and-decay/), we studied the exponential growth and decay of populations and radioactive substances. An example of an exponential growth function is $P(t)=P_0e^{rt}.$ In this function, $P(t)$ represents the population at time $t,$ $P_0$ represents the **initial population** (population at time $t=0),$ and the constant $r>0$ is called the **growth rate**. The following figure shows a graph of $P(t)=100e^{0.03t}.$ Here $P_0=100$ and $r=0.03.$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of P(t) = 100e^(0.03t) for t from about −10 to 50, with the t-axis numbered every 10 from 10 to 50 and the P(t)-axis numbered at 200 and 400. The curve rises ever more steeply from about 74 at its left end, crosses the vertical axis at 100, and reaches about 448 at t = 50.","xMin":-9.99,"xMax":54,"yMin":0,"yMax":540,"xUnit":4.6,"yUnit":0.46,"grid":false,"tickLabels":true,"xTickStep":10,"yTickStep":100,"yBareTicks":[100,300,500],"xLabel":"t","yLabel":"P(t)","curves":[{"kind":"exp","a":100,"b":1.030454533953517,"from":-9.99,"to":50,"arrows":false}],"texts":[{"at":[32,205],"text":"P(t) = 100e⁰·⁰³ᵗ","italic":true}]}
+{"ariaLabel":"The graph of P(t) = 100e^(0.03t) for t from about −10 to 50, with the t-axis numbered every 10 from 10 to 50 and the P(t)-axis numbered at 200 and 400. The curve rises ever more steeply from about 74 at its left end, crosses the vertical axis at 100, and reaches about 448 at t = 50.","xMin":-9.99,"xMax":54,"yMin":0,"yMax":540,"xUnit":4.6,"yUnit":0.46,"grid":false,"tickLabels":true,"xTickStep":10,"yTickStep":100,"yBareTicks":[100,300,500],"xLabel":"t","yLabel":"P(t)","curves":[{"kind":"exp","a":100,"b":1.030454533953517,"from":-9.99,"to":50,"arrows":false}],"texts":[{"at":[32,205],"text":"P(t) = 100e^{0.03t}","italic":true}]}
 {{< /apfigure >}}
 
 *An exponential growth model of population.*
@@ -83,7 +83,7 @@ d. Suppose the population managed to reach $1{,}200{,}000$ deer. What does the l
 
 **Solution**
 
-a. The initial value problem is
+a. The initial-value problem is
 
 $$\tfrac{dP}{dt}=0.2311P\left(1-\tfrac{P}{1{,}072{,}764}\right),\quad P(0)=900{,}000.$$
 
@@ -115,7 +115,7 @@ $$\begin{aligned}e^{\ln\left|\tfrac{P}{1{,}072{,}764-P}\right|}&=e^{0.2311t+C_1}
 
 Here $C_2=e^{C_1}$ but after eliminating the absolute value, it can be negative as well. Now solve for $P\text{:}$
 
-$$\begin{aligned}P&=C_2e^{0.2311t}(1{,}072{,}764-P)\\[4pt]P&=1{,}072{,}764C_2e^{0.2311t}-C_2Pe^{0.2311t}\\[4pt]P+C_2Pe^{0.2311t}&=1{,}072{,}764C_2e^{0.2311t}\\[4pt]P\left(1+C_2e^{0.2311t}\right)&=1{,}072{,}764C_2e^{0.2311t}\\[4pt]P(t)&=\tfrac{1{,}072{,}764C_2e^{0.2311t}}{1+C_2e^{0.2311t}}.\end{aligned}$$
+$$\begin{aligned}P&=C_2e^{0.2311t}(1{,}072{,}764-P)\\[4pt]P&=1{,}072{,}764C_2e^{0.2311t}-C_2Pe^{0.2311t}\\[4pt]P+C_2Pe^{0.2311t}&=1{,}072{,}764C_2e^{0.2311t}\\[4pt]P\left(1+C_2e^{0.2311t}\right)&=1{,}072{,}764C_2e^{0.2311t}\\[4pt]P(t)&=\cfrac{1{,}072{,}764C_2e^{0.2311t}}{1+C_2e^{0.2311t}}.\end{aligned}$$
 
 *Source note:* the source’s sentence before these lines ends at “solve for” and does not name the variable; $P$ is supplied here.
 
@@ -129,19 +129,21 @@ $$\begin{aligned}\tfrac{P}{1{,}072{,}764-P}&=C_2e^{0.2311t}\\[4pt]\tfrac{900{,}0
 
 Therefore
 
-$$\begin{aligned}P(t)&=\cfrac{1{,}072{,}764\left(\tfrac{25{,}000}{4{,}799}\right)e^{0.2311t}}{1+\left(\tfrac{25{,}000}{4{,}799}\right)e^{0.2311t}}\\[4pt]&=\tfrac{1{,}072{,}764(25{,}000)e^{0.2311t}}{4{,}799+25{,}000e^{0.2311t}}.\end{aligned}$$
+$$\begin{aligned}P(t)&=\cfrac{1{,}072{,}764\left(\tfrac{25{,}000}{4{,}799}\right)e^{0.2311t}}{1+\left(\tfrac{25{,}000}{4{,}799}\right)e^{0.2311t}}\\[8pt]&=\cfrac{1{,}072{,}764(25{,}000)e^{0.2311t}}{4{,}799+25{,}000e^{0.2311t}}.\end{aligned}$$
 
 Dividing the numerator and denominator by $25{,}000$ gives
 
-$$P(t)=\tfrac{1{,}072{,}764e^{0.2311t}}{0.19196+e^{0.2311t}}.$$
+$$P(t)=\cfrac{1{,}072{,}764e^{0.2311t}}{0.19196+e^{0.2311t}}.$$
 
 The following figure is a graph of this equation.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"An S-shaped curve for x from −25 to 25, with the x-axis numbered every 5 from −20 to 20 and the y-axis numbered every 200,000 from −200,000 to 1,400,000. The curve starts just above the x-axis at the left, rises ever more steeply until about x = −7, then less steeply, crosses the y-axis at a point an arrow labels P₀ = 900,000, and levels off along the dashed horizontal line labeled P = 1,072,764.","xMin":-27.5,"xMax":28,"yMin":-300000,"yMax":1500000,"xUnit":6.8,"yUnit":0.00018,"grid":false,"tickLabels":true,"xTickStep":5,"xBareTicks":[-25,25],"yTickStep":200000,"xLabel":"x","yLabel":"y","curves":[{"kind":"logistic","c":1072764,"a":0.19196,"b":0.2311,"from":-25,"to":25,"arrows":false}],"segments":[{"from":[-25,1072764],"to":[25,1072764],"dashed":true},{"from":[5.6,800000],"to":[0.5,892000],"arrows":"end"}],"texts":[{"at":[3,1125000],"text":"P = 1,072,764","italic":true},{"at":[6.2,750000],"text":"P₀ = 900,000","italic":true}]}
+{"ariaLabel":"An S-shaped curve for t from −25 to 25, with the t-axis numbered every 5 from −20 to 20 and the P-axis numbered every 200,000 from −200,000 to 1,400,000. The curve starts just above the t-axis at the left, rises ever more steeply until about t = −7, then less steeply, crosses the P-axis at a point an arrow labels P₀ = 900,000, and levels off along the dashed horizontal line labeled P = 1,072,764.","xMin":-27.5,"xMax":28,"yMin":-300000,"yMax":1500000,"xUnit":6.8,"yUnit":0.00018,"grid":false,"tickLabels":true,"xTickStep":5,"xBareTicks":[-25,25],"yTickStep":200000,"xLabel":"t","yLabel":"P","curves":[{"kind":"logistic","c":1072764,"a":0.19196,"b":0.2311,"from":-25,"to":25,"arrows":false}],"segments":[{"from":[-25,1072764],"to":[25,1072764],"dashed":true},{"from":[9,845000],"to":[0.6,894000],"arrows":"end"}],"texts":[{"at":[3,1125000],"text":"P = 1,072,764","italic":true},{"at":[9.5,820000],"text":"P₀ = 900,000","italic":true}]}
 {{< /apfigure >}}
 
 *Logistic curve for the deer population with an initial population of $900{,}000$ deer.*
+
+*Source note:* the source letters the axes of this graph, and of the graph in part d, $x$ and $y;$ the letters here are those of the equation.
 
 c. Using this model we can predict the population in $3$ years.
 
@@ -155,7 +157,7 @@ $$\tfrac{dP}{dt}=0.2311P\left(1-\tfrac{P}{1{,}072{,}764}\right),\quad P(0)=1{,}2
 
 The general solution to the differential equation would remain the same.
 
-$$P(t)=\tfrac{1{,}072{,}764C_2e^{0.2311t}}{1+C_2e^{0.2311t}}$$
+$$P(t)=\cfrac{1{,}072{,}764C_2e^{0.2311t}}{1+C_2e^{0.2311t}}$$
 
 To determine the value of the constant, return to the equation
 
@@ -167,14 +169,14 @@ $$\begin{aligned}C_2e^{0.2311(0)}&=\tfrac{1{,}200{,}000}{1{,}072{,}764-1{,}200{,
 
 Therefore
 
-$$\begin{aligned}P(t)&=\tfrac{1{,}072{,}764C_2e^{0.2311t}}{1+C_2e^{0.2311t}}\\[4pt]&=\cfrac{1{,}072{,}764\left(-\tfrac{100{,}000}{10{,}603}\right)e^{0.2311t}}{1+\left(-\tfrac{100{,}000}{10{,}603}\right)e^{0.2311t}}\\[4pt]&=\tfrac{107{,}276{,}400{,}000e^{0.2311t}}{100{,}000e^{0.2311t}-10{,}603}\\[4pt]&\approx\tfrac{10{,}117{,}551e^{0.2311t}}{9.43129e^{0.2311t}-1}.\end{aligned}$$
+$$\begin{aligned}P(t)&=\cfrac{1{,}072{,}764C_2e^{0.2311t}}{1+C_2e^{0.2311t}}\\[8pt]&=\cfrac{1{,}072{,}764\left(-\tfrac{100{,}000}{10{,}603}\right)e^{0.2311t}}{1+\left(-\tfrac{100{,}000}{10{,}603}\right)e^{0.2311t}}\\[8pt]&=\cfrac{107{,}276{,}400{,}000e^{0.2311t}}{100{,}000e^{0.2311t}-10{,}603}\\[8pt]&\approx\cfrac{10{,}117{,}551e^{0.2311t}}{9.43129e^{0.2311t}-1}.\end{aligned}$$
 
 *Source note:* the source prints a minus sign in front of the third of these four expressions. Multiplying the numerator and the denominator of the second by $-10{,}603$ leaves none, and the fourth, which follows from the third, is positive in the source too.
 
 This equation is graphed in the following figure.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"A curve for x from about −3.4 to 25, with the x-axis numbered at −5 and every 5 from 5 to 20 and the y-axis numbered every 200,000 from −200,000 to 1,400,000. The curve falls from 1,400,000 at its left end, ever less steeply, crosses the y-axis at a point an arrow labels P₀ = 1,200,000, and levels off along the dashed horizontal line labeled P = 1,072,764.","xMin":-12,"xMax":28,"yMin":-300000,"yMax":1500000,"xUnit":6.8,"yUnit":0.00018,"grid":false,"tickLabels":true,"xTickStep":5,"xBareTicks":[-10,25],"yTickStep":200000,"xLabel":"x","yLabel":"y","functions":[{"f":"10117551e^(0.2311x)/(9.43129e^(0.2311x)-1)","from":-3.421,"to":25,"arrows":false}],"segments":[{"from":[-10,1072764],"to":[25,1072764],"dashed":true},{"from":[4.2,1285000],"to":[0.5,1207000],"arrows":"end"}],"texts":[{"at":[4.8,1265000],"text":"P₀ = 1,200,000","italic":true},{"at":[3,965000],"text":"P = 1,072,764","italic":true}]}
+{"ariaLabel":"A curve for t from about −3.4 to 25, with the t-axis numbered at −5 and every 5 from 5 to 20 and the P-axis numbered every 200,000 from −200,000 to 1,400,000. The curve falls from 1,400,000 at its left end, ever less steeply, crosses the P-axis at a point an arrow labels P₀ = 1,200,000, and levels off along the dashed horizontal line labeled P = 1,072,764.","xMin":-12,"xMax":28,"yMin":-300000,"yMax":1500000,"xUnit":6.8,"yUnit":0.00018,"grid":false,"tickLabels":true,"xTickStep":5,"xBareTicks":[-10,25],"yTickStep":200000,"xLabel":"t","yLabel":"P","functions":[{"f":"10117551e^(0.2311x)/(9.43129e^(0.2311x)-1)","from":-3.421,"to":25,"arrows":false}],"segments":[{"from":[-10,1072764],"to":[25,1072764],"dashed":true},{"from":[4.2,1285000],"to":[0.5,1207000],"arrows":"end"}],"texts":[{"at":[4.8,1265000],"text":"P₀ = 1,200,000","italic":true},{"at":[3,965000],"text":"P = 1,072,764","italic":true}]}
 {{< /apfigure >}}
 
 *Logistic curve for the deer population with an initial population of $1{,}200{,}000$ deer.*
@@ -209,7 +211,7 @@ Now exponentiate both sides of the equation to eliminate the natural logarithm:
 
 $$\begin{aligned}e^{\ln\left|\tfrac{P}{K-P}\right|}&=e^{rt+C}\\[4pt]\left|\tfrac{P}{K-P}\right|&=e^Ce^{rt}.\end{aligned}$$
 
-We define $C_1=e^C$ and, noting that $K,P>0$ and $P<K,$ so that $\tfrac{P}{K-P}>0$ we can drop the absolute value sign, so that the equation becomes
+We define $C_1=e^C$ and, noting that $K,P>0$ and $P<K,$ so that $\tfrac{P}{K-P}>0,$ we can drop the absolute value sign, and the equation becomes
 
 $$\tfrac{P}{K-P}=C_1e^{rt}.$$
 
@@ -221,7 +223,7 @@ $$\begin{aligned}P&=C_1e^{rt}(K-P)\\[4pt]P&=C_1Ke^{rt}-C_1Pe^{rt}\\[4pt]P+C_1Pe^
 
 Next, factor $P$ from the left-hand side and divide both sides by the other factor:
 
-$$\begin{aligned}P\left(1+C_1e^{rt}\right)&=C_1Ke^{rt}\\[4pt]P(t)&=\tfrac{C_1Ke^{rt}}{1+C_1e^{rt}}.\end{aligned}$$
+$$\begin{aligned}P\left(1+C_1e^{rt}\right)&=C_1Ke^{rt}\\[4pt]P(t)&=\cfrac{C_1Ke^{rt}}{1+C_1e^{rt}}.\end{aligned}$$
 
 The last step is to determine the value of $C_1.$ The easiest way to do this is to substitute $t=0$ and $P_0$ in place of $P$ in the equation $\tfrac{P}{K-P}=C_1e^{rt}$ and solve for $C_1\text{:}$
 
@@ -229,11 +231,11 @@ $$\begin{aligned}\tfrac{P}{K-P}&=C_1e^{rt}\\[4pt]\tfrac{P_0}{K-P_0}&=C_1e^{r(0)}
 
 Finally, substitute the expression for $C_1$ into the equation for $P(t)$ above:
 
-$$P(t)=\tfrac{C_1Ke^{rt}}{1+C_1e^{rt}}=\cfrac{\tfrac{P_0}{K-P_0}Ke^{rt}}{1+\tfrac{P_0}{K-P_0}e^{rt}}$$
+$$P(t)=\cfrac{C_1Ke^{rt}}{1+C_1e^{rt}}=\cfrac{\tfrac{P_0}{K-P_0}Ke^{rt}}{1+\tfrac{P_0}{K-P_0}e^{rt}}$$
 
 Now multiply the numerator and denominator of the right-hand side by $(K-P_0)$ and simplify:
 
-$$\begin{aligned}P(t)&=\cfrac{\tfrac{P_0}{K-P_0}Ke^{rt}}{1+\tfrac{P_0}{K-P_0}e^{rt}}\\[4pt]&=\cfrac{\tfrac{P_0}{K-P_0}Ke^{rt}}{1+\tfrac{P_0}{K-P_0}e^{rt}}\cdot\tfrac{K-P_0}{K-P_0}\\[4pt]&=\tfrac{P_0Ke^{rt}}{(K-P_0)+P_0e^{rt}}.\end{aligned}$$
+$$\begin{aligned}P(t)&=\cfrac{\tfrac{P_0}{K-P_0}Ke^{rt}}{1+\tfrac{P_0}{K-P_0}e^{rt}}\\[8pt]&=\cfrac{\tfrac{P_0}{K-P_0}Ke^{rt}}{1+\tfrac{P_0}{K-P_0}e^{rt}}\cdot\tfrac{K-P_0}{K-P_0}\\[8pt]&=\cfrac{P_0Ke^{rt}}{(K-P_0)+P_0e^{rt}}.\end{aligned}$$
 
 We state this result as a theorem.
 
@@ -242,21 +244,21 @@ We state this result as a theorem.
 
 Consider the logistic differential equation subject to an initial population of $P_0$ with carrying capacity $K$ and growth rate $r.$ The solution to the corresponding initial-value problem is given by
 
-$$P(t)=\tfrac{P_0Ke^{rt}}{(K-P_0)+P_0e^{rt}}.$$
+$$P(t)=\cfrac{P_0Ke^{rt}}{(K-P_0)+P_0e^{rt}}.$$
 {{< /callout >}}
 
 Now that we have the solution to the initial-value problem, we can choose values for $P_0,r,$ and $K$ and study the solution curve. For example, in the example above we used the values $r=0.2311,$ $K=1{,}072{,}764,$ and an initial population of $900{,}000$ deer. This leads to the solution
 
-$$\begin{aligned}P(t)&=\tfrac{P_0Ke^{rt}}{(K-P_0)+P_0e^{rt}}\\[4pt]&=\tfrac{900{,}000(1{,}072{,}764)e^{0.2311t}}{(1{,}072{,}764-900{,}000)+900{,}000e^{0.2311t}}\\[4pt]&=\tfrac{900{,}000(1{,}072{,}764)e^{0.2311t}}{172{,}764+900{,}000e^{0.2311t}}.\end{aligned}$$
+$$\begin{aligned}P(t)&=\cfrac{P_0Ke^{rt}}{(K-P_0)+P_0e^{rt}}\\[8pt]&=\cfrac{900{,}000(1{,}072{,}764)e^{0.2311t}}{(1{,}072{,}764-900{,}000)+900{,}000e^{0.2311t}}\\[8pt]&=\cfrac{900{,}000(1{,}072{,}764)e^{0.2311t}}{172{,}764+900{,}000e^{0.2311t}}.\end{aligned}$$
 
 Dividing top and bottom by $900{,}000$ gives
 
-$$P(t)=\tfrac{1{,}072{,}764e^{0.2311t}}{0.19196+e^{0.2311t}}.$$
+$$P(t)=\cfrac{1{,}072{,}764e^{0.2311t}}{0.19196+e^{0.2311t}}.$$
 
 This is the same as the original solution. The graph of this solution is shown again in the following figure, superimposed over the graph of the exponential growth model with initial population $900{,}000$ and growth rate $0.2311$ (labeled “Exponential growth”). The dashed line represents the carrying capacity, and is a horizontal asymptote for the solution to the logistic equation.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Two curves that start together just above the t-axis at t = −20, with the t-axis numbered every 5 from −15 to 15 and the P-axis numbered every 200,000 from −200,000 to 1,400,000. The curve labeled Exponential growth rises ever more steeply, crosses the dashed horizontal line P = 1,072,764 near t = −7, and reaches 1,400,000 near t = −6. The other curve, S-shaped, falls below it from about t = −15 on, crosses the P-axis at a point an arrow labels P₀ = 900,000, and levels off along the dashed line toward t = 20.","xMin":-22.5,"xMax":23,"yMin":-300000,"yMax":1500000,"xUnit":7.6,"yUnit":0.00018,"grid":false,"tickLabels":true,"xTickStep":5,"xBareTicks":[-20,20],"yTickStep":200000,"xLabel":"t","yLabel":"P","curves":[{"kind":"logistic","c":1072764,"a":0.19196,"b":0.2311,"from":-20,"to":20,"arrows":false},{"kind":"exp","a":5588477,"b":1.2599852,"from":-20,"to":-5.99,"arrows":false}],"segments":[{"from":[-20,1072764],"to":[20,1072764],"dashed":true},{"from":[5,800000],"to":[0.5,892000],"arrows":"end"}],"texts":[{"at":[2,1125000],"text":"P = 1,072,764","italic":true},{"at":[5.6,750000],"text":"P₀ = 900,000","italic":true},{"at":[-22,790000],"text":"Exponential"},{"at":[-22,700000],"text":"growth"}]}
+{"ariaLabel":"Two curves that start together just above the t-axis at t = −20, with the t-axis numbered every 5 from −15 to 15 and the P-axis numbered every 200,000 from −200,000 to 1,400,000. The curve labeled Exponential growth rises ever more steeply, crosses the dashed horizontal line P = 1,072,764 near t = −7, and reaches 1,400,000 near t = −6. The other curve, S-shaped, falls below it from about t = −15 on, crosses the P-axis at a point an arrow labels P₀ = 900,000, and levels off along the dashed line toward t = 20.","xMin":-22.5,"xMax":23,"yMin":-300000,"yMax":1500000,"xUnit":12,"yUnit":0.00018,"grid":false,"tickLabels":true,"xTickStep":5,"xBareTicks":[-20,20],"yTickStep":200000,"xLabel":"t","yLabel":"P","curves":[{"kind":"logistic","c":1072764,"a":0.19196,"b":0.2311,"from":-20,"to":20,"arrows":false},{"kind":"exp","a":5588477,"b":1.2599852,"from":-20,"to":-5.99,"arrows":false}],"segments":[{"from":[-20,1072764],"to":[20,1072764],"dashed":true},{"from":[9,845000],"to":[0.5,894000],"arrows":"end"}],"texts":[{"at":[8.5,1115000],"text":"P = 1,072,764","italic":true},{"at":[9.4,820000],"text":"P₀ = 900,000","italic":true},{"at":[-22,810000],"text":"Exponential"},{"at":[-22,695000],"text":"growth"}]}
 {{< /apfigure >}}
 
 *A comparison of exponential versus logistic growth for the same initial population of $900{,}000$ organisms and growth rate of $23.11\%.$*
@@ -267,7 +269,7 @@ Working under the assumption that the population grows according to the logistic
 
 The solution to the logistic differential equation has a point of inflection. To find this point, set the second derivative equal to zero:
 
-$$\begin{aligned}P(t)&=\tfrac{P_0Ke^{rt}}{(K-P_0)+P_0e^{rt}}\\[4pt]P'(t)&=\tfrac{rP_0K(K-P_0)e^{rt}}{\left((K-P_0)+P_0e^{rt}\right)^2}\\[4pt]P''(t)&=\tfrac{r^2P_0K(K-P_0)^2e^{rt}-r^2P_0^2K(K-P_0)e^{2rt}}{\left((K-P_0)+P_0e^{rt}\right)^3}\\[4pt]&=\tfrac{r^2P_0K(K-P_0)e^{rt}\left((K-P_0)-P_0e^{rt}\right)}{\left((K-P_0)+P_0e^{rt}\right)^3}.\end{aligned}$$
+$$\begin{aligned}P(t)&=\cfrac{P_0Ke^{rt}}{(K-P_0)+P_0e^{rt}}\\[8pt]P'(t)&=\cfrac{rP_0K(K-P_0)e^{rt}}{\left((K-P_0)+P_0e^{rt}\right)^2}\\[8pt]P''(t)&=\cfrac{r^2P_0K(K-P_0)^2e^{rt}-r^2P_0^2K(K-P_0)e^{2rt}}{\left((K-P_0)+P_0e^{rt}\right)^3}\\[8pt]&=\cfrac{r^2P_0K(K-P_0)e^{rt}\left((K-P_0)-P_0e^{rt}\right)}{\left((K-P_0)+P_0e^{rt}\right)^3}.\end{aligned}$$
 
 Setting the numerator equal to zero,
 
@@ -315,7 +317,7 @@ $$\tfrac{dP}{dt}=-rP\left(1-\tfrac{P}{K}\right)\left(1-\tfrac{P}{T}\right)$$
 
 where $r$ represents the growth rate, as before.
 
-1. The threshold population is useful to biologists and can be utilized to determine whether a given species should be placed on the endangered list. A group of Australian researchers say they have determined the threshold population for any species to survive: $5{,}000$ adults. (Catherine Clabby, “A Magic Number,” *American Scientist* 98(1): 24, doi:10.1511/2010.82.24. accessed April 9, 2015, http://www.americanscientist.org/issues/pub/a-magic-number). Therefore we use $T=5{,}000$ as the threshold population in this project. Suppose that the environmental carrying capacity in Montana for elk is $25{,}000.$ Set up the differential equation above using the carrying capacity of $25{,}000$ and threshold population of $5{,}000.$ Assume an annual net growth rate of $18\%.$
+1. The threshold population is useful to biologists and can be utilized to determine whether a given species should be placed on the endangered list. A group of Australian researchers say they have determined the threshold population for any species to survive: $5{,}000$ adults. (Catherine Clabby, “A Magic Number,” *American Scientist* 98(1): 24, doi:10.1511/2010.82.24. accessed April 9, 2015, <http://www.americanscientist.org/issues/pub/a-magic-number>). Therefore we use $T=5{,}000$ as the threshold population in this project. Suppose that the environmental carrying capacity in Montana for elk is $25{,}000.$ Set up the differential equation above using the carrying capacity of $25{,}000$ and threshold population of $5{,}000.$ Assume an annual net growth rate of $18\%.$
 2. Draw the direction field for the differential equation from step $1,$ along with several solutions for different initial populations. What are the constant solutions of the differential equation? What do these solutions correspond to in the original population model (i.e., in a biological context)?
 3. What is the limiting population for each initial population you chose in step $2?$ (Hint: use the slope field to see what happens for various initial populations, i.e., look for the horizontal asymptotes of your solutions.)
 4. This equation can be solved using the method of separation of variables. However, it is very difficult to get the solution as an explicit function of $t.$ Using an initial population of $18{,}000$ elk, solve the initial-value problem and express the solution as an implicit function of $t,$ or solve the general initial-value problem, finding a solution in terms of $r,K,T,$ and $P_0.$
@@ -386,7 +388,7 @@ It decreases and approaches $0.$
 As in [Direction Fields and Numerical Methods](/math/calculus-volume-2/04-introduction-to-differential-equations/02-direction-fields-and-numerical-methods/), an equilibrium solution is (asymptotically) *stable* if every solution that starts close enough to it, above it or below it, approaches it as time increases, *unstable* if no other solution that starts close to it ever approaches it, and *semi-stable* if it is neither stable nor unstable.
 
 {{< fillin
-  question="Consider the logistic equation in the form $P'=CP-P^2.$ Draw the directional field for $C=0.$ Enter every equilibrium solution in the form $P=c,$ separated by commas."
+  question="Consider the logistic equation in the form $P'=CP-P^2.$ Draw the direction field for $C=0.$ Enter every equilibrium solution in the form $P=c,$ separated by commas."
   answer="P=0"
   answerForm="solved:P decimal"
   answerDisplay="$P=0$"
@@ -394,7 +396,7 @@ As in [Direction Fields and Numerical Methods](/math/calculus-volume-2/04-introd
 >}}
 
 {{< multiplechoice
-  question="Consider the logistic equation in the form $P'=CP-P^2.$ Draw the directional field for $C=0$ and find the stability of the equilibrium."
+  question="Consider the logistic equation in the form $P'=CP-P^2.$ Draw the direction field for $C=0$ and find the stability of the equilibrium."
   answer="semi-stable"
   hint="Find the sign of $P'$ just above the equilibrium and just below it."
 >}}
@@ -521,4 +523,4 @@ semi-stable
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 4.4: The Logistic Equation](https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The source’s graphs and its phase line are recreated as apfigure specs, drawn in one colour, and the sentences that name a colour of the art name the label or the line instead; the photograph of the deer is omitted. The exponential curve in the comparison of exponential and logistic growth is drawn as the source draws it, and a note says how it differs from the curve the text names. Equation, example, and figure numbers are dropped, and cross-references to them are reworded to point to them in place. In the example on the deer population the words that name what both sides are multiplied by and what is solved for, which the source drops, are supplied, with notes, and a minus sign in front of one expression in part d is removed, with a note. In the general solution the exponent in the definition of the constant is written with the capital letter of the constant of integration, with a note. Punctuation is corrected at the variable for time, in the date of the cited article, and in the displayed equations. The checkpoint is asked as three interactive items; the initial condition and the drawing of the slope field are not asked, and the key of its first item supplies a factor the source’s answer leaves out, with a note; the hint of its last item is written for this page. The questions of the student project are not graded. Selected end-of-section exercises are adapted into interactive practice, grouped under the section’s objectives, each exercise’s instruction carried in its own stem, and the [T] technology marker is dropped. The three items under the first objective are written for this page. The meanings of stable, unstable, and semi-stable are restated from Section 4.2 before the exercises that use them. The direction fields and sample solutions are not asked to be drawn for a grade, and the exercises whose answer is a direction field alone are not included. An exercise that refers to the one before it carries that exercise’s equation in its own stem. The exercise on trout with 400 caught per year asks the stability of each equilibrium, with keys that differ from the source’s answer, and in the exercise with fish added only the stability is asked. The exercise on fishing in proportion to the population, solved from an initial 2,000 fish, and the exercise on Gompertz growth of the world population have corrected keys; each correction has a note. The Gompertz exercise asks the time in years, and whether logistic or Gompertz growth was more accurate is not asked. The times for the bacteria and the monkeys, which the source prints in hours and minutes and in years and months, are asked in hours and in years to two decimal places, and rounding instructions are added where an answer is rounded. The exercise on Florida panthers, whose printed answer is incomplete and does not agree with its growth rate, and the exercises on whooping cranes, which need curve-fitting software, are not included. The other exercises of the section are not included.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 4.4: The Logistic Equation](https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The source’s graphs and its phase line are recreated as apfigure specs, drawn in one color, and the sentences that name a color of the art name the label or the line instead; the photograph of the deer is omitted. The exponential curve in the comparison of exponential and logistic growth is drawn as the source draws it, and a note says how it differs from the curve the text names. Equation, example, and figure numbers are dropped, and cross-references to them are reworded to point to them in place. In the example on the deer population the words that name what both sides are multiplied by and what is solved for, which the source drops, are supplied, with notes, and a minus sign in front of one expression in part d is removed, with a note. In the general solution the exponent in the definition of the constant is written with the capital letter of the constant of integration, with a note. Punctuation is corrected at the variable for time, in the date of the cited article, and in the displayed equations. The checkpoint is asked as three interactive items; the initial condition and the drawing of the slope field are not asked, and the key of its first item supplies a factor the source’s answer leaves out, with a note; the hint of its last item is written for this page. The questions of the student project are not graded. Selected end-of-section exercises are adapted into interactive practice, grouped under the section’s objectives, each exercise’s instruction carried in its own stem, and the [T] technology marker is dropped. The three items under the first objective are written for this page. The meanings of stable, unstable, and semi-stable are restated from Section 4.2 before the exercises that use them. The direction fields and sample solutions are not asked to be drawn for a grade, and the exercises whose answer is a direction field alone are not included. An exercise that refers to the one before it carries that exercise’s equation in its own stem. The exercise on trout with 400 caught per year asks the stability of each equilibrium, with keys that differ from the source’s answer, and in the exercise with fish added only the stability is asked. The exercise on fishing in proportion to the population, solved from an initial 2,000 fish, and the exercise on Gompertz growth of the world population have corrected keys; each correction has a note. The Gompertz exercise asks the time in years, and whether logistic or Gompertz growth was more accurate is not asked. The times for the bacteria and the monkeys, which the source prints in hours and minutes and in years and months, are asked in hours and in years to two decimal places, and rounding instructions are added where an answer is rounded. The exercise on Florida panthers, whose printed answer is incomplete and does not agree with its growth rate, and the exercises on whooping cranes, which need curve-fitting software, are not included. The other exercises of the section are not included. The axes of the two graphs in the example on the deer population are lettered $t$ and $P,$ with a note. A comma, a missing hyphen in “initial-value problem”, a repeated “so that”, and “direction field” for “directional field” are wording corrections.</small>

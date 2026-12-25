@@ -177,11 +177,11 @@ async function checkMotionFigures(page) {
   expect(bold(theta.runs[0])).toBe(false);
 
   const shot = await readLabels(projectile(page));
-  expectSubscript(shot, 'V0', 'V', '0');
-  const [v0x] = expectSubscript(shot, 'V0x', 'V', '0');
-  const [v0y] = expectSubscript(shot, 'V0y', 'V', '0');
+  expectSubscript(shot, 'v0', 'v', '0');
+  const [v0x] = expectSubscript(shot, 'v0x', 'v', '0');
+  const [v0y] = expectSubscript(shot, 'v0y', 'v', '0');
   for (const entry of [v0x, v0y]) {
-    // V bold, then the subscript: an upright 0 and an italic letter, at one
+    // v bold, then the subscript: an upright 0 and an italic letter, at one
     // size on one lowered baseline.
     const [name, zero, letter] = entry.runs;
     expect(entry.runs).toHaveLength(3);
@@ -193,15 +193,15 @@ async function checkMotionFigures(page) {
     expect(letter.baseline).toBeCloseTo(zero.baseline, 1);
   }
   // Both sides of an equation carry their own subscript, in one <text>.
-  for (const entry of expectSubscript(shot, 'Vx=V0x', 'V', 'x', 4)) {
+  for (const entry of expectSubscript(shot, 'vx=v0x', 'v', 'x', 4)) {
     const zero = entry.runs.find((run) => run.text === '0');
     const name = entry.runs[entry.runs.indexOf(zero) - 1];
     expect(bold(name)).toBe(true);
     expect(zero.baseline).toBeGreaterThan(name.baseline);
     expect(zero.height).toBeLessThan(name.height);
   }
-  expectSubscript(shot, 'Vy=0', 'V', 'y');
-  expectSubscript(shot, 'Vy=-V0y'.replace('-', shot.some((entry) => entry.label.includes('−')) ? '−' : '-'), 'V', 'y');
+  expectSubscript(shot, 'vy=0', 'v', 'y');
+  expectSubscript(shot, 'vy=-v0y'.replace('-', shot.some((entry) => entry.label.includes('−')) ? '−' : '-'), 'v', 'y');
   for (const scalar of ['H', 'R', 'θ']) {
     const [entry] = shot.filter((candidate) => candidate.label === scalar);
     expect(entry.runs[0].fontStyle, `${scalar} is italic`).toBe('italic');

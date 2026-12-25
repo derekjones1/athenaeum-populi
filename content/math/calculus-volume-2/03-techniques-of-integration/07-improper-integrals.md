@@ -81,7 +81,7 @@ We first do a quick sketch of the region in question, as shown in the following 
 We can see that the area of this region is given by $A=\int_1^{\infty}\tfrac{1}{x}\,dx.$ Then we have
 
 $$
-\begin{aligned}A&=\int_1^{\infty}\tfrac{1}{x}\,dx\\[4pt]&=\lim_{t\to+\infty}\int_1^t\tfrac{1}{x}\,dx&&\text{Rewrite the improper integral as a limit.}\\[4pt]&=\lim_{t\to+\infty}\ln|x|\,\Big|_1^t&&\text{Find the antiderivative.}\\[4pt]&=\lim_{t\to+\infty}(\ln|t|-\ln1)&&\text{Evaluate the antiderivative.}\\[4pt]&=+\infty.&&\text{Evaluate the limit.}\end{aligned}
+\begin{aligned}A&=\int_1^{\infty}\tfrac{1}{x}\,dx\\[10pt]&=\lim_{t\to+\infty}\int_1^t\tfrac{1}{x}\,dx&&\text{Rewrite the improper integral as a limit.}\\[10pt]&=\lim_{t\to+\infty}\ln|x|\,\Big|_1^t&&\text{Find the antiderivative.}\\[10pt]&=\lim_{t\to+\infty}(\ln|t|-\ln1)&&\text{Evaluate the antiderivative.}\\[10pt]&=+\infty.&&\text{Evaluate the limit.}\end{aligned}
 $$
 
 Since the improper integral diverges to $+\infty,$ the area of the region is infinite.
@@ -105,7 +105,7 @@ $$V=\pi\int_1^{+\infty}\frac{1}{x^2}\,dx.$$
 Then we have
 
 $$
-\begin{aligned}V&=\pi\int_1^{+\infty}\tfrac{1}{x^2}\,dx\\[4pt]&=\pi\lim_{t\to+\infty}\int_1^t\tfrac{1}{x^2}\,dx&&\text{Rewrite as a limit.}\\[4pt]&=\pi\lim_{t\to+\infty}-\tfrac{1}{x}\Big|_1^t&&\text{Find the antiderivative.}\\[4pt]&=\pi\lim_{t\to+\infty}\left(-\tfrac{1}{t}+1\right)&&\text{Evaluate the antiderivative.}\\[4pt]&=\pi.\end{aligned}
+\begin{aligned}V&=\pi\int_1^{+\infty}\tfrac{1}{x^2}\,dx\\[10pt]&=\pi\lim_{t\to+\infty}\int_1^t\tfrac{1}{x^2}\,dx&&\text{Rewrite as a limit.}\\[10pt]&=\pi\lim_{t\to+\infty}-\tfrac{1}{x}\Big|_1^t&&\text{Find the antiderivative.}\\[10pt]&=\pi\lim_{t\to+\infty}\left(-\tfrac{1}{t}+1\right)&&\text{Evaluate the antiderivative.}\\[10pt]&=\pi.\end{aligned}
 $$
 
 The improper integral converges to $\pi.$ Therefore, the volume of the solid of revolution is $\pi.$
@@ -129,7 +129,7 @@ $$P(x>a)=\int_a^{\infty}\lambda e^{-\lambda x}\,dx.$$
 In this example, since one accident happens every three months, on average, $\lambda=\tfrac{1}{3}.$ The desired probability is:
 
 $$
-\begin{aligned}P(x>10)&=\int_{10}^{\infty}\tfrac{1}{3}e^{-\tfrac{1}{3}x}\,dx\\[4pt]&=\lim_{t\to\infty}\int_{10}^t\tfrac{1}{3}e^{-\tfrac{1}{3}x}\,dx\\[4pt]&=\lim_{t\to\infty}-e^{-\tfrac{1}{3}x}\Big|_{10}^t\\[4pt]&=\lim_{t\to\infty}\left(-e^{-\tfrac{t}{3}}+e^{-\tfrac{10}{3}}\right)\\[4pt]&\approx0.0357.\end{aligned}
+\begin{aligned}P(x>10)&=\int_{10}^{\infty}\tfrac{1}{3}e^{-\tfrac{1}{3}x}\,dx\\[10pt]&=\lim_{t\to\infty}\int_{10}^t\tfrac{1}{3}e^{-\tfrac{1}{3}x}\,dx\\[10pt]&=\lim_{t\to\infty}-e^{-\tfrac{1}{3}x}\Big|_{10}^t\\[10pt]&=\lim_{t\to\infty}\left(-e^{-\tfrac{t}{3}}+e^{-\tfrac{10}{3}}\right)\\[10pt]&\approx0.0357.\end{aligned}
 $$
 
 The value $0.0357$ represents the probability of no accidents in 10 months under the initial conditions. Since this value is small, it is reasonable to conclude the changes were effective.
@@ -145,7 +145,7 @@ Evaluate $\int_{-\infty}^0\tfrac{1}{x^2+4}\,dx.$ State whether the improper inte
 Begin by rewriting $\int_{-\infty}^0\tfrac{1}{x^2+4}\,dx$ as a limit using the second equation from the definition. Thus,
 
 $$
-\begin{aligned}\int_{-\infty}^0\tfrac{1}{x^2+4}\,dx&=\lim_{t\to-\infty}\int_t^0\tfrac{1}{x^2+4}\,dx&&\text{Rewrite as a limit.}\\[4pt]&=\lim_{t\to-\infty}\tfrac{1}{2}\tan^{-1}\tfrac{x}{2}\Big|_t^0&&\text{Find the antiderivative.}\\[4pt]&=\tfrac{1}{2}\lim_{t\to-\infty}\left(\tan^{-1}0-\tan^{-1}\tfrac{t}{2}\right)&&\text{Evaluate the antiderivative.}\\[4pt]&=\tfrac{\pi}{4}.&&\text{Evaluate the limit and simplify.}\end{aligned}
+\begin{aligned}\int_{-\infty}^0\tfrac{1}{x^2+4}\,dx&=\lim_{t\to-\infty}\int_t^0\tfrac{1}{x^2+4}\,dx&&\text{Rewrite as a limit.}\\[10pt]&=\lim_{t\to-\infty}\tfrac{1}{2}\tan^{-1}\tfrac{x}{2}\Big|_t^0&&\text{Find the antiderivative.}\\[10pt]&=\tfrac{1}{2}\lim_{t\to-\infty}\left(\tan^{-1}0-\tan^{-1}\tfrac{t}{2}\right)&&\text{Evaluate the antiderivative.}\\[10pt]&=\tfrac{\pi}{4}.&&\text{Evaluate the limit and simplify.}\end{aligned}
 $$
 
 The improper integral converges to $\tfrac{\pi}{4}.$
@@ -165,7 +165,7 @@ $$\int_{-\infty}^{+\infty}xe^x\,dx=\int_{-\infty}^0xe^x\,dx+\int_0^{+\infty}xe^x
 If either $\int_{-\infty}^0xe^x\,dx$ or $\int_0^{+\infty}xe^x\,dx$ diverges, then $\int_{-\infty}^{+\infty}xe^x\,dx$ diverges. Compute each integral separately. For the first integral,
 
 $$
-\begin{aligned}\int_{-\infty}^0xe^x\,dx&=\lim_{t\to-\infty}\int_t^0xe^x\,dx&&\text{Rewrite as a limit.}\\[4pt]&=\lim_{t\to-\infty}(xe^x-e^x)\Big|_t^0&&\text{Use integration by parts to find the}\\[4pt]&&&\text{antiderivative. (Here }u=x\text{ and }dv=e^x\,dx.)\\[4pt]&=\lim_{t\to-\infty}(-1-te^t+e^t)&&\text{Evaluate the antiderivative.}\\[4pt]&=-1.&&\text{Evaluate the limit.}\end{aligned}
+\begin{aligned}\int_{-\infty}^0xe^x\,dx&=\lim_{t\to-\infty}\int_t^0xe^x\,dx&&\text{Rewrite as a limit.}\\[10pt]&=\lim_{t\to-\infty}(xe^x-e^x)\Big|_t^0&&\text{Use integration by parts to find the}\\[4pt]&&&\text{antiderivative. (Here }u=x\text{ and }dv=e^x\,dx.)\\[10pt]&=\lim_{t\to-\infty}(-1-te^t+e^t)&&\text{Evaluate the antiderivative.}\\[10pt]&=-1.&&\text{Evaluate the limit.}\end{aligned}
 $$
 
 Note: $\lim_{t\to-\infty}te^t$ is indeterminate of the form $0\cdot\infty.$ Thus,
@@ -177,7 +177,7 @@ by L’Hôpital’s Rule.
 The first improper integral converges. For the second integral,
 
 $$
-\begin{aligned}\int_0^{+\infty}xe^x\,dx&=\lim_{t\to+\infty}\int_0^txe^x\,dx&&\text{Rewrite as a limit.}\\[4pt]&=\lim_{t\to+\infty}(xe^x-e^x)\Big|_0^t&&\text{Find the antiderivative.}\\[4pt]&=\lim_{t\to+\infty}(te^t-e^t+1)&&\text{Evaluate the antiderivative.}\\[4pt]&=\lim_{t\to+\infty}((t-1)e^t+1)&&\text{Rewrite. (}te^t-e^t\text{ is indeterminate.)}\\[4pt]&=+\infty.&&\text{Evaluate the limit.}\end{aligned}
+\begin{aligned}\int_0^{+\infty}xe^x\,dx&=\lim_{t\to+\infty}\int_0^txe^x\,dx&&\text{Rewrite as a limit.}\\[10pt]&=\lim_{t\to+\infty}(xe^x-e^x)\Big|_0^t&&\text{Find the antiderivative.}\\[10pt]&=\lim_{t\to+\infty}(te^t-e^t+1)&&\text{Evaluate the antiderivative.}\\[10pt]&=\lim_{t\to+\infty}((t-1)e^t+1)&&\text{Rewrite. (}te^t-e^t\text{ is indeterminate.)}\\[10pt]&=+\infty.&&\text{Evaluate the limit.}\end{aligned}
 $$
 
 Thus, $\int_0^{+\infty}xe^x\,dx$ diverges. Since this integral diverges, $\int_{-\infty}^{+\infty}xe^x\,dx$ diverges as well.
@@ -252,7 +252,7 @@ Evaluate $\int_0^4\tfrac{1}{\sqrt{4-x}}\,dx,$ if possible. State whether the int
 The function $f(x)=\tfrac{1}{\sqrt{4-x}}$ is continuous over $[0,4)$ and discontinuous at 4. Using the first equation from the definition, rewrite $\int_0^4\tfrac{1}{\sqrt{4-x}}\,dx$ as a limit:
 
 $$
-\begin{aligned}\int_0^4\tfrac{1}{\sqrt{4-x}}\,dx&=\lim_{t\to4^-}\int_0^t\tfrac{1}{\sqrt{4-x}}\,dx&&\text{Rewrite as a limit.}\\[4pt]&=\lim_{t\to4^-}\left(-2\sqrt{4-x}\right)\Big|_0^t&&\text{Find the antiderivative.}\\[4pt]&=\lim_{t\to4^-}\left(-2\sqrt{4-t}+4\right)&&\text{Evaluate the antiderivative.}\\[4pt]&=4.&&\text{Evaluate the limit.}\end{aligned}
+\begin{aligned}\int_0^4\tfrac{1}{\sqrt{4-x}}\,dx&=\lim_{t\to4^-}\int_0^t\tfrac{1}{\sqrt{4-x}}\,dx&&\text{Rewrite as a limit.}\\[10pt]&=\lim_{t\to4^-}\left(-2\sqrt{4-x}\right)\Big|_0^t&&\text{Find the antiderivative.}\\[10pt]&=\lim_{t\to4^-}\left(-2\sqrt{4-t}+4\right)&&\text{Evaluate the antiderivative.}\\[10pt]&=4.&&\text{Evaluate the limit.}\end{aligned}
 $$
 
 The improper integral converges.
@@ -266,7 +266,7 @@ Evaluate $\int_0^2x\ln x\,dx.$ State whether the integral converges or diverges.
 Since $f(x)=x\ln x$ is continuous over $(0,2]$ and is discontinuous at zero, we can rewrite the integral in limit form using the second equation from the definition:
 
 $$
-\begin{aligned}\int_0^2x\ln x\,dx&=\lim_{t\to0^+}\int_t^2x\ln x\,dx&&\text{Rewrite as a limit.}\\[4pt]&=\lim_{t\to0^+}\left(\tfrac{1}{2}x^2\ln x-\tfrac{1}{4}x^2\right)\Big|_t^2&&\text{Evaluate }\int x\ln x\,dx\text{ using}\\[4pt]&&&\text{integration by parts with}\\[4pt]&&&u=\ln x\text{ and }dv=x\,dx.\\[4pt]&=\lim_{t\to0^+}\left(2\ln2-1-\tfrac{1}{2}t^2\ln t+\tfrac{1}{4}t^2\right).&&\text{Evaluate the antiderivative.}\\[4pt]&=2\ln2-1.&&\text{Evaluate the limit.}\end{aligned}
+\begin{aligned}\int_0^2x\ln x\,dx&=\lim_{t\to0^+}\int_t^2x\ln x\,dx&&\text{Rewrite as a limit.}\\[10pt]&=\lim_{t\to0^+}\left(\tfrac{1}{2}x^2\ln x-\tfrac{1}{4}x^2\right)\Big|_t^2&&\text{Evaluate }\int x\ln x\,dx\text{ using}\\[4pt]&&&\text{integration by parts with}\\[4pt]&&&u=\ln x\text{ and }dv=x\,dx.\\[10pt]&=\lim_{t\to0^+}\left(2\ln2-1-\tfrac{1}{2}t^2\ln t+\tfrac{1}{4}t^2\right)&&\text{Evaluate the antiderivative.}\\[10pt]&=2\ln2-1.&&\text{Evaluate the limit.}\end{aligned}
 $$
 
 $\lim_{t\to0^+}t^2\ln t$ is indeterminate. To evaluate it, rewrite as a quotient and apply L’Hôpital’s rule.
@@ -283,10 +283,10 @@ Since $f(x)=1/x^3$ is discontinuous at zero, using the third equation from the d
 
 $$\int_{-1}^1\frac{1}{x^3}\,dx=\int_{-1}^0\frac{1}{x^3}\,dx+\int_0^1\frac{1}{x^3}\,dx.$$
 
-If either of the two integrals diverges, then the original integral diverges. Begin with $\int_{-1}^0\tfrac{1}{x^3}\,dx:$
+If either of the two integrals diverges, then the original integral diverges. Begin with $\int_{-1}^0\tfrac{1}{x^3}\,dx$:
 
 $$
-\begin{aligned}\int_{-1}^0\tfrac{1}{x^3}\,dx&=\lim_{t\to0^-}\int_{-1}^t\tfrac{1}{x^3}\,dx&&\text{Rewrite as a limit.}\\[4pt]&=\lim_{t\to0^-}\left(-\tfrac{1}{2x^2}\right)\Big|_{-1}^t&&\text{Find the antiderivative.}\\[4pt]&=\lim_{t\to0^-}\left(-\tfrac{1}{2t^2}+\tfrac{1}{2}\right)&&\text{Evaluate the antiderivative.}\\[4pt]&=-\infty.&&\text{Evaluate the limit.}\end{aligned}
+\begin{aligned}\int_{-1}^0\tfrac{1}{x^3}\,dx&=\lim_{t\to0^-}\int_{-1}^t\tfrac{1}{x^3}\,dx&&\text{Rewrite as a limit.}\\[10pt]&=\lim_{t\to0^-}\left(-\tfrac{1}{2x^2}\right)\Big|_{-1}^t&&\text{Find the antiderivative.}\\[10pt]&=\lim_{t\to0^-}\left(-\tfrac{1}{2t^2}+\tfrac{1}{2}\right)&&\text{Evaluate the antiderivative.}\\[10pt]&=-\infty.&&\text{Evaluate the limit.}\end{aligned}
 $$
 
 Therefore, $\int_{-1}^0\tfrac{1}{x^3}\,dx$ diverges. Since $\int_{-1}^0\tfrac{1}{x^3}\,dx$ diverges, $\int_{-1}^1\tfrac{1}{x^3}\,dx$ diverges.
@@ -316,15 +316,9 @@ Thus, if
 
 $$\int_a^{+\infty}f(x)\,dx=\lim_{t\to+\infty}\int_a^tf(x)\,dx=+\infty,$$
 
-then
+then $\int_a^{+\infty}g(x)\,dx=\lim_{t\to+\infty}\int_a^tg(x)\,dx=+\infty$ as well. That is, if the area of the region between the graph of $f(x)$ and the $x$-axis over $[a,+\infty)$ is infinite, then the area of the region between the graph of $g(x)$ and the $x$-axis over $[a,+\infty)$ is infinite too.
 
-$\int_a^{+\infty}g(x)\,dx=\lim_{t\to+\infty}\int_a^tg(x)\,dx=+\infty$ as well. That is, if the area of the region between the graph of $f(x)$ and the $x$-axis over $[a,+\infty)$ is infinite, then the area of the region between the graph of $g(x)$ and the $x$-axis over $[a,+\infty)$ is infinite too.
-
-On the other hand, if
-
-$\int_a^{+\infty}g(x)\,dx=\lim_{t\to+\infty}\int_a^tg(x)\,dx=L$ for some real number $L,$ then
-
-$\int_a^{+\infty}f(x)\,dx=\lim_{t\to+\infty}\int_a^tf(x)\,dx$ must converge to some value less than or equal to $L,$ since $\int_a^tf(x)\,dx$ increases as $t$ increases and $\int_a^tf(x)\,dx\le L$ for all $t\ge a.$
+On the other hand, if $\int_a^{+\infty}g(x)\,dx=\lim_{t\to+\infty}\int_a^tg(x)\,dx=L$ for some real number $L,$ then $\int_a^{+\infty}f(x)\,dx=\lim_{t\to+\infty}\int_a^tf(x)\,dx$ must converge to some value less than or equal to $L,$ since $\int_a^tf(x)\,dx$ increases as $t$ increases and $\int_a^tf(x)\,dx\le L$ for all $t\ge a.$
 
 If the area of the region between the graph of $g(x)$ and the $x$-axis over $[a,+\infty)$ is finite, then the area of the region between the graph of $f(x)$ and the $x$-axis over $[a,+\infty)$ is also finite.
 
@@ -353,7 +347,7 @@ $$0\le\frac{1}{xe^x}\le\frac{1}{e^x}=e^{-x},$$
 so if $\int_1^{+\infty}e^{-x}\,dx$ converges, then so does $\int_1^{+\infty}\tfrac{1}{xe^x}\,dx.$ To evaluate $\int_1^{+\infty}e^{-x}\,dx,$ first rewrite it as a limit:
 
 $$
-\begin{aligned}\int_1^{+\infty}e^{-x}\,dx&=\lim_{t\to+\infty}\int_1^te^{-x}\,dx\\[4pt]&=\lim_{t\to+\infty}\left(-e^{-x}\right)\Big|_1^t\\[4pt]&=\lim_{t\to+\infty}\left(-e^{-t}+e^{-1}\right)\\[4pt]&=e^{-1}.\end{aligned}
+\begin{aligned}\int_1^{+\infty}e^{-x}\,dx&=\lim_{t\to+\infty}\int_1^te^{-x}\,dx\\[10pt]&=\lim_{t\to+\infty}\left(-e^{-x}\right)\Big|_1^t\\[10pt]&=\lim_{t\to+\infty}\left(-e^{-t}+e^{-1}\right)\\[10pt]&=e^{-1}.\end{aligned}
 $$
 
 Since $\int_1^{+\infty}e^{-x}\,dx$ converges, so does $\int_1^{+\infty}\tfrac{1}{xe^x}\,dx.$
@@ -387,7 +381,7 @@ $$L\{f(t)\}=F(s)=\int_0^{\infty}e^{-st}f(t)\,dt.$$
 
 Note that the input to a Laplace transform is a function of time, $f(t),$ and the output is a function of frequency, $F(s).$ Although many real-world examples require the use of complex numbers (involving the imaginary number $i=\sqrt{-1}$), in this project we limit ourselves to functions of real numbers.
 
-Let’s start with a simple example. Here we calculate the Laplace transform of $f(t)=t.$ We have
+Let’s start with a simple example. Here we calculate the Laplace transform of $f(t)=t$ for $s>0.$ We have
 
 $$L\{t\}=\int_0^{\infty}te^{-st}\,dt.$$
 
@@ -404,42 +398,44 @@ $$
 Then we obtain
 
 $$
-\begin{aligned}\lim_{z\to\infty}\int_0^zte^{-st}\,dt&=\lim_{z\to\infty}\left[\left[-\tfrac{t}{s}e^{-st}\right]\Big|_0^z+\tfrac{1}{s}\int_0^ze^{-st}\,dt\right]\\[4pt]&=\lim_{z\to\infty}\left[\left[-\tfrac{z}{s}e^{-sz}+\tfrac{0}{s}e^{-0s}\right]+\tfrac{1}{s}\int_0^ze^{-st}\,dt\right]\\[4pt]&=\lim_{z\to\infty}\left[\left[-\tfrac{z}{s}e^{-sz}+0\right]-\tfrac{1}{s}\left[\tfrac{e^{-st}}{s}\right]\Big|_0^z\right]\\[4pt]&=\lim_{z\to\infty}\left[\left[-\tfrac{z}{s}e^{-sz}\right]-\tfrac{1}{s^2}\left[e^{-sz}-1\right]\right]\\[4pt]&=\lim_{z\to\infty}\left[-\tfrac{z}{se^{sz}}\right]-\lim_{z\to\infty}\left[\tfrac{1}{s^2e^{sz}}\right]+\lim_{z\to\infty}\tfrac{1}{s^2}\\[4pt]&=0-0+\tfrac{1}{s^2}\\[4pt]&=\tfrac{1}{s^2}.\end{aligned}
+\begin{aligned}\lim_{z\to\infty}\int_0^zte^{-st}\,dt&=\lim_{z\to\infty}\left[\left[-\tfrac{t}{s}e^{-st}\right]\Big|_0^z+\tfrac{1}{s}\int_0^ze^{-st}\,dt\right]\\[10pt]&=\lim_{z\to\infty}\left[\left[-\tfrac{z}{s}e^{-sz}+\tfrac{0}{s}e^{-0s}\right]+\tfrac{1}{s}\int_0^ze^{-st}\,dt\right]\\[10pt]&=\lim_{z\to\infty}\left[\left[-\tfrac{z}{s}e^{-sz}+0\right]-\tfrac{1}{s}\left[\tfrac{e^{-st}}{s}\right]\Big|_0^z\right]\\[10pt]&=\lim_{z\to\infty}\left[\left[-\tfrac{z}{s}e^{-sz}\right]-\tfrac{1}{s^2}\left[e^{-sz}-1\right]\right]\\[10pt]&=\lim_{z\to\infty}\left[-\tfrac{z}{se^{sz}}\right]-\lim_{z\to\infty}\left[\tfrac{1}{s^2e^{sz}}\right]+\lim_{z\to\infty}\tfrac{1}{s^2}\\[10pt]&=0-0+\tfrac{1}{s^2}\\[4pt]&=\tfrac{1}{s^2}.\end{aligned}
 $$
+
+*Source note:* the source does not say that $s>0.$ The two limits that are $0$ here are $0$ only then; for $s\le0$ the integral diverges.
 
 1. Calculate the Laplace transform of $f(t)=1.$
 2. Calculate the Laplace transform of $f(t)=e^{-3t}.$
 3. Calculate the Laplace transform of $f(t)=t^2.$ (Note, you will have to integrate by parts twice.)
 
-   Laplace transforms are often used to solve differential equations. Differential equations are not covered in detail until later in this book; but, for now, let’s look at the relationship between the Laplace transform of a function and the Laplace transform of its derivative.
+Laplace transforms are often used to solve differential equations. Differential equations are not covered in detail until later in this book; but, for now, let’s look at the relationship between the Laplace transform of a function and the Laplace transform of its derivative.
 
-   Let’s start with the definition of the Laplace transform. We have
+Let’s start with the definition of the Laplace transform. We have
 
-   $$L\{f(t)\}=\int_0^{\infty}e^{-st}f(t)\,dt=\lim_{z\to\infty}\int_0^ze^{-st}f(t)\,dt.$$
+$$L\{f(t)\}=\int_0^{\infty}e^{-st}f(t)\,dt=\lim_{z\to\infty}\int_0^ze^{-st}f(t)\,dt.$$
 
 4. Use integration by parts to evaluate $\lim_{z\to\infty}\int_0^ze^{-st}f(t)\,dt.$ (Let $u=f(t)$ and $dv=e^{-st}\,dt.$)
 
-   After integrating by parts and evaluating the limit, you should see that
+After integrating by parts and evaluating the limit, you should see that
 
-   $$L\{f(t)\}=\frac{f(0)}{s}+\frac{1}{s}\left[L\{f'(t)\}\right].$$
+$$L\{f(t)\}=\frac{f(0)}{s}+\frac{1}{s}\left[L\{f'(t)\}\right].$$
 
-   Then,
+Then,
 
-   $$L\{f'(t)\}=sL\{f(t)\}-f(0).$$
+$$L\{f'(t)\}=sL\{f(t)\}-f(0).$$
 
-   Thus, differentiation in the time domain simplifies to multiplication by $s$ in the frequency domain.
+Thus, differentiation in the time domain simplifies to multiplication by $s$ in the frequency domain.
 
-   The final thing we look at in this project is how the Laplace transforms of $f(t)$ and its antiderivative are related. Let $g(t)=\int_0^tf(u)\,du.$ Then,
+The final thing we look at in this project is how the Laplace transforms of $f(t)$ and its antiderivative are related. Let $g(t)=\int_0^tf(u)\,du.$ Then,
 
-   $$L\{g(t)\}=\int_0^{\infty}e^{-st}g(t)\,dt=\lim_{z\to\infty}\int_0^ze^{-st}g(t)\,dt.$$
+$$L\{g(t)\}=\int_0^{\infty}e^{-st}g(t)\,dt=\lim_{z\to\infty}\int_0^ze^{-st}g(t)\,dt.$$
 
-5. Use integration by parts to evaluate $\lim_{z\to\infty}\int_0^ze^{-st}g(t)\,dt.$ (Let $u=g(t)$ and $dv=e^{-st}\,dt.$ Note, by the way, that we have defined $g(t),$ $du=f(t)\,dt.$)
+5. Use integration by parts to evaluate $\lim_{z\to\infty}\int_0^ze^{-st}g(t)\,dt.$ (Let $u=g(t)$ and $dv=e^{-st}\,dt.$ Note that, by the way we have defined $g(t),$ $du=f(t)\,dt.$)
 
-   As you might expect, you should see that
+As you might expect, you should see that
 
-   $$L\{g(t)\}=\frac{1}{s}\cdot L\{f(t)\}.$$
+$$L\{g(t)\}=\frac{1}{s}\cdot L\{f(t)\}.$$
 
-   Integration in the time domain simplifies to division by $s$ in the frequency domain.
+Integration in the time domain simplifies to division by $s$ in the frequency domain.
 
 ## Key concepts
 
@@ -831,4 +827,4 @@ $\tfrac{1}{x^2+\sqrt{x}}\ge\tfrac{1}{2x^2}$ on $[1,\infty),$ and $\int_1^{\infty
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 3.7: Improper Integrals](https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The source graphs are recreated as apfigure specs on the source windows; the curves the source draws without a formula are fitted to one, and the photograph of a busy intersection is omitted. The definitions’ equation numbers are dropped, and cross-references to numbered examples, figures, and equations, one of them in a checkpoint’s hint, are reworded to name the thing or point to it in place. Examples that share a title are numbered. In the examples on $xe^x$ and $x\ln x$ the remark on an indeterminate limit, which the source sets beside the last step, follows the calculation, and in the second of them a long display is broken across lines. The last paragraph of the example on traffic accidents is corrected to agree with its own calculation, and the variable under the first limit of the example on $\tfrac{1}{x^2+4}$ is corrected; the comma that ends the formula for $P(x>a)$ is a period here, and one is added at the end of the calculation that follows it. Each checkpoint is an interactive component: a checkpoint that asks for a value and for convergence asks first whether the integral converges and then, where it does, for the value, and the comparison checkpoint asks which comparison shows the result, its hint replaced because the source’s hint states the inequality asked for. Selected end-of-section exercises are adapted into interactive practice in the same way: an exercise whose instructions allow for divergence asks first whether the integral converges. The circumference exercise, for which the source prints no model answer, is not asked, and one item in the comparison group was written for this page. The instruction that every integral of its set has an infinite discontinuity is left out, because some of them do not. The exercises on Laplace transforms state the values of $s$ instead of asking for the domain, the probability exercise carries the definition and the density from the exercise before it, the lower limit the source prints as .5 is written 0.5, and instructions to enter an exact value or to round are added.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 3.7: Improper Integrals](https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The source graphs are recreated as apfigure specs on the source windows; the curves the source draws without a formula are fitted to one, and the photograph of a busy intersection is omitted. The definitions’ equation numbers are dropped, and cross-references to numbered examples, figures, and equations, one of them in a checkpoint’s hint, are reworded to name the thing or point to it in place. Examples that share a title are numbered. In the examples on $xe^x$ and $x\ln x$ the remark on an indeterminate limit, which the source sets beside the last step, follows the calculation, and in the second of them a long display is broken across lines. The last paragraph of the example on traffic accidents is corrected to agree with its own calculation, and the variable under the first limit of the example on $\tfrac{1}{x^2+4}$ is corrected; the comma that ends the formula for $P(x>a)$ is a period here, and one is added at the end of the calculation that follows it; a period inside the long display of the example on $x\ln x$ is dropped, and a misplaced comma in the project on Laplace transforms is moved. The project’s first transform is stated for $s>0.$ Each checkpoint is an interactive component: a checkpoint that asks for a value and for convergence asks first whether the integral converges and then, where it does, for the value, and the comparison checkpoint asks which comparison shows the result, its hint replaced because the source’s hint states the inequality asked for. Selected end-of-section exercises are adapted into interactive practice in the same way: an exercise whose instructions allow for divergence asks first whether the integral converges. The circumference exercise, for which the source prints no model answer, is not asked, and one item in the comparison group was written for this page. The instruction that every integral of its set has an infinite discontinuity is left out, because some of them do not. The exercises on Laplace transforms state the values of $s$ instead of asking for the domain, the probability exercise carries the definition and the density from the exercise before it, the lower limit the source prints as .5 is written 0.5, and instructions to enter an exact value or to round are added.</small>

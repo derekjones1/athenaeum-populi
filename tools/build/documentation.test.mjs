@@ -1507,8 +1507,12 @@ test('the docs layouts are the theme\'s, with the content passed through glue-ma
     assert.equal(theme.split('{{ .Content }}').length, 2, `the theme's docs/${name} prints .Content once`);
     const body = ours.replace(/^\{\{- \/\*[\s\S]*?\*\/ -\}\}\n/, '').trimEnd();
     assert.notEqual(body, ours.trimEnd(), `layouts/docs/${name} opens with its comment`);
-    assert.equal(body, theme.replace('{{ .Content }}', '{{ partial "symbol-intro.html" . }}\n          {{ partial "glue-math.html" .Content }}'),
-      `layouts/docs/${name} is the theme's template with two changes`);
+    // A cover's or a landing's list of titles also links to the pages it names (the third change, list.html alone).
+    const content = name === 'list.html'
+      ? '{{ partial "landing-links.html" (dict "page" . "html" (partial "glue-math.html" .Content)) }}'
+      : '{{ partial "glue-math.html" .Content }}';
+    assert.equal(body, theme.replace('{{ .Content }}', `{{ partial "symbol-intro.html" . }}\n          ${content}`),
+      `layouts/docs/${name} is the theme's template with its named changes`);
   }
   const hook = read('layouts/_markup/render-passthrough.html');
   const partial = read('layouts/_partials/glue-math.html');
@@ -1523,7 +1527,8 @@ test('the docs layouts are the theme\'s, with the content passed through glue-ma
   assert.match(breaks, /replace \.html \(printf `<\/span>%s` \$base\) \(printf `<\/span><wbr>%s` \$base\)/);
   assert.match(breaks, /class="ap-math-keep"/);
   assert.match(breaks, /class="ap-math-number"/);
-  assert.match(read('assets/css/custom.css'), /\.ap-math-keep,\n\.ap-math-number \{\n\s*white-space: nowrap;/);
+  assert.match(breaks, /class="katex ap-math-short"/, 'a short formula carries the class on its own span');
+  assert.match(read('assets/css/custom.css'), /\.ap-math-keep,\n\.ap-math-short,\n\.ap-math-number \{\n\s*white-space: nowrap;/);
   for (const [name, text] of [['render-passthrough.html', hook], ['mathtext.html', mathtext]]) {
     assert.match(text, /partial "math-breaks\.html" \(dict "html" \(printf "%s" \.Value\) "tex" \$/, `${name} marks the breaks between a formula's pieces`);
   }

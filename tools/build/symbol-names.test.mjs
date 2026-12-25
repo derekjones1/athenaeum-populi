@@ -239,7 +239,7 @@ test('the name is placed over the letter, under it at the top of the window, and
 
 test('both readers are on the page: the layouts call the box, the bundle carries the script and the data', () => {
   for (const name of ['single.html', 'list.html']) {
-    assert.match(read(`layouts/docs/${name}`), /\{\{ partial "symbol-intro\.html" \. \}\}\n\s*\{\{ partial "glue-math\.html" \.Content \}\}/, `docs/${name} prints the box above the content`);
+    assert.match(read(`layouts/docs/${name}`), /\{\{ partial "symbol-intro\.html" \. \}\}\n\s*\{\{ (?:partial "landing-links\.html" \(dict "page" \. "html" \()?partial "glue-math\.html" \.Content\)?\)? \}\}/, `docs/${name} prints the box above the content`);
   }
   assert.match(read('assets/js/main.js'), /^import '\.\/symbol-names\.js';$/m);
   const head = read('layouts/_partials/custom/head-end.html');

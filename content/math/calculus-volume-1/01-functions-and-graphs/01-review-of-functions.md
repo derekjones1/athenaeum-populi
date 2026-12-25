@@ -422,7 +422,7 @@ For example, the function $f(x)=3x$ is increasing on the interval $(-\infty,\inf
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (b): the graph of f(x) = −x³, a curve falling from the upper left, flattening as it passes through the origin, and then falling steeply to the lower right.","caption":"(b)","xMin":-3.3,"xMax":5,"yMin":-6,"yMax":7.9,"unit":24,"grid":false,"cubics":[{"a":-1,"b":0,"c":0,"d":0,"from":-1.95,"to":1.78,"arrows":false}],"texts":[{"at":[1.6,-3.2],"text":"f(x) = −x³","italic":true}]}
+{"ariaLabel":"Panel (b): the graph of f(x) = −x³, a curve falling from the upper left, flattening as it passes through the origin, and then falling steeply to the lower right.","caption":"(b)","xMin":-3.3,"xMax":5,"yMin":-6,"yMax":7.9,"unit":24,"grid":false,"cubics":[{"a":-1,"b":0,"c":0,"d":0,"from":-1.95,"to":1.78,"arrows":false}],"texts":[{"at":[2.0,-3.2],"text":"f(x) = −x³","italic":true}]}
 {{< /apfigure >}}
 
 *(a) The function $f(x)=3x$ is increasing on the interval $(-\infty,\infty).$ (b) The function $f(x)=-x^3$ is decreasing on the interval $(-\infty,\infty).$*
@@ -629,14 +629,14 @@ Since the sale price is $20\%$ off the original price, if an item is $x$ dollars
 
 ## Symmetry of Functions
 
-The graphs of certain functions have symmetry properties that help us understand the function and the shape of its graph. For example, consider the function $f(x)=x^4-2x^2-3$ shown in graph (a) below. If we take the part of the curve that lies to the right of the $y$-axis and flip it over the $y$-axis, it lays exactly on top of the curve to the left of the $y$-axis. In this case, we say the function has **symmetry about the $y$-axis**. On the other hand, consider the function $f(x)=x^3-4x$ shown in graph (b) below. If we take the graph and rotate it $180^\circ$ about the origin, the new graph will look exactly the same. In this case, we say the function has **symmetry about the origin**.
+The graphs of certain functions have symmetry properties that help us understand the function and the shape of its graph. For example, consider the function $f(x)=x^4-2x^2-3$ shown in graph (a) below. If we take the part of the curve that lies to the right of the $y$-axis and flip it over the $y$-axis, it lies exactly on top of the curve to the left of the $y$-axis. In this case, we say the function has **symmetry about the $y$-axis**. On the other hand, consider the function $f(x)=x^3-4x$ shown in graph (b) below. If we take the graph and rotate it $180^\circ$ about the origin, the new graph will look exactly the same. In this case, we say the function has **symmetry about the origin**.
 
 {{< apfigure kind="graph" >}}
 {"ariaLabel":"Graph (a): the curve f(x) = x⁴ − 2x² − 3 on a grid. It falls from the top of the grid near x = −2 to a low point at (−1, −4), rises to (0, −3), falls again to a low point at (1, −4), and rises to the top of the grid near x = 2.","caption":"(a) Symmetry about the \\mathit{y}‐axis","xMin":-3,"xMax":4,"yMin":-4,"yMax":5,"unit":24,"polynomials":[{"coeffs":[-3,0,-2,0,1],"from":-2,"to":2,"arrows":false}],"texts":[{"at":[2.15,1.5],"text":"f(x) = x⁴ − 2x² − 3","italic":true}]}
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Graph (b): the curve f(x) = x³ − 4x on a grid, from (−2, 0) to (2, 0). It rises from (−2, 0) to a high point near (−1.2, 3.1), falls through the origin to a low point near (1.2, −3.1), and rises back to (2, 0).","caption":"(b) Symmetry about the origin","xMin":-3,"xMax":4,"yMin":-4,"yMax":5,"unit":24,"cubics":[{"a":1,"b":0,"c":-4,"d":0,"from":-2,"to":2,"arrows":false}],"texts":[{"at":[0.15,1.5],"text":"f(x) = x³ − 4x","italic":true}]}
+{"ariaLabel":"Graph (b): the curve f(x) = x³ − 4x on a grid. It rises from the bottom of the grid near x = −2.4 through (−2, 0) to a high point near (−1.2, 3.1), falls through the origin to a low point near (1.2, −3.1), and rises through (2, 0) to the top of the grid near x = 2.5.","caption":"(b) Symmetry about the origin","xMin":-3,"xMax":4,"yMin":-4,"yMax":5,"unit":24,"cubics":[{"a":1,"b":0,"c":-4,"d":0,"from":-2.382,"to":2.4567,"arrows":false}],"texts":[{"at":[2.65,1.5],"text":"f(x) = x³ − 4x","italic":true}]}
 {{< /apfigure >}}
 
 *(a) A graph that is symmetric about the $y$-axis. (b) A graph that is symmetric about the origin.*
@@ -757,13 +757,13 @@ The range of this function is $\{y\mid y\ge4\}.$
 
 - **absolute value function** — $f(x)=\begin{cases}-x, & x<0\\ x, & x\ge0\end{cases}$
 - **composite function** — given two functions $f$ and $g,$ a new function, denoted $g\circ f,$ such that $(g\circ f)(x)=g(f(x))$
-- **decreasing on the interval $I$** — a function decreasing on the interval $I$ if, for all $x_1,x_2\in I,$ $f(x_1)\ge f(x_2)$ if $x_1<x_2$
+- **decreasing on the interval $I$** — a function is decreasing on the interval $I$ if, for all $x_1,x_2\in I,$ $f(x_1)\ge f(x_2)$ if $x_1<x_2$
 - **dependent variable** — the output variable for a function
 - **domain** — the set of inputs for a function
 - **even function** — a function is even if $f(-x)=f(x)$ for all $x$ in the domain of $f$
 - **function** — a set of inputs, a set of outputs, and a rule for mapping each input to exactly one output
 - **graph of a function** — the set of points $(x,y)$ such that $x$ is in the domain of $f$ and $y=f(x)$
-- **increasing on the interval $I$** — a function increasing on the interval $I$ if for all $x_1,x_2\in I,$ $f(x_1)\le f(x_2)$ if $x_1<x_2$
+- **increasing on the interval $I$** — a function is increasing on the interval $I$ if, for all $x_1,x_2\in I,$ $f(x_1)\le f(x_2)$ if $x_1<x_2$
 - **independent variable** — the input variable for a function
 - **odd function** — a function is odd if $f(-x)=-f(x)$ for all $x$ in the domain of $f$
 - **range** — the set of outputs for a function
@@ -934,11 +934,11 @@ Sketch the graph of $f(x)=x^3$ with the aid of the table given:
   answerIndex="2"
   hint="Find each row of the table on the graphs, paying attention to the sign of $y$ when $x$ is negative."
 >}}
-{"ariaLabel":"A curve that falls from (−3, 27) through (−2, 8) and (−1, 1), flattens through the origin, and keeps falling through (1, −1) and (2, −8) to (3, −27).","xMin":-3.5,"xMax":3.5,"yMin":-29,"yMax":29,"xUnit":24,"yUnit":3.2,"tickLabels":true,"yTickStep":6,"yGridStep":6,"xTickOffset":1,"cubics":[{"a":-1,"b":0,"c":0,"d":0,"from":-3,"to":3,"arrows":false}]}
+{"ariaLabel":"A curve that falls from (−3, 27) through (−2, 8) and (−1, 1), flattens through the origin, and keeps falling through (1, −1) and (2, −8) to (3, −27).","xMin":-3.5,"xMax":3.5,"yMin":-29,"yMax":29,"xUnit":24,"yUnit":3.2,"tickLabels":true,"yTickStep":9,"yGridStep":9,"xTickOffset":1,"cubics":[{"a":-1,"b":0,"c":0,"d":0,"from":-3,"to":3,"arrows":false}]}
 ===OPT===
-{"ariaLabel":"A U-shaped curve, flat at the origin, rising on both sides through (−1, 1), (−2, 8), and (−3, 27) on the left and through (1, 1), (2, 8), and (3, 27) on the right.","xMin":-3.5,"xMax":3.5,"yMin":-29,"yMax":29,"xUnit":24,"yUnit":3.2,"tickLabels":true,"yTickStep":6,"yGridStep":6,"xTickOffset":1,"cubics":[{"a":-1,"b":0,"c":0,"d":0,"from":-3,"to":0,"arrows":false},{"a":1,"b":0,"c":0,"d":0,"from":0,"to":3,"arrows":false}]}
+{"ariaLabel":"A U-shaped curve, flat at the origin, rising on both sides through (−1, 1), (−2, 8), and (−3, 27) on the left and through (1, 1), (2, 8), and (3, 27) on the right.","xMin":-3.5,"xMax":3.5,"yMin":-29,"yMax":29,"xUnit":24,"yUnit":3.2,"tickLabels":true,"yTickStep":9,"yGridStep":9,"xTickOffset":1,"cubics":[{"a":-1,"b":0,"c":0,"d":0,"from":-3,"to":0,"arrows":false},{"a":1,"b":0,"c":0,"d":0,"from":0,"to":3,"arrows":false}]}
 ===OPT===
-{"ariaLabel":"A curve that rises from (−3, −27) through (−2, −8) and (−1, −1), flattens through the origin, and keeps rising through (1, 1) and (2, 8) to (3, 27).","xMin":-3.5,"xMax":3.5,"yMin":-29,"yMax":29,"xUnit":24,"yUnit":3.2,"tickLabels":true,"yTickStep":6,"yGridStep":6,"xTickOffset":1,"cubics":[{"a":1,"b":0,"c":0,"d":0,"from":-3,"to":3,"arrows":false}]}
+{"ariaLabel":"A curve that rises from (−3, −27) through (−2, −8) and (−1, −1), flattens through the origin, and keeps rising through (1, 1) and (2, 8) to (3, 27).","xMin":-3.5,"xMax":3.5,"yMin":-29,"yMax":29,"xUnit":24,"yUnit":3.2,"tickLabels":true,"yTickStep":9,"yGridStep":9,"xTickOffset":1,"cubics":[{"a":1,"b":0,"c":0,"d":0,"from":-3,"to":3,"arrows":false}]}
 {{< /multiplechoice >}}
 
 ### Find the zeros of a function
@@ -1119,7 +1119,7 @@ no
 For the following exercises, use the vertical line test to determine whether each of the given graphs represents a function. **Assume that a graph continues at both ends if it extends beyond the given grid.** If the graph represents a function, then determine the intervals for which the function is increasing or decreasing, its symmetry about any axis and/or the origin, and whether the function is even, odd, or neither.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"A graph on a grid from −5 to 5 on both axes. The curve comes down steeply from the top of the grid near x = −1.8, touches the x-axis at (−1, 0), rises to (0, 1), falls to touch the x-axis at (1, 0), and climbs steeply to the top of the grid near x = 1.8.","xMin":-5,"xMax":5,"yMin":-5,"yMax":5,"tickLabels":true,"polynomials":[{"coeffs":[1,0,-2,0,1],"from":-1.799,"to":1.799,"arrows":false}]}
+{"ariaLabel":"A graph on a grid from −5 to 5 on both axes. The curve comes down steeply from the top of the grid near x = −1.8, touches the x-axis at (−1, 0), rises to (0, 1), falls to touch the x-axis at (1, 0), and climbs steeply to the top of the grid near x = 1.8.","xMin":-5,"xMax":5,"yMin":-5,"yMax":5,"tickLabels":true,"polynomials":[{"coeffs":[1,0,-2,0,1],"from":-1.799,"to":1.799,"arrows":false}],"yTickSides":[{"at":1,"side":"ne"}]}
 {{< /apfigure >}}
 
 {{< multiplechoice
@@ -1134,7 +1134,7 @@ none of these
 {{< /multiplechoice >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"A graph on a grid from −5 to 5 on both axes, made of three straight pieces: a horizontal line at y = −2 from the left edge of the grid to (−2, −2), a line rising from (−2, −2) through the origin to (2, 2), and a horizontal line at y = 2 from (2, 2) to the right edge of the grid.","xMin":-5,"xMax":5,"yMin":-5,"yMax":5,"tickLabels":true,"polylines":[{"through":[[-5,-2],[-2,-2],[2,2],[5,2]]}]}
+{"ariaLabel":"A graph on a grid from −5 to 5 on both axes, made of three straight pieces: a horizontal line at y = −2 from the left edge of the grid to (−2, −2), a line rising from (−2, −2) through the origin to (2, 2), and a horizontal line at y = 2 from (2, 2) to the right edge of the grid.","xMin":-5,"xMax":5,"yMin":-5,"yMax":5,"tickLabels":true,"polylines":[{"through":[[-5,-2],[-2,-2],[2,2],[5,2]]}],"xTickSides":[{"at":-1,"side":"nw"}],"yTickSides":[{"at":-1,"side":"se"}]}
 {{< /apfigure >}}
 
 {{< multiplechoice
@@ -1184,4 +1184,4 @@ none
 
 ---
 
-<small>This section is adapted from [Calculus Volume 1, Section 1.1: Review of Functions](https://openstax.org/books/calculus-volume-1/pages/1-1-review-of-functions) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph and diagram is recreated as an apfigure spec on the source window and drawn in one colour; the two vertical-line-test curves are fitted to formulas read off the source art, the temperature graphs start their vertical axis at 45 without the source’s axis-break mark, axis titles the source sets sideways are set level, and the graph of $f(x)=\sqrt{x+3}+1$ marks its $y$-intercept with a point. In the example on compositions defined by formulas, the source’s “To find the range of $f$” is corrected to “range of $f\circ g$,” the function whose range that paragraph finds; the page corrects it with a source note. Cross-references to numbered figures, tables, and examples are reworded to point to them in place, and the equation numbers are dropped. Each checkpoint is an interactive component, one per value asked; a domain or a range is asked in interval notation where the source prints set-builder notation or an inequality, and a domain or range that is a finite set is entered as a list. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped. In the exercises that ask for function values, $f(0)$ is asked as one multiple choice among values and “undefined”; of the exercises that sketch a graph from a table, the line is plotted on a grid and the other two are asked as a choice among graphs; the NBA exercise asks for the yes-or-no verdicts and not the explanations; the bacterium exercise asks for the exact area only; and the vertical-line-test instruction is shortened to the parts asked: an interval where the function increases or decreases, the symmetry, and whether the function is even, odd, or neither.</small>
+<small>This section is adapted from [Calculus Volume 1, Section 1.1: Review of Functions](https://openstax.org/books/calculus-volume-1/pages/1-1-review-of-functions) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph and diagram is recreated as an apfigure spec on the source window and drawn in one color; the two vertical-line-test curves are fitted to formulas read off the source art, the temperature graphs start their vertical axis at 45 without the source’s axis-break mark, axis titles the source sets sideways are set level, and the graph of $f(x)=\sqrt{x+3}+1$ marks its $y$-intercept with a point. In the example on compositions defined by formulas, the source’s “To find the range of $f$” is corrected to “range of $f\circ g$,” the function whose range that paragraph finds; the page corrects it with a source note. Cross-references to numbered figures, tables, and examples are reworded to point to them in place, and the equation numbers are dropped. Each checkpoint is an interactive component, one per value asked; a domain or a range is asked in interval notation where the source prints set-builder notation or an inequality, and a domain or range that is a finite set is entered as a list. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped. In the exercises that ask for function values, $f(0)$ is asked as one multiple choice among values and “undefined”; of the exercises that sketch a graph from a table, the line is plotted on a grid and the other two are asked as a choice among graphs; the NBA exercise asks for the yes-or-no verdicts and not the explanations; the bacterium exercise asks for the exact area only; and the vertical-line-test instruction is shortened to the parts asked: an interval where the function increases or decreases, the symmetry, and whether the function is even, odd, or neither. The graph of $f(x)=x^3-4x$ is drawn on past $x=\pm2$ to the edges of its grid. Small wording slips are corrected: “it lays exactly on top” reads “lies,” and the key terms on decreasing and increasing functions gain their missing “is.”</small>

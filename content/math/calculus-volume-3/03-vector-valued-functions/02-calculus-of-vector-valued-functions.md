@@ -100,7 +100,7 @@ c. The first component of $\mathbf{r}(t)=e^t\sin t\,\mathbf{i}+e^t\cos t\,\mathb
   hint="Identify the component functions and use the theorem above."
 >}}
 
-We can extend to vector-valued functions the properties of the derivative that we presented in the [Introduction to Derivatives](/math/calculus-volume-1/03-derivatives/). In particular, the constant multiple rule, the sum and difference rules, the product rule, and the chain rule all extend to vector-valued functions. However, in the case of the product rule, there are actually three extensions: (1) for a real-valued function multiplied by a vector-valued function, (2) for the dot product of two vector-valued functions, and (3) for the cross product of two vector-valued functions.
+We can extend to vector-valued functions the properties of the derivative that we presented in [Derivatives](/math/calculus-volume-1/03-derivatives/). In particular, the constant multiple rule, the sum and difference rules, the product rule, and the chain rule all extend to vector-valued functions. However, in the case of the product rule, there are actually three extensions: (1) for a real-valued function multiplied by a vector-valued function, (2) for the dot product of two vector-valued functions, and (3) for the cross product of two vector-valued functions.
 
 {{< callout type="info" >}}
 **Properties of the Derivative of Vector-Valued Functions**
@@ -114,7 +114,7 @@ $$
 
 **Proof**
 
-The proofs of the first two properties follow directly from the definition of the derivative of a vector-valued function. The third property can be derived from the first two properties, along with the product rule from the [Introduction to Derivatives](/math/calculus-volume-1/03-derivatives/). Let $\mathbf{u}(t)=g(t)\mathbf{i}+h(t)\mathbf{j}.$ Then
+The proofs of the first two properties follow directly from the definition of the derivative of a vector-valued function. The third property can be derived from the first two properties, along with the product rule from [Derivatives](/math/calculus-volume-1/03-derivatives/). Let $\mathbf{u}(t)=g(t)\mathbf{i}+h(t)\mathbf{j}.$ Then
 
 $$
 \begin{aligned}\tfrac{d}{dt}[f(t)\mathbf{u}(t)]&=\tfrac{d}{dt}[f(t)(g(t)\mathbf{i}+h(t)\mathbf{j})]\\[4pt]&=\tfrac{d}{dt}[f(t)g(t)\mathbf{i}+f(t)h(t)\mathbf{j}]\\[4pt]&=\tfrac{d}{dt}[f(t)g(t)]\mathbf{i}+\tfrac{d}{dt}[f(t)h(t)]\mathbf{j}\\[4pt]&=(f'(t)g(t)+f(t)g'(t))\mathbf{i}+(f'(t)h(t)+f(t)h'(t))\mathbf{j}\\[4pt]&=f'(t)\mathbf{u}(t)+f(t)\mathbf{u}'(t).\end{aligned}
@@ -190,7 +190,7 @@ $$
 
 ## Tangent Vectors and Unit Tangent Vectors
 
-Recall from the [Introduction to Derivatives](/math/calculus-volume-1/03-derivatives/) that the derivative at a point can be interpreted as the slope of the tangent line to the graph at that point. In the case of a vector-valued function, the derivative provides a tangent vector to the curve represented by the function. Consider the vector-valued function $\mathbf{r}(t)=\cos t\,\mathbf{i}+\sin t\,\mathbf{j}.$ The derivative of this function is $\mathbf{r}'(t)=-\sin t\,\mathbf{i}+\cos t\,\mathbf{j}.$ If we substitute the value $t=\pi/6$ into both functions we get
+Recall from [Derivatives](/math/calculus-volume-1/03-derivatives/) that the derivative at a point can be interpreted as the slope of the tangent line to the graph at that point. In the case of a vector-valued function, the derivative provides a tangent vector to the curve represented by the function. Consider the vector-valued function $\mathbf{r}(t)=\cos t\,\mathbf{i}+\sin t\,\mathbf{j}.$ The derivative of this function is $\mathbf{r}'(t)=-\sin t\,\mathbf{i}+\cos t\,\mathbf{j}.$ If we substitute the value $t=\pi/6$ into both functions we get
 
 $$\mathbf{r}\left(\tfrac{\pi}{6}\right)=\tfrac{\sqrt3}{2}\mathbf{i}+\tfrac{1}{2}\mathbf{j}\text{ and }\mathbf{r}'\left(\tfrac{\pi}{6}\right)=-\tfrac{1}{2}\mathbf{i}+\tfrac{\sqrt3}{2}\mathbf{j}.$$
 
@@ -233,7 +233,7 @@ $$
 b.
 
 $$
-\begin{array}{lrcl}\text{First step:}&\mathbf{u}'(t)&=&(6t+2)\mathbf{i}-12t^2\mathbf{j}+6\mathbf{k}\\[4pt]\text{Second step:}&\lVert\mathbf{u}'(t)\rVert&=&\sqrt{(6t+2)^2+(-12t^2)^2+6^2}\\[4pt]&&=&\sqrt{144t^4+36t^2+24t+40}\\[4pt]&&=&2\sqrt{36t^4+9t^2+6t+10}\\[4pt]\text{Third step:}&\mathbf{T}(t)&=&\tfrac{\mathbf{u}'(t)}{\lVert\mathbf{u}'(t)\rVert}=\tfrac{(6t+2)\mathbf{i}-12t^2\mathbf{j}+6\mathbf{k}}{2\sqrt{36t^4+9t^2+6t+10}}\\[4pt]&&=&\tfrac{3t+1}{\sqrt{36t^4+9t^2+6t+10}}\mathbf{i}-\tfrac{6t^2}{\sqrt{36t^4+9t^2+6t+10}}\mathbf{j}+\tfrac{3}{\sqrt{36t^4+9t^2+6t+10}}\mathbf{k}\end{array}
+\begin{array}{lrcl}\text{First step:}&\mathbf{u}'(t)&=&(6t+2)\mathbf{i}-12t^2\mathbf{j}+6\mathbf{k}\\[4pt]\text{Second step:}&\lVert\mathbf{u}'(t)\rVert&=&\sqrt{(6t+2)^2+(-12t^2)^2+6^2}\\[4pt]&&=&\sqrt{144t^4+36t^2+24t+40}\\[4pt]&&=&2\sqrt{36t^4+9t^2+6t+10}\\[4pt]\text{Third step:}&\mathbf{T}(t)&=&\tfrac{\mathbf{u}'(t)}{\lVert\mathbf{u}'(t)\rVert}=\tfrac{(6t+2)\mathbf{i}-12t^2\mathbf{j}+6\mathbf{k}}{2\sqrt{36t^4+9t^2+6t+10}}\\[12pt]&&=&\tfrac{3t+1}{\sqrt{36t^4+9t^2+6t+10}}\mathbf{i}-\tfrac{6t^2}{\sqrt{36t^4+9t^2+6t+10}}\mathbf{j}+\tfrac{3}{\sqrt{36t^4+9t^2+6t+10}}\mathbf{k}\end{array}
 $$
 
 {{< fillin
@@ -266,7 +266,7 @@ The antiderivative of a vector-valued function appears in applications. For exam
 
    The definite integral of the vector-valued function is
 
-   $$\int_a^b[f(t)\mathbf{i}+g(t)\mathbf{j}+h(t)\mathbf{k}]\,dt=\left[\int_a^bf(t)\,dt\right]\mathbf{i}+\left[\int_a^bg(t)\,dt\right]\mathbf{j}+\left[\int_a^bh(t)\,dt\right]\mathbf{k}.$$
+   $$\begin{aligned}&\int_a^b[f(t)\mathbf{i}+g(t)\mathbf{j}+h(t)\mathbf{k}]\,dt\\[4pt] &\quad=\left[\int_a^bf(t)\,dt\right]\mathbf{i}+\left[\int_a^bg(t)\,dt\right]\mathbf{j}+\left[\int_a^bh(t)\,dt\right]\mathbf{k}.\end{aligned}$$
 {{< /callout >}}
 
 Since the indefinite integral of a vector-valued function involves indefinite integrals of the component functions, each of these component integrals contains an integration constant. They can all be different. For example, in the two-dimensional case, we can have
@@ -296,7 +296,7 @@ c. $\int_0^{\pi/3}[\sin2t\,\mathbf{i}+\tan t\,\mathbf{j}+e^{-2t}\mathbf{k}]\,dt$
 a. We use the first part of the definition of the integral of a space curve:
 
 $$
-\begin{aligned}&\int[(3t^2+2t)\mathbf{i}+(3t-6)\mathbf{j}+(6t^3+5t^2-4)\mathbf{k}]\,dt\\[4pt]&=\left[\int3t^2+2t\,dt\right]\mathbf{i}+\left[\int3t-6\,dt\right]\mathbf{j}+\left[\int6t^3+5t^2-4\,dt\right]\mathbf{k}\\[4pt]&=(t^3+t^2)\mathbf{i}+\left(\tfrac{3}{2}t^2-6t\right)\mathbf{j}+\left(\tfrac{3}{2}t^4+\tfrac{5}{3}t^3-4t\right)\mathbf{k}+\mathbf{C}.\end{aligned}
+\begin{aligned}&\int[(3t^2+2t)\mathbf{i}+(3t-6)\mathbf{j}+(6t^3+5t^2-4)\mathbf{k}]\,dt\\[4pt]&=\left[\int(3t^2+2t)\,dt\right]\mathbf{i}+\left[\int(3t-6)\,dt\right]\mathbf{j}+\left[\int(6t^3+5t^2-4)\,dt\right]\mathbf{k}\\[4pt]&=(t^3+t^2)\mathbf{i}+\left(\tfrac{3}{2}t^2-6t\right)\mathbf{j}+\left(\tfrac{3}{2}t^4+\tfrac{5}{3}t^3-4t\right)\mathbf{k}+\mathbf{C}.\end{aligned}
 $$
 
 b. First calculate $\langle t,t^2,t^3\rangle\times\langle t^3,t^2,t\rangle\text{:}$
@@ -308,7 +308,7 @@ $$
 Next, substitute this back into the integral and integrate:
 
 $$
-\begin{aligned}\int[\langle t,t^2,t^3\rangle\times\langle t^3,t^2,t\rangle]\,dt&=\int(t^3-t^5)\mathbf{i}+(t^6-t^2)\mathbf{j}+(t^3-t^5)\mathbf{k}\,dt\\[4pt]&=\left(\tfrac{t^4}{4}-\tfrac{t^6}{6}\right)\mathbf{i}+\left(\tfrac{t^7}{7}-\tfrac{t^3}{3}\right)\mathbf{j}+\left(\tfrac{t^4}{4}-\tfrac{t^6}{6}\right)\mathbf{k}+\mathbf{C}.\end{aligned}
+\begin{aligned}\int[\langle t,t^2,t^3\rangle\times\langle t^3,t^2,t\rangle]\,dt&=\int[(t^3-t^5)\mathbf{i}+(t^6-t^2)\mathbf{j}+(t^3-t^5)\mathbf{k}]\,dt\\[4pt]&=\left(\tfrac{t^4}{4}-\tfrac{t^6}{6}\right)\mathbf{i}+\left(\tfrac{t^7}{7}-\tfrac{t^3}{3}\right)\mathbf{j}+\left(\tfrac{t^4}{4}-\tfrac{t^6}{6}\right)\mathbf{k}+\mathbf{C}.\end{aligned}
 $$
 
 c. Use the second part of the definition of the integral of a space curve:
@@ -328,7 +328,7 @@ $$
 ## Key concepts
 
 - To calculate the derivative of a vector-valued function, calculate the derivatives of the component functions, then put them back into a new vector-valued function.
-- Many of the properties of differentiation from the [Introduction to Derivatives](/math/calculus-volume-1/03-derivatives/) also apply to vector-valued functions.
+- Many of the properties of differentiation from [Derivatives](/math/calculus-volume-1/03-derivatives/) also apply to vector-valued functions.
 - The derivative of a vector-valued function $\mathbf{r}(t)$ is also a tangent vector to the curve. The unit tangent vector $\mathbf{T}(t)$ is calculated by dividing the derivative of a vector-valued function by its magnitude.
 - The antiderivative of a vector-valued function is found by finding the antiderivatives of the component functions, then putting them back together in a vector-valued function.
 - The definite integral of a vector-valued function is found by finding the definite integrals of the component functions, then putting them back together in a vector-valued function.
@@ -472,7 +472,7 @@ $$
 >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The circle of radius 3 centered at the origin, traced counterclockwise. From a point of the circle in the fourth quadrant, one arrow runs to the origin and a second arrow, tangent to the circle, points up and to the right.","xMin":-3.6,"xMax":3.6,"yMin":-3.5,"yMax":3.5,"unit":40,"grid":false,"tickLabels":true,"tickStep":1,"parametric":[{"x":"3cos(t)","y":"3sin(t)","from":0,"to":"2pi","orientation":[0.7,2.27,3.86,5.17]}],"segments":[{"from":[2.12132,-2.12132],"to":[0,0],"arrows":"end"},{"from":[2.12132,-2.12132],"to":[4.92,0.67736],"arrows":"end"}]}
+{"ariaLabel":"The circle of radius 3 centered at the origin, traced counterclockwise. One arrow, labeled r(t), runs from the origin to a point of the circle in the fourth quadrant. A second arrow, labeled v(t), starts at that point, is tangent to the circle, and points up and to the right.","xMin":-3.6,"xMax":3.6,"yMin":-3.5,"yMax":3.5,"unit":40,"grid":false,"tickLabels":true,"tickStep":1,"parametric":[{"x":"3cos(t)","y":"3sin(t)","from":0,"to":"2pi","orientation":[0.7,2.27,3.86,5.17]}],"segments":[{"from":[0,0],"to":[2.12132,-2.12132],"arrows":"end"},{"from":[2.12132,-2.12132],"to":[4.92,0.67736],"arrows":"end"}],"texts":[{"at":[1.25,-0.95],"text":"\\mathbf{r}(\\mathit{t})"},{"at":[3.95,-0.75],"text":"\\mathbf{v}(\\mathit{t})"}]}
 {{< /apfigure >}}
 
 *To enter $\omega,$ type omega.*
@@ -628,4 +628,4 @@ does not exist
 
 ---
 
-<small>This section is adapted from [Calculus Volume 3, Section 3.2: Calculus of Vector-Valued Functions](https://openstax.org/books/calculus-volume-3/pages/3-2-calculus-of-vector-valued-functions) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). Changes: The source figures are recreated as apfigure specs in one color. The vertical stroke the source draws along the $y$-axis in the graph of $\mathbf{r}(t)=\left\langle t,\tfrac{1}{t}\right\rangle$ is not part of the curve and is left out. Cross-references to numbered equations, theorems, figures, and examples are reworded to name what they point to. The sentence that compares the definition of the derivative with the one for real-valued functions is corrected, with a note in place. Each checkpoint is an interactive component, and the checkpoint with two derivatives is asked as two questions. Selected end-of-section exercises are adapted into interactive practice, each with its set’s instruction in its own question. The computer-drawn box plots beside the exercises are omitted, with the sentences that point to them, as no question reads one; the note that the graph in the circular-motion exercise has radius 3 is added. The third component of the answer to the exercise on the derivative of $\mathbf{r}(t)\times\mathbf{u}(t)$ is corrected, with a note in place, and so is the constant in the second line of the proof that a constant speed makes the velocity and acceleration perpendicular. The exercise on the asymptotic velocity is asked as multiple choice, without its graph, and the circular-motion exercise asks for the velocity and leaves the orthogonality unasked. The velocity and the speed, and the highest point and its value of $t,$ are asked as separate questions. The tangent-vector exercises ask for the derivative at the given value of $t,$ and the tangent-line exercise names the point and direction vector to use. The lines on how to enter a vector and $\omega,$ and instructions on the form of an answer, are added.</small>
+<small>This section is adapted from [Calculus Volume 3, Section 3.2: Calculus of Vector-Valued Functions](https://openstax.org/books/calculus-volume-3/pages/3-2-calculus-of-vector-valued-functions) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). Changes: The source figures are recreated as apfigure specs in one color. The vertical stroke the source draws along the $y$-axis in the graph of $\mathbf{r}(t)=\left\langle t,\tfrac{1}{t}\right\rangle$ is not part of the curve and is left out. Cross-references to numbered equations, theorems, figures, and examples are reworded to name what they point to. The sentence that compares the definition of the derivative with the one for real-valued functions is corrected, with a note in place. Each checkpoint is an interactive component, and the checkpoint with two derivatives is asked as two questions. Selected end-of-section exercises are adapted into interactive practice, each with its set’s instruction in its own question. The computer-drawn box plots beside the exercises are omitted, with the sentences that point to them, as no question reads one; the note that the graph in the circular-motion exercise has radius 3 is added. The third component of the answer to the exercise on the derivative of $\mathbf{r}(t)\times\mathbf{u}(t)$ is corrected, with a note in place, and so is the constant in the second line of the proof that a constant speed makes the velocity and acceleration perpendicular. The exercise on the asymptotic velocity is asked as multiple choice, without its graph, and the circular-motion exercise asks for the velocity and leaves the orthogonality unasked. The velocity and the speed, and the highest point and its value of $t,$ are asked as separate questions. The tangent-vector exercises ask for the derivative at the given value of $t,$ and the tangent-line exercise names the point and direction vector to use. The lines on how to enter a vector and $\omega,$ and instructions on the form of an answer, are added. Three integrands and one sum of vectors under an integral sign are set in parentheses or brackets, the arrow of the position vector in the graph of circular motion runs from the origin to the particle and both arrows there are labeled, and the chapter on derivatives is named by its title on this site.</small>

@@ -15,7 +15,7 @@ weight: 2
 - Calculate the relative error and percentage error in using a differential approximation.
 {{< /callout >}}
 
-We have just seen how derivatives allow us to compare related quantities that are changing over time. In this section, we examine another application of derivatives: the ability to approximate functions locally by linear functions. Linear functions are the easiest functions with which to work, so they provide a useful tool for approximating function values. In addition, the ideas presented in this section are generalized later in the text when we study how to approximate functions by higher-degree polynomials [Introduction to Power Series and Functions](https://openstax.org/books/calculus-volume-2/pages/6-introduction).
+We have just seen how derivatives allow us to compare related quantities that are changing over time. In this section, we examine another application of derivatives: the ability to approximate functions locally by linear functions. Linear functions are the easiest functions with which to work, so they provide a useful tool for approximating function values. In addition, the ideas presented in this section are generalized later in the text when we study how to approximate functions by higher-degree polynomials (see [Power Series](/math/calculus-volume-2/06-power-series/)).
 
 ## Linear Approximation of a Function at a Point
 
@@ -42,16 +42,16 @@ $$y=\tfrac{1}{2}-\tfrac{1}{4}(10-2)=\tfrac{1}{2}-2=-1.5,$$
 whereas the value of the function at $x=10$ is $f(10)=0.1.$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (a): the graph of f(x) = 1/x for x from 0.25 to 7, falling steeply from (0.25, 4) and levelling off toward the x-axis, with the tangent line y = 1/2 − (1/4)(x − 2) running from (−1, 1.25) down to (7, −0.75) and touching the curve at the marked point (2, 0.5). A small box is drawn around the point of tangency.","caption":"(a)","xMin":-1.5,"xMax":7.6,"yMin":-2.5,"yMax":4.5,"unit":28,"grid":false,"tickLabels":true,"curves":[{"kind":"reciprocal","from":0.25,"to":7,"arrows":false}],"segments":[{"from":[-1,1.25],"to":[7,-0.75]}],"polylines":[{"through":[[1.46,0.14],[2.54,0.14],[2.54,0.89],[1.46,0.89],[1.46,0.14]]}],"points":[{"at":[2,0.5]}],"texts":[{"at":[1.25,3],"text":"f(x) = 1/x","italic":true},{"at":[4.6,-1.35],"text":"y = 1/2 − (1/4)(x − 2)","italic":true}]}
+{"ariaLabel":"Panel (a): the graph of f(x) = 1/x for x from 0.25 to 7, falling steeply from (0.25, 4) and leveling off toward the x-axis, with the tangent line y = 1/2 − (1/4)(x − 2) running from (−1, 1.25) down to (7, −0.75) and touching the curve at the marked point (2, 0.5). A small box is drawn around the point of tangency.","caption":"(a)","xMin":-1.5,"xMax":7.6,"yMin":-2.5,"yMax":4.5,"unit":28,"grid":false,"tickLabels":true,"curves":[{"kind":"reciprocal","from":0.25,"to":7,"arrows":false}],"segments":[{"from":[-1,1.25],"to":[7,-0.75]}],"polylines":[{"through":[[1.46,0.14],[2.54,0.14],[2.54,0.89],[1.46,0.89],[1.46,0.14]]}],"points":[{"at":[2,0.5]}],"texts":[{"at":[1.25,3],"text":"f(x) = 1/x","italic":true},{"at":[4.6,-1.35],"text":"y = 1/2 − (1/4)(x − 2)","italic":true}]}
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (b): a close-up with the x-axis numbered from 2.08 to 2.13 and the y-axis from 0.44 to 0.49. The graph of f(x) = 1/x and the tangent line y = 1/2 − (1/4)(x − 2) both fall gently from left to right, the curve just above the line, and a vertical line rises at x = 2.1 to just below them. The point (2.1, 0.47619) on the curve is labelled actual value of f(2.1), and the point (2.1, 0.475) on the tangent line is labelled approximate value of f(2.1). Further labels point to the graph of the function and to the tangent line at x = 2.","caption":"(b)","xMin":2.08,"xMax":2.137,"yMin":0.44,"yMax":0.4915,"xUnit":5500,"yUnit":5500,"grid":false,"tickLabels":true,"xTickStep":0.01,"yTickStep":0.005,"xMarks":[{"at":2.085},{"at":2.095},{"at":2.105},{"at":2.115},{"at":2.125}],"curves":[{"kind":"reciprocal","from":2.08,"to":2.1165,"arrows":false}],"segments":[{"from":[2.08,0.48],"to":[2.13,0.4675]},{"from":[2.1,0.44],"to":[2.1,0.4697]},{"from":[2.0965,0.4832],"to":[2.0995,0.4775],"arrows":"end"},{"from":[2.0915,0.4678],"to":[2.094,0.4722],"arrows":"end"},{"from":[2.1255,0.4838],"to":[2.1185,0.4728],"arrows":"end"},{"from":[2.1205,0.4578],"to":[2.1275,0.4672],"arrows":"end"}],"points":[{"at":[2.1,0.47619],"label":"(2.1, 0.47619)","labelSide":"ne"},{"at":[2.1,0.475],"label":"(2.1, 0.475)","labelSide":"w"}],"texts":[{"at":[2.0955,0.4875],"text":"Actual value of","anchor":"middle"},{"at":[2.0955,0.4855],"text":"f(2.1)","italic":true,"anchor":"middle"},{"at":[2.0905,0.4655],"text":"Approximate","anchor":"middle"},{"at":[2.0905,0.4635],"text":"value of \\mathit{f}(2.1)","anchor":"middle"},{"at":[2.1265,0.4885],"text":"Graph of","anchor":"middle"},{"at":[2.1265,0.4865],"text":"function","anchor":"middle"},{"at":[2.119,0.4555],"text":"Tangent line","anchor":"middle"},{"at":[2.119,0.4535],"text":"of \\mathit{x} = 2","anchor":"middle"},{"at":[2.1255,0.4772],"text":"f(x) = 1/x","italic":true},{"at":[2.1015,0.4648],"text":"y = 1/2 − (1/4)(x − 2)","italic":true,"anchor":"start"}]}
+{"ariaLabel":"Panel (b): a close-up with the x-axis numbered from 2.08 to 2.13 and the y-axis from 0.44 to 0.49. The graph of f(x) = 1/x and the tangent line y = 1/2 − (1/4)(x − 2) both fall gently from left to right, the curve just above the line, and a vertical line rises at x = 2.1 to just below them. The point (2.1, 0.47619) on the curve is labeled actual value of f(2.1), and the point (2.1, 0.475) on the tangent line is labeled approximate value of f(2.1). Further labels point to the graph of the function and to the tangent line at x = 2.","caption":"(b)","xMin":2.08,"xMax":2.137,"yMin":0.44,"yMax":0.4915,"xUnit":5500,"yUnit":5500,"grid":false,"tickLabels":true,"xTickStep":0.01,"yTickStep":0.005,"xMarks":[{"at":2.085},{"at":2.095},{"at":2.105},{"at":2.115},{"at":2.125}],"curves":[{"kind":"reciprocal","from":2.08,"to":2.1165,"arrows":false}],"segments":[{"from":[2.08,0.48],"to":[2.13,0.4675]},{"from":[2.1,0.44],"to":[2.1,0.4697]},{"from":[2.0965,0.4832],"to":[2.0995,0.4775],"arrows":"end"},{"from":[2.0915,0.4678],"to":[2.094,0.4722],"arrows":"end"},{"from":[2.1255,0.4838],"to":[2.1185,0.4728],"arrows":"end"},{"from":[2.1205,0.4578],"to":[2.1275,0.4672],"arrows":"end"}],"points":[{"at":[2.1,0.47619],"label":"(2.1, 0.47619)","labelSide":"ne"},{"at":[2.1,0.475],"label":"(2.1, 0.475)","labelSide":"w"}],"texts":[{"at":[2.0955,0.4882],"text":"Actual value of","anchor":"middle"},{"at":[2.0955,0.4853],"text":"f(2.1)","italic":true,"anchor":"middle"},{"at":[2.0905,0.4657],"text":"Approximate","anchor":"middle"},{"at":[2.0905,0.4628],"text":"value of \\mathit{f}(2.1)","anchor":"middle"},{"at":[2.1265,0.4888],"text":"Graph of","anchor":"middle"},{"at":[2.1265,0.4859],"text":"function","anchor":"middle"},{"at":[2.119,0.4555],"text":"Tangent line","anchor":"middle"},{"at":[2.119,0.4526],"text":"at \\mathit{x} = 2","anchor":"middle"},{"at":[2.1255,0.4772],"text":"f(x) = 1/x","italic":true},{"at":[2.1015,0.4648],"text":"y = 1/2 − (1/4)(x − 2)","italic":true,"anchor":"start"}]}
 {{< /apfigure >}}
 
 *(a) The tangent line to $f(x)=1/x$ at $x=2$ provides a good approximation to $f$ for $x$ near 2. (b) At $x=2.1,$ the value of $y$ on the tangent line to $f(x)=1/x$ is 0.475. The actual value of $f(2.1)$ is $1/2.1,$ which is approximately 0.47619.*
 
-*Source note:* the source's close-up panel labels its fourth numbered tick 2.13; that tick stands at 2.12 and is labelled so here.
+*Source note:* the source's close-up panel labels its fourth numbered tick 2.13; that tick stands at 2.12 and is labeled so here.
 
 In general, for a differentiable function $f,$ the equation of the tangent line to $f$ at $x=a$ can be used to approximate $f(x)$ for $x$ near $a.$ Therefore, we can write
 
@@ -132,7 +132,7 @@ $$L(x)=\tfrac{\sqrt{3}}{2}+\tfrac{1}{2}\left(x-\tfrac{\pi}{3}\right).$$
 
 To estimate $\sin(62^\circ)$ using $L,$ we must first convert $62^\circ$ to radians. We have $62^\circ=\tfrac{62\pi}{180}$ radians, so the estimate for $\sin(62^\circ)$ is given by
 
-$$\sin(62^\circ)=f\left(\tfrac{62\pi}{180}\right)\approx L\left(\tfrac{62\pi}{180}\right)=\tfrac{\sqrt{3}}{2}+\tfrac{1}{2}\left(\tfrac{62\pi}{180}-\tfrac{\pi}{3}\right)=\tfrac{\sqrt{3}}{2}+\tfrac{1}{2}\left(\tfrac{2\pi}{180}\right)=\tfrac{\sqrt{3}}{2}+\tfrac{\pi}{180}\approx0.88348.$$
+$$\begin{aligned}\sin(62^\circ)=f\left(\tfrac{62\pi}{180}\right)\approx L\left(\tfrac{62\pi}{180}\right)&=\tfrac{\sqrt{3}}{2}+\tfrac{1}{2}\left(\tfrac{62\pi}{180}-\tfrac{\pi}{3}\right)\\[6pt]&=\tfrac{\sqrt{3}}{2}+\tfrac{1}{2}\left(\tfrac{2\pi}{180}\right)=\tfrac{\sqrt{3}}{2}+\tfrac{\pi}{180}\approx0.88348.\end{aligned}$$
 
 {{< apfigure kind="graph" >}}
 {"ariaLabel":"The graph of f(x) = sin(x) for x from −1 to 5, with its tangent line y = √3/2 + (1/2)(x − π/3) touching it at the marked point (π/3, √3/2). The line rises from about (−1, −0.15) to about (3.3, 2). The sine curve rises from about (−1, −0.83) to its peak near x = 1.57, then falls through the x-axis near 3.14 toward −1 near x = 5.","xMin":-1.5,"xMax":5.5,"yMin":-1.5,"yMax":2.5,"unit":50,"grid":false,"tickLabels":true,"curves":[{"kind":"sine","from":-0.98,"to":5.02,"arrows":false}],"segments":[{"from":[-0.98,-0.1476],"to":[3.31,1.9974]}],"points":[{"at":[1.0472,0.866],"label":"(π/3, √3/2)","labelSide":"n","labelNudge":[-14,-10]}],"texts":[{"at":[3.6,0.45],"text":"f(x) = sin(x)","italic":true},{"at":[4.2,1.75],"text":"y = √3/2 + (1/2)(x − π/3)","italic":true}]}
@@ -264,7 +264,7 @@ $$\Delta y=f(a+dx)-f(a)\approx L(a+dx)-f(a)=f'(a)dx=dy.$$
 Therefore, we can use the differential $dy=f'(a)dx$ to approximate the change in $y$ if $x$ increases from $x=a$ to $x=a+dx.$ We can see this in the following graph.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"A curve y = f(x) that runs flat along the x-axis from just left of the origin and then bends upward, with its tangent line y = L(x) touching it at the marked point (a, f(a)). The x-axis is marked at a and at a + dx, with dashed verticals from those marks and a dashed double arrow between them labelled dx. Above a + dx the point (a + dx, f(a + dx)) on the curve and the point (a + dx, L(a + dx)) on the tangent line are marked; the line lies below the curve there. Dashed horizontals run right from f(a), from L(a + dx), and from f(a + dx). A dashed double arrow from the height f(a) up to L(a + dx) is labelled dy = f′(a)dx, and a longer dashed double arrow farther right, from f(a) up to f(a + dx), is labelled Δy = f(a + dx) − f(a).","xMin":-1.2,"xMax":14,"yMin":-1,"yMax":6.3,"unit":30,"grid":false,"tickLabels":false,"polynomials":[{"coeffs":[0,0,0.09591224,-0.00068072],"from":0,"to":7.9,"arrows":false}],"segments":[{"from":[-0.9,0],"to":[0,0]},{"from":[1.17,-0.613],"to":[9,5.2078]},{"from":[4.05,0],"to":[4.05,1.528],"dashed":true},{"from":[6.4,0],"to":[6.4,3.7501],"dashed":true},{"from":[4.05,1.528],"to":[9.7,1.528],"dashed":true},{"from":[6.4,3.7501],"to":[9.7,3.7501],"dashed":true},{"from":[6.4,3.275],"to":[7.3,3.275],"dashed":true},{"from":[4.05,1.15],"to":[6.4,1.15],"dashed":true,"arrows":true},{"from":[6.9,1.528],"to":[6.9,3.275],"dashed":true,"arrows":true},{"from":[9.7,1.528],"to":[9.7,3.7501],"dashed":true,"arrows":true}],"points":[{"at":[4.05,1.528],"label":"(\\mathit{a}, \\mathit{f}(\\mathit{a}))","labelSide":"nw"},{"at":[6.4,3.7501],"label":"(\\mathit{a} + \\mathit{dx}, \\mathit{f}(\\mathit{a} + \\mathit{dx}))","labelSide":"w"},{"at":[6.4,3.275],"label":"(\\mathit{a} + \\mathit{dx}, \\mathit{L}(\\mathit{a} + \\mathit{dx}))","labelSide":"w"}],"xMarks":[{"at":4.05,"label":"a"},{"at":6.4,"label":"a + dx"}],"texts":[{"at":[5.225,0.65],"text":"dx","italic":true,"anchor":"middle"},{"at":[7.05,2.3],"text":"dy = f′(a)dx","italic":true,"anchor":"start","fontSize":11},{"at":[9.85,2.55],"text":"Δy = f(a + dx) − f(a)","italic":true,"anchor":"start"},{"at":[6.1,5.1],"text":"y = f(x)","italic":true,"anchor":"middle"},{"at":[10,4.9],"text":"y = L(x)","italic":true,"anchor":"middle"}]}
+{"ariaLabel":"A curve y = f(x) that runs flat along the x-axis from just left of the origin and then bends upward, with its tangent line y = L(x) touching it at the marked point (a, f(a)). The x-axis is marked at a and at a + dx, with dashed verticals from those marks and a dashed double arrow between them labeled dx. Above a + dx the point (a + dx, f(a + dx)) on the curve and the point (a + dx, L(a + dx)) on the tangent line are marked; the line lies below the curve there. Dashed horizontals run right from f(a), from L(a + dx), and from f(a + dx). A dashed double arrow from the height f(a) up to L(a + dx) is labeled dy = f′(a)dx, and a longer dashed double arrow farther right, from f(a) up to f(a + dx), is labeled Δy = f(a + dx) − f(a).","xMin":-1.2,"xMax":14,"yMin":-1,"yMax":6.3,"unit":30,"grid":false,"tickLabels":false,"polynomials":[{"coeffs":[0,0,0.09591224,-0.00068072],"from":0,"to":7.9,"arrows":false}],"segments":[{"from":[-0.9,0],"to":[0,0]},{"from":[1.17,-0.613],"to":[9,5.2078]},{"from":[4.05,0],"to":[4.05,1.528],"dashed":true},{"from":[6.4,0],"to":[6.4,3.7501],"dashed":true},{"from":[4.05,1.528],"to":[9.7,1.528],"dashed":true},{"from":[6.4,3.7501],"to":[9.7,3.7501],"dashed":true},{"from":[6.4,3.275],"to":[7.3,3.275],"dashed":true},{"from":[4.05,1.15],"to":[6.4,1.15],"dashed":true,"arrows":true},{"from":[6.9,1.528],"to":[6.9,3.275],"dashed":true,"arrows":true},{"from":[9.7,1.528],"to":[9.7,3.7501],"dashed":true,"arrows":true}],"points":[{"at":[4.05,1.528],"label":"(\\mathit{a}, \\mathit{f}(\\mathit{a}))","labelSide":"nw"},{"at":[6.4,3.7501],"label":"(\\mathit{a} + \\mathit{dx}, \\mathit{f}(\\mathit{a} + \\mathit{dx}))","labelSide":"w","labelNudge":[-4,-14]},{"at":[6.4,3.275],"label":"(\\mathit{a} + \\mathit{dx}, \\mathit{L}(\\mathit{a} + \\mathit{dx}))","labelSide":"w","labelNudge":[-20,0]}],"xMarks":[{"at":4.05,"label":"a"},{"at":6.4,"label":"a + dx"}],"texts":[{"at":[5.225,0.65],"text":"dx","italic":true,"anchor":"middle"},{"at":[7.05,2.3],"text":"dy = f′(a)dx","italic":true,"anchor":"start","fontSize":11},{"at":[10.05,2.55],"text":"Δy = f(a + dx) − f(a)","italic":true,"anchor":"start"},{"at":[6.1,5.1],"text":"y = f(x)","italic":true,"anchor":"middle"},{"at":[10.4,4.9],"text":"y = L(x)","italic":true,"anchor":"middle"}]}
 {{< /apfigure >}}
 
 *The differential $dy=f'(a)dx$ is used to approximate the actual change in $y$ if $x$ increases from $a$ to $a+dx.$*
@@ -321,15 +321,15 @@ In the next example, we look at how differentials can be used to estimate the er
 
 ### Example: Volume of a Cube
 
-Suppose the side length of a cube is measured to be 5 cm with an accuracy of 0.1 cm.
+Suppose the side length of a cube is measured to be 5 cm with an accuracy of 0.1 cm.
 
 a. Use differentials to estimate the error in the computed volume of the cube.
 
-b. Compute the volume of the cube if the side length is (i) 4.9 cm and (ii) 5.1 cm to compare the estimated error with the actual potential error.
+b. Compute the volume of the cube if the side length is (i) 4.9 cm and (ii) 5.1 cm to compare the estimated error with the actual potential error.
 
 **Solution**
 
-a. The measurement of the side length is accurate to within $\pm0.1$ cm. Therefore,
+a. The measurement of the side length is accurate to within $\pm0.1$ cm. Therefore,
 
 $$-0.1\le dx\le0.1.$$
 
@@ -337,7 +337,7 @@ The volume of a cube is given by $V=x^3,$ which leads to
 
 $$dV=3x^2dx.$$
 
-Using the measured side length of 5 cm, we can estimate that
+Using the measured side length of 5 cm, we can estimate that
 
 $$-3(5)^2(0.1)\le dV\le3(5)^2(0.1).$$
 
@@ -345,15 +345,15 @@ Therefore,
 
 $$-7.5\le dV\le7.5.$$
 
-b. If the side length is actually 4.9 cm, then the volume of the cube is
+b. If the side length is actually 4.9 cm, then the volume of the cube is
 
 $$V(4.9)=(4.9)^3=117.649\text{ cm}^3.$$
 
-If the side length is actually 5.1 cm, then the volume of the cube is
+If the side length is actually 5.1 cm, then the volume of the cube is
 
 $$V(5.1)=(5.1)^3=132.651\text{ cm}^3.$$
 
-Therefore, the actual volume of the cube is between 117.649 and 132.651. Since the side length is measured to be 5 cm, the computed volume is $V(5)=5^3=125.$ Therefore, the error in the computed volume is
+Therefore, the actual volume of the cube is between 117.649 and 132.651. Since the side length is measured to be 5 cm, the computed volume is $V(5)=5^3=125.$ Therefore, the error in the computed volume is
 
 $$117.649-125\le\Delta V\le132.651-125.$$
 
@@ -364,18 +364,18 @@ $$-7.351\le\Delta V\le7.651.$$
 We see the estimated error $dV$ is relatively close to the actual potential error in the computed volume.
 
 {{< fillin
-  question="Estimate the error in the computed volume of a cube if the side length is measured to be 6 cm with an accuracy of 0.2 cm. Enter the bound on the error in cubic centimeters."
+  question="Estimate the error in the computed volume of a cube if the side length is measured to be 6 cm with an accuracy of 0.2 cm. Enter the bound on the error in cubic centimeters."
   answer="21.6"
   answerForm="decimal-or-fraction"
   answerDisplay="The volume measurement is accurate to within $21.6\text{ cm}^3.$"
   hint="$dV=3x^2dx$"
 >}}
 
-The measurement error $dx$ $(=\Delta x)$ and the propagated error $\Delta y$ are absolute errors. We are typically interested in the size of an error relative to the size of the quantity being measured or calculated. Given an absolute error $\Delta q$ for a particular quantity, we define the **relative error** as $\tfrac{\Delta q}{q},$ where $q$ is the actual value of the quantity. The **percentage error** is the relative error expressed as a percentage. For example, if we measure the height of a ladder to be 63 in. when the actual height is 62 in., the absolute error is 1 in. but the relative error is $\tfrac{1}{62}=0.016,$ or $1.6\%.$ By comparison, if we measure the width of a piece of cardboard to be 8.25 in. when the actual width is 8 in., our absolute error is $\tfrac{1}{4}$ in., whereas the relative error is $\tfrac{0.25}{8}=\tfrac{1}{32},$ or $3.1\%.$ Therefore, the percentage error in the measurement of the cardboard is larger, even though 0.25 in. is less than 1 in.
+The measurement error $dx$ $(=\Delta x)$ and the propagated error $\Delta y$ are absolute errors. We are typically interested in the size of an error relative to the size of the quantity being measured or calculated. Given an absolute error $\Delta q$ for a particular quantity, we define the **relative error** as $\tfrac{\Delta q}{q},$ where $q$ is the actual value of the quantity. The **percentage error** is the relative error expressed as a percentage. For example, if we measure the height of a ladder to be 63 in. when the actual height is 62 in., the absolute error is 1 in. but the relative error is $\tfrac{1}{62}\approx0.016,$ or $1.6\%.$ By comparison, if we measure the width of a piece of cardboard to be 8.25 in. when the actual width is 8 in., our absolute error is $\tfrac{1}{4}$ in., whereas the relative error is $\tfrac{0.25}{8}=\tfrac{1}{32},$ or $3.1\%.$ Therefore, the percentage error in the measurement of the cardboard is larger, even though 0.25 in. is less than 1 in.
 
 ### Example: Relative and Percentage Error
 
-An astronaut using a camera measures the radius of Earth as 4,000 mi with an error of $\pm80$ mi. Let’s use differentials to estimate the relative and percentage error of using this radius measurement to calculate the volume of Earth, assuming the planet is a perfect sphere.
+An astronaut using a camera measures the radius of Earth as 4,000 mi with an error of $\pm80$ mi. Let’s use differentials to estimate the relative and percentage error of using this radius measurement to calculate the volume of Earth, assuming the planet is a perfect sphere.
 
 **Solution**
 
@@ -387,7 +387,7 @@ Since the volume of a sphere is given by $V=\left(\tfrac{4}{3}\right)\pi r^3,$ w
 
 $$dV=4\pi r^2dr.$$
 
-Using the measured radius of 4,000 mi, we can estimate
+Using the measured radius of 4,000 mi, we can estimate
 
 $$-4\pi(4{,}000)^2(80)\le dV\le4\pi(4{,}000)^2(80).$$
 
@@ -402,7 +402,7 @@ $$-0.06\le\tfrac{dV}{V}\le0.06.$$
 The relative error is 0.06 and the percentage error is $6\%.$
 
 {{< fillin
-  question="Determine the percentage error if the radius of Earth is measured to be 3,950 mi with an error of $\pm100$ mi. Round to 1 decimal place. Enter the percentage, including the % sign."
+  question="Determine the percentage error in the computed volume of Earth if its radius is measured to be 3,950 mi with an error of $\pm100$ mi. Round to 1 decimal place. Enter the percentage, including the % sign."
   answer="7.6\%"
   answerForm="percent"
   answerDisplay="$7.6\%$"
@@ -644,7 +644,7 @@ For the following exercises, find the change in volume $dV$ or in surface area $
 >}}
 
 {{< fillin
-  question="A pool has a rectangular base of 10 ft by 20 ft and a depth of 6 ft. What is the change in volume if you only fill it up to 5.5 ft? Enter the change in volume in cubic feet, negative if the volume decreases."
+  question="A pool has a rectangular base of 10 ft by 20 ft and a depth of 6 ft. What is the change in volume if you only fill it up to 5.5 ft? Enter the change in volume in cubic feet, negative if the volume decreases."
   answer="-100"
   answerForm="decimal-or-fraction"
   answerDisplay="$-100\text{ ft}^3$"
@@ -654,7 +654,7 @@ For the following exercises, find the change in volume $dV$ or in surface area $
 ### Calculate the relative error and percentage error in using a differential approximation
 
 {{< fillin
-  question="The radius of a circle is measured to be 20 cm with an error of $\pm0.5$ cm. Use differentials to estimate the relative error in the computed area of the circle."
+  question="The radius of a circle is measured to be 20 cm with an error of $\pm0.5$ cm. Use differentials to estimate the relative error in the computed area of the circle."
   answer="0.05"
   answerForm="decimal-or-fraction"
   answerDisplay="$\tfrac{dA}{A}\approx0.05$"
@@ -662,11 +662,13 @@ For the following exercises, find the change in volume $dV$ or in surface area $
 >}}
 
 {{< fillin
-  question="The side length of a cube is measured to be 4 in. with an error of $\pm0.02$ in. Use differentials to estimate the percentage error in the computed volume of the cube. Enter the percentage, including the % sign."
+  question="The side length of a cube is measured to be 4 in. with an error of $\pm0.02$ in. Use differentials to estimate the percentage error in the computed volume of the cube. Enter the percentage, including the % sign."
   answer="1.5\%"
   answerForm="percent"
   answerDisplay="$1.5\%$"
   hint="Estimate $\tfrac{dV}{V}$ at the measured side length, then express that relative error as a percentage."
 >}}
 
-<small>This section is adapted from [Calculus Volume 1, Section 4.2: Linear Approximations and Differentials](https://openstax.org/books/calculus-volume-1/pages/4-2-linear-approximations-and-differentials) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec, and the curve of the differential figure is fitted to a formula read off the source art. In the two close-up panels the axis break is drawn as an unbroken axis, the arrow joining the box in each panel (a) to its close-up is dropped, and the close-up of $(1+x)^3$ numbers its $x$-axis at thousandths where the source labels the half-thousandths; the close-up of $1/x$ labels a tick the source mislabels (a note marks it). The equation numbers are dropped, and cross-references to numbered figures and equations are reworded to point to them in place; three sentences that cite the example's figure where the equation after them is meant (“the linear approximation is given by Figure 4.8.”) end at the equation. The glossary entry for differential form, which names the function $y=f'(x),$ is written with $y=f(x)$ (a note marks it). Each checkpoint is an interactive component; the linear approximation and the value of the cube root, and $\Delta y$ and $dy,$ are asked as separate items. Selected end-of-section exercises are adapted into interactive practice; the [T] technology marker is dropped. The condition for a constant linear approximation and the case in which the approximation is exact are asked as multiple choice, and the graphs the source asks for as proof are not asked. Instructions to round or to enter an exact value, a fraction, scientific notation, a unit, or the sign of a change are added, and the numerical error is asked as the distance between the approximation and the calculator value. The exercise on the linear approximation of $1/x$ at $2,$ which repeats the section's opening example, and the exercise on $dV$ for a sphere, which the relative-error example works, are not used. The last objective, which no exercise with a printed answer serves, takes two items written from the section's relative and percentage error. Numbers of four or more digits are written with a comma.</small>
+---
+
+<small>This section is adapted from [Calculus Volume 1, Section 4.2: Linear Approximations and Differentials](https://openstax.org/books/calculus-volume-1/pages/4-2-linear-approximations-and-differentials) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec, and the curve of the differential figure is fitted to a formula read off the source art. In the two close-up panels the axis break is drawn as an unbroken axis, the arrow joining the box in each panel (a) to its close-up is dropped, and the close-up of $(1+x)^3$ numbers its $x$-axis at thousandths where the source labels the half-thousandths; the close-up of $1/x$ labels a tick the source mislabels (a note marks it). The label “Tangent line of $x=2$” in the close-up of $1/x$ reads “at $x=2.$” The equation numbers are dropped, and cross-references to numbered figures and equations are reworded to point to them in place; three sentences that cite the example's figure where the equation after them is meant (“the linear approximation is given by Figure 4.8.”) end at the equation. The glossary entry for differential form, which names the function $y=f'(x),$ is written with $y=f(x)$ (a note marks it). Each checkpoint is an interactive component; the linear approximation and the value of the cube root, and $\Delta y$ and $dy,$ are asked as separate items, and the checkpoint on the radius of Earth says that the percentage error is that of the computed volume, as its hint shows. The link to the later chapter on power series goes to this site’s own chapter, and $\tfrac{1}{62}$ is written $\approx0.016$ where the source has an equals sign. Selected end-of-section exercises are adapted into interactive practice; the [T] technology marker is dropped. The condition for a constant linear approximation and the case in which the approximation is exact are asked as multiple choice, and the graphs the source asks for as proof are not asked. Instructions to round or to enter an exact value, a fraction, scientific notation, a unit, or the sign of a change are added, and the numerical error is asked as the distance between the approximation and the calculator value. The exercise on the linear approximation of $1/x$ at $2,$ which repeats the section's opening example, and the exercise on $dV$ for a sphere, which the relative-error example works, are not used. The last objective, which no exercise with a printed answer serves, takes two items written from the section's relative and percentage error. Numbers of four or more digits are written with a comma.</small>

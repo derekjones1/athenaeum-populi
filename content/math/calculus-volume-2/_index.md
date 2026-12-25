@@ -4,7 +4,7 @@ description: The second semester of calculus — the definite integral and its a
 prerequisites: [Calculus Volume 1]
 license: CC BY-NC-SA 4.0
 source: OpenStax Calculus Volume 2
-linkTitle: "Overview"
+linkTitle: "Calculus Volume 2"
 cascade:
   type: docs
 ---
@@ -40,6 +40,8 @@ equations and in polar coordinates.
 - **Introduction to Differential Equations** — the basics of differential
   equations, direction fields and numerical methods, separable equations,
   the logistic equation, and first-order linear equations.
+- **Knowledge Check: Chapters 1–4** — a cumulative self-test on integration, its applications
+  and techniques, and differential equations.
 - **Sequences and Series** — sequences, infinite series, the divergence and
   integral tests, comparison tests, alternating series, and the ratio and
   root tests.
@@ -48,6 +50,8 @@ equations and in polar coordinates.
 - **Parametric Equations and Polar Coordinates** — parametric equations, the
   calculus of parametric curves, polar coordinates, area and arc length in
   polar coordinates, and conic sections.
+- **Knowledge Check: Chapters 5–7** — a cumulative self-test on sequences and series, power
+  series, and parametric equations and polar coordinates.
 
 ## About this edition
 

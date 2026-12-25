@@ -136,7 +136,7 @@ def _mml(element):
             return "\\" + text + " "
         return r"\text{" + text + "}" if text else ""
     if tag == "mo" and (element.text or "").strip() in ("∪", "∩", "∅", "δ", "ε"):
-        return {"∪": r"\cup ", "∩": r"\cap ", "∅": r"\emptyset "}.get(element.text.strip(), element.text.strip())
+        return {"∪": r"\cup ", "∩": r"\cap ", "∅": r"\varnothing "}.get(element.text.strip(), element.text.strip())
     return _PREVIEW_MML(element)
 
 

@@ -26,7 +26,7 @@ Many systems exhibit exponential growth. These systems follow a model of the for
 
 $$y'=ky_0e^{kt}=ky.$$
 
-That is, the rate of growth is proportional to the current function value. This is a key feature of exponential growth. The equation above involves derivatives and is called a *differential equation.* We learn more about differential equations in [Introduction to Differential Equations](https://openstax.org/books/calculus-volume-2/pages/4-introduction).
+That is, the rate of growth is proportional to the current function value. This is a key feature of exponential growth. The equation above involves derivatives and is called a *differential equation.* We learn more about differential equations in [Introduction to Differential Equations](/math/calculus-volume-2/04-introduction-to-differential-equations/).
 
 {{< callout type="info" >}}
 **Rule: Exponential Growth Model**
@@ -38,10 +38,10 @@ $$y=y_0e^{kt},$$
 where $y_0$ represents the initial state of the system and $k>0$ is a constant, called the *growth constant*.
 {{< /callout >}}
 
-Population growth is a common example of exponential growth. Consider a population of bacteria, for instance. It seems plausible that the rate of population growth would be proportional to the size of the population. After all, the more bacteria there are to reproduce, the faster the population grows. The figure and the table below represent the growth of a population of bacteria with an initial population of $200$ bacteria and a growth constant of $0.02.$ Notice that after only $2$ hours $(120$ minutes), the population is $10$ times its original size!
+Population growth is a common example of exponential growth. Consider a population of bacteria, for instance. It seems plausible that the rate of population growth would be proportional to the size of the population. After all, the more bacteria there are to reproduce, the faster the population grows. The figure and the table below represent the growth of a population of bacteria with an initial population of $200$ bacteria and a growth constant of $0.02.$ Notice that after only $2$ hours $(120$ minutes), the population is more than $10$ times its original size!
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of y = 200e^(0.02t) for t from 0 to about 115, with the t-axis numbered every 20 from 20 to 120 and the y-axis numbered every 500 up to 2,000. The curve starts on the y-axis at 200 and rises ever more steeply, reaching 2,000 near t = 115.","xMin":0,"xMax":128,"yMin":0,"yMax":2100,"xUnit":1.8,"yUnit":0.12,"grid":false,"tickLabels":true,"xTickStep":20,"yTickStep":250,"yBareTicks":[250,750,1250,1750],"xLabel":"t","yLabel":"y","curves":[{"kind":"exp","a":200,"b":1.0202013400267558,"from":0,"to":115.13,"arrows":false}],"texts":[{"at":[52.78,1396.67],"text":"y = 200e⁰·⁰²ᵗ","italic":true}]}
+{"ariaLabel":"The graph of y = 200e^(0.02t) for t from 0 to about 115, with the t-axis numbered every 20 from 20 to 120 and the y-axis numbered every 500 up to 2,000. The curve starts on the y-axis at 200 and rises ever more steeply, reaching 2,000 near t = 115.","xMin":0,"xMax":128,"yMin":0,"yMax":2100,"xUnit":1.8,"yUnit":0.12,"grid":false,"tickLabels":true,"xTickStep":20,"yTickStep":250,"yBareTicks":[250,750,1250,1750],"xLabel":"t","yLabel":"y","curves":[{"kind":"exp","a":200,"b":1.0202013400267558,"from":0,"to":115.13,"arrows":false}],"texts":[{"at":[52.78,1396.67],"text":"y = 200e^{0.02t}","italic":true}]}
 {{< /apfigure >}}
 
 *An example of exponential growth for bacteria.*
@@ -62,6 +62,8 @@ Population growth is a common example of exponential growth. Consider a populati
 | $120$ | $2{,}205$ |
 
 *Exponential Growth of a Bacterial Population*
+
+*Source note:* the source says that the population is $10$ times its original size after $120$ minutes; the table gives about $11$ times.
 
 Note that we are using a continuous function to model what is inherently discrete behavior. At any given time, the real-world population contains a whole number of bacteria, although the model takes on noninteger values. When using exponential growth models, we must always be careful to interpret the function values in the context of the phenomenon we are modeling.
 
@@ -123,9 +125,11 @@ Based on this, we want the expression inside the parentheses to have the form $(
 
 $$1{,}000\lim_{n\to\infty}\left(1+\tfrac{0.02}{n}\right)^{nt}=1{,}000\lim_{m\to\infty}\left(1+\tfrac{0.02}{0.02m}\right)^{0.02mt}=1{,}000\left[\lim_{m\to\infty}\left(1+\tfrac{1}{m}\right)^m\right]^{0.02t}.$$
 
-We recognize the limit inside the brackets as the number $e.$ So, the balance in our bank account after $t$ years is given by $1{,}000e^{0.02t}.$ Generalizing this concept, we see that if a bank account with an initial balance of $\text{\textdollar}P$ earns interest at a rate of $r\%,$ compounded continuously, then the balance of the account after $t$ years is
+We recognize the limit inside the brackets as the number $e.$ So, the balance in our bank account after $t$ years is given by $1{,}000e^{0.02t}.$ Generalizing this concept, we see that if a bank account with an initial balance of $\text{\textdollar}P$ earns interest at an annual rate $r$ (written as a decimal, so that $2\%$ is $r=0.02$), compounded continuously, then the balance of the account after $t$ years is
 
 $$\text{Balance}=Pe^{rt}.$$
+
+*Source note:* the source calls the rate “$r\%$”; in this formula $r$ is the decimal, as in $1{,}000e^{0.02t}$ above.
 
 ### Example: Compound Interest
 
@@ -143,7 +147,9 @@ If, instead, she is able to earn $6\%,$ then the equation becomes
 
 $$\begin{aligned}1{,}000{,}000&=Pe^{0.06(40)}\\[4pt]P&=90{,}717.95.\end{aligned}$$
 
-In this case, she needs to invest only \$90,717.95. This is roughly two-thirds the amount she needs to invest at $5\%.$ The fact that the interest is compounded continuously greatly magnifies the effect of the $1\%$ increase in interest rate.
+In this case, she needs to invest only \$90,717.95. This is roughly two-thirds the amount she needs to invest at $5\%.$ Because the interest is compounded over $40$ years, the increase of $1$ percentage point in the interest rate has a large effect.
+
+*Source note:* the source credits the size of the effect to continuous compounding; compounding once a year for $40$ years gives nearly the same ratio, so the length of time is named here.
 
 {{< fillin
   question="Suppose instead of investing at age $25,$ the student waits until age $35.$ How much would she have to invest at $5\%?$ At $6\%?$ For the first question, enter the amount in dollars. Round to the nearest cent."
@@ -289,7 +295,7 @@ $$\text{Half-life}=\tfrac{\ln2}{k}.$$
 
 ### Example: Radiocarbon Dating
 
-One of the most common applications of an exponential decay model is carbon dating. Carbon-14 decays (emits a radioactive particle) at a regular and consistent exponential rate. Therefore, if we know how much carbon was originally present in an object and how much carbon remains, we can determine the age of the object. The half-life of carbon-14 is approximately $5{,}730$ years—meaning, after that many years, half the material has converted from the original carbon-14 to the new nonradioactive nitrogen-14. If we have $100$ g carbon-14 today, how much is left in $50$ years? If an artifact that originally contained $100$ g of carbon now contains $10$ g of carbon, how old is it? Round the answer to the nearest hundred years.
+One of the most common applications of an exponential decay model is carbon dating. Carbon-14 decays (emits a radioactive particle) at a regular and consistent exponential rate. Therefore, if we know how much carbon-14 was originally present in an object and how much carbon-14 remains, we can determine the age of the object. The half-life of carbon-14 is approximately $5{,}730$ years—meaning, after that many years, half the material has converted from the original carbon-14 to the new nonradioactive nitrogen-14. If we have $100$ g carbon-14 today, how much is left in $50$ years? If an artifact that originally contained $100$ g of carbon-14 now contains $10$ g of carbon-14, how old is it? Round the answer to the nearest hundred years.
 
 **Solution**
 
@@ -313,8 +319,10 @@ $$\begin{aligned}10&=100e^{-(\ln2/5{,}730)t}\\[4pt]\tfrac{1}{10}&=e^{-(\ln2/5{,}
 
 The artifact is about $19{,}000$ years old.
 
+*Source note:* the source writes “carbon” for the masses in the artifact, here and in the checkpoint that follows; it is the carbon-14 that decays, and the masses are masses of carbon-14.
+
 {{< fillin
-  question="If we have $100$ g of carbon-14, how much is left after $500$ years? If an artifact that originally contained $100$ g of carbon now contains $20$ g of carbon, how old is it? Round the answer to the nearest hundred years. For the first question, enter the mass in grams. Round to two decimal places."
+  question="If we have $100$ g of carbon-14, how much is left after $500$ years? If an artifact that originally contained $100$ g of carbon-14 now contains $20$ g of carbon-14, how old is it? Round the answer to the nearest hundred years. For the first question, enter the mass in grams. Round to two decimal places."
   answer="94.13"
   answerForm="decimal"
   answerDisplay="$94.13$ g"
@@ -322,7 +330,7 @@ The artifact is about $19{,}000$ years old.
 >}}
 
 {{< fillin
-  question="If we have $100$ g of carbon-14, how much is left after $500$ years? If an artifact that originally contained $100$ g of carbon now contains $20$ g of carbon, how old is it? Round the answer to the nearest hundred years. For the second question, enter the age in years."
+  question="If we have $100$ g of carbon-14, how much is left after $500$ years? If an artifact that originally contained $100$ g of carbon-14 now contains $20$ g of carbon-14, how old is it? Round the answer to the nearest hundred years. For the second question, enter the age in years."
   answer="13300"
   answerForm="decimal"
   answerDisplay="$13{,}300$ years"
@@ -446,7 +454,7 @@ false
 {{< /multiplechoice >}}
 
 {{< fillin
-  question="Use $y=y_0e^{kt}.$ If bacteria increase by a factor of $10$ in $10$ hours, how many hours does it take to increase by $100?$"
+  question="Use $y=y_0e^{kt}.$ If bacteria increase by a factor of $10$ in $10$ hours, how many hours does it take to increase by a factor of $100?$"
   answer="20"
   answerForm="decimal"
   answerDisplay="$20$ hours"
@@ -458,11 +466,11 @@ false
 For the following exercises, use $y=y_0e^{kt}.$
 
 {{< fillin
-  question="The effect of advertising decays exponentially. If $40\%$ of the population remembers a new product after $3$ days, how long will $20\%$ remember it? Enter the time in days, rounded to two decimal places."
+  question="The effect of advertising decays exponentially. If $40\%$ of the population remembers a new product after $3$ days, how long will $20\%$ remember it? Assume that $100\%$ of the population remembers the product at $t=0.$ Enter the time in days, rounded to two decimal places."
   answer="5.27"
   answerForm="decimal"
   answerDisplay="$5.27$ days"
-  hint="Take the share that remembers the product at the start as $100\%;$ find $k$ from the share after $3$ days, then solve for the time when $20\%$ remember it."
+  hint="Find $k$ from the share after $3$ days, then solve for the time when $20\%$ remember it."
 >}}
 
 {{< fillin
@@ -512,4 +520,4 @@ For the following exercises, use $y=y_0e^{kt}.$
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 2.8: Exponential Growth and Decay](https://openstax.org/books/calculus-volume-2/pages/2-8-exponential-growth-and-decay) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Both source figures are recreated as apfigure specs, drawn in one colour; the exponential decay curve, for which the source gives no formula, is drawn from the function its art follows. Equation and table numbers are dropped, and cross-references to numbered figures, tables, equations, and examples are reworded to point to them in place. The checkpoint on the cooling coffee drops a stray word from its second question, and the masses the source sets in grams with the unit run into the number are printed with their units. Each checkpoint is an interactive component, a checkpoint that asks two questions is two items, the unit of each answer is named in its instruction and not typed, and a rounding instruction is added where the source’s answer is rounded. Selected end-of-section exercises are adapted into interactive practice, grouped under the section’s objectives, each exercise’s instruction carried in its own stem or in a line above its group, and the [T] technology marker is dropped. For the true-or-false exercises the verdict is asked, and the proof or the true answer is not; one true-or-false item on the doubling time of a growth model is written for this page from the section’s own text. In the exercise on the relic only its age is asked, and whether it can come from the time of Christ is not. The exercise on New York and Los Angeles also accepts the whole number of years the section’s continuous model gives, one year below the source’s answer, which compounds the growth annually. The exercises on advertising and on thawing vegetables, whose times the source prints in days, hours, and minutes, are asked in days and in hours to two decimal places, and the plot of the vegetables’ temperature is not asked. The exercises on the world and San Francisco populations carry the best-fit curve of the unanswered exercise before them, in the source’s words; each derivative is asked for its rounded coefficient, and neither the graphs, where the derivative is increasing, what the increase means, whether it is ever maximal, nor why exponential growth fails to predict the future is asked. The exercises the source leaves without an answer are not included.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 2.8: Exponential Growth and Decay](https://openstax.org/books/calculus-volume-2/pages/2-8-exponential-growth-and-decay) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Both source figures are recreated as apfigure specs, drawn in one color; the exponential decay curve, for which the source gives no formula, is drawn from the function its art follows. Equation and table numbers are dropped, and cross-references to numbered figures, tables, equations, and examples are reworded to point to them in place. The checkpoint on the cooling coffee drops a stray word from its second question, and the masses the source sets in grams with the unit run into the number are printed with their units. Each checkpoint is an interactive component, a checkpoint that asks two questions is two items, the unit of each answer is named in its instruction and not typed, and a rounding instruction is added where the source’s answer is rounded. Selected end-of-section exercises are adapted into interactive practice, grouped under the section’s objectives, each exercise’s instruction carried in its own stem or in a line above its group, and the [T] technology marker is dropped. For the true-or-false exercises the verdict is asked, and the proof or the true answer is not; one true-or-false item on the doubling time of a growth model is written for this page from the section’s own text. In the exercise on the relic only its age is asked, and whether it can come from the time of Christ is not. The exercise on New York and Los Angeles also accepts the whole number of years the section’s continuous model gives, one year below the source’s answer, which compounds the growth annually. The exercises on advertising and on thawing vegetables, whose times the source prints in days, hours, and minutes, are asked in days and in hours to two decimal places, and the plot of the vegetables’ temperature is not asked. The exercises on the world and San Francisco populations carry the best-fit curve of the unanswered exercise before them, in the source’s words; each derivative is asked for its rounded coefficient, and neither the graphs, where the derivative is increasing, what the increase means, whether it is ever maximal, nor why exponential growth fails to predict the future is asked. The exercises the source leaves without an answer are not included. The bacteria are said to be more than $10$ times their first number after two hours, the interest rate $r$ is described as a decimal, the effect of a higher rate is credited to the length of the investment, and the masses in the dating example and checkpoint are named as carbon-14 (notes mark all four). The exercise on bacteria says “by a factor of” before its second factor, as it does before its first, and the exercise on advertising states the share that remembers the product at the start. The reference to the chapter on differential equations is a link to this site’s chapter.</small>

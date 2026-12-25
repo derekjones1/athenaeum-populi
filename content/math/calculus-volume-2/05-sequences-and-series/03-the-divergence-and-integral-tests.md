@@ -18,11 +18,13 @@ In the previous section, we determined the convergence or divergence of several 
 
 ## Divergence Test
 
-A series $\sum_{n=1}^{\infty}a_n$ being convergent is equivalent to the convergence of the sequence of partial sums $(S_k)$ as $k\to\infty.$
+For a series $\sum_{n=1}^{\infty}a_n$ to converge, the $n\text{th}$ term $a_n$ must satisfy $a_n\to0$ as $n\to\infty.$
 
-To verify this, notice that from the algebraic properties,
+To verify this, suppose that the sequence of partial sums $\{S_k\}$ converges to $S.$ Since $a_k=S_k-S_{k-1}$ for $k\ge2,$ the algebraic limit laws for sequences give
 
 $$\lim_{k\to\infty}a_k=\lim_{k\to\infty}(S_k-S_{k-1})=\lim_{k\to\infty}S_k-\lim_{k\to\infty}S_{k-1}=S-S=0.$$
+
+*Source note:* the source opens with the statement that a series converges exactly when its sequence of partial sums does, which is the definition of convergence and not what this calculation shows; the statement the calculation proves is put in its place, and the meaning of $S$ is given.
 
 Therefore, if $\sum_{n=1}^{\infty}a_n$ converges, the $n\text{th}$ term $a_n\to0$ as $n\to\infty.$ An important consequence of this fact is the following statement:
 
@@ -76,7 +78,9 @@ Nothing, because the test is inconclusive.
 
 ## Integral Test
 
-In the previous section, we proved that the harmonic series diverges by looking at the sequence of partial sums $\{S_k\}$ and showing that $S_{2^k}>1+k/2$ for all positive integers $k.$ In this section we use a different technique to prove the divergence of the harmonic series. This technique is important because it is used to prove the divergence or convergence of many other series. This test, called the **integral test**, compares an infinite sum to an improper integral. It is important to note that this test can only be applied when we are considering a series whose terms are all positive.
+In the previous section, we proved that the harmonic series diverges by looking at the sequence of partial sums $\{S_k\}$ and showing that $S_{2^k}>1+k/2$ for all integers $k>1.$ In this section we use a different technique to prove the divergence of the harmonic series. This technique is important because it is used to prove the divergence or convergence of many other series. This test, called the **integral test**, compares an infinite sum to an improper integral. It is important to note that this test can only be applied when we are considering a series whose terms are all positive.
+
+*Source note:* the source states the inequality for all positive integers $k,$ but at $k=1$ its two sides are equal.
 
 To illustrate how the integral test works, use the harmonic series as an example. In the first graph below, we depict the harmonic series by sketching a sequence of rectangles with areas $1,1/2,1/3,1/4,\ldots$ along with the function $f(x)=1/x.$ From the graph, we see that
 
@@ -98,13 +102,15 @@ Now consider the series $\sum_{n=1}^{\infty}1/n^2.$ We show how an integral can 
 
 $$\sum_{n=1}^k\tfrac{1}{n^2}=1+\tfrac{1}{2^2}+\tfrac{1}{3^2}+\cdots+\tfrac{1}{k^2}<1+\int_1^k\tfrac{1}{x^2}\,dx.$$
 
-Therefore, for each $k,$ the $k\text{th}$ partial sum $S_k$ satisfies
+Therefore, for each $k\ge2,$ the $k\text{th}$ partial sum $S_k$ satisfies
 
 $$S_k=\sum_{n=1}^k\tfrac{1}{n^2}<1+\int_1^k\tfrac{1}{x^2}\,dx=1-\tfrac{1}{x}\Big|_1^k=1-\tfrac{1}{k}+1=2-\tfrac{1}{k}<2.$$
 
 We conclude that the sequence of partial sums $\{S_k\}$ is bounded. We also see that $\{S_k\}$ is an increasing sequence:
 
 $$S_k=S_{k-1}+\tfrac{1}{k^2}\text{ for }k\ge2.$$
+
+*Source note:* the source states the bound on $S_k$ for each $k,$ here and in the general case below; at $k=1$ the sum and its first bound are equal, so both are stated for $k\ge2.$
 
 Since $\{S_k\}$ is increasing and bounded, by the Monotone Convergence Theorem, it converges. Therefore, the series $\sum_{n=1}^{\infty}1/n^2$ converges.
 
@@ -114,7 +120,7 @@ Since $\{S_k\}$ is increasing and bounded, by the Monotone Convergence Theorem, 
 
 *The sum of the areas of the rectangles is less than the sum of the area of the first rectangle and the area between the curve $f(x)=1/x^2$ and the $x$-axis for $x\ge1.$ Since the area bounded by the curve is finite, the sum of the areas of the rectangles is also finite.*
 
-We can extend this idea to prove convergence or divergence for many different series. Suppose $\sum_{n=1}^{\infty}a_n$ is a series with positive terms $a_n$ such that there exists a continuous, positive, decreasing function $f$ where $f(n)=a_n$ for all positive integers. Then, as in graph (a) below, for any integer $k,$ the $k\text{th}$ partial sum $S_k$ satisfies
+We can extend this idea to prove convergence or divergence for many different series. Suppose $\sum_{n=1}^{\infty}a_n$ is a series with positive terms $a_n$ such that there exists a continuous, positive, decreasing function $f$ where $f(n)=a_n$ for all positive integers. Then, as in graph (a) below, for any integer $k\ge2,$ the $k\text{th}$ partial sum $S_k$ satisfies
 
 $$S_k=a_1+a_2+a_3+\cdots+a_k<a_1+\int_1^kf(x)\,dx<a_1+\int_1^{\infty}f(x)\,dx.$$
 
@@ -132,7 +138,7 @@ If $\lim_{k\to\infty}\int_1^{k+1}f(x)\,dx=\infty,$ then $\{S_k\}$ is an unbounde
 {"ariaLabel":"Graph (b): the same curve labeled y = f(x). Five shaded rectangles of width 1, labeled a₁ to a₅, stand on the x-axis from x = 1 to x = 6. The upper left corner of each rectangle is on the curve, and the rest of its top is above the curve.","caption":"(b)","xMin":-0.5,"xMax":7.4,"yMin":-0.5,"yMax":6.3,"unit":44,"grid":false,"tickLabels":false,"xMarks":[{"at":1,"label":"1","italic":false},{"at":2,"label":"2","italic":false},{"at":3,"label":"3","italic":false},{"at":4,"label":"4","italic":false},{"at":5,"label":"5","italic":false},{"at":6,"label":"6","italic":false}],"areas":[{"top":3.0,"from":1,"to":2},{"top":1.5,"from":2,"to":3},{"top":1.0,"from":3,"to":4},{"top":0.75,"from":4,"to":5},{"top":0.6,"from":5,"to":6}],"rationals":[{"num":[3],"den":[0,1],"from":0.5,"to":7,"arrows":false}],"polylines":[{"through":[[1,0],[1,3.0],[2,3.0],[2,0]]},{"through":[[2,0],[2,1.5],[3,1.5],[3,0]]},{"through":[[3,0],[3,1.0],[4,1.0],[4,0]]},{"through":[[4,0],[4,0.75],[5,0.75],[5,0]]},{"through":[[5,0],[5,0.6],[6,0.6],[6,0]]}],"texts":[{"at":[0.95,4.2],"text":"y = f(x)","italic":true},{"at":[1.5,1.3],"text":"a₁","anchor":"middle","italic":true},{"at":[2.5,0.68],"text":"a₂","anchor":"middle","italic":true},{"at":[3.5,0.42],"text":"a₃","anchor":"middle","italic":true},{"at":[4.5,0.26],"text":"a₄","anchor":"middle","italic":true},{"at":[5.5,0.15],"text":"a₅","anchor":"middle","italic":true}]}
 {{< /apfigure >}}
 
-*(a) If we can inscribe rectangles inside a region bounded by a curve $y=f(x)$ and the $x$-axis, and the area bounded by those curves for $x\ge1$ is finite, then the sum of the areas of the rectangles is also finite. (b) If a set of rectangles circumscribes the region bounded by $y=f(x)$ and the $x$ axis for $x\ge1$ and the region has infinite area, then the sum of the areas of the rectangles is also infinite.*
+*(a) If we can inscribe rectangles inside a region bounded by a curve $y=f(x)$ and the $x$-axis, and the area bounded by those curves for $x\ge1$ is finite, then the sum of the areas of the rectangles is also finite. (b) If a set of rectangles circumscribes the region bounded by $y=f(x)$ and the $x$-axis for $x\ge1$ and the region has infinite area, then the sum of the areas of the rectangles is also infinite.*
 
 {{< callout type="info" >}}
 **Integral Test**
@@ -241,13 +247,13 @@ $$b^{1-p}\to0\text{ if }p>1\text{ and }b^{1-p}\to\infty\text{ if }p<1,$$
 
 we conclude that
 
-$$\int_1^{\infty}\tfrac{1}{x^p}\,dx=\begin{cases}\tfrac{1}{p-1}&\text{if }p>1\\[4pt]\infty&\text{if }p\le1\end{cases}.$$
+$$\int_1^{\infty}\tfrac{1}{x^p}\,dx=\begin{cases}\tfrac{1}{p-1}&\text{if }p>1\\[4pt]\infty&\text{if }p\le1.\end{cases}$$
 
 Therefore, $\sum_{n=1}^{\infty}1/n^p$ converges if $p>1$ and diverges if $0<p<1.$
 
 In summary,
 
-$$\sum_{n=1}^{\infty}\tfrac{1}{n^p}\begin{cases}\text{converges if }p>1\\[4pt]\text{diverges if }p\le1\end{cases}.$$
+$$\sum_{n=1}^{\infty}\tfrac{1}{n^p}\begin{cases}\text{converges if }p>1\\[4pt]\text{diverges if }p\le1.\end{cases}$$
 
 ### Example: Testing for Convergence of *p*-series
 
@@ -300,7 +306,7 @@ $$\int_{N+1}^{\infty}f(x)\,dx<R_N<\int_N^{\infty}f(x)\,dx.$$
 This is known as the **remainder estimate**.
 {{< /callout >}}
 
-We illustrate Remainder Estimate from the Integral Test in the graphs below. In particular, by representing the remainder $R_N=a_{N+1}+a_{N+2}+a_{N+3}+\cdots$ as the sum of areas of rectangles, we see that the area of those rectangles is bounded above by $\int_N^{\infty}f(x)\,dx$ and bounded below by $\int_{N+1}^{\infty}f(x)\,dx.$ In other words,
+We illustrate the Remainder Estimate from the Integral Test in the graphs below. In particular, by representing the remainder $R_N=a_{N+1}+a_{N+2}+a_{N+3}+\cdots$ as the sum of areas of rectangles, we see that the area of those rectangles is bounded above by $\int_N^{\infty}f(x)\,dx$ and bounded below by $\int_{N+1}^{\infty}f(x)\,dx.$ In other words,
 
 $$R_N=a_{N+1}+a_{N+2}+a_{N+3}+\cdots>\int_{N+1}^{\infty}f(x)\,dx$$
 
@@ -338,7 +344,7 @@ Consider the series $\sum_{n=1}^{\infty}1/n^3.$
 
 a. Calculate $S_{10}=\sum_{n=1}^{10}1/n^3$ and estimate the error.
 
-b. Determine the least value of $N$ necessary such that $S_N$ will estimate $\sum_{n=1}^{\infty}1/n^3$ to within $0.001.$
+b. Use the remainder estimate to determine the least value of $N$ that guarantees that $S_N$ estimates $\sum_{n=1}^{\infty}1/n^3$ to within $0.001.$
 
 **Solution**
 
@@ -358,7 +364,9 @@ $$\int_N^{\infty}\tfrac{1}{x^3}\,dx=\lim_{b\to\infty}\int_N^b\tfrac{1}{x^3}\,dx=
 
 Therefore, the error is $R_{10}<\tfrac{1}{2(10)^2}=0.005.$
 
-b. Find $N$ such that $R_N<0.001.$ In part a. we showed that $R_N<1/(2N^2).$ Therefore, the remainder $R_N<0.001$ as long as $1/(2N^2)<0.001.$ That is, we need $2N^2>1{,}000.$ Solving this inequality for $N,$ we see that we need $N>22.36.$ To ensure that the remainder is within the desired amount, we need to round up to the nearest integer. Therefore, the minimum necessary value is $N=23.$
+b. Find $N$ such that $R_N<0.001.$ In part a. we showed that $R_N<1/(2N^2).$ Therefore, the remainder $R_N<0.001$ as long as $1/(2N^2)<0.001.$ That is, we need $2N^2>1{,}000.$ Solving this inequality for $N,$ we see that we need $N>22.36.$ To ensure that the remainder is within the desired amount, we need to round up to the nearest integer. Therefore, the least value of $N$ that the estimate guarantees is $N=23.$
+
+*Source note:* the source asks for the least $N$ for which $S_N$ is within $0.001$ of the sum, but this method finds the least $N$ that the remainder estimate guarantees. A direct calculation shows that $S_{22}$ is already that close.
 
 {{< fillin
   question="For $\sum_{n=1}^{\infty}\tfrac{1}{n^4},$ calculate $S_5$ and estimate the error $R_5.$ Enter $S_5,$ rounded to five decimal places."
@@ -746,4 +754,4 @@ $n\left(1+\tfrac{1}{2}+\cdots+\tfrac{1}{n}\right)$
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 5.3: The Divergence and Integral Tests](https://openstax.org/books/calculus-volume-2/pages/5-3-the-divergence-and-integral-tests) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Every source graph is recreated as an apfigure spec: the curve $y=f(x),$ which the source draws without a formula, is fitted to its art, in the second graph for the remainder estimate the rectangles start at $x=N+1$ where the source starts them at $x=N$ (a note marks it), fractions in the graphs’ labels are set on one line, and each pair of side-by-side graphs is set as two graphs. Cross-references to numbered figures are reworded to point to them in place, and the three numbered conditions of each theorem are numbered 1 to 3. In the example on estimating the value of a series, the lower limit of two integrals is corrected, and the bound on the error of $S_{10}$ is written with a fraction bar. Each checkpoint is an interactive component; the checkpoint on estimating a series is asked as two questions, with the rounding stated and the bound asked exactly, and its printed partial sum is corrected. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped. Each divergence-test exercise is asked as two questions, the limit and what the test says about the series; the reason the test does not apply, the value of $p$ in the exercises stated as $p$-series, and the integral compared with are not asked. Each exercise on writing a sum as a $p$-series asks for $p$ and then for the verdict, and the hint printed with the first of them, which gives the exponent, is replaced. The exercises on a remainder ask for the bound the estimate gives, exactly where it is not a decimal; the exercises that ask for a value of $N$ ask for the smallest whole number that puts the estimate’s upper bound below the stated error, because any larger number also works; the partial sums that go with them are asked to a stated number of decimal places, one printed partial sum is corrected, and the comparison with the infinite sum is not asked. The hint of the exercise on $H_k-\ln k$ has a sentence added, and the card-shuffling exercise is asked as a choice among formulas. Not asked: the exercises on $\tfrac{1}{n^{1.01}}$ and on a fast computer summing $\tfrac{1}{n\ln n},$ whose answers are too large to enter, and the exercise that asks for a proof about where $f$ must be decreasing.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 5.3: The Divergence and Integral Tests](https://openstax.org/books/calculus-volume-2/pages/5-3-the-divergence-and-integral-tests) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Every source graph is recreated as an apfigure spec: the curve $y=f(x),$ which the source draws without a formula, is fitted to its art, in the second graph for the remainder estimate the rectangles start at $x=N+1$ where the source starts them at $x=N$ (a note marks it), fractions in the graphs’ labels are set on one line, and each pair of side-by-side graphs is set as two graphs. Cross-references to numbered figures are reworded to point to them in place, and the three numbered conditions of each theorem are numbered 1 to 3. The statement that opens the divergence test, the range of $k$ in the inequality for the harmonic series and in the bounds on two partial sums, and the question in part b. of the example on estimating the value of a series are corrected, each with a note, and a hyphen is supplied in “$x$-axis.” In that example, the lower limit of two integrals is corrected, and the bound on the error of $S_{10}$ is written with a fraction bar. Each checkpoint is an interactive component; the checkpoint on estimating a series is asked as two questions, with the rounding stated and the bound asked exactly, and its printed partial sum is corrected. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped. Each divergence-test exercise is asked as two questions, the limit and what the test says about the series; the reason the test does not apply, the value of $p$ in the exercises stated as $p$-series, and the integral compared with are not asked. Each exercise on writing a sum as a $p$-series asks for $p$ and then for the verdict, and the hint printed with the first of them, which gives the exponent, is replaced. The exercises on a remainder ask for the bound the estimate gives, exactly where it is not a decimal; the exercises that ask for a value of $N$ ask for the smallest whole number that puts the estimate’s upper bound below the stated error, because any larger number also works; the partial sums that go with them are asked to a stated number of decimal places, one printed partial sum is corrected, and the comparison with the infinite sum is not asked. The hint of the exercise on $H_k-\ln k$ has a sentence added, and the card-shuffling exercise is asked as a choice among formulas. Not asked: the exercises on $\tfrac{1}{n^{1.01}}$ and on a fast computer summing $\tfrac{1}{n\ln n},$ whose answers are too large to enter, and the exercise that asks for a proof about where $f$ must be decreasing.</small>

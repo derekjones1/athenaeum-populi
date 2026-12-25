@@ -225,7 +225,7 @@ test('5.5: among four iterated integrals, the one with the factor r and the righ
     expect(index, tex).toBeGreaterThanOrEqual(0);
     await options.nth(index).click();
   };
-  const bounds = String.raw`\int_{\theta=0}^{\theta=\pi}\int_{r=0}^{r=2\sin\theta}\int_{z=0}^{z=4-r\sin\theta}f(r,\theta,z)`;
+  const bounds = String.raw`\int_{\theta=0}^{\theta=\pi}\int_{r=0}^{r=2\sin\theta}\int_{z=0}^{z=4-r\sin\theta}\allowbreak f(r,\theta,z)`;
   await pick(String.raw`$${bounds}\,dz\,dr\,d\theta$`);
   await expect(card).toContainText('Not quite');
   await expect(card).not.toContainText('Correct!');

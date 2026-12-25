@@ -50,12 +50,13 @@ To prove $y(x)$ is the general solution, we must first show that it solves the d
 
 $$
 \begin{aligned}
-a_2(x)y''+a_1(x)y'+a_0(x)y&=a_2(x)(c_1y_1+c_2y_2+y_p)''+a_1(x)(c_1y_1+c_2y_2+y_p)'\\[4pt]
-&\quad+a_0(x)(c_1y_1+c_2y_2+y_p)\\[4pt]
-&=[a_2(x)(c_1y_1+c_2y_2)''+a_1(x)(c_1y_1+c_2y_2)'+a_0(x)(c_1y_1+c_2y_2)]\\[4pt]
-&\quad+a_2(x)y_p''+a_1(x)y_p'+a_0(x)y_p\\[4pt]
-&=0+r(x)\\[4pt]
-&=r(x).
+&a_2(x)y''+a_1(x)y'+a_0(x)y\\[4pt]
+&\quad=a_2(x)(c_1y_1+c_2y_2+y_p)''+a_1(x)(c_1y_1+c_2y_2+y_p)'\\[4pt]
+&\quad\qquad+a_0(x)(c_1y_1+c_2y_2+y_p)\\[4pt]
+&\quad=[a_2(x)(c_1y_1+c_2y_2)''+a_1(x)(c_1y_1+c_2y_2)'+a_0(x)(c_1y_1+c_2y_2)]\\[4pt]
+&\quad\qquad+a_2(x)y_p''+a_1(x)y_p'+a_0(x)y_p\\[4pt]
+&\quad=0+r(x)\\[4pt]
+&\quad=r(x).
 \end{aligned}
 $$
 
@@ -128,20 +129,20 @@ Find the general solution to $y''+4y'+3y=3x.$
 The complementary equation is $y''+4y'+3y=0,$ with general solution $c_1e^{-x}+c_2e^{-3x}.$ Since $r(x)=3x,$ the particular solution might have the form $y_p(x)=Ax+B.$ If this is the case, then we have $y_p'(x)=A$ and $y_p''(x)=0.$ For $y_p$ to be a solution to the differential equation, we must find values for $A$ and $B$ such that
 
 $$
-\begin{array}{rcl}
-y''+4y'+3y &=& 3x \\[4pt]
-0+4(A)+3(Ax+B) &=& 3x \\[4pt]
-3Ax+(4A+3B) &=& 3x.
-\end{array}
+\begin{aligned}
+y''+4y'+3y&=3x \\[4pt]
+0+4(A)+3(Ax+B)&=3x \\[4pt]
+3Ax+(4A+3B)&=3x.
+\end{aligned}
 $$
 
 Setting coefficients of like terms equal, we have
 
 $$
-\begin{array}{rcl}
-3A &=& 3 \\[4pt]
-4A+3B &=& 0.
-\end{array}
+\begin{aligned}
+3A&=3 \\[4pt]
+4A+3B&=0.
+\end{aligned}
 $$
 
 Then, $A=1$ and $B=-\tfrac{4}{3},$ so $y_p(x)=x-\tfrac{4}{3}$ and the general solution is
@@ -159,11 +160,11 @@ Find the general solution to $y''-y'-2y=2e^{3x}.$
 The complementary equation is $y''-y'-2y=0,$ with the general solution $c_1e^{-x}+c_2e^{2x}.$ Since $r(x)=2e^{3x},$ the particular solution might have the form $y_p(x)=Ae^{3x}.$ Then, we have $y_p'(x)=3Ae^{3x}$ and $y_p''(x)=9Ae^{3x}.$ For $y_p$ to be a solution to the differential equation, we must find a value for $A$ such that
 
 $$
-\begin{array}{rcl}
-y''-y'-2y &=& 2e^{3x} \\[4pt]
-9Ae^{3x}-3Ae^{3x}-2Ae^{3x} &=& 2e^{3x} \\[4pt]
-4Ae^{3x} &=& 2e^{3x}.
-\end{array}
+\begin{aligned}
+y''-y'-2y&=2e^{3x} \\[4pt]
+9Ae^{3x}-3Ae^{3x}-2Ae^{3x}&=2e^{3x} \\[4pt]
+4Ae^{3x}&=2e^{3x}.
+\end{aligned}
 $$
 
 So, $4A=2$ and $A=1/2.$ Then, $y_p(x)=\left(\tfrac{1}{2}\right)e^{3x},$ and the general solution is
@@ -206,12 +207,12 @@ $$y_p''=4Ae^{-2x},$$
 so we want
 
 $$
-\begin{array}{rcl}
-y''+5y'+6y &=& 3e^{-2x} \\[4pt]
-4Ae^{-2x}+5(-2Ae^{-2x})+6Ae^{-2x} &=& 3e^{-2x} \\[4pt]
-4Ae^{-2x}-10Ae^{-2x}+6Ae^{-2x} &=& 3e^{-2x} \\[4pt]
-0 &=& 3e^{-2x},
-\end{array}
+\begin{aligned}
+y''+5y'+6y&=3e^{-2x} \\[4pt]
+4Ae^{-2x}+5(-2Ae^{-2x})+6Ae^{-2x}&=3e^{-2x} \\[4pt]
+4Ae^{-2x}-10Ae^{-2x}+6Ae^{-2x}&=3e^{-2x} \\[4pt]
+0&=3e^{-2x},
+\end{aligned}
 $$
 
 which is not possible.
@@ -227,12 +228,12 @@ $$y_p''(x)=-4Ae^{-2x}+4Axe^{-2x}.$$
 Substitution gives
 
 $$
-\begin{array}{rcl}
-y''+5y'+6y &=& 3e^{-2x} \\[4pt]
-(-4Ae^{-2x}+4Axe^{-2x})+5(Ae^{-2x}-2Axe^{-2x})+6Axe^{-2x} &=& 3e^{-2x} \\[4pt]
--4Ae^{-2x}+4Axe^{-2x}+5Ae^{-2x}-10Axe^{-2x}+6Axe^{-2x} &=& 3e^{-2x} \\[4pt]
-Ae^{-2x} &=& 3e^{-2x}.
-\end{array}
+\begin{aligned}
+y''+5y'+6y&=3e^{-2x} \\[4pt]
+(-4Ae^{-2x}+4Axe^{-2x})+5(Ae^{-2x}-2Axe^{-2x})+6Axe^{-2x}&=3e^{-2x} \\[4pt]
+-4Ae^{-2x}+4Axe^{-2x}+5Ae^{-2x}-10Axe^{-2x}+6Axe^{-2x}&=3e^{-2x} \\[4pt]
+Ae^{-2x}&=3e^{-2x}.
+\end{aligned}
 $$
 
 So, $A=3$ and $y_p(x)=3xe^{-2x}.$ This gives us the following general solution
@@ -274,20 +275,20 @@ $$y_p'(x)=-3A\sin3x+3B\cos3x\quad\text{and}\quad y_p''(x)=-9A\cos3x-9B\sin3x,$$
 so we want to find values of $A$ and $B$ such that
 
 $$
-\begin{array}{rcl}
-y''-9y &=& -6\cos3x \\[4pt]
--9A\cos3x-9B\sin3x-9(A\cos3x+B\sin3x) &=& -6\cos3x \\[4pt]
--18A\cos3x-18B\sin3x &=& -6\cos3x.
-\end{array}
+\begin{aligned}
+y''-9y&=-6\cos3x \\[4pt]
+-9A\cos3x-9B\sin3x-9(A\cos3x+B\sin3x)&=-6\cos3x \\[4pt]
+-18A\cos3x-18B\sin3x&=-6\cos3x.
+\end{aligned}
 $$
 
 Therefore,
 
 $$
-\begin{array}{rcl}
--18A &=& -6 \\[4pt]
--18B &=& 0.
-\end{array}
+\begin{aligned}
+-18A&=-6 \\[4pt]
+-18B&=0.
+\end{aligned}
 $$
 
 This gives $A=\tfrac{1}{3}$ and $B=0,$ so $y_p(x)=\left(\tfrac{1}{3}\right)\cos3x$ (step 4).
@@ -301,10 +302,10 @@ b. The complementary equation is $x''+2x'+x=0,$ which has the general solution $
 We now want to find a value for $A,$ so we substitute $x_p$ into the differential equation. We have
 
 $$
-\begin{array}{rcl}
-x_p(t) &=& At^2e^{-t},\ \text{so} \\[4pt]
-x_p'(t) &=& 2Ate^{-t}-At^2e^{-t}
-\end{array}
+\begin{aligned}
+x_p(t)&=At^2e^{-t},\ \text{so} \\[4pt]
+x_p'(t)&=2Ate^{-t}-At^2e^{-t}
+\end{aligned}
 $$
 
 and $x_p''(t)=2Ae^{-t}-2Ate^{-t}-(2Ate^{-t}-At^2e^{-t})=2Ae^{-t}-4Ate^{-t}+At^2e^{-t}.$
@@ -312,11 +313,11 @@ and $x_p''(t)=2Ae^{-t}-2Ate^{-t}-(2Ate^{-t}-At^2e^{-t})=2Ae^{-t}-4Ate^{-t}+At^2e
 Substituting into the differential equation, we want to find a value of $A$ so that
 
 $$
-\begin{array}{rcl}
-x''+2x'+x &=& 4e^{-t} \\[4pt]
-2Ae^{-t}-4Ate^{-t}+At^2e^{-t}+2(2Ate^{-t}-At^2e^{-t})+At^2e^{-t} &=& 4e^{-t} \\[4pt]
-2Ae^{-t} &=& 4e^{-t}.
-\end{array}
+\begin{aligned}
+x''+2x'+x&=4e^{-t} \\[4pt]
+2Ae^{-t}-4Ate^{-t}+At^2e^{-t}+2(2Ate^{-t}-At^2e^{-t})+At^2e^{-t}&=4e^{-t} \\[4pt]
+2Ae^{-t}&=4e^{-t}.
+\end{aligned}
 $$
 
 This gives $A=2,$ so $x_p(t)=2t^2e^{-t}$ (step 4). Putting everything together, we have the general solution
@@ -326,21 +327,21 @@ $$x(t)=c_1e^{-t}+c_2te^{-t}+2t^2e^{-t}.$$
 c. The complementary equation is $y''-2y'+5y=0,$ which has the general solution $c_1e^x\cos2x+c_2e^x\sin2x$ (step 1). Based on the form $r(x)=10x^2-3x-3,$ our initial guess for the particular solution is $y_p(x)=Ax^2+Bx+C$ (step 2). None of the terms in $y_p(x)$ solve the complementary equation, so this is a valid guess (step 3). We now want to find values for $A,$ $B,$ and $C,$ so we substitute $y_p$ into the differential equation. We have $y_p'(x)=2Ax+B$ and $y_p''(x)=2A,$ so we want to find values of $A,$ $B,$ and $C$ such that
 
 $$
-\begin{array}{rcl}
-y''-2y'+5y &=& 10x^2-3x-3 \\[4pt]
-2A-2(2Ax+B)+5(Ax^2+Bx+C) &=& 10x^2-3x-3 \\[4pt]
-5Ax^2+(5B-4A)x+(5C-2B+2A) &=& 10x^2-3x-3.
-\end{array}
+\begin{aligned}
+y''-2y'+5y&=10x^2-3x-3 \\[4pt]
+2A-2(2Ax+B)+5(Ax^2+Bx+C)&=10x^2-3x-3 \\[4pt]
+5Ax^2+(5B-4A)x+(5C-2B+2A)&=10x^2-3x-3.
+\end{aligned}
 $$
 
 Therefore,
 
 $$
-\begin{array}{rcl}
-5A &=& 10 \\[4pt]
-5B-4A &=& -3 \\[4pt]
-5C-2B+2A &=& -3.
-\end{array}
+\begin{aligned}
+5A&=10 \\[4pt]
+5B-4A&=-3 \\[4pt]
+5C-2B+2A&=-3.
+\end{aligned}
 $$
 
 This gives $A=2,$ $B=1,$ and $C=-1,$ so $y_p(x)=2x^2+x-1$ (step 4). Putting everything together, we have the general solution
@@ -350,20 +351,20 @@ $$y(x)=c_1e^x\cos2x+c_2e^x\sin2x+2x^2+x-1.$$
 d. The complementary equation is $y''-3y'=0,$ which has the general solution $c_1e^{3t}+c_2$ (step 1). Based on the form $r(t)=-12t,$ our initial guess for the particular solution is $y_p(t)=At+B$ (step 2). However, we see that the constant term in this guess solves the complementary equation, so we must multiply by $t,$ which gives a new guess: $y_p(t)=At^2+Bt$ (step 3). Checking this new guess, we see that none of the terms in $y_p(t)$ solve the complementary equation, so this is a valid guess (step 3 again). We now want to find values for $A$ and $B,$ so we substitute $y_p$ into the differential equation. We have $y_p'(t)=2At+B$ and $y_p''(t)=2A,$ so we want to find values of $A$ and $B$ such that
 
 $$
-\begin{array}{rcl}
-y''-3y' &=& -12t \\[4pt]
-2A-3(2At+B) &=& -12t \\[4pt]
--6At+(2A-3B) &=& -12t.
-\end{array}
+\begin{aligned}
+y''-3y'&=-12t \\[4pt]
+2A-3(2At+B)&=-12t \\[4pt]
+-6At+(2A-3B)&=-12t.
+\end{aligned}
 $$
 
 Therefore,
 
 $$
-\begin{array}{rcl}
--6A &=& -12 \\[4pt]
-2A-3B &=& 0.
-\end{array}
+\begin{aligned}
+-6A&=-12 \\[4pt]
+2A-3B&=0.
+\end{aligned}
 $$
 
 This gives $A=2$ and $B=4/3,$ so $y_p(t)=2t^2+(4/3)t$ (step 4). Putting everything together, we have the general solution
@@ -399,11 +400,11 @@ where $p$ and $q$ are constants.
 If the general solution to the complementary equation is given by $c_1y_1(x)+c_2y_2(x),$ we are going to look for a particular solution of the form $y_p(x)=u(x)y_1(x)+v(x)y_2(x).$ In this case, we use the two linearly independent solutions to the complementary equation to form our particular solution. However, we are assuming the coefficients are functions of $x,$ rather than constants. We want to find functions $u(x)$ and $v(x)$ such that $y_p(x)$ satisfies the differential equation. We have
 
 $$
-\begin{array}{rcl}
-y_p &=& uy_1+vy_2 \\[4pt]
-y_p' &=& u'y_1+uy_1'+v'y_2+vy_2' \\[4pt]
-y_p'' &=& (u'y_1+v'y_2)'+u'y_1'+uy_1''+v'y_2'+vy_2''.
-\end{array}
+\begin{aligned}
+y_p&=uy_1+vy_2 \\[4pt]
+y_p'&=u'y_1+uy_1'+v'y_2+vy_2' \\[4pt]
+y_p''&=(u'y_1+v'y_2)'+u'y_1'+uy_1''+v'y_2'+vy_2''.
+\end{aligned}
 $$
 
 Substituting into the differential equation, we obtain
@@ -424,10 +425,10 @@ $$(u'y_1+v'y_2)'+p(u'y_1+v'y_2)+(u'y_1'+v'y_2')=r(x).$$
 If we simplify this equation by imposing the additional condition $u'y_1+v'y_2=0,$ the first two terms are zero, and this reduces to $u'y_1'+v'y_2'=r(x).$ So, with this additional condition, we have a system of two equations in two unknowns:
 
 $$
-\begin{array}{rcl}
-u'y_1+v'y_2 &=& 0 \\[4pt]
-u'y_1'+v'y_2' &=& r(x).
-\end{array}
+\begin{aligned}
+u'y_1+v'y_2&=0 \\[4pt]
+u'y_1'+v'y_2'&=r(x).
+\end{aligned}
 $$
 
 Solving this system gives us $u'$ and $v',$ which we can integrate to find $u$ and $v.$
@@ -440,15 +441,15 @@ Then, $y_p(x)=u(x)y_1(x)+v(x)y_2(x)$ is a particular solution to the differentia
 The system of equations
 
 $$
-\begin{array}{rcl}
-a_1z_1+b_1z_2 &=& r_1 \\[4pt]
-a_2z_1+b_2z_2 &=& r_2
-\end{array}
+\begin{aligned}
+a_1z_1+b_1z_2&=r_1 \\[4pt]
+a_2z_1+b_2z_2&=r_2
+\end{aligned}
 $$
 
 has a unique solution if and only if the determinant of the coefficients is not zero. In this case, the solution is given by
 
-$$z_1=\tfrac{\begin{vmatrix}r_1&b_1\\r_2&b_2\end{vmatrix}}{\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}}\quad\text{and}\quad z_2=\tfrac{\begin{vmatrix}a_1&r_1\\a_2&r_2\end{vmatrix}}{\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}}.$$
+$$z_1=\frac{\begin{vmatrix}r_1&b_1\\r_2&b_2\end{vmatrix}}{\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}}\quad\text{and}\quad z_2=\frac{\begin{vmatrix}a_1&r_1\\a_2&r_2\end{vmatrix}}{\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}}.$$
 {{< /callout >}}
 
 ### Example: Using Cramer’s Rule
@@ -456,10 +457,10 @@ $$z_1=\tfrac{\begin{vmatrix}r_1&b_1\\r_2&b_2\end{vmatrix}}{\begin{vmatrix}a_1&b_
 Use Cramer’s rule to solve the following system of equations.
 
 $$
-\begin{array}{rcl}
-x^2z_1+2xz_2 &=& 0 \\[4pt]
-z_1-3x^2z_2 &=& 2x
-\end{array}
+\begin{aligned}
+x^2z_1+2xz_2&=0 \\[4pt]
+z_1-3x^2z_2&=2x
+\end{aligned}
 $$
 
 **Solution**
@@ -467,14 +468,14 @@ $$
 We have
 
 $$
-\begin{array}{rcl}
-a_1(x) &=& x^2 \\[4pt]
-a_2(x) &=& 1 \\[4pt]
-b_1(x) &=& 2x \\[4pt]
-b_2(x) &=& -3x^2 \\[4pt]
-r_1(x) &=& 0 \\[4pt]
-r_2(x) &=& 2x.
-\end{array}
+\begin{aligned}
+a_1(x)&=x^2 \\[4pt]
+a_2(x)&=1 \\[4pt]
+b_1(x)&=2x \\[4pt]
+b_2(x)&=-3x^2 \\[4pt]
+r_1(x)&=0 \\[4pt]
+r_2(x)&=2x.
+\end{aligned}
 $$
 
 Then,
@@ -487,7 +488,7 @@ $$\begin{vmatrix}r_1&b_1\\r_2&b_2\end{vmatrix}=\begin{vmatrix}0&2x\\2x&-3x^2\end
 
 Thus,
 
-$$z_1=\tfrac{\begin{vmatrix}r_1&b_1\\r_2&b_2\end{vmatrix}}{\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}}=\tfrac{-4x^2}{-3x^4-2x}=\tfrac{4x}{3x^3+2}.$$
+$$z_1=\frac{\begin{vmatrix}r_1&b_1\\r_2&b_2\end{vmatrix}}{\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}}=\frac{-4x^2}{-3x^4-2x}=\frac{4x}{3x^3+2}.$$
 
 In addition,
 
@@ -495,17 +496,17 @@ $$\begin{vmatrix}a_1&r_1\\a_2&r_2\end{vmatrix}=\begin{vmatrix}x^2&0\\1&2x\end{vm
 
 Thus,
 
-$$z_2=\tfrac{\begin{vmatrix}a_1&r_1\\a_2&r_2\end{vmatrix}}{\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}}=\tfrac{2x^3}{-3x^4-2x}=\tfrac{-2x^2}{3x^3+2}.$$
+$$z_2=\frac{\begin{vmatrix}a_1&r_1\\a_2&r_2\end{vmatrix}}{\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}}=\frac{2x^3}{-3x^4-2x}=\frac{-2x^2}{3x^3+2}.$$
 
 {{< fillin
-  question="Use Cramer’s rule to solve the following system of equations. $\begin{array}{rcl}2xz_1-3z_2&=&0\\[4pt]x^2z_1+4xz_2&=&x+1\end{array}$ Enter $z_1$ as an expression in $x.$"
+  question="Use Cramer’s rule to solve the following system of equations: $2xz_1-3z_2=0$ and $x^2z_1+4xz_2=x+1.$ Enter $z_1$ as an expression in $x.$"
   answer="\frac{3x+3}{11x^{2}}"
   answerDisplay="$z_1=\tfrac{3x+3}{11x^2}$"
   hint="Use the process from the previous example. Type an exponent of more than one character in parentheses. When the cursor is still inside an exponent, a subscript, a square root, or a fraction and you want to go on, press the right-arrow key until it is back on the main line."
 >}}
 
 {{< fillin
-  question="Use Cramer’s rule to solve the following system of equations. $\begin{array}{rcl}2xz_1-3z_2&=&0\\[4pt]x^2z_1+4xz_2&=&x+1\end{array}$ Enter $z_2$ as an expression in $x.$"
+  question="Use Cramer’s rule to solve the following system of equations: $2xz_1-3z_2=0$ and $x^2z_1+4xz_2=x+1.$ Enter $z_2$ as an expression in $x.$"
   answer="\frac{2x+2}{11x}"
   answerDisplay="$z_2=\tfrac{2x+2}{11x}$"
   hint="Use the process from the previous example. Type an exponent of more than one character in parentheses. When the cursor is still inside an exponent, a subscript, a square root, or a fraction and you want to go on, press the right-arrow key until it is back on the main line."
@@ -520,7 +521,7 @@ $$z_2=\tfrac{\begin{vmatrix}a_1&r_1\\a_2&r_2\end{vmatrix}}{\begin{vmatrix}a_1&b_
 
 2. Use Cramer’s rule or another suitable technique to find functions $u'(x)$ and $v'(x)$ satisfying
 
-   $$\begin{array}{rcl}u'y_1+v'y_2&=&0\\[4pt]u'y_1'+v'y_2'&=&r(x).\end{array}$$
+   $$\begin{aligned}u'y_1+v'y_2&=0\\[4pt]u'y_1'+v'y_2'&=r(x).\end{aligned}$$
 
 3. Integrate $u'$ and $v'$ to find $u(x)$ and $v(x).$ Then, $y_p(x)=u(x)y_1(x)+v(x)y_2(x)$ is a particular solution to the equation.
 
@@ -540,34 +541,34 @@ b. $y''+y=3\sin^2x$
 a. The complementary equation is $y''-2y'+y=0$ with associated general solution $c_1e^t+c_2te^t.$ Therefore, $y_1(t)=e^t$ and $y_2(t)=te^t.$ Calculating the derivatives, we get $y_1'(t)=e^t$ and $y_2'(t)=e^t+te^t$ (step 1). Then, we want to find functions $u'(t)$ and $v'(t)$ so that
 
 $$
-\begin{array}{rcl}
-u'e^t+v'te^t &=& 0 \\[4pt]
-u'e^t+v'(e^t+te^t) &=& \tfrac{e^t}{t^2}.
-\end{array}
+\begin{aligned}
+u'e^t+v'te^t&=0 \\[8pt]
+u'e^t+v'(e^t+te^t)&=\frac{e^t}{t^2}.
+\end{aligned}
 $$
 
 Applying Cramer’s rule, we have
 
-$$u'=\cfrac{\begin{vmatrix}0&te^t\\\tfrac{e^t}{t^2}&e^t+te^t\end{vmatrix}}{\begin{vmatrix}e^t&te^t\\e^t&e^t+te^t\end{vmatrix}}=\cfrac{0-te^t\left(\tfrac{e^t}{t^2}\right)}{e^t(e^t+te^t)-e^tte^t}=\cfrac{-\tfrac{e^{2t}}{t}}{e^{2t}}=-\tfrac{1}{t}$$
+$$u'=\cfrac{\begin{vmatrix}0&te^t\\\tfrac{e^t}{t^2}&e^t+te^t\end{vmatrix}}{\begin{vmatrix}e^t&te^t\\e^t&e^t+te^t\end{vmatrix}}=\cfrac{0-te^t\left(\tfrac{e^t}{t^2}\right)}{e^t(e^t+te^t)-e^tte^t}=\cfrac{-\tfrac{e^{2t}}{t}}{e^{2t}}=-\frac{1}{t}$$
 
 and
 
-$$v'=\cfrac{\begin{vmatrix}e^t&0\\e^t&\tfrac{e^t}{t^2}\end{vmatrix}}{\begin{vmatrix}e^t&te^t\\e^t&e^t+te^t\end{vmatrix}}=\cfrac{e^t\left(\tfrac{e^t}{t^2}\right)}{e^{2t}}=\tfrac{1}{t^2}\quad\text{(step 2).}$$
+$$v'=\cfrac{\begin{vmatrix}e^t&0\\e^t&\tfrac{e^t}{t^2}\end{vmatrix}}{\begin{vmatrix}e^t&te^t\\e^t&e^t+te^t\end{vmatrix}}=\cfrac{e^t\left(\tfrac{e^t}{t^2}\right)}{e^{2t}}=\frac{1}{t^2}\quad\text{(step 2).}$$
 
 Integrating, we get
 
 $$
-\begin{array}{l}
-u=-\int\tfrac{1}{t}\,dt=-\ln|t| \\[4pt]
-v=\int\tfrac{1}{t^2}\,dt=-\tfrac{1}{t}\quad\text{(step 3).}
-\end{array}
+\begin{aligned}
+u&=-\int\frac{1}{t}\,dt=-\ln|t| \\[8pt]
+v&=\int\frac{1}{t^2}\,dt=-\frac{1}{t}\quad\text{(step 3).}
+\end{aligned}
 $$
 
 Then we have
 
 $$
 \begin{aligned}
-y_p&=-e^t\ln|t|-\tfrac{1}{t}te^t\\[4pt]
+y_p&=-e^t\ln|t|-\frac{1}{t}te^t\\[4pt]
 &=-e^t\ln|t|-e^t\quad\text{(step 3).}
 \end{aligned}
 $$
@@ -581,19 +582,19 @@ $$y(t)=c_1e^t+c_2te^t-e^t\ln|t|\quad\text{(step 4).}$$
 b. The complementary equation is $y''+y=0$ with associated general solution $c_1\cos x+c_2\sin x.$ So, $y_1(x)=\cos x$ and $y_2(x)=\sin x$ (step 1). Then, we want to find functions $u'(x)$ and $v'(x)$ such that
 
 $$
-\begin{array}{rcl}
-u'\cos x+v'\sin x &=& 0 \\[4pt]
--u'\sin x+v'\cos x &=& 3\sin^2x.
-\end{array}
+\begin{aligned}
+u'\cos x+v'\sin x&=0 \\[4pt]
+-u'\sin x+v'\cos x&=3\sin^2x.
+\end{aligned}
 $$
 
 Applying Cramer’s rule, we have
 
-$$u'=\tfrac{\begin{vmatrix}0&\sin x\\3\sin^2x&\cos x\end{vmatrix}}{\begin{vmatrix}\cos x&\sin x\\-\sin x&\cos x\end{vmatrix}}=\tfrac{0-3\sin^3x}{\cos^2x+\sin^2x}=-3\sin^3x$$
+$$u'=\frac{\begin{vmatrix}0&\sin x\\3\sin^2x&\cos x\end{vmatrix}}{\begin{vmatrix}\cos x&\sin x\\-\sin x&\cos x\end{vmatrix}}=\frac{0-3\sin^3x}{\cos^2x+\sin^2x}=-3\sin^3x$$
 
 and
 
-$$v'=\tfrac{\begin{vmatrix}\cos x&0\\-\sin x&3\sin^2x\end{vmatrix}}{\begin{vmatrix}\cos x&\sin x\\-\sin x&\cos x\end{vmatrix}}=\tfrac{3\sin^2x\cos x}{1}=3\sin^2x\cos x\quad\text{(step 2).}$$
+$$v'=\frac{\begin{vmatrix}\cos x&0\\-\sin x&3\sin^2x\end{vmatrix}}{\begin{vmatrix}\cos x&\sin x\\-\sin x&\cos x\end{vmatrix}}=\frac{3\sin^2x\cos x}{1}=3\sin^2x\cos x\quad\text{(step 2).}$$
 
 Integrating first to find $u,$ we get
 
@@ -609,9 +610,9 @@ $$
 \begin{aligned}
 y_p&=(\sin^2x\cos x+2\cos x)\cos x+(\sin^3x)\sin x\\[4pt]
 &=\sin^2x\cos^2x+2\cos^2x+\sin^4x\\[4pt]
-&=2\cos^2x+\sin^2x(\cos^2x+\sin^2x)\quad\text{(step 3).}\\[4pt]
+&=2\cos^2x+\sin^2x(\cos^2x+\sin^2x)\\[4pt]
 &=2\cos^2x+\sin^2x\\[4pt]
-&=\cos^2x+1
+&=\cos^2x+1\quad\text{(step 3).}
 \end{aligned}
 $$
 
@@ -651,7 +652,7 @@ $$y(x)=c_1\cos x+c_2\sin x+1+\cos^2x\quad\text{(step 4).}$$
 - When $r(x)$ is a combination of polynomials, exponential functions, sines, and cosines, use the method of undetermined coefficients to find the particular solution. To use this method, assume a solution in the same form as $r(x),$ multiplying by $x$ as necessary until the assumed solution is linearly independent of the general solution to the complementary equation. Then, substitute the assumed solution into the differential equation to find values for the coefficients.
 - When $r(x)$ is *not* a combination of polynomials, exponential functions, or sines and cosines, use the method of variation of parameters to find the particular solution. This method involves using Cramer’s rule or another suitable technique to find functions $u'(x)$ and $v'(x)$ satisfying
 
-  $$\begin{array}{rcl}u'y_1+v'y_2&=&0\\[4pt]u'y_1'+v'y_2'&=&r(x).\end{array}$$
+  $$\begin{aligned}u'y_1+v'y_2&=0\\[4pt]u'y_1'+v'y_2'&=r(x).\end{aligned}$$
 
   Then, $y_p(x)=u(x)y_1(x)+v(x)y_2(x)$ is a particular solution to the differential equation.
 
@@ -666,7 +667,7 @@ $$y(x)=c_1\cos x+c_2\sin x+1+\cos^2x\quad\text{(step 4).}$$
 
 - **complementary equation** — for the nonhomogeneous linear differential equation $a_2(x)y''+a_1(x)y'+a_0(x)y=r(x),$ the associated homogeneous equation, called the *complementary equation*, is $a_2(x)y''+a_1(x)y'+a_0(x)y=0$
 - **method of undetermined coefficients** — a method that involves making a guess about the form of the particular solution, then solving for the coefficients in the guess
-- **method of variation of parameters** — a method that involves looking for particular solutions in the form $y_p(x)=u(x)y_1(x)+v(x)y_2(x),$ where $y_1$ and $y_2$ are linearly independent solutions to the complementary equations, and then solving a system of equations to find $u(x)$ and $v(x)$
+- **method of variation of parameters** — a method that involves looking for particular solutions in the form $y_p(x)=u(x)y_1(x)+v(x)y_2(x),$ where $y_1$ and $y_2$ are linearly independent solutions to the complementary equation, and then solving a system of equations to find $u(x)$ and $v(x)$
 - **particular solution** — a solution $y_p(x)$ of a differential equation that contains no arbitrary constants
 
 ## Practice
@@ -835,4 +836,4 @@ $(Ax^2+Bx+C)e^x(\cos x+\sin x)$
 
 ---
 
-<small>This section is adapted from [Calculus Volume 3, Section 7.2: Nonhomogeneous Linear Equations](https://openstax.org/books/calculus-volume-3/pages/7-2-nonhomogeneous-linear-equations) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). Changes: Cross-references to a numbered example and a numbered table are reworded to name them by their place. In the first part of the example on variation of parameters, two step labels are corrected to match the strategy, with a note in place. Each checkpoint is an interactive component, its parts and its unknowns asked one at a time; in the checkpoint with a given particular solution, only the general solution is entered, and the verification is left to the reader. The checkpoints whose answers hold a logarithm in absolute value bars also accept it without the bars. Selected end-of-section exercises are adapted into interactive practice, each with its set’s instruction in its own question, and those with initial conditions stand in the first group. The form of a particular solution is asked as a choice among four forms, and the $[\mathrm{T}]$ marker and the computer algebra system are dropped. The method used is not checked. The exercise that gives two solutions of the homogeneous equation says which particular solution to enter, and its logarithm is also accepted with absolute value bars. Instructions on the form of an answer, hints for the practice exercises, and, in the hints, two sentences on typing an answer are added.</small>
+<small>This section is adapted from [Calculus Volume 3, Section 7.2: Nonhomogeneous Linear Equations](https://openstax.org/books/calculus-volume-3/pages/7-2-nonhomogeneous-linear-equations) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). Changes: Cross-references to a numbered example and a numbered table are reworded to name them by their place. In the first part of the example on variation of parameters, two step labels are corrected to match the strategy, with a note in place. Each checkpoint is an interactive component, its parts and its unknowns asked one at a time; in the checkpoint with a given particular solution, only the general solution is entered, and the verification is left to the reader. The checkpoints whose answers hold a logarithm in absolute value bars also accept it without the bars. Selected end-of-section exercises are adapted into interactive practice, each with its set’s instruction in its own question, and those with initial conditions stand in the first group. The form of a particular solution is asked as a choice among four forms, and the $[\mathrm{T}]$ marker and the computer algebra system are dropped. The method used is not checked. The exercise that gives two solutions of the homogeneous equation says which particular solution to enter, and its logarithm is also accepted with absolute value bars. Instructions on the form of an answer, hints for the practice exercises, and, in the hints, two sentences on typing an answer are added. In the second part of that example, the label of step 3 stands at the end of its calculation, and the plural “complementary equations” in one key term is made singular.</small>

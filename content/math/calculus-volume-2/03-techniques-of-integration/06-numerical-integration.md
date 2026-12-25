@@ -181,8 +181,10 @@ $$
 An important aspect of using these numerical approximation rules consists of calculating the error in using them for estimating the value of a definite integral. We first need to define **absolute error** and **relative error**.
 
 {{< callout type="info" >}}
-**Definition.** If $B$ is our estimate of some quantity having an actual value of $A,$ then the absolute error is given by $|A-B|.$ The relative error is the error as a percentage of the absolute value and is given by $\left|\tfrac{A-B}{A}\right|=\left|\tfrac{A-B}{A}\right|\cdot100\%.$
+**Definition.** If $B$ is our estimate of some quantity having an actual value of $A,$ then the absolute error is given by $|A-B|.$ The relative error is the error as a percentage of the actual value and is given by $\left|\tfrac{A-B}{A}\right|=\left|\tfrac{A-B}{A}\right|\cdot100\%.$
 {{< /callout >}}
+
+*Source note:* the source calls the relative error a percentage of “the absolute value,” here and in its key terms; the formula divides by the actual value $A.$
 
 ### Example: Calculating Error in the Midpoint Rule
 
@@ -192,7 +194,9 @@ Calculate the absolute and relative error in the estimate of $\int_0^1x^2\,dx$ u
 
 The calculated value is $\int_0^1x^2\,dx=\tfrac{1}{3}$ and our estimate from the example is $M_4=\tfrac{21}{64}.$ Thus, the absolute error is given by $\left|\left(\tfrac{1}{3}\right)-\left(\tfrac{21}{64}\right)\right|=\tfrac{1}{192}\approx0.0052.$ The relative error is
 
-$$\frac{1/192}{1/3}=\frac{1}{64}\approx0.015625\approx1.6\%.$$
+$$\frac{1/192}{1/3}=\frac{1}{64}=0.015625\approx1.6\%.$$
+
+*Source note:* the source writes $\approx$ before $0.015625,$ which is exact.
 
 ### Example: Calculating Error in the Trapezoidal Rule
 
@@ -256,7 +260,7 @@ From the error bound for $M_n$ above, we have
 
 $$\text{Error in }M_n\le\frac{M(b-a)^3}{24n^2}\le\frac{6e(1-0)^3}{24n^2}=\frac{6e}{24n^2}.$$
 
-Now we solve the following inequality for $n:$
+Now we solve the following inequality for $n$:
 
 $$\frac{6e}{24n^2}\le0.01.$$
 
@@ -405,8 +409,8 @@ $$
 - **absolute error** — if $B$ is an estimate of some quantity having an actual value of $A,$ then the absolute error is given by $|A-B|$
 - **midpoint rule** — a rule that uses a Riemann sum of the form $M_n=\displaystyle\sum_{i=1}^{n}f(m_i)\Delta x,$ where $m_i$ is the midpoint of the $i$th subinterval to approximate $\int_a^bf(x)\,dx$
 - **numerical integration** — the variety of numerical methods used to estimate the value of a definite integral, including the midpoint rule, trapezoidal rule, and Simpson’s rule
-- **relative error** — error as a percentage of the absolute value, given by $\left|\tfrac{A-B}{A}\right|=\left|\tfrac{A-B}{A}\right|\cdot100\%$
-- **Simpson’s rule** — a rule that approximates $\int_a^bf(x)\,dx$ using the integrals of a piecewise quadratic function. The approximation $S_n$ to $\int_a^bf(x)\,dx$ is given by $S_n=\tfrac{\Delta x}{3}\left(f(x_0)+4f(x_1)+2f(x_2)+4f(x_3)+2f(x_4)+4f(x_5)+\cdots+2f(x_{n-2})+4f(x_{n-1})+f(x_n)\right)$
+- **relative error** — error as a percentage of the actual value, given by $\left|\tfrac{A-B}{A}\right|=\left|\tfrac{A-B}{A}\right|\cdot100\%$
+- **Simpson’s rule** — a rule that approximates $\int_a^bf(x)\,dx$ using the integrals of a piecewise quadratic function. The approximation $S_n$ to $\int_a^bf(x)\,dx$ is given by $S_n=\tfrac{\Delta x}{3}\big(f(x_0)+4f(x_1)+2f(x_2)+4f(x_3)+2f(x_4)$ ${}+4f(x_5)+\cdots+2f(x_{n-2})+4f(x_{n-1})+f(x_n)\big)$
 - **trapezoidal rule** — a rule that approximates $\int_a^bf(x)\,dx$ using trapezoids
 
 ## Practice
@@ -672,4 +676,6 @@ parabola
 slanted line
 {{< /multiplechoice >}}
 
-<small>This section is adapted from [Calculus Volume 2, Section 3.6: Numerical Integration](https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Every source graph is recreated as an apfigure spec in one colour, and a figure the source sets as two panels is drawn as two figures under one caption. The two general curves are fitted to polynomials read off the source art; in the Simpson’s rule graphs $p(x),$ $p_1(x),$ and $p_2(x)$ are drawn as the exact parabolas through the points the text names, where the source art draws the first with a bend a parabola does not have and lays the other two on the curve. Theorem and equation numbers are dropped, and cross-references to numbered examples, figures, and equations are reworded to name the thing or point to it in place. Long displayed sums are broken over two or more lines, and in the derivation of Simpson’s rule the notes “Rearrange the terms” and “Factor and substitute” stand beside the lines they describe and the antiderivative is set in parentheses before its evaluation bar. Corrected, each with a note in place: the lower limit and the equals sign of the integral that combines the two Simpson approximations, the label of the estimate in the first Simpson’s rule example, and the rule named in the checkpoint on absolute and relative error. The checkpoint on the error bound for $M_4$ points to the bound for the midpoint rule, where the source points to the bound for the trapezoidal rule; a comma missing from the list of endpoints in the trapezoidal rule and an unmatched parenthesis in the last checkpoint’s hint are corrected; and the trapezoidal rule, which the source runs into the key term before it, is its own key term. Each checkpoint is an interactive component, the one on absolute and relative error asked as two items that name the earlier midpoint estimate, for the learner to compute again, where the source prints its value, and instructions on the form of the answer are added. Selected end-of-section exercises are adapted into interactive practice: an exercise that belongs to a set carries the set’s instruction in its own stem; the [T] technology marker is dropped; rounding instructions are added where the source rounds without saying so, and three Simpson’s rule exercises ask for the four decimal places their answers have; the exercises on error bounds and on the number of subintervals say which value of $M$ and which $n$ to enter; the exercise on $\int_0^1xe^{-x}\,dx$ asks only for the absolute error, which is all its answer gives; the exercise with a given integral of $3x^2-2x$ is asked as two items; the answer to the probability density exercise is corrected, with a note; and the exercise on the “Simpson” sum is a multiple choice. Four items are written for this page.</small>
+---
+
+<small>This section is adapted from [Calculus Volume 2, Section 3.6: Numerical Integration](https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: Every source graph is recreated as an apfigure spec in one color, and a figure the source sets as two panels is drawn as two figures under one caption. The two general curves are fitted to polynomials read off the source art; in the Simpson’s rule graphs $p(x),$ $p_1(x),$ and $p_2(x)$ are drawn as the exact parabolas through the points the text names, where the source art draws the first with a bend a parabola does not have and lays the other two on the curve. Theorem and equation numbers are dropped, and cross-references to numbered examples, figures, and equations are reworded to name the thing or point to it in place. Long displayed sums are broken over two or more lines, and in the derivation of Simpson’s rule the notes “Rearrange the terms” and “Factor and substitute” stand beside the lines they describe and the antiderivative is set in parentheses before its evaluation bar. Corrected, each with a note in place: the value the relative error is a percentage of, in its definition and in the key terms; a sign $\approx$ before an exact decimal; the lower limit and the equals sign of the integral that combines the two Simpson approximations, the label of the estimate in the first Simpson’s rule example, and the rule named in the checkpoint on absolute and relative error. The checkpoint on the error bound for $M_4$ points to the bound for the midpoint rule, where the source points to the bound for the trapezoidal rule; a comma missing from the list of endpoints in the trapezoidal rule and an unmatched parenthesis in the last checkpoint’s hint are corrected; and the trapezoidal rule, which the source runs into the key term before it, is its own key term. Each checkpoint is an interactive component, the one on absolute and relative error asked as two items that name the earlier midpoint estimate, for the learner to compute again, where the source prints its value, and instructions on the form of the answer are added. Selected end-of-section exercises are adapted into interactive practice: an exercise that belongs to a set carries the set’s instruction in its own stem; the [T] technology marker is dropped; rounding instructions are added where the source rounds without saying so, and three Simpson’s rule exercises ask for the four decimal places their answers have; the exercises on error bounds and on the number of subintervals say which value of $M$ and which $n$ to enter; the exercise on $\int_0^1xe^{-x}\,dx$ asks only for the absolute error, which is all its answer gives; the exercise with a given integral of $3x^2-2x$ is asked as two items; the answer to the probability density exercise is corrected, with a note; and the exercise on the “Simpson” sum is a multiple choice. Four items are written for this page.</small>

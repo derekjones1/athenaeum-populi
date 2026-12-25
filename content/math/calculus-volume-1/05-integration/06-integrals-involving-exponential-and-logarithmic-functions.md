@@ -79,7 +79,7 @@ $$
 $$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = eˣ√(1 + eˣ) from x = −3, where it is about 0.05, rising and concave up, crossing the y-axis at √2 ≈ 1.41, and reaching 3 near x = 0.58.","xMin":-3.4,"xMax":3.4,"yMin":-1.5,"yMax":3.4,"unit":40,"grid":false,"tickLabels":true,"xTickStep":2,"yTickStep":1,"xLabel":"x","yLabel":"y","xMarks":[{"at":-3},{"at":-1},{"at":1},{"at":3}],"polylines":[{"through":[[-3.0,0.051],[-2.9253,0.0551],[-2.8506,0.0595],[-2.776,0.0642],[-2.7013,0.0693],[-2.6266,0.0749],[-2.5519,0.0809],[-2.4772,0.0874],[-2.4025,0.0945],[-2.3279,0.1021],[-2.2532,0.1104],[-2.1785,0.1194],[-2.1038,0.1292],[-2.0291,0.1398],[-1.9544,0.1513],[-1.8798,0.1639],[-1.8051,0.1775],[-1.7304,0.1923],[-1.6557,0.2084],[-1.581,0.2259],[-1.5063,0.2451],[-1.4317,0.2659],[-1.357,0.2887],[-1.2823,0.3135],[-1.2076,0.3407],[-1.1329,0.3703],[-1.0582,0.4028],[-0.9836,0.4384],[-0.9089,0.4773],[-0.8342,0.52],[-0.7595,0.5669],[-0.6848,0.6183],[-0.6102,0.6749],[-0.5355,0.7371],[-0.4608,0.8055],[-0.3861,0.8809],[-0.3114,0.964],[-0.2367,1.0556],[-0.1621,1.1568],[-0.0874,1.2685],[-0.0127,1.392],[0.062,1.5285],[0.1367,1.6796],[0.2114,1.847],[0.286,2.0324],[0.3607,2.238],[0.4354,2.466],[0.5101,2.719],[0.5848,3.0]]}],"texts":[{"at":[-3.5,1.15],"text":"f(x) = eˣ√(1 + eˣ)","italic":true}]}
+{"ariaLabel":"The graph of f(x) = eˣ√(1 + eˣ) from x = −3, where it is about 0.05, rising and concave up, crossing the y-axis at √2 ≈ 1.41, and reaching 3 near x = 0.58.","xMin":-3.4,"xMax":3.4,"yMin":-1.5,"yMax":3.4,"unit":40,"grid":false,"tickLabels":true,"xTickStep":2,"yTickStep":1,"xLabel":"x","yLabel":"y","xMarks":[{"at":-3},{"at":-1},{"at":1},{"at":3}],"polylines":[{"through":[[-3.0,0.051],[-2.9253,0.0551],[-2.8506,0.0595],[-2.776,0.0642],[-2.7013,0.0693],[-2.6266,0.0749],[-2.5519,0.0809],[-2.4772,0.0874],[-2.4025,0.0945],[-2.3279,0.1021],[-2.2532,0.1104],[-2.1785,0.1194],[-2.1038,0.1292],[-2.0291,0.1398],[-1.9544,0.1513],[-1.8798,0.1639],[-1.8051,0.1775],[-1.7304,0.1923],[-1.6557,0.2084],[-1.581,0.2259],[-1.5063,0.2451],[-1.4317,0.2659],[-1.357,0.2887],[-1.2823,0.3135],[-1.2076,0.3407],[-1.1329,0.3703],[-1.0582,0.4028],[-0.9836,0.4384],[-0.9089,0.4773],[-0.8342,0.52],[-0.7595,0.5669],[-0.6848,0.6183],[-0.6102,0.6749],[-0.5355,0.7371],[-0.4608,0.8055],[-0.3861,0.8809],[-0.3114,0.964],[-0.2367,1.0556],[-0.1621,1.1568],[-0.0874,1.2685],[-0.0127,1.392],[0.062,1.5285],[0.1367,1.6796],[0.2114,1.847],[0.286,2.0324],[0.3607,2.238],[0.4354,2.466],[0.5101,2.719],[0.5848,3.0]]}],"texts":[{"at":[-3.5,1.15],"text":"f(x) = eˣ √(1 + eˣ)","italic":true}]}
 {{< /apfigure >}}
 
 *The graph shows an exponential function times the square root of an exponential function.*
@@ -124,7 +124,7 @@ $$
 
 As mentioned at the beginning of this section, exponential functions are used in many real-life applications. The number $e$ is often associated with compounded or accelerating growth, as we have seen in earlier sections about the derivative. Although the derivative represents a rate of change or a growth rate, the integral represents the total change or the total growth. Let’s look at an example in which integration of an exponential function solves a common business application.
 
-A **price–demand function** tells us the relationship between the quantity of a product demanded and the price of the product. In general, price decreases as quantity demanded increases. The marginal price–demand function is the derivative of the price–demand function and it tells us how fast the price changes at a given level of production. These functions are used in business to determine the price–elasticity of demand, and to help companies determine whether changing production levels would be profitable.
+A **price–demand function** tells us the relationship between the quantity of a product demanded and the price of the product. In general, price decreases as quantity demanded increases. The marginal price–demand function is the derivative of the price–demand function and it tells us how fast the price changes at a given level of production. These functions are used in business to determine the price elasticity of demand, and to help companies determine whether changing production levels would be profitable.
 
 ### Example: Finding a Price–Demand Equation
 
@@ -312,7 +312,7 @@ $$
 
 ## Integrals Involving Logarithmic Functions
 
-Integrating functions of the form $f(x)=x^{-1}$ result in the absolute value of the natural log function, as shown in the following rule. Integral formulas for other logarithmic functions, such as $f(x)=\ln x$ and $f(x)=\log_ax,$ are also included in the rule.
+Integrating functions of the form $f(x)=x^{-1}$ results in the absolute value of the natural log function, as shown in the following rule. Integral formulas for other logarithmic functions, such as $f(x)=\ln x$ and $f(x)=\log_ax,$ are also included in the rule.
 
 {{< callout type="info" >}}
 **Rule: Integration Formulas Involving Logarithmic Functions**
@@ -358,7 +358,7 @@ Find the antiderivative of $\tfrac{2x^3+3x}{x^4+3x^2}.$
 
 **Solution**
 
-This can be rewritten as $\int\left(2x^3+3x\right)\left(x^4+3x^2\right)^{-1}dx.$ Use substitution. Let $u=x^4+3x^2,$ then $du=4x^3+6x.$ Alter $du$ by factoring out the 2. Thus,
+This can be rewritten as $\int\left(2x^3+3x\right)\left(x^4+3x^2\right)^{-1}dx.$ Use substitution. Let $u=x^4+3x^2,$ then $du=\left(4x^3+6x\right)dx.$ Alter $du$ by factoring out the 2. Thus,
 
 $$
 \begin{aligned}du&=\left(4x^3+6x\right)dx\\[4pt]&=2\left(2x^3+3x\right)dx\\[4pt]\tfrac{1}{2}\,du&=\left(2x^3+3x\right)dx.\end{aligned}
@@ -413,7 +413,7 @@ $$
 Then
 
 $$
-\begin{aligned}\int_0^{\pi/2}\tfrac{\sin x}{1+\cos x}&=-\int_2^1u^{-1}\,du\\[4pt]&=\int_1^2u^{-1}\,du\\[4pt]&=\ln|u|\Big|_1^2\\[4pt]&=[\ln2-\ln1]\\[4pt]&=\ln2.\end{aligned}
+\begin{aligned}\int_0^{\pi/2}\tfrac{\sin x}{1+\cos x}\,dx&=-\int_2^1u^{-1}\,du\\[4pt]&=\int_1^2u^{-1}\,du\\[4pt]&=\ln|u|\Big|_1^2\\[4pt]&=[\ln2-\ln1]\\[4pt]&=\ln2.\end{aligned}
 $$
 
 ## Key concepts
@@ -627,7 +627,7 @@ In the following exercises, verify by differentiation that $\int\ln x\,dx=x(\ln 
 >}}
 
 {{< fillin
-  question="$\int\tfrac{\ln x}{\sqrt{x}}\,dx$ $\left(\textit{Hint:}\ \text{Set }u=\sqrt{x}.\right)$"
+  question="$\int\tfrac{\ln x}{\sqrt{x}}\,dx$ (Hint: Set $u=\sqrt{x}.$)"
   answer="2\sqrt{x}(\ln x-2)+C"
   answerForm="plus-constant"
   answerDisplay="$2\sqrt{x}(\ln x-2)+C$"
@@ -663,7 +663,7 @@ In the following exercises, use appropriate substitutions to express the trigono
 In the following exercises, evaluate the definite integral.
 
 {{< fillin
-  question="$\int_1^2\tfrac{1+2x+x^2}{3x+3x^2+x^3}\,dx$ Enter the exact value."
+  question="$\int_1^2\tfrac{1+2x+x^2}{3x+3x^2+x^3}\,dx.$ Enter the exact value."
   answer="\frac{1}{3}\ln(\frac{26}{7})"
   answerForm="exact"
   answerDisplay="$\tfrac{1}{3}\ln\left(\tfrac{26}{7}\right)$"
@@ -671,7 +671,7 @@ In the following exercises, evaluate the definite integral.
 >}}
 
 {{< fillin
-  question="$\int_0^{\pi/3}\tfrac{\sin x-\cos x}{\sin x+\cos x}\,dx$ Enter the exact value."
+  question="$\int_0^{\pi/3}\tfrac{\sin x-\cos x}{\sin x+\cos x}\,dx.$ Enter the exact value."
   answer="\ln(\sqrt{3}-1)"
   answerForm="exact"
   answerDisplay="$\ln\left(\sqrt{3}-1\right)$"
@@ -679,7 +679,7 @@ In the following exercises, evaluate the definite integral.
 >}}
 
 {{< fillin
-  question="$\int_{\pi/4}^{\pi/3}\cot x\,dx$ Enter the exact value."
+  question="$\int_{\pi/4}^{\pi/3}\cot x\,dx.$ Enter the exact value."
   answer="\frac{1}{2}\ln\frac{3}{2}"
   answerForm="exact"
   answerDisplay="$\tfrac{1}{2}\ln\tfrac{3}{2}$"
@@ -752,7 +752,7 @@ In the following exercises, $f(x)\ge0$ for $a\le x\le b.$ Find the area under th
 The following exercises are intended to derive the fundamental properties of the natural log starting from the *definition* $\ln(x)=\int_1^x\tfrac{dt}{t},$ using properties of the definite integral and making no further assumptions.
 
 {{< selfcheck question="Use the identity $\ln(x)=\int_1^x\tfrac{dt}{t}$ to derive the identity $\ln\left(\tfrac{1}{x}\right)=-\ln x.$" hint="Substitute $u=\tfrac{1}{t}$ in the integral that defines $\ln\left(\tfrac{1}{x}\right),$ and change the endpoints." >}}
-We may assume that $x>1,$ so $\tfrac{1}{x}<1.$ Then, $\int_1^{1/x}\tfrac{dt}{t}.$ Now make the substitution $u=\tfrac{1}{t},$ so $du=-\tfrac{dt}{t^2}$ and $\tfrac{du}{u}=-\tfrac{dt}{t},$ and change endpoints: $\int_1^{1/x}\tfrac{dt}{t}=-\int_1^x\tfrac{du}{u}=-\ln x.$
+We may assume that $x>1,$ so $\tfrac{1}{x}<1.$ Then, $\ln\left(\tfrac{1}{x}\right)=\int_1^{1/x}\tfrac{dt}{t}.$ Now make the substitution $u=\tfrac{1}{t},$ so $du=-\tfrac{dt}{t^2}$ and $\tfrac{du}{u}=-\tfrac{dt}{t},$ and change endpoints: $\int_1^{1/x}\tfrac{dt}{t}=-\int_1^x\tfrac{du}{u}=-\ln x.$
 ===CHECKS===
 We may assume that x > 1, so 1/x < 1
 make the substitution u = 1/t, so du = −dt/t² and du/u = −dt/t
@@ -769,4 +769,4 @@ any number t can be written t = ln x for some x, and for such t we have x = E(t)
 
 ---
 
-<small>This section is adapted from [Calculus Volume 1, Section 5.6: Integrals Involving Exponential and Logarithmic Functions](https://openstax.org/books/calculus-volume-1/pages/5-6-integrals-involving-exponential-and-logarithmic-functions) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec on the source window and drawn in one colour, the shaded region with the area primitive; the curve $y=e^x\sqrt{1+e^x},$ which has no primitive, is sampled from its formula, and the leftmost tick of the graph of $\tfrac{3}{x-10}$ is numbered $-10,$ which the source art prints overlapped by the origin’s $0.$ Equation numbers are dropped, and cross-references to numbered examples and figures are reworded to point to them in place; the checkpoints’ hints name the preceding example instead of its number. The checkpoint hint that prints its substitution twice prints it once; the doubled period after $du=6x^2\,dx$ and the doubled comma after $u=1+\cos x$ are removed, and the “marginal price—demand function” takes the en dash the section uses elsewhere. Each checkpoint is an interactive component: the two antiderivative checkpoints whose printed answers omit the constant of integration are keyed with $+C;$ the definite-integral checkpoints ask for the exact value; the bacteria checkpoint asks for the number of bacteria after 3 hours, rounded to the nearest whole number, and does not ask for $Q(t),$ whose printed constant is rounded; and the fly checkpoint adds the rounding to the nearest whole number. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped; the graph in the solution to the normal-distribution exercise is not drawn: the definite integrals and areas ask for the exact value; the right-endpoint estimates add the rounding to 4 decimal places the source’s answers use; the overestimate-or-underestimate exercises ask for the verdict as a choice, without the explanation; the smallest-$N$ exercise asks for the smallest whole number $N;$ the “write an integral … and evaluate” exercise asks for the value of the integral; the “verify by differentiation” step of its set is not asked; the exercise on the antiderivative of $x^x(1+\ln x)$ carries in its own stem the step of the exercise before it, the derivative of $f^g,$ and asks only for the value of the definite integral: the derivative of $f^g$ and the antiderivative of $h$ are not asked; exercises with several asks state their given data once above their items; and the three exercises that ask to show or derive a result are self-checks against the source’s solutions. Not asked: the overestimate-or-underestimate exercise for $y=-2^{-x},$ whose printed exact area is the signed value of the integral; and the exercise whose printed answer is “Answers will vary.”</small>
+<small>This section is adapted from [Calculus Volume 1, Section 5.6: Integrals Involving Exponential and Logarithmic Functions](https://openstax.org/books/calculus-volume-1/pages/5-6-integrals-involving-exponential-and-logarithmic-functions) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec on the source window and drawn in one color, the shaded region with the area primitive; the curve $y=e^x\sqrt{1+e^x},$ which has no primitive, is sampled from its formula, and the leftmost tick of the graph of $\tfrac{3}{x-10}$ is numbered $-10,$ which the source art prints overlapped by the origin’s $0.$ Equation numbers are dropped, and cross-references to numbered examples and figures are reworded to point to them in place; the checkpoints’ hints name the preceding example instead of its number. The checkpoint hint that prints its substitution twice prints it once; the doubled period after $du=6x^2\,dx$ and the doubled comma after $u=1+\cos x$ are removed, and the “marginal price—demand function” takes the en dash the section uses elsewhere. Each checkpoint is an interactive component: the two antiderivative checkpoints whose printed answers omit the constant of integration are keyed with $+C;$ the definite-integral checkpoints ask for the exact value; the bacteria checkpoint asks for the number of bacteria after 3 hours, rounded to the nearest whole number, and does not ask for $Q(t),$ whose printed constant is rounded; and the fly checkpoint adds the rounding to the nearest whole number. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped; the graph in the solution to the normal-distribution exercise is not drawn: the definite integrals and areas ask for the exact value; the right-endpoint estimates add the rounding to 4 decimal places the source’s answers use; the overestimate-or-underestimate exercises ask for the verdict as a choice, without the explanation; the smallest-$N$ exercise asks for the smallest whole number $N;$ the “write an integral … and evaluate” exercise asks for the value of the integral; the “verify by differentiation” step of its set is not asked; the exercise on the antiderivative of $x^x(1+\ln x)$ carries in its own stem the step of the exercise before it, the derivative of $f^g,$ and asks only for the value of the definite integral: the derivative of $f^g$ and the antiderivative of $h$ are not asked; exercises with several asks state their given data once above their items; and the three exercises that ask to show or derive a result are self-checks against the source’s solutions. Not asked: the overestimate-or-underestimate exercise for $y=-2^{-x},$ whose printed exact area is the signed value of the integral; and the exercise whose printed answer is “Answers will vary.” Small slips are corrected: “price–elasticity of demand” is written without its dash, and “Integrating functions … result in” reads “results in”; the $dx$ missing from the differential in the rational-function example and from the first integral in the last example is supplied; and in the answer that derives $\ln\left(\tfrac{1}{x}\right)=-\ln x$ the left side missing from one equation is supplied.</small>

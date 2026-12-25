@@ -44,16 +44,16 @@ $$\ln x=\int_1^x\tfrac{1}{t}\,dt.$$
 For $x>1,$ this is just the area under the curve $y=1/t$ from $1$ to $x.$ For $x<1,$ we have $\int_1^x\tfrac{1}{t}\,dt=-\int_x^1\tfrac{1}{t}\,dt,$ so in this case it is the negative of the area under the curve from $x$ to $1$ (see the following figure).
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (a): the curve y = 1/t for t from 0.2 to 5, falling steeply from (0.2, 5) and levelling off toward the t-axis. The area under the curve from t = 1 to t = 2.3 is shaded, and a leader line joins it to the label Area = ln x.","caption":"(a)","xMin":-1.4,"xMax":5.6,"yMin":-1.4,"yMax":5.4,"unit":34,"grid":false,"tickLabels":true,"xLabel":"t","curves":[{"kind":"reciprocal","from":0.2,"to":5,"arrows":false}],"areas":[{"top":{"curve":{"kind":"reciprocal"}},"from":1,"to":2.3}],"segments":[{"from":[1.67,0.34],"to":[2.13,0.88]}],"texts":[{"at":[0.55,3.3],"text":"y = 1/t","italic":true},{"at":[2.2,1.12],"text":"Area = ln \\mathit{x}"}]}
+{"ariaLabel":"Panel (a): the curve y = 1/t for t from 0.2 to 5, falling steeply from (0.2, 5) and leveling off toward the t-axis. The area under the curve from t = 1 to t = x, a point marked on the t-axis at about 2.3, is shaded, and a leader line joins it to the label Area = ln x.","caption":"(a)","xMin":-1.4,"xMax":5.6,"yMin":-1.4,"yMax":5.4,"unit":34,"grid":false,"tickLabels":true,"xLabel":"t","xMarks":[{"at":2.3,"label":"x"}],"curves":[{"kind":"reciprocal","from":0.2,"to":5,"arrows":false}],"areas":[{"top":{"curve":{"kind":"reciprocal"}},"from":1,"to":2.3}],"segments":[{"from":[1.67,0.34],"to":[2.13,0.88]}],"texts":[{"at":[0.55,3.3],"text":"y = 1/t","italic":true},{"at":[2.2,1.12],"text":"Area = ln \\mathit{x}"}]}
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Panel (b): the same curve y = 1/t for t from 0.2 to 5. The area under the curve from t = 1/3 to t = 1 is shaded, and a leader line joins it to the label Area = −ln x.","caption":"(b)","xMin":-1.4,"xMax":5.6,"yMin":-1.4,"yMax":5.4,"unit":34,"grid":false,"tickLabels":true,"xLabel":"t","curves":[{"kind":"reciprocal","from":0.2,"to":5,"arrows":false}],"areas":[{"top":{"curve":{"kind":"reciprocal"}},"from":0.33333,"to":1}],"segments":[{"from":[0.67,0.34],"to":[1.27,0.97]}],"texts":[{"at":[0.58,3.3],"text":"y = 1/t","italic":true},{"at":[1.45,1.12],"text":"Area = −ln \\mathit{x}"}]}
+{"ariaLabel":"Panel (b): the same curve y = 1/t for t from 0.2 to 5. The area under the curve from t = x, a point marked on the t-axis at about 1/3, to t = 1 is shaded, and a leader line joins it to the label Area = −ln x.","caption":"(b)","xMin":-1.4,"xMax":5.6,"yMin":-1.4,"yMax":5.4,"unit":34,"grid":false,"tickLabels":true,"xLabel":"t","xMarks":[{"at":0.33333,"label":"x"}],"curves":[{"kind":"reciprocal","from":0.2,"to":5,"arrows":false}],"areas":[{"top":{"curve":{"kind":"reciprocal"}},"from":0.33333,"to":1}],"segments":[{"from":[0.67,0.34],"to":[1.27,0.97]}],"texts":[{"at":[0.58,3.3],"text":"y = 1/t","italic":true},{"at":[1.45,1.12],"text":"Area = −ln \\mathit{x}"}]}
 {{< /apfigure >}}
 
 *(a) When $x>1,$ the natural logarithm is the area under the curve $y=1/t$ from $1$ to $x.$ (b) When $x<1,$ the natural logarithm is the negative of the area under the curve from $x$ to $1.$*
 
-Notice that $\ln1=0.$ Furthermore, the function $y=1/t>0$ for $x>0.$ Therefore, by the properties of integrals, it is clear that $\ln x$ is increasing for $x>0.$
+Notice that $\ln1=0.$ Furthermore, the function $y=1/t>0$ for $t>0.$ Therefore, by the properties of integrals, it is clear that $\ln x$ is increasing for $x>0.$
 
 ## Properties of the Natural Logarithm
 
@@ -111,7 +111,7 @@ b. $\tfrac{d}{dx}(\ln(3x))^2=\tfrac{2(\ln(3x))\cdot3}{3x}=\tfrac{2(\ln(3x))}{x}$
   hint="Apply the differentiation formula just provided and use the chain rule as necessary."
 >}}
 
-Note that if we use the absolute value function and create a new function $\ln|x|,$ we can extend the domain of the natural logarithm to include $x<0.$ Then $(d/(dx))\ln|x|=1/x.$ This gives rise to the familiar integration formula.
+Note that if we use the absolute value function and create a new function $\ln|x|,$ we can extend the domain of the natural logarithm to include $x<0.$ Then $(d/dx)\ln|x|=1/x.$ This gives rise to the familiar integration formula.
 
 {{< callout type="info" >}}
 **Integral of $(1/u)\,du$**
@@ -165,7 +165,7 @@ $$\ln(ab)=\int_1^{ab}\tfrac{1}{t}\,dt=\int_1^a\tfrac{1}{t}\,dt+\int_a^{ab}\tfrac
 
 Use $u$-substitution on the last integral in this expression. Let $u=t/a.$ Then $du=(1/a)\,dt.$ Furthermore, when $t=a,$ $u=1,$ and when $t=ab,$ $u=b.$ So we get
 
-$$\ln(ab)=\int_1^a\tfrac{1}{t}\,dt+\int_a^{ab}\tfrac{1}{t}\,dt=\int_1^a\tfrac{1}{t}\,dt+\int_a^{ab}\tfrac{a}{t}\cdot\tfrac{1}{a}\,dt=\int_1^a\tfrac{1}{t}\,dt+\int_1^b\tfrac{1}{u}\,du=\ln a+\ln b.$$
+$$\begin{aligned}\ln(ab)&=\int_1^a\tfrac{1}{t}\,dt+\int_a^{ab}\tfrac{1}{t}\,dt\\[8pt]&=\int_1^a\tfrac{1}{t}\,dt+\int_a^{ab}\tfrac{a}{t}\cdot\tfrac{1}{a}\,dt\\[8pt]&=\int_1^a\tfrac{1}{t}\,dt+\int_1^b\tfrac{1}{u}\,du=\ln a+\ln b.\end{aligned}$$
 
 iv. Note that
 
@@ -175,13 +175,15 @@ Furthermore,
 
 $$\tfrac{d}{dx}(r\ln x)=\tfrac{r}{x}.$$
 
-Since the derivatives of these two functions are the same, by the Fundamental Theorem of Calculus, they must differ by a constant. So we have
+Since the derivatives of these two functions are the same, by the Constant Difference Theorem (a corollary of the Mean Value Theorem), they must differ by a constant. So we have
 
 $$\ln(x^r)=r\ln x+C$$
 
 for some constant $C.$ Taking $x=1,$ we get
 
 $$\begin{array}{rcl}\ln(1^r)&=&r\ln(1)+C\\[4pt]0&=&r(0)+C\\[4pt]C&=&0.\end{array}$$
+
+*Source note:* the source names the Fundamental Theorem of Calculus for the step above; that two functions with the same derivative differ by a constant is the Constant Difference Theorem.
 
 Thus $\ln(x^r)=r\ln x$ and the proof is complete. Note that we can extend this property to irrational values of $r$ later in this section.
 
@@ -222,12 +224,12 @@ $$\ln e=1.$$
 To put it another way, the area under the curve $y=1/t$ between $t=1$ and $t=e$ is $1$ (see the following figure). The proof that such a number exists and is unique is left to you. (*Hint*: Use the Intermediate Value Theorem to prove existence and the fact that $\ln x$ is increasing to prove uniqueness.)
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The curve y = 1/t for t from 1/6 to 6, falling steeply from (1/6, 6) and levelling off toward the t-axis. The area under the curve from t = 1 to t = e, about 2.72, is shaded, and a leader line joins it to the label Area = 1. A tick on the t-axis at e is labelled e.","xMin":-1.4,"xMax":6.6,"yMin":-1.4,"yMax":6.4,"unit":30,"grid":false,"tickLabels":true,"xLabel":"t","xMarks":[{"at":2.718281828459045,"label":"e"}],"curves":[{"kind":"reciprocal","from":0.16667,"to":6,"arrows":false}],"areas":[{"top":{"curve":{"kind":"reciprocal"}},"from":1,"to":2.718281828459045}],"segments":[{"from":[2.0,0.3],"to":[2.38,1.05]}],"texts":[{"at":[0.6,3.4],"text":"y = 1/t","italic":true},{"at":[2.45,1.3],"text":"Area = 1"}]}
+{"ariaLabel":"The curve y = 1/t for t from 1/6 to 6, falling steeply from (1/6, 6) and leveling off toward the t-axis. The area under the curve from t = 1 to t = e, about 2.72, is shaded, and a leader line joins it to the label Area = 1. A tick on the t-axis at e is labeled e.","xMin":-1.4,"xMax":6.6,"yMin":-1.4,"yMax":6.4,"unit":30,"grid":false,"tickLabels":true,"xLabel":"t","xMarks":[{"at":2.718281828459045,"label":"e"}],"curves":[{"kind":"reciprocal","from":0.16667,"to":6,"arrows":false}],"areas":[{"top":{"curve":{"kind":"reciprocal"}},"from":1,"to":2.718281828459045}],"segments":[{"from":[2.0,0.3],"to":[2.38,1.05]}],"texts":[{"at":[0.6,3.4],"text":"y = 1/t","italic":true},{"at":[2.45,1.3],"text":"Area = 1"}]}
 {{< /apfigure >}}
 
 *The area under the curve from $1$ to $e$ is equal to one.*
 
-The number $e$ can be shown to be irrational, although we won’t do so here (see the Student Project in [Taylor and Maclaurin Series](https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series)). Its approximate value is given by
+The number $e$ can be shown to be irrational, although we won’t do so here (see the Student Project in [Taylor and Maclaurin Series](/math/calculus-volume-2/06-power-series/03-taylor-and-maclaurin-series/)). Its approximate value is given by
 
 $$e\approx2.71828182846.$$
 
@@ -240,7 +242,7 @@ $$\exp(\ln x)=x\text{ for }x>0\text{ and }\ln(\exp x)=x\text{ for all }x.$$
 The following figure shows the graphs of $\exp x$ and $\ln x.$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Three graphs on one set of axes. The curve labelled exp x rises from just above the x-axis at x = −5, crosses the y-axis at y = 1, and climbs steeply to (1.61, 5). The line y = x runs straight from (−5, −5) to (5, 5). The curve labelled ln x rises steeply from (0.0067, −5) beside the y-axis, crosses the x-axis at x = 1, and keeps rising more slowly to about (5, 1.61). The two curves are mirror images of each other across the line.","xMin":-5.6,"xMax":5.6,"yMin":-5.6,"yMax":5.6,"unit":26,"grid":false,"tickLabels":true,"curves":[{"kind":"exp","b":2.718281828459045,"from":-5,"to":1.6094379,"arrows":false},{"kind":"log","b":2.718281828459045,"from":0.0067379,"to":5,"arrows":false}],"segments":[{"from":[-5,-5],"to":[5,5]}],"texts":[{"at":[1.75,4.55],"text":"exp x","italic":true},{"at":[4.0,1.85],"text":"ln x","italic":true}]}
+{"ariaLabel":"Three graphs on one set of axes. The curve labeled exp x rises from just above the x-axis at x = −5, crosses the y-axis at y = 1, and climbs steeply to (1.61, 5). The line y = x runs straight from (−5, −5) to (5, 5). The curve labeled ln x rises steeply from (0.0067, −5) beside the y-axis, crosses the x-axis at x = 1, and keeps rising more slowly to about (5, 1.61). The two curves are mirror images of each other across the line.","xMin":-5.6,"xMax":5.6,"yMin":-5.6,"yMax":5.6,"unit":26,"grid":false,"tickLabels":true,"curves":[{"kind":"exp","b":2.718281828459045,"from":-5,"to":1.6094379,"arrows":false},{"kind":"log","b":2.718281828459045,"from":0.0067379,"to":5,"arrows":false}],"segments":[{"from":[-5,-5],"to":[5,5]}],"texts":[{"at":[1.75,4.55],"text":"exp x","italic":true},{"at":[4.0,1.85],"text":"ln x","italic":true}]}
 {{< /apfigure >}}
 
 *The graphs of $\ln x$ and $\exp x.$*
@@ -277,7 +279,7 @@ iii. $(e^p)^r=e^{pr}$
 
 **Proof**
 
-Note that if $p$ and $q$ are rational, the properties hold. However, if $p$ or $q$ are irrational, we must apply the inverse function definition of $e^x$ and verify the properties. Only the first property is verified here; the other two are left to you. We have
+Note that if $p$ and $q$ are rational, the properties hold. However, if $p$ or $q$ is irrational, we must apply the inverse function definition of $e^x$ and verify the properties. Only the first property is verified here; the other two are left to you. We have
 
 $$\ln(e^pe^q)=\ln(e^p)+\ln(e^q)=p+q=\ln(e^{p+q}).$$
 
@@ -376,10 +378,12 @@ Let $a>0.$ Then,
 
 $$\tfrac{d}{dx}a^x=a^x\ln a$$
 
-and
+and, if $a\ne1,$
 
 $$\int a^x\,dx=\tfrac{1}{\ln a}a^x+C.$$
 {{< /callout >}}
+
+*Source note:* the source states both formulas for every $a>0;$ the second divides by $\ln a,$ which is $0$ for $a=1,$ so that value is excluded here.
 
 If $a\ne1,$ then the function $a^x$ is one-to-one and has a well-defined inverse. Its inverse is denoted by $\log_ax.$ Then,
 
@@ -396,10 +400,12 @@ $$\begin{array}{rl}\tfrac{dy}{dx}&=\tfrac{d}{dx}(\log_ax)\\[4pt]&=\tfrac{d}{dx}\
 {{< callout type="info" >}}
 **Derivatives of General Logarithm Functions**
 
-Let $a>0.$ Then,
+Let $a>0$ and $a\ne1.$ Then,
 
 $$\tfrac{d}{dx}\log_ax=\tfrac{1}{x\ln a}.$$
 {{< /callout >}}
+
+*Source note:* the source asks only that $a>0;$ there is no logarithm with base $1,$ so that value is excluded here.
 
 ### Example: Calculating Derivatives of General Exponential and Logarithm Functions
 
@@ -580,7 +586,7 @@ For the following exercises, find the derivative $\tfrac{dy}{dx}.$
 >}}
 
 {{< fillin
-  question="If you are unable to find intersection points analytically, use a calculator. Find the arc length of $y=1/x$ from $x=1$ to $x=4.$ Round to four decimal places."
+  question="Use a calculator to find the arc length of $y=1/x$ from $x=1$ to $x=4.$ Round to four decimal places."
   answer="3.1502"
   answerForm="decimal"
   answerDisplay="$3.1502$"
@@ -710,4 +716,4 @@ For the following exercises, find the definite or indefinite integral.
 
 ---
 
-<small>This section is adapted from [Calculus Volume 1, Section 6.7: Integrals, Exponential Functions, and Logarithms](https://openstax.org/books/calculus-volume-1/pages/6-7-integrals-exponential-functions-and-logarithms) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source figure is recreated as an apfigure spec, drawn in one colour, the two panels of the first figure drawn separately; each curve and shaded area is drawn from its function, and the end of each shaded area the art leaves unnamed is measured from the art. Theorem and equation numbers are dropped, and cross-references to numbered figures are reworded to point to them in place. The words “as a result of to the Fundamental Theorem of Calculus” read “as a result of the Fundamental Theorem of Calculus.” Each checkpoint is an interactive component, a checkpoint with two lettered parts asked as two items, each asking its part as “Calculate the derivative” or “Evaluate the derivative” with the source’s notation. Selected end-of-section exercises are adapted into interactive practice, grouped under the section’s objectives, each exercise’s instruction carried in its own stem or in a line above its group; the [T] technology marker and the sentence offering a calculator to plot a function and its derivative are dropped, and each definite integral and area carries an exact-value instruction and each calculator answer a rounding to four decimal places. The exercise on the surface area of the rotated curve carries the curve and the rotation of the unanswered exercise before it, in the source’s words, and that exercise’s picture of the solid is not drawn. The exercise on the integral of $(\ln x)^2/x$ has a source note under it: the source’s answer omits the constant of integration. Five practice items are written for this page, from the section’s own text, where the exercises do not serve an objective: two on the number $e$ defined through an integral, one on the integral of the exponential function, and two that apply steps of the proofs of the logarithm properties. The exercises the source leaves without an answer are not included.</small>
+<small>This section is adapted from [Calculus Volume 1, Section 6.7: Integrals, Exponential Functions, and Logarithms](https://openstax.org/books/calculus-volume-1/pages/6-7-integrals-exponential-functions-and-logarithms) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source figure is recreated as an apfigure spec, drawn in one color, the two panels of the first figure drawn separately; each curve and shaded area is drawn from its function, and the end of each shaded area the art leaves unnamed is measured from the art. Theorem and equation numbers are dropped, and cross-references to numbered figures are reworded to point to them in place. The words “as a result of to the Fundamental Theorem of Calculus” read “as a result of the Fundamental Theorem of Calculus.” Each checkpoint is an interactive component, a checkpoint with two lettered parts asked as two items, each asking its part as “Calculate the derivative” or “Evaluate the derivative” with the source’s notation. Selected end-of-section exercises are adapted into interactive practice, grouped under the section’s objectives, each exercise’s instruction carried in its own stem or in a line above its group; the [T] technology marker and the sentence offering a calculator to plot a function and its derivative are dropped, and each definite integral and area carries an exact-value instruction and each calculator answer a rounding to four decimal places. The exercise on the surface area of the rotated curve carries the curve and the rotation of the unanswered exercise before it, in the source’s words, and that exercise’s picture of the solid is not drawn. The exercise on the integral of $(\ln x)^2/x$ has a source note under it: the source’s answer omits the constant of integration. Five practice items are written for this page, from the section’s own text, where the exercises do not serve an objective: two on the number $e$ defined through an integral, one on the integral of the exponential function, and two that apply steps of the proofs of the logarithm properties. The exercises the source leaves without an answer are not included. The condition on $y=1/t$ is written on $t,$ $\tfrac{d}{dx}$ is written $d/dx$ where the source writes $d/(dx),$ and “if $p$ or $q$ are” reads “if $p$ or $q$ is.” The proof of the power property names the Constant Difference Theorem where the source names the Fundamental Theorem of Calculus, and the base $a=1$ is excluded from the integral of $a^x$ and from the derivative of $\log_ax$ (notes mark all three). In the first figure the end of each shaded area is marked $x$ on the $t$-axis. The reference to the section on Taylor and Maclaurin series is a link to this site’s page. The arc length exercise on $y=1/x$ drops the words about finding intersection points, which belong to other exercises of its set.</small>

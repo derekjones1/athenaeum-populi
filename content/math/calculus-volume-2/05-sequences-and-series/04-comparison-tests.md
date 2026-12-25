@@ -99,21 +99,19 @@ ii. Suppose there exists an integer $N$ such that $a_n\ge b_n\ge0$ for all $n\ge
 
 **Proof**
 
-We prove part i. The proof of part ii. is the contrapositive of part i. Let $\{S_k\}$ be the sequence of partial sums associated with $\sum_{n=1}^{\infty}a_n,$ and let $L=\sum_{n=1}^{\infty}b_n.$ Since the terms $a_n\ge0,$
+We prove part i. The proof of part ii. is the contrapositive of part i. Changing finitely many terms of a series does not affect whether it converges, so we may assume that $0\le a_n\le b_n$ for all $n\ge1,$ that is, that $N=1.$ Let $\{S_k\}$ be the sequence of partial sums associated with $\sum_{n=1}^{\infty}a_n,$ and let $L=\sum_{n=1}^{\infty}b_n.$ Since the terms $a_n\ge0,$
 
 $$S_k=a_1+a_2+\cdots+a_k\le a_1+a_2+\cdots+a_k+a_{k+1}=S_{k+1}.$$
 
-Therefore, the sequence of partial sums is increasing. Further, since $a_n\le b_n$ for all $n\ge N,$ then
+Therefore, the sequence of partial sums is increasing. Further, since $a_n\le b_n$ for all $n\ge1,$ then for all $k\ge1,$
 
-$$\sum_{n=N}^ka_n\le\sum_{n=N}^kb_n\le\sum_{n=1}^{\infty}b_n=L.$$
+$$S_k=\sum_{n=1}^ka_n\le\sum_{n=1}^kb_n\le\sum_{n=1}^{\infty}b_n=L.$$
 
-Therefore, for all $k\ge1,$
-
-$$S_k=(a_1+a_2+\cdots+a_{N-1})+\sum_{n=N}^ka_n\le(a_1+a_2+\cdots+a_{N-1})+L.$$
-
-Since $a_1+a_2+\cdots+a_{N-1}$ is a finite number, we conclude that the sequence $\{S_k\}$ is bounded above. Therefore, $\{S_k\}$ is an increasing sequence that is bounded above. By the Monotone Convergence Theorem, we conclude that $\{S_k\}$ converges, and therefore the series $\sum_{n=1}^{\infty}a_n$ converges.
+We conclude that the sequence $\{S_k\}$ is bounded above. Therefore, $\{S_k\}$ is an increasing sequence that is bounded above. By the Monotone Convergence Theorem, we conclude that $\{S_k\}$ converges, and therefore the series $\sum_{n=1}^{\infty}a_n$ converges.
 
 □
+
+*Source note:* the source’s proof uses the inequalities $0\le a_n\le b_n$ for every $n,$ though the theorem assumes them only for $n\ge N;$ the step that reduces the proof to $N=1$ is supplied, and the lines after it are shortened to match.
 
 To use the comparison test to determine the convergence or divergence of a series $\sum_{n=1}^{\infty}a_n,$ it is necessary to find a suitable series with which to compare it. Since we know the convergence properties of geometric series and *p*-series, these series are often used. If there exists an integer $N$ such that for all $n\ge N,$ each term $a_n$ is less than each corresponding term of a known convergent series, then $\sum_{n=1}^{\infty}a_n$ converges. Similarly, if there exists an integer $N$ such that for all $n\ge N,$ each term $a_n$ is greater than each corresponding term of a known divergent series, then $\sum_{n=1}^{\infty}a_n$ diverges.
 
@@ -454,10 +452,10 @@ Deleting from the harmonic series all terms $1/n$ where $n=mk$ for some integer 
 *Source note:* the expression printed in the source’s answer key is not the smallest number with $d$ digits, as trying $d=1$ shows, and the answer here differs from it.
 
 {{< selfcheck
-  question="Explain why the deleted harmonic series is bounded by $\sum_{d=1}^{\infty}\tfrac{h(d)}{m(d)}.$"
+  question="Explain why the depleted harmonic series is bounded by $\sum_{d=1}^{\infty}\tfrac{h(d)}{m(d)}.$"
   hint="Look at all the terms whose denominators have the same number of digits."
 >}}
-Group the terms in the deleted harmonic series together by number of digits. $h(d)$ bounds the number of terms, and each term is at most $1/m(d).$
+Group the terms in the depleted harmonic series together by number of digits. $h(d)$ bounds the number of terms, and each term is at most $1/m(d).$
 ===CHECKS===
 group the terms together by number of digits
 h(d) bounds the number of terms
@@ -634,4 +632,4 @@ diverges
 
 ---
 
-<small>This section is adapted from [Calculus Volume 2, Section 5.4: Comparison Tests](https://openstax.org/books/calculus-volume-2/pages/5-4-comparison-tests) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The source’s graph is recreated as two apfigure specs, one for each of its side-by-side panels, with every point plotted at its value in the tables, where the source rounds some of them to its tick marks, and with the fractions in its labels set on one line. Cross-references to the numbered figure and tables are reworded to point to them in place. In the second table, one partial sum of the harmonic series is corrected. A missing period is added after the first series in the solution of the comparison test example, and a stray period is removed after the second of the two series that introduce the limit comparison test. In the key term for the limit comparison test, each limit is set equal to its value, as in the theorem, where the source prints an arrow. Each checkpoint is an interactive component. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped. The convergence exercises ask for the verdict and not for the reason; three of them ask instead which of four named series the test compares with, and four of the limit comparison exercises ask first for the $p$ of the $p$-series compared with. The series $\sum(\ln n)^{-\ln n}$ is started at $n=2,$ because its first term in the source is not defined. The exercises on the values of $p$ and $r$ are asked as choices among complete descriptions, without the reason. The exercise on $\sin^2(a_n)$ asks for the inequality its proof rests on. The proof in the first half of the exercise on $\sum a_n^2$ and $\sum a_n,$ the explanation in the exercise on $\sin^2(n\pi/2),$ and the connection to infinite series in the exercise on Robert’s weights are not asked. The exercise on the depleted harmonic series carries the statement of the exercise before it, has a sentence added that says the whole numbers start at 1, and has a stray period removed; its first three parts are asked as expressions in $d,$ two of its printed answers are corrected, and its last part, a proof of convergence, is not asked. Not asked: the exercise that asks why a number greater than $1/2$ has no binary expansion whose first digit after the point is zero.</small>
+<small>This section is adapted from [Calculus Volume 2, Section 5.4: Comparison Tests](https://openstax.org/books/calculus-volume-2/pages/5-4-comparison-tests) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The source’s graph is recreated as two apfigure specs, one for each of its side-by-side panels, with every point plotted at its value in the tables, where the source rounds some of them to its tick marks, and with the fractions in its labels set on one line. Cross-references to the numbered figure and tables are reworded to point to them in place. In the second table, one partial sum of the harmonic series is corrected. A missing period is added after the first series in the solution of the comparison test example, and a stray period is removed after the second of the two series that introduce the limit comparison test. In the key term for the limit comparison test, each limit is set equal to its value, as in the theorem, where the source prints an arrow. Each checkpoint is an interactive component. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped. The convergence exercises ask for the verdict and not for the reason; three of them ask instead which of four named series the test compares with, and four of the limit comparison exercises ask first for the $p$ of the $p$-series compared with. The series $\sum(\ln n)^{-\ln n}$ is started at $n=2,$ because its first term in the source is not defined. The exercises on the values of $p$ and $r$ are asked as choices among complete descriptions, without the reason. The exercise on $\sin^2(a_n)$ asks for the inequality its proof rests on. The proof in the first half of the exercise on $\sum a_n^2$ and $\sum a_n,$ the explanation in the exercise on $\sin^2(n\pi/2),$ and the connection to infinite series in the exercise on Robert’s weights are not asked. The exercise on the depleted harmonic series carries the statement of the exercise before it, has a sentence added that says the whole numbers start at 1, and has a stray period removed; its first three parts are asked as expressions in $d,$ two of its printed answers are corrected, and its last part, a proof of convergence, is not asked. Not asked: the exercise that asks why a number greater than $1/2$ has no binary expansion whose first digit after the point is zero. In the proof of the comparison test the reduction to $N=1$ is supplied, with a note, and the depleted harmonic series is called by that name throughout.</small>

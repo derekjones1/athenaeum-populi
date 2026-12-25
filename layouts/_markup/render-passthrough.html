@@ -39,7 +39,11 @@
 
 {{- if eq $engine "katex" -}}
   {{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") -}}
-  {{- with try (transform.ToMath .Inner $opts) -}}
+  {{- /* `\right)` closes an inner atom, which TeX sets off from what follows it
+         with a thin space: the period or comma that ends a display stood apart
+         from its parenthesis, "(x³) ." The `\!` takes that space back. */ -}}
+  {{- $tex := replaceRE `(\\right\s*(?:[)\]|]|\\[a-zA-Z]+|\\[}|]))\s*([.,;])(\s*)$` `${1}\!${2}${3}` .Inner -}}
+  {{- with try (transform.ToMath $tex $opts) -}}
     {{- with .Err -}}
       {{- errorf "transform.ToMath failed to render math (%s): %s" $.Position . -}}
     {{- else -}}

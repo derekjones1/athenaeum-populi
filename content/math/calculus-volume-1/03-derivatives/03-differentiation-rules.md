@@ -30,7 +30,7 @@ The functions $f(x)=c$ and $g(x)=x^n$ where $n$ is a positive integer are the bu
 
 We first apply the limit definition of the derivative to find the derivative of the constant function, $f(x)=c.$ For this function, both $f(x)=c$ and $f(x+h)=c,$ so we obtain the following result:
 
-$$\begin{array}{rcl}f'(x)&=&\lim\limits_{h\to0}\tfrac{f(x+h)-f(x)}{h}\\[4pt] &=&\lim\limits_{h\to0}\tfrac{c-c}{h}\\[4pt] &=&\lim\limits_{h\to0}\tfrac{0}{h}\\[4pt] &=&\lim\limits_{h\to0}0=0.\end{array}$$
+$$\begin{array}{rcl}f'(x)&=&\lim\limits_{h\to0}\tfrac{f(x+h)-f(x)}{h}\\[10pt] &=&\lim\limits_{h\to0}\tfrac{c-c}{h}\\[10pt] &=&\lim\limits_{h\to0}\tfrac{0}{h}\\[10pt] &=&\lim\limits_{h\to0}0=0.\end{array}$$
 
 The rule for differentiating constant functions is called the **constant rule**. It states that the derivative of a constant function is zero; that is, since a constant function is a horizontal line, the slope, or the rate of change, of a constant function is $0.$ We restate this rule in the following theorem.
 
@@ -76,7 +76,7 @@ Find $\tfrac{d}{dx}\left(x^3\right).$
 
 **Solution**
 
-$$\begin{array}{rcll}\tfrac{d}{dx}\left(x^3\right)&=&\lim\limits_{h\to0}\tfrac{(x+h)^3-x^3}{h}&\\[8pt] &=&\lim\limits_{h\to0}\tfrac{x^3+3x^2h+3xh^2+h^3-x^3}{h}&\quad\text{Notice that the first term in the expansion of }(x+h)^3\text{ is }x^3\text{ and the second term is }3x^2h.\\ &&&\quad\text{All other terms contain powers of }h\text{ that are two or greater.}\\[8pt] &=&\lim\limits_{h\to0}\tfrac{3x^2h+3xh^2+h^3}{h}&\quad\text{In this step the }x^3\text{ terms have been cancelled, leaving only terms containing }h.\\[8pt] &=&\lim\limits_{h\to0}\tfrac{h\left(3x^2+3xh+h^2\right)}{h}&\quad\text{Factor out the common factor of }h.\\[8pt] &=&\lim\limits_{h\to0}\left(3x^2+3xh+h^2\right)&\quad\text{After cancelling the common factor of }h,\text{ the only term not containing }h\text{ is }3x^2.\\[8pt] &=&3x^2&\quad\text{Let }h\text{ go to }0.\end{array}$$
+$$\begin{array}{rcll}\tfrac{d}{dx}\left(x^3\right)&=&\lim\limits_{h\to0}\tfrac{(x+h)^3-x^3}{h}&\\[8pt] &=&\lim\limits_{h\to0}\tfrac{x^3+3x^2h+3xh^2+h^3-x^3}{h}&\quad\kern-5pt\begin{array}{l}\text{Notice that the first term in the}\\[2pt] \text{expansion of }(x+h)^3\text{ is }x^3\text{ and}\\[2pt] \text{the second term is }3x^2h.\text{ All other}\\[2pt] \text{terms contain powers of }h\text{ that are}\\[2pt] \text{two or greater.}\\[7pt]\end{array}\\[8pt] &=&\lim\limits_{h\to0}\tfrac{3x^2h+3xh^2+h^3}{h}&\quad\kern-5pt\begin{array}{l}\text{In this step the }x^3\text{ terms have been}\\[2pt] \text{canceled, leaving only terms}\\[2pt] \text{containing }h.\\[7pt]\end{array}\\[8pt] &=&\lim\limits_{h\to0}\tfrac{h\left(3x^2+3xh+h^2\right)}{h}&\quad\text{Factor out the common factor of }h.\\[8pt] &=&\lim\limits_{h\to0}\left(3x^2+3xh+h^2\right)&\quad\kern-5pt\begin{array}{l}\text{After canceling the common factor}\\[2pt] \text{of }h,\text{ the only term not}\\[2pt] \text{containing }h\text{ is }3x^2.\\[7pt]\end{array}\\[8pt] &=&3x^2&\quad\text{Let }h\text{ go to }0.\end{array}$$
 
 {{< fillin
   question="Find $\tfrac{d}{dx}\left(x^4\right).$"
@@ -119,7 +119,7 @@ $$\tfrac{(x+h)^n-x^n}{h}=nx^{n-1}+\binom{n}{2}x^{n-2}h+\binom{n}{3}x^{n-3}h^2+\l
 
 Finally,
 
-$$\begin{array}{rcl}f'(x)&=&\lim\limits_{h\to0}\left(nx^{n-1}+\binom{n}{2}x^{n-2}h+\binom{n}{3}x^{n-3}h^2+\ldots+nxh^{n-2}+h^{n-1}\right)\\[4pt] &=&nx^{n-1}.\end{array}$$
+$$\begin{array}{rcl}f'(x)&=&\lim\limits_{h\to0}\left(nx^{n-1}+\binom{n}{2}x^{n-2}h+\binom{n}{3}x^{n-3}h^2+\ldots+nxh^{n-2}+h^{n-1}\right)\\[10pt] &=&nx^{n-1}.\end{array}$$
 
 □
 
@@ -211,7 +211,7 @@ Since $f(x)=x^2$ has derivative $f'(x)=2x,$ we see that the derivative of $g(x)$
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Graph of the lines g′(x) = 6x and f′(x) = 2x for x up to 2. Both pass through the origin; g′ rises three times as steeply, reaching 12 at x = 2, while f′ reaches 4.","xMin":-0.6,"xMax":2.2,"yMin":-2.5,"yMax":12.5,"xUnit":90,"yUnit":14,"grid":false,"tickLabels":true,"xTickStep":0.5,"yTickStep":2,"segments":[{"from":[-0.3333333333,-2],"to":[2,12]},{"from":[-0.5,-1],"to":[2,4]}],"texts":[{"at":[1.6,8.3],"text":"g′(x) = 6x","italic":true},{"at":[1.8,2.4],"text":"f′(x) = 2x","italic":true}]}
+{"ariaLabel":"Graph of the lines g′(x) = 6x and f′(x) = 2x for x up to 2. Both pass through the origin; g′ rises three times as steeply, reaching 12 at x = 2, while f′ reaches 4.","xMin":-0.6,"xMax":2.2,"yMin":-2.5,"yMax":12.5,"xUnit":90,"yUnit":14,"grid":false,"tickLabels":true,"xTickStep":0.5,"yTickStep":2,"segments":[{"from":[-0.3333333333,-2],"to":[2,12]},{"from":[-0.27,-0.54],"to":[2,4]}],"texts":[{"at":[1.6,8.3],"text":"g′(x) = 6x","italic":true},{"at":[1.8,2.4],"text":"f′(x) = 2x","italic":true}]}
 {{< /apfigure >}}
 
 *The derivative of $g(x)$ is 3 times the derivative of $f(x).$*
@@ -342,12 +342,12 @@ To check, we see that $j(x)=3x^5+x^3-10x$ and, consequently, $j'(x)=15x^4+3x^2-1
 
 Having developed and practiced the product rule, we now consider differentiating quotients of functions. As we see in the following theorem, the derivative of the quotient is not the quotient of the derivatives; rather, it is the derivative of the function in the numerator times the function in the denominator minus the derivative of the function in the denominator times the function in the numerator, all divided by the square of the function in the denominator. In order to better grasp why we cannot simply take the quotient of the derivatives, keep in mind that
 
-$$\tfrac{d}{dx}\left(x^2\right)=2x,\ \text{not}\ \tfrac{\tfrac{d}{dx}\left(x^3\right)}{\tfrac{d}{dx}(x)}=\tfrac{3x^2}{1}=3x^2.$$
+$$\tfrac{d}{dx}\left(x^2\right)=2x,\ \text{not}\ \cfrac{\tfrac{d}{dx}\left(x^3\right)}{\tfrac{d}{dx}(x)}=\tfrac{3x^2}{1}=3x^2.$$
 
 {{< callout type="info" >}}
 **The Quotient Rule.** Let $f(x)$ and $g(x)$ be differentiable functions. Then
 
-$$\tfrac{d}{dx}\left(\tfrac{f(x)}{g(x)}\right)=\tfrac{\tfrac{d}{dx}\left(f(x)\right)\cdot g(x)-\tfrac{d}{dx}\left(g(x)\right)\cdot f(x)}{\left(g(x)\right)^2}.$$
+$$\tfrac{d}{dx}\left(\tfrac{f(x)}{g(x)}\right)=\cfrac{\tfrac{d}{dx}\left(f(x)\right)\cdot g(x)-\tfrac{d}{dx}\left(g(x)\right)\cdot f(x)}{\left(g(x)\right)^2}.$$
 
 That is,
 
@@ -419,7 +419,7 @@ Use the extended power rule and the constant multiple rule to find the derivativ
 
 It may seem tempting to use the quotient rule to find this derivative, and it would certainly not be incorrect to do so. However, it is far easier to differentiate this function by first rewriting it as $f(x)=6x^{-2}.$
 
-$$\begin{array}{rcll}f'(x)&=&\tfrac{d}{dx}\left(\tfrac{6}{x^2}\right)=\tfrac{d}{dx}\left(6x^{-2}\right)&\quad\text{Rewrite }\tfrac{6}{x^2}\text{ as }6x^{-2}.\\[4pt] &=&6\tfrac{d}{dx}\left(x^{-2}\right)&\quad\text{Apply the constant multiple rule.}\\[4pt] &=&6\left(-2x^{-3}\right)&\quad\text{Use the extended power rule to differentiate }x^{-2}.\\[4pt] &=&-12x^{-3}&\quad\text{Simplify.}\end{array}$$
+$$\begin{array}{rcll}f'(x)&=&\tfrac{d}{dx}\left(\tfrac{6}{x^2}\right)=\tfrac{d}{dx}\left(6x^{-2}\right)&\quad\text{Rewrite }\tfrac{6}{x^2}\text{ as }6x^{-2}.\\[4pt] &=&6\tfrac{d}{dx}\left(x^{-2}\right)&\quad\text{Apply the constant multiple rule.}\\[4pt] &=&6\left(-2x^{-3}\right)&\quad\kern-5pt\begin{array}{l}\text{Use the extended power rule}\\[2pt] \text{to differentiate }x^{-2}.\\[7pt]\end{array}\\[4pt] &=&-12x^{-3}&\quad\text{Simplify.}\end{array}$$
 
 {{< fillin
   question="Find the derivative of $g(x)=\tfrac{1}{x^7}$ using the extended power rule."
@@ -440,7 +440,7 @@ For $k(x)=3h(x)+x^2g(x),$ find $k'(x).$
 
 Finding this derivative requires the sum rule, the constant multiple rule, and the product rule.
 
-$$\begin{array}{rcll}k'(x)&=&\tfrac{d}{dx}\left(3h(x)+x^2g(x)\right)=\tfrac{d}{dx}\left(3h(x)\right)+\tfrac{d}{dx}\left(x^2g(x)\right)&\quad\text{Apply the sum rule.}\\[4pt] &=&3\tfrac{d}{dx}\left(h(x)\right)+\left(\tfrac{d}{dx}\left(x^2\right)g(x)+\tfrac{d}{dx}\left(g(x)\right)x^2\right)&\quad\text{Apply the constant multiple rule to differentiate }3h(x)\text{ and the product rule to differentiate }x^2g(x).\\[4pt] &=&3h'(x)+2xg(x)+x^2g'(x)&\end{array}$$
+$$\begin{array}{rcll}k'(x)&=&\tfrac{d}{dx}\left(3h(x)+x^2g(x)\right)&\\[4pt] &=&\tfrac{d}{dx}\left(3h(x)\right)+\tfrac{d}{dx}\left(x^2g(x)\right)&\quad\text{Apply the sum rule.}\\[4pt] &=&3\tfrac{d}{dx}\left(h(x)\right)+\left(\tfrac{d}{dx}\left(x^2\right)g(x)+\tfrac{d}{dx}\left(g(x)\right)x^2\right)&\quad\kern-5pt\begin{array}{l}\text{Apply the constant}\\[2pt] \text{multiple rule to}\\[2pt] \text{differentiate }3h(x)\text{ and}\\[2pt] \text{the product rule to}\\[2pt] \text{differentiate }x^2g(x).\\[7pt]\end{array}\\[4pt] &=&3h'(x)+2xg(x)+x^2g'(x)&\end{array}$$
 
 ### Example: Extending the Product Rule
 
@@ -450,7 +450,7 @@ For $k(x)=f(x)g(x)h(x),$ express $k'(x)$ in terms of $f(x),$ $g(x),$ $h(x),$ and
 
 We can think of the function $k(x)$ as the product of the function $f(x)g(x)$ and the function $h(x).$ That is, $k(x)=\left(f(x)g(x)\right)\cdot h(x).$ Thus,
 
-$$\begin{array}{rcll}k'(x)&=&\tfrac{d}{dx}\left(f(x)g(x)\right)\cdot h(x)+\tfrac{d}{dx}\left(h(x)\right)\cdot\left(f(x)g(x)\right)&\quad\text{Apply the product rule to the product of }f(x)g(x)\text{ and }h(x).\\[4pt] &=&\left(f'(x)g(x)+g'(x)f(x)\right)h(x)+h'(x)f(x)g(x)&\quad\text{Apply the product rule to }f(x)g(x).\\[4pt] &=&f'(x)g(x)h(x)+f(x)g'(x)h(x)+f(x)g(x)h'(x).&\quad\text{Simplify.}\end{array}$$
+$$\begin{array}{rcll}k'(x)&=&\tfrac{d}{dx}\left(f(x)g(x)\right)\cdot h(x)+\tfrac{d}{dx}\left(h(x)\right)\cdot\left(f(x)g(x)\right)&\enspace\kern-5pt\begin{array}{l}\text{Apply the product}\\[2pt] \text{rule to the product}\\[2pt] \text{of }f(x)g(x)\\[2pt] \text{and }h(x).\\[7pt]\end{array}\\[4pt] &=&\left(f'(x)g(x)+g'(x)f(x)\right)h(x)+h'(x)f(x)g(x)&\enspace\kern-5pt\begin{array}{l}\text{Apply the product}\\[2pt] \text{rule to }f(x)g(x).\\[7pt]\end{array}\\[4pt] &=&f'(x)g(x)h(x)+f(x)g'(x)h(x)+f(x)g(x)h'(x).&\enspace\text{Simplify.}\end{array}$$
 
 ### Example: Combining the Quotient Rule and the Product Rule
 
@@ -460,7 +460,7 @@ For $h(x)=\tfrac{2x^3k(x)}{3x+2},$ find $h'(x).$
 
 This procedure is typical for finding the derivative of a rational function.
 
-$$\begin{array}{rcll}h'(x)&=&\tfrac{\tfrac{d}{dx}\left(2x^3k(x)\right)\cdot(3x+2)-\tfrac{d}{dx}(3x+2)\cdot\left(2x^3k(x)\right)}{(3x+2)^2}&\quad\text{Apply the quotient rule.}\\[8pt] &=&\tfrac{\left(6x^2k(x)+k'(x)\cdot2x^3\right)(3x+2)-3\left(2x^3k(x)\right)}{(3x+2)^2}&\quad\text{Apply the product rule to find }\tfrac{d}{dx}\left(2x^3k(x)\right).\text{ Use }\tfrac{d}{dx}(3x+2)=3.\\[8pt] &=&\tfrac{-6x^3k(x)+18x^3k(x)+12x^2k(x)+6x^4k'(x)+4x^3k'(x)}{(3x+2)^2}&\quad\text{Simplify.}\\[8pt] &=&\tfrac{12k(x)\left(x^3+x^2\right)+2k'(x)\left(3x^4+2x^3\right)}{(3x+2)^2}&\end{array}$$
+$$\begin{array}{rcl}h'(x)&=&\cfrac{\tfrac{d}{dx}\left(2x^3k(x)\right)\cdot(3x+2)-\tfrac{d}{dx}(3x+2)\cdot\left(2x^3k(x)\right)}{(3x+2)^2}\\[4pt] &&\text{Apply the quotient rule.}\\[12pt] &=&\cfrac{\left(6x^2k(x)+k'(x)\cdot2x^3\right)(3x+2)-3\left(2x^3k(x)\right)}{(3x+2)^2}\\[4pt] &&\text{Apply the product rule to find }\tfrac{d}{dx}\bigl(2x^3k(x)\bigr).\text{ Use }\tfrac{d}{dx}(3x+2)=3.\\[12pt] &=&\cfrac{-6x^3k(x)+18x^3k(x)+12x^2k(x)+6x^4k'(x)+4x^3k'(x)}{(3x+2)^2}\\[4pt] &&\text{Simplify.}\\[12pt] &=&\cfrac{12k(x)\left(x^3+x^2\right)+2k'(x)\left(3x^4+2x^3\right)}{(3x+2)^2}\end{array}$$
 
 {{< fillin
   question="Find $\tfrac{d}{dx}\left(3f(x)-2g(x)\right).$"
@@ -815,4 +815,4 @@ The concentration of drug in the bloodstream is decreasing at a constant rate as
 
 ---
 
-<small>This section is adapted from [Calculus Volume 1, Section 3.3: Differentiation Rules](https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec on the source window, in one colour: the two graphs comparing $f(x)=x^2$ and $g(x)=3x^2$ with their derivatives are set as two figures under one caption, the horizontal tangent lines of the horizontal-tangent example are drawn as plain segments, the grandstands of the Student Project are drawn as rectangle outlines from the source art, and the exercise figure of $f$ and $g$ draws $f$ solid and $g$ dashed as the source does. The photograph of a grandstand that opens the Student Project is omitted, a stray line of asterisks after it is dropped, and cross-references to numbered figures are reworded to point to them in place. Each checkpoint is an interactive component. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped. The tangent-line checkpoint keeps the source’s instruction to use the point-slope form and adds a final step asking for the equation in the form $y=mx+b.$ Practice asks for each tangent line in the form $y=mx+b$; it asks only for $f'(a)$ in the exercises that also ask for a graph of the function and its tangent line, and does not ask for that graph or for the calculator graph of a tangent line. The exercises that read the table of values or the figure of $f$ and $g$ are asked as one multiple choice each, among the values a real mistake reaches and “undefined” or “does not exist,” as their instructions allow; the antibiotic exercise asks two of its four rates and gives the description as one multiple choice among complete descriptions; and the rounding of the antibiotic and gravitation values is stated in each stem. The quotient-rule checkpoint’s answer, which the source labels $k'(x)$ for the function $h,$ is labeled $h'(x).$</small>
+<small>This section is adapted from [Calculus Volume 1, Section 3.3: Differentiation Rules](https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec on the source window, in one color: the two graphs comparing $f(x)=x^2$ and $g(x)=3x^2$ with their derivatives are set as two figures under one caption, the horizontal tangent lines of the horizontal-tangent example are drawn as plain segments, the grandstands of the Student Project are drawn as rectangle outlines from the source art, and the exercise figure of $f$ and $g$ draws $f$ solid and $g$ dashed as the source does. The photograph of a grandstand that opens the Student Project is omitted, a stray line of asterisks after it is dropped, and cross-references to numbered figures are reworded to point to them in place. Each checkpoint is an interactive component. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped. The tangent-line checkpoint keeps the source’s instruction to use the point-slope form and adds a final step asking for the equation in the form $y=mx+b.$ Practice asks for each tangent line in the form $y=mx+b$; it asks only for $f'(a)$ in the exercises that also ask for a graph of the function and its tangent line, and does not ask for that graph or for the calculator graph of a tangent line. The exercises that read the table of values or the figure of $f$ and $g$ are asked as one multiple choice each, among the values a real mistake reaches and “undefined” or “does not exist,” as their instructions allow; the antibiotic exercise asks two of its four rates and gives the description as one multiple choice among complete descriptions; and the rounding of the antibiotic and gravitation values is stated in each stem. The quotient-rule checkpoint’s answer, which the source labels $k'(x)$ for the function $h,$ is labeled $h'(x).$</small>

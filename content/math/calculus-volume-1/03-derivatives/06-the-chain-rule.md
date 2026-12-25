@@ -41,7 +41,7 @@ $$\lim\limits_{x\to a}\tfrac{x^3-a^3}{x-a}=\tfrac{d}{dx}(x^3)_{x=a}=3a^2.$$
 
 However, it might be a little more challenging to recognize that the first term is also a derivative. We can see this by letting $u=x^3$ and observing that as $x\to a,$ $u\to a^3{:}$
 
-$$\begin{array}{rcl}\lim\limits_{x\to a}\tfrac{\sin(x^3)-\sin(a^3)}{x^3-a^3}&=&\lim\limits_{u\to a^3}\tfrac{\sin u-\sin(a^3)}{u-a^3}\\[8pt] &=&\tfrac{d}{du}(\sin u)_{u=a^3}\\[4pt] &=&\cos(a^3).\end{array}$$
+$$\begin{array}{rcl}\lim\limits_{x\to a}\tfrac{\sin(x^3)-\sin(a^3)}{x^3-a^3}&=&\lim\limits_{u\to a^3}\tfrac{\sin u-\sin(a^3)}{u-a^3}\\[8pt] &=&\tfrac{d}{du}(\sin u)_{u=a^3}\\[10pt] &=&\cos(a^3).\end{array}$$
 
 Thus, $h'(a)=\cos(a^3)\cdot3a^2.$
 
@@ -85,9 +85,9 @@ $$h'(x)=n(g(x))^{n-1}g'(x)$$
 {{< callout type="info" >}}
 **Rule: Power Rule for Composition of Functions.** For all values of $x$ for which the derivative is defined, if
 
-$$h(x)=(g(x))^n.$$
+$$h(x)=(g(x))^n,$$
 
-Then
+then
 
 $$h'(x)=n(g(x))^{n-1}g'(x).$$
 {{< /callout >}}
@@ -203,7 +203,7 @@ At this point we provide a list of derivative formulas that may be obtained by a
 {{< callout type="info" >}}
 **Using the Chain Rule with Trigonometric Functions.** For all values of $x$ for which the derivative is defined,
 
-$$\begin{array}{rclcrcl}\tfrac{d}{dx}(\sin(g(x)))&=&\cos(g(x))g'(x)&\qquad&\tfrac{d}{dx}\sin u&=&\cos u\tfrac{du}{dx}\\[6pt] \tfrac{d}{dx}(\cos(g(x)))&=&-\sin(g(x))g'(x)&\qquad&\tfrac{d}{dx}\cos u&=&-\sin u\tfrac{du}{dx}\\[6pt] \tfrac{d}{dx}(\tan(g(x)))&=&\sec^2(g(x))g'(x)&\qquad&\tfrac{d}{dx}\tan u&=&\sec^2u\tfrac{du}{dx}\\[6pt] \tfrac{d}{dx}(\cot(g(x)))&=&-\csc^2(g(x))g'(x)&\qquad&\tfrac{d}{dx}\cot u&=&-\csc^2u\tfrac{du}{dx}\\[6pt] \tfrac{d}{dx}(\sec(g(x)))&=&\sec(g(x))\tan(g(x))g'(x)&\qquad&\tfrac{d}{dx}\sec u&=&\sec u\tan u\tfrac{du}{dx}\\[6pt] \tfrac{d}{dx}(\csc(g(x)))&=&-\csc(g(x))\cot(g(x))g'(x)&\qquad&\tfrac{d}{dx}\csc u&=&-\csc u\cot u\tfrac{du}{dx}.\end{array}$$
+$$\begin{aligned}\tfrac{d}{dx}(\sin(g(x)))&=\cos(g(x))g'(x)&\quad \tfrac{d}{dx}\sin u&=\cos u\tfrac{du}{dx}\\[6pt] \tfrac{d}{dx}(\cos(g(x)))&=-\sin(g(x))g'(x)&\quad \tfrac{d}{dx}\cos u&=-\sin u\tfrac{du}{dx}\\[6pt] \tfrac{d}{dx}(\tan(g(x)))&=\sec^2(g(x))g'(x)&\quad \tfrac{d}{dx}\tan u&=\sec^2u\tfrac{du}{dx}\\[6pt] \tfrac{d}{dx}(\cot(g(x)))&=-\csc^2(g(x))g'(x)&\quad \tfrac{d}{dx}\cot u&=-\csc^2u\tfrac{du}{dx}\\[6pt] \tfrac{d}{dx}(\sec(g(x)))&=\sec(g(x))\tan(g(x))g'(x)&\quad \tfrac{d}{dx}\sec u&=\sec u\tan u\tfrac{du}{dx}\\[6pt] \tfrac{d}{dx}(\csc(g(x)))&=-\csc(g(x))\cot(g(x))g'(x)&\quad \tfrac{d}{dx}\csc u&=-\csc u\cot u\tfrac{du}{dx}.\end{aligned}$$
 {{< /callout >}}
 
 ### Example: Combining the Chain Rule with the Product Rule
@@ -214,7 +214,7 @@ Find the derivative of $h(x)=(2x+1)^5(3x-2)^7.$
 
 First apply the product rule, then apply the chain rule to each term of the product.
 
-$$\begin{array}{rcll}h'(x)&=&\tfrac{d}{dx}((2x+1)^5)\cdot(3x-2)^7+\tfrac{d}{dx}((3x-2)^7)\cdot(2x+1)^5&\quad\text{Apply the product rule.}\\[4pt] &=&5(2x+1)^4\cdot2\cdot(3x-2)^7+7(3x-2)^6\cdot3\cdot(2x+1)^5&\quad\text{Apply the chain rule.}\\[4pt] &=&10(2x+1)^4(3x-2)^7+21(3x-2)^6(2x+1)^5&\quad\text{Simplify.}\\[4pt] &=&(2x+1)^4(3x-2)^6(10(3x-2)+21(2x+1))&\quad\text{Factor out }(2x+1)^4(3x-2)^6.\\[4pt] &=&(2x+1)^4(3x-2)^6(72x+1)&\quad\text{Simplify.}\end{array}$$
+$$\begin{array}{rcll}h'(x)&=&\tfrac{d}{dx}((2x+1)^5)\cdot(3x-2)^7+\tfrac{d}{dx}((3x-2)^7)\cdot(2x+1)^5&\quad\kern-5pt\begin{array}{l}\text{Apply the}\\[2pt] \text{product rule.}\\[7pt]\end{array}\\[8pt] &=&5(2x+1)^4\cdot2\cdot(3x-2)^7+7(3x-2)^6\cdot3\cdot(2x+1)^5&\quad\kern-5pt\begin{array}{l}\text{Apply the}\\[2pt] \text{chain rule.}\\[7pt]\end{array}\\[8pt] &=&10(2x+1)^4(3x-2)^7+21(3x-2)^6(2x+1)^5&\quad\text{Simplify.}\\[8pt] &=&(2x+1)^4(3x-2)^6(10(3x-2)+21(2x+1))&\quad\kern-5pt\begin{array}{l}\text{Factor out}\\[2pt] (2x+1)^4\text{ and}\\[2pt] (3x-2)^6.\\[7pt]\end{array}\\[8pt] &=&(2x+1)^4(3x-2)^6(72x+1)&\quad\text{Simplify.}\end{array}$$
 
 {{< fillin
   question="Find the derivative of $h(x)=\tfrac{x}{(2x+3)^3}.$"
@@ -265,7 +265,7 @@ $$k(x)=(\cos(7x^2+1))^4.$$
 
 Then apply the power rule several times.
 
-$$\begin{array}{rcll}k'(x)&=&4(\cos(7x^2+1))^3\left(\tfrac{d}{dx}\cos(7x^2+1)\right)&\quad\text{Apply the chain rule.}\\[4pt] &=&4(\cos(7x^2+1))^3(-\sin(7x^2+1))\left(\tfrac{d}{dx}(7x^2+1)\right)&\quad\text{Apply the chain rule.}\\[4pt] &=&4(\cos(7x^2+1))^3(-\sin(7x^2+1))(14x)&\quad\text{Apply the chain rule.}\\[4pt] &=&-56x\sin(7x^2+1)\cos^3(7x^2+1)&\quad\text{Simplify.}\end{array}$$
+$$\begin{array}{rcll}k'(x)&=&4(\cos(7x^2+1))^3\left(\tfrac{d}{dx}\cos(7x^2+1)\right)&\enspace\text{Apply the chain rule.}\\[4pt] &=&4(\cos(7x^2+1))^3(-\sin(7x^2+1))\left(\tfrac{d}{dx}(7x^2+1)\right)&\enspace\text{Apply the chain rule.}\\[4pt] &=&4(\cos(7x^2+1))^3(-\sin(7x^2+1))(14x)&\enspace\text{Apply the chain rule.}\\[4pt] &=&-56x\sin(7x^2+1)\cos^3(7x^2+1)&\enspace\text{Simplify.}\end{array}$$
 
 {{< fillin
   question="Find the derivative of $h(x)=\sin^6(x^3).$"
@@ -679,4 +679,4 @@ $g(x)=\sin x$
 
 ---
 
-<small>This section is adapted from [Calculus Volume 1, Section 3.6: The Chain Rule](https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Equation numbers are dropped, and cross-references to numbered examples and equations are reworded to name them in place; the hint of the checkpoint on $h'(2),$ which points to the velocity example, is pointed to the example on functional values. Misplaced and unbalanced parentheses are corrected, and the redundant pair in $f((g(x)))$ dropped, in three formulas for a composition of three functions: the two steps that derive the rule, $k'(x)=\tfrac{d}{dx}(h(f(g(x))))=h'(f(g(x)))\cdot\tfrac{d}{dx}f(g(x))$ and $k'(x)=h'(f(g(x)))f'(g(x))g'(x),$ and the last key concept. A period after $-\sin x$ in the solution of the general cosine example is corrected to a comma. Each checkpoint is an interactive component. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped: the tangent-line exercise asks for the equation and not the calculator graph; each decomposition exercise asks for the decomposition as a choice among decompositions and then for $\tfrac{dy}{dx}$; the Leibniz-notation exercise asks for $\tfrac{dy}{dx}$ in terms of $x;$ the horizontal-tangent exercise asks for both $x$-coordinates; the multipart exercises ask for each part separately, with their references to earlier parts reworded, the cost exercise asking for its rate in dollars per week in place of “Include units with the answer”, the snowball exercise asking for the rate in terms of $r$ and $t$ and then for the exact rate, and the train exercise asking for exact values and then whether the train is speeding up or slowing down; and the tide exercise asks for its rate rounded to the nearest tenth. The objectives on combining the chain rule with the product and quotient rules and on the proof of the chain rule, which no exercise with a printed answer serves, each take two items written from the section’s text.</small>
+<small>This section is adapted from [Calculus Volume 1, Section 3.6: The Chain Rule](https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Equation numbers are dropped, and cross-references to numbered examples and equations are reworded to name them in place; the hint of the checkpoint on $h'(2),$ which points to the velocity example, is pointed to the example on functional values. Misplaced and unbalanced parentheses are corrected, and the redundant pair in $f((g(x)))$ dropped, in three formulas for a composition of three functions: the two steps that derive the rule, $k'(x)=\tfrac{d}{dx}(h(f(g(x))))=h'(f(g(x)))\cdot\tfrac{d}{dx}f(g(x))$ and $k'(x)=h'(f(g(x)))f'(g(x))g'(x),$ and the last key concept. A period after $-\sin x$ in the solution of the general cosine example is corrected to a comma, and so is the period that breaks the sentence of the power rule for composition of functions in two. Each checkpoint is an interactive component. Selected end-of-section exercises are adapted into interactive practice, and the [T] technology marker is dropped: the tangent-line exercise asks for the equation and not the calculator graph; each decomposition exercise asks for the decomposition as a choice among decompositions and then for $\tfrac{dy}{dx}$; the Leibniz-notation exercise asks for $\tfrac{dy}{dx}$ in terms of $x;$ the horizontal-tangent exercise asks for both $x$-coordinates; the multipart exercises ask for each part separately, with their references to earlier parts reworded, the cost exercise asking for its rate in dollars per week in place of “Include units with the answer”, the snowball exercise asking for the rate in terms of $r$ and $t$ and then for the exact rate, and the train exercise asking for exact values and then whether the train is speeding up or slowing down; and the tide exercise asks for its rate rounded to the nearest tenth. The objectives on combining the chain rule with the product and quotient rules and on the proof of the chain rule, which no exercise with a printed answer serves, each take two items written from the section’s text.</small>

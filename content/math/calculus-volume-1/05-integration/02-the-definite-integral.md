@@ -31,25 +31,25 @@ However, this definition came with restrictions. We required $f(x)$ to be contin
 The definite integral generalizes the concept of the area under a curve. We lift the requirements that $f(x)$ be continuous and nonnegative, and define the definite integral as follows.
 
 {{< callout type="info" >}}
-**Definition.** If $f(x)$ is a function defined on an interval $[a,b],$ the **definite integral** of *f* from *a* to *b* is given by
+**Definition.** If $f(x)$ is a function defined on an interval $[a,b],$ the **definite integral** of $f$ from $a$ to $b$ is given by
 
 $$\int_{a}^{b}f(x)\,dx=\lim\limits_{n\to\infty}\sum_{i=1}^{n}f(x_i^*)\Delta x,$$
 
 provided the limit exists. If this limit exists, the function $f(x)$ is said to be integrable on $[a,b],$ or is an **integrable function**.
 {{< /callout >}}
 
-The integral symbol in the previous definition should look familiar. We have seen similar notation in the chapter on Applications of Derivatives, where we used the indefinite integral symbol (without the *a* and *b* above and below) to represent an antiderivative. Although the notation for indefinite integrals may look similar to the notation for a definite integral, they are not the same. A definite integral is a number. An indefinite integral is a family of functions. Later in this chapter we examine how these concepts are related. However, close attention should always be paid to notation so we know whether we’re working with a definite integral or an indefinite integral.
+The integral symbol in the previous definition should look familiar. We have seen similar notation in the chapter on [Applications of Derivatives](/math/calculus-volume-1/04-applications-of-derivatives/), where we used the indefinite integral symbol (without the $a$ and $b$ above and below) to represent an antiderivative. Although the notation for indefinite integrals may look similar to the notation for a definite integral, they are not the same. A definite integral is a number. An indefinite integral is a family of functions. Later in this chapter we examine how these concepts are related. However, close attention should always be paid to notation so we know whether we’re working with a definite integral or an indefinite integral.
 
-Integral notation goes back to the late seventeenth century and is one of the contributions of Gottfried Wilhelm Leibniz, who is often considered to be the codiscoverer of calculus, along with Isaac Newton. The integration symbol $\int$ is an elongated S, suggesting sigma or summation. On a definite integral, above and below the summation symbol are the boundaries of the interval, $[a,b].$ The numbers *a* and *b* are *x*-values and are called the **limits of integration**; specifically, *a* is the lower limit and *b* is the upper limit. To clarify, we are using the word *limit* in two different ways in the context of the definite integral. First, we talk about the limit of a sum as $n\to\infty.$ Second, the boundaries of the region are called the *limits of integration*.
+Integral notation goes back to the late seventeenth century and is one of the contributions of Gottfried Wilhelm Leibniz, who is often considered to be the codiscoverer of calculus, along with Isaac Newton. The integration symbol $\int$ is an elongated S, suggesting sigma or summation. On a definite integral, above and below the integral symbol are the boundaries of the interval, $[a,b].$ The numbers $a$ and $b$ are $x$-values and are called the **limits of integration**; specifically, $a$ is the lower limit and $b$ is the upper limit. To clarify, we are using the word *limit* in two different ways in the context of the definite integral. First, we talk about the limit of a sum as $n\to\infty.$ Second, the boundaries of the region are called the *limits of integration*.
 
-We call the function $f(x)$ the **integrand**, and the *dx* indicates that $f(x)$ is a function with respect to *x*, called the **variable of integration**. Note that, like the index in a sum, the variable of integration is a dummy variable, and has no impact on the computation of the integral. We could use any variable we like as the variable of integration:
+We call the function $f(x)$ the **integrand**, and the $dx$ indicates that $f(x)$ is a function with respect to $x,$ called the **variable of integration**. Note that, like the index in a sum, the variable of integration is a dummy variable, and has no impact on the computation of the integral. We could use any variable we like as the variable of integration:
 
 $$\int_{a}^{b}f(x)\,dx=\int_{a}^{b}f(t)\,dt=\int_{a}^{b}f(u)\,du$$
 
 Previously, we discussed the fact that if $f(x)$ is continuous on $[a,b],$ then the limit $\lim_{n\to\infty}\sum_{i=1}^{n}f(x_i^*)\Delta x$ exists and is unique. This leads to the following theorem, which we state without proof.
 
 {{< callout type="info" >}}
-**Continuous Functions Are Integrable.** If $f(x)$ is continuous on $[a,b],$ then *f* is integrable on $[a,b].$
+**Continuous Functions Are Integrable.** If $f(x)$ is continuous on $[a,b],$ then $f$ is integrable on $[a,b].$
 {{< /callout >}}
 
 Functions that are not continuous on $[a,b]$ may still be integrable, depending on the nature of the discontinuities. For example, functions continuous on a closed interval, apart from a finite number of jump discontinuities, are integrable.
@@ -66,7 +66,7 @@ We first want to set up a Riemann sum. Based on the limits of integration, we ha
 
 $$\Delta x=\tfrac{b-a}{n}=\tfrac{2}{n}.$$
 
-Since we are using a right-endpoint approximation to generate Riemann sums, for each *i*, we need to calculate the function value at the right endpoint of the interval $[x_{i-1},x_i].$ The right endpoint of the interval is $x_i,$ and since *P* is a regular partition,
+Since we are using a right-endpoint approximation to generate Riemann sums, for each $i,$ we need to calculate the function value at the right endpoint of the interval $[x_{i-1},x_i].$ The right endpoint of the interval is $x_i,$ and since $P$ is a regular partition,
 
 $$x_i=x_0+i\Delta x=0+i\left[\tfrac{2}{n}\right]=\tfrac{2i}{n}.$$
 
@@ -84,7 +84,7 @@ $$\begin{aligned}\sum_{i=1}^{n}f(x_i)\Delta x&=\tfrac{8}{n^3}\sum_{i=1}^{n}i^2\\
 
 Now, to calculate the definite integral, we need to take the limit as $n\to\infty.$ We get
 
-$$\begin{aligned}\int_{0}^{2}x^2\,dx&=\lim\limits_{n\to\infty}\sum_{i=1}^{n}f(x_i)\Delta x\\[4pt]&=\lim\limits_{n\to\infty}\left(\tfrac{8}{3}+\tfrac{4}{n}+\tfrac{8}{6n^2}\right)\\[4pt]&=\lim\limits_{n\to\infty}\left(\tfrac{8}{3}\right)+\lim\limits_{n\to\infty}\left(\tfrac{4}{n}\right)+\lim\limits_{n\to\infty}\left(\tfrac{8}{6n^2}\right)\\[4pt]&=\tfrac{8}{3}+0+0=\tfrac{8}{3}.\end{aligned}$$
+$$\begin{aligned}\int_{0}^{2}x^2\,dx&=\lim\limits_{n\to\infty}\sum_{i=1}^{n}f(x_i)\Delta x\\[10pt]&=\lim\limits_{n\to\infty}\left(\tfrac{8}{3}+\tfrac{4}{n}+\tfrac{8}{6n^2}\right)\\[10pt]&=\lim\limits_{n\to\infty}\left(\tfrac{8}{3}\right)+\lim\limits_{n\to\infty}\left(\tfrac{4}{n}\right)+\lim\limits_{n\to\infty}\left(\tfrac{8}{6n^2}\right)\\[10pt]&=\tfrac{8}{3}+0+0=\tfrac{8}{3}.\end{aligned}$$
 
 {{< fillin
   question="Use the definition of the definite integral to evaluate $\int_{0}^{3}(2x-1)\,dx.$ Use a right-endpoint approximation to generate the Riemann sum."
@@ -96,7 +96,7 @@ $$\begin{aligned}\int_{0}^{2}x^2\,dx&=\lim\limits_{n\to\infty}\sum_{i=1}^{n}f(x_
 
 ## Evaluating Definite Integrals
 
-Evaluating definite integrals this way can be quite tedious because of the complexity of the calculations. Later in this chapter we develop techniques for evaluating definite integrals *without* taking limits of Riemann sums. However, for now, we can rely on the fact that definite integrals represent the area under the curve, and we can evaluate definite integrals by using geometric formulas to calculate that area. We do this to confirm that definite integrals do, indeed, represent areas, so we can then discuss what to do in the case of a curve of a function dropping below the *x*-axis.
+Evaluating definite integrals this way can be quite tedious because of the complexity of the calculations. Later in this chapter we develop techniques for evaluating definite integrals *without* taking limits of Riemann sums. However, for now, we can rely on the fact that definite integrals represent the area under the curve, and we can evaluate definite integrals by using geometric formulas to calculate that area. We do this to confirm that definite integrals do, indeed, represent areas, so we can then discuss what to do in the case of a curve of a function dropping below the $x$-axis.
 
 ### Example: Using Geometric Formulas to Calculate Definite Integrals
 
@@ -110,10 +110,10 @@ $$\int_{3}^{6}\sqrt{9-(x-3)^2}\,dx,$$
 
 we want to find the area under the curve over the interval $[3,6].$ The formula for the area of a circle is $A=\pi r^2.$ The area of a semicircle is just one-half the area of a circle, or $A=\left(\tfrac{1}{2}\right)\pi r^2.$ The shaded area in the graph below covers one-half of the semicircle, or $A=\left(\tfrac{1}{4}\right)\pi r^2.$ Thus,
 
-$$\begin{aligned}\int_{3}^{6}\sqrt{9-(x-3)^2}&=\tfrac{1}{4}\pi(3)^2\\[4pt]&=\tfrac{9}{4}\pi\\[4pt]&\approx7.069.\end{aligned}$$
+$$\begin{aligned}\int_{3}^{6}\sqrt{9-(x-3)^2}\,dx&=\tfrac{1}{4}\pi(3)^2\\[4pt]&=\tfrac{9}{4}\pi\\[4pt]&\approx7.069.\end{aligned}$$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = √(9 − (x − 3)²): the upper half of the circle of radius 3 centred at (3, 0), rising from (0, 0) to its top at (3, 3) and falling to (6, 0). The region under the curve and above the x-axis from x = 3 to x = 6, a quarter of the circle, is shaded.","xMin":-0.6,"xMax":6.9,"yMin":-0.6,"yMax":3.9,"unit":40,"grid":false,"tickLabels":true,"xTickStep":3,"yTickStep":3,"circles":[{"at":[3,0],"r":3,"from":0,"to":180}],"areas":[{"top":{"circle":{"at":[3,0],"r":3,"arc":"upper"}},"from":3,"to":6}],"texts":[{"at":[1.9,3.5],"text":"f(x) = √(9 − (x − 3)²)","italic":true}]}
+{"ariaLabel":"The graph of f(x) = √(9 − (x − 3)²): the upper half of the circle of radius 3 centered at (3, 0), rising from (0, 0) to its top at (3, 3) and falling to (6, 0). The region under the curve and above the x-axis from x = 3 to x = 6, a quarter of the circle, is shaded.","xMin":-0.6,"xMax":6.9,"yMin":-0.6,"yMax":3.9,"unit":40,"grid":false,"tickLabels":true,"xTickStep":3,"yTickStep":3,"circles":[{"at":[3,0],"r":3,"from":0,"to":180}],"areas":[{"top":{"circle":{"at":[3,0],"r":3,"arc":"upper"}},"from":3,"to":6}],"texts":[{"at":[1.9,3.5],"text":"f(x) = √(9 − (x − 3)²)","italic":true}]}
 {{< /apfigure >}}
 
 *The value of the integral of the function $f(x)$ over the interval $[3,6]$ is the area of the shaded region.*
@@ -132,41 +132,41 @@ When we defined the definite integral, we lifted the requirement that $f(x)$ be 
 
 ## Net Signed Area
 
-Let us return to the Riemann sum. Consider, for example, the function $f(x)=2-2x^2$ (shown in the graph below) on the interval $[0,2].$ Use $n=8$ and choose $\{x_i^*\}$ as the left endpoint of each interval. Construct a rectangle on each subinterval of height $f(x_i^*)$ and width Δ*x*. When $f(x_i^*)$ is positive, the product $f(x_i^*)\Delta x$ represents the area of the rectangle, as before. When $f(x_i^*)$ is negative, however, the product $f(x_i^*)\Delta x$ represents the *negative* of the area of the rectangle. The Riemann sum then becomes
+Let us return to the Riemann sum. Consider, for example, the function $f(x)=2-2x^2$ (shown in the graph below) on the interval $[0,2].$ Use $n=8$ and choose $\{x_i^*\}$ as the left endpoint of each interval. Construct a rectangle on each subinterval of height $f(x_i^*)$ and width $\Delta x.$ When $f(x_i^*)$ is positive, the product $f(x_i^*)\Delta x$ represents the area of the rectangle, as before. When $f(x_i^*)$ is negative, however, the product $f(x_i^*)\Delta x$ represents the *negative* of the area of the rectangle. The Riemann sum then becomes
 
-$$\sum_{i=1}^{8}f(x_i^*)\Delta x=(\text{Area of rectangles above the }x\text{-axis})-(\text{Area of rectangles below the }x\text{-axis})$$
+$$\begin{aligned}\sum_{i=1}^{8}f(x_i^*)\Delta x={}&(\text{Area of rectangles above the }x\text{-axis})\\&-(\text{Area of rectangles below the }x\text{-axis})\end{aligned}$$
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = 2 − 2x², a downward-opening parabola with vertex (0, 2), from (−1, 0) through (1, 0) down to (2, −6). Eight rectangles of width 0.25 stand on [0, 2], each as tall as the curve at its left endpoint: heights 2, 1.875, 1.5 and 0.875 above the x-axis on [0, 1], a rectangle of height 0 at x = 1, and depths 1.125, 2.5 and 4.125 below the x-axis on [1.25, 2].","xMin":-1.5,"xMax":2.5,"yMin":-6.6,"yMax":2.7,"xUnit":70,"yUnit":28,"grid":false,"tickLabels":true,"xTickStep":1,"yTickStep":2,"yTickOffset":19,"quadratics":[{"a":-2,"b":0,"c":2,"from":-1,"to":2,"arrows":false}],"areas":[{"top":2,"from":0,"to":0.25},{"top":1.875,"from":0.25,"to":0.5},{"top":1.5,"from":0.5,"to":0.75},{"top":0.875,"from":0.75,"to":1},{"top":-1.125,"from":1.25,"to":1.5},{"top":-2.5,"from":1.5,"to":1.75},{"top":-4.125,"from":1.75,"to":2}],"polylines":[{"through":[[0,0],[0,2],[0.25,2],[0.25,0]]},{"through":[[0.25,1.875],[0.5,1.875],[0.5,0]]},{"through":[[0.5,1.5],[0.75,1.5],[0.75,0]]},{"through":[[0.75,0.875],[1,0.875],[1,0]]},{"through":[[1.25,0],[1.25,-1.125],[1.5,-1.125],[1.5,0]]},{"through":[[1.5,-2.5],[1.75,-2.5],[1.75,0]]},{"through":[[1.75,-4.125],[2,-4.125],[2,0]]}]}
+{"ariaLabel":"The graph of f(x) = 2 − 2x², a downward-opening parabola with vertex (0, 2), from (−1, 0) through (1, 0) down to (2, −6). Eight rectangles of width 0.25 stand on [0, 2], each as tall as the curve at its left endpoint: heights 2, 1.875, 1.5 and 0.875 above the x-axis on [0, 1], a rectangle of height 0 at x = 1, and depths 1.125, 2.5 and 4.125 below the x-axis on [1.25, 2].","xMin":-1.5,"xMax":2.5,"yMin":-6.6,"yMax":2.7,"xUnit":70,"yUnit":28,"grid":false,"tickLabels":true,"xTickStep":1,"xTickSides":[{"at":1,"side":"sw"}],"yTickStep":2,"yTickSides":[{"at":2,"side":"nw"}],"quadratics":[{"a":-2,"b":0,"c":2,"from":-1,"to":2,"arrows":false}],"areas":[{"top":2,"from":0,"to":0.25},{"top":1.875,"from":0.25,"to":0.5},{"top":1.5,"from":0.5,"to":0.75},{"top":0.875,"from":0.75,"to":1},{"top":-1.125,"from":1.25,"to":1.5},{"top":-2.5,"from":1.5,"to":1.75},{"top":-4.125,"from":1.75,"to":2}],"polylines":[{"through":[[0,0],[0,2],[0.25,2],[0.25,0]]},{"through":[[0.25,1.875],[0.5,1.875],[0.5,0]]},{"through":[[0.5,1.5],[0.75,1.5],[0.75,0]]},{"through":[[0.75,0.875],[1,0.875],[1,0]]},{"through":[[1.25,0],[1.25,-1.125],[1.5,-1.125],[1.5,0]]},{"through":[[1.5,0],[1.5,-2.5],[1.75,-2.5],[1.75,0]]},{"through":[[1.75,0],[1.75,-4.125],[2,-4.125],[2,0]]}]}
 {{< /apfigure >}}
 
-*For a function that is partly negative, the Riemann sum is the area of the rectangles above the x-axis less the area of the rectangles below the x-axis.*
+*For a function that is partly negative, the Riemann sum is the area of the rectangles above the $x$-axis less the area of the rectangles below the $x$-axis.*
 
-Taking the limit as $n\to\infty,$ the Riemann sum approaches the area between the curve above the *x*-axis and the *x*-axis, less the area between the curve below the *x*-axis and the *x*-axis, as shown in the graph below. Then,
+Taking the limit as $n\to\infty,$ the Riemann sum approaches the area between the curve above the $x$-axis and the $x$-axis, less the area between the curve below the $x$-axis and the $x$-axis, as shown in the graph below. Then,
 
-$$\begin{aligned}\int_{0}^{2}f(x)\,dx&=\lim\limits_{n\to\infty}\sum_{i=1}^{n}f(c_i)\Delta x\\[4pt]&=A_1-A_2.\end{aligned}$$
+$$\begin{aligned}\int_{0}^{2}f(x)\,dx&=\lim\limits_{n\to\infty}\sum_{i=1}^{n}f(x_i^*)\Delta x\\[4pt]&=A_1-A_2.\end{aligned}$$
 
 The quantity $A_1-A_2$ is called the **net signed area**.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of f(x) = 2 − 2x², a downward-opening parabola with vertex (0, 2) and x-intercepts −1 and 1, drawn from (−2, −6) to (2, −6). The region under the curve and above the x-axis from x = 0 to x = 1 is shaded and labeled A₁; the region above the curve and below the x-axis from x = 1 to x = 2 is shaded and labeled A₂, bounded on the right by a vertical segment at x = 2.","xMin":-2.6,"xMax":2.6,"yMin":-6.6,"yMax":2.7,"xUnit":55,"yUnit":26,"grid":false,"tickLabels":true,"xTickStep":1,"yTickStep":1,"yTickOffset":19,"quadratics":[{"a":-2,"b":0,"c":2,"from":-2,"to":2,"arrows":false}],"areas":[{"top":{"quadratic":{"a":-2,"b":0,"c":2}},"from":0,"to":1},{"top":{"quadratic":{"a":-2,"b":0,"c":2}},"from":1,"to":2}],"segments":[{"from":[2,-6],"to":[2,0]}],"texts":[{"at":[0.35,0.55],"text":"A₁","italic":true},{"at":[1.6,-1.1],"text":"A₂","italic":true}]}
+{"ariaLabel":"The graph of f(x) = 2 − 2x², a downward-opening parabola with vertex (0, 2) and x-intercepts −1 and 1, drawn from (−2, −6) to (2, −6). The region under the curve and above the x-axis from x = 0 to x = 1 is shaded and labeled A₁; the region above the curve and below the x-axis from x = 1 to x = 2 is shaded and labeled A₂, bounded on the right by a vertical segment at x = 2.","xMin":-2.6,"xMax":2.6,"yMin":-6.6,"yMax":2.7,"xUnit":55,"yUnit":26,"grid":false,"tickLabels":true,"xTickStep":1,"xTickSides":[{"at":-1,"side":"nw"},{"at":1,"side":"sw"}],"yTickStep":1,"yTickSides":[{"at":2,"side":"nw"}],"quadratics":[{"a":-2,"b":0,"c":2,"from":-2,"to":2,"arrows":false}],"areas":[{"top":{"quadratic":{"a":-2,"b":0,"c":2}},"from":0,"to":1},{"top":{"quadratic":{"a":-2,"b":0,"c":2}},"from":1,"to":2}],"segments":[{"from":[2,-6],"to":[2,0]}],"texts":[{"at":[0.35,0.55],"text":"A₁","italic":true},{"at":[1.6,-1.1],"text":"A₂","italic":true}]}
 {{< /apfigure >}}
 
-*In the limit, the definite integral equals area A₁ less area A₂, or the net signed area.*
+*In the limit, the definite integral equals area $A_1$ less area $A_2,$ or the net signed area.*
 
-Notice that net signed area can be positive, negative, or zero. If the area above the *x*-axis is larger, the net signed area is positive. If the area below the *x*-axis is larger, the net signed area is negative. If the areas above and below the *x*-axis are equal, the net signed area is zero.
+Notice that net signed area can be positive, negative, or zero. If the area above the $x$-axis is larger, the net signed area is positive. If the area below the $x$-axis is larger, the net signed area is negative. If the areas above and below the $x$-axis are equal, the net signed area is zero.
 
 ### Example: Finding the Net Signed Area
 
-Find the net signed area between the curve of the function $f(x)=2x$ and the *x*-axis over the interval $[-3,3].$
+Find the net signed area between the curve of the function $f(x)=2x$ and the $x$-axis over the interval $[-3,3].$
 
 **Solution**
 
-The function produces a straight line that forms two triangles: one from $x=-3$ to $x=0$ and the other from $x=0$ to $x=3$ (see the graph below). Using the geometric formula for the area of a triangle, $A=\tfrac{1}{2}bh,$ the area of triangle *A*₁, above the axis, is
+The function produces a straight line that forms two triangles: one from $x=-3$ to $x=0$ and the other from $x=0$ to $x=3$ (see the graph below). Using the geometric formula for the area of a triangle, $A=\tfrac{1}{2}bh,$ the area of triangle $A_1,$ above the axis, is
 
 $$A_1=\tfrac{1}{2}3(6)=9,$$
 
-where 3 is the base and $2(3)=6$ is the height. The area of triangle *A*₂, below the axis, is
+where 3 is the base and $2(3)=6$ is the height. The area of triangle $A_2,$ below the axis, is
 
 $$A_2=\tfrac{1}{2}(3)(6)=9,$$
 
@@ -178,11 +178,11 @@ $$\int_{-3}^{3}2x\,dx=A_1-A_2=9-9=0.$$
 {"ariaLabel":"The line y = 2x through the origin, drawn from (−4.4, −8.8) to (4.4, 8.8). The triangle between the line and the x-axis from x = 0 to x = 3, above the axis with its right side the vertical segment from (3, 0) to (3, 6), is shaded and labeled A₁; the triangle from x = −3 to x = 0, below the axis with its left side the vertical segment from (−3, −6) to (−3, 0), is shaded and labeled A₂ by a leader line.","xMin":-7,"xMax":7,"yMin":-9.5,"yMax":9.5,"unit":14,"grid":false,"tickLabels":true,"xTickStep":3,"yTickStep":3,"yBareTicks":[-9,9],"segments":[{"from":[-4.4,-8.8],"to":[4.4,8.8]},{"from":[3,0],"to":[3,6]},{"from":[-3,-6],"to":[-3,0]},{"from":[-3.9,-3.4],"to":[-1.9,-1.9]}],"areas":[{"top":{"line":{"slope":2,"intercept":0}},"from":-3,"to":0},{"top":{"line":{"slope":2,"intercept":0}},"from":0,"to":3}],"texts":[{"at":[1.61,1.4],"text":"A₁","italic":true},{"at":[-4.7,-3.9],"text":"A₂","italic":true}]}
 {{< /apfigure >}}
 
-*The area above the curve and below the x-axis equals the area below the curve and above the x-axis.*
+*The area above the curve and below the $x$-axis equals the area below the curve and above the $x$-axis.*
 
 **Analysis**
 
-If *A*₁ is the area above the *x*-axis and *A*₂ is the area below the *x*-axis, then the net area is $A_1-A_2.$ Since the areas of the two triangles are equal, the net area is zero.
+If $A_1$ is the area above the $x$-axis and $A_2$ is the area below the $x$-axis, then the net area is $A_1-A_2.$ Since the areas of the two triangles are equal, the net area is zero.
 
 {{< apfigure kind="graph" >}}
 {"ariaLabel":"The line f(x) = x − 2, drawn from (−2, −4) to (8, 6), crossing the y-axis at −2 and the x-axis at 2. The triangle between the line and the x-axis from x = 0 to x = 2, below the axis, is shaded and labeled A₂ by a leader line; the triangle from x = 2 to x = 6, above the axis with its right side the vertical segment from (6, 0) to (6, 4), is shaded and labeled A₁.","xMin":-2.7,"xMax":8.7,"yMin":-4.7,"yMax":6.7,"unit":20,"grid":false,"tickLabels":true,"xTickStep":2,"xBareTicks":[8],"yTickStep":4,"segments":[{"from":[-2,-4],"to":[8,6]},{"from":[6,0],"to":[6,4]},{"from":[1.6,-2.1],"to":[0.8,-0.75]}],"areas":[{"top":{"line":{"slope":1,"intercept":-2}},"from":0,"to":2},{"top":{"line":{"slope":1,"intercept":-2}},"from":2,"to":6}],"texts":[{"at":[2.4,5.6],"text":"f(x) = x − 2","italic":true},{"at":[4.9,1.2],"text":"A₁","italic":true},{"at":[2.1,-2.6],"text":"A₂","italic":true}]}
@@ -222,7 +222,7 @@ In this case the displacement is zero.
 
 *The area above the axis and the area below the axis are equal, so the net signed area is zero.*
 
-Suppose we want to know how far the car travels overall, regardless of direction. In this case, we want to know the area between the curve and the *x*-axis, regardless of whether that area is above or below the axis. This is called the **total area**.
+Suppose we want to know how far the car travels overall, regardless of direction. In this case, we want to know the area between the curve and the $x$-axis, regardless of whether that area is above or below the axis. This is called the **total area**.
 
 Graphically, it is easiest to think of calculating total area by adding the areas above the axis and the areas below the axis (rather than subtracting the areas below the axis, as we did with net signed area). To accomplish this mathematically, we use the absolute value function. Thus, the total distance traveled by the car is
 
@@ -231,28 +231,28 @@ $$\begin{aligned}\int_{0}^{2}\lvert 60\rvert\,dt+\int_{2}^{5}\lvert -40\rvert\,d
 Bringing these ideas together formally, we state the following definitions.
 
 {{< callout type="info" >}}
-**Definition.** Let $f(x)$ be an integrable function defined on an interval $[a,b].$ Let *A*₁ represent the area between $f(x)$ and the *x*-axis that lies *above* the axis and let *A*₂ represent the area between $f(x)$ and the *x*-axis that lies *below* the axis. Then, the **net signed area** between $f(x)$ and the *x*-axis is given by
+**Definition.** Let $f(x)$ be an integrable function defined on an interval $[a,b].$ Let $A_1$ represent the area between $f(x)$ and the $x$-axis that lies *above* the axis and let $A_2$ represent the area between $f(x)$ and the $x$-axis that lies *below* the axis. Then, the **net signed area** between $f(x)$ and the $x$-axis is given by
 
 $$\int_{a}^{b}f(x)\,dx=A_1-A_2.$$
 
-The **total area** between $f(x)$ and the *x*-axis is given by
+The **total area** between $f(x)$ and the $x$-axis is given by
 
 $$\int_{a}^{b}|f(x)|\,dx=A_1+A_2.$$
 {{< /callout >}}
 
 ### Example: Finding the Total Area
 
-Find the total area between $f(x)=x-2$ and the *x*-axis over the interval $[0,6].$
+Find the total area between $f(x)=x-2$ and the $x$-axis over the interval $[0,6].$
 
 **Solution**
 
-Calculate the *x*-intercept as $(2,0)$ (set $y=0,$ solve for *x*). To find the total area, take the area below the *x*-axis over the subinterval $[0,2]$ and add it to the area above the *x*-axis on the subinterval $[2,6]$ (see the graph below).
+Calculate the $x$-intercept as $(2,0)$ (set $y=0,$ solve for $x$). To find the total area, take the area below the $x$-axis over the subinterval $[0,2]$ and add it to the area above the $x$-axis on the subinterval $[2,6]$ (see the graph below).
 
 {{< apfigure kind="graph" >}}
 {"ariaLabel":"The line f(x) = x − 2, drawn from (−2, −4) to (8, 6), crossing the y-axis at −2 and the x-axis at 2. The triangle between the line and the x-axis from x = 0 to x = 2, below the axis, is shaded and labeled A₂ by a leader line; the triangle from x = 2 to x = 6, above the axis with its right side the vertical segment from (6, 0) to (6, 4), is shaded and labeled A₁.","xMin":-2.7,"xMax":8.7,"yMin":-4.7,"yMax":6.7,"unit":20,"grid":false,"tickLabels":true,"xTickStep":2,"xBareTicks":[8],"yTickStep":4,"segments":[{"from":[-2,-4],"to":[8,6]},{"from":[6,0],"to":[6,4]},{"from":[1.6,-2.1],"to":[0.8,-0.75]}],"areas":[{"top":{"line":{"slope":1,"intercept":-2}},"from":0,"to":2},{"top":{"line":{"slope":1,"intercept":-2}},"from":2,"to":6}],"texts":[{"at":[2.4,5.6],"text":"f(x) = x − 2","italic":true},{"at":[4.9,1.2],"text":"A₁","italic":true},{"at":[2.1,-2.6],"text":"A₂","italic":true}]}
 {{< /apfigure >}}
 
-*The total area between the line and the x-axis over $[0,6]$ is A₂ plus A₁.*
+*The total area between the line and the $x$-axis over $[0,6]$ is $A_2$ plus $A_1$.*
 
 We have
 
@@ -283,24 +283,17 @@ The properties of indefinite integrals apply to definite integrals as well. Defi
 {{< callout type="info" >}}
 **Rule: Properties of the Definite Integral**
 
-1. $\int_{a}^{a}f(x)\,dx=0$
+1. $\int_{a}^{a}f(x)\,dx=0.$ If the limits of integration are the same, the integral is just a line and contains no area.
 
-   If the limits of integration are the same, the integral is just a line and contains no area.
-2. $\int_{b}^{a}f(x)\,dx=-\int_{a}^{b}f(x)\,dx$
+2. $\int_{b}^{a}f(x)\,dx=-\int_{a}^{b}f(x)\,dx.$ If the limits are reversed, then place a negative sign in front of the integral.
 
-   If the limits are reversed, then place a negative sign in front of the integral.
-3. $\int_{a}^{b}[f(x)+g(x)]\,dx=\int_{a}^{b}f(x)\,dx+\int_{a}^{b}g(x)\,dx$
+3. $\int_{a}^{b}[f(x)+g(x)]\,dx=\int_{a}^{b}f(x)\,dx+\int_{a}^{b}g(x)\,dx.$ The integral of a sum is the sum of the integrals.
 
-   The integral of a sum is the sum of the integrals.
-4. $\int_{a}^{b}[f(x)-g(x)]\,dx=\int_{a}^{b}f(x)\,dx-\int_{a}^{b}g(x)\,dx$
+4. $\int_{a}^{b}[f(x)-g(x)]\,dx=\int_{a}^{b}f(x)\,dx-\int_{a}^{b}g(x)\,dx.$ The integral of a difference is the difference of the integrals.
 
-   The integral of a difference is the difference of the integrals.
-5. $\int_{a}^{b}cf(x)\,dx=c\int_{a}^{b}f(x)\,dx$
+5. $\int_{a}^{b}cf(x)\,dx=c\int_{a}^{b}f(x)\,dx$ for constant $c.$ The integral of the product of a constant and a function is equal to the constant multiplied by the integral of the function.
 
-   for constant *c*. The integral of the product of a constant and a function is equal to the constant multiplied by the integral of the function.
-6. $\int_{a}^{b}f(x)\,dx=\int_{a}^{c}f(x)\,dx+\int_{c}^{b}f(x)\,dx$
-
-   Although this formula normally applies when *c* is between *a* and *b*, the formula holds for all values of *a*, *b*, and *c*, provided $f(x)$ is integrable on the largest interval.
+6. $\int_{a}^{b}f(x)\,dx=\int_{a}^{c}f(x)\,dx+\int_{c}^{b}f(x)\,dx.$ Although this formula normally applies when $c$ is between $a$ and $b,$ the formula holds for all values of $a,$ $b,$ and $c,$ provided $f(x)$ is integrable on the largest interval.
 {{< /callout >}}
 
 ### Example: Using the Properties of the Definite Integral 1
@@ -348,7 +341,7 @@ $$\begin{aligned}\int_{0}^{8}f(x)\,dx&=\int_{0}^{5}f(x)\,dx+\int_{5}^{8}f(x)\,dx
 
 ## Comparison Properties of Integrals
 
-A picture can sometimes tell us more about a function than the results of computations. Comparing functions by their graphs as well as by their algebraic expressions can often give new insight into the process of integration. Intuitively, we might say that if a function $f(x)$ is above another function $g(x),$ then the area between $f(x)$ and the *x*-axis is greater than the area between $g(x)$ and the *x*-axis. This is true depending on the interval over which the comparison is made. The properties of definite integrals are valid whether $a<b,$ $a=b,$ or $a>b.$ The following properties, however, concern only the case $a\le b,$ and are used when we want to compare the sizes of integrals.
+A picture can sometimes tell us more about a function than the results of computations. Comparing functions by their graphs as well as by their algebraic expressions can often give new insight into the process of integration. Intuitively, we might say that if a function $f(x)$ is above another function $g(x),$ then the area between $f(x)$ and the $x$-axis is greater than the area between $g(x)$ and the $x$-axis. This is true depending on the interval over which the comparison is made. The properties of definite integrals are valid whether $a<b,$ $a=b,$ or $a>b.$ The following properties, however, concern only the case $a\le b,$ and are used when we want to compare the sizes of integrals.
 
 {{< callout type="info" >}}
 **Comparison Theorem**
@@ -361,7 +354,7 @@ ii. If $f(x)\ge g(x)$ for $a\le x\le b,$ then
 
 $$\int_{a}^{b}f(x)\,dx\ge\int_{a}^{b}g(x)\,dx.$$
 
-iii. If *m* and *M* are constants such that $m\le f(x)\le M$ for $a\le x\le b,$ then
+iii. If $m$ and $M$ are constants such that $m\le f(x)\le M$ for $a\le x\le b,$ then
 
 $$\begin{aligned}m(b-a)&\le\int_{a}^{b}f(x)\,dx\\[4pt]&\le M(b-a).\end{aligned}$$
 {{< /callout >}}
@@ -382,7 +375,7 @@ Graphing these functions is necessary to understand how they compare over the in
 {"ariaLabel":"Panel (b): the same two curves zoomed in on the window from x = −0.475 to x = 1.137 and y = 0.426 to y = 1.93, with only the y-axis drawn and no x-axis. The curve g(x) = √(1 + x) enters at the left edge near y = 0.72 and the curve f(x) = √(1 + x²) near y = 1.11; they cross at the y-axis at (0, 1) and again at (1, √2), between the crossings g lies a little above f, and beyond x = 1 f rises above g to the right edge.","caption":"(b)","xMin":-0.475,"xMax":1.137,"yMin":0.426,"yMax":1.93,"unit":150,"grid":false,"tickLabels":false,"hyperbolas":[{"at":[0,0],"a":1,"b":1,"vertical":true,"arrows":false}],"curves":[{"kind":"sqrt","h":-1,"from":-0.475,"to":1.137,"arrows":false}],"texts":[{"at":[0.5,1.55],"text":"g(x) = √(1 + x)","italic":true},{"at":[0.75,0.92],"text":"f(x) = √(1 + x²)","italic":true}],"xAxis":false,"yLabel":""}
 {{< /apfigure >}}
 
-*(a) The function $f(x)$ appears above the function $g(x)$ except over the interval $[0,1]$ (b) Viewing the same graph with a greater zoom shows this more clearly.*
+*(a) The function $f(x)$ appears above the function $g(x)$ except over the interval $[0,1].$ (b) Viewing the same graph with a greater zoom shows this more clearly.*
 
 We can see from the graph that over the interval $[0,1],$ $g(x)\ge f(x).$ Comparing the integrals over the specified interval $[0,1],$ we also see that $\int_{0}^{1}g(x)\,dx\ge\int_{0}^{1}f(x)\,dx$ (see the graphs below). The thin, shaded area shows just how much difference there is between these two integrals over the interval $[0,1].$
 
@@ -404,25 +397,27 @@ $$\tfrac{89+90+56+78+100+69}{6}=\tfrac{482}{6}\approx80.33.$$
 
 Therefore, your average test grade is approximately 80.33, which translates to a B− at most schools.
 
-Suppose, however, that we have a function $v(t)$ that gives us the speed of an object at any time *t*, and we want to find the object’s average speed. The function $v(t)$ takes on an infinite number of values, so we can’t use the process just described. Fortunately, we can use a definite integral to find the average value of a function such as this.
+Suppose, however, that we have a function $v(t)$ that gives us the speed of an object at any time $t,$ and we want to find the object’s average speed. The function $v(t)$ takes on an infinite number of values, so we can’t use the process just described. Fortunately, we can use a definite integral to find the average value of a function such as this.
 
-Let $f(x)$ be continuous over the interval $[a,b]$ and let $[a,b]$ be divided into *n* subintervals of width $\Delta x=(b-a)/n.$ Choose a representative $x_i^*$ in each subinterval and calculate $f(x_i^*)$ for $i=1,2,\ldots,n.$ In other words, consider each $f(x_i^*)$ as a sampling of the function over each subinterval. The average value of the function may then be approximated as
+Let $f(x)$ be continuous over the interval $[a,b]$ and let $[a,b]$ be divided into $n$ subintervals of width $\Delta x=(b-a)/n.$ Choose a representative $x_i^*$ in each subinterval and calculate $f(x_i^*)$ for $i=1,2,\ldots,n.$ In other words, consider each $f(x_i^*)$ as a sampling of the function over each subinterval. The average value of the function may then be approximated as
 
-$$\tfrac{f(x_1^*)+f(x_2^*)+\cdots+f(x_n^*)}{n},$$
+$$\frac{f(x_1^*)+f(x_2^*)+\cdots+f(x_n^*)}{n},$$
 
 which is basically the same expression used to calculate the average of discrete values.
 
 But we know $\Delta x=\tfrac{b-a}{n},$ so $n=\tfrac{b-a}{\Delta x},$ and we get
 
-$$\tfrac{f(x_1^*)+f(x_2^*)+\cdots+f(x_n^*)}{n}=\cfrac{f(x_1^*)+f(x_2^*)+\cdots+f(x_n^*)}{\tfrac{(b-a)}{\Delta x}}.$$
+$$\frac{f(x_1^*)+f(x_2^*)+\cdots+f(x_n^*)}{n}=\frac{f(x_1^*)+f(x_2^*)+\cdots+f(x_n^*)}{\tfrac{(b-a)}{\Delta x}}.$$
 
 Following through with the algebra, the numerator is a sum that is represented as $\sum_{i=1}^{n}f(x_i^*),$ and we are dividing by a fraction. To divide by a fraction, invert the denominator and multiply. Thus, an approximate value for the average value of the function is given by
 
 $$\begin{aligned}\cfrac{\sum_{i=1}^{n}f(x_i^*)}{\tfrac{(b-a)}{\Delta x}}&=\left(\tfrac{\Delta x}{b-a}\right)\sum_{i=1}^{n}f(x_i^*)\\[4pt]&=\left(\tfrac{1}{b-a}\right)\sum_{i=1}^{n}f(x_i^*)\Delta x.\end{aligned}$$
 
-This is a Riemann sum. Then, to get the *exact* average value, take the limit as *n* goes to infinity. Thus, the average value of a function is given by
+This is a Riemann sum. Then, to get the *exact* average value, take the limit as $n$ goes to infinity. Thus, the average value of a function is given by
 
-$$\tfrac{1}{b-a}\lim\limits_{n\to\infty}\sum_{i=1}^{n}f(x_i)\Delta x=\tfrac{1}{b-a}\int_{a}^{b}f(x)\,dx.$$
+$$\tfrac{1}{b-a}\lim\limits_{n\to\infty}\sum_{i=1}^{n}f(x_i^*)\Delta x=\tfrac{1}{b-a}\int_{a}^{b}f(x)\,dx.$$
+
+*Source note:* the source writes $f(x_i)$ in this limit; the sum that is passed to the limit samples the function at $x_i^*,$ so $f(x_i^*)$ is written here.
 
 {{< callout type="info" >}}
 **Definition.** Let $f(x)$ be continuous over the interval $[a,b].$ Then, the **average value of the function** $f(x)$ (or $f_{\text{ave}}$) on $[a,b]$ is given by
@@ -444,13 +439,13 @@ First, graph the function on the stated interval, as shown in the graph below.
 
 *The graph shows the area under the function $f(x)=x+1$ over $[0,5].$*
 
-The region is a trapezoid lying on its side, so we can use the area formula for a trapezoid $A=\tfrac{1}{2}h(a+b),$ where *h* represents height, and *a* and *b* represent the two parallel sides. Then,
+The region is a trapezoid lying on its side, so we can use the area formula for a trapezoid $A=\tfrac{1}{2}h(a+b),$ where $h$ represents height, and $a$ and $b$ represent the two parallel sides. Then,
 
-$$\begin{aligned}\int_{0}^{5}x+1\,dx&=\tfrac{1}{2}h(a+b)\\[4pt]&=\tfrac{1}{2}\cdot5\cdot(1+6)\\[4pt]&=\tfrac{35}{2}.\end{aligned}$$
+$$\begin{aligned}\int_{0}^{5}(x+1)\,dx&=\tfrac{1}{2}h(a+b)\\[4pt]&=\tfrac{1}{2}\cdot5\cdot(1+6)\\[4pt]&=\tfrac{35}{2}.\end{aligned}$$
 
 Thus the average value of the function is
 
-$$\tfrac{1}{5-0}\int_{0}^{5}x+1\,dx=\tfrac{1}{5}\cdot\tfrac{35}{2}=\tfrac{7}{2}.$$
+$$\tfrac{1}{5-0}\int_{0}^{5}(x+1)\,dx=\tfrac{1}{5}\cdot\tfrac{35}{2}=\tfrac{7}{2}.$$
 
 {{< fillin
   question="Find the average value of $f(x)=6-2x$ over the interval $[0,3].$"
@@ -462,7 +457,7 @@ $$\tfrac{1}{5-0}\int_{0}^{5}x+1\,dx=\tfrac{1}{5}\cdot\tfrac{35}{2}=\tfrac{7}{2}.
 
 ## Key concepts
 
-- The definite integral can be used to calculate net signed area, which is the area above the *x*-axis less the area below the *x*-axis. Net signed area can be positive, negative, or zero.
+- The definite integral can be used to calculate net signed area, which is the area above the $x$-axis less the area below the $x$-axis. Net signed area can be positive, negative, or zero.
 - The component parts of the definite integral are the integrand, the variable of integration, and the limits of integration.
 - Continuous functions on a closed interval are integrable. Functions that are not continuous may still be integrable, depending on the nature of the discontinuities.
 - The properties of definite integrals can be used to evaluate integrals.
@@ -474,18 +469,23 @@ $$\tfrac{1}{5-0}\int_{0}^{5}x+1\,dx=\tfrac{1}{5}\cdot\tfrac{35}{2}=\tfrac{7}{2}.
 | | |
 | :--- | :--- |
 | **Definite Integral** | $\int_{a}^{b}f(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}f(x_i^*)\Delta x$ |
-| **Properties of the Definite Integral** | $\int_{a}^{a}f(x)\,dx=0$; $\int_{b}^{a}f(x)\,dx=-\int_{a}^{b}f(x)\,dx$; $\int_{a}^{b}[f(x)+g(x)]\,dx=\int_{a}^{b}f(x)\,dx+\int_{a}^{b}g(x)\,dx$; $\int_{a}^{b}[f(x)-g(x)]\,dx=\int_{a}^{b}f(x)\,dx-\int_{a}^{b}g(x)\,dx$; $\int_{a}^{b}cf(x)\,dx=c\int_{a}^{b}f(x)$ for constant *c*; $\int_{a}^{b}f(x)\,dx=\int_{a}^{c}f(x)\,dx+\int_{c}^{b}f(x)\,dx$ |
+| **Properties of the Definite Integral** | $\int_{a}^{a}f(x)\,dx=0$ |
+| | $\int_{b}^{a}f(x)\,dx=-\int_{a}^{b}f(x)\,dx$ |
+| | $\int_{a}^{b}[f(x)+g(x)]\,dx=\int_{a}^{b}f(x)\,dx+\int_{a}^{b}g(x)\,dx$ |
+| | $\int_{a}^{b}[f(x)-g(x)]\,dx=\int_{a}^{b}f(x)\,dx-\int_{a}^{b}g(x)\,dx$ |
+| | $\int_{a}^{b}cf(x)\,dx=c\int_{a}^{b}f(x)\,dx$ for constant $c$ |
+| | $\int_{a}^{b}f(x)\,dx=\int_{a}^{c}f(x)\,dx+\int_{c}^{b}f(x)\,dx$ |
 
 ## Key terms
 
 - **average value of a function** — (or $f_{\text{ave}}$) the average value of a function on an interval can be found by calculating the definite integral of the function and dividing that value by the length of the interval
-- **definite integral** — a primary operation of calculus; the area between the curve and the *x*-axis over a given interval is a definite integral
-- **integrable function** — a function is integrable if the limit defining the integral exists; in other words, if the limit of the Riemann sums as *n* goes to infinity exists
+- **definite integral** — a primary operation of calculus; the area between the curve and the $x$-axis over a given interval is a definite integral
+- **integrable function** — a function is integrable if the limit defining the integral exists; in other words, if the limit of the Riemann sums as $n$ goes to infinity exists
 - **integrand** — the function to the right of the integration symbol; the integrand includes the function being integrated
 - **limits of integration** — these values appear near the top and bottom of the integral sign and define the interval over which the function should be integrated
-- **net signed area** — the area between a function and the *x*-axis such that the area below the *x*-axis is subtracted from the area above the *x*-axis; the result is the same as the definite integral of the function
-- **total area** — total area between a function and the *x*-axis is calculated by adding the area above the *x*-axis and the area below the *x*-axis; the result is the same as the definite integral of the absolute value of the function
-- **variable of integration** — indicates which variable you are integrating with respect to; if it is *x*, then the function in the integrand is followed by *dx*
+- **net signed area** — the area between a function and the $x$-axis such that the area below the $x$-axis is subtracted from the area above the $x$-axis; the result is the same as the definite integral of the function
+- **total area** — total area between a function and the $x$-axis is calculated by adding the area above the $x$-axis and the area below the $x$-axis; the result is the same as the definite integral of the absolute value of the function
+- **variable of integration** — indicates which variable you are integrating with respect to; if it is $x,$ then the function in the integrand is followed by $dx$
 
 ## Practice
 
@@ -655,7 +655,7 @@ no
 >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The graph of a function made of three pieces: the triangle 1 − |x − 1| from (0, 0) up to (1, 1) and down to (2, 0), above the x-axis; the lower half of the circle of radius 2 centred at (4, 0), labeled −√(−12 + 8x − x²), from (2, 0) down to (4, −2) and back up to (6, 0), below the x-axis; and the triangle 3 − |x − 9| from (6, 0) up to (9, 3) and down to (12, 0), above the x-axis. Each piece is shaded between the graph and the x-axis.","xMin":-0.5,"xMax":12.7,"yMin":-4.4,"yMax":4.4,"unit":30,"grid":false,"tickLabels":true,"xTickStep":1,"yTickStep":1,"polylines":[{"through":[[0,0],[1,1],[2,0]]},{"through":[[6,0],[9,3],[12,0]]}],"circles":[{"at":[4,0],"r":2,"from":180,"to":360}],"areas":[{"top":{"line":{"slope":1,"intercept":0}},"from":0,"to":1},{"top":{"line":{"slope":-1,"intercept":2}},"from":1,"to":2},{"top":0,"bottom":{"circle":{"at":[4,0],"r":2,"arc":"lower"}},"from":2,"to":6},{"top":{"line":{"slope":1,"intercept":-6}},"from":6,"to":9},{"top":{"line":{"slope":-1,"intercept":12}},"from":9,"to":12}],"texts":[{"at":[0.9,1.6],"text":"1 − |x − 1|","italic":true},{"at":[4.3,-2.7],"text":"−√(−12 + 8x − x²)","italic":true},{"at":[6.9,3.3],"text":"3 − |x − 9|","italic":true}],"xBareTicks":[1,3,5,7,9,11]}
+{"ariaLabel":"The graph of a function made of three pieces: the triangle 1 − |x − 1| from (0, 0) up to (1, 1) and down to (2, 0), above the x-axis; the lower half of the circle of radius 2 centered at (4, 0), labeled −√(−12 + 8x − x²), from (2, 0) down to (4, −2) and back up to (6, 0), below the x-axis; and the triangle 3 − |x − 9| from (6, 0) up to (9, 3) and down to (12, 0), above the x-axis. Each piece is shaded between the graph and the x-axis.","xMin":-0.5,"xMax":12.7,"yMin":-4.4,"yMax":4.4,"unit":30,"grid":false,"tickLabels":true,"xTickStep":1,"yTickStep":1,"polylines":[{"through":[[0,0],[1,1],[2,0]]},{"through":[[6,0],[9,3],[12,0]]}],"circles":[{"at":[4,0],"r":2,"from":180,"to":360}],"areas":[{"top":{"line":{"slope":1,"intercept":0}},"from":0,"to":1},{"top":{"line":{"slope":-1,"intercept":2}},"from":1,"to":2},{"top":0,"bottom":{"circle":{"at":[4,0],"r":2,"arc":"lower"}},"from":2,"to":6},{"top":{"line":{"slope":1,"intercept":-6}},"from":6,"to":9},{"top":{"line":{"slope":-1,"intercept":12}},"from":9,"to":12}],"texts":[{"at":[0.9,1.6],"text":"1 − |x − 1|","italic":true},{"at":[4.3,-2.7],"text":"−√(−12 + 8x − x²)","italic":true},{"at":[6.9,3.3],"text":"3 − |x − 9|","italic":true}],"xBareTicks":[1,3,5,7,9,11]}
 {{< /apfigure >}}
 
 {{< fillin
@@ -715,10 +715,12 @@ no
 >}}
 
 {{< selfcheck question="Use the comparison theorem. Show that $\int_{-2}^{3}(x-3)(x+2)\,dx\le0.$" hint="Find the sign of each factor of the integrand on the interval." >}}
-The integrand is negative over $[-2,3].$
+The integrand is negative or zero over $[-2,3].$
 ===CHECKS===
-The integrand is negative over [−2, 3]
+The integrand is negative or zero over [−2, 3]
 {{< /selfcheck >}}
+
+*Source note:* the source’s answer calls the integrand negative over the whole interval; it is zero at both endpoints, and “negative or zero” is what the Comparison Theorem needs.
 
 {{< selfcheck question="Use the comparison theorem. Show that $\int_{1}^{2}\sqrt{1+x}\,dx\le\int_{1}^{2}\sqrt{1+x^2}\,dx.$" hint="Compare $x$ and $x^2$ on $[1,2].$" >}}
 $x\le x^2$ over $[1,2],$ so $\sqrt{1+x}\le\sqrt{1+x^2}$ over $[1,2].$
@@ -864,4 +866,4 @@ no
 
 ---
 
-<small>This section is adapted from [Calculus Volume 1, Section 5.2: The Definite Integral](https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec on the source window, with the source's shaded regions drawn as shading. The two panels of each comparison graph are drawn as separate graphs, and the sentence naming the colour of the thin region between $g(x)$ and $f(x)$ is reworded to call it the thin shaded area. Cross-references to numbered figures, examples, and the chapter on Applications of Derivatives are reworded to point to them in place, and the two examples titled Using the Properties of the Definite Integral are numbered 1 and 2. Each checkpoint is an interactive component, its hint naming the example it points to; the checkpoint that asks for four definite integrals is one multiple choice among complete sums of integrals. Selected end-of-section exercises are adapted into interactive practice and the [T] technology marker is dropped: each limit to express as an integral is one multiple choice among complete integrals; an average value and a point $c$ where $f(c)=f_{\text{ave}}$ are two items; the Riemann-sum exercises ask for the sums and their average, with rounding instructions added, and not how accurate the estimate is; the single-rectangle estimate asks for the average of the two sums; the average value of $\cos^2t$ over $[0,2\pi]$ is given and only the determination over $[0,\pi]$ is asked; and the comparison-theorem exercises are self-checks. The objectives on the terms of the notation and on when a function is integrable, which no exercise with a printed answer serves, take two items each written from the section’s text. A one-word typo is corrected: “back at it starting position” reads “back at its starting position”.</small>
+<small>This section is adapted from [Calculus Volume 1, Section 5.2: The Definite Integral](https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec on the source window, with the source's shaded regions drawn as shading. The two panels of each comparison graph are drawn as separate graphs, and the sentence naming the color of the thin region between $g(x)$ and $f(x)$ is reworded to call it the thin shaded area. Cross-references to numbered figures, examples, and the chapter on Applications of Derivatives are reworded to point to them in place, and the two examples titled Using the Properties of the Definite Integral are numbered 1 and 2. Each checkpoint is an interactive component, its hint naming the example it points to; the checkpoint that asks for four definite integrals is one multiple choice among complete sums of integrals. Selected end-of-section exercises are adapted into interactive practice and the [T] technology marker is dropped: each limit to express as an integral is one multiple choice among complete integrals; an average value and a point $c$ where $f(c)=f_{\text{ave}}$ are two items; the Riemann-sum exercises ask for the sums and their average, with rounding instructions added, and not how accurate the estimate is; the single-rectangle estimate asks for the average of the two sums; the average value of $\cos^2t$ over $[0,2\pi]$ is given and only the determination over $[0,\pi]$ is asked; and the comparison-theorem exercises are self-checks. The objectives on the terms of the notation and on when a function is integrable, which no exercise with a printed answer serves, take two items each written from the section’s text. A one-word typo is corrected: “back at it starting position” reads “back at its starting position”. Small slips are corrected: the boundaries of the interval stand above and below the integral symbol, where the source writes the summation symbol; the sum in the limit for net signed area samples at $x_i^*,$ the name used before it, where the source changes to $c_i;$ the limit for the average value samples at $x_i^*,$ with a source note; the $dx$ missing from the semicircle integral and from one Key equation is supplied; the integrand $x+1$ is set in parentheses; a missing period in a caption is supplied; and the first comparison-theorem answer says the integrand is negative or zero, with a source note.</small>

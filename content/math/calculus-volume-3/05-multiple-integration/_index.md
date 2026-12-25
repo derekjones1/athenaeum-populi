@@ -11,9 +11,12 @@ variables, respectively. We examine applications involving integration to
 compute volumes, masses, and centroids of more general regions. We will also
 see how the use of other coordinate systems (such as polar, cylindrical, and
 spherical coordinates) makes it simpler to compute multiple integrals over some
-types of regions and functions. As an example, we will use polar coordinates to
-find the volume of structures such as l’Hemisfèric. (See a later example in this
-chapter.)
+types of regions and functions. As an example, we will use spherical coordinates
+to find the volume of structures such as l’Hemisfèric. (See a later example in
+this chapter.)
+
+*Source note:* The source says “polar coordinates” here. The later example uses
+a triple integral in spherical coordinates.
 
 In the preceding chapter, we discussed differential calculus with multiple
 independent variables. Now we examine integral calculus in multiple dimensions.
@@ -34,4 +37,4 @@ variable while holding the other variables constant.
 
 ---
 
-<small>The sections above are adapted from [Calculus Volume 3, Chapter 5](https://openstax.org/books/calculus-volume-3/pages/5-introduction) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). The chapter opener’s photograph of l’Hemisfèric is omitted with its caption, and its cross-reference to a later example reads “a later example in this chapter”; its introduction is reproduced above.</small>
+<small>The sections above are adapted from [Calculus Volume 3, Chapter 5](https://openstax.org/books/calculus-volume-3/pages/5-introduction) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-3). The chapter opener’s photograph of l’Hemisfèric is omitted with its caption, and its cross-reference to a later example reads “a later example in this chapter”; the coordinates that example uses are named correctly, with a note in place; its introduction is reproduced above.</small>

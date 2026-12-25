@@ -2825,7 +2825,8 @@ const solutionSets = [
   ['6 < \\sqrt{38} < 7', '6 < \\sqrt{38} < 7', undefined, 'correct'],
   ['1<x<6', '(6,1)', undefined, 'incorrect'],
   ['x=6, y=1', '(6,1)', undefined, 'correct'],
-  ['\\mathbb{R}', '(-\\infty,\\infty)', undefined, 'incorrect'],
+  // the set of the reals, by its name (Calculus Volume 3 §4.1, December 24, 2026)
+  ['\\mathbb{R}', '(-\\infty,\\infty)', undefined, 'form'],
 ];
 test('a solution set is read in inequality and interval notation alike', async (t) => {
   for (const [typed, key, form, expected] of solutionSets) {

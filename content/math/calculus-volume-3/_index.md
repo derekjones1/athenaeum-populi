@@ -4,7 +4,7 @@ description: The third semester of calculus — parametric equations and polar c
 prerequisites: [Calculus Volume 2]
 license: CC BY-NC-SA 4.0
 source: OpenStax Calculus Volume 3
-linkTitle: "Overview"
+linkTitle: "Calculus Volume 3"
 cascade:
   type: docs
 ---
@@ -36,6 +36,8 @@ vector calculus, and second-order differential equations.
   several variables, limits and continuity, partial derivatives, tangent
   planes and linear approximations, the chain rule, directional derivatives
   and the gradient, maxima/minima problems, and Lagrange multipliers.
+- **Knowledge Check: Chapters 1–4** — a cumulative self-test on parametric equations, vectors,
+  vector-valued functions, and functions of several variables.
 - **Multiple Integration** — double integrals over rectangular regions,
   double integrals over general regions, double integrals in polar
   coordinates, triple integrals, triple integrals in cylindrical and
@@ -47,6 +49,8 @@ vector calculus, and second-order differential equations.
 - **Second-Order Differential Equations** — second-order linear equations,
   nonhomogeneous linear equations, applications, and series solutions of
   differential equations.
+- **Knowledge Check: Chapters 5–7** — a cumulative self-test on multiple integration, vector
+  calculus, and second-order differential equations.
 
 ## About this edition
 
