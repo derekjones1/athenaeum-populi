@@ -1166,6 +1166,9 @@ give one verdict; the rule is in `math.md` beside the engine's other guesses.
 - Microbiology 22.1 scrolls sideways on a phone (455 px in a 390 px window)
   once its self-check answers are opened: a three-column table inside a
   model answer does not scroll inside itself. No figure is involved.
+  (Fixed December 24, 2026, and the cause was not the table: a rubric
+  clause's italic names were laid out as columns — `microbiology.md`, "A
+  rubric clause is one flex item".)
 
 ### Verified at close-out
 

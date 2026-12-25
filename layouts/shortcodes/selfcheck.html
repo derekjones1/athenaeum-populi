@@ -21,7 +21,10 @@
   escaped first: `Na[Al(OH)₄](aq)` is a formula with its state symbol, which
   Markdown would read as a link to "aq" (Chemistry 18's two clauses). The
   lint still refuses `$` math and HTML tags in a clause, so the escape never
-  lands inside a formula.
+  lands inside a formula. The clause stands in one span: its label is a flex
+  row, and without the span every italic name in a clause was a flex item
+  of its own, set in a column beside the words around it (December 24, 2026:
+  Microbiology 22.1's third clause ran 65 px past a phone's screen).
   Still ungraded and unstored; the lint holds each clause to the model
   answer's own words, and verify-source-keys judges only the model part.
 
@@ -75,7 +78,7 @@
         <p class="ap-selfcheck-checkpoints-lead">Did your answer mention:</p>
         <ul class="ap-selfcheck-checkpoints-list">
           {{- range $checks }}
-          <li class="ap-selfcheck-checkpoint"><label><input type="checkbox" disabled> {{ partial "mathtext" (replace . "](" `]\(`) }}</label></li>
+          <li class="ap-selfcheck-checkpoint"><label><input type="checkbox" disabled> <span class="ap-selfcheck-checkpoint-text">{{ partial "mathtext" (replace . "](" `]\(`) }}</span></label></li>
           {{- end }}
         </ul>
       </div>

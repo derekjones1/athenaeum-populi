@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { PHYSICAL_SCIENCES_BOOKS } from '../tools/lib/books.mjs';
 import {
   clearMathField, focusMathField, gotoBuiltPage, waitForUpgrade,
@@ -2239,6 +2239,99 @@ test('a choice among fraction formulas sets its fractions at full size, one opti
   await gotoBuiltPage(page, '/math/precalculus/knowledge-check-07-12/');
   expect(await page.locator('.ap-mc-option-formula').count(), 'one fraction among plain options stays inline').toBe(0);
   expect(await page.locator('.ap-mc-option[data-value*="frac"]').count()).toBeGreaterThan(0);
+});
+
+// A self-check's reveal — the model answer and the rubric under it — is
+// closed when a page loads, so the walks above never measured it. Opened,
+// Microbiology 22.1 scrolled 65 px sideways on a phone (December 24, 2026):
+// a rubric clause's label is a flex row, and a clause that named three
+// genera in italics was laid out as seven flex items, each a column of its
+// own, on a desktop too. The clause now stands in one span. Every page of
+// the build whose reveal holds more than plain words — markup in a clause,
+// or a formula, table, list, or figure in the model answer — is opened and
+// measured, in every book: the pages are found in public/, so a new book's
+// are walked the day they land.
+/** Every built page under a directory, as a route with its HTML. */
+function builtPages(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    if (entry.isDirectory()) return builtPages(`${dir}/${entry.name}`);
+    return entry.name === 'index.html' ? [{ route: `${dir.replace(/^public/, '')}/`, html: readFileSync(`${dir}/index.html`, 'utf8') }] : [];
+  });
+}
+const REVEAL = /<details class="?ap-selfcheck-answer"?>[\s\S]*?<\/details>/g;
+const CLAUSE = /<li class="?ap-selfcheck-checkpoint"?><label><input[^>]*>([\s\S]*?)<\/label><\/li>/g;
+const CLAUSE_SPAN = /^\s*<span class="?ap-selfcheck-checkpoint-text"?>([\s\S]*)<\/span>\s*$/;
+
+test('an opened self-check reveal never widens a phone page, and a rubric clause is one flex item in every book', async ({ page }) => {
+  const pages = builtPages('public').filter(({ html }) => html.includes('<self-check'));
+  expect(pages.length, 'the build\'s self-check pages were discovered in public/').toBeGreaterThanOrEqual(680);
+  // Every clause of every page, read from the build: one span and nothing beside it.
+  const bare = [];
+  const walked = [];
+  let clauses = 0;
+  for (const { route, html } of pages) {
+    let rich = false;
+    for (const reveal of html.match(REVEAL) ?? []) {
+      for (const [, inner] of reveal.matchAll(CLAUSE)) {
+        clauses += 1;
+        const span = inner.match(CLAUSE_SPAN);
+        if (!span) bare.push(`${route}: ${inner.trim().slice(0, 60)}`);
+        else if (span[1].includes('<')) rich = true;
+      }
+      const model = reveal.replace(/<div class="?ap-selfcheck-checkpoints"?>[\s\S]*$/, '');
+      if (/<(?:table|pre|code|img|svg|ol|ul)\b|class="?katex/.test(model)) rich = true;
+    }
+    if (rich) walked.push(route);
+  }
+  expect(clauses, 'the build carries its rubric clauses').toBeGreaterThan(5000);
+  expect(bare, 'a rubric clause outside its one span').toEqual([]);
+  const only = process.env.SELFCHECK_ROUTES; // a substring of the route, for one book or chapter
+  const routes = walked.filter((route) => !only || route.includes(only)).sort();
+  if (!only) {
+    for (const book of ['life-health-sciences/biology', 'life-health-sciences/microbiology', 'math/calculus-volume-1', 'physical-sciences/chemistry', 'physical-sciences/physics-1']) {
+      expect(routes.filter((route) => route.startsWith(`/${book}/`)).length, `${book}: pages with a reveal to measure`).toBeGreaterThan(0);
+    }
+  }
+  test.setTimeout(60_000 + routes.length * 5_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const route of routes) {
+    await gotoBuiltPage(page, route);
+    const audit = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const reveals = [...document.querySelectorAll('details.ap-selfcheck-answer')];
+      for (const reveal of reveals) reveal.open = true;
+      // The reveal's formulas are measured when it opens (scrollable-regions.js): two frames.
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const edge = window.innerWidth;
+      return {
+        over: document.documentElement.scrollWidth - edge,
+        // What runs past its own card, whether or not something clips it.
+        past: reveals.flatMap((reveal) => {
+          const card = reveal.closest('.ap-selfcheck').getBoundingClientRect();
+          return [...reveal.querySelectorAll('.ap-selfcheck-checkpoint-text, .ap-selfcheck-checkpoint-text *')]
+            .filter((el) => [...el.getClientRects()].some((box) => box.width && box.right > card.right + 1))
+            .map((el) => el.textContent.trim().slice(0, 40));
+        }),
+        clauseItems: [...document.querySelectorAll('.ap-selfcheck-checkpoint label')]
+          .filter((label) => [...label.childNodes].filter((node) => node.nodeType === 1 || node.textContent.trim()).length !== 2).length,
+      };
+    });
+    expect(audit.over, `${route} at 390 px with its reveals open: the page itself scrolls sideways`).toBeLessThanOrEqual(1);
+    expect(audit.past, `${route}: a rubric clause runs past its card`).toEqual([]);
+    expect(audit.clauseItems, `${route}: a rubric label holds more than its box and its clause`).toBe(0);
+  }
+  if (only) return;
+  // The clause that did it: its italic names are words in a sentence again.
+  await gotoBuiltPage(page, '/life-health-sciences/microbiology/22-respiratory-system-infections/01-anatomy-and-normal-microbiota-of-the-respiratory-tract/');
+  const clause = page.locator('.ap-selfcheck-checkpoint-text', { hasText: 'Neisseria' }).first();
+  await clause.evaluate((el) => { el.closest('details').open = true; });
+  // As columns the clause stood eight lines tall; as a sentence, two or three.
+  expect(await clause.evaluate((el) => ({
+    names: el.querySelectorAll('em').length,
+    inline: [...el.querySelectorAll('em')].every((em) => getComputedStyle(em).display === 'inline'),
+    short: el.getBoundingClientRect().height < 4.5 * parseFloat(getComputedStyle(el).lineHeight),
+  }))).toEqual({ names: 3, inline: true, short: true });
 });
 
 test('a Chemistry or Physics appendix table scrolls inside its own box, its figures load, and a bracketed formula is not a link', async ({ page }) => {

@@ -1019,6 +1019,11 @@ sort-bins:not(:defined) .ap-sortbins-check {
 .ap-selfcheck-checkpoints-lead { font-size: 14px; font-weight: 600; margin: 0 0 6px; }
 .ap-selfcheck-checkpoints-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .ap-selfcheck-checkpoint label { display: flex; gap: 8px; align-items: baseline; font-size: 14px; cursor: pointer; }
+/* The clause is ONE flex item beside its box (the shortcode's span), free to
+   shrink to the card and to break a word longer than a line: as bare
+   children of the label, a clause's italic names were flex items of their
+   own, each a column, and the row ran past the card (browser test). */
+.ap-selfcheck-checkpoint-text { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
 self-check:not(:defined) .ap-selfcheck-checkpoint input { pointer-events: none; }
 
 /* --- <sort-bins> ----------------------------------------------------------

@@ -1777,3 +1777,32 @@ About 4.1 million subagent tokens (Opus): 2.1 million in the twelve
 rewording agents, 1.9 million in the twelve readers, 0.07 million in the
 two-page sweep. The three books together: about 13.2 million. `npm test`
 green on the final tree.
+
+## A rubric clause is one flex item — 22.1's sideways scroll on a phone (December 24, 2026)
+
+Physics 1's Chapter 3 close-out found 22.1 scrolling sideways on a phone
+(455 px in a 390 px window) once its self-check reveals were opened, and
+read the cause as the page's three-column table. The table is in the body,
+not in a model answer, and scrolls inside itself. The cause was the rubric
+under a model answer: a clause's label is a flex row (the box, then the
+words), and since December 10, 2026 a clause is rendered as inline Markdown,
+so each italic name in a clause became a flex item of its own, a column
+beside the words around it. 22.1's third clause — three genera — was seven
+columns and ran 65 px past the screen; on a desktop the same clauses stood
+in columns without widening the page. 21 built pages carried such a clause:
+13 here, 5 in Biology, 2 in Chemistry, 1 in Physics 1.
+
+- `layouts/shortcodes/selfcheck.html` sets the clause in one span
+  (`ap-selfcheck-checkpoint-text`), and `custom.css` makes that span the
+  one flex item beside the box, free to shrink and to break a long word.
+  No page was edited.
+- The browser test ("an opened self-check reveal never widens a phone
+  page…") reads every rubric clause of the build for the span, then opens
+  the reveals of every page whose reveal holds more than plain words — 143
+  pages in seven books, found in `public/` — at 390 px: the page does not
+  scroll sideways and no clause runs past its card. `SELFCHECK_ROUTES`
+  narrows the walk to one book or chapter. The walks before it measured
+  pages with their reveals closed.
+- A table in a model answer needed nothing: the theme's table rule applies
+  there as in the body. Four Chemistry reveals hold one (6.3, 7.2, 11.5,
+  15.2); the walk opens them and none widens the page.
