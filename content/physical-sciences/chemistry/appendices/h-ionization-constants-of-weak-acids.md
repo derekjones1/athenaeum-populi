@@ -9,7 +9,7 @@ lookup: true
 weight: 8
 ---
 
-In each formula, the hydrogen atoms that ionize are set in bold.
+In each formula, the hydrogen atoms that ionize are set in bold, as the source sets them, with two exceptions. One of the hydrogen atoms in bold in phosphorous acid, H₃PO₃, and in its ion, H₂PO₃⁻, does not ionize, as the Source note under the table explains. And boric acid, H₃BO₃, does not give up any of its hydrogen atoms: it makes a solution acidic by accepting OH⁻ from water, as [Section 18.3 Structure and General Properties of the Metalloids](/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids/) says.
 
 **Ionization Constants of Weak Acids**
 
@@ -37,7 +37,7 @@ In each formula, the hydrogen atoms that ionize are set in bold.
 | hydrogen telluride | **H**Te⁻ | $1.6 \times 10^{-11}$ |
 | hypobromous | **H**BrO | $2.8 \times 10^{-9}$ |
 | hypochlorous | **H**ClO | $2.9 \times 10^{-8}$ |
-| isocyanic | **H**CNO | $2 \times 10^{-4}$ |
+| isocyanic | **H**NCO | $2 \times 10^{-4}$ |
 | nitrous | **H**NO₂ | $4.6 \times 10^{-4}$ |
 | oxalic | **H₂**C₂O₄ | $6.0 \times 10^{-2}$ |
 | oxalic | **H**C₂O₄⁻ | $6.1 \times 10^{-5}$ |
@@ -50,6 +50,8 @@ In each formula, the hydrogen atoms that ionize are set in bold.
 | sulfurous | **H**SO₃⁻ | $6.4 \times 10^{-8}$ |
 
 *Source note:* the source sets all three hydrogen atoms of phosphorous acid, H₃PO₃, in bold and draws all three on oxygen atoms. Only two of them ionize, which is why the table lists two constants: in the molecule’s predominant form, HPO(OH)₂, the third hydrogen atom is bonded directly to phosphorus.
+
+*Source note:* the source writes isocyanic acid as HCNO, the order of atoms in a different compound, fulminic acid. The atoms of isocyanic acid are joined in the order H–N=C=O, as its Lewis structure below shows, so its formula is written HNCO.
 
 ## Lewis structures
 
@@ -119,4 +121,4 @@ Sulfurous acid
 
 ---
 
-<small>This appendix is adapted from [Chemistry 2e, Appendix H: Ionization Constants of Weak Acids](https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the table transcribed as a Markdown table with its title as a bold line above it, an acid’s name repeated on the row of each ionization step where the source prints it once beside all of them; the nine formulas the source prints as images typed as text; the ionizable hydrogen atoms, which the source prints in bold or in red, set in bold, and a sentence added above the table to say so; the Lewis structures, which the source prints in a fourth column of the table, set below it under an added heading, each captioned with its acid’s name, the images re-encoded for the web and their alt text written from the drawings; two Source notes added, on the hydrogen atoms of phosphorous acid and on the drawings that are not complete Lewis structures.</small>
+<small>This appendix is adapted from [Chemistry 2e, Appendix H: Ionization Constants of Weak Acids](https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the dots cut off in the formic acid drawing completed and a margin added; the table transcribed as a Markdown table with its title as a bold line above it, an acid’s name repeated on the row of each ionization step where the source prints it once beside all of them; the nine formulas the source prints as images typed as text; the ionizable hydrogen atoms, which the source prints in bold or in red, set in bold, and a paragraph added above the table to say so and to name the two acids for which the bold type is not exact; the formula of isocyanic acid, HCNO in the source, written HNCO, with a Source note under the table; the minus signs in the drawing of hydrazoic acid moved clear of the dots of the lone pairs; the Lewis structures, which the source prints in a fourth column of the table, set below it under an added heading, each captioned with its acid’s name, the images re-encoded for the web and their alt text written from the drawings; two Source notes added, on the hydrogen atoms of phosphorous acid and on the drawings that are not complete Lewis structures.</small>

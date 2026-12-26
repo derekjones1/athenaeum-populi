@@ -55,6 +55,7 @@ const GUIDE = {
   'formula-complex': 'Type subscripts as plain numbers, a complex in square brackets, and its charge after ^: Na3[CrF6], [Ni(H2O)6]^2+.',
   'formula-nuclide': 'Type the mass number after ^ and the atomic number after _, before the symbol: ^14_6C.',
   'formula-nuclide-charge': 'Type the mass number after ^ and the atomic number after _, before the symbol, and the charge after ^ following the symbol: ^24_12Mg^2+.',
+  'charge-after-symbol': 'Type the charge after ^ following the symbol: 24Mg^2+.',
   'formula-isotope': 'Type the mass number before the symbol: 14C.',
   'formula-isotope-charge': 'Type the mass number before the symbol and the charge after ^ following the symbol: 24Mg^2+.',
   'formula-complex-ligand': 'Type subscripts as plain numbers, a complex in square brackets with a ligand’s abbreviation as printed, and its charge after ^: [Ni(en)3]^2+.',
@@ -145,6 +146,12 @@ class TextInElement extends HTMLElement {
     this.accept = this.dataset.accept || '';
     this.form = this.dataset.answerForm || '';
     this.guideText = guideFor(this.form, this.answer);
+    // A nuclide's stem closes with how its numbers are typed, so the guide
+    // does not say it again (outside review, December 24, 2026): it gives the
+    // charge's place where the key carries one, and otherwise stands aside.
+    if (this.guideText?.startsWith('Type the mass number') && /Type the mass number/.test(this.dataset.question || '')) {
+      this.guideText = /[⁺⁻]$/.test(this.answer) ? GUIDE['charge-after-symbol'] : '';
+    }
     this.status = 'idle';
     this.done = false;
 
@@ -189,7 +196,7 @@ class TextInElement extends HTMLElement {
     this.feedback = feedback;
 
     wrap.append(form);
-    if (READ_BACK.includes(this.form) && !this.guideText) {
+    if ((READ_BACK.includes(this.form) || this.form === 'formula') && !this.guideText) {
       // A configuration, an ordering, a set of quantum numbers, or a cell
       // schematic has no guide: its stem closes with how to type it (the
       // lint holds the sentence), and the field reads back what it has
@@ -246,7 +253,7 @@ class TextInElement extends HTMLElement {
 
   _runCheck() {
     if (this.done) return;
-    const verdict = gradeText(this.field.value, this.answer, { accept: this.accept, form: this.form });
+    const verdict = gradeText(this.field.value, this.answer, { accept: this.accept, form: this.form, question: this.dataset.question || '' });
     this._setStatus(verdict.status, verdict.message);
   }
 

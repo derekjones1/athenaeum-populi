@@ -9,7 +9,7 @@ weight: 29
 
 The chapters refer to these reference pages by letter: “Appendix G” is the table of standard thermodynamic properties, “Appendix L” the table of standard electrode potentials. Each page carries the data of the book’s own appendix.
 
-## Appendices
+## List of appendices
 
 - **Appendix A: The Periodic Table** — the periodic table of the 118 elements, with every element’s atomic number, symbol, name, and atomic mass also listed in a table.
 - **Appendix B: Essential Mathematics** — arithmetic in exponential notation, significant figures, logarithms, the quadratic formula, and graphing.
@@ -22,7 +22,7 @@ The chapters refer to these reference pages by letter: “Appendix G” is the t
 - **Appendix I: Ionization Constants of Weak Bases** — base ionization constants at 25 °C, with Lewis structures.
 - **Appendix J: Solubility Products** — solubility product constants at 25 °C, grouped by metal.
 - **Appendix K: Formation Constants for Complex Ions** — formation constants and the equilibria they describe.
-- **Appendix L: Standard Electrode (Half-Cell) Potentials** — standard reduction potentials, listed alphabetically by element.
+- **Appendix L: Standard Electrode (Half-Cell) Potentials** — standard reduction potentials, listed alphabetically by the element’s chemical symbol.
 - **Appendix M: Half-Lives for Several Radioactive Isotopes** — half-lives and types of emission.
 
 ---

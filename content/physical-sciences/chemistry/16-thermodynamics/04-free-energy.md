@@ -101,13 +101,9 @@ $$\begin{aligned} \Delta H^\circ &= \Delta H^\circ_\text{f}(\ce{H2O(g)}) - \Delt
 
 $$\begin{aligned} \Delta S^\circ &= 1\ \text{mol} \times S^\circ(\ce{H2O(g)}) - 1\ \text{mol} \times S^\circ(\ce{H2O(l)}) \\ &= (1\ \text{mol})188.8\ \text{J/mol}\cdot\text{K} - (1\ \text{mol})70.0\ \text{J/mol K} \\ &= 118.8\ \text{J/K} \end{aligned}$$
 
-$$\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ$$
-
 Substitution into the standard free energy equation yields:
 
-$$\begin{aligned} \Delta G^\circ &= \Delta H^\circ - T\Delta S^\circ \\[6pt] &= 44.01\ \text{kJ} - (298\ \text{K} \times 118.8\ \text{J/K}) \times \frac{1\ \text{kJ}}{1{,}000\ \text{J}} \end{aligned}$$
-
-$$44.01\ \text{kJ} - 35.40\ \text{kJ} = 8.6\ \text{kJ}$$
+$$\begin{aligned} \Delta G^\circ &= \Delta H^\circ - T\Delta S^\circ \\[6pt] &= 44.01\ \text{kJ} - (298\ \text{K} \times 118.8\ \text{J/K}) \times \frac{1\ \text{kJ}}{1{,}000\ \text{J}} \\[6pt] &= 44.01\ \text{kJ} - 35.40\ \text{kJ} = 8.6\ \text{kJ} \end{aligned}$$
 
 *Source note:* the source rounds the intermediate values of this section’s calculations before it uses them again. Here each intermediate value is printed with the digits that are carried, and only the result is rounded; the results are the same, except where a note below says otherwise.
 
@@ -134,11 +130,11 @@ nonspontaneous
 
 The standard free energy change for a reaction may also be calculated from **standard free energy of formation $\Delta G^\circ_\text{f}$** values of the reactants and products involved in the reaction. The standard free energy of formation is the free energy change that accompanies the formation of one mole of a substance from its elements in their standard states. Similar to the standard enthalpy of formation, $\Delta G^\circ_\text{f}$ is by definition zero for elemental substances in their standard states. The approach used to calculate $\Delta G^\circ$ for a reaction from $\Delta G^\circ_\text{f}$ values is the same as that demonstrated previously for enthalpy and entropy changes. For the reaction
 
-$$mA + nB \longrightarrow xC + yD$$
+$$m\text{A} + n\text{B} \longrightarrow x\text{C} + y\text{D}$$
 
 the standard free energy change at room temperature may be calculated as
 
-$$\begin{aligned} \Delta G^\circ &= \sum \nu \Delta G^\circ_\text{f}(\text{products}) - \sum \nu \Delta G^\circ_\text{f}(\text{reactants}) \\ &= [x\Delta G^\circ_\text{f}(C) + y\Delta G^\circ_\text{f}(D)] \\ &\quad - [m\Delta G^\circ_\text{f}(A) + n\Delta G^\circ_\text{f}(B)] \end{aligned}$$
+$$\begin{aligned} \Delta G^\circ &= \sum \nu \Delta G^\circ_\text{f}(\text{products}) - \sum \nu \Delta G^\circ_\text{f}(\text{reactants}) \\ &= [x\Delta G^\circ_\text{f}(\text{C}) + y\Delta G^\circ_\text{f}(\text{D})] \\ &\quad - [m\Delta G^\circ_\text{f}(\text{A}) + n\Delta G^\circ_\text{f}(\text{B})] \end{aligned}$$
 
 **Example.** *Using Standard Free Energies of Formation to Calculate $\Delta G^\circ$.* Consider the decomposition of yellow mercury(II) oxide.
 
@@ -166,9 +162,7 @@ $$\begin{aligned} \Delta S^\circ &= \sum \nu S^\circ(\text{products}) - \sum \nu
 
 *Source note:* the source writes $\Delta S^\circ$ for the standard entropy, $S^\circ$, of each substance in this example’s sums and in the boiling-point example’s, and calls the standard entropies “entropies of formation”.
 
-$$\begin{aligned} \Delta G^\circ &= \Delta H^\circ - T\Delta S^\circ \\[6pt] &= 90.46\ \text{kJ} - 298.15\ \text{K} \times 107.37\ \text{J/K}\cdot\text{mol} \times \frac{1\ \text{kJ}}{1{,}000\ \text{J}} \end{aligned}$$
-
-$$\Delta G^\circ = (90.46 - 32.01)\ \text{kJ/mol} = 58.45\ \text{kJ/mol}$$
+$$\begin{aligned} \Delta G^\circ &= \Delta H^\circ - T\Delta S^\circ \\[6pt] &= 90.46\ \text{kJ} - 298.15\ \text{K} \times 107.37\ \text{J/K}\cdot\text{mol} \times \frac{1\ \text{kJ}}{1{,}000\ \text{J}} \\[6pt] &= (90.46 - 32.01)\ \text{kJ/mol} = 58.45\ \text{kJ/mol} \end{aligned}$$
 
 Both ways to calculate the standard free energy change at 25 °C give the same numerical value (to three significant figures), and both predict that the process is nonspontaneous (*not* spontaneous) at room temperature.
 
@@ -199,13 +193,13 @@ nonspontaneous
 
 ## Free Energy Changes for Coupled Reactions
 
-The use of free energies of formation to compute free energy changes for reactions as described above is possible because $G$ is a state function, and the approach is analogous to the use of Hess’ Law in computing enthalpy changes (see the chapter on thermochemistry, [Section 5.3 Enthalpy](/physical-sciences/chemistry/05-thermochemistry/03-enthalpy/)). Consider the vaporization of water as an example:
+The use of free energies of formation to compute free energy changes for reactions as described above is possible because $G$ is a state function, and the approach is analogous to the use of Hess’s law in computing enthalpy changes (see the chapter on thermochemistry, [Section 5.3 Enthalpy](/physical-sciences/chemistry/05-thermochemistry/03-enthalpy/)). Consider the vaporization of water as an example:
 
 $$\ce{H2O(l) -> H2O(g)}$$
 
 An equation representing this process may be derived by adding the formation reactions for the two phases of water (necessarily reversing the reaction for the liquid phase). The free energy change for the sum reaction is the sum of free energy changes for the two added reactions:
 
-$$\begin{array}{ll} \ce{H2(g) + 1/2O2(g) -> H2O(g)} & \Delta G^\circ_\text{f}\ \text{gas} \\ \ce{H2O(l) -> H2(g) + 1/2O2(g)} & -\Delta G^\circ_\text{f}\ \text{liquid} \\ \hline \ce{H2O(l) -> H2O(g)} & \Delta G^\circ = \Delta G^\circ_\text{f}\ \text{gas} - \Delta G^\circ_\text{f}\ \text{liquid} \end{array}$$
+$$\begin{array}{ll} \ce{H2(g) + 1/2O2(g) -> H2O(g)} & \Delta G^\circ_\text{f}\ \text{gas} \\[8pt] \ce{H2O(l) -> H2(g) + 1/2O2(g)} & -\Delta G^\circ_\text{f}\ \text{liquid} \\[8pt] \hline \rule{0pt}{2.6ex}\ce{H2O(l) -> H2O(g)} & \Delta G^\circ = \Delta G^\circ_\text{f}\ \text{gas} - \Delta G^\circ_\text{f}\ \text{liquid} \end{array}$$
 
 This approach may also be used in cases where a nonspontaneous reaction is enabled by coupling it to a spontaneous reaction. For example, the production of elemental zinc from zinc sulfide is thermodynamically unfavorable, as indicated by a positive value for $\Delta G^\circ$:
 
@@ -219,7 +213,7 @@ $$\ce{S(s) + O2(g) -> SO2(g)} \qquad \Delta G_2^\circ = -300.1\ \text{kJ}$$
 
 The coupled reaction exhibits a negative free energy change and is spontaneous:
 
-$$\begin{aligned} &\ce{ZnS(s) + O2(g) -> Zn(s) + SO2(g)} \\ &\Delta G^\circ = 201.3\ \text{kJ} + {-300.1}\ \text{kJ} = -98.8\ \text{kJ} \end{aligned}$$
+$$\begin{aligned} &\ce{ZnS(s) + O2(g) -> Zn(s) + SO2(g)} \\ &\Delta G^\circ = 201.3\ \text{kJ} + (-300.1\ \text{kJ}) = -98.8\ \text{kJ} \end{aligned}$$
 
 This process is typically carried out at elevated temperatures, so this result obtained using standard free energy values is just an estimate. The gist of the calculation, however, holds true.
 
@@ -227,7 +221,7 @@ This process is typically carried out at elevated temperatures, so this result o
 
 **Solution.** Following the approach outlined above and using free energy values from [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/):
 
-$$\begin{aligned} &\text{Decomposition of zinc sulfide:} \\ &\qquad \ce{ZnS(s) -> Zn(s) + S(s)} \qquad \Delta G_1^\circ = 201.3\ \text{kJ} \\ &\text{Formation of hydrogen sulfide:} \\ &\qquad \ce{S(s) + H2(g) -> H2S(g)} \qquad \Delta G_2^\circ = -33.4\ \text{kJ} \\ &\text{Coupled reaction:} \\ &\qquad \ce{ZnS(s) + H2(g) -> Zn(s) + H2S(g)} \\ &\qquad \Delta G^\circ = 201.3\ \text{kJ} + {-33.4}\ \text{kJ} = 167.9\ \text{kJ} \end{aligned}$$
+$$\begin{aligned} &\text{Decomposition of zinc sulfide:} \\ &\qquad \ce{ZnS(s) -> Zn(s) + S(s)} \qquad \Delta G_1^\circ = 201.3\ \text{kJ} \\ &\text{Formation of hydrogen sulfide:} \\ &\qquad \ce{S(s) + H2(g) -> H2S(g)} \qquad \Delta G_2^\circ = -33.4\ \text{kJ} \\ &\text{Coupled reaction:} \\ &\qquad \ce{ZnS(s) + H2(g) -> Zn(s) + H2S(g)} \\ &\qquad \Delta G^\circ = 201.3\ \text{kJ} + (-33.4\ \text{kJ}) = 167.9\ \text{kJ} \end{aligned}$$
 
 The coupled reaction exhibits a positive free energy change and is thus nonspontaneous.
 
@@ -250,7 +244,7 @@ nonspontaneous
 
 ## Temperature Dependence of Spontaneity
 
-As was previously demonstrated in this chapter’s section on entropy ([Section 16.2 Entropy](/physical-sciences/chemistry/16-thermodynamics/02-entropy/)), the spontaneity of a process may depend upon the temperature of the system. Phase transitions, for example, will proceed spontaneously in one direction or the other depending upon the temperature of the substance in question. Likewise, some chemical reactions can also exhibit temperature dependent spontaneities. To illustrate this concept, the equation relating free energy change to the enthalpy and entropy changes for the process is considered:
+As was previously demonstrated in this chapter ([Section 16.3 The Second and Third Laws of Thermodynamics](/physical-sciences/chemistry/16-thermodynamics/03-the-second-and-third-laws-of-thermodynamics/)), the spontaneity of a process may depend upon the temperature of the system. Phase transitions, for example, will proceed spontaneously in one direction or the other depending upon the temperature of the substance in question. Likewise, some chemical reactions can also exhibit temperature dependent spontaneities. To illustrate this concept, the equation relating free energy change to the enthalpy and entropy changes for the process is considered:
 
 $$\Delta G = \Delta H - T\Delta S$$
 
@@ -269,8 +263,8 @@ These four scenarios are summarized in the table below. There are four possibili
 
 | Entropy change | $\Delta H$ > 0 (endothermic) | $\Delta H$ < 0 (exothermic) |
 |---|---|---|
-| $\Delta S$ > 0 (increase in entropy) | $\Delta G$ < 0 at high temperature; $\Delta G$ > 0 at low temperature; Process is spontaneous at high temperature | $\Delta G$ < 0 at any temperature; Process is spontaneous at any temperature |
-| $\Delta S$ < 0 (decrease in entropy) | $\Delta G$ > 0 at any temperature; Process is nonspontaneous at any temperature | $\Delta G$ < 0 at low temperature; $\Delta G$ > 0 at high temperature; Process is spontaneous at low temperature |
+| $\Delta S$ > 0 (increase in entropy) | $\begin{aligned} &\Delta G < 0\ \text{at high temperature} \\ &\Delta G > 0\ \text{at low temperature} \\ &\text{Process is spontaneous at high temperature} \end{aligned}$ | $\begin{aligned} &\Delta G < 0\ \text{at any temperature} \\ &\text{Process is spontaneous at any temperature} \end{aligned}$ |
+| $\Delta S$ < 0 (decrease in entropy) | $\begin{aligned} &\Delta G > 0\ \text{at any temperature} \\ &\text{Process is nonspontaneous at any temperature} \end{aligned}$ | $\begin{aligned} &\Delta G < 0\ \text{at low temperature} \\ &\Delta G > 0\ \text{at high temperature} \\ &\text{Process is spontaneous at low temperature} \end{aligned}$ |
 
 **Example.** *Predicting the Temperature Dependence of Spontaneity.* The incomplete combustion of carbon is described by the following equation:
 
@@ -315,7 +309,7 @@ $$0 = \Delta H^\circ - T\Delta S^\circ \qquad \text{or} \qquad T = \frac{\Delta 
 
 Using the standard thermodynamic data from [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/),
 
-$$\begin{aligned} \Delta H^\circ &= 1\ \text{mol} \times \Delta H^\circ_\text{f}(\ce{H2O(g)}) - 1\ \text{mol} \times \Delta H^\circ_\text{f}(\ce{H2O(l)}) \\ &= (1\ \text{mol}){-241.82}\ \text{kJ/mol} - (1\ \text{mol})(-285.83\ \text{kJ/mol}) \\ &= 44.01\ \text{kJ} \end{aligned}$$
+$$\begin{aligned} \Delta H^\circ &= 1\ \text{mol} \times \Delta H^\circ_\text{f}(\ce{H2O(g)}) - 1\ \text{mol} \times \Delta H^\circ_\text{f}(\ce{H2O(l)}) \\ &= (1\ \text{mol})(-241.82\ \text{kJ/mol}) - (1\ \text{mol})(-285.83\ \text{kJ/mol}) \\ &= 44.01\ \text{kJ} \end{aligned}$$
 
 *Source note:* the source prints −286.83 kJ/mol for the enthalpy of formation of liquid water in this line. [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/), and the table of its values in the vaporization example above, give −285.83 kJ/mol, the value the line’s result of 44.01 kJ follows from.
 
@@ -323,7 +317,7 @@ $$\begin{aligned} \Delta S^\circ &= 1\ \text{mol} \times S^\circ(\ce{H2O(g)}) - 
 
 $$\begin{aligned} T &= \frac{\Delta H^\circ}{\Delta S^\circ} = \frac{44.01 \times 10^{3}\ \text{J}}{118.8\ \text{J/K}} = 370.5\ \text{K} \\[6pt] T &= 370.45\ \text{K} - 273.15 = 97.3\ {}^\circ\text{C} \end{aligned}$$
 
-The accepted value for water’s normal boiling point is 373.2 K (100.0 °C), and so this calculation is in reasonable agreement. Note that the values for enthalpy and entropy changes data used were derived from standard data at 298 K ([Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/)). If desired, you could obtain more accurate results by using enthalpy and entropy changes determined at (or at least closer to) the actual boiling point.
+The accepted value for water’s normal boiling point is 373.2 K (100.0 °C), and so this calculation is in reasonable agreement. Note that the values for the enthalpy and entropy changes used here were derived from standard data at 298 K ([Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/)). If desired, you could obtain more accurate results by using enthalpy and entropy changes determined at (or at least closer to) the actual boiling point.
 
 {{< fillin
   question="Use the information in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/) to estimate the boiling point of CS₂. Enter the boiling point in kelvin."
@@ -339,7 +333,7 @@ The accepted value for water’s normal boiling point is 373.2 K (100.0 °C), an
 
 The free energy change for a process may be viewed as a measure of its driving force. A negative value for $\Delta G$ represents a driving force for the process in the forward direction, while a positive value represents a driving force for the process in the reverse direction. When $\Delta G$ is zero, the forward and reverse driving forces are equal, and the process occurs in both directions at the same rate (the system is at equilibrium).
 
-In the chapter on equilibrium ([Section 13.2 Equilibrium Constants](/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/02-equilibrium-constants/)) the *reaction quotient*, $Q$, was introduced as a convenient measure of the status of an equilibrium system. Recall that $Q$ is the numerical value of the mass action expression for the system, and that you may use its value to identify the direction in which a reaction will proceed in order to achieve equilibrium. When $Q$ is lesser than the equilibrium constant, $K$, the reaction will proceed in the forward direction until equilibrium is reached and $Q = K$. Conversely, if $Q > K$, the process will proceed in the reverse direction until equilibrium is achieved.
+In the chapter on equilibrium ([Section 13.2 Equilibrium Constants](/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/02-equilibrium-constants/)) the *reaction quotient*, $Q$, was introduced as a convenient measure of the status of an equilibrium system. Recall that $Q$ is the numerical value of the mass action expression for the system, and that you may use its value to identify the direction in which a reaction will proceed in order to achieve equilibrium. When $Q$ is less than the equilibrium constant, $K$, the reaction will proceed in the forward direction until equilibrium is reached and $Q = K$. Conversely, if $Q > K$, the process will proceed in the reverse direction until equilibrium is achieved.
 
 The free energy change for a process taking place with reactants and products present under *nonstandard conditions* (pressures other than 1 bar; concentrations other than 1 *M*) is related to the standard free energy change according to this equation:
 
@@ -384,7 +378,7 @@ For a system at equilibrium, $Q = K$ and $\Delta G$ = 0, and the previous equati
 
 $$0 = \Delta G^\circ + RT \ln K \qquad (\text{at equilibrium})$$
 
-$$\Delta G^\circ = -RT \ln K \qquad \text{or} \qquad K = e^{-\frac{\Delta G^\circ}{RT}}$$
+$$\Delta G^\circ = -RT \ln K \qquad \text{or} \qquad K = e^{-\Delta G^\circ/RT}$$
 
 This form of the equation provides a useful link between these two essential thermodynamic properties, and it can be used to derive equilibrium constants from standard free energy changes and vice versa. The relations between standard free energy changes and equilibrium constants are summarized in the table below.
 
@@ -408,7 +402,7 @@ $$\begin{aligned} \Delta G^\circ &= [\Delta G^\circ_\text{f}(\ce{Ag+(aq)}) + \De
 
 The equilibrium constant for the reaction may then be derived from its standard free energy change:
 
-$$\begin{aligned} K_\text{sp} &= e^{-\frac{\Delta G^\circ}{RT}} = \exp\left(-\frac{\Delta G^\circ}{RT}\right) \\[6pt] &= \exp\left(-\frac{55.7 \times 10^{3}\ \text{J/mol}}{8.314\ \text{J/mol}\cdot\text{K} \times 298.15\ \text{K}}\right) \\[6pt] &= \exp(-22.470) = e^{-22.470} = 1.74 \times 10^{-10} \end{aligned}$$
+$$\begin{aligned} K_\text{sp} &= e^{-\Delta G^\circ/RT} = \exp\left(-\frac{\Delta G^\circ}{RT}\right) \\[6pt] &= \exp\left(-\frac{55.7 \times 10^{3}\ \text{J/mol}}{8.314\ \text{J/mol}\cdot\text{K} \times 298.15\ \text{K}}\right) \\[6pt] &= \exp(-22.470) = e^{-22.470} = 1.74 \times 10^{-10} \end{aligned}$$
 
 This result is in reasonable agreement with the value provided in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).
 
@@ -438,7 +432,7 @@ These plots show the free energy versus reaction progress for systems whose stan
 
 ## Key terms
 
-- **Gibbs free energy change ($G$)** — thermodynamic property defined in terms of system enthalpy and entropy; all spontaneous processes involve a decrease in $G$.
+- **Gibbs free energy ($G$)** — thermodynamic property defined in terms of system enthalpy and entropy; all spontaneous processes involve a decrease in $G$.
 - **standard free energy change ($\Delta G^\circ$)** — change in free energy for a process occurring under standard conditions (1 bar pressure for gases, 1 *M* concentration for solutions).
 - **standard free energy of formation ($\Delta G^\circ_\text{f}$)** — change in free energy accompanying the formation of one mole of substance from its elements in their standard states.
 
@@ -447,7 +441,7 @@ These plots show the free energy versus reaction progress for systems whose stan
 ### Define Gibbs free energy, and describe its relation to spontaneity
 
 {{< multiplechoice
-  question="When ammonium chloride is added to water and stirred, it dissolves spontaneously and the resulting solution feels cold. Without doing any calculations, deduce the signs of $\Delta G$, $\Delta H$, and $\Delta S$ for this process, and justify your choices. Is $\Delta G$ positive or negative?"
+  question="When ammonium chloride is added to water and stirred, it dissolves spontaneously and the resulting solution feels cold. Without doing any calculations, deduce the signs of $\Delta G$, $\Delta H$, and $\Delta S$ for this process. Is $\Delta G$ positive or negative?"
   answer="negative"
   hint="Connect each observation to one of the three quantities."
 >}}
@@ -456,7 +450,7 @@ negative
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="When ammonium chloride is added to water and stirred, it dissolves spontaneously and the resulting solution feels cold. Without doing any calculations, deduce the signs of $\Delta G$, $\Delta H$, and $\Delta S$ for this process, and justify your choices. Is $\Delta H$ positive or negative?"
+  question="When ammonium chloride is added to water and stirred, it dissolves spontaneously and the resulting solution feels cold. Without doing any calculations, deduce the signs of $\Delta G$, $\Delta H$, and $\Delta S$ for this process. Is $\Delta H$ positive or negative?"
   answer="positive"
   hint="Connect each observation to one of the three quantities."
 >}}
@@ -465,7 +459,7 @@ negative
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="When ammonium chloride is added to water and stirred, it dissolves spontaneously and the resulting solution feels cold. Without doing any calculations, deduce the signs of $\Delta G$, $\Delta H$, and $\Delta S$ for this process, and justify your choices. Is $\Delta S$ positive or negative?"
+  question="When ammonium chloride is added to water and stirred, it dissolves spontaneously and the resulting solution feels cold. Without doing any calculations, deduce the signs of $\Delta G$, $\Delta H$, and $\Delta S$ for this process. Is $\Delta S$ positive or negative?"
   answer="positive"
   hint="Connect each observation to one of the three quantities."
 >}}
@@ -473,11 +467,11 @@ positive
 negative
 {{< /multiplechoice >}}
 
-{{< selfcheck question="When ammonium chloride is added to water and stirred, it dissolves spontaneously and the resulting solution feels cold. Without doing any calculations, deduce the signs of $\Delta G$, $\Delta H$, and $\Delta S$ for this process, and justify your choices." hint="Connect each observation to one of the three quantities." >}}
+{{< selfcheck question="When ammonium chloride is added to water and stirred, it dissolves spontaneously and the resulting solution feels cold. Without doing any calculations, deduce the signs of $\Delta G$, $\Delta H$, and $\Delta S$ for this process. Give the reason for your answer." hint="Connect each observation to one of the three quantities." >}}
 $\Delta G$ is negative as the process is spontaneous. $\Delta H$ is positive as with the solution becoming cold, the dissolving must be endothermic. $\Delta S$ must be positive as this drives the process, and it is expected for the dissolution of many soluble ionic compounds.
 ===CHECKS===
 ΔG is negative as the process is spontaneous
-the dissolving must be endothermic
+ΔH is positive as with the solution becoming cold, the dissolving must be endothermic
 ΔS must be positive as this drives the process
 {{< /selfcheck >}}
 
@@ -510,21 +504,21 @@ more negative
 more positive
 {{< /multiplechoice >}}
 
-{{< selfcheck question="What happens to $\Delta G$ (becomes more negative or more positive) for the following chemical reaction when the partial pressure of oxygen is increased? $\ce{S(s) + O2(g) -> SO2(g)}$." hint="Consider how the reaction quotient changes when the partial pressure of oxygen increases, and how the free energy change depends on it." >}}
+{{< selfcheck question="What happens to $\Delta G$ (becomes more negative or more positive) for the following chemical reaction when the partial pressure of oxygen is increased? $\ce{S(s) + O2(g) -> SO2(g)}$. Give the reason for your answer." hint="Consider how the reaction quotient changes when the partial pressure of oxygen increases, and how the free energy change depends on it." >}}
 Increasing the oxygen partial pressure will yield a decrease in $Q$ and $\Delta G$ thus becomes more negative.
 ===CHECKS===
 Increasing the oxygen partial pressure will yield a decrease in Q
 ΔG thus becomes more negative
 {{< /selfcheck >}}
 
-{{< selfcheck question="What happens to $\Delta G$ (becomes more negative or more positive) for the following chemical reaction when the partial pressure of oxygen is increased? $\ce{2SO2(g) + O2(g) -> 2SO3(g)}$." hint="Consider how the reaction quotient changes when the partial pressure of oxygen increases, and how the free energy change depends on it." >}}
+{{< selfcheck question="What happens to $\Delta G$ (becomes more negative or more positive) for the following chemical reaction when the partial pressure of oxygen is increased? $\ce{2SO2(g) + O2(g) -> 2SO3(g)}$. Give the reason for your answer." hint="Consider how the reaction quotient changes when the partial pressure of oxygen increases, and how the free energy change depends on it." >}}
 Increasing the oxygen partial pressure will yield a decrease in $Q$ and $\Delta G$ thus becomes more negative.
 ===CHECKS===
 Increasing the oxygen partial pressure will yield a decrease in Q
 ΔG thus becomes more negative
 {{< /selfcheck >}}
 
-{{< selfcheck question="What happens to $\Delta G$ (becomes more negative or more positive) for the following chemical reaction when the partial pressure of oxygen is increased? $\ce{HgO(s) -> Hg(l) + 1/2O2(g)}$." hint="Consider how the reaction quotient changes when the partial pressure of oxygen increases, and how the free energy change depends on it." >}}
+{{< selfcheck question="What happens to $\Delta G$ (becomes more negative or more positive) for the following chemical reaction when the partial pressure of oxygen is increased? $\ce{HgO(s) -> Hg(l) + 1/2O2(g)}$. Give the reason for your answer." hint="Consider how the reaction quotient changes when the partial pressure of oxygen increases, and how the free energy change depends on it." >}}
 Increasing the oxygen partial pressure will yield an increase in $Q$ and $\Delta G$ thus becomes more positive.
 ===CHECKS===
 Increasing the oxygen partial pressure will yield an increase in Q
@@ -648,16 +642,17 @@ nonspontaneous
 *Source note:* the answer graded here is not the one the source prints for the free energy change of the reaction of carbon disulfide with chlorine; the source’s printed answer is not rounded by the significant-figure rules of [Section 1.5 Measurement Uncertainty, Accuracy, and Precision](/physical-sciences/chemistry/01-essential-ideas/05-measurement-uncertainty-accuracy-and-precision/).
 
 {{< fillin
-  question="Given: $\ce{P4(s) + 5O2(g) -> P4O10(s)}$ $\Delta G^\circ$ = −2697.0 kJ/mol; $\ce{2H2(g) + O2(g) -> 2H2O(g)}$ $\Delta G^\circ$ = −457.18 kJ/mol; $\ce{6H2O(g) + P4O10(s) -> 4H3PO4(l)}$ $\Delta G^\circ$ = −428.66 kJ/mol. Determine the standard free energy of formation, $\Delta G^\circ_\text{f}$, for phosphoric acid. Enter the free energy of formation in kJ/mol."
+  question="Given: $\ce{P4(s) + 5O2(g) -> P4O10(s)}$, with $\Delta G^\circ$ = −2697.0 kJ/mol; $\ce{2H2(g) + O2(g) -> 2H2O(g)}$, with $\Delta G^\circ$ = −457.18 kJ/mol; $\ce{6H2O(g) + P4O10(s) -> 4H3PO4(l)}$, with $\Delta G^\circ$ = −428.66 kJ/mol. Determine the standard free energy of formation, $\Delta G^\circ_\text{f}$, for phosphoric acid. Enter the free energy of formation in kJ/mol."
   answer="-1124.3"
   answerForm="sig-figs:5 last-digit:0"
   answerDisplay="$-1{,}124.3\ \text{kJ/mol}$"
   hint="Combine the three reactions, each times a factor, so that they add to the formation of phosphoric acid from its elements, and recall what kind of property free energy is."
 >}}
 
-{{< selfcheck question="Given: $\ce{P4(s) + 5O2(g) -> P4O10(s)}$ $\Delta G^\circ$ = −2697.0 kJ/mol; $\ce{2H2(g) + O2(g) -> 2H2O(g)}$ $\Delta G^\circ$ = −457.18 kJ/mol; $\ce{6H2O(g) + P4O10(s) -> 4H3PO4(l)}$ $\Delta G^\circ$ = −428.66 kJ/mol. How does your calculated result compare to the value in Appendix G? Explain." hint="Combine the three reactions, each times a factor, so that they add to the formation of phosphoric acid from its elements, and recall what kind of property free energy is." >}}
-The calculated value is the one the source’s Appendix G printed for H₃PO₄(*l*); this book’s Appendix G omits it (the note under its table says why). Free energy is a state function (just like the enthalpy and entropy), so its change depends only on the initial and final states, not the path between them.
+{{< selfcheck question="Given: $\ce{P4(s) + 5O2(g) -> P4O10(s)}$, with $\Delta G^\circ$ = −2697.0 kJ/mol; $\ce{2H2(g) + O2(g) -> 2H2O(g)}$, with $\Delta G^\circ$ = −457.18 kJ/mol; $\ce{6H2O(g) + P4O10(s) -> 4H3PO4(l)}$, with $\Delta G^\circ$ = −428.66 kJ/mol. Determine the standard free energy of formation, $\Delta G^\circ_\text{f}$, for phosphoric acid. How does your calculated result compare to the value in Appendix G? Explain." hint="Combine the three reactions, each times a factor, so that they add to the formation of phosphoric acid from its elements, and recall what kind of property free energy is." >}}
+The calculated value, −1124.3 kJ/mol, is the one the source’s Appendix G printed for H₃PO₄(*l*); this book’s Appendix G omits it (the note under its table says why). Free energy is a state function (just like the enthalpy and entropy), so its change depends only on the initial and final states, not the path between them.
 ===CHECKS===
+the calculated value, −1124.3 kJ/mol
 Free energy is a state function
 its change depends only on the initial and final states, not the path between them
 {{< /selfcheck >}}
@@ -676,7 +671,7 @@ nonspontaneous
 {{< /multiplechoice >}}
 
 {{< fillin
-  question="Consider the decomposition of red mercury(II) oxide under standard state conditions: $\ce{2HgO(s, red) -> 2Hg(l) + O2(g)}$. Above what temperature does the reaction become spontaneous? (Standard enthalpies of formation and standard entropies are in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/).) Enter the temperature in degrees Celsius."
+  question="Consider the decomposition of red mercury(II) oxide under standard state conditions: $\ce{2HgO(s, red) -> 2Hg(l) + O2(g)}$. Above what temperature does the reaction become spontaneous? (Take 0 °C as 273.15 K. Standard enthalpies of formation and standard entropies are in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/).) Enter the temperature in degrees Celsius."
   answer="566.2"
   answerForm="sig-figs:4 last-digit:1"
   answerDisplay="$566.2\ {}^\circ\text{C}$"
@@ -695,9 +690,9 @@ nonspontaneous
 
 {{< fillin
   question="Calculate the equilibrium constant at the temperature given: $\ce{I2(s) + Br2(l) -> 2IBr(g)}$ ($T$ = 0.0 °C). (Standard enthalpies of formation and standard entropies are in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/).) Enter the value of $K$."
-  answer="2.421\times10^{-3}"
-  answerForm="sig-figs:4 last-digit:1"
-  answerDisplay="$2.421 \times 10^{-3}$"
+  answer="2.42\times10^{-3}"
+  answerForm="sig-figs:3 last-digit:2"
+  answerDisplay="$2.42 \times 10^{-3}$"
   hint="Find the standard free energy change at this temperature from the enthalpy and entropy changes, then relate it to the equilibrium constant."
 >}}
 
@@ -748,10 +743,11 @@ spontaneous
 nonspontaneous
 {{< /multiplechoice >}}
 
-{{< selfcheck question="A reaction has $\Delta H^\circ$ = 100 kJ/mol and $\Delta S^\circ$ = 250 J/(mol K). Is the reaction spontaneous at room temperature? If not, under what temperature conditions will it become spontaneous?" hint="Set the free energy change to zero in the equation that relates it to the enthalpy and entropy changes, with both in the same energy unit." >}}
-The reaction is nonspontaneous at room temperature. Above 400 K, $\Delta G$ will become negative, and the reaction will become spontaneous.
+{{< selfcheck question="A reaction has $\Delta H^\circ$ = 100 kJ/mol and $\Delta S^\circ$ = 250 J/(mol K). Is the reaction spontaneous at room temperature? If not, under what temperature conditions will it become spontaneous? Give the reason for your answer." hint="Set the free energy change to zero in the equation that relates it to the enthalpy and entropy changes, with both in the same energy unit." >}}
+The reaction is nonspontaneous at room temperature: at 298 K, $\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ$ = 100 − (298)(0.250) = +25.5 kJ/mol. $\Delta G^\circ$ is zero at $T = \Delta H^\circ/\Delta S^\circ$ = 400 K. Above 400 K, $\Delta G$ will become negative, and the reaction will become spontaneous.
 ===CHECKS===
 the reaction is nonspontaneous at room temperature
+at 298 K, ΔG° = ΔH° − TΔS° = 100 − (298)(0.250) = +25.5 kJ/mol
 Above 400 K, ΔG will become negative
 {{< /selfcheck >}}
 
@@ -852,6 +848,8 @@ at temperatures greater than 286 K
   hint="Use the equation that relates the standard free energy change to the equilibrium constant, with the temperature in kelvin."
 >}}
 
+*Source note:* the standard free energy change this question gives is not the one [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/)’s data give for the reaction. The answer graded here follows the stem as printed.
+
 {{< fillin
   question="Calculate the equilibrium constant at 25 °C for the following reaction from the value of $\Delta G^\circ$ given: $\ce{N2O3(g) -> NO(g) + NO2(g)}$, $\Delta G^\circ$ = −1.6 kJ. Enter the value of $K$."
   answer="1.9"
@@ -889,7 +887,7 @@ left
 right
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Consider the following reaction at 298 K: $\ce{N2O4(g) <=> 2NO2(g)}$, $K_P$ = 0.142. What is the standard free energy change at this temperature? Describe what happens to the initial system, where the reactants and products are in standard states, as it approaches equilibrium." hint="Relate the standard free energy change to the equilibrium constant; then compare the reaction quotient of the standard-state mixture with the equilibrium constant." >}}
+{{< selfcheck question="Consider the following reaction at 298 K: $\ce{N2O4(g) <=> 2NO2(g)}$, $K_P$ = 0.142. What is the standard free energy change at this temperature? Describe what happens to the initial system, where the reactants and products are in standard states, as it approaches equilibrium. Give the reason for your answer." hint="Relate the standard free energy change to the equilibrium constant; then compare the reaction quotient of the standard-state mixture with the equilibrium constant." >}}
 The standard free energy change is $\Delta G^\circ = -RT \ln K$ = 4.84 kJ/mol. When reactants and products are in their standard states (1 bar or 1 atm), $Q$ = 1. As the reaction proceeds toward equilibrium, the reaction shifts left (the amount of products drops while the amount of reactants increases): $Q$ < 1, and $\Delta G$ becomes less positive as it approaches zero. At equilibrium, $Q = K$, and $\Delta G$ = 0.
 ===CHECKS===
 When reactants and products are in their standard states (1 bar or 1 atm), Q = 1
@@ -901,9 +899,9 @@ the reaction shifts left
 
 {{< fillin
   question="Hydrogen sulfide is a pollutant found in natural gas. Following its removal, it is converted to sulfur by the reaction $\ce{2H2S(g) + SO2(g) <=> 3/8S8(s, rhombic) + 2H2O(l)}$. What is the equilibrium constant for this reaction? (Take the temperature as 298.15 K. Standard free energies of formation are in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/).) Enter the value of $K$."
-  answer="6.30\times10^{18}"
-  answerForm="sig-figs:3 last-digit:2"
-  answerDisplay="$6.30 \times 10^{18}$"
+  answer="6.3\times10^{18}"
+  answerForm="sig-figs:2 last-digit:1"
+  answerDisplay="$6.3 \times 10^{18}$"
   hint="Find the standard free energy change and the standard enthalpy change from the values of formation in Appendix G, and relate the free energy change to the equilibrium constant."
 >}}
 
@@ -965,11 +963,13 @@ exothermic
 
 {{< fillin
   question="Determine the standard free energy change, $\Delta G^\circ_\text{f}$, for the formation of S²⁻(*aq*) given that the $\Delta G^\circ_\text{f}$ for Ag⁺(*aq*) and Ag₂S(*s*) are 77.1 kJ/mole and −39.5 kJ/mole respectively, and the solubility product for Ag₂S(*s*) is $8 \times 10^{-51}$. Enter the free energy of formation in kJ/mol."
-  answer="90"
-  answerForm="sig-figs:1 last-digit:0"
-  answerDisplay="$+90\ \text{kJ/mol}$"
+  answer="92"
+  answerForm="sig-figs:2 last-digit:1"
+  answerDisplay="$+92\ \text{kJ/mol}$"
   hint="Find the standard free energy change of the dissolution from the solubility product, then combine it with the free energies of formation."
 >}}
+
+*Source note:* the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.
 
 {{< multiplechoice
   question="The evaporation of one mole of water at 298 K has a standard free energy change of 8.58 kJ: $\ce{H2O(l) <=> H2O(g)}$, $\Delta G^\circ$ = 8.58 kJ. Is the evaporation of water under standard thermodynamic conditions spontaneous? Is the evaporation spontaneous or nonspontaneous under standard thermodynamic conditions?"
@@ -1002,14 +1002,14 @@ nonspontaneous
 {{< selfcheck question="The evaporation of one mole of water at 298 K has a standard free energy change of 8.58 kJ: $\ce{H2O(l) <=> H2O(g)}$, $\Delta G^\circ$ = 8.58 kJ. If the evaporation of water were always nonspontaneous at room temperature, wet laundry would never dry when placed outside. In order for laundry to dry, what must be the value of $P_{\ce{H2O}}$ in the air?" hint="Use the equations that relate the free energy change to the standard free energy change, the reaction quotient, and the equilibrium constant." >}}
 $P_{\ce{H2O}}$ must always be less than $K_P$ or less than 0.0313 atm. 0.0313 atm represents air saturated with water vapor at 25 °C, or 100% humidity.
 ===CHECKS===
-must always be less than KP or less than 0.0313 atm
+less than 0.0313 atm
 0.0313 atm represents air saturated with water vapor at 25 °C, or 100% humidity
 {{< /selfcheck >}}
 
 *Source note:* the model answer above prints the pressure as the equilibrium constant is graded above; the source’s answer prints it with fewer significant figures.
 
 {{< multiplechoice
-  question="One of the important reactions in the biochemical pathway glycolysis is the reaction of glucose-6-phosphate (G6P) to form fructose-6-phosphate (F6P): $\text{G6P} \rightleftharpoons \text{F6P}$, $\Delta G^\circ$ = 1.7 kJ. Is the reaction spontaneous or nonspontaneous under standard thermodynamic conditions?"
+  question="One of the important reactions in the biochemical pathway glycolysis is the reaction of glucose-6-phosphate (G6P) to form fructose-6-phosphate (F6P): $\ce{\text{G6P} <=> \text{F6P}}$, $\Delta G^\circ$ = 1.7 kJ. Is the reaction spontaneous or nonspontaneous under standard thermodynamic conditions?"
   answer="nonspontaneous"
   hint="Compare the free energy change under each set of conditions with zero, using the equation that relates the free energy change to the standard free energy change and the reaction quotient."
 >}}
@@ -1018,7 +1018,7 @@ nonspontaneous
 {{< /multiplechoice >}}
 
 {{< fillin
-  question="One of the important reactions in the biochemical pathway glycolysis is the reaction of glucose-6-phosphate (G6P) to form fructose-6-phosphate (F6P): $\text{G6P} \rightleftharpoons \text{F6P}$, $\Delta G^\circ$ = 1.7 kJ. Standard thermodynamic conditions imply the concentrations of G6P and F6P to be 1 *M*, however, in a typical cell, they are not even close to these values. Calculate $\Delta G$ when the concentrations of G6P and F6P are 120 µ*M* and 28 µ*M* respectively. Assume the temperature is 37 °C. Enter the free energy change in kilojoules."
+  question="One of the important reactions in the biochemical pathway glycolysis is the reaction of glucose-6-phosphate (G6P) to form fructose-6-phosphate (F6P): $\ce{\text{G6P} <=> \text{F6P}}$, $\Delta G^\circ$ = 1.7 kJ. Standard thermodynamic conditions imply the concentrations of G6P and F6P to be 1 *M*, however, in a typical cell, they are not even close to these values. Calculate $\Delta G$ when the concentrations of G6P and F6P are 120 µ*M* and 28 µ*M* respectively. Assume the temperature is 37 °C. Enter the free energy change in kilojoules."
   answer="-2.1"
   answerForm="sig-figs:2 last-digit:1"
   answerDisplay="$-2.1\ \text{kJ}$"
@@ -1026,7 +1026,7 @@ nonspontaneous
 >}}
 
 {{< multiplechoice
-  question="One of the important reactions in the biochemical pathway glycolysis is the reaction of glucose-6-phosphate (G6P) to form fructose-6-phosphate (F6P): $\text{G6P} \rightleftharpoons \text{F6P}$, $\Delta G^\circ$ = 1.7 kJ. Standard thermodynamic conditions imply the concentrations of G6P and F6P to be 1 *M*, however, in a typical cell, they are not even close to these values. Calculate $\Delta G$ when the concentrations of G6P and F6P are 120 µ*M* and 28 µ*M* respectively, and discuss the spontaneity of the forward reaction under these conditions. Assume the temperature is 37 °C. Is the forward reaction spontaneous or nonspontaneous under these conditions?"
+  question="One of the important reactions in the biochemical pathway glycolysis is the reaction of glucose-6-phosphate (G6P) to form fructose-6-phosphate (F6P): $\ce{\text{G6P} <=> \text{F6P}}$, $\Delta G^\circ$ = 1.7 kJ. Standard thermodynamic conditions imply the concentrations of G6P and F6P to be 1 *M*, however, in a typical cell, they are not even close to these values. Calculate $\Delta G$ when the concentrations of G6P and F6P are 120 µ*M* and 28 µ*M* respectively, and discuss the spontaneity of the forward reaction under these conditions. Assume the temperature is 37 °C. Is the forward reaction spontaneous or nonspontaneous under these conditions?"
   answer="spontaneous"
   hint="Compare the free energy change under each set of conditions with zero, using the equation that relates the free energy change to the standard free energy change and the reaction quotient."
 >}}
@@ -1036,4 +1036,4 @@ nonspontaneous
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 16.4: Free Energy](https://openstax.org/books/chemistry-2e/pages/16-4-free-energy) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the source’s reactions typeset as chemical equations and its equations as KaTeX math, the long solution lines of the examples broken into aligned rows to fit the column, the comma after the display of the general reaction and the period after the general free energy sum dropped, the free energy equation and its straight-line form set as one aligned display, and the line under the two added formation reactions of water set as a rule; the Δ the source leaves out of the first sum of the yellow mercury(II) oxide example restored, and the first line of the general free energy sum written with the free energies of formation, $\Delta G^\circ_\text{f}$, where the source prints $\Delta G^\circ$; the gas constant’s unit written J/(mol K) where the source prints J/K mol, and the entropy unit of the two example tables and of the stem of the exercise on a reaction’s temperature conditions written J/(mol K) where the source prints J/K·mol or J/mol·K; the kJ/mol of the first term of the vaporization example’s enthalpy line printed once, outside the bracket; the standard entropy of each substance in the yellow mercury(II) oxide and boiling-point examples written $S^\circ$ where the source writes $\Delta S^\circ$, and the heading “Using enthalpies and entropies of formation” written “Using enthalpies of formation and standard entropies”, with a Source note; the reaction quotients and equilibrium constants the source writes $Q_C$ and $K_p$ written $Q_c$ and $K_P$, this book’s symbols; the references to the two tables, the three figures, and the nonstandard-conditions example by number written as “the table below”, “the figure below”, and “the example below”; each reference to another section of this book linked to that section’s page, the references to the second law and to the earlier spontaneity indicator linked to Section 16.3, “as noted previously in this chapter” resolved to Section 16.2, and the chapters on thermochemistry, on liquids and solids, and on equilibrium resolved to Sections 5.3, 10.3, and 13.2; the references to Appendix G and Appendix J linked to their pages in this book, and a parenthesis linking Appendix G added to the iron(II) sulfide Check Your Learning, to both items of the red mercury(II) oxide exercise, to each part of the exercise on equilibrium constants at a given temperature, and to the dinitrogen trioxide, hydrogen sulfide, hydrogen chloride and ammonia, and carbon dioxide exercises, the source linking nothing there; the table of the relation between spontaneity and the signs of the properties given three column headings, “Entropy change of the universe”, “Free energy change”, and “Process”, where the source prints only its title row; the figure summarizing the four scenarios, a table printed as an image, transcribed as a Markdown table with the image dropped, its caption kept as the sentence that introduces it, its printed title set as the bold line above it, a heading “Entropy change” added over its first column, and the lines of each cell separated by semicolons; the intermediate values of the first two examples, and the boiling point of water in kelvin where the boiling-point example converts it to degrees Celsius, printed with the digits that are carried, with a Source note; the enthalpy of formation of liquid water in the boiling-point example printed as Appendix G gives it, with a Source note; a Source note after the zinc paragraph on how zinc is produced in industrial practice, and one after the four possibilities on the second case’s comparison; the result of the nonstandard-conditions example printed to the significant figures its data give, with a Source note; the three figures re-encoded as WebP and marked as diagrams, and the alt of the acetic acid dimer rewritten from the drawing, the source’s alt calling the ring six-sided; the seven worked examples set as prose, each followed by its Check Your Learning as interactive items, the printed answers serving as their keys rather than appearing as text — the first three as fill-ins, each followed by a multiple-choice item on whether the reaction is spontaneous (the ethylene Check Your Learning as one fill-in per lettered part, each restated in the singular, and one multiple-choice item on both results), the temperature-dependence one as a self-check, the boiling-point and dinitrogen tetroxide ones as one fill-in each, and the nonstandard-conditions one as a fill-in and a yes-or-no multiple-choice item — with a sentence added after each stem naming the quantity to enter or the question asked; the keys of the ethane and carbon disulfide Check Your Learning items corrected against Appendix G, each with a Source note; the nonstandard-conditions Check Your Learning given a parenthesis taking the standard free energy change to be the example’s 33.0 kJ/mol, which the source’s answer assumes, its reaction restated in each item, with a Source note; the dinitrogen tetroxide Check Your Learning’s equation written as the dissociation its words name, the source printing it in the other direction, with a Source note that also says the constant Appendix G’s values give is larger than the ones the Practice exercise and Section 18.7 state for this reaction; the 19 end-of-section exercises the source keys adapted into the interactive Practice block as 65 items (36 fill-ins, 20 multiple-choice items, and 9 self-checks), one item per lettered part, the lead-in of each lettered part restated in the singular for its one part, with a sentence added after each fill-in stem saying what to enter and a closing question added to a multiple-choice item whose stem prints no options or that follows a fill-in under one shared stem; the fill-ins of the ethane, ethylene, iron(II) sulfide, and nonstandard-conditions Check Your Learning items and of the dinitrogen tetroxide, hydrogen sulfide, and glycolysis exercises stopping at the question they key, without the source’s question on spontaneity, its request to describe what happens to the system, its question on whether the reaction is endothermic, and its request to discuss the spontaneity, which the items after each keep; each question on whether a reaction is spontaneous asked as a multiple-choice item with the options spontaneous and nonspontaneous, the words of the source’s answers, the multiple-choice items of the nonstandard-conditions Check Your Learning and of the mercury(II) oxide and hydrogen sulfide exercises asking once, as their closing question, the question the source prints before the equation or the added parenthesis; the fill-ins of the exercise on a reaction’s temperature conditions and of the dinitrogen trioxide exercise closing with a sentence that asks for the temperature at which the free energy change is zero, the first without the source’s question on spontaneity at room temperature, which the item after it keeps, and with its “If not,” question restated as a question of its own, each followed by a self-check carrying the source’s answer, the dinitrogen trioxide self-check’s model answer printing the corrected temperature; the ammonium chloride exercise asked as three multiple-choice items, one per quantity, then a self-check; the three choices of the oxygen partial-pressure exercise placed before its three self-checks, so that no self-check’s answer stands above a later choice; the keys of the copper(II) sulfide and carbon disulfide parts of the free energy of formation exercise decided by the rounding rule of Section 1.5, each with a Source note; the keys of the red mercury(II) oxide temperature, the tin(IV) chloride part of the exercise on equilibrium constants at 25 °C, and the water-vapor equilibrium constant written to the significant figures their data give, each with a Source note, and the pressure in the model answer of the self-check on drying laundry printed with those figures, with a Source note; the keys of the iodine monobromide and dinitrogen trioxide parts of the exercise on equilibrium constants at a given temperature, of the dinitrogen trioxide exercise, and of the hydrogen sulfide exercise corrected against Appendix G, each with a Source note; the hydrogen sulfide exercise’s stem given the temperature of 298.15 K, which its key needs and the source does not state; the tin(IV) chloride part of the exercise on equilibrium constants at 25 °C printed with gaseous SnCl₄ as its product, where the source prints SnCl₄(*l*) on both sides; a Source note after the oxygen difluoride part of that exercise, whose given free energy change differs from Appendix G’s data, and one after the dinitrogen tetroxide exercise, whose given equilibrium constant differs from them; the two parts of the antimony pentachloride and chlorine exercise each given a parenthesis asking for the concentration-based equilibrium constant, which the source’s answers use, with a Source note; the first sentence of the model answer of the phosphoric acid comparison replaced, since this book’s Appendix G does not print the value it compares with, with a Source note, and that item’s reference to Appendix G left unlinked, since the appendix’s note under its table prints the value the exercise’s first part asks for; the last clause of the ammonium chloride self-check’s model answer saying “many soluble ionic compounds” where the source says “any soluble ionic compound”, with a Source note; the mercury(II) oxide equation of the oxygen partial-pressure exercise balanced, with a Source note; the acetic acid dimer exercise asking for the entropy change in kJ/K, an entropy’s unit, where the source’s answer prints kJ; the source’s “Δ*G*º” with an ordinal sign written ΔG°, and the Greek μ of “120 μ*M*” written with the micro sign; the last objective’s group divided by three sub-headings; the 18 exercises the source prints no answer for are omitted; and one text-recall item added to the first objective’s group, since no keyed exercise or Check Your Learning asks about the subsection on what is “free” about ΔG: a cloze on the body sentence about the greatest work a process can do.</small>
+<small>This section is adapted from [Chemistry 2e, Section 16.4: Free Energy](https://openstax.org/books/chemistry-2e/pages/16-4-free-energy) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the source’s reactions typeset as chemical equations and its equations as KaTeX math, the long solution lines of the examples broken into aligned rows to fit the column, the comma after the display of the general reaction and the period after the general free energy sum dropped, the free energy equation and its straight-line form set as one aligned display, and the line under the two added formation reactions of water set as a rule; the substances of the general reaction set upright, the free energy equation printed once where the source repeats it before “Substitution into the standard free energy equation yields”, the last steps of the vaporization and yellow mercury(II) oxide examples aligned under the steps before them, and negative numbers added in the coupled reactions set in parentheses; the Δ the source leaves out of the first sum of the yellow mercury(II) oxide example restored, and the first line of the general free energy sum written with the free energies of formation, $\Delta G^\circ_\text{f}$, where the source prints $\Delta G^\circ$; the gas constant’s unit written J/(mol K) where the source prints J/K mol, and the entropy unit of the two example tables and of the stem of the exercise on a reaction’s temperature conditions written J/(mol K) where the source prints J/K·mol or J/mol·K; the kJ/mol of the first term of the vaporization example’s enthalpy line printed once, outside the bracket; the standard entropy of each substance in the yellow mercury(II) oxide and boiling-point examples written $S^\circ$ where the source writes $\Delta S^\circ$, and the heading “Using enthalpies and entropies of formation” written “Using enthalpies of formation and standard entropies”, with a Source note; the reaction quotients and equilibrium constants the source writes $Q_C$ and $K_p$ written $Q_c$ and $K_P$, this book’s symbols; the references to the two tables, the three figures, and the nonstandard-conditions example by number written as “the table below”, “the figure below”, and “the example below”; each reference to another section of this book linked to that section’s page, the references to the second law and to the earlier spontaneity indicator linked to Section 16.3, “as noted previously in this chapter” resolved to Section 16.2, the demonstration that spontaneity depends on temperature referred to Section 16.3, which prints it, where the source names the section on entropy, and the chapters on thermochemistry, on liquids and solids, and on equilibrium resolved to Sections 5.3, 10.3, and 13.2; the references to Appendix G and Appendix J linked to their pages in this book, and a parenthesis linking Appendix G added to the iron(II) sulfide Check Your Learning, to both items of the red mercury(II) oxide exercise, to each part of the exercise on equilibrium constants at a given temperature, and to the dinitrogen trioxide, hydrogen sulfide, hydrogen chloride and ammonia, and carbon dioxide exercises, the source linking nothing there; the table of the relation between spontaneity and the signs of the properties given three column headings, “Entropy change of the universe”, “Free energy change”, and “Process”, where the source prints only its title row; the figure summarizing the four scenarios, a table printed as an image, transcribed as a Markdown table with the image dropped, its caption kept as the sentence that introduces it, its printed title set as the bold line above it, a heading “Entropy change” added over its first column, and the lines of each cell kept as lines; the intermediate values of the first two examples, and the boiling point of water in kelvin where the boiling-point example converts it to degrees Celsius, printed with the digits that are carried, with a Source note; the enthalpy of formation of liquid water in the boiling-point example printed as Appendix G gives it, with a Source note; a Source note after the zinc paragraph on how zinc is produced in industrial practice, and one after the four possibilities on the second case’s comparison; the result of the nonstandard-conditions example printed to the significant figures its data give, with a Source note; the three figures re-encoded as WebP and marked as diagrams, and the alt of the acetic acid dimer rewritten from the drawing, the source’s alt calling the ring six-sided; the seven worked examples set as prose, each followed by its Check Your Learning as interactive items, the printed answers serving as their keys rather than appearing as text — the first three as fill-ins, each followed by a multiple-choice item on whether the reaction is spontaneous (the ethylene Check Your Learning as one fill-in per lettered part, each restated in the singular, and one multiple-choice item on both results), the temperature-dependence one as a self-check, the boiling-point and dinitrogen tetroxide ones as one fill-in each, and the nonstandard-conditions one as a fill-in and a yes-or-no multiple-choice item — with a sentence added after each stem naming the quantity to enter or the question asked; the keys of the ethane and carbon disulfide Check Your Learning items corrected against Appendix G, each with a Source note; the nonstandard-conditions Check Your Learning given a parenthesis taking the standard free energy change to be the example’s 33.0 kJ/mol, which the source’s answer assumes, its reaction restated in each item, with a Source note; the dinitrogen tetroxide Check Your Learning’s equation written as the dissociation its words name, the source printing it in the other direction, with a Source note that also says the constant Appendix G’s values give is larger than the ones the Practice exercise and Section 18.7 state for this reaction; the 19 end-of-section exercises the source keys adapted into the interactive Practice block as 65 items (36 fill-ins, 20 multiple-choice items, and 9 self-checks), one item per lettered part, the lead-in of each lettered part restated in the singular for its one part, with a sentence added after each fill-in stem saying what to enter and a closing question added to a multiple-choice item whose stem prints no options or that follows a fill-in under one shared stem; the fill-ins of the ethane, ethylene, iron(II) sulfide, and nonstandard-conditions Check Your Learning items and of the dinitrogen tetroxide, hydrogen sulfide, and glycolysis exercises stopping at the question they key, without the source’s question on spontaneity, its request to describe what happens to the system, its question on whether the reaction is endothermic, and its request to discuss the spontaneity, which the items after each keep; each question on whether a reaction is spontaneous asked as a multiple-choice item with the options spontaneous and nonspontaneous, the words of the source’s answers, the multiple-choice items of the nonstandard-conditions Check Your Learning and of the mercury(II) oxide and hydrogen sulfide exercises asking once, as their closing question, the question the source prints before the equation or the added parenthesis; the fill-ins of the exercise on a reaction’s temperature conditions and of the dinitrogen trioxide exercise closing with a sentence that asks for the temperature at which the free energy change is zero, the first without the source’s question on spontaneity at room temperature, which the item after it keeps, and with its “If not,” question restated as a question of its own, each followed by a self-check carrying the source’s answer, the dinitrogen trioxide self-check’s model answer printing the corrected temperature; the red mercury(II) oxide temperature item’s stem told to take 0 °C as 273.15 K; the ammonium chloride exercise asked as three multiple-choice items, one per quantity, then a self-check that carries its request to justify the choices as the sentence “Give the reason for your answer.”; that sentence added to the stems of the self-checks of the oxygen partial-pressure exercise, of the exercise on a reaction’s temperature conditions, and of the dinitrogen tetroxide exercise; “with” set before the free energy change of each reaction the phosphoric acid exercise gives; the three choices of the oxygen partial-pressure exercise placed before its three self-checks, so that no self-check’s answer stands above a later choice; the keys of the copper(II) sulfide and carbon disulfide parts of the free energy of formation exercise decided by the rounding rule of Section 1.5, each with a Source note; the keys of the red mercury(II) oxide temperature, the tin(IV) chloride part of the exercise on equilibrium constants at 25 °C, the free energy of formation of the sulfide ion, and the water-vapor equilibrium constant written to the significant figures their data give, each with a Source note, and the pressure in the model answer of the self-check on drying laundry printed with those figures, with a Source note; the keys of the iodine monobromide and dinitrogen trioxide parts of the exercise on equilibrium constants at a given temperature, of the dinitrogen trioxide exercise, and of the hydrogen sulfide exercise corrected against Appendix G, each with a Source note; the hydrogen sulfide exercise’s stem given the temperature of 298.15 K, which its key needs and the source does not state; the tin(IV) chloride part of the exercise on equilibrium constants at 25 °C printed with gaseous SnCl₄ as its product, where the source prints SnCl₄(*l*) on both sides; a Source note after the oxygen difluoride part of that exercise and one after its lithium hydroxide part, whose given free energy changes differ from Appendix G’s data, and one after the dinitrogen tetroxide exercise, whose given equilibrium constant differs from them; the two parts of the antimony pentachloride and chlorine exercise each given a parenthesis asking for the concentration-based equilibrium constant, which the source’s answers use, with a Source note; the first sentence of the model answer of the phosphoric acid comparison replaced, since this book’s Appendix G does not print the value it compares with, with a Source note, and that item’s reference to Appendix G left unlinked, since the appendix’s note under its table prints the value the exercise’s first part asks for; the last clause of the ammonium chloride self-check’s model answer saying “many soluble ionic compounds” where the source says “any soluble ionic compound”, with a Source note; the mercury(II) oxide equation of the oxygen partial-pressure exercise balanced, with a Source note; the acetic acid dimer exercise asking for the entropy change in kJ/K, an entropy’s unit, where the source’s answer prints kJ; the source’s “Δ*G*º” with an ordinal sign written ΔG°, and the Greek μ of “120 μ*M*” written with the micro sign; small wording corrections: “Hess’s law” for “Hess’ Law”, “the enthalpy and entropy changes used here” for “enthalpy and entropy changes data used”, “less than” for “lesser than”, and the Key terms entry headed “Gibbs free energy”, where the source heads it “Gibbs free energy change”; the last objective’s group divided by three sub-headings; the 18 exercises the source prints no answer for are omitted; and one text-recall item added to the first objective’s group, since no keyed exercise or Check Your Learning asks about the subsection on what is “free” about ΔG: a cloze on the body sentence about the greatest work a process can do.</small>

@@ -29,7 +29,7 @@ The extent to which a substance may be dissolved in water, or any solvent, is qu
 
 | | contain these ions | exceptions |
 |---|---|---|
-| **Soluble Ionic Compounds** | NH₄⁺; group I cations: Li⁺, Na⁺, K⁺, Rb⁺, Cs⁺ | none |
+| **Soluble Ionic Compounds** | NH₄⁺; group 1 cations: Li⁺, Na⁺, K⁺, Rb⁺, Cs⁺ | none |
 | | Cl⁻, Br⁻, I⁻ | compounds with Ag⁺, Hg₂²⁺, and Pb²⁺ |
 | | F⁻ | compounds with group 2 metal cations, Pb²⁺, and Fe³⁺ |
 | | C₂H₃O₂⁻, HCO₃⁻, NO₃⁻, ClO₃⁻ | none |
@@ -65,7 +65,7 @@ $$\begin{aligned} \ce{NaCl(aq) + AgNO3(aq) &-> AgCl(s) + NaNO3(aq)} & &\text{(mo
 
 (b) lithium chloride and silver acetate
 
-(c) lead (II) nitrate and ammonium carbonate
+(c) lead(II) nitrate and ammonium carbonate
 
 **Solution.** (a) The two possible products for this combination are KNO₃ and BaSO₄. The solubility guidelines indicate BaSO₄ is insoluble, and so a precipitation reaction is expected. The net ionic equation for this reaction, derived in the manner detailed in the previous module, [Section 4.1 Writing and Balancing Chemical Equations](/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/01-writing-and-balancing-chemical-equations/), is
 
@@ -151,7 +151,7 @@ Ammonia is a weak base used in a variety of applications. (a) Pure ammonia is co
 
 *Source note:* the source prints “In all cases, these compounds react only partially”. Not all do: this book’s [Section 14.3 Relative Strengths of Acids and Bases](/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases/) lists ions such as amide, NH₂⁻, and hydride, H⁻, as strong bases that “completely ionize in water to yield hydroxide ions”.
 
-A **neutralization reaction** is a specific type of acid-base reaction in which the reactants are an acid and a base (but not water), and the products are often a **salt** and water
+A **neutralization reaction** is a specific type of acid-base reaction in which the reactants are an acid and a base (but not water), and the products are often a **salt** and water:
 
 $$\text{acid} + \text{base} \longrightarrow \text{salt} + \text{water}$$
 
@@ -167,7 +167,7 @@ Note that in addition to water, this reaction produces a salt, magnesium chlorid
 
 (b) a solution of barium hydroxide is neutralized with a solution of nitric acid
 
-**Solution.** (a) The two reactants are provided, HOCl and H₂O. Since the substance is reported to be an acid, its reaction with water will involve the transfer of H⁺ from HOCl to H₂O to generate hydronium ions, H₃O⁺ and hypochlorite ions, OCl⁻.
+**Solution.** (a) The two reactants are provided, HOCl and H₂O. Since the substance is reported to be an acid, its reaction with water will involve the transfer of H⁺ from HOCl to H₂O to generate hydronium ions, H₃O⁺, and hypochlorite ions, OCl⁻.
 
 $$\ce{HOCl(aq) + H2O(l) <=> OCl-(aq) + H3O+(aq)}$$
 
@@ -199,7 +199,7 @@ $$\ce{Mg(OH)2(s) <=> Mg^2+(aq) + 2OH-(aq)}$$
 
 The hydroxide ions generated in this equilibrium then go on to react with the hydronium ions from the stomach acid, so that:
 
-$$\ce{H3O+ + OH- <=> 2H2O(l)}$$
+$$\ce{H3O+(aq) + OH-(aq) <=> 2H2O(l)}$$
 
 This reaction does not produce carbon dioxide, but magnesium-containing antacids can have a laxative effect. Several antacids have aluminum hydroxide, Al(OH)₃, as an active ingredient. The aluminum hydroxide tends to cause constipation, and some antacids use aluminum hydroxide in concert with magnesium hydroxide to balance the side effects of the two substances.
 {{< /callout >}}
@@ -207,7 +207,7 @@ This reaction does not produce carbon dioxide, but magnesium-containing antacids
 {{< callout type="info" >}}
 **Chemistry in Everyday Life.** *Culinary Aspects of Chemistry.*
 
-Examples of acid-base chemistry are abundant in the culinary world. One example is the use of baking soda, or sodium bicarbonate in baking. NaHCO₃ is a base. When it reacts with an acid such as lemon juice, buttermilk, or sour cream in a batter, bubbles of carbon dioxide gas are formed from decomposition of the resulting carbonic acid, and the batter “rises.” Baking powder is a combination of sodium bicarbonate, and one or more acid salts that react when the two chemicals come in contact with water in the batter.
+Examples of acid-base chemistry are abundant in the culinary world. One example is the use of baking soda, or sodium bicarbonate, in baking. NaHCO₃ is a base. When it reacts with an acid such as lemon juice, buttermilk, or sour cream in a batter, bubbles of carbon dioxide gas are formed from decomposition of the resulting carbonic acid, and the batter “rises.” Baking powder is a combination of sodium bicarbonate and one or more acid salts that react when the two chemicals come in contact with water in the batter.
 
 Many people like to put lemon juice or vinegar, both of which are acids, on cooked fish (shown in the figure below). It turns out that fish have volatile amines (bases) in their systems, which are neutralized by the acids to yield involatile ammonium salts. This reduces the odor of the fish, and also adds a “sour” taste that we seem to enjoy.
 
@@ -238,7 +238,7 @@ It is helpful to view the process with regard to each individual reactant, that 
 
 $$\begin{aligned} \ce{2Na(s) &-> 2Na+(s) + 2e-} \\ \ce{Cl2(g) + 2e- &-> 2Cl-(s)} \end{aligned}$$
 
-These equations show that Na atoms *lose electrons* while Cl atoms (in the Cl₂ molecule) *gain electrons*, the “*s*” subscripts for the resulting ions signifying they are present in the form of a solid ionic compound. For redox reactions of this sort, the loss and gain of electrons define the complementary processes that occur:
+These equations show that Na atoms *lose electrons* while Cl atoms (in the Cl₂ molecule) *gain electrons*, the “(*s*)” symbols for the resulting ions signifying they are present in the form of a solid ionic compound. For redox reactions of this sort, the loss and gain of electrons define the complementary processes that occur:
 
 $$\begin{aligned} \text{oxidation} &= \text{loss of electrons} \\ \text{reduction} &= \text{gain of electrons} \end{aligned}$$
 
@@ -372,7 +372,7 @@ This reaction may be observed by placing copper wire in a solution containing a 
 
 (b) This is a redox reaction. Gallium is oxidized, its oxidation number increasing from 0 in Ga(*l*) to +3 in GaBr₃(*s*). The reducing agent is Ga(*l*). Bromine is reduced, its oxidation number decreasing from 0 in Br₂(*l*) to −1 in GaBr₃(*s*). The oxidizing agent is Br₂(*l*).
 
-(c) This is a redox reaction. It is a particularly interesting process, as it involves the same element, oxygen, undergoing both oxidation and reduction (a so-called *disproportionation reaction)*. Oxygen is oxidized, its oxidation number increasing from −1 in H₂O₂(*aq*) to 0 in O₂(*g*). Oxygen is also reduced, its oxidation number decreasing from −1 in H₂O₂(*aq*) to −2 in H₂O(*l*). For disproportionation reactions, the same substance functions as an oxidant and a reductant.
+(c) This is a redox reaction. It is a particularly interesting process, as it involves the same element, oxygen, undergoing both oxidation and reduction (a so-called *disproportionation reaction*). Oxygen is oxidized, its oxidation number increasing from −1 in H₂O₂(*aq*) to 0 in O₂(*g*). Oxygen is also reduced, its oxidation number decreasing from −1 in H₂O₂(*aq*) to −2 in H₂O(*l*). For disproportionation reactions, the same substance functions as an oxidant and a reductant.
 
 (d) This is not a redox reaction, since oxidation numbers remain unchanged for all elements.
 
@@ -418,9 +418,13 @@ Redox reactions that take place in aqueous media often involve water, hydronium 
 6. If necessary, multiply each half-reaction’s coefficients by the smallest possible integers to yield equal numbers of electrons in each.
 7. Add the balanced half-reactions together and simplify by removing species that appear on both sides of the equation.
 8. For reactions occurring in basic media (excess hydroxide ions), carry out these additional steps:
-   - (a) Add OH⁻ ions to both sides of the equation in numbers equal to the number of H⁺ ions.
-   - (b) On the side of the equation containing both H⁺ and OH⁻ ions, combine these ions to yield water molecules.
-   - (c) Simplify the equation by removing any redundant water molecules.
+
+   (a) Add OH⁻ ions to both sides of the equation in numbers equal to the number of H⁺ ions.
+
+   (b) On the side of the equation containing both H⁺ and OH⁻ ions, combine these ions to yield water molecules.
+
+   (c) Simplify the equation by removing any redundant water molecules.
+
 9. Finally, check to see that both the number of atoms and the total charges are balanced. (The requirement of “charge balance” is just a specific type of “mass balance” in which the species in question are electrons. An equation must represent equal numbers of electrons on the reactant and product sides, and so both atoms and charges must be balanced.)
 
 **Example.** *Balancing Redox Reactions in Acidic Solution.* Write a balanced equation for the reaction between dichromate ion and iron(II) to yield iron(III) and chromium(III) in acidic solution.
@@ -437,11 +441,11 @@ $$\ce{Cr2O7^2- + Fe^2+ -> Cr^3+ + Fe^3+}$$
 
    $$\begin{aligned} \ce{Fe^2+ &-> Fe^3+} \\ \ce{Cr2O7^2- &-> 2Cr^3+} \end{aligned}$$
 
-3. *Balance oxygen atoms by adding H₂O molecules.* The iron half-reaction does not contain O atoms. The chromium half-reaction shows seven O atoms on the left and none on the right, so seven water molecules are added to the right side.
+3. *Balance oxygen atoms by adding* H₂O *molecules.* The iron half-reaction does not contain O atoms. The chromium half-reaction shows seven O atoms on the left and none on the right, so seven water molecules are added to the right side.
 
    $$\begin{aligned} \ce{Fe^2+ &-> Fe^3+} \\ \ce{Cr2O7^2- &-> 2Cr^3+ + 7H2O} \end{aligned}$$
 
-4. *Balance hydrogen atoms by adding H⁺ ions.* The iron half-reaction does not contain H atoms. The chromium half-reaction shows 14 H atoms on the right and none on the left, so 14 hydrogen ions are added to the left side.
+4. *Balance hydrogen atoms by adding* H⁺ *ions.* The iron half-reaction does not contain H atoms. The chromium half-reaction shows 14 H atoms on the right and none on the left, so 14 hydrogen ions are added to the left side.
 
    $$\begin{aligned} \ce{Fe^2+ &-> Fe^3+} \\ \ce{Cr2O7^2- + 14H+ &-> 2Cr^3+ + 7H2O} \end{aligned}$$
 
@@ -483,11 +487,11 @@ A final check of atom and charge balance confirms the equation is balanced.
 
    $$\begin{aligned} &\text{oxidation:} & \ce{Cr(OH)3(s) &-> CrO4^2-(aq)} \\ &\text{reduction:} & \ce{MnO4-(aq) &-> MnO2(s)} \end{aligned}$$
 
-3. *Balance oxygen atoms by adding H₂O molecules.*
+3. *Balance oxygen atoms by adding* H₂O *molecules.*
 
    $$\begin{aligned} &\text{oxidation:} & \ce{H2O(l) + Cr(OH)3(s) &-> CrO4^2-(aq)} \\ &\text{reduction:} & \ce{MnO4-(aq) &-> MnO2(s) + 2H2O(l)} \end{aligned}$$
 
-4. *Balance hydrogen atoms by adding H⁺ ions.*
+4. *Balance hydrogen atoms by adding* H⁺ *ions.*
 
    $$\begin{aligned} &\text{oxidation:} & \ce{H2O(l) + Cr(OH)3(s) &-> CrO4^2-(aq) + 5H+(aq)} \\ &\text{reduction:} & \ce{4H+(aq) + MnO4-(aq) &-> MnO2(s) + 2H2O(l)} \end{aligned}$$
 
@@ -507,15 +511,15 @@ A final check of atom and charge balance confirms the equation is balanced.
 
 8. *For reactions occurring in basic media (excess hydroxide ions), carry out these additional steps:*
 
-   - (a) *Add OH⁻ ions to both sides of the equation in numbers equal to the number of H⁺ ions.* The equation has one H⁺ ion, so one OH⁻ ion is added to each side.
+   (a) *Add* OH⁻ *ions to both sides of the equation in numbers equal to the number of* H⁺ *ions.* The equation has one H⁺ ion, so one OH⁻ ion is added to each side.
 
-     $$\begin{aligned} &\ce{OH-(aq) + Cr(OH)3(s) + MnO4-(aq)} \\ &\quad \ce{-> CrO4^2-(aq) + H+(aq) + OH-(aq) + MnO2(s) + H2O(l)} \end{aligned}$$
+   $$\begin{aligned} &\ce{OH-(aq) + Cr(OH)3(s) + MnO4-(aq)} \\ &\quad \ce{-> CrO4^2-(aq) + H+(aq) + OH-(aq) + MnO2(s) + H2O(l)} \end{aligned}$$
 
-   - (b) *On the side of the equation containing both H⁺ and OH⁻ ions, combine these ions to yield water molecules.* The H⁺ and OH⁻ ions on the right combine to one more H₂O molecule, two in all.
+   (b) *On the side of the equation containing both* H⁺ *and* OH⁻ *ions, combine these ions to yield water molecules.* The H⁺ and OH⁻ ions on the right combine to one more H₂O molecule, two in all.
 
-     $$\begin{aligned} &\ce{OH-(aq) + Cr(OH)3(s) + MnO4-(aq)} \\ &\quad \ce{-> CrO4^2-(aq) + MnO2(s) + 2H2O(l)} \end{aligned}$$
+   $$\begin{aligned} &\ce{OH-(aq) + Cr(OH)3(s) + MnO4-(aq)} \\ &\quad \ce{-> CrO4^2-(aq) + MnO2(s) + 2H2O(l)} \end{aligned}$$
 
-   - (c) *Simplify the equation by removing any redundant water molecules.* Water appears only on the right side, so no water molecules are redundant, and the equation above is the balanced equation.
+   (c) *Simplify the equation by removing any redundant water molecules.* Water appears only on the right side, so no water molecules are redundant, and the equation above is the balanced equation.
 
 9. *Finally, check to see that both the number of atoms and the total charges are balanced.*
 
@@ -532,6 +536,7 @@ A final check of atom and charge balance confirms the equation is balanced.
 {{< textin
   question="In basic solution, molecular chlorine, Cl₂, reacts with hydroxide ions, OH⁻, to yield chloride ions, Cl⁻, and chlorate ions, ClO₃⁻. HINT: This is a *disproportionation reaction* in which the element chlorine is both oxidized and reduced. Write a balanced equation for this reaction."
   answer="3Cl₂(aq) + 6OH⁻(aq) ⟶ 5Cl⁻(aq) + ClO₃⁻(aq) + 3H₂O(l)"
+  accept="3Cl₂(g) + 6OH⁻(aq) ⟶ 5Cl⁻(aq) + ClO₃⁻(aq) + 3H₂O(l)"
   answerForm="equation"
   hint="Write one half-reaction for chlorine becoming chloride and one for chlorine becoming chlorate, follow the half-reaction method, and finish with the additional steps for basic media."
 >}}
@@ -573,7 +578,7 @@ A final check of atom and charge balance confirms the equation is balanced.
 ### Define three common types of chemical reactions (precipitation, acid-base, and oxidation-reduction)
 
 {{< multiplechoice
-  question="Silver can be separated from gold because silver dissolves in nitric acid while gold does not. Is the dissolution of silver in nitric acid an acid-base reaction or an oxidation-reduction reaction? Explain your answer."
+  question="Silver can be separated from gold because silver dissolves in nitric acid while gold does not. Is the dissolution of silver in nitric acid an acid-base reaction or an oxidation-reduction reaction?"
   answer="an oxidation-reduction reaction"
   hint="Ask whether a hydrogen ion passes from one species to another, or whether an element’s oxidation number changes."
 >}}
@@ -714,20 +719,22 @@ acid-base
 oxidation-reduction
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Indicate what type, or types, of reaction the following represents: $\ce{Ca(s) + Br2(l) ->}$ $\ce{CaBr2(s)}$." hint="Classify by the definitions of the three types, then name any more specific kind of reaction this section defines." >}}
-Oxidation-reduction (addition).
+{{< selfcheck question="Indicate what type, or types, of reaction the following represents: $\ce{Ca(s) + Br2(l) ->}$ $\ce{CaBr2(s)}$. Give the type and, where it has one, its more specific name." hint="Classify by the definitions of the three types, then name any more specific kind of reaction this section defines." >}}
+Oxidation-reduction (addition, a name for a reaction in which two or more substances combine into one compound).
 ===CHECKS===
 oxidation-reduction
 {{< /selfcheck >}}
 
-{{< selfcheck question="Indicate what type, or types, of reaction the following represents: $\ce{Ca(OH)2(aq) + 2HBr(aq) ->}$ $\ce{CaBr2(aq) + 2H2O(l)}$." hint="Classify by the definitions of the three types, then name any more specific kind of reaction this section defines." >}}
+*Source note:* the more specific name in the model answer above is the source’s, which this section does not define; words that say what it means are added there.
+
+{{< selfcheck question="Indicate what type, or types, of reaction the following represents: $\ce{Ca(OH)2(aq) + 2HBr(aq) ->}$ $\ce{CaBr2(aq) + 2H2O(l)}$. Give the type and, where it has one, its more specific name." hint="Classify by the definitions of the three types, then name any more specific kind of reaction this section defines." >}}
 Acid-base (neutralization).
 ===CHECKS===
 acid-base
 (neutralization)
 {{< /selfcheck >}}
 
-{{< selfcheck question="Indicate what type, or types, of reaction the following represents: $\ce{C6H12(l) + 9O2(g) ->}$ $\ce{6CO2(g) + 6H2O(g)}$." hint="Classify by the definitions of the three types, then name any more specific kind of reaction this section defines." >}}
+{{< selfcheck question="Indicate what type, or types, of reaction the following represents: $\ce{C6H12(l) + 9O2(g) ->}$ $\ce{6CO2(g) + 6H2O(g)}$. Give the type and, where it has one, its more specific name." hint="Classify by the definitions of the three types, then name any more specific kind of reaction this section defines." >}}
 Oxidation-reduction (combustion).
 ===CHECKS===
 oxidation-reduction
@@ -759,12 +766,13 @@ oxidation-reduction
 
 {{< textin
   question="Complete and balance the following oxidation-reduction reaction, which gives the highest possible oxidation state for the oxidized atoms: Ca(*s*) + H₂O(*l*) ⟶ (products are a strong base and a diatomic gas)."
-  answer="Ca(s) + 2H₂O(l) ⟶ Ca(OH)₂ + H₂(g)"
+  answer="Ca(s) + 2H₂O(l) ⟶ Ca(OH)₂(aq) + H₂(g)"
+  accept="Ca(s) + 2H₂O(l) ⟶ Ca(OH)₂(s) + H₂(g)"
   answerForm="equation"
   hint="Find the oxidized element’s oxidation number from the electrons its atom loses to match the preceding noble gas, as in Section 2.6 Ionic and Molecular Compounds; give the other elements theirs from the guidelines for assigning oxidation numbers; then balance by inspection."
 >}}
 
-*Source note:* the answer graded for this exercise is not only the one the source prints; it also accepts states for one product that the source’s answer does not give.
+*Source note:* the answer graded for this exercise is not only the one the source prints; it also accepts another state for one product.
 
 {{< textin
   question="The military has experimented with lasers that produce very intense light when fluorine combines explosively with hydrogen. What is the balanced equation for this reaction?"
@@ -776,8 +784,9 @@ oxidation-reduction
 {{< textin
   question="Great Lakes Chemical Company produces bromine, Br₂, from bromide salts such as NaBr, in Arkansas brine by treating the brine with chlorine gas. Write a balanced equation for the reaction of NaBr with Cl₂."
   answer="2NaBr(aq) + Cl₂(g) ⟶ 2NaCl(aq) + Br₂(l)"
+  accept="2NaBr(aq) + Cl₂(g) ⟶ 2NaCl(aq) + Br₂(aq)"
   answerForm="equation"
-  hint="Treat it as a single-displacement reaction and balance by inspection."
+  hint="Work out which ion chlorine becomes and which element is set free, then balance by inspection."
 >}}
 
 *Source note:* the company this exercise names no longer exists under that name. Great Lakes Chemical Corporation merged with Crompton Corporation on July 1, 2005, to form Chemtura Corporation ([Chemtura Corporation, annual report for 2006, Form 10-K](https://www.sec.gov/Archives/edgar/data/1091862/000110465907017774/a07-5977_110k.htm)).
@@ -809,6 +818,7 @@ ZnS(s) + 2HCl(aq) ⟶ ZnCl₂(aq) + H₂S(g)
 {{< textin
   question="Complete and balance the following acid-base equation: HCl gas reacts with solid Ca(OH)₂(*s*)."
   answer="2HCl(g) + Ca(OH)₂(s) ⟶ CaCl₂(s) + 2H₂O(l)"
+  accept="2HCl(g) + Ca(OH)₂(s) ⟶ CaCl₂(aq) + 2H₂O(l)|2HCl(g) + Ca(OH)₂(s) ⟶ CaCl₂(s) + 2H₂O(g)"
   answerForm="equation"
   hint="Identify the acid and the base, write the salt and water they form, and balance by inspection."
 >}}
@@ -838,15 +848,16 @@ H₃O⁺(aq) + HSO₄⁻(aq)
 {{< /selfcheck >}}
 
 {{< selfcheck question="Complete and balance the equation for the following acid-base neutralization reaction. If water is used as a solvent, write the reactants and products as aqueous ions. In some cases, there may be more than one correct answer, depending on the amounts of reactants used. SrO(*s*) + H₂SO₄(*l*) ⟶." hint="Treat the oxide as the base, and check the solubility guidelines for the salt that forms." >}}
-SrO(s) + H₂SO₄(l) ⟶ SrSO₄(s) + H₂O.
+SrO(s) + H₂SO₄(l) ⟶ SrSO₄(s) + H₂O(l).
 ===CHECKS===
 SrO(s) + H₂SO₄(l)
-SrSO₄(s) + H₂O
+SrSO₄(s) + H₂O(l)
 {{< /selfcheck >}}
 
 {{< textin
   question="Lithium hydroxide may be used to absorb carbon dioxide in enclosed environments, such as manned spacecraft and submarines. Write an equation for the reaction that involves 2 mol of LiOH per 1 mol of CO₂. (Hint: Water is one of the products.)"
   answer="2LiOH(aq) + CO₂(g) ⟶ Li₂CO₃(aq) + H₂O(l)"
+  accept="2LiOH(s) + CO₂(g) ⟶ Li₂CO₃(s) + H₂O(g)|2LiOH(s) + CO₂(g) ⟶ Li₂CO₃(s) + H₂O(l)"
   answerForm="equation"
   hint="Treat CO₂ as the acid that LiOH neutralizes, and use the mole ratio the question gives."
 >}}
@@ -854,6 +865,7 @@ SrSO₄(s) + H₂O
 {{< textin
   question="Complete and balance the equation of the following reaction, which could be used to remove hydrogen sulfide from natural gas: Ca(OH)₂(*s*) + H₂S(*g*) ⟶."
   answer="Ca(OH)₂(s) + H₂S(g) ⟶ CaS(s) + 2H₂O(l)"
+  accept="Ca(OH)₂(s) + H₂S(g) ⟶ CaS(s) + 2H₂O(g)"
   answerForm="equation"
   hint="Identify the acid and the base, write the salt and the other products they form, and balance by inspection."
 >}}
@@ -1130,4 +1142,4 @@ soluble
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 4.2: Classifying Chemical Reactions](https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the source’s equations typeset as KaTeX math, with the formulas in them set with the chemistry extension, and the rocket-propellant equation and the summed half-reactions of the dichromate example each broken into two aligned rows to fit the column, as are the longer equations of the basic-solution example below; the fourth and fifth equations of the redox example’s list each set as two math spans, divided after the arrow, so that the line can wrap on a narrow screen; references to numbered figures and tables replaced by describing phrases, the solid rocket-fuel reference by “the image that opens this chapter”, and the bare link to the redox example by “see the example on describing redox reactions below”; each reference to another section of this book linked to that section’s page; the solubility-guidelines table transcribed as a Markdown table whose two blocks share one header row, each block’s name in the first column of its first row and the ions of a cell separated by commas, and the strong-acids table with its title as a bold line above it; the footnote on charge balance set as a parenthetical at the end of step 9 of the half-reaction method, and the lettered sub-steps of step 8 set as a bulleted list keeping their letters; the two Chemistry in Everyday Life boxes and the two Link to Learning boxes rendered as callouts, the fish figure inside its box; the six figures re-encoded as WebP, the lead iodide beaker, the ammonia uses, and the copper wire marked as photos and the hydrogen chloride flasks, the citrus and vinegar composite, and the fish with its printed equation as diagrams, every alt text written from the image (the source alts call the beaker a test tube, describe structural formulas where the image shows space-filling models, call the vinegar bottles clear and colorless, and leave out the household-cleaner panel); the source’s five worked examples set as prose, each followed by its Check Your Learning as interactive items (the dichromate example’s, the chlorine item, after the basic-solution example brought in below it) (three multiple-choice items, one formula text-recall item, two equation text-recall items, four fill-ins, and one self-check), the printed answers serving as their keys rather than appearing as text, the underlined atom of each oxidation-state item also named in words, and the tin(II) chloride check asked first as a yes-or-no question, then for the oxidant (shown once the first is answered correctly), its reaction set as math and split after the arrow, then whole as a self-check, with a sentence added after each stem that leaves it open saying what to enter; a worked example of balancing in basic solution, the permanganate and chromium(III) hydroxide example of Section 17.1 Review of Redox Chemistry, brought forward after the dichromate example with a Source note after it, because the chlorine item and four of the exercises ask for an equation balanced in basic solution, which step 8 of the method describes and no example of the source’s Section 4.2 works; its steps headed in this section’s wording of the method, with step 8’s three sub-steps and step 9’s check of atoms and charge shown where Section 17.1 merges or omits them, the species its step 7 strikes through named in a sentence, its half-reactions labeled as the source labels them, the period missing after “chromate ion, CrO₄²⁻” in its statement supplied, and no Check Your Learning of its own; the period after “chloride ions, Cl⁻” in the chlorine Check Your Learning corrected to a comma; the garbled sentence on AgCl in the lithium chloride and silver acetate part of the precipitation example (“AgCl is one of …”) repaired to the wording of the module’s own example; the space in “lead (II) nitrate”, a source defect, kept as printed; the credit line of the ammonia figure’s first panel corrected from “National Resources Conservation Service” to “Natural Resources Conservation Service”; “starches” in the pickling paragraph of the Culinary Aspects box corrected to “sugars”, and the clause saying harmful bacteria “require a basic environment” removed from it; “In all cases” in the weak-base paragraph corrected to “Many”; the Link to Learning’s description of its video as a “prototype, hybrid rocket engine” corrected to what the video shows, a small-scale model of the Space Launch System; Source notes added after the solubility-guidelines table (beryllium fluoride, a fluoride of a group 2 metal, is soluble), after the ammonia photographs (some compounds that react with water to give hydroxide react completely), naming Section 14.3 Relative Strengths of Acids and Bases, linked to that section’s page, after that pickling paragraph (the sugars the bacteria consume; harmful bacteria do not require a basic environment), after the rocket Link to Learning box (what the source says the video shows, what it does show, and that the Space Launch System has since flown), after the basic-solution example (where it comes from, and why it is here), after the calcium and water exercise (its graded answer leaves the state of one product open, where the source gives one), after the bromine exercise (the company it names merged into another in 2005), and after the Key terms list, whose definition of a strong base is corrected from “reacts completely” to “dissociates completely”, as the section’s own body explains; the end-of-section exercises adapted into the interactive Practice block, with the 15 exercises the source keys carried as 65 items: 13 multiple-choice items, the reaction in each stem that prints one set as math and split after its arrow (one per part of the reaction-type exercise, whose options are the section’s three reaction types as its first objective names them, since the stem names none; one for the silver-dissolution exercise, its options the stem’s two; one per part of the acid-base or oxidation-reduction exercise, and for the three oxidation-reduction parts whose answer names a reactant, one more asking which reactant is oxidized or reduced, its options the reaction’s two reactants, shown once the classification is answered correctly), 15 fill-ins, one per element of each compound in the oxidation-state exercise, each stem closing with a sentence that names the element and asks for a signed number, 27 equation text-recall items, one per equation, each half-reaction stem closing with a sentence saying how to type an electron, and 10 self-checks carrying the source solutions as model answers with rubric checkpoints (the reaction types with their more specific names, the silver explanation, the three neutralization parts, whose stem allows more than one correct answer, the magnesium hydroxide part’s model answer opening with an added sentence that says what every correct answer has, then the added label “Sample answer:” and the source’s answer, its rubric that sentence’s clauses, the two multi-step preparations, and the sodium carbonate part of the hydrogen sulfide exercise, whose model answer corrects the source’s products, which do not form, and says why, with a Source note after it, and whose stem is given a parenthesis saying the acid ionization constants are in Appendix H, linked to its page, the source linking nothing there); the lead-ins restated in the singular for each part, and a part that ends in an open arrow closed with a period; the self-check that gives each reaction type’s more specific name placed after all three reaction-type multiple-choice items, and the acid-base or oxidation-reduction exercise placed before the reaction-type exercise in its group, so that no revealed model answer classifies a reaction of the same kind before it is asked; capitals and periods added to the model answers; two multiple-choice items added to the solubility group, which no keyed exercise reaches: one asking which ion of the solubility-guidelines table has the exceptions its question quotes, its options four ions of that table, and one asking which key term describes a substance by the Key terms definition of that term, its options three key terms of the solubility paragraph; the reference to a later chapter on solutions followed by a link to the section meant, Section 11.3 Solubility, and the reference to the chapters on chemical equilibrium followed by a link to the section meant, Section 13.1 Chemical Equilibria; and the 15 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 4.2: Classifying Chemical Reactions](https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the source’s equations typeset as KaTeX math, with the formulas in them set with the chemistry extension, and the rocket-propellant equation and the summed half-reactions of the dichromate example each broken into two aligned rows to fit the column, as are the longer equations of the basic-solution example below; the fourth and fifth equations of the redox example’s list each set as two math spans, divided after the arrow, so that the line can wrap on a narrow screen; references to numbered figures and tables replaced by describing phrases, the solid rocket-fuel reference by “the image that opens this chapter”, and the bare link to the redox example by “see the example on describing redox reactions below”; each reference to another section of this book linked to that section’s page; the solubility-guidelines table transcribed as a Markdown table whose two blocks share one header row, each block’s name in the first column of its first row and the ions of a cell separated by commas, and the strong-acids table with its title as a bold line above it; the footnote on charge balance set as a parenthetical at the end of step 9 of the half-reaction method, and the lettered sub-steps of step 8 set as lettered paragraphs; the two Chemistry in Everyday Life boxes and the two Link to Learning boxes rendered as callouts, the fish figure inside its box; the six figures re-encoded as WebP, the lead iodide beaker, the ammonia uses, and the copper wire marked as photos and the hydrogen chloride flasks, the citrus and vinegar composite, and the fish with its printed equation as diagrams, every alt text written from the image (the source alts call the beaker a test tube, describe structural formulas where the image shows space-filling models, call the vinegar bottles clear and colorless, and leave out the household-cleaner panel); the source’s five worked examples set as prose, each followed by its Check Your Learning as interactive items (the dichromate example’s, the chlorine item, after the basic-solution example brought in below it) (three multiple-choice items, one formula text-recall item, two equation text-recall items, four fill-ins, and one self-check), the printed answers serving as their keys rather than appearing as text, the underlined atom of each oxidation-state item also named in words, and the tin(II) chloride check asked first as a yes-or-no question, then for the oxidant (shown once the first is answered correctly), its reaction set as math and split after the arrow, then whole as a self-check, with a sentence added after each stem that leaves it open saying what to enter; a worked example of balancing in basic solution, the permanganate and chromium(III) hydroxide example of Section 17.1 Review of Redox Chemistry, brought forward after the dichromate example with a Source note after it, because the chlorine item and four of the exercises ask for an equation balanced in basic solution, which step 8 of the method describes and no example of the source’s Section 4.2 works; its steps headed in this section’s wording of the method, with step 8’s three sub-steps and step 9’s check of atoms and charge shown where Section 17.1 merges or omits them, the species its step 7 strikes through named in a sentence, its half-reactions labeled as the source labels them, the period missing after “chromate ion, CrO₄²⁻” in its statement supplied, and no Check Your Learning of its own; the period after “chloride ions, Cl⁻” in the chlorine Check Your Learning corrected to a comma; the garbled sentence on AgCl in the lithium chloride and silver acetate part of the precipitation example (“AgCl is one of …”) repaired to the wording of the module’s own example; the stray space in “lead (II) nitrate” removed; the credit line of the ammonia figure’s first panel corrected from “National Resources Conservation Service” to “Natural Resources Conservation Service”; “starches” in the pickling paragraph of the Culinary Aspects box corrected to “sugars”, and the clause saying harmful bacteria “require a basic environment” removed from it; “In all cases” in the weak-base paragraph corrected to “Many”; the Link to Learning’s description of its video as a “prototype, hybrid rocket engine” corrected to what the video shows, a small-scale model of the Space Launch System; Source notes added after the solubility-guidelines table (beryllium fluoride, a fluoride of a group 2 metal, is soluble), after the ammonia photographs (some compounds that react with water to give hydroxide react completely), naming Section 14.3 Relative Strengths of Acids and Bases, linked to that section’s page, after that pickling paragraph (the sugars the bacteria consume; harmful bacteria do not require a basic environment), after the rocket Link to Learning box (what the source says the video shows, what it does show, and that the Space Launch System has since flown), after the basic-solution example (where it comes from, and why it is here), after the calcium and water exercise (its graded answers include a second state for one product, where the source gives one), after the bromine exercise (the company it names merged into another in 2005), and after the Key terms list, whose definition of a strong base is corrected from “reacts completely” to “dissociates completely”, as the section’s own body explains; the end-of-section exercises adapted into the interactive Practice block, with the 15 exercises the source keys carried as 65 items: 13 multiple-choice items, the reaction in each stem that prints one set as math and split after its arrow (one per part of the reaction-type exercise, whose options are the section’s three reaction types as its first objective names them, since the stem names none; one for the silver-dissolution exercise, its options the stem’s two; one per part of the acid-base or oxidation-reduction exercise, and for the three oxidation-reduction parts whose answer names a reactant, one more asking which reactant is oxidized or reduced, its options the reaction’s two reactants, shown once the classification is answered correctly), 15 fill-ins, one per element of each compound in the oxidation-state exercise, each stem closing with a sentence that names the element and asks for a signed number, 27 equation text-recall items, one per equation, each half-reaction stem closing with a sentence saying how to type an electron, and 10 self-checks carrying the source solutions as model answers with rubric checkpoints (the reaction types with their more specific names, the silver explanation, the three neutralization parts, whose stem allows more than one correct answer, the magnesium hydroxide part’s model answer opening with an added sentence that says what every correct answer has, then the added label “Sample answer:” and the source’s answer, its rubric that sentence’s clauses, the two multi-step preparations, and the sodium carbonate part of the hydrogen sulfide exercise, whose model answer corrects the source’s products, which do not form, and says why, with a Source note after it, and whose stem is given a parenthesis saying the acid ionization constants are in Appendix H, linked to its page, the source linking nothing there); the lead-ins restated in the singular for each part, and a part that ends in an open arrow closed with a period; the self-check that gives each reaction type’s more specific name placed after all three reaction-type multiple-choice items, and the acid-base or oxidation-reduction exercise placed before the reaction-type exercise in its group, so that no revealed model answer classifies a reaction of the same kind before it is asked; capitals and periods added to the model answers; two multiple-choice items added to the solubility group, which no keyed exercise reaches: one asking which ion of the solubility-guidelines table has the exceptions its question quotes, its options four ions of that table, and one asking which key term describes a substance by the Key terms definition of that term, its options three key terms of the solubility paragraph; the reference to a later chapter on solutions followed by a link to the section meant, Section 11.3 Solubility, and the reference to the chapters on chemical equilibrium followed by a link to the section meant, Section 13.1 Chemical Equilibria; small slips of print corrected: “group I cations” in the solubility table to “group 1”, the numbering the rest of the table uses, the state symbols of H₃O⁺ and OH⁻ supplied in the antacid equation and that of water in the model answer for strontium oxide, state symbols no longer called subscripts, a colon supplied before the word equation for neutralization, three commas set right (after the formula H₃O⁺, and two in the baking paragraph), and a parenthesis closed after “disproportionation reaction”; other reasonable states accepted, beside those the source’s answer gives, in the calcium exercise and in five equation items whose stems leave a state open (the chlorine Check Your Learning, sodium bromide with chlorine, hydrogen chloride with calcium hydroxide, lithium hydroxide with carbon dioxide, and calcium hydroxide with hydrogen sulfide); words saying what an addition reaction is added to the calcium bromide self-check’s model answer, with a Source note; the closing “Explain your answer.” of the silver question printed on its self-check only, and a sentence added to each reaction-type self-check saying that it asks for the more specific name as well; and the 15 exercises the source prints no answer for are omitted.</small>

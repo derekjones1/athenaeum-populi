@@ -24,7 +24,7 @@ A **coordinate covalent bond** (or dative bond) occurs when one of the atoms in 
 {{< mediafigure src="chemistry/CNX_Chem_15_03_hydronium_img" kind="diagram" eager="true" alt="Two reactions drawn as Lewis structures. Top: a water molecule, an oxygen atom single-bonded to two hydrogen atoms and carrying two lone pairs, plus H⁺, an arrow, and, in brackets with a + charge, a hydronium ion, an oxygen atom single-bonded to three hydrogen atoms and carrying one lone pair. Bottom: an ammonia molecule, a nitrogen atom single-bonded to three hydrogen atoms and carrying one lone pair, plus H⁺, an arrow, and, in brackets with a + charge, an ammonium ion, a nitrogen atom single-bonded to four hydrogen atoms and carrying no lone pair." >}}
 {{< /mediafigure >}}
 
-Reactions involving the formation of coordinate covalent bonds are classified as **Lewis acid-base chemistry**. The species donating the electron pair that compose the bond is a **Lewis base**, the species accepting the electron pair is a **Lewis acid**, and the product of the reaction is a **Lewis acid-base adduct**. As the two examples above illustrate, Brønsted-Lowry acid-base reactions represent a subcategory of Lewis acid reactions, specifically, those in which the acid species is H⁺. A few examples involving other Lewis acids and bases are described below.
+Reactions involving the formation of coordinate covalent bonds are classified as **Lewis acid-base chemistry**. The species donating the electron pair that composes the bond is a **Lewis base**, the species accepting the electron pair is a **Lewis acid**, and the product of the reaction is a **Lewis acid-base adduct**. As the two examples above illustrate, Brønsted-Lowry acid-base reactions represent a subcategory of Lewis acid reactions, specifically, those in which the acid species is H⁺. A few examples involving other Lewis acids and bases are described below.
 
 The boron atom in boron trifluoride, BF₃, has only six electrons in its valence shell. Being short of the preferred octet, BF₃ is a very good Lewis acid and reacts with many Lewis bases; a fluoride ion is the Lewis base in this reaction, donating one of its lone pairs:
 
@@ -61,7 +61,7 @@ The formation constant for this reaction is
 
 $$K_\text{f} = \frac{[\ce{Cu(CN)2-}]}{[\ce{Cu+}][\ce{CN-}]^2}$$
 
-Alternatively, the reverse reaction (decomposition of the complex ion) can be considered, in which case the equilibrium constant is a **dissociation constant ($K_\text{d}$)**. Per the relation between equilibrium constants for reciprocal reactions described ([Section 13.2 Equilibrium Constants](/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/02-equilibrium-constants/)), the dissociation constant is the mathematical inverse of the formation constant, $K_\text{d} = K_\text{f}^{-1}$. A tabulation of formation constants is provided in [Appendix K](/physical-sciences/chemistry/appendices/k-formation-constants-for-complex-ions/).
+Alternatively, the reverse reaction (decomposition of the complex ion) can be considered, in which case the equilibrium constant is a **dissociation constant ($K_\text{d}$)**. Per the relation between equilibrium constants for reciprocal reactions described earlier ([Section 13.2 Equilibrium Constants](/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/02-equilibrium-constants/)), the dissociation constant is the mathematical inverse of the formation constant, $K_\text{d} = K_\text{f}^{-1}$. A tabulation of formation constants is provided in [Appendix K](/physical-sciences/chemistry/appendices/k-formation-constants-for-complex-ions/).
 
 As an example of dissolution by complex ion formation, let us consider what happens when we add aqueous ammonia to a mixture of silver chloride and water. Silver chloride dissolves slightly in water, giving a small concentration of Ag⁺ ($[\ce{Ag+}]$ = $1.3 \times 10^{-5}$ *M*):
 
@@ -97,7 +97,7 @@ $$\begin{aligned} K_\text{f} &= \frac{[\ce{Ag(NH3)2+}]}{[\ce{Ag+}][\ce{NH3}]^2} 
 
 The very large equilibrium constant means the amount of the complex ion that will dissociate, $x$, will be very small. Assuming $x$ ≪ 0.1 permits simplifying the above equation:
 
-$$\begin{aligned} 1.7 \times 10^{7} &= \frac{0.10}{(x)(2x)^2} \\[6pt] x^3 &= \frac{0.10}{4(1.7 \times 10^{7})} = 1.47 \times 10^{-9} \\[6pt] x &= \sqrt[3]{1.47 \times 10^{-9}} = 1.1 \times 10^{-3} \end{aligned}$$
+$$\begin{aligned} 1.7 \times 10^{7} &= \frac{0.10}{(x)(2x)^2} \\[6pt] x^3 &= \frac{0.10}{4(1.7 \times 10^{7})} = 1.47 \times 10^{-9} \\[6pt] x &= \sqrt[3]{1.47 \times 10^{-9}} = 1.137 \times 10^{-3} \end{aligned}$$
 
 *Source note:* the source rounds the intermediate values of this section’s calculations before it uses them again. Here each intermediate value is printed with the digits that are carried, and only the result is rounded; the results are the same, except where a note below says otherwise.
 
@@ -112,7 +112,7 @@ $$\begin{aligned} [\ce{Ag+}] &= 0 + x = 1.1 \times 10^{-3}\ M \\ [\ce{NH3}] &= 0
 The concentration of free silver ion in the solution is 0.0011 *M*.
 
 {{< fillin
-  question="Calculate the silver ion concentration, [Ag⁺], of a solution prepared by dissolving 1.00 g of AgNO₃ and 10.0 g of KCN in sufficient water to make 1.00 L of solution. (Hint: Because $K_\text{f}$ is very large, the silver/cyanide complex ion (see [Appendix K](/physical-sciences/chemistry/appendices/k-formation-constants-for-complex-ions/)), assume the reaction goes to completion and then calculate the [Ag⁺] produced by dissociation of the complex.) Enter the concentration in mol/L."
+  question="Calculate the silver ion concentration, [Ag⁺], of a solution prepared by dissolving 1.00 g of AgNO₃ and 10.0 g of KCN in sufficient water to make 1.00 L of solution. (Hint: Because $K_\text{f}$ is very large for the silver/cyanide complex ion (see [Appendix K](/physical-sciences/chemistry/appendices/k-formation-constants-for-complex-ions/)), assume the reaction goes to completion and then calculate the [Ag⁺] produced by dissociation of the complex.) Enter the concentration in mol/L."
   answer="3\times10^{-22}"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$3 \times 10^{-22}\ \text{mol/L}$"
@@ -123,7 +123,7 @@ The concentration of free silver ion in the solution is 0.0011 *M*.
 
 ## Summary
 
-- A Lewis acid is a species that can accept an electron pair, whereas a Lewis base has an electron pair available for donation to a Lewis acid. Complex ions are examples of Lewis acid-base adducts and comprise central metal atoms or ions acting as Lewis acids bonded to molecules or ions called ligands that act as Lewis bases. The equilibrium constant for the reaction between a metal ion and ligands produces a complex ion called a formation constant; for the reverse reaction, it is called a dissociation constant.
+- A Lewis acid is a species that can accept an electron pair, whereas a Lewis base has an electron pair available for donation to a Lewis acid. Complex ions are examples of Lewis acid-base adducts and comprise central metal atoms or ions acting as Lewis acids bonded to molecules or ions called ligands that act as Lewis bases. The equilibrium constant for the reaction between a metal ion and ligands that produces a complex ion is called a formation constant; for the reverse reaction, it is called a dissociation constant.
 
 ## Key terms
 
@@ -251,7 +251,7 @@ the sulfur atom is single-bonded to four oxygen atoms
 {{< textin
   question="Boric acid, H₃BO₃, is not a Brønsted-Lowry acid but a Lewis acid. (Hint: See the equation in the exercise above on the Lewis structures of five reactions and their Lewis acids and bases.) Write an equation for its reaction with water."
   answer="H₃BO₃ + H₂O ⟶ H₄BO₄⁻ + H⁺"
-  accept="B(OH)₃ + H₂O ⟶ B(OH)₄⁻ + H⁺|H₃BO₃ + H₂O ⟶ B(OH)₄⁻ + H⁺|B(OH)₃ + H₂O ⟶ H₄BO₄⁻ + H⁺"
+  accept="B(OH)₃ + H₂O ⟶ B(OH)₄⁻ + H⁺|H₃BO₃ + H₂O ⟶ B(OH)₄⁻ + H⁺|B(OH)₃ + H₂O ⟶ H₄BO₄⁻ + H⁺|H₃BO₃ + H₂O ⇌ H₄BO₄⁻ + H⁺|B(OH)₃ + H₂O ⇌ B(OH)₄⁻ + H⁺|H₃BO₃ + H₂O ⇌ B(OH)₄⁻ + H⁺|B(OH)₃ + H₂O ⇌ H₄BO₄⁻ + H⁺"
   answerForm="equation"
   hint="Recall that a Lewis acid accepts an electron pair: ask which species a water molecule can give the boron atom and what is left of the water molecule, then check that atoms and charge balance."
 >}}
@@ -280,7 +280,7 @@ no
 
 ### Write equations for the formation of adducts and complex ions
 
-{{< selfcheck question="Using Lewis structures, write a balanced equation for the following reaction: $\ce{HCl(g) + PH3(g) ->}$." hint="Draw each reactant’s Lewis structure, find the lone pair that can form a new bond and the species that can accept it, and check that atoms and charge balance." >}}
+{{< selfcheck question="Using Lewis structures, write a balanced equation for the following reaction: $\ce{HCl(g) + PH3(g) ->}$ ?" hint="Draw each reactant’s Lewis structure, find the lone pair that can form a new bond and the species that can accept it, and check that atoms and charge balance." >}}
 {{< mediafigure src="chemistry/CNX_Chem_15_02_Answer24a_img" kind="diagram" alt="Two rows. Top row, in formulas: HCl(g) plus PH₃(g) give, after an arrow, PH₄ in brackets with a + charge plus, in brackets with a − charge, a chlorine atom with four lone pairs. Bottom row, in Lewis structures: H beside a bracketed chlorine atom carrying four lone pairs, plus, in brackets with a + charge, a phosphorus atom single-bonded to three hydrogen atoms and carrying one lone pair, give, after an arrow, in brackets with a + charge, a phosphorus atom single-bonded to four hydrogen atoms, plus, in brackets with a − charge, a chlorine atom carrying four lone pairs." >}}
 {{< /mediafigure >}}
 
@@ -294,13 +294,13 @@ Cl⁻, a chloride ion with four lone pairs
 *Source note:* the source’s drawing of the reactants in the model answer above is inexact in the charge it prints.
 
 {{< textin
-  question="Using Lewis structures, write a balanced equation for the following reaction: H₃O⁺ + CH₃⁻ ⟶. Enter the balanced equation."
+  question="Using Lewis structures, write a balanced equation for the following reaction: H₃O⁺ + CH₃⁻ ⟶ ? Enter the balanced equation."
   answer="H₃O⁺ + CH₃⁻ ⟶ CH₄ + H₂O"
   answerForm="equation"
   hint="Draw each reactant’s Lewis structure, find the lone pair that can form a new bond and the species that can accept it, and check that atoms and charge balance."
 >}}
 
-{{< selfcheck question="Using Lewis structures, write a balanced equation for the following reaction: $\ce{H3O+ + CH3- ->}$." hint="Draw each reactant’s Lewis structure, find the lone pair that can form a new bond and the species that can accept it, and check that atoms and charge balance." >}}
+{{< selfcheck question="Using Lewis structures, write a balanced equation for the following reaction: $\ce{H3O+ + CH3- ->}$ ?" hint="Draw each reactant’s Lewis structure, find the lone pair that can form a new bond and the species that can accept it, and check that atoms and charge balance." >}}
 $\ce{H3O+ + CH3- -> CH4 + H2O}$
 
 {{< mediafigure src="chemistry/CNX_Chem_15_02_Answer24b_img" kind="diagram" alt="Lewis structures. In brackets with a + charge, an oxygen atom single-bonded to three hydrogen atoms and carrying one lone pair, plus, in brackets with a − charge, a carbon atom single-bonded to three hydrogen atoms and carrying one lone pair, give, after an arrow, a carbon atom single-bonded to four hydrogen atoms, plus an oxygen atom single-bonded to two hydrogen atoms and carrying two lone pairs." >}}
@@ -314,13 +314,13 @@ the carbon atom of CH₃⁻ uses its lone pair to take a hydrogen ion from H₃O
 {{< /selfcheck >}}
 
 {{< textin
-  question="Using Lewis structures, write a balanced equation for the following reaction: CaO + SO₃ ⟶. Enter the balanced equation."
+  question="Using Lewis structures, write a balanced equation for the following reaction: CaO + SO₃ ⟶ ? Enter the balanced equation."
   answer="CaO + SO₃ ⟶ CaSO₄"
   answerForm="equation"
   hint="Draw each reactant’s Lewis structure, find the lone pair that can form a new bond and the species that can accept it, and check that atoms and charge balance."
 >}}
 
-{{< selfcheck question="Using Lewis structures, write a balanced equation for the following reaction: $\ce{CaO + SO3 ->}$." hint="Draw each reactant’s Lewis structure, find the lone pair that can form a new bond and the species that can accept it, and check that atoms and charge balance." >}}
+{{< selfcheck question="Using Lewis structures, write a balanced equation for the following reaction: $\ce{CaO + SO3 ->}$ ?" hint="Draw each reactant’s Lewis structure, find the lone pair that can form a new bond and the species that can accept it, and check that atoms and charge balance." >}}
 $\ce{CaO + SO3 -> CaSO4}$
 
 {{< mediafigure src="chemistry/CNX_Chem_15_02_Answer24c_img" kind="diagram" alt="Lewis structures. Ca²⁺ beside, in brackets with a 2− charge, an oxygen atom carrying four lone pairs, plus sulfur trioxide, a sulfur atom single-bonded to two oxygen atoms that each carry three lone pairs and double-bonded to a third that carries two, give, after an arrow, Ca²⁺ beside, in brackets with a − charge printed, a sulfur atom single-bonded to four oxygen atoms that each carry three lone pairs." >}}
@@ -336,13 +336,13 @@ the sulfate ion, whose charge is 2−
 *Source note:* the source’s drawing of the product in the model answer above is inexact in the charge it prints.
 
 {{< textin
-  question="Using Lewis structures, write a balanced equation for the following reaction: NH₄⁺ + C₂H₅O⁻ ⟶. Enter the balanced equation."
+  question="Using Lewis structures, write a balanced equation for the following reaction: NH₄⁺ + C₂H₅O⁻ ⟶ ? Enter the balanced equation."
   answer="NH₄⁺ + C₂H₅O⁻ ⟶ C₂H₅OH + NH₃"
   answerForm="equation"
   hint="Draw each reactant’s Lewis structure, find the lone pair that can form a new bond and the species that can accept it, and check that atoms and charge balance."
 >}}
 
-{{< selfcheck question="Using Lewis structures, write a balanced equation for the following reaction: $\ce{NH4+ + C2H5O- ->}$." hint="Draw each reactant’s Lewis structure, find the lone pair that can form a new bond and the species that can accept it, and check that atoms and charge balance." >}}
+{{< selfcheck question="Using Lewis structures, write a balanced equation for the following reaction: $\ce{NH4+ + C2H5O- ->}$ ?" hint="Draw each reactant’s Lewis structure, find the lone pair that can form a new bond and the species that can accept it, and check that atoms and charge balance." >}}
 $\ce{NH4+ + C2H5O- -> C2H5OH + NH3}$
 
 {{< mediafigure src="chemistry/CNX_Chem_15_02_Answer24d_img" kind="diagram" alt="Lewis structures. In brackets with a + charge, a nitrogen atom single-bonded to four hydrogen atoms, plus, in brackets with a − charge, a carbon atom bonded to three hydrogen atoms and to a second carbon atom, which is bonded to two hydrogen atoms and to an oxygen atom carrying three lone pairs, give, after an arrow, a nitrogen atom single-bonded to three hydrogen atoms and carrying one lone pair, plus the same two-carbon chain ending in an oxygen atom that carries two lone pairs and is single-bonded to a hydrogen atom." >}}
@@ -358,6 +358,7 @@ the oxygen atom of C₂H₅O⁻ uses a lone pair to take a hydrogen ion from NH�
 {{< textin
   question="In dilute aqueous solution HF acts as a weak acid. However, pure liquid HF (boiling point = 19.5 °C) is a strong acid. In liquid HF, HNO₃ acts like a base and accepts protons. The acidity of liquid HF can be increased by adding one of several inorganic fluorides that are Lewis acids and accept F⁻ ion (for example, BF₃ or SbF₅). Write balanced chemical equations for the reaction of pure HNO₃ with pure HF and of pure HF with BF₃. Enter the equation for the reaction of HNO₃ with HF."
   answer="HNO₃(l) + HF(l) ⟶ H₂NO₃⁺ + F⁻"
+  accept="HNO₃(l) + 2HF(l) ⟶ H₂NO₃⁺ + HF₂⁻"
   answerForm="equation"
   hint="In each reaction, find the species that accepts a proton or a fluoride ion, and check that atoms and charge balance on the two sides."
 >}}
@@ -365,6 +366,7 @@ the oxygen atom of C₂H₅O⁻ uses a lone pair to take a hydrogen ion from NH�
 {{< textin
   question="In dilute aqueous solution HF acts as a weak acid. However, pure liquid HF (boiling point = 19.5 °C) is a strong acid. In liquid HF, HNO₃ acts like a base and accepts protons. The acidity of liquid HF can be increased by adding one of several inorganic fluorides that are Lewis acids and accept F⁻ ion (for example, BF₃ or SbF₅). Write balanced chemical equations for the reaction of pure HNO₃ with pure HF and of pure HF with BF₃. Enter the equation for the reaction of HF with BF₃."
   answer="HF(l) + BF₃(g) ⟶ H⁺ + BF₄⁻"
+  accept="2HF(l) + BF₃(g) ⟶ H₂F⁺ + BF₄⁻"
   answerForm="equation"
   hint="In each reaction, find the species that accepts a proton or a fluoride ion, and check that atoms and charge balance on the two sides."
 >}}
@@ -389,7 +391,7 @@ a saturated solution is not produced
 >}}
 
 {{< fillin
-  question="Sometimes equilibria for complex ions are described in terms of dissociation constants, $K_\text{d}$. For the complex ion AlF₆³⁻ the dissociation reaction is: $\ce{AlF6^3- <=> Al^3+ + 6F-}$ and $K_\text{d} = \frac{[\ce{Al^3+}][\ce{F-}]^6}{[\ce{AlF6^3-}]} = 2 \times 10^{-24}$. Calculate the value of the formation constant, $K_\text{f}$, for AlF₆³⁻. Enter the value of $K_\text{f}$."
+  question="Sometimes equilibria for complex ions are described in terms of dissociation constants, $K_\text{d}$. For the complex ion AlF₆³⁻ the dissociation reaction is: $\ce{AlF6^3- <=> Al^3+ + 6F-}$ and ${K_\text{d} = [\ce{Al^3+}][\ce{F-}]^6/[\ce{AlF6^3-}]}$ = $2 \times 10^{-24}$. Calculate the value of the formation constant, $K_\text{f}$, for AlF₆³⁻. Enter the value of $K_\text{f}$."
   answer="5\times10^{23}"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$5 \times 10^{23}$"
@@ -403,7 +405,7 @@ a saturated solution is not produced
   answer="5.0\times10^{-5}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$5.0 \times 10^{-5}\ \text{mol/L}$"
-  hint="Let x be the concentration of metal ion the complex releases, write the ligand’s concentration in terms of x from the complex’s formula, and use the dissociation constant."
+  hint="Let $x$ be the concentration of metal ion the complex releases, write the ligand’s concentration in terms of $x$ from the complex’s formula, and use the dissociation constant."
 >}}
 
 {{< fillin
@@ -411,10 +413,10 @@ a saturated solution is not produced
   answer="2.0\times10^{-4}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$2.0 \times 10^{-4}\ \text{mol/L}$"
-  hint="Let x be the concentration of metal ion the complex releases, write the ligand’s concentration in terms of x from the complex’s formula, and use the dissociation constant."
+  hint="Let $x$ be the concentration of metal ion the complex releases, write the ligand’s concentration in terms of $x$ from the complex’s formula, and use the dissociation constant."
 >}}
 
-{{< selfcheck question="Using the dissociation constant, $K_\text{d}$ = $3.3 \times 10^{-19}$, calculate the equilibrium concentrations of Cd²⁺ and CN⁻ in a 0.250-*M* solution of Cd(CN)₄²⁻." hint="Let x be the concentration of metal ion the complex releases, write the ligand’s concentration in terms of x from the complex’s formula, and use the dissociation constant." >}}
+{{< selfcheck question="Using the dissociation constant, $K_\text{d}$ = $3.3 \times 10^{-19}$, calculate the equilibrium concentrations of Cd²⁺ and CN⁻ in a 0.250-*M* solution of Cd(CN)₄²⁻." hint="Let $x$ be the concentration of metal ion the complex releases, write the ligand’s concentration in terms of $x$ from the complex’s formula, and use the dissociation constant." >}}
 | | $[\ce{Cd(CN)4^2-}]$ | $[\ce{CN-}]$ | $[\ce{Cd^2+}]$ |
 |---|---|---|---|
 | Initial concentration (*M*) | 0.250 | 0 | 0 |
@@ -431,7 +433,7 @@ $[\ce{Cd^2+}]$ = $5.0 \times 10^{-5}$ *M*; $[\ce{CN-}]$ = $2.0 \times 10^{-4}$ *
   answer="3.0\times10^{-6}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$3.0 \times 10^{-6}\ \text{mol/L}$"
-  hint="Let x be the concentration of metal ion the complex releases, write the ligand’s concentration in terms of x from the complex’s formula, and use the dissociation constant."
+  hint="Let $x$ be the concentration of metal ion the complex releases, write the ligand’s concentration in terms of $x$ from the complex’s formula, and use the dissociation constant."
 >}}
 
 {{< fillin
@@ -439,7 +441,7 @@ $[\ce{Cd^2+}]$ = $5.0 \times 10^{-5}$ *M*; $[\ce{CN-}]$ = $2.0 \times 10^{-4}$ *
   answer="1.8\times10^{-5}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$1.8 \times 10^{-5}\ \text{mol/L}$"
-  hint="Let x be the concentration of metal ion the complex releases, write the ligand’s concentration in terms of x from the complex’s formula, and use the dissociation constant."
+  hint="Let $x$ be the concentration of metal ion the complex releases, write the ligand’s concentration in terms of $x$ from the complex’s formula, and use the dissociation constant."
 >}}
 
 *Source note:* the dissociation constant in the stem is not the one that follows from the formation constant this book’s [Appendix K](/physical-sciences/chemistry/appendices/k-formation-constants-for-complex-ions/) lists for this complex. The answer graded here follows the stem as printed.
@@ -470,4 +472,4 @@ $[\ce{Cd^2+}]$ = $5.0 \times 10^{-5}$ *M*; $[\ce{CN-}]$ = $2.0 \times 10^{-4}$ *
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 15.2: Lewis Acids and Bases](https://openstax.org/books/chemistry-2e/pages/15-2-lewis-acids-and-bases) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the images re-encoded as WebP, the five reaction drawings and the structure of the body and the drawings of the answers marked as diagrams and placed without captions, as the source prints none, and every alt text written from the image (among other differences, the source alt of the triiodide answer gives the central iodine atom two lone pairs where the drawing prints six dots, the source alt of the aluminum chloride answer calls the anion a fluorine atom where the drawing prints chlorine, and the source alt of the displacement reactions omits the label “New acid”), with an extended description added to the displacement reactions; the ICE tables of the worked example and of the cadmium cyanide answer, which the source prints as images, transcribed as Markdown tables and the images dropped; the source’s reference to the relation between equilibrium constants for reciprocal reactions followed by Section 13.2 Equilibrium Constants, linked to its page; the reference to another chapter on coordination chemistry followed by Section 19.2 Coordination Chemistry of Transition Metals, linked to its page; the references to Appendix K linked to its page in this book, and the cadmium–ammonia, silver cyanide, and photographic-film exercises given a closing parenthesis that links the words “Appendix K” or “Appendix J” to the table each needs, the source linking nothing there; the source’s reactions typeset as chemical equations and its equations as KaTeX math, the constants set as math with upright subscripts, the relations between concentrations set as math, and the bond Al–Cl written with an en dash; the worked example’s intermediate values printed with the digits that are carried, with a Source note, and two of its equilibrium concentrations corrected, with a Source note that gives the source’s values; the worked example set as prose, followed by its Check Your Learning as a fill-in, the printed answer serving as its key rather than appearing as text, with “Enter the concentration in mol/L.” added and the unit written as mol/L in the answer display where the source prints *M*, its key written to the number of significant figures its data give, with a Source note; the 12 end-of-section exercises the source keys adapted into the interactive Practice block as 34 items: 9 fill-ins, one per quantity the printed answer gives, with a sentence added after each stem that leaves its unit open naming the quantity and its unit, written as mol/L in the answer display, and “Enter the value of $K_\text{f}$.” added after the aluminum fluoride stem; 6 multiple-choice items — the Lewis acid of each of the five equations of the Lewis-structures exercise, with “Which reactant is the Lewis acid?” added and the equation’s two reactants as the options, each placed before its self-check since the model answer names the acid, and the consistency question of the boric acid exercise, closing with “Is the hybridization consistent with the shape you predicted?”; 6 equation text-recall items, one per equation of the reactions exercise that the source answers with an equation, with “Enter the balanced equation.” added, one per reaction of the liquid HF exercise, each closing with the reaction it asks, and the boric acid equation, which also takes the equation written with B(OH)₃ for H₃BO₃ or B(OH)₄⁻ for H₄BO₄⁻, formulas this section prints for the same two substances; 2 text-recall items for the boric acid anion, closing “Enter the shape.” and “Enter the hybridization of boron in the anion. Type any superscript as an ordinary number.”; and 11 self-checks carrying the source solutions as model answers with rubric checkpoints, capitals and periods added, the five drawings of the Lewis-structures exercise and the drawings of the four reactions of the reactions exercise each followed by sentences added to say what it shows; the lead-ins of the two multipart Lewis-structure exercises restated in the singular for one equation or reaction; the unit *M* the source drops from the ammonia solution of the cadmium–ammonia exercise restored, and a sentence added to that exercise naming the small-change approximation its answer uses; the boric acid exercise’s reference to another exercise replaced by a describing phrase; “surrounding” corrected to “surrounded by” in the Key-terms entry for complex ion, against the body’s own sentence, with a Source note; “potassium cyanide ion” corrected to “potassium cyanide” in the silver cyanide exercise; the second equation of the liquid HF exercise corrected where the source’s does not balance, with a Source note; Source notes after the aluminum fluoride and cobalt ammine exercises, whose dissociation constants do not follow from the formation constants Appendix K lists, the stems and keys kept as printed; the drawings of the carbon dioxide answer, of the hydrogen chloride and phosphine answer, and of the calcium oxide answer kept as the source prints them, each with a sentence in its model answer naming where it is inexact and a Source note; one Source note under the Practice heading on keys worked from this book’s atomic masses; the body’s drawing of a nonmetal oxide and an oxide ion and its drawing of the displacement reactions print the key of the multiple-choice item on the sulfur trioxide equation of the Lewis-structures exercise, which remains as the source asks it, and the boric acid exercise’s stems print the key of the multiple-choice item on the boric acid equation of the Lewis-structures exercise, which remains as the source asks it; and the 12 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 15.2: Lewis Acids and Bases](https://openstax.org/books/chemistry-2e/pages/15-2-lewis-acids-and-bases) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the images re-encoded as WebP, the five reaction drawings and the structure of the body and the drawings of the answers marked as diagrams and placed without captions, as the source prints none, and every alt text written from the image (among other differences, the source alt of the triiodide answer gives the central iodine atom two lone pairs where the drawing prints six dots, the source alt of the aluminum chloride answer calls the anion a fluorine atom where the drawing prints chlorine, and the source alt of the displacement reactions omits the label “New acid”), with an extended description added to the displacement reactions; the minus sign of the fluoride ion in the boron trifluoride drawing moved clear of its dots, and the drawing of the ammonium and ethoxide answer broken before its arrow into two rows; the ICE tables of the worked example and of the cadmium cyanide answer, which the source prints as images, transcribed as Markdown tables and the images dropped; the source’s reference to the relation between equilibrium constants for reciprocal reactions followed by Section 13.2 Equilibrium Constants, linked to its page; the reference to another chapter on coordination chemistry followed by Section 19.2 Coordination Chemistry of Transition Metals, linked to its page; the references to Appendix K linked to its page in this book, and the cadmium–ammonia, silver cyanide, and photographic-film exercises given a closing parenthesis that links the words “Appendix K” or “Appendix J” to the table each needs, the source linking nothing there; the source’s reactions typeset as chemical equations and its equations as KaTeX math, the constants set as math with upright subscripts, the relations between concentrations set as math, and the bond Al–Cl written with an en dash; the worked example’s intermediate values printed with the digits that are carried, with a Source note, and two of its equilibrium concentrations corrected, with a Source note that gives the source’s values; the worked example set as prose, followed by its Check Your Learning as a fill-in, the printed answer serving as its key rather than appearing as text, with “Enter the concentration in mol/L.” added and the unit written as mol/L in the answer display where the source prints *M*, its key written to the number of significant figures its data give, with a Source note; the 12 end-of-section exercises the source keys adapted into the interactive Practice block as 34 items: 9 fill-ins, one per quantity the printed answer gives, with a sentence added after each stem that leaves its unit open naming the quantity and its unit, written as mol/L in the answer display, and “Enter the value of $K_\text{f}$.” added after the aluminum fluoride stem; 6 multiple-choice items — the Lewis acid of each of the five equations of the Lewis-structures exercise, with “Which reactant is the Lewis acid?” added and the equation’s two reactants as the options, each placed before its self-check since the model answer names the acid, and the consistency question of the boric acid exercise, closing with “Is the hybridization consistent with the shape you predicted?”; 6 equation text-recall items, one per equation of the reactions exercise that the source answers with an equation, with “Enter the balanced equation.” added, one per reaction of the liquid HF exercise, each closing with the reaction it asks, and the boric acid equation, which also takes the equation written with B(OH)₃ for H₃BO₃ or B(OH)₄⁻ for H₄BO₄⁻, formulas this section prints for the same two substances, and either arrow, and the two equations of the liquid HF exercise each also accepted with the ion that HF gives bound to a second HF molecule; 2 text-recall items for the boric acid anion, closing “Enter the shape.” and “Enter the hybridization of boron in the anion. Type any superscript as an ordinary number.”; and 11 self-checks carrying the source solutions as model answers with rubric checkpoints, capitals and periods added, the five drawings of the Lewis-structures exercise and the drawings of the four reactions of the reactions exercise each followed by sentences added to say what it shows; the lead-ins of the two multipart Lewis-structure exercises restated in the singular for one equation or reaction; the unit *M* the source drops from the ammonia solution of the cadmium–ammonia exercise restored, and a sentence added to that exercise naming the small-change approximation its answer uses; the boric acid exercise’s reference to another exercise replaced by a describing phrase; “surrounding” corrected to “surrounded by” in the Key-terms entry for complex ion, against the body’s own sentence, with a Source note; “potassium cyanide ion” corrected to “potassium cyanide” in the silver cyanide exercise; “compose the bond” corrected to “composes the bond”, “earlier” added after “reciprocal reactions described”, “for” added before “the silver/cyanide complex ion” in the Check Your Learning, and “that” and “is” added to the Summary’s sentence on the formation constant; a question mark set after the arrow of each equation of the reactions exercise, and the quotient of the aluminum fluoride stem set on one line; the second equation of the liquid HF exercise corrected where the source’s does not balance, with a Source note; Source notes after the aluminum fluoride and cobalt ammine exercises, whose dissociation constants do not follow from the formation constants Appendix K lists, the stems and keys kept as printed; the drawings of the carbon dioxide answer, of the hydrogen chloride and phosphine answer, and of the calcium oxide answer kept as the source prints them, each with a sentence in its model answer naming where it is inexact and a Source note; one Source note under the Practice heading on keys worked from this book’s atomic masses; the body’s drawing of a nonmetal oxide and an oxide ion and its drawing of the displacement reactions print the key of the multiple-choice item on the sulfur trioxide equation of the Lewis-structures exercise, which remains as the source asks it, and the boric acid exercise’s stems print the key of the multiple-choice item on the boric acid equation of the Lewis-structures exercise, which remains as the source asks it; and the 12 exercises the source prints no answer for are omitted.</small>

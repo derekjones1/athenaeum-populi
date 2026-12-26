@@ -87,10 +87,10 @@ The molecular structures are identical to the electron-pair geometries when ther
 
 According to VSEPR theory, the terminal atom locations (Xs in the figure above) are equivalent within the linear, trigonal planar, and tetrahedral electron-pair geometries (the first three rows of the table). It does not matter which X is replaced with a lone pair because the molecules can be rotated to convert positions. For trigonal bipyramidal electron-pair geometries, however, there are two distinct X positions, as shown in the figure below: an **axial position** (if we hold a model of a trigonal bipyramid by the two axial positions, we have an axis around which we can rotate the model) and an **equatorial position** (three positions form an equator around the middle of the molecule). As shown in the figure of molecular structures above, the axial position is surrounded by bond angles of 90°, whereas the equatorial position has more space available because of the 120° bond angles. In a trigonal bipyramidal electron-pair geometry, lone pairs always occupy equatorial positions because these more spacious positions can more easily accommodate the larger lone pairs.
 
-Theoretically, we can come up with three possible arrangements for the three bonds and two lone pairs for the ClF₃ molecule (shown in the figure below). The stable structure is the one that puts the lone pairs in equatorial locations, giving a T-shaped molecular structure.
+Theoretically, we can come up with three possible arrangements for the three bonds and two lone pairs for the ClF₃ molecule (shown in the figure below). The stable structure is the one that puts the lone pairs in equatorial locations, giving a T‑shaped molecular structure.
 
 {{< mediafigure src="chemistry/CNX_Chem_07_06_Axeq" kind="diagram" alt="Four panels, each drawn on a green trigonal bipyramid. (a) An empty bipyramid, its top corner labeled “Axial” and a corner of its shaded middle triangle labeled “Equatorial”. (b), (c), and (d) each pair a bipyramid with Cl at the center and red lines to two corners with one that has F at the other three corners: in (b) the red lines go to two corners of the triangle, in (c) to the top and bottom corners, and in (d) to the top corner and one corner of the triangle." >}}
-(a) In a trigonal bipyramid, the two axial positions are located directly across from one another, whereas the three equatorial positions are located in a triangular arrangement. (b–d) The two lone pairs (red lines) in ClF₃ have several possible arrangements, but the T-shaped molecular structure (b) is the one actually observed, consistent with the larger lone pairs both occupying equatorial positions.
+(a) In a trigonal bipyramid, the two axial positions are located directly across from one another, whereas the three equatorial positions are located in a triangular arrangement. (b–d) The two lone pairs (red lines) in ClF₃ have several possible arrangements, but the T‑shaped molecular structure (b) is the one actually observed, consistent with the larger lone pairs both occupying equatorial positions.
 {{< /mediafigure >}}
 
 When a central atom has two lone electron pairs and four bonding regions, we have an octahedral electron-pair geometry. The two lone pairs are on opposite sides of the octahedron (180° apart), giving a square planar molecular structure that minimizes lone pair-lone pair repulsions (shown in the figure of molecular structures above).
@@ -104,7 +104,9 @@ The following procedure uses VSEPR theory to determine the electron pair geometr
 3. Identify the electron-pair geometry based on the number of regions of electron density: linear, trigonal planar, tetrahedral, trigonal bipyramidal, or octahedral (the figure of molecular structures above, first column).
 4. Use the number of lone pairs to determine the molecular structure (the figure of molecular structures above). If more than one arrangement of lone pairs and chemical bonds is possible, choose the one that will minimize repulsions, remembering that lone pairs occupy more space than multiple bonds, which occupy more space than single bonds. In trigonal bipyramidal arrangements, repulsion is minimized when every lone pair is in an equatorial position. In an octahedral arrangement with two lone pairs, repulsion is minimized when the lone pairs are on opposite sides of the central atom.
 
-The following examples illustrate the use of VSEPR theory to predict the molecular structure of molecules or ions that have no lone pairs of electrons. In this case, the molecular structure is identical to the electron pair geometry.
+The following examples illustrate the use of VSEPR theory to predict the molecular structure of molecules or ions whose central atom has no lone pairs of electrons. In this case, the molecular structure is identical to the electron pair geometry.
+
+*Source note:* the source says that these molecules or ions have no lone pairs of electrons. The outer atoms of CO₂ and BCl₃, the first two examples, have them; what matters is that the central atom has none.
 
 **Example.** *Predicting Electron-pair Geometry and Molecular Structure: CO₂ and BCl₃.* Predict the electron-pair geometry and molecular structure for each of the following:
 
@@ -164,7 +166,7 @@ The ammonium ion displays a tetrahedral electron-pair geometry as well as a tetr
 {{< /mediafigure >}}
 
 {{< selfcheck question="Identify a molecule with trigonal bipyramidal molecular structure." hint="Use the procedure above: ask how many regions of electron density, and how many of them lone pairs, give that molecular structure." >}}
-A good answer identifies a molecule whose central atom has five regions of electron density and no lone pairs. Sample answer: Any molecule with five electron pairs around the central atoms including no lone pairs will be trigonal bipyramidal. PF₅ is a common example.
+A good answer identifies a molecule whose central atom has five regions of electron density and no lone pairs. Sample answer: Any molecule with five electron pairs around the central atom, none of them lone pairs, will be trigonal bipyramidal. PF₅ is a common example.
 ===CHECKS===
 identifies a molecule
 whose central atom has five regions of electron density and no lone pairs
@@ -199,7 +201,7 @@ We predict that these four regions are arranged in a tetrahedral fashion (shown 
   hint="Write the Lewis structure of the ion, then use the number of lone pairs on the central atom with the figure of molecular structures above."
 >}}
 
-**Example.** *Predicting Electron-pair Geometry and Molecular Structure: SF₄.* Sulfur tetrafluoride, SF₄, is extremely valuable for the preparation of fluorine-containing compounds used as herbicides (i.e., SF₄ is used as a fluorinating agent). Predict the electron-pair geometry and molecular structure of a SF₄ molecule.
+**Example.** *Predicting Electron-pair Geometry and Molecular Structure: SF₄.* Sulfur tetrafluoride, SF₄, is extremely valuable for the preparation of fluorine-containing compounds used as herbicides (i.e., SF₄ is used as a fluorinating agent). Predict the electron-pair geometry and molecular structure of an SF₄ molecule.
 
 **Solution.** The Lewis structure of SF₄ indicates five regions of electron density around the sulfur atom: one lone pair and four bonding pairs:
 
@@ -267,14 +269,14 @@ When a molecule or polyatomic ion has only one central atom, the molecular struc
 
 Consider each central atom independently. The electron-pair geometries:
 
-- nitrogen––four regions of electron density; tetrahedral
-- carbon (<u>C</u>H₂)––four regions of electron density; tetrahedral
+- nitrogen—four regions of electron density; tetrahedral
+- carbon (<u>C</u>H₂)—four regions of electron density; tetrahedral
 - carbon (<u>C</u>O₂)—three regions of electron density; trigonal planar
 - oxygen (<u>O</u>H)—four regions of electron density; tetrahedral
 
 The local structures:
 
-- nitrogen––three bonds, one lone pair; trigonal pyramidal
+- nitrogen—three bonds, one lone pair; trigonal pyramidal
 - carbon (<u>C</u>H₂)—four bonds, no lone pairs; tetrahedral
 - carbon (<u>C</u>O₂)—three bonds (double bond counts as one bond), no lone pairs; trigonal planar
 - oxygen (<u>O</u>H)—two bonds, two lone pairs; bent (109°)
@@ -283,11 +285,13 @@ The local structures:
 {{< /mediafigure >}}
 
 {{< selfcheck question="Another amino acid is alanine, which has the Lewis structure shown above. Predict the electron-pair geometry and local structure of the nitrogen atom, the three carbon atoms, and the oxygen atom with hydrogen attached." hint="Treat each central atom on its own, as the glycine solution does: count its regions of electron density, then its lone pairs." >}}
-Electron-pair geometries: nitrogen––tetrahedral; carbon (<u>C</u>H)—tetrahedral; carbon (<u>C</u>H₃)—tetrahedral; carbon (<u>C</u>O₂)—trigonal planar; oxygen (<u>O</u>H)—tetrahedral; local structures: nitrogen—trigonal pyramidal; carbon (<u>C</u>H)—tetrahedral; carbon (<u>C</u>H₃)—tetrahedral; carbon (<u>C</u>O₂)—trigonal planar; oxygen (<u>O</u>H)—bent (109°).
+Electron-pair geometries: nitrogen—tetrahedral; carbon (<u>C</u>H)—tetrahedral; carbon (<u>C</u>H₃)—tetrahedral; carbon (<u>C</u>O₂)—trigonal planar; oxygen (<u>O</u>H)—tetrahedral; local structures: nitrogen—trigonal pyramidal; carbon (<u>C</u>H)—tetrahedral; carbon (<u>C</u>H₃)—tetrahedral; carbon (<u>C</u>O₂)—trigonal planar; oxygen (<u>O</u>H)—bent (109°).
 ===CHECKS===
-electron-pair geometries: nitrogen––tetrahedral
+electron-pair geometries: nitrogen—tetrahedral
 local structures: nitrogen—trigonal pyramidal
+carbon (CH)—tetrahedral; carbon (CH₃)—tetrahedral
 carbon (CO₂)—trigonal planar
+oxygen (OH)—tetrahedral
 oxygen (OH)—bent (109°)
 {{< /selfcheck >}}
 
@@ -297,13 +301,13 @@ oxygen (OH)—bent (109°)
 The [molecular shape simulator](http://openstax.org/l/16MolecShape) lets you build various molecules and practice naming their electron-pair geometries and molecular structures.
 {{< /callout >}}
 
-**Example.** *Molecular Simulation.* Using [molecular shape simulator](http://openstax.org/l/16MolecShape) allows us to control whether bond angles and/or lone pairs are displayed by checking or unchecking the boxes under “Options” on the right. We can also use the “Name” checkboxes at bottom-left to display or hide the electron pair geometry (called “electron geometry” in the simulator) and/or molecular structure (called “molecular shape” in the simulator).
+**Example.** *Molecular Simulation.* Using the [molecular shape simulator](http://openstax.org/l/16MolecShape) allows us to control whether bond angles and/or lone pairs are displayed by checking or unchecking the boxes under “Options” on the right. We can also use the “Name” checkboxes at bottom-left to display or hide the electron pair geometry (called “electron geometry” in the simulator) and/or molecular structure (called “molecule geometry” in the simulator).
 
 Build the molecule HCN in the simulator based on the following Lewis structure:
 
-$$\ce{H-C#N:}$$
+$$\ce{H-C#N}\mathord{:}$$
 
-*Source note:* the source draws this structure as H–C≡N, without the lone pair on nitrogen that the Lewis structure of HCN in [Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/) shows; the pair is drawn here as two dots after N.
+*Source note:* the source calls the simulator’s second name “molecular shape”; the simulator’s own label, checked on December 24, 2026, is “Molecule Geometry”. The source also draws this structure as H–C≡N, without the lone pair on nitrogen that the Lewis structure of HCN in [Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/) shows; the pair is drawn here as two dots after N.
 
 Click on each bond type or lone pair at right to add that group to the central atom. Once you have the complete molecule, rotate it to examine the predicted molecular structure. What molecular structure is this?
 
@@ -349,7 +353,7 @@ The C–O bond is considerably polar. Although C and S have very similar electro
 
 *Source note:* the periodic table of electronegativities in [Section 7.2 Covalent Bonding](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/02-covalent-bonding/) gives carbon and sulfur the same value, 2.5; on the Pauling scale to three figures sulfur is slightly higher (2.58 against 2.55).
 
-Chloromethane, CH₃Cl, is a tetrahedral molecule with three slightly polar C–H bonds and a more polar C–Cl bond. The relative electronegativities of the bonded atoms is H < C < Cl, and so the bond moments all point toward the Cl end of the molecule and sum to yield a considerable dipole moment (the molecules are relatively polar).
+Chloromethane, CH₃Cl, is a tetrahedral molecule with three slightly polar C–H bonds and a more polar C–Cl bond. The relative electronegativities of the bonded atoms are H < C < Cl, and so the bond moments all point toward the Cl end of the molecule and sum to yield a considerable dipole moment (the molecules are relatively polar).
 
 {{< mediafigure src="chemistry/CNX_Chem_07_06_CHCl3_img" kind="diagram" alt="A carbon atom bonded to a chlorine atom above it and to three hydrogen atoms below it, one by a line, one by a solid wedge, and one by a dashed wedge; no lone pairs are drawn. Beside each C–H bond an arrow with a crossed tail points from the hydrogen toward the carbon, and beside the C–Cl bond an arrow with a crossed tail points up toward the chlorine." >}}
 {{< /mediafigure >}}
@@ -369,8 +373,10 @@ To summarize, to be polar, a molecule must:
 Polar molecules tend to align when placed in an electric field with the positive end of the molecule oriented toward the negative plate and the negative end toward the positive plate (shown in the figure below). We can use an electrically charged object to attract polar molecules, but nonpolar molecules are not attracted. Also, polar solvents are better at dissolving polar substances, and nonpolar solvents are better at dissolving nonpolar substances.
 
 {{< mediafigure src="chemistry/CNX_Chem_07_06_Dipolfield" kind="diagram" alt="Two panels, each with a pair of vertical gray plates and five HF molecules drawn as a small white ball (δ+) joined to a larger green ball (δ−). (a) The space between the plates is white, and the molecules point in different directions. (b) The space is shaded yellow and labeled “Electric field”; the left plate is marked minus and the right plate plus, and every molecule lies horizontal with its white δ+ end toward the left, minus plate and its green δ− end toward the right, plus plate." >}}
-(a) Molecules are always randomly distributed in the liquid state in the absence of an electric field. (b) When an electric field is applied, polar molecules like HF will align to the dipoles with the field direction.
+(a) Molecules are always randomly oriented in the liquid state in the absence of an electric field. (b) When an electric field is applied, polar molecules like HF will align their dipoles with the field direction.
 {{< /mediafigure >}}
+
+*Source note:* the source’s caption says that the molecules are “randomly distributed” and that they “will align to the dipoles with the field direction”; the caption here follows what the figure shows, the direction in which each molecule points.
 
 {{< callout type="info" >}}
 **Link to Learning**
@@ -521,7 +527,7 @@ molecular structure considers only the bonding-pair geometry
 {{< textin
   question="What are the electron-pair geometry and the molecular structure of the following molecule or ion? ClO₂⁻. Enter the molecular structure."
   answer="bent"
-  accept="angular|bent or angular"
+  accept="angular|bent or angular|v-shaped"
   hint="Write the Lewis structure, then use the number of lone pairs on the central atom with the figure of molecular structures in the body of this section."
 >}}
 
@@ -578,7 +584,7 @@ molecular structure considers only the bonding-pair geometry
 {{< textin
   question="What are the electron-pair geometry and the molecular structure of the following molecule or ion? PH₂⁻. Enter the molecular structure."
   answer="bent"
-  accept="angular|bent or angular"
+  accept="angular|bent or angular|v-shaped"
   hint="Write the Lewis structure, then use the number of lone pairs on the central atom with the figure of molecular structures in the body of this section."
 >}}
 
@@ -591,7 +597,7 @@ molecular structure considers only the bonding-pair geometry
 {{< textin
   question="Identify the electron pair geometry and the molecular structure of the following molecule: ClNO (N is the central atom). Enter the molecular structure."
   answer="bent"
-  accept="angular|bent or angular"
+  accept="angular|bent or angular|v-shaped"
   hint="Write the Lewis structure, then use the number of lone pairs on the central atom with the figure of molecular structures in the body of this section."
 >}}
 
@@ -694,7 +700,7 @@ molecular structure considers only the bonding-pair geometry
 {{< textin
   question="Describe the molecular structure around the indicated atom or atoms: the oxygen atom in hydrogen peroxide, HOOH. Enter the molecular structure."
   answer="bent"
-  accept="angular|bent or angular"
+  accept="angular|bent or angular|v-shaped"
   hint="Write the Lewis structure, count the bonds and lone pairs on the indicated atom, and use the figure of molecular structures in the body of this section."
 >}}
 
@@ -707,14 +713,14 @@ molecular structure considers only the bonding-pair geometry
 {{< textin
   question="Describe the molecular structure around the indicated atom or atoms: the oxygen atom in the OH group in nitric acid, HNO₃ [HONO₂]. Enter the molecular structure."
   answer="bent"
-  accept="angular|bent or angular"
+  accept="angular|bent or angular|v-shaped"
   hint="Write the Lewis structure, count the bonds and lone pairs on the indicated atom, and use the figure of molecular structures in the body of this section."
 >}}
 
 {{< textin
   question="Describe the molecular structure around the indicated atom or atoms: the central oxygen atom in the ozone molecule, O₃. Enter the molecular structure."
   answer="bent"
-  accept="angular|bent or angular"
+  accept="angular|bent or angular|v-shaped"
   hint="Write the Lewis structure, count the bonds and lone pairs on the indicated atom, and use the figure of molecular structures in the body of this section."
 >}}
 
@@ -840,7 +846,7 @@ two identical atoms are found directly across the central atom from one another
 {{< multiplechoice
   question="Does the following molecule or ion have a dipole moment? ClF₅."
   answer="yes"
-  hint="Write the Lewis structure and find the molecular structure; use the periodic table of electronegativities in Section 7.2 Covalent Bonding to judge each bond, and ask whether the bond moments cancel."
+  hint="Write the Lewis structure and find the molecular structure; use the periodic table of electronegativities in Section 7.2 Covalent Bonding to judge each bond, and ask whether the bond moments cancel, and whether any lone pairs on the central atom are placed so that they cancel too."
 >}}
 yes
 no
@@ -849,7 +855,7 @@ no
 {{< multiplechoice
   question="Does the following molecule or ion have a dipole moment? ClO₂⁻."
   answer="yes"
-  hint="Write the Lewis structure and find the molecular structure; use the periodic table of electronegativities in Section 7.2 Covalent Bonding to judge each bond, and ask whether the bond moments cancel."
+  hint="Write the Lewis structure and find the molecular structure; use the periodic table of electronegativities in Section 7.2 Covalent Bonding to judge each bond, and ask whether the bond moments cancel, and whether any lone pairs on the central atom are placed so that they cancel too."
 >}}
 yes
 no
@@ -858,7 +864,7 @@ no
 {{< multiplechoice
   question="Does the following molecule or ion have a dipole moment? TeCl₄²⁻."
   answer="no"
-  hint="Write the Lewis structure and find the molecular structure; use the periodic table of electronegativities in Section 7.2 Covalent Bonding to judge each bond, and ask whether the bond moments cancel."
+  hint="Write the Lewis structure and find the molecular structure; use the periodic table of electronegativities in Section 7.2 Covalent Bonding to judge each bond, and ask whether the bond moments cancel, and whether any lone pairs on the central atom are placed so that they cancel too."
 >}}
 yes
 no
@@ -867,7 +873,7 @@ no
 {{< multiplechoice
   question="Does the following molecule or ion have a dipole moment? PCl₃."
   answer="yes"
-  hint="Write the Lewis structure and find the molecular structure; use the periodic table of electronegativities in Section 7.2 Covalent Bonding to judge each bond, and ask whether the bond moments cancel."
+  hint="Write the Lewis structure and find the molecular structure; use the periodic table of electronegativities in Section 7.2 Covalent Bonding to judge each bond, and ask whether the bond moments cancel, and whether any lone pairs on the central atom are placed so that they cancel too."
 >}}
 yes
 no
@@ -876,7 +882,7 @@ no
 {{< multiplechoice
   question="Does the following molecule or ion have a dipole moment? SeF₄."
   answer="yes"
-  hint="Write the Lewis structure and find the molecular structure; use the periodic table of electronegativities in Section 7.2 Covalent Bonding to judge each bond, and ask whether the bond moments cancel."
+  hint="Write the Lewis structure and find the molecular structure; use the periodic table of electronegativities in Section 7.2 Covalent Bonding to judge each bond, and ask whether the bond moments cancel, and whether any lone pairs on the central atom are placed so that they cancel too."
 >}}
 yes
 no
@@ -885,20 +891,19 @@ no
 {{< multiplechoice
   question="Does the following molecule or ion have a dipole moment? XeF₂."
   answer="no"
-  hint="Write the Lewis structure and find the molecular structure; use the periodic table of electronegativities in Section 7.2 Covalent Bonding to judge each bond, and ask whether the bond moments cancel."
+  hint="Write the Lewis structure and find the molecular structure; use the periodic table of electronegativities in Section 7.2 Covalent Bonding to judge each bond, and ask whether the bond moments cancel, and whether any lone pairs on the central atom are placed so that they cancel too."
 >}}
 yes
 no
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Does the following molecule or ion have a dipole moment? PH₂⁻." hint="Write the Lewis structure and find the molecular structure; use the periodic table of electronegativities in Section 7.2 Covalent Bonding to judge each bond, and ask whether the bond moments cancel." >}}
-The ion PH₂⁻ has a dipole moment. Only ClF₅, ClO₂⁻, PCl₃, SeF₄, and PH₂⁻ have dipole moments.
+{{< selfcheck question="Does the following molecule or ion have a dipole moment? PH₂⁻." hint="Write the Lewis structure and find the molecular structure; use the periodic table of electronegativities in Section 7.2 Covalent Bonding to judge each bond, and ask whether the bond moments cancel, and whether any lone pairs on the central atom are placed so that they cancel too." >}}
+The ion PH₂⁻ has a dipole moment; of the seven molecules and ions in this exercise, only ClF₅, ClO₂⁻, PCl₃, SeF₄, and PH₂⁻ have dipole moments.
 ===CHECKS===
-the ion PH₂⁻
-has a dipole moment
+the ion PH₂⁻ has a dipole moment
 {{< /selfcheck >}}
 
-*Source note:* the periodic table of electronegativities in [Section 7.2 Covalent Bonding](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/02-covalent-bonding/) gives phosphorus and hydrogen the same value, 2.1, so by the two conditions in the body this ion would have no dipole moment. The source’s answer agrees instead with what is measured for a related molecule: phosphine, PH₃, whose bonds are all P–H bonds, has a measured dipole moment of 0.58 D (NIST Computational Chemistry Comparison and Benchmark Database), which comes from its shape and its lone pair rather than from the polarity of its bonds. The model answer’s second sentence is the source’s.
+*Source note:* the periodic table of electronegativities in [Section 7.2 Covalent Bonding](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/02-covalent-bonding/) gives phosphorus and hydrogen the same value, 2.1, so by the two conditions in the body this ion would have no dipole moment. The source’s answer agrees instead with what is measured for a related molecule: phosphine, PH₃, whose bonds are all P–H bonds, has a measured dipole moment of 0.58 D (NIST Computational Chemistry Comparison and Benchmark Database), which comes from its shape and its lone pair rather than from the polarity of its bonds. The second half of the model answer is the source’s, after added words that say which molecules and ions it speaks of.
 
 {{< selfcheck question="Which of the following molecules and ions contain polar bonds? Which of these molecules and ions have dipole moments? (The seven molecules and ions of the items above.)" hint="For the first question compare the electronegativities of the bonded atoms in the periodic table of electronegativities in Section 7.2 Covalent Bonding; for the second, find each molecular structure and ask whether the bond moments cancel." >}}
 All of these molecules and ions contain polar bonds except PH₂⁻, whose phosphorus and hydrogen atoms have the same electronegativity. Only ClF₅, ClO₂⁻, PCl₃, SeF₄, and PH₂⁻ have dipole moments. The dipole moment of PH₂⁻ comes from its bent shape and its lone pairs, not from its bonds.
@@ -987,4 +992,4 @@ nonpolar
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 7.6: Molecular Structure and Polarity](https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the 32 images re-encoded as WebP and all marked as diagrams; every alt text written from the artwork (among other differences, the source alt for alanine gives the nitrogen two lone pairs and the carbonyl oxygen a single bond, where the drawing shows one lone pair and a double bond; the source alt for chloromethane calls the C–Cl arrow longer, which the drawing does not show; and the source alt for glycine leaves out the lone pairs on the double-bonded oxygen), with extended descriptions added to the two figures drawn as tables, the electron-pair geometries and the molecular structures, which are kept as figures; references to numbered figures replaced by describing phrases; the two Link to Learning boxes rendered as callouts; the order of electron-pair repulsions broken into three aligned rows to fit the column, the bond-dipole formula set as math with its symbols in italics where the source sets Qr upright, the Lewis structure of HCN set with the chemistry typesetting, and the powers of ten in the bond-distance units set as math; the formula SF₄ in the sulfur tetrafluoride figure’s caption, which the source prints without its subscript, written with it; the partial negative charge written with a minus sign; the underlined atoms of the glycine and alanine examples kept underlined; the hyphens the source prints in the C–O, C–S, C–H, and C–Cl bonds of the OCS and chloromethane paragraphs set as en dashes; the eight worked examples set as prose, each followed by its Check Your Learning as interactive items with the printed answers as their keys — the electron-pair geometry and the molecular structure asked as two text-recall items for each of the carbonate, hydronium, xenon difluoride, and three-lone-pair checks — the captions of the water and sulfur tetrafluoride figures, directly above the hydronium and xenon difluoride checks, naming the electron-pair geometry of those examples’ molecules — the carbonate check followed by a self-check carrying its whole answer, and the other four checks as self-checks; the alanine check’s “shown here” written “shown above”, its structure placed above the item; the molecular-simulation check, whose source answer is a sample, opening with a sentence in the question’s own words saying what a good answer contains, and its sample, which gives no bond angles, given a closing sentence that gives them, with a Source note; the check after the example on ammonium, whose source answer is one possible case, given an added opening sentence saying what a good answer contains and the added label “Sample answer:” before the source’s answer, whole; the end-of-section exercises adapted into the interactive Practice block, with the 16 exercises the source keys carried as 71 items: 45 text-recall items, one for the electron-pair geometry and one for the molecular structure of each part of the three geometry exercises, one for each single-structure part of the indicated-atom exercise, and two for each of its propyne and allene parts; 13 multiple-choice items, a yes-or-no item for each part of the two dipole-moment exercises but the PH₂⁻ part, options in the stem’s own order, and one each for the boron-or-phosphorus and polar-or-nonpolar exercises; and 13 self-checks carrying the source solutions as model answers, each with rubric checkpoints, the drawings of the AB₂ shapes, the three carbon–sulfur species, and the 42 g/mol compound each followed by sentences saying what the drawing shows, the 42 g/mol exercise, whose source answer is one of two structures the data fit, given an added opening sentence saying what a correct answer contains and the added label “Sample answer:” before the source’s answer, whole, its rubric drawn from that sentence; the lead-in of each lettered part that addressed the parts together restated in the singular for its one part; in the polar-bonds exercise, a self-check asking the lead-in alone placed after the yes-or-no items, with a closing parenthesis added saying that it asks of the seven molecules and ions of the items above, its model answer’s claim that all of them contain polar bonds corrected to leave out PH₂⁻, and a sentence added on where the dipole moment of PH₂⁻ comes from, with a Source note that the P–H bond is not polar by this book’s table of electronegativities, which prints no value for xenon; the PH₂⁻ part asked as a self-check, its model answer opening with an added sentence that answers the part in the question’s own words, with a Source note giving phosphine’s measured dipole moment, since that table gives phosphorus and hydrogen the same value, and placed after the last yes-or-no item because its model answer is the source’s whole sentence; the next dipole-moment exercise placed in the same group after that self-check, whose answer also answers that exercise’s PCl₃ item, the same question as the earlier PCl₃ item, both carried; in the indicated-atom exercise, the propyne and allene parts each asked as two fields, the atoms the source’s answer marks in the formula named in words in a closing sentence added to the stem; each shape name accepted in the other forms the module prints for it, and a compound shape name in its open spelling; capitals and periods added; the full stop after “for example” in the nonpolar-molecule answer corrected to a comma; the name the answer on the shape of water gives the oxygen atom’s nonbonding electrons corrected, with a Source note; the last part of the carbon–sulfur exercise asked by its own words, without the drawing lead-in, and its first part’s species called an ion; a Source note after the OCS paragraph giving the two elements’ values in this book’s table of electronegativities and on a three-figure scale; the links to the two simulators added to the questions of the two simulation checks, the second in a closing parenthesis; the misprinted electron-pair geometry of SeF₄ corrected, with a Source note after the two SeF₄ items; the source’s Lewis structure of HCN, drawn without the lone pair on nitrogen, given the lone pair, with a Source note; the source’s bond angles for the hydroxyl oxygen of nitric acid and the central oxygen of ozone, which look exchanged, not printed, the names alone keyed; the answer to the ozone and ammonia simulation exercise, which the source gives for its last part only, completed for the other two parts, with a Source note; the formaldehyde paragraph’s two bond angles corrected to the measured values, with a Source note, and a Source note after the formaldehyde figure saying that its 118° label is not the measured angle; a Source note after the ammonia figure giving the measured angle where the figure prints 106.8°; and the 16 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 7.6: Molecular Structure and Polarity](https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the 32 images re-encoded as WebP and all marked as diagrams; every alt text written from the artwork (among other differences, the source alt for alanine gives the nitrogen two lone pairs and the carbonyl oxygen a single bond, where the drawing shows one lone pair and a double bond; the source alt for chloromethane calls the C–Cl arrow longer, which the drawing does not show; and the source alt for glycine leaves out the lone pairs on the double-bonded oxygen), with extended descriptions added to the two figures drawn as tables, the electron-pair geometries and the molecular structures, which are kept as figures; references to numbered figures replaced by describing phrases; the two Link to Learning boxes rendered as callouts; the order of electron-pair repulsions broken into three aligned rows to fit the column, the bond-dipole formula set as math with its symbols in italics where the source sets Qr upright, the Lewis structure of HCN set with the chemistry typesetting, and the powers of ten in the bond-distance units set as math; the formula SF₄ in the sulfur tetrafluoride figure’s caption, which the source prints without its subscript, written with it; the partial negative charge written with a minus sign; the underlined atoms of the glycine and alanine examples kept underlined; the hyphens the source prints in the C–O, C–S, C–H, and C–Cl bonds of the OCS and chloromethane paragraphs set as en dashes; the eight worked examples set as prose, each followed by its Check Your Learning as interactive items with the printed answers as their keys — the electron-pair geometry and the molecular structure asked as two text-recall items for each of the carbonate, hydronium, xenon difluoride, and three-lone-pair checks — the captions of the water and sulfur tetrafluoride figures, directly above the hydronium and xenon difluoride checks, naming the electron-pair geometry of those examples’ molecules — the carbonate check followed by a self-check carrying its whole answer, and the other four checks as self-checks; the alanine check’s “shown here” written “shown above”, its structure placed above the item; the molecular-simulation check, whose source answer is a sample, opening with a sentence in the question’s own words saying what a good answer contains, and its sample, which gives no bond angles, given a closing sentence that gives them, with a Source note; the check after the example on ammonium, whose source answer is one possible case, given an added opening sentence saying what a good answer contains and the added label “Sample answer:” before the source’s answer, whole; the end-of-section exercises adapted into the interactive Practice block, with the 16 exercises the source keys carried as 71 items: 45 text-recall items, one for the electron-pair geometry and one for the molecular structure of each part of the three geometry exercises, one for each single-structure part of the indicated-atom exercise, and two for each of its propyne and allene parts; 13 multiple-choice items, a yes-or-no item for each part of the two dipole-moment exercises but the PH₂⁻ part, options in the stem’s own order, and one each for the boron-or-phosphorus and polar-or-nonpolar exercises; and 13 self-checks carrying the source solutions as model answers, each with rubric checkpoints, the drawings of the AB₂ shapes, the three carbon–sulfur species, and the 42 g/mol compound each followed by sentences saying what the drawing shows, the 42 g/mol exercise, whose source answer is one of two structures the data fit, given an added opening sentence saying what a correct answer contains and the added label “Sample answer:” before the source’s answer, whole, its rubric drawn from that sentence; the lead-in of each lettered part that addressed the parts together restated in the singular for its one part; in the polar-bonds exercise, a self-check asking the lead-in alone placed after the yes-or-no items, with a closing parenthesis added saying that it asks of the seven molecules and ions of the items above, its model answer’s claim that all of them contain polar bonds corrected to leave out PH₂⁻, and a sentence added on where the dipole moment of PH₂⁻ comes from, with a Source note that the P–H bond is not polar by this book’s table of electronegativities, which prints no value for xenon; the PH₂⁻ part asked as a self-check, its model answer opening with an added clause that answers the part in the question’s own words and naming the seven molecules and ions that the source’s sentence speaks of, with a Source note giving phosphine’s measured dipole moment, since that table gives phosphorus and hydrogen the same value, and placed after the last yes-or-no item because its model answer is the source’s whole sentence; the next dipole-moment exercise placed in the same group after that self-check, whose answer also answers that exercise’s PCl₃ item, the same question as the earlier PCl₃ item, both carried; in the indicated-atom exercise, the propyne and allene parts each asked as two fields, the atoms the source’s answer marks in the formula named in words in a closing sentence added to the stem; each shape name accepted in the other forms the module prints for it, and a compound shape name in its open spelling; capitals and periods added; the full stop after “for example” in the nonpolar-molecule answer corrected to a comma; the name the answer on the shape of water gives the oxygen atom’s nonbonding electrons corrected, with a Source note; the last part of the carbon–sulfur exercise asked by its own words, without the drawing lead-in, and its first part’s species called an ion; a Source note after the OCS paragraph giving the two elements’ values in this book’s table of electronegativities and on a three-figure scale; the links to the two simulators added to the questions of the two simulation checks, the second in a closing parenthesis; the misprinted electron-pair geometry of SeF₄ corrected, with a Source note after the two SeF₄ items; the source’s Lewis structure of HCN, drawn without the lone pair on nitrogen, given the lone pair, with a Source note; the source’s bond angles for the hydroxyl oxygen of nitric acid and the central oxygen of ozone, which look exchanged, not printed, the names alone keyed; the answer to the ozone and ammonia simulation exercise, which the source gives for its last part only, completed for the other two parts, with a Source note; the formaldehyde paragraph’s two bond angles corrected to the measured values, with a Source note, and a Source note after the formaldehyde figure saying that its 118° label is not the measured angle; a Source note after the ammonia figure giving the measured angle where the figure prints 106.8°; the sentence before the first two worked examples corrected to say that it is the central atom that has no lone pairs, with a Source note; the arrow of the C–Cl bond moment in the chloromethane drawing moved clear of the chlorine symbol; the simulator’s label for the molecular structure corrected, with a Source note; the caption of the figure of molecules in an electric field corrected, with a Source note; small wordings corrected: “central atoms including no lone pairs” in the sample answer of the check after the ammonium example, “a SF₄”, a missing “the” before the simulator’s name, “electronegativities … is”, and double en dashes made single dashes in the glycine and alanine answers; and the 16 exercises the source prints no answer for are omitted.</small>

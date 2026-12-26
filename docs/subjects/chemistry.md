@@ -747,9 +747,13 @@ finished page; an author still lists only the first two kinds.
     proves nothing: every mass-dependent number on the page is recomputed
     by someone who has not read the author's notes (`checker.md`,
     `solve.md`).
-  - **No allowance is widened for rounding at each step**: the book teaches
-    carrying values unrounded (Section 3.3), so a response that rounds each
-    step and lands a unit away is graded by the same `last-digit` as any
+  - **An allowance is widened for rounding at each step only where the
+    page's own worked method lands there**: a learner who rounds as this
+    page's examples do and ends one unit off is right, so the item takes
+    `last-digit:1` (`2` where that path ends two off, a fifth power say) —
+    unless that would grade as right a number the stem prints, the answer of
+    a wrong method, or a neighbouring value. Any other response that rounds
+    each step and lands a unit away is graded by the same `last-digit` as any
     other — `0` when every number is in the stem. **A step-rounder is told,
     not accepted** (grader): no key or token
     changes for it, and no hint needs a sentence about rounding.
@@ -841,7 +845,14 @@ finished page; an author still lists only the first two kinds.
   pH + pOH = 14.00 has two decimal places, and a pH or pOH worked from it
   has at most two (14.2: 14.00 − 3.587 is 10.41). A concentration worked
   from a pH, a pOH, or a pK has as many significant figures as that
-  logarithm has decimal places.
+  logarithm has decimal places. **ΔG° = −RT ln K is read the same way**
+  (16.4): K has as many figures as ΔG°/RT has decimal
+  places (13.679 kJ from 81.68 kJ and 248.95 J/K gives 2.42 × 10⁻³;
+  −107.3 kJ gives 6.3 × 10¹⁸), and −RT ln K, worked from a K of one
+  figure, is known to one decimal place in the logarithm, so 285.9 kJ less
+  the other values is 92, not 90. The rule of the fewest figures stays for
+  a time, a rate constant, or an energy worked from a ratio (12.4, 12.5,
+  10.3).
 - **Water's normal freezing and boiling points are exact**: 0 °C and
   100 °C add no uncertainty, so a boiling or freezing point of an aqueous
   solution keeps the decimal places of its temperature change (0.512
@@ -1082,14 +1093,17 @@ digits, never states the shape of the result. The line is drawn by pairs:
   the subsection whose rule decides, never the observation that decides
   it ("the formula prints no state").
 - **A choice and the self-check under it are one question**: the
-  `multiplechoice` keeps the stem whole, its "Explain your answer."
-  included, and the two items carry ONE hint, word for word (lint). A
+  `multiplechoice` keeps the stem whole but for a closing "Explain your
+  answer.", which is the self-check's alone — a button cannot explain, and
+  the same words over both items read as one question printed twice. Where
+  the source's stem closes with no such demand, the self-check's ends "Give
+  the reason for your answer." The two items carry ONE hint, word for word
+  (lint). A
   formula or number field before its self-check may drop
   "Explain your answer." with a footer clause, since its closing
   sentence follows; a number field stops at its part's first question
   (gate) and never says "Explain", "Discuss", "Justify", or "Describe", in
-  any case (lint), while the choice or self-check after it keeps the stem
-  whole.
+  any case (lint), while the self-check after it keeps the stem whole.
 - Several items may share one hint — and **a shared hint is read, key
   covered, against every item it serves**, the module's own named
   exceptions first ("ask whether a metal is combined with nonmetals" gives
@@ -1336,9 +1350,13 @@ digits, never states the shape of the result. The line is drawn by pairs:
   takes `last-digit:0`, and a Source note after it says only that the two
   readings are not the same pressure — it does not open "the answer
   graded", since the key is the source's.
-- **A stem datum that is physically off is not changed**: the stem's words
-  stand and the key follows them (9.5's balloon: liquid propane's density
-  printed in g/L). A Source note after the item cites a source the parent
+- **A stem datum whose UNIT is a misprint is corrected**, the key with it:
+  9.5's balloon printed liquid propane's density as 0.5005 g/L, lighter
+  than air, and both keys came out a thousand times too small. The page
+  prints g/mL and keys what that gives, with the corrected-key note, an
+  erratum, and `DISCLOSED_DEVIATIONS` entries.
+- **A stem datum that is physically off in its value is not changed**: the
+  stem's words stand and the key follows them. A Source note after the item cites a source the parent
   has opened and closes "The answer graded here follows the stem as
   printed." — it never says what the answer would otherwise be. A note
   that follows a choice item is placed after the self-check under it and
@@ -1871,8 +1889,9 @@ themselves are free; the Roman numeral and every word are not.
 - The key is the WHOLE name the source prints: "cobalt(II) chloride" is
   refused where the source answers "cobalt(II) chloride hexahydrate" (gate).
 - **An ion's name is keyed bare** (`selenide`) with the two-word form in
-  `accept` (`selenide ion`): the grader drops "the" and does not drop "ion",
-  so keyed "selenide ion" it marks the bare name wrong.
+  `accept` (`selenide ion`): keyed "selenide ion", the bare name is wrong.
+  The grader drops "the", and, where the stem's closing request asks for a
+  noun ("Enter the ion's name."), that noun typed after the name.
 - **An organic compound's name is keyed as the book writes it**, the
   locant of a double bond, a triple bond, or the principal group before
   the parent name ("4-methyl-1-pentene", "2-propanol", "1,3-butadiene").
@@ -1880,8 +1899,10 @@ themselves are free; the Roman numeral and every word are not.
   locates ("4-methylpent-1-ene", "propan-2-ol", "buta-1,3-diene") — is the
   same name and the grader takes it, in either direction
   (`assets/js/lib/text/organic-names.mjs`), so it is never an `accept`
-  member. Another locant, a locant left out, and a space inside the name
-  ("2,2-dibromo butane") stay wrong; a space for a hyphen and capitals stay
+  member. Another locant and a locant left out stay wrong. A space inside the
+  name ("2-methyl butane", "tetraammine copper(II)") is `form`, with "That
+  is the right compound — now close up its name: no space stands between a
+  substituent or a ligand and the name it is joined to."; a space for a hyphen and capitals stay
   free. **cis or trans is part of the key where the source prints it**
   ("trans-1-chloropropene"): left out or exchanged, it is wrong. None of
   Section 2.7's naming messages is said to an organic name.
@@ -2647,11 +2668,14 @@ the shape's other form**: a key that is the adjective takes the solid's noun
 and a key that is the noun takes the adjective — `tetrahedron` beside
 `tetrahedral`, `octahedron` beside `octahedral`, `trigonal pyramid`,
 `trigonal bipyramid`, `square pyramid` beside theirs, `t-shape` (written
-lower-case) beside `T-shaped` — and `seesaw` takes its open form, `see saw`. A name with a word after it ("tetrahedral
-geometry") is never a member (lint `geometry-accept-set`, the one rule for
+lower-case) beside `T-shaped` — and `seesaw` takes its open form, `see saw`. The noun the stem's closing asks for may be
+typed after the name ("tetrahedral geometry", "linear molecular
+structure"), and the noun of the other geometry may not; two of the item's
+own names typed as a pair ("bent/angular") are right. So a name with a word
+after it is never a member (lint `geometry-accept-set`, the one rule for
 both: the pair is required on every page and every check, on any plain
-`textin` keyed with a paired name). So are `sawhorse` and its open form beside `seesaw`, and `angular` beside
-`bent`, which Sections 7.6 and 8.2 print and Section 20.4's module does not;
+`textin` keyed with a paired name). So are `sawhorse` and its open form beside `seesaw`, and `angular` and
+`v-shaped` beside `bent`, which Sections 7.6 and 8.2 print and Section 20.4's module does not;
 where the source's answer prints the noun, the noun is the key. The grader
 already folds the hyphen (`see-saw`), capitals, and an angle typed after the
 name ("bent (109°)"), and those are never members.
@@ -2712,7 +2736,9 @@ prints both numbers, "Type the mass number before the symbol: 14C." where
 it prints the mass number alone, and with a charge "…, and the charge
 after ^ following the symbol: ^24_12Mg^2+." / "Type the mass number
 before the symbol and the charge after ^ following the symbol:
-24Mg^2+."; an equation
+24Mg^2+." — shown only where the stem does not already say it: under the
+closing of the `nuclide` row the field has no guide, or "Type the charge
+after ^ following the symbol: 24Mg^2+." where the key carries a charge; an equation
 field's adds the arrow, an example with charges and states, and "The
 state symbols (s), (l), (g), and (aq) are optional."),
 and it shows what it has read in the book's print as the learner types
@@ -2760,6 +2786,9 @@ half-reaction item closes "Type an electron as e-."** (lint).
 | `Zn + 2H+ + 2Cl- -> Zn2+ + 2Cl- + H2`, `Zn + 2HCl -> ZnCl2 + H2`, `2Zn + 4H+ -> 2Zn2+ + 2H2` — another acid's spectator, another acid, the net ionic equation doubled | the same key | incorrect | No message: none is an ionic writing of this key. A weak acid written as H⁺ (`ZnCO3 + 2H+ -> Zn2+ + CO2 + H2O` for acetic acid) is the same |
 | `Ag(NH3)2+`, `[Ag(NH3)2]+` | `[Ag(NH₃)₂]⁺` in an equation | correct | In an equation a group taken once is only grouping; a formula item gives `Ag(NH3)2+` the bracket message ("That has the right atoms — now put the complex in square brackets: the metal and its ligands inside, its charge or other ions outside."), not the "usual order and grouping" one |
 | `KAg(CN)2`, `Zn(OH)4^2-` | `K[Ag(CN)₂]`, `[Zn(OH)₄]²⁻` | form | "That has the right atoms — now put the complex in square brackets: the metal and its ligands inside, its charge or other ions outside." |
+| `Tc(2+)`, `57Co(3+)`, `127I(-)` | `Tc²⁺`, `⁵⁷Co³⁺`, `¹²⁷I⁻` | correct | A charge in parentheses after the symbol is the charge |
+| `CH3CH2CH=CHCH3`, `HOO-`, `H2NNH2` | `C₅H₁₀`, `HO₂⁻`, `H₄N₂` | form | "That has the right atoms — now write each element’s symbol once, followed by the number of its atoms." Only against a key that names each element once; a structure of other atoms is incorrect, with no message |
+| `3Cd(s)+2Al^3+(aq)->3Cd^2+(aq)+2Al(s)` | the key with spaces | correct | Spaces around plus signs are free, with state symbols or without |
 | `[Zn(OH)4^2-]` | `[Zn(OH)₄]²⁻` | form | "That is the right complex — now write its charge after the closing square bracket, outside it." A charge inside that is not the key's (`[Zn(OH)4^3-]`): incorrect, "A complex’s charge goes after its closing square bracket, outside it." |
 | `[Co(H2O)6]^2+` | `[Co(H₂O)₆]Cl₂` | form | "That is the complex ion alone. The answer is the whole compound: add the ions outside the square brackets that balance its charge." Only with the charge the counter-ions give it; another complex or charge is incorrect |
 | `[Co(en)3]^3+`, `[Pt(en)2Cl2]Cl2` | `[Co(en)₃]³⁺`, `[Pt(en)₂Cl₂]Cl₂` | correct | A ligand's abbreviation — en, ox, EDTA (either case) — is read inside a complex's square brackets as one unit with its ligand's atoms, and matched as printed |
@@ -2804,17 +2833,18 @@ Rules for the key and the stem:
 - **An equation key keeps the source's state symbols**; a response may
   leave them out, and a state the learner types is compared. No stem adds
   a sentence about states: the field's guide and its feedback say it.
-  **One exception**: where the page's own table contradicts a state the
-  source's answer gives, that species carries no state in the key, so
-  every state typed there is graded correct, and a Source note after the
-  item says only that the graded answer leaves one product's state open
-  (4.2: Ca(OH)₂ in the reaction of calcium with water, which the section's
-  solubility guidelines make a solid and the source's answer prints as
-  aqueous). A stem that prints the states itself keeps them (4.1's
-  HI(*s*)), with a Source note. **The page's own display of the same
-  reaction counts as its table does** (18.6: the body prints Ca(OH)₂(s)
-  for the reaction with CO₂ and the answer Ca(OH)₂(aq); the key carries no
-  state there, and the note says "one reactant").
+  **A second writing goes in `accept`, states included**: an `accept` member is the key's own
+  reaction, with the same substances, charges, and coefficients, and may
+  differ in its arrow, in how a substance is written, and in its states.
+  Use it where the source's state is one of several that are true: the
+  stem gives none (4.2's LiOH with CO₂, whose water may be a gas or a
+  liquid), or the page's own table or display contradicts the source's
+  (4.2's calcium with water keys Ca(OH)₂(aq), the source's, and accepts
+  (s)). Each member is checked against the chemistry before it is listed,
+  and a Source note says only that the answer also takes another state.
+  A key that carries no state for one species (18.6's Ca(OH)₂ with CO₂)
+  still stands: it grades every state typed there correct. A stem that
+  prints the states itself keeps them (4.1's HI(*s*)), with a Source note.
 - **An equation key keeps the hydrogen ion the source prints, H⁺ or
   H₃O⁺**: the grader takes both notations for one answer, so the key is not
   rewritten into the other.
@@ -2959,6 +2989,7 @@ triple bond as #: CH3CH(CH3)CH=CH2."), and shows what it has read in print
 | `C2H5OH -> C2H4 + H2O` | the same key | form | The condensed sentence above |
 | `CH3OCH3 -> CH2=CH2 + H2O` | the same key | incorrect | The isomer sentence above |
 | `2CH3CH2COOH + CaCO3 -> Ca(CH3CH2COO)2 + CO2 + H2O` | `2CH₃CH₂COOH + CaCO₃ ⟶ (CH₃CH₂COO)₂Ca + CO₂ + H₂O` | correct | A salt of a carboxylic acid written whole is one species, the metal first or last and the carboxylate -COO or -CO₂; one written with a carbon count (`Ca(C2H5COO)2`) keeps the "same atoms" form; `2CH3CH2CO2H + …` is correct |
+| `CH3CH2CH2CH2OOCCH3` | `CH₃COOCH₂CH₂CH₂CH₃` | correct | An ester or an acid (`HO2CCH3`) written from its oxygen end; its hydrogens tell it from a peroxide |
 
 - **A text that reads as more than one structure**, the key's among them,
   is `form` with "That reads as more than one structure: put each branch
@@ -3372,6 +3403,8 @@ k[NOCl]²"). No message names a species or an order.
 | `k[a]^2` | `rate = k[A]²` | form | "Those are the right letters — now fix the capitals." — an unnamed species' letter is no element's symbol, so the element sentence is not said |
 | `rate = k`, `k[A]^0` | `rate = k` | correct | zero order |
 | `k[A]` | `rate = k` | incorrect | |
+| `rate = k1[O3]`, `k₁[O₃]`, `k_1[O3]` | `rate = k[O₃]` | correct | One digit touching the k numbers the constant |
+| `k[A][2B]^2` | `rate = k[A][B]²` | incorrect | "Put only a substance’s formula inside its brackets: a number in front of the formula does not belong there." |
 
 Rules for the key and the stem:
 
@@ -3417,12 +3450,13 @@ that is the key is right. No message names a symbol or a power.
 | `F2 <=> 2F`, `the square root of k1` | the same key | incorrect | "That does not read as an expression. Type it as in [X]^2[Y]/[Z]." |
 | `k1[F2] - k-1[F]^2` | the same key | incorrect | "This expression is a product or a quotient — each concentration or constant raised to a power — with nothing added or subtracted." |
 | `(k-1[F2]/k1)^1/2`, `k1[F2]/k-1`, `(k[F2]/k-1)^1/2`, `2(k1[F2]/k-1)^1/2`, `(k1[F]/k-1)^1/2` | the same key | incorrect | No message: an inverted quotient, a wrong power, another symbol |
-| `[NH3]^2/([N2][H2]^3)`, `[NH3]^2/[N2][H2]^3`, `K = [NH3]2/([N2]*[H2]3)`, `[NH3]^2 [N2]^-1 [H2]^-3` | `Kc = [NH₃]²/([N₂][H₂]³)` | correct | the left side, another label for it, or none |
+| `[NH3]^2/([N2][H2]^3)`, `[NH3]^2/[N2][H2]^3`, `K = [NH3]2/([N2]*[H2]3)`, `[NH3]^2 [N2]^-1 [H2]^-3` | `Kc = [NH₃]²/([N₂][H₂]³)` | correct | the left side, `K` or `Keq` without its subscript, a word, or none |
 | `Kc[N2][H2]^3 = [NH3]^2` | the same key | form | "That relation is right — now solve it for the quantity the question asks for, alone on the left side." |
 | `[N2][H2]^3/[NH3]^2`, `[NH3]^2/[N2]*[H2]^3`, `P(NH3)^2/(P(N2)P(H2)^3)` | the same key | incorrect | |
 | `P(NH3)^2/(P(N2)P(H2)^3)`, `Kp = P_NH3^2/(P_N2 P_H2^3)` | `KP = P(NH₃)²/(P(N₂)P(H₂)³)` | correct | a partial pressure is `P(X)` or `P_X` |
 | `Kc/(RT)`, `Kc(RT)^-1`, `Kc R^-1 T^-1`, `KP = Kc/RT` | `KP = Kc(RT)⁻¹` | correct | R and T are symbols with a net power |
 | `Kc(RT)`, `Kc/(RT)^-1`, `Kc = Kc(RT)^-1` | the same key | incorrect | a K or Q on the right makes the left side the quantity asked |
+| `Kc = [O3]^2/[O2]^3`, `K = [O3]^2/[O2]^3`, `Qp = [O3]^2/[O2]^3` | `Qc = [O₃]²/[O₂]³` | form | "The right side is right. The symbol on the left is not the one the question asks for: Q is a reaction quotient and K an equilibrium constant, and the subscript says which one." |
 
 Rules for the key and the stem:
 
@@ -3543,6 +3577,9 @@ below grade `0.674`, no item's key, under `last-digit:1`.)
   | `0.086443` | form | "…now round it to 4 significant figures." |
   | `0.0864` | form | "…now give it to 4 significant figures." |
   | `0.08642` | incorrect | the near-miss sentence below, with its second sentence: what four-figure atomic masses give |
+  | `56.104` against `56.108`, five figures | incorrect | the near-miss sentence, up to ten units off at five figures |
+  | `85.65` against `85.6`, `sig-figs:3 last-digit:0` | form | "That value is right, and lies exactly halfway between two roundings. Carry one more digit if you can, or round to the even digit, and give it to 3 significant figures." |
+  | `175` against `170`, `sig-figs:2 last-digit:0` | incorrect | "That value lies exactly halfway between two roundings. Carry one more digit, then round to 2 significant figures." |
   | `0.08634` | incorrect | "Not quite": a molar mass rounded to 232 |
 
 What the learner sees, against the key `0.674` under `sig-figs:3 last-digit:1`:
@@ -3674,7 +3711,12 @@ A value the question asks the learner to read off a graph is graded in a
   authority.
 - **A response is right within two tenths of that division** either side of
   the key (`reading:5` on 17.7: 16.7 to 18.7). The fraction is the
-  grader's, the same for every item, so no width is chosen.
+  grader's, the same for every item, so no width is chosen. **One
+  exception: where two tenths of the division reaches the reading at a
+  neighbouring labeled condition of the same figure, half the division is
+  declared**, since the item would otherwise pass a reading of the wrong
+  point (11.3's oxygen at 15 °C, where the readings at 10 °C and 20 °C were
+  graded right).
 - **The source's printed answer is held to the same interval** (gate:
   `verify:source-keys`). A printed number outside it is a source defect —
   an erratum and a disclosed deviation — never a wider interval or a moved
@@ -3684,7 +3726,8 @@ A value the question asks the learner to read off a graph is graded in a
   drawn worked through the item's arithmetic: 11.3's Check Your Learning
   reads oxygen's solubility off an axis marked every 1.0 × 10⁻³ mol/L and
   multiplies by 0.17 atm and oxygen's molar mass, so one division is
-  5.4 mg/L and the item declares `reading:5.4` on 8.2 (7.1 to 9.3). A
+  5.4 mg/L, and the item declares half of it, `reading:2.7` on 8.2 (7.7 to
+  8.7), by the exception above. A
   computed answer whose stem fixes ONE significant figure (11.3's 40% of
   KBr) needs no reading token.
 - **A pH read to the whole number and then antilogged takes no reading
@@ -3706,8 +3749,14 @@ Against the key `17.7` under `reading:5`:
 
 ## Figures
 
-**Nothing is redrawn: every image ships as the source's raster through
-`mediafigure`**, under `chemistry-inherited.md` "Figures" — the alt and
+**A figure is the source's own: every image ships as the source's raster
+through `mediafigure`**, and
+only a defect of the drawing is corrected on it: a wrong, cut-off, or
+overprinted label, a margin, a line moved off a letter, a wide row broken
+in two. Each correction is one recorded step of `tools/source/media-edit.py`,
+listed in the book's media manifest, so that a new download repeats it, and
+is named in the page's footer; the alt describes the corrected image.
+What needs a new drawing gets a Source note instead. The rest is under `chemistry-inherited.md` "Figures" — the alt and
 `longdesc` policy, and the rule that every claim comes off the artwork.
 
 **A configuration in a figure description holds its element's electrons**
@@ -3822,7 +3871,7 @@ sentence about the drawing.
 ## Appendices
 
 The book's thirteen appendices are reference pages: `appendices/_index.md`
-(titled "Appendices", listing them under `## Appendices`) and one page per
+(titled "Appendices", listing them under `## List of appendices`) and one page per
 appendix, `<letter>-<slug>.md`, titled "Appendix G: Standard Thermodynamic
 Properties for Selected Substances" and declaring `source_appendix: "G"`.
 The folder takes the book's last weight, after the final chapter. `build-map`
@@ -3880,9 +3929,9 @@ else except what a rule below adds.
   power of ten is math with its coefficient; a unit with a negative
   exponent is math (`$\text{J}\ \text{K}^{-1}$`), a degree sign there
   `{}^\circ\text{C}`; a minus sign in a text cell is U+2212, whatever dash
-  the source typed; a micro prefix is µ (U+00B5). **A complex's square
-  brackets are escaped** — `\[Co(en)₃\](ClO₄)₃` — because Markdown reads
-  `[…](…)` as a link (lint).
+  the source typed; a micro prefix is µ (U+00B5). **A complex is set in
+  `\ce`** — `$\ce{[Co(en)3](ClO4)3}$` — because Markdown reads `[…](…)` as
+  a link, and `\[…\]` is the site's display math (lint, both; #821).
 - **Every equation in a data table is balanced by a run**, atoms and
   charge, before the page ships: a source cell that does not balance is a
   source defect.
@@ -3899,7 +3948,7 @@ else except what a rule below adds.
   whole (lint).
 - **Every Lewis structure's electrons are counted** against the species'
   valence electrons. A drawing that falls short ships as the source's
-  image — nothing is redrawn — with an alt that says what is drawn and "as
+  image with an alt that says what is drawn and "as
   the source draws it", and a Source note above the structures naming it.
 - **A corrected cell** is printed corrected, with a Source note directly
   under the table that names every correction (a reference table has no

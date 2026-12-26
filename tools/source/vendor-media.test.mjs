@@ -5,7 +5,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { crc32, deflateSync } from 'node:zlib';
-import { assignStems, cropProblem, encodeVariant, extractModuleImages, kindOf, pamHasTransparency, parseArgs, plainXmlText, scaleFields, stemOf, variantHeight, variantWidths } from './vendor-media.mjs';
+import { assignStems, cropProblem, editDigest, editProblem, encodeFigure, encodeVariant, extractModuleImages, figureIsCurrent, kindOf, pamHasTransparency, parseArgs, plainXmlText, scaleFields, stemOf, variantHeight, variantWidths } from './vendor-media.mjs';
 
 test('variantWidths never upscales and dedupes', () => {
   assert.deepEqual(variantWidths(430), [430]);
@@ -86,7 +86,7 @@ test('parseArgs requires a book and at least one chapter or module', () => {
   assert.throws(() => parseArgs(['--book', 'biology']), /at least one/);
   assert.throws(() => parseArgs(['--book', 'biology', '--chapter', 'x']), /positive integer/);
   assert.deepEqual(parseArgs(['--book', 'biology', '--chapter', '1', '--module', 'm1', '--dry-run']),
-    { book: 'biology', chapters: [1], modules: ['m1'], dryRun: true, refreshTransparency: false, crops: false });
+    { book: 'biology', chapters: [1], modules: ['m1'], dryRun: true, refreshTransparency: false, crops: false, edits: false });
 });
 
 test('kindOf reads photo from a JPEG source and diagram from anything else', () => {
@@ -244,6 +244,90 @@ test('a resized white picture is white to its first and last rows', { skip: !enc
       assert.ok(darkest(0, 2400) >= 253, `${width}×${height}: first row ${darkest(0, 2400)}`);
       assert.ok(darkest(pixels.length - 2400) >= 253, `${width}×${height}: last row ${darkest(pixels.length - 2400)}`);
     }
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
+});
+
+test('parseArgs takes --edits on its own', () => {
+  assert.equal(parseArgs(['--book', 'chemistry', '--edits']).edits, true);
+  assert.throws(() => parseArgs(['--book', 'chemistry', '--edits', '--chapter', '5']), /whole manifest/);
+});
+
+test('a size set by hand holds through a re-run, and says why', () => {
+  const shownAs = { scale: 'scaled-down-30', why: 'one ion' };
+  assert.deepEqual(scaleFields({ shownAs, scale: 'scaled-down' }, { scale: 'scaled-down' }), { shownAs, scale: 'scaled-down-30' });
+  assert.throws(() => scaleFields({ shownAs: { scale: 'scaled-down-30' } }, {}), /shownAs/);
+  assert.throws(() => scaleFields({ shownAs: { scale: 'half', why: 'x' } }, {}), /shownAs/);
+});
+
+test('an edit says why and holds only the steps the tool knows', () => {
+  const problem = (edit, more = {}) => editProblem('fig', { source: 'media/fig.png', edit, ...more });
+  assert.equal(problem({ why: 'a wrong label', retouch: [{ fill: [1, 2, 3, 4] }, { text: 'chloride', at: [5, 6], size: 25 }] }), null);
+  assert.equal(problem({ why: 'no margin', pad: [15, 15, 15, 15] }), null);
+  assert.match(problem({ pad: [1, 1, 1, 1] }), /edit\.why/);
+  assert.match(problem({ why: 'x' }), /changes nothing/);
+  assert.match(problem({ why: 'x', trim: [1, 2] }), /edit\.trim/);
+  assert.match(problem({ why: 'x', pad: [-1, 0, 0, 0] }), /edit\.pad/);
+  assert.match(problem({ why: 'x', rotate: 90 }), /no step "rotate"/);
+  assert.match(problem({ why: 'x', retouch: [{ blur: [1, 2, 3, 4] }] }), /is one of/);
+  assert.match(problem({ why: 'x', retouch: [{ fill: [1, 2, 3] }] }), /wrong numbers/);
+  assert.match(problem({ why: 'x', pad: [1, 1, 1, 1] }, { crop: {} }), /only a vendored/);
+});
+
+test('a figure is current only while its source image, its edit and its files all stand', () => {
+  const edit = { why: 'x', pad: [1, 1, 1, 1] };
+  const entry = { sourceSha256: 'a', edit, editSha256: editDigest(edit), variants: [] };
+  assert.equal(figureIsCurrent(entry, 'a', '/'), true);
+  assert.equal(figureIsCurrent(entry, 'b', '/'), false);
+  assert.equal(figureIsCurrent({ ...entry, edit: { ...edit, pad: [2, 1, 1, 1] } }, 'a', '/'), false);
+  assert.equal(figureIsCurrent({ ...entry, edit: undefined }, 'a', '/'), false, 'an edit taken away is undone');
+  assert.equal(figureIsCurrent({ ...entry, variants: [{ file: 'no-such-file.webp' }] }, 'a', '/'), false);
+});
+
+test('a crop of an edited figure is measured on the source image', () => {
+  const figures = { fig: { source: 'media/fig.png', sourceSha256: 'a', module: 'm1', width: 50, height: 50, sourceWidth: 100, sourceHeight: 100 } };
+  assert.equal(cropProblem('part', { crop: { from: 'fig', rect: [60, 60, 40, 40] } }, figures), null);
+  assert.match(cropProblem('part', { crop: { from: 'fig', rect: [60, 60, 41, 40] } }, figures), /100×100/);
+});
+
+test('every edit in a manifest is sound, and its files were made with it', () => {
+  const root = path.resolve(import.meta.dirname, '../..');
+  for (const name of readdirSync(path.join(root, 'data/media')).filter((file) => file.endsWith('.json'))) {
+    const { figures } = JSON.parse(readFileSync(path.join(root, 'data/media', name), 'utf8'));
+    for (const [stem, entry] of Object.entries(figures)) {
+      if (!entry.edit && !entry.editSha256) continue;
+      assert.equal(editProblem(stem, entry), null);
+      assert.ok(figureIsCurrent(entry, entry.sourceSha256, path.join(root, 'static/media', name.replace(/\.json$/, ''))), `${name}: ${stem} — run vendor-media.mjs --edits`);
+      const { trim = [0, 0, 0, 0], pad = [0, 0, 0, 0] } = entry.edit;
+      assert.equal(entry.width, entry.sourceWidth + pad[1] + pad[3] - trim[1] - trim[3], stem);
+      assert.equal(entry.height, entry.sourceHeight + pad[0] + pad[2] - trim[0] - trim[2], stem);
+    }
+  }
+});
+
+const pillow = encoders && spawnSync('python3', ['-c', 'import PIL, numpy']).status === 0;
+test('an edit is applied to the source image and drops the file it replaces', { skip: !pillow && 'the edits are made on the authoring machine only' }, () => {
+  const work = mkdtempSync(path.join(tmpdir(), 'edit-test-'));
+  try {
+    const sourceFile = path.join(work, 'fig.png');
+    execFileSync('python3', ['-c', `
+from PIL import Image, ImageDraw
+im = Image.new('RGB', (100, 60), 'white')
+ImageDraw.Draw(im).rectangle([40, 20, 59, 39], fill='black')
+im.save(${JSON.stringify(sourceFile)})`]);
+    writeFileSync(path.join(work, 'fig-100.webp'), '');
+    const edit = { why: 'a test', pad: [0, 10, 0, 10], retouch: [{ fill: [38, 18, 24, 24] }] };
+    const made = encodeFigure({ stem: 'fig', sourceFile, edit, previous: [{ file: 'fig-100.webp' }], outDir: work, work });
+    assert.deepEqual([made.width, made.height, made.sourceWidth, made.sourceHeight], [120, 60, 100, 60]);
+    assert.equal(made.transparent, false);
+    assert.equal(made.editSha256, editDigest(edit));
+    assert.deepEqual(made.variants.map((v) => v.file), ['fig-120.webp']);
+    assert.ok(!existsSync(path.join(work, 'fig-100.webp')));
+    const darkest = execFileSync('python3', ['-c', `
+from PIL import Image
+print(Image.open(${JSON.stringify(path.join(work, 'fig-120.webp'))}).convert('L').getextrema()[0])`]);
+    assert.ok(Number(darkest) > 245, `the mark is gone (darkest pixel ${darkest})`);
   } finally {
     rmSync(work, { recursive: true, force: true });
   }

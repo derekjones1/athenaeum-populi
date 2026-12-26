@@ -17,7 +17,9 @@ weight: 1
 - Identify structural and geometric isomers of hydrocarbons
 {{< /callout >}}
 
-The largest database of organic compounds lists about 10 million substances, which include compounds originating from living organisms and those synthesized by chemists. (This is the Beilstein database, now available through the Reaxys site (www.elsevier.com/online-tools/reaxys).) The number of potential organic compounds has been estimated at $10^{60}$—an astronomically high number. (Peplow, Mark. “Organic Synthesis: The Robo-Chemist,” *Nature* 512 (2014): 20–2.) The existence of so many organic molecules is a consequence of the ability of carbon atoms to form up to four strong bonds to other carbon atoms, resulting in chains and rings of many different sizes, shapes, and complexities.
+The largest database of chemical substances, the CAS Registry, lists more than 300 million, which include organic compounds originating from living organisms and those synthesized by chemists. The number of potential organic compounds has been estimated at $10^{60}$—an astronomically high number. (Peplow, Mark. “Organic Synthesis: The Robo-Chemist,” *Nature* 512 (2014): 20–2.) The existence of so many organic molecules is a consequence of the ability of carbon atoms to form up to four strong bonds to other carbon atoms, resulting in chains and rings of many different sizes, shapes, and complexities.
+
+*Source note:* the source says that the largest database of organic compounds, which it names as the Beilstein database, lists about 10 million substances. The count here is the one [Section 1.2 Phases and Classification of Matter](/physical-sciences/chemistry/01-essential-ideas/02-phases-and-classification-of-matter/) gives for the CAS Registry, which [lists more than 300 million substances](https://www.cas.org/content), organic and inorganic.
 
 The simplest **organic compounds** contain only the elements carbon and hydrogen, and are called hydrocarbons. Even though they are composed of only two types of atoms, there is a wide variety of hydrocarbons because they may consist of varying lengths of chains, branched chains, and rings of carbon atoms, or combinations of these structures. In addition, hydrocarbons may differ in the types of carbon-carbon bonds present in their molecules. Many hydrocarbons are found in plants, animals, and their fossils; other hydrocarbons have been prepared in the laboratory. We use hydrocarbons every day, mainly as fuels, such as natural gas, acetylene, propane, butane, and the principal components of gasoline, diesel fuel, and heating oil. The familiar plastics polyethylene, polypropylene, and polystyrene are also hydrocarbons. We can distinguish several types of hydrocarbons by differences in the bonding between carbon atoms. This leads to differences in geometries and in the hybridization of the carbon orbitals.
 
@@ -47,6 +49,8 @@ The same structure can be represented three different ways: an expanded formula,
 {{< mediafigure src="chemistry/CNX_Chem_20_01_LineStruct3_img" kind="diagram" alt="Two skeletal structures, labeled (a) and (b). (a): four lines meeting at a point like a plus sign; the end of its right arm is a point from which two more lines run, one up and to the right and one down and to the right. (b): a zigzag of six line segments." >}}
 {{< /mediafigure >}}
 
+Use this drawing for the next question.
+
 {{< mediafigure src="chemistry/CNX_Chem_20_01_LineStruct4_img" kind="diagram" alt="Two condensed structures, labeled (a) and (b). (a): a six-membered ring of five CH₂ groups and one CH group; the CH group is also bonded to a CH₃ group outside the ring. (b): CH₃CH₂CH₂CH₂CH₃ written on one line." >}}
 {{< /mediafigure >}}
 
@@ -72,6 +76,8 @@ Location of the hydrogen atoms:
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_LineStruct7_img" kind="diagram" alt="A condensed structure: a five-membered ring of four CH₂ groups and one CH group; the CH group is bonded to a CH outside the ring, which carries two CH₃ groups, one up and to the right and one down and to the right." >}}
 {{< /mediafigure >}}
+
+Use this drawing for the next question.
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_LineStruct8_img" kind="diagram" alt="A skeletal structure: a zigzag line that runs up, down, up, and down; at each of its two upper bends a vertical line passes through the bend, running both up and down." >}}
 {{< /mediafigure >}}
@@ -102,20 +108,20 @@ All alkanes are composed of carbon and hydrogen atoms, and have similar bonds, s
 | tetradecane | C₁₄H₃₀ | 5.9 | 253.5 | solid | 1858 |
 | octadecane | C₁₈H₃₈ | 28.2 | 316.1 | solid | 60,523 |
 
-\*Physical properties for C₄H₁₀ and heavier molecules are those of the *normal isomer*, *n*-butane, *n*-pentane, etc.
+\*Physical properties for C₄H₁₀ and heavier molecules are those of the *normal isomer*, *n*‑butane, *n*‑pentane, etc.
 
 †STP indicates a temperature of 0 °C and a pressure of 1 atm.
 
-Hydrocarbons with the same formula, including alkanes, can have different structures. For example, two alkanes have the formula C₄H₁₀: They are called *n*-butane and 2-methylpropane (or isobutane), and have the following Lewis structures:
+Hydrocarbons with the same formula, including alkanes, can have different structures. For example, two alkanes have the formula C₄H₁₀: They are called *n*‑butane and 2‑methylpropane (or isobutane), and have the following Lewis structures:
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_butaneIsom_img" kind="diagram" alt="Two columns, labeled n-butane and 2-methylpropane. Top row, Lewis structures with the carbon atoms and the carbon-carbon bonds in red: a row of four carbon atoms; and a row of three carbon atoms with a fourth carbon atom bonded below the middle one; every other bond goes to a hydrogen atom. Middle row, ball-and-stick models with black carbon and white hydrogen balls: a zigzag of four carbon atoms; three carbon atoms around a central one. Bottom row, space-filling models." >}}
 {{< /mediafigure >}}
 
-The compounds *n*-butane and 2-methylpropane are structural isomers (the term constitutional isomers is also commonly used). Constitutional isomers have the same molecular formula but different connections between the atoms in their molecules. The *n*-butane molecule contains an *unbranched chain*, meaning that no carbon atom is bonded to more than two other carbon atoms. We use the term *normal*, or the prefix *n*, to refer to a chain of carbon atoms without branching. The compound 2-methylpropane has a branched chain (the carbon atom in the center of the Lewis structure is bonded to three other carbon atoms).
+The compounds *n*‑butane and 2‑methylpropane are structural isomers (the term constitutional isomers is also commonly used). Constitutional isomers have the same molecular formula but different connections between the atoms in their molecules. The *n*‑butane molecule contains an *unbranched chain*, meaning that no carbon atom is bonded to more than two other carbon atoms. We use the term *normal*, or the prefix *n*, to refer to a chain of carbon atoms without branching. The compound 2‑methylpropane has a branched chain (the carbon atom in the center of the Lewis structure is bonded to three other carbon atoms).
 
 *Source note:* the source says constitutional isomers have “different spatial arrangements of the atoms”, which describes the geometric isomers this section defines later; [Section 2.4 Chemical Formulas](/physical-sciences/chemistry/02-atoms-molecules-and-ions/04-chemical-formulas/) of this book defines structural isomers as “compounds in which the molecules differ in how the atoms are connected to each other.”
 
-Identifying isomers from Lewis structures is not as easy as it looks. Lewis structures that look different may actually represent the same isomers. For example, the three structures in the figure below all represent the same molecule, *n*-butane, and hence are not different isomers. They are identical because each contains an unbranched chain of four carbon atoms.
+Identifying isomers from Lewis structures is not as easy as it looks. Lewis structures that look different may actually represent the same isomers. For example, the three structures in the figure below all represent the same molecule, *n*‑butane, and hence are not different isomers. They are identical because each contains an unbranched chain of four carbon atoms.
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_butane_img" kind="diagram" alt="Three Lewis structures, the carbon atoms and the carbon-carbon bonds in red, each with a ball-and-stick and a space-filling model below it: a row of three carbon atoms with a fourth bonded above the left one; a row of three with a fourth bonded below the left one; and two in a row with a third bonded above the left one and a fourth below the right one. In each, the four carbon atoms form one unbranched chain, bent a different way, and every other bond goes to a hydrogen atom." >}}
 These three representations of the structure of *n*-butane are not isomers because they all contain the same arrangement of atoms and bonds.
@@ -143,7 +149,9 @@ When more than one substituent is present, either on the same carbon atom or on 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_HalAlkane2_img" kind="diagram" alt="The same Lewis structure with its carbon atoms numbered in blue 4, 3, 2, 1 from left to right, so that the carbon atom bonded to Cl is 1 and the one bonded to Br is 2." >}}
 {{< /mediafigure >}}
 
-The four-carbon chain is numbered from the end with the chlorine atom. This puts the substituents on positions 1 and 2 (numbering from the other end would put the substituents on positions 3 and 4). Four carbon atoms means that the base name of this compound will be butane. The bromine at position 2 will be described by adding 2-bromo-; this will come at the beginning of the name, since bromo- comes before chloro- alphabetically. The chlorine at position 1 will be described by adding 1-chloro-, resulting in the name of the molecule being 2-bromo-1-chlorobutane.
+The four-carbon chain is numbered from the end with the chlorine atom. This puts the substituents on positions 1 and 2 (numbering from the other end would put the substituents on positions 3 and 4). Four carbon atoms means that the base name of this compound will be butane. The bromine at position 2 will be described by adding 2‑bromo-; this will come at the beginning of the name, since bromo- comes before chloro- alphabetically. The chlorine at position 1 will be described by adding 1‑chloro-, resulting in the name of the molecule being 2‑bromo‑1‑chlorobutane.
+
+Use this drawing for the next question.
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_HalAlkane3_img" kind="diagram" alt="A Lewis structure: a row of five carbon atoms. The first carbon atom is bonded to three hydrogen atoms; the second to two; the third to one Br atom above and one Br atom below; the fourth to an I atom above and a hydrogen atom below; the fifth to three hydrogen atoms." >}}
 {{< /mediafigure >}}
@@ -166,7 +174,9 @@ The open bonds in the methyl and ethyl groups indicate that these alkyl groups a
 {{< mediafigure src="chemistry/CNX_Chem_20_01_octane1_img" kind="diagram" alt="A Lewis structure: a row of six carbon atoms numbered in blue 6, 5, 4, 3, 2, 1 from left to right. From carbon 3 a two-carbon branch rises, its carbon atoms numbered in red 1 and 2 going up. Every other bond goes to a hydrogen atom." >}}
 {{< /mediafigure >}}
 
-**Solution.** The longest carbon chain runs horizontally across the page and contains six carbon atoms (this makes the base of the name hexane, but we will also need to incorporate the name of the branch). In this case, we want to number from right to left (as shown by the blue numbers) so the branch is connected to carbon 3 (imagine the numbers from left to right—this would put the branch on carbon 4, violating our rules). The branch attached to position 3 of our chain contains two carbon atoms (numbered in red)—so we take our name for two carbons *eth-* and attach *-yl* at the end to signify we are describing a branch. Putting all the pieces together, this molecule is 3-ethylhexane.
+**Solution.** The longest carbon chain runs horizontally across the page and contains six carbon atoms (this makes the base of the name hexane, but we will also need to incorporate the name of the branch). In this case, we want to number from right to left (as shown by the blue numbers) so the branch is connected to carbon 3 (imagine the numbers from left to right—this would put the branch on carbon 4, violating our rules). The branch attached to position 3 of our chain contains two carbon atoms (numbered in red)—so we take our name for two carbons *eth-* and attach *-yl* at the end to signify we are describing a branch. Putting all the pieces together, this molecule is 3‑ethylhexane.
+
+Use this drawing for the next question.
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_octane2_img" kind="diagram" alt="A Lewis structure: a row of eight carbon atoms with every hydrogen atom drawn. From the fifth carbon atom from the left a bond runs down to a CH₂ group, which is bonded below to another CH₂ group, which is bonded on its left to a CH₃ group." >}}
 {{< /mediafigure >}}
@@ -177,12 +187,12 @@ The open bonds in the methyl and ethyl groups indicate that these alkyl groups a
   hint="Find the longest carbon chain, number it from the end nearer the branch, and name the branch as an alkyl group from its number of carbon atoms."
 >}}
 
-Some hydrocarbons can form more than one type of alkyl group when the hydrogen atoms that would be removed have different “environments” in the molecule. This diversity of possible alkyl groups can be identified in the following way: The four hydrogen atoms in a methane molecule are equivalent; they all have the same environment. They are equivalent because each is bonded to a carbon atom (the same carbon atom) that is bonded to three hydrogen atoms. (It may be easier to see the equivalency in the ball and stick models in the figure of methane, ethane, and pentane above.) Removal of any one of the four hydrogen atoms from methane forms a methyl group. Likewise, the six hydrogen atoms in ethane are equivalent (shown in the same figure) and removing any one of these hydrogen atoms produces an ethyl group. Each of the six hydrogen atoms is bonded to a carbon atom that is bonded to two other hydrogen atoms and a carbon atom. However, in both propane and 2-methylpropane, there are hydrogen atoms in two different environments, distinguished by the adjacent atoms or groups of atoms:
+Some hydrocarbons can form more than one type of alkyl group when the hydrogen atoms that would be removed have different “environments” in the molecule. This diversity of possible alkyl groups can be identified in the following way: The four hydrogen atoms in a methane molecule are equivalent; they all have the same environment. They are equivalent because each is bonded to a carbon atom (the same carbon atom) that is bonded to three hydrogen atoms. (It may be easier to see the equivalency in the ball and stick models in the figure of methane, ethane, and pentane above.) Removal of any one of the four hydrogen atoms from methane forms a methyl group. Likewise, the six hydrogen atoms in ethane are equivalent (shown in the same figure) and removing any one of these hydrogen atoms produces an ethyl group. Each of the six hydrogen atoms is bonded to a carbon atom that is bonded to two other hydrogen atoms and a carbon atom. However, in both propane and 2‑methylpropane, there are hydrogen atoms in two different environments, distinguished by the adjacent atoms or groups of atoms:
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_propane_img" kind="diagram" alt="Two Lewis structures, labeled propane and 2-methylpropane. Propane: a row of three carbon atoms; the two hydrogen atoms on the middle carbon atom are purple and the other six black. 2-Methylpropane: a row of three carbon atoms with a fourth bonded below the middle one; the one hydrogen atom on the middle carbon atom is green and the other nine black." >}}
 {{< /mediafigure >}}
 
-Each of the six equivalent hydrogen atoms of the first type in propane and each of the nine equivalent hydrogen atoms of that type in 2-methylpropane (all shown in black) are bonded to a carbon atom that is bonded to only one other carbon atom. The two purple hydrogen atoms in propane are of a second type. They differ from the six hydrogen atoms of the first type in that they are bonded to a carbon atom bonded to two other carbon atoms. The green hydrogen atom in 2-methylpropane differs from the other nine hydrogen atoms in that molecule and from the purple hydrogen atoms in propane. The green hydrogen atom in 2-methylpropane is bonded to a carbon atom bonded to three other carbon atoms. Two different alkyl groups can be formed from each of these molecules, depending on which hydrogen atom is removed. The names and structures of these and several other alkyl groups are listed in the figure below.
+Each of the six equivalent hydrogen atoms of the first type in propane and each of the nine equivalent hydrogen atoms of that type in 2‑methylpropane (all shown in black) are bonded to a carbon atom that is bonded to only one other carbon atom. The two purple hydrogen atoms in propane are of a second type. They differ from the six hydrogen atoms of the first type in that they are bonded to a carbon atom bonded to two other carbon atoms. The green hydrogen atom in 2‑methylpropane differs from the other nine hydrogen atoms in that molecule and from the purple hydrogen atoms in propane. The green hydrogen atom in 2‑methylpropane is bonded to a carbon atom bonded to three other carbon atoms. Two different alkyl groups can be formed from each of these molecules, depending on which hydrogen atom is removed. The names and structures of these and several other alkyl groups are listed in the figure below.
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_alkyls" kind="diagram" alt="A two-column table, Alkyl Group and Structure, of eight alkyl groups, each structure a condensed formula with an open bond line at the point of attachment: methyl, ethyl, n-propyl, isopropyl, n-butyl, sec-butyl, isobutyl, and tert-butyl." longdesc="Methyl: CH₃ followed by an open bond. Ethyl: CH₃CH₂ followed by an open bond. n-Propyl: CH₃CH₂CH₂ followed by an open bond. Isopropyl: CH₃CHCH₃ with the open bond rising from the middle carbon atom. n-Butyl: CH₃CH₂CH₂CH₂ followed by an open bond. sec-Butyl: CH₃CH₂CHCH₃ with the open bond rising from the third carbon atom. Isobutyl: CH₃CHCH₂ followed by an open bond, with a CH₃ group below the middle carbon atom. tert-Butyl: CH₃CCH₃ with the open bond rising from the middle carbon atom and a CH₃ group below it. The prefixes n, sec, and tert are printed in italics." >}}
 This listing gives the names and formulas for various alkyl groups formed by the removal of hydrogen atoms from different locations.
@@ -197,7 +207,7 @@ Alkanes are relatively stable molecules, but heat or light will activate reactio
 
 $$\ce{CH4(g) + 2O2(g) -> CO2(g) + 2H2O(g)}$$
 
-Alkanes burn in the presence of oxygen, a highly exothermic oxidation-reduction reaction that produces carbon dioxide and water. As a consequence, alkanes are excellent fuels. For example, methane, CH₄, is the principal component of natural gas. Butane, C₄H₁₀, used in camping stoves and lighters is an alkane. Gasoline is a liquid mixture of continuous- and branched-chain alkanes, each containing from five to nine carbon atoms, plus various additives to improve its performance as a fuel. Kerosene, diesel oil, and fuel oil are primarily mixtures of alkanes with higher molecular masses. The main source of these liquid alkane fuels is crude oil, a complex mixture that is separated by fractional distillation. Fractional distillation takes advantage of differences in the boiling points of the components of the mixture (see the figure below). You may recall that boiling point is a function of intermolecular interactions, which was discussed in the chapter on liquids and solids ([Section 10.1 Intermolecular Forces](/physical-sciences/chemistry/10-liquids-and-solids/01-intermolecular-forces/)).
+Alkanes burn in the presence of oxygen, a highly exothermic oxidation-reduction reaction that produces carbon dioxide and water. As a consequence, alkanes are excellent fuels. For example, methane, CH₄, is the principal component of natural gas. Butane, C₄H₁₀, used in camping stoves and lighters, is an alkane. Gasoline is a liquid mixture of continuous- and branched-chain alkanes, each containing from five to nine carbon atoms, plus various additives to improve its performance as a fuel. Kerosene, diesel oil, and fuel oil are primarily mixtures of alkanes with higher molecular masses. The main source of these liquid alkane fuels is crude oil, a complex mixture that is separated by fractional distillation. Fractional distillation takes advantage of differences in the boiling points of the components of the mixture (see the figure below). You may recall that boiling point is a function of intermolecular interactions, which was discussed in the chapter on liquids and solids ([Section 10.1 Intermolecular Forces](/physical-sciences/chemistry/10-liquids-and-solids/01-intermolecular-forces/)).
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_FracDistil" kind="diagram" alt="Left, a photograph of tall metal distillation towers at a refinery against a blue sky. Center, a cutaway drawing of a distillation column: heated crude oil enters low on the left, dots rise through trays of bubble caps, and pipes on the right draw off, from the bottom up, fuel oil, diesel oil, kerosene, naphtha (printed “naptha”), gasoline, and refinery gas at the top, with residue leaving the bottom. Right, a double-headed arrow, blue at the top and red at the bottom, labeled with the properties of small and large molecules." longdesc="The column’s outlets, from bottom to top: Residue, leaving through the bottom; fuel oil; diesel oil; kerosene; naptha (so printed, for naphtha); gasoline; and Refinery gas, leaving through the top. The dots inside the column are large and dark gold near the bottom and grow smaller and paler toward the top, where they are white. The arrow’s top label reads: Small molecules: Low boiling point; Very volatile; Flows easily; Ignites easily. Its bottom label reads: Large molecules: High boiling point; Not very volatile; Does not flow easily; Does not ignite easily." >}}
 In a column for the fractional distillation of crude oil, oil heated to about 425 °C in the furnace vaporizes when it enters the base of the tower. The vapors rise through bubble caps in a series of trays in the tower. As the vapors gradually cool, fractions of higher, then of lower, boiling points condense to liquids and are drawn off. (credit left: modification of work by Luigi Chiesa)
@@ -222,10 +232,10 @@ Want more practice naming alkanes? Watch this brief [video tutorial](http://open
 
 Organic compounds that contain one or more double or triple bonds between carbon atoms are described as unsaturated. You have likely heard of unsaturated fats. These are complex organic molecules with long chains of carbon atoms, which contain at least one double bond between carbon atoms. Unsaturated hydrocarbon molecules that contain one or more double bonds are called **alkenes**. Carbon atoms linked by a double bond are bound together by two bonds, one sigma (σ) bond and one pi (π) bond. Double and triple bonds give rise to a different geometry around the carbon atom that participates in them, leading to important differences in molecular shape and properties. The differing geometries are responsible for the different properties of unsaturated versus saturated fats.
 
-Ethene, C₂H₄, is the simplest alkene. Each carbon atom in ethene, commonly called ethylene, has a trigonal planar structure. The second member of the series is propene (propylene) (shown in the figure below); the butene isomers follow in the series. Four carbon atoms in the chain of butene allows for the formation of isomers based on the position of the double bond, as well as a new form of isomerism.
+Ethene, C₂H₄, is the simplest alkene. Each carbon atom in ethene, commonly called ethylene, has a trigonal planar structure. The second member of the series is propene (propylene) (shown in the figure below); the butene isomers follow in the series. The four carbon atoms in the chain of butene allow for the formation of isomers based on the position of the double bond, as well as a new form of isomerism.
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_propene1" kind="diagram" alt="Three columns: ethene, propene, and 1-butene. Top row, Lewis structures drawn with angled bonds: two carbon atoms double-bonded, each bonded to two hydrogen atoms; a CH₂ double-bonded to a CH that is bonded to a CH₃; and a CH₃ bonded to a CH₂ bonded to a CH that is double-bonded to an end CH₂. Middle row, ball-and-stick models with black carbon and white hydrogen balls, each double bond two parallel sticks. Bottom row, space-filling models." >}}
-Expanded structures, ball-and-stick structures, and space-filling models for the alkenes ethene, propene, and 1-butene are shown.
+Expanded structures, ball-and-stick structures, and space-filling models for the alkenes ethene, propene, and 1‑butene are shown.
 {{< /mediafigure >}}
 
 Ethylene (the common industrial name for ethene) is a basic raw material in the production of polyethylene and other important compounds. Over 135 million tons of ethylene were produced worldwide in 2010 for use in the polymer, petrochemical, and plastic industries. Ethylene is produced industrially in a process called cracking, in which the long hydrocarbon chains in a petroleum mixture are broken into smaller molecules.
@@ -241,9 +251,9 @@ An example of a polymerization reaction is shown in the figure below. The monome
 The reaction for the polymerization of ethylene to polyethylene is shown.
 {{< /mediafigure >}}
 
-Polyethylene is a member of one subset of synthetic polymers classified as plastics. Plastics are synthetic organic solids that can be molded; they are typically organic polymers with high molecular masses. Most of the monomers that go into common plastics (ethylene, propylene, vinyl chloride, styrene, and the terephthalic acid and ethylene glycol that make PET) are derived from petrochemicals and are not very biodegradable, making them candidate materials for recycling. Recycling plastics helps minimize the need for using more of the petrochemical supplies and also minimizes the environmental damage caused by throwing away these nonbiodegradable materials.
+Polyethylene is a member of one subset of synthetic polymers classified as plastics. Plastics are synthetic organic solids that can be molded; they are typically organic polymers with high molecular masses. Most of the monomers that go into common plastics (ethylene, propylene, vinyl chloride, styrene, and the terephthalic acid and ethylene glycol that make PET) are derived from petrochemicals, and the plastics made from them are not very biodegradable, making them candidate materials for recycling. Recycling plastics helps minimize the need for using more of the petrochemical supplies and also minimizes the environmental damage caused by throwing away these nonbiodegradable materials.
 
-*Source note:* the source lists “ethylene terephthalate” among the monomers, a name for the repeating unit of the polymer, not a monomer; PubChem’s [record for ethylene glycol](https://pubchem.ncbi.nlm.nih.gov/compound/174) says that “Ethylene glycol has become increasingly important in the plastics industry for the manufacture of polyester fibers and resins, including polyethylene terephthalate, which is used to make plastic bottles for soft drinks”, and its [record for terephthalic acid](https://pubchem.ncbi.nlm.nih.gov/compound/7489) gives its use as “Production of linear, crystalline polyester resins, fibers, and films by combination with glycols”.
+*Source note:* the source lists “ethylene terephthalate” among the monomers, a name for the repeating unit of the polymer, not a monomer; PubChem’s [record for ethylene glycol](https://pubchem.ncbi.nlm.nih.gov/compound/174) says that “Ethylene glycol has become increasingly important in the plastics industry for the manufacture of polyester fibers and resins, including polyethylene terephthalate, which is used to make plastic bottles for soft drinks”, and its [record for terephthalic acid](https://pubchem.ncbi.nlm.nih.gov/compound/7489) gives its use as “Production of linear, crystalline polyester resins, fibers, and films by combination with glycols”. The source also says that the monomers themselves are not very biodegradable; it is the plastics made from them that resist breaking down.
 
 Plastic recycling is the process of recovering waste, scrap, or used plastics, and reprocessing the material into useful products. For example, polyethylene terephthalate (soft drink bottles) can be melted down and used for plastic furniture, in carpets, or for other applications. Other plastics, like polyethylene (bags) and polypropylene (cups, plastic food containers), can be recycled or reprocessed to be used again. Many areas of the country have recycling programs that focus on one or more of the commodity plastics that have been assigned a recycling code (see the figure below). These operations have been in effect since the 1970s and have made the production of some plastics among the most efficient industrial operations today.
 
@@ -259,11 +269,11 @@ The name of an alkene is derived from the name of the alkane with the same numbe
 
 ### Isomers of Alkenes
 
-Molecules of 1-butene and 2-butene are structural isomers; the arrangement of the atoms in these two molecules differs. As an example of arrangement differences, the first carbon atom in 1-butene is bonded to two hydrogen atoms; the first carbon atom in 2-butene is bonded to three hydrogen atoms.
+Molecules of 1‑butene and 2‑butene are structural isomers; the arrangement of the atoms in these two molecules differs. As an example of arrangement differences, the first carbon atom in 1‑butene is bonded to two hydrogen atoms; the first carbon atom in 2‑butene is bonded to three hydrogen atoms.
 
-The compound 2-butene and some other alkenes also form a second type of isomer called a geometric isomer. In a set of geometric isomers, the same types of atoms are attached to each other in the same order, but the geometries of the two molecules differ. Geometric isomers of alkenes differ in the orientation of the groups on either side of a C=C bond.
+The compound 2‑butene and some other alkenes also form a second type of isomer called a geometric isomer. In a set of geometric isomers, the same types of atoms are attached to each other in the same order, but the geometries of the two molecules differ. Geometric isomers of alkenes differ in the orientation of the groups on either side of a C=C bond.
 
-Carbon atoms are free to rotate around a single bond but not around a double bond; a double bond is rigid. This makes it possible to have two isomers of 2-butene, one with both methyl groups on the same side of the double bond and one with the methyl groups on opposite sides. When structures of butene are drawn with 120° bond angles around the sp²-hybridized carbon atoms participating in the double bond, the isomers are apparent. The 2-butene isomer in which the two methyl groups are on the same side is called a *cis*-isomer; the one in which the two methyl groups are on opposite sides is called a *trans*-isomer (shown in the figure below). The different geometries produce different physical properties, such as boiling point, that may make separation of the isomers possible:
+Carbon atoms are free to rotate around a single bond but not around a double bond; a double bond is rigid. This makes it possible to have two isomers of 2‑butene, one with both methyl groups on the same side of the double bond and one with the methyl groups on opposite sides. When structures of butene are drawn with 120° bond angles around the sp²-hybridized carbon atoms participating in the double bond, the isomers are apparent. The 2‑butene isomer in which the two methyl groups are on the same side is called a *cis*‑isomer; the one in which the two methyl groups are on opposite sides is called a *trans*‑isomer (shown in the figure below). The different geometries produce different physical properties, such as boiling point, that may make separation of the isomers possible:
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_geoIsomers_img" kind="diagram" alt="Three columns, each with a structural formula above a ball-and-stick and a space-filling model. 1-butene: a CH₂ double-bonded to a CH that is bonded to CH₂–CH₃. Cis isomer: two double-bonded carbon atoms, each with a hydrogen atom up and a red CH₃ group down, the two CH₃ groups on the same side. Trans isomer: the left carbon atom has a red CH₃ up and a hydrogen atom down, the right one a hydrogen atom up and a red CH₃ down, on opposite sides. A brace labels the cis and trans isomers 2-butene." >}}
 These molecular models show the structural and geometric isomers of butene.
@@ -279,12 +289,14 @@ Alkenes are much more reactive than alkanes because the C=C moiety is a reactive
 {{< mediafigure src="chemistry/CNX_Chem_20_01_HaloReact_img" kind="diagram" alt="A reaction with only its left side drawn: a CH₃ group bonded to a CH that is double-bonded to a second CH, which is bonded to CH₂–CH₃; the CH₃ and the CH₂ are both drawn above the double bond. Then a plus sign, Cl–Cl, and an arrow with nothing after it." >}}
 {{< /mediafigure >}}
 
-**Solution.** The reactant is a five-carbon chain that contains a carbon-carbon double bond, so the base name will be pentene. We begin counting at the end of the chain closest to the double bond—in this case, from the left—the double bond spans carbons 2 and 3, so the name becomes 2-pentene. Since there are two carbon-containing groups attached to the two carbon atoms in the double bond—and they are on the same side of the double bond—this molecule is the *cis*-isomer, making the name of the starting alkene *cis*-2-pentene. The product of the halogenation reaction will have two chlorine atoms attached to the carbon atoms that were a part of the carbon-carbon double bond:
+**Solution.** The reactant is a five-carbon chain that contains a carbon-carbon double bond, so the base name will be pentene. We begin counting at the end of the chain closest to the double bond—in this case, from the left—the double bond spans carbons 2 and 3, so the name becomes 2‑pentene. Since there are two carbon-containing groups attached to the two carbon atoms in the double bond—and they are on the same side of the double bond—this molecule is the *cis*‑isomer, making the name of the starting alkene *cis*‑2‑pentene. The product of the halogenation reaction will have two chlorine atoms attached to the carbon atoms that were a part of the carbon-carbon double bond:
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_HaloReact2_img" kind="diagram" alt="A condensed structure: a CH₃ group bonded to a CH that also carries a Cl atom; that CH is bonded to a second CH that carries a Cl atom and is bonded to CH₂–CH₃." >}}
 {{< /mediafigure >}}
 
-This molecule is now a substituted alkane and will be named as such. The base of the name will be pentane. We will count from the end that numbers the carbon atoms where the chlorine atoms are attached as 2 and 3, making the name of the product 2,3-dichloropentane.
+This molecule is now a substituted alkane and will be named as such. The base of the name will be pentane. We will count from the end that numbers the carbon atoms where the chlorine atoms are attached as 2 and 3, making the name of the product 2,3‑dichloropentane.
+
+Use this drawing for the next two questions.
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_ReactProd1_img" kind="diagram" alt="A reaction with only its left side drawn: a Lewis structure of a straight row of six carbon atoms with every hydrogen atom drawn; the third and fourth carbon atoms are double-bonded, and each has one hydrogen atom, both drawn above the row. Then a plus sign, Cl–Cl, and an arrow with nothing after it." >}}
 {{< /mediafigure >}}
@@ -292,6 +304,7 @@ This molecule is now a substituted alkane and will be named as such. The base of
 {{< textin
   question="Provide names for the reactant and product of the reaction shown in the figure above. Enter the name of the reactant."
   answer="cis-3-hexene"
+  accept="(Z)-3-hexene"
   hint="Number each chain from the end that gives the double bond, or the carbon atoms that bear chlorine, the lower numbers; decide cis or trans from the drawing; and recall which carbon atoms the chlorine atoms add to."
 >}}
 
@@ -318,6 +331,8 @@ The IUPAC nomenclature for alkynes is similar to that for alkenes except that th
 {{< /mediafigure >}}
 
 **Solution.** Carbon atoms 1 and 4 have four single bonds and are thus tetrahedral with sp³ hybridization. Carbon atoms 2 and 3 are involved in the triple bond, so they have linear geometries and would be classified as sp hybrids.
+
+Use this drawing for the next six questions.
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_HybrBAngl_img" kind="diagram" alt="A condensed structure, H–C≡C–CH=CH with a CH₃ group bonded up and to the right of the last CH; its carbon atoms are numbered in blue 1 to 5 from left to right, carbons 1 and 2 joined by the triple bond, carbons 3 and 4 by the double bond, and carbon 5 the CH₃ group." >}}
 {{< /mediafigure >}}
@@ -438,21 +453,21 @@ they are on opposite carbon atoms of the ring
 ### Explain the importance of hydrocarbons and the reason for their diversity
 
 {{< textin
-  question="Write the chemical formula and Lewis structure of the following, which contains five carbon atoms: an alkane. Enter the chemical formula of an alkane with no ring."
+  question="Write the chemical formula and Lewis structure of the following, which contains five carbon atoms: an alkane. Enter the molecular formula of an alkane with no ring."
   answer="C₅H₁₂"
   answerForm="formula"
   hint="Give each carbon atom enough hydrogen atoms to make four bonds, counting a double bond as two bonds and a triple bond as three."
 >}}
 
 {{< textin
-  question="Write the chemical formula and Lewis structure of the following, which contains five carbon atoms: an alkene. Enter the chemical formula of an alkene with no ring and one double bond as its only multiple bond."
+  question="Write the chemical formula and Lewis structure of the following, which contains five carbon atoms: an alkene. Enter the molecular formula of an alkene with no ring and one double bond as its only multiple bond."
   answer="C₅H₁₀"
   answerForm="formula"
   hint="Give each carbon atom enough hydrogen atoms to make four bonds, counting a double bond as two bonds and a triple bond as three."
 >}}
 
 {{< textin
-  question="Write the chemical formula and Lewis structure of the following, which contains five carbon atoms: an alkyne. Enter the chemical formula of an alkyne with no ring and one triple bond as its only multiple bond."
+  question="Write the chemical formula and Lewis structure of the following, which contains five carbon atoms: an alkyne. Enter the molecular formula of an alkyne with no ring and one triple bond as its only multiple bond."
   answer="C₅H₈"
   answerForm="formula"
   hint="Give each carbon atom enough hydrogen atoms to make four bonds, counting a double bond as two bonds and a triple bond as three."
@@ -535,7 +550,7 @@ the second has its double bonds where this one has single bonds
 >}}
 
 {{< textin
-  question="Write the Lewis structure and molecular formula for the following hydrocarbon: 3-methylpentane. Enter the molecular formula."
+  question="Write the Lewis structure and molecular formula for the following hydrocarbon: 3‑methylpentane. Enter the molecular formula."
   answer="C₆H₁₄"
   answerForm="formula"
   hint="Count the carbon atoms the name gives, chain and substituents together, and give each carbon atom enough hydrogen atoms to make four bonds, allowing for any double or triple bond the name’s suffix shows."
@@ -556,14 +571,14 @@ the second has its double bonds where this one has single bonds
 >}}
 
 {{< textin
-  question="Write the Lewis structure and molecular formula for the following hydrocarbon: 3-hexyne. Enter the molecular formula."
+  question="Write the Lewis structure and molecular formula for the following hydrocarbon: 3‑hexyne. Enter the molecular formula."
   answer="C₆H₁₀"
   answerForm="formula"
   hint="Count the carbon atoms the name gives, chain and substituents together, and give each carbon atom enough hydrogen atoms to make four bonds, allowing for any double or triple bond the name’s suffix shows."
 >}}
 
 {{< textin
-  question="Write the Lewis structure and molecular formula for the following hydrocarbon: 4-methyl-2-pentyne. Enter the molecular formula."
+  question="Write the Lewis structure and molecular formula for the following hydrocarbon: 4‑methyl‑2‑pentyne. Enter the molecular formula."
   answer="C₆H₁₀"
   answerForm="formula"
   hint="Count the carbon atoms the name gives, chain and substituents together, and give each carbon atom enough hydrogen atoms to make four bonds, allowing for any double or triple bond the name’s suffix shows."
@@ -579,7 +594,7 @@ an unbranched chain of six carbon atoms
 three hydrogen atoms on each end carbon atom
 {{< /selfcheck >}}
 
-{{< selfcheck question="Write the Lewis structure and molecular formula for the following hydrocarbon: 3-methylpentane. Draw the Lewis structure." hint="Draw the longest chain the name gives, number it, put each substituent and each double or triple bond at the carbon atom its number names, and fill in hydrogen atoms so that each carbon atom makes four bonds." >}}
+{{< selfcheck question="Write the Lewis structure and molecular formula for the following hydrocarbon: 3‑methylpentane. Draw the Lewis structure." hint="Draw the longest chain the name gives, number it, put each substituent and each double or triple bond at the carbon atom its number names, and fill in hydrogen atoms so that each carbon atom makes four bonds." >}}
 {{< mediafigure src="chemistry/CNX_Chem_20_01_hexane_b_img" kind="diagram" alt="A Lewis structure of a row of five carbon atoms joined by single bonds; the third carbon atom has one hydrogen atom above and a CH₃ group, drawn as a carbon atom with three hydrogen atoms, below; the end carbon atoms have three hydrogen atoms each and the second and fourth two each." >}}
 {{< /mediafigure >}}
 
@@ -609,7 +624,7 @@ a double bond between the first and second
 a CH₃ group and one hydrogen atom on the fourth carbon atom
 {{< /selfcheck >}}
 
-{{< selfcheck question="Write the Lewis structure and molecular formula for the following hydrocarbon: 3-hexyne. Draw the Lewis structure." hint="Draw the longest chain the name gives, number it, put each substituent and each double or triple bond at the carbon atom its number names, and fill in hydrogen atoms so that each carbon atom makes four bonds." >}}
+{{< selfcheck question="Write the Lewis structure and molecular formula for the following hydrocarbon: 3‑hexyne. Draw the Lewis structure." hint="Draw the longest chain the name gives, number it, put each substituent and each double or triple bond at the carbon atom its number names, and fill in hydrogen atoms so that each carbon atom makes four bonds." >}}
 {{< mediafigure src="chemistry/CNX_Chem_20_01_hexane_e_img" kind="diagram" alt="A Lewis structure of a row of six carbon atoms with a triple bond between the third and fourth; the first and sixth carbon atoms have three hydrogen atoms each and the second and fifth two each." >}}
 {{< /mediafigure >}}
 
@@ -619,7 +634,7 @@ a chain of six carbon atoms
 a triple bond between the third and fourth, which carry no hydrogen atoms
 {{< /selfcheck >}}
 
-{{< selfcheck question="Write the Lewis structure and molecular formula for the following hydrocarbon: 4-methyl-2-pentyne. Draw the Lewis structure." hint="Draw the longest chain the name gives, number it, put each substituent and each double or triple bond at the carbon atom its number names, and fill in hydrogen atoms so that each carbon atom makes four bonds." >}}
+{{< selfcheck question="Write the Lewis structure and molecular formula for the following hydrocarbon: 4‑methyl‑2‑pentyne. Draw the Lewis structure." hint="Draw the longest chain the name gives, number it, put each substituent and each double or triple bond at the carbon atom its number names, and fill in hydrogen atoms so that each carbon atom makes four bonds." >}}
 {{< mediafigure src="chemistry/CNX_Chem_20_01_hexane_f_img" kind="diagram" alt="A Lewis structure of a row of five carbon atoms with a triple bond between the second and third; the first carbon atom has three hydrogen atoms; the fourth has one hydrogen atom above and a CH₃ group below; the fifth has three hydrogen atoms." >}}
 {{< /mediafigure >}}
 
@@ -641,6 +656,8 @@ a CH₃ group and one hydrogen atom on the fourth carbon atom
   hint="Find the longest chain of carbon atoms that contains any double or triple bond, number it from the end that gives the multiple bond, or else the substituents, the lowest numbers, and name the substituents in alphabetical order with their numbers, adding cis or trans where a double bond calls for it."
 >}}
 
+Use this drawing for the next question.
+
 {{< mediafigure src="chemistry/CNX_Chem_20_01_ex1_11_c_img" kind="diagram" alt="A condensed formula: CH₃CHCH₂CH₃, with a CH₃ group bonded below the CH." >}}
 {{< /mediafigure >}}
 
@@ -649,6 +666,8 @@ a CH₃ group and one hydrogen atom on the fourth carbon atom
   answer="2-methylbutane"
   hint="Find the longest chain of carbon atoms that contains any double or triple bond, number it from the end that gives the multiple bond, or else the substituents, the lowest numbers, and name the substituents in alphabetical order with their numbers, adding cis or trans where a double bond calls for it."
 >}}
+
+Use this drawing for the next question.
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_ex1_11_d_img" kind="diagram" alt="A condensed formula written CH₃CH₂C, then two lines, then CH: the last two carbon atoms are joined by two lines." >}}
 {{< /mediafigure >}}
@@ -661,6 +680,8 @@ a CH₃ group and one hydrogen atom on the fourth carbon atom
   hint="Find the longest chain of carbon atoms that contains any double or triple bond, number it from the end that gives the multiple bond, or else the substituents, the lowest numbers, and name the substituents in alphabetical order with their numbers, adding cis or trans where a double bond calls for it."
 >}}
 
+Use this drawing for the next question.
+
 {{< mediafigure src="chemistry/CNX_Chem_20_01_ex1_11_e_img" kind="diagram" alt="A condensed formula: CH₃CFCH₂CH₂CH₂CH₃ with a branch below the CF carbon atom written CH₂CH, then three lines, then CH: the branch’s last two carbon atoms are joined by three lines, and each is printed with one hydrogen atom." >}}
 {{< /mediafigure >}}
 
@@ -672,12 +693,15 @@ a CH₃ group and one hydrogen atom on the fourth carbon atom
   hint="Find the longest chain of carbon atoms that contains any double or triple bond, number it from the end that gives the multiple bond, or else the substituents, the lowest numbers, and name the substituents in alphabetical order with their numbers, adding cis or trans where a double bond calls for it."
 >}}
 
+Use this drawing for the next question.
+
 {{< mediafigure src="chemistry/CNX_Chem_20_01_ex1_11_f_img" kind="diagram" alt="Two carbon atoms joined by a double bond; the left carbon atom has a Cl atom up and to the left and a hydrogen atom down and to the left; the right carbon atom has a hydrogen atom up and to the right and a CH₃ group down and to the right." >}}
 {{< /mediafigure >}}
 
 {{< textin
   question="Give the complete IUPAC name for the following compound, shown in the figure above. Enter the IUPAC name."
   answer="trans-1-chloropropene"
+  accept="(E)-1-chloropropene"
   hint="Find the longest chain of carbon atoms that contains any double or triple bond, number it from the end that gives the multiple bond, or else the substituents, the lowest numbers, and name the substituents in alphabetical order with their numbers, adding cis or trans where a double bond calls for it."
 >}}
 
@@ -686,6 +710,8 @@ a CH₃ group and one hydrogen atom on the fourth carbon atom
   answer="4-methyl-1-pentene"
   hint="Find the longest chain of carbon atoms that contains any double or triple bond, number it from the end that gives the multiple bond, or else the substituents, the lowest numbers, and name the substituents in alphabetical order with their numbers, adding cis or trans where a double bond calls for it."
 >}}
+
+Use this drawing for the next two questions.
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_ex1_18a_img" kind="diagram" alt="A condensed formula: CH₃CHCH₂CCH₃, with a CH₃ group above the CH and a CH₃ group above and one below the C after the CH₂." >}}
 {{< /mediafigure >}}
@@ -755,7 +781,7 @@ five O=C=O molecules plus six water molecules
 {{< /selfcheck >}}
 
 {{< fillin
-  question="What mass of 2-bromopropane could be prepared from 25.5 g of propene? Assume a 100% yield of product. Enter the mass in grams."
+  question="What mass of 2‑bromopropane could be prepared from 25.5 g of propene? Assume a 100% yield of product. Enter the mass in grams."
   answer="74.5"
   answerForm="sig-figs:3 last-digit:1"
   answerDisplay="$74.5\ \text{g}$"
@@ -781,13 +807,15 @@ the macroscopic domain
 the microscopic domain
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Explain why unbranched alkenes can form geometric isomers while unbranched alkanes cannot. Does this explanation involve the macroscopic domain or the microscopic domain?" hint="Compare rotation about a C–C single bond with rotation about a C=C double bond, and recall what each domain describes." >}}
+{{< selfcheck question="Explain why unbranched alkenes can form geometric isomers while unbranched alkanes cannot. Does this explanation involve the macroscopic domain or the microscopic domain? Give the reason for your answer." hint="Compare rotation about a C–C single bond with rotation about a C=C double bond, and recall what each domain describes." >}}
 Unbranched alkanes have free rotation about the C–C bonds, yielding all orientations of the substituents about these bonds equivalent, interchangeable by rotation. In the unbranched alkenes, the inability to rotate about the C=C bond results in fixed (unchanging) substituent orientations, thus permitting different isomers. Since these concepts pertain to phenomena at the molecular level, this explanation involves the microscopic domain.
 ===CHECKS===
 unbranched alkanes have free rotation about the C–C bonds
 the inability to rotate about the C=C bond results in fixed (unchanging) substituent orientations
 this explanation involves the microscopic domain
 {{< /selfcheck >}}
+
+Use this drawing for the next question.
 
 {{< mediafigure src="chemistry/CNX_Chem_20_01_notiso2_img" kind="diagram" alt="Two Lewis structures with every hydrogen atom drawn. Left: a straight row of six carbon atoms joined by single bonds. Right: a row of five carbon atoms whose last carbon atom has one hydrogen atom above, one to its right, and a CH₃ group, drawn as a carbon atom with three hydrogen atoms, bonded below it." >}}
 {{< /mediafigure >}}
@@ -851,4 +879,4 @@ one from 2,2-dimethylpropane
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 20.1: Hydrocarbons](https://openstax.org/books/chemistry-2e/pages/20-1-hydrocarbons) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the end-of-section exercises adapted into the interactive Practice block, grouped under the learning objectives, with the 15 exercises the source keys carried as 44 items (10 text-recall items, 9 formula text-recall items, 2 equation text-recall items, 20 self-checks, 1 multiple-choice item, and 2 fill-ins), a formula text-recall item for each lettered part of the five-carbon and six-carbon exercises, an equation text-recall item for each reaction of the equation exercise, and a text-recall item for each name and for each compound of the benzene exercise, and the 14 exercises the source prints no answer for omitted; each Check Your Learning placed directly after its worked example and carried as 9 text-recall items, 1 formula text-recall item, and 3 self-checks, the hybridization one as one text-recall item per carbon atom and a self-check for the bond angles; a sentence added after the stems of the Check Your Learning items that name a reactant and product or a carbon atom (“Enter the name.”, “Enter the name of the reactant.”, “Enter the hybridization of carbon 1.”, and their like) and of the Practice items (“Enter the chemical formula of an alkane with no ring.” and its two like closings for the alkene and the alkyne, which leave one formula each, “Enter the molecular formula.”, “Enter the IUPAC name.”, “Enter the equation in condensed formulas.”, “Enter the hybridization of the carbon atoms in acetylene.” and its like, and “Enter the mass in grams.”), with “Type any superscript as an ordinary number.” after each hybridization one; the lead-ins of lettered exercises restated for each part, each figure that is a part of an exercise placed above its item, and “shown in the figure above” added to each stem whose compound or molecule is a figure, and the Lewis-structure half of each part of the five-carbon, six-carbon, and equation exercises asked in a self-check under the same stem, closed with a sentence saying so (“Draw the Lewis structure.”, “Draw the equation using Lewis structures.”); the second part of the isooctane exercise restated so that it does not name the compound the first part asks for; the six formula text-recall items of the six-carbon exercise placed before its six drawings; the model answers of the drawing self-checks given sentences describing each drawing, the five-carbon exercise’s opened with a sentence saying what a good answer draws and the label “Sample answer:”, and those of the C₄H₉Cl, –C₅H₁₁, and benzene exercises given a sentence saying where the source’s drawing is inexact or incomplete, each with a Source note; capitals and periods added to the model answer of the hybridization self-check; a sentence added to the model answer of the drawing of the iodine equation saying that each letter I is an iodine atom; footnotes written as parenthetical citations; figure references written as “the figure below” or “above”; the 65 images re-encoded as WebP and marked as diagrams, and every figure’s alt text rewritten from the image (the source alts of the benzene drawing in the benzene exercise and of the skeletal structures in the first worked example describe a circle, a branch direction, and a fifth segment of a zigzag the images do not show), with extended descriptions added to the alkyl-group table, the fractional-distillation column, and the recycling-code table, the descriptions recording the column’s label “naptha” for naphtha and a sentence of the recycling table printed without its period; the table title and its notes written as text; orbital and hybridization labels written as upright Unicode text where the source italicizes their letters; sigma and pi bonds in running prose written with their names before the Greek letters; the reference to exercises at the end of this chapter written as the end of this section; the boiling-point sentence’s “chapter on solutions and colloids” changed to the chapter on liquids and solids and linked to Section 10.1, with a Source note, the earlier chapters on chemical bonding followed by links to Sections 7.4, 8.3, and 8.4, and the discussion of Kevlar later in this chapter followed by a link to Section 20.4; two en dashes in a compound’s name written as hyphens and a missing period supplied; the definition of constitutional isomers corrected from “different spatial arrangements of the atoms” to different connections between the atoms, the claim that alkynes typically react even more readily than alkenes cut, and “ethylene terephthalate” in the list of monomers replaced by the terephthalic acid and ethylene glycol that make PET, each with a Source note; “fluoride substituents” corrected to fluorine substituents; a Source note after the benzene exercise on how benzene is made industrially; two stems of the six-carbon exercise, one sentence of the Alkynes subsection, and the drawing of three alkanes named for their alkyl groups name compounds that four naming items ask for, kept as the source prints them; two exercise drawings with inexact bonds or hydrogen atoms noted in Source notes; answers worked from this book’s atomic masses, some differing from the source’s in their last digits.</small>
+<small>This section is adapted from [Chemistry 2e, Section 20.1: Hydrocarbons](https://openstax.org/books/chemistry-2e/pages/20-1-hydrocarbons) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the end-of-section exercises adapted into the interactive Practice block, grouped under the learning objectives, with the 15 exercises the source keys carried as 44 items (10 text-recall items, 9 formula text-recall items, 2 equation text-recall items, 20 self-checks, 1 multiple-choice item, and 2 fill-ins), a formula text-recall item for each lettered part of the five-carbon and six-carbon exercises, an equation text-recall item for each reaction of the equation exercise, and a text-recall item for each name and for each compound of the benzene exercise, and the 14 exercises the source prints no answer for omitted; each Check Your Learning placed directly after its worked example and carried as 9 text-recall items, 1 formula text-recall item, and 3 self-checks, the hybridization one as one text-recall item per carbon atom and a self-check for the bond angles; a sentence added after the stems of the Check Your Learning items that name a reactant and product or a carbon atom (“Enter the name.”, “Enter the name of the reactant.”, “Enter the hybridization of carbon 1.”, and their like) and of the Practice items (“Enter the molecular formula of an alkane with no ring.” and its two like closings for the alkene and the alkyne, which leave one formula each, “Enter the molecular formula.”, “Enter the IUPAC name.”, “Enter the equation in condensed formulas.”, “Enter the hybridization of the carbon atoms in acetylene.” and its like, and “Enter the mass in grams.”), with “Type any superscript as an ordinary number.” after each hybridization one; the lead-ins of lettered exercises restated for each part, each figure that is a part of an exercise placed above its item, and “shown in the figure above” added to each stem whose compound or molecule is a figure, and the Lewis-structure half of each part of the five-carbon, six-carbon, and equation exercises asked in a self-check under the same stem, closed with a sentence saying so (“Draw the Lewis structure.”, “Draw the equation using Lewis structures.”); the second part of the isooctane exercise restated so that it does not name the compound the first part asks for; the six formula text-recall items of the six-carbon exercise placed before its six drawings; the model answers of the drawing self-checks given sentences describing each drawing, the five-carbon exercise’s opened with a sentence saying what a good answer draws and the label “Sample answer:”, and those of the C₄H₉Cl, –C₅H₁₁, and benzene exercises given a sentence saying where the source’s drawing is inexact or incomplete, each with a Source note; capitals and periods added to the model answer of the hybridization self-check; a sentence added to the model answer of the drawing of the iodine equation saying that each letter I is an iodine atom; the footnote on the number of possible organic compounds written as a parenthetical citation; the number of substances in the largest database, and the database named, replaced by the CAS Registry’s, with a Source note; the statement that monomers are not very biodegradable moved to the plastics made from them, with a Source note; a comma supplied after “lighters” and “Four carbon atoms … allows” written as “The four carbon atoms … allow”; “Give the reason for your answer.” added to the self-check on geometric isomers, whose stem the multiple-choice item above it shares; the names that use *E* and *Z* accepted beside the *cis* and *trans* ones; a lead-in sentence (“Use this drawing for the next question.” and its like) added above each drawing that serves the items after it; the hyphens in most compound names of the running text set as nonbreaking hyphens; figure references written as “the figure below” or “above”; the 65 images re-encoded as WebP and marked as diagrams, and every figure’s alt text rewritten from the image (the source alts of the benzene drawing in the benzene exercise and of the skeletal structures in the first worked example describe a circle, a branch direction, and a fifth segment of a zigzag the images do not show), with extended descriptions added to the alkyl-group table, the fractional-distillation column, and the recycling-code table, the descriptions recording the column’s label “naptha” for naphtha and a sentence of the recycling table printed without its period; the table title and its notes written as text; orbital and hybridization labels written as upright Unicode text where the source italicizes their letters; sigma and pi bonds in running prose written with their names before the Greek letters; the reference to exercises at the end of this chapter written as the end of this section; the boiling-point sentence’s “chapter on solutions and colloids” changed to the chapter on liquids and solids and linked to Section 10.1, with a Source note, the earlier chapters on chemical bonding followed by links to Sections 7.4, 8.3, and 8.4, and the discussion of Kevlar later in this chapter followed by a link to Section 20.4; two en dashes in a compound’s name written as hyphens and a missing period supplied; the definition of constitutional isomers corrected from “different spatial arrangements of the atoms” to different connections between the atoms, the claim that alkynes typically react even more readily than alkenes cut, and “ethylene terephthalate” in the list of monomers replaced by the terephthalic acid and ethylene glycol that make PET, each with a Source note; “fluoride substituents” corrected to fluorine substituents; a Source note after the benzene exercise on how benzene is made industrially; two stems of the six-carbon exercise, one sentence of the Alkynes subsection, and the drawing of three alkanes named for their alkyl groups name compounds that four naming items ask for, kept as the source prints them; two exercise drawings with inexact bonds or hydrogen atoms noted in Source notes; answers worked from this book’s atomic masses, some differing from the source’s in their last digits.</small>

@@ -872,13 +872,16 @@ export function preprocess(raw) {
     // To a SPACE, never to nothing, so a strip can never fuse two numerals
     // into a third ("9.3\ 5"); and behind a `(?<!\\)` guard, so the `\\` this
     // corpus writes as an escaped backslash is never eaten half at a time.
-    // Named macros need the letter boundary or `\spacer` loses its head.
+    // Named macros need the letter boundary or `\spacer` loses its head; the
+    // control space has no name to lose, and `0.399\ m`, the page's own display
+    // pasted, kept its backslash and was "Not quite" (Chemistry review #289,
+    // December 24, 2026).
     //
     // Stripping is also what stops them counting as ink: `\quad` is a
     // `\[a-zA-Z]` control sequence, so `2.0794415416798357\quad` read as
     // symbolic — an `exact` answer — while saying the decimal that token
     // exists to refuse.
-    .replace(/(?<!\\)\\(?:qquad|quad|thinspace|enspace|space| )(?![a-zA-Z])/g, ' ')
+    .replace(/(?<!\\)\\(?:(?:qquad|quad|thinspace|enspace|space)(?![a-zA-Z])| )/g, ' ')
     .replace(/~/g, ' ')
     // An exponent with a sign and no braces, `LT^-1`: what a paste of plain
     // text leaves in the field (typing braces it). TeX raises the sign alone,
@@ -8718,6 +8721,7 @@ function measuredFormFeedback(reason, spec, bare = false) {
   const to = places === undefined ? significantFiguresPhrase(figures) : decimalPlacesPhrase(places);
   if (reason === 'order-of-magnitude') return ORDER_OF_MAGNITUDE_FEEDBACK;
   if (reason === 'too-many') return `That value is right — now round it ${to}.`;
+  if (reason === 'tie') return `That value is right, and lies exactly halfway between two roundings. Carry one more digit if you can, or round to the even digit, and give it ${to}.`;
   if (reason === 'too-few') return `That agrees with the answer as far as it goes — now give it ${to}.`;
   // (A bare power of ten has no figures to count.)
   if (reason === 'unworked') return `That value is right — now finish the calculation and enter just the result, ${bare ? 'as a single power of ten' : to}.`;
@@ -8930,8 +8934,9 @@ export function describeIncorrectFeedback(studentRaw, spec, answerRaw, { tableEx
   // A power of ten that counts something has no unit to check, and no digits
   // to be right: the sentence stands only where the closing names a unit.
   if (measured.reason === 'thousand') return isBarePower(answerRaw) && !closingNamesUnit(question) ? '' : THOUSAND_FEEDBACK;
+  const { drawn, lastDigit, figures, places } = measuredSpec(spec);
+  if (measured.reason === 'tie') return `That value lies exactly halfway between two roundings. Carry one more digit, then round ${places === undefined ? significantFiguresPhrase(figures) : decimalPlacesPhrase(places)}.`;
   if (measured.reason !== 'near') return '';
-  const { drawn, lastDigit } = measuredSpec(spec);
   if (drawn) return DRAWN_NEAR_MISS_FEEDBACK;
   // A book that names its own looked-up value sends its learner to a table by
   // name, in the stem or the hint; an item that does not gives every datum it

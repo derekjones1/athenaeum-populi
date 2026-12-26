@@ -97,7 +97,7 @@ The importance of significant figures lies in their application to fundamental c
 
 **Solution.**
 
-$$\begin{array}{l} 4.38\underline{3}\ \text{g} \\ 0.002\underline{3}\ \text{g} \\ \hline 4.38\underline{5}\ \text{g} \end{array}$$
+$$\begin{array}{rll} & 4.38\underline{3} & \text{g} \\ + & 0.002\underline{3} & \text{g} \\ \hline & 4.38\underline{5} & \text{g} \end{array}$$
 
 In multiplication and division, the product or quotient should contain no more digits than that in the factor containing the least number of significant figures.
 
@@ -215,4 +215,4 @@ If the function that describes the dependence of $y$ on $x$ is known, it may be 
 
 ---
 
-<small>This appendix is adapted from [Chemistry 2e, Appendix B: Essential Mathematics](https://openstax.org/books/chemistry-2e/pages/b-essential-mathematics) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the source’s equations and powers of ten typeset as KaTeX math and the symbols of variables set in italics; the twelve worked examples set as prose, each opening with “Example” and its title; the three tables transcribed as Markdown tables, the first with its title as a bold line above it; the underscored digits of the significant-figure examples set with underlines; the two graphs are the source’s images, re-encoded for the web, their alt text written from the images; and the rule for rounding a retained digit followed by 5 completed for a 5 with nonzero digits after it, with a Source note.</small>
+<small>This appendix is adapted from [Chemistry 2e, Appendix B: Essential Mathematics](https://openstax.org/books/chemistry-2e/pages/b-essential-mathematics) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the source’s equations and powers of ten typeset as KaTeX math and the symbols of variables set in italics; the twelve worked examples set as prose, each opening with “Example” and its title; the three tables transcribed as Markdown tables, the first with its title as a bold line above it; the underscored digits of the significant-figure examples set with underlines, and the addition example given a plus sign and its units a column of their own; the two graphs are the source’s images, re-encoded for the web, their alt text written from the images; and the rule for rounding a retained digit followed by 5 completed for a 5 with nonzero digits after it, with a Source note.</small>

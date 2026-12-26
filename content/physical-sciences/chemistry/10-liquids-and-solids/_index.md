@@ -20,7 +20,7 @@ Alice Ball, a young chemist at the University of Hawaii, who had focused her
 master’s thesis on a similar plant. Ball initiated a sequence of procedures
 (repeated acidification and purification to change the characteristics of the
 oil and isolate the active substances (esters, discussed later in this text)).
-The “Ball Method” as it later came to be called, became the standard treatment
+The “Ball Method,” as it later came to be called, became the standard treatment
 for leprosy for decades. In the liquid and solid states, atomic and molecular
 interactions are of considerable strength and play an important role in
 determining a number of physical properties of the substance. For example, the
@@ -39,4 +39,4 @@ various physical properties of liquid and solid phases will be examined.
 
 ---
 
-<small>This chapter is adapted from [Chemistry 2e, Chapter 10: Liquids and Solids](https://openstax.org/books/chemistry-2e/pages/10-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Each section page records its own changes from the source. Changes: the introduction’s unclosed parenthesis closed and “masters thesis” written “master’s thesis”; the image is the source’s, re-encoded for the web with its alt text rewritten to describe what the image shows; the source’s chapter outline is rendered here as the list of sections.</small>
+<small>This chapter is adapted from [Chemistry 2e, Chapter 10: Liquids and Solids](https://openstax.org/books/chemistry-2e/pages/10-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Each section page records its own changes from the source. Changes: the introduction’s unclosed parenthesis closed “masters thesis” written “master’s thesis”, and a comma added after “Ball Method”; the image is the source’s, re-encoded for the web with its alt text rewritten to describe what the image shows; the source’s chapter outline is rendered here as the list of sections.</small>

@@ -144,8 +144,8 @@ test('the draft writes the house notation from the CNXML', () => {
   assert.equal(md('–531'), '−531', 'a minus sign in a sentence is U+2212');
   assert.equal(md('J K<sup>−1</sup>'), '$\\text{J}\\ \\text{K}^{-1}$');
   assert.equal(md('<emphasis effect="italics">K<sub>a</sub></emphasis> at 25 °C'), '$K_\\text{a}$ at 25 °C');
-  assert.equal(md('[Co(en)<sub>3</sub>](ClO<sub>4</sub>)<sub>3</sub>'), '\\[Co(en)₃\\](ClO₄)₃', 'or Markdown reads a link');
-  assert.equal(md('[Co(en)<sub>2</sub>Cl<sub>2</sub>]Cl, <emphasis effect="italics">cis</emphasis>'), '\\[Co(en)₂Cl₂\\]Cl, *cis*');
+  assert.equal(md('[Co(en)<sub>3</sub>](ClO<sub>4</sub>)<sub>3</sub>'), '$\\ce{[Co(en)3](ClO4)3}$', 'bare, Markdown reads a link; escaped, KaTeX reads a display');
+  assert.equal(md('[Co(en)<sub>2</sub>Cl<sub>2</sub>]Cl, <emphasis effect="italics">cis</emphasis>'), '$\\ce{[Co(en)2Cl2]Cl}$, *cis*');
   const draft = draftTables(SOURCE, { groups: 'rows' });
   assert.match(draft, /^\*\*Data\*\*$/m);
   assert.match(draft, /^\| Substance \| Value\\\* \|$/m);

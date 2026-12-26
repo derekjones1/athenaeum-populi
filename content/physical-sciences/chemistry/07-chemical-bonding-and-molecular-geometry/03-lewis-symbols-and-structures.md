@@ -49,8 +49,10 @@ Lewis symbols can also be used to illustrate the formation of cations from atoms
 
 Likewise, they can be used to show the formation of anions from atoms, as shown here for chlorine and sulfur:
 
-{{< mediafigure src="chemistry/CNX_Chem_07_03_ClS_img" kind="diagram" alt="Two equations in Lewis symbols. Left: the chlorine symbol with three lone pairs and one single dot, labeled chlorine atom, plus e⁻, an arrow, then the chlorine symbol with four lone pairs and a minus sign at its upper right, labeled chlorine anion. Right: the sulfur symbol with two lone pairs and two single dots, labeled sulfur atom, plus 2e⁻, an arrow, then the sulfur symbol with four lone pairs and the charge 2−, labeled sulfide anion." >}}
+{{< mediafigure src="chemistry/CNX_Chem_07_03_ClS_img" kind="diagram" alt="Two equations in Lewis symbols. Left: the chlorine symbol with three lone pairs and one single dot, labeled chlorine atom, plus e⁻, an arrow, then the chlorine symbol with four lone pairs and a minus sign at its upper right, labeled chloride anion. Right: the sulfur symbol with two lone pairs and two single dots, labeled sulfur atom, plus 2e⁻, an arrow, then the sulfur symbol with four lone pairs and the charge 2−, labeled sulfide anion." >}}
 {{< /mediafigure >}}
+
+*Source note:* the source’s drawing labels Cl⁻ “chlorine anion”; a monatomic anion takes the ending -ide, and the label is corrected here.
 
 The figure below demonstrates the use of Lewis symbols to show the transfer of electrons during the formation of ionic compounds.
 
@@ -74,14 +76,16 @@ A single shared pair of electrons is called a **single bond**. Each Cl atom inte
 
 ### The Octet Rule
 
-The other halogen molecules (F₂, Br₂, I₂, and At₂) form bonds like those in the chlorine molecule: one single bond between atoms and three lone pairs of electrons per atom. This allows each halogen atom to have a noble gas electron configuration. The tendency of main group atoms to form enough bonds to obtain eight valence electrons is known as the **octet rule**.
+The other halogen molecules (F₂, Br₂, and I₂) form bonds like those in the chlorine molecule: one single bond between atoms and three lone pairs of electrons per atom. This allows each halogen atom to have a noble gas electron configuration. The tendency of main group atoms to form enough bonds to obtain eight valence electrons is known as the **octet rule**.
 
-The number of bonds that an atom can form can often be predicted from the number of electrons needed to reach an octet (eight valence electrons); this is especially true of the nonmetals of the second period of the periodic table (C, N, O, and F). For example, each atom of a group 14 element has four electrons in its outermost shell and therefore requires four more electrons to reach an octet. These four electrons can be gained by forming four covalent bonds, as illustrated here for carbon in CCl₄ (carbon tetrachloride) and silicon in SiH₄ (silane). Because hydrogen only needs two electrons to fill its valence shell, it is an exception to the octet rule. The transition elements and inner transition elements also do not follow the octet rule:
+*Source note:* the source lists a molecule of astatine, At₂, with these three. Astatine has never been obtained in weighable amounts ([Royal Society of Chemistry](https://periodic-table.rsc.org/element/85/astatine)), and the evidence that such a molecule exists is inconclusive.
+
+The number of bonds that an atom can form can often be predicted from the number of electrons needed to reach an octet (eight valence electrons); this is especially true of the nonmetals of the second period of the periodic table (C, N, O, and F). For example, each atom of a group 14 element has four electrons in its outermost shell and therefore requires four more electrons to reach an octet. These four electrons can be gained by forming four covalent bonds, as illustrated here for carbon in CCl₄ (carbon tetrachloride) and silicon in SiH₄ (silane). Because hydrogen only needs two electrons to fill its valence shell, it is an exception to the octet rule. The transition elements and inner transition elements also do not follow the octet rule.
 
 {{< mediafigure src="chemistry/CNX_Chem_07_03_XY4struc_img" kind="diagram" alt="Carbon tetrachloride and silane, each drawn two ways with the word or between them. Carbon tetrachloride: a carbon atom sharing a pair of dots with each of four chlorine atoms, each with three lone pairs; then the carbon atom single-bonded to the four chlorine atoms, drawn with lines. Silane: a silicon atom sharing a pair of dots with each of four hydrogen atoms; then the silicon atom single-bonded to the four hydrogen atoms." >}}
 {{< /mediafigure >}}
 
-Group 15 elements such as nitrogen have five valence electrons in the atomic Lewis symbol: one lone pair and three unpaired electrons. To obtain an octet, these atoms form three covalent bonds, as in NH₃ (ammonia). Oxygen and other atoms in group 16 obtain an octet by forming two covalent bonds:
+Group 15 elements such as nitrogen have five valence electrons in the atomic Lewis symbol: one lone pair and three unpaired electrons. To obtain an octet, these atoms form three covalent bonds, as in NH₃ (ammonia). Oxygen and other atoms in group 16 obtain an octet by forming two covalent bonds, as in H₂O (water), and fluorine and the other halogens (group 17) by forming one, as in HF (hydrogen fluoride):
 
 {{< mediafigure src="chemistry/CNX_Chem_07_03_numbonds_img" kind="diagram" alt="Three Lewis structures: ammonia, a nitrogen atom with one lone pair, single-bonded to three hydrogen atoms; water, an oxygen atom with two lone pairs, single-bonded to two hydrogen atoms; and hydrogen fluoride, a hydrogen atom single-bonded to a fluorine atom with three lone pairs." >}}
 {{< /mediafigure >}}
@@ -140,7 +144,7 @@ Let us determine the Lewis structures of SiH₄, CHO₂⁻, NO⁺, and OF₂ as 
    When several arrangements of atoms are possible, as for CHO₂⁻, we must use experimental evidence to choose the correct one. In general, the less electronegative elements are more likely to be central atoms. In CHO₂⁻, the less electronegative carbon atom occupies the central position with the oxygen and hydrogen atoms surrounding it. Other examples include P in POCl₃, S in SO₂, and Cl in ClO₄⁻. An exception is that hydrogen is almost never a central atom. As the most electronegative element, fluorine also cannot be a central atom.
 
 3. Distribute the remaining electrons as lone pairs on the terminal atoms (except hydrogen) to complete their valence shells with an octet of electrons.
-   - There are no remaining electrons on SiH₄, so it is unchanged:
+   - There are no remaining electrons on SiH₄, so it is unchanged. In CHO₂⁻, 12 electrons go on the two oxygen atoms; in NO⁺, 8 electrons go on the two atoms; and in OF₂, 12 of the 16 remaining electrons go on the two fluorine atoms:
 
      {{< mediafigure src="chemistry/CNX_Chem_07_03_SiH4_img" kind="diagram" alt="The four structures after the next step: SiH₄ unchanged; in CHO₂⁻ each oxygen atom has three lone pairs; in NO⁺ the nitrogen atom and the oxygen atom each have two lone pairs; and in OF₂ each fluorine atom has three lone pairs and the oxygen atom has none." >}}
      {{< /mediafigure >}}
@@ -250,7 +254,7 @@ As early as the 1960s, chemists began to observe complex carbon structures, but 
 
 Kroto sought to use a machine developed by Richard Smalley’s team at Rice University to learn more about these structures. Together with Robert Curl, who had introduced them, and three graduate students—James Heath, Sean O’Brien, and Yuan Liu—they performed an intensive series of experiments that led to a major discovery.
 
-In 1996, the Nobel Prize in Chemistry was awarded to Richard Smalley (shown in the photograph below), Robert Curl, and Harold Kroto for their work in discovering a new form of carbon, the C₆₀ buckminsterfullerene molecule (shown in the opening figure of [Chapter 7 Chemical Bonding and Molecular Geometry](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/)). An entire class of compounds, including spheres and tubes of various shapes, were discovered based on C₆₀. This type of molecule, called a fullerene, shows promise in a variety of applications. Because of their size and shape, fullerenes can encapsulate other molecules, so they have shown potential in various applications from hydrogen storage to targeted drug delivery systems. They also possess unique electronic and optical properties that have been put to good use in solar powered devices and chemical sensors.
+In 1996, the Nobel Prize in Chemistry was awarded to Richard Smalley (shown in the photograph below), Robert Curl, and Harold Kroto for their work in discovering a new form of carbon, the C₆₀ buckminsterfullerene molecule (shown in the opening figure of [Chapter 7 Chemical Bonding and Molecular Geometry](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/)). An entire class of carbon molecules, including spheres and tubes of various shapes, was discovered based on C₆₀. This type of molecule, called a fullerene, shows promise in a variety of applications. Because of their size and shape, fullerenes can encapsulate other molecules, so they have shown potential in various applications from hydrogen storage to targeted drug delivery systems. They also possess unique electronic and optical properties that have been put to good use in solar powered devices and chemical sensors.
 
 {{< mediafigure src="chemistry/CNX_Chem_07_03_Smalley" kind="photo" alt="A photograph of a bald man with a white goatee, in a patterned jacket, a blue shirt, and a dark red tie, speaking, with a microphone at the right edge of the picture." >}}
 Richard Smalley (1943–2005), a professor of physics, chemistry, and astronomy at Rice University, was one of the leading advocates for fullerene chemistry. Upon his death in 2005, the US Senate honored him as the “Father of Nanotechnology.” (credit: United States Department of Energy)
@@ -289,7 +293,7 @@ To draw the Lewis structure for an odd-electron molecule like NO, we follow the 
 
 ### Electron-deficient Molecules
 
-We will also encounter a few molecules that contain central atoms that do not have a filled valence shell. Generally, these are molecules with central atoms from groups 2 and 13, outer atoms that are hydrogen, or other atoms that do not form multiple bonds. For example, molecules of beryllium dihydride, BeH₂, and boron trifluoride, BF₃, contain central atoms with only two and three valence electrons, respectively. With only H as outer atoms, there is just one possibility for the Lewis structure of BeH₂, and it does not satisfy the octet rule for the central Be atom (see as follows). It is possible to draw a structure with a double bond between a boron atom and a fluorine atom in BF₃, satisfying the octet rule, but experimental evidence indicates the bond lengths are closer to that expected for B–F single bonds. This suggests the best Lewis structure has three B–F single bonds and an electron deficient boron. The reactivity of the compound is also consistent with an electron deficient boron. However, the B–F bonds are slightly shorter than what is actually expected for B–F single bonds, indicating that some double bond character is found in the actual molecule.
+We will also encounter a few molecules that contain central atoms that do not have a filled valence shell. Generally, these are molecules with central atoms from groups 2 and 13 and with outer atoms that are hydrogen or other atoms that do not form multiple bonds. For example, molecules of beryllium dihydride, BeH₂, and boron trifluoride, BF₃, contain central atoms with only two and three valence electrons, respectively. With only H as outer atoms, there is just one possibility for the Lewis structure of BeH₂, and it does not satisfy the octet rule for the central Be atom (see as follows). It is possible to draw a structure with a double bond between a boron atom and a fluorine atom in BF₃, satisfying the octet rule, but experimental evidence indicates the bond lengths are closer to those expected for B–F single bonds. This suggests the best Lewis structure has three B–F single bonds and an electron deficient boron. The reactivity of the compound is also consistent with an electron deficient boron. However, the B–F bonds are slightly shorter than what is actually expected for B–F single bonds, indicating that some double bond character is found in the actual molecule.
 
 {{< mediafigure src="chemistry/CNX_Chem_07_03_edeficient_img" kind="diagram" alt="Two Lewis structures: a beryllium atom single-bonded to two hydrogen atoms, the beryllium atom with no lone pairs; and a boron atom single-bonded to three fluorine atoms, each with three lone pairs, the boron atom with no lone pairs." >}}
 {{< /mediafigure >}}
@@ -301,11 +305,13 @@ An atom like the boron atom in BF₃, which does not have eight electrons, is ve
 
 ### Hypervalent Molecules
 
-Elements in the second period of the periodic table ($n$ = 2) can accommodate only eight electrons in their valence shell orbitals because they have only four valence orbitals (one 2s and three 2p orbitals). Elements in the third and higher periods ($n$ ≥ 3) have more than four valence orbitals and can share more than four pairs of electrons with other atoms because they have empty d orbitals in the same shell. Molecules formed from these elements are sometimes called **hypervalent molecules**. The figure below shows the Lewis structures for two hypervalent molecules, PCl₅ and SF₆.
+Elements in the second period of the periodic table ($n$ = 2) can accommodate only eight electrons in their valence shell orbitals because they have only four valence orbitals (one 2s and three 2p orbitals). Elements in the third and higher periods ($n$ ≥ 3) have more than four valence orbitals and can share more than four pairs of electrons with other atoms because they have empty d orbitals in the same shell. Molecules in which such an atom has more than eight electrons in its valence shell are sometimes called **hypervalent molecules**. The figure below shows the Lewis structures for two hypervalent molecules, PCl₅ and SF₆.
 
 {{< mediafigure src="chemistry/CNX_Chem_07_03_PF5SF6_img" kind="diagram" alt="Two Lewis structures. Left: a phosphorus atom single-bonded to five chlorine atoms, each with three lone pairs. Right: a sulfur atom single-bonded to six fluorine atoms, each with three lone pairs. Neither central atom has a lone pair." >}}
 In PCl₅, the central atom phosphorus shares five pairs of electrons. In SF₆, sulfur shares six pairs of electrons.
 {{< /mediafigure >}}
+
+*Source note:* the source gives the name hypervalent to all molecules formed from the elements of the third and higher periods. SiH₄ and SiCl₄ are such molecules and obey the octet rule, so the name is limited here as this section’s Key terms limit it.
 
 In some hypervalent molecules, such as IF₅ and XeF₄, some of the electrons in the outer shell of the central atom are lone pairs:
 
@@ -402,11 +408,11 @@ the charge − is written at its upper right
 {{< /selfcheck >}}
 
 {{< selfcheck question="Write the Lewis symbol for the following ion: Be²⁺." hint="Start from the element’s valence electrons, then add or remove one dot for each unit of charge, as the figures of anion and cation formation in the Lewis Symbols subsection show." >}}
-No electrons Be²⁺.
+No valence electrons: Be²⁺.
 
 The beryllium ion has lost both of its valence electrons, so no dots surround its symbol.
 ===CHECKS===
-no electrons
+no valence electrons
 the beryllium ion has lost both of its valence electrons
 no dots surround its symbol
 {{< /selfcheck >}}
@@ -425,21 +431,21 @@ the charge 2− is written at its upper right
 {{< /selfcheck >}}
 
 {{< selfcheck question="Write the Lewis symbol for the following ion: Ga³⁺." hint="Start from the element’s valence electrons, then add or remove one dot for each unit of charge, as the figures of anion and cation formation in the Lewis Symbols subsection show." >}}
-No electrons Ga³⁺.
+No valence electrons: Ga³⁺.
 
 The gallium ion has lost all three of its valence electrons, so no dots surround its symbol.
 ===CHECKS===
-no electrons
+no valence electrons
 the gallium ion has lost all three of its valence electrons
 no dots surround its symbol
 {{< /selfcheck >}}
 
 {{< selfcheck question="Write the Lewis symbol for the following ion: Li⁺." hint="Start from the element’s valence electrons, then add or remove one dot for each unit of charge, as the figures of anion and cation formation in the Lewis Symbols subsection show." >}}
-No electrons Li⁺.
+No valence electrons: Li⁺.
 
 The lithium ion has lost its one valence electron, so no dots surround its symbol.
 ===CHECKS===
-no electrons
+no valence electrons
 the lithium ion has lost its one valence electron
 no dots surround its symbol
 {{< /selfcheck >}}
@@ -457,7 +463,7 @@ the symbol N has four lone pairs around it
 the charge 3− is written at its upper right
 {{< /selfcheck >}}
 
-{{< selfcheck question="Write the Lewis symbols of the ions in the following ionic compound and the Lewis symbols of the atom from which they are formed: MgS." hint="Write each atom’s Lewis symbol from its valence electrons, then move the electrons the metal atom loses to the nonmetal atom, as the figure of ionic compound formation in the Lewis Symbols subsection does." >}}
+{{< selfcheck question="Write the Lewis symbols of the ions in the following ionic compound and the Lewis symbols of the atoms from which they are formed: MgS." hint="Write each atom’s Lewis symbol from its valence electrons, then move the electrons the metal atom loses to the nonmetal atom, as the figure of ionic compound formation in the Lewis Symbols subsection does." >}}
 {{< mediafigure src="chemistry/CNX_Chem_07_03_Exercise3a_img" kind="diagram" alt="Two Lewis symbols side by side: Mg²⁺ with no dots, and the symbol S with four lone pairs and the charge 2− at its upper right." >}}
 {{< /mediafigure >}}
 
@@ -469,7 +475,7 @@ the magnesium atom has two single dots
 the sulfur atom has two lone pairs and two single dots
 {{< /selfcheck >}}
 
-{{< selfcheck question="Write the Lewis symbols of the ions in the following ionic compound and the Lewis symbols of the atom from which they are formed: Al₂O₃." hint="Write each atom’s Lewis symbol from its valence electrons, then move the electrons the metal atom loses to the nonmetal atom, as the figure of ionic compound formation in the Lewis Symbols subsection does." >}}
+{{< selfcheck question="Write the Lewis symbols of the ions in the following ionic compound and the Lewis symbols of the atoms from which they are formed: Al₂O₃." hint="Write each atom’s Lewis symbol from its valence electrons, then move the electrons the metal atom loses to the nonmetal atom, as the figure of ionic compound formation in the Lewis Symbols subsection does." >}}
 {{< mediafigure src="chemistry/CNX_Chem_07_03_Exercise3b_img" kind="diagram" alt="Two Lewis symbols side by side: Al³⁺ with no dots, and the symbol O with four lone pairs and the charge 2− at its upper right." >}}
 {{< /mediafigure >}}
 
@@ -481,7 +487,7 @@ the aluminum atom has three single dots
 the oxygen atom has two lone pairs and two single dots
 {{< /selfcheck >}}
 
-{{< selfcheck question="Write the Lewis symbols of the ions in the following ionic compound and the Lewis symbols of the atom from which they are formed: GaCl₃." hint="Write each atom’s Lewis symbol from its valence electrons, then move the electrons the metal atom loses to the nonmetal atom, as the figure of ionic compound formation in the Lewis Symbols subsection does." >}}
+{{< selfcheck question="Write the Lewis symbols of the ions in the following ionic compound and the Lewis symbols of the atoms from which they are formed: GaCl₃." hint="Write each atom’s Lewis symbol from its valence electrons, then move the electrons the metal atom loses to the nonmetal atom, as the figure of ionic compound formation in the Lewis Symbols subsection does." >}}
 {{< mediafigure src="chemistry/CNX_Chem_07_03_Exercise3c_img" kind="diagram" alt="Two Lewis symbols side by side: Ga³⁺ with no dots, and the symbol Cl with four lone pairs and the charge − at its upper right." >}}
 {{< /mediafigure >}}
 
@@ -493,7 +499,7 @@ the gallium atom has three single dots
 the chlorine atom has three lone pairs and one single dot
 {{< /selfcheck >}}
 
-{{< selfcheck question="Write the Lewis symbols of the ions in the following ionic compound and the Lewis symbols of the atom from which they are formed: K₂O." hint="Write each atom’s Lewis symbol from its valence electrons, then move the electrons the metal atom loses to the nonmetal atom, as the figure of ionic compound formation in the Lewis Symbols subsection does." >}}
+{{< selfcheck question="Write the Lewis symbols of the ions in the following ionic compound and the Lewis symbols of the atoms from which they are formed: K₂O." hint="Write each atom’s Lewis symbol from its valence electrons, then move the electrons the metal atom loses to the nonmetal atom, as the figure of ionic compound formation in the Lewis Symbols subsection does." >}}
 {{< mediafigure src="chemistry/CNX_Chem_07_03_Exercise3d_img" kind="diagram" alt="Two Lewis symbols side by side: K⁺ with no dots, and the symbol O with four lone pairs and the charge 2− at its upper right." >}}
 {{< /mediafigure >}}
 
@@ -505,7 +511,7 @@ the potassium atom has one single dot
 the oxygen atom has two lone pairs and two single dots
 {{< /selfcheck >}}
 
-{{< selfcheck question="Write the Lewis symbols of the ions in the following ionic compound and the Lewis symbols of the atom from which they are formed: Li₃N." hint="Write each atom’s Lewis symbol from its valence electrons, then move the electrons the metal atom loses to the nonmetal atom, as the figure of ionic compound formation in the Lewis Symbols subsection does." >}}
+{{< selfcheck question="Write the Lewis symbols of the ions in the following ionic compound and the Lewis symbols of the atoms from which they are formed: Li₃N." hint="Write each atom’s Lewis symbol from its valence electrons, then move the electrons the metal atom loses to the nonmetal atom, as the figure of ionic compound formation in the Lewis Symbols subsection does." >}}
 {{< mediafigure src="chemistry/CNX_Chem_07_03_Exercise3e_img" kind="diagram" alt="Two Lewis symbols side by side: Li⁺ with no dots, and the symbol N with four lone pairs and the charge 3− at its upper right." >}}
 {{< /mediafigure >}}
 
@@ -517,7 +523,7 @@ the lithium atom has one single dot
 the nitrogen atom has one lone pair and three single dots
 {{< /selfcheck >}}
 
-{{< selfcheck question="Write the Lewis symbols of the ions in the following ionic compound and the Lewis symbols of the atom from which they are formed: KF." hint="Write each atom’s Lewis symbol from its valence electrons, then move the electrons the metal atom loses to the nonmetal atom, as the figure of ionic compound formation in the Lewis Symbols subsection does." >}}
+{{< selfcheck question="Write the Lewis symbols of the ions in the following ionic compound and the Lewis symbols of the atoms from which they are formed: KF." hint="Write each atom’s Lewis symbol from its valence electrons, then move the electrons the metal atom loses to the nonmetal atom, as the figure of ionic compound formation in the Lewis Symbols subsection does." >}}
 {{< mediafigure src="chemistry/CNX_Chem_07_03_Exercise3f_img" kind="diagram" alt="Two Lewis symbols side by side: K⁺ with no dots, and the symbol F with four lone pairs and the charge − at its upper right." >}}
 {{< /mediafigure >}}
 
@@ -668,15 +674,18 @@ carbon has no lone pair
 {{< /selfcheck >}}
 
 {{< selfcheck question="Write the Lewis structure for the following: C₂²⁺." hint="Follow the step-by-step procedure in the Writing Lewis Structures with the Octet Rule subsection, starting with the total number of valence electrons." >}}
-{{< mediafigure src="chemistry/CNX_Chem_07_03_Question7k_img" kind="diagram" alt="A Lewis structure: two carbon atoms triple-bonded to each other, with no lone pairs, and the charge 2+ at the upper right of the second carbon atom." >}}
+{{< mediafigure src="chemistry/CNX_Chem_07_03_Question7k_img" kind="diagram" alt="A Lewis structure: in square brackets with 2+ outside at the upper right, two carbon atoms triple-bonded to each other, with no lone pairs." >}}
 {{< /mediafigure >}}
 
-The two carbon atoms are triple-bonded to each other and have no lone pairs, and the charge 2+ is written at the upper right.
+The two carbon atoms are triple-bonded to each other and have no lone pairs. The structure is in square brackets, with the charge 2+ written outside them.
 ===CHECKS===
 the two carbon atoms are triple-bonded to each other
 have no lone pairs
-the charge 2+ is written at the upper right
+the structure is in square brackets
+the charge 2+ written outside them
 {{< /selfcheck >}}
+
+*Source note:* the source’s drawing of this answer leaves out a mark that the procedure for ions in this section calls for; it is added here.
 
 {{< selfcheck question="Write the Lewis structure for the following: SeF₆." hint="Count the valence electrons first, then follow the Hypervalent Molecules subsection and the example on octet rule violations after it." >}}
 SeF₆:
@@ -734,7 +743,7 @@ neither boron atom has a lone pair
 
 #### Lewis structures in context, and kinds of bonds
 
-{{< selfcheck question="Correct the following statement: “The bonds in solid PbCl₂ are ionic; the bond in a HCl molecule is covalent. Thus, all of the valence electrons in PbCl₂ are located on the Cl⁻ ions, and all of the valence electrons in a HCl molecule are shared between the H and Cl atoms.”" hint="Count the valence electrons of each atom, then compare how the Lewis Symbols subsection shows electrons moving from a metal to a nonmetal with how the Lewis Structures subsection shows the pairs in a chlorine molecule." >}}
+{{< selfcheck question="Correct the following statement: “The bonds in solid PbCl₂ are ionic; the bond in an HCl molecule is covalent. Thus, all of the valence electrons in PbCl₂ are located on the Cl⁻ ions, and all of the valence electrons in an HCl molecule are shared between the H and Cl atoms.”" hint="Count the valence electrons of each atom, then compare how the Lewis Symbols subsection shows electrons moving from a metal to a nonmetal with how the Lewis Structures subsection shows the pairs in a chlorine molecule." >}}
 Two valence electrons per Pb atom are transferred to Cl atoms; the resulting Pb²⁺ ion has a 6s² valence shell configuration. Two of the valence electrons in the HCl molecule are shared, and the other six are located on the Cl atom as lone pairs of electrons.
 ===CHECKS===
 two valence electrons per Pb atom are transferred to Cl atoms
@@ -868,4 +877,4 @@ six electrons are shared in a triple bond
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 7.3: Lewis Symbols and Structures](https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the seventy-three figures used re-encoded as WebP, the photograph of Richard Smalley marked as a photo and the other seventy-two as diagrams; every figure’s alt text written from the image (among other differences, the source alts call calcium’s two single dots a lone pair, draw a double bond in the skeleton of CHO₂⁻ that the drawing does not show, give the nitrogen and oxygen of NO⁺ three lone pairs each where the drawing shows two, give each fluorine atom of AsF₃ one lone pair where the drawing shows three, call the sulfide anion a sulfur anion, describe the combustion of methanol with coefficients the drawing does not print, leave out sodium’s configuration in the third-period table, and leave out the positive charge of the selenium trichloride cation), with an extended description added to the figure of ionic compound formation; the table of third-period Lewis symbols, printed as an image, transcribed as a Markdown table of its atoms and electron configurations, with its column of Lewis symbols kept after it as a crop of the image and the sentence that introduces it naming the table and the figure; references to numbered figures replaced by describing phrases, and the reference to the buckminsterfullerene figure of the chapter opener linked to the chapter’s page; the Fullerene Chemistry box rendered as a callout with its photograph inside it; the four valence-electron sums set as display math and the worked examples’ arithmetic as inline math, with the procedure and the steps of the worked examples set as numbered lists, each figure inside its step; the worked example on octet rule violations made to say the procedure has five steps where the source says six, with a Source note; two source typos corrected: a stray comma before the period after “prehistoric times” in the Fullerene Chemistry box, and “valence electron/atom” for oxygen in the NO⁺ sum; the end-of-section exercises adapted into the interactive Practice block, with the 11 exercises the source keys carried as 39 self-checks, one per lettered part, each lead-in restated in the singular for its part, the biologically important molecules exercise restated for one molecule with its skeleton shown in the figure above its item, and the 42 g/mol exercise, whose source answer is one of two structures the data fit, given an added opening sentence saying what a correct answer contains and the added label “Sample answer:” before the source’s answer, whole, its rubric drawn from that sentence; each drawing answer shown as the source’s figure in the model answer, after any label the source prints, followed by one to three sentences saying what the drawing shows, the rubric checkpoints taken from those sentences; for the three ions the source answers “no electrons”, a sentence added saying the ion has lost its valence electrons; the model answers of the ionic-compound exercise, whose source answers show only the ions though its stem also asks for the Lewis symbols of the atoms, completed with a sentence on the two atoms, with a Source note after the last part; capitals and periods added to the model answers; the 10 exercises the source prints no answer for are omitted; the two Check Your Learning items carried as self-checks in the same form; two filler text-recall items added after the keyed items of their groups: a cloze on the body sentence that opens the Lewis Symbols subsection, since every keyed item of the Lewis-symbols group is a self-check and the group needs an auto-graded item, and a recall of the key term for a molecule with an odd number of electrons, since no keyed exercise or Check Your Learning asks about such molecules; and the Lewis-structures group divided by two sub-headings where its run changes from bare formulas to Lewis structures in context and the kinds of bonds.</small>
+<small>This section is adapted from [Chemistry 2e, Section 7.3: Lewis Symbols and Structures](https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the seventy-three figures used re-encoded as WebP, the photograph of Richard Smalley marked as a photo and the other seventy-two as diagrams; every figure’s alt text written from the image (among other differences, the source alts call calcium’s two single dots a lone pair, draw a double bond in the skeleton of CHO₂⁻ that the drawing does not show, give the nitrogen and oxygen of NO⁺ three lone pairs each where the drawing shows two, give each fluorine atom of AsF₃ one lone pair where the drawing shows three, call the sulfide anion a sulfur anion, describe the combustion of methanol with coefficients the drawing does not print, leave out sodium’s configuration in the third-period table, and leave out the positive charge of the selenium trichloride cation), with an extended description added to the figure of ionic compound formation; the table of third-period Lewis symbols, printed as an image, transcribed as a Markdown table of its atoms and electron configurations, with its column of Lewis symbols kept after it as a crop of the image and the sentence that introduces it naming the table and the figure; three drawings altered: the label “chlorine anion” in the figure of anion formation made “chloride anion”, the square brackets of an ion added to the drawing in the C₂²⁺ answer, and the two equations of the methanol and ethanol answer each set in two rows; references to numbered figures replaced by describing phrases, and the reference to the buckminsterfullerene figure of the chapter opener linked to the chapter’s page; the Fullerene Chemistry box rendered as a callout with its photograph inside it; the four valence-electron sums set as display math and the worked examples’ arithmetic as inline math, with the procedure and the steps of the worked examples set as numbered lists, each figure inside its step; the worked example on octet rule violations made to say the procedure has five steps where the source says six, with a Source note; two source typos corrected: a stray comma before the period after “prehistoric times” in the Fullerene Chemistry box, and “valence electron/atom” for oxygen in the NO⁺ sum; the wording corrected in seven more places: a colon made a period after the sentence on the transition elements, whose figure belongs to an earlier sentence; “compounds … were discovered” for the fullerenes made “carbon molecules … was discovered”; the list of the atoms in electron-deficient molecules set as two conditions that hold together; “that expected” made “those expected” of the bond lengths in BF₃; “atom” made “atoms” in the stems of the ionic-compound exercise; “a HCl” made “an HCl” in the lead(II) chloride exercise; and a colon added after “no electrons” in three model answers; the sentence before the figure of ammonia, water, and hydrogen fluoride extended to name the last two, and the sentence before the figure of the third step of the procedure extended to count the electrons placed on each species; At₂ left out of the halogen molecules, with a Source note; the name hypervalent limited to molecules in which an atom has more than eight valence electrons, with a Source note; the end-of-section exercises adapted into the interactive Practice block, with the 11 exercises the source keys carried as 39 self-checks, one per lettered part, each lead-in restated in the singular for its part, the biologically important molecules exercise restated for one molecule with its skeleton shown in the figure above its item, and the 42 g/mol exercise, whose source answer is one of two structures the data fit, given an added opening sentence saying what a correct answer contains and the added label “Sample answer:” before the source’s answer, whole, its rubric drawn from that sentence; each drawing answer shown as the source’s figure in the model answer, after any label the source prints, followed by one to three sentences saying what the drawing shows, the rubric checkpoints taken from those sentences; for the three ions the source answers “no electrons”, a sentence added saying the ion has lost its valence electrons; the model answers of the ionic-compound exercise, whose source answers show only the ions though its stem also asks for the Lewis symbols of the atoms, completed with a sentence on the two atoms, with a Source note after the last part; the model answers for the Lewis symbols of Be²⁺, Ga³⁺, and Li⁺ name which electrons are absent; capitals and periods added to the model answers; the 10 exercises the source prints no answer for are omitted; the two Check Your Learning items carried as self-checks in the same form; two filler text-recall items added after the keyed items of their groups: a cloze on the body sentence that opens the Lewis Symbols subsection, since every keyed item of the Lewis-symbols group is a self-check and the group needs an auto-graded item, and a recall of the key term for a molecule with an odd number of electrons, since no keyed exercise or Check Your Learning asks about such molecules; and the Lewis-structures group divided by two sub-headings where its run changes from bare formulas to Lewis structures in context and the kinds of bonds.</small>

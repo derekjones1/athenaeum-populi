@@ -72,6 +72,33 @@
  * `source`, `sourceSha256`, `module`, `width`, `height`, `variants`, and
  * `transparent`. Idempotent like the rest. The entry named by `from` stays
  * in the manifest: it is where the crop's source and module are read from.
+ *
+ * An EDIT is a small, recorded correction of a source image (December 24,
+ * 2026: a review of Chemistry listed some 60 drawings with a wrong label, a
+ * mark on top of another, baked-in blank bands, or no margin). An author adds
+ * it to the entry by hand —
+ *
+ *   "edit": {
+ *     "why": "the label reads \"chlorine anion\"; Cl⁻ is chloride",
+ *     "pad": [15, 15, 15, 15], "trim": [0, 302, 0, 303],
+ *     "retouch": [{ "fill": [480, 66, 96, 26] }, { "text": "chloride", … }]
+ *   }
+ *
+ * — and
+ *
+ *   node tools/source/vendor-media.mjs --book chemistry --edits
+ *
+ * reads the source image out of the pinned commit, applies the edit
+ * (tools/source/media-edit.py, which documents every step; it needs
+ * python3 with Pillow and NumPy, and macOS's Arial), and encodes the result
+ * as any other image. `sourceWidth`/`sourceHeight` keep the source's size,
+ * `editSha256` the edit the files were made with, so a re-run (this one or a
+ * chapter's) redoes only what changed. An edit is for a wrong or unreadable
+ * label or mark and for margins; a drawing whose geometry is wrong keeps its
+ * art and gets a Source note. The page's footer says what was changed.
+ *
+ * A figure whose source class gives the wrong size on the page is held to
+ * another by hand: `"shownAs": { "scale": "scaled-down-30", "why": "…" }`.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -90,7 +117,7 @@ export const TARGET_WIDTHS = Object.freeze([800, 1600]);
 export const WEBP_QUALITY = 82;
 
 export function parseArgs(argv) {
-  const options = { book: null, chapters: [], modules: [], dryRun: false, refreshTransparency: false, crops: false };
+  const options = { book: null, chapters: [], modules: [], dryRun: false, refreshTransparency: false, crops: false, edits: false };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--dry-run') options.dryRun = true;
@@ -99,6 +126,7 @@ export function parseArgs(argv) {
     else if (arg === '--module') options.modules.push(argv[++i]);
     else if (arg === '--refresh-transparency') options.refreshTransparency = true;
     else if (arg === '--crops') options.crops = true;
+    else if (arg === '--edits') options.edits = true;
     else throw new Error(`unknown option ${JSON.stringify(arg)}`);
   }
   if (!options.book) throw new Error('--book <key> is required');
@@ -109,6 +137,10 @@ export function parseArgs(argv) {
   }
   if (options.crops) {
     if (options.chapters.length || options.modules.length) throw new Error('--crops works on the whole manifest; drop --chapter/--module');
+    return options;
+  }
+  if (options.edits) {
+    if (options.chapters.length || options.modules.length) throw new Error('--edits works on the whole manifest; drop --chapter/--module');
     return options;
   }
   if (!options.chapters.length && !options.modules.length) throw new Error('name at least one --chapter or --module');
@@ -177,6 +209,13 @@ export function scaleFields(existing, image) {
   if (why !== undefined) {
     if (typeof why !== 'string' || !why.trim()) throw new Error('a manifest entry\'s "unscaled" is the reason it is shown at full size: a non-empty string');
     return { unscaled: why };
+  }
+  const shown = existing?.shownAs;
+  if (shown !== undefined) {
+    if (!/^scaled-down(-30)?$/.test(shown?.scale || '') || typeof shown.why !== 'string' || !shown.why.trim()) {
+      throw new Error('a manifest entry\'s "shownAs" is { "scale": "scaled-down" or "scaled-down-30", "why": the reason }');
+    }
+    return { shownAs: shown, scale: shown.scale };
   }
   return image.scale ? { scale: image.scale } : {};
 }
@@ -316,11 +355,127 @@ export function cropProblem(stem, entry, figures) {
     return `${stem}: crop.rect is [x, y, width, height] in whole pixels of the source image`;
   }
   const [x, y, width, height] = rect;
-  if (width < 1 || height < 1 || x + width > source.width || y + height > source.height) {
-    return `${stem}: crop.rect ${JSON.stringify(rect)} does not lie inside ${from} (${source.width}×${source.height})`;
+  const [sourceWidth, sourceHeight] = [source.sourceWidth ?? source.width, source.sourceHeight ?? source.height];
+  if (width < 1 || height < 1 || x + width > sourceWidth || y + height > sourceHeight) {
+    return `${stem}: crop.rect ${JSON.stringify(rect)} does not lie inside ${from} (${sourceWidth}×${sourceHeight})`;
   }
   if (width > TARGET_WIDTHS.at(-1)) return `${stem}: a crop ${width}px wide is no detail of a figure — vendor the image itself`;
   return null;
+}
+
+const MARKS = ['fill', 'fillLine', 'move', 'grid', 'text', 'line', 'dot'];
+
+/** What is wrong with an entry's `edit`, as a sentence, or null. */
+export function editProblem(stem, entry) {
+  const { edit } = entry;
+  if (entry.crop || entry.generated || !entry.source) return `${stem}: only a vendored source image takes an edit`;
+  if (typeof edit?.why !== 'string' || !edit.why.trim()) return `${stem}: edit.why says what was wrong with the source image`;
+  const unknown = Object.keys(edit).filter((key) => !['why', 'pad', 'trim', 'background', 'retouch'].includes(key));
+  if (unknown.length) return `${stem}: edit has no step ${JSON.stringify(unknown[0])}`;
+  for (const side of ['pad', 'trim']) {
+    if (edit[side] === undefined) continue;
+    if (!Array.isArray(edit[side]) || edit[side].length !== 4 || !edit[side].every((n) => Number.isInteger(n) && n >= 0)) {
+      return `${stem}: edit.${side} is [top, right, bottom, left] in whole pixels`;
+    }
+  }
+  if (!edit.pad && !edit.trim && !edit.retouch?.length) return `${stem}: edit changes nothing`;
+  for (const mark of edit.retouch ?? []) {
+    const kinds = MARKS.filter((kind) => mark[kind] !== undefined);
+    if (kinds.length !== 1) return `${stem}: a retouch mark is one of ${MARKS.join(', ')}: ${JSON.stringify(mark)}`;
+    const numbers = [kinds[0] === 'text' ? mark.at : kinds[0] === 'grid' ? mark.grid?.size : mark[kinds[0]]].flat();
+    const length = { fill: 4, fillLine: 4, move: 4, grid: 2, text: 2, dot: 2 }[kinds[0]];
+    if (!numbers.every(Number.isFinite) || (length ? numbers.length !== length : numbers.length < 4 || numbers.length % 2)) {
+      return `${stem}: retouch ${kinds[0]} has the wrong numbers: ${JSON.stringify(mark)}`;
+    }
+  }
+  return null;
+}
+
+/** The fingerprint of an edit: the files are current while it stands. */
+export function editDigest(edit) {
+  return edit ? createHash('sha256').update(JSON.stringify(edit)).digest('hex') : undefined;
+}
+
+/**
+ * Encode one source image at its bounded widths, through its `edit` where the
+ * entry carries one. Returns the entry's fields that follow from the files;
+ * a variant the entry listed before and no longer has is deleted.
+ */
+export function encodeFigure({ stem, sourceFile, edit, previous = [], outDir, work }) {
+  const source = sipsDimensions(sourceFile);
+  let input = sourceFile;
+  if (edit) {
+    const flat = path.join(work, `${stem}-source.png`);
+    input = path.join(work, `${stem}-edited.png`);
+    execFileSync('sips', ['-s', 'format', 'png', sourceFile, '--out', flat], { stdio: 'ignore' });
+    execFileSync('python3', [path.join(repositoryRoot, 'tools/source/media-edit.py'), flat, input], { input: JSON.stringify(edit), stdio: ['pipe', 'ignore', 'inherit'] });
+  }
+  const { width, height } = edit ? sipsDimensions(input) : source;
+  const variants = [];
+  for (const targetWidth of variantWidths(width)) {
+    const file = `${stem}-${targetWidth}.webp`;
+    encodeVariant(input, { width, height }, targetWidth, path.join(work, `${stem}-${targetWidth}.png`), path.join(outDir, file));
+    const dims = sipsDimensions(path.join(outDir, file));
+    variants.push({ width: dims.width, height: dims.height, file });
+  }
+  for (const { file } of previous) {
+    if (!variants.some((v) => v.file === file)) rmSync(path.join(outDir, file), { force: true });
+  }
+  return {
+    width,
+    height,
+    ...(edit ? { sourceWidth: source.width, sourceHeight: source.height, edit, editSha256: editDigest(edit) } : {}),
+    variants,
+    transparent: webpHasTransparency(path.join(outDir, variants.at(-1).file)),
+  };
+}
+
+/** Whether an entry's files are the ones its source image and its edit give. */
+export function figureIsCurrent(entry, sourceSha256, outDir) {
+  return Boolean(entry) && entry.sourceSha256 === sourceSha256 && entry.editSha256 === editDigest(entry.edit)
+    && Array.isArray(entry.variants) && entry.variants.every((v) => existsSync(path.join(outDir, v.file)));
+}
+
+/** Make the files of every entry that carries an `edit`, or whose edit was taken away. */
+function vendorEdits(bookKey) {
+  const lock = loadSourceLock(repositoryRoot);
+  const book = lock.books.get(bookKey);
+  if (!book) throw new Error(`book ${JSON.stringify(bookKey)} is not in the source lock`);
+  const bundle = lock.bundles[book.bundleKey];
+  const sourceDirectory = bundleSourceDirectory(repositoryRoot, lock, book.bundleKey);
+  const manifestPath = path.join(repositoryRoot, 'data/media', `${bookKey}.json`);
+  if (!existsSync(manifestPath)) throw new Error(`no manifest ${path.relative(repositoryRoot, manifestPath)}`);
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  const outDir = path.join(repositoryRoot, 'static/media', bookKey);
+  const edited = Object.entries(manifest.figures).filter(([, entry]) => entry.edit || entry.editSha256);
+  for (const [stem, entry] of edited) {
+    const problem = entry.edit && editProblem(stem, entry);
+    if (problem) throw new Error(problem);
+  }
+  for (const name of ['sips', 'cwebp', 'dwebp', 'python3']) requireBinary(name);
+  const work = mkdtempSync(path.join(tmpdir(), 'vendor-media-'));
+  let made = 0;
+  try {
+    for (const [stem, entry] of edited) {
+      if (figureIsCurrent(entry, entry.sourceSha256, outDir)) continue;
+      const blob = execFileSync('git', ['-C', sourceDirectory, 'show', `${bundle.commit}:${entry.source}`], { maxBuffer: 256 * 1024 * 1024 });
+      if (createHash('sha256').update(blob).digest('hex') !== entry.sourceSha256) throw new Error(`${stem}: ${entry.source} at the pinned commit is not the image it was vendored from — re-vendor it first`);
+      const sourceFile = path.join(work, path.basename(entry.source));
+      writeFileSync(sourceFile, blob);
+      const { source, sourceSha256, module, kind, alt, caption, scale } = entry;
+      manifest.figures[stem] = {
+        source, sourceSha256, module, kind,
+        ...encodeFigure({ stem, sourceFile, edit: entry.edit, previous: entry.variants, outDir, work }),
+        alt, caption, ...scaleFields(entry, { scale }),
+      };
+      made += 1;
+      console.log(`  edited ${stem} (${manifest.figures[stem].width}×${manifest.figures[stem].height})`);
+    }
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
+  writeManifest(manifestPath, manifest);
+  console.log(`✓ ${made} edited figure(s) made, ${edited.length - made} already current → ${path.relative(repositoryRoot, manifestPath)}`);
 }
 
 /** Cut every `crop` entry of a book's manifest out of its source image. */
@@ -375,6 +530,7 @@ function vendorCrops(bookKey) {
         transparent: webpHasTransparency(path.join(outDir, file)),
         alt: entry.alt || '',
         caption: entry.caption || '',
+        ...scaleFields(entry, {}),
       };
       cut += 1;
       console.log(`  cut ${stem} (${width}×${height} at ${x},${y} of ${entry.crop.from})`);
@@ -425,6 +581,10 @@ function main(argv) {
     vendorCrops(options.book);
     return;
   }
+  if (options.edits) {
+    vendorEdits(options.book);
+    return;
+  }
   const lock = loadSourceLock(repositoryRoot);
   const book = lock.books.get(options.book);
   if (!book) throw new Error(`book ${JSON.stringify(options.book)} is not in the source lock`);
@@ -470,8 +630,10 @@ function main(argv) {
       const blob = execFileSync('git', ['-C', sourceDirectory, 'show', `${bundle.commit}:${image.source}`], { maxBuffer: 256 * 1024 * 1024 });
       const sourceSha256 = createHash('sha256').update(blob).digest('hex');
       const existing = manifest.figures[stem];
-      if (existing && existing.sourceSha256 === sourceSha256
-        && existing.variants.every((v) => existsSync(path.join(outDir, v.file)))) {
+      const problem = existing?.edit && editProblem(stem, existing);
+      if (problem) throw new Error(problem);
+      if (existing?.edit && existing.sourceSha256 !== sourceSha256) throw new Error(`${stem}: the source image changed under its edit — look at the new one, then redo the edit or drop it`);
+      if (figureIsCurrent(existing, sourceSha256, outDir)) {
         if (typeof existing.transparent !== 'boolean') existing.transparent = webpHasTransparency(path.join(outDir, largestVariant(existing).file));
         delete existing.scale;
         Object.assign(existing, scaleFields(existing, image));
@@ -480,30 +642,19 @@ function main(argv) {
       }
       const sourceFile = path.join(work, path.basename(image.source));
       writeFileSync(sourceFile, blob);
-      const { width, height } = sipsDimensions(sourceFile);
-      const variants = [];
-      for (const targetWidth of variantWidths(width)) {
-        const file = `${stem}-${targetWidth}.webp`;
-        const resized = path.join(work, `${stem}-${targetWidth}.png`);
-        encodeVariant(sourceFile, { width, height }, targetWidth, resized, path.join(outDir, file));
-        const dims = sipsDimensions(path.join(outDir, file));
-        variants.push({ width: dims.width, height: dims.height, file });
-      }
+      const made = encodeFigure({ stem, sourceFile, edit: existing?.edit, previous: existing?.variants, outDir, work });
       manifest.figures[stem] = {
         source: image.source,
         sourceSha256,
         module: image.module,
         kind: kindOf(image.source),
-        width,
-        height,
-        variants,
-        transparent: webpHasTransparency(path.join(outDir, variants.at(-1).file)),
+        ...made,
         alt: image.alt,
         caption: image.caption,
         ...scaleFields(existing, image),
       };
       vendored += 1;
-      console.log(`  vendored ${stem} (${width}×${height} → ${variants.map((v) => v.width).join('/')})`);
+      console.log(`  vendored ${stem} (${made.width}×${made.height} → ${made.variants.map((v) => v.width).join('/')})`);
     }
   } finally {
     rmSync(work, { recursive: true, force: true });

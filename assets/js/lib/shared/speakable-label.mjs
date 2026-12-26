@@ -73,15 +73,19 @@ function ceToken(token) {
     // a bare sign closing the formula, or just before its state symbol, is
     // a charge: `Ag+`, `Cl-(aq)`, `MnO₄-`, `e-` (a bond, `CH3-CH3`, is not)
     .replace(/([A-Za-z₀-₉)\]])([+-])(?=$|\()/g, (m, before, sign) => before + superscript(sign))
-    // a hydrate's dot
-    .replace(/[*.](?=\d|[A-Z])/g, '·');
+    // a hydrate's dot, never the point of a decimal (`Cd^2+(aq, 0.10 M)`)
+    .replace(/(?<!\d)[*.](?=\d|[A-Z])/g, '·');
 }
 
 /** The body of one `\ce{…}` as Unicode text. */
 function ceText(body) {
   return body
     .replace(/\\Delta(?![a-zA-Z])/g, 'Δ')
-    .replace(/\\(?:text|mathrm)\s*\{([^{}]*)\}/g, '$1')
+    .replace(/\\(?:text|mathrm|mathit)\s*\{([^{}]*)\}/g, '$1')
+    // a cell schematic's phase boundary and salt bridge, and TeX's spaces
+    .replace(/\\(?:mid|vert)(?![a-zA-Z])/g, ' | ')
+    .replace(/\\(?:parallel|Vert|\|)(?![a-zA-Z])/g, ' ‖ ')
+    .replace(/\\(?:[ ,;:!]|quad(?![a-zA-Z]))/g, ' ')
     .trim()
     .split(/\s+/)
     .filter(Boolean)

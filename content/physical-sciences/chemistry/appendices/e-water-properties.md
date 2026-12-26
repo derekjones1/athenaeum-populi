@@ -62,7 +62,7 @@ weight: 5
 
 **Water $K_\text{w}$ and p$K_\text{w}$ at Different Temperatures (°C)**
 
-| Temperature | $K_\text{w}$ $10^{-14}$ | p$K_\text{w}$\* |
+| Temperature | $K_\text{w}$ ($\times 10^{-14}$) | p$K_\text{w}$\* |
 |---|---|---|
 | 0 | 0.112 | 14.95 |
 | 5 | 0.182 | 14.74 |
@@ -85,7 +85,9 @@ weight: 5
 {{< mediafigure src="chemistry/CNX_Chem_00_EE_WaterpKw_img" kind="diagram" alt="A line graph titled Water pKw as a Function of Temperature. The horizontal axis is temperature in degrees Celsius, from 0 to 400; the vertical axis is pKw, from 0 to 16. Closely spaced points fall from about 15 at 0 °C to about 13 at 60 °C; farther points continue down to about 12.3 at 100 °C and 11.5 at 150 °C, reach a minimum near 11 at about 250 °C, and rise again to about 12 at 350 °C." >}}
 {{< /mediafigure >}}
 
-| Specific Heat Capacity for Water |
+**Specific Heat Capacity for Water**
+
+| Quantity and value |
 |---|
 | $C^\circ$(H₂O(*l*)) = 4.184 $\text{J}{\cdot}\text{g}^{-1}{\cdot}{}^\circ\text{C}^{-1}$ |
 | $C^\circ$(H₂O(*s*)) = 2.093 $\text{J}{\cdot}\text{g}^{-1}{\cdot}{}^\circ\text{C}^{-1}$ |
@@ -100,7 +102,9 @@ weight: 5
 
 *Source note:* the source prints 6.088 kJ/mol for the enthalpy of melting. The International Association for the Properties of Water and Steam’s [equation of state for ice](https://iapws.org/technical-guidance/release/Ice-2009) gives about 333.4 J/g at the normal melting point, which is 6.01 kJ/mol, the value [Section 10.3 Phase Transitions](/physical-sciences/chemistry/10-liquids-and-solids/03-phase-transitions/) of this book uses.
 
-| Water Cryoscopic (Freezing Point Depression) and Ebullioscopic (Boiling Point Elevation) Constants |
+**Water Cryoscopic (Freezing Point Depression) and Ebullioscopic (Boiling Point Elevation) Constants**
+
+| Quantity and value |
 |---|
 | $K_\text{f}$ = 1.86 ${}^\circ\text{C}{\cdot}\text{kg}{\cdot}\text{mol}^{-1}$ (cryoscopic constant) |
 | $K_\text{b}$ = 0.51 ${}^\circ\text{C}{\cdot}\text{kg}{\cdot}\text{mol}^{-1}$ (ebullioscopic constant) |
@@ -113,4 +117,4 @@ The plot shows the extent of light absorption versus wavelength for water. Absor
 
 ---
 
-<small>This appendix is adapted from [Chemistry 2e, Appendix E: Water Properties](https://openstax.org/books/chemistry-2e/pages/e-water-properties) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the six tables transcribed as Markdown tables with their titles as bold lines above them, the heading “Transition” added over the first column of the melting and boiling table, and its enthalpy of melting corrected from the source’s 6.088 kJ/mol to 6.01 kJ/mol; the absorption graph’s caption corrected to say the intensity falls to 1/$e$ of its initial value, with a Source note; symbols, powers of ten, and units with negative exponents typeset as KaTeX math; the footnote that defines p$K_\text{w}$ marked with an asterisk and set below its table; the four graphs are the source’s images, re-encoded for the web, their alt text written from the images.</small>
+<small>This appendix is adapted from [Chemistry 2e, Appendix E: Water Properties](https://openstax.org/books/chemistry-2e/pages/e-water-properties) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the six tables transcribed as Markdown tables with their titles as bold lines above them, the heading “Quantity and value” added to the two tables of one column, whose only heading in the source is the title, a multiplication sign and parentheses added to the power of ten in the heading of the $K_\text{w}$ column, the heading “Transition” added over the first column of the melting and boiling table, and its enthalpy of melting corrected from the source’s 6.088 kJ/mol to 6.01 kJ/mol; the absorption graph’s caption corrected to say the intensity falls to 1/$e$ of its initial value, with a Source note; symbols, powers of ten, and units with negative exponents typeset as KaTeX math; the footnote that defines p$K_\text{w}$ marked with an asterisk and set below its table; the four graphs are the source’s images, re-encoded for the web, their alt text written from the images.</small>

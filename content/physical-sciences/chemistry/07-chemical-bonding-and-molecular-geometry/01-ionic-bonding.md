@@ -139,7 +139,7 @@ gain protons
 lose electrons
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Does a cation gain protons to form a positive charge or does it lose electrons?" hint="Ask which part of an atom changes when it takes part in a chemical reaction." >}}
+{{< selfcheck question="Does a cation gain protons to form a positive charge or does it lose electrons? Give the reason for your answer." hint="Ask which part of an atom changes when it takes part in a chemical reaction." >}}
 The protons in the nucleus do not change during normal chemical reactions. Only the outer electrons move. Positive charges form when electrons are lost.
 ===CHECKS===
 the protons in the nucleus do not change during normal chemical reactions
@@ -285,14 +285,14 @@ Mg, In, Cs, Pb, and Co would form cations because they are metals
   question="Write the electron configuration for the following ion: As³⁻. Type each subshell followed by its number of electrons, with a space between subshells."
   answer="[Ar]4s²3d¹⁰4p⁶"
   answerForm="configuration"
-  hint="Start from the neutral atom’s configuration, then remove electrons from the highest-energy orbitals for a cation, or add electrons to fill the valence s and p orbitals for an anion."
+  hint="Start from the neutral atom’s configuration, then remove electrons from the outermost shell first for a cation (p before s, and both before the d subshell of the shell inside it), or add electrons to fill the valence s and p orbitals for an anion."
 >}}
 
 {{< textin
   question="Write the electron configuration for the following ion: I⁻. Type each subshell followed by its number of electrons, with a space between subshells."
   answer="[Kr]4d¹⁰5s²5p⁶"
   answerForm="configuration"
-  hint="Start from the neutral atom’s configuration, then remove electrons from the highest-energy orbitals for a cation, or add electrons to fill the valence s and p orbitals for an anion."
+  hint="Start from the neutral atom’s configuration, then remove electrons from the outermost shell first for a cation (p before s, and both before the d subshell of the shell inside it), or add electrons to fill the valence s and p orbitals for an anion."
 >}}
 
 {{< textin
@@ -300,28 +300,28 @@ Mg, In, Cs, Pb, and Co would form cations because they are metals
   answer="1s²"
   accept="[He]"
   answerForm="configuration"
-  hint="Start from the neutral atom’s configuration, then remove electrons from the highest-energy orbitals for a cation, or add electrons to fill the valence s and p orbitals for an anion."
+  hint="Start from the neutral atom’s configuration, then remove electrons from the outermost shell first for a cation (p before s, and both before the d subshell of the shell inside it), or add electrons to fill the valence s and p orbitals for an anion."
 >}}
 
 {{< textin
   question="Write the electron configuration for the following ion: Cd²⁺. Type each subshell followed by its number of electrons, with a space between subshells."
   answer="[Kr]4d¹⁰"
   answerForm="configuration"
-  hint="Start from the neutral atom’s configuration, then remove electrons from the highest-energy orbitals for a cation, or add electrons to fill the valence s and p orbitals for an anion."
+  hint="Start from the neutral atom’s configuration, then remove electrons from the outermost shell first for a cation (p before s, and both before the d subshell of the shell inside it), or add electrons to fill the valence s and p orbitals for an anion."
 >}}
 
 {{< textin
   question="Write the electron configuration for the following ion: O²⁻. Type each subshell followed by its number of electrons, with a space between subshells."
   answer="[He]2s²2p⁶"
   answerForm="configuration"
-  hint="Start from the neutral atom’s configuration, then remove electrons from the highest-energy orbitals for a cation, or add electrons to fill the valence s and p orbitals for an anion."
+  hint="Start from the neutral atom’s configuration, then remove electrons from the outermost shell first for a cation (p before s, and both before the d subshell of the shell inside it), or add electrons to fill the valence s and p orbitals for an anion."
 >}}
 
 {{< textin
   question="Write the electron configuration for the following ion: Ga³⁺. Type each subshell followed by its number of electrons, with a space between subshells."
   answer="[Ar]3d¹⁰"
   answerForm="configuration"
-  hint="Start from the neutral atom’s configuration, then remove electrons from the highest-energy orbitals for a cation, or add electrons to fill the valence s and p orbitals for an anion."
+  hint="Start from the neutral atom’s configuration, then remove electrons from the outermost shell first for a cation (p before s, and both before the d subshell of the shell inside it), or add electrons to fill the valence s and p orbitals for an anion."
 >}}
 
 {{< textin
@@ -329,42 +329,42 @@ Mg, In, Cs, Pb, and Co would form cations because they are metals
   answer="1s²"
   accept="[He]"
   answerForm="configuration"
-  hint="Start from the neutral atom’s configuration, then remove electrons from the highest-energy orbitals for a cation, or add electrons to fill the valence s and p orbitals for an anion."
+  hint="Start from the neutral atom’s configuration, then remove electrons from the outermost shell first for a cation (p before s, and both before the d subshell of the shell inside it), or add electrons to fill the valence s and p orbitals for an anion."
 >}}
 
 {{< textin
   question="Write the electron configuration for the following ion: N³⁻. Type each subshell followed by its number of electrons, with a space between subshells."
   answer="[He]2s²2p⁶"
   answerForm="configuration"
-  hint="Start from the neutral atom’s configuration, then remove electrons from the highest-energy orbitals for a cation, or add electrons to fill the valence s and p orbitals for an anion."
+  hint="Start from the neutral atom’s configuration, then remove electrons from the outermost shell first for a cation (p before s, and both before the d subshell of the shell inside it), or add electrons to fill the valence s and p orbitals for an anion."
 >}}
 
 {{< textin
   question="Write the electron configuration for the following ion: Sn²⁺. Type each subshell followed by its number of electrons, with a space between subshells."
   answer="[Kr]4d¹⁰5s²"
   answerForm="configuration"
-  hint="Start from the neutral atom’s configuration, then remove electrons from the highest-energy orbitals for a cation, or add electrons to fill the valence s and p orbitals for an anion."
+  hint="Start from the neutral atom’s configuration, then remove electrons from the outermost shell first for a cation (p before s, and both before the d subshell of the shell inside it), or add electrons to fill the valence s and p orbitals for an anion."
 >}}
 
 {{< textin
   question="Write the electron configuration for the following ion: Co²⁺. Type each subshell followed by its number of electrons, with a space between subshells."
   answer="[Ar]3d⁷"
   answerForm="configuration"
-  hint="Start from the neutral atom’s configuration, then remove electrons from the highest-energy orbitals for a cation, or add electrons to fill the valence s and p orbitals for an anion."
+  hint="Start from the neutral atom’s configuration, then remove electrons from the outermost shell first for a cation (p before s, and both before the d subshell of the shell inside it), or add electrons to fill the valence s and p orbitals for an anion."
 >}}
 
 {{< textin
   question="Write the electron configuration for the following ion: Fe²⁺. Type each subshell followed by its number of electrons, with a space between subshells."
   answer="[Ar]3d⁶"
   answerForm="configuration"
-  hint="Start from the neutral atom’s configuration, then remove electrons from the highest-energy orbitals for a cation, or add electrons to fill the valence s and p orbitals for an anion."
+  hint="Start from the neutral atom’s configuration, then remove electrons from the outermost shell first for a cation (p before s, and both before the d subshell of the shell inside it), or add electrons to fill the valence s and p orbitals for an anion."
 >}}
 
 {{< textin
   question="Write the electron configuration for the following ion: As³⁺. Type each subshell followed by its number of electrons, with a space between subshells."
   answer="[Ar]3d¹⁰4s²"
   answerForm="configuration"
-  hint="Start from the neutral atom’s configuration, then remove electrons from the highest-energy orbitals for a cation, or add electrons to fill the valence s and p orbitals for an anion."
+  hint="Start from the neutral atom’s configuration, then remove electrons from the outermost shell first for a cation (p before s, and both before the d subshell of the shell inside it), or add electrons to fill the valence s and p orbitals for an anion."
 >}}
 
 #### Full electron configurations of atoms and their ions
@@ -455,4 +455,4 @@ Mg, In, Cs, Pb, and Co would form cations because they are metals
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 7.1: Ionic Bonding](https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the two figures re-encoded as WebP, the three photographs of sodium, chlorine, and sodium chloride marked as a photo and the two models of the sodium chloride lattice as a diagram; both figures’ alt text rewritten from the image (among other differences, the source alt gives the sodium jar a lid the photograph does not show and calls the metal silver, and labels every sphere of the expanded model with its ion where the drawing labels one sphere of each kind); references to numbered figures replaced by describing phrases; the statement that dissolved or melted ionic compounds are excellent conductors of heat as well as electricity corrected, with a Source note, since the freely moving ions the source gives as the reason account for electrical conduction only; a Source note added after the cation example’s check items saying that whether chromium, which the example counts among the essential trace elements, is required is disputed; a Source note added after the dissociation energy of sodium chloride, which the source gives as printed, comparing it with the value from the thermochemical cycle of Section 7.5, the reference linked to that section’s page; the hyphen between the two mercury symbols of the mercury(I) ion’s bond set as an en dash; electron configurations and subshell labels written as upright Unicode text where the source italicizes their letters, and the source’s dashes in the charges and in the aluminum oxide sum written as minus signs; the two Check Your Learning items carried as four configuration text-recall items and one whole-number fill-in after their examples, the first one’s lead-in kept whole and each item closing with a sentence that says what to enter, the anion’s charge asked with its number first and then its sign, as Section 4.2 writes a charge; the end-of-section exercises adapted into the interactive Practice block, with the 5 exercises the source keys carried as 42 items: 10 two-option multiple-choice items — one for the cation exercise’s choice between gaining protons and losing electrons, followed by a self-check asking for the source’s explanation, and one per atom of the negative-or-positive-ion exercise, its lead-in restated in the singular, options the stem’s own two categories in its order, followed by one self-check carrying the source’s stem and answer whole; 6 formula text-recall items, one per atom of the charge-prediction exercise, its lead-in restated in the singular and each stem closing with a sentence asking for the ion’s symbol; 24 configuration text-recall items — one per ion of the ion-configuration exercise, and one for each atom and one for each ion of the full-configuration exercise, each stem saying which before the sentence that says how to type a configuration; and 2 self-checks carrying the source solutions as model answers with rubric checkpoints; the 5 exercises the source prints no answer for are omitted; and the configurations asked of the iodide, oxide, and iron(II) ions in the ion-configuration exercise are printed in the body, in the anion example, in the paragraph on anions, and in the paragraph on transition metal cations, where the source prints them; and the ions asked of aluminum, oxygen, and chlorine in the charge-prediction exercise are printed in the body (the paragraphs on cations and anions and on sodium chloride), the oxygen one again in the ion-configuration exercise’s stem, and the phosphorus one is the answer of the anion example’s check item.</small>
+<small>This section is adapted from [Chemistry 2e, Section 7.1: Ionic Bonding](https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the two figures re-encoded as WebP, the three photographs of sodium, chlorine, and sodium chloride marked as a photo and the two models of the sodium chloride lattice as a diagram; both figures’ alt text rewritten from the image (among other differences, the source alt gives the sodium jar a lid the photograph does not show and calls the metal silver, and labels every sphere of the expanded model with its ion where the drawing labels one sphere of each kind); references to numbered figures replaced by describing phrases; the statement that dissolved or melted ionic compounds are excellent conductors of heat as well as electricity corrected, with a Source note, since the freely moving ions the source gives as the reason account for electrical conduction only; a Source note added after the cation example’s check items saying that whether chromium, which the example counts among the essential trace elements, is required is disputed; a Source note added after the dissociation energy of sodium chloride, which the source gives as printed, comparing it with the value from the thermochemical cycle of Section 7.5, the reference linked to that section’s page; the hyphen between the two mercury symbols of the mercury(I) ion’s bond set as an en dash; electron configurations and subshell labels written as upright Unicode text where the source italicizes their letters, and the source’s dashes in the charges and in the aluminum oxide sum written as minus signs; the two Check Your Learning items carried as four configuration text-recall items and one whole-number fill-in after their examples, the first one’s lead-in kept whole and each item closing with a sentence that says what to enter, the anion’s charge asked with its number first and then its sign, as Section 4.2 writes a charge; the end-of-section exercises adapted into the interactive Practice block, with the 5 exercises the source keys carried as 42 items: 10 two-option multiple-choice items — one for the cation exercise’s choice between gaining protons and losing electrons, followed by a self-check asking for the source’s explanation, “Give the reason for your answer.” added to its stem, and one per atom of the negative-or-positive-ion exercise, its lead-in restated in the singular, options the stem’s own two categories in its order, followed by one self-check carrying the source’s stem and answer whole; 6 formula text-recall items, one per atom of the charge-prediction exercise, its lead-in restated in the singular and each stem closing with a sentence asking for the ion’s symbol; 24 configuration text-recall items — one per ion of the ion-configuration exercise, and one for each atom and one for each ion of the full-configuration exercise, each stem saying which before the sentence that says how to type a configuration; and 2 self-checks carrying the source solutions as model answers with rubric checkpoints; the 5 exercises the source prints no answer for are omitted; and the configurations asked of the iodide, oxide, and iron(II) ions in the ion-configuration exercise are printed in the body, in the anion example, in the paragraph on anions, and in the paragraph on transition metal cations, where the source prints them; and the ions asked of aluminum, oxygen, and chlorine in the charge-prediction exercise are printed in the body (the paragraphs on cations and anions and on sodium chloride), the oxygen one again in the ion-configuration exercise’s stem, and the phosphorus one is the answer of the anion example’s check item.</small>

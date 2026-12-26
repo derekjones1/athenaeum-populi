@@ -279,6 +279,53 @@
   position: relative;
 }
 
+/* A long table that fits its column keeps its heading row in view while its
+   rows scroll past: Chemistry's Appendix G is eighteen screens of three
+   columns of numbers (#819). assets/js/scrollable-regions.js sets the class
+   on a table taller than the window that does not scroll sideways — the
+   theme's `display: block; overflow-x: auto` makes a table a scroller of its
+   own, which a heading row cannot stick out of. The row stands under the
+   navbar's strip; from 80rem up the strip is over the rail only. */
+.content table.ap-table-long {
+  display: table;
+  width: auto;
+  overflow: visible;
+}
+.content table.ap-table-long > thead th {
+  position: sticky;
+  top: 3rem;
+  z-index: 1;
+  background: #f9fafb;
+  /* A collapsed border stays with the table when the cell sticks. */
+  box-shadow: inset 0 1px 0 #d1d5db, inset 0 -1px 0 #d1d5db;
+}
+.dark .content table.ap-table-long > thead th {
+  background: #1f2023;
+  box-shadow: inset 0 1px 0 #4b5563, inset 0 -1px 0 #4b5563;
+}
+@media (min-width: 80rem) {
+  .content table.ap-table-long > thead th { top: 0; }
+}
+@media print {
+  .content table.ap-table-long > thead th { position: static; }
+}
+
+/* A list folded into two or three groups of columns has a double rule after
+   each group (layouts/_markup/render-table.html marks it, #730). */
+.content table[data-fold="2"] :is(th, td):nth-child(2n):not(:last-child),
+.content table[data-fold="3"] :is(th, td):nth-child(3n):not(:last-child),
+.content table[data-fold="4"] :is(th, td):nth-child(4n):not(:last-child) {
+  border-inline-end: 4px double var(--ap-muted, #6f6e69);
+}
+
+/* An item of a list that holds several paragraphs or displays has more space
+   under it than there is between them: the last line of a step stood 8px
+   above the next step's number and 24px from its own text (Chemistry 7.3's
+   steps for a Lewis structure, #719). */
+.content :is(ol, ul) > li:has(> :is(p, .katex-display) ~ :is(p, .katex-display)):not(:last-child) {
+  margin-bottom: 1.75rem;
+}
+
 /* Never let KaTeX inline math wrap mid-equation inside a table cell. */
 td .katex,
 th .katex {
@@ -293,6 +340,34 @@ th .katex {
 .ap-math-number {
   white-space: nowrap;
 }
+/* A unit with a slash and an isotope's name, kept whole
+   (layouts/_partials/glue-math.html). */
+.ap-nowrap { white-space: nowrap; }
+
+/* A nuclide in an item's plain-text question, "²³⁹₉₄Pu": the mass number
+   stands over the atomic number, as the page's own notation has it, and both
+   end at the symbol (layouts/_partials/inline-markdown.html, #678). The
+   characters are superscripts and subscripts already, so the two share one
+   line, each moved off the other. */
+.ap-nuclide {
+  display: inline-grid;
+  justify-items: end;
+  line-height: 1;
+  vertical-align: baseline;
+}
+.ap-nuclide > span { grid-area: 1 / 1; position: relative; top: -0.14em; }
+.ap-nuclide > span + span { top: 0.14em; }
+
+/* The stroke through a cancelled unit. KaTeX starts it 0.2em outside what it
+   strikes, in the gap after the number, and draws it as black as the letters:
+   "34 in." read as "34in." and the charge of a struck NO₃⁻ was lost under it
+   (the outside review of Chemistry, December 24, 2026, #686). It keeps to its
+   own word, which stands a hair apart from its neighbors, and is drawn light
+   enough to read the letters through. (`.content`: KaTeX's own stylesheet
+   comes after this one.) */
+.content .katex .cancel-pad { padding-inline: 0.06em; }
+.content .katex .cancel-lap { margin-inline: 0; }
+.content .katex svg > line { stroke-opacity: 0.7; }
 
 /* The box that ends a proof, a paragraph of its own (glue-math.html marks
    it), stands at the right margin close under the last line, where a printed
@@ -553,6 +628,13 @@ ap-figure { display: block; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
 }
 .ap-mc:has(.ap-mc-option-graph) { max-width: 720px; }
+/* So does the card whose choices are chains of fractions: at 560px two of
+   Chemistry 12.1's four rate relations broke after their last "=" and two
+   did not, though they differ only in signs and factors (#742). And so does
+   a self-check with a drawing in its model answer, which the card's two
+   paddings left 487px wide: a Lewis structure's lone pairs were specks (#694). */
+.ap-mc:has(.ap-mc-option-formula),
+.ap-selfcheck:has(.ap-selfcheck-model .ap-mediafigure[data-wide]) { max-width: 720px; }
 .ap-mc-option-graph { max-width: 100%; padding: 6px; }
 .ap-mc-option-graph svg { width: 100%; height: auto; display: block; }
 .ap-mc-option.is-correct { border-color: var(--ap-success, #1a7f37); background: #eaf6ec; }
@@ -1090,7 +1172,7 @@ self-check:not(:defined) .ap-selfcheck-checkpoint input { pointer-events: none; 
 .ap-mediafigure img {
   display: block;
   margin: 0 auto;
-  max-width: 100%;
+  max-width: min(100%, var(--ap-upright-width, 100%));
   height: auto;
   border-radius: 4px;
 }
@@ -1110,8 +1192,8 @@ self-check:not(:defined) .ap-selfcheck-checkpoint input { pointer-events: none; 
    beside the prose. It is set at three quarters of native, where its
    letters match the body text (chapter 7). */
 @media (min-width: 48rem) {
-  .ap-mediafigure[data-scale="scaled-down"] img { max-width: min(100%, max(min(26rem, calc(var(--ap-native-width, 0px) * 0.75)), calc(var(--ap-native-width, 0px) * 0.5))); }
-  .ap-mediafigure[data-scale="scaled-down-30"] img { max-width: min(100%, max(14rem, calc(var(--ap-native-width, 0px) * 0.3))); }
+  .ap-mediafigure[data-scale="scaled-down"] img { max-width: min(100%, var(--ap-upright-width, 100%), max(min(26rem, calc(var(--ap-native-width, 0px) * 0.75)), calc(var(--ap-native-width, 0px) * 0.5))); }
+  .ap-mediafigure[data-scale="scaled-down-30"] img { max-width: min(100%, var(--ap-upright-width, 100%), max(14rem, calc(var(--ap-native-width, 0px) * 0.3))); }
 }
 /* An uncaptioned figure directly above an item is that item's own picture —
    an exercise part that is nothing but a drawing (Chemistry 2.4). With even
@@ -1159,6 +1241,10 @@ self-check:not(:defined) .ap-selfcheck-checkpoint input { pointer-events: none; 
   .ap-mediafigure-actions[data-narrow]:not([data-under]) { display: none; }
   .ap-mediafigure:has(> .ap-mediafigure-actions[data-narrow]:not([data-under])) > img { cursor: auto; }
 }
+/* A figure drawn at its file's own size has nothing larger to open (the
+   script measures it and says so). */
+.ap-mediafigure-actions[data-full] { display: none; }
+.ap-mediafigure:has(> .ap-mediafigure-actions[data-full]) > img { cursor: auto; }
 @media print {
   .ap-mediafigure-actions { display: none; }
 }

@@ -179,7 +179,7 @@ weight: 7
 | H(*g*) | 217.97 | 203.26 | 114.7 |
 | H⁺(*aq*) | 0 | 0 | 0 |
 | OH⁻(*aq*) | −230.0 | −157.2 | −10.75 |
-| H₃O⁺(*aq*) | −285.8 |  | 69.91 |
+| H₃O⁺(*aq*) | −285.8 | — | 69.91 |
 | H₂O(*l*) | −285.83 | −237.1 | 70.0 |
 | H₂O(*g*) | −241.82 | −228.59 | 188.8 |
 | H₂O₂(*l*) | −187.78 | −120.35 | 109.6 |
@@ -189,8 +189,8 @@ weight: 7
 | HBr(*g*) | −36.3 | −53.43 | 198.7 |
 | HI(*g*) | 26.48 | 1.70 | 206.59 |
 | H₂S(*g*) | −20.6 | −33.4 | 205.8 |
-| H₂Se($g)$ | 29.7 | 15.9 | 219.0 |
-| HNO₃ | −206.64 | — | — |
+| H₂Se(*g*) | 29.7 | 15.9 | 219.0 |
+| HNO₃(*aq*) | −206.64 | — | — |
 | **iodine** |  |  |  |
 | I₂(*s*) | 0 | 0 | 116.14 |
 | I₂(*g*) | 62.438 | 19.3 | 260.7 |
@@ -214,7 +214,7 @@ weight: 7
 | FeCl₃(*s*) | −399.49 | −334.00 | 142.3 |
 | FeO(*s*) | −272.0 | −255.2 | 60.75 |
 | Fe(OH)₂(*s*) | −569.0 | −486.5 | 88. |
-| Fe(OH)₃($s)$ | −823.0 | −696.5 | 106.7 |
+| Fe(OH)₃(*s*) | −823.0 | −696.5 | 106.7 |
 | FeS(*s*) | −100.0 | −100.4 | 60.29 |
 | Fe₃C(*s*) | 25.10 | 20.08 | 104.60 |
 | **lead** |  |  |  |
@@ -251,7 +251,7 @@ weight: 7
 | **mercury** |  |  |  |
 | Hg(*l*) | 0 | 0 | 75.9 |
 | Hg(*g*) | 61.4 | 31.8 | 175.0 |
-| Hg²⁺(*aq*) |  | 164.8 |  |
+| Hg²⁺(*aq*) | — | 164.8 | — |
 | Hg₂²⁺(*aq*) | 172.4 | 153.9 | 84.5 |
 | HgO(*s*) (red) | −90.83 | −58.5 | 70.29 |
 | HgO(*s*) (yellow) | −90.46 | −58.43 | 71.13 |
@@ -259,7 +259,7 @@ weight: 7
 | Hg₂Cl₂(*s*) | −265.4 | −210.7 | 191.6 |
 | HgS(*s*) (red) | −58.16 | −50.6 | 82.4 |
 | HgS(*s*) (black) | −53.56 | −47.70 | 88.28 |
-| HgSO₄($s)$ | −707.51 | −594.13 | — |
+| HgSO₄(*s*) | −707.51 | −594.13 | — |
 | **nickel** |  |  |  |
 | Ni²⁺(*aq*) | −64.0 | −46.4 | −159 |
 | **nitrogen** |  |  |  |
@@ -278,7 +278,7 @@ weight: 7
 | N₂H₄(*g*) | 95.4 | 159.4 | 238.5 |
 | NH₄NO₃(*s*) | −365.56 | −183.87 | 151.08 |
 | NH₄Cl(*s*) | −314.43 | −202.87 | 94.6 |
-| NH₄Br($s)$ | −270.8 | −175.2 | 113.0 |
+| NH₄Br(*s*) | −270.8 | −175.2 | 113.0 |
 | NH₄I(*s*) | −201.4 | −112.5 | 117.0 |
 | NH₄NO₂(*s*) | −256.5 | — | — |
 | HNO₃(*l*) | −174.1 | −80.7 | 155.6 |
@@ -318,7 +318,7 @@ weight: 7
 | Rb⁺(*aq*) | −246 | −282.2 | 124 |
 | **silicon** |  |  |  |
 | Si(*s*) | 0 | 0 | 18.8 |
-| Si($g)$ | 450.0 | 405.5 | 168.0 |
+| Si(*g*) | 450.0 | 405.5 | 168.0 |
 | SiO₂(*s*) | −910.7 | −856.3 | 41.5 |
 | SiH₄(*g*) | 34.3 | 56.9 | 204.6 |
 | H₂SiO₃(*s*) | −1188.67 | −1092.44 | 133.89 |
@@ -359,7 +359,7 @@ weight: 7
 | SF₄(*g*) | −728.43 | −684.84 | 291.12 |
 | SF₆(*g*) | −1220.5 | −1116.5 | 291.5 |
 | SCl₂(*l*) | −50 | — | — |
-| SCl₂($g)$ | −19.7 | — | — |
+| SCl₂(*g*) | −19.7 | — | — |
 | S₂Cl₂(*l*) | −59.4 | — | — |
 | S₂Cl₂(*g*) | −19.50 | −29.25 | 319.45 |
 | SOCl₂(*g*) | −212.55 | −198.32 | 309.66 |
@@ -393,27 +393,27 @@ weight: 7
 | ZnSO₄(*s*) | −982.8 | −871.5 | 110.5 |
 | ZnCO₃(*s*) | −812.78 | −731.57 | 82.42 |
 | **complexes** |  |  |  |
-| \[Co(NH₃)₄(NO₂)₂\]NO₃, *cis* | −898.7 | — | — |
-| \[Co(NH₃)₄(NO₂)₂\]NO₃, *trans* | −896.2 | — | — |
-| NH₄\[Co(NH₃)₂(NO₂)₄\] | −837.6 | — | — |
-| \[Co(NH₃)₆\]\[Co(NH₃)₂(NO₂)₄\]₃ | −2733.0 | — | — |
-| \[Co(NH₃)₄Cl₂\]Cl, *cis* | −874.9 | — | — |
-| \[Co(NH₃)₄Cl₂\]Cl, *trans* | −877.4 | — | — |
-| \[Co(en)₂(NO₂)₂\]NO₃, *cis* | −689.5 | — | — |
-| \[Co(en)₂Cl₂\]Cl, *cis* | −681.2 | — | — |
-| \[Co(en)₂Cl₂\]Cl, *trans* | −677.4 | — | — |
-| \[Co(en)₃\](ClO₄)₃ | −762.7 | — | — |
-| \[Co(en)₃\]Br₂ | −595.8 | — | — |
-| \[Co(en)₃\]I₂ | −475.3 | — | — |
-| \[Co(en)₃\]I₃ | −519.2 | — | — |
-| \[Co(NH₃)₆\](ClO₄)₃ | −1034.7 | −221.1 | 615 |
-| \[Co(NH₃)₅NO₂\](NO₃)₂ | −1088.7 | −412.9 | 331 |
-| \[Co(NH₃)₆\](NO₃)₃ | −1282.0 | −524.5 | 448 |
-| \[Co(NH₃)₅Cl\]Cl₂ | −1017.1 | −582.5 | 366.1 |
-| \[Pt(NH₃)₄\]Cl₂ | −725.5 | — | — |
-| \[Ni(NH₃)₆\]Cl₂ | −994.1 | — | — |
-| \[Ni(NH₃)₆\]Br₂ | −923.8 | — | — |
-| \[Ni(NH₃)₆\]I₂ | −808.3 | — | — |
+| $\ce{[Co(NH3)4(NO2)2]NO3}$, *cis* | −898.7 | — | — |
+| $\ce{[Co(NH3)4(NO2)2]NO3}$, *trans* | −896.2 | — | — |
+| $\ce{NH4[Co(NH3)2(NO2)4]}$ | −837.6 | — | — |
+| $\ce{[Co(NH3)6][Co(NH3)2(NO2)4]3}$ | −2733.0 | — | — |
+| $\ce{[Co(NH3)4Cl2]Cl}$, *cis* | −874.9 | — | — |
+| $\ce{[Co(NH3)4Cl2]Cl}$, *trans* | −877.4 | — | — |
+| $\ce{[Co(en)2(NO2)2]NO3}$, *cis* | −689.5 | — | — |
+| $\ce{[Co(en)2Cl2]Cl}$, *cis* | −681.2 | — | — |
+| $\ce{[Co(en)2Cl2]Cl}$, *trans* | −677.4 | — | — |
+| $\ce{[Co(en)3](ClO4)3}$ | −762.7 | — | — |
+| $\ce{[Co(en)3]Br2}$ | −595.8 | — | — |
+| $\ce{[Co(en)3]I2}$ | −475.3 | — | — |
+| $\ce{[Co(en)3]I3}$ | −519.2 | — | — |
+| $\ce{[Co(NH3)6](ClO4)3}$ | −1034.7 | −221.1 | 615 |
+| $\ce{[Co(NH3)5NO2](NO3)2}$ | −1088.7 | −412.9 | 331 |
+| $\ce{[Co(NH3)6](NO3)3}$ | −1282.0 | −524.5 | 448 |
+| $\ce{[Co(NH3)5Cl]Cl2}$ | −1017.1 | −582.5 | 366.1 |
+| $\ce{[Pt(NH3)4]Cl2}$ | −725.5 | — | — |
+| $\ce{[Ni(NH3)6]Cl2}$ | −994.1 | — | — |
+| $\ce{[Ni(NH3)6]Br2}$ | −923.8 | — | — |
+| $\ce{[Ni(NH3)6]I2}$ | −808.3 | — | — |
 
 *Source note:* the source prints −1220.0, −1081.4, and 110.0 for calcite. Those are the values of calcium carbonate as ions dissolved in water, with the minus sign of the entropy left off: the National Bureau of Standards’ [tables of chemical thermodynamic properties](https://srd.nist.gov/JPCRD/jpcrdS2Vol11.pdf) list −1219.97, −1081.39, and −110.0 for the dissolved ions and, one row above, −1206.92, −1128.79, and 92.9 for calcite, the values printed here.
 
@@ -421,6 +421,10 @@ weight: 7
 
 *Source note:* six more rows differ from the source, each checked against the same tables. The source prints an enthalpy of 324.4 for Al(*g*); the tables give 326.4, the value that agrees with the row’s free energy and entropy. The source prints an enthalpy of −576.27 for KF(*s*) and of −1378.83 for Mn₃O₄(*s*), and a free energy of 149.43 for N₂H₄(*l*); the tables give −567.27, −1387.8, and 149.34. Each of the source’s values has two neighboring digits exchanged, and the values printed here, −567.27, −1387.83, and 149.34, are the source’s digits in their right order. For HgSO₄(*s*) it prints an entropy of 0.00; the tables give no entropy for this compound, and none is printed here. For H₃PO₄(*l*) it prints a free energy of −1124.3 and an entropy of 110.5; the entropy is that of the solid, the free energy does not agree with the row’s enthalpy, and the tables give neither value for the liquid, so neither is printed here.
 
+*Source note:* the source’s row HNO₃, −206.64, in the group headed hydrogen, names no physical state. The value is that of the acid dissolved in water: the same tables give −206.5 for nitric acid with 15 molecules of water to each molecule of acid and −206.8 with 25, against −174.1 for the liquid and −135.1 for the gas. The row is labeled HNO₃(*aq*) here. The row HNO₃(*aq*) in the group headed nitrogen, −207.4, is for a very dilute solution.
+
+*Source note:* in eight rows, printed here as in the source, the free energy differs by about 3 to 9 kJ/mol from the value the row’s own enthalpy and entropy give: AlF₃(*s*), AlCl₃·6H₂O(*s*), CCl₄(*l*), CCl₄(*g*), CH₂Cl₂(*l*), CH₂Cl₂(*g*), FeO(*s*), and S₂O₃²⁻(*aq*). Most of these rows combine values from different sets of measurements; for AlF₃(*s*), for example, the free energy of −1425 is the one that goes with an enthalpy of −1504.1 in the same tables, not with −1510.4. A free energy change that involves one of these substances can therefore come out a few kilojoules different when it is found from free energies of formation than when it is found from $\Delta H^\circ - T\Delta S^\circ$.
+
 ---
 
-<small>This appendix is adapted from [Chemistry 2e, Appendix G: Standard Thermodynamic Properties for Selected Substances](https://openstax.org/books/chemistry-2e/pages/g-standard-thermodynamic-properties-for-selected-substances) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the table transcribed as a Markdown table with its title as a bold line above it, each full-width row that names an element set in bold in the first column, and the calcite row corrected from the source’s −1220.0, −1081.4, and 110.0 to −1206.9, −1128.8, and 92.9, the entropy of I⁻(*aq*) corrected from 11.13 to 111.3, the enthalpy of IF(*g*) from 95.65 to −95.65, the enthalpy and free energy of Al₂(SO₄)₃(*s*) from −3445.06 and −3506.61 to −3440.84 and −3099.94, the free energy of Al₂S₃(*s*), −492.4 in the source, left out, and three rows relabeled, the source’s second Hg²⁺(*aq*) as Hg₂²⁺(*aq*), H₂PO₄²⁻(*aq*) as H₂PO₄⁻(*aq*), and CaSO₃·H₂O(*s*) as CaSO₃·2H₂O(*s*), the enthalpy of KF(*s*) corrected from −576.27 to −567.27 and that of Mn₃O₄(*s*) from −1378.83 to −1387.83, the free energy of N₂H₄(*l*) corrected from 149.43 to 149.34, and the entropy of HgSO₄(*s*), 0.00 in the source, and the free energy and entropy of H₃PO₄(*l*), −1124.3 and 110.5 in the source, left out, and the enthalpy of Al(*g*) corrected from 324.4 to 326.4; the column headings’ symbols and units typeset as KaTeX math; the en dashes the source prints before negative values set as minus signs.</small>
+<small>This appendix is adapted from [Chemistry 2e, Appendix G: Standard Thermodynamic Properties for Selected Substances](https://openstax.org/books/chemistry-2e/pages/g-standard-thermodynamic-properties-for-selected-substances) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the table transcribed as a Markdown table with its title as a bold line above it, each full-width row that names an element set in bold in the first column, and the calcite row corrected from the source’s −1220.0, −1081.4, and 110.0 to −1206.9, −1128.8, and 92.9, the entropy of I⁻(*aq*) corrected from 11.13 to 111.3, the enthalpy of IF(*g*) from 95.65 to −95.65, the enthalpy and free energy of Al₂(SO₄)₃(*s*) from −3445.06 and −3506.61 to −3440.84 and −3099.94, the free energy of Al₂S₃(*s*), −492.4 in the source, left out, and three rows relabeled, the source’s second Hg²⁺(*aq*) as Hg₂²⁺(*aq*), H₂PO₄²⁻(*aq*) as H₂PO₄⁻(*aq*), and CaSO₃·H₂O(*s*) as CaSO₃·2H₂O(*s*), the enthalpy of KF(*s*) corrected from −576.27 to −567.27 and that of Mn₃O₄(*s*) from −1378.83 to −1387.83, the free energy of N₂H₄(*l*) corrected from 149.43 to 149.34, and the entropy of HgSO₄(*s*), 0.00 in the source, and the free energy and entropy of H₃PO₄(*l*), −1124.3 and 110.5 in the source, left out, and the enthalpy of Al(*g*) corrected from 324.4 to 326.4; the row HNO₃, which the source prints with no physical state in the hydrogen group, labeled HNO₃(*aq*); a dash set in the three cells the source leaves blank, the free energy of H₃O⁺(*aq*) and the enthalpy and entropy of Hg²⁺(*aq*); a Source note added on eight rows whose three values do not agree with one another; the formulas of the complexes typeset as KaTeX math; the column headings’ symbols and units typeset as KaTeX math; the en dashes the source prints before negative values set as minus signs.</small>

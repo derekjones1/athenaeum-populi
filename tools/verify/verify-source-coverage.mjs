@@ -1674,9 +1674,17 @@ export function struckEquations(xml, { scope = 'section' } = {}) {
   return count;
 }
 
-/** How many math spans of a page set a term with `\cancel` (playbook "Notation": "A cancelled unit is `\cancel{\text{…}}`"). */
+/**
+ * How many ROWS of a page's math set a term with `\cancel` (playbook
+ * "Notation": "A cancelled unit is `\cancel{\text{…}}`"). Rows, not spans:
+ * the steps of one calculation, which the source prints as separate
+ * equations, stand in one aligned block with their equals signs in line
+ * (the Chemistry review of December 24, 2026, #700: 9.1 and 9.2).
+ */
 export function cancelSpans(markdown) {
-  return mathSpans(String(markdown ?? ''), { maskCode: true, allowNewlines: true }).filter((span) => /\\cancel\b/.test(span.tex)).length;
+  return mathSpans(String(markdown ?? ''), { maskCode: true, allowNewlines: true })
+    .flatMap((span) => span.tex.split(/\\\\(?:\[[^\]]*\])?/))
+    .filter((row) => /\\cancel\b/.test(row)).length;
 }
 
 /**

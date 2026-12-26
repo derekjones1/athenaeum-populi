@@ -89,13 +89,13 @@ A helpful way to understand the three domains is via the essential and ubiquitou
 ### Outline the historical development of chemistry
 
 {{< textin
-  question="Subsequently, an amalgamation of chemical technologies and philosophical speculations was spread from Egypt, China, and the eastern Mediterranean by ________, who endeavored to transform “base metals” such as lead into “noble metals” like gold, and to create elixirs to cure disease and extend life."
+  question="An amalgamation of chemical technologies and philosophical speculations was spread from Egypt, China, and the eastern Mediterranean by ________, who endeavored to transform “base metals” such as lead into “noble metals” like gold, and to create elixirs to cure disease and extend life."
   answer="alchemists"
   hint="Look at the paragraph that traces attempts to understand matter back more than 2500 years."
 >}}
 
 {{< textin
-  question="Likewise, in the 1940s, cortisone came into use to treat arthritis and other disorders and injuries, but it took a 36-step process to synthesize. Chemist Percy Lavon Julian turned to a more plentiful source: ________."
+  question="In the 1940s, cortisone came into use to treat arthritis and other disorders and injuries, but it took a 36-step process to synthesize. Chemist Percy Lavon Julian turned to a more plentiful source: ________."
   answer="soybeans"
   accept="soy|soy bean|soya|soya bean"
   hint="Look at the paragraph on how drugs isolated from natural sources became widely available."
@@ -150,7 +150,7 @@ Hypothesis becomes theory
 ### Differentiate among hypotheses, theories, and laws
 
 {{< multiplechoice
-  question="Identify the following statement as being most similar to a hypothesis, a law, or a theory. Explain your reasoning. The pressure of a sample of gas is directly proportional to the temperature of the gas."
+  question="Identify the following statement as being most similar to a hypothesis, a law, or a theory. The pressure of a sample of gas is directly proportional to the temperature of the gas."
   answer="law"
   hint="Ask whether the statement summarizes what is observed, explains it in a well-tested way, or proposes a tentative explanation still to be tested."
 >}}
@@ -159,7 +159,7 @@ law
 theory
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Identify the following statement as being most similar to a hypothesis, a law, or a theory. Explain your reasoning. The pressure of a sample of gas is directly proportional to the temperature of the gas." hint="Ask whether the statement summarizes what is observed, explains it in a well-tested way, or proposes a tentative explanation still to be tested." >}}
+{{< selfcheck question="Identify the following statement as being most similar to a hypothesis, a law, or a theory. The pressure of a sample of gas is directly proportional to the temperature of the gas. Give the reason for your answer." hint="Ask whether the statement summarizes what is observed, explains it in a well-tested way, or proposes a tentative explanation still to be tested." >}}
 Law (states a consistently observed phenomenon, can be used for prediction).
 ===CHECKS===
 law
@@ -168,7 +168,7 @@ can be used for prediction
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Identify the following statement as being most similar to a hypothesis, a law, or a theory. Explain your reasoning. Matter consists of tiny particles that can combine in specific ratios to form substances with specific properties."
+  question="Identify the following statement as being most similar to a hypothesis, a law, or a theory. Matter consists of tiny particles that can combine in specific ratios to form substances with specific properties."
   answer="theory"
   hint="Ask whether the statement summarizes what is observed, explains it in a well-tested way, or proposes a tentative explanation still to be tested."
 >}}
@@ -177,7 +177,7 @@ law
 theory
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Identify the following statement as being most similar to a hypothesis, a law, or a theory. Explain your reasoning. Matter consists of tiny particles that can combine in specific ratios to form substances with specific properties." hint="Ask whether the statement summarizes what is observed, explains it in a well-tested way, or proposes a tentative explanation still to be tested." >}}
+{{< selfcheck question="Identify the following statement as being most similar to a hypothesis, a law, or a theory. Matter consists of tiny particles that can combine in specific ratios to form substances with specific properties. Give the reason for your answer." hint="Ask whether the statement summarizes what is observed, explains it in a well-tested way, or proposes a tentative explanation still to be tested." >}}
 Theory (a widely accepted explanation of the behavior of matter).
 ===CHECKS===
 theory
@@ -185,7 +185,7 @@ a widely accepted explanation of the behavior of matter
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Identify the following statement as being most similar to a hypothesis, a law, or a theory. Explain your reasoning. At a higher temperature, solids (such as salt or sugar) will dissolve better in water."
+  question="Identify the following statement as being most similar to a hypothesis, a law, or a theory. At a higher temperature, solids (such as salt or sugar) will dissolve better in water."
   answer="hypothesis"
   hint="Ask whether the statement summarizes what is observed, explains it in a well-tested way, or proposes a tentative explanation still to be tested."
 >}}
@@ -194,7 +194,7 @@ law
 theory
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Identify the following statement as being most similar to a hypothesis, a law, or a theory. Explain your reasoning. At a higher temperature, solids (such as salt or sugar) will dissolve better in water." hint="Ask whether the statement summarizes what is observed, explains it in a well-tested way, or proposes a tentative explanation still to be tested." >}}
+{{< selfcheck question="Identify the following statement as being most similar to a hypothesis, a law, or a theory. At a higher temperature, solids (such as salt or sugar) will dissolve better in water. Give the reason for your answer." hint="Ask whether the statement summarizes what is observed, explains it in a well-tested way, or proposes a tentative explanation still to be tested." >}}
 Hypothesis (a tentative explanation, can be investigated by experimentation).
 ===CHECKS===
 hypothesis
@@ -251,7 +251,7 @@ symbolic, microscopic
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="The amount of heat required to melt 2 lbs of ice is twice the amount of heat required to melt 1 lb of ice. Is this observation a macroscopic or microscopic description of chemical behavior? Explain your answer."
+  question="The amount of heat required to melt 2 lbs of ice is twice the amount of heat required to melt 1 lb of ice. Is this observation a macroscopic or microscopic description of chemical behavior?"
   answer="macroscopic"
   hint="Ask what the observation measures, and whether that measurement is made on a sample or on its particles."
 >}}
@@ -268,4 +268,4 @@ the heat required is determined from macroscopic properties
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 1.1: Chemistry in Context](https://openstax.org/books/chemistry-2e/pages/1-1-chemistry-in-context) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the four figures re-encoded as WebP, the workshop pair (a woodcut and a photograph) kept as a photo and the web of fields, the scientific-method flowchart, and the water figure marked as diagrams; every figure’s alt text rewritten from the image (the flowchart’s and the water figure’s source alts exceed the length limit, the water figure’s spells the formula out letter by letter and does not present the phase labels as part (c), and the web diagram’s calls the web a flowchart and says each of the ten fields joined to chemistry is further connected to the outer fields, when three of them join none), with extended descriptions added to the web diagram listing every line and to the flowchart walking every arrow; references to numbered figures replaced by describing phrases; the end-of-section exercises adapted into the interactive Practice block — the four exercises the source keys are carried as thirteen items (eight multiple-choice items, five self-checks): the hypothesis-law-theory exercise and the heat-to-melt-ice exercise each ask their choice as a multiple-choice item whose options are the stem’s own alternatives in the stem’s order and whose stem is the whole question with its “Explain” sentence, followed by a self-check that asks the same question with the same hint and carries the source solution (capitals and periods added); the domains exercise’s four parts are multiple-choice items over the same four options on every part — the stem’s three domains, with the symbolic domain split into “symbolic, macroscopic” and “symbolic, microscopic” as the stem’s second sentence asks — keyed as the source answers; the thermometer exercise is a self-check whose source solution is one possible way of doing it, so its model answer opens with an added sentence in the question’s own words saying what a good answer does, then the added label “Sample answer:” and the source solution, its rubric drawn from that sentence; each lettered part’s lead-in restated in the singular for that part (“Identify the following statement as…”, “Identify the underlined item as…; If it is in the symbolic domain, indicate whether it is a symbol for…”), with the source’s underlining kept and the underlined words also named in a closing parenthesis, since a screen reader does not announce an underline; every self-check given rubric checkpoints decomposing its model answer; the 3 exercises the source prints no answer for are omitted; six filler items added: four text-recall items, each a cloze on one body sentence — the sentence in the paragraph tracing attempts to understand matter back more than 2500 years naming who spread chemical technologies and speculations from Egypt, China, and the eastern Mediterranean, the sentence in the drug-sources paragraph naming the plentiful source Percy Lavon Julian turned to, the sentence in the central-science paragraph naming where biology and chemistry converge, and the opening sentence of the scientific-method subsection — and two multiple-choice items: one asking which field helps provide sustenance in the form of food and drink, its options four fields the central-science paragraph names, and one asking which box the flowchart’s arrow from “Form hypothesis; make prediction” leads to, its options four of the flowchart’s own boxes; and a Source note added after the copper-wire item, whose stem prints copper’s density as about 8 g/cm³ where it is about 9 g/cm³.</small>
+<small>This section is adapted from [Chemistry 2e, Section 1.1: Chemistry in Context](https://openstax.org/books/chemistry-2e/pages/1-1-chemistry-in-context) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the four figures re-encoded as WebP, the workshop pair (a woodcut and a photograph) kept as a photo and the web of fields, the scientific-method flowchart, and the water figure marked as diagrams; every figure’s alt text rewritten from the image (the flowchart’s and the water figure’s source alts exceed the length limit, the water figure’s spells the formula out letter by letter and does not present the phase labels as part (c), and the web diagram’s calls the web a flowchart and says each of the ten fields joined to chemistry is further connected to the outer fields, when three of them join none), with extended descriptions added to the web diagram listing every line and to the flowchart walking every arrow; references to numbered figures replaced by describing phrases; the end-of-section exercises adapted into the interactive Practice block — the four exercises the source keys are carried as thirteen items (eight multiple-choice items, five self-checks): the hypothesis-law-theory exercise and the heat-to-melt-ice exercise each ask their choice as a multiple-choice item whose options are the stem’s own alternatives in the stem’s order, followed by a self-check that asks the whole question with the same hint and carries the source solution (capitals and periods added); the “Explain” sentence that closes the ice exercise is left to its self-check, and each self-check of the hypothesis-law-theory exercise closes with an added “Give the reason for your answer.”; the domains exercise’s four parts are multiple-choice items over the same four options on every part — the stem’s three domains, with the symbolic domain split into “symbolic, macroscopic” and “symbolic, microscopic” as the stem’s second sentence asks — keyed as the source answers; the thermometer exercise is a self-check whose source solution is one possible way of doing it, so its model answer opens with an added sentence in the question’s own words saying what a good answer does, then the added label “Sample answer:” and the source solution, its rubric drawn from that sentence; each lettered part’s lead-in restated in the singular for that part (“Identify the following statement as…”, “Identify the underlined item as…; If it is in the symbolic domain, indicate whether it is a symbol for…”), with the source’s underlining kept and the underlined words also named in a closing parenthesis, since a screen reader does not announce an underline; every self-check given rubric checkpoints decomposing its model answer; the 3 exercises the source prints no answer for are omitted; six filler items added: four text-recall items, each a cloze on one body sentence — the sentence in the paragraph tracing attempts to understand matter back more than 2500 years naming who spread chemical technologies and speculations from Egypt, China, and the eastern Mediterranean, the sentence in the drug-sources paragraph naming the plentiful source Percy Lavon Julian turned to, the sentence in the central-science paragraph naming where biology and chemistry converge, and the opening sentence of the scientific-method subsection — and two multiple-choice items: one asking which field helps provide sustenance in the form of food and drink, its options four fields the central-science paragraph names, and one asking which box the flowchart’s arrow from “Form hypothesis; make prediction” leads to, its options four of the flowchart’s own boxes; and a Source note added after the copper-wire item, whose stem prints copper’s density as about 8 g/cm³ where it is about 9 g/cm³; and the opening connective (“Subsequently”, “Likewise”) that ties each of the first two of those cloze sentences to the sentence before it in the body left out of its stem.</small>

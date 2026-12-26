@@ -2044,7 +2044,7 @@ export function lintLeaks(src, filename = '') {
     // after it under one source stem share the stem — the choice drops no
     // sentence of it, "Explain your answer." included — and one hint (10.4's
     // frozen-laundry pair did both).
-    for (const hit of choiceSelfcheckStems(text)) {
+    for (const hit of choiceSelfcheckStems(text, { ownDemand: /\/physical-sciences\/chemistry\//.test(`/${filename}`) })) {
       if (hit.dropped.length) {
         err(hit.index, `multiplechoice: the self-check after it asks the same stem, and the choice's question drops ${hit.dropped.map((sentence) => JSON.stringify(sentence)).join(' and ')} — a choice keeps every sentence of the stem it shares, closing with its own question after them`);
       }

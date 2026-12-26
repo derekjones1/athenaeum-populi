@@ -1,0 +1,13 @@
+{{- /* The names and symbols of the elements as one RE2 alternation, a name in
+     either case, and of the symbols alone. `_partials/glue-math.html` finds
+     isotope and bond names with them.
+     Returns a dict: any, symbol.
+     Call it cached:  partialCached "utils/element-names.html" "names" */ -}}
+{{- $names := slice -}}
+{{- $symbols := slice -}}
+{{- range (index hugo.Data.chemistry.elements "elements") -}}
+  {{- $names = $names | append (printf "[%s%s]%s" (upper (substr .name 0 1)) (lower (substr .name 0 1)) (substr .name 1)) -}}
+  {{- $symbols = $symbols | append .symbol -}}
+{{- end -}}
+{{- $symbols = delimit $symbols "|" -}}
+{{- return (dict "any" (printf "%s|%s" (delimit $names "|") $symbols) "symbol" $symbols) -}}

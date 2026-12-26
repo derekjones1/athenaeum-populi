@@ -17,6 +17,17 @@
   any character but `<`, or a `<` not followed by `!`. KaTeX's output holds
   no comment, and neither does the `.ap-math-keep` span around it.
 
+  Two kinds of word are held whole here too, in `.ap-nowrap`, since this is
+  the one place that sees all of a page's text: a unit with a slash ("cal/"
+  ended a line with "°C." on the next) and a name joined to its number or to
+  its partner: an isotope's ("Lithium-" and then "6", which read as a list
+  number), a bond's ("C–H"), and "X-ray" (the review of Chemistry, December
+  24, 2026, #707 and #710). Only a pair of units, and only an element's name
+  or symbol, so no other word loses its break. The pattern reaches a word
+  through text alone: from a tag's ">" with no "<", no backslash, and no brace, so that
+  a formula's own TeX in its MathML is passed over. It takes one word of each
+  run of text at a time, and is repeated until it finds no more.
+
   Call:  {{ partial "glue-math.html" .Content }}
   Returns trusted HTML.
 */ -}}
@@ -34,6 +45,16 @@
   {{- /* An opening bracket or quote alone: "($V$ and $n$)". */ -}}
   {{- $html = replaceRE (printf `(%s)%s` $re.open $math) `<span class="ap-math-glue">${1}${2}</span>` $html -}}
   {{- $html = replace (replace $html "<!--m-->" "") "<!--/m-->" "" -}}
+{{- end -}}
+{{- $element := partialCached "utils/element-names.html" "names" -}}
+{{- $unit := `(?:[kMmcdnµμ]?(?:g|m|L|J|mol|Pa|s|V|W|N|cal|eV)|Cal|°[CF]|K|M|h|min|atm|torr|ft|mi|lb|gal|amu)[²³]?` -}}
+{{- $whole := printf `(?:(?:%s)-\d{1,3}m?|X-rays?|(?:%s)(?:[–=≡](?:%s))+|%s/%s)` $element.any $element.symbol $element.symbol $unit $unit -}}
+{{- $html = replaceRE (printf `(<(?:td|th|li|p|em|strong)>)(%s)([^A-Za-z0-9/])` $whole) `${1}<span class="ap-nowrap">${2}</span>${3}` $html -}}
+{{- $held := printf `(>[^<>\\{]*[\s(])(%s)([^A-Za-z0-9/])` $whole -}}
+{{- range seq 12 -}}
+  {{- $next := replaceRE $held `${1}<span class="ap-nowrap">${2}</span>${3}` $html -}}
+  {{- if eq $next $html -}}{{- break -}}{{- end -}}
+  {{- $html = $next -}}
 {{- end -}}
 {{- /* The end-of-proof box, typed as a paragraph of its own, stands at the right margin under the proof (custom.css). */ -}}
 {{- $html = replace $html "<p>□</p>" `<p class="ap-qed">□</p>` -}}

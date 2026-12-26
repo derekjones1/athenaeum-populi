@@ -22,13 +22,13 @@ Since reactions involving electron transfer are essential to the topic of electr
 
 By definition, a redox reaction is one that entails changes in *oxidation number* (or *oxidation state*) for one or more of the elements involved. The oxidation number of an element in a compound is essentially an assessment of how the electronic environment of its atoms is different in comparison to atoms of the pure element. By this description, *the oxidation number of an atom in an element is equal to zero*. For an atom in a compound, *the oxidation number is equal to the charge the atom would have in the compound if the compound were ionic*. Consequential to these rules, *the sum of oxidation numbers for all atoms in a molecule is equal to the charge on the molecule*. To illustrate this formalism, examples from the two compound classes, ionic and covalent, will be considered.
 
-Simple ionic compounds present the simplest examples to illustrate this formalism, since by definition the elements’ oxidation numbers are numerically equivalent to ionic charges. Sodium chloride, NaCl, is comprised of Na⁺ cations and Cl⁻ anions, and so oxidation numbers for sodium and chlorine are, +1 and −1, respectively. Calcium fluoride, CaF₂, is comprised of Ca²⁺ cations and F⁻ anions, and so oxidation numbers for calcium and fluorine are, +2 and −1, respectively.
+Simple ionic compounds present the simplest examples to illustrate this formalism, since by definition the elements’ oxidation numbers are numerically equivalent to ionic charges. Sodium chloride, NaCl, is comprised of Na⁺ cations and Cl⁻ anions, and so oxidation numbers for sodium and chlorine are +1 and −1, respectively. Calcium fluoride, CaF₂, is comprised of Ca²⁺ cations and F⁻ anions, and so oxidation numbers for calcium and fluorine are +2 and −1, respectively.
 
 Covalent compounds require a more challenging use of the formalism. Water is a covalent compound whose molecules consist of two H atoms bonded separately to a central O atom via polar covalent O–H bonds. The shared electrons comprising an O–H bond are more strongly attracted to the more electronegative O atom, and so it acquires a partial negative charge in the water molecule (relative to an O atom in elemental oxygen). Consequently, H atoms in a water molecule exhibit partial positive charges compared to H atoms in elemental hydrogen. The sum of the partial negative and partial positive charges for each water molecule is zero, and the water molecule is neutral.
 
 Imagine that the polarization of shared electrons within the O–H bonds of water were 100% complete—the result would be *transfer* of electrons from H to O, and water would be an ionic compound comprised of O²⁻ anions and H⁺ cations. And so, the oxidation numbers for oxygen and hydrogen in water are −2 and +1, respectively. Applying this same logic to carbon tetrachloride, CCl₄, yields oxidation numbers of +4 for carbon and −1 for chlorine. In the nitrate ion, NO₃⁻, the oxidation number for nitrogen is +5 and that for oxygen is −2, summing to equal the 1− charge on the molecule:
 
-$$\begin{aligned} &(1\ \text{N atom})\left(\frac{+5}{\text{N atom}}\right) + (3\ \text{O atoms})\left(\frac{-2}{\text{O atom}}\right) \\[6pt] &\quad = +5 + -6 = -1 \end{aligned}$$
+$$\begin{aligned} &(1\ \text{N atom})\left(\frac{+5}{\text{N atom}}\right) + (3\ \text{O atoms})\left(\frac{-2}{\text{O atom}}\right) \\[6pt] &\quad = +5 + (-6) = -1 \end{aligned}$$
 
 *Source note:* nitrate is a polyatomic ion, not a molecule. The rule holds for both: the oxidation numbers of the atoms in a molecule or a polyatomic ion sum to its charge, as [Section 4.2 Classifying Chemical Reactions](/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/02-classifying-chemical-reactions/) states it.
 
@@ -67,11 +67,11 @@ The examples below demonstrate the application of this method to balancing equat
 
    $$\begin{aligned} &\text{oxidation:} & \ce{Cu(s) &-> Cu^2+(aq)} \\ &\text{reduction:} & \ce{HNO3(aq) &-> NO(g)} \end{aligned}$$
 
-3. *Balance each half-reaction for O by adding H₂O.*
+3. *Balance each half-reaction for O by adding* H₂O.
 
    $$\begin{aligned} &\text{oxidation:} & \ce{Cu(s) &-> Cu^2+(aq)} \\ &\text{reduction:} & \ce{HNO3(aq) &-> NO(g) + 2H2O(l)} \end{aligned}$$
 
-4. *Balance each half-reaction for H by adding H⁺.*
+4. *Balance each half-reaction for H by adding* H⁺.
 
    $$\begin{aligned} &\text{oxidation:} & \ce{Cu(s) &-> Cu^2+(aq)} \\ &\text{reduction:} & \ce{3H+(aq) + HNO3(aq) &-> NO(g) + 2H2O(l)} \end{aligned}$$
 
@@ -81,15 +81,15 @@ The examples below demonstrate the application of this method to balancing equat
 
 6. *If necessary, multiply one or both half-reactions so that the number of electrons consumed in one is equal to the number produced in the other.*
 
-   $$\begin{aligned} &\text{oxidation }(\times 3)\text{:} \\ &\quad \ce{3Cu(s) -> 3Cu^2+(aq)} + 6\cancel{2}\,\ce{e-} \end{aligned}$$
+   $$\begin{aligned} &\text{oxidation }(\times 3)\text{:} \\ &\quad \ce{3Cu(s) -> 3Cu^2+(aq) + 6e-} \end{aligned}$$
 
-   $$\begin{aligned} &\text{reduction }(\times 2)\text{:} \\ &\quad 6\cancel{3}\,\ce{e-} + 6\cancel{3}\,\ce{H+(aq) + 2HNO3(aq) ->} \\ &\qquad \ce{2NO(g)} + 4\cancel{2}\,\ce{H2O(l)} \end{aligned}$$
+   $$\begin{aligned} &\text{reduction }(\times 2)\text{:} \\ &\quad \ce{6e- + 6H+(aq) + 2HNO3(aq) ->} \\ &\qquad \ce{2NO(g) + 4H2O(l)} \end{aligned}$$
 
 7. *Add the two half-reactions and simplify.*
 
-   $$\begin{aligned} &\ce{3Cu(s)} + \cancel{\ce{6e-}} + \ce{6H+(aq) + 2HNO3(aq) ->} \\ &\quad \ce{3Cu^2+(aq)} + \cancel{\ce{6e-}} + \ce{2NO(g) + 4H2O(l)} \\ &\ce{3Cu(s) + 6H+(aq) + 2HNO3(aq) ->} \\ &\quad \ce{3Cu^2+(aq) + 2NO(g) + 4H2O(l)} \end{aligned}$$
+   $$\begin{aligned} &\ce{3Cu(s)} + \cancel{\ce{6e-}} + \ce{6H+(aq) + 2HNO3(aq) ->} \\ &\quad \ce{3Cu^2+(aq)} + \cancel{\ce{6e-}} + \ce{2NO(g) + 4H2O(l)} \\[10pt] &\text{simplified:} \\ &\ce{3Cu(s) + 6H+(aq) + 2HNO3(aq) ->} \\ &\quad \ce{3Cu^2+(aq) + 2NO(g) + 4H2O(l)} \end{aligned}$$
 
-8. *If the reaction takes place in a basic medium, add OH⁻ ions to the equation obtained in step 7 to neutralize the H⁺ ions (add in equal numbers to both sides of the equation) and simplify.*
+8. *If the reaction takes place in a basic medium, add* OH⁻ *ions to the equation obtained in step 7 to neutralize the* H⁺ *ions (add in equal numbers to both sides of the equation) and simplify.*
 
    This step is not necessary since the solution is stipulated to be acidic.
 
@@ -116,11 +116,11 @@ $$\begin{aligned} &\ce{3Cu(s) + 6H+(aq) + 2HNO3(aq) ->} \\ &\quad \ce{3Cu^2+(aq)
 
    $$\begin{aligned} &\text{oxidation:} & \ce{Cr(OH)3(s) &-> CrO4^2-(aq)} \\ &\text{reduction:} & \ce{MnO4-(aq) &-> MnO2(s)} \end{aligned}$$
 
-3. *Balance each half-reaction for O by adding H₂O.*
+3. *Balance each half-reaction for O by adding* H₂O.
 
    $$\begin{aligned} &\text{oxidation:} & \ce{H2O(l) + Cr(OH)3(s) &-> CrO4^2-(aq)} \\ &\text{reduction:} & \ce{MnO4-(aq) &-> MnO2(s) + 2H2O(l)} \end{aligned}$$
 
-4. *Balance each half-reaction for H by adding H⁺.*
+4. *Balance each half-reaction for H by adding* H⁺.
 
    $$\begin{aligned} &\text{oxidation:} & \ce{H2O(l) + Cr(OH)3(s) &-> CrO4^2-(aq) + 5H+(aq)} \\ &\text{reduction:} & \ce{4H+(aq) + MnO4-(aq) &-> MnO2(s) + 2H2O(l)} \end{aligned}$$
 
@@ -134,11 +134,11 @@ $$\begin{aligned} &\ce{3Cu(s) + 6H+(aq) + 2HNO3(aq) ->} \\ &\quad \ce{3Cu^2+(aq)
 
 7. *Add the two half-reactions and simplify.*
 
-   $$\begin{aligned} &\cancel{\ce{H2O(l)}} + \ce{Cr(OH)3(s)} + \cancel{\ce{3e-}} + \cancel{\ce{4H+(aq)}} + \ce{MnO4-(aq) ->} \\ &\quad \ce{CrO4^2-(aq)} + \cancel{5}\,\ce{H+(aq)} + \cancel{\ce{3e-}} + \ce{MnO2(s) + 2H2O(l)} \\ &\ce{Cr(OH)3(s) + MnO4-(aq) ->} \\ &\quad \ce{CrO4^2-(aq) + H+(aq) + MnO2(s) + H2O(l)} \end{aligned}$$
+   $$\begin{aligned} &\cancel{\ce{H2O(l)}} + \ce{Cr(OH)3(s)} + \cancel{\ce{3e-}} + \cancel{\ce{4H+(aq)}} + \ce{MnO4-(aq) ->} \\ &\quad \ce{CrO4^2-(aq)} + \cancel{5}\,\ce{H+(aq)} + \cancel{\ce{3e-}} + \ce{MnO2(s)} + \cancel{2}\,\ce{H2O(l)} \\[10pt] &\text{simplified:} \\ &\ce{Cr(OH)3(s) + MnO4-(aq) ->} \\ &\quad \ce{CrO4^2-(aq) + H+(aq) + MnO2(s) + H2O(l)} \end{aligned}$$
 
-8. *If the reaction takes place in a basic medium, add OH⁻ ions to the equation obtained in step 7 to neutralize the H⁺ ions (add in equal numbers to both sides of the equation) and simplify.*
+8. *If the reaction takes place in a basic medium, add* OH⁻ *ions to the equation obtained in step 7 to neutralize the* H⁺ *ions (add in equal numbers to both sides of the equation) and simplify.*
 
-   $$\begin{aligned} &\ce{OH-(aq) + Cr(OH)3(s) + MnO4-(aq) ->} \\ &\quad \ce{CrO4^2-(aq) + H+(aq) + OH-(aq) + MnO2(s) + H2O(l)} \\ &\ce{OH-(aq) + Cr(OH)3(s) + MnO4-(aq) ->} \\ &\quad \ce{CrO4^2-(aq) + MnO2(s) + 2H2O(l)} \end{aligned}$$
+   $$\begin{aligned} &\ce{OH-(aq) + Cr(OH)3(s) + MnO4-(aq) ->} \\ &\quad \ce{CrO4^2-(aq) + H+(aq) + OH-(aq) + MnO2(s) + H2O(l)} \\[10pt] &\text{simplified:} \\ &\ce{OH-(aq) + Cr(OH)3(s) + MnO4-(aq) ->} \\ &\quad \ce{CrO4^2-(aq) + MnO2(s) + 2H2O(l)} \end{aligned}$$
 
 {{< textin
   question="Aqueous permanganate ion may also be reduced using aqueous bromide ion, Br⁻, the products of this reaction being solid manganese(IV) oxide and aqueous bromate ion, BrO₃⁻. Write the balanced equation for this reaction occurring in a basic medium."
@@ -153,8 +153,8 @@ $$\begin{aligned} &\ce{3Cu(s) + 6H+(aq) + 2HNO3(aq) ->} \\ &\quad \ce{3Cu^2+(aq)
 
 ## Key terms
 
-- **electrode potential ($E_\text{X}$)** — the potential of a cell in which the half-cell of interest acts as a cathode when connected to the standard hydrogen electrode.
-- **half cell** — component of a cell that contains the redox conjugate pair (“couple”) of a single reactant.
+- **half-reaction method** — systematic approach to balancing redox equations in which the oxidation and reduction half-reactions are balanced separately and then added.
+- **oxidation number** — (also, oxidation state) the charge each atom of an element would have in a compound if the compound were ionic.
 
 ## Practice
 
@@ -264,28 +264,28 @@ CrO₄²⁻
 ### Balance chemical equations for redox reactions using the half-reaction method
 
 {{< textin
-  question="Assuming the following pair of half-reactions takes place in an acidic solution, write a balanced equation for the overall reaction: Ca ⟶ Ca²⁺ + 2e⁻, F₂ + 2e⁻ ⟶ 2F⁻."
+  question="Assuming the following pair of half-reactions takes place in an acidic solution, write a balanced equation for the overall reaction: the first is Ca ⟶ Ca²⁺ + 2e⁻; the second is F₂ + 2e⁻ ⟶ 2F⁻."
   answer="F₂ + Ca ⟶ 2F⁻ + Ca²⁺"
   answerForm="equation"
   hint="Make the electrons lost in one half-reaction equal the electrons gained in the other before you combine them."
 >}}
 
 {{< textin
-  question="Assuming the following pair of half-reactions takes place in an acidic solution, write a balanced equation for the overall reaction: Li ⟶ Li⁺ + e⁻, Cl₂ + 2e⁻ ⟶ 2Cl⁻."
+  question="Assuming the following pair of half-reactions takes place in an acidic solution, write a balanced equation for the overall reaction: the first is Li ⟶ Li⁺ + e⁻; the second is Cl₂ + 2e⁻ ⟶ 2Cl⁻."
   answer="Cl₂ + 2Li ⟶ 2Li⁺ + 2Cl⁻"
   answerForm="equation"
   hint="Make the electrons lost in one half-reaction equal the electrons gained in the other before you combine them."
 >}}
 
 {{< textin
-  question="Assuming the following pair of half-reactions takes place in an acidic solution, write a balanced equation for the overall reaction: Fe ⟶ Fe³⁺ + 3e⁻, Br₂ + 2e⁻ ⟶ 2Br⁻."
+  question="Assuming the following pair of half-reactions takes place in an acidic solution, write a balanced equation for the overall reaction: the first is Fe ⟶ Fe³⁺ + 3e⁻; the second is Br₂ + 2e⁻ ⟶ 2Br⁻."
   answer="3Br₂ + 2Fe ⟶ 2Fe³⁺ + 6Br⁻"
   answerForm="equation"
   hint="Make the electrons lost in one half-reaction equal the electrons gained in the other before you combine them."
 >}}
 
 {{< textin
-  question="Assuming the following pair of half-reactions takes place in an acidic solution, write a balanced equation for the overall reaction: Ag ⟶ Ag⁺ + e⁻, MnO₄⁻ + 4H⁺ + 3e⁻ ⟶ MnO₂ + 2H₂O."
+  question="Assuming the following pair of half-reactions takes place in an acidic solution, write a balanced equation for the overall reaction: the first is Ag ⟶ Ag⁺ + e⁻; the second is MnO₄⁻ + 4H⁺ + 3e⁻ ⟶ MnO₂ + 2H₂O."
   answer="MnO₄⁻ + 4H⁺ + 3Ag ⟶ 3Ag⁺ + MnO₂ + 2H₂O"
   answerForm="equation"
   hint="Make the electrons lost in one half-reaction equal the electrons gained in the other before you combine them."
@@ -300,4 +300,4 @@ if it were produced, it would instantly react with the excess hydroxide ion to p
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 17.1: Review of Redox Chemistry](https://openstax.org/books/chemistry-2e/pages/17-1-review-of-redox-chemistry) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the source’s reactions typeset as chemical equations and its equations as KaTeX math; the display of the nitrate ion’s charge sum and the solution lines of the two worked examples broken into aligned rows to fit the column, the labels of two steps of the copper example set on rows of their own; the coefficients and species the source strikes through set with a diagonal strike, and the species each step adds, which the source sets in bold, printed plain; a Source note after the display of the nitrate ion’s charge sum, on the source calling the ion a molecule; the bond between oxygen and hydrogen written with an en dash, O–H, where the source types a minus sign; the two references to the chapter on reaction stoichiometry resolved to Section 4.2 and linked to that section’s page; four slips corrected without a note — a one-letter typo in the paragraph on the polarization of water’s bonds, the missing “to” in the eighth step of the half-reaction method (in the list of steps and in both examples), the missing “is” in the copper example’s eighth step, and the missing period after the chromate ion in the statement of the basic-solution example; the two worked examples set as prose, each followed by its Check Your Learning as an equation text-recall item, the printed answers serving as their keys rather than appearing as text; a sentence added after the copper Check Your Learning’s stem naming the form of the equation to enter; the 5 end-of-section exercises the source keys adapted into the interactive Practice block as 16 items (11 multiple-choice items, 4 equation text-recall items, and 1 self-check), one item per lettered part, the lead-in of each lettered part restated in the singular for its one part; the two exercises that ask for the oxidant and reductant of “each reaction of the previous exercise” asked once per reaction, each reaction restated verbatim from the omitted balancing exercise it points to, with a question added after each stem asking which reactant is the oxidizing agent, the last of those reactions set on two lines; the minus sign of the permanganate ion in the answer to the last part of the half-reaction-pair exercise written U+2212 where the source’s answer types an em dash; the 5 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 17.1: Review of Redox Chemistry](https://openstax.org/books/chemistry-2e/pages/17-1-review-of-redox-chemistry) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the source’s reactions typeset as chemical equations and its equations as KaTeX math; the display of the nitrate ion’s charge sum and the solution lines of the two worked examples broken into aligned rows to fit the column, the labels of two steps of the copper example set on rows of their own; the coefficients and species the source strikes through set with a diagonal strike, except in the sixth step of the copper example, where the multiplied half-reactions are printed with their new coefficients alone; the coefficient of water on the product side in the seventh step of the basic-solution example struck as well, since one of the two water molecules is canceled; the label “simplified:” set above the second equation of each step that prints an equation before and after it is simplified; a negative number after a plus sign put in parentheses, and the species each step adds, which the source sets in bold, printed plain; a Source note after the display of the nitrate ion’s charge sum, on the source calling the ion a molecule; the bond between oxygen and hydrogen written with an en dash, O–H, where the source types a minus sign; the two references to the chapter on reaction stoichiometry resolved to Section 4.2 and linked to that section’s page; five slips corrected without a note — two stray commas in the paragraph on simple ionic compounds, a one-letter typo in the paragraph on the polarization of water’s bonds, the missing “to” in the eighth step of the half-reaction method (in the list of steps and in both examples), the missing “is” in the copper example’s eighth step, and the missing period after the chromate ion in the statement of the basic-solution example; the two worked examples set as prose, each followed by its Check Your Learning as an equation text-recall item, the printed answers serving as their keys rather than appearing as text; a sentence added after the copper Check Your Learning’s stem naming the form of the equation to enter; the two Key-terms entries of the source moved to the sections that use the terms, the one for the half-cell to Section 17.2 and the one for the electrode potential to Section 17.3, and entries for this section’s own terms, half-reaction method and oxidation number, printed in their place, the second worded as in Section 4.2; the two half-reactions of each pair in the half-reaction-pair exercise introduced as the first and the second, where the source sets a comma between them; the 5 end-of-section exercises the source keys adapted into the interactive Practice block as 16 items (11 multiple-choice items, 4 equation text-recall items, and 1 self-check), one item per lettered part, the lead-in of each lettered part restated in the singular for its one part; the two exercises that ask for the oxidant and reductant of “each reaction of the previous exercise” asked once per reaction, each reaction restated verbatim from the omitted balancing exercise it points to, with a question added after each stem asking which reactant is the oxidizing agent, the last of those reactions set on two lines; the minus sign of the permanganate ion in the answer to the last part of the half-reaction-pair exercise written U+2212 where the source’s answer types an em dash; the 5 exercises the source prints no answer for are omitted.</small>

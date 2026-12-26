@@ -77,7 +77,7 @@ A + B \longrightarrow \text{products} \\
 \end{gathered}
 $$
 
-For the first type, in which the two reactant molecules are different, the rate law is first-order in *A* and first order in *B* (second-order overall):
+For the first type, in which the two reactant molecules are different, the rate law is first order in *A* and first order in *B* (second order overall):
 
 $$\text{rate} = k[A][B]$$
 
@@ -85,11 +85,9 @@ For the second type, in which two identical molecules collide and react, the rat
 
 $$\text{rate} = k[A][A] = k[A]^2$$
 
-Some chemical reactions occur by mechanisms that consist of a single bimolecular elementary reaction. One example is the reaction of nitrogen dioxide with carbon monoxide:
+Some chemical reactions occur by mechanisms that consist of a single bimolecular elementary reaction. One example is the reaction of nitrogen dioxide with carbon monoxide (see the figure below):
 
 $$\ce{NO2(g) + CO(g) -> NO(g) + CO2(g)}$$
-
-(see the figure below)
 
 {{< mediafigure src="chemistry/CNX_Chem_12_06_BimoElRe" kind="diagram" alt="Space-filling models, each sphere lettered with its element, in three stages joined by two arrows. First, nitrogen dioxide, two red O spheres side by side above a blue N sphere, plus carbon monoxide, a dark gray C sphere joined to a red O sphere. Second, the transition state, labeled below: one O sphere of the nitrogen dioxide now touches the C sphere, giving a row O, O, C, O with the N sphere below the first two. Third, nitrogen monoxide, a red O sphere above and left of a blue N sphere, plus carbon dioxide, a gray C sphere between two red O spheres." >}}
 The probable mechanism for the reaction between NO₂ and CO to yield NO and CO₂.
@@ -135,7 +133,7 @@ For temperatures above 225 °C, the rate law has been found to be:
 
 $$\text{rate} = k[\ce{NO2}][\ce{CO}]$$
 
-The reaction is first order with respect to NO₂ and first-order with respect to CO. This is consistent with a single-step bimolecular mechanism and it is *possible* that this is the mechanism for this reaction at high temperatures.
+The reaction is first order with respect to NO₂ and first order with respect to CO. This is consistent with a single-step bimolecular mechanism and it is *possible* that this is the mechanism for this reaction at high temperatures.
 
 At temperatures below 225 °C, the reaction is described by a rate law that is second order with respect to NO₂:
 
@@ -255,7 +253,7 @@ yes
 no
 {{< /multiplechoice >}}
 
-{{< selfcheck question="In general, can we predict the effect of doubling the concentration of A on the rate of the overall reaction $\ce{A + B -> C}$? Can we predict the effect if the reaction is known to be an elementary reaction?" hint="Ask what the rate law of each kind of reaction can be written from: its equation, or experiment." >}}
+{{< selfcheck question="In general, can we predict the effect of doubling the concentration of A on the rate of the overall reaction $\ce{A + B -> C}$? Can we predict the effect if the reaction is known to be an elementary reaction? Give the reason for your answer." hint="Ask what the rate law of each kind of reaction can be written from: its equation, or experiment." >}}
 No. In general, for the overall reaction, we cannot predict the effect of changing the concentration without knowing the rate law. Yes. If the reaction is an elementary reaction, then doubling the concentration of A doubles the rate.
 ===CHECKS===
 we cannot predict the effect of changing the concentration without knowing the rate law
@@ -280,7 +278,9 @@ if the reaction is an elementary reaction, then doubling the concentration of A 
 
 ### Write a balanced chemical equation for a process given its reaction mechanism
 
-| Experiment | Initial Concentration [NO] (mol/L) | Initial Concentration, [H₂] (mol/L) | Initial Rate of Formation of N₂ (mol/L/min) |
+Use this table for the next nine questions, which are the parts of one exercise. The exercise is taken from the Chemistry Advanced Placement Examination and is used with the permission of the Educational Testing Service.
+
+| Experiment | Initial Concentration, [NO] (mol/L) | Initial Concentration, [H₂] (mol/L) | Initial Rate of Formation of N₂ (mol/L/min) |
 |---|---|---|---|
 | 1 | 0.0060 | 0.0010 | $1.8 \times 10^{-4}$ |
 | 2 | 0.0060 | 0.0020 | $3.6 \times 10^{-4}$ |
@@ -288,28 +288,28 @@ if the reaction is an elementary reaction, then doubling the concentration of A 
 | 4 | 0.0020 | 0.0060 | $1.2 \times 10^{-4}$ |
 
 {{< fillin
-  question="Experiments were conducted to study the rate of the reaction represented by this equation. This question is taken from the Chemistry Advanced Placement Examination and is used with the permission of the Educational Testing Service. $\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: Determine the order for each of the reactants, NO and H₂, from the data given and show your reasoning. Enter the order with respect to NO."
+  question="Experiments were conducted to study the rate of the reaction represented by this equation: $\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: Determine the order for each of the reactants, NO and H₂, from the data given and show your reasoning. Enter the order with respect to NO."
   answer="2"
   answerForm="whole-number"
   hint="Compare two experiments of the table in which only one concentration changes, as the method of initial rates does."
 >}}
 
 {{< fillin
-  question="Experiments were conducted to study the rate of the reaction represented by this equation. This question is taken from the Chemistry Advanced Placement Examination and is used with the permission of the Educational Testing Service. $\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: Determine the order for each of the reactants, NO and H₂, from the data given and show your reasoning. Enter the order with respect to H₂."
+  question="Experiments were conducted to study the rate of the reaction represented by this equation: $\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: Determine the order for each of the reactants, NO and H₂, from the data given and show your reasoning. Enter the order with respect to H₂."
   answer="1"
   answerForm="whole-number"
   hint="Compare two experiments of the table in which only one concentration changes, as the method of initial rates does."
 >}}
 
 {{< textin
-  question="Experiments were conducted to study the rate of the reaction represented by this equation. This question is taken from the Chemistry Advanced Placement Examination and is used with the permission of the Educational Testing Service. 2NO(*g*) + 2H₂(*g*) ⟶ N₂(*g*) + 2H₂O(*g*). Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: Write the overall rate law for the reaction."
+  question="Experiments were conducted to study the rate of the reaction represented by this equation: 2NO(*g*) + 2H₂(*g*) ⟶ N₂(*g*) + 2H₂O(*g*). Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: Write the overall rate law for the reaction."
   answer="rate = k[NO]²[H₂]"
   answerForm="rate-law"
   hint="Compare two experiments of the table in which only one concentration changes, as the method of initial rates does."
 >}}
 
 {{< multiplechoice
-  question="Experiments were conducted to study the rate of the reaction represented by this equation. This question is taken from the Chemistry Advanced Placement Examination and is used with the permission of the Educational Testing Service. $\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: Calculate the value of the rate constant, $k$, for the reaction. Include units. What is the unit of the rate constant?"
+  question="Experiments were conducted to study the rate of the reaction represented by this equation: $\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: Calculate the value of the rate constant, $k$, for the reaction. Include units. What is the unit of the rate constant?"
   answer="L²/mol²/min"
   hint="Find the overall order of the rate law, then use the table of rate constant units for common reaction orders in Section 12.3 Rate Laws, with the time in minutes."
 >}}
@@ -322,7 +322,7 @@ L²/mol²/min
 *Source note:* the answer graded here is not the one the source prints for the unit of the rate constant; the source’s unit does not follow from the stem’s data.
 
 {{< fillin
-  question="Experiments were conducted to study the rate of the reaction represented by this equation. This question is taken from the Chemistry Advanced Placement Examination and is used with the permission of the Educational Testing Service. $\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: Calculate the value of the rate constant, $k$, for the reaction. Include units. Enter the value of the rate constant for concentrations in mol/L and time in minutes."
+  question="Experiments were conducted to study the rate of the reaction represented by this equation: $\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: Calculate the value of the rate constant, $k$, for the reaction. Include units. Enter the value of the rate constant for concentrations in mol/L and time in minutes."
   answer="5.0\times10^{3}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$5.0 \times 10^{3}\ \text{L}^2\text{/mol}^2\text{/min}$"
@@ -330,7 +330,7 @@ L²/mol²/min
 >}}
 
 {{< fillin
-  question="Experiments were conducted to study the rate of the reaction represented by this equation. This question is taken from the Chemistry Advanced Placement Examination and is used with the permission of the Educational Testing Service. $\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: For experiment 2, calculate the concentration of NO remaining when exactly one-half of the original amount of H₂ had been consumed. Enter the concentration in mol/L."
+  question="Experiments were conducted to study the rate of the reaction represented by this equation: $\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: For experiment 2, calculate the concentration of NO remaining when exactly one-half of the original amount of H₂ had been consumed. Enter the concentration in mol/L."
   answer="0.0050"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$0.0050\ \text{mol/L}$"
@@ -338,7 +338,7 @@ L²/mol²/min
 >}}
 
 {{< multiplechoice
-  question="Experiments were conducted to study the rate of the reaction represented by this equation. This question is taken from the Chemistry Advanced Placement Examination and is used with the permission of the Educational Testing Service. $\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: The following sequence of elementary steps is a proposed mechanism for the reaction. Step 1: $\ce{NO + NO <=> N2O2}$. Step 2: $\ce{N2O2 + H2 <=> H2O + N2O}$. Step 3: $\ce{N2O + H2 <=> N2 + H2O}$. Based on the data presented, which of these is the rate determining step? Show that the mechanism is consistent with the observed rate law for the reaction and the overall stoichiometry of the reaction. Which step is the rate-determining step?"
+  question="Experiments were conducted to study the rate of the reaction represented by this equation: $\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: The following sequence of elementary steps is a proposed mechanism for the reaction. Step 1: $\ce{NO + NO <=> N2O2}$. Step 2: $\ce{N2O2 + H2 <=> H2O + N2O}$. Step 3: $\ce{N2O + H2 <=> N2 + H2O}$. Based on the data presented, which of these is the rate determining step? Show that the mechanism is consistent with the observed rate law for the reaction and the overall stoichiometry of the reaction. Which step is the rate-determining step?"
   answer="Step 2"
   hint="Write the rate law each step would give as an elementary reaction, with the steps before it, and compare it with the rate law the data give; then add the steps."
 >}}
@@ -347,7 +347,7 @@ Step 2
 Step 3
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Experiments were conducted to study the rate of the reaction represented by this equation. This question is taken from the Chemistry Advanced Placement Examination and is used with the permission of the Educational Testing Service. $\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: Determine the order for each of the reactants, NO and H₂, from the data given and show your reasoning." hint="Compare two experiments of the table in which only one concentration changes, as the method of initial rates does." >}}
+{{< selfcheck question="Experiments were conducted to study the rate of the reaction represented by this equation: $\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: Determine the order for each of the reactants, NO and H₂, from the data given and show your reasoning." hint="Compare two experiments of the table in which only one concentration changes, as the method of initial rates does." >}}
 Doubling [H₂] doubles the rate. [H₂] must enter the rate law to the first power. Doubling [NO] increases the rate by a factor of 4. [NO] must enter the rate law to the second power.
 ===CHECKS===
 doubling [H₂] doubles the rate
@@ -356,14 +356,13 @@ doubling [NO] increases the rate by a factor of 4
 [NO] must enter the rate law to the second power
 {{< /selfcheck >}}
 
-{{< selfcheck question="Experiments were conducted to study the rate of the reaction represented by this equation. This question is taken from the Chemistry Advanced Placement Examination and is used with the permission of the Educational Testing Service. $\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: The following sequence of elementary steps is a proposed mechanism for the reaction. Step 1: $\ce{NO + NO <=> N2O2}$. Step 2: $\ce{N2O2 + H2 <=> H2O + N2O}$. Step 3: $\ce{N2O + H2 <=> N2 + H2O}$. Based on the data presented, which of these is the rate determining step? Show that the mechanism is consistent with the observed rate law for the reaction and the overall stoichiometry of the reaction." hint="Write the rate law each step would give as an elementary reaction, with the steps before it, and compare it with the rate law the data give; then add the steps." >}}
+{{< selfcheck question="Experiments were conducted to study the rate of the reaction represented by this equation: $\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: The following sequence of elementary steps is a proposed mechanism for the reaction. Step 1: $\ce{NO + NO <=> N2O2}$. Step 2: $\ce{N2O2 + H2 <=> H2O + N2O}$. Step 3: $\ce{N2O + H2 <=> N2 + H2O}$. Based on the data presented, which of these is the rate determining step? Show that the mechanism is consistent with the observed rate law for the reaction and the overall stoichiometry of the reaction. Give the reason for your answer." hint="Write the rate law each step would give as an elementary reaction, with the steps before it, and compare it with the rate law the data give; then add the steps." >}}
 Step 2 is the rate-determining step. If step 1 gives N₂O₂ in adequate amount, steps 1 and 2 combine to give $\ce{2NO + H2 -> H2O + N2O}$. This reaction corresponds to the observed rate law. Combine steps 1 and 2 with step 3, which occurs by supposition in a rapid fashion, to give the appropriate stoichiometry.
 ===CHECKS===
 step 2 is the rate-determining step
-if step 1 gives N₂O₂ in adequate amount
+steps 1 and 2 combine to give 2NO + H₂ ⟶ H₂O + N₂O
 this reaction corresponds to the observed rate law
-combine steps 1 and 2 with step 3
-to give the appropriate stoichiometry
+combine steps 1 and 2 with step 3, which occurs by supposition in a rapid fashion, to give the appropriate stoichiometry
 {{< /selfcheck >}}
 
 *Source note:* the source’s answer to this part names the steps with Roman numerals; here they are written with the numbers the question gives them.
@@ -407,4 +406,4 @@ to give the appropriate stoichiometry
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 12.6: Reaction Mechanisms](https://openstax.org/books/chemistry-2e/pages/12-6-reaction-mechanisms) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the two figures and the structural-formula image re-encoded as WebP, the image of the cyclobutane reaction and the figure of the nitrogen dioxide and carbon monoxide reaction marked as diagrams, and every alt text written from the image (the source alt of the nitrogen dioxide and carbon monoxide figure describes another picture, two hydrogen iodide molecules decomposing to hydrogen and iodine, and the source alt of the cyclobutane image names the two products ethane, where the drawing shows ethylene); the references to the numbered figure and photograph replaced by “(see the figure below)” and “(shown in the photograph below)”; the source’s equations typeset as KaTeX math and its reactions as chemical equations; “a single reactant entities” printed as “a single reactant entity”, “rates laws” in the worked example printed as “rate laws”, and the Summary’s “the slowest in its mechanism” printed as “the slowest step in its mechanism”; “the butadiene reaction” after the cyclobutane rate law printed as “the cyclobutane reaction”, since the reaction shown is the decomposition of cyclobutane, with a Source note; the worked example set as prose, followed by its Check Your Learning as an expression text-recall item, its stem printing the source’s “fast” in parentheses after the reaction, with a sentence added naming the quantities the equation is written in, the printed answer serving as its key rather than appearing as text; the end-of-section exercises adapted into the interactive Practice block, with the 4 exercises the source keys carried as 19 items: 4 fill-ins — the orders with respect to NO and H₂, the rate constant, and the concentration of NO remaining in the Advanced Placement exercise, each with a sentence added naming what it asks; 4 multiple-choice items — two yes-or-no items for the two questions of the doubling exercise, each with its question restated after the stem, a choice of the unit of the rate constant whose options are the four units of the table of rate constant units for common reaction orders in Section 12.3 Rate Laws with the time in minutes, with the question “What is the unit of the rate constant?” added, and a choice of the rate-determining step among the three steps the stem prints, with the question “Which step is the rate-determining step?” added; 8 rate-law text-recall items, one for each reaction of the termolecular exercise, one for each of the five elementary reactions of the ozone exercise, and one for the overall rate law of the Advanced Placement exercise; and 3 self-checks carrying the source solutions to the doubling exercise and to the order and mechanism parts of the Advanced Placement exercise as model answers, with rubric checkpoints copied from them; the termolecular exercise’s second question, which the source prints as “For 3A ⟶ products?”, restated with the first question’s words, and the lead-in of the ozone exercise restated in the singular for each part; the source’s “sunlight” over the arrow of the first ozone reaction printed as “(in sunlight)” after the reaction; the rate laws of the ozone exercise keyed as “rate” without the step subscripts the source’s answer prints; the Advanced Placement exercise’s footnote, which credits the Educational Testing Service, set as a sentence of its stem after the first, its reaction followed by a period where the source begins a new paragraph, its “Consider the following questions” restated in the singular, and its data table placed once above its items, transcribed from the cells with its units written with slashes where the source writes negative exponents, each stem naming its data with “in the table above”; its rate-constant fill-in closing with a sentence that names the units of concentration and time rather than the unit of the constant, which would give away the overall order; the source’s key for the unit of the rate constant corrected, with a Source note after the choice, and the answer display of the rate-constant fill-in printing the corrected unit; in the model answer to the mechanism part, the steps named with the numerals the stem uses where the source writes Roman numerals, with a Source note after it, and the period after the equation set outside it; the two self-checks of the Advanced Placement exercise placed after its graded items, since their model answers print the orders and the step those items ask; and the 5 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 12.6: Reaction Mechanisms](https://openstax.org/books/chemistry-2e/pages/12-6-reaction-mechanisms) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the two figures and the structural-formula image re-encoded as WebP, the image of the cyclobutane reaction and the figure of the nitrogen dioxide and carbon monoxide reaction marked as diagrams, and every alt text written from the image (the source alt of the nitrogen dioxide and carbon monoxide figure describes another picture, two hydrogen iodide molecules decomposing to hydrogen and iodine, and the source alt of the cyclobutane image names the two products ethane, where the drawing shows ethylene); the references to the numbered figure and photograph replaced by “(see the figure below)”, moved into the sentence before the equation it follows in the source, and “(shown in the photograph below)”; the source’s equations typeset as KaTeX math and its reactions as chemical equations; “a single reactant entities” printed as “a single reactant entity”, “rates laws” in the worked example printed as “rate laws”, and the Summary’s “the slowest in its mechanism” printed as “the slowest step in its mechanism”; “the butadiene reaction” after the cyclobutane rate law printed as “the cyclobutane reaction”, since the reaction shown is the decomposition of cyclobutane, with a Source note; the worked example set as prose, followed by its Check Your Learning as an expression text-recall item, its stem printing the source’s “fast” in parentheses after the reaction, with a sentence added naming the quantities the equation is written in, the printed answer serving as its key rather than appearing as text; the end-of-section exercises adapted into the interactive Practice block, with the 4 exercises the source keys carried as 19 items: 4 fill-ins — the orders with respect to NO and H₂, the rate constant, and the concentration of NO remaining in the Advanced Placement exercise, each with a sentence added naming what it asks; 4 multiple-choice items — two yes-or-no items for the two questions of the doubling exercise, each with its question restated after the stem, a choice of the unit of the rate constant whose options are the four units of the table of rate constant units for common reaction orders in Section 12.3 Rate Laws with the time in minutes, with the question “What is the unit of the rate constant?” added, and a choice of the rate-determining step among the three steps the stem prints, with the question “Which step is the rate-determining step?” added; 8 rate-law text-recall items, one for each reaction of the termolecular exercise, one for each of the five elementary reactions of the ozone exercise, and one for the overall rate law of the Advanced Placement exercise; and 3 self-checks carrying the source solutions to the doubling exercise and to the order and mechanism parts of the Advanced Placement exercise as model answers, with rubric checkpoints copied from them; the termolecular exercise’s second question, which the source prints as “For 3A ⟶ products?”, restated with the first question’s words, and the lead-in of the ozone exercise restated in the singular for each part; the source’s “sunlight” over the arrow of the first ozone reaction printed as “(in sunlight)” after the reaction; the rate laws of the ozone exercise keyed as “rate” without the step subscripts the source’s answer prints; the Advanced Placement exercise’s footnote, which credits the Educational Testing Service, set as a sentence above its data table, with a line that says which questions use the table, its reaction set after the colon of the first sentence, its “Consider the following questions” restated in the singular, and its data table placed once above its items, transcribed from the cells with its units written with slashes where the source writes negative exponents, each stem naming its data with “in the table above”; its rate-constant fill-in closing with a sentence that names the units of concentration and time rather than the unit of the constant, which would give away the overall order; the source’s key for the unit of the rate constant corrected, with a Source note after the choice, and the answer display of the rate-constant fill-in printing the corrected unit; in the model answer to the mechanism part, the steps named with the numerals the stem uses where the source writes Roman numerals, with a Source note after it, and the period after the equation set outside it; the two self-checks of the Advanced Placement exercise placed after its graded items, since their model answers print the orders and the step those items ask; hyphens dropped from “first-order” and “second-order” after a verb, and a comma added to one heading of the Advanced Placement exercise’s table to match the next; a sentence added to the stem of each self-check saying what it asks; and the 5 exercises the source prints no answer for are omitted.</small>

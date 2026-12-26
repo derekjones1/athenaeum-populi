@@ -7,7 +7,7 @@
  * Hierarchy: content/ (0) → subject/ (1) → book/ (2) → chapter/ (3).
  * Section landings are `_index.md`; sections are `NN-slug.md`.
  * A book may also carry `appendices/` beside its chapters: a landing that
- * lists them under `## Appendices`, and one `<letter>-slug.md` page per
+ * lists them under `## List of appendices`, and one `<letter>-slug.md` page per
  * appendix declaring `source_appendix: "<LETTER>"`. Its weight is the book's
  * last, so the sidebar lists it after the final chapter. An appendix that is
  * a table to look values up in declares `lookup: true`: a section's link to
@@ -346,7 +346,9 @@ function checkDir(dir, depth) {
     if (depth === 2 || depth === 3) {
       const src = readFileSync(indexFile, 'utf8');
       const heading = depth === 2 ? 'Chapters' : inAppendices ? 'Appendices' : 'Sections';
-      const listed = orderedLandingTitles(src, heading);
+      // An appendices landing may head it "List of appendices", since the page's
+      // own title is already "Appendices" (Chemistry; Physics 1 has the short one).
+      const listed = orderedLandingTitles(src, heading) ?? (inAppendices ? orderedLandingTitles(src, 'List of appendices') : null);
       const expected = depth === 2
         ? expectedChildTitles(dir, folders.filter((name) => /^\d{2}-/.test(name)))
         : expectedChildTitles(dir, entries

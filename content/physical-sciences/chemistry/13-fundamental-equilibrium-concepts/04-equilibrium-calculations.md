@@ -16,7 +16,7 @@ weight: 4
 - Calculate equilibrium concentrations or pressures and equilibrium constants, using various algebraic approaches
 {{< /callout >}}
 
-Having covered the essential concepts of chemical equilibria in the preceding sections of this chapter, this final section will demonstrate the more practical aspect of using these concepts and appropriate mathematical strategies to perform various equilibrium calculations. These types of computations are essential to many areas of science and technology—for example, in the formulation and dosing of pharmaceutical products. After a drug is ingested or injected, it is typically involved in several chemical equilibria that affect its ultimate concentration in the body system of interest. Knowledge of the quantitative aspects of these equilibria is required to compute a dosage amount that will solicit the desired therapeutic effect.
+Having covered the essential concepts of chemical equilibria in the preceding sections of this chapter, this final section will demonstrate the more practical aspect of using these concepts and appropriate mathematical strategies to perform various equilibrium calculations. These types of computations are essential to many areas of science and technology—for example, in the formulation and dosing of pharmaceutical products. After a drug is ingested or injected, it is typically involved in several chemical equilibria that affect its ultimate concentration in the body system of interest. Knowledge of the quantitative aspects of these equilibria is required to compute a dosage amount that will elicit the desired therapeutic effect.
 
 Many of the useful equilibrium calculations that will be demonstrated here require terms representing changes in reactant and product concentrations. These terms are derived from the stoichiometry of the reaction, as illustrated by decomposition of ammonia:
 
@@ -37,19 +37,21 @@ where the negative sign indicates a decrease in concentration.
 
 **Example.** *Determining Relative Changes in Concentration.* Derive the missing terms representing concentration changes for each of the following reactions.
 
-$$\text{(a)}\quad \begin{array}{llcl} \ce{C2H2(g)} + & \ce{2Br2(g)} & \ce{<=>} & \ce{C2H2Br4(g)} \\ x & \_\_\_\_\_ & & \_\_\_\_\_ \end{array}$$
-
-$$\text{(b)}\quad \begin{array}{llcl} \ce{I2(aq)} + & \ce{I-(aq)} & \ce{<=>} & \ce{I3-(aq)} \\ \_\_\_\_\_ & \_\_\_\_\_ & & x \end{array}$$
-
-$$\text{(c)}\quad \begin{array}{llcll} \ce{C3H8(g)} + & \ce{5O2(g)} & \ce{<=>} & \ce{3CO2(g)} + & \ce{4H2O(g)} \\ x & \_\_\_\_\_ & & \_\_\_\_\_ & \_\_\_\_\_ \end{array}$$
+$$\begin{aligned}
+&\text{(a)}\quad \begin{array}{llcl} \ce{C2H2(g)} + & \ce{2Br2(g)} & \ce{<=>} & \ce{C2H2Br4(g)} \\ x & \_\_\_\_\_ & & \_\_\_\_\_ \end{array} \\[12pt]
+&\text{(b)}\quad \begin{array}{llcl} \ce{I2(aq)} + & \ce{I-(aq)} & \ce{<=>} & \ce{I3-(aq)} \\ \_\_\_\_\_ & \_\_\_\_\_ & & x \end{array} \\[12pt]
+&\text{(c)}\quad \begin{array}{llcll} \ce{C3H8(g)} + & \ce{5O2(g)} & \ce{<=>} & \ce{3CO2(g)} + & \ce{4H2O(g)} \\ x & \_\_\_\_\_ & & \_\_\_\_\_ & \_\_\_\_\_ \end{array}
+\end{aligned}$$
 
 **Solution.**
 
-$$\text{(a)}\quad \begin{array}{llcl} \ce{C2H2(g)} + & \ce{2Br2(g)} & \ce{<=>} & \ce{C2H2Br4(g)} \\ x & 2x & & -x \end{array}$$
+$$\begin{aligned}
+&\text{(a)}\quad \begin{array}{llcl} \ce{C2H2(g)} + & \ce{2Br2(g)} & \ce{<=>} & \ce{C2H2Br4(g)} \\ x & 2x & & -x \end{array} \\[12pt]
+&\text{(b)}\quad \begin{array}{llcl} \ce{I2(aq)} + & \ce{I-(aq)} & \ce{<=>} & \ce{I3-(aq)} \\ -x & -x & & x \end{array} \\[12pt]
+&\text{(c)}\quad \begin{array}{llcll} \ce{C3H8(g)} + & \ce{5O2(g)} & \ce{<=>} & \ce{3CO2(g)} + & \ce{4H2O(g)} \\ x & 5x & & -3x & -4x \end{array}
+\end{aligned}$$
 
-$$\text{(b)}\quad \begin{array}{llcl} \ce{I2(aq)} + & \ce{I-(aq)} & \ce{<=>} & \ce{I3-(aq)} \\ -x & -x & & x \end{array}$$
-
-$$\text{(c)}\quad \begin{array}{llcll} \ce{C3H8(g)} + & \ce{5O2(g)} & \ce{<=>} & \ce{3CO2(g)} + & \ce{4H2O(g)} \\ x & 5x & & -3x & -4x \end{array}$$
+Use this table of changes for the next two questions.
 
 | | $\ce{2SO2(g)}$ | $\ce{O2(g)}$ | $\ce{2SO3(g)}$ |
 |---|---|---|---|
@@ -69,6 +71,8 @@ $$\text{(c)}\quad \begin{array}{llcll} \ce{C3H8(g)} + & \ce{5O2(g)} & \ce{<=>} &
   hint="Each species’ change is in proportion to its coefficient in the balanced equation, and reactants and products change in opposite directions, as the changes for the decomposition of ammonia at the top of this section show."
 >}}
 
+Use this table of changes for the next question.
+
 | | $\ce{C4H8(g)}$ | $\ce{2C2H4(g)}$ |
 |---|---|---|
 | Change | ___ | $-2x$ |
@@ -79,6 +83,8 @@ $$\text{(c)}\quad \begin{array}{llcll} \ce{C3H8(g)} + & \ce{5O2(g)} & \ce{<=>} &
   answerDisplay="$+x$"
   hint="Each species’ change is in proportion to its coefficient in the balanced equation, and reactants and products change in opposite directions, as the changes for the decomposition of ammonia at the top of this section show."
 >}}
+
+Use this table of changes for the next question.
 
 | | $\ce{4NH3(g)}$ | $\ce{7O2(g)}$ | $\ce{4NO2(g)}$ | $\ce{6H2O(g)}$ |
 |---|---|---|---|---|
@@ -94,7 +100,7 @@ the changes of the products have the other
 
 ## Calculation of an Equilibrium Constant
 
-The equilibrium constant for a reaction is calculated from the equilibrium concentrations (or pressures) of its reactants and products. If these concentrations are known, the calculation simply involves their substitution into the K expression, as was illustrated by the example “Evaluating a Reaction Quotient” in [Section 13.2 Equilibrium Constants](/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/02-equilibrium-constants/). A slightly more challenging example is provided next, in which the reaction stoichiometry is used to derive equilibrium concentrations from the information provided. The basic strategy of this computation is helpful for many types of equilibrium computations and relies on the use of terms for the reactant and product concentrations *initially* present, for how they *change* as the reaction proceeds, and for what they are when the system reaches *equilibrium*. The acronym ICE is commonly used to refer to this mathematical approach, and the concentrations terms are usually gathered in a tabular format called an ICE table.
+The equilibrium constant for a reaction is calculated from the equilibrium concentrations (or pressures) of its reactants and products. If these concentrations are known, the calculation simply involves their substitution into the $K$ expression, as was illustrated by the example “Evaluating a Reaction Quotient” in [Section 13.2 Equilibrium Constants](/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/02-equilibrium-constants/). A slightly more challenging example is provided next, in which the reaction stoichiometry is used to derive equilibrium concentrations from the information provided. The basic strategy of this computation is helpful for many types of equilibrium computations and relies on the use of terms for the reactant and product concentrations *initially* present, for how they *change* as the reaction proceeds, and for what they are when the system reaches *equilibrium*. The acronym ICE is commonly used to refer to this mathematical approach, and the concentration terms are usually gathered in a tabular format called an ICE table.
 
 **Example.** *Calculation of an Equilibrium Constant.* Iodine molecules react reversibly with iodide ions to produce triiodide ions.
 
@@ -102,17 +108,19 @@ $$\ce{I2(aq) + I-(aq) <=> I3-(aq)}$$
 
 If a solution with the concentrations of I₂ and I⁻ both equal to $1.000 \times 10^{-3}$ *M* before reaction gives an equilibrium concentration of I₂ of $6.61 \times 10^{-4}$ *M*, what is the equilibrium constant for the reaction?
 
-**Solution.** To calculate the equilibrium constants, equilibrium concentrations are needed for all the reactants and products:
+**Solution.** To calculate the equilibrium constant, equilibrium concentrations are needed for all the reactants and products:
 
 $$K_c = \frac{[\ce{I3-}]}{[\ce{I2}][\ce{I-}]}$$
 
-Provided are the initial concentrations of the reactants and the equilibrium concentration of the product. Use this information to derive terms for the equilibrium concentrations of the reactants, presenting all the information in an ICE table.
+Provided are the initial concentrations of the reactants and the equilibrium concentration of one reactant, I₂. Use this information to derive terms for the equilibrium concentrations of all three species, presenting all the information in an ICE table.
 
 | | $\ce{I2}$ | $\ce{I-}$ | $\ce{I3-}$ |
 |---|---|---|---|
 | Initial concentration (*M*) | $1.000 \times 10^{-3}$ | $1.000 \times 10^{-3}$ | 0 |
 | Change (*M*) | $-x$ | $-x$ | $+x$ |
 | Equilibrium concentration (*M*) | $1.000 \times 10^{-3} - x$ | $1.000 \times 10^{-3} - x$ | $x$ |
+
+*Source note:* the source calls the equilibrium concentration provided that of the product, and derives terms for the reactants only; the concentration given is that of I₂, a reactant.
 
 At equilibrium the concentration of I₂ is $6.61 \times 10^{-4}$ *M* so that
 
@@ -140,7 +148,7 @@ K_c &= \frac{[\ce{I3-}]}{[\ce{I2}][\ce{I-}]} \\[6pt]
 {{< fillin
   question="Ethanol and acetic acid react and form water and ethyl acetate, the solvent responsible for the odor of some nail polish removers. $\ce{C2H5OH + CH3CO2H <=> CH3CO2C2H5 + H2O}$. When 1 mol each of C₂H₅OH and CH₃CO₂H are allowed to react in 1 L of the solvent dioxane, equilibrium is established when $\frac{1}{3}$ mol of each of the reactants remains. Calculate the equilibrium constant for the reaction. (Note: Water is a solute in this reaction.) Enter the value of $K_c$."
   answer="4"
-  answerForm="sig-figs:1 last-digit:0"
+  answerForm="decimal"
   answerDisplay="$4$"
   hint="Set up an ICE table from the initial amounts and the amount of each reactant left, and substitute the equilibrium concentrations into the equilibrium constant expression."
 >}}
@@ -205,7 +213,7 @@ The last two example exercises of this chapter demonstrate the application of th
 
    $$\ce{PCl5(g) <=> PCl3(g) + Cl2(g)}$$
 
-   Because only the reactant is present initially $Q_c$ = 0 and the reaction will proceed to the right.
+   Because only the reactant is present initially, $Q_c$ = 0 and the reaction will proceed to the right.
 
 2. *Develop an ICE table.*
 
@@ -375,7 +383,7 @@ $$8.6 \times 10^{-6} \ll 0.15$$
 and so the approximation was justified. If this simplified approach were to yield a value for $x$ that did *not* justify the approximation, the calculation would need to be repeated without making the approximation.
 
 {{< fillin
-  question="What are the equilibrium concentrations in a 0.25 *M* NH₃ solution? $\ce{NH3(aq) + H2O(l) <=> NH4+(aq) + OH-(aq)}$ $K_c$ = $1.8 \times 10^{-5}$. Enter the equilibrium concentration of OH⁻ in mol/L."
+  question="What are the equilibrium concentrations in a 0.25 *M* NH₃ solution? $\ce{NH3(aq) + H2O(l) <=> NH4+(aq) + OH-(aq)}$, with $K_c$ = $1.8 \times 10^{-5}$. Enter the equilibrium concentration of OH⁻ in mol/L."
   answer="0.0021"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$0.0021\ \text{mol/L}$"
@@ -383,7 +391,7 @@ and so the approximation was justified. If this simplified approach were to yiel
 >}}
 
 {{< fillin
-  question="What are the equilibrium concentrations in a 0.25 *M* NH₃ solution? $\ce{NH3(aq) + H2O(l) <=> NH4+(aq) + OH-(aq)}$ $K_c$ = $1.8 \times 10^{-5}$. Enter the equilibrium concentration of NH₄⁺ in mol/L."
+  question="What are the equilibrium concentrations in a 0.25 *M* NH₃ solution? $\ce{NH3(aq) + H2O(l) <=> NH4+(aq) + OH-(aq)}$, with $K_c$ = $1.8 \times 10^{-5}$. Enter the equilibrium concentration of NH₄⁺ in mol/L."
   answer="0.0021"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$0.0021\ \text{mol/L}$"
@@ -391,7 +399,7 @@ and so the approximation was justified. If this simplified approach were to yiel
 >}}
 
 {{< fillin
-  question="What are the equilibrium concentrations in a 0.25 *M* NH₃ solution? $\ce{NH3(aq) + H2O(l) <=> NH4+(aq) + OH-(aq)}$ $K_c$ = $1.8 \times 10^{-5}$. Enter the equilibrium concentration of NH₃ in mol/L."
+  question="What are the equilibrium concentrations in a 0.25 *M* NH₃ solution? $\ce{NH3(aq) + H2O(l) <=> NH4+(aq) + OH-(aq)}$, with $K_c$ = $1.8 \times 10^{-5}$. Enter the equilibrium concentration of NH₃ in mol/L."
   answer="0.25"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$0.25\ \text{mol/L}$"
@@ -405,6 +413,8 @@ and so the approximation was justified. If this simplified approach were to yiel
 ## Practice
 
 ### Identify the changes in concentration or pressure that occur for chemical species in equilibrium systems
+
+Use this table of changes for the next two questions.
 
 | | $\ce{2SO3(g)}$ | $\ce{2SO2(g)}$ | $\ce{O2(g)}$ |
 |---|---|---|---|
@@ -424,19 +434,21 @@ and so the approximation was justified. If this simplified approach were to yiel
   hint="Each species’ change is in proportion to its coefficient in the balanced equation, and reactants and products change in opposite directions."
 >}}
 
+Use this table of changes for the next three questions.
+
 | | $\ce{4NH3(g)}$ | $\ce{3O2(g)}$ | $\ce{2N2(g)}$ | $\ce{6H2O(g)}$ |
 |---|---|---|---|---|
 | Change | ___ | $+x$ | ___ | ___ |
 
 {{< fillin
-  question="Complete the following partial ICE table. $\ce{4NH3(g) + 3O2(g) <=> 2N2(g) + 6H2O(g)}$. The change for O₂ is $+x$. Enter the change for NH₃ in terms of $x$."
+  question="Complete the following partial ICE table. $\ce{4NH3(g) + 3O2(g) <=> 2N2(g) + 6H2O(g)}$. The change for O₂ is $+x$. Give the coefficient exactly, not as a rounded decimal. Enter the change for NH₃ in terms of $x$."
   answer="\frac{4}{3}x"
   answerDisplay="$+\frac{4}{3}x$"
   hint="Each species’ change is in proportion to its coefficient in the balanced equation, and reactants and products change in opposite directions."
 >}}
 
 {{< fillin
-  question="Complete the following partial ICE table. $\ce{4NH3(g) + 3O2(g) <=> 2N2(g) + 6H2O(g)}$. The change for O₂ is $+x$. Enter the change for N₂ in terms of $x$."
+  question="Complete the following partial ICE table. $\ce{4NH3(g) + 3O2(g) <=> 2N2(g) + 6H2O(g)}$. The change for O₂ is $+x$. Give the coefficient exactly, not as a rounded decimal. Enter the change for N₂ in terms of $x$."
   answer="-\frac{2}{3}x"
   answerDisplay="$-\frac{2}{3}x$"
   hint="Each species’ change is in proportion to its coefficient in the balanced equation, and reactants and products change in opposite directions."
@@ -448,6 +460,8 @@ and so the approximation was justified. If this simplified approach were to yiel
   answerDisplay="$-2x$"
   hint="Each species’ change is in proportion to its coefficient in the balanced equation, and reactants and products change in opposite directions."
 >}}
+
+Use this table of changes for the next two questions.
 
 | | $\ce{2CH4(g)}$ | $\ce{C2H2(g)}$ | $\ce{3H2(g)}$ |
 |---|---|---|---|
@@ -466,6 +480,8 @@ and so the approximation was justified. If this simplified approach were to yiel
   answerDisplay="$+3x$"
   hint="Each species’ change is in proportion to its coefficient in the balanced equation, and reactants and products change in opposite directions."
 >}}
+
+Use this table of changes for the next three questions.
 
 | | $\ce{CH4(g)}$ | $\ce{H2O(g)}$ | $\ce{CO(g)}$ | $\ce{3H2(g)}$ |
 |---|---|---|---|---|
@@ -492,6 +508,8 @@ and so the approximation was justified. If this simplified approach were to yiel
   hint="Each species’ change is in proportion to its coefficient in the balanced equation, and reactants and products change in opposite directions."
 >}}
 
+Use this table of changes for the next question.
+
 | | $\ce{NH4Cl(s)}$ | $\ce{NH3(g)}$ | $\ce{HCl(g)}$ |
 |---|---|---|---|
 | Change |  | $+x$ | ___ |
@@ -503,12 +521,14 @@ and so the approximation was justified. If this simplified approach were to yiel
   hint="Each species’ change is in proportion to its coefficient in the balanced equation, and reactants and products change in opposite directions."
 >}}
 
+Use this table of changes for the next question.
+
 | | $\ce{Ni(s)}$ | $\ce{4CO(g)}$ | $\ce{Ni(CO)4(g)}$ |
 |---|---|---|---|
 | Change |  | $+x$ | ___ |
 
 {{< fillin
-  question="Complete the following partial ICE table. $\ce{Ni(s) + 4CO(g) <=> Ni(CO)4(g)}$. The change for CO is $+x$. Enter the change for Ni(CO)₄ in terms of $x$."
+  question="Complete the following partial ICE table. $\ce{Ni(s) + 4CO(g) <=> Ni(CO)4(g)}$. The change for CO is $+x$. Give the coefficient exactly, not as a rounded decimal. Enter the change for Ni(CO)₄ in terms of $x$."
   answer="-\frac{1}{4}x"
   answerDisplay="$-\frac{1}{4}x$"
   hint="Each species’ change is in proportion to its coefficient in the balanced equation, and reactants and products change in opposite directions."
@@ -532,7 +552,6 @@ the mass of Ni does change
 [NH₃] must increase for $Q_c$ to reach $K_c$.
 ===CHECKS===
 [NH₃] must increase
-for Qc to reach Kc
 {{< /selfcheck >}}
 
 {{< selfcheck question="Consider the equilibrium $\ce{4NO2(g) + 6H2O(g) <=> 4NH3(g) + 7O2(g)}$. If the reaction were at equilibrium, how would an increase in the volume of the reaction vessel affect the pressure of NO₂?" hint="Recall how the partial pressure of a gas depends on the volume of its container." >}}
@@ -543,7 +562,7 @@ including NO₂
 {{< /selfcheck >}}
 
 {{< fillin
-  question="Consider the equilibrium $\ce{4NO2(g) + 6H2O(g) <=> 4NH3(g) + 7O2(g)}$. If the change in the pressure of NO₂ is 28 torr as a mixture of the four gases reaches equilibrium, how much will the pressure of O₂ change? Enter the change in torr."
+  question="Consider the equilibrium $\ce{4NO2(g) + 6H2O(g) <=> 4NH3(g) + 7O2(g)}$. If the change in the pressure of NO₂ is 28 torr as a mixture of the four gases reaches equilibrium, how much will the pressure of O₂ change? Enter the size of the change in torr, as a positive number."
   answer="49"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$49\ \text{torr}$"
@@ -561,12 +580,12 @@ including NO₂
   hint="Each concentration takes the power of its coefficient in the balanced equation, as the Homogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes."
 >}}
 
-{{< selfcheck question="A reaction is represented by this equation: $\ce{A(aq) + 2B(aq) <=> 2C(aq)}$ $K_c$ = $1 \times 10^{3}$. Using concentrations ≤1 *M*, identify two sets of concentrations that describe a mixture of A, B, and C at equilibrium." hint="Choose values for two of the concentrations, and solve the equilibrium constant expression for the third." >}}
-Each set gives a concentration of A, of B, and of C, none of them greater than 1 *M*, and the three make [C]²/([A][B]²) equal to the equilibrium constant, $1 \times 10^{3}$. Sample answer: [A] = 0.1 *M*, [B] = 0.1 *M*, [C] = 1 *M*; and [A] = 0.01, [B] = 0.250, [C] = 0.791.
+{{< selfcheck question="A reaction is represented by this equation: $\ce{A(aq) + 2B(aq) <=> 2C(aq)}$, with $K_c$ = $1 \times 10^{3}$. Using concentrations ≤1 *M*, identify two sets of concentrations that describe a mixture of A, B, and C at equilibrium." hint="Choose values for two of the concentrations, and solve the equilibrium constant expression for the third." >}}
+Each set gives a concentration of A, of B, and of C, none of them greater than 1 *M*, and the three satisfy the equilibrium constant expression, $\frac{[\text{C}]^2}{[\text{A}][\text{B}]^2} = 1 \times 10^{3}$. Sample answer: [A] = 0.1 *M*, [B] = 0.1 *M*, [C] = 1 *M*; and [A] = 0.01, [B] = 0.250, [C] = 0.791.
 ===CHECKS===
 each set gives a concentration of A, of B, and of C
 none of them greater than 1 *M*
-the three make [C]²/([A][B]²) equal to the equilibrium constant
+the three satisfy the equilibrium constant expression
 {{< /selfcheck >}}
 
 {{< fillin
@@ -604,7 +623,7 @@ the three make [C]²/([A][B]²) equal to the equilibrium constant
 #### Missing equilibrium concentrations or pressures
 
 {{< fillin
-  question="Analysis of the gases in a sealed reaction vessel containing NH₃, N₂, and H₂ at equilibrium at 400 °C established the concentration of N₂ to be 1.2 *M* and the concentration of H₂ to be 0.24 *M*. $\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$ $K_c$ = 0.50 at 400 °C. Calculate the equilibrium molar concentration of NH₃. Enter the concentration in mol/L."
+  question="Analysis of the gases in a sealed reaction vessel containing NH₃, N₂, and H₂ at equilibrium at 400 °C established the concentration of N₂ to be 1.2 *M* and the concentration of H₂ to be 0.24 *M*. $\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$, with $K_c$ = 0.50 at 400 °C. Calculate the equilibrium molar concentration of NH₃. Enter the concentration in mol/L."
   answer="9.1\times10^{-2}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$9.1 \times 10^{-2}\ \text{mol/L}$"
@@ -612,7 +631,7 @@ the three make [C]²/([A][B]²) equal to the equilibrium constant
 >}}
 
 {{< fillin
-  question="What is the pressure of BrCl in an equilibrium mixture of Cl₂, Br₂, and BrCl if the pressure of Cl₂ in the mixture is 0.115 atm and the pressure of Br₂ in the mixture is 0.450 atm? $\ce{Cl2(g) + Br2(g) <=> 2BrCl(g)}$ $K_P$ = $4.7 \times 10^{-2}$. Enter the pressure in atmospheres."
+  question="What is the pressure of BrCl in an equilibrium mixture of Cl₂, Br₂, and BrCl if the pressure of Cl₂ in the mixture is 0.115 atm and the pressure of Br₂ in the mixture is 0.450 atm? $\ce{Cl2(g) + Br2(g) <=> 2BrCl(g)}$, with $K_P$ = $4.7 \times 10^{-2}$. Enter the pressure in atmospheres."
   answer="4.9\times10^{-2}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$4.9 \times 10^{-2}\ \text{atm}$"
@@ -620,7 +639,7 @@ the three make [C]²/([A][B]²) equal to the equilibrium constant
 >}}
 
 {{< fillin
-  question="Cobalt metal can be prepared by reducing cobalt(II) oxide with carbon monoxide. $\ce{CoO(s) + CO(g) <=> Co(s) + CO2(g)}$ $K_c$ = $4.90 \times 10^{2}$ at 550 °C. What concentration of CO remains in an equilibrium mixture with [CO₂] = 0.100 *M*? Enter the concentration in mol/L."
+  question="Cobalt metal can be prepared by reducing cobalt(II) oxide with carbon monoxide. $\ce{CoO(s) + CO(g) <=> Co(s) + CO2(g)}$, with $K_c$ = $4.90 \times 10^{2}$ at 550 °C. What concentration of CO remains in an equilibrium mixture with [CO₂] = 0.100 *M*? Enter the concentration in mol/L."
   answer="2.04\times10^{-4}"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$2.04 \times 10^{-4}\ \text{mol/L}$"
@@ -628,7 +647,7 @@ the three make [C]²/([A][B]²) equal to the equilibrium constant
 >}}
 
 {{< fillin
-  question="Sodium sulfate 10-hydrate, Na₂SO₄·10H₂O, dehydrates according to the equation $\ce{Na2SO4*10H2O(s) <=> Na2SO4(s) + 10H2O(g)}$ $K_P$ = $4.08 \times 10^{-25}$ at 25 °C. What is the pressure of water vapor at equilibrium with a mixture of Na₂SO₄·10H₂O and Na₂SO₄? Enter the pressure in atmospheres."
+  question="Sodium sulfate 10-hydrate, Na₂SO₄·10H₂O, dehydrates according to the equation $\ce{Na2SO4*10H2O(s) <=> Na2SO4(s) + 10H2O(g)}$, with $K_P$ = $4.08 \times 10^{-25}$ at 25 °C. What is the pressure of water vapor at equilibrium with a mixture of Na₂SO₄·10H₂O and Na₂SO₄? Enter the pressure in atmospheres."
   answer="3.64\times10^{-3}"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$3.64 \times 10^{-3}\ \text{atm}$"
@@ -637,16 +656,16 @@ the three make [C]²/([A][B]²) equal to the equilibrium constant
 
 #### Equilibrium concentrations from initial concentrations
 
-{{< selfcheck question="A student solved the following problem and found the equilibrium concentrations to be [SO₂] = 0.590 *M*, [O₂] = 0.0450 *M*, and [SO₃] = 0.260 *M*. How could this student check the work without reworking the problem? The problem was: For the following reaction at 600 °C: $\ce{2SO2(g) + O2(g) <=> 2SO3(g)}$ $K_c$ = 4.32." hint="Reread the four-step approach in the Calculation of Equilibrium Concentrations from Initial Concentrations subsection." >}}
+{{< selfcheck question="A student solved the following problem and found the equilibrium concentrations to be [SO₂] = 0.590 *M*, [O₂] = 0.0450 *M*, and [SO₃] = 0.260 *M*. How could this student check the work without reworking the problem? The problem was: For the following reaction at 600 °C: $\ce{2SO2(g) + O2(g) <=> 2SO3(g)}$, with $K_c$ = 4.32." hint="Reread the four-step approach in the Calculation of Equilibrium Concentrations from Initial Concentrations subsection." >}}
 Calculate $Q$ based on the calculated concentrations and see if it is equal to $K_c$. Because $Q$ does equal 4.32, the system must be at equilibrium.
 ===CHECKS===
 calculate Q based on the calculated concentrations
-see if it is equal to Kc
+because Q does equal 4.32
 the system must be at equilibrium
 {{< /selfcheck >}}
 
 {{< fillin
-  question="Assume that the change in concentration of N₂O₄ is small enough to be neglected in the following problem. Calculate the equilibrium concentration of both species in 1.00 L of a solution prepared from 0.129 mol of N₂O₄ with chloroform as the solvent. $\ce{N2O4(g) <=> 2NO2(g)}$ $K_c$ = $1.07 \times 10^{-5}$ in chloroform. Enter the equilibrium concentration of NO₂ in mol/L."
+  question="Assume that the change in concentration of N₂O₄ is small enough to be neglected in the following problem. Calculate the equilibrium concentration of both species in 1.00 L of a solution prepared from 0.129 mol of N₂O₄ with chloroform as the solvent. $\ce{N2O4 <=> 2NO2}$, with $K_c$ = $1.07 \times 10^{-5}$ in chloroform. Enter the equilibrium concentration of NO₂ in mol/L, to three significant figures."
   answer="1.17\times10^{-3}"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$1.17 \times 10^{-3}\ \text{mol/L}$"
@@ -654,14 +673,14 @@ the system must be at equilibrium
 >}}
 
 {{< fillin
-  question="Assume that the change in concentration of N₂O₄ is small enough to be neglected in the following problem. Calculate the equilibrium concentration of both species in 1.00 L of a solution prepared from 0.129 mol of N₂O₄ with chloroform as the solvent. $\ce{N2O4(g) <=> 2NO2(g)}$ $K_c$ = $1.07 \times 10^{-5}$ in chloroform. Enter the equilibrium concentration of N₂O₄ in mol/L, after subtracting the change found with that assumption."
+  question="Assume that the change in concentration of N₂O₄ is small enough to be neglected in the following problem. Calculate the equilibrium concentration of both species in 1.00 L of a solution prepared from 0.129 mol of N₂O₄ with chloroform as the solvent. $\ce{N2O4 <=> 2NO2}$, with $K_c$ = $1.07 \times 10^{-5}$ in chloroform. Enter the equilibrium concentration of N₂O₄ in mol/L, after subtracting the change found with that assumption."
   answer="0.128"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$0.128\ \text{mol/L}$"
   hint="Set up an ICE table and make the assumption the stem states, as the example “Calculation of Equilibrium Concentrations Using an Algebra-Simplifying Assumption” does."
 >}}
 
-{{< selfcheck question="Assume that the change in concentration of N₂O₄ is small enough to be neglected in the following problem. The solution is 1.00 L prepared from 0.129 mol of N₂O₄ with chloroform as the solvent. $\ce{N2O4(g) <=> 2NO2(g)}$ $K_c$ = $1.07 \times 10^{-5}$ in chloroform. Confirm that the change is small enough to be neglected." hint="Compare the change with the initial concentration, as the example “Calculation of Equilibrium Concentrations Using an Algebra-Simplifying Assumption” does." >}}
+{{< selfcheck question="Assume that the change in concentration of N₂O₄ is small enough to be neglected in the following problem. The solution is 1.00 L prepared from 0.129 mol of N₂O₄ with chloroform as the solvent. $\ce{N2O4 <=> 2NO2}$, with $K_c$ = $1.07 \times 10^{-5}$ in chloroform. Confirm that the change is small enough to be neglected." hint="Compare the change with the initial concentration, as the example “Calculation of Equilibrium Concentrations Using an Algebra-Simplifying Assumption” does." >}}
 The assumption that $x$ is negligibly small compared to 0.129 is confirmed by comparing the initial concentration of the N₂O₄ to its concentration at equilibrium (they differ by just 1 in the least significant digit’s place).
 ===CHECKS===
 the assumption that x is negligibly small compared to 0.129
@@ -669,8 +688,10 @@ is confirmed by comparing the initial concentration of the N₂O₄ to its conce
 they differ by just 1 in the least significant digit’s place
 {{< /selfcheck >}}
 
+*Source note:* the source marks both species of this exercise’s equation as gases. The stems describe a solution in chloroform, so the state labels are left out here.
+
 {{< fillin
-  question="Assume that the change in pressure of H₂S is small enough to be neglected in the following problem. Calculate the equilibrium pressures of all species in an equilibrium mixture that results from the decomposition of H₂S with an initial pressure of 0.824 atm. $\ce{2H2S(g) <=> 2H2(g) + S2(g)}$ $K_P$ = $2.2 \times 10^{-6}$. Enter the equilibrium pressure of H₂S in atmospheres, after subtracting the change found with that assumption."
+  question="Assume that the change in pressure of H₂S is small enough to be neglected in the following problem. Calculate the equilibrium pressures of all species in an equilibrium mixture that results from the decomposition of H₂S with an initial pressure of 0.824 atm. $\ce{2H2S(g) <=> 2H2(g) + S2(g)}$, with $K_P$ = $2.2 \times 10^{-6}$. Enter the equilibrium pressure of H₂S in atmospheres, after subtracting the change found with that assumption."
   answer="0.810"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$0.810\ \text{atm}$"
@@ -678,7 +699,7 @@ they differ by just 1 in the least significant digit’s place
 >}}
 
 {{< fillin
-  question="Assume that the change in pressure of H₂S is small enough to be neglected in the following problem. Calculate the equilibrium pressures of all species in an equilibrium mixture that results from the decomposition of H₂S with an initial pressure of 0.824 atm. $\ce{2H2S(g) <=> 2H2(g) + S2(g)}$ $K_P$ = $2.2 \times 10^{-6}$. Enter the equilibrium pressure of H₂ in atmospheres."
+  question="Assume that the change in pressure of H₂S is small enough to be neglected in the following problem. Calculate the equilibrium pressures of all species in an equilibrium mixture that results from the decomposition of H₂S with an initial pressure of 0.824 atm. $\ce{2H2S(g) <=> 2H2(g) + S2(g)}$, with $K_P$ = $2.2 \times 10^{-6}$. Enter the equilibrium pressure of H₂ in atmospheres."
   answer="0.014"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$0.014\ \text{atm}$"
@@ -686,14 +707,14 @@ they differ by just 1 in the least significant digit’s place
 >}}
 
 {{< fillin
-  question="Assume that the change in pressure of H₂S is small enough to be neglected in the following problem. Calculate the equilibrium pressures of all species in an equilibrium mixture that results from the decomposition of H₂S with an initial pressure of 0.824 atm. $\ce{2H2S(g) <=> 2H2(g) + S2(g)}$ $K_P$ = $2.2 \times 10^{-6}$. Enter the equilibrium pressure of S₂ in atmospheres."
+  question="Assume that the change in pressure of H₂S is small enough to be neglected in the following problem. Calculate the equilibrium pressures of all species in an equilibrium mixture that results from the decomposition of H₂S with an initial pressure of 0.824 atm. $\ce{2H2S(g) <=> 2H2(g) + S2(g)}$, with $K_P$ = $2.2 \times 10^{-6}$. Enter the equilibrium pressure of S₂ in atmospheres."
   answer="0.0072"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$0.0072\ \text{atm}$"
   hint="Set up an ICE table in partial pressures and make the assumption the stem states, as the example “Calculation of Equilibrium Concentrations Using an Algebra-Simplifying Assumption” does."
 >}}
 
-{{< selfcheck question="Assume that the change in pressure of H₂S is small enough to be neglected in the following problem. The H₂S decomposes from an initial pressure of 0.824 atm. $\ce{2H2S(g) <=> 2H2(g) + S2(g)}$ $K_P$ = $2.2 \times 10^{-6}$. Confirm that the change is small enough to be neglected." hint="Compare the change with the initial pressure, as the example “Calculation of Equilibrium Concentrations Using an Algebra-Simplifying Assumption” does." >}}
+{{< selfcheck question="Assume that the change in pressure of H₂S is small enough to be neglected in the following problem. The H₂S decomposes from an initial pressure of 0.824 atm. $\ce{2H2S(g) <=> 2H2(g) + S2(g)}$, with $K_P$ = $2.2 \times 10^{-6}$. Confirm that the change is small enough to be neglected." hint="Compare the change with the initial pressure, as the example “Calculation of Equilibrium Concentrations Using an Algebra-Simplifying Assumption” does." >}}
 The assumption that $2x$ is negligibly small compared to 0.824 is confirmed by comparing the initial pressure of the H₂S to its pressure at equilibrium (0.824 atm versus 0.810 atm, a difference of less than 2%).
 ===CHECKS===
 the assumption that 2x is negligibly small compared to 0.824
@@ -704,15 +725,15 @@ is confirmed by comparing the initial pressure of the H₂S to its pressure at e
 *Source note:* the source’s answer calls these pressures concentrations.
 
 {{< fillin
-  question="What are the concentrations of PCl₅, PCl₃, and Cl₂ in an equilibrium mixture produced by the decomposition of a sample of pure PCl₅ with [PCl₅] = 2.00 *M*? $\ce{PCl5(g) <=> PCl3(g) + Cl2(g)}$ $K_c$ = 0.0211. Enter the equilibrium concentration of PCl₅ in mol/L."
+  question="What are the concentrations of PCl₅, PCl₃, and Cl₂ in an equilibrium mixture produced by the decomposition of a sample of pure PCl₅ with [PCl₅] = 2.00 *M*? $\ce{PCl5(g) <=> PCl3(g) + Cl2(g)}$, with $K_c$ = 0.0211. Enter the equilibrium concentration of PCl₅ in mol/L."
   answer="1.80"
-  answerForm="sig-figs:3 last-digit:0"
+  answerForm="sig-figs:3 last-digit:1"
   answerDisplay="$1.80\ \text{mol/L}$"
   hint="Set up an ICE table and solve for the change with the quadratic formula (Appendix B), as the example “Calculation of Equilibrium Concentrations” does."
 >}}
 
 {{< fillin
-  question="What are the concentrations of PCl₅, PCl₃, and Cl₂ in an equilibrium mixture produced by the decomposition of a sample of pure PCl₅ with [PCl₅] = 2.00 *M*? $\ce{PCl5(g) <=> PCl3(g) + Cl2(g)}$ $K_c$ = 0.0211. Enter the equilibrium concentration of PCl₃ in mol/L."
+  question="What are the concentrations of PCl₅, PCl₃, and Cl₂ in an equilibrium mixture produced by the decomposition of a sample of pure PCl₅ with [PCl₅] = 2.00 *M*? $\ce{PCl5(g) <=> PCl3(g) + Cl2(g)}$, with $K_c$ = 0.0211. Enter the equilibrium concentration of PCl₃ in mol/L."
   answer="0.195"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$0.195\ \text{mol/L}$"
@@ -720,7 +741,7 @@ is confirmed by comparing the initial pressure of the H₂S to its pressure at e
 >}}
 
 {{< fillin
-  question="What are the concentrations of PCl₅, PCl₃, and Cl₂ in an equilibrium mixture produced by the decomposition of a sample of pure PCl₅ with [PCl₅] = 2.00 *M*? $\ce{PCl5(g) <=> PCl3(g) + Cl2(g)}$ $K_c$ = 0.0211. Enter the equilibrium concentration of Cl₂ in mol/L."
+  question="What are the concentrations of PCl₅, PCl₃, and Cl₂ in an equilibrium mixture produced by the decomposition of a sample of pure PCl₅ with [PCl₅] = 2.00 *M*? $\ce{PCl5(g) <=> PCl3(g) + Cl2(g)}$, with $K_c$ = 0.0211. Enter the equilibrium concentration of Cl₂ in mol/L."
   answer="0.195"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$0.195\ \text{mol/L}$"
@@ -730,7 +751,7 @@ is confirmed by comparing the initial pressure of the H₂S to its pressure at e
 #### More missing equilibrium concentrations or pressures
 
 {{< fillin
-  question="Calculate the number of grams of HI that are at equilibrium with 1.25 mol of H₂ and 63.5 g of iodine at 448 °C. $\ce{H2 + I2 <=> 2HI}$ $K_c$ = 50.2 at 448 °C."
+  question="Calculate the number of grams of HI that are at equilibrium with 1.25 mol of H₂ and 63.5 g of iodine at 448 °C. $\ce{H2 + I2 <=> 2HI}$, with $K_c$ = 50.2 at 448 °C."
   answer="507"
   answerForm="sig-figs:3 last-digit:1"
   answerDisplay="$507\ \text{g}$"
@@ -802,4 +823,4 @@ the total amount of CO and CO₂ (0.53 mol before, 0.90 mol after) cannot grow w
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 13.4: Equilibrium Calculations](https://openstax.org/books/chemistry-2e/pages/13-4-equilibrium-calculations) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the four ICE tables, which the source prints as images, transcribed as Markdown tables with one column per species, and the images dropped; the reference to “earlier in this chapter” followed by the section meant, Section 13.2 Equilibrium Constants, linked to its page; the reference to the numbered example replaced by its title and Section 13.2 Equilibrium Constants, linked to its page, each reference to another section of this book linked to that section’s page, and the words “the chapter on kinetics” followed by Section 12.1 Chemical Reaction Rates, linked to its page; the reference to Appendix B linked to its page in this book; the source’s equations typeset as KaTeX math and its reactions as chemical equations, the steps of each calculation aligned, the comma after the reaction of the example “Calculation of a Missing Equilibrium Concentration” set outside the math, and the constant the source writes with a capital C in the first expression of the example “Calculation of an Equilibrium Constant” written $K_c$, as the source writes it elsewhere; the steps of the example “Calculation of Equilibrium Concentrations” numbered; in that example, the square root and the root of the quadratic printed with their carried digits, and the equilibrium concentration of PCl₅, which the source works from a rounded root, corrected in the result and in the check, with Source notes; in the example “Calculation of Equilibrium Concentrations Using an Algebra-Simplifying Assumption”, the three-figure root, which the source misrounds, corrected, and the product under the approximation printed with its carried digits, with a Source note; the worked examples set as prose, each followed by its Check Your Learning as interactive items, the printed answers serving as their keys rather than appearing as text: the relative-changes Check Your Learning, its lead-in restated in the singular for one reaction, as a table of each reaction’s changes followed by 3 fill-ins, each with a sentence added giving the change the source prints and the sentence “Enter the change for … in terms of $x$.”, and a self-check for the reaction with no change given, whose model answer opens with added sentences saying what a right row gives, then the label “Sample answer:” and the source’s answer; the equilibrium-constant Check Your Learning as a fill-in, with the sentence “Enter the value of $K_c$.” added; the missing-concentration Check Your Learning as a fill-in; the two Check Your Learning of the example “Calculation of Equilibrium Concentrations” as 4 and 3 fill-ins, and that of the algebra-simplifying example as 3 fill-ins, each with a sentence added naming the concentration it asks; the three keys of the hydrogen–iodine Check Your Learning, which the source works from a rounded root, corrected, with a Source note; the end-of-section exercises adapted into the interactive Practice block, with the 20 exercises the source keys carried as 46 items: 36 fill-ins — the twelve changes of the partial-ICE-table exercise, each part shown as a table of its changes, its lead-in restated in the singular, each with a sentence added giving the change the source prints and the sentence “Enter the change for … in terms of $x$.”, the change of oxygen pressure of the ammonia–nitrogen dioxide exercise, the four constants calculated from equilibrium amounts and pressures, the four missing concentrations and pressures, the eight concentrations and pressures of the two exercises that assume a negligible change and of the phosphorus pentachloride exercise, the two masses, the two amounts of CO₂, and the three pressures of the N₂O₃ exercise, each fill-in whose part asks several quantities with a sentence added naming the one it asks; 2 expression text-recall items, for the general reaction, its stem without the value of the constant, which the expression does not need, and with the sentence “Write it as Kc.” added, and for the ammonia–nitrogen dioxide reaction, in both the constant written as Kc without a subscript; and 8 self-checks carrying the source solutions to the nickel exercise, to two parts of the ammonia–nitrogen dioxide exercise, to the second part of the general-reaction exercise, whose model answer opens with an added sentence saying what each right set gives, then the label “Sample answer:” and the source’s two sets, to the exercise on checking a student’s work, to the two confirmations of a negligible change, and to the second part of the CO₂ exercise as model answers, with rubric checkpoints copied from them, capitals and periods added; the stems of the two confirmations of a negligible change given the data of the part before them; the reference in the nickel exercise to the part of the earlier exercise replaced by “the exercise above” and that part’s reaction; in the CO₂ exercise, the second part asked as a fill-in for the amount, its stem ending at the part’s first question, and a self-check after it with the part whole, the reference to the earlier part named by its position, and its model answer completed with sentences comparing the two amounts and saying whether the second follows from the changes described, which the source’s answer leaves out, with a Source note; the amounts this exercise gives for its two equilibrium mixtures do not agree with each other, and its stems are kept as printed; a parenthesis naming Appendix D, linked to its page, added for the gas constant to the stems of the N₂O₃ exercise, the source linking nothing there, and in the stem of the N₂O₃ pressure, whose key moves in its last figure between 298 K and 298.15 K, the sentence “Take 25 °C as 298.15 K.” added before it in the same parenthesis; in the sodium sulfate exercise, the formula the source prints as “NaSO₄” printed as Na₂SO₄, and the dash in “10-hydrate” printed as a hyphen; a closing period added to the stem of the exercise on checking a student’s work; in the model answer of the confirmation for H₂S, the pressures the source calls concentrations called pressures, with a Source note; a Source note added after the statement of the example “Calculation of a Missing Equilibrium Concentration” saying that air at 1 atm and 2000 °C would hold its nitrogen and oxygen at lower concentrations than the example gives, the example kept; a sentence added after each stem that leaves it open, saying which quantity to enter and, where the stem names none, in what unit; the stem of the missing-concentration Check Your Learning prints the constant that the first equilibrium-constant exercise of the Practice asks for, and the stem of the first Check Your Learning of the example “Calculation of Equilibrium Concentrations” prints the constant that the equilibrium-constant Check Your Learning asks for, and both remain as the source prints them; and the 20 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 13.4: Equilibrium Calculations](https://openstax.org/books/chemistry-2e/pages/13-4-equilibrium-calculations) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the four ICE tables, which the source prints as images, transcribed as Markdown tables with one column per species, and the images dropped; the reference to “earlier in this chapter” followed by the section meant, Section 13.2 Equilibrium Constants, linked to its page; the reference to the numbered example replaced by its title and Section 13.2 Equilibrium Constants, linked to its page, each reference to another section of this book linked to that section’s page, and the words “the chapter on kinetics” followed by Section 12.1 Chemical Reaction Rates, linked to its page; the reference to Appendix B linked to its page in this book; the source’s equations typeset as KaTeX math and its reactions as chemical equations, the steps of each calculation aligned, the comma after the reaction of the example “Calculation of a Missing Equilibrium Concentration” set outside the math, and the constant the source writes with a capital C in the first expression of the example “Calculation of an Equilibrium Constant” written $K_c$, as the source writes it elsewhere; the words “solicit”, “concentrations terms”, and “equilibrium constants” (for the one constant of the example “Calculation of an Equilibrium Constant”) corrected to “elicit”, “concentration terms”, and “equilibrium constant”, and a comma added after “Because only the reactant is present initially”; in the example “Calculation of an Equilibrium Constant”, the species whose equilibrium concentration is given, which the source calls the product, named as a reactant, with a Source note; the steps of the example “Calculation of Equilibrium Concentrations” numbered; in that example, the square root and the root of the quadratic printed with their carried digits, and the equilibrium concentration of PCl₅, which the source works from a rounded root, corrected in the result and in the check, with Source notes; in the example “Calculation of Equilibrium Concentrations Using an Algebra-Simplifying Assumption”, the three-figure root, which the source misrounds, corrected, and the product under the approximation printed with its carried digits, with a Source note; the worked examples set as prose, each followed by its Check Your Learning as interactive items, the printed answers serving as their keys rather than appearing as text: the relative-changes Check Your Learning, its lead-in restated in the singular for one reaction, as a table of each reaction’s changes followed by 3 fill-ins, each with a sentence added giving the change the source prints and the sentence “Enter the change for … in terms of $x$.”, and a self-check for the reaction with no change given, whose model answer opens with added sentences saying what a right row gives, then the label “Sample answer:” and the source’s answer; the equilibrium-constant Check Your Learning as a fill-in, with the sentence “Enter the value of $K_c$.” added; the missing-concentration Check Your Learning as a fill-in; the two Check Your Learning of the example “Calculation of Equilibrium Concentrations” as 4 and 3 fill-ins, and that of the algebra-simplifying example as 3 fill-ins, each with a sentence added naming the concentration it asks; the three keys of the hydrogen–iodine Check Your Learning, which the source works from a rounded root, corrected, with a Source note; the end-of-section exercises adapted into the interactive Practice block, with the 20 exercises the source keys carried as 46 items: 36 fill-ins — the twelve changes of the partial-ICE-table exercise, each part shown as a table of its changes, its lead-in restated in the singular, each with a sentence added giving the change the source prints and the sentence “Enter the change for … in terms of $x$.”, the change of oxygen pressure of the ammonia–nitrogen dioxide exercise, the four constants calculated from equilibrium amounts and pressures, the four missing concentrations and pressures, the eight concentrations and pressures of the two exercises that assume a negligible change and of the phosphorus pentachloride exercise, the two masses, the two amounts of CO₂, and the three pressures of the N₂O₃ exercise, each fill-in whose part asks several quantities with a sentence added naming the one it asks; 2 expression text-recall items, for the general reaction, its stem without the value of the constant, which the expression does not need, and with the sentence “Write it as Kc.” added, and for the ammonia–nitrogen dioxide reaction, in both the constant written as Kc without a subscript; and 8 self-checks carrying the source solutions to the nickel exercise, to two parts of the ammonia–nitrogen dioxide exercise, to the second part of the general-reaction exercise, whose model answer opens with an added sentence saying what each right set gives, then the label “Sample answer:” and the source’s two sets, to the exercise on checking a student’s work, to the two confirmations of a negligible change, and to the second part of the CO₂ exercise as model answers, with rubric checkpoints copied from them, capitals and periods added; in the N₂O₄ exercise, the state labels of the equation, which mark dissolved species as gases, left out, with a Source note; a sentence saying which questions it serves set above each table of changes; the word “with” added before a constant that follows its reaction in a stem; the stems of the two confirmations of a negligible change given the data of the part before them; the reference in the nickel exercise to the part of the earlier exercise replaced by “the exercise above” and that part’s reaction; in the CO₂ exercise, the second part asked as a fill-in for the amount, its stem ending at the part’s first question, and a self-check after it with the part whole, the reference to the earlier part named by its position, and its model answer completed with sentences comparing the two amounts and saying whether the second follows from the changes described, which the source’s answer leaves out, with a Source note; the amounts this exercise gives for its two equilibrium mixtures do not agree with each other, and its stems are kept as printed; a parenthesis naming Appendix D, linked to its page, added for the gas constant to the stems of the N₂O₃ exercise, the source linking nothing there, and in the stem of the N₂O₃ pressure, whose key moves in its last figure between 298 K and 298.15 K, the sentence “Take 25 °C as 298.15 K.” added before it in the same parenthesis; in the sodium sulfate exercise, the formula the source prints as “NaSO₄” printed as Na₂SO₄, and the dash in “10-hydrate” printed as a hyphen; a closing period added to the stem of the exercise on checking a student’s work; in the model answer of the confirmation for H₂S, the pressures the source calls concentrations called pressures, with a Source note; a Source note added after the statement of the example “Calculation of a Missing Equilibrium Concentration” saying that air at 1 atm and 2000 °C would hold its nitrogen and oxygen at lower concentrations than the example gives, the example kept; a sentence added after each stem that leaves it open, saying which quantity to enter and, where the stem names none, in what unit, for three changes with the sentence “Give the coefficient exactly, not as a rounded decimal.”, for the change of oxygen pressure that its size is asked, and for the NO₂ concentration its number of significant figures; the stem of the missing-concentration Check Your Learning prints the constant that the first equilibrium-constant exercise of the Practice asks for, and the stem of the first Check Your Learning of the example “Calculation of Equilibrium Concentrations” prints the constant that the equilibrium-constant Check Your Learning asks for, and both remain as the source prints them; and the 20 exercises the source prints no answer for are omitted.</small>

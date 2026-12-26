@@ -12,7 +12,7 @@ weight: 6
 **By the end of this section, you will be able to:**
 
 - Describe the composition and function of acid–base buffers
-- Calculate the pH of a buffer before and after the addition of added acid or base
+- Calculate the pH of a buffer before and after the addition of acid or base
 {{< /callout >}}
 
 A solution containing appreciable amounts of a weak conjugate acid-base pair is called a buffer solution, or a **buffer**. Buffer solutions resist a change in pH when small amounts of a strong acid or a strong base are added (shown in the figure below). A solution of acetic acid and sodium acetate (CH₃COOH + CH₃COONa) is an example of a buffer that consists of a weak acid and its salt. An example of a buffer that consists of a weak base and its salt is a solution of ammonia and ammonium chloride (NH₃(*aq*) + NH₄Cl(*aq*)).
@@ -39,7 +39,7 @@ Buffering action in a mixture of acetic acid and acetate salt.
 
 (b) Calculate the pH after 1.0 mL of 0.10 *M* NaOH is added to 100 mL of this buffer.
 
-(c) For comparison, calculate the pH after 1.0 mL of 0.10 *M* NaOH is added to 100 mL of a solution of an unbuffered solution with a pH of 4.74.
+(c) For comparison, calculate the pH after 1.0 mL of 0.10 *M* NaOH is added to 100 mL of an unbuffered solution with a pH of 4.74.
 
 **Solution.**
 
@@ -78,7 +78,7 @@ The amount of acetic acid remaining after some is neutralized by the added base 
 
 $$(1.0 \times 10^{-2}) - (0.01 \times 10^{-2}) = 0.99 \times 10^{-2}\ \text{mol}\ \ce{CH3CO2H}$$
 
-The newly formed acetate ion, along with the initially present acetate, gives a final acetate concentration of
+The newly formed acetate ion, along with the initially present acetate, gives a final amount of acetate of
 
 $$(1.0 \times 10^{-2}) + (0.01 \times 10^{-2}) = 1.01 \times 10^{-2}\ \text{mol}\ \ce{NaCH3CO2}$$
 
@@ -89,9 +89,9 @@ $$\begin{aligned}
 [\ce{NaCH3CO2}] &= \frac{1.01 \times 10^{-2}\ \text{mol}}{0.101\ \text{L}} = 0.100\ M
 \end{aligned}$$
 
-Using these concentrations, the pH of the solution may be computed as in part (a) above, yielding $\text{pH}$ = 4.75 (only slightly different from that prior to adding the strong base).
+Using these concentrations, the pH of the solution may be computed as in part (a) above, yielding pH = 4.75 (only slightly different from that prior to adding the strong base).
 
-(c) For comparison, calculate the pH after 1.0 mL of 0.10 *M* NaOH is added to 100 mL of a solution of an unbuffered solution with a pH of 4.74.
+(c) For comparison, calculate the pH after 1.0 mL of 0.10 *M* NaOH is added to 100 mL of an unbuffered solution with a pH of 4.74.
 
 The amount of hydronium ion initially present in the solution is
 
@@ -136,14 +136,14 @@ Moles of H₃O⁺ added by addition of 1.0 mL of 0.10 *M* HCl: $0.10\ \text{mole
 
 $$\begin{aligned}
 \text{pH} &= -\log[\ce{H3O+}] = -\log\left(\frac{\text{total moles}\ \ce{H3O+}}{\text{total volume}}\right) \\[6pt]
-&= -\log\left(\frac{1.0 \times 10^{-4}\ \text{mol} + 1.8 \times 10^{-6}\ \text{mol}}{101\ \text{mL}\left(\frac{1\ \text{L}}{1{,}000\ \text{mL}}\right)}\right) \\[6pt]
+&= -\log\left(\frac{1.0 \times 10^{-4}\ \text{mol} + 1.8 \times 10^{-6}\ \text{mol}}{101\ \text{mL} \times (1\ \text{L}/1{,}000\ \text{mL})}\right) \\[6pt]
 &= 3.00
 \end{aligned}$$
 ===CHECKS===
-pH = −log[H₃O⁺] = −log[1.8 × 10⁻⁵] = 4.74
-1.8 × 10⁻⁵ moles/L × 0.100 L = 1.8 × 10⁻⁶
+initial pH of 1.8 × 10⁻⁵ M HCl; pH = −log[H₃O⁺] = −log[1.8 × 10⁻⁵] = 4.74
+moles of H₃O⁺ in 100 mL 1.8 × 10⁻⁵ M HCl; 1.8 × 10⁻⁵ moles/L × 0.100 L = 1.8 × 10⁻⁶
 0.10 moles/L × 0.0010 L = 1.0 × 10⁻⁴ moles
-1.0 × 10⁻⁴ mol + 1.8 × 10⁻⁶ mol
+−log((1.0 × 10⁻⁴ mol + 1.8 × 10⁻⁶ mol)/(101 mL × (1 L/1,000 mL))) = 3.00
 {{< /selfcheck >}}
 
 ## Buffer Capacity
@@ -151,7 +151,7 @@ pH = −log[H₃O⁺] = −log[1.8 × 10⁻⁵] = 4.74
 Buffer solutions do not have an unlimited capacity to keep the pH relatively constant (shown in the figure below). Instead, the ability of a buffer solution to resist changes in pH relies on the presence of appreciable amounts of its conjugate weak acid-base pair. When enough strong acid or base is added to substantially lower the concentration of either member of the buffer pair, the buffering action within the solution is compromised.
 
 {{< mediafigure src="chemistry/CNX_Chem_14_06_exhaust" kind="photo" alt="Three photographs side by side, each of a handheld Vernier LabQuest meter beside a beaker in which its pH probe stands. Left to right, the meters read pH 8.00, 7.66, and 1.53; the liquid is yellow in the first two beakers and red in the third." >}}
-The indicator color (methyl orange) shows that a small amount of acid added to a buffered solution of pH 8 (beaker on the left) has little effect on the buffered system (middle beaker). However, a large amount of acid exhausts the buffering capacity of the solution and the pH changes dramatically (beaker on the right). (credit: modification of work by Mark Ott)
+The indicator color (methyl orange) shows that a small amount of acid added to a buffered solution of pH 8 (beaker on the left, reading 8.00) has little effect on the buffered system (middle beaker, reading 7.66). However, a large amount of acid exhausts the buffering capacity of the solution and the pH changes dramatically (beaker on the right, reading 1.53). (credit: modification of work by Mark Ott)
 {{< /mediafigure >}}
 
 The **buffer capacity** is the amount of acid or base that can be added to a given volume of a buffer solution before the pH changes significantly, usually by one unit. Buffer capacity depends on the amounts of the weak acid and its conjugate base that are in a buffer mixture. For example, 1 L of a solution that is 1.0 *M* in acetic acid and 1.0 *M* in sodium acetate has a greater buffer capacity than 1 L of a solution that is 0.10 *M* in acetic acid and 0.10 *M* in sodium acetate even though both solutions have the same pH. The first solution has more buffer capacity because it contains more acetic acid and acetate ion.
@@ -176,9 +176,9 @@ An added hydroxide ion is removed by the reaction:
 
 $$\ce{OH-(aq) + H2CO3(aq) -> HCO3-(aq) + H2O(l)}$$
 
-The added strong acid or base is thus effectively converted to the much weaker acid or base of the buffer pair (H₃O⁺ is converted to H₂CO₃ and OH⁻ is converted to HCO₃⁻). The pH of human blood thus remains very near 7.35, a value set by this buffer pair’s $\text{p}K_\text{a}$ and the ratio of the pair’s concentrations. Normal variations in blood pH are usually less than 0.1, and pH changes of 0.4 or greater are likely to be fatal.
+The added strong acid or base is thus effectively converted to the much weaker acid or base of the buffer pair (H₃O⁺ is converted to H₂CO₃ and OH⁻ is converted to HCO₃⁻). The pH of human blood thus remains very near 7.4, a value set by this buffer pair’s $\text{p}K_\text{a}$ and the ratio of the pair’s concentrations. Normal variations in blood pH are usually less than 0.1, and pH changes of 0.4 or greater are likely to be fatal.
 
-*Source note:* the source calls 7.35 the buffer pair’s $\text{p}K_\text{a}$. It is a pH of blood: the $\text{p}K_\text{a}$ of this pair in blood is about 6.1 (Occhipinti and Boron, *International Journal of Molecular Sciences*, 2019, [doi:10.3390/ijms20153841](https://doi.org/10.3390/ijms20153841)), and the pH is set by that $\text{p}K_\text{a}$ together with the ratio of the bicarbonate ion to carbonic acid.
+*Source note:* the source prints 7.35 here and calls it the buffer pair’s $\text{p}K_\text{a}$. The normal pH of blood is about 7.4, as the box on blood below says; the $\text{p}K_\text{a}$ of this pair in blood is about 6.1 (Occhipinti and Boron, *International Journal of Molecular Sciences*, 2019, [doi:10.3390/ijms20153841](https://doi.org/10.3390/ijms20153841)), and the pH is set by that $\text{p}K_\text{a}$ together with the ratio of the bicarbonate ion to carbonic acid.
 
 ## The Henderson-Hasselbalch Equation
 
@@ -203,7 +203,9 @@ where $\text{p}K_\text{a}$ is the negative of the logarithm of the ionization co
 {{< callout type="info" >}}
 **Portrait of a Chemist.** *Lawrence Joseph Henderson and Karl Albert Hasselbalch.*
 
-Lawrence Joseph Henderson (1878–1942) was an American physician, biochemist and physiologist, to name only a few of his many pursuits. He obtained a medical degree from Harvard and then spent 2 years studying in Strasbourg, then a part of Germany, before returning to take a lecturer position at Harvard. He eventually became a professor at Harvard and worked there his entire life. He discovered that the acid-base balance in human blood is regulated by a buffer system formed by the dissolved carbon dioxide in blood. He wrote an equation in 1908 to describe the carbonic acid-carbonate buffer system in blood. Henderson was broadly knowledgeable; in addition to his important research on the physiology of blood, he also wrote on the adaptations of organisms and their fit with their environments, on sociology and on university education. He also founded the Fatigue Laboratory, at the Harvard Business School, which examined human physiology with specific focus on work in industry, exercise, and nutrition.
+Lawrence Joseph Henderson (1878–1942) was an American physician, biochemist and physiologist, to name only a few of his many pursuits. He obtained a medical degree from Harvard and then spent 2 years studying in Strasbourg, then a part of Germany, before returning to take a lecturer position at Harvard. He eventually became a professor at Harvard and worked there his entire life. He discovered that the acid-base balance in human blood is regulated by a buffer system formed by the dissolved carbon dioxide in blood. He wrote an equation in 1908 to describe the carbonic acid-bicarbonate buffer system in blood. Henderson was broadly knowledgeable; in addition to his important research on the physiology of blood, he also wrote on the adaptations of organisms and their fit with their environments, on sociology and on university education. He also founded the Fatigue Laboratory, at the Harvard Business School, which examined human physiology with specific focus on work in industry, exercise, and nutrition.
+
+*Source note:* the source writes “carbonic acid-carbonate buffer system”. The conjugate base of carbonic acid is the bicarbonate ion, HCO₃⁻, which is printed here and in the box on blood below.
 
 Karl Albert Hasselbalch (1874–1962), a Danish physician and chemist, shared authorship in a paper with Christian Bohr in 1904 that described the Bohr effect, which showed that the ability of hemoglobin in the blood to bind with oxygen was inversely related to the acidity of the blood and the concentration of carbon dioxide. The pH scale was introduced in 1909 by another Dane, Sørensen, and in 1912, Hasselbalch published measurements of the pH of blood. In 1916, Hasselbalch expressed Henderson’s equation in logarithmic terms, consistent with the logarithmic scale of pH, and thus the Henderson-Hasselbalch equation was born.
 {{< /callout >}}
@@ -211,11 +213,16 @@ Karl Albert Hasselbalch (1874–1962), a Danish physician and chemist, shared au
 {{< callout type="info" >}}
 **How Sciences Interconnect.** *Medicine: The Buffer System in Blood.*
 
-The normal pH of human blood is about 7.4. The carbonate buffer system in the blood uses the following equilibrium reaction:
+The normal pH of human blood is about 7.4. The bicarbonate buffer system in the blood uses the following equilibrium reaction:
 
-$$\ce{CO2(g) + 2H2O(l) <=> H2CO3(aq) <=> HCO3-(aq) + H3O+(aq)}$$
+$$\begin{aligned}
+&\ce{CO2(g) + 2H2O(l) <=> H2CO3(aq) + H2O(l)} \\
+&\qquad \ce{<=> HCO3-(aq) + H3O+(aq)}
+\end{aligned}$$
 
-The concentration of carbonic acid, H₂CO₃ is approximately 0.0012 *M*, and the concentration of the hydrogen carbonate ion, HCO₃⁻, is around 0.024 *M*. Using the Henderson-Hasselbalch equation and the $\text{p}K_\text{a}$ of carbonic acid at body temperature, we can calculate the pH of blood:
+*Source note:* the source leaves H₂O(*l*) out of the middle stage, which does not balance without it.
+
+The concentration of carbonic acid, H₂CO₃, is approximately 0.0012 *M*, and the concentration of the hydrogen carbonate ion, HCO₃⁻, is around 0.024 *M*. Using the Henderson-Hasselbalch equation and the $\text{p}K_\text{a}$ of carbonic acid at body temperature, we can calculate the pH of blood:
 
 $$\text{pH} = \text{p}K_\text{a} + \log\frac{[\text{base}]}{[\text{acid}]} = 6.1 + \log\frac{0.024}{0.0012} = 7.4$$
 
@@ -223,7 +230,7 @@ $$\text{pH} = \text{p}K_\text{a} + \log\frac{[\text{base}]}{[\text{acid}]} = 6.1
 
 The fact that the H₂CO₃ concentration is significantly lower than that of the HCO₃⁻ ion may seem unusual, but this imbalance is due to the fact that most of the by-products of our metabolism that enter our bloodstream are acidic. Therefore, there must be a larger proportion of base than acid, so that the capacity of the buffer will not be exceeded.
 
-Lactic acid is produced in our muscles when we exercise. As the lactic acid enters the bloodstream, it is neutralized by the HCO₃⁻ ion, producing H₂CO₃. An enzyme then accelerates the breakdown of the excess carbonic acid to carbon dioxide and water, which can be eliminated by breathing. In fact, in addition to the regulating effects of the carbonate buffering system on the pH of blood, the body uses breathing to regulate blood pH. If the pH of the blood decreases too far, an increase in breathing removes CO₂ from the blood through the lungs driving the equilibrium reaction such that [H₃O⁺] is lowered. If the blood is too alkaline, a lower breath rate increases CO₂ concentration in the blood, driving the equilibrium reaction the other way, increasing [H⁺] and restoring an appropriate pH.
+Lactic acid is produced in our muscles when we exercise. As the lactic acid enters the bloodstream, it is neutralized by the HCO₃⁻ ion, producing H₂CO₃. An enzyme then accelerates the breakdown of the excess carbonic acid to carbon dioxide and water, which can be eliminated by breathing. In fact, in addition to the regulating effects of the bicarbonate buffering system on the pH of blood, the body uses breathing to regulate blood pH. If the pH of the blood decreases too far, an increase in breathing removes CO₂ from the blood through the lungs driving the equilibrium reaction such that [H₃O⁺] is lowered. If the blood is too alkaline, a lower breath rate increases CO₂ concentration in the blood, driving the equilibrium reaction the other way, increasing [H⁺] and restoring an appropriate pH.
 {{< /callout >}}
 
 {{< callout type="info" >}}
@@ -240,7 +247,7 @@ View [information on the buffer system encountered in natural waters](http://ope
 
 - $\text{p}K_\text{a} = -\log K_\text{a}$
 - $\text{p}K_\text{b} = -\log K_\text{b}$
-- $\text{pH} = \text{p}K_\text{a} + \log\frac{[A^-]}{[HA]}$
+- $$\text{pH} = \text{p}K_\text{a} + \log\frac{[A^-]}{[HA]}$$
 
 ## Key terms
 
@@ -267,7 +274,7 @@ will react with CH₃CO₂⁻ and produce CH₃CO₂H
 {{< /selfcheck >}}
 
 {{< selfcheck question="What is the effect on the concentration of acetic acid, hydronium ion, and acetate ion when the following is added to an acidic buffer solution of equal concentrations of acetic acid and sodium acetate: KCH₃CO₂." hint="Ask which ions the added substance gives in solution, whether any of them reacts with hydronium ion or with a member of the buffer pair, and which way the acetic acid ionization equilibrium then responds." >}}
-The added KCH₃CO₂ will increase the concentration of [CH₃CO₂⁻] which will react with H₃O⁺ and produce CH₃CO₂H in the process. Thus, [H₃O⁺] decreases slightly and [CH₃CO₂H] increases.
+The added KCH₃CO₂ will increase the concentration of CH₃CO₂⁻, which will react with H₃O⁺ and produce CH₃CO₂H in the process. Thus, [H₃O⁺] decreases slightly and [CH₃CO₂H] increases.
 ===CHECKS===
 will react with H₃O⁺ and produce CH₃CO₂H
 [H₃O⁺] decreases slightly and [CH₃CO₂H] increases
@@ -281,7 +288,7 @@ will have no effect on the concentration of the ions
 {{< /selfcheck >}}
 
 {{< selfcheck question="What is the effect on the concentration of acetic acid, hydronium ion, and acetate ion when the following is added to an acidic buffer solution of equal concentrations of acetic acid and sodium acetate: KOH." hint="Ask which ions the added substance gives in solution, whether any of them reacts with hydronium ion or with a member of the buffer pair, and which way the acetic acid ionization equilibrium then responds." >}}
-The added KOH will produce OH⁻ ions, which will react with the H₃O⁺, thus reducing [H₃O⁺]. Some additional CH₃CO₂H will dissociate, producing [CH₃CO₂⁻] ions in the process. Thus, [CH₃CO₂H] decreases slightly and [CH₃CO₂⁻] increases.
+The added KOH will produce OH⁻ ions, which will react with the H₃O⁺, thus reducing [H₃O⁺]. Some additional CH₃CO₂H will dissociate, producing CH₃CO₂⁻ ions in the process. Thus, [CH₃CO₂H] decreases slightly and [CH₃CO₂⁻] increases.
 ===CHECKS===
 will produce OH⁻ ions, which will react with the H₃O⁺, thus reducing [H₃O⁺]
 some additional CH₃CO₂H will dissociate
@@ -289,7 +296,7 @@ some additional CH₃CO₂H will dissociate
 {{< /selfcheck >}}
 
 {{< selfcheck question="What is the effect on the concentration of acetic acid, hydronium ion, and acetate ion when the following is added to an acidic buffer solution of equal concentrations of acetic acid and sodium acetate: CH₃CO₂H." hint="Ask which ions the added substance gives in solution, whether any of them reacts with hydronium ion or with a member of the buffer pair, and which way the acetic acid ionization equilibrium then responds." >}}
-The added CH₃CO₂H will increase its concentration, causing more of it to dissociate and producing more [CH₃CO₂⁻] and H₃O⁺ in the process. Thus, [H₃O⁺] increases slightly and [CH₃CO₂⁻] increases.
+The added CH₃CO₂H will increase its concentration, causing more of it to dissociate and producing more CH₃CO₂⁻ and H₃O⁺ in the process. Thus, [H₃O⁺] increases slightly and [CH₃CO₂⁻] increases.
 ===CHECKS===
 causing more of it to dissociate
 [H₃O⁺] increases slightly and [CH₃CO₂⁻] increases
@@ -311,10 +318,10 @@ weak acids and their salts
 weak bases and their salts
 {{< /multiplechoice >}}
 
-### Calculate the pH of a buffer before and after the addition of added acid or base
+### Calculate the pH of a buffer before and after the addition of acid or base
 
 {{< fillin
-  question="What is [H₃O⁺] in a solution of 0.25 *M* CH₃CO₂H and 0.030 *M* NaCH₃CO₂? $\ce{CH3CO2H(aq) + H2O(l) <=> H3O+(aq) + CH3CO2-(aq)}$ $K_\text{a}$ = $1.8 \times 10^{-5}$. Enter the hydronium ion concentration in mol/L."
+  question="What is [H₃O⁺] in a solution of 0.25 *M* CH₃CO₂H and 0.030 *M* NaCH₃CO₂? $\ce{CH3CO2H(aq) + H2O(l) <=> H3O+(aq) + CH3CO2-(aq)}$, with $K_\text{a}$ = $1.8 \times 10^{-5}$. Enter the hydronium ion concentration in mol/L."
   answer="1.5\times10^{-4}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$1.5 \times 10^{-4}\ \text{mol/L}$"
@@ -322,7 +329,7 @@ weak bases and their salts
 >}}
 
 {{< fillin
-  question="What is [OH⁻] in a solution of 0.125 *M* CH₃NH₂ and 0.130 *M* CH₃NH₃Cl? $\ce{CH3NH2(aq) + H2O(l) <=> CH3NH3+(aq) + OH-(aq)}$ $K_\text{b}$ = $4.4 \times 10^{-4}$. Enter the hydroxide ion concentration in mol/L."
+  question="What is [OH⁻] in a solution of 0.125 *M* CH₃NH₂ and 0.130 *M* CH₃NH₃Cl? $\ce{CH3NH2(aq) + H2O(l) <=> CH3NH3+(aq) + OH-(aq)}$, with $K_\text{b}$ = $4.4 \times 10^{-4}$. Enter the hydroxide ion concentration in mol/L."
   answer="4.2\times10^{-4}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$4.2 \times 10^{-4}\ \text{mol/L}$"
@@ -374,4 +381,4 @@ basic
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 14.6: Buffers](https://openstax.org/books/chemistry-2e/pages/14-6-buffers) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the four figures re-encoded as WebP, the bar chart of buffering action and the graph of pH against added base marked as diagrams, and every alt text written from the image (among other differences, the source alt of the beaker photographs calls the unbuffered solution “bright orange” where it is red, the source alt of the bar chart calls its dashed line dotted, and the source alt of the graph marks the pH axis at every unit from 0 where it is marked only at 0 and from 4 to 11); the ICE table of the worked example, printed as an image, transcribed as a Markdown table and the image dropped; the source’s equations typeset as KaTeX math, unit cancellation set with a diagonal strike, quantity symbols, pK values, and each concentration given a value set as math, and the unnamed species HA and A⁻ of the Henderson-Hasselbalch derivation set in italics; cross-references to the figures written as “shown in the figure below” and “the figure below”; the three feature boxes set as callouts and the three key equations listed as inline math; the worked example’s statement of its second part, which drops the unit of the base’s concentration, printed with it, as the solution restates it; the example’s line for the initial amount of acetic acid printed with the buffer’s stated concentration and the amount it gives, where the source prints a third figure, with a Source note; and its last pH line, which the source prints with a doubled minus sign, written with a plus sign before the logarithm; “little affect” in the caption of the pH-meter photographs corrected to “little effect”; the Henderson-Hasselbalch line of the box on the buffer system in blood corrected to the constant for blood at body temperature and the result that constant gives, which agrees with the box’s own normal pH, with a Source note citing the constant’s source; the sentence on blood that calls 7.35 the buffer pair’s pK value corrected to call it the pH that the pair’s pK value and concentration ratio set, with a Source note; the worked example’s intermediate values printed with the digits that are carried, with a Source note; the Link to Learning’s link extended from the word “information” over the source’s following words that describe its destination; the worked example followed by its Check Your Learning as a self-check carrying the source’s answer as its model answer, its lines kept as paragraphs and its last equation set as aligned rows, with rubric checkpoints; the 7 end-of-section exercises the source keys adapted into the interactive Practice block as 13 items, 6 fill-ins, 1 multiple-choice item, and 6 self-checks carrying the source solution as their model answer with rubric checkpoints, periods added where a model answer ends without one; the lead-in of the exercise on additions to an acetate buffer restated in the singular for its one addition (“the following is added”); a sentence added after each fill-in stem saying what to enter and, for a concentration, its unit, whose answer display writes the unit as mol/L where the source’s answers print *M*; a parenthesis added to the stem of the ammonia buffer exercise linking Appendix I and to the stem of the sodium acetate exercise linking Appendix H, for the ionization constants those exercises need and do not print, the source linking nothing there, and the same parenthesis added after part (a) of the worked example, which uses acetic acid’s ionization constant without printing it; the bullet in the hydrate’s formula in the sodium acetate exercise set as a raised dot; the source’s key for the pH after hydrochloric acid is added to the acetate buffer corrected, with a Source note; the 8 exercises the source prints no answer for omitted; and, since no keyed exercise or Check Your Learning asks about the body’s second and third subsections, one text-recall item quoting the first Key-terms definition and one multiple-choice item on the second rule of thumb for selecting buffer mixtures, added in the first objective’s group.</small>
+<small>This section is adapted from [Chemistry 2e, Section 14.6: Buffers](https://openstax.org/books/chemistry-2e/pages/14-6-buffers) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the four figures re-encoded as WebP, the bar chart of buffering action and the graph of pH against added base marked as diagrams, and every alt text written from the image (among other differences, the source alt of the beaker photographs calls the unbuffered solution “bright orange” where it is red, the source alt of the bar chart calls its dashed line dotted, and the source alt of the graph marks the pH axis at every unit from 0 where it is marked only at 0 and from 4 to 11); the ICE table of the worked example, printed as an image, transcribed as a Markdown table and the image dropped; the source’s equations typeset as KaTeX math, unit cancellation set with a diagonal strike, quantity symbols, pK values, and each concentration given a value set as math, and the unnamed species HA and A⁻ of the Henderson-Hasselbalch derivation set in italics; cross-references to the figures written as “shown in the figure below” and “the figure below”; the three feature boxes set as callouts and the three key equations listed as math; the worked example’s statement of its second part, which drops the unit of the base’s concentration, printed with it, as the solution restates it; the example’s line for the initial amount of acetic acid printed with the buffer’s stated concentration and the amount it gives, where the source prints a third figure, with a Source note; and its last pH line, which the source prints with a doubled minus sign, written with a plus sign before the logarithm; “little affect” in the caption of the pH-meter photographs corrected to “little effect”; the Henderson-Hasselbalch line of the box on the buffer system in blood corrected to the constant for blood at body temperature and the result that constant gives, which agrees with the box’s own normal pH, with a Source note citing the constant’s source; the sentence on blood that prints 7.35 and calls it the buffer pair’s pK value corrected to print 7.4 and call it the pH that the pair’s pK value and concentration ratio set, with a Source note; the worked example’s intermediate values printed with the digits that are carried, with a Source note; the Link to Learning’s link extended from the word “information” over the source’s following words that describe its destination; the worked example followed by its Check Your Learning as a self-check carrying the source’s answer as its model answer, its lines kept as paragraphs and its last equation set as aligned rows, with rubric checkpoints; the 7 end-of-section exercises the source keys adapted into the interactive Practice block as 13 items, 6 fill-ins, 1 multiple-choice item, and 6 self-checks carrying the source solution as their model answer with rubric checkpoints, periods added where a model answer ends without one; the lead-in of the exercise on additions to an acetate buffer restated in the singular for its one addition (“the following is added”); a sentence added after each fill-in stem saying what to enter and, for a concentration, its unit, whose answer display writes the unit as mol/L where the source’s answers print *M*; a parenthesis added to the stem of the ammonia buffer exercise linking Appendix I and to the stem of the sodium acetate exercise linking Appendix H, for the ionization constants those exercises need and do not print, the source linking nothing there, and the same parenthesis added after part (a) of the worked example, which uses acetic acid’s ionization constant without printing it; the bullet in the hydrate’s formula in the sodium acetate exercise set as a raised dot; the source’s key for the pH after hydrochloric acid is added to the acetate buffer corrected, with a Source note; the 8 exercises the source prints no answer for omitted; and, since no keyed exercise or Check Your Learning asks about the body’s second and third subsections, one text-recall item quoting the first Key-terms definition and one multiple-choice item on the second rule of thumb for selecting buffer mixtures, added in the first objective’s group; “the addition of added acid or base” in the second objective printed “the addition of acid or base”, “a solution of an unbuffered solution” printed “an unbuffered solution”, and “a final acetate concentration” before an amount in moles printed “a final amount of acetate”; the meters’ readings added to the caption of their photographs; “carbonic acid-carbonate” and “carbonate buffer” corrected to name the bicarbonate ion, with a Source note, and the water missing from the middle stage of the blood equilibrium added, with a Source note, the reaction set in two rows; the comma missing after the formula of carbonic acid added; the concentration brackets removed from three acetate ions of the model answers that are named as ions, a comma added after the first; and “with” added between a reaction and its constant in two stems.</small>

@@ -115,7 +115,11 @@ test('compareMeasured grades value and figures together', async (t) => {
     ['0.6756', '0.674', 3, 1, 'incorrect', 'near'],            // rounds to 0.676
     ['0.6746', '0.674', 3, 0, 'incorrect', 'near'],            // rounds to 0.675, and none is allowed
     ['31.57', '31.6', 3, 0, 'form', 'too-many'],
-    ['31.65', '31.6', 3, 0, 'form', 'too-many'],       // half to even reaches the key
+    ['31.65', '31.6', 3, 0, 'form', 'tie'],            // half to even reaches the key, half up does not
+    ['175', '170', 2, 0, 'incorrect', 'tie'],          // 174.94 written to three figures
+    ['175', '170', 2, 1, 'form', 'too-many'],
+    ['174.9', '170', 2, 0, 'form', 'too-many'],
+    ['165', '170', 2, 0, 'form', 'too-many'],
     ['31.65', '31.7', 3, 0, 'form', 'too-many'],       // and half up reaches this one
     // too few figures: right as far as it goes, and only then
     ['0.67', '0.674', 3, 1, 'form', 'too-few'],

@@ -69,8 +69,21 @@ function markWideQuestionMath() {
   for (const math of wide) math.classList.add(WIDE);
 }
 
+// A table taller than the window that does not scroll sideways: its heading
+// row stays in view (custom.css). The class makes the table no scroller, so
+// every check takes it off first and measures the table as the theme sets it.
+const LONG = 'ap-table-long';
+function markLongTables() {
+  const tables = [...document.querySelectorAll('.content table')];
+  for (const table of tables) table.classList.remove(LONG);
+  const long = tables.filter((table) => table.tHead?.textContent.trim()
+    && table.clientHeight > window.innerHeight && table.scrollWidth <= table.clientWidth + 1);
+  for (const table of long) table.classList.add(LONG);
+}
+
 function markScrollable() {
   markWideQuestionMath();
+  markLongTables();
   for (const block of document.querySelectorAll(`${SELECTOR}, .content .${WIDE}`)) {
     const scrolls = block.scrollWidth > block.clientWidth + 1;
     if (scrolls) {

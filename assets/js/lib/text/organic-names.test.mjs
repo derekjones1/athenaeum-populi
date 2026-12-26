@@ -5,7 +5,7 @@
 // correct, either direction. Everything else about the name stays the key's.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { gradeText } from './check-text.mjs';
+import { SPACE_IN_NAME_MESSAGE, gradeText } from './check-text.mjs';
 import { isOrganicName, organicNameWritings } from './organic-names.mjs';
 
 const PAIRS = [
@@ -31,15 +31,20 @@ test('both locant placements are correct, either one the key', () => {
   }
 });
 
-test('another locant, a locant left out, cis/trans dropped or exchanged, a common name, a space inside the name: still wrong', () => {
+test('another locant, a locant left out, cis/trans dropped or exchanged, a common name: still wrong', () => {
   const wrong = [
     ['trans-2-butene', '2-butene'], ['trans-2-butene', 'but-2-ene'], ['trans-2-butene', 'cis-2-butene'], ['trans-2-butene', 'cis-but-2-ene'],
     ['4-methyl-1-pentene', '4-methylpent-2-ene'], ['4-methyl-1-pentene', '4-methylpentene'],
     ['2-propanol', 'propan-1-ol'], ['2-propanol', 'propanol'], ['2-propanol', 'isopropyl alcohol'],
-    ['2,2-dibromobutane', '2,2-dibromo butane'], ['4-methyl-1-pentene', '4-methyl pent-1-ene'],
     ['1,3-butadiene', 'but-1,3-diene'], ['1,3-butadiene', 'buta-1,3-ene'],
   ];
   for (const [key, typed] of wrong) assert.equal(gradeText(typed, key).status, 'incorrect', `${typed} under ${key}`);
+});
+
+test('a space inside the name is the right compound, held open for its writing', () => {
+  for (const [key, typed] of [['2,2-dibromobutane', '2,2-dibromo butane'], ['4-methyl-1-pentene', '4-methyl pent-1-ene']]) {
+    assert.deepEqual(gradeText(typed, key), { status: 'form', message: SPACE_IN_NAME_MESSAGE }, `${typed} under ${key}`);
+  }
 });
 
 test('the existing tolerance stays: a space for a hyphen, capitals', () => {

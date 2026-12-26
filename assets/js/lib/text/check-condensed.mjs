@@ -23,6 +23,8 @@
  *   bonds left out: the hydrogens decide them (CH2CH2 is ethene)
  *   a carbonyl and its relatives, read by valence: CH3C(O)OH, CH3COOH,
  *   CH3CO2H, CH3CHO, CH3COCH3, CH3COOCH2CH3, CH3CONH2, (CH3)3N
+ *   an acid or an ester from its other end: HO2CCH3, CH3CH2OOCCH3 — two
+ *   oxygens before a carbon, the second its =O (`carbonylAhead`)
  *   subscripts as Unicode, after _, or as plain digits; spaces ignored
  *
  * HOW
@@ -359,6 +361,36 @@ function atomsOf(graph) {
 const WAY_LIMIT = 4096;
 
 /**
+ * The other readings of a sequence that writes two oxygens and then a carbon:
+ * `…O–O–C…` (a peroxide), read already, and `…O–C(=O)…`, an acid or an ester
+ * written from its oxygen's end (`HO2CCH3`, `CH3CH2OOCCH3`; review #602,
+ * December 24, 2026). The hydrogens decide which closes. Each such place is
+ * read so or left as typed.
+ */
+function carbonylAhead(units) {
+  const plain = (unit) => unit?.atom && unit.bond === null;
+  const isO = (unit, n) => plain(unit) && unit.atom.el === 'O' && unit.atom.n === n && unit.atom.h === 0;
+  let variants = [[]];
+  for (let i = 0; i < units.length; i += 1) {
+    const pair = isO(units[i], 1) && isO(units[i + 1], 1) ? 2 : isO(units[i], 2) ? 1 : 0;
+    const carbon = pair ? units[i + pair] : null;
+    if (!plain(carbon) || carbon.atom.el !== 'C' || carbon.atom.n !== 1) {
+      variants = variants.map((list) => [...list, units[i]]);
+      continue;
+    }
+    const ester = [
+      { atom: { ...units[i].atom, n: 1 }, bond: null },
+      carbon,
+      { group: [{ atom: { el: 'O', n: 1, h: 0, lead: 0 }, bond: null }], n: 1, bond: 2 },
+    ];
+    const typed = units.slice(i, i + pair + 1);
+    variants = variants.length > 8 ? variants.map((list) => [...list, ...typed]) : variants.flatMap((list) => [[...list, ...typed], [...list, ...ester]]);
+    i += pair;
+  }
+  return variants.filter((list) => list.length !== units.length || list.some((unit, i) => unit !== units[i]));
+}
+
+/**
  * Read a condensed structural formula: `{ status, graphs, atoms, printed }`.
  *   status 'read'      one structure (`graphs` holds its canonical string)
  *          'ambiguous' more than one structure closes its valences
@@ -374,7 +406,7 @@ export function readCondensed(raw) {
   const tokens = text ? tokenize(text) : null;
   const units = tokens && parse(tokens);
   if (!units) return { status: 'unread', graphs: [], atoms: null, printed };
-  const ways = build(units, { atoms: [], bonds: [] }, null, null, WAY_LIMIT);
+  const ways = [units, ...carbonylAhead(units)].flatMap((list) => build(list, { atoms: [], bonds: [] }, null, null, WAY_LIMIT));
   const graphs = new Map();
   for (const way of ways) {
     const closed = closeValences(way.state);

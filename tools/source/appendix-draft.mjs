@@ -64,6 +64,8 @@ const SUBSCRIPT = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 
 const SUPERSCRIPT = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻' };
 const ascii = (text) => text.replace(/[−–]/g, '-');
 const unicodeRun = (text, table) => [...ascii(text)].map((char) => table[char] ?? null);
+/** Subscript digits as plain ones, as `\\ce` takes them. */
+const asciiDigits = (text) => text.replace(/[₀-₉]/g, (c) => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(c)));
 const STATES = new Set(['s', 'l', 'g', 'aq']);
 const FOOTNOTE_MARKS = ['*', '†', '‡', '§'];
 
@@ -295,9 +297,11 @@ export function cellMarkdown(node, { warn = () => {}, footnoteMark = () => '*', 
   text = text.replace(/⟦I:([^⟦⟧]*)⟧/g, (whole, inner) => (
     STATES.has(inner.trim()) || /^[A-Za-z.]{3,}$/.test(inner.trim()) ? `*${inner.trim()}*` : `$${inner.trim()}$`));
   // A complex's square brackets in a text cell: `[Co(en)₃](ClO₄)₃` is a
-  // Markdown LINK to "ClO₄" unless the brackets are escaped.
+  // Markdown LINK to "ClO₄", and escaped, `\[…\]` is KaTeX's display
+  // delimiter (the Chemistry review of December 24, 2026, #821: 21 rows of
+  // Appendix G ran together). The formula is set in \ce.
   text = text.split(/(\$[^$]*\$|⟦ce:[^⟧]*⟧|\[img:[^\]]*\])/).map((part, index) => (
-    index % 2 ? part : part.replace(/([[\]])/g, '\\$1'))).join('');
+    index % 2 ? part : part.replace(/[^\s|,]*\[[^\s|,]*\][^\s|,]*/g, (formula) => `⟦ce:${asciiDigits(formula)}⟧`))).join('');
   text = text.replace(/⟦ce:([^⟧]*)⟧/g, (whole, body) => `$\\ce{${body}}$`);
   text = text.replace(/\s*⟦BR⟧\s*/g, '<br>');
   text = text.replace(/\s*⟦FN(.)⟧/g, (whole, mark) => (mark === '*' ? '\\*' : mark));

@@ -1,0 +1,101 @@
+{{- /*
+  Athenaeum Populi — the TeX of a formula, made ready for KaTeX.
+
+  Two things the author's TeX asks for and KaTeX does not give (the outside
+  review of Chemistry, December 24, 2026, #684 and #688). Both partials that
+  call KaTeX — `_markup/render-passthrough.html` (body) and
+  `_partials/mathtext.html` (item text) — pass their TeX through here, so the
+  content keeps the plain form an author types.
+
+  The degree sign. `{}^\circ\text{C}` raises a small ring as a superscript of
+  nothing, and under a fraction bar or in a subscript TeX sets a superscript
+  lower: "50.0 °C" read "50.0 ∘C". Before a C or an F it becomes the
+  character itself, `\text{°C}`, which stands right at any size; a cancelled
+  C takes its degree sign under the stroke with it. An angle's
+  `45^\circ` and the standard state's `H^\circ` are left alone.
+
+  The space between rows. `\\[6pt]` is TeX for "at least": it is measured from
+  a plain row's depth, so after a row that holds a fraction, which is deeper
+  than that, it adds nothing, and two equations read as one tall stack. In
+  `aligned`, `alignedat`, `gathered`, `split`, and `array` a row that holds a
+  fraction gets a gap that shows: 10pt under a display-size fraction (about
+  6pt of white under its denominator), 5pt under a text-size one (`\tfrac`,
+  an `array`'s `\frac`, or the ½ of `\ce{1/2O2}`). An author's larger gap is
+  kept. A rule (`\hline`) has 3pt above it, or the fraction's gap, and an
+  invisible strut below it, so neither row stands on the line. `cases`, the
+  matrices, and an `array` inside a `\left` bracket are left as they are:
+  their rows belong together.
+
+  Call:  {{ $tex := partial "math-tex.html" $tex }}
+  Returns the TeX as a string.
+*/ -}}
+{{- $tex := . -}}
+{{- if in $tex `\circ` -}}
+  {{- $tex = replaceRE `(?:\{\})?\^\s*\\circ\s*\\cancel\{\s*\\text\{([CF])\}\s*\}` `\cancel{\text{°${1}}}` $tex -}}
+  {{- $tex = replaceRE `(?:\{\})?\^\s*(?:\\circ|\{\s*\\circ\s*\})\s*\\(?:text|mathrm)\s*\{\s*([CF])` `\text{°${1}` $tex -}}
+{{- end -}}
+{{- if findRE `\\begin\{(?:aligned|alignedat|gathered|split|array)\}` $tex 1 -}}
+  {{- $mark := "\uE001" -}}
+  {{- $parts := split (replaceRE `(\\\\(?:\s*\[\s*-?[0-9.]+\s*[a-z]{2}\s*\])?|\\begin\{[a-zA-Z*]+\}|\\end\{[a-zA-Z*]+\}|\\hline)` (printf "%s${1}%s" $mark $mark) $tex) $mark -}}
+  {{- $spaced := slice "aligned" "alignedat" "gathered" "split" "array" -}}
+  {{- $out := slice -}}
+  {{- /* The environments open here, outermost first, and for each whether the
+         row being read holds a fraction: 0 none, 1 text size, 2 display size. */ -}}
+  {{- $envs := slice "" -}}
+  {{- $rows := slice 0 -}}
+  {{- $strut := false -}}
+  {{- range $i, $part := $parts -}}
+    {{- $depth := len $envs -}}
+    {{- $env := index $envs (sub $depth 1) -}}
+    {{- $row := index $rows (sub $depth 1) -}}
+    {{- if eq (mod $i 2) 0 -}}
+      {{- /* A fraction in an exponent stands above the line and deepens nothing. */ -}}
+      {{- $line := replaceRE `\^\{[^{}]*\\[dtc]?frac\{[^{}]*\}\{[^{}]*\}[^{}]*\}` "" $part -}}
+      {{- $here := 0 -}}
+      {{- if or (findRE `\\[dc]frac` $line 1) (and (in $line `\frac`) (or (ne $env "array") (in $line `\displaystyle`))) -}}
+        {{- $here = 2 -}}
+      {{- else if or (in $line `frac`) (findRE `\\ce\{(?:[^}]*[^0-9A-Za-z}])?[0-9]+/[0-9]` $line 1) -}}
+        {{- $here = 1 -}}
+      {{- end -}}
+      {{- if and $strut (or (trim $part " \n\t") (lt (add $i 1) (len $parts))) -}}
+        {{- $next := "" -}}
+        {{- if lt (add $i 1) (len $parts) -}}{{- $next = index $parts (add $i 1) -}}{{- end -}}
+        {{- if or (trim $part " \n\t") (not (or (hasPrefix $next `\end`) (eq $next `\hline`))) -}}
+          {{- $part = printf `\rule{0pt}{%s}%s` (index (slice "1.08em" "1.2em" "1.65em") $here) $part -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $strut = false -}}
+      {{- $rows = append (slice (cond (gt $here $row) $here $row)) (first (sub $depth 1) $rows) -}}
+    {{- else if hasPrefix $part `\begin` -}}
+      {{- $name := strings.TrimSuffix "}" (strings.TrimPrefix `\begin{` $part) -}}
+      {{- if findRE `\\left\s*(?:[(\[|.]|\\\{|\\[a-z]+)\s*$` (index $parts (sub $i 1)) 1 -}}{{- $name = "matrix" -}}{{- end -}}
+      {{- $envs = append (slice $name) $envs -}}
+      {{- $rows = append (slice 0) $rows -}}
+    {{- else if hasPrefix $part `\end` -}}
+      {{- if gt $depth 1 -}}
+        {{- $envs = first (sub $depth 1) $envs -}}
+        {{- $rows = first (sub $depth 1) $rows -}}
+      {{- end -}}
+    {{- else if eq $part `\hline` -}}
+      {{- $strut = true -}}
+    {{- else -}}
+      {{- if in $spaced $env -}}
+        {{- $least := index (slice 0.0 5.0 10.0) $row -}}
+        {{- if and (eq $row 0) (eq (trim (index $parts (add $i 1)) " \n\t") "") (lt (add $i 2) (len $parts)) (eq (index $parts (add $i 2)) `\hline`) -}}
+          {{- $least = 3.0 -}}
+        {{- end -}}
+        {{- $asked := 0.0 -}}
+        {{- with findRESubmatch `\[\s*(-?[0-9.]+)\s*([a-z]{2})\s*\]` $part 1 -}}
+          {{- $asked = mul (float (index . 0 1)) (index (dict "pt" 1.0 "em" 10.0 "ex" 4.3) (index . 0 2) | default 100.0) -}}
+        {{- end -}}
+        {{- if and (ge $asked 0.0) (lt $asked $least) -}}
+          {{- $part = printf `\\[%gpt]` $least -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $rows = append (slice 0) (first (sub $depth 1) $rows) -}}
+    {{- end -}}
+    {{- $out = $out | append $part -}}
+  {{- end -}}
+  {{- $tex = delimit $out "" -}}
+{{- end -}}
+{{- return $tex -}}

@@ -289,13 +289,79 @@
       "sourceSha256": "907a833461ab65c0b6ff34f64eba593b4277435ba14e9cba41b022c728da1737",
       "module": "m68866",
       "kind": "photo",
-      "width": 108,
-      "height": 67,
+      "width": 128,
+      "height": 87,
+      "sourceWidth": 108,
+      "sourceHeight": 67,
+      "edit": {
+        "why": "The drawing was cut off through its dots at the left and bottom edges.",
+        "pad": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "retouch": [
+          {
+            "move": [
+              80,
+              35,
+              7,
+              7
+            ],
+            "to": [
+              -1,
+              44
+            ],
+            "copy": true
+          },
+          {
+            "move": [
+              80,
+              35,
+              7,
+              7
+            ],
+            "to": [
+              -1,
+              53
+            ],
+            "copy": true
+          },
+          {
+            "move": [
+              80,
+              35,
+              15,
+              7
+            ],
+            "to": [
+              9,
+              62
+            ],
+            "copy": true
+          },
+          {
+            "move": [
+              80,
+              35,
+              15,
+              7
+            ],
+            "to": [
+              80,
+              62
+            ],
+            "copy": true
+          }
+        ]
+      },
+      "editSha256": "bb088debc1999edad6925ecf50793dbc4909bbcd33ff899fdcd8d8615dd70e7e",
       "variants": [
         {
-          "width": 108,
-          "height": 67,
-          "file": "CNX_Chem_00_HH_1sformic_img-108.webp"
+          "width": 128,
+          "height": 87,
+          "file": "CNX_Chem_00_HH_1sformic_img-128.webp"
         }
       ],
       "transparent": false,
@@ -310,6 +376,46 @@
       "kind": "photo",
       "width": 504,
       "height": 114,
+      "sourceWidth": 504,
+      "sourceHeight": 114,
+      "edit": {
+        "why": "The minus signs sat on the dots of the lone pairs.",
+        "retouch": [
+          {
+            "move": [
+              55,
+              25,
+              13,
+              6
+            ],
+            "to": [
+              59,
+              20
+            ]
+          },
+          {
+            "move": [
+              479,
+              26,
+              12,
+              5
+            ],
+            "to": [
+              489,
+              22
+            ]
+          },
+          {
+            "fill": [
+              476,
+              26,
+              3,
+              5
+            ]
+          }
+        ]
+      },
+      "editSha256": "cf77aabbd90d070855222e193e3acc1798a510930e30b6e5369a5b9d1331208e",
       "variants": [
         {
           "width": 504,
@@ -3927,10 +4033,42 @@
       "kind": "photo",
       "width": 1296,
       "height": 552,
+      "sourceWidth": 1296,
+      "sourceHeight": 552,
+      "edit": {
+        "why": "The labels Brass and Steel stood on the wrong layers: a coil that opens when warmed has the brass, which expands more, on the inside.",
+        "retouch": [
+          {
+            "move": [
+              915,
+              380,
+              72,
+              26
+            ],
+            "to": [
+              915,
+              421
+            ]
+          },
+          {
+            "move": [
+              915,
+              421,
+              72,
+              26
+            ],
+            "to": [
+              915,
+              380
+            ]
+          }
+        ]
+      },
+      "editSha256": "c8a8090dd9fc26fa4fe629146d67239eec06ae80115fd934b6c3a625be4f9951",
       "variants": [
         {
           "width": 800,
-          "height": 340,
+          "height": 341,
           "file": "CNX_Chem_05_01_Thermom-800.webp"
         },
         {
@@ -4054,6 +4192,65 @@
       "transparent": false,
       "alt": "Two pictures are shown and labeled a and b. Picture a shows a close-up of a bowl of macaroni and cheese. Picture b is a food label that contains highlighted information in a table format. The top of the label reads “Sample label for macaroni and cheese.” Below this are the words “Nutrition facts.” Below this are two lines of highlighted text that read “Serving size one cup (228 g)” and “Servings per container 2.” A label to the left of these lines reads “Start here” and a right-facing arrow is beside these words. Below this are the words “check calories” which lie to the left of the phrases “Amount per serving” which is above the words “Calories 250” and “Calories from fat 210.” The next segment of the label is highlighted and contains five phrases “Total fat 12 g,” “Saturated fat 3 g,” “Trans fat 3 g,” “Cholesterol 30 m g,” and “Sodium 470 m g.” The phrase “Limit these nutrients” lies to the left of these five phrases. The phrase below these is “Total carbohydrates 31 g” and is followed by a highlighted phrase, “Dietary fiber 0 g.” Below this are the phrases “Sugars 5 g” and “Proteins 5 g.” Below this is a highlighted portion containing the phrases “Vitamin A,” “Vitamin C,” “Calcium,” and “Iron.” A label to the left of these terms states “Get enough of these nutrients.” The bottom of the label is labeled “Footnote” and reads “Percent daily values are based on a 2,000 calorie diet. Your daily values may be higher or lower depending on your calorie needs.” Each of the highlighted terms in the table are in line with a percentage value to the right of the table. A note on the outer right of the table states “Quick guide to % DV”, “5% or less is low” and “20% or more is high. The daily value for total fat is 18%, for saturated fat is 15%, for cholesterol is 10%, for sodium is 20%, for total carbohydrates is 10%, for dietary fiber is 0%, for vitamin A is 4%, for vitamin C is 2%, for calcium is 20%, and for iron is 4%.” At the very bottom is a table that indicates calories at 2,000 and 2,500. For total fat the table indicates less than 65 g for 2,000 calories and 80 g from 2,500 calories. For saturated fat the table indicates less than 20 g for 2,000 calories and 25 g for 2,500 calories. For cholesterol the table indicates less than 300 m g for 2,000 calories and 300 m g for 2,500 calories. For sodium the table indicates less than 2,400 m g for 2,000 calories and 2,400 m g for 2,500 calories. For total carbohydrate the table indicates 300 g for 2,000 calories and 375 g for 2,500 calories. For dietary fiber the table indicates 25 g for 2,000 calories and 30 g for 2,500 calories.",
       "caption": "(a) Macaroni and cheese contain energy in the form of the macronutrients in the food. (b) The food’s nutritional information is shown on the package label. In the US, the energy content is given in Calories (per serving); the rest of the world usually uses kilojoules. (credit a: modification of work by “Rex Roof”/Flickr)"
+    },
+    "CNX_Chem_05_02_FoodLabel-label": {
+      "crop": {
+        "from": "CNX_Chem_05_02_FoodLabel",
+        "rect": [
+          690,
+          10,
+          475,
+          616
+        ]
+      },
+      "source": "media/CNX_Chem_05_02_FoodLabel.jpg",
+      "sourceSha256": "95f6e30fa5b44d147b0ef79e7a3f99c6c9248004dd10e22bc6bdd8646d73e732",
+      "module": "m68726",
+      "kind": "diagram",
+      "width": 475,
+      "height": 616,
+      "variants": [
+        {
+          "width": 475,
+          "height": 616,
+          "file": "CNX_Chem_05_02_FoodLabel-label-475.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "",
+      "caption": ""
+    },
+    "CNX_Chem_05_02_FoodLabel-photo": {
+      "crop": {
+        "from": "CNX_Chem_05_02_FoodLabel",
+        "rect": [
+          0,
+          18,
+          623,
+          600
+        ]
+      },
+      "source": "media/CNX_Chem_05_02_FoodLabel.jpg",
+      "sourceSha256": "95f6e30fa5b44d147b0ef79e7a3f99c6c9248004dd10e22bc6bdd8646d73e732",
+      "module": "m68726",
+      "kind": "photo",
+      "width": 623,
+      "height": 600,
+      "variants": [
+        {
+          "width": 623,
+          "height": 600,
+          "file": "CNX_Chem_05_02_FoodLabel-photo-623.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "",
+      "caption": "",
+      "shownAs": {
+        "scale": "scaled-down",
+        "why": "The photograph is set smaller than the label under it, which is what the text reads."
+      },
+      "scale": "scaled-down"
     },
     "CNX_Chem_05_02_HandWarmer": {
       "source": "media/CNX_Chem_05_02_HandWarmer.jpg",
@@ -4196,24 +4393,31 @@
       "sourceSha256": "e123f60cf965ad8a95217fa9bd75c9d04afa37a8b0854dc8f7e2eca2591938b3",
       "module": "m68727",
       "kind": "photo",
-      "width": 1200,
+      "width": 595,
       "height": 313,
+      "sourceWidth": 1200,
+      "sourceHeight": 313,
+      "edit": {
+        "why": "Blank lavender bands were part of the image at the left and right.",
+        "trim": [
+          0,
+          302,
+          0,
+          303
+        ]
+      },
+      "editSha256": "e35144bacca9dcbbe168110c5f8452dbfec244662c2e464feecc52e426a735b9",
       "variants": [
         {
-          "width": 800,
-          "height": 208,
-          "file": "CNX_Chem_05_03_GasBurning-800.webp"
-        },
-        {
-          "width": 1200,
+          "width": 595,
           "height": 313,
-          "file": "CNX_Chem_05_03_GasBurning-1200.webp"
+          "file": "CNX_Chem_05_03_GasBurning-595.webp"
         }
       ],
       "transparent": false,
       "alt": "A picture shows a large ball of fire burning on a road. A fire truck and fireman are shown in the foreground.",
       "caption": "The combustion of gasoline is very exothermic. (credit: modification of work by “AlexEagle”/Flickr)",
-      "scale": "scaled-down"
+      "unscaled": "With its blank bands cut the photograph is 595 px wide; at half that it is too small to make out the truck and the firefighter."
     },
     "CNX_Chem_05_03_HessCO2": {
       "source": "media/CNX_Chem_05_03_HessCO2.jpg",
@@ -5103,18 +5307,30 @@
       "sourceSha256": "8ee272c9c70ce2c3a6782c152c0bdd4d6699df3bea2edc1adc34a2ca03e1f613",
       "module": "m68734",
       "kind": "photo",
-      "width": 1000,
-      "height": 114,
+      "width": 1030,
+      "height": 144,
+      "sourceWidth": 1000,
+      "sourceHeight": 114,
+      "edit": {
+        "why": "The drawing had no margin: its letters or lines touched the edge.",
+        "pad": [
+          15,
+          15,
+          15,
+          15
+        ]
+      },
+      "editSha256": "4b1898d523965a2a46636b2d9c74e4a1246a2cc603c10e3c2bd60c037ccc80fb",
       "variants": [
         {
           "width": 800,
-          "height": 91,
+          "height": 112,
           "file": "CNX_Chem_06_04_PhosphOrb_img-800.webp"
         },
         {
-          "width": 1000,
-          "height": 114,
-          "file": "CNX_Chem_06_04_PhosphOrb_img-1000.webp"
+          "width": 1030,
+          "height": 144,
+          "file": "CNX_Chem_06_04_PhosphOrb_img-1030.webp"
         }
       ],
       "transparent": false,
@@ -5433,10 +5649,177 @@
       "kind": "photo",
       "width": 1300,
       "height": 557,
+      "sourceWidth": 1300,
+      "sourceHeight": 557,
+      "edit": {
+        "why": "The electronegativity values were too small to read at the width of the page.",
+        "retouch": [
+          {
+            "move": [
+              283,
+              81,
+              24,
+              14
+            ],
+            "by": 1.5,
+            "shift": [
+              0,
+              4
+            ]
+          },
+          {
+            "grid": {
+              "x": [
+                89,
+                160,
+                947,
+                1018,
+                1090,
+                1161,
+                1233
+              ],
+              "y": [
+                155,
+                227
+              ],
+              "size": [
+                24,
+                14
+              ]
+            },
+            "by": 1.5,
+            "shift": [
+              0,
+              4
+            ]
+          },
+          {
+            "grid": {
+              "x": [
+                89,
+                160,
+                232,
+                303,
+                375,
+                446,
+                518,
+                589,
+                661,
+                732,
+                804,
+                875,
+                947,
+                1018,
+                1090,
+                1161,
+                1233
+              ],
+              "y": [
+                303,
+                376
+              ],
+              "size": [
+                24,
+                14
+              ]
+            },
+            "by": 1.5,
+            "shift": [
+              0,
+              4
+            ]
+          },
+          {
+            "grid": {
+              "x": [
+                89,
+                160,
+                303,
+                375,
+                446,
+                518,
+                589,
+                661,
+                732,
+                804,
+                875,
+                947,
+                1018,
+                1090,
+                1161,
+                1233
+              ],
+              "y": [
+                449
+              ],
+              "size": [
+                24,
+                14
+              ]
+            },
+            "by": 1.5,
+            "shift": [
+              0,
+              4
+            ]
+          },
+          {
+            "grid": {
+              "x": [
+                89,
+                160,
+                232,
+                303,
+                375,
+                446
+              ],
+              "y": [
+                522
+              ],
+              "size": [
+                24,
+                14
+              ]
+            },
+            "by": 1.5,
+            "shift": [
+              0,
+              4
+            ]
+          },
+          {
+            "move": [
+              220,
+              449,
+              48,
+              14
+            ],
+            "by": 1.25,
+            "shift": [
+              0,
+              3
+            ]
+          },
+          {
+            "move": [
+              506,
+              522,
+              48,
+              14
+            ],
+            "by": 1.25,
+            "shift": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      "editSha256": "3d5462d8bd3f8953dce4ecb764534694516c79c871f65174b2b72321e1933a93",
       "variants": [
         {
           "width": 800,
-          "height": 342,
+          "height": 343,
           "file": "CNX_Chem_07_02_ENTable-800.webp"
         },
         {
@@ -5659,10 +6042,35 @@
       "kind": "photo",
       "width": 1300,
       "height": 131,
+      "sourceWidth": 1300,
+      "sourceHeight": 131,
+      "edit": {
+        "why": "Cl⁻ was labeled chlorine anion; its name is chloride.",
+        "retouch": [
+          {
+            "fill": [
+              480,
+              66,
+              96,
+              26
+            ]
+          },
+          {
+            "text": "chloride",
+            "at": [
+              529,
+              87.2
+            ],
+            "size": 25,
+            "anchor": "center"
+          }
+        ]
+      },
+      "editSha256": "01e7ff776436e8840c795a5997be5419108d438337163a4e9fa178a1597275c5",
       "variants": [
         {
           "width": 800,
-          "height": 80,
+          "height": 81,
           "file": "CNX_Chem_07_03_ClS_img-800.webp"
         },
         {
@@ -6167,18 +6575,69 @@
       "sourceSha256": "e30e24473dee51e2752f396ba7fe2d7967e46394bbaec04fe1b4cd4e5759a729",
       "module": "m68739",
       "kind": "photo",
-      "width": 1300,
-      "height": 352,
+      "width": 570,
+      "height": 610,
+      "sourceWidth": 1300,
+      "sourceHeight": 352,
+      "edit": {
+        "why": "The drawing was so wide that its dots and charges could not be read in a model answer; each equation is set in two rows.",
+        "pad": [
+          0,
+          0,
+          258,
+          0
+        ],
+        "trim": [
+          0,
+          625,
+          0,
+          105
+        ],
+        "retouch": [
+          {
+            "move": [
+              590,
+              40,
+              545,
+              120
+            ],
+            "to": [
+              117,
+              170
+            ]
+          },
+          {
+            "move": [
+              140,
+              205,
+              490,
+              147
+            ],
+            "to": [
+              115,
+              330
+            ]
+          },
+          {
+            "move": [
+              640,
+              245,
+              535,
+              107
+            ],
+            "to": [
+              113,
+              500
+            ]
+          }
+        ]
+      },
+      "editSha256": "6c2991bd7bd2181c7b6c8b959b8208a2ec38840852a827281255349945eb2c03",
       "variants": [
         {
-          "width": 800,
-          "height": 216,
-          "file": "CNX_Chem_07_03_Question18_img-800.webp"
-        },
-        {
-          "width": 1300,
-          "height": 352,
-          "file": "CNX_Chem_07_03_Question18_img-1300.webp"
+          "width": 570,
+          "height": 610,
+          "file": "CNX_Chem_07_03_Question18_img-570.webp"
         }
       ],
       "transparent": false,
@@ -6460,13 +6919,65 @@
       "sourceSha256": "3d2273f8f0880b010f3784931ad03f44834732738149f4c370b29f67062b7094",
       "module": "m68739",
       "kind": "photo",
-      "width": 108,
-      "height": 44,
+      "width": 134,
+      "height": 52,
+      "sourceWidth": 108,
+      "sourceHeight": 44,
+      "edit": {
+        "why": "The ion C₂²⁺ was drawn without the square brackets the section's rule asks for.",
+        "pad": [
+          4,
+          16,
+          4,
+          10
+        ],
+        "retouch": [
+          {
+            "move": [
+              81,
+              6,
+              24,
+              17
+            ],
+            "to": [
+              96,
+              1
+            ]
+          },
+          {
+            "line": [
+              5,
+              8,
+              -3,
+              8,
+              -3,
+              42,
+              5,
+              42
+            ],
+            "width": 2.4
+          },
+          {
+            "line": [
+              84,
+              8,
+              92,
+              8,
+              92,
+              42,
+              84,
+              42
+            ],
+            "width": 2.4
+          }
+        ]
+      },
+      "editSha256": "b896e595e3742fe957e991946a963dbf9ee741a501f887e2b4244cb80aa313e6",
       "variants": [
         {
-          "width": 108,
-          "height": 44,
-          "file": "CNX_Chem_07_03_Question7k_img-108.webp"
+          "width": 134,
+          "height": 52,
+          "file": "CNX_Chem_07_03_Question7k_img-134.webp"
         }
       ],
       "transparent": false,
@@ -7823,6 +8334,47 @@
       "kind": "photo",
       "width": 325,
       "height": 139,
+      "sourceWidth": 325,
+      "sourceHeight": 139,
+      "edit": {
+        "why": "The arrow of the C–Cl bond moment lay on the l of Cl.",
+        "retouch": [
+          {
+            "move": [
+              164,
+              25,
+              26,
+              30
+            ],
+            "to": [
+              175,
+              25
+            ]
+          },
+          {
+            "move": [
+              174,
+              18,
+              8,
+              7
+            ],
+            "to": [
+              185,
+              18
+            ]
+          },
+          {
+            "fill": [
+              173,
+              20,
+              1,
+              5
+            ],
+            "with": "#ffffff"
+          }
+        ]
+      },
+      "editSha256": "dd558ada3ba896fc05af7f43510066164be6106393848c4ea28d8b7513358c9f",
       "variants": [
         {
           "width": 325,
@@ -9099,7 +9651,11 @@
       "transparent": false,
       "alt": "A structure is shown in which a sulfur atom is bonded to four oxygen atoms in a tetrahedral arrangement. Two of the oxygen atoms have a negative charge.",
       "caption": "",
-      "scale": "scaled-down"
+      "scale": "scaled-down-30",
+      "shownAs": {
+        "scale": "scaled-down-30",
+        "why": "One ion at the size of the models after it."
+      }
     },
     "CNX_Chem_08_02_urea_img": {
       "source": "media/CNX_Chem_08_02_urea_img.jpg",
@@ -9268,6 +9824,26 @@
       "kind": "photo",
       "width": 1300,
       "height": 402,
+      "sourceWidth": 1300,
+      "sourceHeight": 402,
+      "edit": {
+        "why": "The label Unhybridized stood beside the isolated atom's p orbitals; it belongs to the p orbital left over after hybridization.",
+        "retouch": [
+          {
+            "move": [
+              386,
+              82,
+              156,
+              32
+            ],
+            "to": [
+              884,
+              82
+            ]
+          }
+        ]
+      },
+      "editSha256": "ca349c22846c56b03d5469f0a72b435fc87d3595b324925e35afacc693ce9c8c",
       "variants": [
         {
           "width": 800,
@@ -9309,18 +9885,30 @@
       "sourceSha256": "ee4e74b963a343523e3ece708815b5539918f7ada8bb8b61da825fa6911b966b",
       "module": "m68747",
       "kind": "photo",
-      "width": 1000,
-      "height": 309,
+      "width": 1030,
+      "height": 339,
+      "sourceWidth": 1000,
+      "sourceHeight": 309,
+      "edit": {
+        "why": "The drawing had no margin: its letters or lines touched the edge.",
+        "pad": [
+          15,
+          15,
+          15,
+          15
+        ]
+      },
+      "editSha256": "4b1898d523965a2a46636b2d9c74e4a1246a2cc603c10e3c2bd60c037ccc80fb",
       "variants": [
         {
           "width": 800,
-          "height": 247,
+          "height": 263,
           "file": "CNX_Chem_08_04_AOtype_img-800.webp"
         },
         {
-          "width": 1000,
-          "height": 309,
-          "file": "CNX_Chem_08_04_AOtype_img-1000.webp"
+          "width": 1030,
+          "height": 339,
+          "file": "CNX_Chem_08_04_AOtype_img-1030.webp"
         }
       ],
       "transparent": false,
@@ -9530,6 +10118,92 @@
       "kind": "photo",
       "width": 1300,
       "height": 528,
+      "sourceWidth": 1300,
+      "sourceHeight": 528,
+      "edit": {
+        "why": "The stars of the antibonding labels ran into the subscripts and the π.",
+        "retouch": [
+          {
+            "move": [
+              1168,
+              129,
+              12,
+              13
+            ],
+            "to": [
+              1169,
+              124
+            ]
+          },
+          {
+            "move": [
+              1168,
+              205,
+              12,
+              13
+            ],
+            "to": [
+              1169,
+              200
+            ]
+          },
+          {
+            "fill": [
+              1221,
+              204,
+              19,
+              22
+            ]
+          },
+          {
+            "fill": [
+              1240,
+              204,
+              8,
+              14
+            ]
+          },
+          {
+            "move": [
+              1150,
+              209,
+              18,
+              17
+            ],
+            "to": [
+              1222,
+              209
+            ],
+            "copy": true
+          },
+          {
+            "move": [
+              1168,
+              205,
+              12,
+              13
+            ],
+            "to": [
+              1241,
+              200
+            ],
+            "copy": true
+          },
+          {
+            "move": [
+              1168,
+              397,
+              12,
+              12
+            ],
+            "to": [
+              1169,
+              392
+            ]
+          }
+        ]
+      },
+      "editSha256": "f467c1135465cf5b2b06c36e60cb1a1218d60536537efc089617ff516026d1f1",
       "variants": [
         {
           "width": 800,
@@ -10219,13 +10893,25 @@
       "sourceSha256": "15d93da7309885fe62b5c826c8b3e6ec1e0ef599896029ee38ecf943031539ab",
       "module": "m68751",
       "kind": "photo",
-      "width": 650,
-      "height": 472,
+      "width": 580,
+      "height": 468,
+      "sourceWidth": 650,
+      "sourceHeight": 472,
+      "edit": {
+        "why": "Blank lavender bands were part of the image at the left and right.",
+        "trim": [
+          2,
+          36,
+          2,
+          34
+        ]
+      },
+      "editSha256": "ab94a666546aa29b033a86115ae371c008d49079982495e9c52b3e87838e7acc",
       "variants": [
         {
-          "width": 650,
-          "height": 472,
-          "file": "CNX_Chem_09_02_Scuba-650.webp"
+          "width": 580,
+          "height": 468,
+          "file": "CNX_Chem_09_02_Scuba-580.webp"
         }
       ],
       "transparent": false,
@@ -10348,6 +11034,72 @@
       "kind": "photo",
       "width": 1200,
       "height": 449,
+      "sourceWidth": 1200,
+      "sourceHeight": 449,
+      "edit": {
+        "why": "The first labels of the year axis ran together; every second label is dropped.",
+        "retouch": [
+          {
+            "fill": [
+              68,
+              360,
+              69,
+              18
+            ]
+          },
+          {
+            "fill": [
+              209,
+              360,
+              70,
+              18
+            ]
+          },
+          {
+            "fill": [
+              349,
+              360,
+              69,
+              18
+            ]
+          },
+          {
+            "fill": [
+              488,
+              360,
+              69,
+              18
+            ]
+          },
+          {
+            "grid": {
+              "x": [
+                138,
+                279,
+                419
+              ],
+              "y": [
+                360
+              ],
+              "size": [
+                69,
+                18
+              ]
+            },
+            "by": 1.1
+          },
+          {
+            "move": [
+              578,
+              360,
+              16,
+              18
+            ],
+            "by": 1.1
+          }
+        ]
+      },
+      "editSha256": "a0417f9a52a2c7eb68f66e646e14e57a70d60835031a96499f4b983d365ba929",
       "variants": [
         {
           "width": 800,
@@ -10390,6 +11142,23 @@
       "kind": "photo",
       "width": 650,
       "height": 556,
+      "sourceWidth": 650,
+      "sourceHeight": 556,
+      "edit": {
+        "why": "The line from Collected gas ended among the bubbles in the water; the gas collects above it.",
+        "retouch": [
+          {
+            "fillLine": [
+              479,
+              205,
+              456.5,
+              259
+            ],
+            "width": 8
+          }
+        ]
+      },
+      "editSha256": "447c60a1baeb7ac32da51ac62b9f6325f22c889d066136acfa5362ea37d735ce",
       "variants": [
         {
           "width": 650,
@@ -10567,6 +11336,55 @@
       "kind": "photo",
       "width": 650,
       "height": 511,
+      "sourceWidth": 650,
+      "sourceHeight": 511,
+      "edit": {
+        "why": "Copies of the labels u_p and u_rms were squeezed among the axis numbers, and O₂ was printed with a zero.",
+        "retouch": [
+          {
+            "fill": [
+              160,
+              422,
+              30,
+              28
+            ]
+          },
+          {
+            "fill": [
+              190,
+              422,
+              19,
+              12
+            ]
+          },
+          {
+            "fill": [
+              240,
+              422,
+              48,
+              23
+            ]
+          },
+          {
+            "fill": [
+              366,
+              258,
+              15,
+              23
+            ]
+          },
+          {
+            "text": "O",
+            "at": [
+              381,
+              278.3
+            ],
+            "size": 25,
+            "anchor": "right"
+          }
+        ]
+      },
+      "editSha256": "b5209f2697a2fb82280d571cd760c8a1f74a81620588a07fcb6facb7adb1eef4",
       "variants": [
         {
           "width": 650,
@@ -10624,6 +11442,56 @@
       "kind": "photo",
       "width": 1301,
       "height": 1414,
+      "sourceWidth": 1301,
+      "sourceHeight": 1414,
+      "edit": {
+        "why": "The horizontal axis of the Gas C and Gas D graphs read PV/RT, which is Z itself; the graphs are of Z against P.",
+        "retouch": [
+          {
+            "fill": [
+              303,
+              888,
+              84,
+              28
+            ]
+          },
+          {
+            "fill": [
+              943,
+              888,
+              84,
+              28
+            ]
+          },
+          {
+            "move": [
+              972,
+              406,
+              24,
+              24
+            ],
+            "to": [
+              332,
+              890
+            ],
+            "copy": true
+          },
+          {
+            "move": [
+              972,
+              406,
+              24,
+              24
+            ],
+            "to": [
+              972,
+              890
+            ],
+            "copy": true
+          }
+        ]
+      },
+      "editSha256": "756dbab2052462ec4c4a7740895b24e753dd3f3b1369d9d4fd1a01c6706e323a",
       "variants": [
         {
           "width": 800,
@@ -10739,13 +11607,35 @@
       "sourceSha256": "344fbe03c5be11d7cf7734a7572d763eb4a3ab33b6fc70408573d4f434414e47",
       "module": "m68761",
       "kind": "photo",
-      "width": 320,
+      "width": 358,
       "height": 138,
+      "sourceWidth": 320,
+      "sourceHeight": 138,
+      "edit": {
+        "why": "The first C=O group was cut off at the image's left edge, without its C.",
+        "pad": [
+          0,
+          8,
+          0,
+          30
+        ],
+        "retouch": [
+          {
+            "text": "C",
+            "at": [
+              -22.5,
+              112
+            ],
+            "size": 24.6
+          }
+        ]
+      },
+      "editSha256": "c4850249183fad44288f07f648dbdb0cf5380fb5f4986a73b96cb19099360b3f",
       "variants": [
         {
-          "width": 320,
+          "width": 358,
           "height": 138,
-          "file": "CNX_Chem_10_01_Aminacidch_img-320.webp"
+          "file": "CNX_Chem_10_01_Aminacidch_img-358.webp"
         }
       ],
       "transparent": false,
@@ -10801,13 +11691,25 @@
       "sourceSha256": "1dfd75c0b622fe07d51392850ee8e3d5d6de902726171fcd0674ef376d0e85c9",
       "module": "m68761",
       "kind": "photo",
-      "width": 325,
-      "height": 503,
+      "width": 355,
+      "height": 533,
+      "sourceWidth": 325,
+      "sourceHeight": 503,
+      "edit": {
+        "why": "The drawing had no margin: its letters or lines touched the edge.",
+        "pad": [
+          15,
+          15,
+          15,
+          15
+        ]
+      },
+      "editSha256": "4b1898d523965a2a46636b2d9c74e4a1246a2cc603c10e3c2bd60c037ccc80fb",
       "variants": [
         {
-          "width": 325,
-          "height": 503,
-          "file": "CNX_Chem_10_01_DNA-325.webp"
+          "width": 355,
+          "height": 533,
+          "file": "CNX_Chem_10_01_DNA-355.webp"
         }
       ],
       "transparent": false,
@@ -10935,10 +11837,101 @@
       "kind": "photo",
       "width": 975,
       "height": 837,
+      "sourceWidth": 975,
+      "sourceHeight": 837,
+      "edit": {
+        "why": "Grid lines ran through the labels.",
+        "retouch": [
+          {
+            "fill": [
+              420,
+              507,
+              51,
+              24
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "H_2S",
+            "at": [
+              420.5,
+              524.8
+            ],
+            "size": 24.5,
+            "drop": 0.22,
+            "color": "#5c64ab"
+          },
+          {
+            "fill": [
+              435,
+              564,
+              43,
+              21
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "HCl",
+            "at": [
+              435,
+              583
+            ],
+            "size": 24.5,
+            "color": "#a65330"
+          },
+          {
+            "fill": [
+              564,
+              457,
+              61,
+              22
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              580,
+              479,
+              14,
+              5
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "H_2Se",
+            "at": [
+              564.2,
+              477.75
+            ],
+            "size": 24.5,
+            "drop": 0.22,
+            "color": "#5c64ab"
+          },
+          {
+            "fill": [
+              571,
+              575,
+              46,
+              21
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "HBr",
+            "at": [
+              571,
+              594
+            ],
+            "size": 24.5,
+            "color": "#a65330"
+          }
+        ]
+      },
+      "editSha256": "89640833c4ed3ffc4f3fab091e8a55672c2939dc0487c1a0117190b5fad1713d",
       "variants": [
         {
           "width": 800,
-          "height": 686,
+          "height": 687,
           "file": "CNX_Chem_10_01_HydrideBP1-800.webp"
         },
         {
@@ -10959,10 +11952,101 @@
       "kind": "photo",
       "width": 976,
       "height": 834,
+      "sourceWidth": 976,
+      "sourceHeight": 834,
+      "edit": {
+        "why": "Grid lines ran through the labels.",
+        "retouch": [
+          {
+            "fill": [
+              443,
+              561,
+              41,
+              20
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "HCl",
+            "at": [
+              442.6,
+              578.75
+            ],
+            "size": 24.5,
+            "color": "#a65330"
+          },
+          {
+            "fill": [
+              410,
+              625,
+              47,
+              26
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "PH_3",
+            "at": [
+              410.6,
+              643.5
+            ],
+            "size": 24.5,
+            "drop": 0.22,
+            "color": "#5c8436"
+          },
+          {
+            "fill": [
+              553,
+              464,
+              61,
+              20
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              570,
+              484,
+              14,
+              5
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "H_2Se",
+            "at": [
+              554.2,
+              482.5
+            ],
+            "size": 24.5,
+            "drop": 0.22,
+            "color": "#5c64ab"
+          },
+          {
+            "fill": [
+              577,
+              570,
+              46,
+              21
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "HBr",
+            "at": [
+              577,
+              589
+            ],
+            "size": 24.5,
+            "color": "#a65330"
+          }
+        ]
+      },
+      "editSha256": "1300a65266308fe867cf4cbc72e8189fa114449863169f3ad1a1bcba0f8a1f7e",
       "variants": [
         {
           "width": 800,
-          "height": 683,
+          "height": 684,
           "file": "CNX_Chem_10_01_HydrideBP2-800.webp"
         },
         {
@@ -11224,18 +12308,30 @@
       "sourceSha256": "cb78bc3a06a99e37790955fa491976272964c30d0156a7c6e67be52bc11953b1",
       "module": "m68764",
       "kind": "photo",
-      "width": 1180,
-      "height": 594,
+      "width": 1062,
+      "height": 440,
+      "sourceWidth": 1180,
+      "sourceHeight": 594,
+      "edit": {
+        "why": "A blank band stood above the drawing, and blank margins at its sides.",
+        "trim": [
+          146,
+          28,
+          8,
+          90
+        ]
+      },
+      "editSha256": "fe507676a4cc84f76a955b78c920949c6778bda0ff429817600e66c87d92178a",
       "variants": [
         {
           "width": 800,
-          "height": 402,
+          "height": 331,
           "file": "CNX_Chem_10_02_Wicking-800.webp"
         },
         {
-          "width": 1180,
-          "height": 594,
-          "file": "CNX_Chem_10_02_Wicking-1180.webp"
+          "width": 1062,
+          "height": 440,
+          "file": "CNX_Chem_10_02_Wicking-1062.webp"
         }
       ],
       "transparent": false,
@@ -11247,18 +12343,30 @@
       "sourceSha256": "0480b85e57a7068d5bdc6c04bcd755bf1654e5495b731fe4fca77f3b642f2f83",
       "module": "m68768",
       "kind": "photo",
-      "width": 1000,
-      "height": 146,
+      "width": 1030,
+      "height": 176,
+      "sourceWidth": 1000,
+      "sourceHeight": 146,
+      "edit": {
+        "why": "The drawing had no margin: its letters or lines touched the edge.",
+        "pad": [
+          15,
+          15,
+          15,
+          15
+        ]
+      },
+      "editSha256": "4b1898d523965a2a46636b2d9c74e4a1246a2cc603c10e3c2bd60c037ccc80fb",
       "variants": [
         {
           "width": 800,
-          "height": 117,
+          "height": 137,
           "file": "CNX_Chem_10_03_Ethanol_img-800.webp"
         },
         {
-          "width": 1000,
-          "height": 146,
-          "file": "CNX_Chem_10_03_Ethanol_img-1000.webp"
+          "width": 1030,
+          "height": 176,
+          "file": "CNX_Chem_10_03_Ethanol_img-1030.webp"
         }
       ],
       "transparent": false,
@@ -11291,6 +12399,42 @@
       "kind": "photo",
       "width": 1300,
       "height": 894,
+      "sourceWidth": 1300,
+      "sourceHeight": 894,
+      "edit": {
+        "why": "The lowest mark, one 20° step below 0°, read −10°, and the top gridline had no label.",
+        "retouch": [
+          {
+            "fill": [
+              60,
+              832,
+              58,
+              28
+            ]
+          },
+          {
+            "text": "–20°",
+            "at": [
+              116,
+              852.5
+            ],
+            "size": 25,
+            "anchor": "right",
+            "color": "#131517"
+          },
+          {
+            "text": "120°",
+            "at": [
+              116,
+              77.75
+            ],
+            "size": 25,
+            "anchor": "right",
+            "color": "#131517"
+          }
+        ]
+      },
+      "editSha256": "0b6923574416c06ff13873bfe23a360db8a0fa5758ba3cd175b895733e6c33b3",
       "variants": [
         {
           "width": 800,
@@ -11661,6 +12805,122 @@
       "kind": "photo",
       "width": 650,
       "height": 592,
+      "sourceWidth": 650,
+      "sourceHeight": 592,
+      "edit": {
+        "why": "The boundary curves ran through the labels.",
+        "retouch": [
+          {
+            "fill": [
+              184,
+              104,
+              84,
+              28
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "Melting",
+            "at": [
+              185.6,
+              124.75
+            ],
+            "size": 25,
+            "color": "#131517"
+          },
+          {
+            "fill": [
+              176,
+              185,
+              102,
+              28
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "Freezing",
+            "at": [
+              177.6,
+              205.75
+            ],
+            "size": 25,
+            "color": "#131517"
+          },
+          {
+            "fill": [
+              399,
+              205,
+              143,
+              25
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "Vaporization",
+            "at": [
+              402.3,
+              225
+            ],
+            "size": 25,
+            "color": "#131517"
+          },
+          {
+            "fill": [
+              397,
+              288,
+              159,
+              23
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "Condensation",
+            "at": [
+              398.8,
+              308
+            ],
+            "size": 25,
+            "color": "#131517"
+          },
+          {
+            "fill": [
+              125,
+              427,
+              76,
+              22
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              201,
+              431,
+              23,
+              18
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              224,
+              427,
+              35,
+              22
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "Sublimation",
+            "at": [
+              126.8,
+              447
+            ],
+            "size": 25,
+            "color": "#131517"
+          }
+        ]
+      },
+      "editSha256": "eb014c42fd89e4c99c754a7b2e75714c1865c9e3c13eb4a475c13f9ed4bc2929",
       "variants": [
         {
           "width": 650,
@@ -11678,18 +12938,30 @@
       "sourceSha256": "3b42222b63821af96ac87c6fce970fba5edb4e4ea1f2f71fa62b72283b9dd608",
       "module": "m68769",
       "kind": "photo",
-      "width": 1200,
-      "height": 811,
+      "width": 1230,
+      "height": 841,
+      "sourceWidth": 1200,
+      "sourceHeight": 811,
+      "edit": {
+        "why": "The drawing had no margin: its letters or lines touched the edge.",
+        "pad": [
+          15,
+          15,
+          15,
+          15
+        ]
+      },
+      "editSha256": "4b1898d523965a2a46636b2d9c74e4a1246a2cc603c10e3c2bd60c037ccc80fb",
       "variants": [
         {
           "width": 800,
-          "height": 540,
+          "height": 547,
           "file": "CNX_Chem_10_04_SupCritCof-800.webp"
         },
         {
-          "width": 1200,
-          "height": 811,
-          "file": "CNX_Chem_10_04_SupCritCof-1200.webp"
+          "width": 1230,
+          "height": 841,
+          "file": "CNX_Chem_10_04_SupCritCof-1230.webp"
         }
       ],
       "transparent": false,
@@ -11784,25 +13056,6 @@
       "transparent": false,
       "alt": "Four images are shown. In the upper image, labeled “Graphene sheet,” a box is drawn around a sheet of interconnected hexagonal rings. In the lower left image, a sphere is composed of hexagonal rings linked together and is labeled “Buckyball.” In the lower middle image, a tube is shown that is composed of many hexagonal rings joined together and is labeled “Nanotube.” In the lower right image, four horizontal sheets composed of joined, hexagonal rings is shown and labeled “Stacked sheets.”",
       "caption": "Graphene sheets can be formed into buckyballs, nanotubes, and stacked layers."
-    },
-    "CNX_Chem_10_05_IonicSolid": {
-      "source": "media/CNX_Chem_10_05_IonicSolid.jpg",
-      "sourceSha256": "2934ee127a30fbc1b88ae1c53dfd315697e36c94399064cf466847500d4f749e",
-      "module": "m68770",
-      "kind": "photo",
-      "width": 207,
-      "height": 202,
-      "variants": [
-        {
-          "width": 207,
-          "height": 202,
-          "file": "CNX_Chem_10_05_IonicSolid-207.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This figure shows large purple spheres bonded to smaller green spheres in an alternating pattern. The spheres are arranged in a cube.",
-      "caption": "Sodium chloride is an ionic solid.",
-      "scale": "scaled-down"
     },
     "CNX_Chem_10_05_Metallic": {
       "source": "media/CNX_Chem_10_05_Metallic.jpg",
@@ -11961,18 +13214,66 @@
       "sourceSha256": "1dea3e2804d5e8d152c3775cf01565f21d91e4e025543c47c4ac1ba5307e2a68",
       "module": "m68773",
       "kind": "photo",
-      "width": 975,
+      "width": 997,
       "height": 276,
+      "sourceWidth": 975,
+      "sourceHeight": 276,
+      "edit": {
+        "why": "The panels were titled constructive and destructive interface; the words are interference.",
+        "pad": [
+          0,
+          14,
+          0,
+          8
+        ],
+        "retouch": [
+          {
+            "fill": [
+              150,
+              205,
+              104,
+              30
+            ]
+          },
+          {
+            "fill": [
+              661,
+              205,
+              104,
+              30
+            ]
+          },
+          {
+            "text": "interference",
+            "at": [
+              152.6,
+              229.7
+            ],
+            "size": 24.8,
+            "color": "#231f20"
+          },
+          {
+            "text": "interference",
+            "at": [
+              664,
+              229.7
+            ],
+            "size": 24.8,
+            "color": "#231f20"
+          }
+        ]
+      },
+      "editSha256": "add175e2697cea1dd04eec54842822d7223ac8e11b89a39eda0097355b382087",
       "variants": [
         {
           "width": 800,
-          "height": 226,
+          "height": 221,
           "file": "CNX_Chem_10_06_ConDec-800.webp"
         },
         {
-          "width": 975,
+          "width": 997,
           "height": 276,
-          "file": "CNX_Chem_10_06_ConDec-975.webp"
+          "file": "CNX_Chem_10_06_ConDec-997.webp"
         }
       ],
       "transparent": false,
@@ -12153,7 +13454,11 @@
       "transparent": false,
       "alt": "An image shows a circular illustration with rings of dots that are blurred together.",
       "caption": "This illustration shows an X-ray diffraction image similar to the one Franklin found in her research. (credit: National Institutes of Health)",
-      "scale": "scaled-down"
+      "scale": "scaled-down-30",
+      "shownAs": {
+        "scale": "scaled-down-30",
+        "why": "A very low-resolution photograph, whose square pixels show at a larger size."
+      }
     },
     "CNX_Chem_10_06_SimpCube_img": {
       "source": "media/CNX_Chem_10_06_SimpCube_img.jpg",
@@ -12367,6 +13672,49 @@
       "kind": "photo",
       "width": 1300,
       "height": 447,
+      "sourceWidth": 1300,
+      "sourceHeight": 447,
+      "edit": {
+        "why": "Two dots stood at the empty centers of the green cubes, and the label named two lattices at once (Face-centered simple cubic structure).",
+        "retouch": [
+          {
+            "fill": [
+              94,
+              288,
+              17,
+              17
+            ],
+            "with": "rows"
+          },
+          {
+            "fill": [
+              194,
+              288,
+              17,
+              17
+            ],
+            "with": "rows"
+          },
+          {
+            "fill": [
+              415,
+              412,
+              425,
+              34
+            ]
+          },
+          {
+            "text": "Face-centered cubic structure",
+            "at": [
+              626,
+              436.4
+            ],
+            "size": 25,
+            "anchor": "center"
+          }
+        ]
+      },
+      "editSha256": "98a1e21da59705f40fb3c8b2808c083c5c91f6069ec6bfbc02fe2919b710b18b",
       "variants": [
         {
           "width": 800,
@@ -12382,6 +13730,38 @@
       "transparent": false,
       "alt": "Three images are shown. The first image shows a cube with black dots at each corner and a red dot in the center. This cube is stacked with seven others that are not colored to form a larger cube. The second image is composed of eight spheres that are grouped together to form a cube with one much larger sphere in the center. The name under this image reads “Body-centered simple cubic structure.” The third image shows seven horizontal layers of alternating purple and green spheres that are slightly offset with one another and form a large cube.",
       "caption": "Ionic compounds with anions that are much larger than cations, such as NaCl, usually form an FCC structure. They can be described by FCC unit cells with cations in the octahedral holes.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_10_07_NaClStrctr-model": {
+      "crop": {
+        "from": "CNX_Chem_10_07_NaClStrctr",
+        "rect": [
+          884,
+          2,
+          416,
+          374
+        ]
+      },
+      "source": "media/CNX_Chem_10_07_NaClStrctr.jpg",
+      "sourceSha256": "b9b20336f94364ead43a6bf020768c0f4a9830a8df2d628a3aca3731c12a2551",
+      "module": "m68773",
+      "kind": "diagram",
+      "width": 416,
+      "height": 374,
+      "variants": [
+        {
+          "width": 416,
+          "height": 374,
+          "file": "CNX_Chem_10_07_NaClStrctr-model-416.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "",
+      "caption": "",
+      "shownAs": {
+        "scale": "scaled-down",
+        "why": "A model of one solid, at the size of the drawings beside it."
+      },
       "scale": "scaled-down"
     },
     "CNX_Chem_10_07_XRyDiff2": {
@@ -12758,6 +14138,65 @@
       "kind": "photo",
       "width": 650,
       "height": 677,
+      "sourceWidth": 650,
+      "sourceHeight": 677,
+      "edit": {
+        "why": "Grid lines ran through the labels.",
+        "retouch": [
+          {
+            "fill": [
+              199,
+              45,
+              99,
+              23
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "methane",
+            "at": [
+              199.4,
+              65.7
+            ],
+            "size": 24.7
+          },
+          {
+            "fill": [
+              199,
+              329,
+              111,
+              25
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "monoxide",
+            "at": [
+              199.4,
+              348.7
+            ],
+            "size": 24.7
+          },
+          {
+            "fill": [
+              199,
+              419,
+              93,
+              26
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "nitrogen",
+            "at": [
+              199.4,
+              437.3
+            ],
+            "size": 24.7
+          }
+        ]
+      },
+      "editSha256": "39fce46a4d00f8f8e15834757acd051dcd863620819c52ac0e5478789e68f82c",
       "variants": [
         {
           "width": 650,
@@ -12844,6 +14283,99 @@
       "kind": "photo",
       "width": 650,
       "height": 821,
+      "sourceWidth": 650,
+      "sourceHeight": 821,
+      "edit": {
+        "why": "Grid lines ran through the labels.",
+        "retouch": [
+          {
+            "fill": [
+              444,
+              38,
+              69,
+              26
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "Sugar",
+            "at": [
+              444.3,
+              57.5
+            ],
+            "size": 25
+          },
+          {
+            "fill": [
+              444,
+              68,
+              138,
+              30
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "(C_{12}H_{22}O_{11})",
+            "at": [
+              444,
+              88.25
+            ],
+            "size": 25
+          },
+          {
+            "fill": [
+              594,
+              388,
+              15,
+              13
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "3",
+            "at": [
+              595.4,
+              398
+            ],
+            "size": 19
+          },
+          {
+            "fill": [
+              525,
+              576,
+              41,
+              21
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "KCl",
+            "at": [
+              524,
+              595.75
+            ],
+            "size": 25
+          },
+          {
+            "fill": [
+              408,
+              682,
+              17,
+              26
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "S",
+            "at": [
+              408.3,
+              701.75
+            ],
+            "size": 25
+          }
+        ]
+      },
+      "editSha256": "f6b1f229322bd8600cb070232fd779b13f952a9c6c0f8317640c62b8da4326cc",
       "variants": [
         {
           "width": 650,
@@ -13171,10 +14703,35 @@
       "kind": "photo",
       "width": 1300,
       "height": 906,
+      "sourceWidth": 1300,
+      "sourceHeight": 906,
+      "edit": {
+        "why": "Naphtha was printed naptha.",
+        "retouch": [
+          {
+            "fill": [
+              796,
+              312,
+              84,
+              28
+            ]
+          },
+          {
+            "text": "naphtha",
+            "at": [
+              797.9,
+              334.6
+            ],
+            "size": 25,
+            "color": "#131518"
+          }
+        ]
+      },
+      "editSha256": "e5382c2ecba9086289931f75a996b742a129f8cd50fb3aef2646c5c616974aa5",
       "variants": [
         {
           "width": 800,
-          "height": 557,
+          "height": 558,
           "file": "CNX_Chem_11_04_refinery-800.webp"
         },
         {
@@ -13503,6 +15060,105 @@
       "kind": "photo",
       "width": 650,
       "height": 456,
+      "sourceWidth": 650,
+      "sourceHeight": 456,
+      "edit": {
+        "why": "Grid lines ran through the labels.",
+        "retouch": [
+          {
+            "fill": [
+              318,
+              120,
+              61,
+              27
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "slope",
+            "at": [
+              318.1,
+              139.7
+            ],
+            "size": 24.7,
+            "color": "#bc4724"
+          },
+          {
+            "fill": [
+              463,
+              120,
+              18,
+              21
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "H",
+            "at": [
+              462.8,
+              139.7
+            ],
+            "size": 24.7,
+            "color": "#bc4724"
+          },
+          {
+            "fill": [
+              330,
+              147,
+              294,
+              26
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "instantaneous rate @ 12 h",
+            "at": [
+              330,
+              167
+            ],
+            "size": 24.7,
+            "color": "#bc4724"
+          },
+          {
+            "fill": [
+              580,
+              131,
+              12,
+              15
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "2",
+            "at": [
+              580.6,
+              145
+            ],
+            "size": 18.8,
+            "color": "#bc4724"
+          },
+          {
+            "fill": [
+              235,
+              286,
+              21,
+              18
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "H",
+            "at": [
+              254.5,
+              303.9
+            ],
+            "size": 24.7,
+            "color": "#bc4724",
+            "rotate": 90
+          }
+        ]
+      },
+      "editSha256": "3626a3541447457524a2d35c1d7f1f005c70afa6f5dc8d2c58c014ec6b9dcf4b",
       "variants": [
         {
           "width": 650,
@@ -13694,6 +15350,23 @@
       "kind": "photo",
       "width": 272,
       "height": 180,
+      "sourceWidth": 272,
+      "sourceHeight": 180,
+      "edit": {
+        "why": "The bond lines started on the lowered 2 of CH₂ or NH₂.",
+        "retouch": [
+          {
+            "fill": [
+              66,
+              21,
+              14,
+              8
+            ],
+            "with": "#ffffff"
+          }
+        ]
+      },
+      "editSha256": "cfa334edf07241244cde21c64782fdd7dafc464eff9c99db2625dd6512242e66",
       "variants": [
         {
           "width": 272,
@@ -13796,6 +15469,108 @@
       "kind": "photo",
       "width": 650,
       "height": 616,
+      "sourceWidth": 650,
+      "sourceHeight": 616,
+      "edit": {
+        "why": "The dashed triangle did not run between the first and last data points, which the calculation uses.",
+        "retouch": [
+          {
+            "fill": [
+              174,
+              87,
+              7,
+              360
+            ],
+            "with": "#dce1f2"
+          },
+          {
+            "fill": [
+              174,
+              84,
+              6,
+              3
+            ],
+            "with": "#dce1f2"
+          },
+          {
+            "fill": [
+              174,
+              82,
+              4,
+              2
+            ],
+            "with": "#dce1f2"
+          },
+          {
+            "fill": [
+              172,
+              440,
+              366,
+              7
+            ],
+            "with": "#dce1f2"
+          },
+          {
+            "fill": [
+              538,
+              443,
+              2,
+              3
+            ],
+            "with": "#dce1f2"
+          },
+          {
+            "fill": [
+              540,
+              444,
+              2,
+              2
+            ],
+            "with": "#dce1f2"
+          },
+          {
+            "move": [
+              181,
+              215,
+              31,
+              91
+            ],
+            "to": [
+              199,
+              215
+            ]
+          },
+          {
+            "line": [
+              193.4,
+              101,
+              193.4,
+              459
+            ],
+            "width": 2,
+            "color": "#58595b",
+            "dash": [
+              16,
+              16.2
+            ]
+          },
+          {
+            "line": [
+              553,
+              458.4,
+              192.4,
+              458.4
+            ],
+            "width": 2,
+            "color": "#58595b",
+            "dash": [
+              16,
+              16.2
+            ]
+          }
+        ]
+      },
+      "editSha256": "ec03e34463c1fe1e27eccfd62f5f7caebe960a88314da4ec828b5cad9ca446e8",
       "variants": [
         {
           "width": 650,
@@ -13980,18 +15755,30 @@
       "sourceSha256": "798dda8195cbbe57ec5455a53bf64ecc13831ec842ce9ba15aa05052e1c854ba",
       "module": "m68795",
       "kind": "photo",
-      "width": 975,
-      "height": 428,
+      "width": 1005,
+      "height": 458,
+      "sourceWidth": 975,
+      "sourceHeight": 428,
+      "edit": {
+        "why": "The drawing had no margin: its letters or lines touched the edge.",
+        "pad": [
+          15,
+          15,
+          15,
+          15
+        ]
+      },
+      "editSha256": "4b1898d523965a2a46636b2d9c74e4a1246a2cc603c10e3c2bd60c037ccc80fb",
       "variants": [
         {
           "width": 800,
-          "height": 351,
+          "height": 365,
           "file": "CNX_Chem_12_07_Enzyme-800.webp"
         },
         {
-          "width": 975,
-          "height": 428,
-          "file": "CNX_Chem_12_07_Enzyme-975.webp"
+          "width": 1005,
+          "height": 458,
+          "file": "CNX_Chem_12_07_Enzyme-1005.webp"
         }
       ],
       "transparent": false,
@@ -14107,18 +15894,56 @@
       "sourceSha256": "eb28f614580e1619888b3f97e4848b5f3a41ea6671c3cb562c0802456e6cd01b",
       "module": "m68795",
       "kind": "photo",
-      "width": 1200,
-      "height": 428,
+      "width": 1228,
+      "height": 456,
+      "sourceWidth": 1200,
+      "sourceHeight": 428,
+      "edit": {
+        "why": "NADPH was printed NAPDH, and the drawing had no margin.",
+        "pad": [
+          14,
+          14,
+          14,
+          14
+        ],
+        "retouch": [
+          {
+            "move": [
+              863,
+              178,
+              17,
+              22
+            ],
+            "to": [
+              881,
+              178
+            ]
+          },
+          {
+            "move": [
+              880,
+              178,
+              18,
+              22
+            ],
+            "to": [
+              863,
+              178
+            ]
+          }
+        ]
+      },
+      "editSha256": "53960915f6b1506be686930ddc02789ad0b4619896c04eda82e7aecf31089407",
       "variants": [
         {
           "width": 800,
-          "height": 285,
+          "height": 297,
           "file": "CNX_Chem_12_07_HMPShuntPa-800.webp"
         },
         {
-          "width": 1200,
-          "height": 428,
-          "file": "CNX_Chem_12_07_HMPShuntPa-1200.webp"
+          "width": 1228,
+          "height": 456,
+          "file": "CNX_Chem_12_07_HMPShuntPa-1228.webp"
         }
       ],
       "transparent": false,
@@ -14479,10 +16304,26 @@
       "kind": "photo",
       "width": 975,
       "height": 253,
+      "sourceWidth": 975,
+      "sourceHeight": 253,
+      "edit": {
+        "why": "A second, red minus sign stood on the H of the hydroxide ion inside the bracket.",
+        "retouch": [
+          {
+            "fill": [
+              887,
+              72,
+              14,
+              7
+            ]
+          }
+        ]
+      },
+      "editSha256": "b9982ba2c37ab84f2dfa316b772e524f0c1f4771556a2337855d6a3ae9ef22a4",
       "variants": [
         {
           "width": 800,
-          "height": 207,
+          "height": 208,
           "file": "CNX_Chem_14_01_Water_img-800.webp"
         },
         {
@@ -14620,6 +16461,86 @@
       "kind": "photo",
       "width": 975,
       "height": 618,
+      "sourceWidth": 975,
+      "sourceHeight": 618,
+      "edit": {
+        "why": "The small text of the tiles touched their frames.",
+        "retouch": [
+          {
+            "move": [
+              211,
+              186,
+              173,
+              60
+            ],
+            "by": 0.9
+          },
+          {
+            "move": [
+              592,
+              186,
+              173,
+              60
+            ],
+            "by": 0.9
+          },
+          {
+            "move": [
+              210,
+              377,
+              174,
+              66
+            ],
+            "by": 0.9
+          },
+          {
+            "move": [
+              402,
+              377,
+              171,
+              62
+            ],
+            "by": 0.9
+          },
+          {
+            "move": [
+              24,
+              186,
+              168,
+              60
+            ],
+            "by": 0.9
+          },
+          {
+            "move": [
+              24,
+              379,
+              168,
+              62
+            ],
+            "by": 0.9
+          },
+          {
+            "move": [
+              444,
+              200,
+              90,
+              28
+            ],
+            "by": 0.9
+          },
+          {
+            "move": [
+              612,
+              379,
+              134,
+              26
+            ],
+            "by": 0.9
+          }
+        ]
+      },
+      "editSha256": "cffb6d96b2bb0c72728a200b5b87a3b59763f9488a1e019e077a212769683e2b",
       "variants": [
         {
           "width": 800,
@@ -14859,18 +16780,140 @@
       "sourceSha256": "49d06fb51e01b8730058df0405f405c5eec970e78e59ec1439f6e34f46896f26",
       "module": "m68806",
       "kind": "photo",
-      "width": 975,
+      "width": 1065,
       "height": 332,
+      "sourceWidth": 975,
+      "sourceHeight": 332,
+      "edit": {
+        "why": "No plus signs stood between the two reactants and the two products.",
+        "pad": [
+          0,
+          90,
+          0,
+          0
+        ],
+        "retouch": [
+          {
+            "move": [
+              400,
+              0,
+              492,
+              332
+            ],
+            "to": [
+              450,
+              0
+            ]
+          },
+          {
+            "move": [
+              884,
+              0,
+              40,
+              35
+            ],
+            "to": [
+              934,
+              0
+            ]
+          },
+          {
+            "move": [
+              892,
+              110,
+              70,
+              60
+            ],
+            "to": [
+              986,
+              110
+            ]
+          },
+          {
+            "move": [
+              895,
+              280,
+              75,
+              50
+            ],
+            "to": [
+              989,
+              280
+            ]
+          },
+          {
+            "move": [
+              318,
+              110,
+              60,
+              60
+            ],
+            "to": [
+              362,
+              110
+            ]
+          },
+          {
+            "move": [
+              318,
+              285,
+              60,
+              45
+            ],
+            "to": [
+              362,
+              285
+            ]
+          },
+          {
+            "line": [
+              330,
+              142,
+              348,
+              142
+            ],
+            "width": 2
+          },
+          {
+            "line": [
+              339,
+              133,
+              339,
+              151
+            ],
+            "width": 2
+          },
+          {
+            "line": [
+              948,
+              142,
+              966,
+              142
+            ],
+            "width": 2
+          },
+          {
+            "line": [
+              957,
+              133,
+              957,
+              151
+            ],
+            "width": 2
+          }
+        ]
+      },
+      "editSha256": "878c6e9f3517ce37a812395eb84c2877dc3eb4d407154d1fb8a221f94aec9a05",
       "variants": [
         {
           "width": 800,
-          "height": 272,
+          "height": 249,
           "file": "CNX_Chem_14_04_hydronium-800.webp"
         },
         {
-          "width": 975,
+          "width": 1065,
           "height": 332,
-          "file": "CNX_Chem_14_04_hydronium-975.webp"
+          "file": "CNX_Chem_14_04_hydronium-1065.webp"
         }
       ],
       "transparent": false,
@@ -15026,6 +17069,82 @@
       "kind": "photo",
       "width": 1300,
       "height": 731,
+      "sourceWidth": 1300,
+      "sourceHeight": 731,
+      "edit": {
+        "why": "Grid lines ran through the labels.",
+        "retouch": [
+          {
+            "fill": [
+              394,
+              276,
+              138,
+              27
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              394,
+              305,
+              158,
+              30
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "Equivalence",
+            "at": [
+              394,
+              293.5
+            ],
+            "size": 25
+          },
+          {
+            "text": "point pH, 7.00",
+            "at": [
+              394.6,
+              324.5
+            ],
+            "size": 25
+          },
+          {
+            "fill": [
+              1084,
+              199,
+              138,
+              27
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              1084,
+              228,
+              158,
+              30
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "text": "Equivalence",
+            "at": [
+              1083.4,
+              217
+            ],
+            "size": 25
+          },
+          {
+            "text": "point pH, 8.72",
+            "at": [
+              1084,
+              247.75
+            ],
+            "size": 25
+          }
+        ]
+      },
+      "editSha256": "6235ce05c3651eafe9b344b692158e1ab4a3c9dc4d9319f848e14416af715205",
       "variants": [
         {
           "width": 800,
@@ -15375,18 +17494,45 @@
       "sourceSha256": "0176c98fea469741a2f01622a1aa619664b24f2e96284de80cc226935a26a6bf",
       "module": "m68813",
       "kind": "photo",
-      "width": 1200,
-      "height": 175,
+      "width": 697,
+      "height": 365,
+      "sourceWidth": 1200,
+      "sourceHeight": 175,
+      "edit": {
+        "why": "The drawing was so wide that its dots and charges could not be read in a model answer; it is set in two rows.",
+        "pad": [
+          0,
+          0,
+          190,
+          12
+        ],
+        "trim": [
+          0,
+          515,
+          0,
+          0
+        ],
+        "retouch": [
+          {
+            "move": [
+              545,
+              0,
+              655,
+              175
+            ],
+            "to": [
+              20,
+              190
+            ]
+          }
+        ]
+      },
+      "editSha256": "56b6aa9a80293fd045216a3da8690710e1947d6f2964649628569e5628b9a276",
       "variants": [
         {
-          "width": 800,
-          "height": 116,
-          "file": "CNX_Chem_15_02_Answer24d_img-800.webp"
-        },
-        {
-          "width": 1200,
-          "height": 175,
-          "file": "CNX_Chem_15_02_Answer24d_img-1200.webp"
+          "width": 697,
+          "height": 365,
+          "file": "CNX_Chem_15_02_Answer24d_img-697.webp"
         }
       ],
       "transparent": false,
@@ -15398,13 +17544,44 @@
       "sourceSha256": "4da3ea22c088605f255a3e0be61c499e94640d85ec870709ba19992210cb160c",
       "module": "m68813",
       "kind": "photo",
-      "width": 650,
-      "height": 247,
+      "width": 832,
+      "height": 259,
+      "sourceWidth": 650,
+      "sourceHeight": 247,
+      "edit": {
+        "why": "The minus sign of the fluoride ion sat on its lone pair; the side margins bring the lettering to the size of the neighboring drawings.",
+        "pad": [
+          6,
+          91,
+          6,
+          91
+        ],
+        "retouch": [
+          {
+            "move": [
+              40,
+              76,
+              14,
+              5
+            ],
+            "to": [
+              48,
+              70
+            ]
+          }
+        ]
+      },
+      "editSha256": "865b8762f709a9c443388dabdc42c260964cd431577931f86be344c3c72d327c",
       "variants": [
         {
-          "width": 650,
-          "height": 247,
-          "file": "CNX_Chem_15_02_BF3-LA_img-650.webp"
+          "width": 800,
+          "height": 249,
+          "file": "CNX_Chem_15_02_BF3-LA_img-800.webp"
+        },
+        {
+          "width": 832,
+          "height": 259,
+          "file": "CNX_Chem_15_02_BF3-LA_img-832.webp"
         }
       ],
       "transparent": false,
@@ -15506,18 +17683,30 @@
       "sourceSha256": "eb023b68da45958557af82af04bd72ca7e9b1e59fb5c7b9d3e70cad1576ea8de",
       "module": "m68814",
       "kind": "photo",
-      "width": 1000,
-      "height": 176,
+      "width": 1030,
+      "height": 206,
+      "sourceWidth": 1000,
+      "sourceHeight": 176,
+      "edit": {
+        "why": "The drawing had no margin: its letters or lines touched the edge.",
+        "pad": [
+          15,
+          15,
+          15,
+          15
+        ]
+      },
+      "editSha256": "4b1898d523965a2a46636b2d9c74e4a1246a2cc603c10e3c2bd60c037ccc80fb",
       "variants": [
         {
           "width": 800,
-          "height": 141,
+          "height": 160,
           "file": "CNX_Chem_15_03_AgBr_img-800.webp"
         },
         {
-          "width": 1000,
-          "height": 176,
-          "file": "CNX_Chem_15_03_AgBr_img-1000.webp"
+          "width": 1030,
+          "height": 206,
+          "file": "CNX_Chem_15_03_AgBr_img-1030.webp"
         }
       ],
       "transparent": false,
@@ -15706,16 +17895,42 @@
       "module": "m68816",
       "kind": "photo",
       "width": 1300,
-      "height": 259,
+      "height": 267,
+      "sourceWidth": 1300,
+      "sourceHeight": 259,
+      "edit": {
+        "why": "The label Nonspontaneous crowded the outlines of the flasks.",
+        "pad": [
+          0,
+          0,
+          8,
+          0
+        ],
+        "retouch": [
+          {
+            "move": [
+              550,
+              216,
+              202,
+              34
+            ],
+            "to": [
+              550,
+              222
+            ]
+          }
+        ]
+      },
+      "editSha256": "523415d25ebd4d45e6931ddd55a2c9a96461100a9e15360c769aa8a7cdff524e",
       "variants": [
         {
           "width": 800,
-          "height": 159,
+          "height": 164,
           "file": "CNX_Chem_16_02_Gas-800.webp"
         },
         {
           "width": 1300,
-          "height": 259,
+          "height": 267,
           "file": "CNX_Chem_16_02_Gas-1300.webp"
         }
       ],
@@ -15870,18 +18085,30 @@
       "sourceSha256": "228924f8b1a392d45a325fd5f8d0fb4bb7cc6c6a0120d5a6dc85bc195575fc97",
       "module": "m68817",
       "kind": "photo",
-      "width": 1150,
-      "height": 101,
+      "width": 1180,
+      "height": 131,
+      "sourceWidth": 1150,
+      "sourceHeight": 101,
+      "edit": {
+        "why": "The drawing had no margin: its letters or lines touched the edge.",
+        "pad": [
+          15,
+          15,
+          15,
+          15
+        ]
+      },
+      "editSha256": "4b1898d523965a2a46636b2d9c74e4a1246a2cc603c10e3c2bd60c037ccc80fb",
       "variants": [
         {
           "width": 800,
-          "height": 70,
+          "height": 89,
           "file": "CNX_Chem_16_03_Matter_img-800.webp"
         },
         {
-          "width": 1150,
-          "height": 101,
-          "file": "CNX_Chem_16_03_Matter_img-1150.webp"
+          "width": 1180,
+          "height": 131,
+          "file": "CNX_Chem_16_03_Matter_img-1180.webp"
         }
       ],
       "transparent": false,
@@ -16294,6 +18521,32 @@
       "kind": "photo",
       "width": 975,
       "height": 658,
+      "sourceWidth": 975,
+      "sourceHeight": 658,
+      "edit": {
+        "why": "The white strip and band around the photographs stood out as a box in the feature box.",
+        "retouch": [
+          {
+            "fill": [
+              459,
+              0,
+              74,
+              658
+            ],
+            "with": "clear"
+          },
+          {
+            "fill": [
+              0,
+              610,
+              975,
+              48
+            ],
+            "with": "clear"
+          }
+        ]
+      },
+      "editSha256": "53bbfcf82706b5138c720f9863ca6874871a6875d5d5504cebf1e4e23d0a7096",
       "variants": [
         {
           "width": 800,
@@ -16306,7 +18559,7 @@
           "file": "CNX_Chem_17_06_Statue-975.webp"
         }
       ],
-      "transparent": false,
+      "transparent": true,
       "alt": "This figure contains two photos of the Statue of Liberty. Photo a appears to be an antique photo which shows the original brown color of the copper covered statue. Photo b shows the blue-green appearance of the statue today. In both photos, the statue is shown atop a building, with a body of water in the background.",
       "caption": "(a) The Statue of Liberty is covered with a copper skin, and was originally brown, as shown in this painting. (b) Exposure to the elements has resulted in the formation of the blue-green patina seen today."
     },
@@ -16681,13 +18934,89 @@
       "sourceSha256": "092978d60ea11c34d6cd8a60e7b2401a2a4046f2b9344d2928093e0a71f5e32d",
       "module": "m68831",
       "kind": "photo",
-      "width": 443,
+      "width": 499,
       "height": 127,
+      "sourceWidth": 443,
+      "sourceHeight": 127,
+      "edit": {
+        "why": "The minus sign of the fluoride ion was squeezed over a very small plus sign between the two species.",
+        "pad": [
+          0,
+          6,
+          0,
+          50
+        ],
+        "retouch": [
+          {
+            "move": [
+              5,
+              42,
+              32,
+              48
+            ],
+            "to": [
+              -37,
+              42
+            ]
+          },
+          {
+            "move": [
+              37,
+              52,
+              10,
+              38
+            ],
+            "to": [
+              -5,
+              52
+            ]
+          },
+          {
+            "move": [
+              37,
+              46,
+              13,
+              5
+            ],
+            "to": [
+              -2,
+              42
+            ]
+          },
+          {
+            "fill": [
+              51,
+              58,
+              12,
+              13
+            ]
+          },
+          {
+            "line": [
+              26,
+              64.5,
+              44,
+              64.5
+            ],
+            "width": 2
+          },
+          {
+            "line": [
+              35,
+              55.5,
+              35,
+              73.5
+            ],
+            "width": 2
+          }
+        ]
+      },
+      "editSha256": "ad106cebd85bc950e7b0b201153f66ddb0a45a2b569ef126282274252fad5fa3",
       "variants": [
         {
-          "width": 443,
+          "width": 499,
           "height": 127,
-          "file": "CNX_Chem_18_03_BLewisAcid_img-443.webp"
+          "file": "CNX_Chem_18_03_BLewisAcid_img-499.webp"
         }
       ],
       "transparent": false,
@@ -16890,7 +19219,11 @@
       "transparent": false,
       "alt": "A spherical structure is made up of hexagonal rings, each of which is made up of atoms bonded together with alternating single and double bonds.",
       "caption": "The molecular structure of C 60 , buckminsterfullerene, is icosahedral.",
-      "scale": "scaled-down"
+      "scale": "scaled-down-30",
+      "shownAs": {
+        "scale": "scaled-down-30",
+        "why": "One molecule; at half size it filled most of a screen."
+      }
     },
     "CNX_Chem_18_04_Carbonform": {
       "source": "media/CNX_Chem_18_04_Carbonform.jpg",
@@ -16937,29 +19270,6 @@
       "transparent": false,
       "alt": "Two images are shown and labeled “a” and “b.” Image a shows a long sheet of interconnected hexagonal rings. Image b shows the same interconnected hexagonal rings forming a curled sheet to make a long tube.",
       "caption": "(a) Graphene and (b) carbon nanotubes are both allotropes of carbon."
-    },
-    "CNX_Chem_18_04_OxStNonmts": {
-      "source": "media/CNX_Chem_18_04_OxStNonmts.jpg",
-      "sourceSha256": "14f64134708ad233152edc9fff08eadbc09c9c276de135695ff3bd079dda221a",
-      "module": "m68832",
-      "kind": "photo",
-      "width": 1300,
-      "height": 245,
-      "variants": [
-        {
-          "width": 800,
-          "height": 150,
-          "file": "CNX_Chem_18_04_OxStNonmts-800.webp"
-        },
-        {
-          "width": 1300,
-          "height": 245,
-          "file": "CNX_Chem_18_04_OxStNonmts-1300.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "Six columns of information are shown. The first column has three pieces of data: “H,” “1 positive sign,” and “1 negative sign.” The second column has four pieces of data: “C,” “4 positive sign,” the word, “To,” and, “4 negative sign.” The third column has eight pieces of data: “N,” “5 positive sign,” the word, “To,” “3 negative sign,” “P, A s,” “5 positive sign,” “3 positive sign,” and “3 negative sign.” The fourth column has seven pieces of data: “O,” “1 negative sign,” “2 negative sign,” “S, S e,” “6 positive sign,” “4 positive sign,” and “2 negative sign.” The fifth column has eight pieces of data: “F,” “1 negative sign,” “C l, B r, I,” “7 positive sign,” “5 positive sign,” “3 positive sign,” “1 positive sign,” and “1 negative sign.” The sixth column has five pieces of data: “X e,” “8 positive sign,” “6 positive sign,” “4 positive sign,” and “2 positive sign.”",
-      "caption": "Nonmetals exhibit these common oxidation states in ionic and covalent compounds."
     },
     "CNX_Chem_18_04_Phosphorus": {
       "source": "media/CNX_Chem_18_04_Phosphorus.jpg",
@@ -17267,18 +19577,45 @@
       "sourceSha256": "8403db2761d7ef5d28f67d934cfccfc7523be7421112ab05ecce8df98b44894d",
       "module": "m68835",
       "kind": "photo",
-      "width": 1000,
-      "height": 83,
+      "width": 638,
+      "height": 191,
+      "sourceWidth": 1000,
+      "sourceHeight": 83,
+      "edit": {
+        "why": "The drawing was so wide that its dots and charges could not be read in a model answer; it is set in two rows.",
+        "pad": [
+          8,
+          0,
+          100,
+          12
+        ],
+        "trim": [
+          0,
+          374,
+          0,
+          0
+        ],
+        "retouch": [
+          {
+            "move": [
+              640,
+              0,
+              360,
+              83
+            ],
+            "to": [
+              20,
+              98
+            ]
+          }
+        ]
+      },
+      "editSha256": "2583296683981a42d02f198b2acfae109b732083b2f04ef82ef910eabc9b7cb5",
       "variants": [
         {
-          "width": 800,
-          "height": 66,
-          "file": "CNX_Chem_18_07_Exercise1e_img-800.webp"
-        },
-        {
-          "width": 1000,
-          "height": 83,
-          "file": "CNX_Chem_18_07_Exercise1e_img-1000.webp"
+          "width": 638,
+          "height": 191,
+          "file": "CNX_Chem_18_07_Exercise1e_img-638.webp"
         }
       ],
       "transparent": false,
@@ -17663,13 +20000,30 @@
       "sourceSha256": "314655ca6a5602b719c2886a465e14dd2a7605b77ed509c0813a1c4ec54fd2a9",
       "module": "m68836",
       "kind": "photo",
-      "width": 650,
+      "width": 832,
       "height": 539,
+      "sourceWidth": 650,
+      "sourceHeight": 539,
+      "edit": {
+        "why": "The side margins bring the model to the scale of the two in the next figure.",
+        "pad": [
+          0,
+          91,
+          0,
+          91
+        ]
+      },
+      "editSha256": "4be7b03f313d7acb7dc3f725faa0c745a53bd1d585081a37e55a07d56d73933c",
       "variants": [
         {
-          "width": 650,
+          "width": 800,
+          "height": 518,
+          "file": "CNX_Chem_18_08_P4S3-800.webp"
+        },
+        {
+          "width": 832,
           "height": 539,
-          "file": "CNX_Chem_18_08_P4S3-650.webp"
+          "file": "CNX_Chem_18_08_P4S3-832.webp"
         }
       ],
       "transparent": false,
@@ -17725,18 +20079,45 @@
       "sourceSha256": "a6ae4f4896f0bafb58667d2b34d2dcda00a21a597d983b728b4a867076bc0958",
       "module": "m68837",
       "kind": "photo",
-      "width": 975,
+      "width": 1005,
       "height": 245,
+      "sourceWidth": 975,
+      "sourceHeight": 245,
+      "edit": {
+        "why": "The electron-dot formula was too small to count its dots.",
+        "pad": [
+          0,
+          30,
+          0,
+          0
+        ],
+        "retouch": [
+          {
+            "move": [
+              738,
+              174,
+              162,
+              64
+            ],
+            "to": [
+              700,
+              129
+            ],
+            "by": 1.7
+          }
+        ]
+      },
+      "editSha256": "353207e0c6f9df0f04cb44e38308f625f17e66d6b40c212dcacd69de44b88345",
       "variants": [
         {
           "width": 800,
-          "height": 201,
+          "height": 195,
           "file": "CNX_Chem_18_09_ChloritIon-800.webp"
         },
         {
-          "width": 975,
+          "width": 1005,
           "height": 245,
-          "file": "CNX_Chem_18_09_ChloritIon-975.webp"
+          "file": "CNX_Chem_18_09_ChloritIon-1005.webp"
         }
       ],
       "transparent": false,
@@ -17768,18 +20149,45 @@
       "sourceSha256": "305f64f0f7cfd80537667d036417a58b694dae0bbe2b740d32e3b9d1d2b667a1",
       "module": "m68837",
       "kind": "photo",
-      "width": 975,
+      "width": 1005,
       "height": 272,
+      "sourceWidth": 975,
+      "sourceHeight": 272,
+      "edit": {
+        "why": "The electron-dot formula was too small to count its dots.",
+        "pad": [
+          0,
+          30,
+          0,
+          0
+        ],
+        "retouch": [
+          {
+            "move": [
+              738,
+              163,
+              162,
+              101
+            ],
+            "to": [
+              700,
+              92
+            ],
+            "by": 1.7
+          }
+        ]
+      },
+      "editSha256": "f84d3a9da0817119056a2a63ab8846d33adaa9cc1c46f9e2a864676ba09c265c",
       "variants": [
         {
           "width": 800,
-          "height": 223,
+          "height": 217,
           "file": "CNX_Chem_18_09_ClO3Ion-800.webp"
         },
         {
-          "width": 975,
+          "width": 1005,
           "height": 272,
-          "file": "CNX_Chem_18_09_ClO3Ion-975.webp"
+          "file": "CNX_Chem_18_09_ClO3Ion-1005.webp"
         }
       ],
       "transparent": false,
@@ -18603,6 +21011,32 @@
       "kind": "photo",
       "width": 975,
       "height": 552,
+      "sourceWidth": 975,
+      "sourceHeight": 552,
+      "edit": {
+        "why": "The bond lines started on the lowered 2 of CH₂ or NH₂.",
+        "retouch": [
+          {
+            "fill": [
+              199,
+              360,
+              4,
+              6
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              199,
+              473,
+              4,
+              5
+            ],
+            "with": "#ffffff"
+          }
+        ]
+      },
+      "editSha256": "ee0080feeafae26d2b7cc638b7bca5a663e9823716f7a92c6d0b4549a8524ecd",
       "variants": [
         {
           "width": 800,
@@ -18722,6 +21156,30 @@
       "kind": "photo",
       "width": 1300,
       "height": 473,
+      "sourceWidth": 1300,
+      "sourceHeight": 473,
+      "edit": {
+        "why": "The ethyl group of chlorophyll a was printed C₂H₃.",
+        "retouch": [
+          {
+            "fill": [
+              510,
+              21,
+              14,
+              18
+            ]
+          },
+          {
+            "text": "5",
+            "at": [
+              510.6,
+              37
+            ],
+            "size": 18.8
+          }
+        ]
+      },
+      "editSha256": "269cd78a3e645b2ce74f5bf76461519ff1811c05b848a343611da04c40205125",
       "variants": [
         {
           "width": 800,
@@ -18745,10 +21203,90 @@
       "kind": "photo",
       "width": 1300,
       "height": 274,
+      "sourceWidth": 1300,
+      "sourceHeight": 274,
+      "edit": {
+        "why": "The bond lines started on the lowered 2 of CH₂ or NH₂.",
+        "retouch": [
+          {
+            "fill": [
+              222,
+              109,
+              4,
+              6
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              222,
+              165,
+              4,
+              6
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              479,
+              109,
+              7,
+              6
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              479,
+              165,
+              7,
+              6
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              960,
+              109,
+              7,
+              6
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              960,
+              165,
+              7,
+              6
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              1165,
+              108,
+              4,
+              6
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              1165,
+              164,
+              4,
+              6
+            ],
+            "with": "#ffffff"
+          }
+        ]
+      },
+      "editSha256": "02b7875728817ce5f3e7772d8be4cd7cd1f4ad46b47c88a9d2fa5eee51ffcf0a",
       "variants": [
         {
           "width": 800,
-          "height": 168,
+          "height": 169,
           "file": "CNX_Chem_19_02_Coen2Cl2-800.webp"
         },
         {
@@ -18806,6 +21344,80 @@
       "kind": "photo",
       "width": 325,
       "height": 488,
+      "sourceWidth": 325,
+      "sourceHeight": 488,
+      "edit": {
+        "why": "The bond lines started on the lowered 2 of CH₂ or NH₂.",
+        "retouch": [
+          {
+            "move": [
+              143,
+              157,
+              36,
+              22
+            ],
+            "to": [
+              138,
+              157
+            ]
+          },
+          {
+            "move": [
+              180,
+              171,
+              11,
+              16
+            ],
+            "to": [
+              175,
+              171
+            ]
+          },
+          {
+            "move": [
+              143,
+              309,
+              36,
+              22
+            ],
+            "to": [
+              138,
+              309
+            ]
+          },
+          {
+            "move": [
+              180,
+              322,
+              11,
+              17
+            ],
+            "to": [
+              175,
+              322
+            ]
+          },
+          {
+            "fill": [
+              91,
+              213,
+              4,
+              6
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              91,
+              269,
+              4,
+              6
+            ],
+            "with": "#ffffff"
+          }
+        ]
+      },
+      "editSha256": "777e55fd210f17a0180c2cd931abca7e8a91e0f9ced110897a1ba31b9f459b85",
       "variants": [
         {
           "width": 325,
@@ -18925,6 +21537,59 @@
       "kind": "photo",
       "width": 975,
       "height": 254,
+      "sourceWidth": 975,
+      "sourceHeight": 254,
+      "edit": {
+        "why": "The bond lines started on the lowered 2 of CH₂ or NH₂.",
+        "retouch": [
+          {
+            "fill": [
+              160,
+              93,
+              7,
+              6
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              160,
+              149,
+              7,
+              6
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              344,
+              19,
+              4,
+              4
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              750,
+              93,
+              4,
+              5
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              750,
+              148,
+              4,
+              6
+            ],
+            "with": "#ffffff"
+          }
+        ]
+      },
+      "editSha256": "622b42f9d81ce1693e601111e833795e70db4fff56a57f68f38b040ea255e7cf",
       "variants": [
         {
           "width": 800,
@@ -20633,6 +23298,50 @@
       "kind": "photo",
       "width": 650,
       "height": 51,
+      "sourceWidth": 650,
+      "sourceHeight": 51,
+      "edit": {
+        "why": "The bond lines started on the lowered 2 of CH₂ or NH₂.",
+        "retouch": [
+          {
+            "fill": [
+              177,
+              20,
+              5,
+              5
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              312,
+              20,
+              5,
+              5
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              391,
+              20,
+              5,
+              5
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              469,
+              20,
+              5,
+              5
+            ],
+            "with": "#ffffff"
+          }
+        ]
+      },
+      "editSha256": "80e8df38f0bda792aab0e06d6e590fe37419e950c1cace2ec3bd2f71fff915c0",
       "variants": [
         {
           "width": 650,
@@ -20652,6 +23361,41 @@
       "kind": "photo",
       "width": 650,
       "height": 57,
+      "sourceWidth": 650,
+      "sourceHeight": 57,
+      "edit": {
+        "why": "The bond lines started on the lowered 2 of CH₂ or NH₂.",
+        "retouch": [
+          {
+            "fill": [
+              231,
+              24,
+              5,
+              5
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              366,
+              24,
+              5,
+              5
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              444,
+              24,
+              5,
+              5
+            ],
+            "with": "#ffffff"
+          }
+        ]
+      },
+      "editSha256": "b9dd7deefa338d72d2c019249f8e064285df30ee802ea409a17749b7f0152e38",
       "variants": [
         {
           "width": 650,
@@ -20671,6 +23415,32 @@
       "kind": "photo",
       "width": 650,
       "height": 56,
+      "sourceWidth": 650,
+      "sourceHeight": 56,
+      "edit": {
+        "why": "The bond lines started on the lowered 2 of CH₂ or NH₂.",
+        "retouch": [
+          {
+            "fill": [
+              328,
+              23,
+              5,
+              5
+            ],
+            "with": "#ffffff"
+          },
+          {
+            "fill": [
+              406,
+              23,
+              5,
+              5
+            ],
+            "with": "#ffffff"
+          }
+        ]
+      },
+      "editSha256": "ea3f303d1bfa818de2f6bd56d7f82076f53384b96f1da35c8136532d27333262",
       "variants": [
         {
           "width": 650,
@@ -21747,18 +24517,57 @@
       "sourceSha256": "a5626308f57bc864a5ae500a4d5188a1462419c3d0b79fac1feac21f09f8d261",
       "module": "m68848",
       "kind": "photo",
-      "width": 1300,
-      "height": 175,
+      "width": 748,
+      "height": 360,
+      "sourceWidth": 1300,
+      "sourceHeight": 175,
+      "edit": {
+        "why": "The drawing was so wide that its dots and charges could not be read in a model answer; it is set in two rows.",
+        "pad": [
+          0,
+          0,
+          185,
+          8
+        ],
+        "trim": [
+          0,
+          560,
+          0,
+          0
+        ],
+        "retouch": [
+          {
+            "move": [
+              580,
+              75,
+              75,
+              35
+            ],
+            "to": [
+              5,
+              260
+            ]
+          },
+          {
+            "move": [
+              670,
+              0,
+              630,
+              175
+            ],
+            "to": [
+              95,
+              185
+            ]
+          }
+        ]
+      },
+      "editSha256": "1d27f7bd1329b4c8b04b5f87dd6c1678a8f0e635450ba793d71db2c9eb602273",
       "variants": [
         {
-          "width": 800,
-          "height": 107,
-          "file": "CNX_Chem_20_04_react2c_img-800.webp"
-        },
-        {
-          "width": 1300,
-          "height": 175,
-          "file": "CNX_Chem_20_04_react2c_img-1300.webp"
+          "width": 748,
+          "height": 360,
+          "file": "CNX_Chem_20_04_react2c_img-748.webp"
         }
       ],
       "transparent": false,
@@ -21839,18 +24648,45 @@
       "sourceSha256": "30953d765944e6a0abf0a2c1773e8988c07554f35a4deacace01c8c7ae11726b",
       "module": "m68849",
       "kind": "photo",
-      "width": 1100,
-      "height": 181,
+      "width": 619,
+      "height": 371,
+      "sourceWidth": 1100,
+      "sourceHeight": 181,
+      "edit": {
+        "why": "The drawing was so wide that its dots and charges could not be read in a model answer; it is set in two rows.",
+        "pad": [
+          0,
+          0,
+          190,
+          12
+        ],
+        "trim": [
+          0,
+          493,
+          0,
+          0
+        ],
+        "retouch": [
+          {
+            "move": [
+              515,
+              0,
+              585,
+              181
+            ],
+            "to": [
+              10,
+              190
+            ]
+          }
+        ]
+      },
+      "editSha256": "6c4e196af96998c0767ed9418849828f58b41499d48fb3fc8c71cfd091b777b8",
       "variants": [
         {
-          "width": 800,
-          "height": 131,
-          "file": "CNX_Chem_20_04_reaction1f_img-800.webp"
-        },
-        {
-          "width": 1100,
-          "height": 181,
-          "file": "CNX_Chem_20_04_reaction1f_img-1100.webp"
+          "width": 619,
+          "height": 371,
+          "file": "CNX_Chem_20_04_reaction1f_img-619.webp"
         }
       ],
       "transparent": false,
@@ -22346,6 +25182,60 @@
       "alt": "A photo and a map, labeled “a” and “b,” respectively, are shown. Photo a shows a man in a body-covering safety suit working near a series of blue, plastic coated containers. Map b shows a section of land with the ocean on each side. Near the upper right side of the land is a small red dot, labeled “greater than, 12.5, m R backslash, h r,” that is surrounded by a zone of orange that extends in the upper left direction labeled “2.17, dash, 12.5, m R backslash, h r.” The orange is surrounded by an outline of yellow labeled “1.19, dash, 2.17, m R backslash, h r” and a wider outline of green labeled “0.25, dash, 1.19, m R backslash, h r.” A large area of light blue, labeled “0.03, dash, 0.25, m R backslash, h r” surrounds the green area and extends to the lower middle of the map. A large section of the lower middle and left of the land is covered by dark blue, labeled “less than 0.03, m R backslash, h r.”",
       "caption": "(a) After the accident, contaminated waste had to be removed, and (b) an evacuation zone was set up around the plant in areas that received heavy doses of radioactive fallout. (credit a: modification of work by “Live Action Hero”/Flickr)"
     },
+    "CNX_Chem_21_04_Fukushima-map": {
+      "crop": {
+        "from": "CNX_Chem_21_04_Fukushima",
+        "rect": [
+          533,
+          0,
+          667,
+          396
+        ]
+      },
+      "source": "media/CNX_Chem_21_04_Fukushima.jpg",
+      "sourceSha256": "570fcef97a44712f5f66913abd1d0dfe8f6817ad8285efc31a7c6fa2e5944815",
+      "module": "m68856",
+      "kind": "diagram",
+      "width": 667,
+      "height": 396,
+      "variants": [
+        {
+          "width": 667,
+          "height": 396,
+          "file": "CNX_Chem_21_04_Fukushima-map-667.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "",
+      "caption": ""
+    },
+    "CNX_Chem_21_04_Fukushima-photo": {
+      "crop": {
+        "from": "CNX_Chem_21_04_Fukushima",
+        "rect": [
+          0,
+          0,
+          458,
+          396
+        ]
+      },
+      "source": "media/CNX_Chem_21_04_Fukushima.jpg",
+      "sourceSha256": "570fcef97a44712f5f66913abd1d0dfe8f6817ad8285efc31a7c6fa2e5944815",
+      "module": "m68856",
+      "kind": "photo",
+      "width": 458,
+      "height": 396,
+      "variants": [
+        {
+          "width": 458,
+          "height": 396,
+          "file": "CNX_Chem_21_04_Fukushima-photo-458.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "",
+      "caption": ""
+    },
     "CNX_Chem_21_04_Fusion": {
       "source": "media/CNX_Chem_21_04_Fusion.jpg",
       "sourceSha256": "72d41ea9cf3dbad64392b62eb7969fa1df8bbb47cddadf9f42c3d254ce71d9c5",
@@ -22447,6 +25337,170 @@
       "kind": "photo",
       "width": 1300,
       "height": 613,
+      "sourceWidth": 1300,
+      "sourceHeight": 613,
+      "edit": {
+        "why": "The arrows sent the positive ions to the positive plate and the negative particles to the negative one.",
+        "retouch": [
+          {
+            "fill": [
+              844,
+              312,
+              16,
+              3
+            ],
+            "with": "rows"
+          },
+          {
+            "fill": [
+              794,
+              389,
+              21,
+              40
+            ],
+            "with": "rows"
+          },
+          {
+            "move": [
+              704,
+              335,
+              60,
+              47
+            ],
+            "to": [
+              704,
+              289
+            ],
+            "leave": "rows"
+          },
+          {
+            "move": [
+              727,
+              288,
+              20,
+              47
+            ],
+            "to": [
+              727,
+              337
+            ],
+            "flip": "v",
+            "leave": "rows",
+            "ink": true
+          },
+          {
+            "move": [
+              830,
+              315,
+              56,
+              43
+            ],
+            "to": [
+              830,
+              285
+            ],
+            "leave": "rows"
+          },
+          {
+            "move": [
+              860,
+              312,
+              26,
+              3
+            ],
+            "to": [
+              860,
+              282
+            ],
+            "leave": "rows"
+          },
+          {
+            "move": [
+              830,
+              358,
+              30,
+              4
+            ],
+            "to": [
+              830,
+              328
+            ],
+            "leave": "rows"
+          },
+          {
+            "move": [
+              844,
+              279,
+              20,
+              33
+            ],
+            "to": [
+              834,
+              333
+            ],
+            "flip": "v",
+            "leave": "rows",
+            "ink": true
+          },
+          {
+            "move": [
+              774,
+              288,
+              24,
+              23
+            ],
+            "to": [
+              769,
+              327
+            ],
+            "leave": "rows"
+          },
+          {
+            "move": [
+              776,
+              311,
+              20,
+              39
+            ],
+            "to": [
+              771,
+              288
+            ],
+            "flip": "v",
+            "leave": "rows",
+            "ink": true
+          },
+          {
+            "move": [
+              815,
+              392,
+              21,
+              12
+            ],
+            "to": [
+              794,
+              394
+            ],
+            "copy": true
+          },
+          {
+            "move": [
+              776,
+              312,
+              20,
+              38
+            ],
+            "to": [
+              794,
+              327
+            ],
+            "flip": "v",
+            "copy": true,
+            "ink": true
+          }
+        ]
+      },
+      "editSha256": "77f5d67a6f8faf02e5f2836fcf3fb09a234951c7ad6673fc4cf4d04fc0ca63c0",
       "variants": [
         {
           "width": 800,

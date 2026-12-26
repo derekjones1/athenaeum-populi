@@ -9,14 +9,14 @@ weight: 5
 Many modern rocket fuels are solid mixtures of substances combined in carefully measured amounts and ignited to yield a thrust-generating chemical reaction. (credit: modification of work by NASA)
 {{< /mediafigure >}}
 
-Solid-fuel rockets are a central feature in the world’s space exploration
-programs, including the new Space Launch System (shown in the image above)
+Solid-fuel rocket boosters are a central feature in the world’s space exploration
+programs, including those of the new Space Launch System (shown in the image above)
 being developed by the National Aeronautics and Space Administration (NASA)
-to replace the retired Space Shuttle fleet. The engines of these rockets
+to replace the retired Space Shuttle fleet. These boosters
 rely on carefully prepared solid mixtures of chemicals combined in precisely
 measured amounts. Igniting the mixture initiates a vigorous chemical
 reaction that rapidly generates large amounts of gaseous products. These
-gases are ejected from the rocket engine through its nozzle, providing the
+gases are ejected from the booster through its nozzle, providing the
 thrust needed to propel heavy payloads into space. Both the nature of this
 chemical reaction and the relationships between the amounts of the
 substances being consumed and produced by the reaction are critically
@@ -27,7 +27,7 @@ patterns of reactivity, and how to determine the quantitative relations
 between the amounts of substances involved in chemical reactions—that is,
 the reaction *stoichiometry*.
 
-*Source note:* the source was written while the Space Launch System was still in development; the rocket first flew on November 16, 2022, on the Artemis I test flight ([NASA](https://www.nasa.gov/reference/space-launch-system/)).
+*Source note:* the source was written while the Space Launch System was still in development; the rocket first flew on November 16, 2022, on the Artemis I test flight ([NASA](https://www.nasa.gov/reference/space-launch-system/)). The source also calls the rocket itself a solid-fuel rocket. Only its two boosters burn a solid mixture; the four engines of its core stage burn liquid hydrogen and liquid oxygen.
 
 ## Sections
 
@@ -39,4 +39,4 @@ the reaction *stoichiometry*.
 
 ---
 
-<small>This chapter is adapted from [Chemistry 2e, Chapter 4: Stoichiometry of Chemical Reactions](https://openstax.org/books/chemistry-2e/pages/4-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Each section page records its own changes from the source. Changes: the chapter-opening image is the source’s, re-encoded for the web with its alt text rewritten to describe what the image shows; the reference to the numbered figure replaced by “shown in the image above” and moved from the end of its sentence to the rocket the image shows; a Source note added on the Space Launch System’s first flight; the source’s chapter outline is rendered here as the list of sections.</small>
+<small>This chapter is adapted from [Chemistry 2e, Chapter 4: Stoichiometry of Chemical Reactions](https://openstax.org/books/chemistry-2e/pages/4-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Each section page records its own changes from the source. Changes: the chapter-opening image is the source’s, re-encoded for the web with its alt text rewritten to describe what the image shows; the reference to the numbered figure replaced by “shown in the image above” and moved from the end of its sentence to the rocket the image shows; the opening paragraph’s “solid-fuel rockets”, whose “engines” burn solid mixtures, corrected to the rocket’s solid-fuel boosters; a Source note added on that correction and on the Space Launch System’s first flight; the source’s chapter outline is rendered here as the list of sections.</small>

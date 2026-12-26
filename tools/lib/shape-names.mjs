@@ -12,7 +12,7 @@
 export const SHAPES = Object.freeze([
   { forms: ['linear'] },
   { forms: ['trigonal planar'] },
-  { forms: ['bent', 'angular', 'bent or angular'] },
+  { forms: ['bent', 'angular', 'bent or angular', 'v-shaped'] },
   { forms: ['tetrahedral', 'tetrahedron'], pairs: [['tetrahedral', 'tetrahedron']] },
   { forms: ['trigonal pyramidal', 'trigonal pyramid'], pairs: [['trigonal pyramidal', 'trigonal pyramid']] },
   { forms: ['trigonal bipyramidal', 'trigonal bipyramid'], pairs: [['trigonal bipyramidal', 'trigonal bipyramid']] },

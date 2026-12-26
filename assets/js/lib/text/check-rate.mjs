@@ -15,7 +15,8 @@
  *              a superscript, in braces or parentheses after the caret, or
  *              as a plain number straight after the bracket (`[NO]2`); an
  *              order of 1 written out; spaces anywhere; `*`, `·`, `×`, or
- *              the letter x between factors; a formula in any writing the
+ *              the letter x between factors; a constant with a number
+ *              (`k1`, `k₁`, `k_1`); a formula in any writing the
  *              formula field reads; a state symbol in a bracket dropped
  *   form       the right law written another way: no `k`; a number where `k`
  *              belongs; parentheses, braces, or nothing where the square
@@ -35,6 +36,11 @@ import { ionChargeMessage, prettySpecies, readSpecies } from './check-chem.mjs';
 export const RATE_UNREAD = 'That does not read as a rate law. Type it as in rate = k[X]^3[Y].';
 export const RATE_SUM = 'A rate law is a product: the rate constant times each concentration raised to its order.';
 export const RATE_COEFFICIENT = 'An order is an exponent on its concentration, not a number in front of it.';
+// "[2B]" for a species of coefficient 2 (review #326, December 24, 2026): the
+// 2 was read as a mass number, and the line told its atoms were "ordered
+// differently". It does not say what becomes of the coefficient: only an
+// elementary reaction's is an order.
+export const RATE_COEFFICIENT_INSIDE = 'Put only a substance’s formula inside its brackets: a number in front of the formula does not belong there.';
 export const RATE_NO_K = 'That has the right concentrations and orders — a rate law also has the rate constant: write k in front.';
 export const RATE_NUMBER_K = 'Write the rate constant as the letter k, not as its value.';
 export const RATE_BRACKETS = 'Write each concentration in square brackets, as in [X].';
@@ -50,6 +56,8 @@ const SUPERSCRIPT = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '
 const SUPER_RUN = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g;
 const STATE = /\((?:s|l|g|aq)\)\s*$/i;
 const NUMBER = /^(?:\d+(?:\.\d+)?|\.\d+)(?:\s*(?:[eE]\s*[-+]?\d+|[×xX*·]\s*10\s*\^?\s*\(?\s*[-+]?\d+\s*\)?))?/;
+/** A bracket's contents opened by a coefficient: "2B", "3 H2" — no mass number stands in a concentration. */
+export const coefficientInside = (inner) => /^\s*\d+\s*[A-Z(]/.test(String(inner));
 const ORDER = /^[-+]?\s*\d+(?:\.\d+)?(?:\s*\/\s*\d+)?/;
 
 /** A bracket's contents as one factor: `{ id, letters, composition, shown }`, or null. */
@@ -111,7 +119,7 @@ export function readRateLaw(raw) {
     if (word.test(b) && !/[[(]/.test(b) && /[[(k]/.test(a)) { left = b; text = a; } else { left = a; text = b; }
     if (!left || /[[\]]/.test(left)) return null;
   }
-  const read = { left, k: false, capitalK: false, number: null, factors: [], sum: false, coefficient: false, junk: false, twice: false };
+  const read = { left, k: false, capitalK: false, number: null, factors: [], sum: false, coefficient: false, inside: false, constant: '', junk: false, twice: false };
   let i = 0;
   let last = null; // 'k' | 'factor' | 'number' | null
   const skipSpace = () => { while (i < text.length && /\s/.test(text[i])) i += 1; };
@@ -139,6 +147,7 @@ export function readRateLaw(raw) {
     return 1;
   };
   const addFactor = (inner, bracket) => {
+    if (coefficientInside(inner)) read.inside = true;
     const factor = readFactor(inner);
     // Words in brackets ("(third order)") are no concentration.
     if (!factor || (factor.id === null && /\S\s+\S/.test(inner.trim()))) { read.junk = true; return; }
@@ -167,6 +176,18 @@ export function readRateLaw(raw) {
     }
     if (/[*·×]/.test(c)) { i += 1; continue; }
     if (c === '+' || c === '-') { read.sum = true; i += 1; continue; }
+    // A numbered constant, as 12.6 writes a step's: k1, k₁, k_1, k_{1} (review
+    // #328, December 24, 2026). The number touches the k and is one digit; set
+    // apart ("k 2[NO]"), or a decimal, it is a number in front of a bracket.
+    const numbered = /^k(?:_?(\d)|_\{(\d)\}|_?([₀-₉]))(?![\d.₀-₉])/.exec(rest);
+    if (numbered && !read.k) {
+      read.k = true;
+      const digit = numbered[1] ?? numbered[2];
+      read.constant = digit === undefined ? numbered[3] : '₀₁₂₃₄₅₆₇₈₉'[Number(digit)];
+      i += numbered[0].length;
+      last = 'k';
+      continue;
+    }
     if (c === 'k' && !/^k[a-z]/.test(rest)) { read.k = true; i += 1; last = 'k'; continue; }
     if (c === 'K' && !/^K[a-z]/.test(rest) && (/^K\s*(?:$|[[({*·×])/.test(rest))) { read.k = true; read.capitalK = true; i += 1; last = 'k'; continue; }
     // The letter x between factors is a times sign.
@@ -258,6 +279,7 @@ export function checkRateLaw(input, answer) {
   const read = readRateLaw(input);
   if (!readsAsLaw(read)) return { status: 'incorrect', message: RATE_UNREAD };
   if (read.sum) return { status: 'incorrect', message: RATE_SUM };
+  if (read.inside) return { status: 'incorrect', message: RATE_COEFFICIENT_INSIDE };
   const typed = orderedFactors(read);
   if (!typed) return { status: 'incorrect' };
   if (read.coefficient) return { status: 'incorrect', message: RATE_COEFFICIENT };
@@ -305,7 +327,7 @@ export function previewRateLaw(input) {
   const read = readRateLaw(input);
   if (!readsAsLaw(read) || read.factors.some((entry) => !(entry.order === entry.order) || entry.factor.id === null)) return '';
   const left = read.left ? `${read.left.replace(/\s+/g, '')} = ` : '';
-  const constant = read.number !== null ? read.number : read.k ? (read.capitalK ? 'K' : 'k') : '';
+  const constant = read.number !== null ? read.number : read.k ? (read.capitalK ? 'K' : `k${read.constant}`) : '';
   return `${left}${constant}${read.factors.map((entry) => factorText(entry)).join('')}`;
 }
 

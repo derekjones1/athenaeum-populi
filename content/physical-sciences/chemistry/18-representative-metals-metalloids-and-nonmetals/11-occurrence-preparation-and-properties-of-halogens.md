@@ -58,17 +58,19 @@ Bromine is only slightly soluble in water, but it is miscible in all proportions
 
 Iodine is soluble in chloroform, carbon tetrachloride, carbon disulfide, and many hydrocarbons, giving violet solutions of I₂ molecules. Iodine dissolves only slightly in water, giving brown solutions. It is quite soluble in aqueous solutions of iodides, with which it forms brown solutions. These brown solutions result because iodine molecules have empty valence d orbitals and can act as weak Lewis acids towards the iodide ion. The equation for the reversible reaction of iodine (Lewis acid) with the iodide ion (Lewis base) to form triiodide ion, I₃⁻, is:
 
-$$\ce{I2(s) + I-(aq) -> I3^-(aq)}$$
+$$\ce{I2(s) + I-(aq) <=> I3^-(aq)}$$
+
+*Source note:* the source prints a one-way arrow in this equation, which its text calls reversible, and in the equation of chlorine with water below, which its text says is incomplete.
 
 The easier it is to oxidize the halide ion, the more difficult it is for the halogen to act as an oxidizing agent. Fluorine generally oxidizes an element to its highest oxidation state, whereas the heavier halogens may not. For example, when excess fluorine reacts with sulfur, SF₆ forms. Chlorine gives SCl₂ and bromine, S₂Br₂. Iodine does not react with sulfur.
 
 Fluorine is the most powerful oxidizing agent of the known elements. It spontaneously oxidizes most other elements; therefore, the reverse reaction, the oxidation of fluorides, is very difficult to accomplish. Fluorine reacts directly and forms binary fluorides with all of the elements except the lighter noble gases (He, Ne, and Ar). Fluorine is such a strong oxidizing agent that many substances ignite on contact with it. Drops of water inflame in fluorine and form O₂, OF₂, H₂O₂, O₃, and HF. Wood and asbestos ignite and burn in fluorine gas. Most hot metals burn vigorously in fluorine. However, it is possible to handle fluorine in copper, iron, or nickel containers because an adherent film of the fluoride salt passivates their surfaces. Fluorine is the only element that reacts directly with the noble gas xenon.
 
-Although it is a strong oxidizing agent, chlorine is less active than fluorine. Mixing chlorine and hydrogen in the dark makes the reaction between them to be imperceptibly slow. Exposure of the mixture to light causes the two to react explosively. Chlorine is also less active towards metals than fluorine, and oxidation reactions usually require higher temperatures. Molten sodium ignites in chlorine. Chlorine attacks most nonmetals (C, N₂, and O₂ are notable exceptions), forming covalent molecular compounds. Chlorine generally reacts with compounds that contain only carbon and hydrogen (hydrocarbons) by adding to multiple bonds or by substitution.
+Although it is a strong oxidizing agent, chlorine is less active than fluorine. Mixing chlorine and hydrogen in the dark makes the reaction between them imperceptibly slow. Exposure of the mixture to light causes the two to react explosively. Chlorine is also less active towards metals than fluorine, and oxidation reactions usually require higher temperatures. Molten sodium ignites in chlorine. Chlorine attacks most nonmetals (C, N₂, and O₂ are notable exceptions), forming covalent molecular compounds. Chlorine generally reacts with compounds that contain only carbon and hydrogen (hydrocarbons) by adding to multiple bonds or by substitution.
 
 In cold water, chlorine undergoes a disproportionation reaction:
 
-$$\ce{Cl2(aq) + 2H2O(l) -> HOCl(aq) + H3O+(aq) + Cl-(aq)}$$
+$$\ce{Cl2(aq) + 2H2O(l) <=> HOCl(aq) + H3O+(aq) + Cl-(aq)}$$
 
 Half the chlorine atoms oxidize to the 1+ oxidation state (hypochlorous acid), and the other half reduce to the 1− oxidation state (chloride ion). This disproportionation is incomplete, so chlorine water is an equilibrium mixture of chlorine molecules, hypochlorous acid molecules, hydronium ions, and chloride ions. When exposed to light, this solution undergoes a photochemical decomposition:
 
@@ -126,7 +128,7 @@ $$\ce{Cd(s) + 2HBr(aq) -> CdBr2(aq) + H2(g)}$$
 
 $$\ce{Sn(s) + 2HI(aq) -> SnI2(aq) + H2(g)}$$
 
-Hydroxides, carbonates, and some oxides react with solutions of the hydrogen halides to form solutions of halide salts. It is possible to prepare additional salts by the reaction of these hydroxides, carbonates, and oxides with aqueous solution of other acids:
+Hydroxides, carbonates, and some oxides react with solutions of the hydrogen halides to form solutions of halide salts. It is possible to prepare additional salts by the reaction of these hydroxides, carbonates, and oxides with aqueous solutions of other acids. Examples of the reactions with hydrogen halides are:
 
 $$\ce{CaCO3(s) + 2HCl(aq) -> CaCl2(aq) + CO2(g) + H2O(l)}$$
 
@@ -154,7 +156,9 @@ Compounds formed from two or more different halogens are **interhalogens**. Inte
 The structure of IF₃ is T-shaped (left), IF₅ is square pyramidal (center), and IF₇ is pentagonal bipyramidal (right).
 {{< /mediafigure >}}
 
-Note from the table of interhalogens below that fluorine is able to oxidize iodine to its maximum oxidation state, 7+, whereas bromine and chlorine, which are more difficult to oxidize, achieve only the 5+-oxidation state. A 7+-oxidation state is the limit for the halogens. Because smaller halogens are grouped about a larger one, the maximum number of smaller atoms possible increases as the radius of the larger atom increases. Many of these compounds are unstable, and most are extremely reactive. The interhalogens react like their component halides; halogen fluorides, for example, are stronger oxidizing agents than are halogen chlorides.
+Note from the table of interhalogens below that fluorine is able to oxidize iodine to its maximum oxidation state, 7+, whereas bromine and chlorine, which are more difficult to oxidize, achieve only the 5+-oxidation state. A 7+-oxidation state is the limit for the halogens. Because smaller halogens are grouped about a larger one, the maximum number of smaller atoms possible increases as the radius of the larger atom increases. Many of these compounds are unstable, and most are extremely reactive. The interhalogens react like their component halogens; halogen fluorides, for example, are stronger oxidizing agents than are halogen chlorides.
+
+*Source note:* the source prints “halides”; the rest of its sentence compares oxidizing agents, which the halogens are and halide ions are not.
 
 The ionic polyhalides of the alkali metals, such as KI₃, KICl₂, KICl₄, CsIBr₂, and CsBrCl₂, which contain an anion composed of at least three halogen atoms, are closely related to the interhalogens. As seen previously, the formation of the polyhalide anion I₃⁻ is responsible for the solubility of iodine in aqueous solutions containing an iodide ion.
 
@@ -173,20 +177,22 @@ The ionic polyhalides of the alkali metals, such as KI₃, KICl₂, KICl₄, CsI
 
 The fluoride ion and fluorine compounds have many important uses. Compounds of carbon, hydrogen, and fluorine are replacing Freons (compounds of carbon, chlorine, and fluorine) as refrigerants. Teflon is a polymer composed of –CF₂CF₂– units. Fluoride ion is added to water supplies and to some toothpastes as SnF₂ or NaF to fight tooth decay. Fluoride partially converts teeth from Ca₅(PO₄)₃(OH) into Ca₅(PO₄)₃F.
 
+*Source note:* the compounds of carbon, hydrogen, and fluorine that replaced Freons are now being phased down in their turn: “Like the ODS they replaced, HFCs are potent greenhouse gases”, and in 2016 “197 countries adopted an amendment to phase down HFCs under the Montreal Protocol” (U.S. Environmental Protection Agency, [Recent International Developments under the Montreal Protocol](https://19january2025snapshot.epa.gov/ozone-layer-protection/recent-international-developments-under-montreal-protocol)). HFCs are hydrofluorocarbons, and ODS are ozone-depleting substances, such as Freons.
+
 Chlorine is important to bleach wood pulp and cotton cloth. The chlorine reacts with water to form hypochlorous acid, which oxidizes colored substances to colorless ones. Large quantities of chlorine are important in chlorinating hydrocarbons (replacing hydrogen with chlorine) to produce compounds such as carbon tetrachloride (CCl₄), chloroform (CHCl₃), and ethyl chloride (C₂H₅Cl), and in the production of polyvinyl chloride (PVC) and other polymers. Chlorine is also important to kill the bacteria in community water supplies.
 
 Bromine is important in the production of certain dyes, and sodium and potassium bromides are used as sedatives. At one time, light-sensitive silver bromide was a component of photographic film.
 
 *Source note:* PubChem’s record for potassium bromide puts its use as a sedative in the past: “It was widely used as an anticonvulsant and a sedative in the late 19th and early 20th centuries, but today is only used in veterinary medicine, as an antiepileptic medication for dogs and cats” ([PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/253877)).
 
-Iodine in alcohol solution with potassium iodide is an antiseptic (tincture of iodine). Iodide salts are essential for the proper functioning of the thyroid gland; an iodine deficiency may lead to the development of a goiter. Iodized table salt contains 0.023% potassium iodide. Silver iodide is useful in the seeding of clouds to induce rain; it was important in the production of photographic film and iodoform, CHI₃, is an antiseptic.
+Iodine in alcohol solution with potassium iodide is an antiseptic (tincture of iodine). Iodide salts are essential for the proper functioning of the thyroid gland; an iodine deficiency may lead to the development of a goiter. Iodized table salt contains 0.023% potassium iodide. Silver iodide is useful in the seeding of clouds to induce rain; it was important in the production of photographic film. Iodoform, CHI₃, is an antiseptic.
 
 *Source note:* the percentage above differs from the U.S. regulation, which allows potassium iodide in table salt “as a source of dietary iodine at a maximum level of 0.01 percent” ([21 CFR 184.1634](https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-21?part=184&section=184.1634)).
 
 ## Summary
 
 - The halogens form halides with less electronegative elements. Halides of the metals vary from ionic to covalent; halides of nonmetals are covalent. Interhalogens form by the combination of two or more different halogens.
-- All of the representative metals react directly with elemental halogens or with solutions of the hydrohalic acids (HF, HCl, HBr, and HI) to produce representative metal halides. Other laboratory preparations involve the addition of aqueous hydrohalic acids to compounds that contain such basic anions, such as hydroxides, oxides, or carbonates.
+- All of the representative metals react directly with elemental halogens or with solutions of the hydrohalic acids (HF, HCl, HBr, and HI) to produce representative metal halides. Other laboratory preparations involve the addition of aqueous hydrohalic acids to compounds that contain basic anions, such as hydroxides, oxides, or carbonates.
 
 ## Practice
 
@@ -208,6 +214,7 @@ Iodine in alcohol solution with potassium iodide is an antiseptic (tincture of i
 {{< textin
   question="Complete the sentence from the Applications subsection, on a use of iodine: “Iodine in alcohol solution with potassium iodide is an antiseptic (________ of iodine).”"
   answer="tincture"
+  accept="tincture of iodine"
   hint="Reread the paragraph on the uses of iodine and its compounds in the Applications subsection."
 >}}
 
@@ -221,7 +228,7 @@ a salt must have ionic bonds
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Which is the stronger acid, HClO₃ or HBrO₃? Why?"
+  question="Which is the stronger acid, HClO₃ or HBrO₃?"
   answer="HClO₃"
   hint="Recall the factors that Section 14.3 Relative Strengths of Acids and Bases names for the strength of an oxyacid, and apply each to the two central atoms."
 >}}
@@ -262,7 +269,7 @@ Cl is more electronegative than Br
 {{< textin
   question="Predict the molecular geometry and draw a Lewis structure for the following: SeF₄. You may wish to review the chapter on chemical bonding and molecular geometry ([Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/) and [Section 7.6 Molecular Structure and Polarity](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/06-molecular-structure-and-polarity/)). Enter the molecular geometry."
   answer="seesaw"
-  accept="see saw"
+  accept="sawhorse|see saw|saw horse|sawhorse or seesaw|seesaw shaped"
   hint="Count the regions of electron density around the central atom in its Lewis structure, and recall the arrangement VSEPR theory gives for that number and where the lone pairs go in it, as in Section 7.6 Molecular Structure and Polarity."
 >}}
 
@@ -277,61 +284,61 @@ Cl is more electronegative than Br
 {{< mediafigure src="chemistry/CNX_Chem_18_11_Exercise4a_img" kind="diagram" alt="A Lewis structure: an iodine atom single-bonded to five fluorine atoms, one above it, one below it, one to its upper left, one to its lower left, and one to its lower right. The iodine atom has one lone pair, at its upper right, and each fluorine atom has three lone pairs. Under the structure is the label “Square pyramidal.”" >}}
 {{< /mediafigure >}}
 
-Iodine is the central atom, single-bonded to five fluorine atoms, and has one lone pair. Each fluorine atom has three lone pairs. The label under the structure reads “Square pyramidal.”
+Iodine is the central atom, single-bonded to five fluorine atoms, and has one lone pair. Each fluorine atom has three lone pairs. The molecular geometry is square pyramidal.
 ===CHECKS===
 iodine is the central atom, single-bonded to five fluorine atoms
 and has one lone pair
 each fluorine atom has three lone pairs
-the label under the structure reads “Square pyramidal”
+the molecular geometry is square pyramidal
 {{< /selfcheck >}}
 
 {{< selfcheck question="Predict the molecular geometry and draw a Lewis structure for the following: I₃⁻. You may wish to review the chapter on chemical bonding and molecular geometry ([Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/) and [Section 7.6 Molecular Structure and Polarity](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/06-molecular-structure-and-polarity/))." hint="Count the valence electrons, adding one for each unit of negative charge, place the bonds and lone pairs, then count the regions of electron density around the central atom and apply VSEPR theory." >}}
 {{< mediafigure src="chemistry/CNX_Chem_18_11_Exercise4b_img" kind="diagram" alt="A Lewis structure in square brackets with a minus sign at the upper right: three iodine atoms in a row, the middle one single-bonded to the other two. The middle iodine atom has three lone pairs, one above it and two below it, and each outer iodine atom has three lone pairs. Under the structure is the label “Linear.”" >}}
 {{< /mediafigure >}}
 
-The middle iodine atom is the central atom, single-bonded to two iodine atoms, and has three lone pairs. Each outer iodine atom has three lone pairs. The structure is written in square brackets with a charge of 1− outside, and the label under it reads “Linear.”
+The middle iodine atom is the central atom, single-bonded to two iodine atoms, and has three lone pairs. Each outer iodine atom has three lone pairs. The structure is written in square brackets with a charge of 1− outside. The molecular geometry is linear.
 ===CHECKS===
 the middle iodine atom is the central atom, single-bonded to two iodine atoms
 and has three lone pairs
 each outer iodine atom has three lone pairs
 in square brackets with a charge of 1− outside
-the label under it reads “Linear”
+the molecular geometry is linear
 {{< /selfcheck >}}
 
 {{< selfcheck question="Predict the molecular geometry and draw a Lewis structure for the following: PCl₅. You may wish to review the chapter on chemical bonding and molecular geometry ([Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/) and [Section 7.6 Molecular Structure and Polarity](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/06-molecular-structure-and-polarity/))." hint="Count the valence electrons, adding one for each unit of negative charge, place the bonds and lone pairs, then count the regions of electron density around the central atom and apply VSEPR theory." >}}
 {{< mediafigure src="chemistry/CNX_Chem_18_11_Exercise4c_img" kind="diagram" alt="A Lewis structure: a phosphorus atom single-bonded to five chlorine atoms, one above it, one below it, and one to its right by plain lines, one to its upper left by a hashed wedge, and one to its lower left by a solid wedge. Each chlorine atom has three lone pairs, and the phosphorus atom has none. Under the structure is the label “Trigonal bipyramidal.”" >}}
 {{< /mediafigure >}}
 
-Phosphorus is the central atom, single-bonded to five chlorine atoms, and has no lone pair. Each chlorine atom has three lone pairs. The label under the structure reads “Trigonal bipyramidal.”
+Phosphorus is the central atom, single-bonded to five chlorine atoms, and has no lone pair. Each chlorine atom has three lone pairs. The molecular geometry is trigonal bipyramidal.
 ===CHECKS===
 phosphorus is the central atom, single-bonded to five chlorine atoms
 and has no lone pair
 each chlorine atom has three lone pairs
-the label under the structure reads “Trigonal bipyramidal”
+the molecular geometry is trigonal bipyramidal
 {{< /selfcheck >}}
 
 {{< selfcheck question="Predict the molecular geometry and draw a Lewis structure for the following: SeF₄. You may wish to review the chapter on chemical bonding and molecular geometry ([Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/) and [Section 7.6 Molecular Structure and Polarity](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/06-molecular-structure-and-polarity/))." hint="Count the valence electrons, adding one for each unit of negative charge, place the bonds and lone pairs, then count the regions of electron density around the central atom and apply VSEPR theory." >}}
 {{< mediafigure src="chemistry/CNX_Chem_18_11_Exercise4d_img" kind="diagram" alt="A Lewis structure: a selenium atom single-bonded to four fluorine atoms, one to its left and one to its right by plain lines, one to its lower left by a solid wedge, and one to its lower right by a hashed wedge. The selenium atom has one lone pair, above it, and each fluorine atom has three lone pairs. Under the structure is the label “Seesaw.”" >}}
 {{< /mediafigure >}}
 
-Selenium is the central atom, single-bonded to four fluorine atoms, and has one lone pair. Each fluorine atom has three lone pairs. The label under the structure reads “Seesaw.”
+Selenium is the central atom, single-bonded to four fluorine atoms, and has one lone pair. Each fluorine atom has three lone pairs. The molecular geometry is seesaw.
 ===CHECKS===
 selenium is the central atom, single-bonded to four fluorine atoms
 and has one lone pair
 each fluorine atom has three lone pairs
-the label under the structure reads “Seesaw”
+the molecular geometry is seesaw
 {{< /selfcheck >}}
 
 {{< selfcheck question="Predict the molecular geometry and draw a Lewis structure for the following: ClF₃. You may wish to review the chapter on chemical bonding and molecular geometry ([Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/) and [Section 7.6 Molecular Structure and Polarity](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/06-molecular-structure-and-polarity/))." hint="Count the valence electrons, adding one for each unit of negative charge, place the bonds and lone pairs, then count the regions of electron density around the central atom and apply VSEPR theory." >}}
 {{< mediafigure src="chemistry/CNX_Chem_18_11_Exercise4e_img" kind="diagram" alt="A Lewis structure: a chlorine atom single-bonded to three fluorine atoms, one above it, one to its left, and one to its right. The chlorine atom has two lone pairs, both below it, and each fluorine atom has three lone pairs. Under the structure is the label “T-shaped.”" >}}
 {{< /mediafigure >}}
 
-Chlorine is the central atom, single-bonded to three fluorine atoms, and has two lone pairs. Each fluorine atom has three lone pairs. The label under the structure reads “T-shaped.”
+Chlorine is the central atom, single-bonded to three fluorine atoms, and has two lone pairs. Each fluorine atom has three lone pairs. The molecular geometry is T-shaped.
 ===CHECKS===
 chlorine is the central atom, single-bonded to three fluorine atoms
 and has two lone pairs
 each fluorine atom has three lone pairs
-the label under the structure reads “T-shaped”
+the molecular geometry is T-shaped
 {{< /selfcheck >}}
 
 #### Names of halogen compounds
@@ -339,6 +346,7 @@ the label under the structure reads “T-shaped”
 {{< textin
   question="Name the following compound: BrF₃."
   answer="bromine trifluoride"
+  accept="bromine(III) fluoride"
   hint="Name a compound of two nonmetals with Greek prefixes and an ionic compound by its cation and then its anion, as in Section 2.7 Chemical Nomenclature, and an oxyanion by the prefixes and suffixes that count its oxygen atoms, on the pattern of the oxyanions of chlorine in the table of common polyatomic ions in Section 2.6 Ionic and Molecular Compounds."
 >}}
 
@@ -351,6 +359,7 @@ the label under the structure reads “T-shaped”
 {{< textin
   question="Name the following compound: PBr₅."
   answer="phosphorus pentabromide"
+  accept="phosphorus(V) bromide"
   hint="Name a compound of two nonmetals with Greek prefixes and an ionic compound by its cation and then its anion, as in Section 2.7 Chemical Nomenclature, and an oxyanion by the prefixes and suffixes that count its oxygen atoms, on the pattern of the oxyanions of chlorine in the table of common polyatomic ions in Section 2.6 Ionic and Molecular Compounds."
 >}}
 
@@ -418,4 +427,4 @@ the label under the structure reads “T-shaped”
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 18.11: Occurrence, Preparation, and Properties of Halogens](https://openstax.org/books/chemistry-2e/pages/18-11-occurrence-preparation-and-properties-of-halogens) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: each reference to another section of this book linked to that section’s page — the process “discussed previously” in the paragraph on commercial chlorine followed by a link to Section 18.9 Occurrence, Preparation, and Compounds of Oxygen, the reference to the chapter on the stoichiometry of chemical reactions followed by a link to Section 4.2 Classifying Chemical Reactions, and the reference to the chapter on chemical bonding and molecular geometry in the exercise on molecular geometries followed by links to Section 7.3 Lewis Symbols and Structures and Section 7.6 Molecular Structure and Polarity; Section 7.6 Molecular Structure and Polarity, which those exercise stems link, prints the key of each of the five geometry text-recall items, which remain as the source asks them; references to numbered figures and to the table replaced by describing phrases; the Link to Learning rendered as a callout; the nine images re-encoded as WebP, the photographs of the halogens, of mercury(II) iodide, and of the salt mine kept as photos and the models of the iodine fluorides and the five Lewis structures marked as diagrams, each alt text written from the image, and the source alt of the figure of the halogens in vials, which puts a pale yellow gas and a colorless liquid in the left vial, replaced by one that describes the photograph; the table of interhalogens transcribed as a Markdown table with its title as a bold line above it; the source’s equations typeset as KaTeX math, formulas with mhchem, and the three equations too wide for the column broken into aligned rows after the arrow; one body claim corrected, with a Source note after the equation it leads to: the route from iodine chloride and iodic acid, which the source calls an oxidation, called a reduction; “HlO₃”, with a lowercase letter l, corrected to “HIO₃”, the fluoride mineral “Ca(PO₄)₃F” corrected to “Ca₅(PO₄)₃F”, the formula the Applications subsection prints, “produce” in the sentence on the direct reaction of a metal and a halogen corrected to “produces”, and “tetrachloride (CCl₄)” given the “carbon” the source’s phrase lacks; orbital labels written as upright Unicode text where the source italicizes their letters; eight Source notes on claims kept as printed: after the paragraph on halides in seawater, on the concentration of bromide, citing the TEOS-10 manual; after the photograph of the halogens, on handling fluorine, quoting this page’s own paragraph on fluorine; after the equation for phosphorus and chlorine, on the electronegativities of nitrogen and chlorine, citing Section 7.2 Covalent Bonding, linked, and on the state of phosphorus pentachloride, quoting Section 18.8 Occurrence, Preparation, and Properties of Phosphorus, linked; after the paragraph on binary halides, on ionic halides of group 13, quoting Section 18.1 Periodicity, linked; after the photograph of the salt mine, on the source of magnesium, citing Section 18.2 Occurrence and Preparation of the Representative Metals, linked; after the paragraph on the uses of bromine, on bromides as sedatives, quoting PubChem; and after the paragraph on the uses of iodine, on potassium iodide in table salt, quoting the U.S. regulation 21 CFR 184.1634; the caption of the figure of the iodine fluorides prints the key of the geometry text-recall items on IF₅ and on ClF₃, the second as the shape it gives IF₃, which remain as the source asks them; the 5 end-of-section exercises the source keys adapted into the interactive Practice block as 24 items (10 text-recall items, 6 fill-ins, 1 multiple-choice item, and 7 self-checks): the exercise on SnCl₄ as a self-check carrying the source solution as its model answer, with rubric checkpoints copied from it; the stronger-acid exercise as a multiple-choice item between the two acids the stem names, then a self-check carrying the source solution as its model answer, with rubric checkpoints copied from it; for the exercise on molecular geometries and Lewis structures, one text-recall item per molecule or ion for its geometry, keyed with the label the source’s drawing prints, with a sentence added after each stem saying what to enter, then one self-check per molecule or ion whose model answer is the source’s drawing followed by sentences saying what it shows, with rubric checkpoints copied from those sentences, the five geometry items placed before the five drawings so that no drawing’s label stands above a geometry item; for the naming exercise, one text-recall item per compound; for the oxidation-state exercise, one fill-in per halogen, two for ICl₃, with a sentence added after each stem saying what to enter, each keyed as a signed number where the source writes the sign after the number; the lead-ins of those exercises restated in the singular; three text-recall items added, since no keyed exercise asks about the Occurrence and Preparation, the Properties of the Halogens, or the Applications subsection: a cloze on a sentence of each, on, in turn, where commercial chlorine comes from, a test for iodine in water, and an antiseptic made from iodine; and the 6 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 18.11: Occurrence, Preparation, and Properties of Halogens](https://openstax.org/books/chemistry-2e/pages/18-11-occurrence-preparation-and-properties-of-halogens) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: each reference to another section of this book linked to that section’s page — the process “discussed previously” in the paragraph on commercial chlorine followed by a link to Section 18.9 Occurrence, Preparation, and Compounds of Oxygen, the reference to the chapter on the stoichiometry of chemical reactions followed by a link to Section 4.2 Classifying Chemical Reactions, and the reference to the chapter on chemical bonding and molecular geometry in the exercise on molecular geometries followed by links to Section 7.3 Lewis Symbols and Structures and Section 7.6 Molecular Structure and Polarity; Section 7.6 Molecular Structure and Polarity, which those exercise stems link, prints the key of each of the five geometry text-recall items, which remain as the source asks them; references to numbered figures and to the table replaced by describing phrases; the Link to Learning rendered as a callout; the nine images re-encoded as WebP, the photographs of the halogens, of mercury(II) iodide, and of the salt mine kept as photos and the models of the iodine fluorides and the five Lewis structures marked as diagrams, each alt text written from the image, and the source alt of the figure of the halogens in vials, which puts a pale yellow gas and a colorless liquid in the left vial, replaced by one that describes the photograph; the table of interhalogens transcribed as a Markdown table with its title as a bold line above it; the source’s equations typeset as KaTeX math, formulas with mhchem, and the three equations too wide for the column broken into aligned rows after the arrow; three body claims corrected, each with a Source note: the route from iodine chloride and iodic acid, which the source calls an oxidation, called a reduction, in a note after the equation it leads to; the equations of iodine with iodide ion and of chlorine with water written with an equilibrium arrow, in one note after the first; and the interhalogens said to react like their component halogens, not halides, in a note after the paragraph; “HlO₃”, with a lowercase letter l, corrected to “HIO₃”, the fluoride mineral “Ca(PO₄)₃F” corrected to “Ca₅(PO₄)₃F”, the formula the Applications subsection prints, “produce” in the sentence on the direct reaction of a metal and a halogen corrected to “produces”, and “tetrachloride (CCl₄)” given the “carbon” the source’s phrase lacks; small slips of wording corrected in the sentences on mixing chlorine and hydrogen in the dark, on the uses of silver iodide and of iodoform, and, in the Summary, on compounds that contain basic anions; “solution of other acids” made plural, and a sentence added after it to introduce the two equations, whose acids are hydrogen halides; orbital labels written as upright Unicode text where the source italicizes their letters; nine Source notes on claims kept as printed: after the paragraph on halides in seawater, on the concentration of bromide, citing the TEOS-10 manual; after the photograph of the halogens, on handling fluorine, quoting this page’s own paragraph on fluorine; after the equation for phosphorus and chlorine, on the electronegativities of nitrogen and chlorine, citing Section 7.2 Covalent Bonding, linked, and on the state of phosphorus pentachloride, quoting Section 18.8 Occurrence, Preparation, and Properties of Phosphorus, linked; after the paragraph on binary halides, on ionic halides of group 13, quoting Section 18.1 Periodicity, linked; after the photograph of the salt mine, on the source of magnesium, citing Section 18.2 Occurrence and Preparation of the Representative Metals, linked; after the paragraph on the uses of fluorine, on the replacements for Freons, quoting the U.S. Environmental Protection Agency; after the paragraph on the uses of bromine, on bromides as sedatives, quoting PubChem; and after the paragraph on the uses of iodine, on potassium iodide in table salt, quoting the U.S. regulation 21 CFR 184.1634; the caption of the figure of the iodine fluorides prints the key of the geometry text-recall items on IF₅ and on ClF₃, the second as the shape it gives IF₃, which remain as the source asks them; the 5 end-of-section exercises the source keys adapted into the interactive Practice block as 24 items (10 text-recall items, 6 fill-ins, 1 multiple-choice item, and 7 self-checks): the exercise on SnCl₄ as a self-check carrying the source solution as its model answer, with rubric checkpoints copied from it; the stronger-acid exercise as a multiple-choice item between the two acids the stem names, then a self-check carrying the source solution as its model answer, with “Give the reason for your answer.” added after its stem and rubric checkpoints copied from the solution; for the exercise on molecular geometries and Lewis structures, one text-recall item per molecule or ion for its geometry, keyed with the label the source’s drawing prints, with a sentence added after each stem saying what to enter, then one self-check per molecule or ion whose model answer is the source’s drawing followed by sentences saying what it shows, with rubric checkpoints copied from those sentences, the five geometry items placed before the five drawings so that no drawing’s label stands above a geometry item; for the naming exercise, one text-recall item per compound, the names of BrF₃ and PBr₅ graded correct with a Roman numeral as well; for the oxidation-state exercise, one fill-in per halogen, two for ICl₃, with a sentence added after each stem saying what to enter, each keyed as a signed number where the source writes the sign after the number; the lead-ins of those exercises restated in the singular; three text-recall items added, since no keyed exercise asks about the Occurrence and Preparation, the Properties of the Halogens, or the Applications subsection: a cloze on a sentence of each, on, in turn, where commercial chlorine comes from, a test for iodine in water, and an antiseptic made from iodine; and the 6 exercises the source prints no answer for are omitted.</small>

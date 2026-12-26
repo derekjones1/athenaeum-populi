@@ -5,7 +5,7 @@ source_chapter: "12"
 weight: 16
 ---
 
-{{< mediafigure src="chemistry/CNX_Chem_12_00_Ectotherm" kind="photo" alt="A close-up photograph of a lizard resting on a pale, sunlit rock, seen from its left side, with its head raised and turned to the left. Its head, neck, and shoulders are covered in small scales colored magenta and reddish-pink, and its front leg and the part of its body nearest the right edge are deep blue-violet. Only the head, one front leg, and the front part of the body are in the picture. The background is an out-of-focus dark green." eager="true" >}}
+{{< mediafigure src="chemistry/CNX_Chem_12_00_Ectotherm" kind="photo" alt="A close-up photograph of a lizard resting on a pale, sunlit rock, seen from its left side, with its head raised and turned to the left. Its head, neck, and shoulders are covered in small scales colored magenta and reddish-pink, its trunk is darker purple and bronze, and its near front leg and the hind leg cut off by the right edge are deep blue-violet. The hindquarters and tail are out of the picture. The background is an out-of-focus dark green." eager="true" >}}
 An agama lizard basks in the sun. As its body warms, the chemical reactions of its metabolism speed up.
 {{< /mediafigure >}}
 

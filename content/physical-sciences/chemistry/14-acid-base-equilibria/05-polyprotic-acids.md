@@ -115,7 +115,7 @@ $$[\ce{CO3^2-}] = \frac{(4.7 \times 10^{-11})(1.191 \times 10^{-4})}{1.191 \time
 To summarize: at equilibrium $[\ce{H2CO3}]$ = 0.033 *M*; $[\ce{H3O+}]$ = $1.2 \times 10^{-4}$ *M*; $[\ce{HCO3-}]$ = $1.2 \times 10^{-4}$ *M*; $[\ce{CO3^2-}]$ = $4.7 \times 10^{-11}$ *M*.
 
 {{< fillin
-  question="The concentration of H₂S in a saturated aqueous solution at room temperature is approximately 0.1 *M*. Calculate [H₃O⁺], [HS⁻], and [S²⁻] in the solution: $\ce{H2S(aq) + H2O(l) <=> H3O+(aq) + HS-(aq)}$ $K_\text{a1}$ = $8.9 \times 10^{-8}$; $\ce{HS-(aq) + H2O(l) <=> H3O+(aq) + S^2-(aq)}$ $K_\text{a2}$ = $1.0 \times 10^{-19}$. Enter the equilibrium concentration of H₃O⁺ in mol/L."
+  question="The concentration of H₂S in a saturated aqueous solution at room temperature is approximately 0.1 *M*. Calculate [H₃O⁺], [HS⁻], and [S²⁻] in the solution: $\ce{H2S(aq) + H2O(l) <=> H3O+(aq) + HS-(aq)}$, with $K_\text{a1}$ = $8.9 \times 10^{-8}$; $\ce{HS-(aq) + H2O(l) <=> H3O+(aq) + S^2-(aq)}$, with $K_\text{a2}$ = $1.0 \times 10^{-19}$. Enter the equilibrium concentration of H₃O⁺ in mol/L."
   answer="9\times10^{-5}"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$9 \times 10^{-5}\ \text{mol/L}$"
@@ -123,7 +123,7 @@ To summarize: at equilibrium $[\ce{H2CO3}]$ = 0.033 *M*; $[\ce{H3O+}]$ = $1.2 \t
 >}}
 
 {{< fillin
-  question="The concentration of H₂S in a saturated aqueous solution at room temperature is approximately 0.1 *M*. Calculate [H₃O⁺], [HS⁻], and [S²⁻] in the solution: $\ce{H2S(aq) + H2O(l) <=> H3O+(aq) + HS-(aq)}$ $K_\text{a1}$ = $8.9 \times 10^{-8}$; $\ce{HS-(aq) + H2O(l) <=> H3O+(aq) + S^2-(aq)}$ $K_\text{a2}$ = $1.0 \times 10^{-19}$. Enter the equilibrium concentration of HS⁻ in mol/L."
+  question="The concentration of H₂S in a saturated aqueous solution at room temperature is approximately 0.1 *M*. Calculate [H₃O⁺], [HS⁻], and [S²⁻] in the solution: $\ce{H2S(aq) + H2O(l) <=> H3O+(aq) + HS-(aq)}$, with $K_\text{a1}$ = $8.9 \times 10^{-8}$; $\ce{HS-(aq) + H2O(l) <=> H3O+(aq) + S^2-(aq)}$, with $K_\text{a2}$ = $1.0 \times 10^{-19}$. Enter the equilibrium concentration of HS⁻ in mol/L."
   answer="9\times10^{-5}"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$9 \times 10^{-5}\ \text{mol/L}$"
@@ -131,7 +131,7 @@ To summarize: at equilibrium $[\ce{H2CO3}]$ = 0.033 *M*; $[\ce{H3O+}]$ = $1.2 \t
 >}}
 
 {{< fillin
-  question="The concentration of H₂S in a saturated aqueous solution at room temperature is approximately 0.1 *M*. Calculate [H₃O⁺], [HS⁻], and [S²⁻] in the solution: $\ce{H2S(aq) + H2O(l) <=> H3O+(aq) + HS-(aq)}$ $K_\text{a1}$ = $8.9 \times 10^{-8}$; $\ce{HS-(aq) + H2O(l) <=> H3O+(aq) + S^2-(aq)}$ $K_\text{a2}$ = $1.0 \times 10^{-19}$. Enter the equilibrium concentration of S²⁻ in mol/L."
+  question="The concentration of H₂S in a saturated aqueous solution at room temperature is approximately 0.1 *M*. Calculate [H₃O⁺], [HS⁻], and [S²⁻] in the solution: $\ce{H2S(aq) + H2O(l) <=> H3O+(aq) + HS-(aq)}$, with $K_\text{a1}$ = $8.9 \times 10^{-8}$; $\ce{HS-(aq) + H2O(l) <=> H3O+(aq) + S^2-(aq)}$, with $K_\text{a2}$ = $1.0 \times 10^{-19}$. Enter the equilibrium concentration of S²⁻ in mol/L."
   answer="1.0\times10^{-19}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$1.0 \times 10^{-19}\ \text{mol/L}$"
@@ -229,17 +229,15 @@ no
 {{< /multiplechoice >}}
 
 {{< fillin
-  question="Calculate the concentration of each species present in a 0.010-*M* solution of phthalic acid, C₆H₄(CO₂H)₂. $\ce{C6H4(CO2H)2(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2H)(CO2)-(aq)}$ $K_\text{a}$ = $1.1 \times 10^{-3}$; $\ce{C6H4(CO2H)(CO2)-(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2)2^2-(aq)}$ $K_\text{a}$ = $3.9 \times 10^{-6}$. Enter the equilibrium concentration of C₆H₄(CO₂H)₂ in mol/L."
-  answer="7\times10^{-3}"
-  answerForm="sig-figs:1 last-digit:0"
-  answerDisplay="$7 \times 10^{-3}\ \text{mol/L}$"
+  question="Calculate the concentration of each species present in a 0.010-*M* solution of phthalic acid, C₆H₄(CO₂H)₂. $\ce{C6H4(CO2H)2(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2H)(CO2)-(aq)}$, with $K_\text{a}$ = $1.1 \times 10^{-3}$; $\ce{C6H4(CO2H)(CO2)-(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2)2^2-(aq)}$, with $K_\text{a}$ = $3.9 \times 10^{-6}$. Enter the equilibrium concentration of C₆H₄(CO₂H)₂ in mol/L, to two significant figures."
+  answer="7.2\times10^{-3}"
+  answerForm="sig-figs:2 last-digit:1"
+  answerDisplay="$7.2 \times 10^{-3}\ \text{mol/L}$"
   hint="Treat the two ionizations separately, as the carbonated-water example above does, solving the first ionization’s equilibrium equation as a quadratic, since its change is not small compared with 0.010 *M*; then use the second ionization constant and the ion product of water from Section 14.1 Brønsted-Lowry Acids and Bases."
 >}}
 
-*Source note:* the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.
-
 {{< fillin
-  question="Calculate the concentration of each species present in a 0.010-*M* solution of phthalic acid, C₆H₄(CO₂H)₂. $\ce{C6H4(CO2H)2(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2H)(CO2)-(aq)}$ $K_\text{a}$ = $1.1 \times 10^{-3}$; $\ce{C6H4(CO2H)(CO2)-(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2)2^2-(aq)}$ $K_\text{a}$ = $3.9 \times 10^{-6}$. Enter the equilibrium concentration of C₆H₄(CO₂H)(CO₂)⁻ in mol/L."
+  question="Calculate the concentration of each species present in a 0.010-*M* solution of phthalic acid, C₆H₄(CO₂H)₂. $\ce{C6H4(CO2H)2(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2H)(CO2)-(aq)}$, with $K_\text{a}$ = $1.1 \times 10^{-3}$; $\ce{C6H4(CO2H)(CO2)-(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2)2^2-(aq)}$, with $K_\text{a}$ = $3.9 \times 10^{-6}$. Enter the equilibrium concentration of C₆H₄(CO₂H)(CO₂)⁻ in mol/L."
   answer="2.8\times10^{-3}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$2.8 \times 10^{-3}\ \text{mol/L}$"
@@ -247,7 +245,7 @@ no
 >}}
 
 {{< fillin
-  question="Calculate the concentration of each species present in a 0.010-*M* solution of phthalic acid, C₆H₄(CO₂H)₂. $\ce{C6H4(CO2H)2(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2H)(CO2)-(aq)}$ $K_\text{a}$ = $1.1 \times 10^{-3}$; $\ce{C6H4(CO2H)(CO2)-(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2)2^2-(aq)}$ $K_\text{a}$ = $3.9 \times 10^{-6}$. Enter the equilibrium concentration of H₃O⁺ in mol/L."
+  question="Calculate the concentration of each species present in a 0.010-*M* solution of phthalic acid, C₆H₄(CO₂H)₂. $\ce{C6H4(CO2H)2(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2H)(CO2)-(aq)}$, with $K_\text{a}$ = $1.1 \times 10^{-3}$; $\ce{C6H4(CO2H)(CO2)-(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2)2^2-(aq)}$, with $K_\text{a}$ = $3.9 \times 10^{-6}$. Enter the equilibrium concentration of H₃O⁺ in mol/L."
   answer="2.8\times10^{-3}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$2.8 \times 10^{-3}\ \text{mol/L}$"
@@ -255,7 +253,7 @@ no
 >}}
 
 {{< fillin
-  question="Calculate the concentration of each species present in a 0.010-*M* solution of phthalic acid, C₆H₄(CO₂H)₂. $\ce{C6H4(CO2H)2(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2H)(CO2)-(aq)}$ $K_\text{a}$ = $1.1 \times 10^{-3}$; $\ce{C6H4(CO2H)(CO2)-(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2)2^2-(aq)}$ $K_\text{a}$ = $3.9 \times 10^{-6}$. Enter the equilibrium concentration of C₆H₄(CO₂)₂²⁻ in mol/L."
+  question="Calculate the concentration of each species present in a 0.010-*M* solution of phthalic acid, C₆H₄(CO₂H)₂. $\ce{C6H4(CO2H)2(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2H)(CO2)-(aq)}$, with $K_\text{a}$ = $1.1 \times 10^{-3}$; $\ce{C6H4(CO2H)(CO2)-(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2)2^2-(aq)}$, with $K_\text{a}$ = $3.9 \times 10^{-6}$. Enter the equilibrium concentration of C₆H₄(CO₂)₂²⁻ in mol/L."
   answer="3.9\times10^{-6}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$3.9 \times 10^{-6}\ \text{mol/L}$"
@@ -263,7 +261,7 @@ no
 >}}
 
 {{< fillin
-  question="Calculate the concentration of each species present in a 0.010-*M* solution of phthalic acid, C₆H₄(CO₂H)₂. $\ce{C6H4(CO2H)2(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2H)(CO2)-(aq)}$ $K_\text{a}$ = $1.1 \times 10^{-3}$; $\ce{C6H4(CO2H)(CO2)-(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2)2^2-(aq)}$ $K_\text{a}$ = $3.9 \times 10^{-6}$. Enter the equilibrium concentration of OH⁻ in mol/L."
+  question="Calculate the concentration of each species present in a 0.010-*M* solution of phthalic acid, C₆H₄(CO₂H)₂. $\ce{C6H4(CO2H)2(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2H)(CO2)-(aq)}$, with $K_\text{a}$ = $1.1 \times 10^{-3}$; $\ce{C6H4(CO2H)(CO2)-(aq) + H2O(l) <=>}$ $\ce{H3O+(aq) + C6H4(CO2)2^2-(aq)}$, with $K_\text{a}$ = $3.9 \times 10^{-6}$. Enter the equilibrium concentration of OH⁻ in mol/L."
   answer="3.6\times10^{-12}"
   answerForm="sig-figs:2 last-digit:1"
   answerDisplay="$3.6 \times 10^{-12}\ \text{mol/L}$"
@@ -289,7 +287,9 @@ no
 >}}
 
 {{< selfcheck question="The ion HTe⁻ is an amphiprotic species; it can act as either an acid or a base. Demonstrate whether or not the second ionization of H₂Te can be neglected in the calculation of [HTe⁻] in a 0.10 *M* solution of H₂Te. (The ionization constants of weak acids are in [Appendix H](/physical-sciences/chemistry/appendices/h-ionization-constants-of-weak-acids/).)" hint="Use hydrogen telluride’s two ionization constants in Appendix H: the constants of a conjugate acid-base pair are related through the ion product of water (Section 14.3 Relative Strengths of Acids and Bases), and the first ionization of H₂Te, solved as a quadratic, gives the concentrations the second ionization starts from." >}}
-$\frac{[\ce{Te^2-}][\ce{H3O+}]}{[\ce{HTe-}]} = \frac{(x)(0.0141 + x)}{(0.0141 - x)} \approx \frac{(x)(0.0141)}{0.0141} = 1.6 \times 10^{-11}$ Solving for $x$ gives $1.6 \times 10^{-11}$ *M*. Therefore, compared with 0.014 *M*, this value is negligible ($1.1 \times 10^{-7}$%).
+$$\frac{[\ce{Te^2-}][\ce{H3O+}]}{[\ce{HTe-}]} = \frac{(x)(0.0141 + x)}{(0.0141 - x)} \approx \frac{(x)(0.0141)}{0.0141} = 1.6 \times 10^{-11}$$
+
+Solving for $x$ gives $1.6 \times 10^{-11}$ *M*. Therefore, compared with 0.014 *M*, this value is negligible ($1.1 \times 10^{-7}$%).
 ===CHECKS===
 solving for x gives 1.6 × 10⁻¹¹ M
 compared with 0.014 M, this value is negligible
@@ -299,4 +299,4 @@ compared with 0.014 M, this value is negligible
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 14.5: Polyprotic Acids](https://openstax.org/books/chemistry-2e/pages/14-5-polyprotic-acids) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the image of acetic acid’s reaction with water re-encoded as WebP, marked as a diagram, and given an alt text written from the image (the source alt leaves the charge off H₃O⁺ in the lower equation, which the image prints); the source’s equations typeset as KaTeX math, the ionization constants and quantity symbols set as math, and each ionization constant set on its own row below its reaction where the source prints it beside the reaction; the reactions and ionization constants that the Check Your Learning and the phthalic-acid exercise print as display equations set inline in their stems, joined by semicolons, and the two phthalic-acid reactions split after their arrows; the ICE table of the worked example, printed as an image, transcribed as a Markdown table and the image dropped; the example’s intermediate values printed with the digits that are carried, with a Source note; the unit *M* added after the hydronium ion concentration in the example’s closing summary, where the source leaves it off; the worked example set as prose and followed by its Check Your Learning as three fill-ins, one per concentration the stem asks for (the printed answer also gives the concentration of H₂S, which the stem states, and no fill-in asks it), the printed answer serving as their keys rather than appearing as text, with a sentence added after each stem naming the quantity to enter and its unit, whose answer display writes the unit as mol/L where the source’s answer prints *M*; all three keys, the concentrations of H₃O⁺, HS⁻, and S²⁻, written to the number of significant figures their data give, which is not the number the source prints, with a Source note; the 3 end-of-section exercises the source keys adapted into the interactive Practice block as 13 items: 5 multiple-choice items, 7 fill-ins, and 1 self-check carrying the source solution as its model answer with rubric checkpoints; the carbonic-acid exercise carried as one yes-or-no multiple-choice item per concentration its stem lists, its stem kept whole and closed by the added question “Is the following concentration one of them?” and that concentration; the phthalic-acid exercise carried as one fill-in per species its printed answer gives; the lead-in of the HTe⁻ exercise followed by each of its three parts, the part letters dropped, and a parenthesis added to each stem linking Appendix H, which holds the ionization constants the parts need, the source linking nothing there; a sentence added after each Practice fill-in stem saying what to enter, whose answer display writes the unit as mol/L where the source’s answers print *M*; the source’s key for the concentration of un-ionized phthalic acid, C₆H₄(CO₂H)₂, written to the number of significant figures its data give, which is not the number the source prints, with a Source note; the source’s key for the acid ionization constant of HTe⁻ replaced by this book’s Appendix H value, with a Source note, and the model answer of the demonstration that follows worked with the same value, with a Source note; the body’s paragraph on the two ionizations of carbonic acid states the keys of the carbonic-acid exercise’s yes-or-no items, which remain as the source asks them; and the 2 exercises the source prints no answer for are omitted; and a closing period added to the stems of the carbonic-acid exercise’s five yes-or-no items.</small>
+<small>This section is adapted from [Chemistry 2e, Section 14.5: Polyprotic Acids](https://openstax.org/books/chemistry-2e/pages/14-5-polyprotic-acids) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the image of acetic acid’s reaction with water re-encoded as WebP, marked as a diagram, and given an alt text written from the image (the source alt leaves the charge off H₃O⁺ in the lower equation, which the image prints); the source’s equations typeset as KaTeX math, the ionization constants and quantity symbols set as math, and each ionization constant set on its own row below its reaction where the source prints it beside the reaction; the reactions and ionization constants that the Check Your Learning and the phthalic-acid exercise print as display equations set inline in their stems, joined by semicolons, and the two phthalic-acid reactions split after their arrows; the ICE table of the worked example, printed as an image, transcribed as a Markdown table and the image dropped; the example’s intermediate values printed with the digits that are carried, with a Source note; the unit *M* added after the hydronium ion concentration in the example’s closing summary, where the source leaves it off; the worked example set as prose and followed by its Check Your Learning as three fill-ins, one per concentration the stem asks for (the printed answer also gives the concentration of H₂S, which the stem states, and no fill-in asks it), the printed answer serving as their keys rather than appearing as text, with a sentence added after each stem naming the quantity to enter and its unit, whose answer display writes the unit as mol/L where the source’s answer prints *M*; all three keys, the concentrations of H₃O⁺, HS⁻, and S²⁻, written to the number of significant figures their data give, which is not the number the source prints, with a Source note; the 3 end-of-section exercises the source keys adapted into the interactive Practice block as 13 items: 5 multiple-choice items, 7 fill-ins, and 1 self-check carrying the source solution as its model answer with rubric checkpoints; the carbonic-acid exercise carried as one yes-or-no multiple-choice item per concentration its stem lists, its stem kept whole and closed by the added question “Is the following concentration one of them?” and that concentration; the phthalic-acid exercise carried as one fill-in per species its printed answer gives; the lead-in of the HTe⁻ exercise followed by each of its three parts, the part letters dropped, and a parenthesis added to each stem linking Appendix H, which holds the ionization constants the parts need, the source linking nothing there; a sentence added after each Practice fill-in stem saying what to enter, whose answer display writes the unit as mol/L where the source’s answers print *M*; the fill-in for the concentration of un-ionized phthalic acid, C₆H₄(CO₂H)₂, says how many significant figures to enter, the number the source prints; the source’s key for the acid ionization constant of HTe⁻ replaced by this book’s Appendix H value, with a Source note, and the model answer of the demonstration that follows worked with the same value, with a Source note; the body’s paragraph on the two ionizations of carbonic acid states the keys of the carbonic-acid exercise’s yes-or-no items, which remain as the source asks them; and the 2 exercises the source prints no answer for are omitted; and a closing period added to the stems of the carbonic-acid exercise’s five yes-or-no items; “with” added between each reaction and its constant in the stems.</small>

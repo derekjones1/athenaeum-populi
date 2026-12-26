@@ -62,7 +62,7 @@ We may use this equation to predict the spontaneity of a process as illustrated 
 
 $$\ce{H2O(s) -> H2O(l)}$$
 
-is 22.1 J/K and requires that the surroundings transfer 6.00 kJ of heat to the system. Is the process spontaneous at −10.00 °C? Is it spontaneous at +10.00 °C?
+is 22.1 J/K, and the process requires that the surroundings transfer 6.00 kJ of heat to the system. Is the process spontaneous at −10.00 °C? Is it spontaneous at +10.00 °C?
 
 **Solution.** We can assess the spontaneity of the process by calculating the entropy change of the universe. If $\Delta S_\text{univ}$ is positive, then the process is spontaneous. At both temperatures, $\Delta S_\text{sys}$ = 22.1 J/K and $q_\text{surr}$ = −6.00 kJ.
 
@@ -81,7 +81,7 @@ $$\begin{aligned} \Delta S_\text{univ} &= \Delta S_\text{sys} + \frac{q_\text{su
 $\Delta S_\text{univ}$ > 0, so melting *is* spontaneous at 10.00 °C.
 
 {{< fillin
-  question="The entropy change for the process $\ce{H2O(s) -> H2O(l)}$ is 22.1 J/K and requires that the surroundings transfer 6.00 kJ of heat to the system, at −10.00 °C and at +10.00 °C. Using this information, determine if liquid water will spontaneously freeze at the same temperatures. What can you say about the values of $\Delta S_\text{univ}$? Enter the entropy change of the universe for the freezing at −10.00 °C in J/K."
+  question="The entropy change for the process $\ce{H2O(s) -> H2O(l)}$ is 22.1 J/K, and the process requires that the surroundings transfer 6.00 kJ of heat to the system, at −10.00 °C and at +10.00 °C. Using this information, determine if liquid water will spontaneously freeze at the same temperatures. What can you say about the values of $\Delta S_\text{univ}$? Enter the entropy change of the universe for the freezing at −10.00 °C in J/K."
   answer="0.7"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$+0.7\ \text{J/K}$"
@@ -89,7 +89,7 @@ $\Delta S_\text{univ}$ > 0, so melting *is* spontaneous at 10.00 °C.
 >}}
 
 {{< multiplechoice
-  question="The entropy change for the process $\ce{H2O(s) -> H2O(l)}$ is 22.1 J/K and requires that the surroundings transfer 6.00 kJ of heat to the system, at −10.00 °C and at +10.00 °C. Using this information, determine if liquid water will spontaneously freeze at the same temperatures. What can you say about the values of $\Delta S_\text{univ}$? At −10.00 °C, is the freezing spontaneous or nonspontaneous?"
+  question="The entropy change for the process $\ce{H2O(s) -> H2O(l)}$ is 22.1 J/K, and the process requires that the surroundings transfer 6.00 kJ of heat to the system, at −10.00 °C and at +10.00 °C. Using this information, determine if liquid water will spontaneously freeze at the same temperatures. What can you say about the values of $\Delta S_\text{univ}$? At −10.00 °C, is the freezing spontaneous or nonspontaneous?"
   answer="spontaneous"
   hint="Freezing is the reverse of melting: find the entropy change of the system and the heat the surroundings exchange for the reverse process, then use the second law in the form the example uses."
 >}}
@@ -98,7 +98,7 @@ nonspontaneous
 {{< /multiplechoice >}}
 
 {{< fillin
-  question="The entropy change for the process $\ce{H2O(s) -> H2O(l)}$ is 22.1 J/K and requires that the surroundings transfer 6.00 kJ of heat to the system, at −10.00 °C and at +10.00 °C. Using this information, determine if liquid water will spontaneously freeze at the same temperatures. What can you say about the values of $\Delta S_\text{univ}$? Enter the entropy change of the universe for the freezing at +10.00 °C in J/K."
+  question="The entropy change for the process $\ce{H2O(s) -> H2O(l)}$ is 22.1 J/K, and the process requires that the surroundings transfer 6.00 kJ of heat to the system, at −10.00 °C and at +10.00 °C. Using this information, determine if liquid water will spontaneously freeze at the same temperatures. What can you say about the values of $\Delta S_\text{univ}$? Enter the entropy change of the universe for the freezing at +10.00 °C in J/K."
   answer="-0.9"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$-0.9\ \text{J/K}$"
@@ -106,7 +106,7 @@ nonspontaneous
 >}}
 
 {{< multiplechoice
-  question="The entropy change for the process $\ce{H2O(s) -> H2O(l)}$ is 22.1 J/K and requires that the surroundings transfer 6.00 kJ of heat to the system, at −10.00 °C and at +10.00 °C. Using this information, determine if liquid water will spontaneously freeze at the same temperatures. What can you say about the values of $\Delta S_\text{univ}$? At +10.00 °C, is the freezing spontaneous or nonspontaneous?"
+  question="The entropy change for the process $\ce{H2O(s) -> H2O(l)}$ is 22.1 J/K, and the process requires that the surroundings transfer 6.00 kJ of heat to the system, at −10.00 °C and at +10.00 °C. Using this information, determine if liquid water will spontaneously freeze at the same temperatures. What can you say about the values of $\Delta S_\text{univ}$? At +10.00 °C, is the freezing spontaneous or nonspontaneous?"
   answer="nonspontaneous"
   hint="Freezing is the reverse of melting: find the entropy change of the system and the heat the surroundings exchange for the reverse process, then use the second law in the form the example uses."
 >}}
@@ -114,7 +114,7 @@ spontaneous
 nonspontaneous
 {{< /multiplechoice >}}
 
-{{< selfcheck question="The entropy change for the process $\ce{H2O(s) -> H2O(l)}$ is 22.1 J/K and requires that the surroundings transfer 6.00 kJ of heat to the system, at −10.00 °C and at +10.00 °C. Using this information, determine if liquid water will spontaneously freeze at the same temperatures. What can you say about the values of $\Delta S_\text{univ}$?" hint="Freezing is the reverse of melting: find the entropy change of the system and the heat the surroundings exchange for the reverse process, then use the second law in the form the example uses." >}}
+{{< selfcheck question="The entropy change for the process $\ce{H2O(s) -> H2O(l)}$ is 22.1 J/K, and the process requires that the surroundings transfer 6.00 kJ of heat to the system, at −10.00 °C and at +10.00 °C. Using this information, determine if liquid water will spontaneously freeze at the same temperatures. What can you say about the values of $\Delta S_\text{univ}$? Give the reason for your answer." hint="Freezing is the reverse of melting: find the entropy change of the system and the heat the surroundings exchange for the reverse process, then use the second law in the form the example uses." >}}
 Entropy is a state function, so $\Delta S_\text{freezing} = -\Delta S_\text{melting}$ = −22.1 J/K and $q_\text{surr}$ = +6.00 kJ. At −10.00 °C spontaneous, +0.7 J/K; at +10.00 °C nonspontaneous, −0.9 J/K.
 ===CHECKS===
 entropy is a state function
@@ -136,17 +136,17 @@ $$\Delta S^\circ = \sum \nu S^\circ(\text{products}) - \sum \nu S^\circ(\text{re
 
 where $\nu$ represents stoichiometric coefficients in the balanced equation representing the process. For example, $\Delta S^\circ$ for the following reaction at room temperature
 
-$$mA + nB \longrightarrow xC + yD$$
+$$m\text{A} + n\text{B} \longrightarrow x\text{C} + y\text{D}$$
 
 is computed as:
 
-$$\Delta S^\circ = [xS^\circ(C) + yS^\circ(D)] - [mS^\circ(A) + nS^\circ(B)]$$
+$$\Delta S^\circ = [xS^\circ(\text{C}) + yS^\circ(\text{D})] - [mS^\circ(\text{A}) + nS^\circ(\text{B})]$$
 
 *Source note:* the standard state specifies a pressure, 1 bar, and no temperature; 298.15 K is the temperature at which standard entropies are usually tabulated, as [Section 5.3 Enthalpy](/physical-sciences/chemistry/05-thermochemistry/03-enthalpy/) and this section’s Key terms say.
 
 A partial listing of standard entropies is provided in the table below, and additional values are provided in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/). The example exercises that follow demonstrate the use of $S^\circ$ values in calculating standard entropy changes for physical and chemical processes.
 
-**Standard entropies for selected substances measured at 1 atm and 298.15 K. (Values are approximately equal to those measured at 1 bar, the currently accepted standard state pressure.)**
+**Standard entropies for selected substances measured at 1 atm and 298.15 K**
 
 | Substance | $S^\circ$ (J/(mol K)) |
 |---|---|
@@ -169,6 +169,8 @@ A partial listing of standard entropies is provided in the table below, and addi
 | H₂S(*g*) | 205.7 |
 | **oxygen** |  |
 | O₂(*g*) | 205.2 |
+
+(Values are approximately equal to those measured at 1 bar, the currently accepted standard state pressure.)
 
 *Source note:* this table prints 186.8 for HCl(*g*) and 205.7 for H₂S(*g*); [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/) prints 186.9 and 205.8.
 
@@ -200,7 +202,7 @@ $$\ce{2CH3OH(l) + 3O2(g) -> 2CO2(g) + 4H2O(l)}$$
 
 $$\Delta S^\circ = \sum \nu S^\circ(\text{products}) - \sum \nu S^\circ(\text{reactants})$$
 
-$$\begin{aligned} &[2\ \text{mol} \times S^\circ(\ce{CO2(g)}) + 4\ \text{mol} \times S^\circ(\ce{H2O(l)})] \\ &\quad - [2\ \text{mol} \times S^\circ(\ce{CH3OH(l)}) + 3\ \text{mol} \times S^\circ(\ce{O2(g)})] \\ &= \{[2(213.8) + 4 \times 70.0] - [2(126.8) + 3(205.2)]\} \\ &= -161.6\ \text{J/K} \end{aligned}$$
+$$\begin{aligned} \Delta S^\circ &= [2\ \text{mol} \times S^\circ(\ce{CO2(g)}) + 4\ \text{mol} \times S^\circ(\ce{H2O(l)})] \\ &\quad - [2\ \text{mol} \times S^\circ(\ce{CH3OH(l)}) + 3\ \text{mol} \times S^\circ(\ce{O2(g)})] \\ &= \{[2(213.8) + 4 \times 70.0] - [2(126.8) + 3(205.2)]\} \\ &= -161.6\ \text{J/K} \end{aligned}$$
 
 {{< fillin
   question="Calculate the standard entropy change for the following reaction: $\ce{Ca(OH)2(s) -> CaO(s) + H2O(l)}$. (Standard entropies are in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/).) Enter the standard entropy change in J/K."
@@ -217,9 +219,9 @@ $$\begin{aligned} &[2\ \text{mol} \times S^\circ(\ce{CO2(g)}) + 4\ \text{mol} \t
 ## Key equations
 
 - $\Delta S^\circ = \sum \nu S^\circ(\text{products}) - \sum \nu S^\circ(\text{reactants})$
-- $\Delta S = \frac{q_\text{rev}}{T}$
+- $$\Delta S = \frac{q_\text{rev}}{T}$$
 - $\Delta S_\text{univ} = \Delta S_\text{sys} + \Delta S_\text{surr}$
-- $\Delta S_\text{univ} = \Delta S_\text{sys} + \Delta S_\text{surr} = \Delta S_\text{sys} + \frac{q_\text{surr}}{T}$
+- $$\Delta S_\text{univ} = \Delta S_\text{sys} + \Delta S_\text{surr} = \Delta S_\text{sys} + \frac{q_\text{surr}}{T}$$
 
 ## Key terms
 
@@ -402,4 +404,4 @@ it is assumed that these do not change significantly at the higher temperatures
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 16.3: The Second and Third Laws of Thermodynamics](https://openstax.org/books/chemistry-2e/pages/16-3-the-second-and-third-laws-of-thermodynamics) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the source’s reactions typeset as chemical equations and its equations as KaTeX math, the solution lines of the three worked examples broken into aligned rows to fit the column, the comma after the display of the general reaction dropped, and the left side of the display that follows it, $\Delta S^\circ$, supplied where the source prints none; the references to the two tables and to the first worked example by number written as “the table below” and “the example below”; each reference to another section of this book linked to that section’s page, the reference to the thermochemistry chapter resolved to Section 5.3; the table of the three cases of the second law given its title as a bold line and two column headings, “Entropy change of the universe” and “Process”, where the source prints only its title row, and the caption of the table of standard entropies set as the bold line above it, its carbon, hydrogen, and oxygen group rows set in bold, as Appendix G sets its group rows, where the source prints them plain; the source’s $S_\text{univ}$ in the conclusions of the ice-melting example, in its Check Your Learning, and in the summary printed as $\Delta S_\text{univ}$, with a Source note; a Source note under the table of standard entropies on its two values that differ from Appendix G; a Source note after the passage that defines standard entropies and their sum, on the temperature its parenthesis gives the standard conditions; the unit of entropy per mole written J/(mol K) in the table heading and the stems, where the source prints $\text{J}\ \text{mol}^{-1}\ \text{K}^{-1}$ or stacks J over mol·K, display math keeping the source’s form; the three worked examples set as prose, each followed by its Check Your Learning as interactive items, the printed answers serving as their keys rather than appearing as text — the ice-melting example’s as two fill-ins, each followed by a multiple-choice item on whether the freezing is spontaneous at that temperature, then a self-check carrying the source’s answer, each stem restating the example’s data, and the other two as one fill-in each — with a sentence added after each stem naming the quantity to enter or the question asked; the unit of the ethane Check Your Learning given as J/K where the source’s answer prints $\text{J}\ \text{K}^{-1}\ \text{mol}^{-1}$, and its key corrected against the table of standard entropies, with a Source note; the 5 end-of-section exercises the source keys adapted into the interactive Practice block as 19 items (16 fill-ins, 2 multiple-choice items, and 1 self-check), one item per lettered part, the lead-in of each lettered part restated in the singular for its one part (“The process occurs” for “All the processes occur”), with a sentence added after each fill-in stem saying what to enter; the sodium chloride exercise asked as two multiple-choice items, one per temperature, each closing with a question added on the melting at that temperature, then as a self-check carrying the whole exercise, its line of data set inline in the stem; the propane exercise’s stem given a parenthesis saying the water forms as a gas, which the source’s key needs and its stem does not state; the references to Appendix G linked to its page in this book, and a parenthesis linking Appendix G added to each part of the first exercise, to the propane exercise, and to the Check Your Learning of the methanol example, the source linking nothing there; the keys of the tin(IV) chloride and solid copper parts of the first exercise and of the graphite part of the last written to the significant figures their data give, each with a Source note; the 5 exercises the source prints no answer for are omitted; and one text-recall item added to the first objective’s group, to bring it to the practice floor: a cloze on the body sentence that states the third law.</small>
+<small>This section is adapted from [Chemistry 2e, Section 16.3: The Second and Third Laws of Thermodynamics](https://openstax.org/books/chemistry-2e/pages/16-3-the-second-and-third-laws-of-thermodynamics) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the source’s reactions typeset as chemical equations and its equations as KaTeX math, the solution lines of the three worked examples broken into aligned rows to fit the column, the comma after the display of the general reaction dropped, and the left side of the display that follows it, $\Delta S^\circ$, supplied where the source prints none, as it is before the first line of the methanol example’s calculation, and the substances of the general reaction set upright; “and the process requires” for “and requires” in the ice-melting example, a wording correction; the references to the two tables and to the first worked example by number written as “the table below” and “the example below”; each reference to another section of this book linked to that section’s page, the reference to the thermochemistry chapter resolved to Section 5.3; the table of the three cases of the second law given its title as a bold line and two column headings, “Entropy change of the universe” and “Process”, where the source prints only its title row, and the caption of the table of standard entropies set as the bold line above it and its sentence in parentheses as a line below it, its carbon, hydrogen, and oxygen group rows set in bold, as Appendix G sets its group rows, where the source prints them plain; the source’s $S_\text{univ}$ in the conclusions of the ice-melting example, in its Check Your Learning, and in the summary printed as $\Delta S_\text{univ}$, with a Source note; a Source note under the table of standard entropies on its two values that differ from Appendix G; a Source note after the passage that defines standard entropies and their sum, on the temperature its parenthesis gives the standard conditions; the unit of entropy per mole written J/(mol K) in the table heading and the stems, where the source prints $\text{J}\ \text{mol}^{-1}\ \text{K}^{-1}$ or stacks J over mol·K, display math keeping the source’s form; the three worked examples set as prose, each followed by its Check Your Learning as interactive items, the printed answers serving as their keys rather than appearing as text — the ice-melting example’s as two fill-ins, each followed by a multiple-choice item on whether the freezing is spontaneous at that temperature, then a self-check carrying the source’s answer, the sentence “Give the reason for your answer.” added to its stem, each stem restating the example’s data, and the other two as one fill-in each — with a sentence added after each stem naming the quantity to enter or the question asked; the unit of the ethane Check Your Learning given as J/K where the source’s answer prints $\text{J}\ \text{K}^{-1}\ \text{mol}^{-1}$, and its key corrected against the table of standard entropies, with a Source note; the 5 end-of-section exercises the source keys adapted into the interactive Practice block as 19 items (16 fill-ins, 2 multiple-choice items, and 1 self-check), one item per lettered part, the lead-in of each lettered part restated in the singular for its one part (“The process occurs” for “All the processes occur”), with a sentence added after each fill-in stem saying what to enter; the sodium chloride exercise asked as two multiple-choice items, one per temperature, each closing with a question added on the melting at that temperature, then as a self-check carrying the whole exercise, its line of data set inline in the stem; the propane exercise’s stem given a parenthesis saying the water forms as a gas, which the source’s key needs and its stem does not state; the references to Appendix G linked to its page in this book, and a parenthesis linking Appendix G added to each part of the first exercise, to the propane exercise, and to the Check Your Learning of the methanol example, the source linking nothing there; the keys of the tin(IV) chloride and solid copper parts of the first exercise and of the graphite part of the last written to the significant figures their data give, each with a Source note; the 5 exercises the source prints no answer for are omitted; and one text-recall item added to the first objective’s group, to bring it to the practice floor: a cloze on the body sentence that states the third law.</small>

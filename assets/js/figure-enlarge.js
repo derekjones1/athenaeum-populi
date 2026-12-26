@@ -287,21 +287,26 @@ export function samePage(a, b) {
 // draws a 625 px drawing at 487. The link is marked `data-under`, and so
 // stays, while its image is drawn below nine tenths of its width. (A column
 // of 672 px under a 700 px drawing is not worth a control.)
-const NARROW = '.ap-mediafigure-actions[data-narrow]';
+// The other way round, any link is marked `data-full`, and so goes, while its
+// image is at its file's own size: it would open nothing larger. A
+// scaled-down 650 px drawing has the whole column below 48rem.
+const ACTIONS = '.ap-mediafigure-actions';
 const UNDER = 0.9;
 if (typeof ResizeObserver === 'function') {
   const watch = new ResizeObserver((entries) => {
     for (const { target } of entries) {
       const full = Number(target.getAttribute('width'));
       const drawn = target.getBoundingClientRect().width;
-      const actions = target.parentElement?.querySelector(':scope > ' + NARROW);
+      const actions = target.parentElement?.querySelector(':scope > ' + ACTIONS);
       // Not drawn at all (inside a closed <details>): nothing to say yet.
       if (!actions || !full || !drawn) continue;
-      actions.toggleAttribute('data-under', drawn < full * UNDER);
+      const under = drawn < full * UNDER;
+      if ('narrow' in actions.dataset) actions.toggleAttribute('data-under', under);
+      actions.toggleAttribute('data-full', !under);
     }
   });
   const start = () => {
-    for (const actions of document.querySelectorAll(NARROW)) {
+    for (const actions of document.querySelectorAll(ACTIONS)) {
       const image = actions.parentElement.querySelector(':scope > img');
       if (image) watch.observe(image);
     }
@@ -328,7 +333,7 @@ document.addEventListener('click', (event) => {
   if (!figure) return;
   const link = figure.querySelector(':scope > .ap-mediafigure-actions > ' + LINK);
   // A link the stylesheet does not draw (`data-narrow` and not `data-under`,
-  // from 48rem up) marks a figure at its own size: a click on its image is not a control.
+  // from 48rem up; `data-full` at any width) marks a figure at its own size: a click on its image is not a control.
   if (!link || link.getClientRects().length === 0) return;
   const onLink = target.closest(LINK) === link;
   const onImage = target.matches('.ap-mediafigure > img');

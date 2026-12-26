@@ -30,7 +30,7 @@ reactions. This chapter introduces many of the basic ideas necessary to
 explore the relationships between chemical changes and energy, with a focus
 on thermal energy.
 
-*Source note:* the source’s list of fuels leaves out natural gas, which the 85% includes: in the US Energy Information Administration’s figures for 2012, petroleum, coal, and biomass together supplied about 61% of primary energy consumption and natural gas about 28% ([Monthly Energy Review, Table 1.3](https://www.eia.gov/totalenergy/data/monthly/)).
+*Source note:* the source’s list of fuels leaves out natural gas, which the 85% includes: in the US Energy Information Administration’s figures for 2012, petroleum, coal, and biomass together supplied about 61% of primary energy consumption and natural gas about 28% ([Monthly Energy Review, Table 1.3](https://www.eia.gov/totalenergy/data/monthly/)). Those two shares come from the agency’s current, revised table and add to about 89%, a little above the text’s “about 85%”: the revised table counts a smaller total, and the same fuels are about 86% of the 95.0 quadrillion Btu on the chart the chapter cites.
 
 *Source note:* the four shares above are the percentages the cited chart prints for its sectors ([archived copy](https://web.archive.org/web/2014/http://www.eia.gov/totalenergy/data/monthly/pdf/flow/css_2012_energy.pdf)); the source prints 38%, 27%, and 21% for electricity, transportation, and industry, which are the chart’s energy figures for those sectors in quadrillion Btu (38.1, 26.7, and 20.6), not their percentages.
 

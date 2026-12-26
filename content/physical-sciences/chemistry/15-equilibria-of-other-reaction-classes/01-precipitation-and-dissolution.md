@@ -122,7 +122,7 @@ $$\begin{aligned}
 
 The $K_\text{sp}$ of a slightly soluble ionic compound may be simply related to its measured solubility provided the dissolution process involves only dissociation and solvation, for example:
 
-$$\text{M}_p\text{X}_q(s) \rightleftharpoons p\,\text{M}^{m+}(aq) + q\,\text{X}^{n-}(aq)$$
+$$\text{M}_p\text{X}_q\text{(s)} \ce{<=>} p\,\text{M}^{m+}\text{(aq)} + q\,\text{X}^{n-}\text{(aq)}$$
 
 For cases such as these, one may derive $K_\text{sp}$ values from provided solubilities, or vice-versa. Calculations of this sort are most conveniently performed using a compound’s molar solubility, measured as moles of dissolved solute per liter of saturated solution.
 
@@ -135,9 +135,11 @@ The concentration of Ca²⁺ in a saturated solution of CaF₂ is $2.15 \times 1
 **Solution.** According to the stoichiometry of the dissolution equation, the fluoride ion molarity of a CaF₂ solution is equal to twice its calcium ion molarity:
 
 $$\begin{aligned}
-[\ce{F-}] &= (2\ \text{mol}\ \ce{F-}/1\ \text{mol}\ \ce{Ca^2+}) \\
+[\ce{F-}] &= (2\ \text{mol}\ \ce{F-}/1\ \text{mol}\ \ce{Ca^2+})[\ce{Ca^2+}] \\
 &= (2)(2.15 \times 10^{-4}\ M) = 4.30 \times 10^{-4}\ M
 \end{aligned}$$
+
+*Source note:* the source’s first line leaves out the calcium ion concentration that the mole ratio multiplies.
 
 Substituting the ion concentrations into the $K_\text{sp}$ expression gives
 
@@ -231,8 +233,8 @@ Oil paints contain pigments that are very slightly soluble in water. In addition
 
 $$\begin{aligned}
 [\ce{PbCrO4}] &= \frac{4.6 \times 10^{-6}\ \text{g}\ \ce{PbCrO4}}{1\ \text{L}} \times \frac{1\ \text{mol}\ \ce{PbCrO4}}{323.2\ \text{g}\ \ce{PbCrO4}} \\[6pt]
-&= \frac{1.4 \times 10^{-8}\ \text{mol}\ \ce{PbCrO4}}{1\ \text{L}} \\[6pt]
-&= 1.4 \times 10^{-8}\ M
+&= \frac{1.423 \times 10^{-8}\ \text{mol}\ \ce{PbCrO4}}{1\ \text{L}} \\[6pt]
+&= 1.423 \times 10^{-8}\ M
 \end{aligned}$$
 
 The dissolution equation for this compound is
@@ -241,7 +243,7 @@ $$\ce{PbCrO4(s) <=> Pb^2+(aq) + CrO4^2-(aq)}$$
 
 The dissolution stoichiometry shows a 1:1 relation between the molar amounts of compound and its two ions, and so both [Pb²⁺] and [CrO₄²⁻] are equal to the molar solubility of PbCrO₄:
 
-$$[\ce{Pb^2+}] = [\ce{CrO4^2-}] = 1.4 \times 10^{-8}\ M$$
+$$[\ce{Pb^2+}] = [\ce{CrO4^2-}] = 1.423 \times 10^{-8}\ M$$
 
 $$\begin{aligned}
 K_\text{sp} &= [\ce{Pb^2+}][\ce{CrO4^2-}] \\
@@ -258,13 +260,15 @@ K_\text{sp} &= [\ce{Pb^2+}][\ce{CrO4^2-}] \\
   hint="Convert the gram solubility to a molar solubility with a molar mass computed from the formula, then use the dissolution stoichiometry and the solubility product expression, as the chrome yellow example above does."
 >}}
 
-**Example.** *Calculating the Solubility of Hg₂Cl₂.* Calomel, Hg₂Cl₂, is a compound composed of the diatomic ion of mercury(I), Hg₂²⁺, and chloride ions, Cl⁻. Although most mercury compounds are now known to be poisonous, eighteenth-century physicians used calomel as a medication. Their patients rarely suffered any mercury poisoning from the treatments because calomel has a very low solubility, as suggested by its very small $K_\text{sp}$:
+**Example.** *Calculating the Solubility of Hg₂Cl₂.* Calomel, Hg₂Cl₂, is a compound composed of the diatomic ion of mercury(I), Hg₂²⁺, and chloride ions, Cl⁻. Although most mercury compounds are now known to be poisonous, eighteenth-century physicians used calomel as a medication. The treatments caused mercury poisoning in their patients, but calomel is less toxic than soluble mercury compounds because it has a very low solubility, as suggested by its very small $K_\text{sp}$:
 
 $$\ce{Hg2Cl2(s) <=> Hg2^2+(aq) + 2Cl-(aq)} \qquad K_\text{sp} = 1.1 \times 10^{-18}$$
 
+*Source note:* the source says that the patients “rarely suffered any mercury poisoning from the treatments”. Calomel given in small doses over time produced “what we today would characterize as mercury poisoning”, with abundant salivation, sore gums, and loosening of teeth (G. J. Higby and J. A. Mussulman, [“The Bilious Pills of Dr. Rush”](https://lewis-clark.org/?p=1656), *Discover Lewis & Clark*).
+
 Calculate the molar solubility of Hg₂Cl₂.
 
-**Solution.** The dissolution stoichiometry shows a 1:1 relation between the amount of compound dissolved and the amount of mercury(I) ions, and so the molar solubility of Hg₂Cl₂ is equal to the concentration of Hg₂²⁺ ions
+**Solution.** The dissolution stoichiometry shows a 1:1 relation between the amount of compound dissolved and the amount of mercury(I) ions, and so the molar solubility of Hg₂Cl₂ is equal to the concentration of Hg₂²⁺ ions.
 
 Following the ICE approach results in
 
@@ -280,7 +284,7 @@ $$\begin{aligned}
 K_\text{sp} &= [\ce{Hg2^2+}][\ce{Cl-}]^2 \\
 1.1 \times 10^{-18} &= (x)(2x)^2 \\
 4x^3 &= 1.1 \times 10^{-18} \\
-x &= \sqrt[3]{\left(\frac{1.1 \times 10^{-18}}{4}\right)} = 6.5 \times 10^{-7}\ M \\[6pt]
+x &= \sqrt[3]{\left(\frac{1.1 \times 10^{-18}}{4}\right)} = 6.503 \times 10^{-7}\ M \\[6pt]
 [\ce{Hg2^2+}] &= 6.5 \times 10^{-7}\ M \\
 [\ce{Cl-}] &= 2x = 2(6.503 \times 10^{-7}) = 1.3 \times 10^{-6}\ M
 \end{aligned}$$
@@ -392,7 +396,7 @@ yes
 no
 {{< /multiplechoice >}}
 
-**Example.** *Precipitation of Calcium Oxalate.* Blood will not clot if calcium ions are removed from its plasma. Some blood collection tubes contain salts of the oxalate ion, C₂O₄²⁻, for this purpose (shown in the photograph below). At sufficiently high concentrations, the calcium and oxalate ions form solid, CaC₂O₄·H₂O (calcium oxalate monohydrate). The concentration of Ca²⁺ in a sample of blood serum is $2.2 \times 10^{-3}$ *M*. What concentration of C₂O₄²⁻ ion must be established before CaC₂O₄·H₂O begins to precipitate?
+**Example.** *Precipitation of Calcium Oxalate.* Blood will not clot if calcium ions are removed from its plasma. Some blood collection tubes contain salts of the oxalate ion, C₂O₄²⁻, for this purpose (shown in the photograph below). At sufficiently high concentrations, the calcium and oxalate ions form solid CaC₂O₄·H₂O (calcium oxalate monohydrate). The concentration of Ca²⁺ in a sample of blood serum is $2.2 \times 10^{-3}$ *M*. What concentration of C₂O₄²⁻ ion must be established before CaC₂O₄·H₂O begins to precipitate?
 
 {{< mediafigure src="chemistry/CNX_Chem_15_01_Blood" kind="photo" alt="Six capped blood-collection tubes of dark red blood lie on and beside a printed laboratory form: two with purple caps, three with tan caps, and one with a red cap, each tube with a printed label. Two of the tan-capped tubes show a pale yellow layer at their closed ends." >}}
 Anticoagulants can be added to blood that will combine with the Ca²⁺ ions in blood serum and prevent the blood from clotting. (credit: modification of work by Neeta Lind)
@@ -400,7 +404,7 @@ Anticoagulants can be added to blood that will combine with the Ca²⁺ ions in 
 
 **Solution.** The equilibrium expression is:
 
-$$\ce{CaC2O4(s) <=> Ca^2+(aq) + C2O4^2-(aq)}$$
+$$\ce{CaC2O4*H2O(s) <=> Ca^2+(aq) + C2O4^2-(aq) + H2O(l)}$$
 
 For this reaction:
 
@@ -416,7 +420,9 @@ Q = K_\text{sp} = [\ce{Ca^2+}][\ce{C2O4^2-}] &= 1.96 \times 10^{-9} \\
 [\ce{C2O4^2-}] = \frac{1.96 \times 10^{-9}}{2.2 \times 10^{-3}} &= 8.9 \times 10^{-7}\ M
 \end{aligned}$$
 
-A concentration of $[\ce{C2O4^2-}]$ = $8.9 \times 10^{-7}$ *M* is necessary to initiate the precipitation of CaC₂O₄ under these conditions.
+A concentration of $[\ce{C2O4^2-}]$ = $8.9 \times 10^{-7}$ *M* is necessary to initiate the precipitation of CaC₂O₄·H₂O under these conditions.
+
+*Source note:* the source’s solution writes the solid without its water. The compound of the question, and the one whose solubility product [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/) lists, is the monohydrate.
 
 {{< fillin
   question="If a solution contains 0.0020 mol of CrO₄²⁻ per liter, what concentration of Ag⁺ ion must be reached by adding solid AgNO₃ before Ag₂CrO₄ begins to precipitate? Neglect any increase in volume upon adding the solid silver nitrate. (Solubility products are in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).) Enter the concentration of Ag⁺ in mol/L."
@@ -442,7 +448,7 @@ $$(1.8 \times 10^{-6})[\ce{OH-}]^2 = 2 \times 10^{-13}$$
 
 so
 
-$$[\ce{OH-}] = 3.3 \times 10^{-4}\ M$$
+$$[\ce{OH-}] = 3.333 \times 10^{-4}\ M$$
 
 Calculate the pH from the pOH:
 
@@ -476,9 +482,9 @@ Solubility equilibria are useful tools in the treatment of wastewater carried ou
 Wastewater treatment facilities, such as this one, remove contaminants from wastewater before the water is released back into the natural environment. (credit: “eutrophication&hypoxia”/Wikimedia Commons)
 {{< /mediafigure >}}
 
-One common way to remove phosphates from water is by the addition of calcium hydroxide, or lime, Ca(OH)₂. As the water is made more basic, the calcium ions react with phosphate ions to produce hydroxylapatite, Ca₅(PO₄)₃OH, which then precipitates out of the solution:
+One common way to remove phosphates from water is by the addition of calcium hydroxide, or lime, Ca(OH)₂. As the water is made more basic, the calcium ions react with phosphate ions to produce hydroxyapatite, Ca₅(PO₄)₃OH, which then precipitates out of the solution:
 
-$$\ce{5Ca^2+ + 3PO4^3- + OH- <=> Ca5(PO4)3*OH(s)}$$
+$$\ce{5Ca^2+ + 3PO4^3- + OH- <=> Ca5(PO4)3OH(s)}$$
 
 Because the amount of calcium ion added does not result in exceeding the solubility products for other calcium salts, the anions of those salts remain behind in the wastewater. The precipitate is then removed by filtration and the water is brought back to a neutral pH by the addition of CO₂ in a recarbonation process. Other chemicals can also be used for the removal of phosphates by precipitation, including iron(III) chloride and aluminum sulfate.
 
@@ -551,7 +557,7 @@ The mathematical product of silver(I) and iodide ion molarities is constant in a
 View this [simulation to explore various aspects of the common ion effect](http://openstax.org/l/16solublesalts).
 {{< /callout >}}
 
-**Example.** *Common Ion Effect on Solubility.* What is the effect on the amount of solid Mg(OH)₂ and the concentrations of Mg²⁺ and OH⁻ when each of the following are added to a saturated solution of Mg(OH)₂?
+**Example.** *Common Ion Effect on Solubility.* What is the effect on the amount of solid Mg(OH)₂ and the concentrations of Mg²⁺ and OH⁻ when each of the following is added to a saturated solution of Mg(OH)₂?
 
 (a) MgCl₂
 
@@ -733,13 +739,13 @@ The molar solubility of CdS in this solution is $1.0 \times 10^{-26}$ *M*.
 
 ## Summary
 
-- The equilibrium constant for an equilibrium involving the precipitation or dissolution of a slightly soluble ionic solid is called the solubility product, $K_\text{sp}$, of the solid. For a heterogeneous equilibrium involving the slightly soluble solid $\text{M}_p\text{X}_q$ and its ions $\text{M}^{m+}$ and $\text{X}^{n-}$: $\text{M}_p\text{X}_q(s) \rightleftharpoons p\,\text{M}^{m+}(aq) + q\,\text{X}^{n-}(aq)$ the solubility product expression is: $K_\text{sp} = [\text{M}^{m+}]^p[\text{X}^{n-}]^q$
+- The equilibrium constant for an equilibrium involving the precipitation or dissolution of a slightly soluble ionic solid is called the solubility product, $K_\text{sp}$, of the solid. For a heterogeneous equilibrium involving the slightly soluble solid $\text{M}_p\text{X}_q$ and its ions $\text{M}^{m+}$ and $\text{X}^{n-}$: $\text{M}_p\text{X}_q\text{(s)} \ce{<=>} p\,\text{M}^{m+}\text{(aq)} + q\,\text{X}^{n-}\text{(aq)}$ the solubility product expression is: $K_\text{sp} = [\text{M}^{m+}]^p[\text{X}^{n-}]^q$
 - The solubility product of a slightly soluble electrolyte can be calculated from its solubility; conversely, its solubility can be calculated from its $K_\text{sp}$, provided the only significant reaction that occurs when the solid dissolves is the formation of its ions.
 - A slightly soluble electrolyte begins to precipitate when the magnitude of the reaction quotient for the dissolution reaction exceeds the magnitude of the solubility product. Precipitation continues until the reaction quotient equals the solubility product.
 
 ## Key equations
 
-- $\text{M}_p\text{X}_q(s) \rightleftharpoons p\,\text{M}^{m+}(aq) + q\,\text{X}^{n-}(aq)$
+- $\text{M}_p\text{X}_q\text{(s)} \ce{<=>} p\,\text{M}^{m+}\text{(aq)} + q\,\text{X}^{n-}\text{(aq)}$
 - $K_\text{sp} = [\text{M}^{m+}]^p[\text{X}^{n-}]^q$
 
 ## Key terms
@@ -757,67 +763,79 @@ The molar solubility of CdS in this solution is $1.0 \times 10^{-26}$ *M*.
 
 #### Changes in concentration
 
+Use the row below, for silver iodide, to answer the next question.
+
 | | $\ce{AgI(s)}$ | $\ce{Ag+(aq)}$ | $\ce{I-(aq)}$ |
 |---|---|---|---|
 | Change |  | $x$ | ___ |
 
 {{< fillin
-  question="Complete the changes in concentrations for the following reaction: $\ce{AgI(s) -> Ag+(aq) + I-(aq)}$. The change for Ag⁺ is $x$. Enter the change for I⁻ in terms of $x$."
+  question="Complete the changes in concentrations for the following reaction: $\ce{AgI(s) <=> Ag+(aq) + I-(aq)}$. The change for Ag⁺ is $x$. Enter the change for I⁻ in terms of $x$."
   answer="x"
   answerDisplay="$+x$"
   hint="Relate each change to the given one through the coefficients of the dissolution equation, as the ICE tables of the examples above do."
 >}}
+
+Use the row below, for calcium carbonate, to answer the next question.
 
 | | $\ce{CaCO3(s)}$ | $\ce{Ca^2+(aq)}$ | $\ce{CO3^2-(aq)}$ |
 |---|---|---|---|
 | Change |  | ___ | $x$ |
 
 {{< fillin
-  question="Complete the changes in concentrations for the following reaction: $\ce{CaCO3(s) -> Ca^2+(aq) + CO3^2-(aq)}$. The change for CO₃²⁻ is $x$. Enter the change for Ca²⁺ in terms of $x$."
+  question="Complete the changes in concentrations for the following reaction: $\ce{CaCO3(s) <=> Ca^2+(aq) + CO3^2-(aq)}$. The change for CO₃²⁻ is $x$. Enter the change for Ca²⁺ in terms of $x$."
   answer="x"
   answerDisplay="$+x$"
   hint="Relate each change to the given one through the coefficients of the dissolution equation, as the ICE tables of the examples above do."
 >}}
+
+Use the row below, for magnesium hydroxide, to answer the next question.
 
 | | $\ce{Mg(OH)2(s)}$ | $\ce{Mg^2+(aq)}$ | $\ce{2OH-(aq)}$ |
 |---|---|---|---|
 | Change |  | $x$ | ___ |
 
 {{< fillin
-  question="Complete the changes in concentrations for the following reaction: $\ce{Mg(OH)2(s) -> Mg^2+(aq) + 2OH-(aq)}$. The change for Mg²⁺ is $x$. Enter the change for OH⁻ in terms of $x$."
+  question="Complete the changes in concentrations for the following reaction: $\ce{Mg(OH)2(s) <=> Mg^2+(aq) + 2OH-(aq)}$. The change for Mg²⁺ is $x$. Enter the change for OH⁻ in terms of $x$."
   answer="2x"
   answerDisplay="$+2x$"
   hint="Relate each change to the given one through the coefficients of the dissolution equation, as the ICE tables of the examples above do."
 >}}
+
+Use the row below, for magnesium phosphate, to answer the next question.
 
 | | $\ce{Mg3(PO4)2(s)}$ | $\ce{3Mg^2+(aq)}$ | $\ce{2PO4^3-(aq)}$ |
 |---|---|---|---|
 | Change |  | $x$ | ___ |
 
 {{< fillin
-  question="Complete the changes in concentrations for the following reaction: $\ce{Mg3(PO4)2(s) -> 3Mg^2+(aq) + 2PO4^3-(aq)}$. The change for Mg²⁺ is $x$. Enter the change for PO₄³⁻ in terms of $x$."
+  question="Complete the changes in concentrations for the following reaction: $\ce{Mg3(PO4)2(s) <=> 3Mg^2+(aq) + 2PO4^3-(aq)}$. The change for Mg²⁺ is $x$. Enter the change for PO₄³⁻ in terms of $x$."
   answer="\frac{2}{3}x"
   answerDisplay="$+\frac{2}{3}x$"
   hint="Relate each change to the given one through the coefficients of the dissolution equation, as the ICE tables of the examples above do."
 >}}
+
+Use the row below, for the mineral apatite, to answer the next two questions.
 
 | | $\ce{Ca5(PO4)3OH(s)}$ | $\ce{5Ca^2+(aq)}$ | $\ce{3PO4^3-(aq)}$ | $\ce{OH-(aq)}$ |
 |---|---|---|---|---|
 | Change |  | ___ | ___ | $x$ |
 
 {{< fillin
-  question="Complete the changes in concentrations for the following reaction: $\ce{Ca5(PO4)3OH(s) -> 5Ca^2+(aq) + 3PO4^3-(aq) + OH-(aq)}$. The change for OH⁻ is $x$. Enter the change for Ca²⁺ in terms of $x$."
+  question="Complete the changes in concentrations for the following reaction: $\ce{Ca5(PO4)3OH(s) <=> 5Ca^2+(aq) + 3PO4^3-(aq) + OH-(aq)}$. The change for OH⁻ is $x$. Enter the change for Ca²⁺ in terms of $x$."
   answer="5x"
   answerDisplay="$+5x$"
   hint="Relate each change to the given one through the coefficients of the dissolution equation, as the ICE tables of the examples above do."
 >}}
 
 {{< fillin
-  question="Complete the changes in concentrations for the following reaction: $\ce{Ca5(PO4)3OH(s) -> 5Ca^2+(aq) + 3PO4^3-(aq) + OH-(aq)}$. The change for OH⁻ is $x$. Enter the change for PO₄³⁻ in terms of $x$."
+  question="Complete the changes in concentrations for the following reaction: $\ce{Ca5(PO4)3OH(s) <=> 5Ca^2+(aq) + 3PO4^3-(aq) + OH-(aq)}$. The change for OH⁻ is $x$. Enter the change for PO₄³⁻ in terms of $x$."
   answer="3x"
   answerDisplay="$+3x$"
   hint="Relate each change to the given one through the coefficients of the dissolution equation, as the ICE tables of the examples above do."
 >}}
+
+*Source note:* the source prints the reactions of the questions above with a one-way arrow. A slightly soluble solid and its ions are at equilibrium, and this book writes such reactions with the equilibrium arrow.
 
 #### Solubility equilibria and their conditions
 
@@ -893,56 +911,56 @@ no
 #### Dissolution equations and solubility product expressions
 
 {{< textin
-  question="Write the ionic equation for the dissolution and the Ksp expression for the following slightly soluble ionic compound: LaF₃. Enter the ionic equation for the dissolution."
+  question="Write the ionic equation for the dissolution and the Kₛₚ expression for the following slightly soluble ionic compound: LaF₃. Enter the ionic equation for the dissolution."
   answer="LaF₃(s) ⇌ La³⁺(aq) + 3F⁻(aq)"
   answerForm="equation"
   hint="Write the solid on the left and its ions on the right, each with the coefficient its formula gives, then raise each ion’s concentration to its coefficient."
 >}}
 
 {{< textin
-  question="Write the ionic equation for the dissolution and the Ksp expression for the following slightly soluble ionic compound: LaF₃. Enter the Ksp expression."
+  question="Write the ionic equation for the dissolution and the Kₛₚ expression for the following slightly soluble ionic compound: LaF₃. Enter the Kₛₚ expression, written as Ksp."
   answer="Ksp = [La³⁺][F⁻]³"
   answerForm="mass-action"
   hint="Write the solid on the left and its ions on the right, each with the coefficient its formula gives, then raise each ion’s concentration to its coefficient."
 >}}
 
 {{< textin
-  question="Write the ionic equation for the dissolution and the Ksp expression for the following slightly soluble ionic compound: CaCO₃. Enter the ionic equation for the dissolution."
+  question="Write the ionic equation for the dissolution and the Kₛₚ expression for the following slightly soluble ionic compound: CaCO₃. Enter the ionic equation for the dissolution."
   answer="CaCO₃(s) ⇌ Ca²⁺(aq) + CO₃²⁻(aq)"
   answerForm="equation"
   hint="Write the solid on the left and its ions on the right, each with the coefficient its formula gives, then raise each ion’s concentration to its coefficient."
 >}}
 
 {{< textin
-  question="Write the ionic equation for the dissolution and the Ksp expression for the following slightly soluble ionic compound: CaCO₃. Enter the Ksp expression."
+  question="Write the ionic equation for the dissolution and the Kₛₚ expression for the following slightly soluble ionic compound: CaCO₃. Enter the Kₛₚ expression, written as Ksp."
   answer="Ksp = [Ca²⁺][CO₃²⁻]"
   answerForm="mass-action"
   hint="Write the solid on the left and its ions on the right, each with the coefficient its formula gives, then raise each ion’s concentration to its coefficient."
 >}}
 
 {{< textin
-  question="Write the ionic equation for the dissolution and the Ksp expression for the following slightly soluble ionic compound: Ag₂SO₄. Enter the ionic equation for the dissolution."
+  question="Write the ionic equation for the dissolution and the Kₛₚ expression for the following slightly soluble ionic compound: Ag₂SO₄. Enter the ionic equation for the dissolution."
   answer="Ag₂SO₄(s) ⇌ 2Ag⁺(aq) + SO₄²⁻(aq)"
   answerForm="equation"
   hint="Write the solid on the left and its ions on the right, each with the coefficient its formula gives, then raise each ion’s concentration to its coefficient."
 >}}
 
 {{< textin
-  question="Write the ionic equation for the dissolution and the Ksp expression for the following slightly soluble ionic compound: Ag₂SO₄. Enter the Ksp expression."
+  question="Write the ionic equation for the dissolution and the Kₛₚ expression for the following slightly soluble ionic compound: Ag₂SO₄. Enter the Kₛₚ expression, written as Ksp."
   answer="Ksp = [Ag⁺]²[SO₄²⁻]"
   answerForm="mass-action"
   hint="Write the solid on the left and its ions on the right, each with the coefficient its formula gives, then raise each ion’s concentration to its coefficient."
 >}}
 
 {{< textin
-  question="Write the ionic equation for the dissolution and the Ksp expression for the following slightly soluble ionic compound: Pb(OH)₂. Enter the ionic equation for the dissolution."
+  question="Write the ionic equation for the dissolution and the Kₛₚ expression for the following slightly soluble ionic compound: Pb(OH)₂. Enter the ionic equation for the dissolution."
   answer="Pb(OH)₂(s) ⇌ Pb²⁺(aq) + 2OH⁻(aq)"
   answerForm="equation"
   hint="Write the solid on the left and its ions on the right, each with the coefficient its formula gives, then raise each ion’s concentration to its coefficient."
 >}}
 
 {{< textin
-  question="Write the ionic equation for the dissolution and the Ksp expression for the following slightly soluble ionic compound: Pb(OH)₂. Enter the Ksp expression."
+  question="Write the ionic equation for the dissolution and the Kₛₚ expression for the following slightly soluble ionic compound: Pb(OH)₂. Enter the Kₛₚ expression, written as Ksp."
   answer="Ksp = [Pb²⁺][OH⁻]²"
   answerForm="mass-action"
   hint="Write the solid on the left and its ions on the right, each with the coefficient its formula gives, then raise each ion’s concentration to its coefficient."
@@ -977,14 +995,14 @@ no
 >}}
 
 {{< fillin
-  question="Solubilities for the following compound are provided in grams per 100 mL of water. Because this compound is only slightly soluble, assume that the volume does not change on dissolution and calculate the solubility product. La₂(MoO₄)₃, 0.00179 g/100 mL. Enter the value of $K_\text{sp}$."
+  question="Solubilities for the following compound are provided in grams per 100 mL of water. Because this compound is only slightly soluble, assume that the volume does not change on dissolution and calculate the solubility product. La₂(MoO₄)₃, 0.00179 g/100 mL. Carry extra digits through the calculation. Enter the value of $K_\text{sp}$."
   answer="7.95\times10^{-22}"
   answerForm="sig-figs:3 last-digit:1"
   answerDisplay="$7.95 \times 10^{-22}$"
   hint="Convert the gram solubility to a molar solubility with a molar mass computed from the formula, write each ion’s concentration from the dissolution stoichiometry, and substitute into the solubility product expression."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for the solubility product of La₂(MoO₄)₃; the source’s value does not follow from the stem’s data.
+*Source note:* the answer graded here is not the one the source prints for the solubility product of La₂(MoO₄)₃; the source’s value is worked from a rounded intermediate result, not from the stem’s data carried unrounded.
 
 {{< fillin
   question="Assuming that no equilibria other than dissolution are involved, calculate the molar solubility of the following from its [solubility product](/physical-sciences/chemistry/appendices/j-solubility-products/): KHC₄H₄O₆. Enter the molar solubility in mol/L."
@@ -1037,7 +1055,7 @@ no
 >}}
 
 {{< selfcheck question="Assuming that no equilibria other than dissolution are involved, calculate the concentration of all solute species in the following solution of a salt in contact with a solution containing a common ion. Show that changes in the initial concentrations of the common ions can be neglected. AgCl(*s*) in 0.025 *M* NaCl. (Solubility products are in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).)" hint="Find the concentration of the common ion from the data given (a mass with a molar mass computed from the formula, a pH through the pOH), set up an ICE table, assume the change in that concentration is small, solve the solubility product expression, and check the change against 5% of the initial concentration." >}}
-$6.4 \times 10^{-9}$ *M* = [Ag⁺], [Cl⁻] = 0.025 *M*. Check: $\frac{6.4 \times 10^{-9}\ M}{0.025\ M} \times 100\% = 2.6 \times 10^{-5}\%$, an insignificant change.
+$6.4 \times 10^{-9}$ *M* = [Ag⁺], [Cl⁻] = 0.025 *M*. Check: $(6.4 \times 10^{-9}\ M)/(0.025\ M) \times 100\% = 2.6 \times 10^{-5}\%$, an insignificant change.
 ===CHECKS===
 6.4 × 10⁻⁹ M = [Ag⁺]
 an insignificant change
@@ -1056,6 +1074,7 @@ an insignificant change
 {{< fillin
   question="Assuming that no equilibria other than dissolution are involved, calculate the concentration of all solute species in the following solution of a salt in contact with a solution containing a common ion. Show that changes in the initial concentrations of the common ions can be neglected. CaF₂(*s*) in 0.00133 *M* KF. (Solubility products are in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).) Enter the equilibrium concentration of F⁻ in mol/L."
   answer="0.00133"
+  accept="0.00137;;0.00138"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$0.00133\ \text{mol/L}$"
   hint="Find the concentration of the common ion from the data given (a mass with a molar mass computed from the formula, a pH through the pOH), set up an ICE table, assume the change in that concentration is small, solve the solubility product expression, and check the change against 5% of the initial concentration."
@@ -1064,7 +1083,7 @@ an insignificant change
 *Source note:* the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.
 
 {{< selfcheck question="Assuming that no equilibria other than dissolution are involved, calculate the concentration of all solute species in the following solution of a salt in contact with a solution containing a common ion. Show that changes in the initial concentrations of the common ions can be neglected. CaF₂(*s*) in 0.00133 *M* KF. (Solubility products are in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).)" hint="Find the concentration of the common ion from the data given (a mass with a molar mass computed from the formula, a pH through the pOH), set up an ICE table, assume the change in that concentration is small, solve the solubility product expression, and check the change against 5% of the initial concentration." >}}
-$2.3 \times 10^{-5}$ *M* = [Ca²⁺], [F⁻] = 0.00133 *M*. Check: $\frac{2(2.26 \times 10^{-5}\ M)}{0.00133\ M} \times 100\% = 3.40\%$. This value is less than 5% and can be ignored.
+$2.3 \times 10^{-5}$ *M* = [Ca²⁺], [F⁻] = 0.00133 *M*. Check: $2(2.26 \times 10^{-5}\ M)/(0.00133\ M) \times 100\% = 3.40\%$. This value is less than 5% and can be ignored.
 ===CHECKS===
 2.3 × 10⁻⁵ M = [Ca²⁺]
 this value is less than 5% and can be ignored
@@ -1075,6 +1094,7 @@ this value is less than 5% and can be ignored
 {{< fillin
   question="Assuming that no equilibria other than dissolution are involved, calculate the concentration of all solute species in the following solution of a salt in contact with a solution containing a common ion. Show that changes in the initial concentrations of the common ions can be neglected. Ag₂SO₄(*s*) in 0.500 L of a solution containing 19.50 g of K₂SO₄. (Solubility products are in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).) Enter the equilibrium concentration of SO₄²⁻ in mol/L."
   answer="0.224"
+  accept="0.227"
   answerForm="sig-figs:3 last-digit:1"
   answerDisplay="$0.224\ \text{mol/L}$"
   hint="Find the concentration of the common ion from the data given (a mass with a molar mass computed from the formula, a pH through the pOH), set up an ICE table, assume the change in that concentration is small, solve the solubility product expression, and check the change against 5% of the initial concentration."
@@ -1090,10 +1110,10 @@ this value is less than 5% and can be ignored
   hint="Find the concentration of the common ion from the data given (a mass with a molar mass computed from the formula, a pH through the pOH), set up an ICE table, assume the change in that concentration is small, solve the solubility product expression, and check the change against 5% of the initial concentration."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for the silver ion concentration; the source’s value does not follow from the stem’s data.
+*Source note:* the answer graded here is not the one the source prints for the silver ion concentration; the source’s value is worked from a rounded intermediate result, not from the stem’s data carried unrounded.
 
 {{< selfcheck question="Assuming that no equilibria other than dissolution are involved, calculate the concentration of all solute species in the following solution of a salt in contact with a solution containing a common ion. Show that changes in the initial concentrations of the common ions can be neglected. Ag₂SO₄(*s*) in 0.500 L of a solution containing 19.50 g of K₂SO₄. (Solubility products are in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).)" hint="Find the concentration of the common ion from the data given (a mass with a molar mass computed from the formula, a pH through the pOH), set up an ICE table, assume the change in that concentration is small, solve the solubility product expression, and check the change against 5% of the initial concentration." >}}
-0.224 *M* = [SO₄²⁻]; [Ag⁺] = $7.3 \times 10^{-3}$ *M*. Check: $\frac{3.66 \times 10^{-3}}{0.2238} \times 100\% = 1.64\%$; the condition is satisfied.
+0.224 *M* = [SO₄²⁻]; [Ag⁺] = $7.3 \times 10^{-3}$ *M*. Check: $(3.66 \times 10^{-3})/(0.2238) \times 100\% = 1.64\%$; the condition is satisfied.
 ===CHECKS===
 0.224 M = [SO₄²⁻]
 the condition is satisfied
@@ -1118,11 +1138,13 @@ the condition is satisfied
 >}}
 
 {{< selfcheck question="Assuming that no equilibria other than dissolution are involved, calculate the concentration of all solute species in the following solution of a salt in contact with a solution containing a common ion. Show that changes in the initial concentrations of the common ions can be neglected. Zn(OH)₂(*s*) in a solution buffered at a pH of 11.45. (The solubility product of Zn(OH)₂ is $4.5 \times 10^{-17}$.)" hint="Find the concentration of the common ion from the data given (a mass with a molar mass computed from the formula, a pH through the pOH), set up an ICE table, assume the change in that concentration is small, solve the solubility product expression, and check the change against 5% of the initial concentration." >}}
-[OH⁻] = $2.8 \times 10^{-3}$ *M*; $5.7 \times 10^{-12}$ *M* = [Zn²⁺]. Check: $\frac{5.7 \times 10^{-12}}{2.8 \times 10^{-3}} \times 100\% = 2.0 \times 10^{-7}\%$; $x$ is less than 5% of [OH⁻] and is, therefore, negligible.
+[OH⁻] = $2.8 \times 10^{-3}$ *M*; $5.7 \times 10^{-12}$ *M* = [Zn²⁺]. Check: $2(5.67 \times 10^{-12})/(2.82 \times 10^{-3}) \times 100\% = 4.0 \times 10^{-7}\%$; $2x$ is less than 5% of [OH⁻] and is, therefore, negligible.
 ===CHECKS===
-x is less than 5% of [OH⁻]
+2*x* is less than 5% of [OH⁻]
 is, therefore, negligible
 {{< /selfcheck >}}
+
+*Source note:* the check in the model answer above compares the change in the hydroxide ion concentration, two ions for each zinc ion, with that concentration; the source’s check uses the zinc ion concentration alone.
 
 {{< fillin
   question="Assuming that no equilibria other than dissolution are involved, calculate the concentration of all solute species in the following solution of a salt in contact with a solution containing a common ion. State whether or not it is appropriate to neglect the changes in the initial concentrations of the common ions. TlCl(*s*) in 0.025 *M* TlNO₃. (Solubility products are in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).) Enter the equilibrium concentration of Tl⁺ in mol/L."
@@ -1176,11 +1198,12 @@ yes
 no
 {{< /multiplechoice >}}
 
-*Source note:* [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/) lists the solubility product of barium fluoride as $2.4 \times 10^{-5}$, a value that only this book and works drawn from it print; handbook values are smaller, from about $2 \times 10^{-7}$ to $3 \times 10^{-6}$. The answers graded here follow the appendix, as the source’s answer does.
+*Source note:* [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/) lists the solubility product of barium fluoride as $2.4 \times 10^{-5}$; handbook values are smaller, from about $2 \times 10^{-7}$ to $3 \times 10^{-6}$. The answers graded here follow the appendix, as the source’s answer does.
 
 {{< fillin
   question="Assuming that no equilibria other than dissolution are involved, calculate the concentration of all solute species in the following solution of a salt in contact with a solution containing a common ion. State whether or not it is appropriate to neglect the changes in the initial concentrations of the common ions. MgC₂O₄ in 2.250 L of a solution containing 8.156 g of Mg(NO₃)₂. (Solubility products are in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).) Enter the equilibrium concentration of Mg²⁺ in mol/L."
   answer="0.02444"
+  accept="0.02447"
   answerForm="sig-figs:4 last-digit:1"
   answerDisplay="$0.02444\ \text{mol/L}$"
   hint="Find the concentration of the common ion from the data given (a mass with a molar mass computed from the formula, a pH through the pOH), set up an ICE table, solve the solubility product expression, and compare the change with 5% of the initial concentration, solving the full equation where the change is larger."
@@ -1288,6 +1311,8 @@ yes
 no
 {{< /multiplechoice >}}
 
+*Source note:* the Public Health Service standards the stem names have been replaced. The Environmental Protection Agency now lists 250 mg/L of sulfate among its [secondary drinking water standards](https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals), which it does not enforce.
+
 {{< fillin
   question="The solubility product of CaSO₄·2H₂O is $2.4 \times 10^{-5}$. What mass of this salt will dissolve in 1.0 L of 0.010 *M* SO₄²⁻? Enter the mass in grams."
   answer="0.34"
@@ -1345,6 +1370,7 @@ no
 {{< fillin
   question="Assuming that no equilibria other than dissolution are involved, calculate the concentrations of ions in a saturated solution of the following (see [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/) for solubility products): Mn(OH)₂. Enter the equilibrium concentration of OH⁻ in mol/L."
   answer="7\times10^{-5}"
+  accept="8\times10^{-5}"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$7 \times 10^{-5}\ \text{mol/L}$"
   hint="Write the dissolution equation, express each ion’s concentration in terms of $x$ with its coefficient, and solve the solubility product expression for $x$."
@@ -1529,7 +1555,7 @@ no
 {{< multiplechoice
   question="What reagent might be used to separate the ions in the following mixture, which is 0.1 *M* with respect to each ion? In some cases it may be necessary to control the pH. (Hint: Consider the $K_\text{sp}$ values given in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).) Hg₂²⁺ and Cu²⁺. Which of these ions might be used to separate them?"
   answer="SO₄²⁻"
-  hint="For each option, ask whether it forms an insoluble compound with one ion of the pair and not with the other, using the solubility products in Appendix J and the solubility guidelines of Section 4.2 Classifying Chemical Reactions."
+  hint="For each option, ask whether the compounds it forms with the two ions differ so much in solubility that one ion can be precipitated while the other stays in solution, using the solubility products in Appendix J and the solubility guidelines of Section 4.2 Classifying Chemical Reactions."
 >}}
 NO₃⁻
 SO₄²⁻
@@ -1540,7 +1566,7 @@ ClO₄⁻
 {{< multiplechoice
   question="What reagent might be used to separate the ions in the following mixture, which is 0.1 *M* with respect to each ion? In some cases it may be necessary to control the pH. (Hint: Consider the $K_\text{sp}$ values given in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).) SO₄²⁻ and Cl⁻. Which of these ions might be used to separate them?"
   answer="Ba²⁺"
-  hint="For each option, ask whether it forms an insoluble compound with one ion of the pair and not with the other, using the solubility products in Appendix J and the solubility guidelines of Section 4.2 Classifying Chemical Reactions."
+  hint="For each option, ask whether the compounds it forms with the two ions differ so much in solubility that one ion can be precipitated while the other stays in solution, using the solubility products in Appendix J and the solubility guidelines of Section 4.2 Classifying Chemical Reactions."
 >}}
 Na⁺
 K⁺
@@ -1551,7 +1577,7 @@ NH₄⁺
 {{< multiplechoice
   question="What reagent might be used to separate the ions in the following mixture, which is 0.1 *M* with respect to each ion? In some cases it may be necessary to control the pH. (Hint: Consider the $K_\text{sp}$ values given in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).) Hg²⁺ and Co²⁺. Which of these ions might be used to separate them?"
   answer="S²⁻"
-  hint="For each option, ask whether it forms an insoluble compound with one ion of the pair and not with the other, using the solubility products in Appendix J and the solubility guidelines of Section 4.2 Classifying Chemical Reactions."
+  hint="For each option, ask whether the compounds it forms with the two ions differ so much in solubility that one ion can be precipitated while the other stays in solution, using the solubility products in Appendix J and the solubility guidelines of Section 4.2 Classifying Chemical Reactions."
 >}}
 S²⁻
 NO₃⁻
@@ -1562,7 +1588,7 @@ C₂H₃O₂⁻
 {{< multiplechoice
   question="What reagent might be used to separate the ions in the following mixture, which is 0.1 *M* with respect to each ion? In some cases it may be necessary to control the pH. (Hint: Consider the $K_\text{sp}$ values given in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).) Zn²⁺ and Sr²⁺. (The solubility product of Zn(OH)₂ is $4.5 \times 10^{-17}$.) Which of these ions might be used to separate them?"
   answer="OH⁻"
-  hint="For each option, ask whether it forms an insoluble compound with one ion of the pair and not with the other, using the solubility products in Appendix J and the solubility guidelines of Section 4.2 Classifying Chemical Reactions."
+  hint="For each option, ask whether the compounds it forms with the two ions differ so much in solubility that one ion can be precipitated while the other stays in solution, using the solubility products in Appendix J and the solubility guidelines of Section 4.2 Classifying Chemical Reactions."
 >}}
 NO₃⁻
 ClO₃⁻
@@ -1573,7 +1599,7 @@ OH⁻
 {{< multiplechoice
   question="What reagent might be used to separate the ions in the following mixture, which is 0.1 *M* with respect to each ion? In some cases it may be necessary to control the pH. (Hint: Consider the $K_\text{sp}$ values given in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).) Ba²⁺ and Mg²⁺. Which of these ions might be used to separate them?"
   answer="SO₄²⁻"
-  hint="For each option, ask whether it forms an insoluble compound with one ion of the pair and not with the other, using the solubility products in Appendix J and the solubility guidelines of Section 4.2 Classifying Chemical Reactions."
+  hint="For each option, ask whether the compounds it forms with the two ions differ so much in solubility that one ion can be precipitated while the other stays in solution, using the solubility products in Appendix J and the solubility guidelines of Section 4.2 Classifying Chemical Reactions."
 >}}
 Cl⁻
 SO₄²⁻
@@ -1584,7 +1610,7 @@ C₂H₃O₂⁻
 {{< multiplechoice
   question="What reagent might be used to separate the ions in the following mixture, which is 0.1 *M* with respect to each ion? In some cases it may be necessary to control the pH. (Hint: Consider the $K_\text{sp}$ values given in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/).) CO₃²⁻ and OH⁻. Which of these ions might be used to separate them?"
   answer="Ba²⁺"
-  hint="For each option, ask whether it forms an insoluble compound with one ion of the pair and not with the other, using the solubility products in Appendix J and the solubility guidelines of Section 4.2 Classifying Chemical Reactions."
+  hint="For each option, ask whether the compounds it forms with the two ions differ so much in solubility that one ion can be precipitated while the other stays in solution, using the solubility products in Appendix J and the solubility guidelines of Section 4.2 Classifying Chemical Reactions."
 >}}
 Na⁺
 Ba²⁺
@@ -1626,7 +1652,7 @@ AgCl
 {{< fillin
   question="Perform the following calculations involving concentrations of iodate ions: The iodate ion concentration of a saturated solution of La(IO₃)₃ was found to be $3.1 \times 10^{-3}$ mol/L. Find the $K_\text{sp}$. Enter the value of $K_\text{sp}$."
   answer="3.1\times10^{-11}"
-  answerForm="sig-figs:2 last-digit:0"
+  answerForm="sig-figs:2 last-digit:1"
   answerDisplay="$3.1 \times 10^{-11}$"
   hint="Write the dissolution equation and the solubility product expression, and relate the concentrations of the two ions through their coefficients."
 >}}
@@ -1634,7 +1660,7 @@ AgCl
 {{< fillin
   question="Perform the following calculations involving concentrations of iodate ions: Find the concentration of iodate ions in a saturated solution of Cu(IO₃)₂ ($K_\text{sp}$ = $7.4 \times 10^{-8}$). Enter the concentration of IO₃⁻ in mol/L."
   answer="5.3\times10^{-3}"
-  answerForm="sig-figs:2 last-digit:0"
+  answerForm="sig-figs:2 last-digit:1"
   answerDisplay="$5.3 \times 10^{-3}\ \text{mol/L}$"
   hint="Write the dissolution equation and the solubility product expression, and relate the concentrations of the two ions through their coefficients."
 >}}
@@ -1647,22 +1673,24 @@ AgCl
   hint="Treat the lead(II) ion of the dissolved PbCl₂ as a common ion, solve the solubility product expression of Pb(OH)₂ for its molar solubility, and convert to grams in the volume given with a molar mass computed from the formula."
 >}}
 
+*Source note:* by the solubility product [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/) lists for PbCl₂, water at 25 °C does not dissolve enough of this salt to make the solution the stem describes. The answer graded here follows the stem as printed.
+
 {{< textin
-  question="How many grams of Milk of Magnesia, Mg(OH)₂(*s*) (58.3 g/mol), would be soluble in 200 mL of water. Ksp = 7.1 × 10⁻¹². Include the ionic reaction and the expression for Ksp in your answer. (Kw = 1 × 10⁻¹⁴ = [H₃O⁺][OH⁻]). Enter the ionic reaction."
-  answer="Mg(OH)₂(s) ⇌ Mg²⁺ + 2OH⁻"
+  question="How many grams of Milk of Magnesia, Mg(OH)₂(*s*) (58.3 g/mol), would be soluble in 200 mL of water? The solubility product is 7.1 × 10⁻¹². Include the ionic reaction and the expression for the solubility product in your answer. (The ion product of water is 1 × 10⁻¹⁴ = [H₃O⁺][OH⁻]). Enter the ionic reaction."
+  answer="Mg(OH)₂(s) ⇌ Mg²⁺(aq) + 2OH⁻(aq)"
   answerForm="equation"
   hint="Write the dissolution equation and the solubility product expression, solve it for the molar solubility, and convert to grams in the volume given with the stem’s molar mass."
 >}}
 
 {{< textin
-  question="How many grams of Milk of Magnesia, Mg(OH)₂(*s*) (58.3 g/mol), would be soluble in 200 mL of water. Ksp = 7.1 × 10⁻¹². Include the ionic reaction and the expression for Ksp in your answer. (Kw = 1 × 10⁻¹⁴ = [H₃O⁺][OH⁻]). Enter the expression for Ksp."
+  question="How many grams of Milk of Magnesia, Mg(OH)₂(*s*) (58.3 g/mol), would be soluble in 200 mL of water? The solubility product is 7.1 × 10⁻¹². Include the ionic reaction and the expression for the solubility product in your answer. (The ion product of water is 1 × 10⁻¹⁴ = [H₃O⁺][OH⁻]). Enter the expression for the solubility product, written as Ksp."
   answer="Ksp = [Mg²⁺][OH⁻]²"
   answerForm="mass-action"
   hint="Write the dissolution equation and the solubility product expression, solve it for the molar solubility, and convert to grams in the volume given with the stem’s molar mass."
 >}}
 
 {{< fillin
-  question="How many grams of Milk of Magnesia, Mg(OH)₂(*s*) (58.3 g/mol), would be soluble in 200 mL of water. $K_\text{sp}$ = $7.1 \times 10^{-12}$. Include the ionic reaction and the expression for $K_\text{sp}$ in your answer. ($K_\text{w}$ = $1 \times 10^{-14}$ = [H₃O⁺][OH⁻])."
+  question="How many grams of Milk of Magnesia, Mg(OH)₂(*s*) (58.3 g/mol), would be soluble in 200 mL of water? $K_\text{sp}$ = $7.1 \times 10^{-12}$. Include the ionic reaction and the expression for $K_\text{sp}$ in your answer. ($K_\text{w}$ = $1 \times 10^{-14}$ = [H₃O⁺][OH⁻])."
   answer="1.4\times10^{-3}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$1.4 \times 10^{-3}\ \text{g}$"
@@ -1710,4 +1738,4 @@ is the most soluble
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 15.1: Precipitation and Dissolution](https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the five figures re-encoded as WebP, the drawing of silver chloride in water marked as a diagram and the paint, X-ray, blood-tube, and treatment-plant pictures marked as photos, and every alt text written from the image (among other differences, the source alt of the silver chloride drawing says the cube of ions is gone from the right-hand beaker and the liquid is colorless, where the drawing keeps the cube on the bottom with four ions free beside it in pale blue water); the four ICE tables that the source prints as images transcribed as Markdown tables and the images dropped; references to numbered figures replaced by describing phrases (“the figure below”, “the photograph below”, “the X-ray image below”); each reference to another section of this book linked to that section’s page, the reference to the chapter on solutions followed by Section 11.3 Solubility and the reference to the chapter on equilibrium by Section 13.2 Equilibrium Constants; the references to Appendix J linked to its page in this book, the words “solubility product” linked to it in the molar-solubility exercise, and a closing parenthesis linking Appendix J added to every item that needs a solubility product its stem does not print (the Check Your Learning items after the examples on the precipitation of magnesium hydroxide, silver chloride, and calcium oxalate, on concentrations following precipitation, and on silver halides, and the common-ion, gyp-water, precipitation-threshold, percentage, silver-halide, kidney-stone, and sea-water magnesium exercises, the common-ion self-checks included), the source linking nothing there; the source’s reactions typeset as chemical equations and its equations as KaTeX math, the solubility product and the reaction quotient set as math with upright subscripts, the five dissolution equations of the first example and the calcium carbonate equilibrium set with each solubility product on the row below its equation, the fluoride concentration line of the fluorite example broken after its first equals sign, and the arrow labels of the silver chloride equilibrium set over and under the arrow; the three feature boxes set as callouts, and the links of the barium, wastewater, and simulation boxes extended from the words “website”, “site”, and “simulation” over the source’s following words that describe their destinations; “Le ChÂtelier’s” corrected to “Le Châtelier’s”, “for each moles of Br dissolved” repaired to “for each mole of CuBr dissolved”, “a two halide ions” corrected to “two halide ions”, “veridian” corrected to “viridian” in the oil-paints caption, the repeated value in the calomel example’s mercury(I) concentration line printed once, “as a result or passing” corrected to “as a result of passing”, and the 3 of Ca₅(PO₄)₃OH in the first example set as a subscript; the solubility product of barium sulfate in the medical-imaging box corrected to the value Appendix J lists, with a Source note; the sentence on which ion precipitates first in selective precipitation corrected for compounds of different formula types, with a Source note; the chrome yellow and calomel examples’ intermediate values printed with the digits that are carried, with a Source note, the chrome yellow solubility product line set as a display, and the pH of the manganese example printed with the carried hydroxide concentration and to the one decimal place its data give, with a Source note; the thirteen worked examples set as prose, each followed by its Check Your Learning as interactive items (34 in all: 11 fill-ins; 14 multiple-choice items — a yes-or-no choice of whether the salt precipitates after the reaction-quotient fill-in of each of the two precipitation examples, closing “Will CaHPO₄ precipitate?” and “Will KClO₄ precipitate?”, and three choices per added compound of the common-ion example, its effect on the solid, on the nickel ion, and on the carbonate ion, with the options increases, decreases, and no effect; 4 equation text-recall items and 4 expression text-recall items, one of each per compound of the first example; and 1 formula text-recall item for the precipitate of the silver halide example), the printed answers serving as their keys rather than appearing as text, with a sentence added after each stem naming the quantity, expression, or formula to enter and, for a concentration, its unit, written as mol/L in the answer display where the source’s answers print *M*, the mass-action closings asking for the expression written as Ksp, the solubility product written Ksp and the molar unit *M* in the text-recall stems, a period added to the stem of the sea-water pH item, the display reaction of the magnesium hydroxide item set inline, and the lead-ins of the first and common-ion examples’ items restated in the singular; the 30 end-of-section exercises the source keys adapted into the interactive Practice block as 104 items: 60 fill-ins, one per blank of the ICE rows of the change-in-concentration exercise, each with its row printed as a table above it, and one per quantity or species the printed answer gives and the question asks, with a sentence added after each fill-in stem that does not already name its quantity and unit, saying what to enter and, for a concentration, its unit, written as mol/L in the answer display, and, for the percentage, saying to enter it as a number without the percent sign; 26 multiple-choice items — a yes-or-no choice per compound of the hydrolysis exercise and per mixture of the precipitates exercise, the lead-ins turned into a question about one compound; a yes-or-no choice of whether to neglect the change, after the concentrations, for each part of the exercise that asks it; the most soluble calcium salt in moles and in grams per liter, chosen among the calcium salts Appendix J lists in the appendix’s order; whether gyp water meets the standards, after its concentration; the salt that forms first of the silver halide exercise; the ion to add for each mixture of the reagent exercise, the question closing “Which of these ions might be used to separate them?”, its four options the source’s reagent and three ions that, by Appendix J and the solubility guidelines of Section 4.2 Classifying Chemical Reactions, precipitate neither ion of the mixture; and the carbonates that precipitate first and last, chosen among the five the stem prints with their solubility products; each choice that follows a number or takes one question of two closing with an added sentence that asks it (“Is it appropriate to neglect the change in the initial concentration of the common ion?”, “Which is most soluble in moles per liter?”, “Does the water meet these standards?”, “Which carbonate will precipitate first?”); 5 equation text-recall items and 5 expression text-recall items, each text-recall stem closing with a sentence naming what to enter; and 8 self-checks carrying the source solutions as model answers with rubric checkpoints, periods added, each part of the common-ion exercise that asks to show the change can be neglected given one after its fill-ins; the lead-ins of the multipart exercises restated in the singular for one compound, solution, or mixture, and “for each” dropped where it addressed the parts together; the solubility product of zinc hydroxide, which Appendix J does not list, added to the stem of its common-ion part and of the reagent exercise’s zinc and strontium mixture in parentheses as the value the source’s answer was worked from; the source’s reference in the exercise on changes that cannot be neglected, to an omitted exercise that only refers on to another, replaced by the solution it concerns, the part of the earlier common-ion exercise on this page whose change cannot be neglected; the data of the first nickel(II) carbonate item restated in its own sentence in the second; the reagent exercise’s fourth mixture keyed with its ion only, the hydroxide concentration the source’s answer adds standing as its chosen value; the two powers of ten of the Milk of Magnesia stem written as Unicode text, and its constants as Ksp and Kw, in its two text-recall items, whose stems cannot hold math, and a period added after the closing parenthesis of that stem in its three items; the part letters of the carbonate exercise dropped from its self-check, the parts separated by semicolons; the molar-solubility exercise kept although its lead(II) iodide part repeats a Check Your Learning, the dissolution-equation exercise although its silver sulfate part repeats one, and the ion-concentration exercise although its silver iodide part repeats one, since the source keys both; one Source note directly under the Practice heading for the key worked from this book’s atomic masses; keys corrected, with a Source note for each exercise: the last solubility product of the gram-solubility exercise, the calcium ion concentration of the calcium fluoride part and the silver ion concentration of the silver sulfate part of the common-ion exercise, the gypsum mass, the two ion concentrations of the silver iodide part of the ion-concentration exercise, the volume and the mass of the nickel(II) carbonate exercise, and the mass of Milk of Magnesia; the fluoride ion and sulfate ion concentrations of the common-ion exercise, the magnesium ion and oxalate ion concentrations of the magnesium oxalate part and the calcium ion concentration of the calcium hydroxide part of the second common-ion exercise, the four ion concentrations of the silver sulfate and manganese(II) hydroxide parts of the ion-concentration exercise, and the first solubility product of the concentrations exercise written to the number of significant figures their data give, with a Source note; the hydroxide ion concentration of the calcium hydroxide part asked under its own formula where the source’s answer misprints its label as another ion, and the thallium(I) ion concentration of the thallium(I) chloride part asked where the source’s answer misprints its symbol, each with a Source note; the model answers of the calcium fluoride and silver sulfate parts printing the concentrations as they are graded, the calcium fluoride check computed with the change in the fluoride ion concentration, and the silver sulfate check with the carried change and as a percentage, each with a Source note; the Appendix J parenthesis of the common-ion fill-ins, and the zinc hydroxide datum, repeated in the stems of their self-checks; the stray fragment at the end of the carbonate exercise’s answer left out of its model answer, with a Source note; the solubility products that the gypsum, cobalt(II) carbonate, and Milk of Magnesia stems print kept as printed, with a Source note after each that the appendix lists another value; the barium fluoride part of the second common-ion exercise worked from Appendix J’s solubility product as the source’s answer is, with a Source note after its last item that only this book and works drawn from it print that value; the kidney-stone stem’s share of calcium phosphate and the sea-water stem’s solid magnesium chloride kept as printed, each with a Source note; the Milk of Magnesia equation keyed with the states the source’s answer prints; the medical-imaging box prints the solubility product that the barium sulfate part of the concentrations exercise asks for, and Appendix J, which the body links, prints in its BaSO₄ row the answer to that part, the link standing as this book’s appendix references do; the first example, the calcium carbonate display, and the stem of the change-in-concentration exercise print the calcium carbonate equation and expression that its part of the dissolution-equation exercise asks for; the first example, the magnesium hydroxide examples, the stem of the first Check Your Learning fill-in, and the change-in-concentration exercise print the magnesium hydroxide equation and expression the Milk of Magnesia exercise asks for; the stems and options of the reagent exercise print ions that answer its other mixtures; the silver halide example’s sentence on equal concentrations names the salt that answers the formula text-recall item of its Check Your Learning; and the stem of the exercise on changes that cannot be neglected names the solution whose choice in the earlier common-ion exercise it answers; all of which remain as the source asks them; and the 30 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 15.1: Precipitation and Dissolution](https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the five figures re-encoded as WebP, the drawing of silver chloride in water marked as a diagram and the paint, X-ray, blood-tube, and treatment-plant pictures marked as photos, and every alt text written from the image (among other differences, the source alt of the silver chloride drawing says the cube of ions is gone from the right-hand beaker and the liquid is colorless, where the drawing keeps the cube on the bottom with four ions free beside it in pale blue water); the four ICE tables that the source prints as images transcribed as Markdown tables and the images dropped; references to numbered figures replaced by describing phrases (“the figure below”, “the photograph below”, “the X-ray image below”); each reference to another section of this book linked to that section’s page, the reference to the chapter on solutions followed by Section 11.3 Solubility and the reference to the chapter on equilibrium by Section 13.2 Equilibrium Constants; the references to Appendix J linked to its page in this book, the words “solubility product” linked to it in the molar-solubility exercise, and a closing parenthesis linking Appendix J added to every item that needs a solubility product its stem does not print (the Check Your Learning items after the examples on the precipitation of magnesium hydroxide, silver chloride, and calcium oxalate, on concentrations following precipitation, and on silver halides, and the common-ion, gyp-water, precipitation-threshold, percentage, silver-halide, kidney-stone, and sea-water magnesium exercises, the common-ion self-checks included), the source linking nothing there; the source’s reactions typeset as chemical equations and its equations as KaTeX math, the solubility product and the reaction quotient set as math with upright subscripts, the five dissolution equations of the first example and the calcium carbonate equilibrium set with each solubility product on the row below its equation, the fluoride concentration line of the fluorite example given the calcium ion concentration its mole ratio multiplies, with a Source note, and broken before its second equals sign, and the arrow labels of the silver chloride equilibrium set over and under the arrow; the three feature boxes set as callouts, and the links of the barium, wastewater, and simulation boxes extended from the words “website”, “site”, and “simulation” over the source’s following words that describe their destinations; “Le ChÂtelier’s” corrected to “Le Châtelier’s”, “for each moles of Br dissolved” repaired to “for each mole of CuBr dissolved”, “a two halide ions” corrected to “two halide ions”, “veridian” corrected to “viridian” in the oil-paints caption, the repeated value in the calomel example’s mercury(I) concentration line printed once, “as a result or passing” corrected to “as a result of passing”, the 3 of Ca₅(PO₄)₃OH in the first example set as a subscript, a period added to the sentence on the mercury(I) ion concentration in the calomel example, the comma after “form solid” dropped in the calcium oxalate example, “hydroxylapatite” spelled “hydroxyapatite” and the dot before OH dropped from its formula in the wastewater box, “each of the following are added” corrected to “each of the following is added” in the common-ion example, and the question of the Milk of Magnesia exercise closed with a question mark; the sentence on mercury poisoning in the calomel example corrected, with a Source note; the solid of the calcium oxalate example’s solution written with its water, with a Source note; the solubility product of barium sulfate in the medical-imaging box corrected to the value Appendix J lists, with a Source note; the sentence on which ion precipitates first in selective precipitation corrected for compounds of different formula types, with a Source note; the chrome yellow, calomel, and manganese examples’ intermediate values printed with the digits that are carried, with a Source note, the chrome yellow solubility product line set as a display, and the pH of the manganese example printed with the carried hydroxide concentration and to the one decimal place its data give, with a Source note; the thirteen worked examples set as prose, each followed by its Check Your Learning as interactive items (34 in all: 11 fill-ins; 14 multiple-choice items — a yes-or-no choice of whether the salt precipitates after the reaction-quotient fill-in of each of the two precipitation examples, closing “Will CaHPO₄ precipitate?” and “Will KClO₄ precipitate?”, and three choices per added compound of the common-ion example, its effect on the solid, on the nickel ion, and on the carbonate ion, with the options increases, decreases, and no effect; 4 equation text-recall items and 4 expression text-recall items, one of each per compound of the first example; and 1 formula text-recall item for the precipitate of the silver halide example), the printed answers serving as their keys rather than appearing as text, with a sentence added after each stem naming the quantity, expression, or formula to enter and, for a concentration, its unit, written as mol/L in the answer display where the source’s answers print *M*, the mass-action closings asking for the expression written as Ksp, the solubility product written Ksp and the molar unit *M* in the text-recall stems, a period added to the stem of the sea-water pH item, the display reaction of the magnesium hydroxide item set inline, and the lead-ins of the first and common-ion examples’ items restated in the singular; the 30 end-of-section exercises the source keys adapted into the interactive Practice block as 104 items: 60 fill-ins, one per blank of the ICE rows of the change-in-concentration exercise, each with its row printed as a table above it under an added sentence that says which questions it serves, the reactions written with the equilibrium arrow, with a Source note, and one per quantity or species the printed answer gives and the question asks, with a sentence added after each fill-in stem that does not already name its quantity and unit, saying what to enter and, for a concentration, its unit, written as mol/L in the answer display, and, for the percentage, saying to enter it as a number without the percent sign; 26 multiple-choice items — a yes-or-no choice per compound of the hydrolysis exercise and per mixture of the precipitates exercise, the lead-ins turned into a question about one compound; a yes-or-no choice of whether to neglect the change, after the concentrations, for each part of the exercise that asks it; the most soluble calcium salt in moles and in grams per liter, chosen among the calcium salts Appendix J lists in the appendix’s order; whether gyp water meets the standards, after its concentration; the salt that forms first of the silver halide exercise; the ion to add for each mixture of the reagent exercise, the question closing “Which of these ions might be used to separate them?”, its four options the source’s reagent and three ions that, by Appendix J and the solubility guidelines of Section 4.2 Classifying Chemical Reactions, precipitate neither ion of the mixture; and the carbonates that precipitate first and last, chosen among the five the stem prints with their solubility products; each choice that follows a number or takes one question of two closing with an added sentence that asks it (“Is it appropriate to neglect the change in the initial concentration of the common ion?”, “Which is most soluble in moles per liter?”, “Does the water meet these standards?”, “Which carbonate will precipitate first?”); 5 equation text-recall items and 5 expression text-recall items, each text-recall stem closing with a sentence naming what to enter; and 8 self-checks carrying the source solutions as model answers with rubric checkpoints, periods added, each part of the common-ion exercise that asks to show the change can be neglected given one after its fill-ins; the lead-ins of the multipart exercises restated in the singular for one compound, solution, or mixture, and “for each” dropped where it addressed the parts together; the solubility product of zinc hydroxide, which Appendix J does not list, added to the stem of its common-ion part and of the reagent exercise’s zinc and strontium mixture in parentheses as the value the source’s answer was worked from; the source’s reference in the exercise on changes that cannot be neglected, to an omitted exercise that only refers on to another, replaced by the solution it concerns, the part of the earlier common-ion exercise on this page whose change cannot be neglected; the data of the first nickel(II) carbonate item restated in its own sentence in the second; the reagent exercise’s fourth mixture keyed with its ion only, the hydroxide concentration the source’s answer adds standing as its chosen value; the two powers of ten of the Milk of Magnesia stem written as Unicode text, and its constants named in words, in its two text-recall items, since a text-recall stem cannot hold math; a period added after the closing parenthesis of the Milk of Magnesia stem in its three items; the part letters of the carbonate exercise dropped from its self-check, the parts separated by semicolons; the molar-solubility exercise kept although its lead(II) iodide part repeats a Check Your Learning, the dissolution-equation exercise although its silver sulfate part repeats one, and the ion-concentration exercise although its silver iodide part repeats one, since the source keys both; one Source note directly under the Practice heading for the key worked from this book’s atomic masses; keys corrected, with a Source note for each exercise: the last solubility product of the gram-solubility exercise, the calcium ion concentration of the calcium fluoride part and the silver ion concentration of the silver sulfate part of the common-ion exercise, the gypsum mass, the two ion concentrations of the silver iodide part of the ion-concentration exercise, the volume and the mass of the nickel(II) carbonate exercise, and the mass of Milk of Magnesia; the fluoride ion and sulfate ion concentrations of the common-ion exercise, the magnesium ion and oxalate ion concentrations of the magnesium oxalate part and the calcium ion concentration of the calcium hydroxide part of the second common-ion exercise, the four ion concentrations of the silver sulfate and manganese(II) hydroxide parts of the ion-concentration exercise, and the first solubility product of the concentrations exercise written to the number of significant figures their data give, with a Source note; the hydroxide ion concentration of the calcium hydroxide part asked under its own formula where the source’s answer misprints its label as another ion, and the thallium(I) ion concentration of the thallium(I) chloride part asked where the source’s answer misprints its symbol, each with a Source note; the model answers of the calcium fluoride and silver sulfate parts printing the concentrations as they are graded, the calcium fluoride check computed with the change in the fluoride ion concentration, the silver sulfate check with the carried change and as a percentage, and the zinc hydroxide check computed with the change in the hydroxide ion concentration, each with a Source note, and the quotients of the four checks set on one line; the fluoride ion, sulfate ion, and magnesium ion concentrations of the calcium fluoride, silver sulfate, and magnesium oxalate parts also accepted with the change the dissolution makes added, and the hydroxide ion concentration of the manganese(II) hydroxide part also as twice the rounded metal ion concentration; “Carry extra digits through the calculation.” added to the stem of the last part of the gram-solubility exercise; the Appendix J parenthesis of the common-ion fill-ins, and the zinc hydroxide datum, repeated in the stems of their self-checks; the stray fragment at the end of the carbonate exercise’s answer left out of its model answer, with a Source note; the solubility products that the gypsum, cobalt(II) carbonate, and Milk of Magnesia stems print kept as printed, with a Source note after each that the appendix lists another value; the barium fluoride part of the second common-ion exercise worked from Appendix J’s solubility product as the source’s answer is, with a Source note after its last item that handbook values are smaller; the kidney-stone stem’s share of calcium phosphate and the sea-water stem’s solid magnesium chloride kept as printed, each with a Source note; the drinking-water standards of the gyp-water stem and the lead(II) chloride solution of the lead(II) hydroxide stem kept as printed, each with a Source note; the ions of the Milk of Magnesia equation keyed with the state symbols the source’s answer leaves out; the medical-imaging box prints the solubility product that the barium sulfate part of the concentrations exercise asks for, and Appendix J, which the body links, prints in its BaSO₄ row the answer to that part, the link standing as this book’s appendix references do; the first example, the calcium carbonate display, and the stem of the change-in-concentration exercise print the calcium carbonate equation and expression that its part of the dissolution-equation exercise asks for; the first example, the magnesium hydroxide examples, the stem of the first Check Your Learning fill-in, and the change-in-concentration exercise print the magnesium hydroxide equation and expression the Milk of Magnesia exercise asks for; the stems and options of the reagent exercise print ions that answer its other mixtures; the silver halide example’s sentence on equal concentrations names the salt that answers the formula text-recall item of its Check Your Learning; and the stem of the exercise on changes that cannot be neglected names the solution whose choice in the earlier common-ion exercise it answers; all of which remain as the source asks them; and the 30 exercises the source prints no answer for are omitted.</small>

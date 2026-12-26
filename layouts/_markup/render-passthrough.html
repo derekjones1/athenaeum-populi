@@ -34,6 +34,9 @@
   no-wrap wrapper with wrapping restored on the formula inside it, does not
   hold in Chrome: the break after an inline-block is decided by the
   inline-block's own parent, and survives the closing tags after it.
+
+  The degree sign of a temperature and the space between the rows of a
+  display are put right in the TeX first (`_partials/math-tex.html`).
 */ -}}
 {{- $engine := site.Params.math.engine | default "katex" -}}
 
@@ -42,7 +45,18 @@
   {{- /* `\right)` closes an inner atom, which TeX sets off from what follows it
          with a thin space: the period or comma that ends a display stood apart
          from its parenthesis, "(x³) ." The `\!` takes that space back. */ -}}
-  {{- $tex := replaceRE `(\\right\s*(?:[)\]|]|\\[a-zA-Z]+|\\[}|]))\s*([.,;])(\s*)$` `${1}\!${2}${3}` .Inner -}}
+  {{- $tex := replaceRE `(\\right\s*(?:[)\]|]|\\[a-zA-Z]+|\\[}|]))\s*([.,;])(\s*)$` `${1}\!${2}${3}` (partial "math-tex.html" .Inner) -}}
+  {{- /* The formula that opens a line of the "Key equations" list is set at a display's size: a fraction
+         there, the formula to remember, was smaller than in the text (#685). The
+         hook sees one formula, so the page's source says which are lines of
+         that list; one that a paragraph also prints is left alone. */ -}}
+  {{- if and (eq .Type "inline") (in .Inner `\frac`) -}}
+    {{- $source := .Page.RawContent -}}
+    {{- $list := index (split $source "\n## Key equations") 1 | default "" -}}
+    {{- if and $list (in (index (split $list "\n## ") 0) (printf "\n- $%s$" .Inner)) (eq (sub (strings.Count (printf "$%s$" .Inner) $source) (strings.Count (printf "$$%s$$" .Inner) $source)) 1) -}}
+      {{- $tex = printf `\displaystyle %s` $tex -}}
+    {{- end -}}
+  {{- end -}}
   {{- with try (transform.ToMath $tex $opts) -}}
     {{- with .Err -}}
       {{- errorf "transform.ToMath failed to render math (%s): %s" $.Position . -}}

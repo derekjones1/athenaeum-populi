@@ -1,0 +1,39 @@
+{{- /*
+  Athenaeum Populi — a table's render hook: goldmark's own table, tag for tag,
+  with one mark on a folded one.
+
+  A long list printed in two or three pairs of columns, "Temperature |
+  Pressure | Temperature | Pressure", had the same thin rule between all of
+  them, so nothing showed which pressure belongs to which temperature (the
+  outside review of Chemistry, December 24, 2026, #730; the library has some
+  forty such tables). The header row says when a table is folded: its names are one group of two or more,
+  repeated. The table then carries `data-fold`, the number of columns in a
+  group, and the stylesheet draws a double rule after each group.
+*/ -}}
+{{- $fold := 0 -}}
+{{- with index .THead 0 -}}
+  {{- $names := slice -}}
+  {{- range . -}}{{- $names = $names | append (printf "%s" .Text) -}}{{- end -}}
+  {{- $n := len $names -}}
+  {{- range $k := slice 2 3 4 -}}
+    {{- if and (eq $fold 0) (gt $n $k) (eq (mod $n $k) 0) (delimit $names "") -}}
+      {{- $same := true -}}
+      {{- range $i, $name := $names -}}
+        {{- if ne $name (index $names (mod $i $k)) -}}{{- $same = false -}}{{- end -}}
+      {{- end -}}
+      {{- if and $same (ne (index $names 0) (index $names 1)) -}}{{- $fold = $k -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<table{{ range $k, $v := .Attributes }}{{ with $v }}{{ printf " %s=%q" $k (printf "%v" . | transform.HTMLEscape) | safeHTMLAttr }}{{ end }}{{ end }}{{ with $fold }} data-fold="{{ . }}"{{ end }}>
+<thead>
+{{ range .THead }}<tr>
+{{ range . }}<th{{ with .Alignment }}{{ printf " style=\"text-align:%s\"" . | safeHTMLAttr }}{{ end }}>{{ .Text }}</th>
+{{ end }}</tr>
+{{ end }}</thead>
+{{ with .TBody }}<tbody>
+{{ range . }}<tr>
+{{ range . }}<td{{ with .Alignment }}{{ printf " style=\"text-align:%s\"" . | safeHTMLAttr }}{{ end }}>{{ .Text }}</td>
+{{ end }}</tr>
+{{ end }}</tbody>
+{{ end }}</table>

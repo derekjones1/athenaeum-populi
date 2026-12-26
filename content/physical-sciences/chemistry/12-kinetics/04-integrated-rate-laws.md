@@ -33,9 +33,11 @@ For mathematical convenience, this equation may be rearranged to other formats, 
 
 $$\ln\left(\frac{[A]_t}{[A]_0}\right) = -kt \qquad \text{or} \qquad \ln\left(\frac{[A]_0}{[A]_t}\right) = kt$$
 
-and a format showing a linear dependence of concentration in time:
+and a format showing that the natural logarithm of the concentration depends linearly on time:
 
 $$\ln[A]_t = \ln[A]_0 - kt$$
+
+*Source note:* the source says that this format shows “a linear dependence of concentration in time”; it is the logarithm of the concentration, not the concentration, that is linear in time here.
 
 **Example.** *The Integrated Rate Law for a First-Order Reaction.* The rate constant for the first-order decomposition of cyclobutane, C₄H₈ at 500 °C is $9.2 \times 10^{-3}$ $\text{s}^{-1}$:
 
@@ -105,7 +107,7 @@ According to the linear format of the first-order integrated rate law, the rate 
 
 $$\text{slope} = \frac{\text{change in}\ y}{\text{change in}\ x} = \frac{\Delta y}{\Delta x} = \frac{\Delta \ln[\ce{H2O2}]}{\Delta t}$$
 
-The slope of this line may be derived from two values of ln[H₂O₂] at different values of $t$ (one near each end of the line is preferable). For example, the value of ln[H₂O₂] when $t$ is 0.00 h is 0.000; the value when $t$ = 24.00 h is −2.773
+The slope of this line may be derived from two values of ln[H₂O₂] at different values of $t$ (one near each end of the line is preferable). For example, the value of ln[H₂O₂] when $t$ is 0.00 h is 0.000; the value when $t$ = 24.00 h is −2.773.
 
 $$
 \begin{aligned}
@@ -115,6 +117,8 @@ $$
 k &= -\text{slope} = -\left(-0.116\ \text{h}^{-1}\right) = 0.116\ \text{h}^{-1}
 \end{aligned}
 $$
+
+Use this table for the next two questions.
 
 | Time (s) | [A] |
 |---|---|
@@ -133,7 +137,7 @@ yes
 no
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Graph the following data, shown in the table above, to determine whether the reaction $\ce{A -> B + C}$ is first order." hint="Plot ln[A] against time and ask whether the points fall on a straight line." >}}
+{{< selfcheck question="Graph the following data, shown in the table above, to determine whether the reaction $\ce{A -> B + C}$ is first order. Give the reason for your answer." hint="Plot ln[A] against time and ask whether the points fall on a straight line." >}}
 The plot of ln[A]ₜ vs. *t* is not linear, indicating the reaction is not first order:
 
 {{< mediafigure src="chemistry/CNX_Chem_12_04_CYL1_img" kind="diagram" alt="A graph titled ln[A] vs. Time, of ln[A], from −3 to 0, against time in seconds, marked from 5 to 25. Five dots at 4, 8, 12, 16, and 20 s fall from about −1.5 to about −2.6, joined by a line that bends, each step down smaller than the one before." >}}
@@ -184,7 +188,7 @@ Therefore 0.179 mol/L of butadiene remain at the end of 10.0 min, compared to th
 {{< fillin
   question="If the initial concentration of butadiene is 0.0200 *M*, what is the concentration remaining after 20.0 min? (The rate constant is the one the example “The Integrated Rate Law for a Second-Order Reaction” above gives, $5.76 \times 10^{-2}$ L/mol/min.) Enter the concentration in mol/L."
   answer="0.0195"
-  answerForm="sig-figs:3 last-digit:0"
+  answerForm="sig-figs:3 last-digit:1"
   answerDisplay="$0.0195\ \text{mol/L}$"
   hint="Use the integrated rate law for a second-order reaction."
 >}}
@@ -202,8 +206,6 @@ A plot of $\frac{1}{[A]_t}$ versus $t$ for a second-order reaction is a straight
 
 **Example.** *Graphical Determination of Reaction Order and Rate Constant.* The data below are for the same reaction described in the example “The Integrated Rate Law for a Second-Order Reaction” above. Prepare and compare two appropriate data plots to identify the reaction as being either first or second order. After identifying the reaction order, estimate a value for the rate constant.
 
-**Solution.**
-
 | Time (s) | [C₄H₆] (*M*) |
 |---|---|
 | 0 | $1.00 \times 10^{-2}$ |
@@ -212,7 +214,7 @@ A plot of $\frac{1}{[A]_t}$ versus $t$ for a second-order reaction is a straight
 | 4800 | $2.53 \times 10^{-3}$ |
 | 6200 | $2.08 \times 10^{-3}$ |
 
-In order to distinguish a first-order reaction from a second-order reaction, prepare a plot of $\ln[\ce{C4H6}]_t$ versus $t$ and compare it to a plot of $\frac{1}{[\ce{C4H6}]_t}$ versus $t$. The values needed for these plots follow.
+**Solution.** In order to distinguish a first-order reaction from a second-order reaction, prepare a plot of $\ln[\ce{C4H6}]_t$ versus $t$ and compare it to a plot of $\frac{1}{[\ce{C4H6}]_t}$ versus $t$. The values needed for these plots follow.
 
 | Time (s) | $\frac{1}{[\ce{C4H6}]}$ (L/mol) | ln[C₄H₆] |
 |---|---|---|
@@ -241,6 +243,8 @@ $$
 
 *Source note:* the rate constant found here, 0.0614 L/mol/s, is 3.68 L/mol/min, about 64 times the $5.76 \times 10^{-2}$ L/mol/min that the example “The Integrated Rate Law for a Second-Order Reaction” above gives for the same reaction; the source does not say that the two examples’ conditions differ.
 
+Use this table for the next two questions.
+
 | Time (s) | [A] (*M*) |
 |---|---|
 | 5 | 0.952 |
@@ -259,7 +263,7 @@ yes
 no
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Do the following data, shown in the table above, fit a second-order rate law?" hint="Plot 1/[A] against time and ask whether the points fall on a straight line." >}}
+{{< selfcheck question="Do the following data, shown in the table above, fit a second-order rate law? Give the reason for your answer." hint="Plot 1/[A] against time and ask whether the points fall on a straight line." >}}
 Yes. The plot of $\frac{1}{[A]_t}$ vs. *t* is linear:
 
 {{< mediafigure src="chemistry/CNX_Chem_12_04_CYL2_img" kind="diagram" alt="A graph titled 1/[A] vs. Time, of 1/[A] in inverse molar, from 0 to 5, against time in seconds, from 0 to 40. Six dots at 5, 10, 15, 20, 25, and 35 s rise from about 1.0 to about 4.3 and lie on a straight line drawn through them." >}}
@@ -290,7 +294,11 @@ $$
 
 A plot of $[A]$ versus $t$ for a zero-order reaction is a straight line with a slope of $-k$ and a $y$-intercept of $[A]_0$. The figure below shows a plot of [NH₃] versus $t$ for the thermal decomposition of ammonia at the surface of two different heated solids. The decomposition reaction exhibits first-order behavior at a quartz (SiO₂) surface, as suggested by the exponentially decaying plot of concentration versus time. On a tungsten surface, however, the plot is linear, indicating zero-order kinetics.
 
-**Example.** *Graphical Determination of Zero-Order Rate Constant.* Use the data plot in the figure below to graphically estimate the zero-order rate constant for ammonia decomposition at a tungsten surface.
+{{< mediafigure src="chemistry/CNX_Chem_12_04_AmDecomK" kind="diagram" alt="A graph of [NH₃] in M, with gridlines at 1.0 × 10⁻³, 2.0 × 10⁻³, and 3.0 × 10⁻³, against time in seconds, marked only at 1000. Two plots start from one dot a little below the 3.0 × 10⁻³ gridline at 0 s. The upper, labeled Decomposition on W, is a straight line through five more evenly spaced dots, ending near 1.5 × 10⁻³ at 1000 s. The lower, labeled Decomposition on SiO₂, is a curve through seven more dots that falls steeply at first and then more gently, ending near 0.7 × 10⁻³ at 1000 s." >}}
+The decomposition of NH₃ on a tungsten (W) surface is a zero-order reaction, whereas on a quartz (SiO₂) surface, the reaction is first order.
+{{< /mediafigure >}}
+
+**Example.** *Graphical Determination of Zero-Order Rate Constant.* Use the data plot in the figure above to graphically estimate the zero-order rate constant for ammonia decomposition at a tungsten surface.
 
 **Solution.** The integrated rate law for zero-order kinetics describes a linear plot of reactant concentration, $[A]_t$, versus time, $t$, with a slope equal to the negative of the rate constant, $-k$. Following the mathematical approach of previous examples, the slope of the linear data plot (for decomposition on W) is estimated from the graph. Using the ammonia concentrations at $t$ = 0 and $t$ = 1000 s:
 
@@ -302,16 +310,12 @@ k = -\text{slope} &= -\frac{\left(0.0015\ \text{mol L}^{-1} - 0.0028\ \text{mol 
 $$
 
 {{< fillin
-  question="The zero-order plot in the figure of the decomposition of NH₃ on tungsten and on quartz below shows an initial ammonia concentration of 0.0028 mol/L decreasing linearly with time for 1000 s. Assuming no change in this zero-order behavior, at what time (min) will the concentration reach 0.0001 mol/L?"
+  question="The zero-order plot in the figure of the decomposition of NH₃ on tungsten and on quartz above shows an initial ammonia concentration of 0.0028 mol/L decreasing linearly with time for 1000 s. Assuming no change in this zero-order behavior, at what time (min) will the concentration reach 0.0001 mol/L?"
   answer="35"
   answerForm="sig-figs:2 last-digit:1"
   answerDisplay="$35\ \text{min}$"
   hint="Use the integrated rate law for a zero-order reaction with the rate constant the example above estimates from the plot."
 >}}
-
-{{< mediafigure src="chemistry/CNX_Chem_12_04_AmDecomK" kind="diagram" alt="A graph of [NH₃] in M, with gridlines at 1.0 × 10⁻³, 2.0 × 10⁻³, and 3.0 × 10⁻³, against time in seconds, marked only at 1000. Two plots start from one dot a little below the 3.0 × 10⁻³ gridline at 0 s. The upper, labeled Decomposition on W, is a straight line through five more evenly spaced dots, ending near 1.5 × 10⁻³ at 1000 s. The lower, labeled Decomposition on SiO₂, is a curve through seven more dots that falls steeply at first and then more gently, ending near 0.7 × 10⁻³ at 1000 s." >}}
-The decomposition of NH₃ on a tungsten (W) surface is a zero-order reaction, whereas on a quartz (SiO₂) surface, the reaction is first order.
-{{< /mediafigure >}}
 
 ## The Half-Life of a Reaction
 
@@ -334,7 +338,7 @@ Substituting these terms into the rearranged integrated rate law and simplifying
 
 $$
 \begin{aligned}
-t_{1/2} &= \ln \frac{[A]_0}{\frac{1}{2}[A]_0} \times \frac{1}{k} \\[6pt]
+t_{1/2} &= \ln \frac{[A]_0}{[A]_0/2} \times \frac{1}{k} \\[6pt]
 &= \ln 2 \times \frac{1}{k} = 0.693 \times \frac{1}{k} \\[6pt]
 t_{1/2} &= \frac{0.693}{k}
 \end{aligned}
@@ -389,7 +393,7 @@ and then substitute into the integrated rate law and simplify:
 
 $$
 \begin{aligned}
-\frac{1}{\frac{1}{2}[A]_0} - \frac{1}{[A]_0} &= kt_{1/2} \\[6pt]
+\frac{1}{[A]_0/2} - \frac{1}{[A]_0} &= kt_{1/2} \\[6pt]
 \frac{2}{[A]_0} - \frac{1}{[A]_0} &= kt_{1/2} \\[6pt]
 \frac{1}{[A]_0} &= kt_{1/2} \\[6pt]
 t_{1/2} &= \frac{1}{k[A]_0}
@@ -455,12 +459,12 @@ $$
 
 ## Key equations
 
-- integrated rate law for zero-order reactions: $[A]_t = -kt + [A]_0$
-- half-life for a zero-order reaction: $t_{1/2} = \frac{[A]_0}{2k}$
-- integrated rate law for first-order reactions: $\ln[A]_t = -kt + \ln[A]_0$
-- half-life for a first-order reaction: $t_{1/2} = \frac{0.693}{k}$
-- integrated rate law for second-order reactions: $\frac{1}{[A]_t} = kt + \frac{1}{[A]_0}$
-- half-life for a second-order reaction: $t_{1/2} = \frac{1}{[A]_0 k}$
+- integrated rate law for zero-order reactions: $\displaystyle [A]_t = -kt + [A]_0$
+- half-life for a zero-order reaction: $\displaystyle t_{1/2} = \frac{[A]_0}{2k}$
+- integrated rate law for first-order reactions: $\displaystyle \ln[A]_t = -kt + \ln[A]_0$
+- half-life for a first-order reaction: $\displaystyle t_{1/2} = \frac{0.693}{k}$
+- integrated rate law for second-order reactions: $\displaystyle \frac{1}{[A]_t} = kt + \frac{1}{[A]_0}$
+- half-life for a second-order reaction: $\displaystyle t_{1/2} = \frac{1}{[A]_0 k}$
 
 ## Key terms
 
@@ -485,6 +489,8 @@ $$
 
 ### Perform integrated rate law calculations for zero-, first-, and second-order reactions
 
+Use this table for the next eight questions.
+
 | Initial [C₃H₅N₃O₉] (*M*) | 4.88 | 3.52 | 2.29 | 1.81 | 5.33 | 4.05 | 2.95 | 1.72 |
 |---|---|---|---|---|---|---|---|---|
 | $t$ (s) | 300 | 300 | 300 | 300 | 180 | 180 | 180 | 180 |
@@ -493,7 +499,7 @@ $$
 {{< fillin
   question="Nitroglycerine is an extremely sensitive explosive. In a series of carefully controlled experiments, samples of the explosive were heated to 160 °C and their first-order decomposition studied. Determine the average rate constants for each experiment using the following data, shown in the table above. Enter the rate constant for the experiment with an initial concentration of 4.88 *M*, in $\text{s}^{-1}$."
   answer="2.45\times10^{-3}"
-  answerForm="sig-figs:3 last-digit:0"
+  answerForm="sig-figs:3 last-digit:1"
   answerDisplay="$2.45 \times 10^{-3}\ \text{s}^{-1}$"
   hint="Use the integrated rate law for a first-order reaction, in the format that relates the ratio of the initial concentration to the concentration at time t."
 >}}
@@ -501,7 +507,7 @@ $$
 {{< fillin
   question="Nitroglycerine is an extremely sensitive explosive. In a series of carefully controlled experiments, samples of the explosive were heated to 160 °C and their first-order decomposition studied. Determine the average rate constants for each experiment using the following data, shown in the table above. Enter the rate constant for the experiment with an initial concentration of 3.52 *M*, in $\text{s}^{-1}$."
   answer="2.51\times10^{-3}"
-  answerForm="sig-figs:3 last-digit:0"
+  answerForm="sig-figs:3 last-digit:1"
   answerDisplay="$2.51 \times 10^{-3}\ \text{s}^{-1}$"
   hint="Use the integrated rate law for a first-order reaction, in the format that relates the ratio of the initial concentration to the concentration at time t."
 >}}
@@ -509,7 +515,7 @@ $$
 {{< fillin
   question="Nitroglycerine is an extremely sensitive explosive. In a series of carefully controlled experiments, samples of the explosive were heated to 160 °C and their first-order decomposition studied. Determine the average rate constants for each experiment using the following data, shown in the table above. Enter the rate constant for the experiment with an initial concentration of 2.29 *M*, in $\text{s}^{-1}$."
   answer="2.53\times10^{-3}"
-  answerForm="sig-figs:3 last-digit:0"
+  answerForm="sig-figs:3 last-digit:1"
   answerDisplay="$2.53 \times 10^{-3}\ \text{s}^{-1}$"
   hint="Use the integrated rate law for a first-order reaction, in the format that relates the ratio of the initial concentration to the concentration at time t."
 >}}
@@ -517,7 +523,7 @@ $$
 {{< fillin
   question="Nitroglycerine is an extremely sensitive explosive. In a series of carefully controlled experiments, samples of the explosive were heated to 160 °C and their first-order decomposition studied. Determine the average rate constants for each experiment using the following data, shown in the table above. Enter the rate constant for the experiment with an initial concentration of 1.81 *M*, in $\text{s}^{-1}$."
   answer="2.58\times10^{-3}"
-  answerForm="sig-figs:3 last-digit:0"
+  answerForm="sig-figs:3 last-digit:1"
   answerDisplay="$2.58 \times 10^{-3}\ \text{s}^{-1}$"
   hint="Use the integrated rate law for a first-order reaction, in the format that relates the ratio of the initial concentration to the concentration at time t."
 >}}
@@ -525,13 +531,13 @@ $$
 {{< fillin
   question="Nitroglycerine is an extremely sensitive explosive. In a series of carefully controlled experiments, samples of the explosive were heated to 160 °C and their first-order decomposition studied. Determine the average rate constants for each experiment using the following data, shown in the table above. Enter the rate constant for the experiment with an initial concentration of 5.33 *M*, in $\text{s}^{-1}$."
   answer="2.36\times10^{-3}"
-  answerForm="sig-figs:3 last-digit:0"
+  answerForm="sig-figs:3 last-digit:1"
   answerDisplay="$2.36 \times 10^{-3}\ \text{s}^{-1}$"
   hint="Use the integrated rate law for a first-order reaction, in the format that relates the ratio of the initial concentration to the concentration at time t."
 >}}
 
 {{< fillin
-  question="Nitroglycerine is an extremely sensitive explosive. In a series of carefully controlled experiments, samples of the explosive were heated to 160 °C and their first-order decomposition studied. Determine the average rate constants for each experiment using the following data, shown in the table above. Enter the rate constant for the experiment with an initial concentration of 4.05 *M*, in $\text{s}^{-1}$."
+  question="Nitroglycerine is an extremely sensitive explosive. In a series of carefully controlled experiments, samples of the explosive were heated to 160 °C and their first-order decomposition studied. Determine the average rate constants for each experiment using the following data, shown in the table above. Carry extra digits until the last step. Enter the rate constant for the experiment with an initial concentration of 4.05 *M*, in $\text{s}^{-1}$."
   answer="2.47\times10^{-3}"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$2.47 \times 10^{-3}\ \text{s}^{-1}$"
@@ -539,7 +545,7 @@ $$
 >}}
 
 {{< fillin
-  question="Nitroglycerine is an extremely sensitive explosive. In a series of carefully controlled experiments, samples of the explosive were heated to 160 °C and their first-order decomposition studied. Determine the average rate constants for each experiment using the following data, shown in the table above. Enter the rate constant for the experiment with an initial concentration of 2.95 *M*, in $\text{s}^{-1}$."
+  question="Nitroglycerine is an extremely sensitive explosive. In a series of carefully controlled experiments, samples of the explosive were heated to 160 °C and their first-order decomposition studied. Determine the average rate constants for each experiment using the following data, shown in the table above. Carry extra digits until the last step. Enter the rate constant for the experiment with an initial concentration of 2.95 *M*, in $\text{s}^{-1}$."
   answer="2.48\times10^{-3}"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$2.48 \times 10^{-3}\ \text{s}^{-1}$"
@@ -549,7 +555,7 @@ $$
 {{< fillin
   question="Nitroglycerine is an extremely sensitive explosive. In a series of carefully controlled experiments, samples of the explosive were heated to 160 °C and their first-order decomposition studied. Determine the average rate constants for each experiment using the following data, shown in the table above. Enter the rate constant for the experiment with an initial concentration of 1.72 *M*, in $\text{s}^{-1}$."
   answer="2.43\times10^{-3}"
-  answerForm="sig-figs:3 last-digit:0"
+  answerForm="sig-figs:3 last-digit:1"
   answerDisplay="$2.43 \times 10^{-3}\ \text{s}^{-1}$"
   hint="Use the integrated rate law for a first-order reaction, in the format that relates the ratio of the initial concentration to the concentration at time t."
 >}}
@@ -581,6 +587,8 @@ $$
   answerDisplay="$0.826\ \text{s}$"
   hint="Use the half-life equation for a second-order reaction."
 >}}
+
+Use this structure for the next two questions.
 
 {{< mediafigure src="chemistry/CNX_Chem_12_04_Cycloprop_img" kind="diagram" alt="A structural formula of cyclopropane: three CH₂ groups at the corners of a triangle, each joined to the other two by a single line." >}}
 {{< /mediafigure >}}
@@ -615,6 +623,8 @@ $$
 
 ### Identify the order of a reaction from concentration/time data
 
+Use this table for the next two questions.
+
 | Time (s) | [SO₂Cl₂] (*M*) |
 |---|---|
 | 0 | 0.100 |
@@ -632,7 +642,7 @@ $$
   hint="Plot [SO₂Cl₂], ln[SO₂Cl₂], and 1/[SO₂Cl₂] against time and ask which is a straight line."
 >}}
 
-{{< selfcheck question="Use the data provided, shown in the table above, to graphically determine the order and rate constant of the following reaction: $\ce{SO2Cl2 -> SO2 + Cl2}$." hint="Plot [SO₂Cl₂], ln[SO₂Cl₂], and 1/[SO₂Cl₂] against time and ask which is a straight line." >}}
+{{< selfcheck question="Use the data provided, shown in the table above, to graphically determine the order and rate constant of the following reaction: $\ce{SO2Cl2 -> SO2 + Cl2}$. Give the graph and the rate constant." hint="Plot [SO₂Cl₂], ln[SO₂Cl₂], and 1/[SO₂Cl₂] against time and ask which is a straight line." >}}
 Plotting a graph of ln[SO₂Cl₂] versus *t* reveals a linear trend; therefore we know this is a first-order reaction:
 
 {{< mediafigure src="chemistry/CNX_Chem_12_04_Exercise02_img" kind="diagram" alt="A graph of ln[SO₂Cl₂], with gridlines every 0.1 from −3.2 to −2.3, against time in seconds, marked every 1.0 × 10⁴ from 0 to 4.0 × 10⁴. Seven dots, at 0, 1.0, 1.5, 2.5, 3.0, 3.5, and 4.0 × 10⁴ s, lie on one straight line that falls from −2.3 at 0 s to −3.2 at 4.0 × 10⁴ s." >}}
@@ -644,10 +654,12 @@ The graph is drawn inexactly: it adds a point at $3.5 \times 10^{4}$ s that the 
 ===CHECKS===
 plotting a graph of ln[SO₂Cl₂] versus t reveals a linear trend
 this is a first-order reaction
-the rate constant of the reaction is k
+the rate constant of the reaction is k = 2.20 × 10⁻⁵ s⁻¹
 {{< /selfcheck >}}
 
 *Source note:* the graph in the source’s answer to this exercise is drawn inexactly: one of the table’s points is missing, one point is added, and the line and its last points stand below the values the data give.
+
+Use this table for the next two questions.
 
 | Time (h) | [O₃] (*M*) |
 |---|---|
@@ -666,7 +678,7 @@ the rate constant of the reaction is k
   hint="Plot [O₃], ln[O₃], and 1/[O₃] against time and ask which is a straight line."
 >}}
 
-{{< selfcheck question="Pure ozone decomposes slowly to oxygen, $\ce{2O3(g) -> 3O2(g)}$. Use the data provided, shown in the table above, in a graphical method and determine the order and rate constant of the reaction." hint="Plot [O₃], ln[O₃], and 1/[O₃] against time and ask which is a straight line." >}}
+{{< selfcheck question="Pure ozone decomposes slowly to oxygen, $\ce{2O3(g) -> 3O2(g)}$. Use the data provided, shown in the table above, in a graphical method and determine the order and rate constant of the reaction. Give the graph and the rate constant." hint="Plot [O₃], ln[O₃], and 1/[O₃] against time and ask which is a straight line." >}}
 {{< mediafigure src="chemistry/CNX_Chem_12_04_Exercise04_img_new" kind="diagram" alt="A graph of 1/[O₃] in units of 10⁵ per molar, from 0 to 10, against t in hours, marked at 0, 2, 6, 10, 14, and 18 × 10³. Seven dots rise from 1 at 0 h to about 9.5 near 17.7 × 10³ h and lie on one straight line. A horizontal leg labeled Δt runs from the first dot to below the last, and a vertical leg labeled Δ1/[O₃] rises from there to the last dot." >}}
 {{< /mediafigure >}}
 
@@ -676,10 +688,12 @@ The graph is drawn inexactly: its last five points stand 300 h to 700 h later th
 ===CHECKS===
 the plot is nicely linear
 so the reaction is second order
-the rate constant of the reaction is k
+the rate constant of the reaction is k = 50.1 L/mol/h
 {{< /selfcheck >}}
 
 *Source note:* the graph in the source’s answer to this exercise is drawn inexactly: its last five points stand at later times than the table gives.
+
+Use this table for the next two questions.
 
 | [Penicillin] (*M*) | Rate (mol/L/min) |
 |---|---|
@@ -706,4 +720,4 @@ the rate constant of the reaction is k
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 12.4: Integrated Rate Laws](https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the nine images re-encoded as WebP, every one marked as a diagram, and every alt text written from the image (among other differences, the source alt of the first Check Your Learning graph marks its time axis in hours where the drawing marks seconds, and the source alts of both Check Your Learning graphs give coordinates the drawings do not show; the source alt of the sulfuryl chloride answer graph gives points and an axis range the drawing does not show; and the source alt of the ozone answer graph gives one height twice); references to numbered figures and tables replaced by describing phrases, and references to numbered examples by the example’s title and “above”; the three references to the hydrogen peroxide data of Section 12.1, which that page prints as a table, written as the table of the decomposition of H₂O₂ in Section 12.1, the second as “that table”, each reference to another section of this book linked to that section’s page; the source’s two-block data tables of the sulfuryl chloride and ozone exercises set as two columns; the source’s equations typeset as KaTeX math and its reactions as chemical equations, the longer lines broken into aligned rows to fit the column, the units of the rate constant in the table of rate laws written as the rest of the chapter writes them, with slashes; the subscript t restored where the source prints [A]t on the line, and the iodine-131 equation of a Check Your Learning set with its names upright; the units of rates, rate constants, and concentrations written with slashes, the module’s own prose form, in the body’s prose, table headings, stems, closing sentences, model answers, and answer displays where the source prints negative exponents and the source’s $M^{-1}$ in the heading of the second butadiene table written L/mol; the Key equations entries each given a colon after its label, their trailing commas dropped; the Key terms headword’s subscript, which the source’s glossary prints with the letter l for the digit 1, printed as one-half; in the paragraph on zero-order reactions, the source’s statement that the rate can’t be finite at zero concentration printed with “nonzero”, with a Source note; after the example that graphs the butadiene data, a Source note that its rate constant differs from the one the earlier butadiene example gives for the same reaction; in the example that graphs the hydrogen peroxide data, the natural logarithm of the last concentration corrected in the table and in the slope calculation, with a Source note; in the example that graphs the butadiene data, the four values of its second table that do not follow from the concentrations corrected, with a Source note; in the butadiene examples, the intermediate values the source rounds before dividing or subtracting printed with their carried digits, with a Source note, and the unit of the initial concentration in the first butadiene calculation, which the source prints as $\text{mol}^{-1}$, written $\text{mol L}^{-1}$; the worked examples set as prose, each followed by its Check Your Learning as interactive items, the printed answers serving as their keys rather than appearing as text: 7 Check Your Learning units carried as 9 items, 5 fill-ins, two of them with a sentence added after the stem naming the unit, and, for the two that ask whether a data set fits an order, a multiple-choice item followed by a self-check carrying the source’s answer and graph; the ammonia Check Your Learning items refer to the ammonia plot as the figure below and to its example by title, the second with the initial concentration it needs restated in parentheses; in the iodine-131 Check Your Learning that asks for the time to decay, the source’s minus sign in “iodine−131” printed as a hyphen; the butadiene Check Your Learning given a parenthesis that restates the rate constant of the example it relies on; the two iodine-131 Check Your Learning items each followed by a Source note that the rate constant they give does not agree with the half-life in Appendix M, linked; the end-of-section exercises adapted into the interactive Practice block, with the 9 exercises the source keys carried as 20 items: 18 fill-ins and 2 self-checks — for the sulfuryl chloride and ozone exercises, the order as a fill-in followed by a self-check carrying the source’s answer and graph, each self-check’s model answer naming the rate constant in the question’s words before its value, with one sentence added that says where the source’s graph is drawn inexactly, and a Source note after the block; for the penicillinase exercise, the order with respect to penicillin and the rate constant, whose closing names the units of concentration and time rather than the unit of the constant; for the cyclopropane exercise, the half-life and the amount remaining, whose closing asks a percent because the source answers in percent; for the nitroglycerine exercise, one fill-in per experiment, named by its initial concentration, the source’s table of answers not printed; the nitrosyl chloride exercise followed by a Source note that its rate constant does not agree with the data of the nitrosyl chloride exercise in Section 12.3, linked; and one fill-in each for the other four exercises — each with a sentence added after the stem naming the quantity and its unit; each exercise’s data table placed once above its items, each stem saying “shown in the table above” after the words that name the data; in the cyclopropane stems, “shown in the figure above” placed after the name cyclopropane, and “is used as an anesthetic” printed “was once used as an anesthetic”, as Section 9.3 says it, with a Source note, the source’s sentence otherwise unchanged; capitals and periods added to the model answers; the keys of the iodine-131 Check Your Learning that asks for the time to decay, of the penicillinase rate constant, and of the steroid exercise written to the number of significant figures their data give, which is not the number the source prints, each with a Source note after its item; two filler text-recall items added to the group on the form and function of an integrated rate law, which no keyed exercise or Check Your Learning reaches: a cloze on the first sentence of the Summary and a cloze on the Key terms definition of an integrated rate law, written as a sentence; Appendix M, which two Source notes link, prints in its phosphorus-32 row the answer to the phosphorus-32 half-life exercise, the links standing as this book’s appendix references do, which remains as the source asks it; and the 9 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 12.4: Integrated Rate Laws](https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the nine images re-encoded as WebP, every one marked as a diagram, and every alt text written from the image (among other differences, the source alt of the first Check Your Learning graph marks its time axis in hours where the drawing marks seconds, and the source alts of both Check Your Learning graphs give coordinates the drawings do not show; the source alt of the sulfuryl chloride answer graph gives points and an axis range the drawing does not show; and the source alt of the ozone answer graph gives one height twice); references to numbered figures and tables replaced by describing phrases, and references to numbered examples by the example’s title and “above”; the three references to the hydrogen peroxide data of Section 12.1, which that page prints as a table, written as the table of the decomposition of H₂O₂ in Section 12.1, the second as “that table”, each reference to another section of this book linked to that section’s page; the source’s two-block data tables of the sulfuryl chloride and ozone exercises set as two columns; the source’s equations typeset as KaTeX math and its reactions as chemical equations, the longer lines broken into aligned rows to fit the column, the units of the rate constant in the table of rate laws written as the rest of the chapter writes them, with slashes; the subscript t restored where the source prints [A]t on the line, and the iodine-131 equation of a Check Your Learning set with its names upright; the units of rates, rate constants, and concentrations written with slashes, the module’s own prose form, in the body’s prose, table headings, stems, closing sentences, model answers, and answer displays where the source prints negative exponents and the source’s $M^{-1}$ in the heading of the second butadiene table written L/mol; the Key equations entries each given a colon after its label, their trailing commas dropped; the Key terms headword’s subscript, which the source’s glossary prints with the letter l for the digit 1, printed as one-half; in the paragraph on zero-order reactions, the source’s statement that the rate can’t be finite at zero concentration printed with “nonzero”, with a Source note; after the example that graphs the butadiene data, a Source note that its rate constant differs from the one the earlier butadiene example gives for the same reaction; in the example that graphs the hydrogen peroxide data, the natural logarithm of the last concentration corrected in the table and in the slope calculation, with a Source note; in the example that graphs the butadiene data, the four values of its second table that do not follow from the concentrations corrected, with a Source note; in the butadiene examples, the intermediate values the source rounds before dividing or subtracting printed with their carried digits, with a Source note, and the unit of the initial concentration in the first butadiene calculation, which the source prints as $\text{mol}^{-1}$, written $\text{mol L}^{-1}$; the worked examples set as prose, each followed by its Check Your Learning as interactive items, the printed answers serving as their keys rather than appearing as text: 7 Check Your Learning units carried as 9 items, 5 fill-ins, two of them with a sentence added after the stem naming the unit, and, for the two that ask whether a data set fits an order, a multiple-choice item followed by a self-check carrying the source’s answer and graph; the ammonia Check Your Learning items refer to the ammonia plot as the figure above and to its example by title, the second with the initial concentration it needs restated in parentheses; in the iodine-131 Check Your Learning that asks for the time to decay, the source’s minus sign in “iodine−131” printed as a hyphen; the butadiene Check Your Learning given a parenthesis that restates the rate constant of the example it relies on; the two iodine-131 Check Your Learning items each followed by a Source note that the rate constant they give does not agree with the half-life in Appendix M, linked; the end-of-section exercises adapted into the interactive Practice block, with the 9 exercises the source keys carried as 20 items: 18 fill-ins and 2 self-checks — for the sulfuryl chloride and ozone exercises, the order as a fill-in followed by a self-check carrying the source’s answer and graph, each self-check’s model answer naming the rate constant in the question’s words before its value, with one sentence added that says where the source’s graph is drawn inexactly, and a Source note after the block; for the penicillinase exercise, the order with respect to penicillin and the rate constant, whose closing names the units of concentration and time rather than the unit of the constant; for the cyclopropane exercise, the half-life and the amount remaining, whose closing asks a percent because the source answers in percent; for the nitroglycerine exercise, one fill-in per experiment, named by its initial concentration, the source’s table of answers not printed; the nitrosyl chloride exercise followed by a Source note that its rate constant does not agree with the data of the nitrosyl chloride exercise in Section 12.3, linked; and one fill-in each for the other four exercises — each with a sentence added after the stem naming the quantity and its unit; each exercise’s data table placed once above its items, each stem saying “shown in the table above” after the words that name the data; in the cyclopropane stems, “shown in the figure above” placed after the name cyclopropane, and “is used as an anesthetic” printed “was once used as an anesthetic”, as Section 9.3 says it, with a Source note, the source’s sentence otherwise unchanged; capitals and periods added to the model answers; the keys of the iodine-131 Check Your Learning that asks for the time to decay, of the penicillinase rate constant, and of the steroid exercise written to the number of significant figures their data give, which is not the number the source prints, each with a Source note after its item; two filler text-recall items added to the group on the form and function of an integrated rate law, which no keyed exercise or Check Your Learning reaches: a cloze on the first sentence of the Summary and a cloze on the Key terms definition of an integrated rate law, written as a sentence; Appendix M, which two Source notes link, prints in its phosphorus-32 row the answer to the phosphorus-32 half-life exercise, the links standing as this book’s appendix references do, which remains as the source asks it; the sentence that introduces the logarithmic form of the first-order integrated rate law corrected, with a Source note, where the source calls the concentration itself linear in time; a period added to the sentence before the slope calculation of the hydrogen peroxide example; in the example that graphs the butadiene data, the data table set before the solution, not inside it; the ammonia plot set before the example that reads it; one-half of the initial concentration in a denominator written with a slash; a sentence added to the stem of each self-check that shares its stem with the item before it, saying what the self-check asks; “Carry extra digits until the last step.” added to the stems of two of the nitroglycerine fill-ins; a line added above each data table of a Check Your Learning or an exercise, and above the cyclopropane structure, that says which questions use it; in the drawing of cyclopropane, the bonds drawn clear of the subscripts; and the 9 exercises the source prints no answer for are omitted.</small>

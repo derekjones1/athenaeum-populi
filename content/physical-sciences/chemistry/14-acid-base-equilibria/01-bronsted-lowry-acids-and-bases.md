@@ -46,7 +46,7 @@ The first equation represents the reaction of bicarbonate as an acid with water 
 
 In the liquid state, molecules of an amphiprotic substance can react with one another as illustrated for water in the equations below:
 
-{{< mediafigure src="chemistry/CNX_Chem_14_01_Water_img" kind="diagram" alt="Top: Lewis structures. A red water molecule plus a blue water molecule, each with lone pairs at its left and below, then a double arrow whose lower, left-pointing half is longer, then in brackets with a superscript plus a hydronium ion whose left hydrogen is red and the rest blue, plus a red hydroxide ion with three lone pairs in brackets with a minus sign, its hydrogen printed with a stray minus of its own. Bottom: H₂O + H₂O ⇌ H₃O⁺ + OH⁻, the same arrow, labeled Acid in red, Base in blue, Acid in blue, and Base in red." >}}
+{{< mediafigure src="chemistry/CNX_Chem_14_01_Water_img" kind="diagram" alt="Top: Lewis structures. A red water molecule plus a blue water molecule, each with lone pairs at its left and below, then a double arrow whose lower, left-pointing half is longer, then in brackets with a superscript plus a hydronium ion whose left hydrogen is red and the rest blue, plus a red hydroxide ion with three lone pairs in brackets with a minus sign. Bottom: H₂O + H₂O ⇌ H₃O⁺ + OH⁻, the same arrow, labeled Acid in red, Base in blue, Acid in blue, and Base in red." >}}
 {{< /mediafigure >}}
 
 The process in which like molecules react to yield ions is called **autoionization**. Liquid water undergoes autoionization to a very slight extent; at 25 °C, approximately two out of every billion water molecules are ionized. The extent of the water autoionization process is reflected in the value of its equilibrium constant, the **ion-product constant for water, $K_\text{w}$**:
@@ -251,6 +251,7 @@ $$K_\text{w} = [\ce{H3O+}][\ce{OH-}] = (2.0 \times 10^{-6})(5.0 \times 10^{-9}) 
 {{< textin
   question="What is the conjugate acid of the following? What is the conjugate base of the following? H₂O₂. Enter the formula of the conjugate base."
   answer="HO₂⁻"
+  accept="HOO⁻"
   answerForm="formula"
   hint="Recall what a conjugate acid and a conjugate base are, and let the charge change with the proton."
 >}}
@@ -272,6 +273,7 @@ $$K_\text{w} = [\ce{H3O+}][\ce{OH-}] = (2.0 \times 10^{-6})(5.0 \times 10^{-9}) 
 {{< textin
   question="What is the conjugate acid of the following? What is the conjugate base of the following? H₅N₂⁺. Enter the formula of the conjugate acid."
   answer="H₆N₂²⁺"
+  accept="N₂H₆²⁺"
   answerForm="formula"
   hint="Recall what a conjugate acid and a conjugate base are, and let the charge change with the proton."
 >}}
@@ -279,6 +281,7 @@ $$K_\text{w} = [\ce{H3O+}][\ce{OH-}] = (2.0 \times 10^{-6})(5.0 \times 10^{-9}) 
 {{< textin
   question="What is the conjugate acid of the following? What is the conjugate base of the following? H₅N₂⁺. Enter the formula of the conjugate base."
   answer="H₄N₂"
+  accept="N₂H₄|H₂NNH₂"
   answerForm="formula"
   hint="Recall what a conjugate acid and a conjugate base are, and let the charge change with the proton."
 >}}
@@ -512,7 +515,7 @@ so that NH₃ is the conjugate base of that acid
 ### Use the ion-product constant for water to calculate hydronium and hydroxide ion concentrations
 
 {{< textin
-  question="Rearrangement of the Kw expression shows that [OH⁻] is ________ proportional to [H₃O⁺]."
+  question="Rearrangement of the ion-product constant expression for water shows that [OH⁻] is ________ proportional to [H₃O⁺]."
   answer="inversely"
   accept="inversely proportional"
   hint="Look at the worked example on a solution of an acid in water, where the expression is rearranged for the hydroxide ion concentration."
@@ -521,7 +524,7 @@ so that NH₃ is the conjugate base of that acid
 {{< textin
   question="A reaction between identical species yielding ionic products is called ________."
   answer="autoionization"
-  accept="self-ionization|auto ionization"
+  accept="self-ionization|auto ionization|autoprotolysis|autoionisation"
   hint="Look at the paragraph that gives the fraction of water molecules ionized at 25 °C."
 >}}
 
@@ -538,7 +541,7 @@ one in which it acts as a base
 *Source note:* the model answer above is not the source’s in the state of one substance in its two equations: the source’s answer writes water as aqueous, (aq), where the module writes it as a liquid, (l), everywhere else.
 
 {{< multiplechoice
-  question="State whether the following species is amphiprotic and write chemical equations illustrating the amphiprotic character of this species: NH₃. Is this species amphiprotic?"
+  question="State whether the following species is amphiprotic: NH₃."
   answer="amphiprotic"
   hint="Ask whether the species has a proton it can donate and can also accept one."
 >}}
@@ -548,22 +551,24 @@ not amphiprotic
 
 {{< followup >}}
 {{< textin
-  question="State whether the following species is amphiprotic and write chemical equations illustrating the amphiprotic character of this species: NH₃. Enter the equation for the reaction of NH₃ with H₃O⁺."
+  question="Write chemical equations illustrating the amphiprotic character of this species: NH₃. Enter the equation for the reaction of NH₃ with H₃O⁺."
   answer="NH₃ + H₃O⁺ ⟶ NH₄⁺ + H₂O"
+  accept="NH₃ + H₃O⁺ ⇌ NH₄⁺ + H₂O"
   answerForm="equation"
   hint="Transfer one proton between the two reactants, from the one acting as the acid to the one acting as the base, and check that the charges balance."
 >}}
 
 {{< textin
-  question="State whether the following species is amphiprotic and write chemical equations illustrating the amphiprotic character of this species: NH₃. Enter the equation for the reaction of NH₃ with OCH₃⁻."
+  question="Write chemical equations illustrating the amphiprotic character of this species: NH₃. Enter the equation for the reaction of NH₃ with OCH₃⁻."
   answer="NH₃ + OCH₃⁻ ⟶ NH₂⁻ + CH₃OH"
+  accept="NH₃ + OCH₃⁻ ⇌ NH₂⁻ + CH₃OH|NH₃ + CH₃O⁻ ⟶ NH₂⁻ + CH₃OH|NH₃ + CH₃O⁻ ⇌ NH₂⁻ + CH₃OH"
   answerForm="equation"
   hint="Transfer one proton between the two reactants, from the one acting as the acid to the one acting as the base, and check that the charges balance."
 >}}
 {{< /followup >}}
 
 {{< multiplechoice
-  question="State whether the following species is amphiprotic and write chemical equations illustrating the amphiprotic character of this species: HPO₄²⁻. Is this species amphiprotic?"
+  question="State whether the following species is amphiprotic: HPO₄²⁻."
   answer="amphiprotic"
   hint="Ask whether the species has a proton it can donate and can also accept one."
 >}}
@@ -573,22 +578,24 @@ not amphiprotic
 
 {{< followup >}}
 {{< textin
-  question="State whether the following species is amphiprotic and write chemical equations illustrating the amphiprotic character of this species: HPO₄²⁻. Enter the equation for the reaction of HPO₄²⁻ with OH⁻."
+  question="Write chemical equations illustrating the amphiprotic character of this species: HPO₄²⁻. Enter the equation for the reaction of HPO₄²⁻ with OH⁻."
   answer="HPO₄²⁻ + OH⁻ ⟶ PO₄³⁻ + H₂O"
+  accept="HPO₄²⁻ + OH⁻ ⇌ PO₄³⁻ + H₂O"
   answerForm="equation"
   hint="Transfer one proton between the two reactants, from the one acting as the acid to the one acting as the base, and check that the charges balance."
 >}}
 
 {{< textin
-  question="State whether the following species is amphiprotic and write chemical equations illustrating the amphiprotic character of this species: HPO₄²⁻. Enter the equation for the reaction of HPO₄²⁻ with HClO₄."
+  question="Write chemical equations illustrating the amphiprotic character of this species: HPO₄²⁻. Enter the equation for the reaction of HPO₄²⁻ with HClO₄."
   answer="HPO₄²⁻ + HClO₄ ⟶ H₂PO₄⁻ + ClO₄⁻"
+  accept="HPO₄²⁻ + HClO₄ ⇌ H₂PO₄⁻ + ClO₄⁻"
   answerForm="equation"
   hint="Transfer one proton between the two reactants, from the one acting as the acid to the one acting as the base, and check that the charges balance."
 >}}
 {{< /followup >}}
 
 {{< multiplechoice
-  question="State whether the following species is amphiprotic and write chemical equations illustrating the amphiprotic character of this species: Br⁻. Is this species amphiprotic?"
+  question="State whether the following species is amphiprotic: Br⁻."
   answer="not amphiprotic"
   hint="Ask whether the species has a proton it can donate and can also accept one."
 >}}
@@ -597,7 +604,7 @@ not amphiprotic
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="State whether the following species is amphiprotic and write chemical equations illustrating the amphiprotic character of this species: NH₄⁺. Is this species amphiprotic?"
+  question="State whether the following species is amphiprotic: NH₄⁺."
   answer="not amphiprotic"
   hint="Ask whether the species has a proton it can donate and can also accept one."
 >}}
@@ -606,7 +613,7 @@ not amphiprotic
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="State whether the following species is amphiprotic and write chemical equations illustrating the amphiprotic character of this species: AsO₄³⁻. Is this species amphiprotic?"
+  question="State whether the following species is amphiprotic: AsO₄³⁻."
   answer="not amphiprotic"
   hint="Ask whether the species has a proton it can donate and can also accept one."
 >}}
@@ -614,8 +621,8 @@ amphiprotic
 not amphiprotic
 {{< /multiplechoice >}}
 
-*Source note:* the answer graded for one of the equation items of this exercise is not the one the source prints; the source’s equation does not balance.
+*Source note:* the answer graded for one of the equation items that open when a choice above is answered correctly is not the one the source prints; the source’s equation does not balance.
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 14.1: Brønsted-Lowry Acids and Bases](https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the four images re-encoded as WebP, marked as diagrams, and placed as uncaptioned figures where the source prints them; every image’s alt text written from the image (among other differences, the source alt of the water–ammonia conjugate-pair figure describes the hydrogen fluoride reaction, the source alt of the hydrogen fluoride figure describes the pyridine reaction, the source alt of the pyridine figure adds an equilibrium-constant expression the drawing does not show, and the source alt of the figure of water reacting with itself colors the molecules purple and green where the drawing colors them red and blue and gives the labels subscripts the drawing does not print), the stray minus sign the last drawing prints beside the hydroxide ion’s hydrogen described as printed; the reference to a later part of this chapter followed by the section meant, Section 14.4 Hydrolysis of Salts, linked to it; the concentration symbols of the sentence that rearranges the $K_\text{w}$ expression set as math; the source’s equations typeset as KaTeX math and the quantity symbol $K_\text{w}$ set as math, the two displays that set the reaction of water with itself and the $K_\text{w}$ expression on one line broken into two rows to fit the column; the three worked examples set as prose, each followed by its Check Your Learning as interactive items (five in all: two fill-ins for the 80 °C example, one per concentration, one fill-in, and two equation text-recall items, one per equation), the printed answers serving as their keys rather than appearing as text, a sentence naming the concentration to enter and its unit added to each fill-in, whose answer display writes the unit as mol/L where the source’s answers print *M*, and the amphoteric example’s “Write separate equations” restated as “Write an equation” for each item; the key equation listed as inline math; the end-of-section exercises adapted into the interactive Practice block, with the 7 exercises the source keys carried as 52 items: 16 formula text-recall items for the conjugate acid and conjugate base of each species of the conjugate-pair exercise, each closing with a sentence that says which; 18 multiple-choice items — 13 for the labeling exercise, a choice among each equation’s reactants of the Brønsted-Lowry acid and a choice among its products of the acid’s conjugate base, the remaining reactant and product being the base and its conjugate acid, the oxide-ion equation, whose one product is both conjugates, asked the acid alone, and the long copper–aluminum equation split after its arrow; and 5 for the amphiprotic-species exercise, one per species, the options the two categories the source’s answer sorts the species into; 16 equation text-recall items, one per species of the acid exercise, each closing with a sentence saying to enter the equation in which the species gives up H⁺, written with H⁺ as a product, one per species of the base exercise and one per equation of the two amphiprotic species, each closing with a sentence naming the reactant the source’s equation uses with the species, the sulfide item’s saying one H⁺, the four amphiprotic equations held in follow-ups that appear once the species’ choice is answered correctly; each item of the acid and base exercises also graded right written with the equilibrium arrow, and each item of the base exercise but the hydroxide one also graded right written as the species’ reaction with water; and 2 self-checks carrying the source solutions as model answers, capitals and periods added, with rubric checkpoints — the ammonia conjugate exercise and the amphiprotic-definition exercise — each opening with an added sentence in the question’s own words saying what a good answer contains and the added label “Sample answer:”, its rubric drawn from that sentence, since the source’s equation is one of several right answers; the ammonia conjugate exercise, which the source prints before the acid and base exercises, placed after both, since its model answer prints the reverse of an equation the acid exercise asks for and the reverse of one the base exercise accepts; the lead-ins that address the parts together restated in the singular for their one part (“the following species”, “the following equation”, “the following”, “whether the following species is … of this species”); the first equation of the source’s answer for ammonia in the amphiprotic-species exercise corrected, with a Source note, since it does not balance; water written as a liquid in both equations of the model answer of the amphiprotic-definition exercise, as the module writes it everywhere else, with a Source note; and the 7 exercises the source prints no answer for are omitted; the body’s text, equations, and figures print the conjugates of water and of the bicarbonate ion and the conjugate acid of ammonia that formula text-recall items of the conjugate-pair exercise ask for, the equations of the labeling exercise print conjugate pairs that the conjugate-pair, acid, and base exercises ask for, and its cyanide equation one that the base exercise’s cyanide item accepts, the body’s equations and figure of water reacting with itself, the Summary’s equation for it, and the water–ammonia conjugate-pair figure print equations that the base exercise’s water and ammonia items accept, the amphiprotic-definition exercise’s model answer prints one that the base exercise’s ammonia item accepts and one that the acid exercise’s hydrogen chloride item grades right, the conjugate-pair exercise’s first two parts print each other’s answers, the acid, base, and ammonia conjugate exercises’ stems say what the amphiprotic-species exercise asks of ammonia, and the phosphate Check Your Learning prints a pair the amphiprotic-species exercise rests on; all remain as the source asks them; and, since no keyed exercise asks about the third objective, two filler text-recall items added in its group: a cloze on the body sentence of the inverse-relation example that rearranges the $K_\text{w}$ expression, and a recall of the Key-terms definition of a reaction between identical species that yields ions, accepting as well the other name an omitted exercise of the module gives the process.</small>
+<small>This section is adapted from [Chemistry 2e, Section 14.1: Brønsted-Lowry Acids and Bases](https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the four images re-encoded as WebP, marked as diagrams, and placed as uncaptioned figures where the source prints them; every image’s alt text written from the image (among other differences, the source alt of the water–ammonia conjugate-pair figure describes the hydrogen fluoride reaction, the source alt of the hydrogen fluoride figure describes the pyridine reaction, the source alt of the pyridine figure adds an equilibrium-constant expression the drawing does not show, and the source alt of the figure of water reacting with itself colors the molecules purple and green where the drawing colors them red and blue and gives the labels subscripts the drawing does not print), the stray minus sign the source’s last drawing prints beside the hydroxide ion’s hydrogen removed from the image; the reference to a later part of this chapter followed by the section meant, Section 14.4 Hydrolysis of Salts, linked to it; the concentration symbols of the sentence that rearranges the $K_\text{w}$ expression set as math; the source’s equations typeset as KaTeX math and the quantity symbol $K_\text{w}$ set as math, the two displays that set the reaction of water with itself and the $K_\text{w}$ expression on one line broken into two rows to fit the column; the three worked examples set as prose, each followed by its Check Your Learning as interactive items (five in all: two fill-ins for the 80 °C example, one per concentration, one fill-in, and two equation text-recall items, one per equation), the printed answers serving as their keys rather than appearing as text, a sentence naming the concentration to enter and its unit added to each fill-in, whose answer display writes the unit as mol/L where the source’s answers print *M*, and the amphoteric example’s “Write separate equations” restated as “Write an equation” for each item; the key equation listed as inline math; the end-of-section exercises adapted into the interactive Practice block, with the 7 exercises the source keys carried as 52 items: 16 formula text-recall items for the conjugate acid and conjugate base of each species of the conjugate-pair exercise, each closing with a sentence that says which; 18 multiple-choice items — 13 for the labeling exercise, a choice among each equation’s reactants of the Brønsted-Lowry acid and a choice among its products of the acid’s conjugate base, the remaining reactant and product being the base and its conjugate acid, the oxide-ion equation, whose one product is both conjugates, asked the acid alone, and the long copper–aluminum equation split after its arrow; and 5 for the amphiprotic-species exercise, one per species, the options the two categories the source’s answer sorts the species into; 16 equation text-recall items, one per species of the acid exercise, each closing with a sentence saying to enter the equation in which the species gives up H⁺, written with H⁺ as a product, one per species of the base exercise and one per equation of the two amphiprotic species, each closing with a sentence naming the reactant the source’s equation uses with the species, the sulfide item’s saying one H⁺, the four amphiprotic equations held in follow-ups that appear once the species’ choice is answered correctly, the exercise’s request to state whether the species is amphiprotic kept on the choices and its request for equations on the follow-ups; each item of the acid, base, and amphiprotic-species exercises also graded right written with the equilibrium arrow, and each item of the base exercise but the hydroxide one also graded right written as the species’ reaction with water; and 2 self-checks carrying the source solutions as model answers, capitals and periods added, with rubric checkpoints — the ammonia conjugate exercise and the amphiprotic-definition exercise — each opening with an added sentence in the question’s own words saying what a good answer contains and the added label “Sample answer:”, its rubric drawn from that sentence, since the source’s equation is one of several right answers; the ammonia conjugate exercise, which the source prints before the acid and base exercises, placed after both, since its model answer prints the reverse of an equation the acid exercise asks for and the reverse of one the base exercise accepts; the lead-ins that address the parts together restated in the singular for their one part (“the following species”, “the following equation”, “the following”, “whether the following species is … of this species”); the first equation of the source’s answer for ammonia in the amphiprotic-species exercise corrected, with a Source note, since it does not balance; water written as a liquid in both equations of the model answer of the amphiprotic-definition exercise, as the module writes it everywhere else, with a Source note; and the 7 exercises the source prints no answer for are omitted; the body’s text, equations, and figures print the conjugates of water and of the bicarbonate ion and the conjugate acid of ammonia that formula text-recall items of the conjugate-pair exercise ask for, the equations of the labeling exercise print conjugate pairs that the conjugate-pair, acid, and base exercises ask for, and its cyanide equation one that the base exercise’s cyanide item accepts, the body’s equations and figure of water reacting with itself, the Summary’s equation for it, and the water–ammonia conjugate-pair figure print equations that the base exercise’s water and ammonia items accept, the amphiprotic-definition exercise’s model answer prints one that the base exercise’s ammonia item accepts and one that the acid exercise’s hydrogen chloride item grades right, the conjugate-pair exercise’s first two parts print each other’s answers, the acid, base, and ammonia conjugate exercises’ stems say what the amphiprotic-species exercise asks of ammonia, and the phosphate Check Your Learning prints a pair the amphiprotic-species exercise rests on; all remain as the source asks them; and, since no keyed exercise asks about the third objective, two filler text-recall items added in its group: a cloze on the body sentence of the inverse-relation example that rearranges the $K_\text{w}$ expression, and a recall of the Key-terms definition of a reaction between identical species that yields ions, accepting as well the other name an omitted exercise of the module gives the process.</small>

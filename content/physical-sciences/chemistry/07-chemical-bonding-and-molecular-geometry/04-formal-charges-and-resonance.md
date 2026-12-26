@@ -58,6 +58,8 @@ We must remember that the formal charge calculated for an atom is not the *actua
 {{< mediafigure src="chemistry/CNX_Chem_07_04_CO_img" kind="diagram" alt="A Lewis structure: a carbon atom triple-bonded to an oxygen atom, with one lone pair on the carbon atom at its left and one lone pair on the oxygen atom at its right." >}}
 {{< /mediafigure >}}
 
+Use this drawing for the next two questions.
+
 {{< fillin
   question="Calculate the formal charge for each atom in the carbon monoxide molecule, shown in the figure above. Enter the formal charge of C as a signed number, the sign first, as +2 or −2."
   answer="-1"
@@ -108,7 +110,7 @@ We must remember that the formal charge calculated for an atom is not the *actua
   hint="Draw the Lewis structure of the molecule, then apply the formal-charge equation to each atom."
 >}}
 
-{{< selfcheck question="Determine the formal charge for each atom in NCl₃." hint="Draw the Lewis structure of the molecule, then apply the formal-charge equation to each atom." >}}
+{{< selfcheck question="Determine the formal charge for each atom in NCl₃. Draw the Lewis structure that shows it." hint="Draw the Lewis structure of the molecule, then apply the formal-charge equation to each atom." >}}
 N: 0; all three Cl atoms: 0.
 
 {{< mediafigure src="chemistry/CNX_Chem_07_04_Ex070402_img" kind="diagram" alt="A Lewis structure: a nitrogen atom with one lone pair above it, single-bonded to three chlorine atoms, at its left, its right, and below it. Each chlorine atom has three lone pairs." >}}
@@ -123,7 +125,7 @@ each chlorine atom has three lone pairs
 
 ## Using Formal Charge to Predict Molecular Structure
 
-The arrangement of atoms in a molecule or ion is called its **molecular structure**. In many cases, following the steps for writing Lewis structures may lead to more than one possible molecular structure—different multiple bond and lone-pair electron placements or different arrangements of atoms, for instance. A few guidelines involving formal charge can be helpful in deciding which of the possible structures is most likely for a particular molecule or ion:
+The arrangement of atoms in a molecule or ion is called its **molecular structure**. In many cases, following the steps for writing Lewis structures may lead to more than one possible Lewis structure—different multiple bond and lone-pair electron placements or different arrangements of atoms, for instance. A few guidelines involving formal charge can be helpful in deciding which of the possible structures is most likely for a particular molecule or ion:
 
 1. A molecular structure in which all formal charges are zero is preferable to one in which some formal charges are not zero.
 2. If the Lewis structure must have nonzero formal charges, the arrangement with the smallest nonzero formal charges is preferable.
@@ -135,7 +137,7 @@ To see how these guidelines apply, let us consider some possible structures for 
 {{< mediafigure src="chemistry/CNX_Chem_07_04_CO2pos_img" kind="diagram" alt="Three Lewis structures in a row, labeled Structure at the right, with a row of numbers under them labeled Formal charge. Left: a carbon atom double-bonded to two oxygen atoms, each oxygen with two lone pairs; under them 0, 0, 0. Middle: an oxygen atom with one lone pair triple-bonded to a carbon atom, which is single-bonded to an oxygen atom with three lone pairs; +1, 0, −1. Right: an oxygen atom with two lone pairs double-bonded to a central oxygen atom with no lone pairs, which is double-bonded to a carbon atom with two lone pairs; 0, +2, −2." >}}
 {{< /mediafigure >}}
 
-Comparing the three formal charges, we can definitively identify the structure on the left as preferable because it has only formal charges of zero (Guideline 1).
+Comparing the three sets of formal charges, we can definitively identify the structure on the left as preferable because it has only formal charges of zero (Guideline 1).
 
 As another example, the thiocyanate ion, an ion formed from a carbon atom, a nitrogen atom, and a sulfur atom, could have three different molecular structures: NCS⁻, CNS⁻, or CSN⁻. The formal charges present in each of these molecular structures can help us pick the most likely arrangement of atoms. Possible Lewis structures and the formal charges for each of the three possible structures for the thiocyanate ion are shown here:
 
@@ -161,10 +163,12 @@ The structure with a terminal oxygen atom best satisfies the criteria for the mo
 {{< mediafigure src="chemistry/CNX_Chem_07_04_NNO_img" kind="diagram" alt="A Lewis structure: a nitrogen atom with one lone pair triple-bonded to a second nitrogen atom, which is single-bonded to an oxygen atom with three lone pairs." >}}
 {{< /mediafigure >}}
 
-The number of atoms with formal charges are minimized (Guideline 2), there is no formal charge with a magnitude greater than one (Guideline 2), the negative formal charge is on the more electronegative element (Guideline 4), and the less electronegative atom is in the center position.
+The number of atoms with formal charges is minimized (Guideline 2), there is no formal charge with a magnitude greater than one (Guideline 2), the negative formal charge is on the more electronegative element (Guideline 4), and the less electronegative atom is in the center position.
 
 {{< mediafigure src="chemistry/CNX_Chem_07_04_NO2ion_img" kind="diagram" alt="Two Lewis structures with the word or between them, each in square brackets with a minus sign. Left: a nitrogen atom with two lone pairs double-bonded to an oxygen atom with one lone pair, which is single-bonded to an oxygen atom with three lone pairs. Right: an oxygen atom with two lone pairs double-bonded to a nitrogen atom with one lone pair, which is single-bonded to an oxygen atom with three lone pairs." >}}
 {{< /mediafigure >}}
+
+Use these drawings for the next question.
 
 {{< multiplechoice
   question="Which is the most likely molecular structure for the nitrite (NO₂⁻) ion, shown in the figure above?"
@@ -177,12 +181,12 @@ ONO⁻
 
 ## Resonance
 
-Notice that the more likely structure for the nitrite anion in the example “Using Formal Charge to Determine Molecular Structure” above may actually be drawn in two different ways, distinguished by the locations of the N–O and N=O bonds:
+Notice that the more likely structure for the nitrite anion in the question just above may actually be drawn in two different ways, distinguished by the locations of the N–O and N=O bonds:
 
 {{< mediafigure src="chemistry/CNX_Chem_07_04_NO2res_img" kind="diagram" alt="Two Lewis structures side by side, each in square brackets with a minus sign. Left: an oxygen atom with three lone pairs single-bonded to a nitrogen atom with one lone pair, which is double-bonded to an oxygen atom with two lone pairs. Right: the same atoms with the double bond to the left oxygen atom, which has two lone pairs, and the single bond to the right oxygen atom, which has three." >}}
 {{< /mediafigure >}}
 
-If nitrite ions do indeed contain a single and a double bond, we would expect for the two bond lengths to be different. A double bond between two atoms is shorter (and stronger) than a single bond between the same two atoms. Experiments show, however, that both N–O bonds in NO₂⁻ have the same strength and length, and are identical in all other properties.
+If nitrite ions do indeed contain a single and a double bond, we would expect the two bond lengths to be different. A double bond between two atoms is shorter (and stronger) than a single bond between the same two atoms. Experiments show, however, that both N–O bonds in NO₂⁻ have the same strength and length, and are identical in all other properties.
 
 It is not possible to write a single Lewis structure for NO₂⁻ in which nitrogen has an octet and both bonds are equivalent. Instead, we use the concept of **resonance**: if two or more Lewis structures with the same arrangement of atoms can be written for a molecule or ion, the actual distribution of electrons is an *average* of that shown by the various Lewis structures. The actual distribution of electrons in each of the nitrogen-oxygen bonds in NO₂⁻ is the average of a double bond and a single bond. We call the individual Lewis structures **resonance forms**. The actual electronic structure of the molecule (the average of the resonance forms) is called a **resonance hybrid** of the individual resonance forms. A double-headed arrow between Lewis structures indicates that they are resonance forms.
 
@@ -196,7 +200,7 @@ The carbonate anion, CO₃²⁻, provides a second example of resonance:
 {{< mediafigure src="chemistry/CNX_Chem_07_04_CO3res_img" kind="diagram" alt="Three Lewis structures with double-headed arrows between them, each in square brackets with 2− at the upper right. In each, a carbon atom is bonded to three oxygen atoms, at the top, the lower left, and the lower right; one oxygen atom is double-bonded and has two lone pairs, and the other two are single-bonded and have three lone pairs each. The double bond is to the lower left oxygen atom in the first structure, the lower right in the second, and the top in the third." >}}
 {{< /mediafigure >}}
 
-One oxygen atom must have a double bond to carbon to complete the octet on the central atom. All oxygen atoms, however, are equivalent, and the double bond could form from any one of the three atoms. This gives rise to three resonance forms of the carbonate ion. Because we can write three identical resonance structures, we know that the actual arrangement of electrons in the carbonate ion is the average of the three structures. Again, experiments show that all three C–O bonds are exactly the same.
+One oxygen atom must have a double bond to carbon to complete the octet on the central atom. All oxygen atoms, however, are equivalent, and the double bond could form from any one of the three atoms. This gives rise to three resonance forms of the carbonate ion. Because we can write three equivalent resonance structures, we know that the actual arrangement of electrons in the carbonate ion is the average of the three structures. Again, experiments show that all three C–O bonds are exactly the same.
 
 {{< callout type="info" >}}
 **Link to Learning**
@@ -465,7 +469,7 @@ CO has the strongest carbon-oxygen bond
 each atom has one lone pair
 {{< /selfcheck >}}
 
-{{< selfcheck question="Draw all possible resonance structures for the following compound. Determine the formal charge on each atom in each of the resonance structures: O₃." hint="Draw each resonance structure, then apply the formal-charge equation to every atom in it." >}}
+{{< selfcheck question="Draw all possible resonance structures for the following molecule or ion. Determine the formal charge on each atom in each of the resonance structures: O₃." hint="Draw each resonance structure, then apply the formal-charge equation to every atom in it." >}}
 {{< mediafigure src="chemistry/CNX_Chem_07_04_Exercis12a_img" kind="diagram" alt="Two Lewis structures of three oxygen atoms with a double-headed arrow between them and a row of numbers under them labeled Formal charge. Left: an oxygen atom with two lone pairs double-bonded to a central oxygen atom with one lone pair, which is single-bonded to an oxygen atom with three lone pairs; under them 0, +1, −1. Right: the single and double bonds swapped; −1, +1, 0." >}}
 {{< /mediafigure >}}
 
@@ -478,11 +482,11 @@ double-bonded to one end oxygen atom and single-bonded to the other
 −1 on the single-bonded end atom
 {{< /selfcheck >}}
 
-{{< selfcheck question="Draw all possible resonance structures for the following compound. Determine the formal charge on each atom in each of the resonance structures: SO₂." hint="Draw each resonance structure, then apply the formal-charge equation to every atom in it." >}}
+{{< selfcheck question="Draw all possible resonance structures for the following molecule or ion. Determine the formal charge on each atom in each of the resonance structures: SO₂." hint="Draw each resonance structure, then apply the formal-charge equation to every atom in it." >}}
 {{< mediafigure src="chemistry/CNX_Chem_07_04_Exercis12b_img" kind="diagram" alt="Two Lewis structures with a double-headed arrow between them and a row of numbers under them labeled Formal charge. Left: an oxygen atom with three lone pairs single-bonded to a sulfur atom with one lone pair, which is double-bonded to an oxygen atom with two lone pairs; under them −1, +1, 0. Right: the bonds swapped; 0, +1, −1." >}}
 {{< /mediafigure >}}
 
-In each of the two resonance structures, the sulfur atom has one lone pair and is double-bonded to one oxygen atom and single-bonded to the other. The formal charges are 0 on the double-bonded oxygen atom, +1 on the sulfur atom, and −1 on the single-bonded oxygen atom.
+In each of the two resonance structures, the sulfur atom has one lone pair and is double-bonded to one oxygen atom and single-bonded to the other. The formal charges are 0 on the double-bonded oxygen atom, +1 on the sulfur atom, and −1 on the single-bonded oxygen atom. A third structure, with a double bond to each oxygen atom and ten electrons around the sulfur atom, gives every atom a formal charge of zero; the two shown are the ones in which every atom has an octet.
 ===CHECKS===
 the sulfur atom has one lone pair
 double-bonded to one oxygen atom and single-bonded to the other
@@ -491,7 +495,9 @@ double-bonded to one oxygen atom and single-bonded to the other
 −1 on the single-bonded oxygen atom
 {{< /selfcheck >}}
 
-{{< selfcheck question="Draw all possible resonance structures for the following compound. Determine the formal charge on each atom in each of the resonance structures: NO₂⁻." hint="Draw each resonance structure, then apply the formal-charge equation to every atom in it." >}}
+*Source note:* the last sentence of the model answer above goes beyond the source’s drawing and is added here.
+
+{{< selfcheck question="Draw all possible resonance structures for the following molecule or ion. Determine the formal charge on each atom in each of the resonance structures: NO₂⁻." hint="Draw each resonance structure, then apply the formal-charge equation to every atom in it." >}}
 {{< mediafigure src="chemistry/CNX_Chem_07_04_Exercis12c_img" kind="diagram" alt="Two bent Lewis structures with a double-headed arrow between them, each in square brackets with a minus sign, and a row of numbers under them labeled Formal charge. Left: a nitrogen atom with one lone pair double-bonded to the left oxygen atom, which has two lone pairs, and single-bonded to the right oxygen atom, which has three; under them 0, 0, −1. Right: the bonds swapped; −1, 0, 0." >}}
 {{< /mediafigure >}}
 
@@ -504,7 +510,7 @@ double-bonded to one oxygen atom and single-bonded to the other
 −1 on the single-bonded oxygen atom
 {{< /selfcheck >}}
 
-{{< selfcheck question="Draw all possible resonance structures for the following compound. Determine the formal charge on each atom in each of the resonance structures: NO₃⁻." hint="Draw each resonance structure, then apply the formal-charge equation to every atom in it." >}}
+{{< selfcheck question="Draw all possible resonance structures for the following molecule or ion. Determine the formal charge on each atom in each of the resonance structures: NO₃⁻." hint="Draw each resonance structure, then apply the formal-charge equation to every atom in it." >}}
 {{< mediafigure src="chemistry/CNX_Chem_07_04_Exercis12d_img" kind="diagram" alt="Three Lewis structures with double-headed arrows between them, each in square brackets with a minus sign. In each, a nitrogen atom with no lone pairs, labeled +1, is bonded to three oxygen atoms, at the top, the lower left, and the lower right: one double-bonded, with two lone pairs and the formal charge 0, and two single-bonded, with three lone pairs and −1 each. The double bond is to the lower left oxygen atom in the first, the top in the second, and the lower right in the third. The top charge is written beside its atom; the lower two are in a row labeled Formal charge." >}}
 {{< /mediafigure >}}
 
@@ -517,22 +523,23 @@ double-bonded to one oxygen atom and single-bonded to the other two
 −1 on each single-bonded oxygen atom
 {{< /selfcheck >}}
 
-{{< selfcheck question="Sulfuric acid is the industrial chemical produced in greatest quantity worldwide. About 90 billion pounds are produced each year in the United States alone. Write the Lewis structure for sulfuric acid, H₂SO₄, which has two oxygen atoms and two OH groups bonded to the sulfur." hint="Count the valence electrons, then place them around the arrangement of atoms the question describes." >}}
+{{< selfcheck question="Sulfuric acid is the industrial chemical produced in greatest quantity worldwide. About 90 billion pounds are produced each year in the United States alone. Write the Lewis structure for sulfuric acid, H₂SO₄, which has two oxygen atoms and two OH groups bonded to the sulfur." hint="Count the valence electrons, then place them around the arrangement of atoms the question describes. Sulfur can hold more than eight electrons, so use the guidelines on formal charge to choose among the structures that fit the count." >}}
 {{< mediafigure src="chemistry/CNX_Chem_07_04_H2SO4" kind="diagram" alt="A Lewis structure: a sulfur atom single-bonded to two oxygen atoms, above it and to its left, and double-bonded to two more, to its right and below it. Each single-bonded oxygen atom has two lone pairs and is single-bonded to a hydrogen atom. Each double-bonded oxygen atom has four nonbonding electrons, drawn as two single dots and one pair." >}}
 {{< /mediafigure >}}
 
-The sulfur atom is single-bonded to the two OH groups and double-bonded to the other two oxygen atoms. Each OH oxygen atom has two lone pairs and is single-bonded to a hydrogen atom, and each double-bonded oxygen atom has two lone pairs (four nonbonding electrons, which the drawing shows as a pair and two single dots).
+The sulfur atom is single-bonded to the two OH groups and double-bonded to the other two oxygen atoms. Each OH oxygen atom has two lone pairs and is single-bonded to a hydrogen atom, and each double-bonded oxygen atom has two lone pairs (four nonbonding electrons, which the drawing shows as a pair and two single dots). With these double bonds every formal charge is zero; four S–O single bonds would give every atom an octet but leave +2 on the sulfur atom and −1 on two of the oxygen atoms.
 ===CHECKS===
 the sulfur atom is single-bonded to the two OH groups
 double-bonded to the other two oxygen atoms
 each OH oxygen atom has two lone pairs
 each double-bonded oxygen atom has two lone pairs
+with these double bonds every formal charge is zero
 {{< /selfcheck >}}
 
-*Source note:* the source’s drawing shows two of the four nonbonding electrons on each doubly bonded oxygen as single dots, as if they were unpaired; they form a second lone pair.
+*Source note:* the source’s drawing shows two of the four nonbonding electrons on each doubly bonded oxygen as single dots, as if they were unpaired; they form a second lone pair. The model answer’s last sentence, on formal charges, is added here.
 
 *Source note:* the figure of 90 billion pounds is the source’s and is out of date: the U.S. Geological Survey’s Minerals Yearbook for 2019 reports 26 million metric tons of sulfuric acid produced in the United States in 2019.
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 7.4: Formal Charges and Resonance](https://openstax.org/books/chemistry-2e/pages/7-4-formal-charges-and-resonance) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: each reference to another section of this book linked to that section’s page, and the reference to the nitrite example written as a describing phrase; the formal-charge equation typeset as KaTeX math, broken into aligned rows to fit the column, and listed under Key equations as inline math; the hyphen the source prints in “N-O” set as the en dash the page uses for a single bond elsewhere; the three worked examples set as prose, their stepwise solutions as numbered lists, each followed by its Check Your Learning as interactive items — four fill-ins, one per atom the printed answer names, a self-check carrying the printed answer and drawing of the nitrogen trichloride check, and a multiple-choice item whose options are the two structures its figure prints, written as text — the printed answers serving as their keys rather than appearing as text, with a sentence added after each stem that leaves it open saying what to enter; the Link to Learning rendered as a callout; the 30 drawings re-encoded as WebP and marked as diagrams, without captions, as the source prints none, every alt written from the artwork, where the source’s alts misdescribe several of them (the three possible carbon dioxide structures and their formal charges, a formal charge of the thiocyanate structures, a word “or” the nitrous oxide formal-charge drawing lacks, the lone pairs of a sulfur dioxide answer, the bonds of the carbonate and hydrogen carbonate answers, the lone pair of the allyl ion answer, the formal-charge labels of the nitrate answer, the lone pairs of the sulfuric acid answer, and the one structure of the carbon monoxide answer, which the source’s alt calls “the right structure of this pair”); the 10 end-of-section exercises the source keys adapted into the interactive Practice block as 29 items — 11 fill-ins, 2 multiple-choice items, 1 formula text-recall item, and 15 self-checks — one item per lettered part and one fill-in per atom whose formal charge the answer gives, with a sentence added saying which atom and how to type the sign; the chlorine exercise asked once per molecule; each drawing answer a self-check whose model answer is the source’s drawing with a sentence or two describing it; the strongest-bond question of the carbon dioxide and carbon monoxide exercise asked as a multiple-choice item between its two drawings; the formula of the nitrogen–fluorine compound asked as a formula text-recall item before its drawing; the pyridine and allyl ion parts each with the stem’s skeleton figure directly above its item; the lead-ins that addressed the parts together restated in the singular for one part (“the following molecule or ion”, “the following compound”, “the molecule”); capitals and periods added to the self-check model answers; a sentence giving the formal charges, worked from the drawing, and its rubric clause added to the source’s answer for the nitrogen–fluorine compound, whose question asks for them; a Source note after the thiocyanate paragraph, whose “least electronegative atom” the periodic table of electronegativities in Section 7.2 does not single out, the source’s words kept; a Source note after the sulfuric acid exercise saying that its drawing shows two of the nonbonding electrons on each doubly bonded oxygen as single dots, which form a second lone pair; a Source note after the same exercise, whose production figure for the United States is out of date, citing the U.S. Geological Survey’s Minerals Yearbook for 2019, the stem kept as printed; and the 10 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 7.4: Formal Charges and Resonance](https://openstax.org/books/chemistry-2e/pages/7-4-formal-charges-and-resonance) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: each reference to another section of this book linked to that section’s page, and the reference to the nitrite example written as a describing phrase; the formal-charge equation typeset as KaTeX math, broken into aligned rows to fit the column, and listed under Key equations as inline math; the hyphen the source prints in “N-O” set as the en dash the page uses for a single bond elsewhere; the three worked examples set as prose, their stepwise solutions as numbered lists, each followed by its Check Your Learning as interactive items — four fill-ins, one per atom the printed answer names, a self-check carrying the printed answer and drawing of the nitrogen trichloride check, and a multiple-choice item whose options are the two structures its figure prints, written as text — the printed answers serving as their keys rather than appearing as text, with a sentence added after each stem that leaves it open saying what to enter; the Link to Learning rendered as a callout; the 30 drawings re-encoded as WebP and marked as diagrams, without captions, as the source prints none, every alt written from the artwork, where the source’s alts misdescribe several of them (the three possible carbon dioxide structures and their formal charges, a formal charge of the thiocyanate structures, a word “or” the nitrous oxide formal-charge drawing lacks, the lone pairs of a sulfur dioxide answer, the bonds of the carbonate and hydrogen carbonate answers, the lone pair of the allyl ion answer, the formal-charge labels of the nitrate answer, the lone pairs of the sulfuric acid answer, and the one structure of the carbon monoxide answer, which the source’s alt calls “the right structure of this pair”); the 10 end-of-section exercises the source keys adapted into the interactive Practice block as 29 items — 11 fill-ins, 2 multiple-choice items, 1 formula text-recall item, and 15 self-checks — one item per lettered part and one fill-in per atom whose formal charge the answer gives, with a sentence added saying which atom and how to type the sign; the chlorine exercise asked once per molecule; each drawing answer a self-check whose model answer is the source’s drawing with a sentence or two describing it; the strongest-bond question of the carbon dioxide and carbon monoxide exercise asked as a multiple-choice item between its two drawings; the formula of the nitrogen–fluorine compound asked as a formula text-recall item before its drawing; the pyridine and allyl ion parts each with the stem’s skeleton figure directly above its item; the lead-ins that addressed the parts together restated in the singular for one part (“the following molecule or ion”, also where the source calls ozone, sulfur dioxide, and two ions compounds, and “the molecule”); capitals and periods added to the self-check model answers; a sentence giving the formal charges, worked from the drawing, and its rubric clause added to the source’s answer for the nitrogen–fluorine compound, whose question asks for them; a Source note after the thiocyanate paragraph, whose “least electronegative atom” the periodic table of electronegativities in Section 7.2 does not single out, the source’s words kept; a Source note after the sulfuric acid exercise saying that its drawing shows two of the nonbonding electrons on each doubly bonded oxygen as single dots, which form a second lone pair; a Source note after the same exercise, whose production figure for the United States is out of date, citing the U.S. Geological Survey’s Minerals Yearbook for 2019, the stem kept as printed; a lead-in sentence added under the carbon monoxide drawing and under the nitrite drawings, saying which questions use them; the nitrogen trichloride self-check, its stem closing with a sentence asking for the drawing (“Draw the Lewis structure that shows it.”); five wordings corrected: “molecular structure” made “Lewis structure” where structures that differ in their bonds and lone pairs are meant, “the three formal charges” of the carbon dioxide structures made “the three sets of formal charges”, “are minimized” made “is minimized”, a stray “for” dropped before “the two bond lengths”, and the “identical” resonance structures of the carbonate ion called “equivalent”; a sentence on a further structure added to the sulfur dioxide model answer of the formal-charge exercise, with a Source note; a sentence on formal charges, with its rubric clause, added to the sulfuric acid model answer, with a Source note; and the 10 exercises the source prints no answer for are omitted.</small>

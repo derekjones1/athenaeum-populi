@@ -331,6 +331,10 @@ test('content validator: a book\'s appendices folder', () => {
     assert.notEqual(skipped.status, 0, 'a skipped letter must fail');
     assert.match(skipped.stderr, /appendix letters \["a","c"\] — expected a, b, c/);
 
+    const longHeading = readFileSync(join(appendices, '_index.md'), 'utf8').replace('## Appendices', '## List of appendices');
+    write(join(appendices, '_index.md'), longHeading);
+    assert.doesNotMatch(validate().stderr, /missing `## Appendices` list/, 'the list may be headed "List of appendices"');
+
     rmSync(join(appendices, 'c-units.md'));
     appendix('b-essential-mathematics.md', 'B', 'Appendix B: Essential Mathematics', 2);
     landing(5, ['Appendix A: The Periodic Table']);

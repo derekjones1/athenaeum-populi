@@ -34,7 +34,7 @@ As we know, oxygen is very important to life. The energy required for the mainte
 
 Green plants continually replenish the oxygen in the atmosphere by a process called **photosynthesis**. The products of photosynthesis may vary, but, in general, the process converts carbon dioxide and water into glucose (a sugar) and oxygen using the energy of light:
 
-$$\begin{aligned} &\underset{\text{carbon dioxide}}{\ce{6CO2(g)}} + \underset{\text{water}}{\ce{6H2O(l)}} \ce{->[\text{chlorophyll}][\text{light}]} \\ &\qquad \underset{\text{glucose}}{\ce{C6H12O6(aq)}} + \underset{\text{oxygen}}{\ce{6O2(g)}} \end{aligned}$$
+$$\begin{aligned} &\quad \underset{\mathclap{\text{carbon dioxide}}}{\ce{6CO2(g)}} + \underset{\text{water}}{\ce{6H2O(l)}} \; \ce{->[\text{chlorophyll}][\text{light}]} \\ &\qquad \underset{\text{glucose}}{\ce{C6H12O6(aq)}} + \underset{\text{oxygen}}{\ce{6O2(g)}} \end{aligned}$$
 
 Thus, the oxygen that became carbon dioxide and water by the metabolic processes in plants and animals returns to the atmosphere by photosynthesis.
 
@@ -54,7 +54,9 @@ Ozone forms naturally in the upper atmosphere by the action of ultraviolet light
 
 $$\ce{O3(g) ->[\text{ultraviolet light}] O(g) + O2(g)}$$
 
-The reactive oxygen atoms recombine with molecular oxygen to complete the ozone cycle. The presence of stratospheric ozone decreases the frequency of skin cancer and other damaging effects of ultraviolet radiation. It has been clearly demonstrated that chlorofluorocarbons, CFCs (known commercially as Freons), which were present as aerosol propellants in spray cans and as refrigerants, caused depletion of ozone in the stratosphere. This occurred because ultraviolet light also causes CFCs to decompose, producing atomic chlorine. The chlorine atoms react with ozone molecules, resulting in a net removal of O₃ molecules from stratosphere. This process is explored in detail in our coverage of chemical kinetics ([Section 12.7 Catalysis](/physical-sciences/chemistry/12-kinetics/07-catalysis/)). There is a worldwide effort to reduce the amount of CFCs used commercially, and the ozone hole is already beginning to decrease in size as atmospheric concentrations of atomic chlorine decrease. While ozone in the stratosphere helps protect us, ozone in the troposphere is a problem. This ozone is a toxic component of photochemical smog.
+The reactive oxygen atoms recombine with molecular oxygen to complete the ozone cycle. The presence of stratospheric ozone decreases the frequency of skin cancer and other damaging effects of ultraviolet radiation. It has been clearly demonstrated that chlorofluorocarbons, CFCs (known commercially as Freons), which were present as aerosol propellants in spray cans and as refrigerants, caused depletion of ozone in the stratosphere. This occurred because ultraviolet light also causes CFCs to decompose, producing atomic chlorine. The chlorine atoms react with ozone molecules, resulting in a net removal of O₃ molecules from the stratosphere. This process is explored in detail in our coverage of chemical kinetics ([Section 12.7 Catalysis](/physical-sciences/chemistry/12-kinetics/07-catalysis/)). There is a worldwide effort to reduce the amount of CFCs used commercially, and the ozone hole is already beginning to decrease in size as atmospheric concentrations of atomic chlorine decrease. While ozone in the stratosphere helps protect us, ozone in the troposphere is a problem. This ozone is a toxic component of photochemical smog.
+
+*Source note:* the effort to reduce the commercial use of CFCs has since gone further: “Under the Montreal Protocol, allowed production and consumption of CFCs ended in January 1996 for developed countries and in January 2010 for developing countries” (NOAA, [Twenty Questions and Answers About the Ozone Layer: 2022 Update, Q15](https://www.csl.noaa.gov/assessments/ozone/2022/downloads/twentyquestions/Q15.pdf)).
 
 The uses of ozone depend on its reactivity with other substances. It can be used as a bleaching agent for oils, waxes, fabrics, and starch: It oxidizes the colored compounds in these substances to colorless compounds. It is an alternative to chlorine as a disinfectant for water.
 
@@ -64,7 +66,7 @@ Elemental oxygen is a strong oxidizing agent. It reacts with most other elements
 
 ### Reaction with Elements
 
-Oxygen reacts directly at room temperature or at elevated temperatures with all other elements except the noble gases, the halogens, and few second- and third-row transition metals of low reactivity (those with higher reduction potentials than copper). Rust is an example of the reaction of oxygen with iron. The more active metals form peroxides or superoxides. Less active metals and the nonmetals give oxides. Two examples of these reactions are:
+Oxygen reacts directly at room temperature or at elevated temperatures with all other elements except the noble gases, the halogens, and a few second- and third-row transition metals of low reactivity (those with higher reduction potentials than copper). Rust is an example of the reaction of oxygen with iron. The more active metals form peroxides or superoxides. Less active metals and the nonmetals give oxides. Two examples of these reactions are:
 
 $$\ce{2Mg(s) + O2(g) -> 2MgO(s)}$$
 
@@ -100,15 +102,17 @@ $$\ce{2KNO3(s) + 10K(s) ->[\Delta] 6K2O(s) + N2(g)}$$
 
 $$\ce{2LiOH(s) + 2Li(s) ->[\Delta] 2Li2O(s) + H2(g)}$$
 
-With the exception of mercury(II) oxide, it is possible to produce the oxides of the metals of groups 2–15 by burning the corresponding metal in air. The heaviest member of each group, the member for which the inert pair effect is most pronounced, forms an oxide in which the oxidation state of the metal ion is two less than the group oxidation state (inert pair effect). Thus, Tl₂O, PbO, and Bi₂O₃ form when burning thallium, lead, and bismuth, respectively. The oxides of the lighter members of each group exhibit the group oxidation state. For example, SnO₂ forms from burning tin. Mercury(II) oxide, HgO, forms slowly when mercury is warmed below 500 °C; it decomposes at higher temperatures.
+With the exception of mercury(II) oxide, it is possible to produce the oxides of the metals of groups 2–15 by burning the corresponding metal in air (though not in pure form for group 2, as the next paragraph explains). The heaviest member of each group, the member for which the inert pair effect is most pronounced, forms an oxide in which the oxidation state of the metal ion is two less than the group oxidation state (inert pair effect). Thus, Tl₂O, PbO, and Bi₂O₃ form when burning thallium, lead, and bismuth, respectively. The oxides of the lighter members of each group exhibit the group oxidation state. For example, SnO₂ forms from burning tin. Mercury(II) oxide, HgO, forms slowly when mercury is warmed below 500 °C; it decomposes at higher temperatures.
 
 Burning the members of groups 1 and 2 in air is not a suitable way to form the oxides of these elements. These metals are reactive enough to combine with nitrogen in the air, so they form mixtures of oxides and ionic nitrides. Several also form peroxides or superoxides when heated in air.
 
+*Source note:* the source gives the range “groups 2–15” in the sentence on burning the metals in air with no exception for group 2, which the paragraph above makes; the words in parentheses there are added.
+
 *Source note:* of the group 1 metals, only lithium combines with the nitrogen of the air: “Lithium, the lightest alkali metal, is the only one that reacts with atmospheric nitrogen, forming lithium nitride” (LibreTexts, [The Alkali Metals (Group 1)](https://chem.libretexts.org/Courses/Howard_University/General_Chemistry%3A_An_Atoms_First_Approach/Unit_8%3A__Materials/Chapter_20%3A_Periodic_Trends_and_the_s-Block_Elements/Chapter_20.3%3A_The_Alkali_Metals_%28Group_1%29)).
 
-Ionic oxides all contain the oxide ion, a very powerful hydrogen ion acceptor. With the exception of the very insoluble aluminum oxide, Al₂O₃, tin(IV), SnO₂, and lead(IV), PbO₂, the oxides of the representative metals react with acids to form salts. Some equations for these reactions are:
+Ionic oxides all contain the oxide ion, a very powerful hydrogen ion acceptor. With the exception of the very insoluble aluminum oxide, Al₂O₃, tin(IV) oxide, SnO₂, and lead(IV) oxide, PbO₂, the oxides of the representative metals react with acids to form salts. Some equations for these reactions are:
 
-$$\ce{Na2O + 2HNO3(aq) -> 2NaNO3(aq) + H2O(l)}$$
+$$\ce{Na2O(s) + 2HNO3(aq) -> 2NaNO3(aq) + H2O(l)}$$
 
 $$\ce{CaO(s) + 2HCl(aq) -> CaCl2(aq) + H2O(l)}$$
 
@@ -116,7 +120,7 @@ $$\ce{SnO(s) + 2HClO4(aq) -> Sn(ClO4)2(aq) + H2O(l)}$$
 
 *Source note:* an exercise of this section treats aluminum oxide as reacting with a strong acid.
 
-The oxides of the metals of groups 1 and 2 and of thallium(I) oxide react with water and form hydroxides. Examples of such reactions are:
+The oxides of the metals of groups 1 and 2 and thallium(I) oxide react with water and form hydroxides. Examples of such reactions are:
 
 $$\ce{Na2O(s) + H2O(l) -> 2NaOH(aq)}$$
 
@@ -138,7 +142,7 @@ Calcium oxide and calcium hydroxide are inexpensive bases used extensively in ch
 
 $$\ce{CaCO3(s) -> CaO(s) + CO2(g)}$$
 
-Although this decomposition reaction is reversible, it is possible to obtain a 100% yield of CaO by allowing the CO₂ to escape. It is possible to prepare calcium hydroxide by the familiar acid-base reaction of a soluble metal oxide with water:
+Although this decomposition reaction is reversible, it is possible to obtain a 100% yield of CaO by allowing the CO₂ to escape. It is possible to prepare calcium hydroxide by the familiar acid-base reaction of a soluble metal oxide with water; when only a little water is used, the slightly soluble hydroxide forms as a solid:
 
 $$\ce{CaO(s) + H2O(l) -> Ca(OH)2(s)}$$
 
@@ -146,11 +150,13 @@ Both CaO and Ca(OH)₂ are useful as bases; they accept protons and neutralize a
 
 Alumina (Al₂O₃) occurs in nature as the mineral corundum, a very hard substance used as an abrasive for grinding and polishing. Corundum is important to the jewelry trade as ruby and sapphire. The color of ruby is due to the presence of a small amount of chromium; other impurities produce the wide variety of colors possible for sapphires. Artificial rubies and sapphires are now manufactured by melting aluminum oxide (melting point = 2050 °C) with small amounts of oxides to produce the desired colors and cooling the melt in such a way as to produce large crystals. Ruby lasers use synthetic ruby crystals.
 
-Zinc oxide, ZnO, was a useful white paint pigment; however, pollutants tend to discolor the compound. The compound is also important in the manufacture of automobile tires and other rubber goods, and in the preparation of medicinal ointments. For example, zinc-oxide-based sunscreens, as shown in the photograph below, help prevent sunburn. The zinc oxide in these sunscreens is present in the form of very small grains known as nanoparticles. Lead dioxide is a constituent of charged lead storage batteries. Lead(IV) tends to revert to the more stable lead(II) ion by gaining two electrons, so lead dioxide is a powerful oxidizing agent.
+Zinc oxide, ZnO, is a white paint pigment that, unlike white lead, is not blackened by sulfur-containing pollutants in the air. The compound is also important in the manufacture of automobile tires and other rubber goods, and in the preparation of medicinal ointments. For example, zinc-oxide-based sunscreens, as shown in the photograph below, help prevent sunburn. The zinc oxide in these sunscreens is present in the form of very small grains known as nanoparticles. Lead dioxide is a constituent of charged lead storage batteries. Lead(IV) tends to revert to the more stable lead(II) ion by gaining two electrons, so lead dioxide is a powerful oxidizing agent.
 
 {{< mediafigure src="chemistry/CNX_Chem_18_09_Sunblock" kind="photo" alt="A photograph of a hand spreading thick white cream over the skin of a hairy lower leg, with pavement in the background." >}}
 Zinc oxide protects exposed skin from sunburn. (credit: modification of work by “osseous”/Flickr)
 {{< /mediafigure >}}
+
+*Source note:* the source says that zinc oxide was a useful pigment but that pollutants tend to discolor it. A history of the pigment says the reverse: “It had advantages over white lead because it was not blackened by sulphur-bearing air” (WebExhibits, [Pigments through the Ages: Zinc white](https://www.webexhibits.org/pigments/indiv/history/zincwhite.html)).
 
 ### Peroxides and Superoxides
 
@@ -210,16 +216,18 @@ Industry uses large quantities of sodium hydroxide as a cheap, strong base. Sodi
 
 Sodium hydroxide is an ionic compound and melts without decomposition. It is very soluble in water, giving off a great deal of heat and forming very basic solutions: 40 grams of sodium hydroxide dissolves in only 60 grams of water at 25 °C. Sodium hydroxide is employed in the production of other sodium compounds and is used to neutralize acidic solutions during the production of other chemicals such as petrochemicals and polymers.
 
-Many of the applications of hydroxides are for the neutralization of acids (such as the antacid shown in the photograph below) and for the preparation of oxides by thermal decomposition. An aqueous suspension of magnesium hydroxide constitutes the antacid milk of magnesia. Because of its ready availability (from the reaction of water with calcium oxide prepared by the decomposition of limestone, CaCO₃), low cost, and activity, calcium hydroxide is used extensively in commercial applications needing a cheap, strong base. The reaction of hydroxides with appropriate acids is also used to prepare salts.
+Many of the applications of hydroxides are for the neutralization of acids and for the preparation of oxides by thermal decomposition. An aqueous suspension of magnesium hydroxide constitutes the antacid milk of magnesia. (The antacid tablets in the photograph below contain calcium carbonate instead.) Because of its ready availability (from the reaction of water with calcium oxide prepared by the decomposition of limestone, CaCO₃), low cost, and activity, calcium hydroxide is used extensively in commercial applications needing a cheap, strong base. The reaction of hydroxides with appropriate acids is also used to prepare salts.
 
 {{< mediafigure src="chemistry/CNX_Chem_18_09_CaOH2" kind="photo" alt="A photograph of a clear plastic bottle labeled Antacid Tablets lying on its side on a white surface, with round tablets in pale yellow, pink, and pale green spilling from its open mouth." >}}
 Calcium carbonate, CaCO₃, can be consumed in the form of an antacid to neutralize the effects of acid in your stomach. (credit: “Midnightcomm”/Wikimedia Commons)
 {{< /mediafigure >}}
 
+*Source note:* the source points to this photograph as an example of the use of hydroxides to neutralize acids; the calcium carbonate of these tablets is not a hydroxide.
+
 {{< callout type="info" >}}
 **Chemistry in Everyday Life.** *The Chlor-Alkali Process.*
 
-Although they are very different chemically, there is a link between chlorine and sodium hydroxide because there is an important electrochemical process that produces the two chemicals simultaneously. The process known as the chlor-alkali process, utilizes sodium chloride, which occurs in large deposits in many parts of the world. This is an electrochemical process to oxidize chloride ion to chlorine and generate sodium hydroxide.
+Although they are very different chemically, there is a link between chlorine and sodium hydroxide because there is an important electrochemical process that produces the two chemicals simultaneously. The process, known as the chlor-alkali process, utilizes sodium chloride, which occurs in large deposits in many parts of the world. This is an electrochemical process to oxidize chloride ion to chlorine and generate sodium hydroxide.
 
 Passing a direct current of electricity through a solution of NaCl causes the chloride ions to migrate to the positive electrode where oxidation to gaseous chlorine occurs when the ion gives up an electron to the electrode:
 
@@ -227,7 +235,7 @@ $$\ce{2Cl-(aq) -> Cl2(g) + 2e-} \qquad (\text{at the positive electrode})$$
 
 The electrons produced travel through the outside electrical circuit to the negative electrode. Although the positive sodium ions migrate toward this negative electrode, metallic sodium does not form because sodium ions are too difficult to reduce under the conditions used. (Recall that metallic sodium is active enough to react with water and hence, even if produced, would immediately react with water to produce sodium ions again.) Instead, water molecules pick up electrons from the electrode and undergo reduction to form hydrogen gas and hydroxide ions:
 
-$$\begin{aligned} &\ce{2H2O(l) + 2e-}\ (\text{from the negative electrode}) \ce{->} \\ &\qquad \ce{H2(g) + 2OH-(aq)} \end{aligned}$$
+$$\begin{aligned} &\ce{2H2O(l) + 2e-}\ (\text{from the negative electrode}) \; \ce{->} \\ &\qquad \ce{H2(g) + 2OH-(aq)} \end{aligned}$$
 
 The overall result is the conversion of the aqueous solution of NaCl to an aqueous solution of NaOH, gaseous Cl₂, and gaseous H₂:
 
@@ -274,7 +282,7 @@ Nonmetal oxides form acids when allowed to react with water; these are acid anhy
 
 ## Nitrogen Oxyacids and Salts
 
-Nitrogen pentaoxide, N₂O₅, and NO₂ react with water to form nitric acid, HNO₃. Alchemists, as early as the eighth century, knew nitric acid (shown in the figure below) as *aqua fortis* (meaning “strong water”). The acid was useful in the separation of gold from silver because it dissolves silver but not gold. Traces of nitric acid occur in the atmosphere after thunderstorms, and its salts are widely distributed in nature. There are tremendous deposits of Chile saltpeter, NaNO₃, in the desert region near the boundary of Chile and Peru. Bengal saltpeter, KNO₃, occurs in India and in other countries of the Far East.
+Dinitrogen pentaoxide, N₂O₅, and NO₂ react with water to form nitric acid, HNO₃. Alchemists, as early as the eighth century, knew nitric acid (shown in the figure below) as *aqua fortis* (meaning “strong water”). The acid was useful in the separation of gold from silver because it dissolves silver but not gold. Traces of nitric acid occur in the atmosphere after thunderstorms, and its salts are widely distributed in nature. There are tremendous deposits of Chile saltpeter, NaNO₃, in the desert region near the boundary of Chile and Peru. Bengal saltpeter, KNO₃, occurs in India and in other countries of the Far East.
 
 {{< mediafigure src="chemistry/CNX_Chem_18_09_HNO3" kind="diagram" alt="Left, a space-filling model: a blue sphere labeled N joined to three red spheres labeled O, one of which is joined to a white sphere labeled H. Right, two Lewis structures joined by a double-headed arrow. In each, a hydrogen atom is single-bonded to an oxygen atom with two lone pairs, single-bonded in turn to the nitrogen atom, which has no lone pair and is double-bonded to one more oxygen atom, with two lone pairs, and single-bonded to another, with three. The double bond is to the lower oxygen atom in the first structure and to the upper one in the second." >}}
 This image shows the molecular structure (left) of nitric acid, HNO₃ and its resonance forms (right).
@@ -342,7 +350,7 @@ The nitrites are much more stable than the acid, but nitrites, like nitrates, ca
 
 ## Phosphorus Oxyacids and Salts
 
-Pure orthophosphoric acid, H₃PO₄ (shown in the figure below), forms colorless, deliquescent crystals that melt at 42 °C. The common name of this compound is phosphoric acid, and is commercially available as a viscous 82% solution known as syrupy phosphoric acid. One use of phosphoric acid is as an additive to many soft drinks.
+Pure orthophosphoric acid, H₃PO₄ (shown in the figure below), forms colorless, deliquescent crystals that melt at 42 °C. The common name of this compound is phosphoric acid, and it is commercially available as a viscous 82% solution known as syrupy phosphoric acid. One use of phosphoric acid is as an additive to many soft drinks.
 
 *Source note:* [Appendix F](/physical-sciences/chemistry/appendices/f-composition-of-commercial-acids-and-bases/) lists commercial phosphoric acid as 85%.
 
@@ -374,7 +382,7 @@ Phosphorous acid forms only two series of salts, which contain the dihydrogen ph
 
 ## Sulfur Oxyacids and Salts
 
-The preparation of sulfuric acid, H₂SO₄ (shown in the figure below), begins with the oxidation of sulfur to sulfur trioxide and then converting the trioxide to sulfuric acid. Pure sulfuric acid is a colorless, oily liquid that freezes at 10.5 °C. It fumes when heated because the acid decomposes to water and sulfur trioxide. The heating process causes the loss of more sulfur trioxide than water, until reaching a concentration of 98.33% acid. Acid of this concentration boils at 338 °C without further change in concentration (a constant boiling solution) and is commercially concentrated H₂SO₄. The amount of sulfuric acid used in industry exceeds that of any other manufactured compound.
+The preparation of sulfuric acid, H₂SO₄ (shown in the figure below), begins with the oxidation of sulfur to sulfur trioxide, followed by the conversion of the trioxide to sulfuric acid. Pure sulfuric acid is a colorless, oily liquid that freezes at 10.5 °C. It fumes when heated because the acid decomposes to water and sulfur trioxide. The heating process causes the loss of more sulfur trioxide than water, until reaching a concentration of 98.33% acid. Acid of this concentration boils at 338 °C without further change in concentration (a constant boiling solution) and is commercially concentrated H₂SO₄. The amount of sulfuric acid used in industry exceeds that of any other manufactured compound.
 
 {{< mediafigure src="chemistry/CNX_Chem_18_09_SulfrAcid" kind="diagram" alt="A ball-and-stick model: a yellow ball labeled S joined by sticks to four red balls labeled O spread around it, two of which, at the top and at the right, are each joined to a white ball labeled H." >}}
 Sulfuric acid has a tetrahedral molecular structure.
@@ -382,7 +390,7 @@ Sulfuric acid has a tetrahedral molecular structure.
 
 The strong affinity of concentrated sulfuric acid for water makes it a good dehydrating agent. It is possible to dry gases and immiscible liquids that do not react with the acid by passing them through the acid.
 
-Sulfuric acid is a strong diprotic acid that ionizes in two stages. In aqueous solution, the first stage is essentially complete. The secondary ionization is not nearly so complete, and HSO₄⁻ is a moderately strong acid (about 25% ionized in solution of a HSO₄⁻ salt: $K_\text{a}$ = $1.2 \times 10^{-2}$).
+Sulfuric acid is a strong diprotic acid that ionizes in two stages. In aqueous solution, the first stage is essentially complete. The secondary ionization is not nearly so complete, and HSO₄⁻ is a moderately strong acid (about 25% ionized in a 0.15 *M* solution of a HSO₄⁻ salt: $K_\text{a}$ = $1.2 \times 10^{-2}$).
 
 Being a diprotic acid, sulfuric acid forms both sulfates, such as Na₂SO₄, and hydrogen sulfates, such as NaHSO₄. Most sulfates are soluble in water; however, the sulfates of barium, strontium, calcium, and lead are only slightly soluble in water.
 
@@ -390,9 +398,9 @@ Among the important sulfates are Na₂SO₄·10H₂O and Epsom salts, MgSO₄·7
 
 Hot, concentrated sulfuric acid is an oxidizing agent. Depending on its concentration, the temperature, and the strength of the reducing agent, sulfuric acid oxidizes many compounds and, in the process, undergoes reduction to SO₂, HSO₃⁻, SO₃²⁻, S, H₂S, or S²⁻.
 
-Sulfur dioxide dissolves in water to form a solution of sulfurous acid, as expected for the oxide of a nonmetal. Sulfurous acid is unstable, and it is not possible to isolate anhydrous H₂SO₃. Heating a solution of sulfurous acid expels the sulfur dioxide. Like other diprotic acids, sulfurous acid ionizes in two steps: The hydrogen sulfite ion, HSO₃⁻, and the sulfite ion, SO₃²⁻, form. Sulfurous acid is a moderately strong acid. Ionization is about 25% in the first stage, but it is much less in the second ($K_{\text{a}1}$ = $1.6 \times 10^{-2}$ and $K_{\text{a}2}$ = $6.4 \times 10^{-8}$).
+Sulfur dioxide dissolves in water to form a solution of sulfurous acid, as expected for the oxide of a nonmetal. Sulfurous acid is unstable, and it is not possible to isolate anhydrous H₂SO₃. Heating a solution of sulfurous acid expels the sulfur dioxide. Like other diprotic acids, sulfurous acid ionizes in two steps: The hydrogen sulfite ion, HSO₃⁻, and the sulfite ion, SO₃²⁻, form. Sulfurous acid is a moderately strong acid. Ionization is about 25% in the first stage in a 0.2 *M* solution, but it is much less in the second ($K_{\text{a}1}$ = $1.6 \times 10^{-2}$ and $K_{\text{a}2}$ = $6.4 \times 10^{-8}$).
 
-*Source note:* the ionization constants above are those of [Appendix H](/physical-sciences/chemistry/appendices/h-ionization-constants-of-weak-acids/); the source prints $1.2 \times 10^{-2}$ and $6.2 \times 10^{-8}$.
+*Source note:* the ionization constants above are those of [Appendix H](/physical-sciences/chemistry/appendices/h-ionization-constants-of-weak-acids/); the source prints $1.2 \times 10^{-2}$ and $6.2 \times 10^{-8}$. The concentrations given with the two percentages of ionization, here and for HSO₄⁻ above, are added: they are those at which the constants give about 25%.
 
 In order to prepare solid sulfite and hydrogen sulfite salts, it is necessary to add a stoichiometric amount of a base to a sulfurous acid solution and then evaporate the water. These salts also form from the reaction of SO₂ with oxides and hydroxides. Heating solid sodium hydrogen sulfite forms sodium sulfite, sulfur dioxide, and water:
 
@@ -400,13 +408,15 @@ $$\ce{2NaHSO3(s) ->[\Delta] Na2SO3(s) + SO2(g) + H2O(l)}$$
 
 Strong oxidizing agents can oxidize sulfurous acid. Oxygen in the air oxidizes it slowly to the more stable sulfuric acid:
 
-$$\begin{aligned} &\ce{2H2SO3(aq) + O2(g) + 2H2O(l) ->[\Delta]} \\ &\qquad \ce{2H3O+(aq) + 2HSO4-(aq)} \end{aligned}$$
+$$\begin{aligned} &\ce{2H2SO3(aq) + O2(g) + 2H2O(l) ->} \\ &\qquad \ce{2H3O+(aq) + 2HSO4-(aq)} \end{aligned}$$
+
+*Source note:* the source prints Δ, the sign for heating, over the arrow of this equation; the sentence it follows describes a slow oxidation by air, and heating the solution drives off sulfur dioxide instead.
 
 Solutions of sulfites are also very susceptible to air oxidation to produce sulfates. Thus, solutions of sulfites always contain sulfates after exposure to air.
 
 ## Halogen Oxyacids and Their Salts
 
-The compounds HXO, HXO₂, HXO₃, and HXO₄, where X represents Cl, Br, or I, are the hypohalous, halous, halic, and perhalic acids, respectively. The strengths of these acids increase from the hypohalous acids, which are very weak acids, to the perhalic acids, which are very strong. The table below lists the known acids, and, where known, their p$K_\text{a}$ values are given in parentheses.
+The compounds HXO, HXO₂, HXO₃, and HXO₄, where X represents Cl, Br, or I, are the hypohalous, halous, halic, and perhalic acids, respectively. The strengths of these acids increase from the hypohalous acids, which are very weak acids, to the perhalic acids, which, for chlorine and bromine, are very strong; the acids of iodine do not follow the trend, as the table shows. The table below lists the known acids, and, where known, their p$K_\text{a}$ values are given in parentheses.
 
 **Oxyacids of the Halogens**
 
@@ -417,6 +427,8 @@ The compounds HXO, HXO₂, HXO₃, and HXO₄, where X represents Cl, Br, or I, 
 | halic | | HClO₃ | HBrO₃ | HIO₃ (0.8) |
 | perhalic | | HClO₄ | HBrO₄ | HIO₄ (1.6) |
 | paraperhalic | | | | H₅IO₆ (1.6) |
+
+*Source note:* the source calls all the perhalic acids very strong and makes no exception for iodine, whose perhalic acid has a higher p$K_\text{a}$ in this table than its halic acid. For HOBr, the constant in [Appendix H](/physical-sciences/chemistry/appendices/h-ionization-constants-of-weak-acids/) gives a p$K_\text{a}$ of 8.6, where the table prints 8.7.
 
 The only known oxyacid of fluorine is the very unstable hypofluorous acid, HOF, which is prepared by the reaction of gaseous fluorine with ice:
 
@@ -448,13 +460,13 @@ Chloric acid, HClO₃, and bromic acid, HBrO₃, are stable only in solution. Th
 
 $$\ce{I2(s) + 10HNO3(aq) -> 2HIO3(s) + 10NO2(g) + 4H2O(l)}$$
 
-It is possible to obtain the lighter halic acids from their barium salts by reaction with dilute sulfuric acid. The reaction is analogous to that used to prepare chlorous acid. All of the halic acids are strong acids and very active oxidizing agents. The acids react with bases to form salts containing chlorate ions (shown in the figure below). Another preparative method is the electrochemical oxidation of a hot solution of a metal halide to form the appropriate metal chlorates. Sodium chlorate is a weed killer; potassium chlorate is used as an oxidizing agent.
+It is possible to obtain the lighter halic acids from their barium salts by reaction with dilute sulfuric acid. The reaction is analogous to that used to prepare chlorous acid. Chloric and bromic acids are strong acids, iodic acid is somewhat weaker, and all three are very active oxidizing agents. The acids react with bases to form salts containing chlorate ions (shown in the figure below). Another preparative method is the electrochemical oxidation of a hot solution of a metal halide to form the appropriate metal chlorates. Sodium chlorate is a weed killer; potassium chlorate is used as an oxidizing agent.
 
 {{< mediafigure src="chemistry/CNX_Chem_18_09_ClO3Ion" kind="diagram" alt="Three drawings of one ion, each in square brackets with a minus sign at the upper right. Left: a chlorine atom inside a tetrahedron drawn in gray lines, bonded to oxygen atoms at its left, right, and bottom corners; one orange lobe holding two dots points to the top corner. Middle: a space-filling model, a green sphere among three red spheres. Right: an electron-dot formula, a chlorine atom with oxygen atoms to its left, right, and below, each atom surrounded by four pairs of dots, the chlorine atom sharing one pair with each oxygen atom." >}}
 Chlorate ions, ClO₃⁻, are produced when halic acids react with bases.
 {{< /mediafigure >}}
 
-*Source note:* of the halic acids in this section’s table, only chloric acid gives chlorate ions; bromic and iodic acids give bromate and iodate ions.
+*Source note:* of the halic acids in this section’s table, only chloric acid gives chlorate ions; bromic and iodic acids give bromate and iodate ions. The source also calls all of the halic acids strong; the p$K_\text{a}$ of 0.8 in the table is that of a somewhat weaker acid.
 
 Perchloric acid, HClO₄, forms when treating a perchlorate, such as potassium perchlorate, with sulfuric acid under reduced pressure. The HClO₄ can be distilled from the mixture:
 
@@ -473,7 +485,7 @@ There are several different acids containing iodine in the 7+-oxidation state; t
 ## Summary
 
 - Oxygen is one of the most reactive elements. This reactivity, coupled with its abundance, makes the chemistry of oxygen very rich and well understood.
-- Compounds of the representative metals with oxygen exist in three categories (1) oxides, (2) peroxides and superoxides, and (3) hydroxides. Heating the corresponding hydroxides, nitrates, or carbonates is the most common method for producing oxides. Heating the metal or metal oxide in oxygen may lead to the formation of peroxides and superoxides. The soluble oxides dissolve in water to form solutions of hydroxides. Most metal oxides are base anhydrides and react with acids. The hydroxides of the representative metals react with acids in acid-base reactions to form salts and water. The hydroxides have many commercial uses.
+- Compounds of the representative metals with oxygen exist in three categories: (1) oxides, (2) peroxides and superoxides, and (3) hydroxides. Heating the corresponding hydroxides, nitrates, or carbonates is the most common method for producing oxides. Heating the metal or metal oxide in oxygen may lead to the formation of peroxides and superoxides. The soluble oxides dissolve in water to form solutions of hydroxides. Most metal oxides are base anhydrides and react with acids. The hydroxides of the representative metals react with acids in acid-base reactions to form salts and water. The hydroxides have many commercial uses.
 - All nonmetals except fluorine form multiple oxides. Nearly all of the nonmetal oxides are acid anhydrides. The acidity of oxyacids requires that the hydrogen atoms bond to the oxygen atoms in the molecule rather than to the other nonmetal atom. Generally, the strength of the oxyacid increases with the number of oxygen atoms bonded to the nonmetal atom and not to a hydrogen.
 
 *Source note:* [Section 18.4 Structure and General Properties of the Nonmetals](/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/04-structure-and-general-properties-of-the-nonmetals/) excepts the noble gases too: “With the exception of most of the noble gases, all nonmetals form compounds with oxygen”.
@@ -507,7 +519,7 @@ There are several different acids containing iodine in the 7+-oxidation state; t
 >}}
 
 {{< multiplechoice
-  question="Which is the stronger acid, HClO₄ or HBrO₄? Why?"
+  question="Which is the stronger acid, HClO₄ or HBrO₄?"
   answer="HClO₄"
   hint="Recall the factors that Section 14.3 Relative Strengths of Acids and Bases names for the strength of an oxyacid, and apply each to the two central atoms."
 >}}
@@ -526,7 +538,7 @@ the weaker this bond, the stronger the acid
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Which is the stronger acid, H₂SO₄ or H₂SeO₄? Why? You may wish to review the chapter on acid-base equilibria ([Section 14.3 Relative Strengths of Acids and Bases](/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases/))."
+  question="Which is the stronger acid, H₂SO₄ or H₂SeO₄? You may wish to review the chapter on acid-base equilibria ([Section 14.3 Relative Strengths of Acids and Bases](/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases/))."
   answer="H₂SO₄"
   hint="Recall the factors that Section 14.3 Relative Strengths of Acids and Bases names for the strength of an oxyacid, and apply each to the two central atoms."
 >}}
@@ -534,7 +546,7 @@ H₂SO₄
 H₂SeO₄
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Which is the stronger acid, H₂SO₄ or H₂SeO₄? Why? You may wish to review the chapter on acid-base equilibria ([Section 14.3 Relative Strengths of Acids and Bases](/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases/))." hint="Recall the factors that Section 14.3 Relative Strengths of Acids and Bases names for the strength of an oxyacid, and apply each to the two central atoms." >}}
+{{< selfcheck question="Which is the stronger acid, H₂SO₄ or H₂SeO₄? You may wish to review the chapter on acid-base equilibria ([Section 14.3 Relative Strengths of Acids and Bases](/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases/)). Give the reason for your answer." hint="Recall the factors that Section 14.3 Relative Strengths of Acids and Bases names for the strength of an oxyacid, and apply each to the two central atoms." >}}
 As H₂SO₄ and H₂SeO₄ are both oxyacids and their central atoms both have the same oxidation number, the acid strength depends on the relative electronegativity of the central atom. As sulfur is more electronegative than selenium, H₂SO₄ is the stronger acid.
 ===CHECKS===
 their central atoms both have the same oxidation number
@@ -544,8 +556,9 @@ H₂SO₄ is the stronger acid
 {{< /selfcheck >}}
 
 {{< textin
-  question="Complete the sentence from the Reaction with Compounds subsection, on oxidizing oxides: “Of the elements, only the very reactive ________ can oxidize oxides to form oxygen gas.”"
+  question="Complete the sentence from the Reaction with Compounds subsection, on oxidizing oxides: “Of the elements, only the very reactive ________ can oxidize oxides to form oxygen gas.” Enter the element’s name."
   answer="fluorine"
+  accept="F₂"
   hint="Reread the last paragraph of the Reaction with Compounds subsection, on how hard it is to remove electrons from oxygen in an oxide."
 >}}
 
@@ -609,17 +622,19 @@ H₂SO₄ is the stronger acid
 
 {{< textin
   question="Illustrate the amphoteric nature of aluminum hydroxide by citing suitable equations. Enter the equation for the reaction of aluminum hydroxide with H⁺."
-  answer="Al(OH)₃(s) + 3H⁺(aq) ⟶ Al³⁺ + 3H₂O(l)"
+  answer="Al(OH)₃(s) + 3H⁺(aq) ⟶ Al³⁺(aq) + 3H₂O(l)"
   answerForm="equation"
   hint="Recall the definition of an amphoteric species in Section 14.1 Brønsted-Lowry Acids and Bases, and balance each equation in atoms and in charge."
 >}}
 
 {{< textin
   question="Illustrate the amphoteric nature of aluminum hydroxide by citing suitable equations. Enter the equation for the reaction of aluminum hydroxide with OH⁻."
-  answer="Al(OH)₃(s) + OH⁻ ⟶ [Al(OH)₄]⁻(aq)"
+  answer="Al(OH)₃(s) + OH⁻(aq) ⟶ [Al(OH)₄]⁻(aq)"
   answerForm="equation"
   hint="Recall the definition of an amphoteric species in Section 14.1 Brønsted-Lowry Acids and Bases, and balance each equation in atoms and in charge."
 >}}
+
+*Source note:* the source’s answers to the two items above leave one ion each without a state symbol; the answers here supply it.
 
 {{< textin
   question="Write a balanced chemical equation for the following reaction: sodium oxide added to water. Enter the molecular equation."
@@ -643,14 +658,14 @@ H₂SO₄ is the stronger acid
 >}}
 
 {{< textin
-  question="Write a balanced chemical equation for the following reaction: a solution of sodium carbonate added to solution of barium nitrate. Enter the molecular equation."
+  question="Write a balanced chemical equation for the following reaction: a solution of sodium carbonate added to a solution of barium nitrate. Enter the molecular equation."
   answer="Na₂CO₃(aq) + Ba(NO₃)₂(aq) ⟶ 2NaNO₃(aq) + BaCO₃(s)"
   answerForm="equation"
   hint="Decide what kind of reaction is described, write the formulas of the reactants and products, and then balance the equation."
 >}}
 
 {{< textin
-  question="Write a balanced chemical equation for the following reaction: titanium metal produced from the reaction of titanium tetrachloride with elemental sodium."
+  question="Write a balanced chemical equation for the following reaction: titanium metal produced from the reaction of titanium tetrachloride with elemental sodium. Take titanium tetrachloride as a liquid and every other substance as a solid."
   answer="TiCl₄(l) + 4Na(s) ⟶ Ti(s) + 4NaCl(s)"
   answerForm="equation"
   hint="Decide what kind of reaction is described, write the formulas of the reactants and products, and then balance the equation."
@@ -658,4 +673,4 @@ H₂SO₄ is the stronger acid
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 18.9: Occurrence, Preparation, and Compounds of Oxygen](https://openstax.org/books/chemistry-2e/pages/18-9-occurrence-preparation-and-compounds-of-oxygen) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: each reference to another section of this book linked to that section’s page — the reference to the coverage of chemical kinetics followed by a link to Section 12.7 Catalysis, and the reference to the chapter on acid-base equilibria in the exercise on sulfuric and selenic acids followed by a link to Section 14.3 Relative Strengths of Acids and Bases, whose Summary prints the comparison that exercise asks for; references to numbered figures and to the table replaced by describing phrases; the Chemistry in Everyday Life box and the Link to Learning rendered as callouts, the Link to Learning’s link extended from the word “video” over the source’s words that describe the video; the sixteen images re-encoded as WebP, the photographs of sunscreen, of zinc hydroxide in test tubes, and of antacid tablets kept as photos and the other thirteen marked as diagrams, each alt text written from the image (among other differences, the source alts of the sulfur dioxide and sulfur trioxide figures call their models ball-and-stick models and that of the sulfuric acid figure a space-filling model, where the drawings show the reverse, and the source alts of the chlorite, chlorate, and perchlorate ion figures give each oxygen atom four lone pairs, where the electron-dot formulas surround each oxygen atom with three lone pairs and a pair shared with chlorine); the table of the oxyacids of the halogens transcribed as a Markdown table with its title as a bold line above it; the source’s equations typeset as KaTeX math, formulas with mhchem, the words the source prints beneath the photosynthesis equation set under each formula, and the five equations too wide for the column broken into aligned rows after the arrow; “HCL” in the equation for calcium oxide and hydrochloric acid corrected to “HCl”, “(aq)” after the second reactant in the equation for thallium(I) oxide corrected to “(l)”, and “peroxides ions” corrected to “peroxide ions”; the comma that ends the sentence on the bond order of the superoxide ion set as a period; “metals oxides” in the Summary corrected to “metal oxides”; the single bonds the source writes “P-H” and, in the model answer of the perchloric and perbromic acid exercise, “O-H” written with an en dash, and the minus sign before the group –OH in the key term for hydroxide written as the en dash the key term for oxide uses; four body claims corrected, each with a Source note: the enthalpy change of the formation of ozone, as computed from Appendix G, in a note after its equation; among the three equations under the sentence on the oxides of the metals of groups 1 and 2 and of thallium(I), the one for sodium oxide, which the source prints unbalanced, written balanced, in a note after those equations; the two ionization constants of sulfurous acid, as Appendix H gives them, in a note after their paragraph; and the name of the ion HPO₃²⁻ in the paragraph on the salts of phosphorous acid, in a note after that paragraph; the balanced equation for sodium oxide, above the Practice block, prints the key of the equation text-recall item on sodium oxide, which remains as the source asks it; twelve Source notes on claims kept as printed: after the opening paragraph, on oxygen’s share of the air by volume, where the paragraph says mass, citing NASA’s Earth Fact Sheet; after the paragraph on the oxides that do not form directly from the elements, on mercury as an exception to the rule on reduction potentials, citing Appendix L; after the paragraph on burning the metals of groups 1 and 2 in air, on the group 1 metals that combine with nitrogen, citing LibreTexts’ page on the alkali metals; after the equations of oxides with acids, on an exercise of this section that treats aluminum oxide as reacting with a strong acid; after the note on the equation for sodium oxide, on beryllium oxide, citing PubChem; after the equations for preparing peroxides, on how hydrogen peroxide and calcium peroxide are made, citing PubChem; after the figure of nitric acid, on when nitric acid was first described, citing a 2024 article in the Chinese Annals of History of Science and Technology; after the equation for *aqua regia* and gold, on nitrosyl chloride as a product of nitric and hydrochloric acids, where the paragraph names chlorine dioxide, citing PubChem; after the paragraph on sodium nitrite in meats, on the agency that limits it in cured meats, citing the Code of Federal Regulations; after the paragraph on orthophosphoric acid, on the strength of commercial phosphoric acid, citing Appendix F; after the figure of the chlorate ion, on the ions the halic acids give; and after the Summary, on the nonmetals that form oxides, quoting Section 18.4 Structure and General Properties of the Nonmetals, linked; the 6 end-of-section exercises the source keys adapted into the interactive Practice block as 16 items (1 formula text-recall item, 11 equation text-recall items, 2 multiple-choice items, and 2 self-checks): the formula text-recall item with a sentence added after its stem saying what to enter; for the two exercises that ask for balanced equations for lettered reactions, one equation text-recall item per part, its lead-in restated in the singular, and the acetic acid item graded correct whether the acid and its salt are written as the stem writes the acid or as the source’s answer writes them; for the aluminum hydroxide exercise, one equation text-recall item per equation of the source’s answer, each with a sentence added after the stem naming the ion the hydroxide reacts with; “Enter the molecular equation.” added after the stems of the six equation parts whose reactions run in solution or give a solution, where the grader would otherwise refuse a net ionic equation; for each of the two stronger-acid exercises, a multiple-choice item between the two acids the stem names, then a self-check carrying the source solution as its model answer, with rubric checkpoints copied from it; five text-recall items added, since no keyed exercise asks about the Reaction with Compounds, the Sulfur Oxygen Compounds, the Halogen Oxygen Compounds, the Nitrogen Oxyacids and Salts, or the Phosphorus Oxyacids and Salts subsection: a glossary recall of the Sulfur Oxygen Compounds subsection’s term for the ion SO₃²⁻, and a cloze on each other subsection’s sentence on, in turn, the one element that can oxidize oxides to oxygen gas, the formal name of dichlorine oxide, the commercial method for producing nitric acid, and preparing pure orthophosphoric acid from P₄O₁₀; and the 5 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 18.9: Occurrence, Preparation, and Compounds of Oxygen](https://openstax.org/books/chemistry-2e/pages/18-9-occurrence-preparation-and-compounds-of-oxygen) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: each reference to another section of this book linked to that section’s page — the reference to the coverage of chemical kinetics followed by a link to Section 12.7 Catalysis, and the reference to the chapter on acid-base equilibria in the exercise on sulfuric and selenic acids followed by a link to Section 14.3 Relative Strengths of Acids and Bases, whose Summary prints the comparison that exercise asks for; references to numbered figures and to the table replaced by describing phrases; the Chemistry in Everyday Life box and the Link to Learning rendered as callouts, the Link to Learning’s link extended from the word “video” over the source’s words that describe the video; the sixteen images re-encoded as WebP, the photographs of sunscreen, of zinc hydroxide in test tubes, and of antacid tablets kept as photos and the other thirteen marked as diagrams, each alt text written from the image (among other differences, the source alts of the sulfur dioxide and sulfur trioxide figures call their models ball-and-stick models and that of the sulfuric acid figure a space-filling model, where the drawings show the reverse, and the source alts of the chlorite, chlorate, and perchlorate ion figures give each oxygen atom four lone pairs, where the electron-dot formulas surround each oxygen atom with three lone pairs and a pair shared with chlorine), and the electron-dot formulas in the chlorite and chlorate ion drawings enlarged; the table of the oxyacids of the halogens transcribed as a Markdown table with its title as a bold line above it; the source’s equations typeset as KaTeX math, formulas with mhchem, the words the source prints beneath the photosynthesis equation set under each formula, and the five equations too wide for the column broken into aligned rows after the arrow; “HCL” in the equation for calcium oxide and hydrochloric acid corrected to “HCl”, “(aq)” after the second reactant in the equation for thallium(I) oxide corrected to “(l)”, and “peroxides ions” corrected to “peroxide ions”; the comma that ends the sentence on the bond order of the superoxide ion set as a period; “metals oxides” in the Summary corrected to “metal oxides”; small slips of wording and punctuation corrected in the paragraphs on stratospheric ozone, on the elements oxygen reacts with, on the oxides of groups 1 and 2 that form hydroxides, on the chlor-alkali process, on nitric acid (the prefix of N₂O₅’s name), on orthophosphoric acid, and on the preparation of sulfuric acid, in the Summary’s list of categories, and in the stem on sodium carbonate and barium nitrate; “oxide” supplied after “tin(IV)” and “lead(IV)”, and the state of sodium oxide supplied in its equation with nitric acid; words added to the sentence that introduces the preparation of calcium hydroxide, on why the product is written as a solid; the single bonds the source writes “P-H” and, in the model answer of the perchloric and perbromic acid exercise, “O-H” written with an en dash, and the minus sign before the group –OH in the key term for hydroxide written as the en dash the key term for oxide uses; eleven body claims corrected or qualified, each with a Source note: the enthalpy change of the formation of ozone, as computed from Appendix G, in a note after its equation; among the three equations under the sentence on the oxides of the metals of groups 1 and 2 and of thallium(I), the one for sodium oxide, which the source prints unbalanced, written balanced, in a note after those equations; the two ionization constants of sulfurous acid, as Appendix H gives them, in a note after their paragraph, which also covers the concentrations added beside the two percentages of ionization; the name of the ion HPO₃²⁻ in the paragraph on the salts of phosphorous acid, in a note after that paragraph; an exception for group 2 added to the sentence on burning metals to form oxides, in a note after the paragraph that explains it; the behavior of zinc oxide as a pigment, citing WebExhibits, in a note after the photograph of sunscreen; the antacid tablets no longer given as an example of a hydroxide, in a note after their photograph; the heating sign removed from the equation of sulfurous acid with oxygen, in a note after it; and the exceptions of iodine to the strengths of the perhalic and the halic acids, in notes after the table of the oxyacids of the halogens and after the figure of the chlorate ion; the balanced equation for sodium oxide, above the Practice block, prints the key of the equation text-recall item on sodium oxide, which remains as the source asks it; fourteen Source notes on claims kept as printed: after the opening paragraph, on oxygen’s share of the air by volume, where the paragraph says mass, citing NASA’s Earth Fact Sheet; after the paragraph on stratospheric ozone, on the end of the production of CFCs, citing NOAA; after the paragraph on the oxides that do not form directly from the elements, on mercury as an exception to the rule on reduction potentials, citing Appendix L; after the paragraph on burning the metals of groups 1 and 2 in air, on the group 1 metals that combine with nitrogen, citing LibreTexts’ page on the alkali metals; after the equations of oxides with acids, on an exercise of this section that treats aluminum oxide as reacting with a strong acid; after the note on the equation for sodium oxide, on beryllium oxide, citing PubChem; after the equations for preparing peroxides, on how hydrogen peroxide and calcium peroxide are made, citing PubChem; after the figure of nitric acid, on when nitric acid was first described, citing a 2024 article in the Chinese Annals of History of Science and Technology; after the equation for *aqua regia* and gold, on nitrosyl chloride as a product of nitric and hydrochloric acids, where the paragraph names chlorine dioxide, citing PubChem; after the paragraph on sodium nitrite in meats, on the agency that limits it in cured meats, citing the Code of Federal Regulations; after the paragraph on orthophosphoric acid, on the strength of commercial phosphoric acid, citing Appendix F; after the table of the oxyacids of the halogens, on the p$K_\text{a}$ of HOBr, citing Appendix H; after the figure of the chlorate ion, on the ions the halic acids give; and after the Summary, on the nonmetals that form oxides, quoting Section 18.4 Structure and General Properties of the Nonmetals, linked; the 6 end-of-section exercises the source keys adapted into the interactive Practice block as 16 items (1 formula text-recall item, 11 equation text-recall items, 2 multiple-choice items, and 2 self-checks): the formula text-recall item with a sentence added after its stem saying what to enter; for the two exercises that ask for balanced equations for lettered reactions, one equation text-recall item per part, its lead-in restated in the singular, and the acetic acid item graded correct whether the acid and its salt are written as the stem writes the acid or as the source’s answer writes them; for the aluminum hydroxide exercise, one equation text-recall item per equation of the source’s answer, each with a sentence added after the stem naming the ion the hydroxide reacts with, and with the state symbol the source’s answer leaves off one ion supplied; “Enter the molecular equation.” added after the stems of the six equation parts whose reactions run in solution or give a solution, where the grader would otherwise refuse a net ionic equation; a sentence giving the states of the substances added after the stem on titanium; for each of the two stronger-acid exercises, a multiple-choice item between the two acids the stem names, then a self-check carrying the source solution as its model answer, with “Give the reason for your answer.” added after its stem and rubric checkpoints copied from the solution; five text-recall items added, since no keyed exercise asks about the Reaction with Compounds, the Sulfur Oxygen Compounds, the Halogen Oxygen Compounds, the Nitrogen Oxyacids and Salts, or the Phosphorus Oxyacids and Salts subsection: a glossary recall of the Sulfur Oxygen Compounds subsection’s term for the ion SO₃²⁻, and a cloze on each other subsection’s sentence on, in turn, the one element that can oxidize oxides to oxygen gas (with a sentence added after it saying what to enter), the formal name of dichlorine oxide, the commercial method for producing nitric acid, and preparing pure orthophosphoric acid from P₄O₁₀; and the 5 exercises the source prints no answer for are omitted.</small>

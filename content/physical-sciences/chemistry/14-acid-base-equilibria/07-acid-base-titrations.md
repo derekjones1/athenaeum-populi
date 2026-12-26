@@ -39,20 +39,20 @@ $$\text{pH} = -\log(0.100) = 1.000$$
 (b) Titrant volume = 12.50 mL. Since the acid sample and the base titrant are both monoprotic and equally concentrated, this titrant addition involves less than a stoichiometric amount of base, and so it is completely consumed by reaction with the excess acid in the sample. The concentration of acid remaining is computed by subtracting the consumed amount from the initial amount and then dividing by the solution volume:
 
 $$\begin{aligned}
-[\ce{H3O+}] &= \frac{\text{n}(\ce{H+})}{V} \\[6pt]
-&= \frac{0.002500\ \text{mol} \times \left(\frac{1{,}000\ \text{mL}}{1\ \text{L}}\right) - 0.100\ M \times 12.50\ \text{mL}}{25.00\ \text{mL} + 12.50\ \text{mL}} \\[6pt]
+[\ce{H3O+}] &= \frac{n(\ce{H+})}{V} \\[6pt]
+&= \frac{0.002500\ \text{mol} \times (1{,}000\ \text{mL}/1\ \text{L}) - 0.100\ M \times 12.50\ \text{mL}}{25.00\ \text{mL} + 12.50\ \text{mL}} \\[6pt]
 &= 0.0333\ M
 \end{aligned}$$
 
-(c) Titrant volume = 25.00 mL. This titrant addition involves a stoichiometric amount of base (the *equivalence point*), and so only products of the neutralization reaction are in solution (water and NaCl). Neither the cation nor the anion of this salt undergo acid-base ionization; the only process generating hydronium ions is the autoprotolysis of water. The solution is neutral, having a $\text{pH}$ = 7.00.
+(c) Titrant volume = 25.00 mL. This titrant addition involves a stoichiometric amount of base (the *equivalence point*), and so only products of the neutralization reaction are in solution (water and NaCl). Neither the cation nor the anion of this salt undergoes acid-base ionization; the only process generating hydronium ions is the autoionization of water. The solution is neutral, having a pH = 7.00.
 
 (d) Titrant volume = 37.50 mL. This involves the addition of titrant in excess of the equivalence point. The solution pH is then calculated using the concentration of hydroxide ion:
 
-$$\text{n}(\ce{OH-})_0 > \text{n}(\ce{H+})_0$$
+$$n(\ce{OH-})_0 > n(\ce{H+})_0$$
 
 $$\begin{aligned}
-[\ce{OH-}] &= \frac{\text{n}(\ce{OH-})}{V} \\[6pt]
-&= \frac{0.100\ M \times 37.50\ \text{mL} - 0.002500\ \text{mol} \times \left(\frac{1{,}000\ \text{mL}}{1\ \text{L}}\right)}{25.00\ \text{mL} + 37.50\ \text{mL}} \\[6pt]
+[\ce{OH-}] &= \frac{n(\ce{OH-})}{V} \\[6pt]
+&= \frac{0.100\ M \times 37.50\ \text{mL} - 0.002500\ \text{mol} \times (1{,}000\ \text{mL}/1\ \text{L})}{25.00\ \text{mL} + 37.50\ \text{mL}} \\[6pt]
 &= 0.0200\ M
 \end{aligned}$$
 
@@ -72,7 +72,7 @@ $$\begin{aligned}
 {{< fillin
   question="Calculate the pH for the strong acid/strong base titration between 50.0 mL of 0.100 *M* HNO₃(*aq*) and 0.200 *M* NaOH (titrant) at the listed volumes of added base: 0.00 mL, 15.0 mL, 25.0 mL, and 40.0 mL. Enter the pH at 15.0 mL of added base."
   answer="1.512"
-  answerForm="decimal-places:3 last-digit:0"
+  answerForm="decimal-places:3 last-digit:1"
   answerDisplay="$1.512$"
   hint="Find the amounts of acid and base present at this volume, decide which stage of the titration it is, and work as the example above does for that stage."
 >}}
@@ -139,7 +139,7 @@ K_\text{b} &= \frac{[\ce{H+}][\ce{OH-}]}{K_\text{a}} = \frac{K_\text{w}}{K_\text
 &= \frac{1.0 \times 10^{-14}}{1.8 \times 10^{-5}} = 5.6 \times 10^{-10}
 \end{aligned}$$
 
-Assuming $x$ ≪ 0.0500, the pH may be calculated via the usual ICE approach: $K_\text{b} = \frac{x^2}{0.0500\ M}$
+Assuming $x$ ≪ 0.0500, the pH may be calculated via the usual ICE approach: $K_\text{b} = x^2/(0.0500\ M)$
 
 $$x = [\ce{OH-}] = 5.3 \times 10^{-6}$$
 
@@ -174,7 +174,7 @@ $$\begin{aligned}
   answer="2.37"
   answerForm="decimal-places:2 last-digit:1"
   answerDisplay="$2.37$"
-  hint="Find the amounts of acid and base present at this volume, decide which stage of the titration it is, and work as the example above does for that stage, with the ionization constant of formic acid from Appendix H; for the acid alone, use the x-is-small approximation or the quadratic formula."
+  hint="Find the amounts of acid and base present at this volume, decide which stage of the titration it is, and work as the example above does for that stage, with the ionization constant of formic acid from Appendix H; for the acid alone, use the “$x$ is small” approximation or the quadratic formula."
 >}}
 
 {{< fillin
@@ -182,7 +182,7 @@ $$\begin{aligned}
   answer="3.92"
   answerForm="decimal-places:2 last-digit:1"
   answerDisplay="$3.92$"
-  hint="Find the amounts of acid and base present at this volume, decide which stage of the titration it is, and work as the example above does for that stage, with the ionization constant of formic acid from Appendix H; for the acid alone, use the x-is-small approximation or the quadratic formula."
+  hint="Find the amounts of acid and base present at this volume, decide which stage of the titration it is, and work as the example above does for that stage, with the ionization constant of formic acid from Appendix H; for the acid alone, use the “$x$ is small” approximation or the quadratic formula."
 >}}
 
 {{< fillin
@@ -190,7 +190,7 @@ $$\begin{aligned}
   answer="8.28"
   answerForm="decimal-places:2 last-digit:1"
   answerDisplay="$8.28$"
-  hint="Find the amounts of acid and base present at this volume, decide which stage of the titration it is, and work as the example above does for that stage, with the ionization constant of formic acid from Appendix H; for the acid alone, use the x-is-small approximation or the quadratic formula."
+  hint="Find the amounts of acid and base present at this volume, decide which stage of the titration it is, and work as the example above does for that stage, with the ionization constant of formic acid from Appendix H; for the acid alone, use the “$x$ is small” approximation or the quadratic formula."
 >}}
 
 *Source note:* the answer graded here is not the one the source prints for the pH at 25.0 mL of added base; the source’s value does not follow from the stem’s and [Appendix H](/physical-sciences/chemistry/appendices/h-ionization-constants-of-weak-acids/)’s data.
@@ -200,24 +200,21 @@ $$\begin{aligned}
   answer="12.10"
   answerForm="decimal-places:2 last-digit:1"
   answerDisplay="$12.10$"
-  hint="Find the amounts of acid and base present at this volume, decide which stage of the titration it is, and work as the example above does for that stage, with the ionization constant of formic acid from Appendix H; for the acid alone, use the x-is-small approximation or the quadratic formula."
+  hint="Find the amounts of acid and base present at this volume, decide which stage of the titration it is, and work as the example above does for that stage, with the ionization constant of formic acid from Appendix H; for the acid alone, use the “$x$ is small” approximation or the quadratic formula."
 >}}
 
 *Source note:* the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.
 
 Performing additional calculations similar to those in the preceding example permits a more full assessment of titration curves. A summary of pH/volume data pairs for the strong and weak acid titrations is provided in the table below and plotted as titration curves in the figure below the table. A comparison of these two curves illustrates several important concepts that are best addressed by identifying the four stages of a titration:
 
-initial state (added titrant volume = 0 mL): pH is determined by the acid being titrated; because the two acid samples are equally concentrated, the weak acid will exhibit a greater initial pH
-
-pre-equivalence point (0 mL < $V$ < 25 mL): solution pH increases gradually and the acid is consumed by reaction with added titrant; composition includes unreacted acid and the reaction product, its conjugate base
-
-equivalence point ($V$ = 25 mL): a drastic rise in pH is observed as the solution composition transitions from acidic to either neutral (for the strong acid sample) or basic (for the weak acid sample), with pH determined by ionization of the conjugate base of the acid
-
-postequivalence point ($V$ > 25 mL): pH is determined by the amount of excess strong base titrant added; since both samples are titrated with the same titrant, both titration curves appear similar at this stage.
+- **initial state** (added titrant volume = 0 mL): pH is determined by the acid being titrated; because the two acid samples are equally concentrated, the weak acid will exhibit a greater initial pH
+- **pre-equivalence point** (0 mL < $V$ < 25 mL): solution pH increases gradually and the acid is consumed by reaction with added titrant; composition includes unreacted acid and the reaction product, its conjugate base
+- **equivalence point** ($V$ = 25 mL): a drastic rise in pH is observed as the solution composition transitions from acidic to either neutral (for the strong acid sample) or basic (for the weak acid sample), with pH determined by ionization of the conjugate base of the acid
+- **postequivalence point** ($V$ > 25 mL): pH is determined by the amount of excess strong base titrant added; since both samples are titrated with the same titrant, both titration curves appear similar at this stage.
 
 **pH Values in the Titrations of a Strong Acid and of a Weak Acid**
 
-| Volume of 0.100 *M* NaOH Added (mL) | Moles of NaOH Added | pH Values 0.100 *M* HCl\* | pH Values 0.100 *M* CH₃CO₂H† |
+| Volume of 0.100 *M* NaOH Added (mL) | Moles of NaOH Added | pH, 0.100 *M* HCl\* | pH, 0.100 *M* CH₃CO₂H† |
 |---|---|---|---|
 | 0.0 | 0.0 | 1.00 | 2.87 |
 | 5.0 | 0.00050 | 1.18 | 4.14 |
@@ -249,9 +246,11 @@ postequivalence point ($V$ > 25 mL): pH is determined by the amount of excess st
 (a) The titration curve for the titration of 25.00 mL of 0.100 *M* HCl (strong acid) with 0.100 *M* NaOH (strong base) has an equivalence point of 7.00 pH. (b) The titration curve for the titration of 25.00 mL of 0.100 *M* acetic acid (weak acid) with 0.100 *M* NaOH (strong base) has an equivalence point of 8.72 pH.
 {{< /mediafigure >}}
 
+*Source note:* the curves of this figure, and of the figure with three indicator bands below, are sketches and do not follow the table exactly. By the table the two curves have the same pH past the equivalence point (12.36 for both at 40.0 mL), where the drawings set the weak acid’s curve higher, and the strong acid’s curve is at pH 1.37 at 10.0 mL, where the drawings set it lower.
+
 ## Acid-Base Indicators
 
-Certain organic substances change color in dilute solution when the hydronium ion concentration reaches a particular value. For example, phenolphthalein is a colorless substance in any aqueous solution with a hydronium ion concentration greater than $5.0 \times 10^{-9}$ *M* ($\text{pH}$ < 8.3). In more basic solutions where the hydronium ion concentration is less than $5.0 \times 10^{-9}$ *M* ($\text{pH}$ > 8.3), it is red or pink. Substances such as phenolphthalein, which can be used to determine the pH of a solution, are called **acid-base indicators**. Acid-base indicators are either weak organic acids or weak organic bases.
+Certain organic substances change color in dilute solution when the hydronium ion concentration reaches a particular value. For example, phenolphthalein is a colorless substance in any aqueous solution with a hydronium ion concentration greater than $5.0 \times 10^{-9}$ *M* (pH < 8.3). In more basic solutions where the hydronium ion concentration is less than $5.0 \times 10^{-9}$ *M* (pH > 8.3), it is red or pink. Substances such as phenolphthalein, which can be used to determine the pH of a solution, are called **acid-base indicators**. Acid-base indicators are either weak organic acids or weak organic bases.
 
 The equilibrium in a solution of the acid-base indicator methyl orange, a weak acid, can be represented by an equation in which we use HIn as a simple representation for the complex methyl orange molecule:
 
@@ -273,13 +272,15 @@ There are many different acid-base indicators that cover a wide range of pH valu
 This chart illustrates the color change intervals for several acid-base indicators.
 {{< /mediafigure >}}
 
+The titration curves shown in the figure below illustrate the choice of a suitable indicator for specific titrations. In the strong acid titration, use of any of the three indicators should yield reasonably sharp color changes and accurate end point determinations. For this titration, the solution pH reaches the lower limit of the methyl orange color change interval after addition of ~24 mL of titrant, at which point the initially red solution would begin to appear orange. When 25 mL of titrant has been added (the equivalence point), the pH is well above the upper limit and the solution will appear yellow. The titration’s end point may then be estimated as the volume of titrant that yields a distinct orange-to-yellow color change. This color change would be challenging for most human eyes to precisely discern. More-accurate estimates of the titration end point are possible using either litmus or phenolphthalein, both of which exhibit color change intervals that are encompassed by the steep rise in pH that occurs around the 25.00 mL equivalence point.
+
 {{< mediafigure src="chemistry/CNX_Chem_14_07_titration2" kind="diagram" alt="A graph of pH, 0 to 14, against volume of 0.100 M NaOH added, 0 to 50 mL, with two curves over three shaded horizontal bands. A purple curve labeled Titration of weak acid CH₃COOH starts at pH 3 and a red-orange curve labeled Titration of strong acid HCl starts near pH 1; both climb steeply at 25 mL, each through a dot labeled with its equivalence point pH, 8.72 and 7.00, and level off near 12.5. The bands, bottom to top: orange, labeled Methyl orange pH range; blue, labeled Litmus pH range; mauve, labeled Phenolphthalein pH range." longdesc="The vertical axis is labeled pH and marked 0 to 14 in steps of 1; the horizontal axis is labeled Volume of 0.100 M NaOH added (mL) and marked 0 to 50 in steps of 5; grid lines run at each mark. Three bands cross the whole graph, each with a brace and label at the right. Bottom: an orange band from about pH 3.0 to 4.3, Methyl orange pH range. Middle: a blue band from about pH 4.6 to 8.0, Litmus pH range. Top: a mauve band from about pH 8.4 to 10.0, Phenolphthalein pH range. The purple curve, labeled Titration of weak acid CH₃COOH above it at the upper left, starts at pH 3 at 0 mL, rises to about 4.2 at 5 mL, 4.7 at 10 mL, 5.0 at 15 mL, 5.5 at 20 mL, and 6.5 at 24 mL, then climbs almost vertically at 25 mL; a black dot on it at about pH 8.7 has a line to the label Equivalence point pH, 8.72. It bends to about 12.2 at 30 mL and flattens near 12.6. The red-orange curve, labeled Titration of strong acid HCl below it at the lower right, starts just below pH 1, rises slowly to about 1.5 at 15 mL and 2 at 20 mL, then climbs almost vertically at 25 mL from about 3 through the whole of the litmus and phenolphthalein bands; a black dot on it at pH 7 has a line to the label Equivalence point pH, 7.00. It bends to about 12 at 30 mL and flattens near 12.4, just below the purple curve." >}}
 Titration curves for strong and weak acids illustrating the proper choice of acid-base indicator. Any of the three indicators will exhibit a reasonably sharp color change at the equivalence point of the strong acid titration, but only phenolphthalein is suitable for use in the weak acid titration.
 {{< /mediafigure >}}
 
-The titration curves shown in the figure above illustrate the choice of a suitable indicator for specific titrations. In the strong acid titration, use of any of the three indicators should yield reasonably sharp color changes and accurate end point determinations. For this titration, the solution pH reaches the lower limit of the methyl orange color change interval after addition of ~24 mL of titrant, at which point the initially red solution would begin to appear orange. When 25 mL of titrant has been added (the equivalence point), the pH is well above the upper limit and the solution will appear yellow. The titration’s end point may then be estimated as the volume of titrant that yields a distinct orange-to-yellow color change. This color change would be challenging for most human eyes to precisely discern. More-accurate estimates of the titration end point are possible using either litmus or phenolphthalein, both of which exhibit color change intervals that are encompassed by the steep rise in pH that occurs around the 25.00 mL equivalence point.
+The weak acid titration curve in the figure above shows that only one of the three indicators is suitable for end point detection. If methyl orange is used in this titration, the solution will undergo a gradual red-to-orange-to-yellow color change over a relatively large volume interval (0–6 mL), completing the color change well before the equivalence point (25 mL) has been reached. Use of litmus would show a color change that begins after adding about 10 mL of titrant and ends just before the equivalence point. Phenolphthalein, on the other hand, exhibits a color change interval that nicely brackets the abrupt change in pH occurring at the titration’s equivalence point. A sharp color change from colorless to pink will be observed within a very small volume interval around the equivalence point.
 
-The weak acid titration curve in the figure above shows that only one of the three indicators is suitable for end point detection. If methyl orange is used in this titration, the solution will undergo a gradual red-to-orange-to-yellow color change over a relatively large volume interval (0–6 mL), completing the color change well before the equivalence point (25 mL) has been reached. Use of litmus would show a color change that begins after adding 7–8 mL of titrant and ends just before the equivalence point. Phenolphthalein, on the other hand, exhibits a color change interval that nicely brackets the abrupt change in pH occurring at the titration’s equivalence point. A sharp color change from colorless to pink will be observed within a very small volume interval around the equivalence point.
+*Source note:* the source prints 7–8 mL for the start of the litmus color change, a reading of the drawn curve. The table above gives pH 4.57 at 10.0 mL, about where the figure’s litmus range begins.
 
 ## Summary
 
@@ -324,7 +325,7 @@ postequivalence point
   answer="2.50"
   answerForm="decimal-places:2 last-digit:1"
   answerDisplay="$2.50$"
-  hint="Find the amounts of acid and base present at this point, decide which stage of the titration it is, and work as the examples above do for that stage; for the acid alone, use the x-is-small approximation or the quadratic formula."
+  hint="Find the amounts of acid and base present at this point, decide which stage of the titration it is, and work as the examples above do for that stage; for the acid alone, use the “$x$ is small” approximation or the quadratic formula."
 >}}
 
 {{< fillin
@@ -332,7 +333,7 @@ postequivalence point
   answer="4.01"
   answerForm="decimal-places:2 last-digit:0"
   answerDisplay="$4.01$"
-  hint="Find the amounts of acid and base present at this point, decide which stage of the titration it is, and work as the examples above do for that stage; for the acid alone, use the x-is-small approximation or the quadratic formula."
+  hint="Find the amounts of acid and base present at this point, decide which stage of the titration it is, and work as the examples above do for that stage; for the acid alone, use the “$x$ is small” approximation or the quadratic formula."
 >}}
 
 {{< fillin
@@ -340,7 +341,7 @@ postequivalence point
   answer="5.6"
   answerForm="decimal-places:1 last-digit:0"
   answerDisplay="$5.6$"
-  hint="Find the amounts of acid and base present at this point, decide which stage of the titration it is, and work as the examples above do for that stage; for the acid alone, use the x-is-small approximation or the quadratic formula."
+  hint="Find the amounts of acid and base present at this point, decide which stage of the titration it is, and work as the examples above do for that stage; for the acid alone, use the “$x$ is small” approximation or the quadratic formula."
 >}}
 
 {{< fillin
@@ -348,7 +349,7 @@ postequivalence point
   answer="8.35"
   answerForm="decimal-places:2 last-digit:1"
   answerDisplay="$8.35$"
-  hint="Find the amounts of acid and base present at this point, decide which stage of the titration it is, and work as the examples above do for that stage; for the acid alone, use the x-is-small approximation or the quadratic formula."
+  hint="Find the amounts of acid and base present at this point, decide which stage of the titration it is, and work as the examples above do for that stage; for the acid alone, use the “$x$ is small” approximation or the quadratic formula."
 >}}
 
 {{< fillin
@@ -356,7 +357,7 @@ postequivalence point
   answer="11.1"
   answerForm="decimal-places:1 last-digit:0"
   answerDisplay="$11.1$"
-  hint="Find the amounts of acid and base present at this point, decide which stage of the titration it is, and work as the examples above do for that stage; for the acid alone, use the x-is-small approximation or the quadratic formula."
+  hint="Find the amounts of acid and base present at this point, decide which stage of the titration it is, and work as the examples above do for that stage; for the acid alone, use the “$x$ is small” approximation or the quadratic formula."
 >}}
 
 *Source note:* the answers graded for the pH with 39 mL and with 41 mL of KOH solution added above are written to the number of significant figures their data give, which is not the number the source prints.
@@ -374,10 +375,10 @@ methyl orange is a good example
 {{< textin
   question="What is the term for the range in pH over which the color change of an indicator is observed?"
   answer="color-change interval"
-  accept="pH interval"
+  accept="pH interval|pH range|color change range"
   hint="Reread the paragraph of the Acid-Base Indicators subsection that applies the Henderson-Hasselbalch equation to an indicator."
 >}}
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 14.7: Acid-Base Titrations](https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the three figures re-encoded as WebP, marked as diagrams, and given extended descriptions, and every alt text written from the image (among other differences, the source alt of the two-panel titration figure describes the weak acid graph first and on the left, where it is panel (b), on the right, and the source alt of the figure of indicator pH ranges describes one red curve, where the figure draws two, a purple one for the weak acid and a red-orange one for the strong acid; the indicator chart’s names are transcribed as it prints them, “Bromphenol blue”, “Bromcresol green”, “Bromcresol purple”, and “Bromthymol blue”, where the source alt spells them “Bromo…”); the reference to the chapter on the stoichiometry of chemical reactions followed by the section meant, Section 4.5 Quantitative Chemical Analysis, linked to its page; cross-references to the table and the figures written as describing phrases (“the table below”, “the figure below”, “the figure above”); the source’s equations typeset as KaTeX math, the long ones broken into aligned rows, the last pH line of the strong acid example, which the source prints as text, set as display math, and every relation between pH and $\text{p}K_\text{a}$ and the volume symbol $V$ in the text set as math; “intial” corrected to “initial” in the strong acid example, and that example’s “14 − pOH = 14 + log” written with 14.00, the value of $\text{p}K_\text{w}$ the chapter uses; the weak acid example’s pH and pOH lines printed with the digits carried from the values above them, with a Source note, the results unchanged; the range “60−90%” written with an en dash; the table of pH values transcribed as a Markdown table with its title as a bold line above it and its two footnotes marked \* and † below it, and three of its values, one in the hydrochloric acid column and two in the acetic acid column, which the source works from rounded intermediate values, corrected, with a Source note that gives them; the two worked examples set as prose, each followed by its Check Your Learning as four fill-ins, one per listed volume, the printed answers serving as their keys rather than appearing as text, with a sentence added after each stem naming the quantity to enter and the volume it is for, and the formic acid exercise given a parenthesis that links Appendix H for the ionization constant it needs, the source linking nothing there; five of those keys corrected, each with a Source note: of the first exercise, the pH at 15.0 mL, where the source’s value does not follow from the stem’s data, and the pH at 25.0 mL and at 40.0 mL, written to the number of significant figures their data give, which is not the number the source prints, and of the second, the pH at 25.0 mL worked from the data carried unrounded, where the source rounds an intermediate result, and the pH at 30.0 mL written to the number of significant figures its data give; the source’s label “25.00 mL” for that answer read as the stem’s 25.0 mL; the strong acid example’s paragraph on its equivalence point, the table of pH values, and the two figures of titration curves print the key of the first Check Your Learning’s fill-in at 25.0 mL, the first part of the strong acid example and the table print the key of its fill-in at 0.00 mL, and the table prints the key of its fill-in at 40.0 mL, all of which remain as the source asks them; the 2 end-of-section exercises the source keys adapted into the interactive Practice block as 6 items, 5 fill-ins, one per lettered part of the barbituric acid exercise, its lead-in restated in the singular for one point (“the following point”), with a sentence added after each fill-in stem saying what to enter, and 1 self-check carrying the source solution as its model answer with rubric checkpoints; two keys of the barbituric acid exercise, for 39 mL and 41 mL of base added, written to the number of significant figures their data give, which is not the number the source prints, with a Source note; the 2 exercises the source prints no answer for are omitted; and, since no keyed exercise or Check Your Learning practices reading the stages of a titration curve, two multiple-choice items added in the first group, each quoting the description of one of the four stages of a titration that follow the second example and offering the four stages it names, and, since the indicator group’s only keyed exercise is a self-check, one text-recall item added in its group that gives the Key-terms meaning of an indicator term, with the other name the section prints for it accepted; and a closing period added inside the quotation that ends the stems of the two titration-stage multiple-choice items.</small>
+<small>This section is adapted from [Chemistry 2e, Section 14.7: Acid-Base Titrations](https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the three figures re-encoded as WebP, marked as diagrams, and given extended descriptions, and every alt text written from the image (among other differences, the source alt of the two-panel titration figure describes the weak acid graph first and on the left, where it is panel (b), on the right, and the source alt of the figure with the three indicator bands describes one red curve, where the figure draws two, a purple one for the weak acid and a red-orange one for the strong acid; the indicator chart’s names are transcribed as it prints them, “Bromphenol blue”, “Bromcresol green”, “Bromcresol purple”, and “Bromthymol blue”, where the source alt spells them “Bromo…”); the reference to the chapter on the stoichiometry of chemical reactions followed by the section meant, Section 4.5 Quantitative Chemical Analysis, linked to its page; cross-references to the table and the figures written as describing phrases (“the table below”, “the figure below”, “the figure above”); the source’s equations typeset as KaTeX math, the long ones broken into aligned rows, the last pH line of the strong acid example, which the source prints as text, set as display math, and every relation between pH and $\text{p}K_\text{a}$ and the volume symbol $V$ in the text set as math; “intial” corrected to “initial” in the strong acid example, and that example’s “14 − pOH = 14 + log” written with 14.00, the value of $\text{p}K_\text{w}$ the chapter uses; the weak acid example’s pH and pOH lines printed with the digits carried from the values above them, with a Source note, the results unchanged; the range “60−90%” written with an en dash; the table of pH values transcribed as a Markdown table with its title as a bold line above it and its two footnotes marked \* and † below it, and three of its values, one in the hydrochloric acid column and two in the acetic acid column, which the source works from rounded intermediate values, corrected, with a Source note that gives them; the two worked examples set as prose, each followed by its Check Your Learning as four fill-ins, one per listed volume, the printed answers serving as their keys rather than appearing as text, with a sentence added after each stem naming the quantity to enter and the volume it is for, and the formic acid exercise given a parenthesis that links Appendix H for the ionization constant it needs, the source linking nothing there; five of those keys corrected, each with a Source note: of the first exercise, the pH at 15.0 mL, where the source’s value does not follow from the stem’s data, and the pH at 25.0 mL and at 40.0 mL, written to the number of significant figures their data give, which is not the number the source prints, and of the second, the pH at 25.0 mL worked from the data carried unrounded, where the source rounds an intermediate result, and the pH at 30.0 mL written to the number of significant figures its data give; the source’s label “25.00 mL” for that answer read as the stem’s 25.0 mL; the strong acid example’s paragraph on its equivalence point, the table of pH values, and the two figures of titration curves print the key of the first Check Your Learning’s fill-in at 25.0 mL, the first part of the strong acid example and the table print the key of its fill-in at 0.00 mL, and the table prints the key of its fill-in at 40.0 mL, all of which remain as the source asks them; the 2 end-of-section exercises the source keys adapted into the interactive Practice block as 6 items, 5 fill-ins, one per lettered part of the barbituric acid exercise, its lead-in restated in the singular for one point (“the following point”), with a sentence added after each fill-in stem saying what to enter, and 1 self-check carrying the source solution as its model answer with rubric checkpoints; two keys of the barbituric acid exercise, for 39 mL and 41 mL of base added, written to the number of significant figures their data give, which is not the number the source prints, with a Source note; the 2 exercises the source prints no answer for are omitted; and, since no keyed exercise or Check Your Learning practices reading the stages of a titration curve, two multiple-choice items added in the first group, each quoting the description of one of the four stages of a titration that follow the second example and offering the four stages it names, and, since the indicator group’s only keyed exercise is a self-check, one text-recall item added in its group that gives the Key-terms meaning of an indicator term, with the other names the section and its figure print for it, and one more, accepted; and a closing period added inside the quotation that ends the stems of the two titration-stage multiple-choice items; “undergo” corrected to “undergoes” and “autoprotolysis” written “autoionization”, the name Section 14.1 defines, in the strong acid example; the four stages of a titration, which the source prints as paragraphs, set as a list with their names in bold; the headings of the table’s two pH columns written “pH,” followed by the acid; a Source note added on where the drawn titration curves differ from the table, and the labels of the two-panel figure set clear of its grid lines; the figure with the three indicator bands placed after the paragraph that introduces it; and the volume at which litmus begins to change color corrected to agree with the table, with a Source note.</small>

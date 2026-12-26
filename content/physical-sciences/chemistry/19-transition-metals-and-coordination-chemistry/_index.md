@@ -17,8 +17,8 @@ products such as bicycle frames, artificial hips, and jewelry. Chromium is
 useful as a protective plating on plumbing fixtures and automotive
 detailing.
 
-In addition to being used in their pure elemental forms, many compounds
-containing transition metals have numerous other applications. Silver
+In addition to the uses of the pure metals, many compounds containing
+transition metals have numerous other applications. Silver
 nitrate is used to create mirrors, zirconium silicate provides friction in
 automotive brakes, and many important cancer-fighting agents, like the drug
 cisplatin and related species, are platinum compounds.
@@ -40,4 +40,4 @@ a rich and fascinating chemistry.
 
 ---
 
-<small>This chapter is adapted from [Chemistry 2e, Chapter 19: Transition Metals and Coordination Chemistry](https://openstax.org/books/chemistry-2e/pages/19-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Each section page records its own changes from the source. Changes: the image is the source’s, re-encoded for the web with its alt text rewritten to describe what the image shows; the source’s chapter outline is rendered here as the list of sections, the first section’s line written from its headings since the source gives it no objectives.</small>
+<small>This chapter is adapted from [Chemistry 2e, Chapter 19: Transition Metals and Coordination Chemistry](https://openstax.org/books/chemistry-2e/pages/19-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Each section page records its own changes from the source. Changes: the image is the source’s, re-encoded for the web with its alt text rewritten to describe what the image shows; the source’s chapter outline is rendered here as the list of sections, the first section’s line written from its headings since the source gives it no objectives; in the third paragraph, the opening phrase on the uses of the pure metals reworded, since the source attaches it to the compounds.</small>

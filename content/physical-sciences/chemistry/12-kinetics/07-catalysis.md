@@ -40,6 +40,8 @@ $$
 
 The catalyzed reaction is the one with lesser activation energy, in this case represented by diagram b.
 
+Use this figure for the next four questions.
+
 {{< mediafigure src="chemistry/CNX_Chem_12_07_Rxndiagramcyl_img" kind="diagram" alt="Two graphs, (a) and (b), of energy in kJ, marked from 0 to 100 every 10 with a gridline at each mark, against extent of reaction. In each, a blue curve starts on a flat stretch at the left, rises steeply to a first peak, falls to a valley, rises to a second peak, and falls steeply to a flat stretch at the right, lower than the one it started from." >}}
 {{< /mediafigure >}}
 
@@ -68,7 +70,7 @@ The catalyzed reaction is the one with lesser activation energy, in this case re
 (b)
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Reaction diagrams for a chemical process with and without a catalyst are shown in the figure above. Both reactions involve a two-step mechanism with a rate-determining first step. Compute activation energies for the first step of each mechanism, and identify which corresponds to the catalyzed reaction. How do the second steps of these two mechanisms compare?" hint="Use the method of the worked example’s solution above, measuring each step from the energy it starts at to its transition state." >}}
+{{< selfcheck question="Reaction diagrams for a chemical process with and without a catalyst are shown in the figure above. Both reactions involve a two-step mechanism with a rate-determining first step. Compute activation energies for the first step of each mechanism, and identify which corresponds to the catalyzed reaction. How do the second steps of these two mechanisms compare? Answer the last of these questions here." hint="Use the method of the worked example’s solution above, measuring each step from the energy it starts at to its transition state." >}}
 For the first step, $E_\text{a}$ = 80 kJ for (a) and 70 kJ for (b), so diagram (b) depicts the catalyzed reaction. Activation energies for the second steps of both mechanisms are the same, 20 kJ.
 ===CHECKS===
 activation energies for the second steps of both mechanisms are the same
@@ -111,11 +113,13 @@ Notice that NO is a reactant in the first step of the mechanism and a product in
 {{< callout type="info" >}}
 **Portrait of a Chemist.** *Mario J. Molina.*
 
-The 1995 Nobel Prize in Chemistry was shared by Paul J. Crutzen, Mario J. Molina (shown in the photograph below), and F. Sherwood Rowland “for their work in atmospheric chemistry, particularly concerning the formation and decomposition of ozone.” (“The Nobel Prize in Chemistry 1995,” [Nobel Prize.org](http://www.nobelprize.org/nobel_prizes/chemistry/laureates/1995/), accessed February 18, 2015.) Molina, a Mexican citizen, carried out the majority of his work at the Massachusetts Institute of Technology (MIT).
+The 1995 Nobel Prize in Chemistry was shared by Paul J. Crutzen, Mario J. Molina (shown in the photograph below), and F. Sherwood Rowland “for their work in atmospheric chemistry, particularly concerning the formation and decomposition of ozone.” (“The Nobel Prize in Chemistry 1995,” [NobelPrize.org](http://www.nobelprize.org/nobel_prizes/chemistry/laureates/1995/), accessed February 18, 2015.) Molina, who was born in Mexico, did the prize-winning work with Rowland at the University of California, Irvine, and was a professor at the Massachusetts Institute of Technology (MIT) when the prize was awarded.
 
 {{< mediafigure src="chemistry/CNX_Chem_12_07_Molina" kind="photo" alt="(a) A photograph of Mario Molina, a smiling gray-haired man with glasses and a short gray beard, in a dark suit, white shirt, and red tie, against a blue sky streaked with thin clouds. (b) A false-color image of the globe seen from below the South Pole: a large blue and purple region covers Antarctica, whose outline shows faintly through it, and is ringed by green, with patches of yellow, orange, and red toward the edge of the globe." >}}
 (a) Mexican chemist Mario Molina (1943 – 2020) shared the Nobel Prize in Chemistry in 1995 for his research on (b) the Antarctic ozone hole. (credit a: courtesy of Mario Molina; credit b: modification of work by NASA)
 {{< /mediafigure >}}
+
+*Source note:* the source says that Molina, “a Mexican citizen, carried out the majority of his work at the Massachusetts Institute of Technology (MIT)”. The research that the prize honored began at the University of California, Irvine, in 1973, and Molina joined MIT in 1989 ([MIT News, 2020](https://news.mit.edu/2020/mario-molina-environmental-dies-1009)).
 
 In 1974, Molina and Rowland published a paper in the journal *Nature* detailing the threat of chlorofluorocarbon gases to the stability of the ozone layer in earth’s upper atmosphere. The ozone layer protects earth from solar radiation by absorbing ultraviolet light. As chemical reactions deplete the amount of ozone in the upper atmosphere, a measurable “hole” forms above Antarctica, and an increase in the amount of solar ultraviolet radiation—strongly linked to the prevalence of skin cancers—reaches earth’s surface. The work of Molina and Rowland was instrumental in the adoption of the Montreal Protocol, an international treaty signed in 1987 that successfully began phasing out production of chemicals linked to ozone destruction.
 
@@ -149,9 +153,9 @@ Enzymes in the human body act as catalysts for important chemical reactions in c
 Glucose-6-phosphate dehydrogenase is a rate-limiting enzyme for the metabolic pathway that supplies NADPH to cells.
 {{< /mediafigure >}}
 
-A disruption in this pathway can lead to reduced glutathione in red blood cells; once all glutathione is consumed, enzymes and other proteins such as hemoglobin are susceptible to damage. For example, hemoglobin can be metabolized to bilirubin, which leads to jaundice, a condition that can become severe. People who suffer from G6PD deficiency must avoid certain foods and medicines containing chemicals that can trigger damage their glutathione-deficient red blood cells.
+A disruption in this pathway can lead to low levels of glutathione in red blood cells; once all glutathione is consumed, enzymes and other proteins such as hemoglobin are susceptible to damage. For example, hemoglobin can be metabolized to bilirubin, which leads to jaundice, a condition that can become severe. People who suffer from G6PD deficiency must avoid certain foods and medicines containing chemicals that can trigger damage to their glutathione-deficient red blood cells.
 
-{{< mediafigure src="chemistry/CNX_Chem_12_07_HMPShuntPa" kind="diagram" alt="A pathway diagram. At the left, glucose is joined by an arrow labeled “Hexokinase” to glucose 6 phosphate, and from there an arrow labeled “G6PD” leads to 6 phosphogluconate. Under the first arrow, a curved arrow runs from a yellow star labeled ATP up through the arrow and down to a yellow oval labeled ADP. Under the second, one runs from an orange box labeled NADP⁺ to an orange box labeled “NAPDH” (for NADPH). Below the boxes, a curved arrow runs from NAPDH back to NADP⁺; it meets a second one, labeled “Glutathione reductase”, from a green oval labeled GSSG to a green oval labeled GSH." >}}
+{{< mediafigure src="chemistry/CNX_Chem_12_07_HMPShuntPa" kind="diagram" alt="A pathway diagram. At the left, glucose is joined by an arrow labeled “Hexokinase” to glucose 6 phosphate, and from there an arrow labeled “G6PD” leads to 6 phosphogluconate. Under the first arrow, a curved arrow runs from a yellow star labeled ATP up through the arrow and down to a yellow oval labeled ADP. Under the second, one runs from an orange box labeled NADP⁺ to an orange box labeled NADPH. Below the boxes, a curved arrow runs from NADPH back to NADP⁺; it meets a second one, labeled “Glutathione reductase”, from a green oval labeled GSSG to a green oval labeled GSH." >}}
 In the mechanism for the pentose phosphate pathway, G6PD catalyzes the reaction that regulates NADPH, a co-enzyme that regulates glutathione, an antioxidant that protects red blood cells and other cells from oxidative damage.
 {{< /mediafigure >}}
 {{< /callout >}}
@@ -196,7 +200,9 @@ $$
 
 *Source note:* the first equation shown is the source’s, for nitrogen dioxide, NO₂; nitric oxide, the oxide the sentence above names, is NO, as in the section’s mechanism for the nitric oxide–catalyzed decomposition of ozone.
 
-In order to be as efficient as possible, most catalytic converters are preheated by an electric heater. This ensures that the metals in the catalyst are fully active even before the automobile exhaust is hot enough to maintain appropriate reaction temperatures.
+Catalytic converters work efficiently only when they are hot. Most are warmed by the engine exhaust itself and are mounted close to the engine so that they heat up quickly; some are preheated by an electric heater, which ensures that the metals in the catalyst are fully active even before the automobile exhaust is hot enough to maintain appropriate reaction temperatures.
+
+*Source note:* the source says that most catalytic converters are preheated by an electric heater. California’s low-emission standards for gasoline cars were met without heating the catalyst, by such measures as moving it close to the engine, and the first high-volume use of the electrically heated catalyst was announced in 2020 ([DieselNet, 2020](https://www.dieselnet.com/news/2020/03emitec.php)).
 {{< /callout >}}
 
 {{< callout type="info" >}}
@@ -258,6 +264,8 @@ leading to a faster achievement of equilibrium
 
 *Source note:* the model answer above is not word for word the source’s: one phrase of it is changed.
 
+Use this pair of diagrams for the next question.
+
 {{< mediafigure src="chemistry/CNX_Chem_12_07_Exercise5a_img" kind="diagram" alt="Two graphs, (a) and (b), of energy in kJ, marked from 0 to 50 every 5 with a gridline at each mark, against extent of reaction. Both blue curves start on a flat stretch at about 2 kJ, rise to a first peak at 45 kJ, dip to a valley at about 35 kJ, rise to a second peak, and fall to a flat stretch at 15 kJ. The second peak of (a) is at about 43 kJ; the second peak of (b) is at about 37 kJ." >}}
 {{< /mediafigure >}}
 
@@ -269,6 +277,10 @@ leading to a faster achievement of equilibrium
 (a)
 (b)
 {{< /multiplechoice >}}
+
+*Source note:* the two diagrams of the pair above have the same highest peak, so the catalyst this pair shows would hardly change the rate of the overall reaction. The answer graded here is the source’s.
+
+Use this pair of diagrams for the next question.
 
 {{< mediafigure src="chemistry/CNX_Chem_12_07_Exercise5b_img" kind="diagram" alt="Two graphs, (a) and (b), of energy in kJ, marked from 0 to 50 every 5 with a gridline at each mark, against extent of reaction. Both blue curves start on a flat stretch at about 34 kJ and end on one at 15 kJ, with two peaks and a valley at 25 kJ between them. In (a) the first peak is at 45 kJ and the second at 35 kJ; in (b) the first is at 40 kJ and the second at 35 kJ." >}}
 {{< /mediafigure >}}
@@ -282,22 +294,26 @@ leading to a faster achievement of equilibrium
 (b)
 {{< /multiplechoice >}}
 
+Use this diagram for the next question.
+
 {{< mediafigure src="chemistry/CNX_Chem_12_07_Exercise7a_img" kind="diagram" alt="A graph of energy in kJ, marked from 0 to 50 every 5 with a gridline at each mark, against extent of reaction. A blue curve starts on a flat stretch at the left, rises to a tall peak, falls to a valley, rises to a smaller second peak, and falls to a flat stretch at the right, lower than the one it started from." >}}
 {{< /mediafigure >}}
 
 {{< fillin
-  question="For the following reaction diagram, estimate the activation energy ($E_\text{a}$) of the reaction shown in the figure above. Enter the activation energy in kilojoules."
+  question="Estimate the activation energy ($E_\text{a}$) of the reaction whose diagram is shown in the figure above. Enter the activation energy in kilojoules."
   answer="10"
   answerForm="reading:5"
   answerDisplay="$10\ \text{kJ}$"
   hint="Use the method of the worked example’s solution above, measuring from the reactants’ energy to the transition state."
 >}}
 
+Use this diagram for the next question.
+
 {{< mediafigure src="chemistry/CNX_Chem_12_07_Exercise7b_img" kind="diagram" alt="A graph of energy in kJ, marked from 0 to 50 every 5 with a gridline at each mark, against extent of reaction. A blue curve starts on a flat stretch at the left, rises to a peak, dips into a shallow valley, rises to a second peak of nearly the same height, and falls steeply to a flat stretch at the right, lower than the one it started from." >}}
 {{< /mediafigure >}}
 
 {{< fillin
-  question="For the following reaction diagram, estimate the activation energy ($E_\text{a}$) of the reaction shown in the figure above. Enter the activation energy in kilojoules."
+  question="Estimate the activation energy ($E_\text{a}$) of the reaction whose diagram is shown in the figure above. Enter the activation energy in kilojoules."
   answer="10"
   answerForm="reading:5"
   answerDisplay="$10\ \text{kJ}$"
@@ -305,7 +321,7 @@ leading to a faster achievement of equilibrium
 >}}
 
 {{< multiplechoice
-  question="Consider the similarities and differences in the two reaction diagrams shown in the activation-energy exercise above. Do these diagrams represent two different overall reactions, or do they represent the same overall reaction taking place by two different mechanisms? Explain your answer."
+  question="Consider the similarities and differences in the two reaction diagrams shown in the activation-energy exercise above. Do these diagrams represent two different overall reactions, or do they represent the same overall reaction taking place by two different mechanisms?"
   answer="two different overall reactions"
   hint="Recall what the section says the curves of one overall reaction, with and without a catalyst, must share."
 >}}
@@ -322,7 +338,7 @@ with different changes in enthalpy
 
 ### List examples of catalysis in natural and industrial processes
 
-{{< selfcheck question="Consider this scenario and answer the following question: Chlorine atoms resulting from decomposition of chlorofluoromethanes, such as CCl₂F₂, catalyze the decomposition of ozone in the atmosphere. One simplified mechanism for the decomposition is: $\ce{O3 ->[sunlight] O2 + O}$, $\ce{O3 + Cl -> O2 + ClO}$, $\ce{ClO + O -> Cl + O2}$. Explain why chlorine atoms are catalysts in the gas-phase transformation: $\ce{2O3 -> 3O2}$." hint="Recall the definition of a catalyst in the opening paragraph of the section, and follow the species through every step of the mechanism." >}}
+{{< selfcheck question="Consider this scenario and answer the following question: Chlorine atoms resulting from decomposition of chlorofluoromethanes, such as CCl₂F₂, catalyze the decomposition of ozone in the atmosphere. One simplified mechanism for the decomposition is: (1) $\ce{O3 ->[sunlight] O2 + O}$; (2) $\ce{O3 + Cl -> O2 + ClO}$; (3) $\ce{ClO + O -> Cl + O2}$. Explain why chlorine atoms are catalysts in the gas-phase transformation: $\ce{2O3 -> 3O2}$." hint="Recall the definition of a catalyst in the opening paragraph of the section, and follow the species through every step of the mechanism." >}}
 Chlorine atoms are a catalyst because they react in the second step but are regenerated in the third step. Thus, they are not used up, which is a characteristic of catalysts.
 ===CHECKS===
 they react in the second step
@@ -331,7 +347,7 @@ they are not used up
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Consider this scenario and answer the following question: Chlorine atoms resulting from decomposition of chlorofluoromethanes, such as CCl₂F₂, catalyze the decomposition of ozone in the atmosphere. One simplified mechanism for the decomposition is: $\ce{O3 ->[sunlight] O2 + O}$, $\ce{O3 + Cl -> O2 + ClO}$, $\ce{ClO + O -> Cl + O2}$. Nitric oxide is also involved in the decomposition of ozone by the mechanism: $\ce{O3 ->[sunlight] O2 + O}$, $\ce{O3 + NO -> NO2 + O2}$, $\ce{NO2 + O -> NO + O2}$. Is NO a catalyst for the decomposition? Explain your answer."
+  question="Consider this scenario and answer the following question: Chlorine atoms resulting from decomposition of chlorofluoromethanes, such as CCl₂F₂, catalyze the decomposition of ozone in the atmosphere. One simplified mechanism for the decomposition is: (1) $\ce{O3 ->[sunlight] O2 + O}$; (2) $\ce{O3 + Cl -> O2 + ClO}$; (3) $\ce{ClO + O -> Cl + O2}$. Nitric oxide is also involved in the decomposition of ozone by the mechanism: (1) $\ce{O3 ->[sunlight] O2 + O}$; (2) $\ce{O3 + NO -> NO2 + O2}$; (3) $\ce{NO2 + O -> NO + O2}$. Is NO a catalyst for the decomposition?"
   answer="yes"
   hint="Recall the definition of a catalyst in the opening paragraph of the section, and follow the species through every step of the mechanism."
 >}}
@@ -339,12 +355,15 @@ yes
 no
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Consider this scenario and answer the following question: Chlorine atoms resulting from decomposition of chlorofluoromethanes, such as CCl₂F₂, catalyze the decomposition of ozone in the atmosphere. One simplified mechanism for the decomposition is: $\ce{O3 ->[sunlight] O2 + O}$, $\ce{O3 + Cl -> O2 + ClO}$, $\ce{ClO + O -> Cl + O2}$. Nitric oxide is also involved in the decomposition of ozone by the mechanism: $\ce{O3 ->[sunlight] O2 + O}$, $\ce{O3 + NO -> NO2 + O2}$, $\ce{NO2 + O -> NO + O2}$. Is NO a catalyst for the decomposition? Explain your answer." hint="Recall the definition of a catalyst in the opening paragraph of the section, and follow the species through every step of the mechanism." >}}
-NO is a catalyst for the same reason as in the item before the previous one.
+{{< selfcheck question="Consider this scenario and answer the following question: Chlorine atoms resulting from decomposition of chlorofluoromethanes, such as CCl₂F₂, catalyze the decomposition of ozone in the atmosphere. One simplified mechanism for the decomposition is: (1) $\ce{O3 ->[sunlight] O2 + O}$; (2) $\ce{O3 + Cl -> O2 + ClO}$; (3) $\ce{ClO + O -> Cl + O2}$. Nitric oxide is also involved in the decomposition of ozone by the mechanism: (1) $\ce{O3 ->[sunlight] O2 + O}$; (2) $\ce{O3 + NO -> NO2 + O2}$; (3) $\ce{NO2 + O -> NO + O2}$. Is NO a catalyst for the decomposition? Explain your answer." hint="Recall the definition of a catalyst in the opening paragraph of the section, and follow the species through every step of the mechanism." >}}
+NO is a catalyst: it reacts in the second step but is regenerated in the third step, so it is not used up.
 ===CHECKS===
-NO is a catalyst
-for the same reason as in the item before the previous one
+it reacts in the second step
+is regenerated in the third step
+it is not used up
 {{< /selfcheck >}}
+
+*Source note:* the source’s answer to this part gives its reason only by pointing to the part before; the model answer here states it.
 
 {{< textin
   question="A catalyst present in a different phase from the reactants, furnishing a surface at which a reaction can occur, is called a ________."
@@ -354,4 +373,4 @@ for the same reason as in the item before the previous one
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 12.7: Catalysis](https://openstax.org/books/chemistry-2e/pages/12-7-catalysis) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the seven figures and the six images of the worked example and the exercises re-encoded as WebP, the photograph of Mario Molina and the ozone hole marked as a photo and every other image as a diagram, the nickel-surface mechanism given an extended description, and every alt text written from the image (among other differences, the source alt of the first pair of catalyzed-or-not reaction diagrams exchanges the heights of the two panels’ second peaks; the source alt of the catalytic converter omits its label “Two-way oxidation catalyst”; and the source alts of the activation-energy exercise’s two diagrams give no scale, where the drawings mark their energy axis every 5 kJ); the label “NAPDH” in the pentose phosphate pathway figure, a misprint in the artwork, described as printed with the name NADPH beside it; the reference to an earlier section of this chapter and the reference to the previous section each followed by the section meant, each reference to another section of this book linked to that section’s page; references to numbered figures and the table replaced by describing phrases; in the Mario J. Molina box, the first of the two catalytically inactive forms of atmospheric chlorine corrected to the one NOAA and WMO name, with a Source note citing them; after the catalytic converter’s equations, a Source note that the first is for nitrogen dioxide where the sentence names nitric oxide; the footnote of the Mario J. Molina box, its source for the Nobel citation, set as a parenthetical after the quotation, its web address made a described link; the enzyme table transcribed as a Markdown table with its title as a bold line above it; the source’s equations typeset as KaTeX math and its reactions as chemical equations, the “hv” over the arrow of ozone’s formation printed as hν, the symbol of the light absorbed, and “overall Reaction” in the chlorine cycle printed as “overall reaction”; “transitions states” in the caption of the catalyzed and uncatalyzed reaction diagrams printed as “transition states”, and “homogenous” in the Summary printed as “homogeneous”; the bond in the caption of the nickel-surface mechanism that the source writes with the bare symbol written as “pi (π) bond”, σ and π written with their names in running text; the worked example set as prose, followed by its Check Your Learning as 2 fill-ins, one for the activation energy of the first step of each diagram read from the graph, a multiple-choice item for the diagram that corresponds to the catalyzed reaction, and a self-check on the second steps, each repeating the stem whole, the three graded items with a sentence or question added naming what it asks, the source’s “shown below” printed as “shown in the figure above”, the figure standing above the items, and the printed answer serving as the key rather than appearing as text; the end-of-section exercises adapted into the interactive Practice block, with the 5 exercises the source keys carried as 10 items: 2 fill-ins for the activation energies of the activation-energy exercise, read from its two diagrams, each under its own diagram; 4 multiple-choice items — one for each pair of diagrams of the catalyzed-or-not exercise, each under its own pair, its stem asking “Which of the pair of reaction diagrams in the figure above is catalyzed?” in place of the lead-in, the source’s capital letters answered with the figure’s own panel labels, and the opening sentence of the source’s answer, which answers neither pair, not carried; a yes-or-no item for the nitric oxide part of the chlorine exercise; and a choice between the two readings the diagrams-compared exercise names; and 4 self-checks carrying the source solutions to the rate-increase exercise, one phrase of it changed to the term the section teaches, with a Source note after it, to both parts of the chlorine exercise, and to the diagrams-compared exercise as model answers, with capitals and periods added and rubric checkpoints copied from them; the lead-ins of the chlorine exercise and of the activation-energy exercise restated in the singular, each activation-energy item with a sentence added after its stem naming the quantity and its unit, the chlorine exercise’s mechanisms set inline, the second part’s model answer naming the first part as “the item before the previous one”; the diagrams-compared exercise’s reference to the activation-energy exercise replaced by a describing phrase, its two diagrams standing above it; one filler text-recall item added to the group on examples of catalysis, since only the chlorine exercise stands in that group and no keyed exercise or Check Your Learning asks about a catalyst in a different phase from the reactants: a recall of that catalyst’s Key terms definition, written as a sentence; the “thorough explanation” link’s short address (openstax.org/l/16catconvert) does not land: on December 12, 2026 it redirected to chemwiki.ucdavis.edu, the retired address of the UC Davis ChemWiki, whose server did not answer within 30 seconds, and the link is kept as the source gives it; and the 4 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 12.7: Catalysis](https://openstax.org/books/chemistry-2e/pages/12-7-catalysis) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the seven figures and the six images of the worked example and the exercises re-encoded as WebP, the photograph of Mario Molina and the ozone hole marked as a photo and every other image as a diagram, the nickel-surface mechanism given an extended description, and every alt text written from the image (among other differences, the source alt of the first pair of catalyzed-or-not reaction diagrams exchanges the heights of the two panels’ second peaks; the source alt of the catalytic converter omits its label “Two-way oxidation catalyst”; and the source alts of the activation-energy exercise’s two diagrams give no scale, where the drawings mark their energy axis every 5 kJ); the label NADPH in the pentose phosphate pathway figure, whose letters the source’s artwork prints out of order, corrected in the image, and a margin added around that figure and the enzyme-model figure; the reference to an earlier section of this chapter and the reference to the previous section each followed by the section meant, each reference to another section of this book linked to that section’s page; references to numbered figures and the table replaced by describing phrases; in the Mario J. Molina box, the first of the two catalytically inactive forms of atmospheric chlorine corrected to the one NOAA and WMO name, with a Source note citing them; after the catalytic converter’s equations, a Source note that the first is for nitrogen dioxide where the sentence names nitric oxide; the footnote of the Mario J. Molina box, its source for the Nobel citation, set as a parenthetical after the quotation, its web address made a described link; the enzyme table transcribed as a Markdown table with its title as a bold line above it; the source’s equations typeset as KaTeX math and its reactions as chemical equations, the “hv” over the arrow of ozone’s formation printed as hν, the symbol of the light absorbed, and “overall Reaction” in the chlorine cycle printed as “overall reaction”; “transitions states” in the caption of the catalyzed and uncatalyzed reaction diagrams printed as “transition states”, and “homogenous” in the Summary printed as “homogeneous”; the bond in the caption of the nickel-surface mechanism that the source writes with the bare symbol written as “pi (π) bond”, σ and π written with their names in running text; the worked example set as prose, followed by its Check Your Learning as 2 fill-ins, one for the activation energy of the first step of each diagram read from the graph, a multiple-choice item for the diagram that corresponds to the catalyzed reaction, and a self-check on the second steps, each repeating the stem whole, the three graded items with a sentence or question added naming what it asks, the source’s “shown below” printed as “shown in the figure above”, the figure standing above the items, and the printed answer serving as the key rather than appearing as text; the end-of-section exercises adapted into the interactive Practice block, with the 5 exercises the source keys carried as 10 items: 2 fill-ins for the activation energies of the activation-energy exercise, read from its two diagrams, each under its own diagram; 4 multiple-choice items — one for each pair of diagrams of the catalyzed-or-not exercise, each under its own pair, its stem asking “Which of the pair of reaction diagrams in the figure above is catalyzed?” in place of the lead-in, the source’s capital letters answered with the figure’s own panel labels, and the opening sentence of the source’s answer, which answers neither pair, not carried; a yes-or-no item for the nitric oxide part of the chlorine exercise; and a choice between the two readings the diagrams-compared exercise names; and 4 self-checks carrying the source solutions to the rate-increase exercise, one phrase of it changed to the term the section teaches, with a Source note after it, to both parts of the chlorine exercise, and to the diagrams-compared exercise as model answers, with capitals and periods added and rubric checkpoints copied from them; the lead-ins of the chlorine exercise and of the activation-energy exercise restated in the singular, each activation-energy item with a sentence added after its stem naming the quantity and its unit, the chlorine exercise’s mechanisms set inline with their steps numbered, the second part’s model answer stating the reason that the source’s gives only by pointing to the first part, with a Source note after it; the diagrams-compared exercise’s reference to the activation-energy exercise replaced by a describing phrase, its two diagrams standing above it; one filler text-recall item added to the group on examples of catalysis, since only the chlorine exercise stands in that group and no keyed exercise or Check Your Learning asks about a catalyst in a different phase from the reactants: a recall of that catalyst’s Key terms definition, written as a sentence; the “thorough explanation” link’s short address (openstax.org/l/16catconvert) does not land: on December 12, 2026 it redirected to chemwiki.ucdavis.edu, the retired address of the UC Davis ChemWiki, whose server did not answer within 30 seconds, and the link is kept as the source gives it; in the Mario J. Molina box, the sentence on where Molina worked corrected, with a Source note citing MIT News, and the name of the Nobel site printed as one word; in the box on enzyme deficiency, “reduced glutathione” printed “low levels of glutathione”, since reduced glutathione is also the name of a form of it, and a missing “to” added; in the catalytic converter box, the statement that most converters are preheated by an electric heater corrected, with a Source note citing DieselNet; after the first pair of diagrams of the catalyzed-or-not exercise, a Source note on what the pair shows, its key kept; “Explain your answer.” kept in the self-checks and dropped from the two choices that share their stems, and a sentence added to the self-check on the second steps saying which question it answers; a line added above each diagram of a Check Your Learning or an exercise that says which questions use it; and the 4 exercises the source prints no answer for are omitted.</small>

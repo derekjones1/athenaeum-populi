@@ -303,7 +303,7 @@ export function gradeAnswer(exercise, written) {
     }
     return { status: 'disagrees', detail: `solver: "${written}"; key: "${exercise.params.answer}" (${verdict})${live}` };
   }
-  const verdict = checkText(written, exercise.params.answer || '', { accept: exercise.params.accept || '', form: exercise.params.answerForm });
+  const verdict = checkText(written, exercise.params.answer || '', { accept: exercise.params.accept || '', form: exercise.params.answerForm, question: exercise.params.question || '' });
   // Under a chemistry form, 'form' is the right atoms or a balanced multiple
   // written another way: the key is confirmed, as a fill-in's is.
   // …except the right atoms of a structure not written as one (a molecular

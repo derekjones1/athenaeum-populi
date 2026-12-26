@@ -150,3 +150,13 @@ test('the book\'s other math options are named as before', () => {
   assert.equal(speakableMathText('$\\Delta H_\\text{vaporization}$', spoken), '<\\Delta H_\\text{vaporization}>');
   assert.equal(speakableMathText('$b$', spoken), '<b>');
 });
+
+test('a cell schematic is spelled with its bars, its molarity letter, and its decimal points', () => {
+  const schematic = String.raw`Find the potential: $\ce{Cd(s) \mid\ Cd^2+(aq, 0.10\ \mathit{M}) \parallel\ Ni^2+(aq, 0.50\ \mathit{M}) \mid\ Ni(s)}$.`;
+  const label = speakableMathText(schematic, (tex) => tex);
+  assert.ok(!label.includes('\\'), label);
+  assert.ok(label.includes('0.10 M'), label);
+  assert.ok(label.includes('‖') && label.includes('|'), label);
+  // A hydrate's dot is still raised.
+  assert.ok(speakableMathText(String.raw`$\ce{CuSO4.5H2O}$`, (tex) => tex).includes('CuSO₄·5H₂O'));
+});

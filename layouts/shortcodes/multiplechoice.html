@@ -54,10 +54,10 @@
 {{- end -}}
 {{- /* The question names the option group, so a screen-reader user browsing
      738 widgets hears WHICH question a group belongs to instead of the old
-     generic "Answer choices". Interim name = question minus `$` delimiters
-     (raw TeX possible); the component swaps in MathLive's spoken form at
+     generic "Answer choices". Interim name = the question in plain characters
+     (`_partials/math-plain.html`); the component swaps in MathLive's spoken form at
      runtime, exactly like the option labels. */ -}}
-{{- $qplain := replaceRE `\$` "" ($question | markdownify | plainify) -}}
+{{- $qplain := partial "math-plain.html" $question -}}
 <multiple-choice data-mode="{{ $mode }}" data-question="{{ $question }}"
   {{- if eq $mode "graph" }} data-answer-index="{{ .Get "answerIndex" }}"{{ else }} data-answer="{{ .Get "answer" }}"{{ end }}>
   <div class="ap-mc">
@@ -124,7 +124,7 @@
           {{- if not (findRE `^\$[^$]*\\frac[^$]*\$$` . 1) -}}{{- $formulaChoice = false -}}{{- end -}}
         {{- end -}}
         {{- range $opts -}}
-          {{- $optionLabel := replace ((. | markdownify | plainify) | string) "$" "" -}}
+          {{- $optionLabel := partial "math-plain.html" . -}}
           {{- $shown := . -}}
           {{- if $formulaChoice -}}{{- $shown = printf "$\\displaystyle %s" (strings.TrimPrefix "$" .) -}}{{- end -}}
           <button type="button" disabled class="ap-mc-option{{ if $formulaChoice }} ap-mc-option-formula{{ end }}" data-value="{{ . }}" aria-label="Answer choice: {{ $optionLabel }}">{{ partial "mathtext" $shown }}</button>

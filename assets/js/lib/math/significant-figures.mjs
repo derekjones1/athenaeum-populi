@@ -267,6 +267,14 @@ export function orderOfMagnitude({ negative, mantissa, exponent }) {
  * figures written ONE figure short and within two units of what the key
  * rounds to there: the answer a table of coarser values gives.
  *
+ * `reason: 'tie'` (Chemistry review #83, #207, #355, #430, December 24, 2026)
+ * marks a response that shows more figures than asked and ends in a 5 exactly
+ * halfway between two roundings, of which half up is outside the allowance:
+ * `85.65` for 85.6 was told "now round it", and 85.7 was then wrong; `175` for
+ * 170 (174.94) was told it had rounded partway. It is `form` where half to
+ * even reaches the key and `incorrect`, as before, where only cutting down
+ * does; no verdict moves, and the caller says to carry one more digit.
+ *
  * A key that does not itself show `figures` significant figures is an
  * authoring error, reported as `form` against itself by the caller's
  * self-grade — this function assumes nothing about it beyond a nonzero value.
@@ -301,7 +309,7 @@ export function compareMeasured(response, key, spec) {
   if (compared.verdict !== 'incorrect' || compared.reason || response.mantissa === 0n || key.mantissa === 0n) return compared;
   const right = (numeral) => {
     const verdict = atPrecision(numeral, key, spec);
-    return verdict.verdict === 'correct' || (verdict.verdict === 'form' && verdict.reason === 'too-many');
+    return verdict.verdict === 'correct' || (verdict.verdict === 'form' && (verdict.reason === 'too-many' || verdict.reason === 'tie'));
   };
   const flipped = { ...response, negative: !response.negative };
   if (right(flipped)) return { verdict: 'incorrect', reason: 'sign' };
@@ -360,6 +368,15 @@ function roundingsAtPlace(key, place) {
   return [at(quotient + (remainder * 2n > unit ? 1n : 0n))];
 }
 
+/** A tie between the roundings [half up, half to even]: see `reason: 'tie'` above. */
+function tied(response, place, [halfUp, halfEven], near) {
+  if (response.exponent >= place || near(halfUp)) return null;
+  const unit = pow10(place - response.exponent);
+  if ((response.mantissa % unit) * 2n !== unit) return null;
+  if (near(halfEven)) return { verdict: 'form', reason: 'tie' };
+  return near({ ...response, mantissa: response.mantissa / unit, exponent: place }) ? { verdict: 'incorrect', reason: 'tie' } : null;
+}
+
 const equalValue = (a, b) => within(a, b, 0, Math.min(a.exponent, b.exponent));
 
 /**
@@ -393,7 +410,7 @@ function compareAtPlaces(response, key, { places, lastDigit = 0 }) {
   if (shown === places) return near(response) ? { verdict: 'correct' } : miss([response]);
   if (shown > places) {
     const rounded = rules.map((halfEven) => roundToPlace(response, place, { halfEven }));
-    return rounded.some(near) ? { verdict: 'form', reason: 'too-many' } : miss(rounded);
+    return tied(response, place, rounded, near) ?? (rounded.some(near) ? { verdict: 'form', reason: 'too-many' } : miss(rounded));
   }
   const roundsTo = () => roundingsAtPlace(key, -shown).some((rounded) => equalValue(response, rounded));
   if ((shown === places - 1 || (shown >= 2 && shown <= places - 2)) && roundsTo()) return { verdict: 'form', reason: 'too-few' };
@@ -428,7 +445,11 @@ function compareAtKeyPrecision(response, key, { figures, lastDigit = 0, drawn = 
   const near = (numeral) => within(numeral, key, lastDigit, place);
   // Just outside it: see nearUnits. Only ever asked of a response that
   // `near` has already refused.
-  const close = (numeral) => within(numeral, key, lastDigit + nearUnits(figures), place);
+  // Five figures from looked-up atomic masses: a table of four-figure values
+  // lands several units off (56.104 for 56.108, 256.56 for 256.48; Chemistry
+  // review #46), so the zone there is ten units.
+  const zone = figures >= 5 && lastDigit >= 1 ? 10 : lastDigit + nearUnits(figures);
+  const close = (numeral) => within(numeral, key, zone, place);
   const miss = (numerals) => (numerals.some(close) ? { verdict: 'incorrect', reason: 'near' } : { verdict: 'incorrect' });
 
   // Written to the key's count of figures — or to the key's own last decimal
@@ -439,7 +460,8 @@ function compareAtKeyPrecision(response, key, { figures, lastDigit = 0, drawn = 
   if (rightCount && near(response)) return { verdict: 'correct' };
   if (response.sigMin > figures) {
     const rounded = rules.map((halfEven) => ({ ...response, ...roundToFigures(response, figures, { halfEven }) }));
-    return rounded.some(near) ? { verdict: 'form', reason: 'too-many' } : miss(rounded);
+    const cut = response.exponent + digitCount(response.mantissa) - figures;
+    return tied(response, cut, rounded, near) ?? (rounded.some(near) ? { verdict: 'form', reason: 'too-many' } : miss(rounded));
   }
   // Fewer figures than asked: the response must EQUAL the key rounded to the
   // response's own count of figures. Where the digits dropped from the key are

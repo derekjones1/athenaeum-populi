@@ -706,6 +706,15 @@ test('the chemistry subject playbook states the rules its engine enforces', asyn
     ...['H+ -> H+', 'H3O+ -> H3O+', 'H3O+ -> H2O + H+'].map((shown) => ({ shown, key: 'H₂O(l) + H⁺(aq) ⟶ H₃O⁺(aq)', form: 'equation', status: 'incorrect' })),
     ...['NH3 + H+ <=> NH4+', 'NH3 + H2O -> NH4+ + OH-', 'NH3 + H3O+ -> NH4+ + H2O'].map((shown) => ({ shown, key: AMMONIA_BASE, accept: AMMONIA_BASE_ACCEPT, form: 'equation', status: 'correct' })),
     { shown: 'NH3 + H+ <=> NH4+', typed: 'NH3 + HCl -> NH4+ + Cl-', key: AMMONIA_BASE, accept: AMMONIA_BASE_ACCEPT, form: 'equation', status: 'incorrect', aside: true },
+    // The outside review's shapes (December 24, 2026): a charge in parentheses,
+    // a structure typed for a molecular formula, plus signs without spaces.
+    { shown: 'Tc(2+)', key: 'Tc²⁺', form: 'formula', status: 'correct' },
+    { shown: '57Co(3+)', key: '⁵⁷Co³⁺', form: 'formula', status: 'correct' },
+    { shown: '127I(-)', key: '¹²⁷I⁻', form: 'formula', status: 'correct' },
+    { shown: 'CH3CH2CH=CHCH3', key: 'C₅H₁₀', form: 'formula', status: 'form' },
+    { shown: 'HOO-', key: 'HO₂⁻', form: 'formula', status: 'form' },
+    { shown: 'H2NNH2', key: 'H₄N₂', form: 'formula', status: 'form' },
+    { shown: '3Cd(s)+2Al^3+(aq)->3Cd^2+(aq)+2Al(s)', key: '3Cd(s) + 2Al³⁺(aq) ⟶ 3Cd²⁺(aq) + 2Al(s)', form: 'equation', status: 'correct' },
   ];
   // The table, row by row: the backticked responses of its Typed cell (not
   // "for `NaCl`", which names a key, nor `=` or `→`, which name an arrow).

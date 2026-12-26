@@ -158,6 +158,9 @@ function prepare(raw) {
     .replace(/(?<![\d/.])(\d+)\s+(\d+)\s*\/\s*(\d+)/g, (_, whole, top, bottom) => `${Number(whole) * Number(bottom) + Number(top)}/${bottom}`)
     // A charge typed in parentheses after the caret: Fe^(3+), NO3^(-).
     .replace(/\^\(\s*(\d*)\s*([+-])\s*(\d*)\s*\)/g, '^$1$2$3')
+    // …and with no caret, straight after the symbol: Tc(2+), 127I(-). It was
+    // told to fix capitals that were right (review #34, #139, December 24, 2026).
+    .replace(/(?<=[A-Za-z0-9)\]]\s*)\(\s*(?:(\d*)\s*([+-])|([+-])\s*(\d+))\s*\)/g, (_, size, sign, first, after) => `^${size ?? after}${sign ?? first}`)
     // Heat over the arrow is a condition, not a species.
     .replace(/(->|→|⟶)\s*Δ|Δ\s*(->|→|⟶)/g, '$1$2')
     .replace(/[·•∙⋅*]/g, '·');
@@ -409,6 +412,16 @@ export function prettySpecies(species) {
 const flatLetters = (text) => prepare(text).replace(/[\s_^()[\]·.]/g, '').toLowerCase();
 
 // Names no formula and no factor (November 14, 2026; until then a bare "Not quite").
+// A condensed structure typed where the key names each element once
+// ("CH3CH2CH=CHCH3" for C₅H₁₀, "HOO-" for HO₂⁻): "its usual order and
+// grouping" did not say what to change (review #357, #587, December 24, 2026).
+export const EACH_SYMBOL_ONCE = 'That has the right atoms — now write each element’s symbol once, followed by the number of its atoms.';
+const ATOMS_FORM = 'That has the right atoms — now write the formula in its usual order and grouping.';
+/** Whether a formula's text names some element more than once. */
+const repeatsAnElement = (text) => {
+  const symbols = String(text).match(/[A-Z][a-z]?/g) ?? [];
+  return new Set(symbols).size !== symbols.length;
+};
 export const MULTIPLIED_FORMULA = 'That has the right elements in the right ratio, with every count multiplied up. Write the formula with the smallest whole numbers of atoms in that ratio.';
 
 /** @returns {{ status: 'empty'|'correct'|'form'|'incorrect', message?: string }} */
@@ -540,6 +553,15 @@ export function checkFormula(input, answer, { accept = '' } = {}) {
   const bothNumbers = keyReadings.some((key) => key.mass !== null && key.atomic !== null);
   const readings = readSpecies(input, { ligands: abbreviated });
   if (!readings.length) {
+    // Bonds drawn: a structure, not a formula, and read as one.
+    if (/[=#≡]/.test(String(input))) {
+      const structure = readCondensed(input);
+      if (structure.status === 'read' || structure.status === 'ambiguous') {
+        const right = keyReadings.find((key) => !key.charge && key.mass === null && compositionOf(key.atoms) === compositionOf(structure.atoms));
+        if (!right) return { status: 'incorrect' };
+        return { status: 'form', message: repeatsAnElement(right.canon) ? ATOMS_FORM : EACH_SYMBOL_ONCE };
+      }
+    }
     if (keys.some((member) => flatLetters(member) === flatLetters(input))) {
       return { status: 'form', message: abbreviated ? LIGAND_CAPITALS_MESSAGE : 'Those are the right letters — now fix the capitals: an element’s symbol is one capital letter, or a capital and a small letter.' };
     }
@@ -598,7 +620,9 @@ export function checkFormula(input, answer, { accept = '' } = {}) {
         return { status: 'form', message: LIGAND_ABBREVIATION_MESSAGE };
       }
     }
-    return { status: 'form', message: 'That has the right atoms — now write the formula in its usual order and grouping.' };
+    const once = !bracketed.length && repeatsAnElement(input)
+      && keyReadings.some((key) => compositionKey(key) === compositionKey(readings.find((reading) => compositionKey(key) === compositionKey(reading)) ?? { atoms: {} }) && !repeatsAnElement(key.canon));
+    return { status: 'form', message: once ? EACH_SYMBOL_ONCE : ATOMS_FORM };
   }
   // The right atoms without what the key's symbol carries beside them — an
   // ion typed without its charge, a nuclide typed without its mass number.
@@ -646,13 +670,18 @@ function sideSplits(side) {
   // No spaces typed: a plus followed by the start of a species separates,
   // unless the next character is another plus (then it is a charge).
   const compact = side.replace(/\s+/g, '');
-  if (spaced.length === 1 && compact.includes('+')) {
+  // Tried beside a split at spaced signs too: "8H+(aq)+5e-" after a spaced one.
+  if (compact.includes('+')) {
     const parts = [];
     let current = '';
     for (let i = 0; i < compact.length; i += 1) {
       const c = compact[i];
       const next = compact[i + 1] ?? '';
-      if (c === '+' && current && /[\dA-Z([e]/.test(next) && !/^\d*$/.test(compact.slice(i + 1))) {
+      if (c === '+' && current && /[\dA-Z([e]/.test(next) && !/^\d*$/.test(compact.slice(i + 1))
+        // A state symbol follows a charge, never a plus between substances:
+        // "2Al^3+(aq)" (review #469, December 24, 2026: a right equation typed
+        // without spaces was "not an equation" wherever it held a dissolved cation).
+        && !/^\((?:s|l|g|aq)[,)]/i.test(compact.slice(i + 1))) {
         parts.push(current);
         current = '';
       } else {
@@ -660,7 +689,7 @@ function sideSplits(side) {
       }
     }
     parts.push(current);
-    if (parts.length > 1) splits.push(parts);
+    if (parts.length > spaced.length) splits.push(parts);
   }
   return splits;
 }
@@ -1873,34 +1902,73 @@ function waterForm(equation) {
 }
 
 /**
- * Whether `member` is the key with one or more substances written as another
- * formula (December 1, 2026: 15.2's boric acid, `B(OH)₃` for `H₃BO₃` and
- * `B(OH)₄⁻` for `H₄BO₄⁻`): the same arrow, and on each side every species
- * paired one to one with a key species of the same atoms, charge,
- * coefficient, and state — at least one of them under another writing. That
- * the module prints the other formula is the checker's to read; an isomer
- * the module never prints passes here.
+ * Whether `member` is the key's own reaction written another way: on each
+ * side every species paired one to one with a key species of the same atoms,
+ * charge, and coefficient. What may differ is the arrow, the states, and the
+ * formula a substance is written with (December 1, 2026: 15.2's boric acid,
+ * `B(OH)₃` for `H₃BO₃`), one of them or several together: until December 24,
+ * 2026 a member could change only one, so `B(OH)₃ + H₂O ⇌ B(OH)₄⁻ + H⁺` was
+ * refused, and never the states, so a stem that gives none held its learner
+ * to the key's (review #75, #78, #105, #360, #421, #531). That the other
+ * formula or state is true is the checker's to read; an isomer the module
+ * never prints passes here.
  */
-function formulaRewriting(key, member) {
-  if (key.equilibrium !== member.equilibrium) return false;
+function sameReaction(key, member) {
   const [k, m] = [key, member].map((equation) => asTyped(equation).sides.map((side) => side.map(([species]) => species)));
-  let rewritten = false;
   for (const i of [0, 1]) {
     if (k[i].length !== m[i].length) return false;
     const left = [...m[i]];
     for (const species of k[i]) {
-      const same = (other) => other.coef === species.coef && (other.state ?? null) === (species.state ?? null) && (other.allotrope ?? null) === (species.allotrope ?? null)
+      const same = (other) => other.coef === species.coef
         && sameTotals(sideTotals([[{ ...species, coef: 1 }]]), sideTotals([[{ ...other, coef: 1 }]]));
       let at = left.findIndex((other) => other.canon === species.canon && same(other));
       if (at < 0) {
         at = left.findIndex(same);
         if (at < 0) return false;
-        rewritten = true;
       }
       left.splice(at, 1);
     }
   }
-  return rewritten;
+  return true;
+}
+
+/**
+ * Whether `member` is a key that already shows ions, with the same dissolved
+ * substances split into ions or left whole otherwise — `2H⁺ + 2Cl⁻` for
+ * `2HCl(aq)` beside a product written as ions (15.1, review #370). Nothing is
+ * cancelled, so a net ionic equation is not one; and a molecular key takes no
+ * such member (its ionic writing is told its form: MOLECULAR_FORM).
+ */
+function sameDissolved(key, member) {
+  if (key.equilibrium !== member.equilibrium) return false;
+  if (!key.sides.flat().some(([species]) => species.charge && species.canon !== ELECTRON)) return false;
+  const [k, m] = [key, member].map((equation) => equation.sides.map((side, i) => {
+    const held = new Map();
+    for (const [species] of side) {
+      const ions = ionsOf(species, i === 0)?.map(([n, ion]) => [n, ion]) ?? [[1, species.canon]];
+      for (const [n, id] of ions) held.set(id, (held.get(id) || 0) + n * species.coef);
+    }
+    return [...held].map(([id, n]) => `${n}${id}`).sort().join(' + ');
+  }));
+  return k[0] === m[0] && k[1] === m[1];
+}
+
+/**
+ * Whether `member` is the key with one ion of its products carried by one
+ * more molecule of a neutral reactant — `2HF + BF₃ ⟶ H₂F⁺ + BF₄⁻` beside
+ * `HF + BF₃ ⟶ H⁺ + BF₄⁻`, `HF₂⁻` for `F⁻` (15.2, review #422) — as H₃O⁺
+ * stands for H⁺ in water.
+ */
+function solvatedIon(key, member) {
+  const [k, m] = [key, member].map((equation) => asTyped(equation).sides.map((side) => side.map(([species]) => species)));
+  if (key.equilibrium !== member.equilibrium || k[0].length !== m[0].length || k[1].length !== m[1].length) return false;
+  const others = (list, out) => list.filter((species) => species !== out).map((species) => `${species.coef}${species.canon}`).sort().join(' + ');
+  return k[0].some((carrier) => {
+    const more = m[0].find((species) => species.canon === carrier.canon);
+    if (carrier.charge || !more || more.coef !== carrier.coef + 1 || others(k[0], carrier) !== others(m[0], more)) return false;
+    return k[1].some((ion) => ion.charge && ion.coef === 1 && m[1].some((held) => held.coef === 1 && others(k[1], ion) === others(m[1], held)
+      && sameTotals(sideTotals([[held]]), sideTotals([[ion], [{ ...carrier, coef: 1 }]]))));
+  });
 }
 
 /** Whether one equation is the H⁺ form and the other the water form of one proton transfer, under either arrow. */
@@ -1909,14 +1977,14 @@ function protonPair(a, b) {
   return pair(protonForm(a), waterForm(b)) || pair(protonForm(b), waterForm(a));
 }
 
-export const EQUATION_ACCEPT_KINDS = 'an equation\'s accept member is only one of three things: the key under the other arrow (the same species, coefficients, and states with ⟶ for ⇌, or the reverse), the water form of a proton taken from H⁺ or the H⁺ form of one taken from water (X + H⁺ ⟶ Y beside X + H₂O ⟶ Y + OH⁻, under either arrow; with X = H₂O, 2H₂O ⟶ H₃O⁺ + OH⁻), or the key with a substance written as another formula the module prints for it (B(OH)₃ for H₃BO₃: the same atoms and charge, coefficient, and state, under the key\'s arrow)';
+export const EQUATION_ACCEPT_KINDS = 'an equation\'s accept member is only one of these: the key\'s own reaction under the other arrow, with other states, or with a substance written as another formula the module prints for it (B(OH)₃ for H₃BO₃), one or several of these together; the water form of a proton taken from H⁺ or the H⁺ form of one taken from water (X + H⁺ ⟶ Y beside X + H₂O ⟶ Y + OH⁻, under either arrow; with X = H₂O, 2H₂O ⟶ H₃O⁺ + OH⁻); beside a key that shows ions, the same dissolved substances written as their ions or whole (2H⁺ + 2Cl⁻ for 2HCl); or an ion of the products carried by one more molecule of a reactant (H₂F⁺ for H⁺ in liquid HF)';
 
 /**
  * Why `member` cannot be an `accept` member of the equation key `answer`, or
  * null (the narrow ruling, November 30, 2026). The key's own rules apply to
  * the member as written, and it is written in the book's print, as the field
  * prints it back; it is not the same species on both sides, not already
- * graded correct against the key, and it is one of the three kinds
+ * graded correct against the key, and it is one of the kinds listed
  * (EQUATION_ACCEPT_KINDS). Another partner (`NH₃ + HCl ⟶ NH₄⁺ + Cl⁻` for
  * `NH₃ + H⁺ ⟶ NH₄⁺`) is another reaction, refused.
  */
@@ -1929,10 +1997,8 @@ function equationAcceptProblem(member, answer, written) {
   if (sameBothSides(asTyped(equation))) return `the accept member ${JSON.stringify(member)} has the same species and coefficients on both sides`;
   if (checkEquation(member, answer).status === 'correct') return `the accept member ${JSON.stringify(member)} is already graded correct against the key — H⁺ and H₃O⁺, species order, and state symbols are already free`;
   const key = readEquation(answer)[0];
-  const flipped = (text) => text.replace(/ <=> | -> /, (arrow) => (arrow === ' -> ' ? ' <=> ' : ' -> '));
-  if (statedCanon(equation) === flipped(statedCanon(key))) return null;
-  if (protonPair(key, equation)) return null;
-  if (formulaRewriting(key, equation)) return null;
+  if (sameReaction(key, equation) || protonPair(key, equation)) return null;
+  if (sameDissolved(key, equation) || solvatedIon(key, equation)) return null;
   return `${EQUATION_ACCEPT_KINDS}; ${JSON.stringify(member)} is none of them`;
 }
 

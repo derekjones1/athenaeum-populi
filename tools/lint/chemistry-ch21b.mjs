@@ -120,7 +120,8 @@ export function appendixMRows(page = null) {
     const cells = raw.trim().replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim());
     const nuclide = nuclidesOf(cells[0])[0];
     if (!nuclide || cells.length < 2) return;
-    const m = new RegExp(`^${ROW_VALUE}$`).exec(asPrinted(cells[1]).trim());
+    // "> 5 × 10¹⁶ y", a lower limit (cerium-142): read as the number printed.
+    const m = new RegExp(`^(?:>\\s*)?${ROW_VALUE}$`).exec(asPrinted(cells[1]).trim());
     if (!m) return;
     const read = readValue(m);
     rows.set(`${nuclide.mass}${nuclide.symbol}`, { ...read, printed: asPrinted(cells[1]).trim(), line: i + 1 });

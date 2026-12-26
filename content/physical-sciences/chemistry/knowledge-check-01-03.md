@@ -17,8 +17,8 @@ weight: 4
   below, and a few of the others, re-asks a worked example from these
   chapters and is graded against the answer that example reaches on its
   section page; work each one without looking back at its solution. The rest were written from the
-  chapters’ own text. No question repeats a question from the section
-  pages. There are no hints: this is a self-test. Questions
+  chapters’ own text. No question repeats a Check Your Learning or practice
+  question from the section pages. There are no hints: this is a self-test. Questions
   are grouped by the section they come from, so a miss points you to exactly
   one section to review.
 {{< /callout >}}
@@ -144,7 +144,7 @@ neither accurate nor precise
 ### 1.6 Mathematical Treatment of Measurement Results
 
 {{< fillin
-  question="The mass of a competition frisbee is 125 g. Convert its mass to ounces using the unit conversion factor derived from the relationship 1 oz = 28.349 g."
+  question="A frisbee has a mass of 125 g. Convert its mass to ounces using the unit conversion factor derived from the relationship 1 oz = 28.350 g."
   answer="4.41"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$4.41\ \text{oz}$"
@@ -207,6 +207,7 @@ Nagaoka
 {{< textin
   question="Hydrogen-2, symbolized ²H, is also called by which name? Enter the isotope’s name."
   answer="deuterium"
+  accept="heavy hydrogen"
 >}}
 
 {{< selfcheck question="Why is the atomic mass of a single atom approximately equal to its mass number, and why are the average masses of atoms of most elements not whole numbers?" >}}
@@ -247,6 +248,7 @@ spatial isomers
 {{< textin
   question="Atoms of the following element are essential for life. Give the group name for the following element: chlorine."
   answer="halogen"
+  accept="halogen group|halogen family|fluorine group|fluorine family"
 >}}
 
 {{< multiplechoice
@@ -403,6 +405,8 @@ mass-volume percentage
   answerDisplay="$0.015\ \text{ppm}$"
 >}}
 
+*Source note:* an EPA rule published October 30, 2024, lowers this action level to 10 ppb, with water systems to comply by November 1, 2027 ([Federal Register](https://www.govinfo.gov/content/pkg/FR-2024-10-30/html/2024-23549.htm)). The question keeps the source’s 15 ppb.
+
 ---
 
-<small>This knowledge check is written for Chapters 1–3 of [Chemistry 2e](https://openstax.org/books/chemistry-2e/pages/1-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: every fill-in and every formula question, and the multiple-choice and name questions that give a worked example’s own data, re-ask the question of a worked example of the named section and are graded against the answer its solution reaches — the answer the source’s solution prints, or, where that answer depends on an atomic mass, the answer the section page works from this book’s periodic table (Appendix A, IUPAC’s abridged standard atomic weights) — with a sentence added where the question leaves open which quantity to enter or in what unit, a lettered example asked as one of its parts with its lead-in restated in the singular, an example that asks for more than one thing asked for one of them, and a parenthetical pointer to a photograph or a table dropped; every other question is locally written from the pinned text of the chapters’ own modules — their key terms, summaries, and body passages — and none is transcribed from the book’s exercise sets, which the section pages already carry; no question carries a hint, and every self-check carries a rubric that decomposes a model answer made of the module’s own sentences.</small>
+<small>This knowledge check is written for Chapters 1–3 of [Chemistry 2e](https://openstax.org/books/chemistry-2e/pages/1-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: every fill-in and every formula question, and the multiple-choice and name questions that give a worked example’s own data, re-ask the question of a worked example of the named section and are graded against the answer its solution reaches — the answer the source’s solution prints, or, where that answer depends on an atomic mass, the answer the section page works from this book’s periodic table (Appendix A, IUPAC’s abridged standard atomic weights) — with a sentence added where the question leaves open which quantity to enter or in what unit, a lettered example asked as one of its parts with its lead-in restated in the singular, an example that asks for more than one thing asked for one of them, and a parenthetical pointer to a photograph or a table dropped; every other question is locally written from the pinned text of the chapters’ own modules — their key terms, summaries, and body passages — and none is transcribed from the book’s exercise sets, which the section pages already carry; a Source note after the lead question gives the EPA’s lower action level; the frisbee question’s ounce written 28.350 g, as Section 1.6 corrects it; no question carries a hint, and every self-check carries a rubric that decomposes a model answer made of the module’s own sentences.</small>

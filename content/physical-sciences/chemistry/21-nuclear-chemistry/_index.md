@@ -16,7 +16,7 @@ structure, the numbers of protons and neutrons within the nuclei of the atoms
 involved, remains unchanged during chemical reactions.
 
 This chapter will introduce the topic of nuclear chemistry, which began with
-the discovery of radioactivity in 1896 by French physicist Antoine Becquerel
+the discovery of radioactivity in 1896 by French physicist Henri Becquerel
 and has become increasingly important during the twentieth and twenty-first
 centuries, providing the basis for various technologies related to energy,
 medicine, geology, and many other areas.
@@ -32,4 +32,4 @@ medicine, geology, and many other areas.
 
 ---
 
-<small>This chapter is adapted from [Chemistry 2e, Chapter 21: Nuclear Chemistry](https://openstax.org/books/chemistry-2e/pages/21-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Each section page records its own changes from the source. Changes: the image is the source’s, re-encoded for the web with its alt text rewritten to describe what the image shows, the source’s counting four sets of pictures where the image has three; the source’s chapter outline is rendered here as the list of sections.</small>
+<small>This chapter is adapted from [Chemistry 2e, Chapter 21: Nuclear Chemistry](https://openstax.org/books/chemistry-2e/pages/21-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Each section page records its own changes from the source. Changes: the image is the source’s, re-encoded for the web with its alt text rewritten to describe what the image shows, the source’s counting four sets of pictures where the image has three; the physicist who discovered radioactivity given the name he is known by, Henri Becquerel, where the source prints “Antoine Becquerel”; the source’s chapter outline is rendered here as the list of sections.</small>

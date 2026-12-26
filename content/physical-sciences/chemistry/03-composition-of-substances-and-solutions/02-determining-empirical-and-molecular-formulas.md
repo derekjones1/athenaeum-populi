@@ -87,20 +87,20 @@ This same approach may be taken considering a pair of molecules, a dozen molecul
 **Solution.** To calculate the percent composition, the masses of C, H, and O in a known mass of C₉H₈O₄ are needed. It is convenient to consider 1 mol of C₉H₈O₄ and use its molar mass (180.159 g/mol, determined from the chemical formula) to calculate the percentages of each of its elements:
 
 $$\begin{aligned}
-\%\ \text{C} &= \frac{9\ \text{mol C} \times \text{molar mass C}}{\text{molar mass}\ \ce{C9H8O4}} \times 100 \\[6pt]
-&= \frac{9 \times 12.011\ \text{g/mol}}{180.159\ \text{g/mol}} \times 100 = \frac{108.099\ \text{g/mol}}{180.159\ \text{g/mol}} \times 100 \\
-\%\ \text{C} &= 60.00\%\ \text{C}
+\%\ \text{C} &= \frac{9\ \text{mol C} \times \text{molar mass C}}{\text{molar mass}\ \ce{C9H8O4}} \times 100\% \\[6pt]
+&= \frac{9 \times 12.011\ \text{g/mol}}{180.159\ \text{g/mol}} \times 100\% = \frac{108.099\ \text{g/mol}}{180.159\ \text{g/mol}} \times 100\% \\
+\%\ \text{C} &= 60.00\%
 \end{aligned}$$
 
 $$\begin{aligned}
-\%\ \text{H} &= \frac{8\ \text{mol H} \times \text{molar mass H}}{\text{molar mass}\ \ce{C9H8O4}} \times 100 \\[6pt]
-&= \frac{8 \times 1.0080\ \text{g/mol}}{180.159\ \text{g/mol}} \times 100 = \frac{8.0640\ \text{g/mol}}{180.159\ \text{g/mol}} \times 100 \\
-\%\ \text{H} &= 4.476\%\ \text{H}
+\%\ \text{H} &= \frac{8\ \text{mol H} \times \text{molar mass H}}{\text{molar mass}\ \ce{C9H8O4}} \times 100\% \\[6pt]
+&= \frac{8 \times 1.0080\ \text{g/mol}}{180.159\ \text{g/mol}} \times 100\% = \frac{8.0640\ \text{g/mol}}{180.159\ \text{g/mol}} \times 100\% \\
+\%\ \text{H} &= 4.476\%
 \end{aligned}$$
 
 $$\begin{aligned}
-\%\ \text{O} &= \frac{4\ \text{mol O} \times \text{molar mass O}}{\text{molar mass}\ \ce{C9H8O4}} \times 100 \\[6pt]
-&= \frac{4 \times 15.999\ \text{g/mol}}{180.159\ \text{g/mol}} \times 100 = \frac{63.996\ \text{g/mol}}{180.159\ \text{g/mol}} \times 100 \\
+\%\ \text{O} &= \frac{4\ \text{mol O} \times \text{molar mass O}}{\text{molar mass}\ \ce{C9H8O4}} \times 100\% \\[6pt]
+&= \frac{4 \times 15.999\ \text{g/mol}}{180.159\ \text{g/mol}} \times 100\% = \frac{63.996\ \text{g/mol}}{180.159\ \text{g/mol}} \times 100\% \\
 \%\ \text{O} &= 35.52\%
 \end{aligned}$$
 
@@ -125,7 +125,7 @@ $$\begin{aligned}
 
 Thus, this compound may be represented by the formula $\ce{C_{0.142}H_{0.285}}$. Per convention, formulas contain whole-number subscripts, which can be achieved by dividing each subscript by the smaller subscript:
 
-$$\ce{C_{$\frac{0.142}{0.142}$}H_{$\frac{0.285}{0.142}$}}\ \text{or}\ \ce{CH2}$$
+$$\ce{C_{0.142/0.142}H_{0.285/0.142}}\ \text{or}\ \ce{CH2}$$
 
 (Recall that subscripts of “1” are not written but rather assumed if no other number is present.)
 
@@ -135,7 +135,7 @@ The empirical formula for this compound is thus CH₂. This may or may not be th
 
 Consider as another example a sample of compound determined to contain 5.31 g Cl and 8.40 g O. Following the same approach yields a tentative empirical formula of:
 
-$$\ce{Cl_{0.150}O_{0.525}} = \ce{Cl_{$\frac{0.150}{0.150}$}O_{$\frac{0.525}{0.150}$}} = \ce{ClO_{3.5}}$$
+$$\ce{Cl_{0.150}O_{0.525}} = \ce{Cl_{0.150/0.150}O_{0.525/0.150}} = \ce{ClO_{3.5}}$$
 
 In this case, dividing by the smallest subscript still leaves us with a decimal subscript in the empirical formula. To convert this into a whole number, multiply each of the subscripts by two, retaining the same atom ratio and yielding Cl₂O₇ as the final empirical formula.
 
@@ -143,7 +143,7 @@ In summary, empirical formulas are derived from experimentally measured element 
 
 1. Deriving the number of moles of each element from its mass
 2. Dividing each element’s molar amount by the smallest molar amount to yield subscripts for a tentative empirical formula
-3. Multiplying all coefficients by an integer, if necessary, to ensure that the smallest whole-number ratio of subscripts is obtained
+3. Multiplying all subscripts by an integer, if necessary, to ensure that the smallest whole-number ratio of subscripts is obtained
 
 The figure below outlines this procedure in flow chart fashion for a substance containing elements A and X.
 
@@ -216,7 +216,7 @@ $$\begin{aligned}
 72.71\ \text{g O}\left(\frac{\text{mol O}}{15.999\ \text{g}}\right) &= 4.545\ \text{mol O}
 \end{aligned}$$
 
-Coefficients for the tentative empirical formula are derived by dividing each molar amount by the lesser of the two:
+Subscripts for the tentative empirical formula are derived by dividing each molar amount by the lesser of the two:
 
 $$\begin{aligned}
 \frac{2.272\ \text{mol C}}{2.272} &= 1 \\[6pt]
@@ -241,7 +241,7 @@ Recall that empirical formulas are symbols representing the *relative* numbers o
 Molecular formulas are derived by comparing the compound’s molecular or molar mass to its **empirical formula mass**. As the name suggests, an empirical formula mass is the sum of the average atomic masses of all the atoms represented in an empirical formula. If the molecular (or molar) mass of the substance is known, it may be divided by the empirical formula mass to yield the number of empirical formula units per molecule ($n$):
 
 $$\begin{aligned}
-&\frac{\text{molecular or molar mass}\ \left(\text{amu or}\ \frac{\text{g}}{\text{mol}}\right)}{\text{empirical formula mass}\ \left(\text{amu or}\ \frac{\text{g}}{\text{mol}}\right)} \\
+&\frac{\text{molecular or molar mass}\ (\text{amu or g/mol})}{\text{empirical formula mass}\ (\text{amu or g/mol})} \\
 &\qquad = n\ \text{formula units/molecule}
 \end{aligned}$$
 
@@ -251,7 +251,7 @@ $$(\text{A}_x\text{B}_y)_n = \text{A}_{nx}\text{B}_{ny}$$
 
 For example, consider a covalent compound whose empirical formula is determined to be CH₂O. The empirical formula mass for this compound is approximately 30 amu (the sum of 12 amu for one C atom, 2 amu for two H atoms, and 16 amu for one O atom). If the compound’s molecular mass is determined to be 180 amu, this indicates that molecules of this compound contain six times the number of atoms represented in the empirical formula:
 
-$$\frac{180\ \text{amu/molecule}}{30\ \frac{\text{amu}}{\text{formula unit}}} = 6\ \text{formula units/molecule}$$
+$$\frac{180\ \text{amu/molecule}}{30\ \text{amu/formula unit}} = 6\ \text{formula units/molecule}$$
 
 Molecules of this compound are then represented by molecular formulas whose subscripts are six times greater than those in the empirical formula:
 
@@ -291,7 +291,7 @@ $$\frac{40.57\ \text{g nicotine}}{0.2500\ \text{mol nicotine}} = \frac{162.3\ \t
 
 Comparing the molar mass and empirical formula mass indicates that each nicotine molecule contains two formula units:
 
-$$\frac{162.3\ \text{g/mol}}{81.118\ \frac{\text{g}}{\text{formula unit}}} = 2\ \text{formula units/molecule}$$
+$$\frac{162.3\ \text{g/mol}}{81.118\ \text{g/formula unit}} = 2\ \text{formula units/molecule}$$
 
 Finally, derive the molecular formula for nicotine from the empirical formula by multiplying each subscript by two:
 
@@ -407,14 +407,14 @@ $$\ce{(C5H7N)2} = \ce{C10H14N2}$$
 >}}
 
 {{< textin
-  question="Determine the empirical and molecular formula for chrysotile asbestos. Chrysotile has the following percent composition: 28.03% Mg, 21.60% Si, 1.16% H, and 49.21% O. The molar mass for chrysotile is 520.8 g/mol. Enter the empirical formula."
+  question="Determine the empirical and molecular formula for chrysotile asbestos. Chrysotile has the following percent composition: 28.03% Mg, 21.60% Si, 1.16% H, and 49.21% O. The molar mass for chrysotile is 520.8 g/mol. List the elements in the order the question gives them. Enter the empirical formula."
   answer="Mg₃Si₂H₃O₈"
   answerForm="formula"
   hint="Follow the procedure in the flow chart above, starting from a 100-g sample."
 >}}
 
 {{< textin
-  question="Determine the empirical and molecular formula for chrysotile asbestos. Chrysotile has the following percent composition: 28.03% Mg, 21.60% Si, 1.16% H, and 49.21% O. The molar mass for chrysotile is 520.8 g/mol. Enter the molecular formula."
+  question="Determine the empirical and molecular formula for chrysotile asbestos. Chrysotile has the following percent composition: 28.03% Mg, 21.60% Si, 1.16% H, and 49.21% O. The molar mass for chrysotile is 520.8 g/mol. List the elements in the order the question gives them. Enter the molecular formula."
   answer="Mg₆Si₄H₆O₁₆"
   answerForm="formula"
   hint="Find the empirical formula first, then use the equation for n, the number of empirical formula units per molecule."
@@ -431,4 +431,4 @@ $$\ce{(C5H7N)2} = \ce{C10H14N2}$$
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 3.2: Determining Empirical and Molecular Formulas](https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: each reference to another section of this book linked to that section’s page, and the reference to “the previous section” followed by the section meant, Section 3.1 Formula Mass and the Mole Concept, linked; the source’s equations typeset as KaTeX math, with the formulas in them set with the chemistry extension; the three rows of each aspirin percentage and the molecular-formula equation broken into aligned rows to fit the column; the decimal-subscript formulas of the body and the generic empirical formula written as math, its subscripts x, y, and n, which the source sets upright, set italic as quantity symbols, in the body and in the Key equations list alike; the five worked examples set as prose, each followed by its Check Your Learning as interactive items (four fill-ins, one per element of a percent composition, and three formula text-recall items), the printed answers serving as their keys rather than appearing as text, with a sentence added after each stem that leaves it open saying what to enter; the cross-references to the flow chart, the two photographs, and the aspirin example written as describing phrases (“the figure below”, “shown in the photograph below”, “as demonstrated in the example below”, the last adding the “in” the source’s sentence lacks); four statements corrected, each with a Source note: the moles of hydrogen in the body’s first empirical-formula calculation, which the source rounds down, carried into the formula and the ratio that follow; the nicotine solution’s ratio for hydrogen, which the source computes from a mole count other than the one it found the line before; “bacterial fermentation” of grain to ethanol, which is yeast fermentation; and the brewery photograph’s caption, which calls the brew kettles it shows fermentation tanks from which an oxide of carbon is removed, with the example’s pointer to the photograph, “shown in the photograph below”, reworded to match; a Source note after the chrysotile items saying that the percent composition and molar mass their stems print are not chrysotile’s, the items’ data and keys being kept; the worked examples and the exercise answers computed from this book’s periodic table (Appendix A, IUPAC’s abridged standard atomic weights) where the source uses four-figure atomic masses, with a Source note in the body saying so; the aspirin molar mass’s unit “g/mole” written g/mol, the symbol the rest of the page uses; the unit inside the parentheses of the second key equation written as g/mol rather than as a fraction inside the fraction; the nicotine solution’s “Assuming a convenient, a 100-g sample” repaired to “Assuming a convenient 100-g sample”; the flow chart, the hematite photograph, and the brew-kettle photograph re-encoded as WebP and marked as a diagram and two photographs, every alt text written from the artwork; the Link to Learning box rendered as a callout; the three key equations listed as inline math; the six end-of-section exercises the source keys adapted into the interactive Practice block as 7 fill-ins and 6 formula text-recall items, one item per lettered part and one fill-in per element of a percent composition, with a sentence added after each percent stem saying which element’s, ion’s, or compound’s percent to enter, as a number without the percent sign, and after each chrysotile stem saying which formula to enter; the lead-in of the empirical-formula exercise restated in the singular for each of its two parts; and the six exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 3.2: Determining Empirical and Molecular Formulas](https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: each reference to another section of this book linked to that section’s page, and the reference to “the previous section” followed by the section meant, Section 3.1 Formula Mass and the Mole Concept, linked; the source’s equations typeset as KaTeX math, with the formulas in them set with the chemistry extension; the three rows of each aspirin percentage and the molecular-formula equation broken into aligned rows to fit the column; the decimal-subscript formulas of the body and the generic empirical formula written as math, its subscripts x, y, and n, which the source sets upright, set italic as quantity symbols, in the body and in the Key equations list alike; the five worked examples set as prose, each followed by its Check Your Learning as interactive items (four fill-ins, one per element of a percent composition, and three formula text-recall items), the printed answers serving as their keys rather than appearing as text, with a sentence added after each stem that leaves it open saying what to enter; the cross-references to the flow chart, the two photographs, and the aspirin example written as describing phrases (“the figure below”, “shown in the photograph below”, “as demonstrated in the example below”, the last adding the “in” the source’s sentence lacks); four statements corrected, each with a Source note: the moles of hydrogen in the body’s first empirical-formula calculation, which the source rounds down, carried into the formula and the ratio that follow; the nicotine solution’s ratio for hydrogen, which the source computes from a mole count other than the one it found the line before; “bacterial fermentation” of grain to ethanol, which is yeast fermentation; and the brewery photograph’s caption, which calls the brew kettles it shows fermentation tanks from which an oxide of carbon is removed, with the example’s pointer to the photograph, “shown in the photograph below”, reworded to match; a Source note after the chrysotile items saying that the percent composition and molar mass their stems print are not chrysotile’s, the items’ data and keys being kept; the worked examples and the exercise answers computed from this book’s periodic table (Appendix A, IUPAC’s abridged standard atomic weights) where the source uses four-figure atomic masses, with a Source note in the body saying so; the aspirin molar mass’s unit “g/mole” written g/mol, the symbol the rest of the page uses; the units inside the fractions of the molecular-formula equations, in the body and in the Key equations list, written on one line (g/mol, amu/formula unit, g/formula unit) rather than as fractions inside a fraction, and the divisions in the subscripts of the two decimal-subscript formulas written with a slash; the nicotine solution’s “Assuming a convenient, a 100-g sample” repaired to “Assuming a convenient 100-g sample”; the flow chart, the hematite photograph, and the brew-kettle photograph re-encoded as WebP and marked as a diagram and two photographs, every alt text written from the artwork; the Link to Learning box rendered as a callout; the three key equations listed as inline math; the six end-of-section exercises the source keys adapted into the interactive Practice block as 7 fill-ins and 6 formula text-recall items, one item per lettered part and one fill-in per element of a percent composition, with a sentence added after each percent stem saying which element’s, ion’s, or compound’s percent to enter, as a number without the percent sign, and after each chrysotile stem saying which formula to enter and in what order to list its elements; the lead-in of the empirical-formula exercise restated in the singular for each of its two parts; “coefficients” corrected to “subscripts” in the summary of the steps and in the carbon dioxide example, which mean the numbers inside a formula; the three aspirin percentages multiplied by 100%, as the page’s other percentages are, and each result printed without a repeated element symbol; and the six exercises the source prints no answer for are omitted.</small>

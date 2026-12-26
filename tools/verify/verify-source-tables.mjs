@@ -92,12 +92,18 @@ export const TABLE_NOTES = Object.freeze({
       ['=28.316L', '=28.317L', 'erratum 3043: 1 ft³ = (0.3048 m)³ = 28.3168… L, which is 28.317 L at five figures; the source truncates'],
       ['=1mmHg(exact,definition)', '=1mmHg', 'erratum 3233: a torr is 1/760 atm, a millimeter of mercury about one part in seven million more; Section 9.1 says the two no longer correspond exactly'],
       ['=760mmHg(exact,definition)', '=760mmHg', 'erratum 3233: an atmosphere is exactly 760 torr, not exactly 760 mm Hg'],
+      ['=0.9144m', '=0.9144m(exact,definition)', 'erratum 6367 (C): the yard is defined as exactly 0.9144 m; the source leaves the mark off'],
+      ['=1thermochemicalcalorie(cal)', '=1thermochemicalcalorie(cal)(exact,definition)', 'erratum 6367 (C): the thermochemical calorie is defined as exactly 4.184 J; the source leaves the mark off'],
+      ['=4.184×107erg', '=4.184×107erg(exact,definition)', 'erratum 6367 (C): exact, since the calorie is exactly 4.184 J and the erg exactly 10⁻⁷ J'],
     ],
   },
   'chemistry-bundle:m68862': { constants: true },
   'chemistry-bundle:m68863': {
     deviations: [
       ['6.088', '6.01', 'erratum 3299: the enthalpy of melting of ice is 6.01 kJ/mol, the value Section 10.3 of the source itself prints; 6.088 is a misprint'],
+      ['K_w10^-^1^4', 'K_w(×10^-^1^4)', 'the source runs the power of ten into the symbol; the page says how it applies'],
+      ['SpecificHeatCapacityforWater', 'Quantityandvalue', 'the one-column table’s only heading is its title, which the page sets as the bold line above'],
+      ['WaterCryoscopic(FreezingPointDepression)andEbullioscopic(BoilingPointElevation)Constants', 'Quantityandvalue', 'the one-column table’s only heading is its title, which the page sets as the bold line above'],
     ],
   },
   // Appendix G: the calcite row prints the values of dissolved calcium
@@ -128,6 +134,8 @@ export const TABLE_NOTES = Object.freeze({
       ['110.5', '-', 'erratum 3388: 110.5 J/(K·mol) is the entropy of solid H₃PO₄ (110.50, the row above); the NBS tables print no entropy for the liquid'],
       ['149.43', '149.34', 'erratum 4267 (December 13, 2026): the free energy of formation of N₂H₄(l) is 149.34 kJ/mol (NBS tables, 1982, p. 2-65); two digits are exchanged'],
       ['324.4', '326.4', 'erratum 3389: the enthalpy of formation of Al(g) is 326.4 kJ/mol (NBS tables, p. 2-127); the row’s own free energy and entropy give 326.3'],
+      ['HNO_3', 'HNO_3(aq)', 'erratum 6368 (G): −206.64 kJ/mol is nitric acid in solution (NBS tables, 1982, p. 2-65: −206.51 in 15 H₂O, −206.82 in 25 H₂O); the source names no state'],
+      ['', '-', 'the source leaves three missing values blank (H₃O⁺ free energy; Hg²⁺ enthalpy and entropy); the page prints the table’s dash'],
     ],
   },
   // Appendix H: nine formulas are printed as images; the Lewis structures
@@ -146,6 +154,9 @@ export const TABLE_NOTES = Object.freeze({
     },
     figures: /^CNX_Chem_00_HH_1s/,
     droppedHeads: ['LewisStructure'],
+    deviations: [
+      ['HCNO', 'HNCO', 'erratum 6371 (H): isocyanic acid is H–N=C=O, HNCO, as the source draws it; HCNO is fulminic acid'],
+    ],
   },
   'chemistry-bundle:m68867': { figures: /^CNX_Chem_00_II_ls/, droppedHeads: ['LewisStructure'] },
   'chemistry-bundle:m68868': {
@@ -156,7 +167,9 @@ export const TABLE_NOTES = Object.freeze({
       ['9×10-15', '3.6×10-17', 'erratum 3495 (November 24, 2026): the solubility product of Hg₂CO₃ is 3.6 × 10⁻¹⁷ (CRC Handbook, 84th ed.); the source’s value is about two hundred fifty times too large'],
     ],
   },
+  // Rows moved to their places by the element's symbol (Ce, N, [Cu(CN)₂]⁻).
   'chemistry-bundle:m68870': {
+    anyOrder: true,
     deviations: [
       ['[Ag(S2O3)2]3++e-→Ag+2S2O32-', '[Ag(S2O3)2]3-+e-→Ag+2S2O32-', 'erratum 2915: the complex is an anion'],
       ['Ce3+3e-→Ce', 'Ce3++3e-→Ce', 'erratum 2915: the ion is printed without its plus sign'],
@@ -169,6 +182,7 @@ export const TABLE_NOTES = Object.freeze({
       ['-0.3505', '-0.3588', 'erratum 3896 (December 3, 2026): −0.3505 V is the CRC potential of PbSO₄ + 2e⁻ → Pb(Hg) + SO₄²⁻, the lead-amalgam electrode; the electrochemical series of the CRC Handbook of Chemistry and Physics (P. Vanýsek) gives −0.3588 V for PbSO₄ + 2e⁻ → Pb + SO₄²⁻'],
       ['Co3++e-→Co2+(2mol//H2SO4)', 'Co3++e-→Co2+(2MH2SO4)', 'erratum 3496 (November 24, 2026): the CRC electrochemical series gives the condition as 2 molar H₂SO₄; “2 mol //” is garbled'],
       ['+0.76', '-0.83', 'erratum 3500 (November 25, 2026): NiS + 2e⁻ → Ni + S²⁻ is −0.83 V for α-NiS (Bard, Parsons & Jordan, Standard Potentials in Aqueous Solution, 1985; Latimer, Oxidation Potentials, 1952); a sulfide lies below its metal’s −0.257 V, and no reference prints 0.76 with either sign'],
+      ['+1.628', '+1.645', 'erratum 6373 (L): 1.628 V is the CRC potential of HClO₂ + 3H⁺ + 3e⁻ → ½Cl₂ + 2H₂O; the electrochemical series of the CRC Handbook of Chemistry and Physics (P. Vanýsek) gives 1.645 V for HClO₂ + 2H⁺ + 2e⁻ → HClO + H₂O'],
     ],
   },
   // Appendix M: one three-column list printed as two side-by-side sets, on
@@ -182,6 +196,8 @@ export const TABLE_NOTES = Object.freeze({
       ['5.1×1015y', '4.41×1014y', 'erratum 3497 (November 24, 2026): the half-life of indium-115 is 4.41 × 10¹⁴ y (ENSDF, IAEA LiveChart); the source’s exponent is one too high'],
       ['23.54m', '23.45m', 'erratum 3497 (November 24, 2026): the half-life of uranium-239 is 23.45 min (ENSDF, IAEA LiveChart); two digits are exchanged'],
       ['2.3d', '2.356d', 'erratum 4264 (December 12, 2026): the half-life of neptunium-239 is 2.356 d (ENSDF, IAEA LiveChart), which is 2.4 d at two figures; Section 21.4 of the source prints 2.36 days'],
+      ['5×1015y', '>5×1016y', 'erratum 6376 (M): no α decay of cerium-142 has been observed; ENSDF (IAEA LiveChart) lists only a lower limit, 5 × 10¹⁶ y'],
+      ['(βorE.C.)', '(β^-orE.C.)', 'erratum 6375 (M): potassium-40 emits β⁻ (89.28% of decays, IAEA LiveChart); the source prints no sign'],
     ],
   },
   // Physics 1's seven appendices (December 24, 2026). `splitHeads`,
@@ -393,6 +409,19 @@ export function compareTables(moduleXml, markdown, notes = {}) {
         if (match === undefined) sourceLeft.push(index);
         else { pageLeft.delete(match); pairs.push([index, match]); }
       });
+      // Next, a row the page corrects pairs by its listed deviations.
+      const readsAs = (from, to) => from === to || deviations.some(([one, other]) => one === from && other === to);
+      for (const index of [...sourceLeft]) {
+        const want = sourceKeys[index].split('\u0001');
+        const match = [...pageLeft].find((candidate) => {
+          const have = pageKeys[candidate].split('\u0001');
+          return have.length === want.length && want.every((text, column) => readsAs(text, have[column]));
+        });
+        if (match === undefined) continue;
+        pageLeft.delete(match);
+        sourceLeft.splice(sourceLeft.indexOf(index), 1);
+        pairs.push([index, match]);
+      }
       const tail = (key) => key.split('\u0001').slice(1).join('\u0001');
       const bySourceTail = [...sourceLeft].sort((a, b) => tail(sourceKeys[a]).localeCompare(tail(sourceKeys[b])));
       const byPageTail = [...pageLeft].sort((a, b) => tail(pageKeys[a]).localeCompare(tail(pageKeys[b])));
@@ -402,7 +431,9 @@ export function compareTables(moduleXml, markdown, notes = {}) {
     }
     for (let index = 0; index < Math.min(expected.length, localRows.length); index += 1) {
       const want = expected[index].filter((cell) => cell.plain);
-      const got = localRows[index].filter((text) => text.trim());
+      // A cell the source leaves blank may be the page's dash, listed as `['', '-', reason]`.
+      const got = localRows[index].filter((text, column) => text.trim()
+        && !(expected[index][column] && !expected[index][column].plain && pageSkeleton(text) === '-' && deviates('', '-')));
       if (want.length !== got.length) {
         errors.push(`${where} row ${index + 1}: the source has ${want.length} filled cell(s) ${JSON.stringify(want.map((cell) => cell.plain))}, the page ${got.length} ${JSON.stringify(got)}`);
         continue;
@@ -492,6 +523,8 @@ export const SECTION_TABLE_BOOKS = Object.freeze(['chemistry', 'physics-1']);
 // and 21.4, each a disclosed correction, and listed here.
 export const SECTION_TABLE_NOTES = Object.freeze({
   'university-physics-bundle:m58283': { deviations: [['56', '55', '3.2: erratum 5542, the rural speed limit in miles per hour; 24.6 m/s is 55.0 mi/h (Source note)']] },
+  'chemistry-bundle:m68683': { deviations: [['1 28.349', '1 28.350', '1.6: erratum 6106, one avoirdupois ounce is 28.3495 g, which rounds to 28.350 (Source note)']] },
+  'chemistry-bundle:m68761': { deviations: [['238', '239', '10.1: erratum 6184, chlorine boils at 239 K (Source note)']] },
   // 3.1's table of the elements prints the atomic and molar masses of this
   // book's periodic table (Appendix A; the chemistry playbook's atomic-mass
   // rule), where the source rounds to four figures. Not a source defect.
@@ -561,6 +594,7 @@ export const SECTION_TABLE_NOTES = Object.freeze({
   },
   'chemistry-bundle:m68856': {
     deviations: [
+      ['23994 +10 24095 +0 -1', '23994 +210 24195 +0 -1', '21.4: erratum 6353, americium was first made as Am-241, by plutonium-239 taking up two neutrons and a beta decay (Source note)'],
       ['107', '109', '21.4: erratum 4192, meitnerium\'s atomic number; 107 is bohrium\'s (Source note)'],
     ],
   },

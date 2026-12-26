@@ -1,0 +1,102 @@
+{{- /*
+  Athenaeum Populi — an item's question or option as plain text, for the
+  accessible name the page ships with.
+
+  A name built by putting the whole question through Markdown repeats every
+  formula three times, once as KaTeX's MathML, once as its raw LaTeX, and once
+  as its drawn letters: "three π\piπ bonds" (the outside review of Chemistry,
+  December 24, 2026, #705, on 43 pages of that book). Here the prose is read
+  as Markdown and each formula is written out in characters: `\ce{SO4^2-}` is
+  SO₄²⁻, `\frac{m}{V}` m/V, `3.6 \times 10^{6}` 3.6 × 10⁶. No backslash is
+  left, whatever the formula holds; a command with no character is dropped.
+
+  A self-check keeps this name. In a multiple choice it stands until
+  MathLive's spoken form replaces it
+  (assets/js/components/shared/multiple-choice.js).
+
+  Call:  {{ partial "math-plain.html" $question }}
+  Returns plain text, unescaped.
+*/ -}}
+{{- $dollar := "\uE000" -}}
+{{- $sub := dict "0" "₀" "1" "₁" "2" "₂" "3" "₃" "4" "₄" "5" "₅" "6" "₆" "7" "₇" "8" "₈" "9" "₉" -}}
+{{- $sup := dict "0" "⁰" "1" "¹" "2" "²" "3" "³" "4" "⁴" "5" "⁵" "6" "⁶" "7" "⁷" "8" "⁸" "9" "⁹" "+" "⁺" "-" "⁻" "−" "⁻" -}}
+{{- $signs := dict
+  "times" "×" "cdot" "·" "div" "÷" "pm" "±" "mp" "∓" "approx" "≈" "sim" "∼" "neq" "≠" "ne" "≠" "le" "≤" "leq" "≤" "ge" "≥" "geq" "≥"
+  "ll" "≪" "gg" "≫" "lt" "<" "gt" ">" "equiv" "≡" "propto" "∝" "infty" "∞" "to" "→" "rightarrow" "→" "longrightarrow" "→" "leftarrow" "←" "leftrightarrow" "↔"
+  "Rightarrow" "⇒" "rightleftharpoons" "⇌" "sum" "∑" "prod" "∏" "int" "∫" "iint" "∬" "iiint" "∭" "oint" "∮" "partial" "∂" "nabla" "∇" "circ" "°" "degree" "°" "prime" "′"
+  "cup" "∪" "cap" "∩" "in" "∈" "notin" "∉" "subset" "⊂" "subseteq" "⊆" "emptyset" "∅" "varnothing" "∅" "mid" "|" "vert" "|" "Vert" "‖" "parallel" "∥" "perp" "⊥" "angle" "∠" "triangle" "△"
+  "ldots" "…" "cdots" "…" "dots" "…" "langle" "⟨" "rangle" "⟩" "hbar" "ℏ" "ell" "ℓ" "sqrt" "√"
+  "alpha" "α" "beta" "β" "gamma" "γ" "delta" "δ" "epsilon" "ε" "varepsilon" "ε" "zeta" "ζ" "eta" "η" "theta" "θ" "iota" "ι" "kappa" "κ" "lambda" "λ" "mu" "μ" "nu" "ν" "xi" "ξ" "pi" "π"
+  "rho" "ρ" "sigma" "σ" "tau" "τ" "upsilon" "υ" "phi" "φ" "varphi" "φ" "chi" "χ" "psi" "ψ" "omega" "ω"
+  "Gamma" "Γ" "Delta" "Δ" "Theta" "Θ" "Lambda" "Λ" "Xi" "Ξ" "Pi" "Π" "Sigma" "Σ" "Upsilon" "Υ" "Phi" "Φ" "Psi" "Ψ" "Omega" "Ω"
+  "sin" "sin" "cos" "cos" "tan" "tan" "cot" "cot" "sec" "sec" "csc" "csc" "arcsin" "arcsin" "arccos" "arccos" "arctan" "arctan" "sinh" "sinh" "cosh" "cosh" "tanh" "tanh"
+  "ln" "ln" "log" "log" "lim" "lim" "exp" "exp" "max" "max" "min" "min" "det" "det" "quad" " " "qquad" " " -}}
+{{- $out := slice -}}
+{{- $text := replaceRE `\[([^\]\n]+)\]\((?:/|#|https?://)[^)\s]*\)` "${1}" (replace . `\$` $dollar) -}}
+{{- range $i, $piece := split $text "$" -}}
+  {{- if eq (mod $i 2) 0 -}}
+    {{- if trim $piece " \t\n\r" -}}
+      {{- $prose := partial "inline-markdown.html" (dict "text" $piece "whole" (eq $i 0)) | plainify | htmlUnescape -}}
+      {{- $piece = printf "%s%s%s" (cond (ne (strings.TrimLeft " \t\n\r" $piece) $piece) " " "") (trim $prose " \t\n\r") (cond (ne (strings.TrimRight " \t\n\r" $piece) $piece) " " "") -}}
+    {{- end -}}
+    {{- $out = $out | append $piece -}}
+  {{- else -}}
+    {{- $tex := partial "math-tex.html" $piece -}}
+    {{- /* Chemistry first: its digits are subscripts, its `->` an arrow. */ -}}
+    {{- range findRESubmatch `\\ce\s*\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}` $tex -}}
+      {{- $ce := index . 1 -}}
+      {{- $ce = replaceRE `(?:<=>>?|<<=>)` "⇌" (replace $ce "<->" "↔") -}}
+      {{- $ce = replaceRE `<-` "←" (replaceRE `->` "→" $ce) -}}
+      {{- $ce = replaceRE `([⇌↔→←])\[([^\]]*)\](?:\[([^\]]*)\])?` "${1} (${2} ${3}) " $ce -}}
+      {{- $ce = replace (replaceRE `(\d)/(\d)` "${1}\uE002${2}" $ce) "*" "·" -}}
+      {{- range findRESubmatch `_\{?(\d+)\}?|([A-Za-z)\]}])(\d+)` $ce -}}
+        {{- $low := "" -}}
+        {{- range split (or (index . 1) (index . 3)) "" -}}{{- $low = printf "%s%s" $low (index $sub .) -}}{{- end -}}
+        {{- $ce = replace $ce (index . 0) (printf "%s%s" (index . 2) $low) 1 -}}
+      {{- end -}}
+      {{- $ce = replaceRE `([A-Za-z₀-₉)\]])([+-])(\s|\(|$)` "${1}^${2}${3}" $ce -}}
+      {{- $ce = replaceRE `\^([0-9]*[+-]|[0-9]+)` "^{${1}}" $ce -}}
+      {{- $tex = replace $tex (index . 0) (printf " %s " (replace $ce "\uE002" "/")) 1 -}}
+    {{- end -}}
+    {{- $tex = replaceRE `\\(?:left|right|[bB]igg?[lrm]?|displaystyle|textstyle|limits|nolimits)([^a-zA-Z]|$)` "${1}" $tex -}}
+    {{- $tex = replaceRE `\\(?:[,;: ]|quad|qquad)|~|&|\\\\(?:\[[^\]]*\])?` " " (replaceRE `\\(?:begin|end)\{[a-zA-Z*]+\}(?:\{[lcr| ]*\})?|\\!` " " $tex) -}}
+    {{- $tex = replaceRE `\\\{` "\uE003" (replaceRE `\\\}` "\uE004" $tex) -}}
+    {{- /* The commands that are one character go first, so that no letter set
+         free by the steps below runs into a command's name. */ -}}
+    {{- range $command := (findRE `\\[a-zA-Z]+` $tex | uniq) -}}
+      {{- with index $signs (strings.TrimPrefix `\` $command) -}}
+        {{- /* A function's name keeps a space before the letter it applies to. */ -}}
+        {{- $glyph := cond (gt (len (findRE `^[a-z]+$` .)) 0) (printf " %s " .) . -}}
+        {{- $tex = replaceRE (printf `\%s([^a-zA-Z]|$)` $command) (printf "%s${1}" $glyph) $tex -}}
+      {{- end -}}
+    {{- end -}}
+    {{- /* From the innermost group out: powers and fractions, then the braces. */ -}}
+    {{- range seq 5 -}}
+      {{- if in $tex "{" -}}
+        {{- range findRESubmatch `\^(?:\{([0-9]*[-+−]?[0-9]*)\}|([0-9]))` $tex -}}
+          {{- $high := "" -}}
+          {{- range split (or (index . 1) (index . 2)) "" -}}{{- $high = printf "%s%s" $high (index $sup .) -}}{{- end -}}
+          {{- $tex = replace $tex (index . 0) $high 1 -}}
+        {{- end -}}
+        {{- $tex = replaceRE `\\(?:text|textit|textbf|textrm|mathrm|mathbf|mathit|mathbb|mathcal|operatorname|boldsymbol|vec|hat|bar|overline|underline|cancel|boxed|phantom)\s*\{([^{}]*)\}` "${1}" $tex -}}
+        {{- $tex = replaceRE `lim\s*_\{([^{}]*)\}` "lim ${1} " $tex -}}
+        {{- $tex = replaceRE `_\{([^{}]*)\}` "${1}" $tex -}}
+        {{- $tex = replaceRE `\\[dtc]?frac\s*\{\s*([^{}\s+−=/-]*)\s*\}\s*\{\s*([^{}\s+−=/-]*)\s*\}` "${1}/${2}" $tex -}}
+        {{- $tex = replaceRE `\\[dtc]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}` "(${1})/(${2})" $tex -}}
+        {{- $tex = replaceRE `\\sqrt\s*(?:\[[^\]]*\])?\{([^{}]*)\}` "√(${1})" $tex -}}
+        {{- $tex = replaceRE `\^\{([^{}\s])\}` "^${1}" $tex -}}
+        {{- $tex = replaceRE `\^\{([^{}]*)\}` "^(${1})" $tex -}}
+        {{- $tex = replaceRE `(^|[^a-zA-Z}\s])\s*\{([^{}]*)\}` "${1}${2}" $tex -}}
+      {{- end -}}
+    {{- end -}}
+    {{- range findRESubmatch `\^([0-9])` $tex -}}
+      {{- $tex = replace $tex (index . 0) (index $sup (index . 1)) 1 -}}
+    {{- end -}}
+    {{- $tex = replaceRE `\^\s*([°′'])` "${1}" $tex -}}
+    {{- $tex = replaceRE `\\[a-zA-Z]+|[{}\\_]` "" $tex -}}
+    {{- $tex = replace (replace $tex "\uE003" "{") "\uE004" "}" -}}
+    {{- $out = $out | append (trim $tex " ") -}}
+  {{- end -}}
+{{- end -}}
+{{- $plain := replaceRE `\s+` " " (replace (delimit $out "") $dollar "$") -}}
+{{- return (trim (replaceRE `\s+([.,;:?!)])` "${1}" (replace $plain "( " "(")) " ") -}}

@@ -92,7 +92,7 @@ to estimate the time required for a reaction to proceed to a certain extent
 {{< /selfcheck >}}
 
 {{< fillin
-  question="The rate constant for the first-order decomposition of cyclobutane, C₄H₈ at 500 °C is $9.2 \times 10^{-3}$ $\text{s}^{-1}$: $\ce{C4H8 -> 2C2H4}$. How long will it take for 80.0% of a sample of C₄H₈ to decompose? Enter the time in seconds."
+  question="The rate constant for the first-order decomposition of cyclobutane, C₄H₈ at 500 °C is $9.2 \times 10^{-3}$ $\text{s}^{-1}$: $\ce{C4H8 -> 2C2H4}$. How long will it take for 80.0% of a sample of C₄H₈ to decompose? Enter the time in seconds, to two significant figures."
   answer="170"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$170\ \text{s}$"
@@ -136,7 +136,7 @@ $T$
 {{< textin
   question="Species that are produced in one step and consumed in a subsequent step of a reaction mechanism are called ________."
   answer="intermediates"
-  accept="intermediate species"
+  accept="intermediate species|reaction intermediates"
 >}}
 
 {{< textin
@@ -231,7 +231,7 @@ their rate constants
 their activation energies
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Most industrial production of ammonia uses the Haber-Bosch process, based on the equilibrium $\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$ $\Delta H$ = −92.2 kJ. Why is the process not run at low temperatures, and what is a catalyst used for in it?" >}}
+{{< selfcheck question="Most industrial production of ammonia uses the Haber-Bosch process, based on the equilibrium $\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$, with $\Delta H$ = −92.2 kJ. Why is the process not run at low temperatures, and what is a catalyst used for in it?" >}}
 Although low temperatures favor product formation for this exothermic process, the reaction rate at low temperatures is inefficiently slow. A catalyst is used to accelerate the reaction to reasonable rates at relatively moderate temperatures (400–500 °C).
 ===CHECKS===
 the reaction rate at low temperatures is inefficiently slow
@@ -276,6 +276,7 @@ autoionization
 {{< textin
   question="The autoionization of water is ________, and so the extent of ionization and the resulting concentrations of hydronium ion and hydroxide ion increase with temperature."
   answer="endothermic"
+  accept="endothermic process"
 >}}
 
 {{< textin
@@ -310,7 +311,7 @@ autoionization
   answerDisplay="$6.5\%$"
 >}}
 
-{{< selfcheck question="In a ternary compound of hydrogen, oxygen, and a third element E, the central E atom is bonded to an O atom that is also bonded to an H atom; label the E–O bond a and the O–H bond b. If E has a low electronegativity, which of the two bonds is more readily broken, what kind of bond is it then, what is released to the solution, and how does the material behave?" >}}
+{{< selfcheck question="In a ternary compound of hydrogen, oxygen, and a third element E, the central E atom is bonded to an O atom that is also bonded to an H atom; label the E–O bond *a* and the O–H bond *b*. If E has a low electronegativity, which of the two bonds is more readily broken, what kind of bond is it then, what is released to the solution, and how does the material behave?" >}}
 If the central atom, E, has a low electronegativity, its attraction for electrons is low. Little tendency exists for the central atom to form a strong covalent bond with the oxygen atom, and bond *a* between the element and oxygen is more readily broken than bond *b* between oxygen and hydrogen. Hence bond *a* is ionic, hydroxide ions are released to the solution, and the material behaves as a base—this is the case with Ca(OH)₂ and KOH.
 ===CHECKS===
 bond a between the element and oxygen is more readily broken than bond b
@@ -320,7 +321,7 @@ the material behaves as a base
 {{< /selfcheck >}}
 
 {{< fillin
-  question="Sodium bisulfate, NaHSO₄, is used in some household cleansers as a source of the HSO₄⁻ ion, a weak acid. What is the pH of a 0.50-*M* solution of HSO₄⁻? $\ce{HSO4-(aq) + H2O(l) <=> H3O+(aq) + SO4^2-(aq)}$ $K_\text{a}$ = $1.2 \times 10^{-2}$. Enter the pH."
+  question="Sodium bisulfate, NaHSO₄, is used in some household cleansers as a source of the HSO₄⁻ ion, a weak acid. What is the pH of a 0.50-*M* solution of HSO₄⁻? $\ce{HSO4-(aq) + H2O(l) <=> H3O+(aq) + SO4^2-(aq)}$, with $K_\text{a}$ = $1.2 \times 10^{-2}$. Enter the pH."
   answer="1.14"
   answerForm="decimal-places:2 last-digit:0"
   answerDisplay="$1.14$"
@@ -347,7 +348,7 @@ decreasing size of the metal ions
 ### 14.5 Polyprotic Acids
 
 {{< fillin
-  question="“Carbonated water” contains a palatable amount of dissolved carbon dioxide. The solution is acidic because CO₂ reacts with water to form carbonic acid, H₂CO₃. What are $[\ce{H3O+}]$, $[\ce{HCO3-}]$, and $[\ce{CO3^2-}]$ in a saturated solution of CO₂ with an initial $[\ce{H2CO3}]$ = 0.033 *M*? $\ce{H2CO3(aq) + H2O(l) <=> H3O+(aq) + HCO3-(aq)}$ $K_\text{a1}$ = $4.3 \times 10^{-7}$; $\ce{HCO3-(aq) + H2O(l) <=> H3O+(aq) + CO3^2-(aq)}$ $K_\text{a2}$ = $4.7 \times 10^{-11}$. Enter the equilibrium concentration of HCO₃⁻ in mol/L."
+  question="“Carbonated water” contains a palatable amount of dissolved carbon dioxide. The solution is acidic because CO₂ reacts with water to form carbonic acid, H₂CO₃. What are $[\ce{H3O+}]$, $[\ce{HCO3-}]$, and $[\ce{CO3^2-}]$ in a saturated solution of CO₂ with an initial $[\ce{H2CO3}]$ = 0.033 *M*? $\ce{H2CO3(aq) + H2O(l) <=> H3O+(aq) + HCO3-(aq)}$, with $K_\text{a1}$ = $4.3 \times 10^{-7}$; $\ce{HCO3-(aq) + H2O(l) <=> H3O+(aq) + CO3^2-(aq)}$, with $K_\text{a2}$ = $4.7 \times 10^{-11}$. Enter the equilibrium concentration of HCO₃⁻ in mol/L."
   answer="1.2\times10^{-4}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$1.2 \times 10^{-4}\ \text{mol/L}$"
@@ -436,7 +437,7 @@ phenolphthalein
 {{< textin
   question="A bond in which one of the atoms in the bond provides both bonding electrons is called a ________ bond."
   answer="coordinate covalent"
-  accept="coordinate covalent bond|coordinate|coordinate bond|dative|dative bond"
+  accept="coordinate covalent bond|coordinate|coordinate bond|dative|dative bond|dative covalent|dative covalent bond"
 >}}
 
 {{< textin

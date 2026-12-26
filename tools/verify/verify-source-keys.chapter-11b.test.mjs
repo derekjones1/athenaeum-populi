@@ -116,6 +116,8 @@ test('a unit-cancel stroke the source prints is kept on the page as \\cancel', {
   assert.equal(struckEquations(M[11.4]), 3, '11.4 strikes units out in three math blocks');
   const one = '$$0.850\\ \\cancel{\\text{g}}\\ \\ce{NH3} \\times \\frac{1\\ \\text{mol}}{17.031\\ \\cancel{\\text{g}}} = 0.0499\\ \\text{mol}$$\n';
   assert.equal(cancelSpans(`${one}\n${one}\n${one}`), 3);
+  // The same three steps in one aligned block (#700).
+  assert.equal(cancelSpans('$$\\begin{aligned} a &= \\cancel{\\text{g}} \\\\[6pt] &= \\cancel{\\text{L}} \\\\ &= 3 \\\\ &= \\cancel{\\text{K}} \\end{aligned}$$'), 3);
   assert.equal(cancelShortfall(M[11.4], `${one}\n${one}\n${one}`), null);
   assert.match(cancelShortfall(M[11.4], one.replace(/\\cancel\{(\\text\{g\})\}/g, '$1')), /strikes out units in 3 math block\(s\) and the page sets 0/);
   // A stroke inside an exercise the source keys nothing for is not owed: the page omits the exercise.

@@ -2,7 +2,8 @@
 title: "Appendix L: Standard Electrode (Half-Cell) Potentials"
 description: >-
   Standard electrode potentials of 134 reduction half-reactions, listed
-  alphabetically by element — adapted from OpenStax Chemistry 2e, Appendix L.
+  alphabetically by the element’s chemical symbol — adapted from OpenStax
+  Chemistry 2e, Appendix L.
 source_appendix: "L"
 lookup: true
 weight: 12
@@ -27,12 +28,12 @@ weight: 12
 | $\ce{Be^2+ + 2e^- -> Be}$ | −1.847 |
 | $\ce{Br2(aq) + 2e^- -> 2Br^-}$ | +1.0873 |
 | $\ce{Ca^2+ + 2e^- -> Ca}$ | −2.868 |
-| $\ce{Ce^3+ + 3e^- -> Ce}$ | −2.483 |
-| $\ce{Ce^4+ + e^- -> Ce^3+}$ | +1.61 |
 | $\ce{Cd^2+ + 2e^- -> Cd}$ | −0.4030 |
 | $\ce{[Cd(CN)4]^2- + 2e^- -> Cd + 4CN^-}$ | −1.09 |
 | $\ce{[Cd(NH3)4]^2+ + 2e^- -> Cd + 4NH3}$ | −0.61 |
 | $\ce{CdS + 2e^- -> Cd + S^2-}$ | −1.17 |
+| $\ce{Ce^3+ + 3e^- -> Ce}$ | −2.483 |
+| $\ce{Ce^4+ + e^- -> Ce^3+}$ | +1.61 |
 | $\ce{Cl2 + 2e^- -> 2Cl^-}$ | +1.35827 |
 | $\ce{ClO4^- + H2O + 2e^- -> ClO3^- + 2OH^-}$ | +0.36 |
 | $\ce{ClO3^- + H2O + 2e^- -> ClO2^- + 2OH^-}$ | +0.33 |
@@ -42,7 +43,7 @@ weight: 12
 | $\ce{ClO3^- + 3H3O^+ + 2e^- -> HClO2 + 4H2O}$ | +1.21 |
 | $\ce{HClO + H3O^+ + 2e^- -> Cl^- + 2H2O}$ | +1.482 |
 | $\ce{HClO + H3O^+ + e^- -> 1/2 Cl2 + 2H2O}$ | +1.611 |
-| $\ce{HClO2 + 2H3O^+ + 2e^- -> HClO + 3H2O}$ | +1.628 |
+| $\ce{HClO2 + 2H3O^+ + 2e^- -> HClO + 3H2O}$ | +1.645 |
 | $\ce{Co^3+ + e^- -> Co^2+}$ (2 *M* H₂SO₄) | +1.83 |
 | $\ce{Co^2+ + 2e^- -> Co}$ | −0.28 |
 | $\ce{[Co(NH3)6]^3+ + e^- -> [Co(NH3)6]^2+}$ | +0.1 |
@@ -50,7 +51,6 @@ weight: 12
 | $\ce{Cr^3+ + 3e^- -> Cr}$ | −0.744 |
 | $\ce{Cr^3+ + e^- -> Cr^2+}$ | −0.407 |
 | $\ce{Cr^2+ + 2e^- -> Cr}$ | −0.913 |
-| $\ce{[Cu(CN)2]^- + e^- -> Cu + 2CN^-}$ | −0.43 |
 | $\ce{CrO4^2- + 4H2O + 3e^- -> Cr(OH)3 + 5OH^-}$ | −0.13 |
 | $\ce{Cr2O7^2- + 14H3O^+ + 6e^- -> 2Cr^3+ + 21H2O}$ | +1.232 |
 | $\ce{[Cr(OH)4]^- + 3e^- -> Cr + 4OH^-}$ | −1.2 |
@@ -58,6 +58,7 @@ weight: 12
 | $\ce{Cu^2+ + e^- -> Cu^+}$ | +0.153 |
 | $\ce{Cu^2+ + 2e^- -> Cu}$ | +0.337 |
 | $\ce{Cu^+ + e^- -> Cu}$ | +0.521 |
+| $\ce{[Cu(CN)2]^- + e^- -> Cu + 2CN^-}$ | −0.43 |
 | $\ce{F2 + 2e^- -> 2F^-}$ | +2.866 |
 | $\ce{Fe^2+ + 2e^- -> Fe}$ | −0.447 |
 | $\ce{Fe^3+ + e^- -> Fe^2+}$ | +0.771 |
@@ -92,6 +93,9 @@ weight: 12
 | $\ce{MnO4^- + 2H2O + 3e^- -> MnO2 + 4OH^-}$ | +0.595 |
 | $\ce{MnO2 + 4H^+ + 2e^- -> Mn^2+ + 2H2O}$ | +1.23 |
 | $\ce{MnO4^- + 8H^+ + 5e^- -> Mn^2+ + 4H2O}$ | +1.507 |
+| $\ce{NO3^- + 4H^+ + 3e^- -> NO + 2H2O}$ | +0.957 |
+| $\ce{NO3^- + 3H^+ + 2e^- -> HNO2 + H2O}$ | +0.92 |
+| $\ce{NO3^- + H2O + 2e^- -> NO2^- + 2OH^-}$ | +0.01 |
 | $\ce{Na^+ + e^- -> Na}$ | −2.71 |
 | $\ce{Nd^3+ + 3e^- -> Nd}$ | −2.323 |
 | $\ce{Ni^2+ + 2e^- -> Ni}$ | −0.257 |
@@ -99,9 +103,6 @@ weight: 12
 | $\ce{NiO2 + 4H^+ + 2e^- -> Ni^2+ + 2H2O}$ | +1.593 |
 | $\ce{NiO2 + 2H2O + 2e^- -> Ni(OH)2 + 2OH^-}$ | +0.49 |
 | $\ce{NiS + 2e^- -> Ni + S^2-}$ | −0.83 |
-| $\ce{NO3^- + 4H^+ + 3e^- -> NO + 2H2O}$ | +0.957 |
-| $\ce{NO3^- + 3H^+ + 2e^- -> HNO2 + H2O}$ | +0.92 |
-| $\ce{NO3^- + H2O + 2e^- -> NO2^- + 2OH^-}$ | +0.01 |
 | $\ce{Np^3+ + 3e^- -> Np}$ | −1.856 |
 | $\ce{O2 + 2H2O + 4e^- -> 4OH^-}$ | +0.401 |
 | $\ce{O2 + 2H^+ + 2e^- -> H2O2}$ | +0.695 |
@@ -149,10 +150,10 @@ weight: 12
 
 *Source note:* six half-reactions are printed here with a charge the source misprints. The source gives the silver–thiosulfate complex, $\ce{[Ag(S2O3)2]^3-}$, a charge of 3+; it prints $\ce{Ce^3+}$, $\ce{Cr^3+}$, $\ce{Pu^3+}$, and $\ce{Zr^4+}$ in their reductions to the metal without the plus sign; and it prints $\ce{[Zn(OH)4]^2-}$ without the minus sign. With the charges shown here, each half-reaction is balanced in charge.
 
-*Source note:* four more rows are corrected here from the electrochemical series of the *CRC Handbook of Chemistry and Physics* (P. Vanýsek), the table this one follows. The source prints +0.558 V for the reduction of permanganate to manganese dioxide in base; 0.558 V is the potential of a different reaction, $\ce{MnO4^- + e^- -> MnO4^2-}$, and the handbook gives +0.595 V for this one. It prints −0.3505 V for the reduction of lead(II) sulfate to lead; −0.3505 V is the potential of a different electrode, in which the lead is dissolved in mercury (an amalgam, written Pb(Hg)), and the handbook gives −0.3588 V for solid lead. It prints +0.10 V for the reduction of nitrate to nitrite in base, where the handbook gives +0.01 V. And it writes the condition of the cobalt(III) reduction as “(2 mol // H₂SO₄)”, which the handbook gives as 2 molar sulfuric acid.
+*Source note:* five more rows are corrected here from the electrochemical series of the *CRC Handbook of Chemistry and Physics* (P. Vanýsek), the table this one follows. The source prints +0.558 V for the reduction of permanganate to manganese dioxide in base; 0.558 V is the potential of a different reaction, $\ce{MnO4^- + e^- -> MnO4^2-}$, and the handbook gives +0.595 V for this one. It prints −0.3505 V for the reduction of lead(II) sulfate to lead; −0.3505 V is the potential of a different electrode, in which the lead is dissolved in mercury (an amalgam, written Pb(Hg)), and the handbook gives −0.3588 V for solid lead. It prints +0.10 V for the reduction of nitrate to nitrite in base, where the handbook gives +0.01 V. It prints +1.628 V for the reduction of chlorous acid to hypochlorous acid; +1.628 V is the potential of a different reaction, $\ce{HClO2 + 3H^+ + 3e^- -> 1/2 Cl2 + 2H2O}$, and the handbook gives +1.645 V for this one. And it writes the condition of the cobalt(III) reduction as “(2 mol // H₂SO₄)”, which the handbook gives as 2 molar sulfuric acid.
 
 *Source note:* the source prints +0.76 V for the reduction of nickel sulfide. No reference prints that value, and the sign cannot be right: a metal ion held in a solid as sparingly soluble as a sulfide is harder to reduce than the free ion, so the potential must lie below the −0.257 V of $\ce{Ni^2+ + 2e^- -> Ni}$, as every other sulfide in this table lies below its metal. The value printed here, −0.83 V, is the one given by A. J. Bard, R. Parsons, and J. Jordan, [*Standard Potentials in Aqueous Solution*](https://archive.org/details/standardpotentia0000unse) (1985), for the α form of the solid, and by W. M. Latimer, [*Oxidation Potentials*](https://archive.org/details/oxidationstateso00lati), 2nd edition (1952).
 
 ---
 
-<small>This appendix is adapted from [Chemistry 2e, Appendix L: Standard Electrode (Half-Cell) Potentials](https://openstax.org/books/chemistry-2e/pages/l-standard-electrode-half-cell-potentials) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the table transcribed as a Markdown table with its title as a bold line above it; the half-reactions typeset as KaTeX math; the charges of six ions corrected, as the Source note says; the potentials of three half-reactions and the condition of a fourth corrected, as the second Source note says; and the potential of the nickel sulfide half-reaction corrected, as the third Source note says.</small>
+<small>This appendix is adapted from [Chemistry 2e, Appendix L: Standard Electrode (Half-Cell) Potentials](https://openstax.org/books/chemistry-2e/pages/l-standard-electrode-half-cell-potentials) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the table transcribed as a Markdown table with its title as a bold line above it; the half-reactions typeset as KaTeX math; the rows of cerium, of nitrogen, and of the copper(I) cyanide complex moved to their places in the alphabetical order of the elements’ symbols; the charges of six ions corrected, as the Source note says; the potentials of four half-reactions and the condition of a fifth corrected, as the second Source note says; and the potential of the nickel sulfide half-reaction corrected, as the third Source note says.</small>

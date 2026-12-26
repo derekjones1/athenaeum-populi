@@ -47,7 +47,7 @@ weight: 7
 ### 4.2 Classifying Chemical Reactions
 
 {{< textin
-  question="Predict the result of mixing reasonably concentrated solutions of the following ionic compounds. If precipitation is expected, write a balanced net ionic equation for the reaction: lead (II) nitrate and ammonium carbonate. Enter the net ionic equation."
+  question="Predict the result of mixing reasonably concentrated solutions of the following ionic compounds. If precipitation is expected, write a balanced net ionic equation for the reaction: lead(II) nitrate and ammonium carbonate. Enter the net ionic equation."
   answer="Pb²⁺(aq) + CO₃²⁻(aq) ⟶ PbCO₃(s)"
   answerForm="equation"
 >}}
@@ -112,6 +112,7 @@ percent yield
 {{< textin
   question="The equivalence point of a titration may be detected visually if a distinct change in the appearance of the sample solution accompanies the completion of the reaction; more commonly, special dyes called ________ are added to the sample solutions to impart a change in color at or very near the equivalence point of the titration."
   answer="indicators"
+  accept="acid-base indicators|pH indicators"
 >}}
 
 {{< fillin
@@ -179,14 +180,14 @@ positive
 >}}
 
 {{< fillin
-  question="Ozone, O₃(*g*), forms from oxygen, O₂(*g*), by an endothermic process. Ultraviolet radiation is the source of the energy that drives this reaction in the upper atmosphere. Assuming that both the reactants and products of the reaction are in their standard states, determine the standard enthalpy of formation, $\Delta H^\circ_\text{f}$ of ozone from the following information: $\ce{3O2(g) -> 2O3(g)}$ $\Delta H^\circ$ = +286 kJ. Enter the enthalpy of formation in kJ/mol."
+  question="Ozone, O₃(*g*), forms from oxygen, O₂(*g*), by an endothermic process. Ultraviolet radiation is the source of the energy that drives this reaction in the upper atmosphere. Assuming that both the reactants and products of the reaction are in their standard states, determine the standard enthalpy of formation, $\Delta H^\circ_\text{f}$, of ozone from the following information: $\ce{3O2(g) -> 2O3(g)}$, with $\Delta H^\circ$ = +286 kJ. Enter the enthalpy of formation in kJ/mol."
   answer="143"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$\Delta H^\circ_\text{f} = +143\ \text{kJ/mol}$"
 >}}
 
 {{< fillin
-  question="Determine the enthalpy of formation, $\Delta H^\circ_\text{f}$, of FeCl₃(*s*) from the enthalpy changes of the following two-step process that occurs under standard state conditions: $\ce{Fe(s) + Cl2(g) -> FeCl2(s)}$ $\Delta H^\circ$ = −341.8 kJ; $\ce{FeCl2(s) + 1/2Cl2(g) -> FeCl3(s)}$ $\Delta H^\circ$ = −57.7 kJ. Enter the enthalpy of formation in kJ/mol."
+  question="Determine the enthalpy of formation, $\Delta H^\circ_\text{f}$, of FeCl₃(*s*) from the enthalpy changes of the following two-step process that occurs under standard state conditions: $\ce{Fe(s) + Cl2(g) -> FeCl2(s)}$, with $\Delta H^\circ$ = −341.8 kJ; $\ce{FeCl2(s) + 1/2Cl2(g) -> FeCl3(s)}$, with $\Delta H^\circ$ = −57.7 kJ. Enter the enthalpy of formation in kJ/mol."
   answer="-399.5"
   answerForm="sig-figs:4 last-digit:0"
   answerDisplay="$\Delta H^\circ_\text{f} = -399.5\ \text{kJ/mol}$"
@@ -194,4 +195,4 @@ positive
 
 ---
 
-<small>This knowledge check is written for Chapters 4–5 of [Chemistry 2e](https://openstax.org/books/chemistry-2e/pages/1-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: every fill-in and every formula and equation question, and the multiple-choice and name questions that give a worked example’s own data, re-ask the question of a worked example of the named section and are graded against the answer its solution reaches — the answer the source’s solution prints, or, where that answer depends on an atomic mass, the answer the section page works from this book’s periodic table (Appendix A, IUPAC’s abridged standard atomic weights) — with a sentence added where the question leaves open which quantity to enter or in what unit, a lettered example asked as one of its parts with its lead-in restated in the singular, an example that asks for more than one thing asked for one of them, a reference to “this section of the text” given as a link to the section it means, and a parenthetical pointer to a photograph or a table dropped; every other question is locally written from the pinned text of the chapters’ own modules — their key terms, summaries, and body passages — and none is transcribed from the book’s exercise sets, which the section pages already carry; no question carries a hint, and every self-check carries a rubric that decomposes a model answer made of the module’s own sentences.</small>
+<small>This knowledge check is written for Chapters 4–5 of [Chemistry 2e](https://openstax.org/books/chemistry-2e/pages/1-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: every fill-in and every formula and equation question, and the multiple-choice and name questions that give a worked example’s own data, re-ask the question of a worked example of the named section and are graded against the answer its solution reaches — the answer the source’s solution prints, or, where that answer depends on an atomic mass, the answer the section page works from this book’s periodic table (Appendix A, IUPAC’s abridged standard atomic weights) — with a sentence added where the question leaves open which quantity to enter or in what unit, a lettered example asked as one of its parts with its lead-in restated in the singular, an example that asks for more than one thing asked for one of them, a reference to “this section of the text” given as a link to the section it means, a parenthetical pointer to a photograph or a table dropped, “, with” set between an equation and its enthalpy change, a space dropped from the name of a lead compound, and a comma added after the symbol for the enthalpy of formation in the ozone question; every other question is locally written from the pinned text of the chapters’ own modules — their key terms, summaries, and body passages — and none is transcribed from the book’s exercise sets, which the section pages already carry; and no question carries a hint.</small>

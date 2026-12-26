@@ -20670,3 +20670,84 @@ sodium oxide". Only closing footers changed: no key, stem, hint, or figure.
 The rule is an error on this book, with 0 hits on its 157 pages;
 `verify-section` passes each of the 24. The run is in
 `docs/history/physics.md` under the same date.
+
+## The outside review's 822 corrections (December 24, 2026)
+
+Derek asked for the corrections an outside reviewer (Duet) had found: 676 on
+the text, keys, hints, and checker, and 146 on how the pages look; 215 of them
+the reviewer marked less certain. Each was read as a claim to test, against the
+pinned CNXML, the arithmetic, the live grader, and the original image. Section
+agents edited; the parent read every edit and ruled. 139 pages changed.
+
+### Keys that changed
+
+- **9.5, liquid propane:** the density is 0.5005 g/mL, not g/L, so the volume
+  is 2.70 × 10⁵ L (was 270) and the heat 3.9 × 10⁴ kJ/min (was 39).
+- **16.4, S²⁻(*aq*):** 92 kJ/mol, was 90. Two more there to the figures of
+  their data: 2.42 × 10⁻³ and 6.3 × 10¹⁸. **14.5:** 7.2 × 10⁻³, was 7 × 10⁻³.
+  **21.3:** 0.97, was 0.9715.
+- **19.1:** titanium(IV) fluoride is a solid. State symbols completed in 4.2,
+  15.1, and 18.9; names spaced or numbered in 20.2.
+- **13.2:** three choices now read "$K_c$ > 1", and no longer draw as a quote.
+
+### The grader
+
+- Wider: "tetrahedral geometry", "V-shaped", "seesaw shape", "gamma ray
+  emission", other common names, `Tc(2+)`, a charge in more spellings.
+- A value halfway between two roundings is no longer told to round.
+- **An equation's `accept` may differ from the key in arrow, states, and the
+  writing of a formula together.** This widens the narrow ruling of November
+  30 and December 1, 2026; ten items (4.2, 14.1, 15.2) rest on it.
+- New files: `check-text.chemistry-review.test.mjs` and
+  `check-answer.chemistry-review.test.mjs`.
+
+### The layouts (every book)
+
+- Rows of a display that hold fractions stand apart; °C is one character; a
+  cancelled unit is readable under its stroke; a Key equations fraction is at
+  display size.
+- An upright picture is held to about 600 px of height. "Enlarge figure" is
+  not drawn where it would open nothing larger.
+- A table folded into two or three groups has a double rule between them; a
+  long table keeps its heading row in view.
+- "Lithium-6", "C–H", "X-ray", "cal/°C" do not break. Items' accessible names
+  are plain characters, with no raw LaTeX.
+- `tests/chemistry-corrections.spec.mjs`.
+
+### Self-checks beside a choice
+
+Where a choice and a self-check shared a stem, the self-check now has its own
+request and the choice no longer asks for an explanation (`chemistry-readings`
+lint, Chemistry only; Physics ruled the other way at 3.2).
+
+### Checks
+
+- **Blind solve** (Fable, keys hidden): 389 items in two rounds, none in
+  disagreement with its key; 21 flagged as defensible another way, each
+  settled in the ledger.
+- **Self-checks:** 201 read by a second agent, 27 found wanting, corrected and
+  read again by a third, which corrected six more.
+- **One floor lowered by hand:** source keys confirmed, by 27. Those answers
+  are now disclosed corrections of the source's (455 became 484).
+- **Errata 6100 to 6377** (278), and 92 older entries amended; 40 lines that
+  had judged a point "not errata" are gone, since this review overturned them.
+  Not yet checked against the live edition, and not submitted.
+
+### Not applied
+
+- **#13** (1.2): the photograph could not be identified as wax or butter.
+- **#664:** pK_w at 15 °C is within 0.02 of the references; it stands.
+- **#706, #717, #732, #762, #812:** each asks for what a standing rule of the
+  book refuses (Greek letters, shell labels, state symbols, heading depth).
+- **Drawings kept, with a note or caption beside them:** #208, #221, #237,
+  #253, #257, #261, #271, #395, #649, #796, #817. Each needed a redrawing, and
+  the book ships the source's images; those that could be put right by a
+  small retouch were.
+- **#691** in 14.4, 18, and 19, and **#793:** nothing to change was found.
+
+### Next
+
+- **#821** was put right on Appendix G itself. Its cause is in `hugo.toml`,
+  which also reads `\[ \]` and `\( \)` as math. Recommended: drop the two pairs;
+  no page of the library uses them for math.
+- No run is queued on Chemistry. Errata begin at 6378.

@@ -20,9 +20,11 @@ weight: 3
 | kilometer (km) | = 1000 m (exact, definition) |
 | angstrom (Å) | = $10^{-8}$ cm (exact, definition) |
 | angstrom (Å) | = $10^{-10}$ m (exact, definition) |
-| yard (yd) | = 0.9144 m |
+| yard (yd) | = 0.9144 m (exact, definition) |
 | inch (in.) | = 2.54 cm (exact, definition) |
 | mile (US) | = 1.60934 km |
+
+*Source note:* the source prints the yard’s 0.9144 m without the mark “(exact, definition)”. A yard is defined as exactly 0.9144 m, so the row carries the mark here.
 
 **Units of Volume**
 
@@ -68,8 +70,8 @@ weight: 3
 
 | Unit | Equivalents |
 |---|---|
-| 4.184 joule (J) | = 1 thermochemical calorie (cal) |
-| 1 thermochemical calorie (cal) | = $4.184 \times 10^{7 }$ erg |
+| 4.184 joule (J) | = 1 thermochemical calorie (cal) (exact, definition) |
+| 1 thermochemical calorie (cal) | = $4.184 \times 10^{7}$ erg (exact, definition) |
 | erg | = $10^{-7}$ J (exact, definition) |
 | electron-volt (eV) | = $1.60218 \times 10^{-19}$ J = 23.061 $\text{kcal}\ \text{mol}^{-1}$ |
 | liter∙atmosphere | = 24.217 cal = 101.325 J (exact, definition) |
@@ -77,6 +79,8 @@ weight: 3
 | British thermal unit (BTU) | = 1054.804 J\* |
 
 \* BTU is the amount of energy needed to heat one pound of water by one degree Fahrenheit. Therefore, the exact relationship of BTU to joules and other energy units depends on the temperature at which BTU is measured. 59 °F (15 °C) is the most widely used reference temperature for BTU definition in the United States. At this temperature, the conversion factor is the one provided in this table.
+
+*Source note:* the source prints the first two rows, which relate the thermochemical calorie to the joule and the erg, without the mark “(exact, definition)”. The thermochemical calorie is defined as exactly 4.184 J, and an erg is exactly $10^{-7}$ J, so both rows carry the mark here.
 
 **Units of Pressure**
 
@@ -96,4 +100,4 @@ weight: 3
 
 ---
 
-<small>This appendix is adapted from [Chemistry 2e, Appendix C: Units and Conversion Factors](https://openstax.org/books/chemistry-2e/pages/c-units-and-conversion-factors) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: each reference to another section of this book linked to that section’s page; the five tables transcribed as Markdown tables with their titles as bold lines above them and the column headings “Unit” and “Equivalents” added; a unit with several equivalents, which the source stacks in one cell, given one row for each; powers of ten and units with negative exponents typeset as KaTeX math; the two table footnotes marked with an asterisk and set below their tables; the cubic foot, which the source prints one unit low in its last figure, corrected with a Source note under its table; and the words “(exact, definition)” removed from the two relations to the millimeter of mercury, the torr’s and the atmosphere’s, which are not exact, with a Source note under the table of pressure units; and the footnote that calls the ounce and pound units of weight corrected to say they are units of mass, with a Source note under the table of mass units.</small>
+<small>This appendix is adapted from [Chemistry 2e, Appendix C: Units and Conversion Factors](https://openstax.org/books/chemistry-2e/pages/c-units-and-conversion-factors) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: each reference to another section of this book linked to that section’s page; the five tables transcribed as Markdown tables with their titles as bold lines above them and the column headings “Unit” and “Equivalents” added; a unit with several equivalents, which the source stacks in one cell, given one row for each; powers of ten and units with negative exponents typeset as KaTeX math; the two table footnotes marked with an asterisk and set below their tables; the cubic foot, which the source prints one unit low in its last figure, corrected with a Source note under its table; the words “(exact, definition)” added to the yard’s row and to the two rows that relate the thermochemical calorie to the joule and the erg, which are exact, with a Source note under each table; the words “(exact, definition)” removed from the two relations to the millimeter of mercury, the torr’s and the atmosphere’s, which are not exact, with a Source note under the table of pressure units; and the footnote that calls the ounce and pound units of weight corrected to say they are units of mass, with a Source note under the table of mass units.</small>

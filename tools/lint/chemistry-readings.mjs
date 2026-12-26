@@ -304,7 +304,7 @@ export const REASON_CLOSING = 'Give the reason for your answer.';
  * lettered list its options carry is not one), `hintDiffers` whether the two
  * hints differ in any character.
  */
-export function sharedStemPair(choice, selfcheck) {
+export function sharedStemPair(choice, selfcheck, { ownDemand = false } = {}) {
   const ours = stemSentences(choice.question);
   const theirs = stemSentences(selfcheck.question);
   if (!ours.length || !theirs.length) return null;
@@ -318,7 +318,13 @@ export function sharedStemPair(choice, selfcheck) {
   if (!ours.some((sentence) => theirs.includes(sentence))) return null;
   // The house's own closing on the self-check, and only as its last sentence,
   // is no sentence of the stem the choice drops.
-  const closing = theirs.at(-1) === REASON_CLOSING ? theirs.length - 1 : -1;
+  // Under `ownDemand` (Chemistry) nor is the stem's own closing demand for
+  // the reason ("Explain your answer."): a button cannot explain, and the
+  // same words over both items read as one question printed twice (the
+  // Chemistry review of December 24, 2026, #682 and #741). In the middle of a
+  // stem it stays in both. Physics ruled the other way (3.2) and keeps it.
+  const last = theirs.at(-1);
+  const closing = last === REASON_CLOSING || (ownDemand && REASON_DEMAND.test(last)) ? theirs.length - 1 : -1;
   return {
     dropped: unmatched.filter((sentence) => !isOptionList(sentence) && theirs.indexOf(sentence) !== closing),
     hintDiffers: String(choice.hint ?? '').trim() !== String(selfcheck.hint ?? '').trim(),
@@ -333,7 +339,7 @@ const PAIR_KINDS = ['fillin', 'multiplechoice', 'graphplot', 'textin', 'selfchec
  * selfcheckIndex, question, dropped, hintDiffers }]`, only pairs that break
  * something. `index` is the choice's offset.
  */
-export function choiceSelfcheckStems(text) {
+export function choiceSelfcheckStems(text, options = {}) {
   const items = PAIR_KINDS.flatMap((kind) => [...shortcodes(String(text), kind)].map((sc) => ({ kind, ...sc })))
     .sort((a, b) => a.index - b.index);
   const hits = [];
@@ -343,6 +349,7 @@ export function choiceSelfcheckStems(text) {
     const pair = sharedStemPair(
       { question: choice.params.question, hint: choice.params.hint, options: String(choice.inner ?? '').split('\n') },
       { question: next.params.question, hint: next.params.hint },
+      options,
     );
     if (pair && (pair.dropped.length || pair.hintDiffers)) {
       hits.push({ index: choice.index, selfcheckIndex: next.index, question: String(choice.params.question ?? ''), ...pair });

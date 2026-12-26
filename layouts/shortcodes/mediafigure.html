@@ -53,6 +53,21 @@
   indented block 487 px wide): the script marks the link `data-under` while
   the image is drawn below nine tenths of its width, and the link stays. A
   photo has no small lettering to lose and gets no such link.
+  Where a figure IS drawn at its file's size the link would open nothing
+  larger, so the script takes it away again (`data-full`): a scaled-down
+  650 px drawing has the whole column below 48rem (the outside review of
+  Chemistry, December 24, 2026, #698: 386 links at 760 px).
+
+  An upright picture is held to about 600 px of height, so that it and its
+  caption stand on one screen (#693): the figure carries the width that gives
+  that height, `--ap-upright-width`, and the stylesheet does the rest. Which
+  ones: a photo that would stand taller than the screen (1.3 times its width
+  or more), and a drawing with large lettering — one the source scales down,
+  or a Chemistry one no wider than the column, both lettered at about one and
+  a half times the body text. A drawing no wider than the column keeps half
+  its own width all the same. Any other upright diagram stays as wide as the
+  column: the labels of the tall anatomy and pathway plates are at their
+  smallest there already.
 */ -}}
 {{- $src := .Get "src" | default "" -}}
 {{- $alt := trim (.Get "alt" | default "") " " -}}
@@ -91,7 +106,20 @@
 {{- if and $id (not (findRE `^[a-z][a-z0-9]*(-[a-z0-9]+)*$` $id)) -}}
   {{- errorf "mediafigure %q: id %q must be lower-case words joined by hyphens (%s)" $src $id .Position -}}
 {{- end -}}
-<figure class="ap-mediafigure"{{ with $id }} id="{{ . }}"{{ end }} data-stem="{{ $stem }}" data-kind="{{ $kind }}"{{ if $entry.transparent }} data-transparent{{ end }}{{ with $entry.scale }} data-scale="{{ . }}" style="--ap-native-width: {{ int $largest.width }}px"{{ end }}>
+{{- $width := int $largest.width -}}
+{{- $height := int $largest.height -}}
+{{- $style := slice -}}
+{{- $held := false -}}
+{{- with $entry.scale -}}{{- $style = $style | append (printf "--ap-native-width: %dpx" $width) -}}{{- end -}}
+{{- $ratio := div (float $height) $width -}}
+{{- $lettered := or $entry.scale (and (eq $book "chemistry") (le $width 704)) -}}
+{{- if and (gt $height 600) (or (and $lettered (ge $ratio 1.15)) (and (eq $kind "photo") (ge $ratio 1.3))) -}}
+  {{- $upright := div (mul 600 $width) $height -}}
+  {{- if and (le $width 704) (lt $upright (div $width 2)) -}}{{- $upright = div $width 2 -}}{{- end -}}
+  {{- $held = true -}}
+  {{- $style = $style | append (printf "--ap-upright-width: %dpx" $upright) -}}
+{{- end -}}
+<figure class="ap-mediafigure"{{ with $id }} id="{{ . }}"{{ end }} data-stem="{{ $stem }}" data-kind="{{ $kind }}"{{ if $entry.transparent }} data-transparent{{ end }}{{ with $entry.scale }} data-scale="{{ . }}"{{ end }}{{ if gt $width 487 }} data-wide{{ end }}{{ with $style }} style="{{ delimit . "; " | safeCSS }}"{{ end }}>
   <img src="/media/{{ $book }}/{{ $largest.file }}"
     {{- if gt (len $variants) 1 }} srcset="{{ delimit $srcset ", " }}" sizes="(min-width: 48rem) min({{ int $largest.width }}px, 44rem), 100vw"{{ end }}
     width="{{ int $largest.width }}" height="{{ int $largest.height }}"
@@ -100,8 +128,8 @@
   {{- with $caption }}
   <figcaption class="ap-mediafigure-caption">{{ . | markdownify }}</figcaption>
   {{- end }}
-  {{- $shrunk := or (gt (int $largest.width) 704) $entry.scale -}}
-  {{- $narrow := and (not $shrunk) (eq $kind "diagram") (gt (int $largest.width) 342) -}}
+  {{- $shrunk := or (gt $width 704) $entry.scale $held -}}
+  {{- $narrow := and (not $shrunk) (eq $kind "diagram") (gt $width 342) -}}
   {{- if or $shrunk $narrow }}
   <p class="ap-mediafigure-actions"{{ if $narrow }} data-narrow{{ end }} data-pagefind-ignore><a class="ap-mediafigure-enlarge" href="/media/{{ $book }}/{{ $largest.file }}">Enlarge figure</a></p>
   {{- end }}

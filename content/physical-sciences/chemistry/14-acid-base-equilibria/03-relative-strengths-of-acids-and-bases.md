@@ -86,7 +86,7 @@ View the [simulation of strong and weak acids and bases at the molecular level](
 
 Just as for acids, the relative strength of a base is reflected in the magnitude of its **base-ionization constant ($K_\text{b}$)** in aqueous solutions. In solutions of the same concentration, stronger bases ionize to a greater extent, and so yield higher hydroxide ion concentrations than do weaker bases. A stronger base has a larger ionization constant than does a weaker base. For the reaction of a base, B:
 
-$$B(\text{aq}) + \ce{H2O(l)} \ce{<=>} HB^+(\text{aq}) + \ce{OH-(aq)}$$
+$$B(\text{aq}) + \ce{H2O(l)} \mathrel{\ce{<=>}} HB^+(\text{aq}) + \ce{OH-(aq)}$$
 
 the ionization constant is written as
 
@@ -121,7 +121,7 @@ $$\begin{aligned}
 Adding these two chemical equations yields the equation for the autoionization for water:
 
 $$\begin{aligned}
-&\cancel{HA(\text{aq})} + \ce{H2O(l)} + \cancel{A^-(\text{aq})} + \ce{H2O(l)} \ce{<=>} \\
+&\cancel{HA(\text{aq})} + \ce{H2O(l)} + \cancel{A^-(\text{aq})} + \ce{H2O(l)} \mathrel{\ce{<=>}} \\
 &\qquad \ce{H3O+(aq)} + \cancel{A^-(\text{aq})} + \ce{OH-(aq)} + \cancel{HA(\text{aq})} \\
 &\ce{2H2O(l) <=> H3O+(aq) + OH-(aq)}
 \end{aligned}$$
@@ -190,10 +190,14 @@ HCN
 
 The chapter on chemical equilibria ([Section 13.4 Equilibrium Calculations](/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations/)) introduced several types of equilibrium calculations and the various mathematical strategies that are helpful in performing them. These strategies are generally useful for equilibrium systems regardless of chemical reaction class, and so they may be effectively applied to acid-base equilibrium problems. This section presents several example exercises involving equilibrium calculations for acid-base systems.
 
+In each of the two photographs below, strips of pH paper compare two solutions that look alike, and the calculations of this section predict such differences.
+
 {{< mediafigure src="chemistry/CNX_Chem_14_03_acetate_img" kind="photo" alt="Two capped glass bottles of clear, colorless liquid, each holding a strip of pH paper: red in the left bottle, orange in the right. A matching strip lies on a white filter-paper circle in front of each bottle. Between the bottles stands a card of pHydrion Papers, 1 to 12, with a row of colored squares for pH 1 to 6, red through orange, and a row for pH 7 to 12, yellow through green and blue to purple." >}}
+pH paper in two solutions. Matched against the colors on the card, the red strips on the left show a lower pH, and so a more acidic solution, than the orange strips on the right. The source does not name the solutions.
 {{< /mediafigure >}}
 
 {{< mediafigure src="chemistry/CNX_Chem_14_03_ammonia" kind="photo" alt="Two glasses of clear, colorless liquid with a card of colorpHast indicator strips for pH 0 to 14 standing between them, the card printing four rows of colored squares under the numbers 7 to 14. In front of each glass lies a test strip with four colored squares: yellow-orange, dark blue, red, and orange in front of the left glass; orange, dark blue, red, and dark maroon in front of the right." >}}
+Test strips with four colored squares, matched against the rows of the card for pH 7 to 14. The strip on the right, with its dark maroon square, shows a higher pH, and so a more basic solution, than the strip on the left. The source does not name the solutions.
 {{< /mediafigure >}}
 
 **Example.** *Determination of $K_\text{a}$ from Equilibrium Concentrations.* Acetic acid is the principal ingredient in vinegar (shown in the photograph below) that provides its sour taste. At equilibrium, a solution contains [CH₃CO₂H] = 0.0787 *M* and $[\ce{H3O+}] = [\ce{CH3CO2-}]$ = 0.00118 *M*. What is the value of $K_\text{a}$ for acetic acid?
@@ -209,14 +213,14 @@ $$\ce{CH3CO2H(aq) + H2O(l) <=> H3O+(aq) + CH3CO2-(aq)}$$
 $$K_\text{a} = \frac{[\ce{H3O+}][\ce{CH3CO2-}]}{[\ce{CH3CO2H}]} = \frac{(0.00118)(0.00118)}{0.0787} = 1.77 \times 10^{-5}$$
 
 {{< fillin
-  question="The HSO₄⁻ ion, weak acid used in some household cleansers: $\ce{HSO4-(aq) + H2O(l) <=> H3O+(aq) + SO4^2-(aq)}$. What is the acid ionization constant for this weak acid if an equilibrium mixture has the following composition: [H₃O⁺] = 0.027 *M*; [HSO₄⁻] = 0.29 *M*; and [SO₄²⁻] = 0.13 *M*? Enter the value of $K_\text{a}$."
+  question="The HSO₄⁻ ion is a weak acid used in some household cleansers: $\ce{HSO4-(aq) + H2O(l) <=> H3O+(aq) + SO4^2-(aq)}$. What is the acid ionization constant for this weak acid if an equilibrium mixture has the following composition: [H₃O⁺] = 0.027 *M*; [HSO₄⁻] = 0.29 *M*; and [SO₄²⁻] = 0.13 *M*? Enter the value of $K_\text{a}$."
   answer="1.2\times10^{-2}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$1.2 \times 10^{-2}$"
   hint="Write the acid ionization constant expression for this equilibrium, as the example above does for acetic acid."
 >}}
 
-**Example.** *Determination of $K_\text{b}$ from Equilibrium Concentrations.* Caffeine, C₈H₁₀N₄O₂ is a weak base. What is the value of $K_\text{b}$ for caffeine if a solution at equilibrium has [C₈H₁₀N₄O₂] = 0.050 *M*, [C₈H₁₀N₄O₂H⁺] = $5.0 \times 10^{-3}$ *M*, and [OH⁻] = $2.5 \times 10^{-3}$ *M*?
+**Example.** *Determination of $K_\text{b}$ from Equilibrium Concentrations.* Caffeine, C₈H₁₀N₄O₂, is a weak base. What is the value of $K_\text{b}$ for caffeine if a solution at equilibrium has [C₈H₁₀N₄O₂] = 0.050 *M*, [C₈H₁₀N₄O₂H⁺] = $5.0 \times 10^{-3}$ *M*, and [OH⁻] = $2.5 \times 10^{-3}$ *M*?
 
 **Solution.** The relevant equilibrium equation and its equilibrium constant expression are shown below. Substitution of the provided equilibrium concentrations permits a straightforward calculation of the $K_\text{b}$ for caffeine.
 
@@ -233,7 +237,7 @@ K_\text{b} &= \frac{[\ce{C8H10N4O2H+}][\ce{OH-}]}{[\ce{C8H10N4O2}]} \\[6pt]
 *Source note:* the data of this example are the source’s. PubChem’s record for caffeine lists “pKa = 0.7 (caffeine cation)”, which makes caffeine a far weaker base than these data do.
 
 {{< fillin
-  question="What is the equilibrium constant for the ionization of the HPO₄²⁻ ion, a weak base $\ce{HPO4^2-(aq) + H2O(l) <=> H2PO4-(aq) + OH-(aq)}$ if the composition of an equilibrium mixture is as follows: [OH⁻] = $1.3 \times 10^{-6}$ *M*; [H₂PO₄⁻] = 0.042 *M*; and [HPO₄²⁻] = 0.341 *M*? Enter the value of $K_\text{b}$."
+  question="What is the equilibrium constant for the ionization of the HPO₄²⁻ ion, a weak base, $\ce{HPO4^2-(aq) + H2O(l) <=> H2PO4-(aq) + OH-(aq)}$, if the composition of an equilibrium mixture is as follows: [OH⁻] = $1.3 \times 10^{-6}$ *M*; [H₂PO₄⁻] = 0.042 *M*; and [HPO₄²⁻] = 0.341 *M*? Enter the value of $K_\text{b}$."
   answer="1.6\times10^{-7}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$1.6 \times 10^{-7}$"
@@ -244,7 +248,7 @@ K_\text{b} &= \frac{[\ce{C8H10N4O2H+}][\ce{OH-}]}{[\ce{C8H10N4O2}]} \\[6pt]
 
 $$\ce{HNO2(aq) + H2O(l) <=> H3O+(aq) + NO2-(aq)}$$
 
-**Solution.** The nitrous acid concentration provided is a *formal* concentration, one that does not account for any chemical equilibria that may be established in solution. Such concentrations are treated as “initial” values for equilibrium calculations using the ICE table approach. Notice the initial value of hydronium ion is listed as *approximately* zero because a small concentration of H₃O⁺ is present ($1 \times 10^{-7}$ *M*) due to the autoprotolysis of water. In many cases, such as all the ones presented in this chapter, this concentration is much less than that generated by ionization of the acid (or base) in question and may be neglected.
+**Solution.** The nitrous acid concentration provided is a *formal* concentration, one that does not account for any chemical equilibria that may be established in solution. Such concentrations are treated as “initial” values for equilibrium calculations using the ICE table approach. Notice the initial value of hydronium ion is listed as *approximately* zero because a small concentration of H₃O⁺ is present ($1 \times 10^{-7}$ *M*) due to the autoionization of water. In many cases, such as all the ones presented in this chapter, this concentration is much less than that generated by ionization of the acid (or base) in question and may be neglected.
 
 The pH provided is a logarithmic measure of the hydronium ion concentration resulting from the acid ionization of the nitrous acid, and so it represents an “equilibrium” value for the ICE table:
 
@@ -265,7 +269,7 @@ $$K_\text{a} = \frac{[\ce{H3O+}][\ce{NO2-}]}{[\ce{HNO2}]} = \frac{(0.004571)(0.0
 *Source note:* the source prints this result as $4.6 \times 10^{-4}$, the value Appendix H lists for nitrous acid, which neither the rounded values of the table nor the values carried give. The values carried give $4.4 \times 10^{-4}$, which is printed here.
 
 {{< fillin
-  question="The pH of a solution of household ammonia, a 0.950-*M* solution of NH₃, is 11.612. What is $K_\text{b}$ for NH₃. Enter the value of $K_\text{b}$."
+  question="The pH of a solution of household ammonia, a 0.950-*M* solution of NH₃, is 11.612. What is $K_\text{b}$ for NH₃? Enter the value of $K_\text{b}$."
   answer="1.8\times10^{-5}"
   answerForm="sig-figs:2 last-digit:1"
   answerDisplay="$1.8 \times 10^{-5}$"
@@ -302,7 +306,7 @@ K_\text{a} = 1.8 \times 10^{-4} &= \frac{[\ce{H3O+}][\ce{HCO2-}]}{[\ce{HCO2H}]} 
 &= \frac{(x)(x)}{0.534 - x} = 1.8 \times 10^{-4}
 \end{aligned}$$
 
-The relatively large initial concentration and small equilibrium constant permits the simplifying assumption that $x$ will be much lesser than 0.534, and so the equation becomes
+The relatively large initial concentration and small equilibrium constant permits the simplifying assumption that $x$ will be much less than 0.534, and so the equation becomes
 
 $$K_\text{a} = 1.8 \times 10^{-4} = \frac{x^2}{0.534}$$
 
@@ -329,7 +333,7 @@ Finally, the pH is calculated to be
 $$\text{pH} = -\log[\ce{H3O+}] = -\log(0.009804) = 2.01$$
 
 {{< fillin
-  question="Only a small fraction of a weak acid ionizes in aqueous solution. What is the percent ionization of a 0.100-*M* solution of acetic acid, CH₃CO₂H? $\ce{CH3CO2H(aq) + H2O(l) <=> H3O+(aq) + CH3CO2-(aq)}$ $K_\text{a}$ = $1.8 \times 10^{-5}$. Enter the percent ionization as a number, without the percent sign."
+  question="Only a small fraction of a weak acid ionizes in aqueous solution. What is the percent ionization of a 0.100-*M* solution of acetic acid, CH₃CO₂H? $\ce{CH3CO2H(aq) + H2O(l) <=> H3O+(aq) + CH3CO2-(aq)}$, with $K_\text{a}$ = $1.8 \times 10^{-5}$. Enter the percent ionization as a number, without the percent sign."
   answer="1.3"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$1.3\%$"
@@ -449,7 +453,7 @@ x &= [\ce{H3O+}] = 0.072\ M \\
 \end{aligned}$$
 
 {{< fillin
-  question="Calculate the pH in a 0.010-*M* solution of caffeine, a weak base: $\ce{C8H10N4O2(aq) + H2O(l) <=>}$ $\ce{C8H10N4O2H+(aq) + OH-(aq)}$ $K_\text{b}$ = $2.5 \times 10^{-4}$. Enter the pH."
+  question="Calculate the pH in a 0.010-*M* solution of caffeine, a weak base: $\ce{C8H10N4O2(aq) + H2O(l) <=>}$ $\ce{C8H10N4O2H+(aq) + OH-(aq)}$, with $K_\text{b}$ = $2.5 \times 10^{-4}$. Enter the pH."
   answer="11.16"
   answerForm="decimal-places:2 last-digit:1"
   answerDisplay="$11.16$"
@@ -492,18 +496,20 @@ As the oxidation number of the central atom E increases, the acidity also increa
 Hydroxy compounds of elements with intermediate electronegativities and relatively high oxidation numbers (for example, elements near the diagonal line separating the metals from the nonmetals in the periodic table) are usually amphoteric. This means that the hydroxy compounds act as acids when they react with strong bases and as bases when they react with strong acids. The amphoterism of aluminum hydroxide, which commonly exists as the hydrate Al(H₂O)₃(OH)₃, is reflected in its solubility in both strong acids and strong bases. In strong bases, the relatively insoluble hydrated aluminum hydroxide, Al(H₂O)₃(OH)₃, is converted into the soluble ion, $\ce{[Al(H2O)2(OH)4]-}$, by reaction with hydroxide ion:
 
 $$\begin{aligned}
-&\ce{Al(H2O)3(OH)3(aq) + OH-(aq) <=>} \\
+&\ce{Al(H2O)3(OH)3(s) + OH-(aq) <=>} \\
 &\qquad \ce{H2O(l) + [Al(H2O)2(OH)4]-(aq)}
 \end{aligned}$$
 
 In this reaction, a proton is transferred from one of the aluminum-bound H₂O molecules to a hydroxide ion in solution. The Al(H₂O)₃(OH)₃ compound thus acts as an acid under these conditions. On the other hand, when dissolved in strong acids, it is converted to the soluble ion [Al(H₂O)₆]³⁺ by reaction with hydronium ion:
 
 $$\begin{aligned}
-&\ce{3H3O+(aq) + Al(H2O)3(OH)3(aq) <=>} \\
+&\ce{3H3O+(aq) + Al(H2O)3(OH)3(s) <=>} \\
 &\qquad \ce{Al(H2O)6^3+(aq) + 3H2O(l)}
 \end{aligned}$$
 
 In this case, protons are transferred from hydronium ions in solution to Al(H₂O)₃(OH)₃, and the compound functions as a base.
+
+*Source note:* the source writes Al(H₂O)₃(OH)₃ as aqueous, (*aq*), in both equations above. The text calls it relatively insoluble, and it is the solid that dissolves, so (*s*) is printed here.
 
 ## Summary
 
@@ -511,10 +517,10 @@ In this case, protons are transferred from hydronium ions in solution to Al(H₂
 
 ## Key equations
 
-- $K_\text{a} = \frac{[\ce{H3O+}][A^-]}{[HA]}$
-- $K_\text{b} = \frac{[HB^+][\ce{OH-}]}{[B]}$
+- $$K_\text{a} = \frac{[\ce{H3O+}][A^-]}{[HA]}$$
+- $$K_\text{b} = \frac{[HB^+][\ce{OH-}]}{[B]}$$
 - $K_\text{a} \times K_\text{b} = 1.0 \times 10^{-14} = K_\text{w}$
-- $\%\ \text{ionization} = \frac{[\ce{H3O+}]_\text{eq}}{[HA]_0} \times 100$
+- $$\%\ \text{ionization} = \frac{[\ce{H3O+}]_\text{eq}}{[HA]_0} \times 100$$
 
 ## Key terms
 
@@ -545,7 +551,7 @@ $[\ce{H2O}] > [\ce{CH3CO2H}] > [\ce{H3O+}] \approx [\ce{CH3CO2-}] > [\ce{OH-}]$.
 {{< /selfcheck >}}
 
 {{< textin
-  question="Gastric juice, the digestive fluid produced in the stomach, contains hydrochloric acid, HCl. Milk of Magnesia, a suspension of solid Mg(OH)₂ in an aqueous medium, is sometimes used to neutralize excess stomach acid. Write a complete balanced equation for the neutralization reaction, and identify the conjugate acid-base pairs. Enter the balanced equation, writing each dissolved ionic product as its separate ions."
+  question="Gastric juice, the digestive fluid produced in the stomach, contains hydrochloric acid, HCl. Milk of Magnesia, a suspension of solid Mg(OH)₂ in an aqueous medium, is sometimes used to neutralize excess stomach acid. Write a complete balanced equation for the neutralization reaction, and identify the conjugate acid-base pairs. Enter the balanced equation, writing the acid as HCl(*aq*) and each dissolved ionic product as its separate ions."
   answer="Mg(OH)₂(s) + 2HCl(aq) ⟶ Mg²⁺(aq) + 2Cl⁻(aq) + 2H₂O(l)"
   answerForm="equation"
   hint="Write the neutralization of the hydroxide by the acid with its ions in solution, then balance the atoms and the charges."
@@ -575,7 +581,7 @@ H₂O
 {{< /followup >}}
 
 {{< fillin
-  question="What is the ionization constant at 25 °C for the weak acid CH₃NH₃⁺, the conjugate acid of the weak base CH₃NH₂, $K_\text{b}$ = $4.4 \times 10^{-4}$. Enter the value of $K_\text{a}$."
+  question="What is the ionization constant at 25 °C for the weak acid CH₃NH₃⁺, the conjugate acid of the weak base CH₃NH₂, $K_\text{b}$ = $4.4 \times 10^{-4}$? Enter the value of $K_\text{a}$."
   answer="2.3\times10^{-11}"
   answerForm="sig-figs:2 last-digit:1"
   answerDisplay="$2.3 \times 10^{-11}$"
@@ -600,7 +606,7 @@ CH₃NH₂
 CH₃NH₃⁺
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Which base, CH₃NH₂ or (CH₃)₂NH, is the stronger base? Which conjugate acid, (CH₃)₂NH₂⁺ or CH₃NH₃⁺, is the stronger acid? (The ionization constants of weak bases are in [Appendix I](/physical-sciences/chemistry/appendices/i-ionization-constants-of-weak-bases/).)" hint="Compare the base ionization constants of the two amines, and recall how the strengths of the members of a conjugate acid-base pair are related." >}}
+{{< selfcheck question="Which base, CH₃NH₂ or (CH₃)₂NH, is the stronger base? Which conjugate acid, (CH₃)₂NH₂⁺ or CH₃NH₃⁺, is the stronger acid? (The ionization constants of weak bases are in [Appendix I](/physical-sciences/chemistry/appendices/i-ionization-constants-of-weak-bases/).) Give the reason for your answer." hint="Compare the base ionization constants of the two amines, and recall how the strengths of the members of a conjugate acid-base pair are related." >}}
 The stronger base or stronger acid is the one with the larger $K_\text{b}$ or $K_\text{a}$, respectively. In these two examples, they are (CH₃)₂NH and CH₃NH₃⁺.
 ===CHECKS===
 the stronger base or stronger acid is the one with the larger Kb or Ka, respectively
@@ -689,7 +695,7 @@ is greater than the oxidation state of the sulfur in H₂SO₃
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Predict which compound in the following pair of compounds is more acidic and explain your reasoning: HSO₄⁻ or HSeO₄⁻. Which is more acidic?"
+  question="Predict which compound in the following pair of compounds is more acidic: HSO₄⁻ or HSeO₄⁻. Which is more acidic?"
   answer="HSO₄⁻"
   hint="Place both compounds in the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, using their positions in the periodic table."
 >}}
@@ -697,15 +703,17 @@ HSO₄⁻
 HSeO₄⁻
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Predict which compound in the following pair of compounds is more acidic and explain your reasoning: HSO₄⁻ or HSeO₄⁻." hint="Place both compounds in the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, using their positions in the periodic table." >}}
-HSO₄⁻; higher electronegativity of the central ion.
+{{< selfcheck question="Predict which compound in the following pair of compounds is more acidic: HSO₄⁻ or HSeO₄⁻. Give the reason for your answer." hint="Place both compounds in the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, using their positions in the periodic table." >}}
+HSO₄⁻; higher electronegativity of the central atom.
 ===CHECKS===
 HSO₄⁻
-higher electronegativity of the central ion
+higher electronegativity of the central atom
 {{< /selfcheck >}}
 
+*Source note:* the answers to the two items above follow this section’s electronegativity trend. The measured constants of the two ions are close together and do not follow it ([a table of dissociation constants at 25 °C](https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s31-appendix-c-dissociation-consta.html), with data from the *CRC Handbook of Chemistry and Physics*).
+
 {{< multiplechoice
-  question="Predict which compound in the following pair of compounds is more acidic and explain your reasoning: NH₃ or H₂O. Which is more acidic?"
+  question="Predict which compound in the following pair of compounds is more acidic: NH₃ or H₂O. Which is more acidic?"
   answer="H₂O"
   hint="Place both compounds in the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, using their positions in the periodic table."
 >}}
@@ -713,15 +721,15 @@ NH₃
 H₂O
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Predict which compound in the following pair of compounds is more acidic and explain your reasoning: NH₃ or H₂O." hint="Place both compounds in the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, using their positions in the periodic table." >}}
+{{< selfcheck question="Predict which compound in the following pair of compounds is more acidic: NH₃ or H₂O. Give the reason for your answer." hint="Place both compounds in the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, using their positions in the periodic table." >}}
 H₂O; NH₃ is a base and water is neutral, or decide on the basis of $K_\text{a}$ values.
 ===CHECKS===
 H₂O
-NH₃ is a base and water is neutral
+NH₃ is a base and water is neutral, or decide on the basis of Ka values
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Predict which compound in the following pair of compounds is more acidic and explain your reasoning: PH₃ or HI. Which is more acidic?"
+  question="Predict which compound in the following pair of compounds is more acidic: PH₃ or HI. Which is more acidic?"
   answer="HI"
   hint="Place both compounds in the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, using their positions in the periodic table."
 >}}
@@ -729,7 +737,7 @@ PH₃
 HI
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Predict which compound in the following pair of compounds is more acidic and explain your reasoning: PH₃ or HI." hint="Place both compounds in the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, using their positions in the periodic table." >}}
+{{< selfcheck question="Predict which compound in the following pair of compounds is more acidic: PH₃ or HI. Give the reason for your answer." hint="Place both compounds in the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, using their positions in the periodic table." >}}
 HI; PH₃ is weaker than HCl; HCl is weaker than HI. Thus, PH₃ is weaker than HI.
 ===CHECKS===
 PH₃ is weaker than HCl
@@ -737,7 +745,7 @@ HCl is weaker than HI
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Predict which compound in the following pair of compounds is more acidic and explain your reasoning: NH₃ or PH₃. Which is more acidic?"
+  question="Predict which compound in the following pair of compounds is more acidic: NH₃ or PH₃. Which is more acidic?"
   answer="PH₃"
   hint="Place both compounds in the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, using their positions in the periodic table."
 >}}
@@ -745,7 +753,7 @@ NH₃
 PH₃
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Predict which compound in the following pair of compounds is more acidic and explain your reasoning: NH₃ or PH₃." hint="Place both compounds in the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, using their positions in the periodic table." >}}
+{{< selfcheck question="Predict which compound in the following pair of compounds is more acidic: NH₃ or PH₃. Give the reason for your answer." hint="Place both compounds in the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, using their positions in the periodic table." >}}
 PH₃; in binary compounds of hydrogen with nonmetals, the acidity increases for the element lower in a group.
 ===CHECKS===
 PH₃
@@ -753,7 +761,7 @@ the acidity increases for the element lower in a group
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Predict which compound in the following pair of compounds is more acidic and explain your reasoning: H₂S or HBr. Which is more acidic?"
+  question="Predict which compound in the following pair of compounds is more acidic: H₂S or HBr. Which is more acidic?"
   answer="HBr"
   hint="Place both compounds in the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, using their positions in the periodic table."
 >}}
@@ -761,7 +769,7 @@ H₂S
 HBr
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Predict which compound in the following pair of compounds is more acidic and explain your reasoning: H₂S or HBr." hint="Place both compounds in the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, using their positions in the periodic table." >}}
+{{< selfcheck question="Predict which compound in the following pair of compounds is more acidic: H₂S or HBr. Give the reason for your answer." hint="Place both compounds in the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, using their positions in the periodic table." >}}
 HBr; in a period, the acidity increases from left to right; in a group, it increases from top to bottom. Br is to the right and below S, so HBr is the stronger acid.
 ===CHECKS===
 in a period, the acidity increases from left to right
@@ -816,12 +824,14 @@ Br is to the right and below S
 >}}
 
 {{< selfcheck question="Rank the compounds in the following group in order of increasing acidity or basicity, as indicated, and explain the order you assign: acidity: NaHSO₃, NaHSeO₃, NaHSO₄." hint="Use the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, and recall that the stronger an acid, the weaker its conjugate base." >}}
-NaHSeO₃ < NaHSO₃ < NaHSO₄; in polyoxy acids, the more electronegative central element—S, in this case—forms the stronger acid. The larger number of oxygen atoms on the central atom (giving it a higher oxidation state) also creates a greater release of hydrogen atoms, resulting in a stronger acid. As a salt, the acidity increases in the same manner.
+NaHSeO₃ < NaHSO₃ < NaHSO₄; in polyoxy acids, the more electronegative central element—S, in this case—forms the stronger acid. The larger number of oxygen atoms on the central atom (giving it a higher oxidation state) also creates a greater release of hydrogen ions, resulting in a stronger acid. As a salt, the acidity increases in the same manner.
 ===CHECKS===
 the more electronegative central element—S, in this case—forms the stronger acid
-the larger number of oxygen atoms on the central atom
+the larger number of oxygen atoms on the central atom (giving it a higher oxidation state) also creates a greater release of hydrogen ions
 as a salt, the acidity increases in the same manner
 {{< /selfcheck >}}
+
+*Source note:* the model answer above is not the source’s in one word: the source’s answer has an acid release atoms, where an acid releases ions.
 
 {{< selfcheck question="Rank the compounds in the following group in order of increasing acidity or basicity, as indicated, and explain the order you assign: basicity: BrO₂⁻, ClO₂⁻, IO₂⁻." hint="Use the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, and recall that the stronger an acid, the weaker its conjugate base." >}}
 ClO₂⁻ < BrO₂⁻ < IO₂⁻; the basicity of the anions in a series of acids will be the opposite of the acidity in their oxyacids. The acidity increases as the electronegativity of the central atom increases. Cl is more electronegative than Br, and I is the least electronegative of the three.
@@ -840,12 +850,11 @@ Cl is more electronegative than Br
 {{< selfcheck question="Rank the compounds in the following group in order of increasing acidity or basicity, as indicated, and explain the order you assign: acidity: HOClO, HOCl, HOClO₂, HOClO₃." hint="Use the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, and recall that the stronger an acid, the weaker its conjugate base." >}}
 HOCl < HOClO < HOClO₂ < HOClO₃; in a series of oxyacids of the same central element, the acidity increases as the number of oxygen atoms increases (or as the oxidation state of the central atom increases).
 ===CHECKS===
-the acidity increases as the number of oxygen atoms increases
-or as the oxidation state of the central atom increases
+in a series of oxyacids of the same central element, the acidity increases as the number of oxygen atoms increases (or as the oxidation state of the central atom increases)
 {{< /selfcheck >}}
 
 {{< selfcheck question="Rank the compounds in the following group in order of increasing acidity or basicity, as indicated, and explain the order you assign: basicity: NH₂⁻, HS⁻, HTe⁻, PH₂⁻." hint="Use the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, and recall that the stronger an acid, the weaker its conjugate base." >}}
-HTe⁻ < HS⁻ << PH₂⁻ < NH₂⁻; PH₂⁻ and NH₂⁻ are anions of weak bases, so they act as strong bases toward H⁺. HTe⁻ and HS⁻ are anions of weak acids, so they have less basic character. In a periodic group, the more electronegative element has the more basic anion.
+HTe⁻ < HS⁻ ≪ PH₂⁻ < NH₂⁻; PH₂⁻ and NH₂⁻ are anions of weak bases, so they act as strong bases toward H⁺. HTe⁻ and HS⁻ are anions of weak acids, so they have less basic character. In a periodic group, the more electronegative element has the more basic anion.
 ===CHECKS===
 PH₂⁻ and NH₂⁻ are anions of weak bases, so they act as strong bases toward H⁺
 HTe⁻ and HS⁻ are anions of weak acids, so they have less basic character
@@ -853,9 +862,9 @@ the more electronegative element has the more basic anion
 {{< /selfcheck >}}
 
 {{< selfcheck question="Rank the compounds in the following group in order of increasing acidity or basicity, as indicated, and explain the order you assign: basicity: BrO₂⁻, BrO⁻, BrO₃⁻, BrO₄⁻." hint="Use the trends of the Binary Acids and Bases and Ternary Acids and Bases subsections, and recall that the stronger an acid, the weaker its conjugate base." >}}
-BrO₄⁻ < BrO₃⁻ < BrO₂⁻ < BrO⁻; with a larger number of oxygen atoms (that is, as the oxidation state of the central ion increases), the corresponding acid becomes more acidic and the anion consequently less basic.
+BrO₄⁻ < BrO₃⁻ < BrO₂⁻ < BrO⁻; with a larger number of oxygen atoms (that is, as the oxidation state of the central atom increases), the corresponding acid becomes more acidic and the anion consequently less basic.
 ===CHECKS===
-the corresponding acid becomes more acidic
+with a larger number of oxygen atoms (that is, as the oxidation state of the central atom increases), the corresponding acid becomes more acidic
 the anion consequently less basic
 {{< /selfcheck >}}
 
@@ -897,7 +906,7 @@ no
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="What is the effect on the concentrations of NO₂⁻, HNO₂, and OH⁻ when the following is added to a solution of KNO₂ in water: HCl. In which direction will the system proceed to reach equilibrium?"
+  question="What is the effect on the concentrations of NO₂⁻, HNO₂, and OH⁻ when the following is added to a solution of KNO₂ in water: HCl. For the reaction of NO₂⁻ with water, written from left to right, in which direction will the system proceed to reach equilibrium?"
   answer="right"
   hint="Write the equation for the reaction of NO₂⁻ with water, ask which of its species each added substance adds or removes, and use Le Châtelier’s principle from Section 13.3 Shifting Equilibria: Le Châtelier’s Principle."
 >}}
@@ -907,7 +916,7 @@ no shift
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="What is the effect on the concentrations of NO₂⁻, HNO₂, and OH⁻ when the following is added to a solution of KNO₂ in water: HNO₂. In which direction will the system proceed to reach equilibrium?"
+  question="What is the effect on the concentrations of NO₂⁻, HNO₂, and OH⁻ when the following is added to a solution of KNO₂ in water: HNO₂. For the reaction of NO₂⁻ with water, written from left to right, in which direction will the system proceed to reach equilibrium?"
   answer="left"
   hint="Write the equation for the reaction of NO₂⁻ with water, ask which of its species each added substance adds or removes, and use Le Châtelier’s principle from Section 13.3 Shifting Equilibria: Le Châtelier’s Principle."
 >}}
@@ -917,7 +926,7 @@ no shift
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="What is the effect on the concentrations of NO₂⁻, HNO₂, and OH⁻ when the following is added to a solution of KNO₂ in water: NaOH. In which direction will the system proceed to reach equilibrium?"
+  question="What is the effect on the concentrations of NO₂⁻, HNO₂, and OH⁻ when the following is added to a solution of KNO₂ in water: NaOH. For the reaction of NO₂⁻ with water, written from left to right, in which direction will the system proceed to reach equilibrium?"
   answer="left"
   hint="Write the equation for the reaction of NO₂⁻ with water, ask which of its species each added substance adds or removes, and use Le Châtelier’s principle from Section 13.3 Shifting Equilibria: Le Châtelier’s Principle."
 >}}
@@ -927,7 +936,7 @@ no shift
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="What is the effect on the concentrations of NO₂⁻, HNO₂, and OH⁻ when the following is added to a solution of KNO₂ in water: NaCl. In which direction will the system proceed to reach equilibrium?"
+  question="What is the effect on the concentrations of NO₂⁻, HNO₂, and OH⁻ when the following is added to a solution of KNO₂ in water: NaCl. For the reaction of NO₂⁻ with water, written from left to right, in which direction will the system proceed to reach equilibrium?"
   answer="no shift"
   hint="Write the equation for the reaction of NO₂⁻ with water, ask which of its species each added substance adds or removes, and use Le Châtelier’s principle from Section 13.3 Shifting Equilibria: Le Châtelier’s Principle."
 >}}
@@ -937,7 +946,7 @@ no shift
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="What is the effect on the concentrations of NO₂⁻, HNO₂, and OH⁻ when the following is added to a solution of KNO₂ in water: KNO₂. In which direction will the system proceed to reach equilibrium?"
+  question="What is the effect on the concentrations of NO₂⁻, HNO₂, and OH⁻ when the following is added to a solution of KNO₂ in water: KNO₂. For the reaction of NO₂⁻ with water, written from left to right, in which direction will the system proceed to reach equilibrium?"
   answer="right"
   hint="Write the equation for the reaction of NO₂⁻ with water, ask which of its species each added substance adds or removes, and use Le Châtelier’s principle from Section 13.3 Shifting Equilibria: Le Châtelier’s Principle."
 >}}
@@ -962,10 +971,10 @@ decreasing the concentration of OH⁻ ions
 {{< /selfcheck >}}
 
 {{< selfcheck question="What is the effect on the concentrations of NO₂⁻, HNO₂, and OH⁻ when the following is added to a solution of KNO₂ in water: NaOH." hint="Write the equation for the reaction of NO₂⁻ with water, ask which of its species each added substance adds or removes, and use Le Châtelier’s principle from Section 13.3 Shifting Equilibria: Le Châtelier’s Principle." >}}
-Adding NaOH adds OH⁻ ions, which shifts the equilibrium to the left, increasing the concentration of NO₂⁻ ions and decreasing the concentrations of HNO₂.
+Adding NaOH adds OH⁻ ions, which shifts the equilibrium to the left, increasing the concentration of NO₂⁻ ions and decreasing the concentration of HNO₂.
 ===CHECKS===
 adding NaOH adds OH⁻ ions
-increasing the concentration of NO₂⁻ ions and decreasing the concentrations of HNO₂
+increasing the concentration of NO₂⁻ ions and decreasing the concentration of HNO₂
 {{< /selfcheck >}}
 
 {{< selfcheck question="What is the effect on the concentrations of NO₂⁻, HNO₂, and OH⁻ when the following is added to a solution of KNO₂ in water: NaCl." hint="Write the equation for the reaction of NO₂⁻ with water, ask which of its species each added substance adds or removes, and use Le Châtelier’s principle from Section 13.3 Shifting Equilibria: Le Châtelier’s Principle." >}}
@@ -1063,13 +1072,13 @@ the stronger acid, HCl, is the dominant producer of hydronium ions because it is
 {{< fillin
   question="Calculate the concentration of all solute species in the following solution of an acid or base. Assume that the ionization of water can be neglected, and show that the change in the initial concentrations can be neglected. 0.0092 *M* HClO, a weak acid. (The ionization constants of weak acids are in [Appendix H](/physical-sciences/chemistry/appendices/h-ionization-constants-of-weak-acids/).) Enter the equilibrium concentration of OH⁻ in mol/L."
   answer="6.1\times10^{-10}"
-  answerForm="sig-figs:2 last-digit:1"
+  answerForm="sig-figs:2 last-digit:2"
   answerDisplay="$6.1 \times 10^{-10}\ \text{mol/L}$"
   hint="Set up an ICE table for the ionization, assume the change is small compared with the initial concentration and check it against 5%, then use the ion product of water for the remaining ion."
 >}}
 
 {{< selfcheck question="Calculate the concentration of all solute species in the following solution of an acid or base. Assume that the ionization of water can be neglected, and show that the change in the initial concentrations can be neglected. 0.0092 *M* HClO, a weak acid." hint="Set up an ICE table for the ionization, assume the change is small compared with the initial concentration and check it against 5%, then use the ion product of water for the remaining ion." >}}
-$\frac{[\ce{H3O+}][\ce{ClO-}]}{[\ce{HClO}]} = \frac{(x)(x)}{(0.0092 - x)} \approx \frac{(x)(x)}{0.0092} = 2.9 \times 10^{-8}$
+$$\frac{[\ce{H3O+}][\ce{ClO-}]}{[\ce{HClO}]} = \frac{(x)(x)}{(0.0092 - x)} \approx \frac{(x)(x)}{0.0092} = 2.9 \times 10^{-8}$$
 
 Solving for $x$ gives $1.63 \times 10^{-5}$ *M*. This value is less than 5% of 0.0092, so the assumption that it can be neglected is valid. Thus, the concentrations of solute species at equilibrium are:
 
@@ -1118,7 +1127,7 @@ the assumption that it can be neglected is valid
 >}}
 
 {{< selfcheck question="Calculate the concentration of all solute species in the following solution of an acid or base. Assume that the ionization of water can be neglected, and show that the change in the initial concentrations can be neglected. 0.0784 *M* C₆H₅NH₂, a weak base." hint="Set up an ICE table for the ionization, assume the change is small compared with the initial concentration and check it against 5%, then use the ion product of water for the remaining ion." >}}
-$\frac{[\ce{C6H5NH3+}][\ce{OH-}]}{[\ce{C6H5NH2}]} = \frac{(x)(x)}{(0.0784 - x)} \approx \frac{(x)(x)}{0.0784} = 4.3 \times 10^{-10}$
+$$\frac{[\ce{C6H5NH3+}][\ce{OH-}]}{[\ce{C6H5NH2}]} = \frac{(x)(x)}{(0.0784 - x)} \approx \frac{(x)(x)}{0.0784} = 4.3 \times 10^{-10}$$
 
 Solving for $x$ gives $5.81 \times 10^{-6}$ *M*. This value is less than 5% of 0.0784, so the assumption that it can be neglected is valid. Thus, the concentrations of solute species at equilibrium are:
 
@@ -1165,7 +1174,7 @@ the assumption that it can be neglected is valid
 >}}
 
 {{< selfcheck question="Calculate the concentration of all solute species in the following solution of an acid or base. Assume that the ionization of water can be neglected, and show that the change in the initial concentrations can be neglected. 0.0810 *M* HCN, a weak acid." hint="Set up an ICE table for the ionization, assume the change is small compared with the initial concentration and check it against 5%, then use the ion product of water for the remaining ion." >}}
-$\frac{[\ce{H3O+}][\ce{CN-}]}{[\ce{HCN}]} = \frac{(x)(x)}{(0.0810 - x)} \approx \frac{(x)(x)}{0.0810} = 4.9 \times 10^{-10}$
+$$\frac{[\ce{H3O+}][\ce{CN-}]}{[\ce{HCN}]} = \frac{(x)(x)}{(0.0810 - x)} \approx \frac{(x)(x)}{0.0810} = 4.9 \times 10^{-10}$$
 
 Solving for $x$ gives $6.30 \times 10^{-6}$ *M*. This value is less than 5% of 0.0810, so the assumption that it can be neglected is valid. Thus, the concentrations of solute species at equilibrium are:
 
@@ -1212,7 +1221,7 @@ the assumption that it can be neglected is valid
 >}}
 
 {{< selfcheck question="Calculate the concentration of all solute species in the following solution of an acid or base. Assume that the ionization of water can be neglected, and show that the change in the initial concentrations can be neglected. 0.11 *M* (CH₃)₃N, a weak base." hint="Set up an ICE table for the ionization, assume the change is small compared with the initial concentration and check it against 5%, then use the ion product of water for the remaining ion." >}}
-$\frac{[\ce{(CH3)3NH+}][\ce{OH-}]}{[\ce{(CH3)3N}]} = \frac{(x)(x)}{(0.11 - x)} \approx \frac{(x)(x)}{0.11} = 6.3 \times 10^{-5}$
+$$\frac{[\ce{(CH3)3NH+}][\ce{OH-}]}{[\ce{(CH3)3N}]} = \frac{(x)(x)}{(0.11 - x)} \approx \frac{(x)(x)}{0.11} = 6.3 \times 10^{-5}$$
 
 Solving for $x$ gives $2.63 \times 10^{-3}$ *M*. This value is less than 5% of 0.11, so the assumption that it can be neglected is valid. Thus, the concentrations of solute species at equilibrium are:
 
@@ -1227,7 +1236,7 @@ the assumption that it can be neglected is valid
 {{< /selfcheck >}}
 
 {{< fillin
-  question="Calculate the concentration of all solute species in the following solution of an acid or base. Assume that the ionization of water can be neglected, and show that the change in the initial concentrations can be neglected. 0.120 *M* Fe(H₂O)₆²⁺ a weak acid, $K_\text{a}$ = $1.6 \times 10^{-7}$. Enter the equilibrium concentration of Fe(H₂O)₅(OH)⁺ in mol/L."
+  question="Calculate the concentration of all solute species in the following solution of an acid or base. Assume that the ionization of water can be neglected, and show that the change in the initial concentrations can be neglected. 0.120 *M* Fe(H₂O)₆²⁺, a weak acid, $K_\text{a}$ = $1.6 \times 10^{-7}$. Enter the equilibrium concentration of Fe(H₂O)₅(OH)⁺ in mol/L."
   answer="1.4\times10^{-4}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$1.4 \times 10^{-4}\ \text{mol/L}$"
@@ -1235,7 +1244,7 @@ the assumption that it can be neglected is valid
 >}}
 
 {{< fillin
-  question="Calculate the concentration of all solute species in the following solution of an acid or base. Assume that the ionization of water can be neglected, and show that the change in the initial concentrations can be neglected. 0.120 *M* Fe(H₂O)₆²⁺ a weak acid, $K_\text{a}$ = $1.6 \times 10^{-7}$. Enter the equilibrium concentration of H₃O⁺ in mol/L."
+  question="Calculate the concentration of all solute species in the following solution of an acid or base. Assume that the ionization of water can be neglected, and show that the change in the initial concentrations can be neglected. 0.120 *M* Fe(H₂O)₆²⁺, a weak acid, $K_\text{a}$ = $1.6 \times 10^{-7}$. Enter the equilibrium concentration of H₃O⁺ in mol/L."
   answer="1.4\times10^{-4}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$1.4 \times 10^{-4}\ \text{mol/L}$"
@@ -1243,7 +1252,7 @@ the assumption that it can be neglected is valid
 >}}
 
 {{< fillin
-  question="Calculate the concentration of all solute species in the following solution of an acid or base. Assume that the ionization of water can be neglected, and show that the change in the initial concentrations can be neglected. 0.120 *M* Fe(H₂O)₆²⁺ a weak acid, $K_\text{a}$ = $1.6 \times 10^{-7}$. Enter the equilibrium concentration of Fe(H₂O)₆²⁺ in mol/L."
+  question="Calculate the concentration of all solute species in the following solution of an acid or base. Assume that the ionization of water can be neglected, and show that the change in the initial concentrations can be neglected. 0.120 *M* Fe(H₂O)₆²⁺, a weak acid, $K_\text{a}$ = $1.6 \times 10^{-7}$. Enter the equilibrium concentration of Fe(H₂O)₆²⁺ in mol/L."
   answer="0.120"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$0.120\ \text{mol/L}$"
@@ -1251,15 +1260,15 @@ the assumption that it can be neglected is valid
 >}}
 
 {{< fillin
-  question="Calculate the concentration of all solute species in the following solution of an acid or base. Assume that the ionization of water can be neglected, and show that the change in the initial concentrations can be neglected. 0.120 *M* Fe(H₂O)₆²⁺ a weak acid, $K_\text{a}$ = $1.6 \times 10^{-7}$. Enter the equilibrium concentration of OH⁻ in mol/L."
+  question="Calculate the concentration of all solute species in the following solution of an acid or base. Assume that the ionization of water can be neglected, and show that the change in the initial concentrations can be neglected. 0.120 *M* Fe(H₂O)₆²⁺, a weak acid, $K_\text{a}$ = $1.6 \times 10^{-7}$. Enter the equilibrium concentration of OH⁻ in mol/L."
   answer="7.2\times10^{-11}"
   answerForm="sig-figs:2 last-digit:1"
   answerDisplay="$7.2 \times 10^{-11}\ \text{mol/L}$"
   hint="Set up an ICE table for the ionization, assume the change is small compared with the initial concentration and check it against 5%, then use the ion product of water for the remaining ion."
 >}}
 
-{{< selfcheck question="Calculate the concentration of all solute species in the following solution of an acid or base. Assume that the ionization of water can be neglected, and show that the change in the initial concentrations can be neglected. 0.120 *M* Fe(H₂O)₆²⁺ a weak acid, $K_\text{a}$ = $1.6 \times 10^{-7}$." hint="Set up an ICE table for the ionization, assume the change is small compared with the initial concentration and check it against 5%, then use the ion product of water for the remaining ion." >}}
-$\frac{[\ce{Fe(H2O)5(OH)+}][\ce{H3O+}]}{[\ce{Fe(H2O)6^2+}]} = \frac{(x)(x)}{(0.120 - x)} \approx \frac{(x)(x)}{0.120} = 1.6 \times 10^{-7}$
+{{< selfcheck question="Calculate the concentration of all solute species in the following solution of an acid or base. Assume that the ionization of water can be neglected, and show that the change in the initial concentrations can be neglected. 0.120 *M* Fe(H₂O)₆²⁺, a weak acid, $K_\text{a}$ = $1.6 \times 10^{-7}$." hint="Set up an ICE table for the ionization, assume the change is small compared with the initial concentration and check it against 5%, then use the ion product of water for the remaining ion." >}}
+$$\begin{aligned} \frac{[\ce{Fe(H2O)5(OH)+}][\ce{H3O+}]}{[\ce{Fe(H2O)6^2+}]} &= \frac{(x)(x)}{(0.120 - x)} \\[6pt] &\approx \frac{(x)(x)}{0.120} = 1.6 \times 10^{-7} \end{aligned}$$
 
 Solving for $x$ gives $1.39 \times 10^{-4}$ *M*. This value is less than 5% of 0.120, so the assumption that it can be neglected is valid. Thus, the concentrations of solute species at equilibrium are:
 
@@ -1347,4 +1356,4 @@ the assumption that it can be neglected is valid
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 14.3: Relative Strengths of Acids and Bases](https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the ten images other than the ICE tables re-encoded as WebP, the table of strong acids and bases, the bars of conjugate acid-base strengths, the table of acids and bases, the figure of binary acids and bases, the structures of the oxyacids, and the drawing of the E–O–H bonds marked as diagrams and the two pH-paper photographs, the vinegar label, and the ant marked as photos, the two pH-paper photographs and the E–O–H drawing placed without captions as the source prints none, and every alt text written from the image (among other differences, the source alt of the bars of conjugate acid-base strengths names CH₃COOH and CH₃COO⁻ at the fifth ticks where the bars print HClO and ClO⁻, and sets the formulas above the bars where they are printed inside them; the source alt of the figure of binary acids and bases gives the period-3 tile of group 14 the formula CH₄ where the tile prints SiH₄, and has the red arrow along the bottom point left where it points right; and the source alt of the second pH-paper photograph reads the strips as pH 10 or 11 and pH 13 or 14, which the photograph does not print), with extended descriptions added to the bars of conjugate acid-base strengths, the table of acids and bases, the figure of binary acids and bases, and the structures of the oxyacids; the four ICE tables that the source prints as images transcribed as Markdown tables and the images dropped, the blank change cell of the formic acid table filled, with a Source note; references to numbered figures and to the last example replaced by describing phrases (“the figure below”, “the photograph below”, “the table of acids and bases above”, “the example below”); each reference to another section of this book linked to that section’s page, the reference to another chapter on equilibrium followed by the coupled equilibria of Section 13.2 Equilibrium Constants, the chapter on chemical equilibria by Section 13.4 Equilibrium Calculations, the previous section of this chapter by Section 14.2 pH and pOH, and “later in this chapter” by “later in this section”; the references to Appendices H and I linked to their pages in this book; the source’s reactions typeset as chemical equations and its equations as KaTeX math, the ionization constants set as math with upright subscripts, the relations between concentrations set as math, the two lists of ionization equations and the reactions of three examples set with each constant on a row below its equation, the longest reactions broken after their arrows, the species that cancel in the summed equation set with a diagonal strike where the source strikes them through, and the trailing commas of two display equations dropped; the Link to Learning box set as a callout and its link extended from the word “simulation” over the source’s following words that describe its destination; “CH₂CO₂⁻” corrected to CH₃CO₂⁻ in the order of base strengths, the state of water in the hydrogen sulfate ionization corrected from aqueous to liquid, and “wheres” corrected to “whereas”; “Ternary Acids and Bases” kept a top-level heading, as the source sets it, while “Binary Acids and Bases” stands under “Effect of Molecular Structure on Acid-Base Strength”; the generic species HA, A⁻, B, and HB⁺ set in italics in the equations and the Key equations; the percent-ionization Key equation written in the body’s form, “% ionization”, where the source’s key-equations table writes “Percent ionization”; the repeated rounded row of the trimethylamine example’s hydroxide concentration printed with the carried value first; the bonds H–A and O–H and the –OH and –CO₂H groups written with en dashes; the worked examples’ intermediate values printed with the digits that are carried, with a Source note, and the result of the example that finds the ionization constant of nitrous acid from pH corrected, with a Source note; the eight worked examples set as prose, each followed by its Check Your Learning as interactive items (ten in all: nine fill-ins and one multiple-choice item, the nitrite example’s exercise asked as a fill-in for the ionization constant of NH₄⁺ and then a choice of the stronger of its two acids, and the ammonia example’s as one fill-in per quantity), the printed answers serving as their keys rather than appearing as text, with a sentence added after each stem naming the quantity to enter and, for a concentration, its unit, written as mol/L in the answer display where the source’s answers print *M*, and, for a percent, saying to enter it as a number without the percent sign, the reactions of their stems set inline as math and the caffeine reaction split after its arrow; the 22 end-of-section exercises the source keys adapted into the interactive Practice block as 93 items: 40 fill-ins, one per quantity or species the printed answer gives, with a sentence added after each fill-in stem saying what to enter and, for a concentration, its unit, written as mol/L in the answer display; 18 multiple-choice items — the acid and its conjugate base of the neutralization exercise, chosen among the equation’s reactants and products as 14.1’s labeling exercise asks them, the two appearing once the equation item is answered correctly, since their stems print its equation; the two choices of the amines exercise, each closing with its own question; the stronger base of its exercise; the more acidic compound of each pair of the five-pair exercise, with “Which is more acidic?” added; the three yes-or-no choices of the ammonia exercise, its lead-in turned into a question about one addition; and the five directions of the nitrite exercise, with “In which direction will the system proceed to reach equilibrium?” added and the options left, right, and no shift, the third standing on every part because one part’s answer is no effect; 1 equation text-recall item for the neutralization equation, with “Enter the balanced equation, writing each dissolved ionic product as its separate ions.” added, since the source keys the ionic equation; 6 ordering text-recall items, one per part of the ranking exercise, each with the sentence on typing an ordering added, the members of three parts re-listed since the source lists them in the order of the answer or its reverse, and the ordering that the source’s answer writes with “<<” between two members keyed with “<”, the self-check keeping the source’s sign; and 28 self-checks carrying the source solutions as model answers with rubric checkpoints, capitals and periods added, the two-assumption answer set as a numbered list and the relations of the two concentration-order answers set as math; the lead-ins of the multipart exercises restated in the singular for one pair, group, species, or solution, and “for each” dropped where it addressed the parts together; the five self-checks of the nitrite exercise placed after all five of its direction choices, since each model answer names the direction of another part, and the six self-checks of the ranking exercise placed after all six of its orderings, since a model answer states the rule that decides a later ordering; the amines, stronger-base, conjugate-constant, and solute-species exercises, and the white-vinegar exercise, given a closing parenthesis that links the words “Appendix H” or “Appendix I” to the table of ionization constants each needs, the source linking nothing there; the household-ammonia exercise kept although it repeats the data of a Check Your Learning, since the source keys both; six keys corrected, with a Source note for each exercise: the base constant of the hydrogen sulfite ion, rounded by the significant-figure rules of Section 1.5 where the source’s answer is not; four concentrations of the nicotine exercise, three written to the number of significant figures their data give and nicotine’s own to the value the stem’s data give, each reason with its own note; and the base constant of household ammonia, written to the number of significant figures its data give; the anilinium ion’s constant asked and keyed as the acid ionization constant the source’s answer labels as a base constant, with a Source note; the hypochlorous acid concentration keyed, and printed in the model answer, as HClO where the source’s answer misprints its formula as an ion, with a Source note after the fill-in and after the self-check; a Source note after the stronger-base exercise, whose source answer names a compound that is neither of the two compared; a stray character after [H⁺] in the salicylic acid answer removed, and “Br is to the left and below S” in the answer on H₂S and HBr corrected to “to the right and below”, each with a Source note, the salicylic acid note adding that the acid’s measured strength puts its ions above the un-ionized acid; the caffeine data of the example that finds $K_\text{b}$ from equilibrium concentrations and of the caffeine Check Your Learning after the hydrogen sulfate example kept as printed, with a Source note after the example citing caffeine’s measured acid constant and one after the Check Your Learning pointing to it; the figure of binary acids and bases kept as printed, with a Source note giving the two acid ionization constants Appendix H lists where the figure prints others; the list of acid ionization equations and the hydrogen sulfate example print the acid ionization constant of the hydrogen sulfate ion that the Check Your Learning after the acetic acid example and the two Practice fill-ins on the hydrogen sulfate ion ask for, and the list of base ionization equations and the figure of binary acids and bases and the stem of the Check Your Learning after the nitrite example print the base ionization constant of ammonia that the household-ammonia Check Your Learning and Practice fill-in and the first part of the exercise on ionization constants from equilibrium concentrations ask for, and Appendix H, which the body links, prints in its hydrogen sulfate ion row the answer to the three hydrogen sulfate items, and Appendix I, which the body links, prints in its ammonia row the answer to the household-ammonia Check Your Learning and Practice fill-in, the links standing as this book’s appendix references do, all of which remain as the source asks them; and the 21 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 14.3: Relative Strengths of Acids and Bases](https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the ten images other than the ICE tables re-encoded as WebP, the table of strong acids and bases, the bars of conjugate acid-base strengths, the table of acids and bases, the figure of binary acids and bases, the structures of the oxyacids, and the drawing of the E–O–H bonds marked as diagrams and the two pH-paper photographs, the vinegar label, and the ant marked as photos, the E–O–H drawing placed without a caption, as the source prints none, a sentence added before the two pH-paper photographs and a caption added to each, since the source prints neither, and every alt text written from the image (among other differences, the source alt of the bars of conjugate acid-base strengths names CH₃COOH and CH₃COO⁻ at the fifth ticks where the bars print HClO and ClO⁻, and sets the formulas above the bars where they are printed inside them; the source alt of the figure of binary acids and bases gives the period-3 tile of group 14 the formula CH₄ where the tile prints SiH₄, and has the red arrow along the bottom point left where it points right; and the source alt of the second pH-paper photograph reads the strips as pH 10 or 11 and pH 13 or 14, which the photograph does not print), with extended descriptions added to the bars of conjugate acid-base strengths, the table of acids and bases, the figure of binary acids and bases, and the structures of the oxyacids; the four ICE tables that the source prints as images transcribed as Markdown tables and the images dropped, the blank change cell of the formic acid table filled, with a Source note; references to numbered figures and to the last example replaced by describing phrases (“the figure below”, “the photograph below”, “the table of acids and bases above”, “the example below”); each reference to another section of this book linked to that section’s page, the reference to another chapter on equilibrium followed by the coupled equilibria of Section 13.2 Equilibrium Constants, the chapter on chemical equilibria by Section 13.4 Equilibrium Calculations, the previous section of this chapter by Section 14.2 pH and pOH, and “later in this chapter” by “later in this section”; the references to Appendices H and I linked to their pages in this book; the source’s reactions typeset as chemical equations and its equations as KaTeX math, the ionization constants set as math with upright subscripts, the relations between concentrations set as math, the two lists of ionization equations and the reactions of three examples set with each constant on a row below its equation, the longest reactions broken after their arrows, the species that cancel in the summed equation set with a diagonal strike where the source strikes them through, and the trailing commas of two display equations dropped; the Link to Learning box set as a callout and its link extended from the word “simulation” over the source’s following words that describe its destination; “CH₂CO₂⁻” corrected to CH₃CO₂⁻ in the order of base strengths, the state of water in the hydrogen sulfate ionization corrected from aqueous to liquid, and “wheres” corrected to “whereas”; “Ternary Acids and Bases” kept a top-level heading, as the source sets it, while “Binary Acids and Bases” stands under “Effect of Molecular Structure on Acid-Base Strength”; the generic species HA, A⁻, B, and HB⁺ set in italics in the equations and the Key equations; the percent-ionization Key equation written in the body’s form, “% ionization”, where the source’s key-equations table writes “Percent ionization”; the repeated rounded row of the trimethylamine example’s hydroxide concentration printed with the carried value first; the bonds H–A and O–H and the –OH and –CO₂H groups written with en dashes; the worked examples’ intermediate values printed with the digits that are carried, with a Source note, and the result of the example that finds the ionization constant of nitrous acid from pH corrected, with a Source note; the eight worked examples set as prose, each followed by its Check Your Learning as interactive items (ten in all: nine fill-ins and one multiple-choice item, the nitrite example’s exercise asked as a fill-in for the ionization constant of NH₄⁺ and then a choice of the stronger of its two acids, and the ammonia example’s as one fill-in per quantity), the printed answers serving as their keys rather than appearing as text, with a sentence added after each stem naming the quantity to enter and, for a concentration, its unit, written as mol/L in the answer display where the source’s answers print *M*, and, for a percent, saying to enter it as a number without the percent sign, the reactions of their stems set inline as math and the caffeine reaction split after its arrow; the 22 end-of-section exercises the source keys adapted into the interactive Practice block as 93 items: 40 fill-ins, one per quantity or species the printed answer gives, with a sentence added after each fill-in stem saying what to enter and, for a concentration, its unit, written as mol/L in the answer display; 18 multiple-choice items — the acid and its conjugate base of the neutralization exercise, chosen among the equation’s reactants and products as 14.1’s labeling exercise asks them, the two appearing once the equation item is answered correctly, since their stems print its equation; the two choices of the amines exercise, each closing with its own question; the stronger base of its exercise; the more acidic compound of each pair of the five-pair exercise, with “Which is more acidic?” added; the three yes-or-no choices of the ammonia exercise, its lead-in turned into a question about one addition; and the five directions of the nitrite exercise, with “For the reaction of NO₂⁻ with water, written from left to right, in which direction will the system proceed to reach equilibrium?” added and the options left, right, and no shift, the third standing on every part because one part’s answer is no effect; 1 equation text-recall item for the neutralization equation, with “Enter the balanced equation, writing the acid as HCl(*aq*) and each dissolved ionic product as its separate ions.” added, since the source keys the ionic equation; 6 ordering text-recall items, one per part of the ranking exercise, each with the sentence on typing an ordering added, the members of three parts re-listed since the source lists them in the order of the answer or its reverse, and the ordering that the source’s answer writes with “≪” between two members keyed with “<”, the self-check keeping the source’s sign; and 28 self-checks carrying the source solutions as model answers with rubric checkpoints, capitals and periods added, the two-assumption answer set as a numbered list and the relations of the two concentration-order answers set as math; the lead-ins of the multipart exercises restated in the singular for one pair, group, species, or solution, and “for each” dropped where it addressed the parts together; the five self-checks of the nitrite exercise placed after all five of its direction choices, since each model answer names the direction of another part, and the six self-checks of the ranking exercise placed after all six of its orderings, since a model answer states the rule that decides a later ordering; the amines, stronger-base, conjugate-constant, and solute-species exercises, and the white-vinegar exercise, given a closing parenthesis that links the words “Appendix H” or “Appendix I” to the table of ionization constants each needs, the source linking nothing there; the household-ammonia exercise kept although it repeats the data of a Check Your Learning, since the source keys both; six keys corrected, with a Source note for each exercise: the base constant of the hydrogen sulfite ion, rounded by the significant-figure rules of Section 1.5 where the source’s answer is not; four concentrations of the nicotine exercise, three written to the number of significant figures their data give and nicotine’s own to the value the stem’s data give, each reason with its own note; and the base constant of household ammonia, written to the number of significant figures its data give; the anilinium ion’s constant asked and keyed as the acid ionization constant the source’s answer labels as a base constant, with a Source note; the hypochlorous acid concentration keyed, and printed in the model answer, as HClO where the source’s answer misprints its formula as an ion, with a Source note after the fill-in and after the self-check; a Source note after the stronger-base exercise, whose source answer names a compound that is neither of the two compared; a stray character after [H⁺] in the salicylic acid answer removed, and “Br is to the left and below S” in the answer on H₂S and HBr corrected to “to the right and below”, each with a Source note, the salicylic acid note adding that the acid’s measured strength puts its ions above the un-ionized acid; the caffeine data of the example that finds $K_\text{b}$ from equilibrium concentrations and of the caffeine Check Your Learning after the hydrogen sulfate example kept as printed, with a Source note after the example citing caffeine’s measured acid constant and one after the Check Your Learning pointing to it; the figure of binary acids and bases kept as printed, with a Source note giving the two acid ionization constants Appendix H lists where the figure prints others; the list of acid ionization equations and the hydrogen sulfate example print the acid ionization constant of the hydrogen sulfate ion that the Check Your Learning after the acetic acid example and the two Practice fill-ins on the hydrogen sulfate ion ask for, and the list of base ionization equations and the figure of binary acids and bases and the stem of the Check Your Learning after the nitrite example print the base ionization constant of ammonia that the household-ammonia Check Your Learning and Practice fill-in and the first part of the exercise on ionization constants from equilibrium concentrations ask for, and Appendix H, which the body links, prints in its hydrogen sulfate ion row the answer to the three hydrogen sulfate items, and Appendix I, which the body links, prints in its ammonia row the answer to the household-ammonia Check Your Learning and Practice fill-in, the links standing as this book’s appendix references do, all of which remain as the source asks them; and the 21 exercises the source prints no answer for are omitted; “The HSO₄⁻ ion, weak acid used” completed to “is a weak acid used”, “much lesser than” to “much less than”, “autoprotolysis” written “autoionization”, the name Section 14.1 defines, commas added after the formula of caffeine, around the reaction of the hydrogen phosphate ion, and after the formula of the hydrated iron(II) ion, and two questions that the source ends with a period given question marks; the state of the hydrated aluminum hydroxide corrected from aqueous to solid in its two equations, with a Source note; in the model answers, “central ion” corrected to “central atom” twice, “hydrogen atoms” to “hydrogen ions”, with a Source note, and “concentrations of HNO₂” to “concentration of HNO₂”; a Source note on the measured constants of the first pair of the more-acidic-compound exercise; “Give the reason for your answer.” added to the self-checks that repeat the words of a choice or an ordering; “with” added between a reaction and its constant in two stems; and the lettering in the tiles of the figure of binary acids and bases set smaller, clear of the frames.</small>

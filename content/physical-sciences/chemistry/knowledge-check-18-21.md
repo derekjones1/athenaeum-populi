@@ -321,6 +321,7 @@ acidic
 {{< textin
   question="Determine the name of the following complex: [Co(NH₃)₅Cl]Cl₂. Enter the complex’s name."
   answer="pentaamminechlorocobalt(III) chloride"
+  accept="pentaamminechloridocobalt(III) chloride"
 >}}
 
 {{< selfcheck question="The *cis* and *trans* isomers of [Co(NH₃)₄Cl₂]NO₃ differ in polarity. Which isomer is polar and which is nonpolar, and why?" >}}
@@ -416,7 +417,7 @@ tertiary-butyl methyl ether
 ### 20.3 Aldehydes, Ketones, Carboxylic Acids, and Esters
 
 {{< fillin
-  question="Methane represents the completely reduced form of an organic molecule that contains one carbon atom. Sequentially replacing each of the carbon-hydrogen bonds with a carbon-oxygen bond would lead to an alcohol, then an aldehyde, then a carboxylic acid (discussed later), and, finally, carbon dioxide: $\ce{CH4 -> CH3OH -> CH2O -> HCO2H -> CO2}$ What are the oxidation numbers for the carbon atoms in the molecules shown here? Answer for the aldehyde, CH₂O. Enter the oxidation number of C as a signed number, the sign first, as +3 or −1."
+  question="Methane represents the completely reduced form of an organic molecule that contains one carbon atom. Sequentially replacing each of the carbon-hydrogen bonds with a carbon-oxygen bond would lead to an alcohol, then an aldehyde, then a carboxylic acid, and, finally, carbon dioxide: $\ce{CH4 -> CH3OH -> CH2O -> HCO2H -> CO2}$. What are the oxidation numbers for the carbon atoms in the molecules shown here? Answer for the aldehyde, CH₂O. Enter the oxidation number of C as a signed number, the sign first, as +3 or −1."
   answer="0"
   answerForm="whole-number"
   answerDisplay="$0$"
@@ -498,7 +499,7 @@ to overcome these electrostatic repulsions and hold the nucleus together
 {{< textin
   question="A nuclide formed in an excited state can return to its ground state by giving off energy, with no change in its mass number or atomic number. What is this process called?"
   answer="gamma emission"
-  accept="gamma decay|emission of a γ ray"
+  accept="gamma decay|emission of a γ ray|emission of γ rays|γ ray emission"
 >}}
 
 {{< multiplechoice
@@ -511,11 +512,11 @@ $\gamma$ rays
 {{< /multiplechoice >}}
 
 {{< selfcheck question="Why does the ratio of carbon-14 to carbon-12 in a plant gradually decrease after the plant dies?" >}}
-When the plant dies, it no longer traps carbon through photosynthesis. Because $\ce{^{12}_{6}C}$ is a stable isotope and does not undergo radioactive decay, its concentration in the plant does not change. However, carbon-14 decays by β emission with a half-life of 5730 years.
+When the plant dies, it no longer traps carbon through photosynthesis. Because carbon-12 is a stable isotope and does not undergo radioactive decay, the concentration of carbon-12 in the plant does not change. However, carbon-14 decays by β emission with a half-life of 5730 years.
 ===CHECKS===
 it no longer traps carbon through photosynthesis
-is a stable isotope and does not undergo radioactive decay
-its concentration in the plant does not change
+carbon-12 is a stable isotope and does not undergo radioactive decay
+the concentration of carbon-12 in the plant does not change
 carbon-14 decays by β emission
 {{< /selfcheck >}}
 
@@ -569,8 +570,9 @@ a marked drop in the current
 ### 21.6 Biological Effects of Radiation
 
 {{< textin
-  question="Ionizing radiation can also damage biological molecules indirectly, by first ionizing H₂O, the most abundant molecule in living organisms. The H₂O⁺ ion that forms reacts with water, forming a hydronium ion and what highly reactive species?"
+  question="Ionizing radiation can also damage biological molecules indirectly, by first ionizing H₂O, the most abundant molecule in living organisms. The H₂O⁺ ion that forms reacts with water, forming a hydronium ion and what highly reactive species? Enter the species’ name."
   answer="hydroxyl radical"
+  accept="OH radical|hydroxy radical|hydroxyl free radical"
 >}}
 
 {{< multiplechoice
@@ -589,4 +591,4 @@ sievert (Sv)
 
 ---
 
-<small>This knowledge check is written for Chapters 18–21 of [Chemistry 2e](https://openstax.org/books/chemistry-2e/pages/1-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: every fill-in, the nuclide question, the electron-configuration question, the question that asks for a coordination compound’s name, and the self-check of Section 19.1 on refining silver re-ask the question of a worked example of the named section and are graded against the answer its solution reaches — the answer the source’s solution prints, or, where that answer depends on an atomic mass, the answer the section page works from this book’s periodic table (Appendix A, IUPAC’s abridged standard atomic weights) — with a sentence added where the question leaves open what to enter or in what unit, a lettered example asked as one of its parts with its lead-in restated in the singular, and an example that asks for more than one thing asked for one of them; every other question is locally written from the pinned text of the chapters’ own modules — their key terms, summaries, and body passages — and none is transcribed from the book’s exercise sets, which the section pages already carry; no question carries a hint, and every self-check carries a rubric that decomposes a model answer made of the module’s own sentences.</small>
+<small>This knowledge check is written for Chapters 18–21 of [Chemistry 2e](https://openstax.org/books/chemistry-2e/pages/1-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: every fill-in, the nuclide question, the electron-configuration question, the question that asks for a coordination compound’s name, and the self-check of Section 19.1 on refining silver re-ask the question of a worked example of the named section and are graded against the answer its solution reaches — the answer the source’s solution prints, or, where that answer depends on an atomic mass, the answer the section page works from this book’s periodic table (Appendix A, IUPAC’s abridged standard atomic weights) — with a sentence added where the question leaves open what to enter or in what unit, a lettered example asked as one of its parts with its lead-in restated in the singular, and an example that asks for more than one thing asked for one of them, and with the words “(discussed later)” left out of the question of Section 20.3; every other question is locally written from the pinned text of the chapters’ own modules — their key terms, summaries, and body passages — and none is transcribed from the book’s exercise sets, which the section pages already carry; no question carries a hint, and every self-check carries a rubric that decomposes a model answer made of the module’s own sentences, carbon-12 named where the module’s sentence has its symbol or “its”.</small>

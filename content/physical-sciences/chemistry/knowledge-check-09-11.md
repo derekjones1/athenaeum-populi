@@ -53,7 +53,7 @@ due to the small surface area of the skates
 {{< textin
   question="Guillaume Amontons was the first to empirically establish the relationship between the pressure and the temperature of a gas, around 1700. Which scientist determined the relationship more precisely, around 1800? Enter the scientist’s name."
   answer="Gay-Lussac"
-  accept="Joseph Louis Gay-Lussac"
+  accept="Joseph Louis Gay-Lussac|Joseph Gay-Lussac"
 >}}
 
 {{< fillin
@@ -122,6 +122,7 @@ the rates of transfer between the bulbs are equal
 {{< textin
   question="One postulate of the kinetic-molecular theory states that gas molecules exert no attractive or repulsive forces on each other or the container walls; therefore, their collisions are ________ (do not involve a loss of energy)."
   answer="elastic"
+  accept="perfectly elastic"
 >}}
 
 {{< selfcheck question="Use the kinetic-molecular theory to explain why the pressure exerted by a given amount of gas at a given temperature increases when the volume of the gas is decreased." >}}
@@ -132,7 +133,7 @@ collisions with the container wall will therefore occur more frequently
 {{< /selfcheck >}}
 
 {{< textin
-  question="In a gas sample, individual molecules have widely varying speeds, but because of the vast number of molecules and collisions involved, the molecular speed distribution is constant. This distribution, which depicts the relative numbers of molecules in a bulk sample of gas that possesses a given speed, is known as a ________ distribution."
+  question="In a gas sample, individual molecules have widely varying speeds, but because of the vast number of molecules and collisions involved, the molecular speed distribution is constant. This distribution, which depicts the relative numbers of molecules in a bulk sample of gas that possess a given speed, is known as a ________ distribution."
   answer="Maxwell-Boltzmann"
   accept="Maxwell-Boltzmann distribution"
 >}}
@@ -166,7 +167,7 @@ n-pentane
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Predict which will have the higher boiling point: N₂ or CO. Explain your reasoning."
+  question="Predict which will have the higher boiling point: N₂ or CO."
   answer="CO"
 >}}
 N₂
@@ -208,7 +209,7 @@ crystals consisting of particles with stronger attractive forces melt at higher 
 {{< /selfcheck >}}
 
 {{< fillin
-  question="One way our body is cooled is by evaporation of the water in sweat. In very hot climates, we can lose 1.5 L of sweat or more per day. Although sweat is not pure water, we can get an approximate value of the amount of heat removed by evaporation by assuming that it is. How much heat is required to evaporate 1.5 L of water (1.5 kg) at $T$ = 37 °C (normal body temperature); $\Delta H_\text{vap}$ = 43.46 kJ/mol at 37 °C. Enter the heat in kilojoules."
+  question="One way our body is cooled is by evaporation of the water in sweat. In very hot climates, we can lose 1.5 L of sweat or more per day. Although sweat is not pure water, we can get an approximate value of the amount of heat removed by evaporation by assuming that it is. How much heat is required to evaporate 1.5 L of water (1.5 kg) at $T$ = 37 °C (normal body temperature)? ($\Delta H_\text{vap}$ = 43.46 kJ/mol at 37 °C.) Enter the heat in kilojoules."
   answer="3.6\times10^{3}"
   answerForm="sig-figs:2 last-digit:1"
   answerDisplay="$3.6 \times 10^{3}\ \text{kJ}$"
@@ -369,9 +370,9 @@ bromine
 >}}
 
 {{< selfcheck question="Dissolving a nonvolatile substance in a volatile liquid results in a lowering of the liquid’s vapor pressure. Explain this lowering in terms of the effect of the solute on the rates of the liquid’s vaporization and condensation." >}}
-To vaporize, solvent molecules must be present at the surface of the solution. The presence of solute decreases the surface area available to solvent molecules and thereby reduces the rate of solvent vaporization. Since the rate of condensation is unaffected by the presence of solute, the net result is that the vaporization-condensation equilibrium is achieved with fewer solvent molecules in the vapor phase (i.e., at a lower vapor pressure).
+To vaporize, solvent molecules must be present at the surface of the solution. The presence of solute decreases the surface area available to solvent molecules and thereby reduces the rate of solvent vaporization. Since the rate of condensation is unaffected by the presence of solute, the net result is that the vaporization-condensation equilibrium is achieved with fewer solvent molecules in the vapor phase (i.e., at a lower vapor pressure). A more rigorous explanation is that the more dispersed nature of matter in a solution, compared to separate solvent and solute phases, serves to effectively stabilize the solvent molecules and hinder their vaporization. An answer may give either reason: the presence of solute decreases the surface area available to solvent molecules, or the more dispersed nature of matter in a solution stabilizes them.
 ===CHECKS===
-the presence of solute decreases the surface area available to solvent molecules
+the presence of solute decreases the surface area available to solvent molecules, or the more dispersed nature of matter in a solution stabilizes them
 reduces the rate of solvent vaporization
 the rate of condensation is unaffected by the presence of solute
 the vaporization-condensation equilibrium is achieved with fewer solvent molecules in the vapor phase
@@ -407,4 +408,4 @@ foam
 
 ---
 
-<small>This knowledge check is written for Chapters 9–11 of [Chemistry 2e](https://openstax.org/books/chemistry-2e/pages/1-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: every fill-in, and the multiple-choice and name questions that give a worked example’s own data, re-ask the question of a worked example of the named section and are graded against the answer its solution reaches — the answer the source’s solution prints, or, where that answer depends on an atomic mass, the answer the section page works from this book’s periodic table (Appendix A, IUPAC’s abridged standard atomic weights) — with a sentence added where the question leaves open which quantity to enter or in what unit, a lettered example asked as one of its parts with its lead-in restated in the singular, an example that asks for more than one thing asked for one of them, and a pointer to a photograph, a figure, or a table dropped; every other question is locally written from the pinned text of the chapters’ own modules — their key terms, summaries, and body passages — and none is transcribed from the book’s exercise sets, which the section pages already carry; no question carries a hint, and every self-check carries a rubric that decomposes a model answer made of the module’s own sentences.</small>
+<small>This knowledge check is written for Chapters 9–11 of [Chemistry 2e](https://openstax.org/books/chemistry-2e/pages/1-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: every fill-in, and the multiple-choice and name questions that give a worked example’s own data, re-ask the question of a worked example of the named section and are graded against the answer its solution reaches — the answer the source’s solution prints, or, where that answer depends on an atomic mass, the answer the section page works from this book’s periodic table (Appendix A, IUPAC’s abridged standard atomic weights) — with a sentence added where the question leaves open which quantity to enter or in what unit, a lettered example asked as one of its parts with its lead-in restated in the singular, an example that asks for more than one thing asked for one of them, a pointer to a photograph, a figure, or a table dropped, the request to explain dropped from the question on N₂ and CO, which is asked as a choice, and the question on the heat that evaporates water closed with a question mark before its enthalpy of vaporization; every other question is locally written from the pinned text of the chapters’ own modules — their key terms, summaries, and body passages — and none is transcribed from the book’s exercise sets, which the section pages already carry; no question carries a hint, and every self-check carries a rubric that decomposes a model answer made of the module’s own sentences.</small>

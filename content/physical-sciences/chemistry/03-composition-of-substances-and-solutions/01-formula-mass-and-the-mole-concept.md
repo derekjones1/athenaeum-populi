@@ -71,7 +71,7 @@ The average mass of an aspirin molecule is 180.159 amu. The model shows the mole
   answer="151.165"
   answerForm="sig-figs:6 last-digit:1"
   answerDisplay="$151.165\ \text{amu}$"
-  hint="Follow the approach of the ibuprofen solution above, with the average atomic masses from the periodic table."
+  hint="Follow the approach of the ibuprofen solution above, with the average atomic masses from this book’s periodic table, using every digit it prints."
 >}}
 
 ### Formula Mass for Ionic Compounds
@@ -111,7 +111,7 @@ Note that the average masses of neutral sodium and chlorine atoms were used in t
   answer="310.174"
   answerForm="sig-figs:6 last-digit:1"
   answerDisplay="$310.174\ \text{amu}$"
-  hint="Rewrite the formula in the simpler format, as the aluminum sulfate solution above does, then follow its approach with the average atomic masses from the periodic table."
+  hint="Rewrite the formula in the simpler format, as the aluminum sulfate solution above does, then follow its approach with the average atomic masses from this book’s periodic table, using every digit it prints."
 >}}
 
 ## The Mole
@@ -123,13 +123,13 @@ The *mole* is an amount unit similar to familiar units like pair, dozen, gross, 
 Consistent with its definition as an amount unit, 1 mole of any element contains the same number of atoms as 1 mole of any other element. The masses of 1 mole of different elements, however, are different, since the masses of the individual atoms are drastically different. The **molar mass** of an element (or compound) is the mass in grams of 1 mole of that substance, a property expressed in units of grams per mole (g/mol) (see the figure below).
 
 {{< mediafigure src="chemistry/CNX_Chem_03_02_moles-6296" kind="photo" alt="Eight samples on round paper circles against a black background, four in each row, each labeled below with its mass and symbol. Top row: a small mound of gray powder, black lumps, dark gray shavings, and a coil of copper wire. Bottom row: pale yellow powder, shiny blue-gray chunks, dark gray granules, and silvery lumps. The piles differ visibly in size." >}}
-Each sample contains $6.022 \times 10^{23}$ atoms —1.00 mol of atoms. From left to right (top row): 65.4 g zinc, 12.0 g carbon, 24.3 g magnesium, and 63.5 g copper. From left to right (bottom row): 32.1 g sulfur, 28.1 g silicon, 207 g lead, and 118.7 g tin. (credit: modification of work by Mark Ott)
+Each sample contains $6.022 \times 10^{23}$ atoms—1.00 mol of atoms. From left to right (top row): 65.4 g zinc, 12.0 g carbon, 24.3 g magnesium, and 63.5 g copper. From left to right (bottom row): 32.1 g sulfur, 28.1 g silicon, 207 g lead, and 118.7 g tin. (credit: modification of work by Mark Ott)
 {{< /mediafigure >}}
 
 The molar mass of any substance is numerically equivalent to its atomic or formula weight in amu. Per the amu definition, a single ¹²C atom weighs 12 amu (its atomic mass is 12 amu). A mole of ¹²C weighs 12 g (its molar mass is 12 g/mol). This relationship holds for all elements, since their atomic masses are measured relative to that of the amu-reference substance, ¹²C. Extending this principle, the molar mass of a compound in grams is likewise numerically equivalent to its formula mass in amu (shown in the figure below).
 
 {{< mediafigure src="chemistry/CNX_Chem_03_02_compound" kind="photo" alt="Two small glass vials with black caps, each holding a colorless liquid, and two white porcelain dishes, one holding a heap of pale yellow powder and the other a layer of bright red powder, on a white surface." >}}
-Each sample contains $6.02 \times 10^{23}$ molecules or formula units—1.00 mol of the compound or element. Clock-wise from the upper left: 130.2 g of C₈H₁₇OH (1-octanol, formula mass 130.2 amu), 454.4 g of HgI₂ (mercury(II) iodide, formula mass 454.4 amu), 32.0 g of CH₃OH (methanol, formula mass 32.0 amu) and 256.5 g of S₈ (sulfur, formula mass 256.5 amu). (credit: Sahar Atwa)
+Each sample contains $6.02 \times 10^{23}$ molecules or formula units—1.00 mol of the compound or element. Clockwise from the upper left: 130.2 g of C₈H₁₇OH (1-octanol, formula mass 130.2 amu), 454.4 g of HgI₂ (mercury(II) iodide, formula mass 454.4 amu), 32.0 g of CH₃OH (methanol, formula mass 32.0 amu) and 256.5 g of S₈ (sulfur, formula mass 256.5 amu). (credit: Sahar Atwa)
 {{< /mediafigure >}}
 
 | Element | Average Atomic Mass (amu) | Molar Mass (g/mol) | Atoms/Mole |
@@ -335,7 +335,7 @@ The brain is the control center of the central nervous system (shown in the figu
 
 Specialized cells called neurons transmit information between different parts of the central nervous system by way of electrical and chemical signals. Chemical signaling occurs at the interface between different neurons when one of the cells releases molecules (called neurotransmitters) that diffuse across the small gap between the cells (called the synapse) and bind to the surface of the other cell. These neurotransmitter molecules are stored in small intracellular structures called vesicles that fuse to the cell membrane and then break open to release their contents when the neuron is appropriately stimulated. This process is called exocytosis (see the figure below). One neurotransmitter that has been very extensively studied is dopamine, C₈H₁₁NO₂. Dopamine is involved in various neurological processes that impact a wide variety of human behaviors. Dysfunctions in the dopamine systems of the brain underlie serious neurological diseases such as Parkinson’s and schizophrenia.
 
-{{< mediafigure src="chemistry/CNX_Chem_03_01_exocytosis-88f6" kind="diagram" alt="(a) A drawing of a small whole neuron at the upper left, with a curved arrow from a box on it to an enlarged view: the bulb-shaped end of one neuron, holding round vesicles, several of them filled with dots, sits across a narrow gap from the curved surface of a second neuron, and dots released from the bulb’s base fill the gap. (b) A ball-and-stick model of dopamine: a ring of six black spheres carrying two red spheres, each with a white sphere, and a two-sphere black chain that ends in a blue sphere carrying two white spheres." longdesc="Panel (a), labels from top to bottom: Neuron, on the stalk of the upper, bulb-shaped neuron; Vesicles, with two lines to two of the round vesicles inside the bulb; Neurotransmitters, with two lines, one to the dots inside a vesicle and one to the dots in the gap below the bulb; Synapse, a bracket at the narrow gap between the bulb and the lower cell; Neuron, on the lower, curved cell. Small beads dot the membranes of both cells along the gap. Panel (b): the ring of six black spheres has three white spheres on three of its carbons; two adjacent ring carbons each carry a red sphere with a white sphere; the carbon opposite them carries a chain of two black spheres, each with two white spheres, ending in a blue sphere with two white spheres." >}}
+{{< mediafigure src="chemistry/CNX_Chem_03_01_exocytosis-88f6" kind="diagram" alt="(a) A drawing of a small whole neuron at the upper left, with a curved arrow from a box on it to an enlarged view: the bulb-shaped end of one neuron, holding round vesicles, several of them filled with dots, sits across a narrow gap from the curved surface of a second neuron, and dots released from the bulb’s base fill the gap. (b) A ball-and-stick model of dopamine: a ring of six black spheres carrying two red spheres, each with a white sphere, and a two-sphere black chain that ends in a blue sphere carrying two white spheres." longdesc="Panel (a), labels from top to bottom: Neuron, on the stalk of the upper, bulb-shaped neuron; Vesicles, with two lines to two of the round vesicles inside the bulb; Neurotransmitters, with two lines, one to the dots inside a vesicle and one to the dots in the gap below the bulb; Synapse, a bracket at the narrow gap between the bulb and the lower cell; Neuron, on the lower, curved cell. Small beads dot the membranes of both cells along the gap. Panel (b): the ring of six black spheres has three white spheres on three of its carbons; two adjacent ring carbons each carry a red sphere with a white sphere; the carbon opposite one of them carries a chain of two black spheres, each with two white spheres, ending in a blue sphere with two white spheres." >}}
 (a) Chemical signals are transmitted from neurons to other cells by the release of neurotransmitter molecules into the small gaps (synapses) between the cells. (b) Dopamine, C₈H₁₁NO₂, is a neurotransmitter involved in a number of neurological processes.
 {{< /mediafigure >}}
 
@@ -402,7 +402,7 @@ Significant progress has been made recently in directly measuring the number of 
   answer="123.896"
   answerForm="sig-figs:6 last-digit:1"
   answerDisplay="$123.896\ \text{amu}$"
-  hint="Use the definition of formula mass, with the average atomic masses from the periodic table, as in the formula-mass tables above."
+  hint="Use the definition of formula mass, with the average atomic masses from this book’s periodic table, using every digit it prints, as in the formula-mass tables above."
 >}}
 
 {{< fillin
@@ -410,7 +410,7 @@ Significant progress has been made recently in directly measuring the number of 
   answer="18.015"
   answerForm="sig-figs:5 last-digit:1"
   answerDisplay="$18.015\ \text{amu}$"
-  hint="Use the definition of formula mass, with the average atomic masses from the periodic table, as in the formula-mass tables above."
+  hint="Use the definition of formula mass, with the average atomic masses from this book’s periodic table, using every digit it prints, as in the formula-mass tables above."
 >}}
 
 {{< fillin
@@ -418,7 +418,7 @@ Significant progress has been made recently in directly measuring the number of 
   answer="164.086"
   answerForm="sig-figs:6 last-digit:1"
   answerDisplay="$164.086\ \text{amu}$"
-  hint="Use the definition of formula mass, with the average atomic masses from the periodic table, as in the formula-mass tables above."
+  hint="Use the definition of formula mass, with the average atomic masses from this book’s periodic table, using every digit it prints, as in the formula-mass tables above."
 >}}
 
 {{< fillin
@@ -426,7 +426,7 @@ Significant progress has been made recently in directly measuring the number of 
   answer="60.052"
   answerForm="sig-figs:5 last-digit:1"
   answerDisplay="$60.052\ \text{amu}$"
-  hint="Use the definition of formula mass, with the average atomic masses from the periodic table, as in the formula-mass tables above."
+  hint="Use the definition of formula mass, with the average atomic masses from this book’s periodic table, using every digit it prints, as in the formula-mass tables above."
 >}}
 
 {{< fillin
@@ -434,7 +434,7 @@ Significant progress has been made recently in directly measuring the number of 
   answer="342.297"
   answerForm="sig-figs:6 last-digit:1"
   answerDisplay="$342.297\ \text{amu}$"
-  hint="Use the definition of formula mass, with the average atomic masses from the periodic table, as in the formula-mass tables above."
+  hint="Use the definition of formula mass, with the average atomic masses from this book’s periodic table, using every digit it prints, as in the formula-mass tables above."
 >}}
 
 {{< mediafigure src="chemistry/CNX_Chem_03_01_Ex01_06a_img" kind="diagram" alt="A structural formula: two C atoms joined by a double bond. The left C atom carries two H atoms, one above and one below; the right C atom carries one H atom above and, below it, a CH₂CH₃ group written as text." >}}
@@ -445,7 +445,7 @@ Significant progress has been made recently in directly measuring the number of 
   answer="56.108"
   answerForm="sig-figs:5 last-digit:1"
   answerDisplay="$56.108\ \text{amu}$"
-  hint="Count the atoms of each element in the structural formula, then use the definition of molecular mass with the average atomic masses from the periodic table."
+  hint="Count the atoms of each element in the structural formula, then use the definition of molecular mass with the average atomic masses from this book’s periodic table, using every digit it prints."
 >}}
 
 {{< mediafigure src="chemistry/CNX_Chem_03_01_Ex01_06b_img" kind="diagram" alt="A structural formula drawn in one line: a C atom bonded to three H atoms, above, below, and to its left, is single-bonded to a second C atom, which is triple-bonded to a third C atom, which is single-bonded to a fourth C atom bonded to three H atoms, above, below, and to its right." >}}
@@ -456,7 +456,7 @@ Significant progress has been made recently in directly measuring the number of 
   answer="54.092"
   answerForm="sig-figs:5 last-digit:1"
   answerDisplay="$54.092\ \text{amu}$"
-  hint="Count the atoms of each element in the structural formula, then use the definition of molecular mass with the average atomic masses from the periodic table."
+  hint="Count the atoms of each element in the structural formula, then use the definition of molecular mass with the average atomic masses from this book’s periodic table, using every digit it prints."
 >}}
 
 {{< mediafigure src="chemistry/CNX_Chem_03_01_Ex01_06c_img" kind="diagram" alt="A structural formula: two Si atoms joined by a single bond. Each Si atom carries a chlorine atom, labeled Cl, above it and an H atom below it; the left Si atom also carries a chlorine atom on its left, and the right Si atom a chlorine atom on its right." >}}
@@ -467,7 +467,7 @@ Significant progress has been made recently in directly measuring the number of 
   answer="199.99"
   answerForm="sig-figs:5 last-digit:1"
   answerDisplay="$199.99\ \text{amu}$"
-  hint="Count the atoms of each element in the structural formula, then use the definition of molecular mass with the average atomic masses from the periodic table."
+  hint="Count the atoms of each element in the structural formula, then use the definition of molecular mass with the average atomic masses from this book’s periodic table, using every digit it prints."
 >}}
 
 {{< mediafigure src="chemistry/CNX_Chem_03_01_Ex01_06d_img" kind="diagram" alt="A structural formula: a P atom double-bonded to an O atom on its left and single-bonded to three O atoms, above it, to its right, and below it, each of which is single-bonded to an H atom on its right." >}}
@@ -478,7 +478,7 @@ Significant progress has been made recently in directly measuring the number of 
   answer="97.994"
   answerForm="sig-figs:5 last-digit:1"
   answerDisplay="$97.994\ \text{amu}$"
-  hint="Count the atoms of each element in the structural formula, then use the definition of molecular mass with the average atomic masses from the periodic table."
+  hint="Count the atoms of each element in the structural formula, then use the definition of molecular mass with the average atomic masses from this book’s periodic table, using every digit it prints."
 >}}
 
 ### Define the amount unit mole and the related quantity Avogadro’s number
@@ -496,7 +496,7 @@ the molecular mass is the mass of 1 molecule
   answer="256.48"
   answerForm="sig-figs:5 last-digit:1"
   answerDisplay="$256.48\ \text{g/mol}$"
-  hint="Use the definition of molar mass, with the average atomic masses from the periodic table, as in the molar-mass table of the glycine example above."
+  hint="Use the definition of molar mass, with the average atomic masses from this book’s periodic table, using every digit it prints, as in the molar-mass table of the glycine example above."
 >}}
 
 {{< fillin
@@ -504,7 +504,7 @@ the molecular mass is the mass of 1 molecule
   answer="72.151"
   answerForm="sig-figs:5 last-digit:1"
   answerDisplay="$72.151\ \text{g/mol}$"
-  hint="Use the definition of molar mass, with the average atomic masses from the periodic table, as in the molar-mass table of the glycine example above."
+  hint="Use the definition of molar mass, with the average atomic masses from this book’s periodic table, using every digit it prints, as in the molar-mass table of the glycine example above."
 >}}
 
 {{< fillin
@@ -512,7 +512,7 @@ the molecular mass is the mass of 1 molecule
   answer="378.08"
   answerForm="sig-figs:5 last-digit:1"
   answerDisplay="$378.08\ \text{g/mol}$"
-  hint="Use the definition of molar mass, with the average atomic masses from the periodic table, as in the molar-mass table of the glycine example above."
+  hint="Use the definition of molar mass, with the average atomic masses from this book’s periodic table, using every digit it prints, as in the molar-mass table of the glycine example above."
 >}}
 
 {{< fillin
@@ -520,7 +520,7 @@ the molecular mass is the mass of 1 molecule
   answer="58.080"
   answerForm="sig-figs:5 last-digit:1"
   answerDisplay="$58.080\ \text{g/mol}$"
-  hint="Use the definition of molar mass, with the average atomic masses from the periodic table, as in the molar-mass table of the glycine example above."
+  hint="Use the definition of molar mass, with the average atomic masses from this book’s periodic table, using every digit it prints, as in the molar-mass table of the glycine example above."
 >}}
 
 {{< fillin
@@ -528,7 +528,7 @@ the molecular mass is the mass of 1 molecule
   answer="180.156"
   answerForm="sig-figs:6 last-digit:1"
   answerDisplay="$180.156\ \text{g/mol}$"
-  hint="Use the definition of molar mass, with the average atomic masses from the periodic table, as in the molar-mass table of the glycine example above."
+  hint="Use the definition of molar mass, with the average atomic masses from this book’s periodic table, using every digit it prints, as in the molar-mass table of the glycine example above."
 >}}
 
 {{< fillin
@@ -536,7 +536,7 @@ the molecular mass is the mass of 1 molecule
   answer="197.38"
   answerForm="sig-figs:5 last-digit:1"
   answerDisplay="$197.38\ \text{g/mol}$"
-  hint="Use the definition of molar mass, with the average atomic masses from the periodic table, as in the molar-mass table of the glycine example above."
+  hint="Use the definition of molar mass, with the average atomic masses from this book’s periodic table, using every digit it prints, as in the molar-mass table of the glycine example above."
 >}}
 
 {{< fillin
@@ -544,7 +544,7 @@ the molecular mass is the mass of 1 molecule
   answer="257.16"
   answerForm="sig-figs:5 last-digit:1"
   answerDisplay="$257.16\ \text{g/mol}$"
-  hint="Use the definition of molar mass, with the average atomic masses from the periodic table, as in the molar-mass table of the glycine example above."
+  hint="Use the definition of molar mass, with the average atomic masses from this book’s periodic table, using every digit it prints, as in the molar-mass table of the glycine example above."
 >}}
 
 {{< fillin
@@ -552,7 +552,7 @@ the molecular mass is the mass of 1 molecule
   answer="194.194"
   answerForm="sig-figs:6 last-digit:1"
   answerDisplay="$194.194\ \text{g/mol}$"
-  hint="Use the definition of molar mass, with the average atomic masses from the periodic table, as in the molar-mass table of the glycine example above."
+  hint="Use the definition of molar mass, with the average atomic masses from this book’s periodic table, using every digit it prints, as in the molar-mass table of the glycine example above."
 >}}
 
 {{< fillin
@@ -560,7 +560,7 @@ the molecular mass is the mass of 1 molecule
   answer="60.056"
   answerForm="sig-figs:5 last-digit:1"
   answerDisplay="$60.056\ \text{g/mol}$"
-  hint="Use the definition of molar mass, with the average atomic masses from the periodic table, as in the molar-mass table of the glycine example above."
+  hint="Use the definition of molar mass, with the average atomic masses from this book’s periodic table, using every digit it prints, as in the molar-mass table of the glycine example above."
 >}}
 
 {{< fillin
@@ -568,7 +568,7 @@ the molecular mass is the mass of 1 molecule
   answer="306.466"
   answerForm="sig-figs:6 last-digit:1"
   answerDisplay="$306.466\ \text{g/mol}$"
-  hint="Use the definition of molar mass, with the average atomic masses from the periodic table, as in the molar-mass table of the glycine example above."
+  hint="Use the definition of molar mass, with the average atomic masses from this book’s periodic table, using every digit it prints, as in the molar-mass table of the glycine example above."
 >}}
 
 ### Explain the relation between mass, moles, and numbers of atoms or molecules, and perform calculations deriving these quantities from one another
@@ -583,7 +583,7 @@ divide the mass of compound in grams by the molar mass of the compound expressed
 *Source note:* the source’s answer divides by “the molar mass of the compound expressed in grams”; a molar mass is expressed in grams per mole, as this section’s body says, and the mass divided is the mass in grams.
 
 {{< multiplechoice
-  question="Which contains the greatest mass of oxygen: 0.75 mol of ethanol (C₂H₅OH), 0.60 mol of formic acid (HCO₂H), or 1.0 mol of water (H₂O)? Explain why."
+  question="Which contains the greatest mass of oxygen: 0.75 mol of ethanol (C₂H₅OH), 0.60 mol of formic acid (HCO₂H), or 1.0 mol of water (H₂O)?"
   answer="0.60 mol of formic acid (HCO₂H)"
   hint="Use each compound’s formula and the definition of the mole."
 >}}
@@ -802,7 +802,7 @@ its formula has twice as many oxygen atoms as the other two compounds
   hint="Carats to milligrams to grams to moles of carbon to atoms, with the molar mass of carbon from the periodic table and Avogadro’s number."
 >}}
 
-*Source note:* the stem gives the Cullinan’s weight as 3104 carats; its accepted weight is 3,106 metric carats (Scarratt and Shor, “[The Cullinan Diamond Centennial](https://cms.gia.edu/dam/jcr:ea04ec23-6fd3-4c3d-9d72-41e5369da06e/SU06A2.pdf)”, *Gems & Gemology* 42 (2006): 120–132). The answer graded here follows the stem as printed.
+*Source note:* the stem gives the Cullinan’s weight as 3104 carats; its accepted weight is 3,106 metric carats (Scarratt and Shor, “[The Cullinan Diamond Centennial](https://cms.gia.edu/dam/jcr:ea04ec23-6fd3-4c3d-9d72-41e5369da06e/SU06A2.pdf)”, *Gems & Gemology* 42 (2006): 120–132). The same article dates the find January 26, 1905, where other accounts give the stem’s January 25, and the diamond is the largest of gem quality; a black diamond (carbonado) of about the same mass, the Sergio, had been found in Brazil in 1895 ([*The Australian Gemmologist*, 2024](https://www.gem.org.au/ag-article/the-sergio-the-life-and-times-of-the-worlds-largest-carbonado-part-2/)). The answer graded here follows the stem as printed.
 
 {{< fillin
   question="A certain nut crunch cereal contains 11.0 grams of sugar (sucrose, C₁₂H₂₂O₁₁) per serving size of 60.0 grams. How many servings of this cereal must be eaten to consume 0.0278 moles of sugar? Enter the number of servings."
@@ -828,4 +828,4 @@ its formula has twice as many oxygen atoms as the other two compounds
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 3.1: Formula Mass and the Mole Concept](https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: each reference to another section of this book linked to that section’s page; the reference to an earlier chapter followed by links to the sections meant, Section 2.3 Atomic Structure and Symbolism and Section 2.4 Chemical Formulas; the worked examples and the exercise answers computed from this book’s periodic table (Appendix A, IUPAC’s abridged standard atomic weights) where the source uses four-figure atomic masses, with Source notes in the body and under the Practice heading saying so; the six calculation-table figures (chloroform, aspirin, ibuprofen, table salt, aluminum sulfate, and glycine) replaced by tables worked from that periodic table, each molecular model kept under its table as a crop of the source’s image, with the source’s caption where it has one, its number recomputed, and an alt text written from the model, and the atomic masses of the table of elements likewise taken from it; the six remaining captioned figures and the eleven remaining uncaptioned images (the worked examples’ flow charts and saccharin structure, and the four structures of the molecular-mass exercise) re-encoded as WebP, the photographs marked as photos and the rest as diagrams, every alt text rewritten from the artwork, and the exocytosis figure given an extended description; references to numbered figures and examples written as describing phrases (“the figure below”, “the example above on deriving moles from grams for an element”); the Link to Learning and How Sciences Interconnect boxes rendered as callouts; the eight worked examples set as prose, each followed by its Check Your Learning as interactive fill-ins (nine in all, the last example’s two answers as two items), the answers serving as their keys rather than appearing as text, and a sentence naming what to enter added where a stem leaves it open (the gold-mass, hydrazine, and butane items); the source’s equations and powers of ten typeset as KaTeX math, with unit cancellation set with a diagonal strike, and the copper, vitamin C, and two saccharin solution lines broken into aligned rows to fit the column; the words “periodic table” in the potassium example linked to Appendix A, the source linking nothing there; the footnote on dopamine vesicles set as a parenthetical after its sentence, its journal name corrected from “Scientific Report” to “Scientific Reports”; the dopamine paragraph’s “by up to three-fold” corrected to the changes the cited study reports, roughly doubling or falling by about half, with a Source note; the brain figure’s caption corrected to a mass of about 1.3 kg and a volume of roughly 1.2 L, where the source’s 1.5 kg and 1.1 L together imply a density brain tissue does not have, with a Source note; “chloride atom” corrected to “chlorine atom” in the paragraph on the masses of ions, and the missing space restored in “approximately 18 amu” in the summary; the 16 end-of-section exercises the source keys adapted into the interactive Practice block as 53 items — 47 fill-ins, 3 multiple-choice items, and 3 self-checks — one item per lettered part and one fill-in per quantity of a multi-quantity answer, each lead-in that addresses the parts together restated in the singular for its one part, and a sentence added where a stem leaves it open saying what to enter and in what unit; each of the four structures of the molecular-mass exercise set directly above its own item; the oxygen exercise asked as a choice among its three samples and then a self-check for the explanation; the aluminum exercise asked as the mass of aluminum in each sample and then a choice among the samples, the moles its answer prints, intermediate values, not asked, and its three masses keyed to the values the stem’s data give, with a Source note, where the source’s printed values carry more figures than those data give and do not all follow from them; the zircon exercise asked as six fill-ins, one per number of atoms and per mass; the cereal exercise asked as the computed number of servings, the rounding to about one serving not asked; a sentence naming the elements (silicon, hydrogen, and chlorine) added to the stem of one structure item of the molecular-mass exercise, because the drawing’s lettering of chlorine is ambiguous; Source notes added, the source’s text and numbers kept, after the potassium example on the status of its dietary figure and after the argon example on its figure for argon in air; the saccharin example’s count of carbon atoms corrected, with a Source note, to the value carried without rounding the intermediate number of molecules, which its second step prints with the extra digits carried; the Summary’s sentences calling Avogadro’s number experimentally determined and resting the equivalence of formula mass and molar mass on the mole’s ¹²C reference, and the key-term definitions of mole and Avogadro’s number, corrected, with a Source note, to the 2019 definition the body gives; the CH₄ and N₂O options of the least-molecules exercise printed with the molar masses this book’s periodic table gives, where the source’s value for CH₄ follows from no table and its value for N₂O from its four-figure one, with a Source note; one four-digit answer display written with a digit-grouping comma; the model answer of the moles-from-mass self-check corrected to divide the mass in grams by the molar mass in grams per mole, where the source’s answer expresses the molar mass in grams, with a Source note; a Source note after the Cullinan item on the diamond’s accepted weight, whose stem and key are kept; and the 15 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 3.1: Formula Mass and the Mole Concept](https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: each reference to another section of this book linked to that section’s page; the reference to an earlier chapter followed by links to the sections meant, Section 2.3 Atomic Structure and Symbolism and Section 2.4 Chemical Formulas; the worked examples and the exercise answers computed from this book’s periodic table (Appendix A, IUPAC’s abridged standard atomic weights) where the source uses four-figure atomic masses, with Source notes in the body and under the Practice heading saying so; the six calculation-table figures (chloroform, aspirin, ibuprofen, table salt, aluminum sulfate, and glycine) replaced by tables worked from that periodic table, each molecular model kept under its table as a crop of the source’s image, with the source’s caption where it has one, its number recomputed, and an alt text written from the model, and the atomic masses of the table of elements likewise taken from it; the six remaining captioned figures and the eleven remaining uncaptioned images (the worked examples’ flow charts and saccharin structure, and the four structures of the molecular-mass exercise) re-encoded as WebP, the photographs marked as photos and the rest as diagrams, every alt text rewritten from the artwork, and the exocytosis figure given an extended description; references to numbered figures and examples written as describing phrases (“the figure below”, “the example above on deriving moles from grams for an element”); the Link to Learning and How Sciences Interconnect boxes rendered as callouts; the eight worked examples set as prose, each followed by its Check Your Learning as interactive fill-ins (nine in all, the last example’s two answers as two items), the answers serving as their keys rather than appearing as text, and a sentence naming what to enter added where a stem leaves it open (the gold-mass, hydrazine, and butane items); the source’s equations and powers of ten typeset as KaTeX math, with unit cancellation set with a diagonal strike, and the copper, vitamin C, and two saccharin solution lines broken into aligned rows to fit the column; the words “periodic table” in the potassium example linked to Appendix A, the source linking nothing there; the footnote on dopamine vesicles set as a parenthetical after its sentence, its journal name corrected from “Scientific Report” to “Scientific Reports”; the dopamine paragraph’s “by up to three-fold” corrected to the changes the cited study reports, roughly doubling or falling by about half, with a Source note; the brain figure’s caption corrected to a mass of about 1.3 kg and a volume of roughly 1.2 L, where the source’s 1.5 kg and 1.1 L together imply a density brain tissue does not have, with a Source note; “chloride atom” corrected to “chlorine atom” in the paragraph on the masses of ions, and the missing space restored in “approximately 18 amu” in the summary; the 16 end-of-section exercises the source keys adapted into the interactive Practice block as 53 items — 47 fill-ins, 3 multiple-choice items, and 3 self-checks — one item per lettered part and one fill-in per quantity of a multi-quantity answer, each lead-in that addresses the parts together restated in the singular for its one part, and a sentence added where a stem leaves it open saying what to enter and in what unit; each of the four structures of the molecular-mass exercise set directly above its own item; the oxygen exercise asked as a choice among its three samples and then a self-check for the explanation; the aluminum exercise asked as the mass of aluminum in each sample and then a choice among the samples, the moles its answer prints, intermediate values, not asked, and its three masses keyed to the values the stem’s data give, with a Source note, where the source’s printed values carry more figures than those data give and do not all follow from them; the zircon exercise asked as six fill-ins, one per number of atoms and per mass; the cereal exercise asked as the computed number of servings, the rounding to about one serving not asked; a sentence naming the elements (silicon, hydrogen, and chlorine) added to the stem of one structure item of the molecular-mass exercise, because the drawing’s lettering of chlorine is ambiguous; Source notes added, the source’s text and numbers kept, after the potassium example on the status of its dietary figure and after the argon example on its figure for argon in air; the saccharin example’s count of carbon atoms corrected, with a Source note, to the value carried without rounding the intermediate number of molecules, which its second step prints with the extra digits carried; the Summary’s sentences calling Avogadro’s number experimentally determined and resting the equivalence of formula mass and molar mass on the mole’s ¹²C reference, and the key-term definitions of mole and Avogadro’s number, corrected, with a Source note, to the 2019 definition the body gives; the CH₄ and N₂O options of the least-molecules exercise printed with the molar masses this book’s periodic table gives, where the source’s value for CH₄ follows from no table and its value for N₂O from its four-figure one, with a Source note; one four-digit answer display written with a digit-grouping comma; the model answer of the moles-from-mass self-check corrected to divide the mass in grams by the molar mass in grams per mole, where the source’s answer expresses the molar mass in grams, with a Source note; a Source note after the Cullinan item on the diamond’s accepted weight, the date it was found, and the kind of diamond it is the largest of, whose stem and key are kept; two slips of print corrected in the captions of the mole and molar-mass photographs, a stray space before a dash and “Clock-wise” for “Clockwise”; the closing “Explain why.” of the oxygen exercise printed on its self-check only; and the 15 exercises the source prints no answer for are omitted.</small>

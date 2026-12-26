@@ -17,7 +17,9 @@
                graded exactly as the key is, and each only the key under
                its other arrow (⟶ for ⇌, or the reverse) or the water form
                / H⁺ form of the same proton transfer (`NH₃(aq) + H₂O(l) ⟶
-               NH₄⁺(aq) + OH⁻(aq)` beside `NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)`) —
+               NH₄⁺(aq) + OH⁻(aq)` beside `NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)`); a
+               member may also differ in its states and in how a substance's
+               formula is written —
                chemKeyProblem refuses any other, and one already graded
                correct against the key
     answerForm optional: "formula" or "equation" — the answer is a chemical
@@ -93,13 +95,21 @@
     {{- errorf "textin %q must not contain `$` math — a text field has no spoken-math name; use multiplechoice for a prompt that needs math (%s)" . $.Position -}}
   {{- end -}}
 {{- end -}}
+{{- /* A text field's question takes no math and no tags, so an equilibrium
+     constant is typed "Kc" in it, beside a page that sets its letter lowered
+     (Chemistry 13 to 15, #690). In that book the letters are read as the
+     constant and set so; elsewhere "Kb" may be kilobases. */ -}}
+{{- $shown := $question -}}
+{{- if and .Page.File (hasPrefix .Page.File.Path "physical-sciences/chemistry/") -}}
+  {{- $shown = replaceRE `(^|[\s(])([KQ])(c|P|p|w|a[12]?|b[12]?|sp|f|d)([\s.,;:?!)=]|$)` `${1}<em>${2}</em><sub>${3}</sub>${4}` $shown -}}
+{{- end -}}
 <text-in
   data-answer="{{ $answer }}"
   {{ with .Get "accept" }}data-accept="{{ . }}"{{ end }}
   {{ with $answerForm }}data-answer-form="{{ . }}"{{ end }}
   data-question="{{ $question }}">
   <div class="ap-textin">
-    <p class="ap-textin-question">{{ partial "mathtext" $question }}</p>
+    <p class="ap-textin-question">{{ partial "mathtext" $shown }}</p>
     <noscript><p class="ap-noscript-notice">Interactive practice requires JavaScript.</p></noscript>
     {{- with .Get "hint" }}
       <template data-slot="hint">{{ partial "mathtext" . }}</template>

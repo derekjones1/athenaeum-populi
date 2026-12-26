@@ -875,7 +875,7 @@ test('a formula field says when every count is a multiple of the answer’s', as
 // (aq), was told only "now check the state symbols, or leave them out" —
 // which read as a wrong equation. The field now says the rest is right and
 // that the states may be left out, and takes the answer without them. Since
-// November 24, 2026 the key leaves Ca(OH)₂'s state open (erratum 3434), so
+// November 24, 2026 the item takes Ca(OH)₂ in either state (erratum 3434), so
 // (s) there is graded correct (the last answer below types it, with the
 // other states left out), and the differing state is hydrogen's, typed (aq).
 test('an equation field says a state symbol is optional, and says so again when one differs', async ({ page }) => {
@@ -884,7 +884,7 @@ test('an equation field says a state symbol is optional, and says so again when 
     '/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/02-classifying-chemical-reactions/',
   );
 
-  const card = page.locator('text-in[data-answer="Ca(s) + 2H₂O(l) ⟶ Ca(OH)₂ + H₂(g)"]');
+  const card = page.locator('text-in[data-answer="Ca(s) + 2H₂O(l) ⟶ Ca(OH)₂(aq) + H₂(g)"]');
   await expect(card).toHaveCount(1);
   await waitForUpgrade(card, (el) => (
     Boolean(customElements.get('text-in')) && Boolean(el.querySelector('.ap-textin-guide'))
@@ -2720,10 +2720,13 @@ test('a diagram wider than a phone\'s column can be enlarged on a phone, and is 
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
 
-  // A drawing in a narrower block (a self-check's model answer) is under its
-  // size on the desk too (625 px drawn at 487), and keeps its link there.
+  // A drawing in a narrower block is under its size on the desk too (625 px
+  // drawn at 487), and keeps its link there. (A self-check with a drawing was
+  // such a block until its card took the full column, December 24, 2026; the
+  // cards are held to their old width here.)
   await page.setViewportSize({ width: 1280, height: 900 });
   await gotoBuiltPage(page, '/physical-sciences/chemistry/20-organic-chemistry/03-aldehydes-ketones-carboxylic-acids-and-esters/');
+  await page.addStyleTag({ content: '.ap-selfcheck.ap-selfcheck { max-width: 560px !important; }' });
   // (They are in the model answers of self-checks, which are closed.)
   await page.evaluate(() => { for (const details of document.querySelectorAll('main details')) details.open = true; });
   await expect.poll(async () => (await page.evaluate(figureLinks)).filter((entry) => entry.narrow && entry.under !== entry.shown).map((entry) => entry.stem)).toEqual([]);
@@ -3454,10 +3457,10 @@ test('chapter 4\'s fields say why: a short or near-miss number, the wrong arrow,
   await expect.poll(() => status(moles)).toBe('incorrect');
   await expect(moles.locator('.ap-fillin-feedback')).toHaveText('Not quite — try again.');
 
-  // 4.5: 35.0 mL of KOH, no allowance. Rounding the millimoles first gives 34.9.
+  // 4.5: 35.0 mL of KOH. Rounding the millimoles first gives 34.9, which its one-unit allowance takes; 34.8 is past it.
   await gotoBuiltPage(page, '/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/05-quantitative-chemical-analysis/');
   const volume = await fillin(page.locator('fill-in[data-question^="How many milliliters of a 0.1500-"]').filter({ has: page.locator('math-field') }));
-  await typeNumber(volume, '34.9');
+  await typeNumber(volume, '34.8');
   await expect.poll(() => status(volume)).toBe('incorrect');
   await expect(volume.locator('.ap-fillin-feedback')).toHaveText(/^Close, but not within rounding of the answer\. If you rounded partway through/);
   await typeNumber(volume, '36.0');
@@ -3757,8 +3760,12 @@ test('a stem label and a "= value unit" run stay on the line of their formula', 
           if (value && isMath(before)) {
             const math = formulaOf(before);
             const rects = math.getClientRects();
-            const name = `${math.querySelector('annotation')?.textContent.slice(0, 30)} ${words.trim().slice(0, 16)}`;
+            // A unit with a slash ("kJ/mol") stands in a span of its own.
+            const next = step(text, true);
+            const held = next?.nodeType === Node.ELEMENT_NODE && next.matches('.ap-nowrap') ? next : null;
+            const name = `${math.querySelector('annotation')?.textContent.slice(0, 30)} ${(words + (held?.textContent ?? '')).trim().slice(0, 16)}`;
             out.values.push(name);
+            if (held && !sameLine(charRect(text, words.indexOf('=')), held.getClientRects()[0])) out.parted.push(`unit ${name}`);
             const equals = words.indexOf('=');
             const unitEnd = words.search(/[;.,]|\s[A-Z]|$/) - 1;
             if (!sameLine(charRect(text, equals), rects[rects.length - 1])) out.parted.push(`value ${name}`);
@@ -3889,19 +3896,18 @@ test('a nuclear-equation field shows its guide, reads back in print, and grades 
 });
 
 // A formula field keyed with a nuclide (21.2's missing species ³⁰₁₅P): its
-// guide is the nuclide line its stem's closing agrees with, not the compound
-// line, and numbers typed run together are told how a nuclide is typed
+// stem's closing says how a nuclide is typed, so no guide repeats it under the
+// field (outside review, December 24, 2026), and numbers typed run together are told how a nuclide is typed
 // (rendered-page reader of 21.2, December 11, 2026).
-test('a formula field keyed with a nuclide shows the nuclide guide and says how a nuclide is typed', async ({ page }) => {
+test('a formula field keyed with a nuclide says how a nuclide is typed once, in its stem', async ({ page }) => {
   await gotoBuiltPage(page, '/physical-sciences/chemistry/21-nuclear-chemistry/02-nuclear-equations/');
   const card = page.locator('text-in[data-answer="³⁰₁₅P"]');
   await expect(card).toHaveCount(1);
-  await waitForUpgrade(card, (el) => Boolean(customElements.get('text-in')) && Boolean(el.querySelector('.ap-textin-guide')));
+  await waitForUpgrade(card, (el) => Boolean(customElements.get('text-in')) && Boolean(el.querySelector('.ap-textin-reading')));
   await card.scrollIntoViewIfNeeded();
   const field = card.locator('.ap-textin-field');
-  const guide = card.locator('.ap-textin-guide');
-  await expect(guide).toHaveText('Type the mass number after ^ and the atomic number after _, before the symbol: ^14_6C.');
-  expect(await field.getAttribute('aria-describedby')).toBe(await guide.getAttribute('id'));
+  await expect(card).toContainText('Type the mass number, then the atomic number after an underscore');
+  await expect(card.locator('.ap-textin-guide')).toHaveCount(0);
   const status = () => expect.poll(async () => card.evaluate((el) => el.status), { timeout: 5000 });
   await field.fill('3015P');
   await field.press('Enter');

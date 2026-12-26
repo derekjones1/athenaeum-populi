@@ -134,10 +134,10 @@ const scItem = (question, hint) => `{{< selfcheck question="${question}" hint="$
 
 test('a choice and the self-check after it under one stem share every sentence and the hint (F4, 10.4\'s frozen laundry)', () => {
   const H = 'Ask which phase changes the phase diagram of water allows below 0 °C.';
-  const pair = (mcq, mch, scq, sch, options) => choiceSelfcheckStems(`${mcItem(mcq, mch, options)}\n\n${scItem(scq, sch)}\n`);
-  // The incident: the choice dropped "Explain your answer." and carried its own hint.
+  const pair = (mcq, mch, scq, sch, options) => choiceSelfcheckStems(`${mcItem(mcq, mch, options)}\n\n${scItem(scq, sch)}\n`, { ownDemand: true });
+  // The incident: the choice carried its own hint. Leaving out the closing "Explain your answer." is right since December 24, 2026 (#682, #741).
   const [hit] = pair(LAUNDRY, 'Reread the paragraph on the solid-vapor curve.', `${LAUNDRY} Explain your answer.`, H);
-  assert.deepEqual(hit.dropped, ['Explain your answer.']);
+  assert.deepEqual(hit.dropped, []);
   assert.equal(hit.hintDiffers, true);
   // The fix, and a choice that adds its own closing after the shared stem (4.2's "Which reactant is the oxidant?").
   assert.deepEqual(pair(`${LAUNDRY} Explain your answer.`, H, `${LAUNDRY} Explain your answer.`, H), []);
@@ -158,7 +158,9 @@ test('a choice and the self-check after it under one stem share every sentence a
   // The lint, on Chemistry only.
   const page = `Body.\n\n${mcItem(LAUNDRY, 'Other.')}\n\n${scItem(`${LAUNDRY} Explain your answer.`, H)}\n`;
   const errors = lintLeaks(page, CH10).errors;
-  assert.ok(errors.some((error) => /the choice's question drops "Explain your answer\."/.test(error)));
+  assert.ok(!errors.some((error) => /the choice's question drops/.test(error)), 'the closing demand is the self-check\'s own');
+  const middle = `Body.\n\n${mcItem('Identify the statement. The pressure rises.', H)}\n\n${scItem('Identify the statement. Explain your reasoning. The pressure rises.', H)}\n`;
+  assert.ok(lintLeaks(middle, CH10).errors.some((error) => /the choice's question drops "Explain your reasoning\."/.test(error)));
   assert.ok(errors.some((error) => /its hint and the hint of the self-check after it, under the same stem, differ/.test(error)));
   assert.ok(!lintLeaks(page, 'content/life-health-sciences/biology/01-the-study-of-life/01-the-science-of-biology.md').errors.some((error) => /same stem/.test(error)));
 });

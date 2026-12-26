@@ -20,12 +20,13 @@
  *              superscript, in braces or parentheses, as a fraction or a
  *              decimal; a root as `sqrt( )` or `√( )`; `*`, `·`, or `×`
  *              between factors; a formula in any writing the formula field
- *              reads; the left side, another label for it (`K =` for
- *              `Kc =`), or none
+ *              reads; the left side, its letter without the subscript
+ *              (`K =` for `Kc =`), a word for it, or none
  *   form       the right expression written another way: a concentration
  *              without its square brackets; a symbol written twice; the
  *              right relation not solved for the left side (`[F]² =
- *              k₁[F₂]/k₋₁`); a formula's capitals
+ *              k₁[F₂]/k₋₁`); a formula's capitals; another constant's or
+ *              quotient's symbol on the left (`Qp =` or `Kc =` for `Qc =`)
  *   incorrect  anything else — with a sentence only where it says nothing
  *              about the answer: no expression at all, a sum. A wrong
  *              power, an inverted quotient, a missing or added symbol gets
@@ -54,13 +55,17 @@
  * Nothing here names a symbol or a power of the key.
  */
 import { prettySpecies } from './check-chem.mjs';
-import { RATE_BRACKETS, RATE_CAPITALS, RATE_LETTER_CAPITALS, readFactor } from './check-rate.mjs';
+import { RATE_BRACKETS, RATE_CAPITALS, RATE_COEFFICIENT_INSIDE, coefficientInside, RATE_LETTER_CAPITALS, readFactor } from './check-rate.mjs';
 
 export const MASS_UNREAD = 'That does not read as an expression. Type it as in [X]^2[Y]/[Z].';
 export const MASS_SUM = 'This expression is a product or a quotient — each concentration or constant raised to a power — with nothing added or subtracted.';
 export const MASS_BRACKETS = RATE_BRACKETS;
 export const MASS_TWICE = 'Write each concentration and each constant once, with its power as its exponent.';
 export const MASS_SOLVE = 'That relation is right — now solve it for the quantity the question asks for, alone on the left side.';
+// The right expression under the symbol of another quantity — "Qp =" or
+// "Kc =" for Qc (review #431, December 24, 2026: both were correct, and
+// telling Q from K and Qc from QP is what 13.2 teaches).
+export const MASS_LEFT_SIDE = 'The right side is right. The symbol on the left is not the one the question asks for: Q is a reaction quotient and K an equilibrium constant, and the subscript says which one.';
 export const MASS_CAPITALS = RATE_CAPITALS;
 export const MASS_LETTER_CAPITALS = RATE_LETTER_CAPITALS;
 export const MASS_CAPITAL_K = 'Write a rate constant as a small k, not a capital K.';
@@ -124,6 +129,7 @@ function parseSide(source, { loose = false } = {}) {
   };
   const symbol = (entry) => { symbols.push(entry); return { type: 'sym', ...entry }; };
   const species = (inner, bracket, kind = '') => {
+    if (bracket === 'square' && coefficientInside(inner)) flags.inside = true;
     const factor = readFactor(inner);
     // Letters in square brackets that read as no formula ("[f2]") stay a
     // symbol, so the right expression but for its capitals can be told so.
@@ -349,6 +355,7 @@ export function readMassAction(raw, { loose = false } = {}) {
     symbols,
     junk: right.flags.junk || Boolean(left && !left.label && left.flags.junk) || Boolean(left && left.label && left.symbols.length > 1),
     sum: right.flags.sum || Boolean(left && left.flags.sum),
+    inside: Boolean(right.flags.inside || left?.flags.inside),
   };
 }
 
@@ -426,12 +433,26 @@ export function checkMassAction(input, answer) {
   return rank(loose) > rank(tight) ? loose : tight;
 }
 
+/**
+ * Whether the response labels the expression with a constant or a quotient
+ * other than the key's: another letter (K for Q), or its letter with another
+ * subscript. The bare letter, and Keq, name no other quantity, and agree.
+ */
+function otherLabel(read, key) {
+  const typed = read.left?.label && read.left.node?.type === 'sym' && read.left.node.named ? read.left.node.id : null;
+  const asked = key.left?.label && key.left.node?.type === 'sym' && key.left.node.named ? key.left.node.id : null;
+  if (!typed || !asked || typed === asked) return false;
+  const [letter] = asked.split(':');
+  return typed !== `${letter}:` && typed !== `${letter}:eq`;
+}
+
 function gradeReading(input, answer, loose) {
   const key = readMassAction(answer);
   if (!readable(key) || !key.left || key.sum) return { status: 'incorrect' };
   const read = readMassAction(input, { loose });
   if (!readable(read)) return { status: 'incorrect', message: MASS_UNREAD };
   if (read.sum) return { status: 'incorrect', message: MASS_SUM };
+  if (read.inside) return { status: 'incorrect', message: RATE_COEFFICIENT_INSIDE };
   const stands = standing(read, key, 'id');
   const once = new Set(read.symbols.map((entry) => entry.id)).size === read.symbols.length;
   const bracketed = read.symbols.every((entry) => entry.bracket === 'square');
@@ -439,6 +460,7 @@ function gradeReading(input, answer, loose) {
     if (!bracketed) return { status: 'form', message: MASS_BRACKETS };
     if (stands === 'unsolved') return { status: 'form', message: MASS_SOLVE };
     if (!once) return { status: 'form', message: MASS_TWICE };
+    if (otherLabel(read, key)) return { status: 'form', message: MASS_LEFT_SIDE };
     return { status: 'correct' };
   }
   // The right expression but for a formula's capitals: told only where the rest is right.

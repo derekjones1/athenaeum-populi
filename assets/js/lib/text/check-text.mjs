@@ -30,6 +30,9 @@
  * blind solvers wrote the form three times in one pass).
  * A Greek letter and its name are one spelling (`GREEK_NAMES`), so neither
  * is listed beside the other.
+ * And one reads the item's own question, where the caller passes it: the noun
+ * the stem asks for, typed after the answer ("tetrahedral geometry" under
+ * "Enter the geometry."; `withoutAskedNoun`).
  * The author names every other accepted spelling (irregular plural or
  * singular, British, abbreviation) in `accept`; the lint checks they are
  * distinct, not a plural or singular the fold already covers, and not
@@ -194,9 +197,9 @@ export function matchesForm(normalized, form) {
  * numeral is needed (which chloride of iron is not said), and the right
  * charge typed as an ordinary number is `form` (`numeralProblem`).
  */
-export function gradeText(input, answer, { accept = '', form = '' } = {}) {
+export function gradeText(input, answer, { accept = '', form = '', question = '' } = {}) {
   if (form) return checkChem(input, answer, { accept, form });
-  const status = checkText(input, answer, { accept });
+  const status = checkText(input, answer, { accept, question });
   // A subshell's letter typed without its shell number: incomplete, and said so.
   if (status === 'incorrect' && SUBSHELL.test(String(answer ?? '').trim())
     && /^[spdf](?:\s+(?:subshells?|orbitals?))?$/.test(normalizeText(input).replace(/^the\s+/, ''))) {
@@ -212,6 +215,7 @@ export function gradeText(input, answer, { accept = '', form = '' } = {}) {
   }
   if (status === 'incorrect' && holdsPrefixAsked(input, answer, accept)) return { status: 'form', message: PREFIX_ALONE_MESSAGE };
   if (status === 'incorrect' && unitSymbolCaseMiss(input, answer, accept)) return { status: 'form', message: UNIT_SYMBOL_CASE_MESSAGE };
+  if (status === 'incorrect' && spaceInsideName(input, answer, accept)) return { status: 'form', message: SPACE_IN_NAME_MESSAGE };
   // An organic compound's name (chapter 20) takes none of Section 2.7's
   // naming slips: no metal, no numeral, no Greek-prefix method.
   if (status === 'incorrect' && isOrganicName(answer)) return { status };
@@ -230,6 +234,33 @@ export function gradeText(input, answer, { accept = '', form = '' } = {}) {
     if (hasUnneededNumeral(input, answer, { accept })) return { status: 'form', message: UNNEEDED_NUMERAL_MESSAGE };
   }
   return { status };
+}
+
+// The name of an organic compound or a complex with a space where two of its
+// parts join — "2-methyl butane", "tetraammine copper(II)" (Chemistry 2e 19.2,
+// 20.1–20.2; review #575, #588, #596, December 24, 2026: a bare "Not quite",
+// where the hyphen "2-methyl-butane" was correct). The compound is right:
+// `form`, by this function only, so no gate reads a key in it.
+export const SPACE_IN_NAME_MESSAGE = 'That is the right compound — now close up its name: no space stands between a substituent or a ligand and the name it is joined to.';
+function spaceInsideName(input, answer, accept) {
+  if (!isOrganicName(answer) && !isCoordinationName(answer)) return false;
+  const typed = normalizeText(input).split(' ').filter(Boolean);
+  const names = [answer, ...String(accept ?? '').split('|')].filter(Boolean);
+  return acceptedForms(answer, [...names, ...names.flatMap(organicNameWritings)].join('|')).some((form) => {
+    let at = 0;
+    let split = false;
+    for (const word of form.split(' ')) {
+      let joined = typed[at] ?? '';
+      at += 1;
+      while (joined !== word && at < typed.length && word.startsWith(joined + typed[at]) && /^[a-z]{2,}$/.test(joined) && /^[a-z]{2,}$/.test(typed[at])) {
+        joined += typed[at];
+        at += 1;
+        split = true;
+      }
+      if (joined !== word) return false;
+    }
+    return split && at === typed.length;
+  });
 }
 
 // A metal of one charge named with that charge as a Roman numeral —
@@ -467,9 +498,62 @@ function holdsPrefixAsked(input, answer, accept) {
   });
 }
 
-export function checkText(input, answer, { accept = '', form = '' } = {}) {
+/**
+ * The noun a stem's closing request asks for, when it asks for one by a name
+ * of its own: "Enter the ion’s name." → `ion`, "Enter the name of the phase
+ * transition." → `phase transition`, "Enter the molecular geometry about the
+ * S atoms." → `molecular geometry`; null for "Enter the name." and the like,
+ * whose noun is a word of reference and no part of any answer.
+ */
+const REFERENCE_NOUN = /\b(?:names?|terms?|words?|phrases?|answers?|symbols?|formulas?|equations?|numbers?|values?|letters?|signs?|units?|abbreviations?|types?|kinds?)$/;
+export function askedNoun(question) {
+  const request = String(question ?? '').trim().split(/(?<=[.?!])\s+/).reverse().find((sentence) => /^(?:Enter|Give|Name)\s+the\s/.test(sentence));
+  if (!request) return null;
+  let noun = request.replace(/^\S+\s+the\s+/, '').replace(/[.?!]+$/, '')
+    .replace(/^(?:(?:full|common|systematic|IUPAC)\s+)*name of the\s+/i, '').replace(/[’']s\s+(?:(?:full|common|systematic|IUPAC)\s+)*name$/i, '');
+  // Only a geometry's request goes on past its noun ("… about the S atoms");
+  // "Name the hormone from the pancreas that …" asks for no such noun.
+  const [head, ...rest] = noun.split(/\s+(?:about|around|at|of|in|for|on|that|which|to|from|with|as)\s+|[,:;(]/);
+  if (rest.length && !/(?:geometry|structure|shape)$/i.test(head)) return null;
+  noun = normalizeText(head);
+  return noun && noun.split(' ').length <= 3 && !REFERENCE_NOUN.test(noun) ? noun : null;
+}
+
+/**
+ * The response without the noun the stem asks for typed after the answer —
+ * "tetrahedral geometry" under "Enter the geometry.", "selenide ion" under
+ * "Enter the ion’s name." — as the writings left to grade (review #179, #206,
+ * #507, #541, #600, December 24, 2026). A shape's name also drops the nouns a
+ * shape goes by, but never the other of the two geometries: under "Enter the
+ * molecular structure.", "linear electron-pair geometry" answers another
+ * question, and under "Enter the electron-pair geometry." so does "linear
+ * shape". Read only with the item's question, which the field passes and the
+ * gates do not.
+ */
+const MOLECULAR_NOUN = /(?: (?:molecular )?(?:geometry|structure|shape)| shaped| molecule)$/;
+const ELECTRON_NOUN = /(?: electron(?: (?:pair|domain|group))?)? (?:geometry|arrangement)$/;
+const ANY_SHAPE_NOUN = / (?:geometry|structure|shaped?)$/;
+function withoutAskedNoun(normalized, question, shape) {
+  if (!question) return [];
+  const noun = askedNoun(question);
+  if (shape && /geometr|shape|structure/i.test(question)) {
+    const kind = (text) => {
+      const electron = /\belectron[- ](?:pair|domain|group)/i.test(text);
+      const molecular = /\bmolecular\s+(?:geometr|structure|shape)|\bshape/i.test(text);
+      return electron === molecular ? null : electron ? ELECTRON_NOUN : MOLECULAR_NOUN;
+    };
+    const tail = kind(noun ?? '') ?? kind(question) ?? ANY_SHAPE_NOUN;
+    const bare = normalized.replace(tail, '');
+    return bare !== normalized && bare ? [bare] : [];
+  }
+  if (!noun) return [];
+  return [noun, noun.split(' ').at(-1)].filter((word) => normalized.endsWith(` ${word}`)).map((word) => normalized.slice(0, -word.length - 1));
+}
+
+export function checkText(input, answer, { accept = '', form = '', question = '' } = {}) {
   if (form) return checkChem(input, answer, { accept, form }).status;
-  if (acceptedForms(answer, accept).some((member) => SHAPE_NAME.test(member))) {
+  const shape = acceptedForms(answer, accept).some((member) => SHAPE_NAME.test(member));
+  if (shape) {
     const bare = String(input ?? '').replace(LONE_PAIRS_AFTER, '');
     if (bare.trim() && bare !== String(input ?? '')) input = bare;
     if (ANGLE_AFTER.test(String(input ?? ''))) input = String(input).replace(ANGLE_AFTER, '');
@@ -491,6 +575,10 @@ export function checkText(input, answer, { accept = '', form = '' } = {}) {
   };
   if (unitSymbolCaseMiss(input, answer, accept)) return 'incorrect';
   if (graded(input)) return 'correct';
+  const bare = withoutAskedNoun(normalized, question, shape);
+  if (bare.some(graded)) return 'correct';
+  // "V-shaped" is another common name of the bent structure (review #188).
+  if (question && forms.includes('bent') && [normalized, ...bare].some((text) => /^v shaped?$/.test(text))) return 'correct';
   // A metalloid's compound named with prefixes, against a key (or member)
   // that names it with a Roman numeral: the same compound by the other of
   // the book's two methods (prefix-names.mjs `metalloidNumeralName`).
@@ -514,6 +602,10 @@ export function checkText(input, answer, { accept = '', form = '' } = {}) {
   if (SUBSHELL.test(String(answer ?? '').trim()) && subshell) {
     return subshell === normalizeText(answer) ? 'correct' : 'incorrect';
   }
+  // Two of the item's own names typed as a pair, "bent/angular", "bent or
+  // angular" (review #188, #191): right where each is, so a hedge still fails.
+  const pair = /^([^/]+?)(?:\s*\/\s*|\s+or\s+)([^/]+)$/i.exec(String(input ?? '').trim());
+  if (pair && graded(pair[1]) && graded(pair[2])) return 'correct';
   const paren = /^([^()]+)\(([^()]+)\)\s*$/.exec(String(input ?? '').trim());
   return paren && graded(paren[1]) && graded(paren[2]) ? 'correct' : 'incorrect';
 }

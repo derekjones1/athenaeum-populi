@@ -65,9 +65,7 @@ View the Dr. Quantum – Double Slit Experiment [cartoon](http://openstax.org/l/
 
 **Solution.** We can use de Broglie’s equation to solve this problem, but we first must do a unit conversion of Planck’s constant. You learned earlier that $1\ \text{J} = 1\ \text{kg m}^{2}\text{/s}^{2}$. Thus, we can write $h$ = $6.626 \times 10^{-34}$ J s as $6.626 \times 10^{-34}$ $\text{kg m}^{2}\text{/s}$.
 
-$$\lambda = \frac{h}{mv}$$
-
-$$\begin{aligned} &= \frac{6.626 \times 10^{-34}\ \text{kg m}^{2}\text{/s}}{(9.109 \times 10^{-31}\ \text{kg})(1.000 \times 10^{7}\ \text{m/s})} \\[6pt] &= 7.274 \times 10^{-11}\ \text{m} \end{aligned}$$
+$$\begin{aligned} \lambda &= \frac{h}{mv} \\[6pt] &= \frac{6.626 \times 10^{-34}\ \text{kg m}^{2}\text{/s}}{(9.109 \times 10^{-31}\ \text{kg})(1.000 \times 10^{7}\ \text{m/s})} \\[6pt] &= 7.274 \times 10^{-11}\ \text{m} \end{aligned}$$
 
 This is a small value, but it is significantly larger than the size of an electron in the classical (particle) view. This size is the same order of magnitude as the size of an atom. This means that electron wavelike behavior is going to be noticeable in an atom.
 
@@ -107,7 +105,7 @@ Heisenberg’s principle imposes ultimate limits on what is knowable in science.
 Read this [article](http://openstax.org/l/16uncertainty) that describes a recent macroscopic demonstration of the uncertainty principle applied to microscopic objects.
 {{< /callout >}}
 
-## The Quantum–Mechanical Model of an Atom
+## The Quantum Mechanical Model of an Atom
 
 Shortly after de Broglie published his ideas that the electron in a hydrogen atom could be better thought of as being a circular standing wave instead of a particle moving in quantized circular orbits, Erwin Schrödinger extended de Broglie’s work by deriving what is today known as the Schrödinger equation. When Schrödinger applied his equation to hydrogen-like atoms, he was able to reproduce Bohr’s expression for the energy and, thus, the Rydberg formula governing hydrogen spectra. Schrödinger described electrons as three-dimensional stationary waves, or **wavefunctions**, represented by the Greek letter psi, $\psi$. Later the same year, Max Born proposed an interpretation of the wavefunction $\psi$ that is still accepted today: Electrons are still particles, and so the waves represented by $\psi$ are not physical waves but, instead, are complex probability amplitudes. The square of the magnitude of a wavefunction $\lvert\psi\rvert^{2}$ describes the probability of the quantum particle being present near a certain location in space. This means that wavefunctions can be used to determine the distribution of the electron’s density with respect to the nucleus in an atom. In the most general form, the Schrödinger equation can be written as:
 
@@ -127,11 +125,11 @@ You may also have heard of Schrödinger because of his famous thought experiment
 
 ## Understanding Quantum Theory of Electrons in Atoms
 
-The goal of this section is to understand the electron orbitals (location of electrons in atoms), their different energies, and other properties. The use of quantum theory provides the best understanding to these topics. This knowledge is a precursor to chemical bonding.
+The goal of this section is to understand the electron orbitals (location of electrons in atoms), their different energies, and other properties. The use of quantum theory provides the best understanding of these topics. This knowledge is a precursor to chemical bonding.
 
 As was described previously, electrons in atoms can exist only on discrete energy levels but not between them. It is said that the energy of an electron in an atom is quantized, that is, it can be equal only to certain specific values and can jump from one energy level to another but not transition smoothly or stay between these levels.
 
-The energy levels are labeled with an $n$ value, where $n = 1, 2, 3, \ldots$. Generally speaking, the energy of an electron in an atom is greater for greater values of $n$. This number, $n$, is referred to as the principal quantum number. The **principal quantum number** defines the location of the energy level. It is essentially the same concept as the $n$ in the Bohr atom description. Another name for the principal quantum number is the shell number. The **shells** of an atom can be thought of concentric circles radiating out from the nucleus. The electrons that belong to a specific shell are most likely to be found within the corresponding circular area. The further we proceed from the nucleus, the higher the shell number, and so the higher the energy level (shown in the figure below). The positively charged protons in the nucleus stabilize the electronic orbitals by electrostatic attraction between the positive charges of the protons and the negative charges of the electrons. So the further away the electron is from the nucleus, the greater the energy it has.
+The energy levels are labeled with an $n$ value, where $n = 1, 2, 3, \ldots$. Generally speaking, the energy of an electron in an atom is greater for greater values of $n$. This number, $n$, is referred to as the principal quantum number. The **principal quantum number** defines the location of the energy level. It is essentially the same concept as the $n$ in the Bohr atom description. Another name for the principal quantum number is the shell number. The **shells** of an atom can be thought of as concentric circles radiating out from the nucleus. The electrons that belong to a specific shell are most likely to be found within the corresponding circular area. The further we proceed from the nucleus, the higher the shell number, and so the higher the energy level (shown in the figure below). The positively charged protons in the nucleus stabilize the electronic orbitals by electrostatic attraction between the positive charges of the protons and the negative charges of the electrons. So the further away the electron is from the nucleus, the greater the energy it has.
 
 {{< mediafigure src="chemistry/CNX_Chem_06_03_Qnumbers" kind="diagram" alt="A green sphere marked with a plus sign and labeled Nucleus sits at the center of three concentric circles, labeled n = 1, n = 2, and n = 3 from the innermost circle outward. An arrow labeled Increasing energy runs from the nucleus outward through all three circles." >}}
 Different shells are numbered by principal quantum numbers.
@@ -143,7 +141,7 @@ $$\begin{aligned} \Delta E &= E_\text{final} - E_\text{initial} \\[6pt] &= -2.18
 
 The values $n_\text{f}$ and $n_\text{i}$ are the final and initial energy states of the electron. The example “Calculating the Energy and Wavelength of Electron Transitions in a One-electron (Bohr) System” in the previous section of the chapter, [Section 6.2 The Bohr Model](/physical-sciences/chemistry/06-electronic-structure-and-periodic-properties-of-elements/02-the-bohr-model/), demonstrates calculations of such energy changes.
 
-The principal quantum number is one of three quantum numbers used to characterize an orbital. An **atomic orbital** is a general region in an atom within which an electron is most probable to reside. The quantum mechanical model specifies the probability of finding an electron in the three-dimensional space around the nucleus and is based on solutions of the Schrödinger equation. In addition, the principal quantum number defines the energy of an electron in a hydrogen or hydrogen-like atom or an ion (an atom or an ion with only one electron) and the general region in which discrete energy levels of electrons in a multi-electron atoms and ions are located.
+The principal quantum number is one of three quantum numbers used to characterize an orbital. An **atomic orbital** is a general region in an atom within which an electron is most probable to reside. The quantum mechanical model specifies the probability of finding an electron in the three-dimensional space around the nucleus and is based on solutions of the Schrödinger equation. In addition, the principal quantum number defines the energy of an electron in a hydrogen or hydrogen-like atom or an ion (an atom or an ion with only one electron) and the general region in which discrete energy levels of electrons in multi-electron atoms and ions are located.
 
 Another quantum number is $l$, the **secondary (angular momentum) quantum number**. It is an integer that may take the values, $l = 0, 1, 2, \ldots, n - 1$. This means that an orbital with $n$ = 1 can have only one value of $l$, $l$ = 0, whereas $n$ = 2 permits $l$ = 0 and $l$ = 1, and so on. Whereas the principal quantum number, $n$, defines the general size and energy of the orbital, the secondary quantum number $l$ specifies the shape of the orbital. Orbitals with the same values of $n$ and $l$ define a **subshell**.
 
@@ -151,7 +149,7 @@ Another quantum number is $l$, the **secondary (angular momentum) quantum number
 
 Orbitals with $l$ = 0 are called **s orbitals** and they make up the s subshells. The value $l$ = 1 corresponds to the p orbitals. For a given $n$, **p orbitals** constitute a p subshell (e.g., 3p if $n$ = 3). The orbitals with $l$ = 2 are called the **d orbitals**, followed by the f-, g-, and h-orbitals for $l = 3, 4, \text{ and } 5$.
 
-There are certain distances from the nucleus at which the probability density of finding an electron located at a particular orbital is zero. In other words, the value of the wavefunction $\psi$ is zero at this distance for this orbital. Such a value of radius $r$ is called a radial node. The number of radial nodes in an orbital is $n - l - 1$.
+There are certain distances from the nucleus at which the probability density of finding an electron in a particular orbital is zero. In other words, the value of the wavefunction $\psi$ is zero at this distance for this orbital. Such a value of radius $r$ is called a radial node. The number of radial nodes in an orbital is $n - l - 1$.
 
 {{< mediafigure src="chemistry/CNX_Chem_06_03_sorbit" kind="diagram" alt="Three spheres, growing in size left to right, each above a graph of probability density against distance from the nucleus; the graphs are labeled 1s, 2s, and 3s. The 1s sphere is blue. The red 2s sphere is cut open to show a small blue sphere inside it, with a gap between them. The large blue 3s sphere is cut open to show a red shell inside it and a small blue sphere inside that, with gaps between them. The 1s curve has one peak; the 2s curve a small peak, a drop to zero, and a taller peak; the 3s curve two small peaks, each followed by a drop to zero, and then the tallest peak." longdesc="Top row, left to right: a small blue sphere; a larger red sphere cut open along a horizontal plane and with its upper front quarter removed, showing a small blue sphere at its center separated from the red shell by an empty gap; and the largest sphere, blue, cut open the same way, showing inside it a red shell and, inside the red shell, a small blue sphere, each separated from the next by an empty gap. Bottom row: three graphs, each with a vertical axis labeled probability density and a horizontal axis labeled distance from nucleus, labeled below 1s, 2s, and 3s. The 1s curve rises steeply from the origin to a single peak close to the vertical axis and falls back to zero; a small blue shaded patch sits at the origin. The 2s curve rises to a small peak near the origin, falls to zero, rises to a second, taller peak farther out, and then tails off toward zero; a small blue patch sits at the origin and a broad red shaded band lies under the second peak. The 3s curve rises to a small peak, falls to zero, rises to a second small peak a little taller than the first, falls to zero again, and then rises to its tallest peak farther out before tailing off slowly; a small blue patch sits at the origin, a red band lies under the second peak, and a broad blue band lies under the tallest peak." >}}
 The graphs show the probability ($y$ axis) of finding an electron for the 1s, 2s, 3s orbitals as a function of distance from the nucleus.
@@ -161,7 +159,9 @@ The graphs show the probability ($y$ axis) of finding an electron for the 1s, 2s
 
 Consider the examples in the figure above. The orbitals depicted are of the s type, thus $l$ = 0 for all of them. It can be seen from the graphs that there are $1 - 0 - 1 = 0$ places where the density is zero (nodes) for 1s ($n$ = 1), $2 - 0 - 1 = 1$ node for 2s, and $3 - 0 - 1 = 2$ nodes for the 3s orbitals.
 
-The s subshell electron density distribution is spherical and the p subshell has a dumbbell shape. The d and **f orbitals** are more complex. These shapes represent the three-dimensional regions within which the electron is likely to be found.
+The electron density distribution of an s orbital is spherical, and a p orbital has a dumbbell shape. The d and **f orbitals** are more complex. These shapes represent the three-dimensional regions within which the electron is likely to be found.
+
+*Source note:* the source gives the dumbbell shape to the p subshell. It is the shape of one p orbital, as the source’s own Key terms definition says; the three p orbitals of a subshell point along three axes.
 
 {{< mediafigure src="chemistry/CNX_Chem_06_03_Oshapes" kind="diagram" alt="Sixteen orbital shapes, each drawn on its own labeled x, y, and z axes and named below it, in five rows: one s orbital, three p orbitals, five d orbitals, and seven f orbitals over the last two rows. Every orbital is built of red and blue lobes. The s orbital is a single blue sphere. Each p orbital is two lobes, one red and one blue, on opposite sides of the origin along one axis. Four of the d orbitals are four lobes each; the fifth is two lobes along the z axis with a ring around the middle. The f orbitals have more lobes; one has two lobes along the z axis with two rings around it." longdesc="Row 1: s, a blue sphere centered on the origin. Row 2, left to right: p sub x, a red lobe on the negative x side and a blue lobe on the positive x side; p sub z, a red lobe above and a blue lobe below along the z axis; p sub y, a red lobe in front and a blue lobe behind along the y axis. Row 3, left to right: d sub xy, four lobes, alternately red and blue, lying between the x and y axes; d sub xz, four lobes between the x and z axes; d sub z squared, a red lobe above and a red lobe below along the z axis with a blue ring around the origin in the plane of the x and y axes; d sub yz, four lobes between the y and z axes; d sub x squared minus y squared, four lobes along the x and y axes. Row 4, left to right: f sub x(x squared minus 3y squared), f sub y(x squared minus z squared), f sub xz squared, and f sub z cubed; the first three are clusters of red and blue lobes pointing in several directions, and f sub z cubed is a red lobe above and a blue lobe below along the z axis with a blue ring and, below it, a red ring around the z axis between them. Row 5, left to right: f sub yz squared, f sub xyz, and f sub y(3x squared minus y squared), each a cluster of red and blue lobes pointing in several directions." >}}
 Shapes of s, p, d, and f orbitals.
@@ -175,7 +175,7 @@ The **magnetic quantum number**, $m_l$, specifies the relative spatial orientati
 The chart shows the energies of electron orbitals in a multi-electron atom.
 {{< /mediafigure >}}
 
-The figure above illustrates the energy levels for various orbitals. The number before the orbital name (such as 2s, 3p, and so forth) stands for the principal quantum number, $n$. The letter in the orbital name defines the subshell with a specific angular momentum quantum number $l$ = 0 for s orbitals, 1 for p orbitals, 2 for d orbitals. Finally, there are more than one possible orbitals for $l$ ≥ 1, each corresponding to a specific value of $m_l$. In the case of a hydrogen atom or a one-electron ion (such as He⁺, Li²⁺, and so on), energies of all the orbitals with the same $n$ are the same. This is called a degeneracy, and the energy levels for the same principal quantum number, $n$, are called **degenerate orbitals**. However, in atoms with more than one electron, this degeneracy is eliminated by the electron–electron interactions, and orbitals that belong to different subshells have different energies, as shown in the figure above. Orbitals within the same subshell are still degenerate and have the same energy.
+The figure above illustrates the energy levels for various orbitals. The number before the orbital name (such as 2s, 3p, and so forth) stands for the principal quantum number, $n$. The letter in the orbital name defines the subshell with a specific angular momentum quantum number $l$ = 0 for s orbitals, 1 for p orbitals, 2 for d orbitals. Finally, there is more than one possible orbital for $l$ ≥ 1, each corresponding to a specific value of $m_l$. In the case of a hydrogen atom or a one-electron ion (such as He⁺, Li²⁺, and so on), energies of all the orbitals with the same $n$ are the same. This is called a degeneracy, and the energy levels for the same principal quantum number, $n$, are called **degenerate orbitals**. However, in atoms with more than one electron, this degeneracy is eliminated by the electron–electron interactions, and orbitals that belong to different subshells have different energies, as shown in the figure above. Orbitals within the same subshell are still degenerate and have the same energy.
 
 While the three quantum numbers discussed in the previous paragraphs work well for describing electron orbitals, some experiments showed that they were not sufficient to explain all observed results. When hydrogen-line spectra are examined at extremely high resolution, some lines are actually not single peaks but, rather, pairs of closely spaced lines. This is the so-called fine structure of the spectrum, and it implies that there are additional small differences in energies of electrons even when they are located in the same orbital. These observations led Samuel Goudsmit and George Uhlenbeck to propose that electrons have a fourth quantum number. They called this the **spin quantum number**, or $\boldsymbol{m_s}$.
 
@@ -195,7 +195,7 @@ The figure above illustrates this phenomenon. An electron acts like a tiny magne
 
 ## The Pauli Exclusion Principle
 
-An electron in an atom is completely described by four quantum numbers: $n$, $l$, $m_l$, and $m_s$. The first three quantum numbers define the orbital and the fourth quantum number describes the intrinsic electron property called spin. An Austrian physicist Wolfgang Pauli formulated a general principle that gives the last piece of information that we need to understand the general behavior of electrons in atoms. The **Pauli exclusion principle** can be formulated as follows: No two electrons in the same atom can have exactly the same set of all the four quantum numbers. What this means is that two electrons can share the same orbital (the same set of the quantum numbers $n$, $l$, and $m_l$) only if their spin quantum numbers $m_s$ have different values. Since the spin quantum number can only have two values $\left(\pm\frac{1}{2}\right)$, no more than two electrons can occupy the same orbital (and if two electrons are located in the same orbital, they must have opposite spins). Therefore, any atomic orbital can be populated by only zero, one, or two electrons.
+An electron in an atom is completely described by four quantum numbers: $n$, $l$, $m_l$, and $m_s$. The first three quantum numbers define the orbital and the fourth quantum number describes the intrinsic electron property called spin. The Austrian physicist Wolfgang Pauli formulated a general principle that gives the last piece of information that we need to understand the general behavior of electrons in atoms. The **Pauli exclusion principle** can be formulated as follows: No two electrons in the same atom can have exactly the same set of all the four quantum numbers. What this means is that two electrons can share the same orbital (the same set of the quantum numbers $n$, $l$, and $m_l$) only if their spin quantum numbers $m_s$ have different values. Since the spin quantum number can only have two values $\left(\pm\frac{1}{2}\right)$, no more than two electrons can occupy the same orbital (and if two electrons are located in the same orbital, they must have opposite spins). Therefore, any atomic orbital can be populated by only zero, one, or two electrons.
 
 The properties and meaning of the quantum numbers of electrons in atoms are briefly summarized in the table below.
 
@@ -203,31 +203,31 @@ The properties and meaning of the quantum numbers of electrons in atoms are brie
 
 | Name | Symbol | Allowed values | Physical meaning |
 |---|---|---|---|
-| principal quantum number | $n$ | 1, 2, 3, 4, …. | shell, the general region for the value of energy for an electron on the orbital |
+| principal quantum number | $n$ | 1, 2, 3, 4, … | shell, the general region for the value of energy for an electron on the orbital |
 | angular momentum or azimuthal quantum number | $l$ | $0 \leq l \leq n - 1$ | subshell, the shape of the orbital |
 | magnetic quantum number | $m_l$ | $-l \leq m_l \leq l$ | orientation of the orbital |
 | spin quantum number | $m_s$ | $+\frac{1}{2}, -\frac{1}{2}$ | direction of the intrinsic quantum “spinning” of the electron |
 
 **Example.** *Working with Shells and Subshells.* Indicate the number of subshells, the number of orbitals in each subshell, and the values of $l$ and $m_l$ for the orbitals in the $n$ = 4 shell of an atom.
 
-**Solution.** For $n$ = 4, $l$ can have values of 0, 1, 2, and 3. Thus, s, p, d, and f subshells are found in the $n$ = 4 shell of an atom. For $l$ = 0 (the s subshell), $m_l$ can only be 0. Thus, there is only one 4s orbital. For $l$ = 1 (p-type orbitals), $m$ can have values of −1, 0, +1, so we find three 4p orbitals. For $l$ = 2 (d-type orbitals), $m_l$ can have values of −2, −1, 0, +1, +2, so we have five 4d orbitals. When $l$ = 3 (f-type orbitals), $m_l$ can have values of −3, −2, −1, 0, +1, +2, +3, and we can have seven 4f orbitals. Thus, we find a total of 16 orbitals in the $n$ = 4 shell of an atom.
+**Solution.** For $n$ = 4, $l$ can have values of 0, 1, 2, and 3. Thus, s, p, d, and f subshells are found in the $n$ = 4 shell of an atom. For $l$ = 0 (the s subshell), $m_l$ can only be 0. Thus, there is only one 4s orbital. For $l$ = 1 (p-type orbitals), $m_l$ can have values of −1, 0, +1, so we find three 4p orbitals. For $l$ = 2 (d-type orbitals), $m_l$ can have values of −2, −1, 0, +1, +2, so we have five 4d orbitals. When $l$ = 3 (f-type orbitals), $m_l$ can have values of −3, −2, −1, 0, +1, +2, +3, and we can have seven 4f orbitals. Thus, we find a total of 16 orbitals in the $n$ = 4 shell of an atom.
 
 {{< textin
-  question="Identify the subshell in which electrons with the following quantum numbers are found: n = 3, l = 1. Enter the subshell."
+  question="Identify the subshell in which electrons with the following quantum numbers are found: *n* = 3, *l* = 1. Enter the subshell."
   answer="3p"
-  hint="Recall which letter names the orbitals of each value of l, and write the shell number before it."
+  hint="Recall which letter names the orbitals of each value of *l*, and write the shell number before it."
 >}}
 
 {{< textin
-  question="Identify the subshell in which electrons with the following quantum numbers are found: n = 5, l = 3. Enter the subshell."
+  question="Identify the subshell in which electrons with the following quantum numbers are found: *n* = 5, *l* = 3. Enter the subshell."
   answer="5f"
-  hint="Recall which letter names the orbitals of each value of l, and write the shell number before it."
+  hint="Recall which letter names the orbitals of each value of *l*, and write the shell number before it."
 >}}
 
 {{< textin
-  question="Identify the subshell in which electrons with the following quantum numbers are found: n = 2, l = 0. Enter the subshell."
+  question="Identify the subshell in which electrons with the following quantum numbers are found: *n* = 2, *l* = 0. Enter the subshell."
   answer="2s"
-  hint="Recall which letter names the orbitals of each value of l, and write the shell number before it."
+  hint="Recall which letter names the orbitals of each value of *l*, and write the shell number before it."
 >}}
 
 **Example.** *Maximum Number of Electrons.* Calculate the maximum number of electrons that can occupy a shell with (a) $n$ = 2, (b) $n$ = 5, and (c) $n$ as a variable. Note you are only looking at the orbitals with the specified $n$ value, not those at lower energies.
@@ -261,7 +261,7 @@ Again, each orbital holds two electrons, so 50 electrons can fit in this shell.
 
 **Solution.** The table can be completed using the following rules:
 
-- The orbital designation is $nl$, where $l = 0, 1, 2, 3, 4, 5, \ldots$ is mapped to the letter sequence s, p, d, f, g, h, …,
+- The orbital designation is $nl$, where $l = 0, 1, 2, 3, 4, 5, \ldots$ is mapped to the letter sequence s, p, d, f, g, h, ….
 - The $m_l$ degeneracy is the number of orbitals within an $l$ subshell, and so is $2l + 1$ (there is one s orbital, three p orbitals, five d orbitals, seven f orbitals, and so forth).
 - The number of radial nodes is equal to $n - l - 1$.
 
@@ -287,7 +287,6 @@ Again, each orbital holds two electrons, so 50 electrons can fit in this shell.
 
 ## Key terms
 
-- **secondary (angular momentum) quantum number ($l$)** — quantum number distinguishing the different shapes of orbitals; it is also a measure of the orbital angular momentum.
 - **atomic orbital** — mathematical function that describes the behavior of an electron in an atom (also called the wavefunction).
 - **d orbital** — region of space with high electron density that is either four lobed or contains a dumbbell and torus shape; describes orbitals with $l$ = 2.
 - **degenerate orbitals** — orbitals that have the same energy.
@@ -300,6 +299,7 @@ Again, each orbital holds two electrons, so 50 electrons can fit in this shell.
 - **principal quantum number ($n$)** — quantum number specifying the shell an electron occupies in an atom.
 - **quantum mechanics** — field of study that includes quantization of energy, wave–particle duality, and the Heisenberg uncertainty principle to describe matter.
 - **s orbital** — spherical region of space with high electron density, describes orbitals with $l$ = 0.
+- **secondary (angular momentum) quantum number ($l$)** — quantum number distinguishing the different shapes of orbitals; it is also a measure of the orbital angular momentum.
 - **shell** — atomic orbitals with the same principal quantum number, $n$.
 - **spin quantum number ($m_s$)** — number specifying the electron spin direction, either $+\frac{1}{2}$ or $-\frac{1}{2}$.
 - **subshell** — atomic orbitals with the same values of $n$ and $l$.
@@ -312,7 +312,7 @@ Again, each orbital holds two electrons, so 50 electrons can fit in this shell.
 {{< textin
   question="A rule stating that it is impossible to exactly determine both certain conjugate dynamical properties such as the momentum and the position of a particle at the same time is called the ________."
   answer="Heisenberg uncertainty principle"
-  accept="uncertainty principle|Heisenberg’s uncertainty principle"
+  accept="uncertainty principle|Heisenberg’s uncertainty principle|Heisenberg’s principle|Heisenberg principle"
   hint="Look at the paragraph, early in the section, on the limits of how accurately a particle’s position and momentum can be measured together."
 >}}
 
@@ -326,13 +326,13 @@ Again, each orbital holds two electrons, so 50 electrons can fit in this shell.
 ### Understand the general idea of the quantum mechanical description of electrons in an atom, and that it uses the notion of three-dimensional wave functions, or orbitals, that define the distribution of probability to find an electron in a particular part of space
 
 {{< textin
-  question="What is the name of a spherical region of space with high electron density, which describes orbitals with l = 0?"
+  question="What is the name of a spherical region of space with high electron density, which describes orbitals with *l* = 0?"
   answer="s orbital"
   hint="Look at the paragraph that names the orbitals for each value of the secondary quantum number."
 >}}
 
 {{< selfcheck question="How are the Bohr model and the quantum mechanical model of the hydrogen atom similar? How are they different?" hint="Compare the two models’ nucleus and forces, how each treats the electron’s path, where each model’s quantum numbers come from, and what each predicts." >}}
-Both models have a central positively charged nucleus with electrons moving about the nucleus in accordance with the Coulomb electrostatic potential. The Bohr model *assumes* that the electrons move in circular orbits that have quantized energies, angular momentum, and radii that are specified by a single quantum number, $n = 1, 2, 3, \ldots$, but this quantization is an ad hoc assumption made by Bohr to incorporate quantization into an essentially classical mechanics description of the atom. Bohr also assumed that electrons orbiting the nucleus normally do not emit or absorb electromagnetic radiation, but do so when the electron switches to a different orbit. In the quantum mechanical model, the electrons do not move in precise orbits (such orbits violate the Heisenberg uncertainty principle) and, instead, a probabilistic interpretation of the electron’s position at any given instant is used, with a mathematical function $\psi$ called a wavefunction that can be used to determine the electron’s spatial probability distribution. These wavefunctions, or orbitals, are three-dimensional stationary waves that can be specified by three quantum numbers that arise naturally from their underlying mathematics (no ad hoc assumptions required): the principal quantum number, $n$ (the same one used by Bohr), which specifies shells such that orbitals having the same $n$ all have the same energy and approximately the same spatial extent; the angular momentum quantum number $l$, which is a measure of the orbital’s angular momentum and corresponds to the orbitals’ general shapes, as well as specifying subshells such that orbitals having the same $l$ (and $n$) all have the same energy; and the orientation quantum number $m$, which is a measure of the $z$ component of the angular momentum and corresponds to the orientations of the orbitals. The Bohr model gives the same expression for the energy as the quantum mechanical expression and, hence, both properly account for hydrogen’s discrete spectrum (an example of getting the right answers for the wrong reasons, something that many chemistry students can sympathize with), but gives the wrong expression for the angular momentum (Bohr orbits necessarily all have non-zero angular momentum, but some quantum orbitals [s orbitals] can have zero angular momentum).
+Both models have a central positively charged nucleus with electrons moving about the nucleus in accordance with the Coulomb electrostatic potential. The Bohr model *assumes* that the electrons move in circular orbits that have quantized energies, angular momentum, and radii that are specified by a single quantum number, $n = 1, 2, 3, \ldots$, but this quantization is an ad hoc assumption made by Bohr to incorporate quantization into an essentially classical mechanics description of the atom. Bohr also assumed that electrons orbiting the nucleus normally do not emit or absorb electromagnetic radiation, but do so when the electron switches to a different orbit. In the quantum mechanical model, the electrons do not move in precise orbits (such orbits violate the Heisenberg uncertainty principle) and, instead, a probabilistic interpretation of the electron’s position at any given instant is used, with a mathematical function $\psi$ called a wavefunction that can be used to determine the electron’s spatial probability distribution. These wavefunctions, or orbitals, are three-dimensional stationary waves that can be specified by three quantum numbers that arise naturally from their underlying mathematics (no ad hoc assumptions required): the principal quantum number, $n$ (the same one used by Bohr), which specifies shells such that orbitals having the same $n$ all have the same energy and approximately the same spatial extent; the angular momentum quantum number $l$, which is a measure of the orbital’s angular momentum and corresponds to the orbitals’ general shapes, as well as specifying subshells such that orbitals having the same $l$ (and $n$) all have the same energy; and the orientation quantum number $m_l$, which is a measure of the $z$ component of the angular momentum and corresponds to the orientations of the orbitals. The Bohr model gives the same expression for the energy as the quantum mechanical expression and, hence, both properly account for hydrogen’s discrete spectrum (an example of getting the right answers for the wrong reasons, something that many chemistry students can sympathize with), but gives the wrong expression for the angular momentum (Bohr orbits necessarily all have non-zero angular momentum, but some quantum orbitals [s orbitals] can have zero angular momentum).
 ===CHECKS===
 both models have a central positively charged nucleus with electrons moving about the nucleus in accordance with the Coulomb electrostatic potential
 the Bohr model assumes that the electrons move in circular orbits that have quantized energies, angular momentum, and radii
@@ -358,48 +358,48 @@ the x, y, and z axes are drawn and labeled
 {{< selfcheck question="Describe the properties of an electron associated with each of the following four quantum numbers: $n$, $l$, $m_l$, and $m_s$." hint="Reread the paragraphs that introduce each quantum number in the subsection on understanding quantum theory of electrons in atoms." >}}
 $n$ determines the general range for the value of energy and the probable distances that the electron can be from the nucleus. $l$ determines the shape of the orbital. $m_l$ determines the orientation of the orbitals of the same $l$ value with respect to one another. $m_s$ determines the spin of an electron.
 ===CHECKS===
-n determines the general range for the value of energy and the probable distances that the electron can be from the nucleus
-l determines the shape of the orbital
-mₗ determines the orientation of the orbitals of the same l value with respect to one another
-mₛ determines the spin of an electron
+*n* determines the general range for the value of energy and the probable distances that the electron can be from the nucleus
+*l* determines the shape of the orbital
+*m*ₗ determines the orientation of the orbitals of the same *l* value with respect to one another
+*m*ₛ determines the spin of an electron
 {{< /selfcheck >}}
 
 #### Subshells
 
 {{< textin
-  question="Identify the subshell in which electrons with the following quantum numbers are found: n = 2, l = 1. Enter the subshell."
+  question="Identify the subshell in which electrons with the following quantum numbers are found: *n* = 2, *l* = 1. Enter the subshell."
   answer="2p"
-  hint="Recall which letter names the orbitals of each value of l, and write the shell number before it."
+  hint="Recall which letter names the orbitals of each value of *l*, and write the shell number before it."
 >}}
 
 {{< textin
-  question="Identify the subshell in which electrons with the following quantum numbers are found: n = 4, l = 2. Enter the subshell."
+  question="Identify the subshell in which electrons with the following quantum numbers are found: *n* = 4, *l* = 2. Enter the subshell."
   answer="4d"
-  hint="Recall which letter names the orbitals of each value of l, and write the shell number before it."
+  hint="Recall which letter names the orbitals of each value of *l*, and write the shell number before it."
 >}}
 
 {{< textin
-  question="Identify the subshell in which electrons with the following quantum numbers are found: n = 6, l = 0. Enter the subshell."
+  question="Identify the subshell in which electrons with the following quantum numbers are found: *n* = 6, *l* = 0. Enter the subshell."
   answer="6s"
-  hint="Recall which letter names the orbitals of each value of l, and write the shell number before it."
+  hint="Recall which letter names the orbitals of each value of *l*, and write the shell number before it."
 >}}
 
 {{< textin
-  question="Identify the subshell in which electrons with the following quantum numbers are found: n = 3, l = 2. Enter the subshell."
+  question="Identify the subshell in which electrons with the following quantum numbers are found: *n* = 3, *l* = 2. Enter the subshell."
   answer="3d"
-  hint="Recall which letter names the orbitals of each value of l, and write the shell number before it."
+  hint="Recall which letter names the orbitals of each value of *l*, and write the shell number before it."
 >}}
 
 {{< textin
-  question="Identify the subshell in which electrons with the following quantum numbers are found: n = 1, l = 0. Enter the subshell."
+  question="Identify the subshell in which electrons with the following quantum numbers are found: *n* = 1, *l* = 0. Enter the subshell."
   answer="1s"
-  hint="Recall which letter names the orbitals of each value of l, and write the shell number before it."
+  hint="Recall which letter names the orbitals of each value of *l*, and write the shell number before it."
 >}}
 
 {{< textin
-  question="Identify the subshell in which electrons with the following quantum numbers are found: n = 4, l = 3. Enter the subshell."
+  question="Identify the subshell in which electrons with the following quantum numbers are found: *n* = 4, *l* = 3. Enter the subshell."
   answer="4f"
-  hint="Recall which letter names the orbitals of each value of l, and write the shell number before it."
+  hint="Recall which letter names the orbitals of each value of *l*, and write the shell number before it."
 >}}
 
 #### Orbitals shown in outline
@@ -429,21 +429,21 @@ mₛ determines the spin of an electron
 >}}
 
 {{< fillin
-  question="Consider the orbitals shown here in outline. How many orbitals of type (x) are found in a shell with $n$ = 2? How many of type (y)? How many of type (z)? Enter the number of orbitals of type (x) shown in the figure above."
+  question="Consider the orbitals shown here in outline. How many orbitals of type (x) are found in a shell with $n$ = 2? How many of type (y)? How many of type (z)? Enter the number of orbitals of type (x), shown in the figure above, that are found in a shell with $n$ = 2."
   answer="1"
   answerForm="whole-number"
   hint="Identify the kind of orbital each outline shows, then use the values of $l$ a shell allows and the number of orbitals in a subshell."
 >}}
 
 {{< fillin
-  question="Consider the orbitals shown here in outline. How many orbitals of type (x) are found in a shell with $n$ = 2? How many of type (y)? How many of type (z)? Enter the number of orbitals of type (y) shown in the figure above."
+  question="Consider the orbitals shown here in outline. How many orbitals of type (x) are found in a shell with $n$ = 2? How many of type (y)? How many of type (z)? Enter the number of orbitals of type (y), shown in the figure above, that are found in a shell with $n$ = 2."
   answer="3"
   answerForm="whole-number"
   hint="Identify the kind of orbital each outline shows, then use the values of $l$ a shell allows and the number of orbitals in a subshell."
 >}}
 
 {{< fillin
-  question="Consider the orbitals shown here in outline. How many orbitals of type (x) are found in a shell with $n$ = 2? How many of type (y)? How many of type (z)? Enter the number of orbitals of type (z) shown in the figure above."
+  question="Consider the orbitals shown here in outline. How many orbitals of type (x) are found in a shell with $n$ = 2? How many of type (y)? How many of type (z)? Enter the number of orbitals of type (z), shown in the figure above, that are found in a shell with $n$ = 2."
   answer="0"
   answerForm="whole-number"
   hint="Identify the kind of orbital each outline shows, then use the values of $l$ a shell allows and the number of orbitals in a subshell."
@@ -471,32 +471,32 @@ mₛ determines the spin of an electron
 >}}
 
 {{< textin
-  question="Consider the orbitals shown here in outline. Write a set of quantum numbers for an electron in an orbital of type (x) in a shell with n = 4. Of an orbital of type (y) in a shell with n = 2. Of an orbital of type (z) in a shell with n = 3. Enter the set for the orbital of type (x) shown in the figure above. Type the four values in the order n, l, mₗ, mₛ, separated by spaces."
+  question="Consider the orbitals shown here in outline. Write a set of quantum numbers for an electron in an orbital of type (x) in a shell with *n* = 4. Of an orbital of type (y) in a shell with *n* = 2. Of an orbital of type (z) in a shell with *n* = 3. Enter the set for the orbital of type (x) shown in the figure above. Type the four values in the order n, l, mₗ, mₛ, separated by spaces."
   answer="4 0 0 +1/2"
   answerForm="quantum-numbers"
-  hint="Identify the kind of orbital the outline shows and the value of the angular momentum quantum number that kind of orbital has, then take n from the shell the question names: any magnetic quantum number that value allows, and either spin, is right."
+  hint="Identify the kind of orbital the outline shows and the value of the angular momentum quantum number that kind of orbital has, then take *n* from the shell the question names: any magnetic quantum number that value allows, and either spin, is right."
 >}}
 
 {{< textin
-  question="Consider the orbitals shown here in outline. Write a set of quantum numbers for an electron in an orbital of type (x) in a shell with n = 4. Of an orbital of type (y) in a shell with n = 2. Of an orbital of type (z) in a shell with n = 3. Enter the set for the orbital of type (y) shown in the figure above. Type the four values in the order n, l, mₗ, mₛ, separated by spaces."
+  question="Consider the orbitals shown here in outline. Write a set of quantum numbers for an electron in an orbital of type (x) in a shell with *n* = 4. Of an orbital of type (y) in a shell with *n* = 2. Of an orbital of type (z) in a shell with *n* = 3. Enter the set for the orbital of type (y) shown in the figure above. Type the four values in the order n, l, mₗ, mₛ, separated by spaces."
   answer="2 1 0 +1/2"
   answerForm="quantum-numbers"
-  hint="Identify the kind of orbital the outline shows and the value of the angular momentum quantum number that kind of orbital has, then take n from the shell the question names: any magnetic quantum number that value allows, and either spin, is right."
+  hint="Identify the kind of orbital the outline shows and the value of the angular momentum quantum number that kind of orbital has, then take *n* from the shell the question names: any magnetic quantum number that value allows, and either spin, is right."
 >}}
 
 {{< textin
-  question="Consider the orbitals shown here in outline. Write a set of quantum numbers for an electron in an orbital of type (x) in a shell with n = 4. Of an orbital of type (y) in a shell with n = 2. Of an orbital of type (z) in a shell with n = 3. Enter the set for the orbital of type (z) shown in the figure above. Type the four values in the order n, l, mₗ, mₛ, separated by spaces."
+  question="Consider the orbitals shown here in outline. Write a set of quantum numbers for an electron in an orbital of type (x) in a shell with *n* = 4. Of an orbital of type (y) in a shell with *n* = 2. Of an orbital of type (z) in a shell with *n* = 3. Enter the set for the orbital of type (z) shown in the figure above. Type the four values in the order n, l, mₗ, mₛ, separated by spaces."
   answer="3 2 0 +1/2"
   answerForm="quantum-numbers"
-  hint="Identify the kind of orbital the outline shows and the value of the angular momentum quantum number that kind of orbital has, then take n from the shell the question names: any magnetic quantum number that value allows, and either spin, is right."
+  hint="Identify the kind of orbital the outline shows and the value of the angular momentum quantum number that kind of orbital has, then take *n* from the shell the question names: any magnetic quantum number that value allows, and either spin, is right."
 >}}
 
 {{< selfcheck question="Consider the orbitals shown here in outline. What are the possible $l$ and $m_l$ values for an orbital of type (x)? Of type (y)? Of type (z)? Answer for the orbitals shown in the figure above." hint="Identify the kind of orbital each outline shows, then use the rule for the values the magnetic quantum number may take." >}}
 For an orbital of type (x): $l$ = 0, $m_l$ = 0. For an orbital of type (y): $l$ = 1, $m_l = -1, 0, \text{ or } +1$. For an orbital of type (z): $l$ = 2, $m_l = -2, -1, 0, +1, +2$.
 ===CHECKS===
-for an orbital of type (x): l = 0, mₗ = 0
-for an orbital of type (y): l = 1, mₗ = −1, 0, or +1
-for an orbital of type (z): l = 2, mₗ = −2, −1, 0, +1, +2
+for an orbital of type (x): *l* = 0, *m*ₗ = 0
+for an orbital of type (y): *l* = 1, *m*ₗ = −1, 0, or +1
+for an orbital of type (z): *l* = 2, *m*ₗ = −2, −1, 0, +1, +2
 {{< /selfcheck >}}
 
 #### The Pauli exclusion principle
@@ -511,7 +511,7 @@ for an orbital of type (z): l = 2, mₗ = −2, −1, 0, +1, +2
 {{< selfcheck question="Write a set of quantum numbers for each of the electrons with an $n$ of 4 in a Se atom." hint="Use selenium’s position in the periodic table to find how many of its electrons have $n$ = 4 and in which subshells, then give each electron its own set under the Pauli exclusion principle: any arrangement with no two sets alike is right." >}}
 A correct answer gives six sets of quantum numbers, one for each of the electrons with an $n$ of 4 in a Se atom, and no two sets are alike: every set has $n$ = 4; two sets have $l$ = 0 and $m_l$ = 0, one with each spin; and four sets have $l$ = 1 and an $m_l$ of −1, 0, or +1. Sample answer:
 
-| $n$ | $l$ | $m_l$ | $s$ |
+| $n$ | $l$ | $m_l$ | $m_s$ |
 |---|---|---|---|
 | 4 | 0 | 0 | $+\frac{1}{2}$ |
 | 4 | 0 | 0 | $-\frac{1}{2}$ |
@@ -520,13 +520,15 @@ A correct answer gives six sets of quantum numbers, one for each of the electron
 | 4 | 1 | +1 | $+\frac{1}{2}$ |
 | 4 | 1 | −1 | $-\frac{1}{2}$ |
 ===CHECKS===
-six sets of quantum numbers, one for each of the electrons with an n of 4
+six sets of quantum numbers, one for each of the electrons with an *n* of 4
 no two sets are alike
-every set has n = 4
-two sets have l = 0 and mₗ = 0, one with each spin
-four sets have l = 1 and an mₗ of −1, 0, or +1
+every set has *n* = 4
+two sets have *l* = 0 and *m*ₗ = 0, one with each spin
+four sets have *l* = 1 and an *m*ₗ of −1, 0, or +1
 {{< /selfcheck >}}
+
+*Source note:* the source heads the last column of its answer table with the symbol $s$; the column is headed here with $m_s$, the symbol this section uses for the spin quantum number.
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 6.3: Development of Quantum Theory](https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: each reference to another section of this book linked to that section’s page — the interference patterns for light in Section 6.1, and the example of the previous section, Section 6.2, that the source names by its number, named here by its title; the source’s equations typeset as KaTeX math, with the quantum numbers and the other symbols of the text set as math; the positive spin quantum number written with its plus sign throughout, as the source’s answer table prints it, where the text, the quantum-number table, and the orbital-outline answer print it unsigned; the velocity unit the source prints as $\text{m s}^{-1}$ in the electron-wavelength example and the softball Check Your Learning written m/s, as the example’s solution writes it; the hyphen of “wave-particle” in the quantum mechanics key term set as an en dash, as the rest of the section prints it; the symbol of the spin quantum number set in bold math beside its bolded name; the letters of orbital and subshell names (s, p, d, f, g, h), which the source italicizes, set upright, alone and after a shell number; the ten images re-encoded as WebP and marked as a photograph or a diagram, each alt written from the artwork, three of them with an extended description; the source alt of the electron-wave figure draws the radius arrow dashed and the wavelength arrow through 2 wave crests, where the figure draws a solid double-headed radius arrow and a wavelength arrow between tick marks at two neighboring bulges; the three Link to Learning boxes rendered as callouts; cross-references to the numbered figures and the table written as “the photograph below”, “the figure below”, “the figure above”, or “the table below”; the momentum line of the uncertainty calculation broken into aligned rows to fit the column; the table of quantum numbers transcribed as a Markdown table with its title as a bold line above it, and the two tables of the quantum-numbers example transcribed as Markdown tables; the four worked examples set as prose, each followed by its Check Your Learning as interactive items (three fill-ins, three text-recall items, and one self-check), the printed answers serving as their keys rather than appearing as text — the subshell Check Your Learning asked as one text-recall item per part, and the softball Check Your Learning asked as a fill-in for the wavelength and then as a self-check that asks only the question it adds, “Why do we not notice a wavelength for a thrown softball?”, the source’s comment serving as its model answer, with a sentence added after each stem that leaves it open saying what to enter; the 8 end-of-section exercises the source keys adapted into the interactive Practice block as 24 items (10 fill-ins, 6 text-recall items, 3 quantum-number text-recall items, and 5 self-checks), one item per lettered part, with a sentence added after a stem that leaves it open saying what to enter — the three counting parts of the orbital-outline exercise asked as one fill-in per orbital type, each closing with a sentence that names the type and the figure, its quantum-number part asked as one quantum-number text-recall item per orbital type, each closing with a sentence that names the type and the figure and then the sentence that says how to type a set of quantum numbers, any correct set of the shell and orbital type accepted, the exercise’s outline drawing shown once above its items, and its last part closing “Answer for the orbitals shown in the figure above.”, its quantum-number part placed after its smallest-n part because the quantum-number part’s question and answer print the shells those values come from; the self-checks’ model answers the source’s solutions with capitals and periods added, the bare values the source answers the orbital-outline exercise’s last part with introduced in the question’s words, the selenium exercise, whose source answer is one possible case, given an added opening sentence in the question’s own words saying what a correct answer contains and the added label “Sample answer:” before the source’s answer, whole, its rubric drawn from that sentence, and the sketch exercise’s model answer showing the source’s drawing followed by two sentences that read it; three text-recall items added from the module: under the first objective, which no keyed exercise reaches, a glossary recall of the rule that limits measuring a particle’s momentum and position together and a cloze on the body sentence that names the target Davisson and Germer used; under the second objective, which no keyed exercise gives an auto-graded item, a glossary recall of the orbital with l = 0, placed above the Bohr-model self-check because that self-check’s model answer prints its key; seven statements corrected, each with a Source note: the year of de Broglie’s dissertation, the electrons in Davisson and Germer’s experiment scattered from the crystal rather than travelling through it, their target metal described without the source’s reason for choosing it (the added cloze on that sentence reworded to match), the definition of a subshell, which the source gives by the value of l alone, the interval between Schrödinger’s equation and Born’s interpretation, the date the source gives the pairs of closely spaced lines in hydrogen spectra, and the direction of the electron’s magnetic moment with the order of the two spin states’ energies in a field, where the splitting of a line in the applied field is also named the Zeeman effect rather than fine structure; two figures kept as printed, each with a Source note: the graphs under the three spheres, whose vertical axes are labeled probability density where the curves drawn are the radial probability (the body’s “graphs of the probability densities” shortened to “graphs”), and the orbital-shapes figure, whose label for one f orbital belongs to a different set from the other six; two one-word corrections: “special” corrected to “spatial” in the sentence that defines the terms of the Schrödinger equation, and the subscript of the magnetic quantum number, printed as the digit 1, corrected to the letter l in the answer to the quantum-number properties exercise; and the 7 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 6.3: Development of Quantum Theory](https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: each reference to another section of this book linked to that section’s page — the interference patterns for light in Section 6.1, and the example of the previous section, Section 6.2, that the source names by its number, named here by its title; the source’s equations typeset as KaTeX math, with the quantum numbers and the other symbols of the text set as math; the positive spin quantum number written with its plus sign throughout, as the source’s answer table prints it, where the text, the quantum-number table, and the orbital-outline answer print it unsigned; the velocity unit the source prints as $\text{m s}^{-1}$ in the electron-wavelength example and the softball Check Your Learning written m/s, as the example’s solution writes it; the hyphen of “wave-particle” in the quantum mechanics key term set as an en dash, as the rest of the section prints it; the symbol of the spin quantum number set in bold math beside its bolded name; the letters of orbital and subshell names (s, p, d, f, g, h), which the source italicizes, set upright, alone and after a shell number; the ten images re-encoded as WebP and marked as a photograph or a diagram, each alt written from the artwork, three of them with an extended description; the source alt of the electron-wave figure draws the radius arrow dashed and the wavelength arrow through 2 wave crests, where the figure draws a solid double-headed radius arrow and a wavelength arrow between tick marks at two neighboring bulges; the three Link to Learning boxes rendered as callouts; cross-references to the numbered figures and the table written as “the photograph below”, “the figure below”, “the figure above”, or “the table below”; the momentum line of the uncertainty calculation broken into aligned rows to fit the column; the table of quantum numbers transcribed as a Markdown table with its title as a bold line above it, and the two tables of the quantum-numbers example transcribed as Markdown tables; the four worked examples set as prose, each followed by its Check Your Learning as interactive items (three fill-ins, three text-recall items, and one self-check), the printed answers serving as their keys rather than appearing as text — the subshell Check Your Learning asked as one text-recall item per part, and the softball Check Your Learning asked as a fill-in for the wavelength and then as a self-check that asks only the question it adds, “Why do we not notice a wavelength for a thrown softball?”, the source’s comment serving as its model answer, with a sentence added after each stem that leaves it open saying what to enter; the 8 end-of-section exercises the source keys adapted into the interactive Practice block as 24 items (10 fill-ins, 6 text-recall items, 3 quantum-number text-recall items, and 5 self-checks), one item per lettered part, with a sentence added after a stem that leaves it open saying what to enter — the three counting parts of the orbital-outline exercise asked as one fill-in per orbital type, each closing with a sentence that names the type and the figure, its quantum-number part asked as one quantum-number text-recall item per orbital type, each closing with a sentence that names the type and the figure and then the sentence that says how to type a set of quantum numbers, any correct set of the shell and orbital type accepted, the exercise’s outline drawing shown once above its items, and its last part closing “Answer for the orbitals shown in the figure above.”, its quantum-number part placed after its smallest-n part because the quantum-number part’s question and answer print the shells those values come from; the self-checks’ model answers the source’s solutions with capitals and periods added, the bare values the source answers the orbital-outline exercise’s last part with introduced in the question’s words, the selenium exercise, whose source answer is one possible case, given an added opening sentence in the question’s own words saying what a correct answer contains and the added label “Sample answer:” before the source’s answer, whole, its rubric drawn from that sentence, and the sketch exercise’s model answer showing the source’s drawing followed by two sentences that read it; three text-recall items added from the module: under the first objective, which no keyed exercise reaches, a glossary recall of the rule that limits measuring a particle’s momentum and position together and a cloze on the body sentence that names the target Davisson and Germer used; under the second objective, which no keyed exercise gives an auto-graded item, a glossary recall of the orbital with l = 0, placed above the Bohr-model self-check because that self-check’s model answer prints its key; eight statements corrected, each with a Source note: the year of de Broglie’s dissertation, the electrons in Davisson and Germer’s experiment scattered from the crystal rather than travelling through it, their target metal described without the source’s reason for choosing it (the added cloze on that sentence reworded to match), the definition of a subshell, which the source gives by the value of l alone, the dumbbell shape, which the source gives to the p subshell rather than to one p orbital, the interval between Schrödinger’s equation and Born’s interpretation, the date the source gives the pairs of closely spaced lines in hydrogen spectra, and the direction of the electron’s magnetic moment with the order of the two spin states’ energies in a field, where the splitting of a line in the applied field is also named the Zeeman effect rather than fine structure; two figures kept as printed, each with a Source note: the graphs under the three spheres, whose vertical axes are labeled probability density where the curves drawn are the radial probability (the body’s “graphs of the probability densities” shortened to “graphs”), and the orbital-shapes figure, whose label for one f orbital belongs to a different set from the other six; the last column of the selenium exercise’s answer table headed with the symbol of the spin quantum number, where the source prints another symbol, with a Source note; “secondary (angular momentum) quantum number” moved to its alphabetical place in the Key terms; the three items that count orbital types in a shell each closing with that shell’s number; the steps of the electron-wavelength example set as one aligned display; small corrections of wording and punctuation: “Quantum–Mechanical” in a heading printed as “Quantum Mechanical”, “understanding to” as “understanding of”, “thought of concentric” as “thought of as concentric”, “in a multi-electron atoms” without its article, “located at a particular orbital” as “in a particular orbital”, “there are more than one possible orbitals” in the singular, “An Austrian physicist” as “The Austrian physicist”, the stray comma that ends the first rule of the quantum-numbers example and the stray period after the principal quantum number’s allowed values; the magnetic quantum number given its subscript in the shells-and-subshells example and in the answer that compares the two models, where the source prints a bare m; two one-word corrections: “special” corrected to “spatial” in the sentence that defines the terms of the Schrödinger equation, and the subscript of the magnetic quantum number, printed as the digit 1, corrected to the letter l in the answer to the quantum-number properties exercise; and the 7 exercises the source prints no answer for are omitted.</small>

@@ -1,0 +1,41 @@
+{{- /*
+  Athenaeum Populi — one line of an item's prose as inline Markdown.
+
+  An item's question, hint, option, or rubric clause is a line of text, never
+  the start of a block, and so is the piece of it between two formulas. Yet
+  goldmark reads a piece that begins with a block's marker as that block:
+  "$P$-$V$ graph" leaves the piece "-", and "$x$ - $y$" the piece " - ", an
+  empty bullet-list item (Chemistry 9.2's "P-V graph" stems and Precalculus
+  8.6's "x-y" stems rendered "the P", a bullet, "V graph" — found by the
+  rendered-page reading, November 17, 2026); the option "> 1" of three
+  equilibrium-constant questions was a quotation, and its button showed a gray
+  bar and a slanted 1 beside "< 1" and "≈ 1" (Chemistry 13.2, December 24,
+  2026, #754). So a list, heading, or quotation marker at the front is escaped
+  and stays text. A question of several lines keeps its own blocks: only
+  `whole` text that holds a line break is let through as it is.
+
+  A blank between two formulas, "$x=$ ________ $\theta$", is a piece of
+  underscores alone: goldmark read a thematic break, and a gray rule crossed
+  the box (Calculus Volume 2 §3.2, December 24, 2026).
+
+  A nuclide typed in characters, "²³⁹₉₄Pu", reads as two numbers in a row
+  where the page's notation stacks them; a text field's question takes no
+  math, so the pair of numbers is set as one `.ap-nuclide` here, with a thin
+  space between it and a coefficient: "15¹₀n" read as 151 (#678, #679).
+
+  Call:  {{ partial "inline-markdown.html" (dict "text" $piece "whole" true) }}
+         `whole` says the piece starts the author's text.
+  Returns HTML without the piece's own edge spaces, which markdownify trims.
+*/ -}}
+{{- $md := .text -}}
+{{- if not (and .whole (in (trim $md " \t\n\r") "\n")) -}}
+  {{- $md = replaceRE `^(\s*)([-+*#])(\s|$)` `${1}\${2}${3}` $md -}}
+  {{- $md = replaceRE `^(\s*)>` `${1}\>` $md -}}
+  {{- $md = replaceRE `^(\s*\d+)([.)])(\s|$)` `${1}\${2}${3}` $md -}}
+  {{- $md = replaceRE `^(\s*)_(_{2,}\s*)$` `${1}\_${2}` $md -}}
+{{- end -}}
+{{- if findRE `[⁰¹²³⁴-⁹][₋₊]?[₀-₉]` $md 1 -}}
+  {{- $md = replaceRE `([\s(+])(\d+)([⁰¹²³⁴-⁹]+[₋₊]?[₀-₉]+[A-Za-zαβγ])` "${1}${2}\u2009${3}" $md -}}
+  {{- $md = replaceRE `([⁰¹²³⁴-⁹]+)([₋₊]?[₀-₉]+)([A-Za-zαβγ])` `<span class="ap-nuclide"><span>${1}</span><span>${2}</span></span>${3}` $md -}}
+{{- end -}}
+{{- return (printf "%s" ($md | markdownify)) -}}

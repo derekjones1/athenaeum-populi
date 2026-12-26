@@ -41,11 +41,11 @@ Note that the reaction quotient equations above are a simplification of more rig
 
 **Solution.**
 
-(a) $Q_c = \frac{[\ce{O3}]^2}{[\ce{O2}]^3}$
+(a) $\displaystyle Q_c = \frac{[\ce{O3}]^2}{[\ce{O2}]^3}$
 
-(b) $Q_c = \frac{[\ce{NH3}]^2}{[\ce{N2}][\ce{H2}]^3}$
+(b) $\displaystyle Q_c = \frac{[\ce{NH3}]^2}{[\ce{N2}][\ce{H2}]^3}$
 
-(c) $Q_c = \frac{[\ce{NO2}]^4[\ce{H2O}]^6}{[\ce{NH3}]^4[\ce{O2}]^7}$
+(c) $\displaystyle Q_c = \frac{[\ce{NO2}]^4[\ce{H2O}]^6}{[\ce{NH3}]^4[\ce{O2}]^7}$
 
 {{< textin
   question="Write the concentration-based reaction quotient expression for the following reaction: 2SO₂(*g*) + O₂(*g*) ⇌ 2SO₃(*g*)."
@@ -68,17 +68,17 @@ Note that the reaction quotient equations above are a simplification of more rig
   hint="Use the general reaction quotient expression at the start of the section: each concentration takes the power of its coefficient in the balanced equation."
 >}}
 
-{{< mediafigure src="chemistry/CNX_Chem_13_02_quotient" kind="diagram" eager="true" alt="Four graphs in two columns, labeled (a) on the left and (b) on the right, each marked “Equilibrium is reached” at a dashed vertical line. Top: concentration against time. In (a), [SO₂] (green) and [O₂] (red) start above zero and fall while [SO₃] (yellow) rises from zero. In (b), [SO₃] starts high and falls while [SO₂] and [O₂] rise from zero. In both, the curves level off with [SO₃] highest and [O₂] lowest. Bottom: reaction quotient against time, rising from zero in (a) and falling from high in (b), both leveling off at a dashed horizontal line marked K." longdesc="Column (a), left. Top graph: concentration on the vertical axis against time on the horizontal axis, with no scale. The green curve, labeled [SO₂], starts near the top of the axis, falls steeply and then more gradually, and levels off in the middle of the graph. The red curve, labeled [O₂], starts at about half that height, falls the same way, and levels off lowest. The yellow curve, labeled [SO₃], starts at zero, rises steeply and then more gradually, crosses both falling curves, and levels off highest. A dashed vertical line toward the right, labeled “Equilibrium is reached”, stands where all three curves have become flat. Bottom graph: reaction quotient against time. A purple curve starts at zero, rises slowly, then steeply, then flattens onto a dashed horizontal line; an arrow from the italic label K points to where that line meets the vertical axis. A dashed vertical line labeled “Equilibrium is reached” stands where the curve has become flat. Column (b), right. Top graph: the yellow [SO₃] curve starts near the top of the axis and falls; the green [SO₂] and red [O₂] curves start at zero and rise. The three level off at the same heights as in column (a), [SO₃] highest, [SO₂] in the middle, and [O₂] lowest, and the dashed vertical line labeled “Equilibrium is reached” stands near the middle of the graph. Bottom graph: the purple curve starts high, near the top of the axis, falls steeply, and flattens onto the dashed horizontal line marked K, at the same height as in column (a); the dashed vertical line labeled “Equilibrium is reached” stands toward the right." >}}
-Changes in concentrations and $Q_c$ for a chemical equilibrium achieved beginning with (a) a mixture of reactants only and (b) products only.
-{{< /mediafigure >}}
-
 The numerical value of $Q$ varies as a reaction proceeds towards equilibrium; therefore, it can serve as a useful indicator of the reaction’s status. To illustrate this point, consider the oxidation of sulfur dioxide:
 
 $$\ce{2SO2(g) + O2(g) <=> 2SO3(g)}$$
 
-Two different experimental scenarios are depicted in the figure above, one in which this reaction is initiated with a mixture of reactants only, SO₂ and O₂, and another that begins with only product, SO₃. For the reaction that begins with a mixture of reactants only, $Q$ is initially equal to zero:
+Two different experimental scenarios are depicted in the figure below, one in which this reaction is initiated with a mixture of reactants only, SO₂ and O₂, and another that begins with only product, SO₃. For the reaction that begins with a mixture of reactants only, $Q$ is initially equal to zero:
 
 $$Q_c = \frac{[\ce{SO3}]^2}{[\ce{SO2}]^2[\ce{O2}]} = \frac{0^2}{[\ce{SO2}]^2[\ce{O2}]} = 0$$
+
+{{< mediafigure src="chemistry/CNX_Chem_13_02_quotient" kind="diagram" eager="true" alt="Four graphs in two columns, labeled (a) on the left and (b) on the right, each marked “Equilibrium is reached” at a dashed vertical line. Top: concentration against time. In (a), [SO₂] (green) and [O₂] (red) start above zero and fall while [SO₃] (yellow) rises from zero. In (b), [SO₃] starts high and falls while [SO₂] and [O₂] rise from zero. In both, the curves level off with [SO₃] highest and [O₂] lowest. Bottom: reaction quotient against time, rising from zero in (a) and falling from high in (b), both leveling off at a dashed horizontal line marked K." longdesc="Column (a), left. Top graph: concentration on the vertical axis against time on the horizontal axis, with no scale. The green curve, labeled [SO₂], starts near the top of the axis, falls steeply and then more gradually, and levels off in the middle of the graph. The red curve, labeled [O₂], starts at about half that height, falls the same way, and levels off lowest. The yellow curve, labeled [SO₃], starts at zero, rises steeply and then more gradually, crosses both falling curves, and levels off highest. A dashed vertical line toward the right, labeled “Equilibrium is reached”, stands where all three curves have become flat. Bottom graph: reaction quotient against time. A purple curve starts at zero, rises slowly, then steeply, then flattens onto a dashed horizontal line; an arrow from the italic label K points to where that line meets the vertical axis. A dashed vertical line labeled “Equilibrium is reached” stands where the curve has become flat. Column (b), right. Top graph: the yellow [SO₃] curve starts near the top of the axis and falls; the green [SO₂] and red [O₂] curves start at zero and rise. The three level off at the same heights as in column (a), [SO₃] highest, [SO₂] in the middle, and [O₂] lowest, and the dashed vertical line labeled “Equilibrium is reached” stands near the middle of the graph. Bottom graph: the purple curve starts high, near the top of the axis, falls steeply, and flattens onto the dashed horizontal line marked K, at the same height as in column (a); the dashed vertical line labeled “Equilibrium is reached” stands toward the right." >}}
+Changes in concentrations and $Q_c$ for a chemical equilibrium achieved beginning with (a) a mixture of reactants only and (b) products only.
+{{< /mediafigure >}}
 
 As the reaction proceeds toward equilibrium in the forward direction, reactant concentrations decrease (as does the denominator of $Q_c$), product concentration increases (as does the numerator of $Q_c$), and the reaction quotient consequently increases. When equilibrium is achieved, the concentrations of reactants and product remain constant, as does the value of $Q_c$.
 
@@ -178,7 +178,7 @@ $Q_c < K_c \ (0.49 < 0.64)$
 The reaction will proceed in the forward direction.
 
 {{< fillin
-  question="Calculate the reaction quotient and determine the direction in which the following reaction will proceed to reach equilibrium. A 1.00-L flask containing 0.0500 mol of NO(*g*), 0.0155 mol of Cl₂(*g*), and 0.500 mol of NOCl: $\ce{2NO(g) + Cl2(g) <=> 2NOCl(g)}$ $K_c$ = $4.6 \times 10^{4}$. Enter the reaction quotient."
+  question="Calculate the reaction quotient and determine the direction in which the following reaction will proceed to reach equilibrium. A 1.00-L flask containing 0.0500 mol of NO(*g*), 0.0155 mol of Cl₂(*g*), and 0.500 mol of NOCl: $\ce{2NO(g) + Cl2(g) <=> 2NOCl(g)}$, with $K_c$ = $4.6 \times 10^{4}$. Enter the reaction quotient."
   answer="6.45\times10^{3}"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$6.45 \times 10^{3}$"
@@ -186,7 +186,7 @@ The reaction will proceed in the forward direction.
 >}}
 
 {{< multiplechoice
-  question="Calculate the reaction quotient and determine the direction in which the following reaction will proceed to reach equilibrium. A 1.00-L flask containing 0.0500 mol of NO(*g*), 0.0155 mol of Cl₂(*g*), and 0.500 mol of NOCl: $\ce{2NO(g) + Cl2(g) <=> 2NOCl(g)}$ $K_c$ = $4.6 \times 10^{4}$. In which direction will the system proceed to reach equilibrium?"
+  question="Calculate the reaction quotient and determine the direction in which the following reaction will proceed to reach equilibrium. A 1.00-L flask containing 0.0500 mol of NO(*g*), 0.0155 mol of Cl₂(*g*), and 0.500 mol of NOCl: $\ce{2NO(g) + Cl2(g) <=> 2NOCl(g)}$, with $K_c$ = $4.6 \times 10^{4}$. In which direction will the system proceed to reach equilibrium?"
   answer="forward"
   hint="Compare the reaction quotient with $K_c$, as the example “Predicting the Direction of Reaction” does."
 >}}
@@ -195,7 +195,7 @@ reverse
 {{< /multiplechoice >}}
 
 {{< fillin
-  question="Calculate the reaction quotient and determine the direction in which the following reaction will proceed to reach equilibrium. A 5.0-L flask containing 17 g of NH₃, 14 g of N₂, and 12 g of H₂: $\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$ $K_c$ = 0.060. Enter the reaction quotient."
+  question="Calculate the reaction quotient and determine the direction in which the following reaction will proceed to reach equilibrium. A 5.0-L flask containing 17 g of NH₃, 14 g of N₂, and 12 g of H₂: $\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$, $K_c$ = 0.060. Enter the reaction quotient."
   answer="0.24"
   answerForm="sig-figs:2 last-digit:1"
   answerDisplay="$0.24$"
@@ -205,7 +205,7 @@ reverse
 *Source note:* the source’s answer key for some exercises of this section was worked from atomic masses other than the ones in this book’s periodic table, or from a value rounded partway through. The answers here are worked from this book’s table (Appendix A), and only the final result is rounded, so some differ from the source’s in their last digits.
 
 {{< multiplechoice
-  question="Calculate the reaction quotient and determine the direction in which the following reaction will proceed to reach equilibrium. A 5.0-L flask containing 17 g of NH₃, 14 g of N₂, and 12 g of H₂: $\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$ $K_c$ = 0.060. In which direction will the system proceed to reach equilibrium?"
+  question="Calculate the reaction quotient and determine the direction in which the following reaction will proceed to reach equilibrium. A 5.0-L flask containing 17 g of NH₃, 14 g of N₂, and 12 g of H₂: $\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$, $K_c$ = 0.060. In which direction will the system proceed to reach equilibrium?"
   answer="reverse"
   hint="Compare the reaction quotient with $K_c$, as the example “Predicting the Direction of Reaction” does."
 >}}
@@ -214,7 +214,7 @@ reverse
 {{< /multiplechoice >}}
 
 {{< fillin
-  question="Calculate the reaction quotient and determine the direction in which the following reaction will proceed to reach equilibrium. A 2.00-L flask containing 230 g of SO₃(*g*): $\ce{2SO3(g) <=> 2SO2(g) + O2(g)}$ $K_c$ = 0.230. Enter the reaction quotient."
+  question="Calculate the reaction quotient and determine the direction in which the following reaction will proceed to reach equilibrium. A 2.00-L flask containing 230 g of SO₃(*g*): $\ce{2SO3(g) <=> 2SO2(g) + O2(g)}$, with $K_c$ = 0.230. Enter the reaction quotient."
   answer="0"
   answerForm="whole-number"
   answerDisplay="$0$"
@@ -222,7 +222,7 @@ reverse
 >}}
 
 {{< multiplechoice
-  question="Calculate the reaction quotient and determine the direction in which the following reaction will proceed to reach equilibrium. A 2.00-L flask containing 230 g of SO₃(*g*): $\ce{2SO3(g) <=> 2SO2(g) + O2(g)}$ $K_c$ = 0.230. In which direction will the system proceed to reach equilibrium?"
+  question="Calculate the reaction quotient and determine the direction in which the following reaction will proceed to reach equilibrium. A 2.00-L flask containing 230 g of SO₃(*g*): $\ce{2SO3(g) <=> 2SO2(g) + O2(g)}$, with $K_c$ = 0.230. In which direction will the system proceed to reach equilibrium?"
   answer="forward"
   hint="Compare the reaction quotient with $K_c$, as the example “Predicting the Direction of Reaction” does."
 >}}
@@ -310,40 +310,32 @@ What is $K_P$ at this temperature?
 
 **Solution.**
 
-(a)
-
 $$
 \begin{aligned}
-\Delta n &= (2) - (1) = 1 \\
-K_P &= K_c(RT)^{\Delta n} = K_c(RT)^1 = K_c(RT)
+\text{(a)} && \Delta n &= (2) - (1) = 1 \\
+&& K_P &= K_c(RT)^{\Delta n} = K_c(RT)^1 = K_c(RT)
 \end{aligned}
 $$
 
-(b)
-
 $$
 \begin{aligned}
-\Delta n &= (2) - (2) = 0 \\
-K_P &= K_c(RT)^{\Delta n} = K_c(RT)^0 = K_c
+\text{(b)} && \Delta n &= (2) - (2) = 0 \\
+&& K_P &= K_c(RT)^{\Delta n} = K_c(RT)^0 = K_c
 \end{aligned}
 $$
 
-(c)
-
 $$
 \begin{aligned}
-\Delta n &= (2) - (1 + 3) = -2 \\
-K_P &= K_c(RT)^{\Delta n} = K_c(RT)^{-2} = \frac{K_c}{(RT)^2}
+\text{(c)} && \Delta n &= (2) - (1 + 3) = -2 \\
+&& K_P &= K_c(RT)^{\Delta n} = K_c(RT)^{-2} = \frac{K_c}{(RT)^2}
 \end{aligned}
 $$
 
-(d)
-
 $$
 \begin{aligned}
-K_P &= K_c(RT)^{\Delta n} \\
-&= (0.28)[(0.0821)(1{,}173.15)]^{-2} \\
-&= 3.0 \times 10^{-5}
+\text{(d)} && K_P &= K_c(RT)^{\Delta n} \\
+&& &= (0.28)[(0.0821)(1{,}173.15)]^{-2} \\
+&& &= 3.0 \times 10^{-5}
 \end{aligned}
 $$
 
@@ -430,7 +422,7 @@ $$
 
 $$K_{c'} = {K_c}^x$$
 
-3\. Adding two or more equilibrium equations together yields an overall equation whose equilibrium constant is the mathematical product of the individual reaction’s $K$ values:
+3\. Adding two or more equilibrium equations together yields an overall equation whose equilibrium constant is the mathematical product of the individual reactions’ $K$ values:
 
 $$
 \begin{aligned}
@@ -444,7 +436,7 @@ The net reaction for these coupled equilibria is obtained by summing the two equ
 $$
 \begin{aligned}
 \text{A} + \text{B} &\rightleftharpoons \text{B} + \text{C} \\
-\text{A} + \cancel{\text{B}} &\rightleftharpoons \cancel{\text{B}} + \text{C} \\
+\text{A} + \cancel{\text{B}}\; &\rightleftharpoons \;\cancel{\text{B}} + \text{C} \\
 \text{A} &\rightleftharpoons \text{C} && K_{c'} = \frac{[\text{C}]}{[\text{A}]}
 \end{aligned}
 $$
@@ -494,8 +486,8 @@ Finally, add the two revised equations:
 
 $$
 \begin{aligned}
-\ce{2NH3(g)} + \cancel{\ce{3H2(g)}} + \ce{3I2(g)} &\ce{<=>} \ce{N2(g)} + \cancel{\ce{3H2(g)}} + \ce{6HI(g)} \\
-\ce{2NH3(g) + 3I2(g)} &\ce{<=>} \ce{N2(g) + 6HI(g)} \\
+\ce{2NH3(g)} + \cancel{\ce{3H2(g)}} + \ce{3I2(g)} &\mathrel{\ce{<=>}} \ce{N2(g)} + \cancel{\ce{3H2(g)}} + \ce{6HI(g)} \\
+\ce{2NH3(g) + 3I2(g)} &\mathrel{\ce{<=>}} \ce{N2(g) + 6HI(g)} \\
 K_c = K_{c1'}K_{c2'} &= (2.0)(1.25 \times 10^{5}) = 2.5 \times 10^{5}
 \end{aligned}
 $$
@@ -503,7 +495,7 @@ $$
 *Source note:* the source rounds the cube to $1.2 \times 10^{5}$ before it multiplies, and prints the result as $2.4 \times 10^{5}$. Here the cube is printed with the digits that are carried, and the result is rounded only at the end.
 
 {{< fillin
-  question="Use the provided information to calculate $K_c$ for the following reaction at 550 °C: $\ce{H2(g) + CO2(g) <=> CO(g) + H2O(g)}$ $K_c$ = ?; $\ce{CoO(s) + CO(g) <=> Co(s) + CO2(g)}$ $K_{c1}$ = 490; $\ce{CoO(s) + H2(g) <=> Co(s) + H2O(g)}$ $K_{c2}$ = 67."
+  question="Use the provided information to calculate $K_c$ for the following reaction at 550 °C: $\ce{H2(g) + CO2(g) <=> CO(g) + H2O(g)}$, with $K_c$ = ?; $\ce{CoO(s) + CO(g) <=> Co(s) + CO2(g)}$, with $K_{c1}$ = 490; $\ce{CoO(s) + H2(g) <=> Co(s) + H2O(g)}$, with $K_{c2}$ = 67."
   answer="0.14"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$0.14$"
@@ -517,8 +509,8 @@ $$
 
 ## Key equations
 
-- $Q_c = \frac{[\text{C}]^x[\text{D}]^y}{[\text{A}]^m[\text{B}]^n}$ for the reaction $m\text{A} + n\text{B} \rightleftharpoons x\text{C} + y\text{D}$
-- $Q_P = \frac{{P_\text{C}}^x\,{P_\text{D}}^y}{{P_\text{A}}^m\,{P_\text{B}}^n}$ for the reaction $m\text{A} + n\text{B} \rightleftharpoons x\text{C} + y\text{D}$
+- $\displaystyle Q_c = \frac{[\text{C}]^x[\text{D}]^y}{[\text{A}]^m[\text{B}]^n}$ for the reaction $m\text{A} + n\text{B} \rightleftharpoons x\text{C} + y\text{D}$
+- $\displaystyle Q_P = \frac{{P_\text{C}}^x\,{P_\text{D}}^y}{{P_\text{A}}^m\,{P_\text{B}}^n}$ for the reaction $m\text{A} + n\text{B} \rightleftharpoons x\text{C} + y\text{D}$
 - $P = MRT$
 - $K_c = Q_c$ at equilibrium
 - $K_P = Q_P$ at equilibrium
@@ -536,11 +528,11 @@ $$
 
 ### Derive reaction quotients from chemical equations representing homogeneous and heterogeneous reactions
 
-{{< selfcheck question="Explain why an equilibrium between $\ce{Br2(l)}$ and $\ce{Br2(g)}$ would not be established if the container were not a closed vessel shown in the photograph of a sealed tube of liquid and gaseous bromine in [Section 13.1 Chemical Equilibria](/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/01-chemical-equilibria/)." hint="Recall what a liquid and its vapor need in order to reach equilibrium, as the paragraph on liquid bromine in Section 13.1 Chemical Equilibria describes." >}}
-Equilibrium cannot be established between the liquid and the gas phase if the top is removed from the bottle because the system is not closed; one of the components of the equilibrium, the Br₂ vapor, would escape from the bottle until all liquid disappeared. Thus, more liquid would evaporate than can condense back from the gas phase to the liquid phase.
+{{< selfcheck question="Explain why an equilibrium between $\ce{Br2(l)}$ and $\ce{Br2(g)}$ would not be established if the container were not a closed vessel, like the one in the photograph of a sealed tube of liquid and gaseous bromine in [Section 13.1 Chemical Equilibria](/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/01-chemical-equilibria/)." hint="Recall what a liquid and its vapor need in order to reach equilibrium, as the paragraph on liquid bromine in Section 13.1 Chemical Equilibria describes." >}}
+Equilibrium cannot be established between the liquid and the gas phase if the container is open, because the system is not closed; one of the components of the equilibrium, the Br₂ vapor, would escape from the container until all liquid disappeared. Thus, more liquid would evaporate than can condense back from the gas phase to the liquid phase.
 ===CHECKS===
 the system is not closed
-would escape from the bottle until all liquid disappeared
+the Br₂ vapor, would escape from the container until all liquid disappeared
 more liquid would evaporate than can condense back from the gas phase to the liquid phase
 {{< /selfcheck >}}
 
@@ -684,7 +676,7 @@ heterogeneous
 #### Reaction quotients and the direction of reaction
 
 {{< fillin
-  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2NH3(g) <=> N2(g) + 3H2(g)}$ $K_c$ = 17; [NH₃] = 0.20 *M*, [N₂] = 1.00 *M*, [H₂] = 1.00 *M*. Enter the reaction quotient."
+  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2NH3(g) <=> N2(g) + 3H2(g)}$, with $K_c$ = 17; [NH₃] = 0.20 *M*, [N₂] = 1.00 *M*, [H₂] = 1.00 *M*. Enter the reaction quotient."
   answer="25"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$25$"
@@ -692,7 +684,7 @@ heterogeneous
 >}}
 
 {{< multiplechoice
-  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2NH3(g) <=> N2(g) + 3H2(g)}$ $K_c$ = 17; [NH₃] = 0.20 *M*, [N₂] = 1.00 *M*, [H₂] = 1.00 *M*. In which direction will the system proceed to reach equilibrium?"
+  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2NH3(g) <=> N2(g) + 3H2(g)}$, with $K_c$ = 17; [NH₃] = 0.20 *M*, [N₂] = 1.00 *M*, [H₂] = 1.00 *M*. In which direction will the system proceed to reach equilibrium?"
   answer="left"
   hint="Compare the reaction quotient with the equilibrium constant, as the example “Predicting the Direction of Reaction” does."
 >}}
@@ -701,7 +693,7 @@ right
 {{< /multiplechoice >}}
 
 {{< fillin
-  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2NH3(g) <=> N2(g) + 3H2(g)}$ $K_P$ = $6.8 \times 10^{4}$; NH₃ = 3.0 atm, N₂ = 2.0 atm, H₂ = 1.0 atm. Enter the reaction quotient."
+  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2NH3(g) <=> N2(g) + 3H2(g)}$, with $K_P$ = $6.8 \times 10^{4}$; NH₃ = 3.0 atm, N₂ = 2.0 atm, H₂ = 1.0 atm. Enter the reaction quotient."
   answer="0.22"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$0.22$"
@@ -709,7 +701,7 @@ right
 >}}
 
 {{< multiplechoice
-  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2NH3(g) <=> N2(g) + 3H2(g)}$ $K_P$ = $6.8 \times 10^{4}$; NH₃ = 3.0 atm, N₂ = 2.0 atm, H₂ = 1.0 atm. In which direction will the system proceed to reach equilibrium?"
+  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2NH3(g) <=> N2(g) + 3H2(g)}$, with $K_P$ = $6.8 \times 10^{4}$; NH₃ = 3.0 atm, N₂ = 2.0 atm, H₂ = 1.0 atm. In which direction will the system proceed to reach equilibrium?"
   answer="right"
   hint="Compare the reaction quotient with the equilibrium constant, as the example “Predicting the Direction of Reaction” does."
 >}}
@@ -718,7 +710,7 @@ right
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2SO3(g) <=> 2SO2(g) + O2(g)}$ $K_c$ = 0.230; [SO₃] = 0.00 *M*, [SO₂] = 1.00 *M*, [O₂] = 1.00 *M*. In which direction will the system proceed to reach equilibrium?"
+  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2SO3(g) <=> 2SO2(g) + O2(g)}$, with $K_c$ = 0.230; [SO₃] = 0.00 *M*, [SO₂] = 1.00 *M*, [O₂] = 1.00 *M*. In which direction will the system proceed to reach equilibrium?"
   answer="left"
   hint="Compare the reaction quotient with the equilibrium constant, as the example “Predicting the Direction of Reaction” does."
 >}}
@@ -726,15 +718,15 @@ left
 right
 {{< /multiplechoice >}}
 
-{{< selfcheck question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2SO3(g) <=> 2SO2(g) + O2(g)}$ $K_c$ = 0.230; [SO₃] = 0.00 *M*, [SO₂] = 1.00 *M*, [O₂] = 1.00 *M*. What is the reaction quotient for these concentrations?" hint="Evaluate the reaction quotient expression from the balanced equation with the given concentrations or partial pressures." >}}
-$Q_c$ undefined proceeds left.
+{{< selfcheck question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2SO3(g) <=> 2SO2(g) + O2(g)}$, with $K_c$ = 0.230; [SO₃] = 0.00 *M*, [SO₂] = 1.00 *M*, [O₂] = 1.00 *M*. What is the reaction quotient for these concentrations?" hint="Evaluate the reaction quotient expression from the balanced equation with the given concentrations or partial pressures." >}}
+$Q_c$ is undefined (immeasurably large), because [SO₃] = 0.00 *M* puts zero in the denominator; the system proceeds to the left.
 ===CHECKS===
 undefined
-proceeds left
+puts zero in the denominator
 {{< /selfcheck >}}
 
 {{< fillin
-  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2SO3(g) <=> 2SO2(g) + O2(g)}$ $K_P$ = 16.5; SO₃ = 1.00 atm, SO₂ = 1.00 atm, O₂ = 1.00 atm. Enter the reaction quotient."
+  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2SO3(g) <=> 2SO2(g) + O2(g)}$, with $K_P$ = 16.5; SO₃ = 1.00 atm, SO₂ = 1.00 atm, O₂ = 1.00 atm. Enter the reaction quotient."
   answer="1.00"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$1.00$"
@@ -742,7 +734,7 @@ proceeds left
 >}}
 
 {{< multiplechoice
-  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2SO3(g) <=> 2SO2(g) + O2(g)}$ $K_P$ = 16.5; SO₃ = 1.00 atm, SO₂ = 1.00 atm, O₂ = 1.00 atm. In which direction will the system proceed to reach equilibrium?"
+  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2SO3(g) <=> 2SO2(g) + O2(g)}$, with $K_P$ = 16.5; SO₃ = 1.00 atm, SO₂ = 1.00 atm, O₂ = 1.00 atm. In which direction will the system proceed to reach equilibrium?"
   answer="right"
   hint="Compare the reaction quotient with the equilibrium constant, as the example “Predicting the Direction of Reaction” does."
 >}}
@@ -751,7 +743,7 @@ right
 {{< /multiplechoice >}}
 
 {{< fillin
-  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2NO(g) + Cl2(g) <=> 2NOCl(g)}$ $K_c$ = $4.6 \times 10^{4}$; [NO] = 1.00 *M*, [Cl₂] = 1.00 *M*, [NOCl] = 0 *M*. Enter the reaction quotient."
+  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2NO(g) + Cl2(g) <=> 2NOCl(g)}$, with $K_c$ = $4.6 \times 10^{4}$; [NO] = 1.00 *M*, [Cl₂] = 1.00 *M*, [NOCl] = 0 *M*. Enter the reaction quotient."
   answer="0"
   answerForm="whole-number"
   answerDisplay="$0$"
@@ -759,7 +751,7 @@ right
 >}}
 
 {{< multiplechoice
-  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2NO(g) + Cl2(g) <=> 2NOCl(g)}$ $K_c$ = $4.6 \times 10^{4}$; [NO] = 1.00 *M*, [Cl₂] = 1.00 *M*, [NOCl] = 0 *M*. In which direction will the system proceed to reach equilibrium?"
+  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{2NO(g) + Cl2(g) <=> 2NOCl(g)}$, with $K_c$ = $4.6 \times 10^{4}$; [NO] = 1.00 *M*, [Cl₂] = 1.00 *M*, [NOCl] = 0 *M*. In which direction will the system proceed to reach equilibrium?"
   answer="right"
   hint="Compare the reaction quotient with the equilibrium constant, as the example “Predicting the Direction of Reaction” does."
 >}}
@@ -768,7 +760,7 @@ right
 {{< /multiplechoice >}}
 
 {{< fillin
-  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{N2(g) + O2(g) <=> 2NO(g)}$ $K_P$ = 0.050; NO = 10.0 atm, N₂ = O₂ = 5 atm. Enter the reaction quotient."
+  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{N2(g) + O2(g) <=> 2NO(g)}$, with $K_P$ = 0.050; NO = 10.0 atm, N₂ = O₂ = 5 atm. Enter the reaction quotient."
   answer="4"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$4$"
@@ -776,7 +768,7 @@ right
 >}}
 
 {{< multiplechoice
-  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{N2(g) + O2(g) <=> 2NO(g)}$ $K_P$ = 0.050; NO = 10.0 atm, N₂ = O₂ = 5 atm. In which direction will the system proceed to reach equilibrium?"
+  question="The initial concentrations or pressures of reactants and products are given for the following system. Calculate the reaction quotient and determine the direction in which the system will proceed to reach equilibrium. $\ce{N2(g) + O2(g) <=> 2NO(g)}$, with $K_P$ = 0.050; NO = 10.0 atm, N₂ = O₂ = 5 atm. In which direction will the system proceed to reach equilibrium?"
   answer="left"
   hint="Compare the reaction quotient with the equilibrium constant, as the example “Predicting the Direction of Reaction” does."
 >}}
@@ -868,7 +860,7 @@ no
 {{< /multiplechoice >}}
 
 {{< fillin
-  question="Convert the value of $K_c$ to a value of $K_P$ or the value of $K_P$ to a value of $K_c$: $\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$ $K_c$ = 0.50 at 400 °C. (The gas constant is in [Appendix D](/physical-sciences/chemistry/appendices/d-fundamental-physical-constants/).) Enter the value of $K_P$."
+  question="Convert the value of $K_c$ to a value of $K_P$ or the value of $K_P$ to a value of $K_c$: $\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$, with $K_c$ = 0.50 at 400 °C. (The gas constant is in [Appendix D](/physical-sciences/chemistry/appendices/d-fundamental-physical-constants/).) Enter the value of $K_P$."
   answer="1.6\times10^{-4}"
   answerForm="sig-figs:2 last-digit:1"
   answerDisplay="$1.6 \times 10^{-4}$"
@@ -876,7 +868,7 @@ no
 >}}
 
 {{< fillin
-  question="Convert the value of $K_c$ to a value of $K_P$ or the value of $K_P$ to a value of $K_c$: $\ce{H2(g) + I2(g) <=> 2HI(g)}$ $K_c$ = 50.2 at 448 °C. Enter the value of $K_P$."
+  question="Convert the value of $K_c$ to a value of $K_P$ or the value of $K_P$ to a value of $K_c$: $\ce{H2(g) + I2(g) <=> 2HI(g)}$, with $K_c$ = 50.2 at 448 °C. Enter the value of $K_P$."
   answer="50.2"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$50.2$"
@@ -884,7 +876,7 @@ no
 >}}
 
 {{< fillin
-  question="Convert the value of $K_c$ to a value of $K_P$ or the value of $K_P$ to a value of $K_c$: $\ce{Na2SO4*10H2O(s) <=> Na2SO4(s) + 10H2O(g)}$ $K_P$ = $4.08 \times 10^{-25}$ at 25 °C. (The gas constant is in [Appendix D](/physical-sciences/chemistry/appendices/d-fundamental-physical-constants/).) Enter the value of $K_c$."
+  question="Convert the value of $K_c$ to a value of $K_P$ or the value of $K_P$ to a value of $K_c$: $\ce{Na2SO4*10H2O(s) <=> Na2SO4(s) + 10H2O(g)}$, with $K_P$ = $4.08 \times 10^{-25}$ at 25 °C. (The gas constant is in [Appendix D](/physical-sciences/chemistry/appendices/d-fundamental-physical-constants/); use all of its digits. Take 25 °C as 298.15 K.) Enter the value of $K_c$."
   answer="5.31\times10^{-39}"
   answerForm="sig-figs:3 last-digit:1"
   answerDisplay="$5.31 \times 10^{-39}$"
@@ -892,7 +884,7 @@ no
 >}}
 
 {{< fillin
-  question="Convert the value of $K_c$ to a value of $K_P$ or the value of $K_P$ to a value of $K_c$: $\ce{H2O(l) <=> H2O(g)}$ $K_P$ = 0.122 at 50 °C. (The gas constant is in [Appendix D](/physical-sciences/chemistry/appendices/d-fundamental-physical-constants/).) Enter the value of $K_c$."
+  question="Convert the value of $K_c$ to a value of $K_P$ or the value of $K_P$ to a value of $K_c$: $\ce{H2O(l) <=> H2O(g)}$, with $K_P$ = 0.122 at 50 °C. (The gas constant is in [Appendix D](/physical-sciences/chemistry/appendices/d-fundamental-physical-constants/).) Enter the value of $K_c$."
   answer="4.60\times10^{-3}"
   answerForm="sig-figs:3 last-digit:1"
   answerDisplay="$4.60 \times 10^{-3}$"
@@ -919,13 +911,13 @@ no
 >}}
 
 {{< multiplechoice
-  question="Among the solubility rules previously discussed ([Section 4.2 Classifying Chemical Reactions](/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/02-classifying-chemical-reactions/)) is the statement: All chlorides are soluble except Hg₂Cl₂, AgCl, PbCl₂, and CuCl. Write the expression for the equilibrium constant for the reaction represented by the equation $\ce{AgCl(s) <=> Ag+(aq) + Cl-(aq)}$. Is $K_c$ > 1, < 1, or ≈ 1? Explain your answer. Is $K_c$ > 1, < 1, or ≈ 1?"
-  answer="< 1"
+  question="Among the solubility rules previously discussed ([Section 4.2 Classifying Chemical Reactions](/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/02-classifying-chemical-reactions/)) is the statement: All chlorides are soluble except Hg₂Cl₂, AgCl, PbCl₂, and CuCl. Write the expression for the equilibrium constant for the reaction represented by the equation $\ce{AgCl(s) <=> Ag+(aq) + Cl-(aq)}$. Is $K_c$ > 1, < 1, or ≈ 1?"
+  answer="$K_c$ < 1"
   hint="Ask what the solubility rule says about the solid, and what that means for the concentrations of the ions at equilibrium."
 >}}
-> 1
-< 1
-≈ 1
+$K_c$ > 1
+$K_c$ < 1
+$K_c$ ≈ 1
 {{< /multiplechoice >}}
 
 {{< selfcheck question="Among the solubility rules previously discussed ([Section 4.2 Classifying Chemical Reactions](/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/02-classifying-chemical-reactions/)) is the statement: All chlorides are soluble except Hg₂Cl₂, AgCl, PbCl₂, and CuCl. Write the expression for the equilibrium constant for the reaction represented by the equation $\ce{AgCl(s) <=> Ag+(aq) + Cl-(aq)}$. Is $K_c$ > 1, < 1, or ≈ 1? Explain your answer." hint="Ask what the solubility rule says about the solid, and what that means for the concentrations of the ions at equilibrium." >}}
@@ -943,13 +935,13 @@ the concentrations of ions are much less than 1 M
 >}}
 
 {{< multiplechoice
-  question="Among the solubility rules previously discussed ([Section 4.2 Classifying Chemical Reactions](/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/02-classifying-chemical-reactions/)) is the statement: All chlorides are soluble except Hg₂Cl₂, AgCl, PbCl₂, and CuCl. Write the expression for the equilibrium constant for the reaction represented by the equation $\ce{Pb^2+(aq) + 2Cl-(aq) <=> PbCl2(s)}$. Is $K_c$ > 1, < 1, or ≈ 1? Explain your answer. Is $K_c$ > 1, < 1, or ≈ 1?"
-  answer="> 1"
+  question="Among the solubility rules previously discussed ([Section 4.2 Classifying Chemical Reactions](/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/02-classifying-chemical-reactions/)) is the statement: All chlorides are soluble except Hg₂Cl₂, AgCl, PbCl₂, and CuCl. Write the expression for the equilibrium constant for the reaction represented by the equation $\ce{Pb^2+(aq) + 2Cl-(aq) <=> PbCl2(s)}$. Is $K_c$ > 1, < 1, or ≈ 1?"
+  answer="$K_c$ > 1"
   hint="Ask what the solubility rule says about the solid, and what that means for the concentrations of the ions at equilibrium."
 >}}
-> 1
-< 1
-≈ 1
+$K_c$ > 1
+$K_c$ < 1
+$K_c$ ≈ 1
 {{< /multiplechoice >}}
 
 {{< selfcheck question="Among the solubility rules previously discussed ([Section 4.2 Classifying Chemical Reactions](/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/02-classifying-chemical-reactions/)) is the statement: All chlorides are soluble except Hg₂Cl₂, AgCl, PbCl₂, and CuCl. Write the expression for the equilibrium constant for the reaction represented by the equation $\ce{Pb^2+(aq) + 2Cl-(aq) <=> PbCl2(s)}$. Is $K_c$ > 1, < 1, or ≈ 1? Explain your answer." hint="Ask what the solubility rule says about the solid, and what that means for the concentrations of the ions at equilibrium." >}}
@@ -962,7 +954,7 @@ formation of the solid will reduce the concentration of ions to a low level
 *Source note:* the table of solubility guidelines in [Section 4.2 Classifying Chemical Reactions](/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/02-classifying-chemical-reactions/) lists the compounds of Cl⁻ with Ag⁺, Hg₂²⁺, and Pb²⁺ as the exceptions and does not name CuCl.
 
 {{< multiplechoice
-  question="Benzene is one of the compounds used as octane enhancers in unleaded gasoline. It is manufactured by the catalytic conversion of acetylene to benzene: $\ce{3C2H2(g) <=> C6H6(g)}$. Which value of $K_c$ would make this reaction most useful commercially? $K_c$ ≈ 0.01, $K_c$ ≈ 1, or $K_c$ ≈ 10. Explain your answer."
+  question="Benzene is one of the compounds used as octane enhancers in unleaded gasoline. It is manufactured by the catalytic conversion of acetylene to benzene: $\ce{3C2H2(g) <=> C6H6(g)}$. Which value of $K_c$ would make this reaction most useful commercially? $K_c$ ≈ 0.01, $K_c$ ≈ 1, or $K_c$ ≈ 10."
   answer="$K_c$ ≈ 10"
   hint="Recall what the magnitude of an equilibrium constant says about the composition of the mixture at equilibrium."
 >}}
@@ -982,14 +974,14 @@ the reaction would be commercially feasible if the rate to equilibrium is suitab
 
 {{< multiplechoice
   question="For a titration to be effective, the reaction must be rapid and the yield of the reaction must essentially be 100%. Is $K_c$ > 1, < 1, or ≈ 1 for a titration reaction?"
-  answer="> 1"
+  answer="$K_c$ > 1"
   hint="Recall what the magnitude of an equilibrium constant says about how far a reaction proceeds before it reaches equilibrium."
 >}}
-> 1
-< 1
-≈ 1
+$K_c$ > 1
+$K_c$ < 1
+$K_c$ ≈ 1
 {{< /multiplechoice >}}
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 13.2: Equilibrium Constants](https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the two figures re-encoded as WebP, marked as diagrams, given extended descriptions, and their alt texts written from the images (the source alt of the reaction-quotient figure names four graphs labeled a, b, c, and d, where the image labels two columns (a) and (b), and gives the label of the equilibrium line as a lowercase k; the source alt of the bar-chart figure prints 0.190 for a bar the image labels 0.0190); a Source note added after the bar-chart figure on the reaction quotient it prints for mixture 3 before reaction and on the two product concentrations it prints for mixture 3 at equilibrium, the figure kept; a Source note added after the pressure-based constants of the Heterogeneous Equilibria subsection saying that the bromine example also has a gaseous term only, the source’s sentence kept; the Key equation for $Q_P$ written in the form the body gives it, where the source’s list sets each pressure in parentheses; the reference to “previously in this chapter” followed by “earlier in this section”, since the passage meant is on this page; the references to the numbered figures replaced by “the figure above” and “the figure below”, and the reference to the numbered example by its title; the source’s equations typeset as KaTeX math and its reactions as chemical equations, the cancelled species struck with a diagonal strike where the source strikes them horizontally, the longest reaction of the list of gas-phase equilibria set on its own row above its constant, and the final period inside the first quotient of the example “Predicting the Direction of Reaction” dropped; the partial-pressure constants and quotients that the source writes with a lowercase p in two body sentences, one body equation, the Key equations, and the Key terms written with a capital P, as the source writes them elsewhere; the quotient of the third experiment of the example “Predicting the Direction of Reaction”, which the source misrounds in its equation and in its comparison, corrected, with a Source note; in the example “Calculation of $K_P$”, the kelvin temperature converted with 273.15 and printed with its carried digits, with a Source note; in the example “Equilibrium Constants for Coupled Reactions”, the cube printed with its carried digits and the result corrected, since the source multiplies the rounded cube, with a Source note; the worked examples set as prose, each followed by its Check Your Learning as interactive items, the printed answers serving as their keys rather than appearing as text, each lead-in that addresses several reactions restated in the singular for one: the reaction quotient Check Your Learning as 3 expression text-recall items; the equilibrium constant Check Your Learning as a fill-in; the direction-of-reaction Check Your Learning as 3 fill-ins, each with the sentence “Enter the reaction quotient.” added, and 3 multiple-choice items between forward and reverse, the source’s words, each with the question “In which direction will the system proceed to reach equilibrium?” added; the Check Your Learning of the example “Calculation of $K_P$” as 3 expression text-recall items, each with a sentence added naming the quantities the equation is written in, and a fill-in; and the coupled-reactions Check Your Learning as a fill-in, its second given constant labeled $K_{c2}$ where the source labels both $K_{c1}$; a Source note after the ammonia-flask fill-in saying that its answer is worked from this book’s periodic table; in the text-recall items, the constants written as Kc, KP, and Qc without subscripts; the end-of-section exercises adapted into the interactive Practice block, with the 12 exercises the source keys carried as 53 items: 10 fill-ins — the five numeric reaction quotients of the initial-conditions exercise, each with the sentence “Enter the reaction quotient.” added, the four conversions between the two constants, each with a sentence added naming the constant it asks, and the water vapor exercise, with a sentence added naming the constant and the unit of its pressure; 27 multiple-choice items — the six directions of the initial-conditions exercise between left and right, the source’s words, each with the question “In which direction will the system proceed to reach equilibrium?” added, the direction of the ammonia exercise, the eight homogeneous-or-heterogeneous items and the eight yes-or-no items of the two exercises that point at the reaction-quotient exercise, each asking about one of its reactions, restated, the two comparisons of the solubility exercise with 1, each with the stem’s question repeated after it, the benzene choice among the stem’s three values, and the titration choice among the stem’s three comparisons; 11 expression text-recall items — one for each of the eight reactions of the reaction-quotient exercise, one for each part of the solubility exercise, each with the sentence “Write the expression for the equilibrium constant, Kc.” added, and the ammonia ionization; and 5 self-checks carrying the source solutions to the bromine exercise, to the two parts of the solubility exercise, to the benzene exercise, and to the quotient of the initial-conditions part that starts with no sulfur trioxide as model answers, with rubric checkpoints copied from them, capitals and periods added; the lead-ins of the reaction-quotient, initial-conditions, and conversion exercises restated in the singular, and the stems of the homogeneous-or-heterogeneous and constant-equality exercises, which point at the reaction-quotient exercise, restated as a question about one of its reactions; for the initial-conditions part that starts with no sulfur trioxide, the direction asked first and the quotient after it, with the question “What is the reaction quotient for these concentrations?” added; the reference in the bromine exercise to a numbered figure of another section replaced by the photograph’s description and Section 13.1 Chemical Equilibria, linked to its page; the reference to Appendix E linked to its page in this book; a parenthesis naming Appendix D, linked to its page, added for the gas constant to the stems of the four items whose answers need it, the Check Your Learning fill-in of the example “Calculation of $K_P$” and three of the conversion fill-ins, the source linking nothing there; the words “the solubility rules previously discussed” in the stems of the solubility exercise followed by Section 4.2 Classifying Chemical Reactions, linked to its page; the reaction-quotient exercise repeats the first reaction of the reaction quotient Check Your Learning, and both items are kept; a Source note after the solubility exercise saying that the table of solubility guidelines in Section 4.2 does not name CuCl among the exceptions, the stems kept; a Source note after the benzene exercise on how commercial benzene is made and on the limit on benzene in gasoline, the stem kept; the key of the water vapor exercise written to the number of significant figures its data give, which is not the number the source prints, with a Source note; the equation for the oxidation of sulfur dioxide in the body prints the expression that the first item of the reaction quotient Check Your Learning, above it, and one expression text-recall item of the reaction-quotient exercise ask, and the list of aqueous equilibria in the Homogeneous Equilibria subsection prints the expression that the ammonia ionization item asks, which remain as the source asks them; and the 13 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 13.2: Equilibrium Constants](https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the two figures re-encoded as WebP, the reaction-quotient figure set below the paragraph that introduces its reaction, both marked as diagrams, given extended descriptions, and their alt texts written from the images (the source alt of the reaction-quotient figure names four graphs labeled a, b, c, and d, where the image labels two columns (a) and (b), and gives the label of the equilibrium line as a lowercase k; the source alt of the bar-chart figure prints 0.190 for a bar the image labels 0.0190); a Source note added after the bar-chart figure on the reaction quotient it prints for mixture 3 before reaction and on the two product concentrations it prints for mixture 3 at equilibrium, the figure kept; a Source note added after the pressure-based constants of the Heterogeneous Equilibria subsection saying that the bromine example also has a gaseous term only, the source’s sentence kept; the Key equation for $Q_P$ written in the form the body gives it, where the source’s list sets each pressure in parentheses; the reference to “previously in this chapter” followed by “earlier in this section”, since the passage meant is on this page; “the individual reaction’s $K$ values” corrected to “the individual reactions’ $K$ values”; the references to the numbered figures replaced by “the figure above” and “the figure below”, and the reference to the numbered example by its title; the source’s equations typeset as KaTeX math and its reactions as chemical equations, the cancelled species struck with a diagonal strike where the source strikes them horizontally, the longest reaction of the list of gas-phase equilibria set on its own row above its constant, and the final period inside the first quotient of the example “Predicting the Direction of Reaction” dropped; the partial-pressure constants and quotients that the source writes with a lowercase p in two body sentences, one body equation, the Key equations, and the Key terms written with a capital P, as the source writes them elsewhere; the quotient of the third experiment of the example “Predicting the Direction of Reaction”, which the source misrounds in its equation and in its comparison, corrected, with a Source note; in the example “Calculation of $K_P$”, the kelvin temperature converted with 273.15 and printed with its carried digits, with a Source note; in the example “Equilibrium Constants for Coupled Reactions”, the cube printed with its carried digits and the result corrected, since the source multiplies the rounded cube, with a Source note; the worked examples set as prose, each followed by its Check Your Learning as interactive items, the printed answers serving as their keys rather than appearing as text, each lead-in that addresses several reactions restated in the singular for one: the reaction quotient Check Your Learning as 3 expression text-recall items; the equilibrium constant Check Your Learning as a fill-in; the direction-of-reaction Check Your Learning as 3 fill-ins, each with the sentence “Enter the reaction quotient.” added, and 3 multiple-choice items between forward and reverse, the source’s words, each with the question “In which direction will the system proceed to reach equilibrium?” added; the Check Your Learning of the example “Calculation of $K_P$” as 3 expression text-recall items, each with a sentence added naming the quantities the equation is written in, and a fill-in; and the coupled-reactions Check Your Learning as a fill-in, its second given constant labeled $K_{c2}$ where the source labels both $K_{c1}$; a Source note after the ammonia-flask fill-in saying that its answer is worked from this book’s periodic table; in the text-recall items, the constants written as Kc, KP, and Qc without subscripts; the end-of-section exercises adapted into the interactive Practice block, with the 12 exercises the source keys carried as 53 items: 10 fill-ins — the five numeric reaction quotients of the initial-conditions exercise, each with the sentence “Enter the reaction quotient.” added, the four conversions between the two constants, each with a sentence added naming the constant it asks, and the water vapor exercise, with a sentence added naming the constant and the unit of its pressure; 27 multiple-choice items — the six directions of the initial-conditions exercise between left and right, the source’s words, each with the question “In which direction will the system proceed to reach equilibrium?” added, the direction of the ammonia exercise, the eight homogeneous-or-heterogeneous items and the eight yes-or-no items of the two exercises that point at the reaction-quotient exercise, each asking about one of its reactions, restated, the two comparisons of the solubility exercise with 1, the benzene choice among the stem’s three values, and the titration choice among the stem’s three comparisons; 11 expression text-recall items — one for each of the eight reactions of the reaction-quotient exercise, one for each part of the solubility exercise, each with the sentence “Write the expression for the equilibrium constant, Kc.” added, and the ammonia ionization; and 5 self-checks carrying the source solutions to the bromine exercise, to the two parts of the solubility exercise, to the benzene exercise, and to the quotient of the initial-conditions part that starts with no sulfur trioxide as model answers, with rubric checkpoints copied from them, capitals and periods added, and the stem’s “Explain your answer.” left to the self-check where a multiple-choice item and a self-check share a stem; a comma, and in all but the ammonia-flask items the word “with”, added before a constant that follows its reaction in a stem; the model answer to the quotient of the initial-conditions part that starts with no sulfur trioxide, a fragment in the source, written as a sentence with the reason added; the lead-ins of the reaction-quotient, initial-conditions, and conversion exercises restated in the singular, and the stems of the homogeneous-or-heterogeneous and constant-equality exercises, which point at the reaction-quotient exercise, restated as a question about one of its reactions; for the initial-conditions part that starts with no sulfur trioxide, the direction asked first and the quotient after it, with the question “What is the reaction quotient for these concentrations?” added; the reference in the bromine exercise to a numbered figure of another section replaced by the photograph’s description and Section 13.1 Chemical Equilibria, linked to its page, the words “shown in” after “a closed vessel” replaced by “like the one in”, and in its model answer the open container named where the source removes the top of a bottle, which the photograph does not show; the reference to Appendix E linked to its page in this book; a parenthesis naming Appendix D, linked to its page, added for the gas constant to the stems of the four items whose answers need it, the Check Your Learning fill-in of the example “Calculation of $K_P$” and three of the conversion fill-ins, the source linking nothing there, and in the sodium sulfate conversion, whose tenth power moves its key with the last digits of the constant and the temperature, the words “use all of its digits. Take 25 °C as 298.15 K.” added in the same parenthesis; the words “the solubility rules previously discussed” in the stems of the solubility exercise followed by Section 4.2 Classifying Chemical Reactions, linked to its page; the reaction-quotient exercise repeats the first reaction of the reaction quotient Check Your Learning, and both items are kept; a Source note after the solubility exercise saying that the table of solubility guidelines in Section 4.2 does not name CuCl among the exceptions, the stems kept; a Source note after the benzene exercise on how commercial benzene is made and on the limit on benzene in gasoline, the stem kept; the key of the water vapor exercise written to the number of significant figures its data give, which is not the number the source prints, with a Source note; the equation for the oxidation of sulfur dioxide in the body prints the expression that the first item of the reaction quotient Check Your Learning, above it, and one expression text-recall item of the reaction-quotient exercise ask, and the list of aqueous equilibria in the Homogeneous Equilibria subsection prints the expression that the ammonia ionization item asks, which remain as the source asks them; and the 13 exercises the source prints no answer for are omitted.</small>

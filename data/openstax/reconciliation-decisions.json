@@ -8388,7 +8388,7 @@
       ],
       "status": "correct-local-source-defect",
       "errataEntry": 3245,
-      "rationale": "The balloon exercise's stems give liquid propane's density as 0.5005 g/L, where the NIST Chemistry WebBook's saturation table gives 0.505 g/mL at 290 K and 0.497 g/mL at 295 K, and dry air's as 1.2256 g/L at 20 °C, where NASA Glenn gives 1.229 kg/m³ at 15 °C. The stems, data, and keys stay as printed; the page adds a Source note after the propane-volume part and one after the molar-mass part, each linking its record, and footer clauses. The propane density was found by the orchestrator before the wave and the dry-air density by the prose claim pass; sources opened and ruled by the orchestrator, November 17, 2026."
+      "rationale": "The balloon exercise's stems give liquid propane's density as 0.5005 g/L, where the NIST Chemistry WebBook's saturation table gives 0.505 g/mL at 290 K and 0.497 g/mL at 295 K, and dry air's as 1.2256 g/L at 20 °C, where NASA Glenn gives 1.229 kg/m³ at 15 °C. The dry-air stem and key stay as printed, with a Source note after the molar-mass part. The propane stems print the unit corrected, 0.5005 g/mL, and the volume of gas and the heat per minute are keyed from it, 2.70 × 10⁵ L and 3.9 × 10⁴ kJ/min, with a Source note after the propane-volume part (changed December 24, 2026: the number is right and only the unit was misprinted, and both answers came out a thousand times too small). Both notes link their record, and the footer says so. The propane density was found by the orchestrator before the wave and the dry-air density by the prose claim pass; sources opened and ruled by the orchestrator, November 17, 2026."
     },
     {
       "localPath": "content/physical-sciences/chemistry/09-gases/03-stoichiometry-of-gaseous-substances-mixtures-and-reactions.md",
@@ -10555,7 +10555,7 @@
       ],
       "status": "correct-local-source-defect",
       "errataEntry": 3512,
-      "rationale": "The thermal-pollution example multiplies a concentration it had already rounded, (2.0 × 10⁻⁴ mol/L)(32.0 g/1 mol)(1000 mg/g) = 6.4 mg/L; carried, 2.04 × 10⁻⁴ × 31.998 × 1000 = 6.5276, which is 6.5 mg/L (the molar mass does not move it). The page prints the carried values and 6.5 mg/L, with a Source note after the first example, a second after this example's solution (\"The source prints 6.4 mg/L; it multiplies a concentration it had already rounded.\"), and a footer clause; the conclusion (below 7.5 mg/L) is unchanged. Values report; ruled by the orchestrator, November 25, 2026."
+      "rationale": "The thermal-pollution example multiplies a concentration it had already rounded, (2.0 × 10⁻⁴ mol/L)(32.0 g/1 mol)(1000 mg/g) = 6.4 mg/L; carried, 2.04 × 10⁻⁴ × 31.998 × 1000 = 6.5276, which is 6.5 mg/L (the molar mass does not move it). The source's 1.2 × 10⁻³ mol/L is also read off the methane curve; the oxygen curve crosses 30 °C at about 1.1 × 10⁻³ mol/L (December 24, 2026). The page prints 1.1 × 10⁻³, 1.87 × 10⁻⁴ mol/L, and 6.0 mg/L, with one Source note after the solution and a footer clause; the conclusion (below 7.5 mg/L) is unchanged. Values report; ruled by the orchestrator, November 25, 2026."
     },
     {
       "localPath": "content/physical-sciences/chemistry/11-solutions-and-colloids/04-colligative-properties.md",
@@ -11391,7 +11391,7 @@
       ],
       "status": "correct-local-source-defect",
       "errataEntry": 3758,
-      "rationale": "The answer to part (d) of the gram-solubility exercise prints K_sp = 7.91 × 10⁻²², from a rounded molar solubility; the data give 7.95 × 10⁻²². The fill-in keys 7.95 × 10⁻²² (`sig-figs:3 last-digit:1`) with a visible Source note (“the answer graded here is not the one the source prints for the solubility product of La₂(MoO₄)₃; the source’s value does not follow from the stem’s data.”) and the footer clause (“the last solubility product of the gram-solubility exercise”). A `DISCLOSED_DEVIATIONS` line (kind `key`). Found by the values report, ruled in the run facts (decision 12), December 1, 2026."
+      "rationale": "The answer to part (d) of the gram-solubility exercise prints K_sp = 7.91 × 10⁻²², from a rounded molar solubility; the data give 7.95 × 10⁻²². The fill-in keys 7.95 × 10⁻²² (`sig-figs:3 last-digit:1`) with a visible Source note (“the answer graded here is not the one the source prints for the solubility product of La₂(MoO₄)₃; the source’s value is worked from a rounded intermediate result, not from the stem’s data carried unrounded.”) and the footer clause (“the last solubility product of the gram-solubility exercise”). A `DISCLOSED_DEVIATIONS` line (kind `key`). Found by the values report, ruled in the run facts (decision 12), December 1, 2026."
     },
     {
       "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
@@ -11424,7 +11424,7 @@
       ],
       "status": "correct-local-source-defect",
       "errataEntry": 3761,
-      "rationale": "The answer to part (c) of the common-ion exercise prints [SO₄²⁻] = 0.2238 M (four figures from three) and [Ag⁺] = 7.4 × 10⁻³ M (twice a rounded x). Two fill-ins: 0.224 (`sig-figs:3 last-digit:1`) with the figures note (“the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.”) and 7.3 × 10⁻³ (`sig-figs:2 last-digit:1`) with an item note (“the answer graded here is not the one the source prints for the silver ion concentration; the source’s value does not follow from the stem’s data.”). The footer says so (“the silver ion concentration of the silver sulfate part”). `DISCLOSED_DEVIATIONS` lines (kind `key`, and kind `solution`). Found by the values report, ruled in the run facts (decision 13), December 1, 2026."
+      "rationale": "The answer to part (c) of the common-ion exercise prints [SO₄²⁻] = 0.2238 M (four figures from three) and [Ag⁺] = 7.4 × 10⁻³ M (twice a rounded x). Two fill-ins: 0.224 (`sig-figs:3 last-digit:1`) with the figures note (“the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.”) and 7.3 × 10⁻³ (`sig-figs:2 last-digit:1`) with an item note (“the answer graded here is not the one the source prints for the silver ion concentration; the source’s value is worked from a rounded intermediate result, not from the stem’s data carried unrounded.”). The footer says so (“the silver ion concentration of the silver sulfate part”). `DISCLOSED_DEVIATIONS` lines (kind `key`, and kind `solution`). Found by the values report, ruled in the run facts (decision 13), December 1, 2026."
     },
     {
       "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
@@ -11952,7 +11952,7 @@
       ],
       "status": "correct-local-source-defect",
       "errataEntry": 3840,
-      "rationale": "The answer to printed exercise 43(b) prints K = 2.51 × 10⁻³ for I₂(s) + Br₂(l) ⟶ 2IBr(g) at 0.0 °C, where Appendix G gives ΔG° = 13.68 kJ and K = 2.421 × 10⁻³; no reading of its cells gives 2.51 × 10⁻³. The page keys 2.421 × 10⁻³ with a Source note (“the answer graded here is not the one the source prints for the equilibrium constant; the source’s value does not follow from Appendix G’s data.”) and a footer clause. Found in the §16.4 run, December 2, 2026."
+      "rationale": "The answer to printed exercise 43(b) prints K = 2.51 × 10⁻³ for I₂(s) + Br₂(l) ⟶ 2IBr(g) at 0.0 °C, where Appendix G gives ΔG° = 13.68 kJ and K = 2.421 × 10⁻³; no reading of its cells gives 2.51 × 10⁻³. The page keys 2.42 × 10⁻³ (three figures, the decimal places of ln K; December 24, 2026) with a Source note (“the answer graded here is not the one the source prints for the equilibrium constant; the source’s value does not follow from Appendix G’s data.”) and a footer clause. Found in the §16.4 run, December 2, 2026."
     },
     {
       "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
@@ -11979,7 +11979,7 @@
       ],
       "status": "correct-local-source-defect",
       "errataEntry": 3842,
-      "rationale": "The answer to printed exercise 49 prints K = 5.35 × 10¹⁵ for the hydrogen sulfide reaction with liquid water, where Appendix G gives ΔG° = −107.3 kJ and K = 6.30 × 10¹⁸, and the stem names no temperature. The page adds the temperature 298.15 K to the stem, keys 6.30 × 10¹⁸ with a Source note, and says so in the footer. Found in the §16.4 run, December 2, 2026."
+      "rationale": "The answer to printed exercise 49 prints K = 5.35 × 10¹⁵ for the hydrogen sulfide reaction with liquid water, where Appendix G gives ΔG° = −107.3 kJ and K = 6.30 × 10¹⁸, and the stem names no temperature. The page adds the temperature 298.15 K to the stem, keys 6.3 × 10¹⁸ (two figures, the decimal places of ln K; December 24, 2026) with a Source note, and says so in the footer. Found in the §16.4 run, December 2, 2026."
     },
     {
       "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",

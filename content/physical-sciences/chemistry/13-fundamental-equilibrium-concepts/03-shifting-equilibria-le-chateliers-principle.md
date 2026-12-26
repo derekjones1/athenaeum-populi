@@ -47,11 +47,13 @@ $$\text{rate}_\text{f} > \text{rate}_\text{r}$$
 
 The system will experience a temporary net reaction in the forward direction to re-establish equilibrium (*the equilibrium will shift right*). This same shift will result if some product HI is removed from the system, which decreases the rate of the reverse reaction, again resulting in the same imbalance in rates.
 
-The same logic can be used to explain the left shift that results from either removing reactant or adding product to an equilibrium system. These stresses both result in an increased rate for the reverse reaction
+The same logic can be used to explain the left shift that results from either removing reactant or adding product to an equilibrium system. Adding product increases the rate of the reverse reaction, and removing reactant decreases the rate of the forward reaction; either way, the result is an imbalance in rates
 
 $$\text{rate}_\text{f} < \text{rate}_\text{r}$$
 
 and a temporary net reaction in the reverse direction to re-establish equilibrium.
+
+*Source note:* the source says that both stresses increase the rate of the reverse reaction. Removing a reactant leaves the reverse rate as it was and lowers the forward rate, as the paragraph on the right shift says of removing HI and the reverse rate.
 
 As an alternative to this kinetic interpretation, the effect of changes in concentration on equilibria can be rationalized in terms of reaction quotients. When the system is at equilibrium,
 
@@ -63,7 +65,9 @@ For gas-phase equilibria such as this one, some additional perspectives on chang
 
 $$M = \frac{n}{V} = \frac{P}{RT}$$
 
-and so changes in the partial pressures of any reactant or product are essentially changes in concentrations and thus yield the same effects on equilibria. Aside from adding or removing reactant or product, the pressures (concentrations) of species in a gas-phase equilibrium can also be changed by *changing the volume occupied by the system*. Since all species of a gas-phase equilibrium occupy the same volume, a given change in volume will cause the same change in concentration for both reactants and products. In order to discern what shift, if any, this type of stress will induce the stoichiometry of the reaction must be considered.
+and so changes in the partial pressures of any reactant or product are essentially changes in concentrations and thus yield the same effects on equilibria. Aside from adding or removing reactant or product, the pressures (concentrations) of species in a gas-phase equilibrium can also be changed by *changing the volume occupied by the system*. Since all species of a gas-phase equilibrium occupy the same volume, a given change in volume will change the concentrations of all reactants and products by the same factor. In order to discern what shift, if any, this type of stress will induce, the stoichiometry of the reaction must be considered.
+
+*Source note:* the source says that a change in volume causes “the same change in concentration” for reactants and products. Species at different concentrations change by different amounts; what is the same for all of them is the factor, as the example below shows.
 
 At equilibrium, the reaction H₂(*g*) + I₂(*g*) ⇌ 2HI(*g*) is described by the reaction quotient
 
@@ -194,7 +198,7 @@ The traits of this reaction present challenges to its use in an efficient indust
 - Ammonia is continually removed (collected) from the equilibrium mixture during the process, lowering its concentration and also shifting the equilibrium right.
 - Although low temperatures favor product formation for this exothermic process, the reaction rate at low temperatures is inefficiently slow. A catalyst is used to accelerate the reaction to reasonable rates at relatively moderate temperatures (400–500 °C).
 
-*Source note:* the source prints this value as the constant at 25 °C. The free energies of formation in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/) give a constant of about $6 \times 10^{5}$ at 25 °C; a value on the order of $10^{-5}$ is reached near 500 °C, in the range of temperatures the list above gives for the process.
+*Source note:* the source prints the $K_P$ on the order of $10^{-5}$, given above the list, as the constant at 25 °C. The free energies of formation in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/) give a constant of about $6 \times 10^{5}$ at 25 °C; a value on the order of $10^{-5}$ is reached near 500 °C, in the range of temperatures the list above gives for the process.
 
 A diagram illustrating a typical industrial setup for production of ammonia via the Haber-Bosch process is shown in the figure below.
 
@@ -215,14 +219,14 @@ The figure shows a typical industrial setup for the commercial production of amm
 ### Describe the ways in which an equilibrium system can be stressed
 
 {{< selfcheck question="The following equation represents a reversible decomposition: $\ce{CaCO3(s) <=> CaO(s) + CO2(g)}$. Under what conditions will decomposition in a closed container proceed to completion so that no CaCO₃ remains?" hint="Write the equilibrium constant for this heterogeneous equilibrium, as the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants does, and ask what must be true for the solid to be used up before the system can reach equilibrium." >}}
-The amount of CaCO₃ must be so small that $P_{\ce{CO2}}$ is less than $K_P$ when the CaCO₃ has completely decomposed. In other words, the starting amount of CaCO₃ cannot completely generate the full $P_{\ce{CO2}}$ required for equilibrium.
+The amount of CaCO₃ must be so small that $P_{\ce{CO2}}$ is less than $K_P$ when the CaCO₃ has completely decomposed. In other words, the starting amount of CaCO₃ cannot completely generate the full CO₂ pressure required for equilibrium.
 ===CHECKS===
-the amount of CaCO₃ must be so small that P(CO₂) is less than K(P) when the CaCO₃ has completely decomposed
-the starting amount of CaCO₃ cannot completely generate the full P(CO₂) required for equilibrium
+the amount of CaCO₃ must be so small
+the starting amount of CaCO₃ cannot completely generate the full CO₂ pressure required for equilibrium
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="The following reaction occurs when a burner on a gas stove is lit: $\ce{CH4(g) + 2O2(g) <=> CO2(g) + 2H2O(g)}$. Is an equilibrium among CH₄, O₂, CO₂, and H₂O established under these conditions? Explain your answer."
+  question="The following reaction occurs when a burner on a gas stove is lit: $\ce{CH4(g) + 2O2(g) <=> CO2(g) + 2H2O(g)}$. Is an equilibrium among CH₄, O₂, CO₂, and H₂O established under these conditions?"
   answer="no"
   hint="Recall the kind of system in which an equilibrium can be established, as Section 13.1 Chemical Equilibria describes, and compare a lit burner with it."
 >}}
@@ -238,7 +242,7 @@ because the system is not confined, products continuously escape from the region
 reactants are also added continuously from the burner and surrounding atmosphere
 {{< /selfcheck >}}
 
-{{< selfcheck question="Suggest four ways in which the concentration of hydrazine, N₂H₄, could be increased in an equilibrium described by the following equation: $\ce{N2(g) + 2H2(g) <=> N2H4(g)}$ $\Delta H$ = 95 kJ." hint="Take each kind of stress this section describes in turn, and ask which change of it shifts the equilibrium toward hydrazine." >}}
+{{< selfcheck question="Suggest four ways in which the concentration of hydrazine, N₂H₄, could be increased in an equilibrium described by the following equation: $\ce{N2(g) + 2H2(g) <=> N2H4(g)}$, with $\Delta H$ = 95 kJ." hint="Take each kind of stress this section describes in turn, and ask which change of it shifts the equilibrium toward hydrazine." >}}
 Add N₂; add H₂; decrease the container volume; heat the mixture.
 ===CHECKS===
 add N₂
@@ -247,7 +251,7 @@ decrease the container volume
 heat the mixture
 {{< /selfcheck >}}
 
-{{< selfcheck question="Suggest two ways in which the equilibrium concentration of Ag⁺ can be reduced in a solution of Na⁺, Cl⁻, Ag⁺, and NO₃⁻, in contact with solid AgCl. $\ce{Na+(aq) + Cl-(aq) + Ag+(aq) + NO3-(aq) <=>}$ $\ce{AgCl(s) + Na+(aq) + NO3-(aq)}$ $\Delta H$ = −65.9 kJ." hint="Take each kind of stress this section describes in turn, and ask which change of it shifts this equilibrium so that Ag⁺ is consumed." >}}
+{{< selfcheck question="Suggest two ways in which the equilibrium concentration of Ag⁺ can be reduced in a solution of Na⁺, Cl⁻, Ag⁺, and NO₃⁻, in contact with solid AgCl. $\ce{Na+(aq) + Cl-(aq) + Ag+(aq) + NO3-(aq) <=>}$ $\ce{AgCl(s) + Na+(aq) + NO3-(aq)}$, with $\Delta H$ = −65.9 kJ." hint="Take each kind of stress this section describes in turn, and ask which change of it shifts this equilibrium so that Ag⁺ is consumed." >}}
 Add NaCl or some other salt that produces Cl⁻ to the solution. Cooling the solution forces the equilibrium to the right, precipitating more AgCl(*s*).
 ===CHECKS===
 add NaCl or some other salt that produces Cl⁻ to the solution
@@ -278,7 +282,7 @@ cooling an endothermic reaction would cause it to shift to the reactants’ side
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="How will an increase in temperature affect the following equilibrium? $\ce{2NH3(g) <=> N2(g) + 3H2(g)}$ $\Delta H$ = 92 kJ. In which direction will the system proceed to reach equilibrium?"
+  question="How will an increase in temperature affect the following equilibrium? $\ce{2NH3(g) <=> N2(g) + 3H2(g)}$ $\quad \Delta H$ = 92 kJ. In which direction will the system proceed to reach equilibrium?"
   answer="right"
   hint="For a change in temperature, treat heat as a reactant or a product by the sign of $\Delta H$, as the Effect of a Change in Temperature subsection does; for a change in volume, compare the moles of gas on the two sides, as the Effect of a Change in Concentration subsection does."
 >}}
@@ -288,7 +292,7 @@ no shift
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="How will a decrease in the volume of the reaction vessel affect the following equilibrium? $\ce{2NH3(g) <=> N2(g) + 3H2(g)}$ $\Delta H$ = 92 kJ. In which direction will the system proceed to reach equilibrium?"
+  question="How will a decrease in the volume of the reaction vessel affect the following equilibrium? $\ce{2NH3(g) <=> N2(g) + 3H2(g)}$ $\quad \Delta H$ = 92 kJ. In which direction will the system proceed to reach equilibrium?"
   answer="left"
   hint="For a change in temperature, treat heat as a reactant or a product by the sign of $\Delta H$, as the Effect of a Change in Temperature subsection does; for a change in volume, compare the moles of gas on the two sides, as the Effect of a Change in Concentration subsection does."
 >}}
@@ -298,7 +302,7 @@ no shift
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="How will an increase in temperature affect the following equilibrium? $\ce{N2(g) + O2(g) <=> 2NO(g)}$ $\Delta H$ = 181 kJ. In which direction will the system proceed to reach equilibrium?"
+  question="How will an increase in temperature affect the following equilibrium? $\ce{N2(g) + O2(g) <=> 2NO(g)}$ $\quad \Delta H$ = 181 kJ. In which direction will the system proceed to reach equilibrium?"
   answer="right"
   hint="For a change in temperature, treat heat as a reactant or a product by the sign of $\Delta H$, as the Effect of a Change in Temperature subsection does; for a change in volume, compare the moles of gas on the two sides, as the Effect of a Change in Concentration subsection does."
 >}}
@@ -308,7 +312,7 @@ no shift
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="How will a decrease in the volume of the reaction vessel affect the following equilibrium? $\ce{N2(g) + O2(g) <=> 2NO(g)}$ $\Delta H$ = 181 kJ. In which direction will the system proceed to reach equilibrium?"
+  question="How will a decrease in the volume of the reaction vessel affect the following equilibrium? $\ce{N2(g) + O2(g) <=> 2NO(g)}$ $\quad \Delta H$ = 181 kJ. In which direction will the system proceed to reach equilibrium?"
   answer="no shift"
   hint="For a change in temperature, treat heat as a reactant or a product by the sign of $\Delta H$, as the Effect of a Change in Temperature subsection does; for a change in volume, compare the moles of gas on the two sides, as the Effect of a Change in Concentration subsection does."
 >}}
@@ -318,7 +322,7 @@ no shift
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="How will an increase in temperature affect the following equilibrium? $\ce{2O3(g) <=> 3O2(g)}$ $\Delta H$ = −285 kJ. In which direction will the system proceed to reach equilibrium?"
+  question="How will an increase in temperature affect the following equilibrium? $\ce{2O3(g) <=> 3O2(g)}$ $\quad \Delta H$ = −285 kJ. In which direction will the system proceed to reach equilibrium?"
   answer="left"
   hint="For a change in temperature, treat heat as a reactant or a product by the sign of $\Delta H$, as the Effect of a Change in Temperature subsection does; for a change in volume, compare the moles of gas on the two sides, as the Effect of a Change in Concentration subsection does."
 >}}
@@ -328,7 +332,7 @@ no shift
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="How will a decrease in the volume of the reaction vessel affect the following equilibrium? $\ce{2O3(g) <=> 3O2(g)}$ $\Delta H$ = −285 kJ. In which direction will the system proceed to reach equilibrium?"
+  question="How will a decrease in the volume of the reaction vessel affect the following equilibrium? $\ce{2O3(g) <=> 3O2(g)}$ $\quad \Delta H$ = −285 kJ. In which direction will the system proceed to reach equilibrium?"
   answer="left"
   hint="For a change in temperature, treat heat as a reactant or a product by the sign of $\Delta H$, as the Effect of a Change in Temperature subsection does; for a change in volume, compare the moles of gas on the two sides, as the Effect of a Change in Concentration subsection does."
 >}}
@@ -338,7 +342,7 @@ no shift
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="How will an increase in temperature affect the following equilibrium? $\ce{CaO(s) + CO2(g) <=> CaCO3(s)}$ $\Delta H$ = −176 kJ. In which direction will the system proceed to reach equilibrium?"
+  question="How will an increase in temperature affect the following equilibrium? $\ce{CaO(s) + CO2(g) <=> CaCO3(s)}$ $\quad \Delta H$ = −176 kJ. In which direction will the system proceed to reach equilibrium?"
   answer="left"
   hint="For a change in temperature, treat heat as a reactant or a product by the sign of $\Delta H$, as the Effect of a Change in Temperature subsection does; for a change in volume, compare the moles of gas on the two sides, as the Effect of a Change in Concentration subsection does."
 >}}
@@ -348,7 +352,7 @@ no shift
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="How will a decrease in the volume of the reaction vessel affect the following equilibrium? $\ce{CaO(s) + CO2(g) <=> CaCO3(s)}$ $\Delta H$ = −176 kJ. In which direction will the system proceed to reach equilibrium?"
+  question="How will a decrease in the volume of the reaction vessel affect the following equilibrium? $\ce{CaO(s) + CO2(g) <=> CaCO3(s)}$ $\quad \Delta H$ = −176 kJ. In which direction will the system proceed to reach equilibrium?"
   answer="right"
   hint="For a change in temperature, treat heat as a reactant or a product by the sign of $\Delta H$, as the Effect of a Change in Temperature subsection does; for a change in volume, compare the moles of gas on the two sides, as the Effect of a Change in Concentration subsection does."
 >}}
@@ -360,14 +364,14 @@ no shift
 #### Concentrations at equilibrium
 
 {{< textin
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. Write the expression for the equilibrium constant (Kc) for the reversible reaction 2H₂(*g*) + CO(*g*) ⇌ CH₃OH(*g*) ΔH = −90.2 kJ."
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. Write the expression for the equilibrium constant (Kc) for the reversible reaction 2H₂(*g*) + CO(*g*) ⇌ CH₃OH(*g*), with ΔH = −90.2 kJ."
   answer="Kc = [CH₃OH]/([H₂]²[CO])"
   answerForm="mass-action"
   hint="Each concentration takes the power of its coefficient in the balanced equation, as the Homogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes."
 >}}
 
 {{< multiplechoice
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$ $\Delta H$ = −90.2 kJ. What will happen to the concentration of H₂ at equilibrium if more H₂ is added?"
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$, with $\Delta H$ = −90.2 kJ. What will happen to the concentration of H₂ at equilibrium if more H₂ is added?"
   answer="increases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration, temperature, and catalysts, to decide whether and which way the equilibrium shifts; then follow each species through that shift."
 >}}
@@ -377,7 +381,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$ $\Delta H$ = −90.2 kJ. What will happen to the concentration of CO at equilibrium if more H₂ is added?"
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$, with $\Delta H$ = −90.2 kJ. What will happen to the concentration of CO at equilibrium if more H₂ is added?"
   answer="decreases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration, temperature, and catalysts, to decide whether and which way the equilibrium shifts; then follow each species through that shift."
 >}}
@@ -387,7 +391,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$ $\Delta H$ = −90.2 kJ. What will happen to the concentration of CH₃OH at equilibrium if more H₂ is added?"
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$, with $\Delta H$ = −90.2 kJ. What will happen to the concentration of CH₃OH at equilibrium if more H₂ is added?"
   answer="increases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration, temperature, and catalysts, to decide whether and which way the equilibrium shifts; then follow each species through that shift."
 >}}
@@ -397,7 +401,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$ $\Delta H$ = −90.2 kJ. What will happen to the concentration of H₂ at equilibrium if CO is removed?"
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$, with $\Delta H$ = −90.2 kJ. What will happen to the concentration of H₂ at equilibrium if CO is removed?"
   answer="increases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration, temperature, and catalysts, to decide whether and which way the equilibrium shifts; then follow each species through that shift."
 >}}
@@ -407,7 +411,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$ $\Delta H$ = −90.2 kJ. What will happen to the concentration of CO at equilibrium if CO is removed?"
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$, with $\Delta H$ = −90.2 kJ. What will happen to the concentration of CO at equilibrium if CO is removed?"
   answer="decreases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration, temperature, and catalysts, to decide whether and which way the equilibrium shifts; then follow each species through that shift."
 >}}
@@ -417,7 +421,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$ $\Delta H$ = −90.2 kJ. What will happen to the concentration of CH₃OH at equilibrium if CO is removed?"
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$, with $\Delta H$ = −90.2 kJ. What will happen to the concentration of CH₃OH at equilibrium if CO is removed?"
   answer="decreases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration, temperature, and catalysts, to decide whether and which way the equilibrium shifts; then follow each species through that shift."
 >}}
@@ -427,7 +431,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$ $\Delta H$ = −90.2 kJ. What will happen to the concentration of H₂ at equilibrium if CH₃OH is added?"
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$, with $\Delta H$ = −90.2 kJ. What will happen to the concentration of H₂ at equilibrium if CH₃OH is added?"
   answer="increases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration, temperature, and catalysts, to decide whether and which way the equilibrium shifts; then follow each species through that shift."
 >}}
@@ -437,7 +441,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$ $\Delta H$ = −90.2 kJ. What will happen to the concentration of CO at equilibrium if CH₃OH is added?"
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$, with $\Delta H$ = −90.2 kJ. What will happen to the concentration of CO at equilibrium if CH₃OH is added?"
   answer="increases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration, temperature, and catalysts, to decide whether and which way the equilibrium shifts; then follow each species through that shift."
 >}}
@@ -447,7 +451,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$ $\Delta H$ = −90.2 kJ. What will happen to the concentration of CH₃OH at equilibrium if CH₃OH is added?"
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$, with $\Delta H$ = −90.2 kJ. What will happen to the concentration of CH₃OH at equilibrium if CH₃OH is added?"
   answer="increases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration, temperature, and catalysts, to decide whether and which way the equilibrium shifts; then follow each species through that shift."
 >}}
@@ -457,7 +461,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$ $\Delta H$ = −90.2 kJ. What will happen to the concentration of H₂ at equilibrium if the temperature of the system is increased?"
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$, with $\Delta H$ = −90.2 kJ. What will happen to the concentration of H₂ at equilibrium if the temperature of the system is increased?"
   answer="increases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration, temperature, and catalysts, to decide whether and which way the equilibrium shifts; then follow each species through that shift."
 >}}
@@ -467,7 +471,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$ $\Delta H$ = −90.2 kJ. What will happen to the concentration of CO at equilibrium if the temperature of the system is increased?"
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$, with $\Delta H$ = −90.2 kJ. What will happen to the concentration of CO at equilibrium if the temperature of the system is increased?"
   answer="increases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration, temperature, and catalysts, to decide whether and which way the equilibrium shifts; then follow each species through that shift."
 >}}
@@ -477,7 +481,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$ $\Delta H$ = −90.2 kJ. What will happen to the concentration of CH₃OH at equilibrium if the temperature of the system is increased?"
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$, with $\Delta H$ = −90.2 kJ. What will happen to the concentration of CH₃OH at equilibrium if the temperature of the system is increased?"
   answer="decreases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration, temperature, and catalysts, to decide whether and which way the equilibrium shifts; then follow each species through that shift."
 >}}
@@ -487,7 +491,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$ $\Delta H$ = −90.2 kJ. What will happen to the concentration of H₂ at equilibrium if more catalyst is added?"
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$, with $\Delta H$ = −90.2 kJ. What will happen to the concentration of H₂ at equilibrium if more catalyst is added?"
   answer="no change"
   hint="Use Le Châtelier’s principle, with the subsections on concentration, temperature, and catalysts, to decide whether and which way the equilibrium shifts; then follow each species through that shift."
 >}}
@@ -497,7 +501,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$ $\Delta H$ = −90.2 kJ. What will happen to the concentration of CO at equilibrium if more catalyst is added?"
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$, with $\Delta H$ = −90.2 kJ. What will happen to the concentration of CO at equilibrium if more catalyst is added?"
   answer="no change"
   hint="Use Le Châtelier’s principle, with the subsections on concentration, temperature, and catalysts, to decide whether and which way the equilibrium shifts; then follow each species through that shift."
 >}}
@@ -507,7 +511,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$ $\Delta H$ = −90.2 kJ. What will happen to the concentration of CH₃OH at equilibrium if more catalyst is added?"
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. $\ce{2H2(g) + CO(g) <=> CH3OH(g)}$, with $\Delta H$ = −90.2 kJ. What will happen to the concentration of CH₃OH at equilibrium if more catalyst is added?"
   answer="no change"
   hint="Use Le Châtelier’s principle, with the subsections on concentration, temperature, and catalysts, to decide whether and which way the equilibrium shifts; then follow each species through that shift."
 >}}
@@ -517,14 +521,14 @@ no change
 {{< /multiplechoice >}}
 
 {{< textin
-  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. Write the expression for the equilibrium constant for the reversible reaction C(*s*) + H₂O(*g*) ⇌ CO(*g*) + H₂(*g*) ΔH = 131.30 kJ. Write it as Kc."
+  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. Write the expression for the equilibrium constant for the reversible reaction C(*s*) + H₂O(*g*) ⇌ CO(*g*) + H₂(*g*), with ΔH = 131.30 kJ. Write it as Kc."
   answer="Kc = [CO][H₂]/[H₂O]"
   answerForm="mass-action"
   hint="Recall which species the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants leaves out of an equilibrium constant expression; each other concentration takes the power of its coefficient."
 >}}
 
 {{< multiplechoice
-  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$ $\Delta H$ = 131.30 kJ. What will happen to the concentration of H₂O at equilibrium if more C is added?"
+  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$, with $\Delta H$ = 131.30 kJ. What will happen to the concentration of H₂O at equilibrium if more C is added?"
   answer="no change"
   hint="Use Le Châtelier’s principle, with the subsections on concentration and temperature, to decide whether and which way the equilibrium shifts, recalling how a pure solid enters the equilibrium constant expression, as the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes; then follow each species through that shift."
 >}}
@@ -534,7 +538,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$ $\Delta H$ = 131.30 kJ. What will happen to the concentration of CO at equilibrium if more C is added?"
+  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$, with $\Delta H$ = 131.30 kJ. What will happen to the concentration of CO at equilibrium if more C is added?"
   answer="no change"
   hint="Use Le Châtelier’s principle, with the subsections on concentration and temperature, to decide whether and which way the equilibrium shifts, recalling how a pure solid enters the equilibrium constant expression, as the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes; then follow each species through that shift."
 >}}
@@ -544,7 +548,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$ $\Delta H$ = 131.30 kJ. What will happen to the concentration of H₂ at equilibrium if more C is added?"
+  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$, with $\Delta H$ = 131.30 kJ. What will happen to the concentration of H₂ at equilibrium if more C is added?"
   answer="no change"
   hint="Use Le Châtelier’s principle, with the subsections on concentration and temperature, to decide whether and which way the equilibrium shifts, recalling how a pure solid enters the equilibrium constant expression, as the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes; then follow each species through that shift."
 >}}
@@ -554,7 +558,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$ $\Delta H$ = 131.30 kJ. What will happen to the concentration of H₂O at equilibrium if H₂O is removed?"
+  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$, with $\Delta H$ = 131.30 kJ. What will happen to the concentration of H₂O at equilibrium if H₂O is removed?"
   answer="decreases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration and temperature, to decide whether and which way the equilibrium shifts, recalling how a pure solid enters the equilibrium constant expression, as the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes; then follow each species through that shift."
 >}}
@@ -564,7 +568,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$ $\Delta H$ = 131.30 kJ. What will happen to the concentration of CO at equilibrium if H₂O is removed?"
+  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$, with $\Delta H$ = 131.30 kJ. What will happen to the concentration of CO at equilibrium if H₂O is removed?"
   answer="decreases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration and temperature, to decide whether and which way the equilibrium shifts, recalling how a pure solid enters the equilibrium constant expression, as the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes; then follow each species through that shift."
 >}}
@@ -574,7 +578,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$ $\Delta H$ = 131.30 kJ. What will happen to the concentration of H₂ at equilibrium if H₂O is removed?"
+  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$, with $\Delta H$ = 131.30 kJ. What will happen to the concentration of H₂ at equilibrium if H₂O is removed?"
   answer="decreases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration and temperature, to decide whether and which way the equilibrium shifts, recalling how a pure solid enters the equilibrium constant expression, as the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes; then follow each species through that shift."
 >}}
@@ -584,7 +588,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$ $\Delta H$ = 131.30 kJ. What will happen to the concentration of H₂O at equilibrium if CO is added?"
+  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$, with $\Delta H$ = 131.30 kJ. What will happen to the concentration of H₂O at equilibrium if CO is added?"
   answer="increases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration and temperature, to decide whether and which way the equilibrium shifts, recalling how a pure solid enters the equilibrium constant expression, as the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes; then follow each species through that shift."
 >}}
@@ -594,7 +598,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$ $\Delta H$ = 131.30 kJ. What will happen to the concentration of CO at equilibrium if CO is added?"
+  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$, with $\Delta H$ = 131.30 kJ. What will happen to the concentration of CO at equilibrium if CO is added?"
   answer="increases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration and temperature, to decide whether and which way the equilibrium shifts, recalling how a pure solid enters the equilibrium constant expression, as the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes; then follow each species through that shift."
 >}}
@@ -604,7 +608,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$ $\Delta H$ = 131.30 kJ. What will happen to the concentration of H₂ at equilibrium if CO is added?"
+  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$, with $\Delta H$ = 131.30 kJ. What will happen to the concentration of H₂ at equilibrium if CO is added?"
   answer="decreases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration and temperature, to decide whether and which way the equilibrium shifts, recalling how a pure solid enters the equilibrium constant expression, as the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes; then follow each species through that shift."
 >}}
@@ -614,7 +618,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$ $\Delta H$ = 131.30 kJ. What will happen to the concentration of H₂O at equilibrium if the temperature of the system is increased?"
+  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$, with $\Delta H$ = 131.30 kJ. What will happen to the concentration of H₂O at equilibrium if the temperature of the system is increased?"
   answer="decreases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration and temperature, to decide whether and which way the equilibrium shifts, recalling how a pure solid enters the equilibrium constant expression, as the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes; then follow each species through that shift."
 >}}
@@ -624,7 +628,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$ $\Delta H$ = 131.30 kJ. What will happen to the concentration of CO at equilibrium if the temperature of the system is increased?"
+  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$, with $\Delta H$ = 131.30 kJ. What will happen to the concentration of CO at equilibrium if the temperature of the system is increased?"
   answer="increases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration and temperature, to decide whether and which way the equilibrium shifts, recalling how a pure solid enters the equilibrium constant expression, as the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes; then follow each species through that shift."
 >}}
@@ -634,7 +638,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$ $\Delta H$ = 131.30 kJ. What will happen to the concentration of H₂ at equilibrium if the temperature of the system is increased?"
+  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$, with $\Delta H$ = 131.30 kJ. What will happen to the concentration of H₂ at equilibrium if the temperature of the system is increased?"
   answer="increases"
   hint="Use Le Châtelier’s principle, with the subsections on concentration and temperature, to decide whether and which way the equilibrium shifts, recalling how a pure solid enters the equilibrium constant expression, as the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes; then follow each species through that shift."
 >}}
@@ -643,7 +647,7 @@ decreases
 no change
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$ $\Delta H$ = 131.30 kJ. In each of the four changes above — more C added, H₂O removed, CO added, the temperature increased — what happens to the mass of carbon and to its concentration?" hint="Recall how a pure solid enters the equilibrium constant expression, as the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes." >}}
+{{< selfcheck question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. $\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$, with $\Delta H$ = 131.30 kJ. In each of the four changes above — more C added, H₂O removed, CO added, the temperature increased — what happens to the mass of carbon and to its concentration?" hint="Recall how a pure solid enters the equilibrium constant expression, as the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes." >}}
 In the four changes above, the mass of carbon will change, but its concentration (activity) will not change.
 ===CHECKS===
 the mass of carbon will change
@@ -681,4 +685,4 @@ no
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 13.3: Shifting Equilibria: Le Châtelier’s Principle](https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the three images re-encoded as WebP, the soft-drink photograph marked as a photo and the reaction diagram and the ammonia-plant drawing as diagrams, and every alt text written from the image (among other differences, the source alt of the soft-drink photograph describes a bottle sitting on the ground with liquid spewing out of its top, which the photograph does not show), with an extended description added to the ammonia-plant drawing; references to numbered figures replaced by “the figure below”; the reference to the kinetics chapter followed by the section meant, Section 12.7 Catalysis, linked to that section’s page; the link in the Link to Learning box extended from the word “link” over the source’s following words that describe its destination; the source’s reactions typeset as chemical equations and its equations as KaTeX math, the descriptive subscripts f, r, and a set upright, and the longest rows of the two volume-change equations broken over two rows; the pressure-based equilibrium constant that the source writes with a lowercase p in the Haber-Bosch paragraph written with a capital P, as the source writes it elsewhere in the section; the ranges of pressure and temperature in the list of Haber-Bosch conditions set with en dashes where the source prints minus signs; the stated temperature of the constant of the ammonia synthesis, the yearly U.S. production of ammonia, and the name of H₂CO₃ in the soft-drink box corrected, each with a Source note, and a Source note added after the hydrogen–iodine equilibrium on its constant, which the source’s other sections give at another temperature, the value kept; “Le Chatelier’s” corrected to “Le Châtelier’s” and “rates laws” to “rate laws”, and the stray article in “a greater concentrations” dropped; the end-of-section exercises adapted into the interactive Practice block, with the 10 exercises the source keys carried as 48 items: 39 multiple-choice items — the eight directions of the temperature-and-volume exercise, its lead-in restated in the singular for one stress and one reaction, with the options left, right, and no shift, the third standing on every part because one part’s answer is no effect, and the question “In which direction will the system proceed to reach equilibrium?” added; the fifteen choices of the methanol exercise and the twelve of the water-gas exercise, each part’s question asked once per species, with the options increases, decreases, and no change, the two exercises’ own answer words; the yes-or-no choice of the gas-stove exercise; and the three yes-or-no choices of the ammonia exercise, its lead-in turned into a question about one addition; 2 expression text-recall items, for the expressions of the methanol and water-gas exercises, the second with the sentence “Write it as Kc.” added, and in both the constant written as Kc without a subscript; and 7 self-checks carrying the source solutions to the decomposition, property-of-a-reaction, gas-stove, hydrazine, silver chloride, and silver sulfate exercises and the closing sentence of the water-gas exercise as model answers, with rubric checkpoints copied from them, capitals and periods added; for that closing sentence, a question added that asks it, and the parts it names by letter named as “the four changes above”; a closing period added to the stems that end in a reaction or its enthalpy change; and the 9 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 13.3: Shifting Equilibria: Le Châtelier’s Principle](https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the three images re-encoded as WebP, the soft-drink photograph marked as a photo and the reaction diagram and the ammonia-plant drawing as diagrams, and every alt text written from the image (among other differences, the source alt of the soft-drink photograph describes a bottle sitting on the ground with liquid spewing out of its top, which the photograph does not show), with an extended description added to the ammonia-plant drawing; references to numbered figures replaced by “the figure below”; the reference to the kinetics chapter followed by the section meant, Section 12.7 Catalysis, linked to that section’s page; the link in the Link to Learning box extended from the word “link” over the source’s following words that describe its destination; the source’s reactions typeset as chemical equations and its equations as KaTeX math, the descriptive subscripts f, r, and a set upright, and the longest rows of the two volume-change equations broken over two rows; the pressure-based equilibrium constant that the source writes with a lowercase p in the Haber-Bosch paragraph written with a capital P, as the source writes it elsewhere in the section; the ranges of pressure and temperature in the list of Haber-Bosch conditions set with en dashes where the source prints minus signs; the stated temperature of the constant of the ammonia synthesis, the yearly U.S. production of ammonia, and the name of H₂CO₃ in the soft-drink box corrected, each with a Source note, and a Source note added after the hydrogen–iodine equilibrium on its constant, which the source’s other sections give at another temperature, the value kept; the sentence on the two stresses that shift the hydrogen–iodine equilibrium left and the sentence on the effect of a change in volume on concentrations corrected, each with a Source note, and a comma added after “this type of stress will induce”; “Le Chatelier’s” corrected to “Le Châtelier’s” and “rates laws” to “rate laws”, and the stray article in “a greater concentrations” dropped; the end-of-section exercises adapted into the interactive Practice block, with the 10 exercises the source keys carried as 48 items: 39 multiple-choice items — the eight directions of the temperature-and-volume exercise, its lead-in restated in the singular for one stress and one reaction, with the options left, right, and no shift, the third standing on every part because one part’s answer is no effect, and the question “In which direction will the system proceed to reach equilibrium?” added; the fifteen choices of the methanol exercise and the twelve of the water-gas exercise, each part’s question asked once per species, with the options increases, decreases, and no change, the two exercises’ own answer words; the yes-or-no choice of the gas-stove exercise, its “Explain your answer.” left to the self-check after it; and the three yes-or-no choices of the ammonia exercise, its lead-in turned into a question about one addition; 2 expression text-recall items, for the expressions of the methanol and water-gas exercises, the second with the sentence “Write it as Kc.” added, and in both the constant written as Kc without a subscript; and 7 self-checks carrying the source solutions to the decomposition, property-of-a-reaction, gas-stove, hydrazine, silver chloride, and silver sulfate exercises and the closing sentence of the water-gas exercise as model answers, with rubric checkpoints copied from them, capitals and periods added, and in the answer to the decomposition exercise the second pressure symbol written in words; for that closing sentence, a question added that asks it, and the parts it names by letter named as “the four changes above”; a comma and the word “with” added before an enthalpy change that follows its reaction in a stem, except in the temperature-and-volume exercise; a closing period added to the stems that end in a reaction or its enthalpy change; and the 9 exercises the source prints no answer for are omitted.</small>

@@ -56,14 +56,16 @@ For this system, the most probable distribution is (c), in which the particles a
 
 As you add more particles to the system, the number of possible microstates increases exponentially ($2^N$). A macroscopic (laboratory-sized) system would typically consist of moles of particles ($N \sim 10^{23}$), and the corresponding number of microstates would be staggeringly huge. Regardless of the number of particles in the system, however, the distributions in which roughly equal numbers of particles are found in each box are always the most probable configurations.
 
-This matter dispersal model of entropy is often described qualitatively in terms of the *disorder* of the system. By this description, microstates in which all the particles are in a single box are the most ordered, thus possessing the least entropy. Microstates in which the particles are more evenly distributed among the boxes are more disordered, possessing greater entropy.
+This matter dispersal model of entropy is often described qualitatively in terms of the *disorder* of the system. By this description, the distributions in which all the particles are in a single box are the most ordered, thus possessing the least entropy. Distributions in which the particles are more evenly spread among the boxes are more disordered, possessing greater entropy.
+
+*Source note:* the source gives these entropies to “microstates”. By $S = k \ln W$, an entropy belongs to a distribution and depends on how many microstates the distribution has.
 
 The previous description of an ideal gas expanding into a vacuum (the figure of a gas spreading from one flask into a second, evacuated flask in [Section 16.1 Spontaneity](/physical-sciences/chemistry/16-thermodynamics/01-spontaneity/)) is a macroscopic example of this particle-in-a-box model. For this system, the most probable distribution is confirmed to be the one in which the matter is most uniformly dispersed or distributed between the two flasks. Initially, the gas molecules are confined to just one of the two flasks. Opening the valve between the flasks increases the volume available to the gas molecules and, correspondingly, the number of microstates possible for the system. Since $W_\text{f} > W_\text{i}$, the expansion process involves an increase in entropy ($\Delta S$ > 0) and is spontaneous.
 
-A similar approach may be used to describe the spontaneous flow of heat. Consider a system consisting of two objects, each containing two particles, and two units of thermal energy (represented as “*”) in the figure below. The hot object is comprised of particles **A** and **B** and initially contains both energy units. The cold object is comprised of particles **C** and **D**, which initially has no energy units. Distribution (a) shows the three microstates possible for the initial state of the system, with both units of energy contained within the hot object. If one of the two energy units is transferred, the result is distribution (b) consisting of four microstates. If both energy units are transferred, the result is distribution (c) consisting of three microstates. Thus, we may describe this system by a total of ten microstates. The probability that the heat does not flow when the two objects are brought into contact, that is, that the system remains in distribution (a), is $\frac{3}{10}$. More likely is the flow of heat to yield one of the other two distribution, the combined probability being $\frac{7}{10}$. The most likely result is the flow of heat to yield the uniform dispersal of energy represented by distribution (b), the probability of this configuration being $\frac{4}{10}$. This supports the common observation that placing hot and cold objects in contact results in spontaneous heat flow that ultimately equalizes the objects’ temperatures. And, again, this spontaneous process is also characterized by an increase in system entropy.
+A similar approach may be used to describe the spontaneous flow of heat. Consider a system consisting of two objects, each containing two particles, and two units of thermal energy (represented as “*”) in the figure below. The hot object is comprised of particles **A** and **B** and initially contains both energy units. The cold object is comprised of particles **C** and **D** and initially has no energy units. Distribution (a) shows the three microstates possible for the initial state of the system, with both units of energy contained within the hot object. If one of the two energy units is transferred, the result is distribution (b) consisting of four microstates. If both energy units are transferred, the result is distribution (c) consisting of three microstates. Thus, we may describe this system by a total of ten microstates. The probability that the heat does not flow when the two objects are brought into contact, that is, that the system remains in distribution (a), is $\frac{3}{10}$. More likely is the flow of heat to yield one of the other two distributions, the combined probability being $\frac{7}{10}$. The most likely result is the flow of heat to yield the uniform dispersal of energy represented by distribution (b), the probability of this configuration being $\frac{4}{10}$. This supports the common observation that placing hot and cold objects in contact results in spontaneous heat flow that ultimately equalizes the objects’ temperatures. And, again, this spontaneous process is also characterized by an increase in system entropy.
 
 {{< mediafigure src="chemistry/CNX_Chem_16_03_Energy" kind="diagram" alt="Three rows labeled (a), (b), and (c), each of rectangles split into a left box holding the red letters A and B and a right box holding the blue letters C and D. Each rectangle has two black asterisks at the letters. Row (a) has three rectangles with both asterisks in the left box: two at A, one at A and one at B, two at B. Row (b) has four rectangles with one asterisk in each box: at A and C, A and D, B and C, B and D. Row (c) has three rectangles with both asterisks in the right box: two at C, one at C and one at D, two at D." >}}
-This shows a microstate model describing the flow of heat from a hot object to a cold object. (a) Before the heat flow occurs, the object comprised of particles **A** and **B** contains both units of energy and as represented by a distribution of three microstates. (b) If the heat flow results in an even dispersal of energy (one energy unit transferred), a distribution of four microstates results. (c) If both energy units are transferred, the resulting distribution has three microstates.
+This shows a microstate model describing the flow of heat from a hot object to a cold object. (a) Before the heat flow occurs, the object comprised of particles **A** and **B** contains both units of energy, as represented by a distribution of three microstates. (b) If the heat flow results in an even dispersal of energy (one energy unit transferred), a distribution of four microstates results. (c) If both energy units are transferred, the resulting distribution has three microstates.
 {{< /mediafigure >}}
 
 **Example.** *Determination of $\Delta S$.* Calculate the change in entropy for the process depicted below.
@@ -97,19 +99,19 @@ Now consider the gaseous phase, in which a given number of atoms or molecules oc
 
 According to kinetic-molecular theory, the temperature of a substance is proportional to the average kinetic energy of its particles. Raising the temperature of a substance will result in more extensive vibrations of the particles in solids and more rapid translations of the particles in liquids and gases. At higher temperatures, the distribution of kinetic energies among the atoms or molecules of the substance is also broader (more dispersed) than at lower temperatures. Thus, the entropy for any substance increases with temperature (shown in the figure below).
 
-{{< mediafigure src="chemistry/CNX_Chem_16_02_EntGraph" kind="diagram" alt="Two graphs side by side. The left graph plots fraction of molecules against kinetic energy, with no values marked: a curve labeled T₁ rises to a tall, narrow peak at low energy, and a curve labeled T₂ has a lower, broader peak farther right and a long tail; a label reads T₂ > T₁. The right graph plots entropy (S) against temperature (K) over three shaded bands, Solid, Liquid, and Gas from left to right: a red line rises gently from 0 across each band and jumps straight up at each band boundary, the jump into the gas band the larger." longdesc="Left graph: the vertical axis is labeled Fraction of molecules and the horizontal axis Kinetic energy; neither carries values. Two blue curves start at the origin. The curve labeled T₁ climbs steeply to a tall peak close to the vertical axis and falls back to the horizontal axis a little under halfway along it. The curve labeled T₂ rises more slowly to a peak about half as high, farther to the right, crosses the T₁ curve on its way down, and tails off to the axis near the right end. The label T₂ > T₁ stands to the upper right of the T₂ peak. Right graph: the vertical axis is labeled Entropy (S) and the horizontal axis Temperature (K), each with 0 at the origin and no other value. Three shaded vertical bands of equal width are labeled across the top Solid (pink), Liquid (lavender), and Gas (pale green). A red line rises at a shallow slope from the origin across the Solid band, goes straight up at the Solid–Liquid boundary, where a tick is labeled Melting, rises at a shallow slope across the Liquid band, goes straight up by a larger step at the Liquid–Gas boundary, where a tick is labeled Boiling, and rises at a shallow slope into the Gas band." >}}
+{{< mediafigure src="chemistry/CNX_Chem_16_02_EntGraph" kind="diagram" alt="Two graphs side by side. The left graph plots fraction of molecules against kinetic energy, with no values marked: a curve labeled T₁ rises to a tall, narrow peak at low energy, and a curve labeled T₂ has a lower, broader peak farther right and a long tail; a label reads T₂ > T₁. The right graph plots entropy (S) against temperature (K) over three shaded bands, Solid, Liquid, and Gas from left to right: a red line rises gently from 0 across each band and jumps straight up at each band boundary, the jump into the gas band the larger." longdesc="Left graph: the vertical axis is labeled Fraction of molecules and the horizontal axis Kinetic energy; neither carries values. Two blue curves start at the origin. The curve labeled T₁ climbs steeply to a tall peak close to the vertical axis and falls back to the horizontal axis a little under halfway along it. The curve labeled T₂ rises more slowly, crosses the falling T₁ curve just before it reaches a peak about half as high, farther to the right, and tails off to the axis near the right end. The label T₂ > T₁ stands to the upper right of the T₂ peak. Right graph: the vertical axis is labeled Entropy (S) and the horizontal axis Temperature (K), each with 0 at the origin and no other value. Three shaded vertical bands of equal width are labeled across the top Solid (pink), Liquid (lavender), and Gas (pale green). A red line rises at a shallow slope from the origin across the Solid band, goes straight up at the Solid–Liquid boundary, where a tick is labeled Melting, rises at a shallow slope across the Liquid band, goes straight up by a larger step at the Liquid–Gas boundary, where a tick is labeled Boiling, and rises at a shallow slope into the Gas band." >}}
 Entropy increases as the temperature of a substance is raised, which corresponds to the greater spread of kinetic energies. When a substance undergoes a phase transition, its entropy changes significantly.
 {{< /mediafigure >}}
 
 {{< callout type="info" >}}
 **Link to Learning**
 
-Use [interactive simulator](http://openstax.org/l/16freemotion) to visualize the dependence of particle location and freedom of motion on physical state and temperature for several different atoms and molecules.
+Use this [interactive simulator](http://openstax.org/l/16freemotion) to visualize the dependence of particle location and freedom of motion on physical state and temperature for several different atoms and molecules.
 {{< /callout >}}
 
 The entropy of a substance is influenced by the structure of the particles (atoms or molecules) that comprise the substance. With regard to atomic substances, heavier atoms possess greater entropy at a given temperature than lighter atoms, which is a consequence of the relation between a particle’s mass and the spacing of quantized translational energy levels (a topic beyond the scope of this text). For molecules, greater numbers of atoms increase the number of ways in which the molecules can vibrate and thus the number of possible microstates and the entropy of the system.
 
-Finally, variations in the types of particles affects the entropy of a system. Compared to a pure substance, in which all particles are identical, the entropy of a mixture of two or more different particle types is greater. This is because of the additional orientations and interactions that are possible in a system comprised of nonidentical components. For example, when a solid dissolves in a liquid, the particles of the solid experience both a greater freedom of motion and additional interactions with the solvent particles. This corresponds to a more uniform dispersal of matter and energy and a greater number of microstates. The process of dissolution therefore usually involves an increase in entropy, $\Delta S$ > 0.
+Finally, variations in the types of particles affect the entropy of a system. Compared to a pure substance, in which all particles are identical, the entropy of a mixture of two or more different particle types is greater. This is because of the additional orientations and interactions that are possible in a system comprised of nonidentical components. For example, when a solid dissolves in a liquid, the particles of the solid experience both a greater freedom of motion and additional interactions with the solvent particles. This corresponds to a more uniform dispersal of matter and energy and a greater number of microstates. The process of dissolution therefore usually involves an increase in entropy, $\Delta S$ > 0.
 
 *Source note:* the source states this without “usually”. The standard entropies of [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/) give a decrease for the dissolution of some ionic solids; for $\ce{CaSO4(s) -> Ca^2+(aq) + SO4^2-(aq)}$ the ions’ standard entropies less the solid’s give $\Delta S^\circ = -55.2 + 20.1 - 106.5 = -141.6\ \text{J/K}$.
 
@@ -134,7 +136,7 @@ Considering the various factors that affect entropy allows us to make informed p
 (d) positive, phase transition from solid to liquid, net increase in dispersal of matter
 
 {{< multiplechoice
-  question="Predict the sign of the entropy change for the following process and give a reason for your prediction: $\ce{NaNO3(s) -> Na+(aq) + NO3-(aq)}$. Is the entropy change positive or negative?"
+  question="Predict the sign of the entropy change for the following process: $\ce{NaNO3(s) -> Na+(aq) + NO3-(aq)}$. Is the entropy change positive or negative?"
   answer="positive"
   hint="Compare how dispersed the matter is before and after the process: the phase of each substance, any ions in solution, and the amount of gas on each side."
 >}}
@@ -142,7 +144,7 @@ positive
 negative
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Predict the sign of the entropy change for the following process and give a reason for your prediction: $\ce{NaNO3(s) -> Na+(aq) + NO3-(aq)}$." hint="Compare how dispersed the matter is before and after the process: the phase of each substance, any ions in solution, and the amount of gas on each side." >}}
+{{< selfcheck question="Predict the sign of the entropy change for the following process: $\ce{NaNO3(s) -> Na+(aq) + NO3-(aq)}$. Give the reason for your answer." hint="Compare how dispersed the matter is before and after the process: the phase of each substance, any ions in solution, and the amount of gas on each side." >}}
 Positive; The solid dissolves to give an increase of mobile ions in solution.
 ===CHECKS===
 positive
@@ -150,7 +152,7 @@ the solid dissolves to give an increase of mobile ions in solution
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Predict the sign of the entropy change for the following process and give a reason for your prediction: the freezing of liquid water. Is the entropy change positive or negative?"
+  question="Predict the sign of the entropy change for the following process: the freezing of liquid water. Is the entropy change positive or negative?"
   answer="negative"
   hint="Compare how dispersed the matter is before and after the process: the phase of each substance, any ions in solution, and the amount of gas on each side."
 >}}
@@ -158,7 +160,7 @@ positive
 negative
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Predict the sign of the entropy change for the following process and give a reason for your prediction: the freezing of liquid water." hint="Compare how dispersed the matter is before and after the process: the phase of each substance, any ions in solution, and the amount of gas on each side." >}}
+{{< selfcheck question="Predict the sign of the entropy change for the following process: the freezing of liquid water. Give the reason for your answer." hint="Compare how dispersed the matter is before and after the process: the phase of each substance, any ions in solution, and the amount of gas on each side." >}}
 Negative; The liquid becomes a more ordered solid.
 ===CHECKS===
 negative
@@ -166,7 +168,7 @@ the liquid becomes a more ordered solid
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Predict the sign of the entropy change for the following process and give a reason for your prediction: $\ce{CO2(s) -> CO2(g)}$. Is the entropy change positive or negative?"
+  question="Predict the sign of the entropy change for the following process: $\ce{CO2(s) -> CO2(g)}$. Is the entropy change positive or negative?"
   answer="positive"
   hint="Compare how dispersed the matter is before and after the process: the phase of each substance, any ions in solution, and the amount of gas on each side."
 >}}
@@ -174,7 +176,7 @@ positive
 negative
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Predict the sign of the entropy change for the following process and give a reason for your prediction: $\ce{CO2(s) -> CO2(g)}$." hint="Compare how dispersed the matter is before and after the process: the phase of each substance, any ions in solution, and the amount of gas on each side." >}}
+{{< selfcheck question="Predict the sign of the entropy change for the following process: $\ce{CO2(s) -> CO2(g)}$. Give the reason for your answer." hint="Compare how dispersed the matter is before and after the process: the phase of each substance, any ions in solution, and the amount of gas on each side." >}}
 Positive; The relatively ordered solid becomes a gas.
 ===CHECKS===
 positive
@@ -182,7 +184,7 @@ the relatively ordered solid becomes a gas
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Predict the sign of the entropy change for the following process and give a reason for your prediction: $\ce{CaCO3(s) -> CaO(s) + CO2(g)}$. Is the entropy change positive or negative?"
+  question="Predict the sign of the entropy change for the following process: $\ce{CaCO3(s) -> CaO(s) + CO2(g)}$. Is the entropy change positive or negative?"
   answer="positive"
   hint="Compare how dispersed the matter is before and after the process: the phase of each substance, any ions in solution, and the amount of gas on each side."
 >}}
@@ -190,7 +192,7 @@ positive
 negative
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Predict the sign of the entropy change for the following process and give a reason for your prediction: $\ce{CaCO3(s) -> CaO(s) + CO2(g)}$." hint="Compare how dispersed the matter is before and after the process: the phase of each substance, any ions in solution, and the amount of gas on each side." >}}
+{{< selfcheck question="Predict the sign of the entropy change for the following process: $\ce{CaCO3(s) -> CaO(s) + CO2(g)}$. Give the reason for your answer." hint="Compare how dispersed the matter is before and after the process: the phase of each substance, any ions in solution, and the amount of gas on each side." >}}
 Positive; There is a net increase in the amount of gaseous species.
 ===CHECKS===
 positive
@@ -204,9 +206,9 @@ there is a net increase in the amount of gaseous species
 
 ## Key equations
 
-- $\Delta S = \frac{q_\text{rev}}{T}$
+- $$\Delta S = \frac{q_\text{rev}}{T}$$
 - $S = k \ln W$
-- $\Delta S = k \ln \frac{W_\text{f}}{W_\text{i}}$
+- $$\Delta S = k \ln \frac{W_\text{f}}{W_\text{i}}$$
 
 ## Key terms
 
@@ -241,14 +243,14 @@ there is a net increase in the amount of gaseous species
 >}}
 
 {{< fillin
-  question="Consider a system similar to the one in the figure of the sixteen microstates of four particles in two boxes above, except that it contains six particles instead of four. What is the probability of having all the particles in only one of the two boxes in the case? Enter the probability for the six-particle system as a fraction or a decimal."
+  question="Consider a system similar to the one in the figure of the sixteen microstates of four particles in two boxes above, except that it contains six particles instead of four. What is the probability of having all the particles in only one of the two boxes in this case? Enter the exact probability for the six-particle system as a fraction or a decimal, without rounding."
   answer="0.03125"
   answerForm="decimal-or-fraction"
   answerDisplay="$\frac{1}{32}$"
   hint="Find the number of microstates for six particles in two boxes from the general expression for $N$ particles in $n$ boxes, then count the microstates with every particle in one box."
 >}}
 
-{{< selfcheck question="Consider a system similar to the one in the figure of the sixteen microstates of four particles in two boxes above, except that it contains six particles instead of four. What is the probability of having all the particles in only one of the two boxes in the case? Compare this with the similar probability for the system of four particles that we have derived to be equal to $\frac{1}{8}$. What does this comparison tell us about even larger systems?" hint="Find the number of microstates for six particles in two boxes from the general expression for $N$ particles in $n$ boxes, then count the microstates with every particle in one box." >}}
+{{< selfcheck question="Consider a system similar to the one in the figure of the sixteen microstates of four particles in two boxes above, except that it contains six particles instead of four. What is the probability of having all the particles in only one of the two boxes in this case? Compare this with the similar probability for the system of four particles that we have derived to be equal to $\frac{1}{8}$. What does this comparison tell us about even larger systems?" hint="Find the number of microstates for six particles in two boxes from the general expression for $N$ particles in $n$ boxes, then count the microstates with every particle in one box." >}}
 The probability for all the particles to be on one side is $\frac{1}{32}$. This probability is noticeably lower than the $\frac{1}{8}$ result for the four-particle system. The conclusion we can make is that the probability for all the particles to stay in only one part of the system will decrease rapidly as the number of particles increases, and, for instance, the probability for all molecules of gas to gather in only one side of a room at room temperature and pressure is negligible since the number of gas molecules in the room is very large.
 ===CHECKS===
 this probability is noticeably lower than the 1/8 result for the four-particle system
@@ -274,7 +276,7 @@ at room temperature, I₂ is a solid, Br₂ is a liquid, and Cl₂ is a gas
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Indicate which substance in the following pair has the higher entropy value and explain your choice: C₂H₅OH(*l*) or C₃H₇OH(*l*)."
+  question="Indicate which substance in the following pair has the higher entropy value: C₂H₅OH(*l*) or C₃H₇OH(*l*)."
   answer="C₃H₇OH(*l*)"
   hint="Weigh the factors that affect entropy in the subsection on predicting its sign — the physical state and the size and complexity of the particles — and ask whether entropy depends on how much substance there is."
 >}}
@@ -282,7 +284,7 @@ C₂H₅OH(*l*)
 C₃H₇OH(*l*)
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Indicate which substance in the following pair has the higher entropy value and explain your choice: C₂H₅OH(*l*) or C₃H₇OH(*l*)." hint="Weigh the factors that affect entropy in the subsection on predicting its sign — the physical state and the size and complexity of the particles — and ask whether entropy depends on how much substance there is." >}}
+{{< selfcheck question="Indicate which substance in the following pair has the higher entropy value: C₂H₅OH(*l*) or C₃H₇OH(*l*). Give the reason for your answer." hint="Weigh the factors that affect entropy in the subsection on predicting its sign — the physical state and the size and complexity of the particles — and ask whether entropy depends on how much substance there is." >}}
 C₃H₇OH(*l*) as it is a larger molecule (more complex and more massive), and so more microstates describing its motions are available at any given temperature.
 ===CHECKS===
 C₃H₇OH(l)
@@ -291,7 +293,7 @@ more microstates describing its motions are available at any given temperature
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Indicate which substance in the following pair has the higher entropy value and explain your choice: C₂H₅OH(*l*) or C₂H₅OH(*g*)."
+  question="Indicate which substance in the following pair has the higher entropy value: C₂H₅OH(*l*) or C₂H₅OH(*g*)."
   answer="C₂H₅OH(*g*)"
   hint="Weigh the factors that affect entropy in the subsection on predicting its sign — the physical state and the size and complexity of the particles — and ask whether entropy depends on how much substance there is."
 >}}
@@ -299,7 +301,7 @@ C₂H₅OH(*l*)
 C₂H₅OH(*g*)
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Indicate which substance in the following pair has the higher entropy value and explain your choice: C₂H₅OH(*l*) or C₂H₅OH(*g*)." hint="Weigh the factors that affect entropy in the subsection on predicting its sign — the physical state and the size and complexity of the particles — and ask whether entropy depends on how much substance there is." >}}
+{{< selfcheck question="Indicate which substance in the following pair has the higher entropy value: C₂H₅OH(*l*) or C₂H₅OH(*g*). Give the reason for your answer." hint="Weigh the factors that affect entropy in the subsection on predicting its sign — the physical state and the size and complexity of the particles — and ask whether entropy depends on how much substance there is." >}}
 C₂H₅OH(*g*) as it is in the gaseous state.
 ===CHECKS===
 C₂H₅OH(g)
@@ -307,7 +309,7 @@ it is in the gaseous state
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Indicate which substance in the following pair has the higher entropy value and explain your choice: 2H(*g*) or H(*g*)."
+  question="Indicate which substance in the following pair has the higher entropy value: 2H(*g*) or H(*g*)."
   answer="2H(*g*)"
   hint="Weigh the factors that affect entropy in the subsection on predicting its sign — the physical state and the size and complexity of the particles — and ask whether entropy depends on how much substance there is."
 >}}
@@ -315,7 +317,7 @@ it is in the gaseous state
 H(*g*)
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Indicate which substance in the following pair has the higher entropy value and explain your choice: 2H(*g*) or H(*g*)." hint="Weigh the factors that affect entropy in the subsection on predicting its sign — the physical state and the size and complexity of the particles — and ask whether entropy depends on how much substance there is." >}}
+{{< selfcheck question="Indicate which substance in the following pair has the higher entropy value: 2H(*g*) or H(*g*). Give the reason for your answer." hint="Weigh the factors that affect entropy in the subsection on predicting its sign — the physical state and the size and complexity of the particles — and ask whether entropy depends on how much substance there is." >}}
 2H(*g*), since entropy is an extensive property, and so two H atoms (or two moles of H atoms) possess twice as much entropy as one atom (or one mole of atoms).
 ===CHECKS===
 2H(g)
@@ -324,7 +326,7 @@ two H atoms (or two moles of H atoms) possess twice as much entropy as one atom 
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Predict the sign of the entropy change for the following process and give a reason for your prediction: $\ce{Na+(aq) + Cl-(aq) -> NaCl(s)}$. Is the entropy change positive or negative?"
+  question="Predict the sign of the entropy change for the following process: $\ce{Na+(aq) + Cl-(aq) -> NaCl(s)}$. Is the entropy change positive or negative?"
   answer="negative"
   hint="Compare how dispersed the matter is in the reactants and in the products: the phase of each substance, any ions in solution, and the amount of gas on each side."
 >}}
@@ -332,7 +334,7 @@ positive
 negative
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Predict the sign of the entropy change for the following process and give a reason for your prediction: $\ce{Na+(aq) + Cl-(aq) -> NaCl(s)}$." hint="Compare how dispersed the matter is in the reactants and in the products: the phase of each substance, any ions in solution, and the amount of gas on each side." >}}
+{{< selfcheck question="Predict the sign of the entropy change for the following process: $\ce{Na+(aq) + Cl-(aq) -> NaCl(s)}$. Give the reason for your answer." hint="Compare how dispersed the matter is in the reactants and in the products: the phase of each substance, any ions in solution, and the amount of gas on each side." >}}
 Negative. The relatively ordered solid precipitating decreases the number of mobile ions in solution.
 ===CHECKS===
 negative
@@ -340,7 +342,7 @@ the relatively ordered solid precipitating decreases the number of mobile ions i
 {{< /selfcheck >}}
 
 {{< multiplechoice
-  question="Predict the sign of the entropy change for the following process and give a reason for your prediction: $\ce{2Fe(s) + 3/2O2(g) -> Fe2O3(s)}$. Is the entropy change positive or negative?"
+  question="Predict the sign of the entropy change for the following process: $\ce{2Fe(s) + 3/2O2(g) -> Fe2O3(s)}$. Is the entropy change positive or negative?"
   answer="negative"
   hint="Compare how dispersed the matter is in the reactants and in the products: the phase of each substance, any ions in solution, and the amount of gas on each side."
 >}}
@@ -348,7 +350,7 @@ positive
 negative
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Predict the sign of the entropy change for the following process and give a reason for your prediction: $\ce{2Fe(s) + 3/2O2(g) -> Fe2O3(s)}$." hint="Compare how dispersed the matter is in the reactants and in the products: the phase of each substance, any ions in solution, and the amount of gas on each side." >}}
+{{< selfcheck question="Predict the sign of the entropy change for the following process: $\ce{2Fe(s) + 3/2O2(g) -> Fe2O3(s)}$. Give the reason for your answer." hint="Compare how dispersed the matter is in the reactants and in the products: the phase of each substance, any ions in solution, and the amount of gas on each side." >}}
 Negative. There is a net loss of one and a half moles of gas from reactants to products.
 ===CHECKS===
 negative
@@ -358,7 +360,7 @@ there is a net loss of one and a half moles of gas from reactants to products
 *Source note:* the equation in the question above and the amount of gas in its model answer differ from the source’s print.
 
 {{< multiplechoice
-  question="Predict the sign of the entropy change for the following process and give a reason for your prediction: $\ce{2C6H14(l) + 19O2(g) -> 14H2O(g) + 12CO2(g)}$. Is the entropy change positive or negative?"
+  question="Predict the sign of the entropy change for the following process: $\ce{2C6H14(l) + 19O2(g) -> 14H2O(g) + 12CO2(g)}$. Is the entropy change positive or negative?"
   answer="positive"
   hint="Compare how dispersed the matter is in the reactants and in the products: the phase of each substance, any ions in solution, and the amount of gas on each side."
 >}}
@@ -366,7 +368,7 @@ positive
 negative
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Predict the sign of the entropy change for the following process and give a reason for your prediction: $\ce{2C6H14(l) + 19O2(g) -> 14H2O(g) + 12CO2(g)}$." hint="Compare how dispersed the matter is in the reactants and in the products: the phase of each substance, any ions in solution, and the amount of gas on each side." >}}
+{{< selfcheck question="Predict the sign of the entropy change for the following process: $\ce{2C6H14(l) + 19O2(g) -> 14H2O(g) + 12CO2(g)}$. Give the reason for your answer." hint="Compare how dispersed the matter is in the reactants and in the products: the phase of each substance, any ions in solution, and the amount of gas on each side." >}}
 Positive. There is a net increase of seven moles of gas from reactants to products.
 ===CHECKS===
 positive
@@ -374,7 +376,7 @@ there is a net increase of seven moles of gas from reactants to products
 {{< /selfcheck >}}
 
 {{< textin
-  question="Write the balanced chemical equation for the combustion of benzene, C₆H₆(*l*), to give carbon dioxide and water vapor. Enter the balanced equation."
+  question="Write the balanced chemical equation for the combustion of benzene, C₆H₆(*l*), to give carbon dioxide and water vapor. Enter the balanced equation with the smallest whole-number coefficients."
   answer="2C₆H₆(l) + 15O₂(g) ⟶ 6H₂O(g) + 12CO₂(g)"
   answerForm="equation"
   hint="Balance carbon and hydrogen first, then oxygen."
@@ -391,4 +393,4 @@ negative
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 16.2: Entropy](https://openstax.org/books/chemistry-2e/pages/16-2-entropy) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the source’s reactions typeset as chemical equations and its equations as KaTeX math, and the solution line of the first worked example broken into aligned rows to fit the column; cross-references to the figures written as “the figure below” or “shown in the figure below”, the reference to the gas-expansion figure of Section 16.1 written out in words, and the reference to the second worked example by its number written as “the example below”; each reference to another section of this book linked to that section’s page; the portraits caption’s spelling of Carnot’s first name made the one this section’s text uses, with a Source note; every figure re-encoded as WebP and marked as a photo or a diagram, its alt text written from the artwork, with extended descriptions for the microstates figure and the pair of graphs, and the image in the first worked example shown without a caption, as the source prints none; the two worked examples set as prose, each followed by its Check Your Learning as interactive items, the printed answers serving as their keys rather than appearing as text — one fill-in, with a sentence added after its stem naming the quantity to enter, and four multiple-choice items, each followed by a self-check carrying the source’s reason, the lead-in restated in the singular for its one process, its two sentences joined into one, and the question “Is the entropy change positive or negative?” added after each multiple-choice stem; the three key equations listed as inline math; the 7 end-of-section exercises the source keys adapted into the interactive Practice block as 19 items (3 fill-ins, 7 multiple-choice items, 8 self-checks, and 1 equation text-recall item), one item per lettered part, with a sentence added after each fill-in stem saying what to enter, and each choice of the two three-part exercises followed by a self-check carrying the source’s reason; the references to the microstates and heat-flow figures in the stems written as describing phrases; the lead-in of each lettered part restated in the singular for its one part, its two sentences joined into one (“Indicate which substance in the following pair has the higher entropy value and explain your choice”, “Predict the sign of the entropy change for the following process and give a reason for your prediction”), each sign choice closing with the question “Is the entropy change positive or negative?”; the six-particle probability exercise asked first as a fill-in for its first question, then as a self-check carrying the whole exercise; the benzene exercise asked as an equation text-recall item for its first sentence, with a sentence added saying what to enter, then as a multiple-choice item for the sign, the equation keyed in whole-number coefficients where the source’s answer writes a decimal coefficient; the second worked example prints the combustion of benzene that the benzene exercise’s equation item asks for, which remains as the source asks it; the iron part’s equation printed with the formula of iron(III) oxide and its model answer’s amount of gas made to match that equation, with a Source note, where the source’s equation does not balance; the stem of the heat-flow exercise on particles A and B given a parenthesis saying which initial state the source’s answer counts; the 7 exercises the source prints no answer for are omitted; two statements corrected, each with a Source note: the paragraph on the most probable arrangement of four particles in two boxes, which the source describes as one of the six microstates of the even distribution rather than as that distribution, and the sentence on dissolution, with the matching Summary sentence, which the source states without “usually”, against the standard entropies of Appendix G, the reference to Appendix G linked to its page in this book; and two text-recall items added to the first objective’s group, which no keyed exercise reaches, to bring it to the practice floor: a cloze on the body sentence that follows the portraits figure and a cloze on the body sentence that defines a reversible process.</small>
+<small>This section is adapted from [Chemistry 2e, Section 16.2: Entropy](https://openstax.org/books/chemistry-2e/pages/16-2-entropy) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the source’s reactions typeset as chemical equations and its equations as KaTeX math, and the solution line of the first worked example broken into aligned rows to fit the column; cross-references to the figures written as “the figure below” or “shown in the figure below”, the reference to the gas-expansion figure of Section 16.1 written out in words, and the reference to the second worked example by its number written as “the example below”; each reference to another section of this book linked to that section’s page; the portraits caption’s spelling of Carnot’s first name made the one this section’s text uses, with a Source note; every figure re-encoded as WebP and marked as a photo or a diagram, its alt text written from the artwork, with extended descriptions for the microstates figure and the pair of graphs, and the image in the first worked example given a margin and shown without a caption, as the source prints none; the two worked examples set as prose, each followed by its Check Your Learning as interactive items, the printed answers serving as their keys rather than appearing as text — one fill-in, with a sentence added after its stem naming the quantity to enter, and four multiple-choice items, each followed by a self-check carrying the source’s reason, the lead-in restated in the singular for its one process, and the question “Is the entropy change positive or negative?” added after each multiple-choice stem, and the source’s request for a reason carried by the sentence “Give the reason for your answer.” at the end of each self-check; the three key equations listed as math; the 7 end-of-section exercises the source keys adapted into the interactive Practice block as 19 items (3 fill-ins, 7 multiple-choice items, 8 self-checks, and 1 equation text-recall item), one item per lettered part, with a sentence added after each fill-in stem saying what to enter, and each choice of the two three-part exercises followed by a self-check carrying the source’s reason; the references to the microstates and heat-flow figures in the stems written as describing phrases; the lead-in of each lettered part restated in the singular for its one part, its request for an explanation or a reason carried by the sentence “Give the reason for your answer.” at the end of each self-check, and each sign choice closing with the question “Is the entropy change positive or negative?”; the six-particle probability exercise asked first as a fill-in for its first question, its added sentence asking for the exact value, then as a self-check carrying the whole exercise; the benzene exercise asked as an equation text-recall item for its first sentence, with a sentence added saying what to enter and in what coefficients, then as a multiple-choice item for the sign, the equation keyed in whole-number coefficients where the source’s answer writes a decimal coefficient; the second worked example prints the combustion of benzene that the benzene exercise’s equation item asks for, which remains as the source asks it; the iron part’s equation printed with the formula of iron(III) oxide and its model answer’s amount of gas made to match that equation, with a Source note, where the source’s equation does not balance; the stem of the heat-flow exercise on particles A and B given a parenthesis saying which initial state the source’s answer counts; the 7 exercises the source prints no answer for are omitted; small wording corrections: “distributions” for “distribution” after “the other two”, “and initially has” for “, which initially has” in the sentence on the cold object, a comma for the “and” before “as represented” in the caption of the heat-flow figure, “this” added before “interactive simulator”, “affect” for “affects” in the sentence on types of particles, and “in this case” for “in the case” in the six-particle exercise; three statements corrected, each with a Source note: the paragraph on the most probable arrangement of four particles in two boxes, which the source describes as one of the six microstates of the even distribution rather than as that distribution, the two sentences on order and disorder, which give to microstates the entropy that belongs to distributions, and the sentence on dissolution, with the matching Summary sentence, which the source states without “usually”, against the standard entropies of Appendix G, the reference to Appendix G linked to its page in this book; and two text-recall items added to the first objective’s group, which no keyed exercise reaches, to bring it to the practice floor: a cloze on the body sentence that follows the portraits figure and a cloze on the body sentence that defines a reversible process.</small>

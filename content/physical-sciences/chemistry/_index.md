@@ -27,11 +27,12 @@ electrochemistry — and closes with the chemistry of the elements, organic
 chemistry, and nuclear chemistry.
 
 {{< callout type="info" >}}
-  **Prerequisites:** Intermediate Algebra. The book solves linear and
-  quadratic equations, rearranges formulas, and works with exponents,
-  scientific notation, and logarithms from the first chapters on. No earlier
-  chemistry course is assumed: every term is defined where it is introduced,
-  and each section ends with its own summary and key terms.
+  **Prerequisites:** Intermediate Algebra. The book rearranges
+  formulas and works with exponents and scientific notation from the first
+  chapters on, and uses logarithms and the quadratic formula in the later
+  ones. No earlier chemistry course is assumed: every term is defined where it
+  is introduced, and each section ends with its own summary, and with key
+  terms where it introduces any.
 {{< /callout >}}
 
 ## Chapters
@@ -80,12 +81,12 @@ chemistry, and nuclear chemistry.
 - **Electrochemistry** — redox chemistry, galvanic cells, electrode
   and cell potentials, potential, free energy, and equilibrium,
   batteries and fuel cells, corrosion, and electrolysis.
-- **Representative Metals, Metalloids, and Nonmetals** — periodicity, the
-  occurrence and preparation of the representative metals, and the
-  structure and general properties of the metalloids and of the nonmetals,
-  and the occurrence, preparation, and compounds of hydrogen and properties
-  of carbonates, of nitrogen, of phosphorus, of sulfur, of the halogens,
-  and of the noble gases, and the compounds of oxygen.
+- **Representative Metals, Metalloids, and Nonmetals** — periodicity; the
+  occurrence and preparation of the representative metals; the structure and
+  general properties of the metalloids and of the nonmetals; the preparation
+  and compounds of hydrogen and of oxygen; and the preparation and properties
+  of carbonates, nitrogen, phosphorus, sulfur, the halogens, and the noble
+  gases.
 - **Transition Metals and Coordination Chemistry** — the transition metals
   and their compounds, coordination chemistry, and the spectroscopic and
   magnetic properties of coordination compounds.

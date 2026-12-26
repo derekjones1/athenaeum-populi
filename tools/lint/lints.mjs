@@ -4426,7 +4426,13 @@ export function lintHugo(src, filename = '', options = {}) {
   // link check saw them (November 10, 2026). A destination with a subscript
   // digit in it is never a URL.
   for (const m of mediaSrc.matchAll(/(?<!\\)\[[^\]\n]*\]\(([^)\s]*[₀-₉][^)\s]*)\)/g)) {
-    err(m.index, `Markdown reads ${JSON.stringify(m[0])} as a link to ${JSON.stringify(m[1])} — escape the complex's brackets: \\[…\\](…)`);
+    err(m.index, `Markdown reads ${JSON.stringify(m[0])} as a link to ${JSON.stringify(m[1])} — set the formula in \\ce: $\\ce{[Co(en)3](ClO4)3}$`);
+  }
+  // Escaped, the brackets are KaTeX's display delimiters: Appendix G's
+  // twenty-one complexes ran together as centred italics (the Chemistry
+  // review of December 24, 2026, #821).
+  for (const m of mediaSrc.matchAll(/(?<!\\)\\\[[^\n$]*?\\\]/g)) {
+    err(m.index, `${JSON.stringify(m[0])} is a display-math delimiter pair, not brackets: the page sets it as a centred formula — set a complex in \\ce: $\\ce{[Co(NH3)6]Cl2}$`);
   }
 
   // ---- attribution footer: present and real --------------------------------

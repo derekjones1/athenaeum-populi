@@ -104,11 +104,11 @@ A common experimental approach to the determination of rate laws is the **method
 
 **Example.** *Determining a Rate Law from Initial Rates.* Ozone in the upper atmosphere is depleted when it reacts with nitrogen oxides. The rates of the reactions of nitrogen oxides with ozone are important factors in deciding how significant these reactions are in the formation of the ozone hole over Antarctica (shown in the figure below). One such reaction is the combination of nitric oxide, NO, with ozone, O₃:
 
+$$\ce{NO(g) + O3(g) -> NO2(g) + O2(g)}$$
+
 {{< mediafigure src="chemistry/CNX_Chem_12_03_OzoneHole" kind="diagram" eager="true" alt="A false-color map of the globe seen from above the South Pole, crossed by grid lines that meet at the pole and by circles. A blue-violet region about half the globe’s width covers Antarctica, which shows in a lighter violet, and the ocean around it. A narrow cyan band rings it, then green, which fills most of the upper half. In the lower half, bands of yellow, orange, and red lie beyond the green, deepest red at the left and at the bottom. A scale at the lower right, Total Ozone (Dobson units), runs from 0 to 700: black, violet, blue, cyan, green, yellow, orange, red, magenta, white." >}}
 A contour map showing stratospheric ozone concentration and the “ozone hole” that occurs over Antarctica during its spring months. (credit: modification of work by NASA)
 {{< /mediafigure >}}
-
-$$\ce{NO(g) + O3(g) -> NO2(g) + O2(g)}$$
 
 This reaction has been studied in the laboratory, and the following rate data were determined at 25 °C.
 
@@ -128,9 +128,9 @@ $$\text{rate} = k[\ce{NO}]^m[\ce{O3}]^n$$
 
 Determine the values of $m$, $n$, and $k$ from the experimental data using the following three-part process:
 
-1. *Determine the value of* $m$ *from the data in which [NO] varies and [O₃] is constant.* In the last three experiments, [NO] varies while [O₃] remains constant. When [NO] doubles from trial 3 to 4, the rate doubles, and when [NO] triples from trial 3 to 5, the rate also triples. Thus, the rate is also directly proportional to [NO], and $m$ in the rate law is equal to 1.
+1. *Determine the value of* $m$ *from the data in which [NO] varies and [O₃] is constant.* In the last three experiments, [NO] varies while [O₃] remains constant. When [NO] doubles from trial 3 to 4, the rate doubles, and when [NO] triples from trial 3 to 5, the rate also triples. Thus, the rate is directly proportional to [NO], and $m$ in the rate law is equal to 1.
 
-2. *Determine the value of* $n$ *from data in which [O₃] varies and [NO] is constant.* In the first three experiments, [NO] is constant and [O₃] varies. The reaction rate changes in direct proportion to the change in [O₃]. When [O₃] doubles from trial 1 to 2, the rate doubles; when [O₃] triples from trial 1 to 3, the rate also triples. Thus, the rate is directly proportional to [O₃], and $n$ is equal to 1. The rate law is thus:
+2. *Determine the value of* $n$ *from data in which [O₃] varies and [NO] is constant.* In the first three experiments, [NO] is constant and [O₃] varies. The reaction rate changes in direct proportion to the change in [O₃]. When [O₃] doubles from trial 1 to 2, the rate doubles; when [O₃] triples from trial 1 to 3, the rate also triples. Thus, the rate is also directly proportional to [O₃], and $n$ is equal to 1. The rate law is thus:
 
    $$\text{rate} = k[\ce{NO}]^1[\ce{O3}]^1 = k[\ce{NO}][\ce{O3}]$$
 
@@ -146,6 +146,8 @@ Determine the values of $m$, $n$, and $k$ from the experimental data using the f
 
 *Source note:* the rate constant these data give is about twice the value recommended for this reaction at 25 °C, $1.8 \times 10^{-14}$ cm³/molecule/s, which is $1.1 \times 10^{7}$ L/mol/s ([Atkinson and others, *Atmospheric Chemistry and Physics*, 2004](https://doi.org/10.5194/acp-4-1461-2004)).
 
+Use this table for the next two questions.
+
 | Trial | [CH₃CHO] (mol/L) | $-\frac{\Delta[\ce{CH3CHO}]}{\Delta t}$ (mol/L/s) |
 |---|---|---|
 | 1 | $1.75 \times 10^{-3}$ | $2.06 \times 10^{-11}$ |
@@ -153,7 +155,7 @@ Determine the values of $m$, $n$, and $k$ from the experimental data using the f
 | 3 | $7.00 \times 10^{-3}$ | $3.30 \times 10^{-10}$ |
 
 {{< textin
-  question="Acetaldehyde decomposes when heated to yield methane and carbon monoxide according to the equation: CH₃CHO(*g*) ⟶ CH₄(*g*) + CO(*g*). Determine the rate law and the rate constant for the reaction from the following experimental data, shown in the table above."
+  question="Acetaldehyde decomposes when heated to yield methane and carbon monoxide according to the equation: CH₃CHO(*g*) ⟶ CH₄(*g*) + CO(*g*). Determine the rate law and the rate constant for the reaction from the following experimental data, shown in the table above. Enter the rate law."
   answer="rate = k[CH₃CHO]²"
   answerForm="rate-law"
   hint="Compare the rates of two trials and how the concentration changes between them, as the solution above does for nitric oxide and ozone."
@@ -240,6 +242,8 @@ As in the example “Determining a Rate Law from Initial Rates” above, approac
    \end{aligned}
    $$
 
+Use this table for the next four questions.
+
 | Trial | [OCl⁻] (mol/L) | [I⁻] (mol/L) | Initial Rate (mol/L/s) |
 |---|---|---|---|
 | 1 | 0.0040 | 0.0020 | 0.00184 |
@@ -247,7 +251,7 @@ As in the example “Determining a Rate Law from Initial Rates” above, approac
 | 3 | 0.0020 | 0.0020 | 0.00046 |
 
 {{< textin
-  question="Use the provided initial rate data, shown in the table above, to derive the rate law for the reaction whose equation is: OCl⁻(*aq*) + I⁻(*aq*) ⟶ OI⁻(*aq*) + Cl⁻(*aq*). Determine the rate law expression and the value of the rate constant k with appropriate units for this reaction."
+  question="Use the provided initial rate data, shown in the table above, to derive the rate law for the reaction whose equation is: OCl⁻(*aq*) + I⁻(*aq*) ⟶ OI⁻(*aq*) + Cl⁻(*aq*). Determine the rate law expression and the value of the rate constant *k* with appropriate units for this reaction. Enter the rate law."
   answer="rate = k[OCl⁻]²[I⁻]"
   answerForm="rate-law"
   hint="Compare two trials in which only one concentration changes, as the solution above does."
@@ -407,7 +411,7 @@ the rate is not affected
 >}}
 
 {{< fillin
-  question="The rate constant for the first-order decomposition at 45 °C of dinitrogen pentoxide, N₂O₅, dissolved in chloroform, CHCl₃, is $6.2 \times 10^{-4}$ $\text{min}^{-1}$. $\ce{2N2O5 -> 4NO2 + O2}$. What is the rate of the reaction when [N₂O₅] = 0.40 *M*? Enter the rate in mol/L/min."
+  question="The rate constant for the first-order decomposition at 45 °C of dinitrogen pentoxide, N₂O₅, dissolved in chloroform, CHCl₃, is $6.2 \times 10^{-4}$ $\text{min}^{-1}$. The reaction is $\ce{2N2O5 -> 4NO2 + O2}$. What is the rate of the reaction when [N₂O₅] = 0.40 *M*? Enter the rate in mol/L/min."
   answer="2.5\times10^{-4}"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$2.5 \times 10^{-4}\ \text{mol/L/min}$"
@@ -416,12 +420,14 @@ the rate is not affected
 
 ### Use rate and concentration data to identify reaction orders and derive rate laws
 
+Use this table for the next three questions.
+
 | [C₂H₅OH] (*M*) | $4.4 \times 10^{-2}$ | $3.3 \times 10^{-2}$ | $2.2 \times 10^{-2}$ |
 |---|---|---|---|
 | Rate (mol/L/h) | $2.0 \times 10^{-2}$ | $2.0 \times 10^{-2}$ | $2.0 \times 10^{-2}$ |
 
 {{< textin
-  question="Alcohol is removed from the bloodstream by a series of metabolic reactions. The first reaction produces acetaldehyde; then other products are formed. The following data have been determined for the rate at which alcohol is removed from the blood of an average male, although individual rates can vary by 25–30%. Women metabolize alcohol a little more slowly than men: see the table above. Determine the rate law, the rate constant, and the overall order for this reaction."
+  question="Alcohol is removed from the bloodstream by a series of metabolic reactions. The first reaction produces acetaldehyde; then other products are formed. The following data have been determined for the rate at which alcohol is removed from the blood of an average male, although individual rates can vary by 25–30%. Women metabolize alcohol a little more slowly than men: see the table above. Determine the rate law, the rate constant, and the overall order for this reaction. Enter the rate law."
   answer="rate = k"
   answerForm="rate-law"
   hint="Compare how the rate changes from one column of the table to the next with how the concentration changes, as the method of initial rates does."
@@ -444,12 +450,14 @@ the rate is not affected
 
 *Source note:* the rate of removal in this exercise’s table is several times the rates measured in people, which range from 10 to 35 mg of alcohol per 100 mL of blood per hour, and blood alcohol is measured to fall slightly faster in women than in men, not more slowly ([Jones, *Forensic Science International*, 2010](https://doi.org/10.1016/j.forsciint.2010.02.021)). The answers graded here follow the stem as printed.
 
+Use this table for the next three questions.
+
 | [NOCl] (*M*) | 0.10 | 0.20 | 0.30 |
 |---|---|---|---|
 | Rate (mol/L/h) | $8.0 \times 10^{-10}$ | $3.2 \times 10^{-9}$ | $7.2 \times 10^{-9}$ |
 
 {{< textin
-  question="Nitrosyl chloride, NOCl, decomposes to NO and Cl₂. 2NOCl(*g*) ⟶ 2NO(*g*) + Cl₂(*g*). Determine the rate law, the rate constant, and the overall order for this reaction from the following data, shown in the table above."
+  question="Nitrosyl chloride, NOCl, decomposes to NO and Cl₂. 2NOCl(*g*) ⟶ 2NO(*g*) + Cl₂(*g*). Determine the rate law, the rate constant, and the overall order for this reaction from the following data, shown in the table above. Enter the rate law."
   answer="rate = k[NOCl]²"
   answerForm="rate-law"
   hint="Compare how the rate changes from one column of the table to the next with how the concentration changes, as the method of initial rates does."
@@ -470,6 +478,8 @@ the rate is not affected
   hint="Compare how the rate changes from one column of the table to the next with how the concentration changes, as the method of initial rates does."
 >}}
 
+Use this table for the next four questions.
+
 | [NO] (mol/L) | [Cl₂] (mol/L) | Rate (mol/L/h) |
 |---|---|---|
 | 0.50 | 0.50 | 1.14 |
@@ -477,7 +487,7 @@ the rate is not affected
 | 1.00 | 1.00 | 9.12 |
 
 {{< textin
-  question="Nitrogen monoxide reacts with chlorine according to the equation: 2NO(*g*) + Cl₂(*g*) ⟶ 2NOCl(*g*). The following initial rates of reaction have been observed for certain reactant concentrations, shown in the table above. What is the rate law that describes the rate’s dependence on the concentrations of NO and Cl₂? What is the rate constant? What are the orders with respect to each reactant?"
+  question="Nitrogen monoxide reacts with chlorine according to the equation: 2NO(*g*) + Cl₂(*g*) ⟶ 2NOCl(*g*). The following initial rates of reaction have been observed for certain reactant concentrations, shown in the table above. What is the rate law that describes the rate’s dependence on the concentrations of NO and Cl₂? What is the rate constant? What are the orders with respect to each reactant? Enter the rate law."
   answer="rate = k[NO]²[Cl₂]"
   answerForm="rate-law"
   hint="Compare two rows of the table in which only one concentration changes, as the method of initial rates does."
@@ -505,6 +515,8 @@ the rate is not affected
   hint="Compare two rows of the table in which only one concentration changes, as the method of initial rates does."
 >}}
 
+Use this table for the next three questions.
+
 | [A] (*M*) | 0.230 | 0.356 | 0.557 |
 |---|---|---|---|
 | Rate (mol/L/s) | $4.17 \times 10^{-4}$ | $9.99 \times 10^{-4}$ | $2.44 \times 10^{-3}$ |
@@ -517,7 +529,7 @@ the rate is not affected
 >}}
 
 {{< textin
-  question="For the reaction A ⟶ B + C, the following data, shown in the table above, were obtained at 30 °C: What is the order of the reaction with respect to [A], and what is the rate law?"
+  question="For the reaction A ⟶ B + C, the following data, shown in the table above, were obtained at 30 °C: What is the order of the reaction with respect to [A], and what is the rate law? Enter the rate law."
   answer="rate = k[A]²"
   answerForm="rate-law"
   hint="Compare how the rate changes between two columns of the table with how the concentration changes, using logarithms as the example “Determining Rate Laws from Initial Rates” does."
@@ -531,6 +543,8 @@ the rate is not affected
   hint="Solve the rate law you found for k with the data of any one column of the table; any one column gives the constant."
 >}}
 
+Use this table for the next two questions.
+
 | | 1 | 2 | 3 |
 |---|---|---|---|
 | $[\ce{I-}]_\text{initial}$ (*M*) | 0.10 | 0.20 | 0.30 |
@@ -538,7 +552,7 @@ the rate is not affected
 | Rate (mol/L/s) | $3.05 \times 10^{-4}$ | $6.20 \times 10^{-4}$ | $1.83 \times 10^{-4}$ |
 
 {{< textin
-  question="The following data, shown in the table above, have been determined for the reaction: I⁻ + OCl⁻ ⟶ IO⁻ + Cl⁻. Determine the rate law and the rate constant for this reaction."
+  question="The following data, shown in the table above, have been determined for the reaction: I⁻ + OCl⁻ ⟶ IO⁻ + Cl⁻. Determine the rate law and the rate constant for this reaction. Enter the rate law."
   answer="rate = k[I⁻][OCl⁻]"
   answerForm="rate-law"
   hint="Compare two columns of the table in which only one concentration changes, then use that order to read the other concentration’s order from a third column."
@@ -554,4 +568,4 @@ the rate is not affected
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 12.3: Rate Laws](https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the ozone-hole map re-encoded as WebP, marked as a diagram, and its alt text written from the image (among other differences, the source alt spells the scale’s unit “Dobsone units”, where the image prints “Dobson units”); the reference to the numbered figure replaced by “(shown in the figure below)”, and the references to numbered examples and to the numbered table by their titles and describing phrases; the reference to the previous module named as Section 12.2 and linked to its page, and the reference to a later chapter section on reaction mechanisms followed by the section meant, Section 12.6 Reaction Mechanisms, linked to its page; the source’s equations typeset as KaTeX math and its reactions as chemical equations, the longer reaction of a stem split after its arrow, and unit cancellation set with a diagonal strike; the trial numbers after “rate” in the ratios of the example “Determining Rate Laws from Initial Rates” and of its Check Your Learning answer set as subscripts, as the source sets the subscripts x and y; in that example, the fraction after “Cancelation gives” printed with the trailing zeros the line above it prints; the word “increases” dropped from “the rate increases also triples” in the example “Determining a Rate Law from Initial Rates”; the third reaction in the list of rate laws in the Reaction Order and Rate Constant Units subsection, the decomposition of N₂O₅, which the source prints unbalanced in nitrogen and oxygen, printed balanced, with a Source note; a Source note added after that list saying what its examples do and do not show, the source’s words kept; a Source note added after the result of the example “Determining a Rate Law from Initial Rates” comparing its rate constant with the value recommended for the reaction, the data kept; a Source note added after the hypochlorite and iodide Check Your Learning saying that its data do not give the reaction’s measured rate law, the stem and keys kept; rate constant units written with slashes in running text, table headings and cells, closing sentences, and answer displays, where the source writes them with negative exponents, the general unit of the table of rate constant units keeping its exponents and display math keeping the source’s form; the worked examples set as prose, each followed by its Check Your Learning as interactive items, the printed answers serving as their keys rather than appearing as text: the two Check Your Learning items of the example “Writing Rate Laws from Reaction Orders” as 3 fill-ins each, one per order, each with a sentence added after the stem naming the order it asks; the acetaldehyde Check Your Learning as a rate-law text-recall item and a fill-in for the rate constant; and the hypochlorite and iodide Check Your Learning as a rate-law text-recall item, a multiple-choice item for the unit of the rate constant whose options are the four units of the table of rate constant units, written as its cells are, with the question “What is the unit of the rate constant?” added after the stem, a fill-in for the rate constant, and a self-check carrying the source’s derivation as its model answer, with rubric checkpoints copied from it; every rate-constant fill-in that shares its stem with a rate law or an order closing with a sentence that names the units of concentration and time rather than the unit of the constant, which would give away the overall order; each data table of a Check Your Learning or an exercise placed once above its items, each stem naming its data with “shown in the table above”, set beside the words for the data, and the alcohol exercise’s “see the table above” after its colon; the key of the rate constant in the hypochlorite and iodide Check Your Learning, and the result its model answer prints, written to the number of significant figures its data give, which is not the number the source prints, with a Source note after the fill-in; the end-of-section exercises adapted into the interactive Practice block, with the 10 exercises the source keys carried as 22 items: 15 fill-ins — the orders of the two parts of the concentration-doubling exercise, the three rates of the rate-law exercises, each with a sentence added naming the unit, and the rate constants and orders of the five data exercises, each with a sentence added naming what it asks; 5 rate-law text-recall items, one for each data exercise; and 2 self-checks carrying the source solutions to the parts of the carbon monoxide and nitrogen dioxide exercise as model answers, with rubric checkpoints copied from them; the worked example on nitrogen monoxide and chlorine above the Practice block prints the rate law and the orders that the nitrogen monoxide and chlorine exercise asks, which remain as the source asks them; the list of rate laws in the Reaction Order and Rate Constant Units subsection prints the rate law that the acetaldehyde Check Your Learning’s text-recall item asks, which remains as the source asks it; and the step on units of the example “Determining Rate Laws from Initial Rates”, with the paragraph and the table of rate constant units, prints the unit that the hypochlorite and iodide Check Your Learning’s multiple-choice item asks, which remains as the source asks it; a Source note added after the alcohol exercise on how its data and its sentence on women compare with measured rates, the stem and keys kept; the lead-in of the concentration-doubling exercise restated in the singular for each part; in the reaction of A exercise, the order asked first, then the rate law, then the rate constant; the parenthetical estimate in grams that the source’s answer to the alcohol exercise adds not carried; and the 10 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 12.3: Rate Laws](https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the ozone-hole map re-encoded as WebP, marked as a diagram, and its alt text written from the image (among other differences, the source alt spells the scale’s unit “Dobsone units”, where the image prints “Dobson units”); the reference to the numbered figure replaced by “(shown in the figure below)”, and the references to numbered examples and to the numbered table by their titles and describing phrases; the reference to the previous module named as Section 12.2 and linked to its page, and the reference to a later chapter section on reaction mechanisms followed by the section meant, Section 12.6 Reaction Mechanisms, linked to its page; the source’s equations typeset as KaTeX math and its reactions as chemical equations, the longer reaction of a stem split after its arrow, and unit cancellation set with a diagonal strike; the trial numbers after “rate” in the ratios of the example “Determining Rate Laws from Initial Rates” and of its Check Your Learning answer set as subscripts, as the source sets the subscripts x and y; in that example, the fraction after “Cancelation gives” printed with the trailing zeros the line above it prints; the word “increases” dropped from “the rate increases also triples” in the example “Determining a Rate Law from Initial Rates”; the third reaction in the list of rate laws in the Reaction Order and Rate Constant Units subsection, the decomposition of N₂O₅, which the source prints unbalanced in nitrogen and oxygen, printed balanced, with a Source note; a Source note added after that list saying what its examples do and do not show, the source’s words kept; a Source note added after the result of the example “Determining a Rate Law from Initial Rates” comparing its rate constant with the value recommended for the reaction, the data kept; a Source note added after the hypochlorite and iodide Check Your Learning saying that its data do not give the reaction’s measured rate law, the stem and keys kept; rate constant units written with slashes in running text, table headings and cells, closing sentences, and answer displays, where the source writes them with negative exponents, the general unit of the table of rate constant units keeping its exponents and display math keeping the source’s form; the worked examples set as prose, each followed by its Check Your Learning as interactive items, the printed answers serving as their keys rather than appearing as text: the two Check Your Learning items of the example “Writing Rate Laws from Reaction Orders” as 3 fill-ins each, one per order, each with a sentence added after the stem naming the order it asks; the acetaldehyde Check Your Learning as a rate-law text-recall item and a fill-in for the rate constant; and the hypochlorite and iodide Check Your Learning as a rate-law text-recall item, a multiple-choice item for the unit of the rate constant whose options are the four units of the table of rate constant units, written as its cells are, with the question “What is the unit of the rate constant?” added after the stem, a fill-in for the rate constant, and a self-check carrying the source’s derivation as its model answer, with rubric checkpoints copied from it; every rate-constant fill-in that shares its stem with a rate law or an order closing with a sentence that names the units of concentration and time rather than the unit of the constant, which would give away the overall order; each data table of a Check Your Learning or an exercise placed once above its items, each stem naming its data with “shown in the table above”, set beside the words for the data, and the alcohol exercise’s “see the table above” after its colon; the key of the rate constant in the hypochlorite and iodide Check Your Learning, and the result its model answer prints, written to the number of significant figures its data give, which is not the number the source prints, with a Source note after the fill-in; the end-of-section exercises adapted into the interactive Practice block, with the 10 exercises the source keys carried as 22 items: 15 fill-ins — the orders of the two parts of the concentration-doubling exercise, the three rates of the rate-law exercises, each with a sentence added naming the unit, and the rate constants and orders of the five data exercises, each with a sentence added naming what it asks; 5 rate-law text-recall items, one for each data exercise; and 2 self-checks carrying the source solutions to the parts of the carbon monoxide and nitrogen dioxide exercise as model answers, with rubric checkpoints copied from them; the worked example on nitrogen monoxide and chlorine above the Practice block prints the rate law and the orders that the nitrogen monoxide and chlorine exercise asks, which remain as the source asks them; the list of rate laws in the Reaction Order and Rate Constant Units subsection prints the rate law that the acetaldehyde Check Your Learning’s text-recall item asks, which remains as the source asks it; and the step on units of the example “Determining Rate Laws from Initial Rates”, with the paragraph and the table of rate constant units, prints the unit that the hypochlorite and iodide Check Your Learning’s multiple-choice item asks, which remains as the source asks it; a Source note added after the alcohol exercise on how its data and its sentence on women compare with measured rates, the stem and keys kept; the lead-in of the concentration-doubling exercise restated in the singular for each part; in the reaction of A exercise, the order asked first, then the rate law, then the rate constant; the parenthetical estimate in grams that the source’s answer to the alcohol exercise adds not carried; the ozone-hole map set after the equation that the sentence before it introduces; in the example “Determining a Rate Law from Initial Rates”, the word “also” moved from the first proportionality found to the second; “Enter the rate law.” added after the stem of each rate-law text-recall item; “The reaction is” added before the equation of the dinitrogen pentoxide exercise; a line added above each data table of a Check Your Learning or an exercise that says which questions use it; and the 10 exercises the source prints no answer for are omitted.</small>

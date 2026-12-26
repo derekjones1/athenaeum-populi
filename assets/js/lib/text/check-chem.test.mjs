@@ -879,7 +879,7 @@ test('an arrow sentence is never returned while an accept member carries the oth
   assert.equal(checkChem('2Na(g) + 2H2O -> 2NaOH + H2', key, { form: 'equation', accept: both }).message, STATE_DIFFERS);
 });
 
-test('chemKeyProblem holds an equation accept member to the three kinds', () => {
+test('chemKeyProblem holds an equation accept member to its kinds', () => {
   const ammonia = 'NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)';
   assert.match(chemKeyProblem(ammonia, 'equation', 'NH₃(aq) + H₃O⁺(aq) ⟶ NH₄⁺(aq) + H₂O(l)'), /already graded correct against the key/);
   assert.equal(chemKeyProblem(ammonia, 'equation', 'NH₃(aq) + HCl(aq) ⟶ NH₄⁺(aq) + Cl⁻(aq)'), `${EQUATION_ACCEPT_KINDS}; "NH₃(aq) + HCl(aq) ⟶ NH₄⁺(aq) + Cl⁻(aq)" is none of them`);
@@ -890,7 +890,8 @@ test('chemKeyProblem holds an equation accept member to the three kinds', () => 
   assert.match(chemKeyProblem(ammonia, 'equation', 'NH3 + H2O -> NH4^+ + OH^-'), /not in the book's print/);
   const sodium = '2Na(s) + 2H₂O(l) ⟶ 2NaOH(aq) + H₂(g)';
   assert.match(chemKeyProblem(sodium, 'equation', '2Na(s) + 2H₂O(l) ⇌ 2Na⁺(aq) + 2OH⁻(aq) + H₂(g)'), /is none of them/);
-  assert.match(chemKeyProblem(sodium, 'equation', '2Na(s) + 2H₂O(l) ⇌ 2NaOH(aq) + H₂(l)'), /is none of them/, 'another state is not the other arrow');
+  // Other states, with or without the other arrow (the outside review, December 24, 2026).
+  assert.equal(chemKeyProblem(sodium, 'equation', '2Na(s) + 2H₂O(l) ⇌ 2NaOH(aq) + H₂(l)'), null);
   assert.match(chemKeyProblem(sodium, 'equation', '4Na(s) + 4H₂O(l) ⇌ 4NaOH(aq) + 2H₂(g)'), /lowest terms/);
   assert.match(chemKeyProblem(sodium, 'equation', 'Na(s) + H₂O(l) ⇌ NaOH(aq) + H₂(g)'), /not balanced/);
   assert.match(chemKeyProblem(sodium, 'equation', '2Na(s) + 2H₂O(l) ⇌ 2NaOH(aq) + H₂(g)|2H₂O(l) + 2Na(s) ⇌ H₂(g) + 2NaOH(aq)'), /listed twice/);
@@ -918,9 +919,10 @@ test('an equation accept member may be the key with a substance under another fo
   for (const typed of ['B(OH)3 + OH- -> B(OH)4-', 'H3BO3 -> H2BO3- + H+', 'B(OH)3 + H2O -> B(OH)4-', 'H3BO3 + H2O -> H3BO3 + H2O']) {
     assert.notEqual(checkChem(typed, key, { form: 'equation', accept }).status, 'correct', typed);
   }
-  // Another arrow, coefficient, state, or charge is not another formula.
-  assert.match(chemKeyProblem(key, 'equation', 'B(OH)₃ + H₂O ⇌ B(OH)₄⁻ + H⁺'), /is none of them/);
-  assert.match(chemKeyProblem('H₃BO₃(aq) + H₂O(l) ⟶ H₄BO₄⁻(aq) + H⁺(aq)', 'equation', 'B(OH)₃(s) + H₂O(l) ⟶ B(OH)₄⁻(aq) + H⁺(aq)'), /is none of them/);
+  // Another arrow or state may stand beside another formula (the outside
+  // review, December 24, 2026); another coefficient or charge may not.
+  assert.equal(chemKeyProblem(key, 'equation', 'B(OH)₃ + H₂O ⇌ B(OH)₄⁻ + H⁺'), null);
+  assert.equal(chemKeyProblem('H₃BO₃(aq) + H₂O(l) ⟶ H₄BO₄⁻(aq) + H⁺(aq)', 'equation', 'B(OH)₃(s) + H₂O(l) ⟶ B(OH)₄⁻(aq) + H⁺(aq)'), null);
   assert.match(chemKeyProblem(key, 'equation', 'B(OH)₃ + OH⁻ ⟶ B(OH)₄⁻'), /is none of them/);
   // The same formulas in another order are the key itself.
   assert.match(chemKeyProblem(key, 'equation', 'H₂O + H₃BO₃ ⟶ H⁺ + H₄BO₄⁻'), /already graded correct/);
