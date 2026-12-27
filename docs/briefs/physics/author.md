@@ -356,13 +356,15 @@ four problems.
   the problem before you read the source's value. **A worked example never
   reuses a value it has rounded**: where a later step needs an earlier
   result, print it there with the digits carried (`chemistry.md`, "Numeric
-  keys"), and report it for its Source note and erratum. A real-world number
+  keys"), and report it for its Source note, saying whether the source's print
+  is right at its own figures (then it has no erratum). A real-world number
   in an example's stem is a claim; list what does not reproduce. A number
   the example reads from its own drawing is transcribed and listed with what
   the data give (`physics.md`, "Worked examples and body claims").
 - **`answerDisplay`** is the value with its unit, alone, in the book's
   writing (`$5.83\ \text{cm}$`) — no "$D$ =", no second form after "or" —
-  and nothing a later item asks; a count shows the
+  and **never a later part's key**: where the source's expression holds one,
+  display an equal form and keep the source's as the key; a count shows the
   bare digit. Inside math the house lint groups a number of four or more
   digits (`5{,}371`) and bans `\dfrac`: a rule in this brief or the run
   facts that a lint refuses is REPORTED, and the lint wins until the parent
@@ -417,7 +419,9 @@ four problems.
   objective group before any filler**: the floor is set from it.
 - **The leak rules** are `chemistry-inherited.md`, "Leaks and each thing
   once": nothing directly above a `textin` prints its key; a hint says where
-  to look and never states the key or the fact that decides the item. A
+  to look and never states the key or the fact that decides the item, **and no
+  hint prints the key or an `accept` member of any `textin` on the page, in its
+  own group or another** (lint: its own item only). A
   magnitude's `answerDisplay` never prints the angle the next item asks; a
   vector item's display never answers a component item below it. Before you
   finish, read every hint, alt, display, and note against every key of the
@@ -452,8 +456,11 @@ four problems.
   footer names a corrected value without giving it, and names an added item
   by where its sentence is, never by a sentence that holds the answer.
 - **A display equation row fits the column** — about 60 rendered characters.
-  A longer row is broken onto its own aligned row. A browser test measures
-  every row; you cannot see it in the Markdown.
+  A longer row is broken onto its own aligned row. **Measure every display for
+  a 390 px screen before you hand the page back**, since you cannot see it in
+  the Markdown: a script of yours under `$SP/` renders each one with the
+  repository's KaTeX in the installed Chrome (`channel: 'chrome'`) and lists
+  those wider than 342 px at 16 px type, or 308 px in an equation box.
 - **An item bound to a figure** says "the figure above" and stands under
   that figure, the source's own words for the picture kept beside it ("the
   velocity-versus-time graph in the figure above"): fewer of them, and the

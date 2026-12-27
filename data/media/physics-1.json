@@ -22,6 +22,24 @@
       "alt": "The x y coordinate system is shown, with positive x to the right and positive y up. Vector A has magnitude 10.0 and makes an angle of 30 degrees above the positive x direction. Vector B has magnitude 5.0 and makes an angle of 53 degrees above the positive x direction. Vector C has magnitude 12.0 and makes an angle of 60 degrees below the positive x direction. Vector D has magnitude 20.0 and makes an angle of 37 degrees above the negative x direction. Vector F has magnitude 20.0 and makes an angle of 30 degrees below the negative x direction.",
       "caption": ""
     },
+    "CNX_UPhysics05_06_Traction_img": {
+      "source": "media/CNX_UPhysics05_06_Traction_img.jpg",
+      "sourceSha256": "004e9287f555122df1700a1fbf70be1df2e9debd6ecb3a0705d9808f9934f7ba",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 358,
+      "height": 423,
+      "variants": [
+        {
+          "width": 358,
+          "height": 423,
+          "file": "CNX_UPhysics05_06_Traction_img-358.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a leg on the left. It is attached to a rope at the ankle and suspended from a pulley at the top. The rope continues to a second pulley on the right of the first, a third one to the bottom of the second, a fourth one to the bottom left of the third and a fifth one to the bottom right of the fourth. An object with weight w = mg is attached at the end of the rope. An arrow labeled w subscript leg points downwards from the ankle and an arrow labeled T points upwards from there. An arrow labeled T, from the fourth pulley to the third, forms an angle theta with the horizontal. Another arrow labeled T, from the fourth pulley to the fifth forms an angle minus theta with the horizontal.",
+      "caption": ""
+    },
     "CNX_UPhysics_00_EE_Triangle1_img": {
       "source": "media/CNX_UPhysics_00_EE_Triangle1_img.jpg",
       "sourceSha256": "559b910dc7718c49505d7adee68a1425c1066ac027efb73827b54ce46d462b2f",
@@ -2727,6 +2745,2620 @@
       "transparent": false,
       "alt": "The vector equation vector v sub P E equals vector v sub P T plus vector v sub T E is shown. The subscripts P (in v sub P T) and E (in v sub T E) in the sum are linked. The subscripts T (in v sub P T) and T (in v sub T E) in the sum are linked.",
       "caption": "When constructing the vector equation, the subscripts for the coupling reference frame appear consecutively on the inside. The subscripts on the left-hand side of the equation are the same as the two outside subscripts on the right-hand side of the equation."
+    },
+    "CNX_UPhysics_05_00_GoldenGate": {
+      "source": "media/CNX_UPhysics_05_00_GoldenGate.jpg",
+      "sourceSha256": "cda0149f2c09a032ff79f7ed88c0ac7e22e54b7449f92bcf4b8c27b717d3753f",
+      "module": "m58294",
+      "kind": "photo",
+      "width": 975,
+      "height": 450,
+      "variants": [
+        {
+          "width": 800,
+          "height": 369,
+          "file": "CNX_UPhysics_05_00_GoldenGate-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 450,
+          "file": "CNX_UPhysics_05_00_GoldenGate-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of the Golden Gate Bridge.",
+      "caption": "The Golden Gate Bridge, one of the greatest works of modern engineering, was the longest suspension bridge in the world in the year it opened, 1937. It is still among the longest suspension bridges. In designing and building a bridge, what physics must we consider? What forces act on the bridge? What forces keep the bridge from falling? How do the towers, cables, and ground interact to maintain stability?"
+    },
+    "CNX_UPhysics_05_01_IceSkaters": {
+      "source": "media/CNX_UPhysics_05_01_IceSkaters.jpg",
+      "sourceSha256": "c75964fb3336415def90e14102bde99968c09634529dd53f35dd47824e9e6c2e",
+      "module": "m58295",
+      "kind": "photo",
+      "width": 605,
+      "height": 385,
+      "variants": [
+        {
+          "width": 605,
+          "height": 385,
+          "file": "CNX_UPhysics_05_01_IceSkaters-605.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows two people pushing a third using forces F1 and F2, which are perpendicular to each other. Another figure shows vector addition, where F1 and F2 are placed head to tail, and the resultant vector F total forms the hypotenuse of the triangle. Figure b shows a free body diagram where F1 and F2 originate from the same point source.",
+      "caption": "(a) An overhead view of two ice skaters pushing on a third skater. Forces are vectors and add like other vectors, so the total force on the third skater is in the direction shown. (b) A free-body diagram representing the forces acting on the third skater."
+    },
+    "CNX_UPhysics_05_01_Newton": {
+      "source": "media/CNX_UPhysics_05_01_Newton.jpg",
+      "sourceSha256": "176dbb2ffe9b1fb5e9b46929d5340dd22efd9c1efa6ec17b4855b23261a4dca9",
+      "module": "m58295",
+      "kind": "photo",
+      "width": 396,
+      "height": 484,
+      "variants": [
+        {
+          "width": 396,
+          "height": 484,
+          "file": "CNX_UPhysics_05_01_Newton-396.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A portrait of Isaac Newton.",
+      "caption": "Isaac Newton (1642–1727) published his amazing work, Philosophiae Naturalis Principia Mathematica , in 1687. It proposed scientific laws that still apply today to describe the motion of objects (the laws of motion). Newton also discovered the law of gravity, invented calculus, and made great contributions to the theories of light and color."
+    },
+    "CNX_UPhysics_05_01_SampleFBDs": {
+      "source": "media/CNX_UPhysics_05_01_SampleFBDs.jpg",
+      "sourceSha256": "110a2bc507276edcbba0bde17b83736b7aad9b6afb407a845547a2dfec41b9a3",
+      "module": "m58295",
+      "kind": "photo",
+      "width": 681,
+      "height": 153,
+      "variants": [
+        {
+          "width": 681,
+          "height": 153,
+          "file": "CNX_UPhysics_05_01_SampleFBDs-681.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows a box at rest on a horizontal surface. A free body diagram shows normal force vector pointing upwards and weight vector pointing downwards. Figure b shows a box on an inclined plane. Its free body diagram shows the weight vector pointing straight downwards, normal force vector pointing up, in a direction perpendicular to the plane and a friction force vector pointing up along the direction of the plane.",
+      "caption": "In these free-body diagrams, N → is the normal force, w → is the weight of the object, and f → is the friction."
+    },
+    "CNX_UPhysics_05_01_Spring": {
+      "source": "media/CNX_UPhysics_05_01_Spring.jpg",
+      "sourceSha256": "b91dc8973de2200b3ef2942a40c36045d056a6f0f9eacb9a17cc3f423ad80007",
+      "module": "m58295",
+      "kind": "photo",
+      "width": 731,
+      "height": 337,
+      "variants": [
+        {
+          "width": 731,
+          "height": 337,
+          "file": "CNX_UPhysics_05_01_Spring-731.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows an undisturbed string of length x. Figure b shows the spring stretched by a distance delta x and a force F restore acting in the opposite direction. Figure c shows a spring scale. A hook attached to a spring is pulled in one direction. There are markings on the scale to show how much the spring has been stretched.",
+      "caption": "The force exerted by a stretched spring can be used as a standard unit of force. (a) This spring has a length x when undistorted. (b) When stretched a distance Δ x , the spring exerts a restoring force F → restore , which is reproducible. (c) A spring scale is one device that uses a spring to measure force. The force F → restore is exerted on whatever is attached to the hook. Here, this force has a magnitude of six units of the force standard being employed."
+    },
+    "CNX_UPhysics_05_01_Student": {
+      "source": "media/CNX_UPhysics_05_01_Student.jpg",
+      "sourceSha256": "89045d3c325433c1bba8c88eab16a422592e46d322e4afd97028de946a85f9fb",
+      "module": "m58295",
+      "kind": "photo",
+      "width": 507,
+      "height": 506,
+      "variants": [
+        {
+          "width": 507,
+          "height": 506,
+          "file": "CNX_UPhysics_05_01_Student-507.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows a person sitting on a chair with his forearms resting on a table. Force C in the upward direction and W in the downward direction, both having equal magnitude, act along the line of his torso. Force T is in the upward direction near the person’s forearms. Force F is in the upward direction near the person’s feet. Figure b shows the free body-diagram of C and W.",
+      "caption": "(a) The forces acting on the student are due to the chair, the table, the floor, and Earth’s gravitational attraction. (b) In solving a problem involving the student, we may want to consider only the forces acting along the line running through his torso. A free-body diagram for this situation is shown."
+    },
+    "CNX_UPhysics_05_01_TelPole": {
+      "source": "media/CNX_UPhysics_05_01_TelPole.jpg",
+      "sourceSha256": "18a783ca6df364685f3ed418f266813e6bf7ebe20557eae98c0aad48d196bfc0",
+      "module": "m58295",
+      "kind": "photo",
+      "width": 210,
+      "height": 300,
+      "variants": [
+        {
+          "width": 210,
+          "height": 300,
+          "file": "CNX_UPhysics_05_01_TelPole-210.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows the coordinate axes, vector F1 at an angle of about 28 degrees with the positive y axis, vector F2 along the negative x axis and vector F3 along the negative y axis.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_02_AirHockTbl": {
+      "source": "media/CNX_UPhysics_05_02_AirHockTbl.jpg",
+      "sourceSha256": "7da6f38cd9656dec8a4fa92db163439accf2d02a7a84114e8206a57386d7a3e8",
+      "module": "m58296",
+      "kind": "photo",
+      "width": 725,
+      "height": 222,
+      "variants": [
+        {
+          "width": 725,
+          "height": 222,
+          "file": "CNX_UPhysics_05_02_AirHockTbl-725.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows the cross section of an air hockey table. There is a hole in the table surface from which air flows out. The puck is suspended above the table, with a layer of air between it and the table. A free-body diagram shows the upward force of air and downward weight to be of equal magnitude. Net vertical force is equal to 0 and therefore, the friction is equal to 0.",
+      "caption": "An air hockey table is useful in illustrating Newton’s laws. When the air is off, friction quickly slows the puck; but when the air is on, it minimizes contact between the puck and the hockey table, and the puck glides far down the table."
+    },
+    "CNX_UPhysics_05_02_HockeyPuck": {
+      "source": "media/CNX_UPhysics_05_02_HockeyPuck.jpg",
+      "sourceSha256": "d61734a8e36a95122421cadddd0b9e95ccc799898cacc11d2368367ecd4ddbec",
+      "module": "m58296",
+      "kind": "photo",
+      "width": 639,
+      "height": 361,
+      "variants": [
+        {
+          "width": 639,
+          "height": 361,
+          "file": "CNX_UPhysics_05_02_HockeyPuck-639.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows a hockey stick and a puck. Figure b indicates motion of the stick and the puck.",
+      "caption": "(a) A hockey puck is shown at rest; it remains at rest until an outside force such as a hockey stick changes its state of rest; (b) a hockey puck is shown in motion; it continues in motion in a straight line until an outside force causes it to change its state of motion. Although it is slick, an ice surface provides some friction that slows the puck."
+    },
+    "CNX_UPhysics_05_02_RedSprtCar": {
+      "source": "media/CNX_UPhysics_05_02_RedSprtCar.jpg",
+      "sourceSha256": "81363edad5f71a5bf1987878e7a547ba13402b73f5e6ca028db762dfab01e343",
+      "module": "m58296",
+      "kind": "photo",
+      "width": 590,
+      "height": 199,
+      "variants": [
+        {
+          "width": 590,
+          "height": 199,
+          "file": "CNX_UPhysics_05_02_RedSprtCar-590.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows a car at rest, with v equal to 0 and F net equal to 0. Figure b indicates that the car is in motion. Here, v is equal to 50 kilometers per hour and F net is unknown.",
+      "caption": "A car is shown (a) parked and (b) moving at constant velocity. How do Newton’s laws apply to the parked car? What does the knowledge that the car is moving at constant velocity tell us about the net horizontal force on the car?"
+    },
+    "CNX_UPhysics_05_03_Basketball": {
+      "source": "media/CNX_UPhysics_05_03_Basketball.jpg",
+      "sourceSha256": "fdc8e93042cd0979b4528b58e2bd8084b2d171a88100d1118818179bd3d8616c",
+      "module": "m58297",
+      "kind": "photo",
+      "width": 1000,
+      "height": 474,
+      "variants": [
+        {
+          "width": 800,
+          "height": 379,
+          "file": "CNX_UPhysics_05_03_Basketball-800.webp"
+        },
+        {
+          "width": 1000,
+          "height": 474,
+          "file": "CNX_UPhysics_05_03_Basketball-1000.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows a person exerting force F on a basketball with mass m1. The ball is shown to move to the rigth with an acceleration a1. Figure b shows the person exerting the same amount of force, F on an SUV with mass m2. The acceleration is a2, which is much smaller than a1. Figure c shows the free body diagrams of both systems shown in figure a and figure b. Both show the force F having the same magnitude and direction. The label reads: the free-body diagrams of both objects are the same.",
+      "caption": "The same force exerted on systems of different masses produces different accelerations. (a) A basketball player pushes on a basketball to make a pass. (Ignore the effect of gravity on the ball.) (b) The same player exerts an identical force on a stalled SUV and produces far less acceleration. (c) The free-body diagrams are identical, permitting direct comparison of the two situations. A series of patterns for free-body diagrams will emerge as you do more problems and learn how to draw them in Drawing Free-Body Diagrams ."
+    },
+    "CNX_UPhysics_05_03_BodyMass1_img": {
+      "source": "media/CNX_UPhysics_05_03_BodyMass1_img.jpg",
+      "sourceSha256": "96e706b021166dbae8ba1e54407c2b616abd85ff861ef56368281a06426b15d8",
+      "module": "m58297",
+      "kind": "photo",
+      "width": 390,
+      "height": 228,
+      "variants": [
+        {
+          "width": 390,
+          "height": 228,
+          "file": "CNX_UPhysics_05_03_BodyMass1_img-390.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a circle labeled m in the xy plane. Three arrows originate from it. One points right and is labeled 10 i newtons. Another points left and is labeled -2 i newtons. The third points downwards and is labeled – 4 j newtons.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_03_BodyMass2_img": {
+      "source": "media/CNX_UPhysics_05_03_BodyMass2_img.jpg",
+      "sourceSha256": "97b71685e0b84a5b2fe79cfcea30e41cf806fc8c5b4eb09e1bb87ed596972acb",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 390,
+      "height": 228,
+      "variants": [
+        {
+          "width": 390,
+          "height": 228,
+          "file": "CNX_UPhysics_05_03_BodyMass2_img-390.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three arrow radiate outwards from a circle labeled m. F1, equal to 10 N, points vertically down. F2, equal to 20 N, points up and right, making an angle of minus 37 degrees with the positive y axis. F3, equal to 10 N, points up and left, making an angle of 37 degrees with the positive y axis.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_03_BodyMass3_img": {
+      "source": "media/CNX_UPhysics_05_03_BodyMass3_img.jpg",
+      "sourceSha256": "7d41dc2a0f6916b92bdf4b113bbaac39bbfe57115d955a6bf5b6b4be0c76e250",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 390,
+      "height": 228,
+      "variants": [
+        {
+          "width": 390,
+          "height": 228,
+          "file": "CNX_UPhysics_05_03_BodyMass3_img-390.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three arrow radiate outwards from a circle labeled m. F1, equal to 50 N, points up and right, making an angle of 37 degrees with the x axis. F2, equal to 30 N, points left and down, making an angle of minus 30 degrees with the negative y axis. F3, equal to 80 N, points left.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_03_BodyMass4_img": {
+      "source": "media/CNX_UPhysics_05_03_BodyMass4_img.jpg",
+      "sourceSha256": "d150c9e03c4cc4fec78b04c36eed5db807a35511a0b6178d6361ae1eab9e27c8",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 390,
+      "height": 228,
+      "variants": [
+        {
+          "width": 390,
+          "height": 228,
+          "file": "CNX_UPhysics_05_03_BodyMass4_img-390.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two arrows radiate outwards from a circle labeled m. F subscript A points right. F subscript B points down and left, making an angle of 45 degrees with the horizontal.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_03_BodyMass5_img": {
+      "source": "media/CNX_UPhysics_05_03_BodyMass5_img.jpg",
+      "sourceSha256": "589a3e1936d9cb168707b549ac9e10118ba1e8a5f01d59072961939d85a65665",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 390,
+      "height": 228,
+      "variants": [
+        {
+          "width": 390,
+          "height": 228,
+          "file": "CNX_UPhysics_05_03_BodyMass5_img-390.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three arrows radiate outwards from a point labeled m. F subscript A points left and down, making an angle of 60 degrees with the negative x axis. F subscript B points left and up, making an angle of minus 30 degrees with the negative x axis. Vector mg points vertically down.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_03_ExtForce": {
+      "source": "media/CNX_UPhysics_05_03_ExtForce.jpg",
+      "sourceSha256": "2e85fe08f168953b0d077b3d4482245db33bd6932728c10f407d1b1740fcb271",
+      "module": "m58297",
+      "kind": "photo",
+      "width": 959,
+      "height": 861,
+      "variants": [
+        {
+          "width": 800,
+          "height": 718,
+          "file": "CNX_UPhysics_05_03_ExtForce-800.webp"
+        },
+        {
+          "width": 959,
+          "height": 861,
+          "file": "CNX_UPhysics_05_03_ExtForce-959.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows two people pushing a car with forces F1 and F2 in the right direction. Acceleration a is also in the same direction. Frictional force f is shown near the tire in the opposite direction, left. Upward force N and downward force W are equal in magnitude and are shown near the ground. Figure b puts all the forces of figure a together and shows a net force F net. These forces are also shown in a free body diagram. Figure c shows the car being towed by a tow-truck. Here, the forces N, W and f are the same as those in figure a. F subscript tow truck has a greater magnitude than F1 or F2. Acceleration a prime has a greater magnitude than a. All forces of this system are also shown in a free body diagram.",
+      "caption": "Different forces exerted on the same mass produce different accelerations. (a) Two students push a stalled car. All external forces acting on the car are shown. (b) The forces acting on the car are transferred to a coordinate plane (free-body diagram) for simpler analysis. (c) The tow truck can produce greater external force on the same mass, and thus greater acceleration."
+    },
+    "CNX_UPhysics_05_03_FBDwagon_img": {
+      "source": "media/CNX_UPhysics_05_03_FBDwagon_img.jpg",
+      "sourceSha256": "9aed4859e2a6c1a35dfa5c0a4d323ff4af17d0d1da177f899863c47b63f0cef3",
+      "module": "m58297",
+      "kind": "photo",
+      "width": 227,
+      "height": 203,
+      "variants": [
+        {
+          "width": 227,
+          "height": 203,
+          "file": "CNX_UPhysics_05_03_FBDwagon_img-227.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a free body diagram. Force Fr points right, force N points upwards, forces Fl and f point left and force w points downwards.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_03_FourForces": {
+      "source": "media/CNX_UPhysics_05_03_FourForces.jpg",
+      "sourceSha256": "ed51b2a04dd40d951f268229e4641b983377b26b33a46a1f98b24fb9aa770365",
+      "module": "m58297",
+      "kind": "photo",
+      "width": 289,
+      "height": 478,
+      "variants": [
+        {
+          "width": 289,
+          "height": 478,
+          "file": "CNX_UPhysics_05_03_FourForces-289.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A particle is shown in the xy plane. Force F1 is at an angle of 30 degrees with the positive x axis, force F2 is in the downward direction, force F3 points left and force F4 points upwards.",
+      "caption": "Four forces in the xy -plane are applied to a 4.0-kg particle."
+    },
+    "CNX_UPhysics_05_03_Mower": {
+      "source": "media/CNX_UPhysics_05_03_Mower.jpg",
+      "sourceSha256": "9523eb63e6dee8bec6d82db8d4e1a876019968df0e4d3565037b33adcc56747f",
+      "module": "m58297",
+      "kind": "photo",
+      "width": 789,
+      "height": 315,
+      "variants": [
+        {
+          "width": 789,
+          "height": 315,
+          "file": "CNX_UPhysics_05_03_Mower-789.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows a person using a lawn mower on a lawn. Force F net points right, from the person’s hands. Figure b shows the force F net along the positive x axis.",
+      "caption": "(a) The net force on a lawn mower is 51 N to the right. At what rate does the lawn mower accelerate to the right? (b) The free-body diagram for this problem is shown."
+    },
+    "CNX_UPhysics_05_03_Prob5-12_img": {
+      "source": "media/CNX_UPhysics_05_03_Prob5-12_img.jpg",
+      "sourceSha256": "a0f71c0a4f63cc42ae3662261b09cfc2436ea57b250303b1b1e623abef2a3b12",
+      "module": "m58297",
+      "kind": "photo",
+      "width": 276,
+      "height": 118,
+      "variants": [
+        {
+          "width": 276,
+          "height": 118,
+          "file": "CNX_UPhysics_05_03_Prob5-12_img-276.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a box labeled M resting on a surface. An arrow forming an angle of minus 30 degrees with the horizontal is labeled F and points towards the box. Another arrow labeled F points right.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_03_RedCar3_img": {
+      "source": "media/CNX_UPhysics_05_03_RedCar3_img.jpg",
+      "sourceSha256": "5617a5878c147defe0b47a9c0df29cae86c4e768678595af0baadb121676d035",
+      "module": "m58297",
+      "kind": "photo",
+      "width": 273,
+      "height": 340,
+      "variants": [
+        {
+          "width": 273,
+          "height": 340,
+          "file": "CNX_UPhysics_05_03_RedCar3_img-273.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The top view of a car is shown. Two force vectors originate from the car and point upwards and outwards. A force of 450 newtons makes an angle of 30 degrees with the straight line motion of the car, towards the right. Another force of 360 newtons makes an angle of 10 degrees with the straight line motion of the car, towards the left.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_03_RedCar_new": {
+      "source": "media/CNX_UPhysics_05_03_RedCar_new.jpg",
+      "sourceSha256": "3fee3cf708e64cdf54c99c26f9d21dd62229ebbb0db3312484b1cc023ab79a40",
+      "module": "m58297",
+      "kind": "photo",
+      "width": 507,
+      "height": 364,
+      "variants": [
+        {
+          "width": 507,
+          "height": 364,
+          "file": "CNX_UPhysics_05_03_RedCar_new-507.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows a car with velocity 10 meters per second, moving right. F subscript engine right and F subscript friction points left. Figure b shows the car moving with an acceleration of 10 meters per second squared, towards the right. Forces F subscript engine and F subscript friction are the same as those in figure a.",
+      "caption": "A car is shown (a) moving at constant speed and (b) accelerating. How do the forces acting on the car compare in each case? (a) What does the knowledge that the car is moving at constant velocity tell us about the net horizontal force on the car compared to the friction force? (b) What does the knowledge that the car is accelerating tell us about the horizontal force on the car compared to the friction force?"
+    },
+    "CNX_UPhysics_05_03_RocketSld1": {
+      "source": "media/CNX_UPhysics_05_03_RocketSld1.jpg",
+      "sourceSha256": "ab4c0cc18d543dd4222544cb1594d48772eaf8877c4e712e90368faf3ce19fb5",
+      "module": "m58297",
+      "kind": "photo",
+      "width": 465,
+      "height": 177,
+      "variants": [
+        {
+          "width": 465,
+          "height": 177,
+          "file": "CNX_UPhysics_05_03_RocketSld1-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a rocket sled pointing right. Frictional force f points left. Upward force N and downward force w are equal in magnitude.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_03_RocketSled": {
+      "source": "media/CNX_UPhysics_05_03_RocketSled.jpg",
+      "sourceSha256": "486587f52055132d555e69033a0cbce9e0b985669d68c6bce895da05b7a594a7",
+      "module": "m58297",
+      "kind": "photo",
+      "width": 622,
+      "height": 534,
+      "variants": [
+        {
+          "width": 622,
+          "height": 534,
+          "file": "CNX_UPhysics_05_03_RocketSled-622.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a sled going right. It has four rockets at the back, with each thrust vector having the same magnitude and pointing right. Friction f points left. The upward normal force N and downward weight, are both equal in magnitude. Acceleration a is towards the right. All these forces are also shown in a free body diagram.",
+      "caption": "A sled experiences a rocket thrust that accelerates it to the right. Each rocket creates an identical thrust T . The system here is the sled, its rockets, and its rider, so none of the forces between these objects are considered. The arrow representing friction ( f → ) is drawn larger than scale."
+    },
+    "CNX_UPhysics_05_04_MoonSun_img": {
+      "source": "media/CNX_UPhysics_05_04_MoonSun_img.jpg",
+      "sourceSha256": "60c77af76b42667b197179cbfc7a8516e4c2a66911a29aeebe030f86814fe816",
+      "module": "m58298",
+      "kind": "photo",
+      "width": 265,
+      "height": 185,
+      "variants": [
+        {
+          "width": 265,
+          "height": 185,
+          "file": "CNX_UPhysics_05_04_MoonSun_img-265.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a circle labeled moon. An arrow from it, pointing up is labeled F subscript EM. Another arrow from it pointing right is labeled F subscript SM.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_04_RockLift_img": {
+      "source": "media/CNX_UPhysics_05_04_RockLift_img.jpg",
+      "sourceSha256": "4a33a420e25b2363ee238a06c8c5024a4e7640c48071bd896d591be861a32dbc",
+      "module": "m58298",
+      "kind": "photo",
+      "width": 308,
+      "height": 168,
+      "variants": [
+        {
+          "width": 308,
+          "height": 168,
+          "file": "CNX_UPhysics_05_04_RockLift_img-308.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a free-body diagram with vector w equal to 180 newtons pointing downwards and vector F of unknown magnitude pointing upwards. Acceleration a is equal to 1.5 meters per second squared.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_05_BooksA": {
+      "source": "media/CNX_UPhysics_05_05_BooksA.jpg",
+      "sourceSha256": "527bcb5f8c91b67fb23f2f97b60916f4779ee9effe1e5a1d678e5dd65c8569f1",
+      "module": "m58299",
+      "kind": "photo",
+      "width": 460,
+      "height": 312,
+      "variants": [
+        {
+          "width": 460,
+          "height": 312,
+          "file": "CNX_UPhysics_05_05_BooksA-460.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A picture of two books piled on a desk.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_05_BooksB": {
+      "source": "media/CNX_UPhysics_05_05_BooksB.jpg",
+      "sourceSha256": "f9388121fed771ff2213a236148396266f45a57e691e211a7cc4b602b0931f70",
+      "module": "m58299",
+      "kind": "photo",
+      "width": 329,
+      "height": 278,
+      "variants": [
+        {
+          "width": 329,
+          "height": 278,
+          "file": "CNX_UPhysics_05_05_BooksB-329.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two free body diagrams are shown. The first one has F subscript ph pointing up and F subscript eh pointing down. The second has F subscript dp pointing up and F subscript hp and F subscript ep pointing down.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_05_Climber": {
+      "source": "media/CNX_UPhysics_05_05_Climber.jpg",
+      "sourceSha256": "b0e2044a5f6036fcf76ca99be158e197b706b52938a7907c297d3bc3292b8cd0",
+      "module": "m58299",
+      "kind": "photo",
+      "width": 688,
+      "height": 404,
+      "variants": [
+        {
+          "width": 688,
+          "height": 404,
+          "file": "CNX_UPhysics_05_05_Climber-688.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of a mountain climber is shown on the left. A figure of a mountain climber is shown on the right. An arrow pointing down is labeled climber pulls down on rope. An arrow pointing up is labeled rope pulls up on climber.",
+      "caption": "When the mountain climber pulls down on the rope, the rope pulls up on the mountain climber. (credit left: modification of work by Cristian Bortes)"
+    },
+    "CNX_UPhysics_05_05_Package": {
+      "source": "media/CNX_UPhysics_05_05_Package.jpg",
+      "sourceSha256": "975cfbd35aafa54cab4c33e4740ea5f53bb556212f53f076cc03124527cb271e",
+      "module": "m58299",
+      "kind": "photo",
+      "width": 900,
+      "height": 633,
+      "variants": [
+        {
+          "width": 800,
+          "height": 563,
+          "file": "CNX_UPhysics_05_05_Package-800.webp"
+        },
+        {
+          "width": 900,
+          "height": 633,
+          "file": "CNX_UPhysics_05_05_Package-900.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows a package on a weighing scale on earth. The three objects are separated and the force vectors are shown. Force w acts downwards on the package and force s acts upwards on it. Force minus s acts downwards on the scale. Force minus w acts upwards from the earth. The pair w and s and the pair minus s and minus w are both labeled Newton’s first law pair. The pair s and minus s and the pair w and minus w are both labeled Newton’s third law pair. Figure b show two systems in isolation: the package scale system and the package earth system. The former has force s acting upwards and minus s acting downwards. The latter has force w acting downwards and force minus w acting upwards.",
+      "caption": "(a) The forces on a package sitting on a scale, along with their reaction forces. The force w → is the weight of the package (the force due to Earth’s gravity) and S → is the force of the scale on the package. (b) Isolation of the package-scale system and the package-Earth system makes the action and reaction pairs clear."
+    },
+    "CNX_UPhysics_05_05_ProfCart": {
+      "source": "media/CNX_UPhysics_05_05_ProfCart.jpg",
+      "sourceSha256": "314359bc51468d679e0c967af273d1a776359b6a5eb3f72a5d592b9a80bf5137",
+      "module": "m58299",
+      "kind": "photo",
+      "width": 832,
+      "height": 479,
+      "variants": [
+        {
+          "width": 800,
+          "height": 461,
+          "file": "CNX_UPhysics_05_05_ProfCart-800.webp"
+        },
+        {
+          "width": 832,
+          "height": 479,
+          "file": "CNX_UPhysics_05_05_ProfCart-832.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a person pushing a cart from left to right. Near the feet of the person are the arrows labeled F subscript foot pointing left and F subscript floor pointing right. An arrow f pointing left is shown near the wheel of the cart. The arrows F subscript prof pointing right and F subscript cart pointing left are shown near her hands. The cart is circled and labeled system 2. The cart and person are circled together and this is labeled system 1. Two free body diagrams are shown. The first, of system 1 has F subscript floor pointing right, N pointing up, f pointing left and w pointing down. The second diagram, of system 2, has F subscript prof pointing right, N prime pointing up, f pointing left and w prime pointing down.",
+      "caption": "A professor pushes the cart with her demonstration equipment. The lengths of the arrows are proportional to the magnitudes of the forces (except for f → , because it is too small to be drawn to scale). System 1 is appropriate for this example, because it asks for the acceleration of the entire group of objects. Only F → floor and f → are external forces acting on System 1 along the line of motion. All other forces either cancel or act on the outside world. System 2 is chosen for the next example so that F → prof is an external force and enters into Newton’s second law. The free-body diagrams, which serve as the basis for Newton’s second law, vary with the system chosen."
+    },
+    "CNX_UPhysics_05_05_Runner": {
+      "source": "media/CNX_UPhysics_05_05_Runner.jpg",
+      "sourceSha256": "e3ea9a6d59e790b67743e746a701da0b6483d1e15d49bc1493e104c73a96c595",
+      "module": "m58299",
+      "kind": "photo",
+      "width": 572,
+      "height": 405,
+      "variants": [
+        {
+          "width": 572,
+          "height": 405,
+          "file": "CNX_UPhysics_05_05_Runner-572.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows the picture of a runner, labeled, runner pushes back and down on ground. An arrow labeled F from his foot points down and left. Figure b is labeled, ground pushes forward and up on runner. An arrow labeled –F points up and right, towards his foot.",
+      "caption": "The runner experiences Newton’s third law. (a) A force is exerted by the runner on the ground. (b) The reaction force of the ground on the runner pushes him forward. (credit \"runner\": modification of work by \"Greenwich Photography\"/Flickr)"
+    },
+    "CNX_UPhysics_05_05_Swimmer": {
+      "source": "media/CNX_UPhysics_05_05_Swimmer.jpg",
+      "sourceSha256": "decbfe84b9bd5047737e2566b42c7afaddc74439ba8d9b9c5419fbeec637f3f0",
+      "module": "m58299",
+      "kind": "photo",
+      "width": 859,
+      "height": 321,
+      "variants": [
+        {
+          "width": 800,
+          "height": 299,
+          "file": "CNX_UPhysics_05_05_Swimmer-800.webp"
+        },
+        {
+          "width": 859,
+          "height": 321,
+          "file": "CNX_UPhysics_05_05_Swimmer-859.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a swimmer pushing against a wall with her feet. Direction of acceleration is towards the left. Force F subscript feet on wall points right and force F subscript wall on feet points left. The swimmer is circled and this circle is labeled system of interest. This does not include the wall, nor the force F subscript feet on wall. A free body diagram shows vector w pointing downwards, vector BF pointing upwards and vector F subscript wall on feet pointing left.",
+      "caption": "When the swimmer exerts a force on the wall, she accelerates in the opposite direction; in other words, the net external force on her is in the direction opposite of F feet on wall . This opposition occurs because, in accordance with Newton’s third law, the wall exerts a force F wall on feet on the swimmer that is equal in magnitude but in the direction opposite to the one she exerts on it. The line around the swimmer indicates the system of interest. Thus, the free-body diagram shows only F wall on feet , w (the gravitational force), and BF , which is the buoyant force of the water supporting the swimmer’s weight. The vertical forces w and BF cancel because there is no vertical acceleration."
+    },
+    "CNX_UPhysics_05_06_BabyWeight_img": {
+      "source": "media/CNX_UPhysics_05_06_BabyWeight_img.jpg",
+      "sourceSha256": "542bdf84e212c0007e50843ed9332a1444c04af58ad5aa6d79c37eaf3dfb2b92",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 274,
+      "height": 606,
+      "variants": [
+        {
+          "width": 274,
+          "height": 606,
+          "file": "CNX_UPhysics_05_06_BabyWeight_img-274.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a baby in a basket attached to a spring scale, which in turn is fixed from a rigid support. Arrow T2 points down from the support. Another arrow T2 points up from the top of the scale. Arrow T1 points down from the bottom of the scale. Another arrow T1 points up from the basket. Arrow w points down from the basket. The scale has markings from 0 to 300 Newtons.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_06_BabyWtFBDS_img": {
+      "source": "media/CNX_UPhysics_05_06_BabyWtFBDS_img.jpg",
+      "sourceSha256": "b3aaca97e6e7af97c16aa67057de7ac45d47dc83c039f85cf6f13f98321529b6",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 456,
+      "height": 261,
+      "variants": [
+        {
+          "width": 456,
+          "height": 261,
+          "file": "CNX_UPhysics_05_06_BabyWtFBDS_img-456.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows a baby in a basket, with arrow T1 pointing up and arrow w pointing down. Figure b shows a free body diagram of arrow T1 pointing down. Figure c shows a free body diagram of T1 pointing down, T2 pointing up and mg pointing down.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_06_Bird_img": {
+      "source": "media/CNX_UPhysics_05_06_Bird_img.jpg",
+      "sourceSha256": "91f5b9f71f4ae6d811e9c3b4106a249aedcf3d5b3d61d8c83b86233ffb0c2c9a",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 465,
+      "height": 128,
+      "variants": [
+        {
+          "width": 465,
+          "height": 128,
+          "file": "CNX_UPhysics_05_06_Bird_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a bird sitting on a wire that is fixed at both ends. The wire sags with its weight, forming an angle theta with the horizontal on either side.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_06_BlkOnInc_img": {
+      "source": "media/CNX_UPhysics_05_06_BlkOnInc_img.jpg",
+      "sourceSha256": "3984fb477afd0d128f148528ee0ffbc1f6cc05c14e9f2635ce7e30be19b7abb1",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 343,
+      "height": 216,
+      "variants": [
+        {
+          "width": 343,
+          "height": 216,
+          "file": "CNX_UPhysics_05_06_BlkOnInc_img-343.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a surface sloping down and right, making an angle of 30 degrees with the horizontal. A box labeled M rests on it. An arrow labeled F points horizontally left towards the box. The angle formed by the arrow and the slope is 30 degrees.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_06_Connector": {
+      "source": "media/CNX_UPhysics_05_06_Connector.jpg",
+      "sourceSha256": "4816a5a10e89564fbca045b04a639ea9da057809b76e5d283af6c6de67fc1e6a",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 898,
+      "height": 340,
+      "variants": [
+        {
+          "width": 800,
+          "height": 303,
+          "file": "CNX_UPhysics_05_06_Connector-800.webp"
+        },
+        {
+          "width": 898,
+          "height": 340,
+          "file": "CNX_UPhysics_05_06_Connector-898.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows the muscle structure of a human finger. Broad muscles at the base are labeled extensor muscles. These are attached to the extensor tendons. Tendons along the length of the finger are labeled flexor tendons. Arrows labeled T are shown from the upper part of the finger towards the base. Figure b shows a bicycle. Arrows labeled T are shown from the centre of the back wheel to the seat bar, from the seat bar to the handle bar and from the handle towards the back of the bicycle.",
+      "caption": "(a) Tendons in the finger carry force T from the muscles to other parts of the finger, usually changing the force’s direction but not its magnitude (the tendons are relatively friction free). (b) The brake cable on a bicycle carries the tension T from the brake lever on the handlebars to the brake mechanism. Again, the direction but not the magnitude of T is changed."
+    },
+    "CNX_UPhysics_05_06_CrtOnInc_img": {
+      "source": "media/CNX_UPhysics_05_06_CrtOnInc_img.jpg",
+      "sourceSha256": "ceeb75cabf133d5a5ea4af6ec2d56745c5a115067962dc1161a03c3eb36da2e0",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 380,
+      "height": 223,
+      "variants": [
+        {
+          "width": 380,
+          "height": 223,
+          "file": "CNX_UPhysics_05_06_CrtOnInc_img-380.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows an object on a slope of 30 degrees. An arrow pointing up and parallel to the slope is labeled F.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_06_DogChow": {
+      "source": "media/CNX_UPhysics_05_06_DogChow.jpg",
+      "sourceSha256": "10e804e144b5000c9aca0dae5aef29c69df1fe34d6cfefc6a1eeead5040b4326",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 558,
+      "height": 615,
+      "variants": [
+        {
+          "width": 558,
+          "height": 615,
+          "file": "CNX_UPhysics_05_06_DogChow-558.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows a person holding a bag of dog food just above a table. Force F subscript hand points up and force w points down. These are also shown in a free body diagram. Figure b shows the bag placed on the table, which sags with the weight. Force N points up and w points down. These are also shown in a free body diagram.",
+      "caption": "(a) The person holding the bag of dog food must supply an upward force F → hand equal in magnitude and opposite in direction to the weight of the food w → so that it doesn’t drop to the ground. (b) The card table sags when the dog food is placed on it, much like a stiff trampoline. Elastic restoring forces in the table grow as it sags until they supply a force N → equal in magnitude and opposite in direction to the weight of the load."
+    },
+    "CNX_UPhysics_05_06_FBDincline": {
+      "source": "media/CNX_UPhysics_05_06_FBDincline.jpg",
+      "sourceSha256": "a7f887583f38d8c715ddddc12284a881ab4d708434fc1ab5674528d984940d46",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 625,
+      "height": 244,
+      "variants": [
+        {
+          "width": 625,
+          "height": 244,
+          "file": "CNX_UPhysics_05_06_FBDincline-625.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a point object on a slope of angle theta with the horizontal. Force w points vertically down from the point. Wx points down and parallel to the slope. Wy points down and perpendicular to the slope. The angle between w and wy is theta. The figure includes these equations: wx is equal to w sine theta is equal to mg sine theta, and wy is equal to w cos theta is equal to mg cos theta.",
+      "caption": "An object rests on an incline that makes an angle θ with the horizontal."
+    },
+    "CNX_UPhysics_05_06_Hurricane": {
+      "source": "media/CNX_UPhysics_05_06_Hurricane.jpg",
+      "sourceSha256": "0f6c0fc634f7b19fde3f79d261ec6dca5a23a6f467e7b1f99b2bc0bba2bcc901",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 487,
+      "height": 390,
+      "variants": [
+        {
+          "width": 487,
+          "height": 390,
+          "file": "CNX_UPhysics_05_06_Hurricane-487.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A satellite image of a hurricane.",
+      "caption": "Hurricane Fran is shown heading toward the southeastern coast of the United States in September 1996. Notice the characteristic “eye” shape of the hurricane. This is a result of the Coriolis effect, which is the deflection of objects (in this case, air) when considered in a rotating frame of reference, like the spin of Earth. This hurricane shows a counter-clockwise rotation because it is a low pressure storm. (credit \"runner\": modification of work by \"Greenwich Photography\"/Flickr)"
+    },
+    "CNX_UPhysics_05_06_MassOnRope": {
+      "source": "media/CNX_UPhysics_05_06_MassOnRope.jpg",
+      "sourceSha256": "ead8ab761978fa3edd54eb1bbfc26db9ce34de1d96679cf847a8b2bf15be432b",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 317,
+      "height": 467,
+      "variants": [
+        {
+          "width": 317,
+          "height": 467,
+          "file": "CNX_UPhysics_05_06_MassOnRope-317.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows mass m hanging from a rope. Two arrows of equal length, both labeled T are shown along the rope, one pointing up and the other pointing down. An arrow labeled w points down. A free body diagram shows T pointing up and w pointing down.",
+      "caption": "When a perfectly flexible connector (one requiring no force to bend it) such as this rope transmits a force T → , that force must be parallel to the length of the rope, as shown. By Newton’s third law, the rope pulls with equal force but in opposite directions on the hand and the supported mass (neglecting the weight of the rope). The rope is the medium that carries the equal and opposite forces between the two objects. The tension anywhere in the rope between the hand and the mass is equal. Once you have determined the tension in one location, you have determined the tension at all locations along the rope."
+    },
+    "CNX_UPhysics_05_06_RopeTensn_img": {
+      "source": "media/CNX_UPhysics_05_06_RopeTensn_img.jpg",
+      "sourceSha256": "91b43c5a258908b4a1548b7bb893748ccae3feed4f6c7fab13d886732529f561",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 255,
+      "height": 131,
+      "variants": [
+        {
+          "width": 255,
+          "height": 131,
+          "file": "CNX_UPhysics_05_06_RopeTensn_img-255.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a horizontal line parallel to x axis. An arrow F pointing downwards originates from the center of the line, with its tip intersecting x-axis. Two arrows originate from this point of intersection and their tips touch the line on either side. They form the same angle with the x-axis and the line.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_06_SkiSlope": {
+      "source": "media/CNX_UPhysics_05_06_SkiSlope.jpg",
+      "sourceSha256": "ef2f84ec56806a4c04de0f635f0ea561a9cad27aac6fcf332b5803328d2979d9",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 871,
+      "height": 440,
+      "variants": [
+        {
+          "width": 800,
+          "height": 404,
+          "file": "CNX_UPhysics_05_06_SkiSlope-800.webp"
+        },
+        {
+          "width": 871,
+          "height": 440,
+          "file": "CNX_UPhysics_05_06_SkiSlope-871.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a person skiing down a slope of 25 degrees to the horizontal. Force f is up and parallel to the slope, force N is up and perpendicular to the slope. Force w is straight down. Its component wx is down and parallel to the slope and component wy is down and perpendicular to the slope. All these forces are also shown in a free body diagram. X axis is taken to be parallel to the slope.",
+      "caption": "Since the acceleration is parallel to the slope and acting down the slope, it is most convenient to project all forces onto a coordinate system where one axis is parallel to the slope and the other is perpendicular to it (axes shown to the left of the skier). N → is perpendicular to the slope and f → is parallel to the slope, but w → has components along both axes, namely, w y and w x . Here, w → has a squiggly line to show that it has been replaced by these components. The force N → is equal in magnitude to w y , so there is no acceleration perpendicular to the slope, but f is less than w x , so there is a downslope acceleration (along the axis parallel to the slope)."
+    },
+    "CNX_UPhysics_05_06_SprInc_img": {
+      "source": "media/CNX_UPhysics_05_06_SprInc_img.jpg",
+      "sourceSha256": "3f4cef1d8dbdbd46046ffb6cbc8b07fc5feb19f1844fc572d6c7674a65cfd83d",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 439,
+      "height": 465,
+      "variants": [
+        {
+          "width": 439,
+          "height": 465,
+          "file": "CNX_UPhysics_05_06_SprInc_img-439.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a surface sloping down and left, making an angle of 60 degrees with the horizontal. An object of 30 kg hangs from a spring and rests on the slope.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_06_Spring": {
+      "source": "media/CNX_UPhysics_05_06_Spring.jpg",
+      "sourceSha256": "51a2c907b92e3a7f60a60190809c0cccb4b59fafb4e880ecbd52febfb06256ea",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 374,
+      "height": 329,
+      "variants": [
+        {
+          "width": 374,
+          "height": 329,
+          "file": "CNX_UPhysics_05_06_Spring-374.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows a spring. It is fixed to a wall on the left and a mass is attached to it on the right. An arrow points right. It is labeled F subscript restore is equal to minus k delta x 1. Figure b shows the spring compressed. An arrow points left and is labeled delta x1. Figure c shows the spring stretched to the right. An arrow pointing right is labeled delta x2. An arrow pointing left is labeled F subscript restore equal to minus k delta x2.",
+      "caption": "A spring exerts its force proportional to a displacement, whether it is compressed or stretched. (a) The spring is in a relaxed position and exerts no force on the block. (b) The spring is compressed by displacement Δ x → 1 of the object and exerts restoring force − k Δ x → 1 . (c) The spring is stretched by displacement Δ x → 2 of the object and exerts restoring force − k Δ x → 2 ."
+    },
+    "CNX_UPhysics_05_06_StuckCar": {
+      "source": "media/CNX_UPhysics_05_06_StuckCar.jpg",
+      "sourceSha256": "ce2852ed29e560841be60177b2a002076a0428410ca924a09399f2ff48dee2e1",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 975,
+      "height": 159,
+      "variants": [
+        {
+          "width": 800,
+          "height": 130,
+          "file": "CNX_UPhysics_05_06_StuckCar-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 159,
+          "file": "CNX_UPhysics_05_06_StuckCar-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows the top view of a car and a tree. The car is to the left and the tree to the right. A rope is tied between them. It is stretched down at the centre. Each side makes an angle theta with the horizontal. An arrow labeled F perpendicular points straight down. Arrows from the car to the centre and from the tree to the centre are labeled T.",
+      "caption": "We can create a large tension in the chain—and potentially a big mess—by pushing on it perpendicular to its length, as shown."
+    },
+    "CNX_UPhysics_05_06_Tightrope": {
+      "source": "media/CNX_UPhysics_05_06_Tightrope.jpg",
+      "sourceSha256": "03b8e717e32e1d6a936231eca04fcb6fdda2de1e7445a768077191e68df2d579",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 885,
+      "height": 400,
+      "variants": [
+        {
+          "width": 800,
+          "height": 362,
+          "file": "CNX_UPhysics_05_06_Tightrope-800.webp"
+        },
+        {
+          "width": 885,
+          "height": 400,
+          "file": "CNX_UPhysics_05_06_Tightrope-885.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a man at the centre of a tightrope which is supported by two poles. The rope sags under his weight and makes an angle of 5 degrees with the horizontal at each pole. Arrows labeled TL and TR point roughly to the left and right respectively and are parallel to the rope. Arrow labeled w points straight down from the man. These three arrows are also shown in a free body diagram.",
+      "caption": "The weight of a tightrope walker causes a wire to sag by 5.0 ° . The system of interest is the point in the wire at which the tightrope walker is standing."
+    },
+    "CNX_UPhysics_05_06_TractionFBD_img": {
+      "source": "media/CNX_UPhysics_05_06_TractionFBD_img.jpg",
+      "sourceSha256": "bd3033d51d17a82d4c62b077cef3cf32c71d141818c33855fcd3f8a2f1200df3",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 185,
+      "height": 135,
+      "variants": [
+        {
+          "width": 185,
+          "height": 135,
+          "file": "CNX_UPhysics_05_06_TractionFBD_img-185.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A free body diagram shows vector F pointing left, a vector T pointing right and up, forming an angle theta with the horizontal and another vector T pointing right and down, forming an angle theta with the horizontal.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_06_TropeFBD": {
+      "source": "media/CNX_UPhysics_05_06_TropeFBD.jpg",
+      "sourceSha256": "ccafea2e992a4fedcd974184bdfd874e132238a58f21e61df314d205191dda22",
+      "module": "m58300",
+      "kind": "photo",
+      "width": 826,
+      "height": 232,
+      "variants": [
+        {
+          "width": 800,
+          "height": 225,
+          "file": "CNX_UPhysics_05_06_TropeFBD-800.webp"
+        },
+        {
+          "width": 826,
+          "height": 232,
+          "file": "CNX_UPhysics_05_06_TropeFBD-826.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "There are three figures. The first one shows TL, at an angle of 5 degrees with the horizontal, pointing left. Two dotted arrows, TLx, pointing straight left and TLy pointing straight up, form a right triangle with TL. The second figure shows TR, at an angle of 5 degrees with the horizontal, pointing right. Two dotted arrows, TRx, pointing straight right and TRy pointing straight up, form a right triangle with TR. The third figure shows a free body diagram. TRx points right. TRy and TLy point up. TLx points left. W points down. Net Fx is equal to 0 and net Fy is qual to 0.",
+      "caption": "When the vectors are projected onto vertical and horizontal axes, their components along these axes must add to zero, since the tightrope walker is stationary. The small angle results in T being much greater than w ."
+    },
+    "CNX_UPhysics_05_06_TwoSprings_img": {
+      "source": "media/CNX_UPhysics_05_06_TwoSprings_img.jpg",
+      "sourceSha256": "bcd672c8e49cab3e600ea4d3807a7c8f7c48b34d33249020fb1c2ea7c2756c87",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 307,
+      "height": 308,
+      "variants": [
+        {
+          "width": 307,
+          "height": 308,
+          "file": "CNX_UPhysics_05_06_TwoSprings_img-307.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows two identical springs hanging side by side. Their lower ends are brought together and support a weight. Each spring makes an angle of 30 degrees with the vertical.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_07_2Carts-a_img": {
+      "source": "media/CNX_UPhysics_05_07_2Carts(a)_img.jpg",
+      "sourceSha256": "3fb966d00f1618bf044d8c17aa7b8868798c8203e509ea55919900fdaaadf04a",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 373,
+      "height": 171,
+      "variants": [
+        {
+          "width": 373,
+          "height": 171,
+          "file": "CNX_UPhysics_05_07_2Carts-a_img-373.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows a free body diagram of an object on a line that slopes down to the right. Arrow T from the object points right and up, parallel to the slope. Arrow N1 points left and up, perpendicular to the slope. Arrow w1 points vertically down. Figure b shows a free body diagram of an object on a line that slopes down to the left. Arrow N2 from the object points right and up, perpendicular to the slope. Arrow T points left and up, parallel to the slope. Arrow w2 points vertically down.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_07_2Carts-b_img": {
+      "source": "media/CNX_UPhysics_05_07_2Carts(b)_img.jpg",
+      "sourceSha256": "65a9dc3f5e32b0eea5150e0d1d57e64f4168fd400657a41ab5f922e887060fe6",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 390,
+      "height": 171,
+      "variants": [
+        {
+          "width": 390,
+          "height": 171,
+          "file": "CNX_UPhysics_05_07_2Carts-b_img-390.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows a free body diagram of an object on a line that slopes down to the right. Arrow T from the object points right and up, parallel to the slope. Arrow N1 points left and up, perpendicular to the slope. Arrow w1 points vertically down. Arrow w1x points left and down, parallel to the slope. Arrow w1y points right and down, perpendicular to the slope. Figure b shows a free body diagram of an object on a line that slopes down to the left. Arrow N2 from the object points right and up, perpendicular to the slope. Arrow T points left and up, parallel to the slope. Arrow w2 points vertically down. Arrow w2y points left and down, perpendicular to the slope. Arrow w2x points right and down, parallel to the slope.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_07_2Carts_img": {
+      "source": "media/CNX_UPhysics_05_07_2Carts_img.jpg",
+      "sourceSha256": "d840775cf84c2964b77ee29eb417b8e1f5bb2344488e3923d7946e0908fb55ce",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 376,
+      "height": 225,
+      "variants": [
+        {
+          "width": 376,
+          "height": 225,
+          "file": "CNX_UPhysics_05_07_2Carts_img-376.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two carts are tied with a rope which goes over a pulley on top of a hill. Each cart rests on one slope of the hill on either side of the pulley. The cart on the left is labeled m1 and the one on the right is labeled m2.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_07_Atwood_img": {
+      "source": "media/CNX_UPhysics_05_07_Atwood_img.jpg",
+      "sourceSha256": "847989ebf1304a8c6b042d14740f9c3d4e9f8b3e36f601597a6e388a8f737b11",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 307,
+      "height": 451,
+      "variants": [
+        {
+          "width": 307,
+          "height": 451,
+          "file": "CNX_UPhysics_05_07_Atwood_img-307.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A pulley is attached to the ceiling. A rope goes over it. A block of mass m1 is attached to the left end of the rope and another block labeled m2 is attached to the right end of the rope. M2 hangs lower than m1.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_07_BabyShapes_img": {
+      "source": "media/CNX_UPhysics_05_07_BabyShapes_img.jpg",
+      "sourceSha256": "ffdf90c73e4f031345fa4a666a6187f5b0f7c69ebe846e6d0c3683cb367c96d8",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 411,
+      "height": 187,
+      "variants": [
+        {
+          "width": 411,
+          "height": 187,
+          "file": "CNX_UPhysics_05_07_BabyShapes_img-411.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows four shapes hanging on a string that is attached to the ceiling at both ends. The shapes divide the string in five equal segments, each having length d. The middle segment is horizontal. The distance between the two ends of the string is x. The angles between the ceiling and the segments closest to the ceiling are both labeled theta. The angles formed by the first segments from the ceiling with their adjoining segments are both labeled phi.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_07_BlockAB": {
+      "source": "media/CNX_UPhysics_05_07_BlockAB.jpg",
+      "sourceSha256": "019ce99ba088c4a171779aba50e7d9090104bad9cd21bc3c2f964b52398c5eeb",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 899,
+      "height": 528,
+      "variants": [
+        {
+          "width": 800,
+          "height": 470,
+          "file": "CNX_UPhysics_05_07_BlockAB-800.webp"
+        },
+        {
+          "width": 899,
+          "height": 528,
+          "file": "CNX_UPhysics_05_07_BlockAB-899.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows two objects on an inclined plane, sloping down to the left. Object A is on top of object B. A free body diagram shows T pointing right and up, parallel to the plane, N subscript BA pointing left and up, perpendicular to the plane, f subscript BA pointing left and down, parallel to the plane and w subscript A pointing vertically down. W subscript A is weight of block A, T is tension, N subscript BA is normal force exerted by B on A, f subscript BA is friction force exerted by B on A. Figure b shows the objects on the slope in the same manner. A free body diagram has f subscript B and f subscript AB pointing right and up, parallel to the slope, N subscript B pointing left and up perpendicular to the slope, w subscript B pointing vertically down and N subscript AB pointing down and right, perpendicular to the slope. W subscript B is weight of block B, N subscript AB is normal force exerted by A on B, N subscript B is normal force exerted by the incline plane on B. f subscript AB is friction force exerted by A on B. f subscript B is friction force exerted by the incline plane on B.",
+      "caption": "(a) The free-body diagram for isolated object A. (b) The free-body diagram for isolated object B. Comparing the two drawings, we see that friction acts in the opposite direction in the two figures. Friction always acts opposite the direction of motion or intended motion. Because object A is moving to the right, friction by B must act to the left. Object B is moving to the left relative to B, so the friction by A on B is to the right. The friction force by object A on object B is the third law pair of the friction force by B on A, and therefore these two forces must be in opposite directions. Because object B is sliding down the incline, the friction force by the ramp must oppose it and act up the ramp."
+    },
+    "CNX_UPhysics_05_07_Blocks1_img": {
+      "source": "media/CNX_UPhysics_05_07_Blocks1_img.jpg",
+      "sourceSha256": "9611e777f3c349bf8373c772f95faf060c9d2fb733129c3258af754865265867",
+      "module": "m58299",
+      "kind": "photo",
+      "width": 393,
+      "height": 234,
+      "variants": [
+        {
+          "width": 393,
+          "height": 234,
+          "file": "CNX_UPhysics_05_07_Blocks1_img-393.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two squares are shown side by side, touching each other. The left one is smaller and is labeled m1. The one on the right is bigger and is labeled m2. Force F acts on m1 from left to right.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_07_Blocks2_img": {
+      "source": "media/CNX_UPhysics_05_07_Blocks2_img.jpg",
+      "sourceSha256": "c69afa90b5cc1d8e83217d84d6c277dae240a1b9d6e6862149396a755fa3ef39",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 383,
+      "height": 266,
+      "variants": [
+        {
+          "width": 383,
+          "height": 266,
+          "file": "CNX_UPhysics_05_07_Blocks2_img-383.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows two free body diagrams. The first one shows arrow A subscript 21 pointing left and arrow F pointing right. The second one shows arrow A 12 pointing right. Both diagrams also have arrows pointing up and down.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_07_CarFBD_img": {
+      "source": "media/CNX_UPhysics_05_07_CarFBD_img.jpg",
+      "sourceSha256": "78df75751bf7aa8782e54d62a6d4498b6e8f7a508f0daab95c85186daa90e35a",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 373,
+      "height": 215,
+      "variants": [
+        {
+          "width": 373,
+          "height": 215,
+          "file": "CNX_UPhysics_05_07_CarFBD_img-373.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A free body diagram shows a vector F subscript e pointing right, vector N pointing up, vector f pointing left and arrow w pointing down.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_07_CoupldBlkA_img": {
+      "source": "media/CNX_UPhysics_05_07_CoupldBlkA_img.jpg",
+      "sourceSha256": "343f8ff4892fcb089b5431e31dfef81814d0be01df1e7ff5ff9eca79aacd4be5",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 428,
+      "height": 355,
+      "variants": [
+        {
+          "width": 428,
+          "height": 355,
+          "file": "CNX_UPhysics_05_07_CoupldBlkA_img-428.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows block m1 placed on a table. A string attached to it runs over a pulley and down the right side of the table. A block m2 is suspended from it. An arrow a1 points right and an arrow a2 points down.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_07_CoupldBlkB_img": {
+      "source": "media/CNX_UPhysics_05_07_CoupldBlkB_img.jpg",
+      "sourceSha256": "296b34b85c1c241e3d42e2a2c954ff171eefd19eb7fb6fef9e38c1b1cf465c28",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 342,
+      "height": 266,
+      "variants": [
+        {
+          "width": 342,
+          "height": 266,
+          "file": "CNX_UPhysics_05_07_CoupldBlkB_img-342.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows block m1. An arrow labeled N point upwards from it, an arrow m1g points downwards and an arrow T points right. Figure b shows block m2. An arrow T points upwards from it and an arrow m2g points downwards.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_07_Diver_img": {
+      "source": "media/CNX_UPhysics_05_07_Diver_img.jpg",
+      "sourceSha256": "68a6b2116203bdf1e29848a0784e652f629c31d8bd1191ac5392c4b918a0f2fe",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 28,
+      "height": 201,
+      "variants": [
+        {
+          "width": 28,
+          "height": 201,
+          "file": "CNX_UPhysics_05_07_Diver_img-28.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A free body diagram with arrow F pointing up and arrow w pointing down.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_07_FBDSled": {
+      "source": "media/CNX_UPhysics_05_07_FBDSled.jpg",
+      "sourceSha256": "2f6ff84810e28448807e68c379aaac011a0f6b80e76150bc18827737f95a3986",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 709,
+      "height": 205,
+      "variants": [
+        {
+          "width": 709,
+          "height": 205,
+          "file": "CNX_UPhysics_05_07_FBDSled-709.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows a sled of 15 kg. An arrow labeled P pointing right and up forms an angle of 30 degrees with the horizontal. Figure b is a free body diagram with P, N pointing up and w pointing down. Figure c is a free body diagram with P, N, w and two components of P: Px pointing right and Py pointing up.",
+      "caption": "(a) A moving sled is shown as (b) a free-body diagram and (c) a free-body diagram with force components."
+    },
+    "CNX_UPhysics_05_07_LightsAns_img": {
+      "source": "media/CNX_UPhysics_05_07_LightsAns_img.jpg",
+      "sourceSha256": "69e1711f88ffa19d8d1642b58680953717a6e540163e554307f70ab581994b23",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 461,
+      "height": 411,
+      "variants": [
+        {
+          "width": 461,
+          "height": 411,
+          "file": "CNX_UPhysics_05_07_LightsAns_img-461.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows coordinate axes. Three arrows radiate out from the origin. T1, labeled 41 degrees points up and left. T2, labeled 63 degrees points up and right. T3 equal to w equal to 200 N is along the negative y axis.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_07_Lights_img": {
+      "source": "media/CNX_UPhysics_05_07_Lights_img.jpg",
+      "sourceSha256": "4817b910180cbcfdb7aaf5368295f883afa3ce963ce2d37fbe780a05e25045e2",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 331,
+      "height": 551,
+      "variants": [
+        {
+          "width": 331,
+          "height": 551,
+          "file": "CNX_UPhysics_05_07_Lights_img-331.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a traffic light hanging from a horizontal cable by three other cables, T1, T2 and T3. T1 hangs down and right making an angle of 41 degrees with the horizontal cable. T2 hangs down and left, making an angle of 63 degrees with the horizontal cable. These meet at a point and T3 hangs vertically down from here. The light is attached to T3. A vector pointing down from the light is labeled w equal to 200 newtons.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_07_Runner_img": {
+      "source": "media/CNX_UPhysics_05_07_Runner_img.jpg",
+      "sourceSha256": "4076332d3511f4a5d4ab132b7e98bf7adec78760e0c7f19dd938fcb61c3513ac",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 286,
+      "height": 372,
+      "variants": [
+        {
+          "width": 286,
+          "height": 372,
+          "file": "CNX_UPhysics_05_07_Runner_img-286.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A picture of a man running towards the right is shown. An arrow labeled F points up and right from the floor towards his foot.",
+      "caption": "(credit: modification of work by \"Greenwich Photography\"/Flickr)"
+    },
+    "CNX_UPhysics_05_07_TugboatFBD_img": {
+      "source": "media/CNX_UPhysics_05_07_TugboatFBD_img.jpg",
+      "sourceSha256": "f4324fbeb81df327677a7fde51ddd94f5f1f27378dd147a5f9eef56a8122261e",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 125,
+      "height": 110,
+      "variants": [
+        {
+          "width": 125,
+          "height": 110,
+          "file": "CNX_UPhysics_05_07_TugboatFBD_img-125.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows a free body diagram with F1 pointing up and left and F2 pointing down and left.",
+      "caption": ""
+    },
+    "CNX_UPhysics_05_07_Tugboats_img": {
+      "source": "media/CNX_UPhysics_05_07_Tugboats_img.jpg",
+      "sourceSha256": "6234fcb6f5c8ac3363ead9349f14e6097f75a3b265ac05258c1f9fc5b9745b35",
+      "module": "m58301",
+      "kind": "photo",
+      "width": 465,
+      "height": 328,
+      "variants": [
+        {
+          "width": 465,
+          "height": 328,
+          "file": "CNX_UPhysics_05_07_Tugboats_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure shows the top view of two tugboats pulling a disabled vessel to the left. Arrow F1 is along the line connecting the vessel to the top tugboat. Arrow F2 is along the line connecting the vessel to the bottom tugboat. F1 is longer than F2. Arrow F subscript R shows the combined force. It is in between F1 and F2, pointing left and slightly up.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_00_RaceCars": {
+      "source": "media/CNX_UPhysics_06_00_RaceCars.jpg",
+      "sourceSha256": "0076fae5f6edcae2104337faea1ea4876bcc4dbc2951f26d704675669a909b8e",
+      "module": "m58302",
+      "kind": "photo",
+      "width": 975,
+      "height": 450,
+      "variants": [
+        {
+          "width": 800,
+          "height": 369,
+          "file": "CNX_UPhysics_06_00_RaceCars-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 450,
+          "file": "CNX_UPhysics_06_00_RaceCars-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Stock cars racing in the Grand National Divisional race at Iowa Speedway in May, 2015",
+      "caption": "Stock cars racing in the Grand National Divisional race at Iowa Speedway in May, 2015. Cars often reach speeds of 200 mph (320 km/h). (credit: modification of work by Erik Schneider/U.S. Navy)"
+    },
+    "CNX_UPhysics_06_01_Atwood": {
+      "source": "media/CNX_UPhysics_06_01_Atwood.jpg",
+      "sourceSha256": "0feaddb2425925bf656444792f980224992d8b5869e87888211caee64d86623c",
+      "module": "m58303",
+      "kind": "photo",
+      "width": 643,
+      "height": 451,
+      "variants": [
+        {
+          "width": 643,
+          "height": 451,
+          "file": "CNX_UPhysics_06_01_Atwood-643.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An Atwood machine consists of masses suspended on either side of a pulley by a string passing over the pulley. In the figure, mass m sub 1 is on the left and mass m sub 2 is on the right. The free body diagram of block one shows mass one with force vector T pointing vertically up and force vector w sub one pointing vertically down. The free body diagram of block two shows mass two with force vector T pointing vertically up and force vector w sub two pointing vertically down.",
+      "caption": "An Atwood machine and free-body diagrams for each of the two blocks."
+    },
+    "CNX_UPhysics_06_01_Baggage": {
+      "source": "media/CNX_UPhysics_06_01_Baggage.jpg",
+      "sourceSha256": "943b26d058208dc26c7b9dea012155120cb5aad312c8729b8b22d413797d23f0",
+      "module": "m58303",
+      "kind": "photo",
+      "width": 833,
+      "height": 293,
+      "variants": [
+        {
+          "width": 800,
+          "height": 281,
+          "file": "CNX_UPhysics_06_01_Baggage-800.webp"
+        },
+        {
+          "width": 833,
+          "height": 293,
+          "file": "CNX_UPhysics_06_01_Baggage-833.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure (a) shows a baggage tractor driving to the left and pulling two luggage carts. The external forces on the system are shown. The forces on the tractor are F sub tractor, horizontally to the left, N sub tractor vertically up, and w sub tractor vertically down. The forces on the cart immediately behind the tractor, cart A, are N sub A vertically up, and w sub A vertically down. The forces on cart B, the one behind cart A, are N sub B vertically up, and w sub B vertically down. Figure (b) shows the free body diagram of the tractor, consisting of F sub tractor, horizontally to the left, N sub tractor vertically up, w sub tractor vertically down, and T horizontally to the right.",
+      "caption": "(a) A free-body diagram is shown, which indicates all the external forces on the system consisting of the tractor and baggage carts for carrying airline luggage. (b) A free-body diagram of the tractor only is shown isolated in order to calculate the tension in the cable to the carts."
+    },
+    "CNX_UPhysics_06_01_Mortar": {
+      "source": "media/CNX_UPhysics_06_01_Mortar.jpg",
+      "sourceSha256": "1468166bb70d63379f06efef0d94f709558a1cd11d48c0c76516859738f383d8",
+      "module": "m58303",
+      "kind": "photo",
+      "width": 446,
+      "height": 558,
+      "variants": [
+        {
+          "width": 446,
+          "height": 558,
+          "file": "CNX_UPhysics_06_01_Mortar-446.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "(a) A photograph of a soldier firing a mortar shell straight up. (b) A free body diagram of the mortar shell shows forces F sub D and w, both pointing vertically down. Force w is larger than force F sub D.",
+      "caption": "(a) The mortar fires a shell straight up; we consider the friction force provided by the air. (b) A free-body diagram is shown which indicates all the forces on the mortar shell. (credit a: modification of work by OS541/DoD; The appearance of U.S. Department of Defense (DoD) visual information does not imply or constitute DoD endorsement.)"
+    },
+    "CNX_UPhysics_06_01_P21_img": {
+      "source": "media/CNX_UPhysics_06_01_P21_img.jpg",
+      "sourceSha256": "e1b6223c1f3d9c133f624db91aca51af50c86cab984a9594b7cb7fc72a2654c7",
+      "module": "m58303",
+      "kind": "photo",
+      "width": 307,
+      "height": 451,
+      "variants": [
+        {
+          "width": 307,
+          "height": 451,
+          "file": "CNX_UPhysics_06_01_P21_img-307.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An Atwood machine consisting of masses suspended on either side of a pulley by a string passing over the pulley is shown. Mass m sub 1 is on the left and mass m sub 2 is on the right.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_01_P22_img": {
+      "source": "media/CNX_UPhysics_06_01_P22_img.jpg",
+      "sourceSha256": "38f49dc8a62e4baf7fafdc7e64ed4fd03fd30e46774b8e956b693a8f0158a996",
+      "module": "m58303",
+      "kind": "photo",
+      "width": 431,
+      "height": 348,
+      "variants": [
+        {
+          "width": 431,
+          "height": 348,
+          "file": "CNX_UPhysics_06_01_P22_img-431.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Block m sub 1 is on a horizontal table. It is connected to a string that passes over a pulley at the edge of the table. The string then hangs straight down and connects to block m sub 2, which is not in contact with the table. Block m sub 1 has acceleration a sub 1 directed to the right. Block m sub 2 has acceleration a sub 2 directed downward.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_01_P23_img": {
+      "source": "media/CNX_UPhysics_06_01_P23_img.jpg",
+      "sourceSha256": "94e1fa90829eb294ec5ea5d38ae69faf3214fa4b109e35f2c83703c1d3b9f5d0",
+      "module": "m58303",
+      "kind": "photo",
+      "width": 400,
+      "height": 225,
+      "variants": [
+        {
+          "width": 400,
+          "height": 225,
+          "file": "CNX_UPhysics_06_01_P23_img-400.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two carts connected by a string passing over a pulley are on either side of a double inclined plane. The string passes over a pulley attached to the top of the double incline. On the left, the incline makes an angle of 37 degrees with the horizontal and the cart on that side has mass 10 kilograms. On the right, the incline makes an angle of 53 degrees with the horizontal and the cart on that side has mass 15 kilograms.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_01_P24_img": {
+      "source": "media/CNX_UPhysics_06_01_P24_img.jpg",
+      "sourceSha256": "5f2cb96457d8e772f3e62806120c9dc5d195f7fac489e8b2c21d4881ace41425",
+      "module": "m58303",
+      "kind": "photo",
+      "width": 375,
+      "height": 315,
+      "variants": [
+        {
+          "width": 375,
+          "height": 315,
+          "file": "CNX_UPhysics_06_01_P24_img-375.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Block 1 is on a ramp inclined up and to the right at an angle of 40 degrees above the horizontal. It is connected to a string that passes over a pulley at the top of the ramp, then hangs straight down and connects to block 2. Block 2 is not in contact with the ramp.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_01_P25_img": {
+      "source": "media/CNX_UPhysics_06_01_P25_img.jpg",
+      "sourceSha256": "6e2ed4f5f16ef37d4c76a78a403718d2679ab04110df88210d3e2e50b9bbf6f3",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 465,
+      "height": 275,
+      "variants": [
+        {
+          "width": 465,
+          "height": 275,
+          "file": "CNX_UPhysics_06_01_P25_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration showing a tug boat pulling two barges. The barge directly attached to the tug boat has mass 2.00 times 10 to the third kilograms. The barge at the end, behind the first barge, has mass 3.00 times 10 to the third kilograms.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_01_P3_img": {
+      "source": "media/CNX_UPhysics_06_01_P3_img.jpg",
+      "sourceSha256": "43e51f4c523972268412d8026857261dbf7be836668b424b305e2590d47a58bf",
+      "module": "m58303",
+      "kind": "photo",
+      "width": 331,
+      "height": 551,
+      "variants": [
+        {
+          "width": 331,
+          "height": 551,
+          "file": "CNX_UPhysics_06_01_P3_img-331.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A sketch of a traffic light suspended by a cable that is in turn suspended from two other cables is shown. Tension T sub 3 is the tension in the cable connecting the traffic light to the upper cables. Tension T sub one is the tension in the upper cable pulling up and to the left, making a 41 degree angle with the horizontal. Tension T sub two is the tension pulling up and to the right, making a 63 degree angle with the horizontal. Force vector w equal to 200 Newtons pulls vertically downward on the traffic light.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_01_P6_img": {
+      "source": "media/CNX_UPhysics_06_01_P6_img.jpg",
+      "sourceSha256": "805073d39d79e132039a7cedd145bfc75e9ecbfb755e97e8c375465ebf9edec2",
+      "module": "m58303",
+      "kind": "photo",
+      "width": 463,
+      "height": 466,
+      "variants": [
+        {
+          "width": 463,
+          "height": 466,
+          "file": "CNX_UPhysics_06_01_P6_img-463.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An Achilles tendon is shown in the figure with two forces exerted on it by the lateral and medial heads of the gastrocnemius muscle. F sub one, equal to two hundred Newtons, is shown as a vector making an angle twenty degrees to the right of vertical, and F sub two, equal to two hundred Newtons, is shown making an angle of twenty degrees left of vertical.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_01_PianoHoist": {
+      "source": "media/CNX_UPhysics_06_01_PianoHoist.jpg",
+      "sourceSha256": "ac1c7b291e61aa283687b4e375ef8513b11b07360debd6cf929bcc23d25830de",
+      "module": "m58303",
+      "kind": "photo",
+      "width": 975,
+      "height": 458,
+      "variants": [
+        {
+          "width": 800,
+          "height": 376,
+          "file": "CNX_UPhysics_06_01_PianoHoist-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 458,
+          "file": "CNX_UPhysics_06_01_PianoHoist-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure shows the development of the free body diagram of a piano being lifted and passed through a window. Figure a is a sketch showing the piano hanging from a crane and part way through a window. Figure b identifies the forces. It shows the same sketch with the addition of the forces, represented as labeled vector arrows. Vector T points up, vector F sub T points down, vector w points down. Figure c defines the system of interest. The sketch is shown again with the piano circled and identified as the system of interest. Only vectors T up and w down are included in this diagram. The downward force F sub T is not a force on the system of interest since it is exerted on the outside world. It must be omitted from the free body diagram. The free body diagram is shown as well. It consists of a dot, representing the system of interest, and the vectors T pointing up and w pointing down, with their tails at the dot. Figure d shows the addition of the forces. Vectors T and w are shown. We are told that these forces must be equal and opposite since the net external force is zero. Thus T is equal to minus w.",
+      "caption": "(a) A grand piano is being lifted to a second-story apartment. (b) Arrows are used to represent all forces: T → is the tension in the rope above the piano, F → T is the force that the piano exerts on the rope, and w → is the weight of the piano. All other forces, such as the nudge of a breeze, are assumed to be negligible. (c) Suppose we are given the piano’s mass and asked to find the tension in the rope. We then define the system of interest as shown and draw a free-body diagram. Now F → T is no longer shown, because it is not a force acting on the system of interest; rather, F → T acts on the outside world. (d) Showing only the arrows, the head-to-tail method of addition is used. It is apparent that if the piano is stationary, T → = − w → ."
+    },
+    "CNX_UPhysics_06_01_Scale": {
+      "source": "media/CNX_UPhysics_06_01_Scale.jpg",
+      "sourceSha256": "37c6b6f56ad13ec2b0eab4361b87a2480590fc247ef53fe1038909370d1f37bd",
+      "module": "m58303",
+      "kind": "photo",
+      "width": 812,
+      "height": 691,
+      "variants": [
+        {
+          "width": 800,
+          "height": 681,
+          "file": "CNX_UPhysics_06_01_Scale-800.webp"
+        },
+        {
+          "width": 812,
+          "height": 691,
+          "file": "CNX_UPhysics_06_01_Scale-812.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A person is standing on a bathroom scale in an elevator. His weight w is shown by an arrow near his chest, pointing downward. F sub s is the force of the scale on the person, shown by a vector starting from his feet pointing vertically upward. W sub s is the weight of the scale, shown by a vector starting at the scale pointing pointing vertically downward. W sub e is the weight of the elevator, shown by a broken arrow starting at the bottom of the elevator pointing vertically downward. F sub p is the force of the person on the scale, drawn starting at the scale and pointing vertically downward. F sub t is the force of the scale on the floor of the elevator, pointing vertically downward, and N is the normal force of the floor on the scale, starting on the elevator near the scale pointing upward. (b) The same person is shown on the scale in the elevator, but only a few forces are shown acting on the person, which is our system of interest. W is shown by an arrow acting downward, and F sub s is the force of the scale on the person, shown by a vector starting from his feet pointing vertically upward. The free-body diagram is also shown, with two forces acting on a point. F sub s acts vertically upward, and w acts vertically downward. An x y coordinate system is shown, with positive x to the right and positive y upward.",
+      "caption": "(a) The various forces acting when a person stands on a bathroom scale in an elevator. The arrows are approximately correct for when the elevator is accelerating upward—broken arrows represent forces too large to be drawn to scale. T → is the tension in the supporting cable, w → is the weight of the person, w → s is the weight of the scale, w → e is the weight of the elevator, F → s is the force of the scale on the person, F → p is the force of the person on the scale, F → t is the force of the scale on the floor of the elevator, and N → is the force of the floor upward on the scale. (b) The free-body diagram shows only the external forces acting on the designated system of interest—the person—and is the diagram we use for the solution of the problem."
+    },
+    "CNX_UPhysics_06_01_StopLight": {
+      "source": "media/CNX_UPhysics_06_01_StopLight.jpg",
+      "sourceSha256": "af82b308fe393803b17741e9b3f253a8812b6e9f75ba3c7d658a8645cfe56528",
+      "module": "m58303",
+      "kind": "photo",
+      "width": 896,
+      "height": 702,
+      "variants": [
+        {
+          "width": 800,
+          "height": 627,
+          "file": "CNX_UPhysics_06_01_StopLight-800.webp"
+        },
+        {
+          "width": 896,
+          "height": 702,
+          "file": "CNX_UPhysics_06_01_StopLight-896.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A sketch of a traffic light suspended from two wires supported by two poles is shown. (b) Some forces are shown in this system. Tension T sub one pulling the top of the left-hand pole is shown by the vector arrow along the left wire from the top of the pole, and an equal but opposite tension T sub one is shown by the arrow pointing up along the left-hand wire where it is attached to the light; the left-hand wire makes a thirty-degree angle with the horizontal. Tension T sub two is shown by a vector arrow pointing downward from the top of the right-hand pole along the right-hand wire, and an equal but opposite tension T sub two is shown by the arrow pointing up along the right-hand wire, which makes a forty-five degree angle with the horizontal. The traffic light is suspended at the lower end of the wires, and its weight W is shown by a vector arrow acting downward. (c) The traffic light is the system of interest, indicated by circling the traffic light. Tension T sub one starting from the traffic light is shown by an arrow along the wire making an angle of thirty degrees with the horizontal. Tension T sub two starting from the traffic light is shown by an arrow along the wire making an angle of forty-five degrees with the horizontal. The weight W is shown by a vector arrow pointing downward from the traffic light. A free-body diagram is shown with three forces acting on a point. Weight W acts downward; T sub one and T sub two act at an angle with the vertical. A coordinate system is shown, with positive x to the right and positive y upward. (d) Forces are shown with their components. T sub one is decomposed into T sub one y pointing vertically upward and T sub one x pointing along the negative x direction. The angle between T sub one and T sub one x is thirty degrees. T sub two is decomposed into T sub two y pointing vertically upward and T sub two x pointing along the positive x direction. The angle between T sub two and T sub two x is forty five degrees. Weight W is shown by a vector arrow acting downward. (e) The net vertical force is zero, so the vector equation is T sub one y plus T sub two y equals W. T sub one y and T sub two y are shown on a free body diagram as equal length arrows pointing up. W is shown as a downward pointing arrow whose length is twice as long as each of the T sub one y and T sub two y arrows. The net horizontal force is zero, so vector T sub one x is equal to minus vector T sub two x. T sub two x is shown by an arrow pointing toward the right, and T sub one x is shown by an arrow pointing toward the left.",
+      "caption": "A traffic light is suspended from two wires. (b) Some of the forces involved. (c) Only forces acting on the system are shown here. The free-body diagram for the traffic light is also shown. (d) The forces projected onto vertical ( y ) and horizontal ( x ) axes. The horizontal components of the tensions must cancel, and the sum of the vertical components of the tensions must equal the weight of the traffic light. (e) The free-body diagram shows the vertical and horizontal forces acting on the traffic light."
+    },
+    "CNX_UPhysics_06_01_Table": {
+      "source": "media/CNX_UPhysics_06_01_Table.jpg",
+      "sourceSha256": "5fa3ba2cd9f78d353a383c7ec21ffe393fa877a110a2afd4011f4bb4067d764d",
+      "module": "m58303",
+      "kind": "photo",
+      "width": 744,
+      "height": 480,
+      "variants": [
+        {
+          "width": 744,
+          "height": 480,
+          "file": "CNX_UPhysics_06_01_Table-744.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "(a) Block m sub 1 is on a horizontal surface. It is connected to a string that passes over a pulley then hangs straight down and connects to block m sub 2. Block m sub 1 has acceleration a sub 1 directed to the right. Block m sub 2 has acceleration a sub 2 directed downward. (b) Free body diagrams of each block. Block m sub 1 has force w sub 1 directed vertically down, N directed vertically up, and T directed horizontally to the right. Block m sub 2 has force w sub 2 directed vertically down, and T directed vertically up. The x y coordinate system has positive x to the right and positive y up.",
+      "caption": "(a) Block 1 is connected by a light string to block 2. (b) The free-body diagrams of the blocks."
+    },
+    "CNX_UPhysics_06_01_Tugboats": {
+      "source": "media/CNX_UPhysics_06_01_Tugboats.jpg",
+      "sourceSha256": "390a240c4dc8ed6a577e92786c2e98b243b86b5f52c2bf16c0eb867f90c9b5a6",
+      "module": "m58303",
+      "kind": "photo",
+      "width": 900,
+      "height": 368,
+      "variants": [
+        {
+          "width": 800,
+          "height": 327,
+          "file": "CNX_UPhysics_06_01_Tugboats-800.webp"
+        },
+        {
+          "width": 900,
+          "height": 368,
+          "file": "CNX_UPhysics_06_01_Tugboats-900.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "(a) A view from above of two tugboats pushing on a barge. One tugboat is pushing with the force F sub 1 equal to two point seven times by ten to the five newtons, shown by a vector arrow acting toward the right in the x direction. Another tugboat is pushing with a force F sub 2 equal to three point six times by ten to the five newtons acting upward in the positive y direction. Acceleration of the barge, a, is shown by a vector arrow directed fifty-three point one degree angle above the x axis. In the free-body diagram, the mass is represented by a point, F sub 2 is acting upward on the point, F sub 1 is acting toward the right, and F sub D is acting approximately southwest. (b) The vectors F sub 1 and F sub 2 are the sides of a right triangle. The resultant is the hypotenuse of this triangle, vector F sub app, making a fifty-three point one degree angle from the base vector F sub 1. The vector F sub app plus the vector force F sub D, pointing down the incline, is equal to the force vector F sub net, which points up the incline.",
+      "caption": "(a) A view from above of two tugboats pushing on a barge. (b) The free-body diagram for the ship contains only forces acting in the plane of the water. It omits the two vertical forces—the weight of the barge and the buoyant force of the water supporting it cancel and are not shown. Note that F → app is the total applied force of the tugboats."
+    },
+    "CNX_UPhysics_06_02_Blocks": {
+      "source": "media/CNX_UPhysics_06_02_Blocks.jpg",
+      "sourceSha256": "f48e88d0bc6798ad6a376898e1e31d7a43bbd62c2b4055dcf208ae5e50161c1b",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 774,
+      "height": 512,
+      "variants": [
+        {
+          "width": 774,
+          "height": 512,
+          "file": "CNX_UPhysics_06_02_Blocks-774.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure (a) shows an illustration of a 4.0 kilogram block on a horizontal surface and a 2.0 kilogram block resting on top of it. A pulley is connected horizontally to a wall to the right of the blocks. The blocks are connected by a string that passes from one block, over the pulley, and to the other block so that the string is horizontal and to the right of each block. A force P pulls the lower block to the left. An x y coordinate system is shown, with positive x to the right and positive y up. Figure (b) shows the free body diagrams of the blocks. The upper block has forces mu times vector N sub 1 to the left, vector T to the right, 19.6 N vertically down, and vector N sub 1 up. The lower block has forces mu times vector N sub 1 to the right, mu times vector N sub 2 to the right, Vector P to the left, vector T sub i to the right, Vector N sub 1 vertically down, weight w down, and vector N sub 2 up.",
+      "caption": "(a) Each block moves at constant velocity. (b) Free-body diagrams for the blocks."
+    },
+    "CNX_UPhysics_06_02_Force": {
+      "source": "media/CNX_UPhysics_06_02_Force.jpg",
+      "sourceSha256": "482f022ddea9c3e48f3a403bbce119f90d68b227ab8997b4569b6d99f0dfe8d1",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 675,
+      "height": 237,
+      "variants": [
+        {
+          "width": 675,
+          "height": 237,
+          "file": "CNX_UPhysics_06_02_Force-675.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure has two parts, each of which shows two rough parallel surfaces in close proximity to each other. Because the surfaces are irregular, the two surfaces contact each other only at certain points, leaving gaps in between. In the first part, the normal force is small, so that the surfaces are farther apart and area of contact between the two surfaces is much smaller than their total area. In the second part, the normal force is large, so that the two surfaces are very close to each other and area of contact between the two surfaces has increased.",
+      "caption": "Two rough surfaces in contact have a much smaller area of actual contact than their total area. When the normal force is larger as a result of a larger applied force, the area of actual contact increases, as does friction."
+    },
+    "CNX_UPhysics_06_02_FrictGraph": {
+      "source": "media/CNX_UPhysics_06_02_FrictGraph.jpg",
+      "sourceSha256": "82a92a5b74b4499df0909dbe29fba8dec59c21c34f10c0960e56250529fe902d",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 974,
+      "height": 417,
+      "variants": [
+        {
+          "width": 800,
+          "height": 343,
+          "file": "CNX_UPhysics_06_02_FrictGraph-800.webp"
+        },
+        {
+          "width": 974,
+          "height": 417,
+          "file": "CNX_UPhysics_06_02_FrictGraph-974.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "(a) The figure shows a block on a horizontal surface. The situation is that of impending motion. The following forces are shown: N vertically up, w vertically down, F to the right, f sub s to the left. Vectors N and w are the same size. Vectors F and f sub s are the same size. (b) The figure shows a block on a horizontal surface. The motion is to the right. The situation is that of friction behaving simply. The following forces are shown: N vertically up, w vertically down, F to the right, f sub k to the left. Vectors N and w are the same size. Vectors F is larger than f sub s. (c) A graph of the magnitude of the friction force f as a function of the applied force F is shown. In the interval from 0 to when the magnitude of f equals f sub s max, the graph is a straight line described by f sub s equals F. This is the static region, and f sub s max equals mu sub s times N. For values of F larger than this maximum value of f, the graph drops a bit then flattens out to a somewhat noisy but constant on average value. This is the kinetic region in which the magnitude of f is f sub k which is also equal to mu sub k times N.",
+      "caption": "(a) The force of friction f → between the block and the rough surface opposes the direction of the applied force F → . The magnitude of the static friction balances that of the applied force. This is shown in the left side of the graph in (c). (b) At some point, the magnitude of the applied force is greater than the force of kinetic friction, and the block moves to the right. This is shown in the right side of the graph. (c) The graph of the frictional force versus the applied force; note that f s ( max ) > f k . This means that μ s > μ k ."
+    },
+    "CNX_UPhysics_06_02_Friction": {
+      "source": "media/CNX_UPhysics_06_02_Friction.jpg",
+      "sourceSha256": "6a1866dcbf0d966004e9ce517e076f98ca4991e2c218782045eeecd0689f60eb",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 575,
+      "height": 236,
+      "variants": [
+        {
+          "width": 575,
+          "height": 236,
+          "file": "CNX_UPhysics_06_02_Friction-575.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure shows a crate on a flat surface. A black arrow points toward the right, away from the crate, and is labeled as the direction of motion or attempted motion. A red arrow pointing toward the left is located near the bottom left corner of the crate, at the interface between that corner and the supporting surface and is labeled as f. A magnified view of a bottom corner of the crate and the supporting surface shows that the roughness in the two surfaces leads to small gaps between them. There is direct contact only at a few points.",
+      "caption": "Frictional forces, such as f → , always oppose motion or attempted motion between objects in contact. Friction arises in part because of the roughness of the surfaces in contact, as seen in the expanded view. For the object to move, it must rise to where the peaks of the top surface can skip along the bottom surface. Thus, a force is required just to set the object in motion. Some of the peaks will be broken off, also requiring a force to maintain motion. Much of the friction is actually due to attractive forces between molecules making up the two objects, so that even perfectly smooth surfaces are not friction-free. (In fact, perfectly smooth, clean surfaces of similar materials would adhere, forming a bond called a “cold weld.”)"
+    },
+    "CNX_UPhysics_06_02_KneeXRay": {
+      "source": "media/CNX_UPhysics_06_02_KneeXRay.jpg",
+      "sourceSha256": "85b7a25d0a4e2631fee847d7e26f779156891ada122404801851d7872e93e7a3",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 975,
+      "height": 340,
+      "variants": [
+        {
+          "width": 800,
+          "height": 279,
+          "file": "CNX_UPhysics_06_02_KneeXRay-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 340,
+          "file": "CNX_UPhysics_06_02_KneeXRay-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two X ray photos of artificial knee replacements.",
+      "caption": "Artificial knee replacement is a procedure that has been performed for more than 20 years. These post-operative X-rays show a right knee joint replacement. (credit: modification of work by Mike Baird)"
+    },
+    "CNX_UPhysics_06_02_P10_img": {
+      "source": "media/CNX_UPhysics_06_02_P10_img.jpg",
+      "sourceSha256": "287da4f826331e39a7dde0f2c8e64483809129d85fac610038ce46e3108c9d91",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 392,
+      "height": 672,
+      "variants": [
+        {
+          "width": 392,
+          "height": 672,
+          "file": "CNX_UPhysics_06_02_P10_img-392.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "(a) Overhead view of two ice skaters pushing on a third. One skater pushes with a force F one, represented by an arrow pointing to the right, and a second skater pushes with a force F two, represented by an arrow pointing up. Vector F one and vector F two are along the arms of the two skaters acting on the third skater. A vector diagram is shown in the form of a right triangle in which the base is vector F one pointing to the right, and perpendicular to F one is vector F two pointing up. The resultant vector is shown by the hypotenuse pointing up and to the right and is labeled as vector F sub tot. (b) Free body diagram showing only the forces F sub one and F sub 2 acting on the skater.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_02_P11ans_img": {
+      "source": "media/CNX_UPhysics_06_02_P11ans_img.jpg",
+      "sourceSha256": "d0ee643749bdb2194ad5eac967983c9451901dbcd600b05b94897d16e25d7ee7",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 444,
+      "height": 186,
+      "variants": [
+        {
+          "width": 444,
+          "height": 186,
+          "file": "CNX_UPhysics_06_02_P11ans_img-444.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of block on a slope. The slope angles down and to the right at an angle of theta degrees to the horizontal. The block has an acceleration a parallel to the slope, toward its bottom. The following forces are shown: N perpendicular to the slope and pointing out of it, and w which equals m times g vertically down. An x y coordinate system is shown tilted so that positive x is downslope, parallel to the surface, and positive y is perpendicular to the slope, pointing out of the surface.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_02_P12ans_img_new": {
+      "source": "media/CNX_UPhysics_06_02_P12ans_img_new.jpg",
+      "sourceSha256": "6c8162c0ec5915ca6617177d95cd136fcf03665c7d013b5256ab7e1331276346",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 355,
+      "height": 243,
+      "variants": [
+        {
+          "width": 355,
+          "height": 243,
+          "file": "CNX_UPhysics_06_02_P12ans_img_new-355.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of block on a slope. The slope angles down and to the right at an angle of theta degrees to the horizontal. The block has an acceleration, a, parallel to the slope, toward its bottom. The following forces are shown: f in a direction parallel to the slope toward its top, N perpendicular to the slope and pointing out of it, w sub x in a direction parallel to the slope toward its bottom, and w sub y perpendicular to the slope and pointing into it. An x y coordinate system is shown tilted so that positive x is downslope, parallel to the surface, and positive y is perpendicular to the slope, pointing out of the surface.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_02_P15ans_img": {
+      "source": "media/CNX_UPhysics_06_02_P15ans_img.jpg",
+      "sourceSha256": "0bc7fb3dcc08e73bb8c6845606ea5d9d9ba68a408de66355b22a6e94262b0669",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 385,
+      "height": 186,
+      "variants": [
+        {
+          "width": 385,
+          "height": 186,
+          "file": "CNX_UPhysics_06_02_P15ans_img-385.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of a block mass m on a slope. The slope angles up and to the right at an angle of theta degrees to the horizontal. The mass feels force w sub parallel in a direction parallel to the slope toward its bottom, and f in a direction parallel to the slope toward its top.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_02_P20_img": {
+      "source": "media/CNX_UPhysics_06_02_P20_img.jpg",
+      "sourceSha256": "ba2ed92522894c0745a32e9c58435cf91e15cf07dae57801e4b62fe3a9fd8cf5",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 322,
+      "height": 395,
+      "variants": [
+        {
+          "width": 322,
+          "height": 395,
+          "file": "CNX_UPhysics_06_02_P20_img-322.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A mountain climber is drawn leaning away from the rock face with her feet against the rock face. The rope extends up from the climber at an angle of 31 degrees to the vertical. The climbers legs are straight and make an angle of fifteen degrees with the rock face. The force vector F sub T starts at the harness and points away from the climber, along the rope. The force vector F sub legs starts at climber’s feet and points away from the rock, parallel to her legs.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_02_P21_img": {
+      "source": "media/CNX_UPhysics_06_02_P21_img.jpg",
+      "sourceSha256": "0f9796c32cbea041ac24214bdf753d723102055d362ba90834306c01d803d2db",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 465,
+      "height": 270,
+      "variants": [
+        {
+          "width": 465,
+          "height": 270,
+          "file": "CNX_UPhysics_06_02_P21_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A block of ice is being pushed with a force F that is directed at an angle of twenty five degrees below the horizontal.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_02_P22_img": {
+      "source": "media/CNX_UPhysics_06_02_P22_img.jpg",
+      "sourceSha256": "42825247cc98b81954667bccda289a09920df00f9b89f29429860468d48d05ca",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 465,
+      "height": 268,
+      "variants": [
+        {
+          "width": 465,
+          "height": 268,
+          "file": "CNX_UPhysics_06_02_P22_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A block of ice is being pulled with a force F that is directed at an angle of twenty five degrees above the horizontal.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_02_P25_img": {
+      "source": "media/CNX_UPhysics_06_02_P25_img.jpg",
+      "sourceSha256": "e223973722ccab22236541359445e7de751966dea68f9a3d43b0801439d8885d",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 349,
+      "height": 191,
+      "variants": [
+        {
+          "width": 349,
+          "height": 191,
+          "file": "CNX_UPhysics_06_02_P25_img-349.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of a 10.0 kilogram block being pushed into a slope by a horizontal force F. The slope angles up and to the right at an angle of 30 degrees to the horizontal and the force F points to the right.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_02_P26_img": {
+      "source": "media/CNX_UPhysics_06_02_P26_img.jpg",
+      "sourceSha256": "4185517f37aaa17c80a4a61aef79996c5d2e2618dac71a329011ada1e660b553",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 415,
+      "height": 319,
+      "variants": [
+        {
+          "width": 415,
+          "height": 319,
+          "file": "CNX_UPhysics_06_02_P26_img-415.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Block 1 is on a ramp inclined up and to the right at an angle of 37 degrees above the horizontal. It is connected to a string that passes over a pulley at the top of the ramp, then hangs straight down and connects to block 2. Block 2 is not in contact with the ramp.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_02_P30ans_img": {
+      "source": "media/CNX_UPhysics_06_02_P30ans_img.jpg",
+      "sourceSha256": "e41b2d2770d55fa6a9485a1846526378fddab76ddfb47ad080d28564f2b84d8e",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 465,
+      "height": 182,
+      "variants": [
+        {
+          "width": 465,
+          "height": 182,
+          "file": "CNX_UPhysics_06_02_P30ans_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure shows a truck moving to the right at 100 kilometers per hour and a 50 kilogram crate on the ground behind the truck.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_02_Probe": {
+      "source": "media/CNX_UPhysics_06_02_Probe.jpg",
+      "sourceSha256": "8fcb66c4bbf516babc81e45c93fa063e291998ff15b25c46bd90283c60d2db7a",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 521,
+      "height": 448,
+      "variants": [
+        {
+          "width": 521,
+          "height": 448,
+          "file": "CNX_UPhysics_06_02_Probe-521.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure shows a molecular model of a probe that is dragged over the surface of a substrate. The substrate is represented by a rectangular grid of small spheres, each sphere representing an atom. The probe, made up of a different grid of small spheres, is in the form of an inverted pyramid with a flattened peak and horizontal layers of atoms. The pyramid is somewhat distorted because of friction. The atomic and molecular interactions occur at the interface between the probe and the substrate. The friction, f, is parallel to the surface and in the opposite direction of the motion of the probe.",
+      "caption": "The tip of a probe is deformed sideways by frictional force as the probe is dragged across a surface. Measurements of how the force varies for different materials are yielding fundamental insights into the atomic nature of friction."
+    },
+    "CNX_UPhysics_06_02_PushedBox": {
+      "source": "media/CNX_UPhysics_06_02_PushedBox.jpg",
+      "sourceSha256": "76befafb71da2cdf72aa78be15117b22abd59fc6a1853d6e712802efe21d4fed",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 880,
+      "height": 374,
+      "variants": [
+        {
+          "width": 800,
+          "height": 340,
+          "file": "CNX_UPhysics_06_02_PushedBox-800.webp"
+        },
+        {
+          "width": 880,
+          "height": 374,
+          "file": "CNX_UPhysics_06_02_PushedBox-880.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Here, may represent either the static or the kinetic frictional force. (a) An illustration of a man pushing a crate on a horizontal floor, exerting a force P directed horizontally to the right. (b) A free body diagram of the crate showing force P directed horizontally to the right, force f directed horizontally to the left, force N directed vertically up, and force w directed vertically down. An x y coordinate system is shown with positive x to the right and positive y up.",
+      "caption": "(a) A crate on a horizontal surface is pushed with a force P → . (b) The forces on the crate. Here, f → may represent either the static or the kinetic frictional force."
+    },
+    "CNX_UPhysics_06_02_Skislope2": {
+      "source": "media/CNX_UPhysics_06_02_Skislope2.jpg",
+      "sourceSha256": "76638c62c9d74dee8d17e42b4160b8b5f4b9a8bf9c7648309f94eddef73dc9e2",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 871,
+      "height": 440,
+      "variants": [
+        {
+          "width": 800,
+          "height": 404,
+          "file": "CNX_UPhysics_06_02_Skislope2-800.webp"
+        },
+        {
+          "width": 871,
+          "height": 440,
+          "file": "CNX_UPhysics_06_02_Skislope2-871.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure shows a skier going down a slope that forms an angle of 25 degrees with the horizontal. An x y coordinate system is shown, tilted so that the positive x direction is parallel to the slop, pointing up the slope, and the positive y direction is out of the slope, perpendicular to it. The weight of the skier, labeled w, is represented by a red arrow pointing vertically downward. This weight is divided into two components, w sub y is perpendicular to the slope pointing in the minus y direction, and w sub x is parallel to the slope, pointing in the minus x direction. The normal force, labeled N, is also perpendicular to the slope, equal in magnitude but pointing out, opposite in direction to w sub y. The friction, f, is represented by a red arrow pointing upslope. In addition, the figure shows a free body diagram that shows the relative magnitudes and directions of f, N, w, and the components w sub x and w sub y of w. In both diagrams, the w vector is scribbled out, as it is replaced by its components.",
+      "caption": "The motion of the skier and friction are parallel to the slope, so it is most convenient to project all forces onto a coordinate system where one axis is parallel to the slope and the other is perpendicular (axes shown to left of skier). The normal force N → is perpendicular to the slope, and friction f → is parallel to the slope, but the skier’s weight w → has components along both axes, namely w → y and w → x . The normal force N → is equal in magnitude to w → y , so there is no motion perpendicular to the slope."
+    },
+    "CNX_UPhysics_06_02_Snowboard": {
+      "source": "media/CNX_UPhysics_06_02_Snowboard.jpg",
+      "sourceSha256": "8e5e747542487ad374562fc5e03c4dc2d6e96eb33c83dbf4d3ed6564a95dccbb",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 899,
+      "height": 435,
+      "variants": [
+        {
+          "width": 800,
+          "height": 387,
+          "file": "CNX_UPhysics_06_02_Snowboard-800.webp"
+        },
+        {
+          "width": 899,
+          "height": 435,
+          "file": "CNX_UPhysics_06_02_Snowboard-899.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure (a) shows an illustration of a snowboarder on a slope inclined at 13 degrees above the horizontal. An arrow indicates an acceleration, a, downslope. Figure (b) shows the free body diagram of the snowboarder. The forces are m g cosine 13 degrees into the slope, perpendicular to the surface, N, out of the slope, perpendicular to the surface, m g sine 13 degrees downslope parallel to the surface and mu sub k times N, upslope parallel to the surface.",
+      "caption": "(a) A snowboarder glides down a slope inclined at 13° to the horizontal. (b) The free-body diagram of the snowboarder."
+    },
+    "CNX_UPhysics_06_02_Truckbed": {
+      "source": "media/CNX_UPhysics_06_02_Truckbed.jpg",
+      "sourceSha256": "e7bdd03ba9ef5276ecd3708bb5cdb928a89ac8a8cced2e2b6e4ff1b0f2f609b5",
+      "module": "m58304",
+      "kind": "photo",
+      "width": 686,
+      "height": 266,
+      "variants": [
+        {
+          "width": 686,
+          "height": 266,
+          "file": "CNX_UPhysics_06_02_Truckbed-686.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure (a) shows an illustration of a 50 kilogram crate on the bed of a truck. A horizontal arrow indicates an acceleration, a, to the right. An x y coordinate system is shown, with positive x to the right and positive y up. Figure (b) shows the free body diagram of the crate. The forces are 490 Newtons vertically down, vector N vertically up, and vector f horizontally to the right.",
+      "caption": "(a) A crate rests on the bed of the truck that is accelerating forward. (b) The free-body diagram of the crate."
+    },
+    "CNX_UPhysics_06_03_BankAngle": {
+      "source": "media/CNX_UPhysics_06_03_BankAngle.jpg",
+      "sourceSha256": "96a242d9a9e09df056bf95e89a0504e8a851865b5f4f1d1f1c3c3993d206e400",
+      "module": "m58305",
+      "kind": "photo",
+      "width": 690,
+      "height": 433,
+      "variants": [
+        {
+          "width": 690,
+          "height": 433,
+          "file": "CNX_UPhysics_06_03_BankAngle-690.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of an airplane coming toward us and banked (that is, tilted) by an angle theta in the clockwise direction, again as viewed by us. The weight w is shown as an arrow pointing straight down. A force L is shown pointing perpendicular to the wings, at an angle theta to the right of vertically up. The horizontal component of the force L is shown pointing to the right and is labeled as vector L sub horizontal. Dashed lines complete the parallelogram defined by vectors L and w, and show that the vertical component of L is the same size as w.",
+      "caption": "In a banked turn, the horizontal component of lift is unbalanced and accelerates the plane. The normal component of lift balances the plane’s weight. The banking angle is given by θ . Compare the vector diagram with that shown in ."
+    },
+    "CNX_UPhysics_06_03_BlueCar": {
+      "source": "media/CNX_UPhysics_06_03_BlueCar.jpg",
+      "sourceSha256": "3bda7aa785cc2a1e73356b5a5f8d180dfff1ef528ea841786e75c506a4970990",
+      "module": "m58305",
+      "kind": "photo",
+      "width": 392,
+      "height": 300,
+      "variants": [
+        {
+          "width": 392,
+          "height": 300,
+          "file": "CNX_UPhysics_06_03_BlueCar-392.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "In this figure, a car is shown, driving away from the viewer and turning to the left on a slope downward and to the left. The slope is at an angle theta with the horizontal surface below the slope. The free body diagram is superimposed on the car. The free body diagram shows weight, w, pointing vertically down, and force N, at an angle theta to the left of vertical. In addition to the force vectors, drawn as bold red arrows, the vertical and horizontal components of the N vector are shown as thin black arrows, one pointing vertically up and the other horizontally to the left. Two relations are given: N times cosine theta equals w, and N times sine theta equals the centripetal force and also equals the net force.",
+      "caption": "The car on this banked curve is moving away and turning to the left."
+    },
+    "CNX_UPhysics_06_03_CentForce": {
+      "source": "media/CNX_UPhysics_06_03_CentForce.jpg",
+      "sourceSha256": "4233eb56c659d008a293c243af626204e72e568ded77b549d14f0e75e6f1da25",
+      "module": "m58305",
+      "kind": "photo",
+      "width": 602,
+      "height": 267,
+      "variants": [
+        {
+          "width": 602,
+          "height": 267,
+          "file": "CNX_UPhysics_06_03_CentForce-602.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure consists of two semicircles. The semicircle on the left has radius r and bigger than the one on the right, which has radius r prime. In both the figures, the direction of the motion is given as counter-clockwise along the semicircles. A point is shown on the path, where the radius is shown with an arrow pointing out from the center of the semicircle. At the same point, the centripetal force, F sub c, is shown pointing inward, in the opposite direction to that of radius arrow. The velocity, v, is shown at this point as well, and it is tangent to the semicircle, pointing left and up, perpendicular to the forces. In both the figures, the velocity is same, but the radius prime is smaller and centripetal force is larger in the figure on the right. It is noted that vector F sub c is parallel to vector a sub c since vector F sub c equals m times vector a sub c.",
+      "caption": "The frictional force supplies the centripetal force and is numerically equal to it. Centripetal force is perpendicular to velocity and causes uniform circular motion. The larger the F c , the smaller the radius of curvature r and the sharper the curve. The second curve has the same v , but a larger F c produces a smaller r ′."
+    },
+    "CNX_UPhysics_06_03_Centrifuge": {
+      "source": "media/CNX_UPhysics_06_03_Centrifuge.jpg",
+      "sourceSha256": "f22f75e761a2a37f657a1e93c6e14111f89de56c4b144f72e5d7143529fdb6f8",
+      "module": "m58305",
+      "kind": "photo",
+      "width": 385,
+      "height": 390,
+      "variants": [
+        {
+          "width": 385,
+          "height": 390,
+          "file": "CNX_UPhysics_06_03_Centrifuge-385.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Illustration of a test tube in a centrifuge, moving in a clockwise circle with angular velocity omega. The test tube is shown at two different positions: at the bottom of the circle and approximately 45 degrees later. It is oriented radially, with the open end closer to the center. The contents are at the bottom of the test tube. The following directions are indicated: In the bottom position, the centripetal acceleration a sub c is radially inward, the velocity, v, and the inertial force are horizontally in the direction of motion (to the left in the figure.) A short time later, when the tube has moved up and to the left, the centripetal acceleration a sub c is radially inward, the inertial force is to the left, and the centrifugal force is radially outward. We are told that the particle continues to left as test tube moves up. Therefore, particle moves down in tube by virtue of its inertia.",
+      "caption": "Centrifuges use inertia to perform their task. Particles in the fluid sediment settle out because their inertia carries them away from the center of rotation. The large angular velocity of the centrifuge quickens the sedimentation. Ultimately, the particles come into contact with the test tube walls, which then supply the centripetal force needed to make them move in a circle of constant radius."
+    },
+    "CNX_UPhysics_06_03_Coriolis": {
+      "source": "media/CNX_UPhysics_06_03_Coriolis.jpg",
+      "sourceSha256": "c367a1fb7c61d34fe4d6202b9a2c291dabc3cd75815d7bf14ba120a1d6bfb639",
+      "module": "m58305",
+      "kind": "photo",
+      "width": 971,
+      "height": 446,
+      "variants": [
+        {
+          "width": 800,
+          "height": 367,
+          "file": "CNX_UPhysics_06_03_Coriolis-800.webp"
+        },
+        {
+          "width": 971,
+          "height": 446,
+          "file": "CNX_UPhysics_06_03_Coriolis-971.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "(a) Points A and B lie on a radius of a merry-go round. Point A is closer to the center than B. Two children on horses, not on the same radius as A and B, are also shown. The merry-go-round is rotating counter-clockwise with angular velocity omega. A ball slides from point A outward. The path relative to the Earth is straight. (b) The merry go round is shown again, and the locations of point A and B at a later time are added and labeled A prime and B prime respectively. The path of the ball relative to the merry-go-round is a path that curve back.",
+      "caption": "Looking down on the counterclockwise rotation of a merry-go-round, we see that a ball slid straight toward the edge follows a path curved to the right. The person slides the ball toward point B , starting at point A . Both points rotate to the shaded positions ( A ’ and B ’) shown in the time that the ball follows the curved path in the rotating frame and a straight path in Earth’s frame."
+    },
+    "CNX_UPhysics_06_03_Hurricane": {
+      "source": "media/CNX_UPhysics_06_03_Hurricane.jpg",
+      "sourceSha256": "1f4465de1cb58ef39e2737322d3621ce9b53cc38d5cd156ed335d2bb4280712d",
+      "module": "m58305",
+      "kind": "photo",
+      "width": 958,
+      "height": 537,
+      "variants": [
+        {
+          "width": 800,
+          "height": 448,
+          "file": "CNX_UPhysics_06_03_Hurricane-800.webp"
+        },
+        {
+          "width": 958,
+          "height": 537,
+          "file": "CNX_UPhysics_06_03_Hurricane-958.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "(a) A satellite photo of a hurricane. The clouds form a spiral that rotates counterclockwise. (b) A diagram of the flow involved in a hurricane. The pressure is low at the center. Straight dark blue arrows point in from all directions. Four such arrows are shown, from the north, east, south, and west. The wind, represented by light blue arrows, starts the same as the dark arrows but deflects to the right. (c) The pressure is low at the center. A dark blue circle indicates a counterclockwise rotation. Light blue arrows come in from all directions and deflect to the right, as they did in figure (b). (d) Now the pressure is high at the center. The dark blue circle again indicates clockwise rotation but the light blue arrows start at the center and point out and deflect to the right. (e) A satellite photo of a tropical cyclone. The clouds form a spiral that rotates clockwise.",
+      "caption": "(a) The counterclockwise rotation of this Northern Hemisphere hurricane is a major consequence of the Coriolis force. (b) Without the Coriolis force, air would flow straight into a low-pressure zone, such as that found in tropical cyclones. (c) The Coriolis force deflects the winds to the right, producing a counterclockwise rotation. (d) Wind flowing away from a high-pressure zone is also deflected to the right, producing a clockwise rotation. (e) The opposite direction of rotation is produced by the Coriolis force in the Southern Hemisphere, leading to tropical cyclones. (credit a and credit e: modifications of work by NASA)"
+    },
+    "CNX_UPhysics_06_03_Inertia": {
+      "source": "media/CNX_UPhysics_06_03_Inertia.jpg",
+      "sourceSha256": "cb6618bf3024735807a84895b869ae80ecd32a6c7def979ee3fcbeeb6289f0ab",
+      "module": "m58305",
+      "kind": "photo",
+      "width": 948,
+      "height": 462,
+      "variants": [
+        {
+          "width": 800,
+          "height": 390,
+          "file": "CNX_UPhysics_06_03_Inertia-800.webp"
+        },
+        {
+          "width": 948,
+          "height": 462,
+          "file": "CNX_UPhysics_06_03_Inertia-948.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "In figure a, looking down on a merry-go-round, we see a child sitting on a horse moving in counterclockwise direction with angular velocity omega. The force F sub fict is equal to the centrifugal force at the point of contact between the pole carrying horse and the merry-go-round surface. The force is radially outward from the center of the merry-go-round. This is the merry-go-round’s rotating frame of reference. In figure b, we see the situation in the inertial frame of reference. seen rotating with angular velocity omega in the counterclockwise direction. The child on the horse is shown at the same position as in figure a. The net force is equal to the centripetal force, and points radially toward the center. In shadow, we are also shown the child as at an earlier position and at the position he would have if the net force on him were zero, which is straight forward and so at a larger radius than his actual position.",
+      "caption": "(a) A rider on a merry-go-round feels as if he is being thrown off. This inertial force is sometimes mistakenly called the centrifugal force in an effort to explain the rider’s motion in the rotating frame of reference. (b) In an inertial frame of reference and according to Newton’s laws, it is his inertia that carries him off (the unshaded rider has F net = 0 and heads in a straight line). A force, F centripetal , is needed to cause a circular path."
+    },
+    "CNX_UPhysics_06_03_P10_img": {
+      "source": "media/CNX_UPhysics_06_03_P10_img.jpg",
+      "sourceSha256": "6e8a64d0cd903769e21aff5fc0b3357a32a1f496b0cad552032142a0c0947d3a",
+      "module": "m58305",
+      "kind": "photo",
+      "width": 466,
+      "height": 429,
+      "variants": [
+        {
+          "width": 466,
+          "height": 429,
+          "file": "CNX_UPhysics_06_03_P10_img-466.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of a mass moving in a circular path on a table. The mass is attached to a string that is pinned at the center of the circle to the table at the other end.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_03_P21_img": {
+      "source": "media/CNX_UPhysics_06_03_P21_img.jpg",
+      "sourceSha256": "5fb85afe2cb17a88331993aefa2655c8ab04dcc2b2f63258d50ee130e016811d",
+      "module": "m58305",
+      "kind": "photo",
+      "width": 420,
+      "height": 358,
+      "variants": [
+        {
+          "width": 420,
+          "height": 358,
+          "file": "CNX_UPhysics_06_03_P21_img-420.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure is an illustration of a man riding a bicycle, viewed from the front. The rider and bike are tilted to the right at an angle theta to the vertical. Three force vectors are shown as solid line arrows. One is from the bottom of the front wheel to the right showing the centripetal force F sub c. A second is from the same point vertically upward showing the force N. The third is from the chest of the rider vertically downward showing his weight, w. An additional broken line arrow from the bottom of the wheel to the chest point, at an angle theta to the right of vertical, is also shown and labeled with force F exerting on it. The vectors F sub c, w and F form a right triangle whose hypotenuse is F. A free-body diagram is also given above the figure showing vectors w and F. The vector relations F equals the sum of N and F sub c, and N equals w are also given alongside the figure.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_03_P22_img": {
+      "source": "media/CNX_UPhysics_06_03_P22_img.jpg",
+      "sourceSha256": "6a3b67d8c4de05b2e7a0f40a6c7f496ecad74098c0a1a088ceb39f5834a133a7",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 461,
+      "height": 793,
+      "variants": [
+        {
+          "width": 461,
+          "height": 793,
+          "file": "CNX_UPhysics_06_03_P22_img-461.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "(a) A photograph of a high g training centrifuge. The astronaut sits in a cage at the end of a long arm that rotates in a horizontal plane. (b) An illustration of a top view of the centrifuge along with an illustration of the forces. The free body diagram shows the weight, w, pointing vertically down and the force F sub arm pointing up and to the left. The forces are then shown rearranged to form a right triangle. F sub arm is the hypotenuse of the triangle pointing up and left, w is the vertical side pointing down, and F sub c is the base pointing to the left. The F sub c arrow is then shown separately with the notation that vector F sub c equals F sub net.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_03_P24_img": {
+      "source": "media/CNX_UPhysics_06_03_P24_img.jpg",
+      "sourceSha256": "5a142486465f4e48db8c37da4c135279f78ab33c91934ff381ac35d1ba0f7c84",
+      "module": "m58305",
+      "kind": "photo",
+      "width": 455,
+      "height": 391,
+      "variants": [
+        {
+          "width": 455,
+          "height": 391,
+          "file": "CNX_UPhysics_06_03_P24_img-455.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of a loop of a roller. The radius of curvature is smaller at the top than on the sides and bottom. The radius of the loop at the tom is shown and labeled as r sub minimum. The radius at the lowest part of the loop is labeled as r sub maximum. The track is on the inside surface of the loop. The motion is indicated by arrows, starting at ground level to the right of the loop, going up inside the loop on the left, then down the inside right of the loop, and out again at ground level on the left. Four location on the track, A, B, C, and D and B, are labeled. Point A is at ground level, to the right of the loop, where the track is straight and horizontal. Point B is part way up the left side of the loop. Point C is part way up the right side of the loop, at the same level as point B. Point D is at ground level, to the left of the loop, where the track is straight and horizontal.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_03_P26_img": {
+      "source": "media/CNX_UPhysics_06_03_P26_img.jpg",
+      "sourceSha256": "181be66ca199585f4f75cfb98df9c4b4e81ceb4b65dbdda8cb207f5e6c35ee6e",
+      "module": "m58305",
+      "kind": "photo",
+      "width": 449,
+      "height": 409,
+      "variants": [
+        {
+          "width": 449,
+          "height": 409,
+          "file": "CNX_UPhysics_06_03_P26_img-449.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of a loop of a roller coaster with a child seated in a car approaching the loop. The track is on the inside surface of the loop. Two location on the loop, A and B, are labeled. Point A is at the top of the loop. Point B is down and to the left of A. The angle between the radii to points A and B is thirty degrees.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_03_P4_img": {
+      "source": "media/CNX_UPhysics_06_03_P4_img.jpg",
+      "sourceSha256": "f7ad1efaaff8bafdb0513d8d0dd9a1bafb28569093ed130909cb29db5c133a75",
+      "module": "m58305",
+      "kind": "photo",
+      "width": 378,
+      "height": 510,
+      "variants": [
+        {
+          "width": 378,
+          "height": 510,
+          "file": "CNX_UPhysics_06_03_P4_img-378.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two paths are shown inside a race track through a ninety degree curve. Two cars, a red and a blue one, and their paths of travel are shown. The blue car is making a tight turn on path one, which is the inside path along the track. The red car is shown overtaking the first car, while taking a wider turn and crossing in front of the blue car into the inside path and then back out of it.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_03_P5_img": {
+      "source": "media/CNX_UPhysics_06_03_P5_img.jpg",
+      "sourceSha256": "e065a0c798ba6d44660bb9485e481dd09d4982b3e59715c7dbbde6684222cda5",
+      "module": "m58305",
+      "kind": "photo",
+      "width": 325,
+      "height": 440,
+      "variants": [
+        {
+          "width": 325,
+          "height": 440,
+          "file": "CNX_UPhysics_06_03_P5_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photo of a roller coaster with a vertical loop. The loop has a tighter curvature at the top than at the bottom, making an inverted teardrop shape.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_03_P8_img": {
+      "source": "media/CNX_UPhysics_06_03_P8_img.jpg",
+      "sourceSha256": "6f6a724c2dc7b8dd0c3e3c12732e11a6e78b0074bdd1f2b08609f18e9549269c",
+      "module": "m58305",
+      "kind": "photo",
+      "width": 457,
+      "height": 442,
+      "variants": [
+        {
+          "width": 457,
+          "height": 442,
+          "file": "CNX_UPhysics_06_03_P8_img-457.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of the circular base of a merry-go-round with a single horse and child on it. The angular velocity, omega, is clockwise, shown here with an arrow. A point P is shown near the horse, on a circle concentric with the merry-go-round. Three arrows are shown coming out of point P, depicting the three possible path of the lunch box. Path A curves into the circle, to the right from the perspective of the box. Path B is straight, tangent to the circle. Path C curves to the left from the perspective of the box, out of the circle.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_03_RightTurn": {
+      "source": "media/CNX_UPhysics_06_03_RightTurn.jpg",
+      "sourceSha256": "6501deadffde2708d602131807df005bdcc2331e8a8334caa6bab28ab406b252",
+      "module": "m58305",
+      "kind": "photo",
+      "width": 511,
+      "height": 427,
+      "variants": [
+        {
+          "width": 511,
+          "height": 427,
+          "file": "CNX_UPhysics_06_03_RightTurn-511.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a is an illustration of a driver steering a car to the right, as viewed from above. A fictitious force vector F sub fict pointing to the left is shown acting on her. In figure b, the same car and driver are illustrated but the actual force vector, F sub actual, acting on the driver is shown pointing to the right. In figure b, the driver is shown tilting to the left.",
+      "caption": "(a) The car driver feels herself forced to the left relative to the car when she makes a right turn. This is a fictitious inertial force arising from the use of the car as a frame of reference. (b) In Earth’s frame of reference, the driver moves in a straight line, obeying Newton’s first law, and the car moves to the right. There is no force to the left on the driver relative to Earth. Instead, there is a force to the right on the car to make it turn."
+    },
+    "CNX_UPhysics_06_04_AP10_img": {
+      "source": "media/CNX_UPhysics_06_04_AP10_img.jpg",
+      "sourceSha256": "8831e1758d4478bceab7bfc6f0ff825f19796a05ba51db239a4218931572aa69",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 465,
+      "height": 360,
+      "variants": [
+        {
+          "width": 465,
+          "height": 360,
+          "file": "CNX_UPhysics_06_04_AP10_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Rectangular block M sub 2 is on a horizontal surface. Rectangular block M sub 1 is on top of block M sub 2. A force F pushes on block M sub 1. Force F is directed down and to the right, at a angle theta to the horizontal.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_04_AP12_img": {
+      "source": "media/CNX_UPhysics_06_04_AP12_img.jpg",
+      "sourceSha256": "91a4eee6e8658ce4ed4046f1c0ffdc3cc7b121ca952c8b895ed49e10c6735ab4",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 396,
+      "height": 225,
+      "variants": [
+        {
+          "width": 396,
+          "height": 225,
+          "file": "CNX_UPhysics_06_04_AP12_img-396.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two carts connected by a string passing over a pulley are on either side of a double inclined plane. The string passes over a pulley attached to the top of the double incline. On the left, the incline makes an angle of 37 degrees with the horizontal and the cart on that side has mass 10 kilograms. On the right, the incline makes an angle of 53 degrees with the horizontal and the cart on that side has mass 15 kilograms.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_04_AP1_img": {
+      "source": "media/CNX_UPhysics_06_04_AP1_img.jpg",
+      "sourceSha256": "59c67d993488ee3d00d47e8ec1f1d63f10f01efadff68dc3fa4496c5564d9118",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 418,
+      "height": 382,
+      "variants": [
+        {
+          "width": 418,
+          "height": 382,
+          "file": "CNX_UPhysics_06_04_AP1_img-418.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Mass M is suspended from strings 1 and 2. String 1 connects to a wall at a point below and to the left of the mass. String 1 makes an angle of 40 degrees below the horizontal. String 2 connects to a ceiling at a point above and to the right of the mass. String 2 makes an angle of 40 degrees to the right of vertical.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_04_AP2_img": {
+      "source": "media/CNX_UPhysics_06_04_AP2_img.jpg",
+      "sourceSha256": "8ffb3d54775e80897d4736e8f53ed7dd77b7b398bace360560e99bd585e13caf",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 464,
+      "height": 308,
+      "variants": [
+        {
+          "width": 464,
+          "height": 308,
+          "file": "CNX_UPhysics_06_04_AP2_img-464.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two blocks are shown. One block, labeled 2 M is on a horizontal table. A force F pulls on the 2 M block up and to the left at an angle of 30 degrees above the horizontal. On the opposite side, the block is connected to a string that pulls it to the right. The string passes over a pulley at edge of the table, then hangs straight down and connects to the second block, labeled M. Block 2 is not in contact with the ramp.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_04_AP3_img": {
+      "source": "media/CNX_UPhysics_06_04_AP3_img.jpg",
+      "sourceSha256": "d82972e4aa3c4a01bb20d271dee00a8ee8b22a3da9cf9fa31aa100e19ff31d0b",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 384,
+      "height": 402,
+      "variants": [
+        {
+          "width": 384,
+          "height": 402,
+          "file": "CNX_UPhysics_06_04_AP3_img-384.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two blocks, both mass M are connected by a string that passes over a pulley between the blocks. The upper block is on a surface that slopes down and to the right at an angle of 30 degrees to the horizontal. The pulley is attached to the corner at the bottom of the slope, where the surface then bends and goes vertically down. The lower mass hangs straight down. It is not in contact with the surface.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_04_AP7_img": {
+      "source": "media/CNX_UPhysics_06_04_AP7_img.jpg",
+      "sourceSha256": "61f81d76a8f8aa1fdc0d5f57065ddb23ebd9a483b52173ce4c2e44e39f426275",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 444,
+      "height": 228,
+      "variants": [
+        {
+          "width": 444,
+          "height": 228,
+          "file": "CNX_UPhysics_06_04_AP7_img-444.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two blocks, 1.0 kilograms on the left and 3.0 kilograms on the right, are connected by a string and are on a horizontal surface. Force F acts on the 3.0 kilogram mass and points up and to the right at a angle of 60 degrees above the horizontal.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_04_AP8_img": {
+      "source": "media/CNX_UPhysics_06_04_AP8_img.jpg",
+      "sourceSha256": "004fa1e08683e8a1ea5918e42b5068b310b249fbe28c7adcd3108858e5ffb784",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 425,
+      "height": 117,
+      "variants": [
+        {
+          "width": 425,
+          "height": 117,
+          "file": "CNX_UPhysics_06_04_AP8_img-425.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two blocks, 2 M on the left and M on the right, are connected by a string and are on a horizontal surface. Force F acts on M and points to the right.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_04_AP9_img": {
+      "source": "media/CNX_UPhysics_06_04_AP9_img.jpg",
+      "sourceSha256": "cf8124428ab9a7d08cad190cda6a698f7933b1a94c2efe30c8d07cebedc72c19",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 465,
+      "height": 288,
+      "variants": [
+        {
+          "width": 465,
+          "height": 288,
+          "file": "CNX_UPhysics_06_04_AP9_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two blocks, M on the left and 3 M on the right, are connected by a string and are on a horizontal surface. The following forces are indicated: f sub k 2 acting on M and pointing to the right, f sub k 1 acting on 3 M and pointing to the right, F acting on 3 M and pointing to the left, N sub 2 acting on M and pointing up, N sub 1 acting on 3 M and pointing up, M g acting on M and pointing down, , 3 M g acting on 3 M and pointing down.",
+      "caption": ""
+    },
+    "CNX_UPhysics_06_04_Bobsled": {
+      "source": "media/CNX_UPhysics_06_04_Bobsled.jpg",
+      "sourceSha256": "8670e949225a27d363eea095e43b1b2f53a9d4929ca2bc595e733a3b31967bef",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 488,
+      "height": 348,
+      "variants": [
+        {
+          "width": 488,
+          "height": 348,
+          "file": "CNX_UPhysics_06_04_Bobsled-488.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of a bobsled on a track at the Olympics.",
+      "caption": "From racing cars to bobsled racers, aerodynamic shaping is crucial to achieving top speeds. Bobsleds are designed for speed and are shaped like a bullet with tapered fins. (credit: “U.S. Army”/Wikimedia Commons)"
+    },
+    "CNX_UPhysics_06_04_BodySuit": {
+      "source": "media/CNX_UPhysics_06_04_BodySuit.jpg",
+      "sourceSha256": "a36c7da667313df10859d26bdec7e6790e61541c1a23061a99ae34c6387cbfc4",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 488,
+      "height": 426,
+      "variants": [
+        {
+          "width": 488,
+          "height": 426,
+          "file": "CNX_UPhysics_06_04_BodySuit-488.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of three swimmers wearing body suits.",
+      "caption": "Body suits, such as this LZR Racer Suit, have been credited with aiding in many world records after their release in 2008. Smoother “skin” and more compression forces on a swimmer’s body provide at least 10 % less drag. (credit: NASA/Kathy Barnstorff)"
+    },
+    "CNX_UPhysics_06_04_Geese": {
+      "source": "media/CNX_UPhysics_06_04_Geese.jpg",
+      "sourceSha256": "6d72552884c421f10c78647a8d824944472f10cd4a2deca199191267d6778e95",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 488,
+      "height": 398,
+      "variants": [
+        {
+          "width": 488,
+          "height": 398,
+          "file": "CNX_UPhysics_06_04_Geese-488.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of geese flying in a V formation.",
+      "caption": "Geese fly in a V formation during their long migratory travels. This shape reduces drag and energy consumption for individual birds, and also allows them a better way to communicate. (credit: modification of work by “Julo”/Wikimedia Commons)"
+    },
+    "CNX_UPhysics_06_04_Sphere": {
+      "source": "media/CNX_UPhysics_06_04_Sphere.jpg",
+      "sourceSha256": "85b98e925e08fef7db3e0e4c4a52e7bfc2f6f71a5148e3fd9de74ce09b322c76",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 395,
+      "height": 343,
+      "variants": [
+        {
+          "width": 395,
+          "height": 343,
+          "file": "CNX_UPhysics_06_04_Sphere-395.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The free body diagram shows forces m times vector g pointing vertically down and b times vector v pointing vertically up. The velocity, vector v, is vertically down. The positive y direction is also vertically down.",
+      "caption": "Free-body diagram of an object falling through a resistive medium."
+    },
+    "CNX_UPhysics_06_04_WindTunnel": {
+      "source": "media/CNX_UPhysics_06_04_WindTunnel.jpg",
+      "sourceSha256": "eb406c55abd74c5e2d5b1a2692ae3bfc39e6d248c1efd20f633ec92c07d7013a",
+      "module": "m58306",
+      "kind": "photo",
+      "width": 488,
+      "height": 610,
+      "variants": [
+        {
+          "width": 488,
+          "height": 610,
+          "file": "CNX_UPhysics_06_04_WindTunnel-488.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of a model plane in a wind tunnel.",
+      "caption": "NASA researchers test a model plane in a wind tunnel. (credit: NASA/Ames)"
+    },
+    "new-feaa": {
+      "source": "media/new-feaa.jpg",
+      "sourceSha256": "8bc3e4399b41b78b0f0bf73d5cc77d7c37b84764f53b9fd79f935ff6cfd856de",
+      "module": "m58303",
+      "kind": "photo",
+      "width": 465,
+      "height": 525,
+      "variants": [
+        {
+          "width": 465,
+          "height": 525,
+          "file": "new-feaa-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A circus performer hanging from a trapeze is being pulled to the right by another performer using a rope. Her weight is shown by a vector w acting vertically downward. The trapeze rope exerts a tension, T sub one, up and to the left, making an angle of fifteen degrees with the vertical. The second performer pulls with tension T sub two, making an angle of ten degrees above the positive x direction.",
+      "caption": ""
+    },
+    "unnamed": {
+      "source": "media/unnamed.jpg",
+      "sourceSha256": "695368eda03a2e9aed1e3bea59dac929343007bc28f55a565f26ed59c4c73b6f",
+      "module": "m58305",
+      "kind": "photo",
+      "width": 365,
+      "height": 358,
+      "variants": [
+        {
+          "width": 365,
+          "height": 358,
+          "file": "unnamed-365.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "In this figure, a car is shown, driving away from the viewer and turning to the left on a level surface. The following forces are shown on the car: w pointing straight down, N pointing straight up, and f which equals F sub c which equals mu sub s times N, pointing to the left. The forces w and N act on the body of the car, while f acts where the wheel contacts the ground. The free body diagram is shown to the side of the illustration of the car and shows the forces w, N, and f as arrows with their tails all meeting at a point.",
+      "caption": "This car on level ground is moving away and turning to the left. The centripetal force causing the car to turn in a circular path is due to friction between the tires and the road. A minimum coefficient of friction is needed, or the car will move in a larger-radius curve and leave the roadway."
     }
   }
 }

@@ -8945,7 +8945,9 @@ test('a component\'s number in parentheses after a minus is that number (Physics
   gradesAs([
     ...['(-5.0)i-(3.0)j', '(-5.0)i+(-3.0)j', '-(5.0)i-(3.0)j', '-5.0i-(3.0)j', '-(3.0)j+(-5.0)i', R`\left(-5.0\right)\hat{i}-\left(3.0\right)\hat{j}`]
       .map((typed) => [typed, fly, two, 'correct']),
-    ...['(-5)i-(3)j', '(-5.04)i-(3.00)j', '-(5.0i+3.0j)'].map((typed) => [typed, fly, two, 'form']),
+    ...['(-5)i-(3)j', '(-5.04)i-(3.00)j', '-(5i+3j)'].map((typed) => [typed, fly, two, 'form']),
+    // `form` until December 27, 2026: a minus in front of the whole vector is distributed (5.2, below).
+    ['-(5.0i+3.0j)', fly, two, 'correct'],
     // The sign stays the number's: the allowance is counted from −3.0.
     ['(-5.0)i-(3.1)j', fly, { form: 'sig-figs:2 last-digit:1' }, 'correct'],
     ['(-5.0)i-(3.2)j', fly, { form: 'sig-figs:2 last-digit:1' }, 'incorrect'],
@@ -9489,4 +9491,68 @@ test('a slash that took a bare angle into its fraction is told so, where the fra
   }
   assert.equal(describeIncorrectFeedback('4\\pi^2R_{E}\\cos\\frac{\\lambda}{T}', undefined, key), '', 'a wrong fraction gets no sentence');
   assert.equal(describeIncorrectFeedback('\\cos\\frac{x}{2}', undefined, '\\frac{\\cos(3x)}{2}'), '', 'nor does another argument');
+});
+
+// University Physics prints an opposite force with one minus in front of the
+// whole vector, "F₃ = −(95 î + 280 ĵ) N" (Physics 1, 5.2, December 27, 2026).
+test('a minus sign in front of one measured vector is distributed over it, and nothing else in front of one is', () => {
+  const key = '\\langle -9.5\\times10^{1},-2.8\\times10^{2}\\rangle';
+  const measured = 'sig-figs:2 last-digit:0';
+  for (const [response, answer, form, verdict] of [
+    ['-(95i+280j)', key, measured, 'correct'],
+    ['-\\left(95\\hat{i}+280\\hat{j}\\right)', key, measured, 'correct'],
+    ['\\vec{F}_3=-(95i+280j)', key, measured, 'correct'],
+    ['-(9.5\\times10^{1}i+2.8\\times10^{2}j)', key, measured, 'correct'],
+    ['-<95,280>', key, measured, 'correct'],
+    ['-\\langle 95,280\\rangle', key, measured, 'correct'],
+    ['-(-95i-280j)', '\\langle 95,2.8\\times10^{2}\\rangle', measured, 'correct'],
+    ['-(1500i-2000j)', '\\langle -1.5\\times10^{3},2.0\\times10^{3}\\rangle', measured, 'correct'],
+    ['-(1,500i-2,000j)', '\\langle -1.5\\times10^{3},2.0\\times10^{3}\\rangle', measured, 'correct'],
+    ['-(20i)', '\\langle -20,0\\rangle', measured, 'correct'],
+    ['-(3.9i+3.2j)', '\\langle -3.8,-3.2\\rangle', 'sig-figs:2 last-digit:1', 'correct'],
+    ['-(95i+280j)\\text{ N}', key, measured, 'unit'],
+    // The sign belongs to every component, and a missing one is wrong.
+    ['-(95i-280j)', key, measured, 'incorrect'],
+    ['(95i+280j)', key, measured, 'incorrect'],
+    ['-<95,-280>', key, measured, 'incorrect'],
+    ['-(95i+280j)', '\\langle 95,2.8\\times10^{2}\\rangle', measured, 'incorrect'],
+    ['-(95i+280k)', key, measured, 'incorrect'],
+    // Too many figures, a sum left inside, a number in front, a second group.
+    ['-(95.3i+280j)', key, measured, 'form'],
+    ['-((100-5)i+280j)', key, measured, 'form'],
+    ['-(60i+280j+35i)', key, measured, 'form'],
+    ['-1(95i+280j)', key, measured, 'form'],
+    ['2(3i-4j)', '\\langle 6.0,-8.0\\rangle', measured, 'form'],
+    ['-(100i+300j)+(5i+20j)', key, measured, 'form'],
+    // An item that counts no figures may ask for the opposite of a printed vector.
+    ['-(95i+280j)', '\\langle -95,-280\\rangle', 'whole-number', 'form'],
+    ['-(3i-4j)', '-3i+4j', 'unit-vector-form expanded no-like-terms', 'form'],
+  ]) assert.equal(checkAnswer(response, answer, { form }), verdict, `${response} against ${answer} under ${form}`);
+  assert.equal(checkForm('-(95i+280j)', measured, key), true);
+  assert.equal(checkForm('-(95.3i+280j)', measured, key), false);
+});
+
+// Physics 1's Chapter 5 Review, 89: the source prints "0.40 or 40%", and the
+// closing asks "Enter the fraction as a decimal." (December 27, 2026).
+test('a percent typed where the fraction is asked as a decimal is the right value in the other writing', async () => {
+  const { describeFormFeedback, describeIncorrectFeedback } = await import('./check-answer.mjs');
+  const form = 'sig-figs:2 last-digit:0 decimal';
+  const asks = 'What fraction or percentage of the nails have been used? Enter the fraction as a decimal.';
+  for (const [response, answer, question, verdict] of [
+    ['40\\%', '0.40', asks, 'form'],
+    ['40.0\\%', '0.40', asks, 'form'],
+    ['0.40', '0.40', asks, 'correct'],
+    ['40', '0.40', asks, 'incorrect'],
+    ['60\\%', '0.40', asks, 'incorrect'],
+    ['4.0\\%', '0.40', asks, 'incorrect'],
+    // 0.40% is 0.0040, no labelled 0.40.
+    ['0.40\\%', '0.40', asks, 'incorrect'],
+    // Where the percent is asked, the sign is a label, and 4000% is not 40.
+    ['40\\%', '40', 'Enter the percent of the nails used.', 'unit'],
+    ['4000\\%', '40', 'Enter the percent of the nails used.', 'incorrect'],
+    // A mole fraction is asked by its name, not as a decimal: as before.
+    ['41.0\\%', '0.410', 'Enter the mole fraction of C₂H₅OH.', 'incorrect'],
+  ]) assert.equal(checkAnswer(response, answer, { form: response.startsWith('41') ? 'sig-figs:3 last-digit:1' : form, question }), verdict, `${response} against ${answer}`);
+  assert.equal(describeFormFeedback('40\\%', form, '0.40', { question: asks }), 'That value is right — now write it as a decimal.');
+  assert.doesNotMatch(describeIncorrectFeedback('0.40\\%', form, '0.40', { question: asks }), /right/);
 });

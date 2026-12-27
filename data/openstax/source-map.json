@@ -306,12 +306,12 @@
       "authoringStatus": "in-progress",
       "upstreamChapters": 17,
       "upstreamSections": 99,
-      "localChapters": 4,
-      "mappedSections": 22,
+      "localChapters": 5,
+      "mappedSections": 29,
       "upstreamAppendices": 7,
       "mappedAppendices": 7,
       "upstreamReviews": 17,
-      "mappedReviews": 4,
+      "mappedReviews": 5,
       "units": [
         {
           "index": 1,
@@ -9750,6 +9750,69 @@
       "moduleId": "m58293",
       "sourceTitle": "Relative Motion in One and Two Dimensions",
       "moduleSha256": "c82458522b0145bc0e7a2547d40af0f4e5bef061aabdf1c5cdb26d3ea05b9259"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/01-forces.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "5.1",
+      "moduleId": "m58295",
+      "sourceTitle": "Forces",
+      "moduleSha256": "1581edcde80603a1e1917e0abe6e1a50880c843066042a1450d0583a35f6ba00"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/02-newtons-first-law.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "5.2",
+      "moduleId": "m58296",
+      "sourceTitle": "Newton's First Law",
+      "moduleSha256": "973d86ef0486516edd9a193d763d8f3fa98708de15711fbc44a18f69f286384a"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "5.3",
+      "moduleId": "m58297",
+      "sourceTitle": "Newton's Second Law",
+      "moduleSha256": "b7458fe053328886086f01e78e0b204cb5c9c00f3835105ed39482bffa241a6f"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/04-mass-and-weight.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "5.4",
+      "moduleId": "m58298",
+      "sourceTitle": "Mass and Weight",
+      "moduleSha256": "559b6efa11e1389d6f03bc95b573ba0e9bc24866ec99f067957ac5c897093108"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/05-newtons-third-law.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "5.5",
+      "moduleId": "m58299",
+      "sourceTitle": "Newton’s Third Law",
+      "moduleSha256": "f202c3e1cf973ab4ad3afc5b5f3e6f5f300efe399ce772ce1a1775921ba5bbda"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/06-common-forces.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "5.6",
+      "moduleId": "m58300",
+      "sourceTitle": "Common Forces",
+      "moduleSha256": "7180641b14f91b2106fa93a4980191570c25ca75cd75752a20c64246cdb761a0"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/07-drawing-free-body-diagrams.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "5.7",
+      "moduleId": "m58301",
+      "sourceTitle": "Drawing Free-Body Diagrams",
+      "moduleSha256": "35b4d06073e8249ab04fa419a06c55b8b03cf7861f8d4dc438101c9cba1caf89"
     }
   ],
   "appendices": [
@@ -9972,6 +10035,15 @@
       "moduleId": "m58293",
       "sourceTitle": "Motion in Two and Three Dimensions",
       "moduleSha256": "c82458522b0145bc0e7a2547d40af0f4e5bef061aabdf1c5cdb26d3ea05b9259"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceChapter": "5",
+      "moduleId": "m58301",
+      "sourceTitle": "Newton's Laws of Motion",
+      "moduleSha256": "35b4d06073e8249ab04fa419a06c55b8b03cf7861f8d4dc438101c9cba1caf89"
     }
   ]
 }

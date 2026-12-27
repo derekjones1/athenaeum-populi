@@ -37,6 +37,14 @@
  * subscripts. Measured the same day over every fill-in key and accepted form:
  * none brings the line up.
  *
+ * A unit vector is the fourth, in an item whose key is a vector: the line above
+ * its field says to type one "as in 3i-4j", and `5/mi+3/mj` typed so is
+ * `\frac{5}{mi+\frac{3}{mj}}`, `-2.5*10^2i-4.3*10^2j` is
+ * `-2.5\cdot10^{2i-4.3\cdot10^{2j}}` (Physics 1's Chapter 5 Review, December
+ * 27, 2026). No vector key on the site has i, j, or k in a denominator or an
+ * exponent (measured that day over all 284), so one there is the caret left
+ * behind. A letter the key itself writes, a constant k, is not read.
+ *
  * A sum has a line of its own (sumLacksLowerLimit): the field opens it with
  * the caret in the upper limit, which is not where a sum is read from.
  */
@@ -91,17 +99,23 @@ function holdsLooseSeparator(denominator) {
 export const EXPONENT_CARET_HELP =
   'Press the right-arrow key (→) to leave the exponent before typing a comma, =, or an inequality sign.';
 
-/** Does any fraction in `latex` hold a comma, an equals sign, or an inequality sign loose in its denominator? */
-export function fractionHoldsSeparator(latex) {
+/** The denominator of every fraction in `latex`, one inside another included. */
+function denominatorsOf(latex) {
   const text = String(latex ?? '');
+  const found = [];
   for (const match of text.matchAll(/\\[dt]?frac(?![a-zA-Z])\s*/g)) {
     const at = match.index + match[0].length;
     const numerator = group(text, at);
     if (numerator === null) continue;
     const denominator = group(text, at + numerator.length + 2);
-    if (denominator !== null && holdsLooseSeparator(denominator)) return true;
+    if (denominator !== null) found.push(denominator);
   }
-  return false;
+  return found;
+}
+
+/** Does any fraction in `latex` hold a comma, an equals sign, or an inequality sign loose in its denominator? */
+export function fractionHoldsSeparator(latex) {
+  return denominatorsOf(latex).some(holdsLooseSeparator);
 }
 
 /** Is the `^` at `at` the upper limit of something that has a lower one (`_{a}^{b}`, `_a^b`, `^{b}_{a}`)? */
@@ -123,17 +137,68 @@ function isUpperLimit(text, at, exponent) {
   return /^\s*_/.test(text.slice(at + 1 + exponent.length + 2));
 }
 
-/** Does any exponent in `latex` hold a comma, an equals sign, or an inequality sign loose in it? */
-export function exponentHoldsSeparator(latex) {
+/** Every exponent in `latex`; the upper limit of an integral or a sum is none. */
+function exponentsOf(latex) {
   const text = String(latex ?? '');
+  const found = [];
   for (let i = 0; i < text.length; i += 1) {
     if (text[i] === '\\') { i += 1; continue; }
     if (text[i] !== '^') continue;
     const exponent = group(text, i + 1);
     if (exponent === null || isUpperLimit(text, i, exponent)) continue;
-    if (holdsLooseSeparator(exponent)) return true;
+    found.push(exponent);
+  }
+  return found;
+}
+
+/** Does any exponent in `latex` hold a comma, an equals sign, or an inequality sign loose in it? */
+export function exponentHoldsSeparator(latex) {
+  return exponentsOf(latex).some(holdsLooseSeparator);
+}
+
+export const FRACTION_UNIT_VECTOR_HELP = 'Press the right-arrow key (→) to leave the fraction before typing i, j, or k.';
+export const EXPONENT_UNIT_VECTOR_HELP = 'Press the right-arrow key (→) to leave the exponent before typing i, j, or k.';
+
+/** A command's letters, for a key's or a response's own letters to be read without them. */
+const COMMAND_NAME = /\\(?:operatorname|mathrm|text[a-z]*)\s*\{(?:[^{}]|\{[^{}]*\})*\}|\\[a-zA-Z]+/g;
+
+/**
+ * The unit vectors an item's answer is typed with, of i, j, and k, or '' for
+ * an item whose key is no vector: a key in angle brackets, less any of the
+ * three it writes as a letter of its own, or a key in i, j, k.
+ */
+export function unitVectorLetters({ answer, form } = {}) {
+  const key = String(answer ?? '');
+  if (/\bunit-vector-form\b/.test(String(form ?? ''))) return 'ijk';
+  if (!/\\langle(?![a-zA-Z])/.test(key)) return '';
+  const own = key.replace(COMMAND_NAME, ' ');
+  return [...'ijk'].filter((letter) => !own.includes(letter)).join('');
+}
+
+/** Does this denominator or exponent hold one of `letters` loose: outside braces and parentheses, and no part of a command or of a unit (`kg`, `km`)? */
+function holdsUnitVector(part, letters) {
+  const text = part
+    // The field writes a typed `mi` as the mile, `\operatorname{\mathrm{mi}}`, and a hat or a bold letter dresses the same i.
+    .replace(/\\operatorname\s*\{\s*(?:\\mathrm\s*\{\s*)?mi\s*\}(?:\s*\})?/g, 'mi')
+    .replace(/\\(?:hat|vec|mathbf|boldsymbol)\s*\{\s*(?:\\mathbf\s*\{\s*)?([ijk])\s*\}(?:\s*\})?/g, ' $1 ')
+    .replace(COMMAND_NAME, (command) => (/^\\(?:left|right)$/.test(command) ? '' : ' '));
+  let depth = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    if (/[{([]/.test(text[i])) depth += 1;
+    else if (/[})\]]/.test(text[i])) depth = Math.max(0, depth - 1);
+    else if (!depth && letters.includes(text[i]) && !/^k[gm]/.test(text.slice(i))) return true;
   }
   return false;
+}
+
+/** Does any fraction in `latex` hold a unit vector (one of `letters`) loose in its denominator? */
+export function fractionHoldsUnitVector(latex, letters) {
+  return Boolean(letters) && denominatorsOf(latex).some((denominator) => holdsUnitVector(denominator, letters));
+}
+
+/** Does any exponent in `latex` hold one? */
+export function exponentHoldsUnitVector(latex, letters) {
+  return Boolean(letters) && exponentsOf(latex).some((exponent) => holdsUnitVector(exponent, letters));
 }
 
 export const SUBSCRIPT_CARET_HELP =
@@ -269,11 +334,16 @@ export function sumLacksLowerLimit(latex) {
  * exponent it took in is typed again anyway. Then a fraction before an
  * exponent: inside an exponent it is the fraction the caret has to leave
  * first.
+ *
+ * `unitVectors` is the item's own (unitVectorLetters): '' where its key is no
+ * vector, and then an i in a denominator is a letter like any other.
  */
-export function typingHelp(latex, { caret } = {}) {
+export function typingHelp(latex, { caret, unitVectors = '' } = {}) {
   if (caret !== 'elsewhere' && sumLacksLowerLimit(latex)) return SUM_LIMIT_HELP;
   if (subscriptHoldsMore(latex)) return SUBSCRIPT_CARET_HELP;
   if (fractionHoldsSeparator(latex)) return FRACTION_CARET_HELP;
+  if (fractionHoldsUnitVector(latex, unitVectors)) return FRACTION_UNIT_VECTOR_HELP;
   if (exponentHoldsSeparator(latex)) return EXPONENT_CARET_HELP;
+  if (exponentHoldsUnitVector(latex, unitVectors)) return EXPONENT_UNIT_VECTOR_HELP;
   return '';
 }

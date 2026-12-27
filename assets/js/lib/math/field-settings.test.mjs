@@ -40,3 +40,10 @@ test('a field that asks a dimension has no shortcut spelled in its letters (Phys
   for (const name of ['theta', '*']) assert.equal(dimension[name], defaults[name], name);
   assert.equal(fieldSettings({ answer: 'x<3', question: 'Solve.' }, defaults).inlineShortcuts.lt, '<');
 });
+
+test('`mi` is m times i where a vector\'s components hold m, and the mile elsewhere (Physics 1\'s Chapter 5 Review, 107(a))', () => {
+  const defaults = { mi: R`\operatorname{mi}`, mm: R`\operatorname{mm}` };
+  const has = (answer) => 'mi' in fieldSettings({ answer }, defaults).inlineShortcuts;
+  assert.equal(has(R`\langle \frac{5.00}{m},\frac{3.00}{m}\rangle`), false);
+  for (const answer of [R`\langle 3.0,-4.0\rangle`, R`\langle \sum t,\min t\rangle`, '3', 'mg', undefined]) assert.equal(has(answer), true, answer);
+});

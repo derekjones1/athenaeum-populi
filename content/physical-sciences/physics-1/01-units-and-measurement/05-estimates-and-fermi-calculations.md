@@ -64,7 +64,7 @@ Thus, we estimate that the order of magnitude of the mass of the planet’s ocea
 >}}
 
 {{< multiplechoice
-  question="The table of orders of magnitude in [Section 1.1 The Scope and Scale of Physics](/physical-sciences/physics-1/01-units-and-measurement/01-the-scope-and-scale-of-physics/) says the mass of the atmosphere is $10^{19}$ kg. Assuming the density of the atmosphere is 1 kg/m³, estimate the height of Earth’s atmosphere. Do you think your answer is an underestimate or an overestimate? Explain why."
+  question="The table of orders of magnitude in [Section 1.1 The Scope and Scale of Physics](/physical-sciences/physics-1/01-units-and-measurement/01-the-scope-and-scale-of-physics/) says the mass of the atmosphere is $10^{19}$ kg. Assuming the density of the atmosphere is 1 kg/m³, estimate the height of Earth’s atmosphere. Do you think your answer is an underestimate or an overestimate?"
   answer="an underestimate"
   hint="Look at the density the Strategy of the example above takes for all the water of the oceans, and ask whether taking one density is as sound for the whole atmosphere."
 >}}

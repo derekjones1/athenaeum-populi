@@ -318,11 +318,13 @@ export function sharedStemPair(choice, selfcheck, { ownDemand = false } = {}) {
   if (!ours.some((sentence) => theirs.includes(sentence))) return null;
   // The house's own closing on the self-check, and only as its last sentence,
   // is no sentence of the stem the choice drops.
-  // Under `ownDemand` (Chemistry) nor is the stem's own closing demand for
+  // Under `ownDemand` (Chemistry and Physics) nor is the stem's own closing demand for
   // the reason ("Explain your answer."): a button cannot explain, and the
   // same words over both items read as one question printed twice (the
   // Chemistry review of December 24, 2026, #682 and #741). In the middle of a
-  // stem it stays in both. Physics ruled the other way (3.2) and keeps it.
+  // stem it stays in both. Physics kept it in both (3.2) until its 5.3, a
+  // `choice-with-reason` pair, a row the book takes from chemistry.md by
+  // name with the rule that the words are the self-check's alone.
   const last = theirs.at(-1);
   const closing = last === REASON_CLOSING || (ownDemand && REASON_DEMAND.test(last)) ? theirs.length - 1 : -1;
   return {

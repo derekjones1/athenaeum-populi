@@ -162,6 +162,9 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
   does not speak for them (its last line says so).
   Failures that are wrong keys go to the author; **failures that are a form
   the gate cannot read go into the gate agent's next prompt**.
+- **When the wave's last page has landed, every page of the run is verified
+  again** (`npm run verify-section -- <page>`): a sibling section an author
+  named in plain text is on disk now, and becomes a link.
 - **The gate agent runs in rounds while the pages are read**, each round one
   written list. **After its second round a fresh agent takes over** from the
   list of what is open. A message or a verdict of the grader's is always its
@@ -197,9 +200,13 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
   …`. Each exits non-zero on a KaTeX or page error; the second prints whether
   a page runs past the phone's right edge, and that output goes to the reader.
   A `<route>` is a path (`/physical-sciences/physics-1/…/`), never a full
-  address, which fails; the port is `PORT`'s.
+  address, which fails; the port is `PORT`'s. Routes kept in a variable are a
+  zsh ARRAY, `routes=(/…/ /…/)` and then `$routes`: zsh hands a string over as
+  one route.
 - **Then the readers at once**: the claim pass (one for the chapter, the pages
-  and the landing with their module ids, `$SP/claims-chNN.md`); the
+  and the landing with their module ids, `$SP/claims-chNN.md`; **two for a
+  chapter of seven sections**, 5.1–5.4 and 5.5–5.7, each with its own report,
+  `-a` and `-b`); the
   consistency reader (one, with the inventory and the earlier pages to match,
   `$SP/consistency-chNN.md`); and a rendered-page reader for each section or
   two (`$SP/render-N.M.md`), for a chapter with a new shape, a new kind of
@@ -212,7 +219,8 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
   `$SP/rulings-r2-common.md`. **An author gets rounds, never one reader at a time**, and
   edits only its own page. The held body faults are ruled here, from two or
   more independent readings.
-- **After rulings round 2 every display is measured at 390 px**, by a script
+- **After rulings round 2, and after a later round that changes a display, every
+  display is measured at 390 px on the built page**, by a script
   that lists each `.katex-display` wider than its box with its TeX, and the
   parent rules the list (`physics.md`, "Stems, closings, and displays"); it
   does not wait for a reader to see a cut.
@@ -237,9 +245,6 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
   so that KaTeX cannot break the line inside the bracket (the render reader
   of Section 2.4 saw three such breaks on a phone). Braces change the item's
   hash and nothing a gate reads.
-- **A stem that asks for a vector in compass words names both axes** ("with
-  the $x$-axis to the east and the $y$-axis to the north"), where the source
-  names one: the blind solver flagged the one stem that did not.
 - **A fix-check's proposals come as OLD and NEW text, each OLD found once**,
   so the parent applies them by script and re-verifies; two readers' clauses
   for one footer are read together afterward (two footers of Chapter 1 took
@@ -364,8 +369,9 @@ draft.
    (`data/openstax/reconciliation-decisions.json`, appended by a script that
    keeps the file's last byte), and an erratum; a corrected body claim, a
    decisions entry and an erratum; an alt, a typo, a figure off its labels, or
-   a misrounding no item keys, an erratum only. **A key that differs only in
-   figures has none of the three.** The drafter starts after the solve's edits
+   a misrounding no item keys, an erratum only. **A key, or an example's rounded
+   step, that differs only in figures has none of the three** (`physics.md`,
+   "The figures of a measured key", has the test). The drafter starts after the solve's edits
    are in, and reports every footer that does not disclose what its erratum
    says.
 2. `node tools/source/openstax-source.mjs build-map` again.

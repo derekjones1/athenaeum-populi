@@ -3703,6 +3703,131 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 5939,
     reason: 'Conceptual Question 13 asks why the player does not need to watch the ball, and the source\'s answer says only which reference frame he watches; the model answer carries the source\'s words and adds one sentence that gives the reason; a Source note on the page says so',
   },
+  // Chapter 5 (Physics 1), December 27, 2026: the numbers are reserved, and the parent logs the errata at the close-out.
+  {
+    page: 'content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md',
+    exercise: 'fs-id1165039507155',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6378,
+    key: '9.258',
+    sourcePrint: '9.259',
+    reason: 'the answer to Problem 25 prints 9.259 s, the sum of two times already rounded, 3.086 s and 6.173 s, the second worked from a speed rounded to 12.96 m/s; unrounded, √(2(20.00)/4.200) + 80.00/√(2(4.200)(20.00)) = 3.0861 + 6.1721 = 9.2582 s, so the fill-in keys 9.258',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md',
+    exercise: 'fs-id1165039466306',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6379,
+    key: '-7810',
+    sourcePrint: '−7.80 × 10³',
+    reason: 'the answer to Problem 35 prints −7.80 × 10³ N, worked from an acceleration rounded to −7.80 m/s²; 90.0 km/h is 25.0 m/s and −(25.0)²/(2 × 40.0) = −7.8125 m/s², so the net force on 1000.0 kg is −7812.5 N and the fill-in keys −7810 at three significant figures',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/05-newtons-laws-of-motion/04-mass-and-weight.md',
+    exercise: 'fs-id1165036750933',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6380,
+    key: '2.7',
+    sourcePrint: '2.78',
+    reason: 'the answer to Check Your Understanding 5.6 prints 2.78 m/s², worked from the example’s mass rounded to 18 kg; 180/9.80 = 18.37 kg, and (230.0 − 180)/18.37 = 2.72 m/s², so the fill-in keys 2.7',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/05-newtons-laws-of-motion/04-mass-and-weight.md',
+    exercise: 'fs-id1165038385707',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6382,
+    key: '499',
+    sourcePrint: '497',
+    reason: 'the answer to Problem 49 prints 497 N, which is the net force on the ball, 0.145(34.29)/0.0100 = 497.2 N; the glove also holds up the ball’s weight, 0.145(9.80) = 1.42 N, so its force is 498.7 N and the fill-in keys 499',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/05-newtons-laws-of-motion/06-common-forces.md',
+    exercise: 'fs-id1165038204761(a)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6383,
+    key: '0.11',
+    sourcePrint: '65',
+    reason: 'the answer to Problem 57 is scrambled, “a. 65 N b. 1.22 × 10⁴ m/s²”: part (a) asks an acceleration and gets a force, the mass of one team times it; 9(1365 − 1350)/(9(68 + 73)) = 0.106 m/s², so the fill-in keys 0.11',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/05-newtons-laws-of-motion/06-common-forces.md',
+    exercise: 'fs-id1165038204761(b)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6383,
+    key: '1.222\\times10^{4}',
+    sourcePrint: '1.22 × 10⁴',
+    reason: 'the answer to Problem 57 is scrambled, “a. 65 N b. 1.22 × 10⁴ m/s²”: part (b) asks a tension and gets an acceleration’s unit on the tension’s number; 9(1350) + 9(68)(0.10638) = 12,215 N, which is 1.222 × 10⁴ at the four figures the sum keeps, so the fill-in keys that in newtons',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md',
+    exercise: 'fs-id1165039487882(c)',
+    kind: 'solution',
+    erratum: 6391,
+    reason: 'Problem 27(c) asks how the recoil of the vehicle would affect the measurement of the astronaut’s acceleration and then for a method that avoids it, and the source answers the method alone; the model answer carries that sentence whole and adds two, that the acceleration measured from the spaceship is the sum of the magnitudes of the two accelerations and that the mass worked out from it is too small, which is the source\'s own part (b) read for the question; a Source note in the answer says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/05-newtons-laws-of-motion/05-newtons-third-law.md',
+    exercise: 'fs-id1165038378988(b)',
+    kind: 'solution',
+    erratum: 6394,
+    reason: 'the answer to Problem 51(b) gives as the reason that the force on the ship is as large as the force on the shell only that it "is opposite the shell’s direction of motion", which is its direction; the model answer carries that sentence whole and adds one that names Newton’s third law; a Source note in the answer says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review.md',
+    exercise: 'fs-id1165039072013',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6384,
+    key: '5.8',
+    sourcePrint: '5.90 kg',
+    reason: 'the answer to Additional Problem 73 prints 5.90 kg; forces of 25 N and 45 N whose directions differ by 70° have the resultant √(25² + 45² + 2(25)(45) cos 70°) = 58.48 N, and 58.48/10.0 = 5.848 kg, so the fill-in keys 5.8',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review.md',
+    exercise: 'fs-id1165039439518(a)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6385,
+    key: '\\frac{mv_0^{2}}{2x}',
+    sourcePrint: 'F_net = m(v² − v₀²)/2x',
+    reason: 'the answer to Additional Problem 77(a) keeps the final speed v, which the stem sets to zero (the car is stopped), and with v = 0 it is −mv₀²/2x, where the question asks a magnitude; the fill-in keys mv₀²/2x, and the source\'s own part (b), 2590 N, is that expression',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review.md',
+    exercise: 'fs-id1165039470594',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6386,
+    key: '2mk^{2}x^{3}',
+    sourcePrint: 'F = 2mk²x²',
+    reason: 'the answer to Additional Problem 83 finds a = 2kxv = 2kx(kx²) = 2k²x³ and then prints F = ma = 2mk²x²; m times its own acceleration is 2mk²x³, so the fill-in keys that',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review.md',
+    exercise: 'fs-id1165039464319(b)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6387,
+    key: '599',
+    sourcePrint: '601 N',
+    reason: 'the answer to Additional Problem 95(b) prints 601 N, worked from the speed at release rounded to 14.1 m/s; unrounded, v² = 9.80(22.22)²/(22.22 + 2.20) = 198.1 m²/s² and 7.26(198.1)/(2 × 1.20) = 599.4 N, so the fill-in keys 599',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review.md',
+    exercise: 'fs-id1165039484259(d)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6392,
+    key: '\\langle 18.1,10.9\\rangle',
+    sourcePrint: '(18.1 î + 10.9 ĵ) m/s²',
+    reason: 'the answer to Additional Problem 107(d) prints the velocity after 5.00 s in m/s², a misprint for m/s: its numbers are the acceleration (3.627, 2.176) m/s² times 5.00 s; the fill-in keys the source\'s own vector and closes with m/s',
+  },
   // The outside review of the whole book, December 24, 2026.
   {
     page: 'content/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/04-reaction-yields.md',
@@ -4104,6 +4229,8 @@ export function readModule(xml) {
 
 /* ---- page side ------------------------------------------------------------ */
 
+/** A Source note inside a model answer that says the page added to the answer or changed it. */
+const ANSWER_CHANGED_NOTE = /\*Source note:\*[^\n]*(?:\b(?:is|are|was|were) added\b|\bnot the one the source prints\b)/;
 const SOURCE_NOTE_PARAGRAPH = /^[ \t]*\*Source note:\*[^\n]*(?:\n(?![ \t]*(?:\n|===))[^\n]+)*/m;
 export function pageItems(markdown) {
   const items = [];
@@ -5177,19 +5304,34 @@ export function sameToFewerFigures(printed, key, figures) {
  * ("130" at two figures stands to the ten); the source's is its last printed
  * digit's, so "82" is not "80". A sign, or a zero for anything but zero, is
  * another number.
+ *
+ * A print that ends in zeros with no decimal point does not say where it
+ * stops, so it is read both ways: to its last digit, and at the fewest figures
+ * it can have, never under two (docs/subjects/physics.md, "The figures of a
+ * measured key", (e)). "150" for 154 is then what "1.5 × 10³" for 1510 always
+ * was, the key at other figures and no correction (5.4's printed 41; the
+ * parent's ruling, December 27, 2026). "80" is two figures as it stands, and
+ * "1.50 × 10²" is three: neither has a second reading.
  */
 export function atOtherFigures(printed, key, figures = null) {
   if (key.mantissa === 0n || printed.mantissa === 0n) return key.mantissa === printed.mantissa;
   if (key.negative !== printed.negative) return false;
   const place = Math.max(key.exponent, Number.isInteger(figures) ? key.exponent + key.mantissa.toString().length - figures : key.exponent);
-  const coarse = Math.max(place, printed.exponent);
   const low = Math.min(key.exponent, printed.exponent);
   const scaled = (numeral) => numeral.mantissa * 10n ** BigInt(numeral.exponent - low);
-  const unit = 10n ** BigInt(coarse - low);
-  // The coarser one must stand on its own last place: 113 at two figures is no key.
-  if (place === coarse && scaled(key) % unit !== 0n) return false;
   const apart = scaled(printed) - scaled(key);
-  return 2n * (apart < 0n ? -apart : apart) <= unit && !(apart !== 0n && place === printed.exponent);
+  const stands = (printedPlace) => {
+    const coarse = Math.max(place, printedPlace);
+    const unit = 10n ** BigInt(coarse - low);
+    // The coarser one must stand on its own last place: 113 at two figures is no key.
+    if (place === coarse && scaled(key) % unit !== 0n) return false;
+    return 2n * (apart < 0n ? -apart : apart) <= unit && !(apart !== 0n && place === printedPlace);
+  };
+  if (stands(printed.exponent)) return true;
+  const fewest = Math.max(2, printed.sigMin);
+  const spare = printed.mantissa.toString().length - fewest;
+  // (The key is the finer of the two in that reading: 150 is not 200 to one figure.)
+  return printed.sigMin < printed.sigMax && spare > 0 && place < printed.exponent + spare && stands(printed.exponent + spare);
 }
 
 /** A label in words set after a formula: " (empirical formula)". A state symbol ("(aq)", "(s)") is no label. */
@@ -8309,6 +8451,12 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
   if (unit.keyed && unit.measured !== undefined && item.type === 'selfcheck' && item.unnoted !== undefined) {
     const { unnoted, ...rest } = linkedItem;
     const verdict = judgeKeyedUnit({ ...rest, model: unnoted }, units, { aliases, elements, abbreviations, file, place });
+    // A note that says the answer beside it is not all the source's ("the
+    // sentence on Newton's third law is added here", 5.5's printed 51(b)) is
+    // the page's own word that it corrects the source: `judgeSectionPage` asks
+    // the `solution` entry. The words alone cannot tell it: that sentence is
+    // made of the source's own words, and read `verbatim`.
+    if (verdict && ANSWER_CHANGED_NOTE.test(item.model)) verdict.noted = true;
     if (!verdict || !['confirmed', 'verbatim', 'reworded'].includes(verdict.status) || verdict.swaps?.length || everyWordOf(unit.answer, unnoted)) return verdict;
     return { status: 'diverges', exercise, coverage: verdict.coverage ?? 0, detail: `the model answer, read without its Source note, does not carry every word of source ${unit.id} (${JSON.stringify(unit.answer.slice(0, 140))})` };
   }
@@ -10006,8 +10154,12 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
   return { ...judged, exercise };
 }
 
-/** A source solution that is the one word "proof" and nothing more. */
-const PROOF_ANSWER_RE = /^\W*proof\W*$/i;
+/**
+ * A source solution that is the one word "proof", or the one word "see" before
+ * a link and nothing more (5.6's printed 51(a), "a. see [the tightrope
+ * example]"): either says that an argument exists and prints none.
+ */
+const PROOF_ANSWER_RE = /^\W*(proof|see)\W*$/i;
 /** … or only says that answers vary. */
 const VARIES_ONLY_RE = /^\W*(?:the )?answers? (?:may|will) vary\W*$/i;
 /** A stem that asks for one example of many: "Give a specific example of …", "Give an example in which …" (3.3). */
@@ -10049,18 +10201,19 @@ function symbolChanges(model, measured) {
 
 /**
  * Three Physics self-checks the word measure cannot read (the pilot,
- * December 23, 2026), or null: a source answer that is the word "proof"
- * (`proof`: the model answer is the page's own argument, an argument of some
+ * December 23, 2026), or null: a source answer that is the word "proof",
+ * or "see" and a link (`proof`: the model answer is the page's own argument, an argument of some
  * length, listed for the checker); one that only says answers vary
  * (`unkeyed`, as `OPEN_ANSWER_RE`'s); and a stem that asks for an example, or
  * an estimate the source calls "a reasonable estimate" (1.5's printed 65(a)),
  * whose Sample-answer form must carry the source's own whole.
  */
 function physicsSelfcheck(item, unit, judged) {
-  if (PROOF_ANSWER_RE.test(unit.answer)) {
+  const pointer = PROOF_ANSWER_RE.exec(unit.answer)?.[1].toLowerCase();
+  if (pointer) {
     const words = texAsText(String(item.model ?? '')).match(/\p{L}{2,}/gu) ?? [];
-    return words.length >= 15 ? { status: 'proof' }
-      : { status: 'diverges', coverage: 0, detail: `source ${unit.id} answers only "proof", and the model answer is no argument (${words.length} words) — write the argument the stem asks for` };
+    return words.length >= 15 ? { status: 'proof', pointer }
+      : { status: 'diverges', coverage: 0, detail: `source ${unit.id} answers only "${pointer}", and the model answer is no argument (${words.length} words) — write the argument the stem asks for` };
   }
   if (judged.status !== 'diverges') return null;
   const derivation = symbolChanges(item.model, unit.measured);
@@ -10393,7 +10546,7 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
       // beside its image (`judgeKeyedUnit`'s `swaps`, `added`): a `solution`
       // deviation for the exercise (or its whole lettered exercise) is the
       // disclosure, and is in use; a word changed with none is reported.
-      if ((keyedVerdict.swaps || keyedVerdict.edits || keyedVerdict.added || keyedVerdict.addedSentences) && ['confirmed', 'verbatim', 'reworded'].includes(status)) {
+      if ((keyedVerdict.swaps || keyedVerdict.edits || keyedVerdict.added || keyedVerdict.addedSentences || keyedVerdict.noted) && ['confirmed', 'verbatim', 'reworded'].includes(status)) {
         const deviation = unitDeviation('solution');
         const solution = deviation?.kind === 'solution' ? deviation : null;
         if (solution) {
@@ -10401,6 +10554,13 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
           counts.selfcheck.disclosed += 1;
           notes.push(`${where} model answer corrects the source solution on purpose (erratum ${solution.erratum})`);
           continue;
+        }
+        if (keyedVerdict.noted && !keyedVerdict.swaps) {
+          failures.push({
+            page: section.localPath,
+            line: item.line,
+            detail: `${keyedVerdict.exercise.id}: the Source note inside the model answer says the page added to the source's answer or changed it, with no DISCLOSED_DEVIATIONS line (kind "solution")\n    a correction needs an errata entry and that line; a note that only comments on the source's answer says nothing is added`,
+          });
         }
         if (keyedVerdict.swaps) {
           const swapped = keyedVerdict.swaps.map(([from, to]) => (from ? `"${from}" → "${to}"` : `"${to}" added`)).join(', ');
@@ -10445,7 +10605,7 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
         if (status === 'figures' && isDrawn(item.form)) drawnFigures += 1;
         if (status === 'figures') notes.push(`${where} ${keyedVerdict.detail}`);
         else if (!['confirmed', 'verbatim', 'reworded'].includes(status)) notes.push(`${where} ${item.type} ${status}: ${item.question.slice(0, 80)}`);
-        if (status === 'proof') uncompared.push({ page: section.localPath, line: item.line, exercise: keyedVerdict.exercise.id, proof: true, detail: `source ${keyedVerdict.exercise.id} answers only "proof": ${item.question.slice(0, 80)}` });
+        if (status === 'proof') uncompared.push({ page: section.localPath, line: item.line, exercise: keyedVerdict.exercise.id, proof: true, detail: `source ${keyedVerdict.exercise.id} answers only "${keyedVerdict.pointer ?? 'proof'}": ${item.question.slice(0, 80)}` });
         // A Physics key the gate did not compare, or could not pin to one number.
         const open = keyedVerdict.uncompared ? keyedVerdict.detail : keyedVerdict.several;
         if (open) {
@@ -10803,9 +10963,9 @@ export function skipLines(repositoryRoot, lock, skipped) {
   });
 }
 
-/** The Physics items left to a reader — fill-ins, and arguments under a source's bare "proof" — each by name, under a count of each kind (`judgeMeasuredFillin`); empty when none is. */
+/** The Physics items left to a reader — fill-ins, and arguments under a source's bare "proof" or "see" — each by name, under a count of each kind (`judgeMeasuredFillin`); empty when none is. */
 export function uncomparedLines(uncompared) {
-  const kinds = [[false, 'Physics fill-in key(s) NOT compared with the source'], [true, 'Physics fill-in key(s) confirmed against one of several numbers — read each'], ['proof', 'self-check(s) whose source answer is only "proof" — read each argument']];
+  const kinds = [[false, 'Physics fill-in key(s) NOT compared with the source'], [true, 'Physics fill-in key(s) confirmed against one of several numbers — read each'], ['proof', 'self-check(s) whose source answer is only "proof", or "see" and a link — read each argument']];
   return kinds.flatMap(([compared, what]) => {
     const rows = uncompared.filter((row) => (row.proof ? 'proof' : row.compared) === compared);
     return rows.length ? [`  · ${rows.length} ${what}:`, ...rows.map((row) => `      ${row.page}:${row.line} ${row.detail}`)] : [];

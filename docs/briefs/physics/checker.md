@@ -298,10 +298,13 @@ picture. Caption verbatim with its credit.
 ## 5. Leaks and footer
 
 - Nothing directly above a `textin` prints its key; no hint states its
-  item's key or the fact that decides it; no stem, alt, `ariaLabel`, or
-  `answerDisplay` prints another item's key — a magnitude's display with the
-  angle in it, a vector's display above an item on its component, a stem
-  that restates an earlier part's answer. Read every stem against every
+  item's key or the fact that decides it; **no hint prints the key or an
+  `accept` member of any `textin` on the page, in its own group or another**
+  (search every hint for each; the lint reads the item's own); no stem, alt,
+  `ariaLabel`, or `answerDisplay` prints another item's key — a magnitude's
+  display with the angle in it, a vector's display above an item on its
+  component, an expression that holds a later part's key, a stem that restates
+  an earlier part's answer. Read every stem against every
   OTHER item's key and against the body's displays: the source's own
   exercises overlap (Sections 2.1 and 2.2 both send a trapper to the lake),
   and both pages' footers disclose an overlap, printing no value.

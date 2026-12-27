@@ -6,7 +6,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cutAtSum, isWordRun, readPlain, readWords } from './rubric-run.mjs';
+import { clauseMathProblem, cutAtSum, isWordRun, readPlain, readWords } from './rubric-run.mjs';
 
 test('a clause copied from the model answer is a run, whatever its capitals and punctuation', () => {
   const model = 'This small, whole-number ratio supports the law of multiple proportions. This means that X and Y are different compounds.';
@@ -112,4 +112,20 @@ test('a clause that is half of "A is B plus C" is cut at the sum (Physics 1 §4.
   // Chemistry 20.1: a list of what is drawn states no sum, and a sentence before it is not its own.
   const drawn = 'The chain is saturated. On the left, pentane, a row of five carbon atoms with every hydrogen atom drawn, plus eight O=O molecules.';
   for (const clause of ['a row of five carbon atoms with every hydrogen atom drawn', 'plus eight O=O molecules', 'the chain is saturated']) assert.equal(cutAtSum(clause, drawn), null, clause);
+});
+
+// Physics 1's Chapter 5 Review, 93(b) (December 27, 2026): the clause printed
+// "Fᵣ" for the drawing's F with a capital R below it.
+test('a clause takes the model answer\'s own math only for a subscript Unicode has no letter for', () => {
+  const S = String.raw;
+  const model = S`No; $\vec{\mathbf{F}}_\text{R}$ is not shown, because it would replace $\vec{\mathbf{F}}_1$ and $v_{\text{avg}}$.`;
+  const clause = S`$\vec{\mathbf{F}}_\text{R}$ is not shown`;
+  assert.equal(clauseMathProblem(clause, model), null);
+  assert(isWordRun(clause, model));
+  assert.equal(clauseMathProblem(S`it would replace $\vec{\mathbf{F}}_1$ and $v_{\text{avg}}$`, model)?.includes('plain spelling'), true, 'F₁ has one, whatever stands beside it');
+  assert.equal(clauseMathProblem(S`$v_{\text{avg}}$`, model), null, 'no subscript g');
+  assert.match(clauseMathProblem(S`$\vec{\mathbf{F}}_{\text{R}}$ is not shown`, model), /does not print/);
+  assert.match(clauseMathProblem(S`$F_\text{R}$ is not shown`, model), /does not print/);
+  assert.match(clauseMathProblem('it costs $5', model), /do not pair/);
+  assert.match(clauseMathProblem(S`$$\vec{\mathbf{F}}_\text{R}$$`, model), /do not pair/);
 });

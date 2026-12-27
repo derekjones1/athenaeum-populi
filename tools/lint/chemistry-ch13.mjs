@@ -261,12 +261,32 @@ export function symbolGivenNumberSpans(text, filename = '') {
     const lineStart = src.lastIndexOf('\n', span.index) + 1;
     const param = /(\w+)="(?:[^"\\]|\\.)*$/.exec(src.slice(lineStart, span.index))?.[1];
     if (param === 'answerDisplay' || param === 'answer' || param === 'accept') continue;
-    spans.push({ index: span.index, length: span.length, tex: span.tex, fix: found.fix });
+    // An angle in a question string or a hint keeps its degree in math, since
+    // the plain sign is refused there (lints.mjs, `UNICODE_MATH`): of the two
+    // rules, this one told the author of 5.6's bird to write what the other
+    // refused (Physics 1, December 27, 2026).
+    const fix = found.unit === '°' && ['question', 'hint'].includes(param)
+      ? `$${found.symbol}$ ${found.relation} $${found.number.replace(/−/g, '-')}^\\circ$` : found.fix;
+    spans.push({ index: span.index, length: span.length, tex: span.tex, fix });
   }
   return spans;
 }
+/**
+ * A symbol given an angle whose degree is math, in running text of a Physics
+ * page: `$\theta$ = $5^\circ$` → `$\theta$ = 5°` (physics.md, "Decided", 2;
+ * "Stems, closings, and displays"). A parameter of an item is not running
+ * text and keeps the math. `{ index, written, fix }`.
+ */
+export function angleSetAsMath(text, filename = '') {
+  if (subjectOf(filename) !== 'physics') return [];
+  const src = String(text);
+  return [...src.matchAll(/(?<![\\$])\$([^$\n]+)\$ ([=<>≈≤≥]) \$([-−]?\d[\d.]*)\s*\^\s*(?:\\circ|\{\s*\\circ\s*\})\$(?!\$)/g)]
+    .filter((match) => PHYSICS_SYMBOL.test(match[1].trim()) && !/\w+="(?:[^"\\]|\\.)*$/.test(src.slice(src.lastIndexOf('\n', match.index) + 1, match.index)))
+    .map((match) => ({ index: match.index, written: match[0], fix: `$${match[1]}$ ${match[2]} ${match[3].replace(/^-/, '−')}°` }));
+}
 export function symbolGivenNumberInMath(text, items, filename = '') {
-  return symbolGivenNumberSpans(text, filename).map((span) => ({ index: span.index, message: `\`$${span.tex}$\` sets a symbol and its number in one math span — the symbol is math and the relation and the number are prose: \`${span.fix}\` (playbook "Notation"; an expression with a symbol on each side stays all math)` }));
+  const angles = angleSetAsMath(text, filename).map((hit) => ({ index: hit.index, message: `\`${hit.written}\` sets an angle's degree as math in running text — body prose keeps the plain sign: \`${hit.fix}\` (a question string keeps the math)` }));
+  return [...angles, ...symbolGivenNumberSpans(text, filename).map((span) => ({ index: span.index, message: `\`$${span.tex}$\` sets a symbol and its number in one math span — the symbol is math and the relation and the number are prose: \`${span.fix}\` (playbook "Notation"; an expression with a symbol on each side stays all math)` }))];
 }
 
 /*

@@ -586,6 +586,14 @@ export const WORKING_VALUES = Object.freeze([
     module: 'm58293', exercise: 'fs-id1165039247940', part: 'a', printed: 'v_0y = 25.2 m/s',
     reason: 'printed 4.99(a) asks the initial speed; the source finds its vertical component first',
   },
+  {
+    module: 'm58297', exercise: 'fs-id1165039507155', part: null, printed: 't_2 = 6.173 s',
+    reason: 'printed 5.25 asks the time of the whole race; the source finds the time of its second stage first',
+  },
+  {
+    module: 'm58297', exercise: 'fs-id1165039466306', part: null, printed: 'a = −7.80 m/s²',
+    reason: 'printed 5.35 asks the net force; the source finds the acceleration first',
+  },
 ]);
 
 /**
@@ -1287,7 +1295,16 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
         });
         if (at !== -1) { spare.splice(at, 1); named.push(entry); }
       }
-      const rest = owed.filter((entry) => !named.includes(entry));
+      // (An expression printed beside the one the part asks, which the self-check
+      // of another part of the exercise prints whole: 5.6's Problem 55(b) asks
+      // the tension, and the source sets "F = 2T cos θ = 2mg cos θ", the force
+      // of (a)'s question, beside it; the page gives F where (a) asks for it.
+      // Only once the part's own items carry a quantity, and never one the
+      // part's question names.)
+      const beside = (entry) => entry.kind === 'expression' && carried.size > 0 && !namesSymbol(unit.partText ?? unit.stem, entry.label)
+        && items.some((item, itemIndex) => item.type === 'selfcheck' && unit.group && units[bestUnitOf.get(itemIndex)?.unitIndex]?.group === unit.group
+          && symbolName(alignmentsApart(item.model)).includes(symbolName(entry.tex)));
+      const rest = owed.filter((entry) => !named.includes(entry) && !beside(entry));
       const left = rest.length === 1 && spare.some((item) => mayCarry(item, rest[0])) ? [] : rest;
       return left.map((entry) => ({ printed: measurePrint(entry), either: either.length > 0 }));
     }

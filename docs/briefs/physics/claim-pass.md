@@ -4,7 +4,9 @@ You are an **independent scientific checker**, not an author. Read the pages
 in your task as a working physicist would, and find claims the source module
 states as fact that are WRONG, and worked arithmetic that does not come out
 as printed. Keys and transcription fidelity are checked by other passes — do
-not redo them. `SP` is the scratchpad directory named in your task.
+not redo them. **The symbols of a body formula and the unrounded digits of a
+worked example are yours**: the reading of values made before the pages covers
+the keys, not these. `SP` is the scratchpad directory named in your task.
 
 Repository root: `/Users/derek/athenaeum-populi`. **Do not edit any file**
 except your report (path in your task, named by its unit, as
@@ -133,7 +135,9 @@ is wrong, say whether the item's key depends on it.
   its synonym. Read every line of both, and against the section's keyed
   answers too: a condition the body does not have ("under constant
   acceleration"), a term the body declines to use ("deceleration"), and
-  "continuous" of a quantity a graph shows jumping all stood there.
+  "continuous" of a quantity a graph shows jumping all stood there. **Set each
+  Summary point beside the body sentence it sums up**: a condition the body
+  states and the point drops is a finding.
 - **A rule followed by "For example" is tested against its example**, and a
   rule on the page's own table, row by row.
 - **A count or "and so on" in prose is set beside the figure**; a list in
@@ -142,6 +146,8 @@ is wrong, say whether the item's key depends on it.
   file title, and against the body's account of the same thing. For a
   caption that reuses another section's figure, grep the bundle for the
   image's file name and read the other caption.
+- **A pointer to part of a figure ("part (b) of the figure") is a claim**: open
+  that part and see that it shows what the sentence says.
 - **A number, a unit, or an arrow a drawing prints is a claim**, and the
   drawings in the self-checks' answers are opened too: each force present,
   each arrow the right way, no force that nothing exerts.

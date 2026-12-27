@@ -243,3 +243,53 @@ test('a dimension typed in small letters keeps its letters, and is asked for cap
   await type(page, 'xlt3');
   expect(await valueOf(other)).toBe('x<3');
 });
+
+// Physics 1's Chapter 5 Review, Problems 107(a), 101 and 89 (December 27, 2026).
+/** Type into a fresh copy of the card: what the field holds, its line of help, and the feedback after Check. */
+async function typedAfresh(page, card, keystrokes) {
+  await page.reload();
+  const field = card.locator('math-field');
+  await focusMathField(page, field);
+  await type(page, keystrokes);
+  const typed = { value: await valueOf(field), help: await card.locator('.ap-fillin-help').textContent() };
+  await card.locator('.ap-fillin-check').click();
+  await expect(card.locator('.ap-fillin-feedback')).not.toHaveText('');
+  return { ...typed, feedback: await card.locator('.ap-fillin-feedback').textContent() };
+}
+
+test('a unit vector typed with the caret still under a fraction bar brings up the right-arrow line, and `mi` is no mile', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review/');
+  const card = page.locator('fill-in[data-question*="Find the acceleration vector in terms of"]').first();
+  const slipped = await typedAfresh(page, card, '5/mi+3/mj');
+  // `mi` was MathLive's mile, `\operatorname{\mathrm{mi}}`, and nothing was said.
+  expect(slipped.value).toBe('\\frac{5}{mi+\\frac{3}{mj}}');
+  expect(slipped.help).toBe('Press the right-arrow key (→) to leave the fraction before typing i, j, or k.');
+  expect(slipped.feedback).toBe('Not quite — try again.');
+  // The arrow, or a space, leaves the fraction.
+  for (const keystrokes of ['5/m→i+3/m→j', '5/m i+3/m j']) {
+    const left = await typedAfresh(page, card, keystrokes);
+    expect(left.value).toBe('\\frac{5}{m}i+\\frac{3}{m}j');
+    expect(left.help).toBe('');
+    expect(left.feedback).toMatch(/^Correct/);
+  }
+});
+
+test('a unit vector typed with the caret still in a power of ten brings up the line for the exponent', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review/');
+  const card = page.locator('fill-in[data-question*="viewing a soccer game from a helicopter"]').first();
+  const slipped = await typedAfresh(page, card, '-2.5*10^2i-4.3*10^2j');
+  expect(slipped.value).toBe('-2.5\\cdot10^{2i-4.3\\cdot10^{2j}}');
+  expect(slipped.help).toBe('Press the right-arrow key (→) to leave the exponent before typing i, j, or k.');
+  expect(slipped.feedback).toBe('Not quite — try again.');
+  const left = await typedAfresh(page, card, '-2.5*10^2→i-4.3*10^2→j');
+  expect(left.help).toBe('');
+  expect(left.feedback).toMatch(/^Correct/);
+});
+
+test('a percent typed where the fraction is asked as a decimal is told to write the decimal', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review/');
+  const card = page.locator('fill-in[data-question*="What fraction or percentage of the nails have been used?"]').first();
+  expect((await typedAfresh(page, card, '40%')).feedback).toBe('That value is right — now write it as a decimal.');
+  expect((await typedAfresh(page, card, '40')).feedback).toBe('Not quite — try again.');
+  expect((await typedAfresh(page, card, '0.40')).feedback).toMatch(/^Correct/);
+});

@@ -69,3 +69,44 @@ for (const [name, sound, defect, message] of DEFECTS) {
     assert.ok(errors.some((error) => message.test(error)), `${name}: ${JSON.stringify(errors).slice(0, 600)}`);
   });
 }
+
+/* ---- sound physics that rules misread (Chapter 5, December 27, 2026) ------ */
+
+/** The errors, of the rules read here, that a passage set before the specimen's Key terms adds to it. */
+const added = (passage) => lint(specimen.replace('## Key terms', () => `${passage}\n\n## Key terms`))
+  .filter((error) => /asks for a ratio|degree as math|in one math span|unicode math character|prints the answer|the choice's question drops|its hint and the hint/.test(error));
+const field = (question, answer, form) => `{{< fillin\n  question="${question}"\n  answer="${answer}"\n  answerForm="${form}"\n  answerDisplay="$${answer}$"\n  hint="Read the figure."\n>}}`;
+const choice = (question, answer, options) => `{{< multiplechoice\n  question="${question}"\n  answer="${answer}"\n  hint="One hint."\n>}}\n${options.join('\n')}\n{{< /multiplechoice >}}`;
+
+test('5.4: the ratio of two measured quantities is a measured number, and any other ratio is still asked for its form', () => {
+  const ratio = (answer, form, closing = 'Enter the ratio of this force to his weight.') => added(field(`A sled exerts a force of 3680 N on a passenger who weighs 735 N. ${closing}`, answer, form)).length;
+  assert.equal(ratio('5.00', 'sig-figs:3 last-digit:0'), 0);
+  assert.equal(ratio('5', 'whole-number'), 1);
+  assert.equal(ratio('0.20', 'sig-figs:2 last-digit:0', 'Write the percent as a ratio.'), 1);
+});
+
+test('"Decided", 2: a symbol given an angle takes the plain sign in running text, and keeps the math in a question string', () => {
+  assert.deepEqual(added('The rope makes an angle $\\theta$ = 5° with the horizontal, and $\\theta_1$ = −30.5° here.'), []);
+  assert.match(added('The rope makes an angle $\\theta$ = $5^\\circ$ with the horizontal.').join(), /body prose keeps the plain sign: `\$\\theta\$ = 5°`/);
+  assert.match(added('The rope makes an angle $\\theta = 5^\\circ$ with the horizontal.').join(), /are prose: `\$\\theta\$ = 5°`/);
+  const asked = (angle) => added(field(`Determine the tension when ${angle}. Enter the tension in newtons.`, '1.5', 'sig-figs:2 last-digit:0'));
+  assert.deepEqual(asked('$\\theta$ = $5^\\circ$'), []);
+  assert.match(asked('$\\theta = 5^\\circ$').join(), /are prose: `\$\\theta\$ = \$5\^\\circ\$`/, 'the writing the next rule takes');
+  assert.match(asked('$\\theta$ = 5°').join(), /unicode math character "°"/);
+});
+
+test('5.6: an alt states the labels its figure prints, though the choice below is among them, and never the keyed one alone', () => {
+  const pulleys = (alt, options = ['Pulley 1', 'Pulley 2', 'Pulley 3', 'Pulley 4', 'Pulley 5'], answer = 'Pulley 4') => added(
+    `{{< mediafigure src="physics-1/CNX_UPhysics_02_01_vector" kind="diagram" alt="${alt}" >}}\n{{< /mediafigure >}}\n\n${choice('Which pulley in the figure above is used to calculate the force exerted on the foot?', answer, options)}`).length;
+  assert.equal(pulleys('The rope goes from pulley 3 down to pulley 4, level with the foot.'), 0);
+  assert.equal(pulleys('The rope goes down to pulley 4, level with the foot.'), 1);
+  assert.equal(pulleys('The rope goes from the fixed pulley to the foot pulley.', ['the fixed pulley', 'the foot pulley'], 'the foot pulley'), 1, 'a description is no label');
+});
+
+test('5.3: a closing "Explain your answer." is the self-check\'s alone; any other sentence of the stem stays in the choice', () => {
+  const pair = (ours, theirs) => added(`${choice(ours, 'no', ['yes', 'no'])}\n\n{{< selfcheck question="${theirs}" hint="One hint." >}}\nNo. The object would hang motionless in the air.\n===CHECKS===\nthe object would hang motionless in the air\n{{< /selfcheck >}}`);
+  const stem = 'A rock is thrown straight up. Is the force on it zero at the top?';
+  assert.deepEqual(pair(stem, `${stem} Explain your answer.`), []);
+  assert.deepEqual(pair(stem, `${stem} Give the reason for your answer.`), []);
+  assert.match(pair('A rock is thrown straight up. Is the force on it zero?', 'A rock is thrown straight up. Explain your answer. Is the force on it zero?').join(), /the choice's question drops "Explain your answer\."/);
+});

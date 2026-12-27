@@ -130,6 +130,7 @@ import { SOURCE_NOTE_LINTS, SOURCE_NOTE_LINTS_ON } from './chemistry-source-note
 import { PAGE_LINTS, PAGE_LINTS_ON } from './chemistry-page.mjs';
 import { closingUnitHits } from './physics-closing-unit.mjs';
 import { physicsPageFormHits } from './physics-page-form.mjs';
+import { physicsPageKeyHits } from './physics-page-keys.mjs';
 import { runsOnPhysics } from './physics-rulings.mjs';
 import { physicsBoxHits } from './physics-boxes.mjs';
 import { runsOnReviewPage } from './physics-review-rulings.mjs';
@@ -2042,9 +2043,9 @@ export function lintLeaks(src, filename = '') {
     // Chapter 10's consistency reading (November 18, 2026; each measured on
     // the whole book before it went on). F4: a choice and the self-check
     // after it under one source stem share the stem — the choice drops no
-    // sentence of it, "Explain your answer." included — and one hint (10.4's
+    // sentence of it but a closing "Explain your answer." — and one hint (10.4's
     // frozen-laundry pair did both).
-    for (const hit of choiceSelfcheckStems(text, { ownDemand: /\/physical-sciences\/chemistry\//.test(`/${filename}`) })) {
+    for (const hit of choiceSelfcheckStems(text, { ownDemand: physical })) {
       if (hit.dropped.length) {
         err(hit.index, `multiplechoice: the self-check after it asks the same stem, and the choice's question drops ${hit.dropped.map((sentence) => JSON.stringify(sentence)).join(' and ')} — a choice keeps every sentence of the stem it shares, closing with its own question after them`);
       }
@@ -2159,6 +2160,8 @@ export function lintLeaks(src, filename = '') {
   if (physics) for (const hit of closingUnitHits(items)) err(hit.index, hit.message);
   // …and seven forms the Chapter 3 and 4 readings asked for (physics-page-form.mjs).
   if (physics) for (const hit of physicsPageFormHits(text, items, filename)) err(hit.index, hit.message);
+  // …and a hint against every text key of the page, an answerDisplay against the later parts of its exercise (physics-page-keys.mjs).
+  if (physics) for (const hit of physicsPageKeyHits(text, items)) err(hit.index, hit.message);
 
   // The titled box (every book), and Physics' box counts and value of g (physics-boxes.mjs).
   for (const hit of physicsBoxHits(text, items, filename)) err(hit.index, hit.message);

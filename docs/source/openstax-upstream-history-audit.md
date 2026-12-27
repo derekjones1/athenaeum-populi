@@ -19,11 +19,11 @@
 
 ## Coverage
 
-- Mapped local sections: 1045
-- Sections changed upstream: 155
-- Content-level changes: 95
-- Markup/metadata-only changes: 60
-- Changed Try It records: 9
+- Mapped local sections: 1052
+- Sections changed upstream: 157
+- Content-level changes: 96
+- Markup/metadata-only changes: 61
+- Changed Try It records: 10
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
 
@@ -40,7 +40,7 @@
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
-- physics-1 (`university-physics-bundle`): `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8` — in-progress, 22 sections mapped
+- physics-1 (`university-physics-bundle`): `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8` — in-progress, 29 sections mapped
 
 ## Changed mapped sections
 
@@ -858,6 +858,19 @@ Module `m58289`; content-changed. Changed lanes: instructionalText, tries.
 Module `m58293`; markup-or-metadata-only. Changed lanes: raw XML only.
 
 
+### physics-1 5.3 — [content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md](../../content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md)
+
+Module `m58297`; content-changed. Changed lanes: tries.
+
+- Try It `fs-id1165039084354` (not-retained-or-unresolved)
+  - Before solution: a. (F)_(net)=159.0i^+763.9j^N ; b. a=0.1590i^+0.7639j^N
+  - Current solution: a. (F)_(net)=159.0i^+763.9j^N ; b. a=0.1590i^+0.7639j^(m/s)^(2)
+
+### physics-1 5.7 — [content/physical-sciences/physics-1/05-newtons-laws-of-motion/07-drawing-free-body-diagrams.md](../../content/physical-sciences/physics-1/05-newtons-laws-of-motion/07-drawing-free-body-diagrams.md)
+
+Module `m58301`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
 ### physics-1 Chapter 3 Review — [content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md](../../content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md)
 
 Module `m58287`; content-changed. Changed lanes: chapterLevelMaterial.
@@ -866,5 +879,10 @@ Module `m58287`; content-changed. Changed lanes: chapterLevelMaterial.
 ### physics-1 Chapter 4 Review — [content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/chapter-review.md](../../content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/chapter-review.md)
 
 Module `m58293`; content-changed. Changed lanes: chapterLevelMaterial.
+
+
+### physics-1 Chapter 5 Review — [content/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review.md](../../content/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review.md)
+
+Module `m58301`; content-changed. Changed lanes: chapterLevelMaterial.
 
 

@@ -8729,6 +8729,7 @@ function measuredFormFeedback(reason, spec, bare = false) {
   // (A bare power of ten has no figures to count.)
   if (reason === 'unworked') return `That value is right — now finish the calculation and enter just the result, ${bare ? 'as a single power of ten' : to}.`;
   if (reason === 'percent') return 'That value is right — now write it as a percent, with the % sign.';
+  if (reason === 'percent-typed') return 'That value is right — now write it as a decimal.';
   return describeAnswerForm(spec);
 }
 
@@ -8952,7 +8953,7 @@ export function describeIncorrectFeedback(studentRaw, spec, answerRaw, { tableEx
   if (answerRaw !== undefined && wholeNumberSignFlipped(studentRaw, answerRaw, spec)) return WRONG_SIGN_FEEDBACK;
   const reading = answerRaw === undefined ? null : readingVerdict(studentRaw, answerRaw, { form: spec });
   if (reading !== null) return reading.verdict === 'incorrect' && reading.reason === 'near' ? READING_NEAR_MISS_FEEDBACK : '';
-  const measured = answerRaw === undefined ? null : measuredVerdict(studentRaw, answerRaw, { form: spec });
+  const measured = answerRaw === undefined ? null : measuredVerdict(studentRaw, answerRaw, { form: spec, question });
   if (measured === null || measured.verdict !== 'incorrect') return '';
   if (measured.reason === 'sign') return WRONG_SIGN_FEEDBACK;
   // A power of ten that counts something has no unit to check, and no digits
@@ -11297,6 +11298,17 @@ function wholeNumeralVerdict(studentRaw, answerRaw, options = {}) {
   return 'form';
 }
 
+/**
+ * A question that asks for a fraction as a decimal ("Enter the fraction as a
+ * decimal."): there `40%` is 0.40 written the other way, and is asked for the
+ * decimal, as `decimal` asks a key that counts no figures; and `0.40%` is
+ * another number, not 0.40 with a label (Physics 1's Chapter 5 Review, 89,
+ * whose source prints "0.40 or 40%", December 27, 2026; Chemistry 21.3's
+ * half-life fraction is the other item). Everywhere else a percent sign on
+ * the key's own number is the label the question names.
+ */
+const FRACTION_AS_DECIMAL_ASK = /\bfraction\b[^.?!]*\bas a decimal\b[^.?!]*[.?!]?\s*$/i;
+
 const ORDER_OF_MAGNITUDE_ASK = /\borders? of magnitude\b/i;
 export const ORDER_OF_MAGNITUDE_FEEDBACK = 'Now round that number to its order of magnitude, and enter just the power of ten.';
 
@@ -11330,6 +11342,10 @@ function measuredVerdict(studentRaw, answerRaw, options = {}) {
     return compareMeasured(readout, key, spec).verdict === 'incorrect'
       ? { verdict: 'incorrect' }
       : { verdict: 'form', reason: 'unworked' };
+  }
+  if (writing.percent && !keyPercent && FRACTION_AS_DECIMAL_ASK.test(String(options.question ?? ''))) {
+    const read = compareMeasured({ ...writing.numeral, exponent: writing.numeral.exponent - 2 }, key, spec);
+    return read.verdict === 'correct' || read.reason === 'too-many' ? { verdict: 'form', reason: 'percent-typed' } : read;
   }
   let compared = compareMeasured(writing.numeral, key, spec);
   // A key written as a bare power of ten (`10^{-2}`) is an EXACT factor — an
@@ -13899,6 +13915,40 @@ function componentSpec(rest, component) {
 /** The other tokens of a vector item's form: each a per-component form. */
 const componentForm = (tokens) => tokens.filter((token) => !VECTOR_FORM_TOKENS.has(token)).join(' ') || undefined;
 
+/**
+ * A measured vector with one minus sign in front of the whole of it,
+ * `-(95i+280j)` or `-<95,280>`, as the vector that sign makes, `-95i-280j`:
+ * University Physics prints an opposite force so ("F₃ = −(95 î + 280 ĵ) N",
+ * 5.2), and the right answer in the source's own writing was `form`, told to
+ * finish a calculation that is finished (Physics 1, December 27, 2026). Only
+ * where the item counts figures, only a bare sign, and only over plain
+ * numbers: `2(3i-4j)`, `-1(95i+280j)`, `-((100-5)i+280j)`, and a sum with a
+ * second group are returned as typed, and so is every writing of an item
+ * with no `sig-figs`, whose stem may ask for the opposite of a printed vector.
+ */
+function minusDistributed(raw, tokens, letters) {
+  if (!tokens.some((token) => SIG_FIGS_TOKEN.test(token))) return raw;
+  const { text } = vectorWriting(raw);
+  const sign = /^-\s*(?=[\u27E8<([])/.exec(text);
+  if (!sign) return raw;
+  const plain = (coefficient) => {
+    const numeral = readNumeral(coefficient);
+    return numeral !== null && numeral.rest.trim() === '';
+  };
+  const opposite = (number) => {
+    const written = number.trim();
+    if (/^[+-]?0+(?:\.0*)?$/.test(written)) return written;
+    return /^[-\u2212]/.test(written) ? written.slice(1).trim() : `-${written.replace(/^\+\s*/, '')}`;
+  };
+  const rest = text.slice(sign[0].length).trim();
+  const members = bracketMembers(wholeGroup(rest)?.trim() ?? rest);
+  if (members !== null) return members.every(plain) ? `\\langle ${members.map(opposite).join(',')}\\rangle` : raw;
+  const group = wholeGroup(basisLetters(rest));
+  const coefficients = group === null ? null : basisCoefficients(group, letters);
+  if (coefficients === null || !Object.values(coefficients).every(plain)) return raw;
+  return Object.entries(coefficients).map(([letter, number]) => `${opposite(number)}${letter}`).join('+').replace(/\+-/g, '-');
+}
+
 /** Does an i, j, k response hold the key's per-component forms? */
 function basisFormHolds(basis, key, rest) {
   if (rest === undefined) return true;
@@ -14103,7 +14153,7 @@ function unitlessVectorVerdict(studentRaw, answerRaw, options) {
   // so the field spoke of empty boxes, and there is none.
   const alone = key === null ? null : loneBracketedNumber(written);
   if (alone !== null) return unitlessVectorVerdict(alone, answerRaw, options);
-  const response = key === null ? written : coefficientCommasRead(written, key.letters);
+  const response = key === null ? written : minusDistributed(coefficientCommasRead(written, key.letters), tokens, key.letters);
   const typed = vectorWriting(response);
   const matches = (members, components) => members.length === components.length
     && members.every((member, i) => sameValue(member, components[i]));
@@ -14203,7 +14253,8 @@ function vectorFormHolds(studentRaw, tokens, answerRaw) {
   const declared = tokens.filter((token) => VECTOR_FORM_TOKENS.has(token));
   const rest = componentForm(tokens);
   const key = answerRaw == null ? null : vectorKey(answerRaw, declared);
-  const typed = vectorWriting(coefficientCommasRead(String(studentRaw ?? ''), key?.letters ?? ['i', 'j', 'k']));
+  const letters = key?.letters ?? ['i', 'j', 'k'];
+  const typed = vectorWriting(minusDistributed(coefficientCommasRead(String(studentRaw ?? ''), letters), tokens, letters));
   if (typed.kind === 'bracket') {
     if (declared.includes('unit-vector-form')) return false;
     return rest === undefined || typed.members.every((member, i) => {

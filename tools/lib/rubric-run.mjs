@@ -97,6 +97,31 @@ export function readPlain(text) {
   return s.normalize('NFKC');
 }
 
+/** The letters Unicode has as subscripts: no capital, and of the small ones not b, c, d, f, g, q, w, y, or z. */
+const NO_SUBSCRIPT = /[A-Zbcdfgqwyz]/;
+const SUBSCRIPT = /_\s*(?:\\(?:text|mathrm|operatorname)\s*\{([^{}]*)\}|\{((?:[^{}]|\{[^{}]*\})*)\}|([A-Za-z]))/g;
+
+/**
+ * Why a clause's `$…$` may not stand, or null. A clause prints a symbol in
+ * Unicode ("F₁"), and Unicode has no subscript R: "Fᵣ" beside the drawing's
+ * F_R names another letter (Physics 1's Chapter 5 Review, 93(b), December 27,
+ * 2026). The shortcode sets a clause's inline math as it sets a stem's, so
+ * such a symbol is copied, TeX and all, from the model answer above. Any other
+ * symbol keeps its Unicode, so a checklist is written one way.
+ */
+export function clauseMathProblem(clause, model) {
+  const spans = (text) => [...String(text ?? '').matchAll(/(?<![\\$])\$((?:\\.|[^$\\])+)\$(?!\$)/g)].map((match) => match[1].trim());
+  const own = spans(clause);
+  if (!own.length || /(?<!\\)\$/.test(String(clause).replace(/(?<![\\$])\$(?:\\.|[^$\\])+\$(?!\$)/g, ' '))) return 'its `$` signs do not pair as inline math';
+  const printed = spans(model);
+  for (const tex of own) {
+    if (!printed.includes(tex)) return `the model answer does not print \`$${tex}$\` — copy its math as it stands there`;
+    const lowered = [...tex.matchAll(SUBSCRIPT)].map((match) => (match[1] ?? match[2] ?? match[3]).replace(/\\[A-Za-z]+/g, ' '));
+    if (!lowered.some((text) => NO_SUBSCRIPT.test(text))) return `\`$${tex}$\` has a plain spelling — a checkpoint writes a symbol in Unicode ("F₁"), and takes math only for a subscript Unicode has no letter for ("F" with a capital R below it)`;
+  }
+  return null;
+}
+
 /** A verb that makes the words before it and after it one statement. */
 const STATES = /(?:^|\s)(?:is|are|was|were|equals?|represents?|gives?|makes?|becomes?)(?=\s|$)/;
 

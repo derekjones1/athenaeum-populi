@@ -303,6 +303,14 @@
     "result": "agrees"
    }
   },
+  "0062223dbea0718a": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039484259 (Problem 107(b)); own working 5.83095/4.23 = 1.37848; source prints 1.38 kg",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0062820d59a90a10": {
    "verdict": "ok",
    "note": "self-check re-read after the outside review (December 24, 2026)"
@@ -549,6 +557,14 @@
   "00c1b104fa1fc1d6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "00c32e7de95d129c": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038232194, F_PH = 14 j",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -3645,6 +3661,14 @@
    "verdict": "ok",
    "note": "Critical Thinking exercise fs-idm79772960/solution fs-idp21508256, cycads-vs-palms; model answer is the source solution verbatim, checks decompose its four clauses. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "04e8206b0acac02a": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165037883254 part (a), ratio",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "04e8f3b2e82ebf32": {
    "verdict": "ok",
    "note": "fs-idp217125664 (Review Q); source SOL D = 'transduction', keyed as printed. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -4096,6 +4120,10 @@
     "result": "agrees"
    }
   },
+  "0551d4b157bdc0e8": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038020365 part (b)"
+  },
   "0554147f124d367b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -4533,6 +4561,14 @@
    "verdict": "ok",
    "note": "Matches m66446 exercise fs-id1434050, solution fs-id1194561 (antibiotics targeting cell wall/replication). Model answer verbatim; CHECKS restate it. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "05f43afbf4d3da55": {
+   "verdict": "ok",
+   "note": "cloze from summary sentence \"The two equal and opposite forces of an action-reaction pair do not cancel because they act on different systems.\" (corrected on the page)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "05f52dbf5d171e7d": {
    "verdict": "ok",
    "note": "KC 4 18.3 § body Reconnection (fs-idp108462176), m66521 — parent re-read against the module",
@@ -4869,6 +4905,14 @@
     "result": "agrees"
    }
   },
+  "06884882036aa531": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039368862 part (b), magnitude: hypot(5.0, 10.0) = 11.18; source prints 11 (figures only)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0688492e1b63d577": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -4997,6 +5041,14 @@
   "06b862d63d824aca": {
    "verdict": "ok",
    "note": "source exercise fs-idm124175648, first equation, the Δ over the arrow left out of the key",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "06bba5282808a2f2": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038364528 part (a), acceleration",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -5211,6 +5263,15 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
+   }
+  },
+  "06e151e0db0b5618": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165037883254 part (a), force; 3675 is a tie",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Tie at 3,675: key 3680 with accept 3670; both taken."
    }
   },
   "06e5906cce185685": {
@@ -5609,6 +5670,14 @@
   "0783c2ff73ef50c4": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0786c8844d114168": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039507155 (P 25); own value: v 12.96148, t1 3.08607, t2 6.17213, total 9.25820",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -7686,6 +7755,10 @@
     "result": "agrees"
    }
   },
+  "0a277636a3e08f66": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039078803"
+  },
   "0a29d9128d82a094": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -9028,6 +9101,14 @@
   "0be61127e8ff4a4b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0be6a90c8ea33104": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039483578 (Problem 105(c)); own working 2.55506; source prints 2.56 deg",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -11487,6 +11568,14 @@
     "result": "agrees"
    }
   },
+  "0f19a888b346ba84": {
+   "verdict": "ok",
+   "note": "added choice from body sentence \"a reference frame attached to its surface is not inertial\" (fs-id1165039078766)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0f1a4467b9ebad48": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -12139,6 +12228,14 @@
     "result": "agrees"
    }
   },
+  "100f1b2e396ae97a": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039443644 part (a): (400.0 + 300.0 cos 30.0, 300.0 sin 30.0) = (659.8, 150.0); source prints 660.0, 150.0 (figures only)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "100fec7c55fe2b6c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -12666,6 +12763,10 @@
     "result": "agrees"
    }
   },
+  "10d9fb5e6c17859b": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038201166 part (b), with a note on the propellant gas (erratum 6396)"
+  },
   "10db807a6bb0ce67": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -12848,6 +12949,14 @@
   "1124942d6698b8e3": {
    "verdict": "ok",
    "note": "source exercise fs-idp118104208 part (a): 'sp², delocalized' | carried 2026-12-11 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "1128c4827a3c5c90": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1165039188783 (exercise fs-id1165039109374), magnitude: hypot(8.0, 12) = 14.42; source 14 N",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -14598,6 +14707,15 @@
     "result": "agrees"
    }
   },
+  "1392b2bf893eada6": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039483578 (Problem 105(a), T2); own working mg/sin(phi), tan(phi) = tan(theta)/2; source prints same",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "An equal form of the source's expression; the checker's round added the root forms to accept and the live item grades the solver's answer correct."
+   }
+  },
   "1393f9fa73d66eee": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -15913,6 +16031,14 @@
     "result": "agrees"
    }
   },
+  "1530844f84a3bf80": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038378988 part (b); equal by the third law",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "15317d15293f0670": {
    "verdict": "ok",
    "note": "KC 8 46.3 § body section intro, hydrosphere definition (fs-idm48111904, glossary fs-idp37243072), m66705 — parent re-read against the module",
@@ -16068,6 +16194,10 @@
     "result": "agrees"
    }
   },
+  "1568f715f43aede3": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038020365 part (f)"
+  },
   "156905f474e152de": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -16197,6 +16327,14 @@
   "15a2e67f2c29e2d9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "15a453931b467fda": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039466306 (P 35); own value: -(25.0²)/(2*40.0) = -7.8125; *1000.0 = -7812.5",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -17606,6 +17744,14 @@
     "result": "agrees"
    }
   },
+  "1757984059f105b2": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039443644 part (b), magnitude: 676.64; source prints 676.6 (figures only)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1757abd26e4a9127": {
    "verdict": "ok",
    "note": "key-term recall: vaginosis; printed in § General Signs and Symptoms of Urogenital Infections: \"Bacterial infections of the vagina are called bacterial vaginosis , whereas fungal infections (typically involving Candida spp.) are called…\" (low confidence) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -18388,6 +18534,14 @@
   "186c773e04e3d979": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "186dbbc7e9fe5782": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036842480 part (a)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -21109,6 +21263,14 @@
    "verdict": "ok",
    "note": "source exercise fs-id1167132458328; no key"
   },
+  "1bf0bb132428d256": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036842480 part (b)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1bf3a1775180c138": {
    "verdict": "ok",
    "note": "fs-idm47940992: source SOL D (hermaphroditism); \"Self fertilization is common in animals that have limited mobility or are not motile\" and hermaphroditism is the only sexual (non-asexual) option among the four. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -21623,6 +21785,14 @@
   "1ca9f4cdf5711a4c": {
    "verdict": "ok",
    "note": "body cloze from § Translocations: \"A translocation occurs when a chromosome segment dissociates and reattaches to a different, nonhomologous chromosome.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "1caa67a78530a390": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039461707 part (a) (P 37); own value: 18/2.0 = 9.0",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -23612,6 +23782,14 @@
     "result": "agrees"
    }
   },
+  "1f6e1ea2b6beaa40": {
+   "verdict": "ok",
+   "note": "cloze from body sentence \"in other words, to resist acceleration\" (fs-id1165038960415)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1f6e943a76cead1f": {
    "verdict": "ok",
    "note": "KC 1 5.2 § Platyhelminths (Flatworms), m58803 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -24719,6 +24897,14 @@
    "verdict": "ok",
    "note": "self-check re-read after the outside review (December 24, 2026)"
   },
+  "20f3a558073e214e": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038204761 part (b)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "20f42dfcb76c6e61": {
    "verdict": "ok",
    "note": "CYL3 model corrected: reducing agent gives up electrons (source says accepts); Source note; solution deviation"
@@ -25524,6 +25710,14 @@
   "222fdc01b50348c6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "223035294b153c45": {
+   "verdict": "ok",
+   "note": "filler, two-kind choice quoting the opening paragraph's third sentence (fs-id1165039341854)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -30660,6 +30854,14 @@
   "29410ef2c7eeffd5": {
    "verdict": "ok"
   },
+  "2945ceb367f0b2a8": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039487882 part (a) (P 27); own value: 50.0/0.893 = 55.991",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2946aa7137ef57c9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -30737,6 +30939,14 @@
   },
   "29637d5a7d223337": {
    "verdict": "ok"
+  },
+  "29645f098d131cc7": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039485302 (P 29); own value: 2.10e3*196 = 411600",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "2968bd651bcaca4d": {
    "verdict": "ok",
@@ -33186,6 +33396,14 @@
     "result": "agrees"
    }
   },
+  "2cc3c79d0c449a38": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039072013 (Problem 73); own working |F1+F2| = 58.477 N, /10.0 = 5.8477; source prints 5.90 kg",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2cc54277becb37c5": {
    "verdict": "ok",
    "note": "Review fs-id2321808 re-keyed to pulmonary (source C respiratory), Part C ruling erratum 2579; module: 'requires blood from the pulmonary circulation', summary 'The function of the pulmonary circulation is to aid in gas exchange'",
@@ -35425,6 +35643,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idp96568912 part (b) drawing self-check, image xefluoride_img (22 electrons counted)"
   },
+  "2fd277116502a153": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038232194, F_DP = 32 j",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2fd51a295eb1b9a0": {
    "verdict": "ok",
    "note": "source exercise fs-idm84959200 part (a)",
@@ -36966,6 +37192,14 @@
   "31ebbe4a91524e70": {
    "verdict": "ok",
    "note": "m66442 CT solution fs-id2155334 (single amino-acid substitution, sickle cell) verbatim; six CHECKS clauses restate its sentences. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "31ed10547b348c72": {
+   "verdict": "ok",
+   "note": "select-the-kind filler from the body sentence on the steering wheel (Force and Acceleration); own value: internal",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "31ee550f794a408d": {
    "verdict": "ok",
@@ -38734,6 +38968,10 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "349aa3efbe50d94f": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038020365 part (a)"
+  },
   "349d5a1e09410436": {
    "verdict": "ok",
    "note": "source exercise fs-idp268321696 part (b); key N₂O₄ | carried November 11, 2026: the stem lost only the retired pointer sentence \"Use the periodic table.\" (the table is now a control on every Chemistry page)",
@@ -39562,6 +39800,10 @@
     "result": "agrees"
    }
   },
+  "35c247d80bbc88c9": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036842480 parts (a) and (b), reasons"
+  },
   "35c2e68412fc8dc0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -40107,6 +40349,14 @@
   "36889cf77a2bde3a": {
    "verdict": "ok",
    "note": "source exercise fs-idp169432880 part (b): computed 0.377929; source 0.378 (re-derived after rulings round)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "368cf740401bdc5d": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039472401 (Problem 103); own working 9.80 tan 3.20 = 0.54791; source prints 0.548 m/s^2",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -43171,6 +43421,14 @@
    "note": "orchestrator solve (solve-check.mjs) | prior derivation: c^2=4+16=20 -> c=2sqrt5 -> foci (3,4+2sqrt5),(3,4-2sqrt5); matches source fs-id2272094.",
    "solved": {
     "by": "fable-solver",
+    "result": "agrees"
+   }
+  },
+  "3adbcb023096b2fc": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038385956; three figures (figures only)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -46604,6 +46862,14 @@
     "result": "agrees"
    }
   },
+  "3f8c61a71ec23956": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036892618 part (b)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3f905966d8ed9e9a": {
    "verdict": "ok",
    "note": "KC 3 8.3 § Multiple Bonds, m68746"
@@ -49899,6 +50165,14 @@
     "note": "A tie at the tenths place: the key is round-half-to-even (Section 1.5), the Source note under the item says so, and the half-up −154.3 grades correct inside last-digit:1 (tried)."
    }
   },
+  "43d90381bd8fd3ac": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039483578 (Problem 105(a), T3); own working 2mg/tan(theta); source prints same",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "43dd99e9d235da9e": {
    "verdict": "ok",
    "note": "source exercise fs-idm20987200 part (d) (confirmed) — provenance backfilled 2026-12-25 (ledger-provenance.mjs)",
@@ -49952,6 +50226,10 @@
     "result": "agrees"
    }
   },
+  "43f576ce83036f9f": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038232194, the process"
+  },
   "43f7354c1bf82667": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -49962,6 +50240,14 @@
   },
   "43fbbd2071255d3a": {
    "verdict": "ok"
+  },
+  "43fe395f203a1819": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039484259 (Problem 107(a)); own working (5.00/m, 3.00/m); source prints same",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "4400432f3b3c230c": {
    "verdict": "ok",
@@ -50129,6 +50415,14 @@
   "4444d141a648d813": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "4445f041aa838665": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039423385 part (b), magnitude; 298.31 at the data's figures",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -50942,6 +51236,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "4548208198646067": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036799011 part (b)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key 1.5 stands by rule (e): the one-figure angle yields a two-figure key; the solver's value agrees (1.46) and its one-figure answer is the form verdict."
    }
   },
   "454d12973cb79254": {
@@ -52729,6 +53032,14 @@
     "result": "agrees"
    }
   },
+  "47abba96cd7c5790": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039309174 (Problem 87(b)); own working 8.660/20 = 0.4330; source prints 0.433 m",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "47b292308d088d27": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs) | answerDisplay digit grouping only (math sweep, December 4, 2026)",
@@ -52792,6 +53103,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "47d066e8aac547c1": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039112127"
   },
   "47d130168c4fe185": {
    "verdict": "ok",
@@ -53521,6 +53836,14 @@
   "48bbc3cc906ab434": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "48bc073a76e09ea9": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039368862 part (a), x-component: 2.0 + 3.0 = 5.0; source 5.0",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -55636,6 +55959,10 @@
     "result": "agrees"
    }
   },
+  "4ba7a2c1637c7015": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036892618 part (a), drawing"
+  },
   "4ba954d2d730222b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -55955,6 +56282,14 @@
     "result": "agrees"
    }
   },
+  "4c2b8f5da76ecc66": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165037883254 part (b), magnitude",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4c2c016188a24d0c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs) | rebound 2026-12-04 (ledger-carry): the binding rule changed which block this item names; stem, options, key, and the page's blocks unchanged",
@@ -55968,6 +56303,14 @@
    "note": "author-built from § The lac Operon: Activation by Catabolite Activator Protein, Check Your Understanding: \"In addition to being repressible, how else is the lac operon regulated?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "4c2dd1c9cbc0c155": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036892618 part (a)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -56337,6 +56680,14 @@
   "4ca2d65af39c8226": {
    "verdict": "ok",
    "note": "author-built from § Healthcare-Associated (Nosocomial) Infections: \"For an infection to be classified as an HAI, the patient must have been admitted to the health-care facility for a reason other than the in…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "4ca9346f53769758": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039478494 (P 39); own value: (10.0-2.0)/5.0 = 1.60; -4.0/5.0 = -0.800",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -57000,6 +57351,14 @@
   "4d8c5cf9ea00853c": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "4d8cdb28b833e551": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039423385 part (c); -95.39, -282.65 at the data's figures",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "4d8e6fe0a5f39b5c": {
    "verdict": "ok",
@@ -57923,6 +58282,14 @@
     "result": "agrees"
    }
   },
+  "4eebe0228e6b8547": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039479731 (Problem 101); own working (-248.47, -434.12); source prints (-248, -433)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4ef28bb589c4aac0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -58511,6 +58878,15 @@
   "4fc9090fa5792725": {
    "verdict": "ok",
    "note": "f(x)=4x^2-x^6+2x-6: highest power present is 6, so degree=6. Matches CNXML ti_03_03_03. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "4fcae46ac46de140": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039483578 (Problem 105(d)); own working d(1 + 2cos(theta) + 2cos(phi)); source prints same",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The solver's answer is the key's own form; its also-defensible arctan form is equal. Both grade correct on the live item (probed by the checker's round)."
+   }
   },
   "4fcbd116c5c393eb": {
    "verdict": "ok",
@@ -60138,6 +60514,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "5235410c12812772": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1165039074920 part (b); components read off the answer drawing"
   },
   "52374c4baa80a50e": {
    "verdict": "ok",
@@ -64096,6 +64476,10 @@
     "result": "agrees"
    }
   },
+  "57c083f86e64a475": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039487882 part (c) (P 27); own value: run with 5600 kg: a_ship 0.00893, a_meas 0.90193 > 0.893, mass read 55.4 < 56.0"
+  },
   "57c1b14720bb875f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -65569,6 +65953,10 @@
     "result": "agrees"
    }
   },
+  "59adde637ce3e22d": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038020365 part (c)"
+  },
   "59b73fe5bb9aac2c": {
    "verdict": "ok",
    "note": "KC 3 7.4 § Using Formal Charge to Predict Molecular Structure, m68740"
@@ -66052,6 +66440,14 @@
     "result": "agrees"
    }
   },
+  "5a5d2499cee5381d": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038201166 part (c)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5a632d1a78ec996f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -66338,6 +66734,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "5abe1e969eceda21": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1165036842383",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key 600 with accept 610: the two readings of the 3.0 m (rope length, straight span) are both taken, as the source's own answer and the example allow. No rewording: the stem is the source's."
    }
   },
   "5ac0b20943673905": {
@@ -67829,6 +68234,14 @@
    "verdict": "ok",
    "note": "CT2 fs-id1629815 solution fs-id2346449 verbatim"
   },
+  "5c9a1bfcbd12e0aa": {
+   "verdict": "ok",
+   "note": "glossary recall: Hooke’s law",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5ca1e98cbfcee700": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs); re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -67879,6 +68292,14 @@
   "5cb25967a8dfe3d5": {
    "verdict": "ok",
    "note": "CHECKER FIX (D: two-sentence key): reverted from `multiplechoice` to `selfcheck` — the honest answer needs both the double-helix-distortion sentence and the following DNA-polymerase skip-or-insert sentence of § Chemical Mutagens, so it does not reduce to one fixing sentence. Was hash 053eb9ab616193d5 (multiplechoice). | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "5cb51a37daa86ee2": {
+   "verdict": "ok",
+   "note": "cloze from Units of Force sentence \"Although almost the entire world uses the newton for the unit of force...\"; subsection no keyed exercise asks about",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "5cb53940e9623af2": {
    "verdict": "ok",
@@ -69095,6 +69516,14 @@
     "result": "agrees"
    }
   },
+  "5e56ce0a62b624d1": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038204761 part (a); source key corrected (it prints 65 N)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5e5cab7a6691531e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -70159,6 +70588,14 @@
     "result": "agrees"
    }
   },
+  "5fff14998d49140e": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036763040 part (b), tension",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "600228c156d69497": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -71089,6 +71526,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idp29388832 part (d); model answer = source segment (d)"
   },
+  "617e25c5177848d4": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039109374, how many",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "617f9f2ad9012c42": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -71306,6 +71751,14 @@
   "61bf059ff2f692cf": {
    "verdict": "ok",
    "note": "ILQ fs-id2302528 graded per Part C; fixing sentences fs-id2011468 and fs-id1354741; model = source solution verbatim"
+  },
+  "61c0bf69469e1ff1": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1165037982849 part (a)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "61c1aa3317be4b6f": {
    "verdict": "ok",
@@ -72168,6 +72621,14 @@
     "result": "agrees"
    }
   },
+  "63291be0ae0e6249": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038364528 part (b)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "633149a396cbb99e": {
    "verdict": "ok",
    "note": "source exercise fs-idp26322320 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -72527,6 +72988,10 @@
   "63b4403e8b6cf2f0": {
    "verdict": "ok",
    "note": "Critical Thinking eip-562, solution eip-915 (m66622) — pre-flagged in the brief. Source 'Potential answers' list (Frontal lobe/Parietal lobe/Temporal lobe, each with its own symptom sentence) rewritten as one 'If the __ lobe is affected, ...' sentence per alternative, reusing the solution's own wording for all three lobes and their symptoms with no lobe dropped or invented. Checkpoints ('names one of the three lobes' / 'describes that lobe's symptoms') are literal substrings of the model answer's framing sentence, per the brief's instruction. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "63b7d1cb4cc3ca5c": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036799011 part (a); argument written for the page (the source points to the example)"
   },
   "63b9a7253fddc421": {
    "verdict": "ok",
@@ -73792,6 +74257,14 @@
   "65e97c7000238ea2": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "65ea9603b903d3c7": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039479801 (Problem 109(b)); own working 1.0817; source prints 1.08 N",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -77539,6 +78012,14 @@
    "verdict": "ok",
    "note": "m66554 critical-thinking exercise fs-idp135033984: model answer is the CNXML solution verbatim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "6b86a92f8c9552fa": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039423385 part (a); 95.39, 282.65 at the data's figures",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6b88e13ca57e445f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -78192,6 +78673,14 @@
     "result": "agrees"
    }
   },
+  "6c76911f80869c33": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039483578 (Problem 105(b)); own working arctan(tan(theta)/2); source prints same",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6c78e3a6cde68b22": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -78353,6 +78842,10 @@
     "result": "agrees"
    }
   },
+  "6cb0be4f3bc0e563": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039245852"
+  },
   "6cb0ee99cfdc8b17": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -78462,6 +78955,14 @@
   "6cd21ca390dc4cfb": {
    "verdict": "ok",
    "note": "15.77 gal×$3.90=$61.5→$62 (2 sf) | carried 2026-12-25 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "6cd338dbdcbfb224": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165037883254 part (b), direction",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -78929,6 +79430,10 @@
   "6d6add98220582e4": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "6d70422b12ec4d08": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038020365 part (e)"
   },
   "6d75109bec4ac00b": {
    "verdict": "ok",
@@ -80179,6 +80684,10 @@
     "result": "agrees"
    }
   },
+  "6f3ecc06a1a7d858": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038378988 part (b), the reason, completed with the third law (erratum 6394)"
+  },
   "6f3f81fc1af982b2": {
    "verdict": "ok",
    "note": "m58782 § The Role of Genetics in Modern Taxonomy — re-read after the hint was reworded to stop naming the three domains (checker defect D2). Model answer traces to 'they created a tree with three Domains above the level of Kingdom: Archaea, Bacteria, and Eukarya', the figure caption 'Domains Archaea and Bacteria contain all prokaryotic organisms, and Eukarya contains all eukaryotic organisms', and 'The tree is skewed to show a closer evolutionary relationship between Archaea and Eukarya than they have to Bacteria.'"
@@ -80357,6 +80866,14 @@
   "6f84cf17d06cc023": {
    "verdict": "ok",
    "note": "Short Answer fs-id1172099560563 (unkeyed upstream) stays selfcheck — model answer assembled only from the Lake Whillans anecdote and the psychrophile-decomposer sentence; module never states NASA's motivation. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "6f863e6eee718668": {
+   "verdict": "ok",
+   "note": "glossary recall: external force",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "6f87322126e74f88": {
    "verdict": "ok",
@@ -81113,6 +81630,14 @@
   "70845af851212a54": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "7084d2c749d6b229": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036900436 part (a)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -84183,6 +84708,14 @@
     "result": "agrees"
    }
   },
+  "74a8991975de5587": {
+   "verdict": "ok",
+   "note": "cloze from body sentence \"this means that the object maintains a path along a straight line\" (fs-id1165039214001)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "74aada765bc99213": {
    "verdict": "ok",
    "note": "KC 2 5.4 § Eczema, m46066",
@@ -85608,6 +86141,14 @@
     "by": "orchestrator-solver",
     "result": "adjudicated",
     "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
+   }
+  },
+  "768bcfbf044e8750": {
+   "verdict": "ok",
+   "note": "cloze from body sentence \"1 N is the force needed to accelerate an object with a mass of 1 kg at a rate of 1 m/s2\" (fs-id1165039004666)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
    }
   },
   "768dbec8c3589aaf": {
@@ -87633,6 +88174,10 @@
     "result": "agrees"
    }
   },
+  "79629a19ebe8108b": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039486364 (Problem 93(a)); own working F1 and F2 from the vessel; source prints image TugboatFBD"
+  },
   "79632f85cb6fee3e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -88069,6 +88614,14 @@
     "result": "agrees"
    }
   },
+  "79f8a6c5a01bde80": {
+   "verdict": "ok",
+   "note": "added choice from body paragraph fs-id1165039243739 (talcum powder, lubricating oil)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "79fb08c8d878639c": {
    "verdict": "ok",
    "note": "unkeyed CT fs-id1167583682218; selfcheck (figure-based), model answer identifies both ethylene oxide and β-propionolactone as lacking an aldehyde group, since the figure shows two structures without one and a single-answer key would be dishonest"
@@ -88375,6 +88928,14 @@
   "7a436d979bbd1571": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "7a477e7ca0469b18": {
+   "verdict": "ok",
+   "note": "filler, two-category choice on Earth's pull on a flea (fs-id1165039098983), key from fs-id1165039091754 (gravitational force is a field force)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -88883,6 +89444,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "7b081b9a4bd5b462": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1165039074920 part (a); directions read off the answer drawing and the stem figure"
   },
   "7b0a77d6265ec99d": {
    "verdict": "ok",
@@ -90620,6 +91185,10 @@
    "verdict": "ok",
    "note": "re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied; the question itself was reworded in the pass"
   },
+  "7d48708ba9d3c723": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036731263; source's words whole, Source note inside on the body's pull on Earth, by ruling"
+  },
   "7d4ccf4fdf1dd9f9": {
    "verdict": "ok",
    "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L602)"
@@ -90759,6 +91328,14 @@
   "7d772c2dcf0fbb7d": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp25345424 part (b): [Kr]5s²4d¹⁰5p⁶ is 54 electrons, Xe; source answer Xe",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "7d7cfed497d28bd9": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039309174 (Problem 87(a)); own working 15.0/(2 cos 30) = 8.660; source prints 8.66 N",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -91263,6 +91840,14 @@
   "7e160b42461739cd": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "7e179b86be741498": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036900436 part (c)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -93543,6 +94128,14 @@
     "result": "agrees"
    }
   },
+  "813f2f7c211cec8f": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039483181 (Problem 91); own working hypot(12.0, 10.0) = 15.62; source prints 16 N",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "814182f1fe1eb756": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -94600,6 +95193,14 @@
   "82bf69a9a9fe2e79": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "82c0359dfded77bf": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1165039026512 part (a) (5.5); own value: 450 sin30 - 380 sin10 = 159.014; 450 cos30 + 380 cos10 = 763.938",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -96537,6 +97138,14 @@
    "verdict": "ok",
    "note": "Practice selfcheck, source fs-id1167661760195 (SA, unkeyed), three forms of plague and how contracted — model answer built from the three plague-form paragraphs | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "854446782ae3c215": {
+   "verdict": "ok",
+   "note": "cloze from body sentence \"The weight of the object acts as a force pointing vertically downward…\" (fs-id1165039003890)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "85451096f2c29280": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -98237,6 +98846,14 @@
     "result": "agrees"
    }
   },
+  "88121edd565e95c1": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165037939746 part (b), on Earth; worked with 1.62 m/s²; figures only",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8814fa4f9c9d8213": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -98361,6 +98978,14 @@
   "8846ed048621067c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "88482dfff569514c": {
+   "verdict": "ok",
+   "note": "filler, two-kind choice on a case written for the page; key from the opening paragraph's first sentence (fs-id1165039341854)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -102565,6 +103190,14 @@
   "8e1563172f216380": {
    "verdict": "ok",
    "note": "source exercise fs-id1168057715927 part (c): integral of At-(2/3)Bt^(3/2) with x(0)=0, at t0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "8e17ae01bb7cab3a": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038232194, F_EP = -18 j",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -109277,6 +109910,14 @@
    "verdict": "ok",
    "note": "KC 7-12 (fillin, line 783): re-derived by the parent from the printed question with exact/numeric computation, independently re-derived by a checker agent, and matched to the printed Answer Key. | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "97009490dbf3e731": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039470594 (Problem 83); own working v dv/dx = 2k^2x^3, times m; source prints 2mk^2x^2 (its own a gives x^3)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "970330d225bf7355": {
    "verdict": "ok",
    "note": "node: cot(4π/7)=Math.cos(4π/7)/Math.sin(4π/7)=-0.22824347439014986, rounds to -0.228; matches CNXML solution -0.228 | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -110090,6 +110731,10 @@
     "result": "agrees"
    }
   },
+  "97ffbd7fff6c17f4": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038377577"
+  },
   "9802df844239dad0": {
    "verdict": "ok",
    "note": "300 deg is between 270 and 360, terminal side in QIV | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -110658,6 +111303,10 @@
     "result": "agrees"
    }
   },
+  "98e5b110175abc1c": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036900436 part (d)"
+  },
   "98e6d50cef0568a7": {
    "verdict": "ok",
    "note": "KC 5 22.5 § Dissolved Carbon Dioxide, m46545",
@@ -111074,6 +111723,14 @@
   "996feeff2e7656c6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9970e8344a56f1c5": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1165038202036 part (a); 24/8.0 = 3.0",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -111794,6 +112451,14 @@
     "result": "agrees"
    }
   },
+  "9a7b266696270a46": {
+   "verdict": "ok",
+   "note": "cloze from summary sentence \"Newton’s second law can also describe net force as the instantaneous rate of change of momentum.\"; own value: momentum",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9a7dc64968c704df": {
    "verdict": "ok",
    "note": "multiplechoice, Review Question 3 (CNXML exercise id fs-idp140338809362704). Options/order and keyed answer 'shells 1, 2 and 3 are full and shell 4 has one electron' (SOLUTION: C) match source verbatim. Re-derived: K, Z=19; shells 1,2,3 hold 2+8+8=18, leaving 1 electron in shell 4; correct. No distractor is independently true. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -111869,6 +112534,14 @@
   "9a95d477cac7266a": {
    "verdict": "ok",
    "note": "KC 3 16.1 § Causes of Neurological Deficits, m46594",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9a95fa5d410a8777": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039439518 (Problem 77(a)); own working m v0^2/(2x), a magnitude; source prints m(v^2 - v0^2)/(2x)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -113795,6 +114468,15 @@
     "result": "agrees"
    }
   },
+  "9d42dfc01a9abc79": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039484259 (Problem 107(c)); own working 4.23 x 5.00 = 21.15, a tie; source prints 21.2 m/s",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Tie at 21.15: key 21.2 with accept 21.1; both taken."
+   }
+  },
   "9d463961c614cbf9": {
    "verdict": "ok",
    "note": "source exercise eip-106 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -113973,6 +114655,14 @@
    "verdict": "ok",
    "note": "Microbiology 11.2 source CYU selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (the Elongation primer-removal sentence (DNA pol I exonuclease))"
   },
+  "9da801e68badf74f": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039461707 part (b) (P 37); own value: 0.5*9.0*5.0² = 112.5",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9da8126c9c3c8610": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -114072,6 +114762,14 @@
   "9dc3d07aae7eac22": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp88215808#check2 — Enter the equilibrium concentration of H₂.; re-derived against the CNXML; rulings round (rulings.md); form sig-figs:1 last-digit:0; corrected key, decision 6, erratum 3652",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9dc43b1d3d83f182": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038378988 part (a); 1100.0 x 2.40e4 = 2.64e7",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -116320,6 +117018,14 @@
     "result": "agrees"
    }
   },
+  "a0fc0cbc9102cfa4": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039464319 (Problem 95(a)); own working 14.076; source prints 14.1 m/s",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a0fc9dafeb34a9f3": {
    "verdict": "ok",
    "note": "morbidity/mortality rate expression, model+checks from two module sentences across a paragraph boundary | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -117034,6 +117740,14 @@
   "a1ca2960167c83dc": {
    "verdict": "ok",
    "note": "glossary recall fs-id2241332 endomysium; body bolds it in fs-id2278076",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "a1cc0b501e54d4f2": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1168329067631, judgment: real density falls with altitude, so the layer is thicker; source 'probably an underestimate' | hint reworded at the Chapter 4 close-out (December 26, 2026): it named one sentence of the example, and names the Strategy now; stem, options and key unchanged | carried at the Chapter 5 close-out (December 27, 2026): the question lost the paired self-check's demand, \" Explain why.\", and nothing else; the choice asked, its options and its key are unchanged, so the blind solve of the earlier wording stands",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -117896,6 +118610,14 @@
   "a2e69c3d3569b3b0": {
    "verdict": "ok",
    "note": "IL fs-id1387510 key Cortisol; fixed by zona fasciculata paragraph (fs-id1474330)"
+  },
+  "a2e7050f634effe0": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039479736 (CQ 5), the yes or no; own value: no (a = -g at the top, so the net force is not zero)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "a2eb0cef9e9eff57": {
    "verdict": "ok",
@@ -119533,6 +120255,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "a517d1ee9114601e": {
+   "verdict": "ok",
+   "note": "added choice from body sentence \"All frames moving uniformly with respect to this fixed-star frame are also inertial\" (fs-id1165039078766)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a51b48b957c23fe4": {
    "verdict": "ok",
    "note": "author-built from § Transduction: \"During the process of excision from the host chromosome, a phage may occasionally remove some bacterial DNA near the site of viral integrat…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -120300,6 +121030,14 @@
     "result": "agrees"
    }
   },
+  "a640a3e1e45a35fa": {
+   "verdict": "ok",
+   "note": "select-the-term from Weight and Gravitational Force, the sentences on weightlessness and microgravity",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a641a69418decaf8": {
    "verdict": "ok"
   },
@@ -120730,6 +121468,10 @@
     "result": "agrees"
    }
   },
+  "a6ec2dd7a5048ec3": {
+   "verdict": "ok",
+   "note": "[hash rebuilt after a parent edit; was 7f9fa759047cb3fd] source exercise fs-id1165039486364 (Problem 93(b)); own working No; F_R would replace F1 and F2; source prints same"
+  },
   "a6eda6f55e0aaa64": {
    "verdict": "ok",
    "note": "KC 3 17.3 § glossary dideoxynucleotide (fs-id2279858), m66513 — parent re-read against the module; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -120973,14 +121715,6 @@
     "result": "agrees"
    }
   },
-  "a740579d3bae11f1": {
-   "verdict": "ok",
-   "note": "Check Your Understanding fs-id1168329067631, judgment: real density falls with altitude, so the layer is thicker; source 'probably an underestimate' | hint reworded at the Chapter 4 close-out (December 26, 2026): it named one sentence of the example, and names the Strategy now; stem, options and key unchanged",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "a744b1fd3146918c": {
    "verdict": "ok",
    "note": "source exercise fs-id1167663712682 (Critical Thinking, bare media OSC_Microbio_11_07_Diaux_img), source prints no key; selfcheck per the run's decision. Model answer applies § The lac Operon: Activation by Catabolite Activator Protein (the diauxic-growth and CAP-cAMP passages) to xylose exactly as the question's own note instructs. Caption author-written; alt reads axes and letter positions only, never the explanation. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -121187,6 +121921,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "a7a0bd14534de5f6": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038201166 part (a)"
   },
   "a7a1c3b94e0b0be6": {
    "verdict": "ok",
@@ -122957,6 +123695,10 @@
     "result": "agrees"
    }
   },
+  "aa370940ab87706f": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039479736 (CQ 5), the reason; own value: -"
+  },
   "aa3d7974955130c6": {
    "verdict": "ok",
    "note": "source exercise fs-idp279515392 part (f); key molybdenum(IV) sulfide | carried November 11, 2026: the stem lost only the retired pointer sentence \"Use the periodic table.\" (the table is now a control on every Chemistry page)",
@@ -124375,6 +125117,15 @@
    "verdict": "ok",
    "note": "m66540 exercise eip-784, solution transcribed near-verbatim as the model answer, decomposed into 5 rubric checkpoints. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "ac4ee4f3778315fc": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039352949 (P 33); own value: 245*3.50 + 400.0 = 1257.5",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Tie at 1,257.5: key 1258 with accept 1257, as the run facts rule; both of the solver's values are taken."
+   }
+  },
   "ac4f00b83a367a41": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -124537,6 +125288,14 @@
   "ac88cede8d32e5d2": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "ac8af48b0fd821b2": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039268005 (Problem 79); own working (0.6018, 1.3959); source prints (0.602, 1.40)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -126654,6 +127413,10 @@
     "result": "agrees"
    }
   },
+  "af8be3e467fe69b6": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1165039257521, whole"
+  },
   "af9749f11f47577e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -127510,6 +128273,14 @@
     "result": "agrees"
    }
   },
+  "b0e66af78bdcbd26": {
+   "verdict": "ok",
+   "note": "cloze from body sentence \"the inertia of an object is measured by its mass\" (fs-id1165038960415)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b0e7d14c7d57a7cd": {
    "verdict": "ok",
    "note": "node: cot(-π/8)=Math.cos(-π/8)/Math.sin(-π/8)=-2.414213562373095, rounds to -2.414 at 3dp | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -127861,6 +128632,14 @@
   "b16449885e60aeda": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b16b3443f81ced5f": {
+   "verdict": "ok",
+   "note": "filler, yes or no on step 2 of the problem-solving strategy fs-id1165039110111; the case is the page's own",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -130386,6 +131165,14 @@
     "result": "agrees"
    }
   },
+  "b50134f687c163fc": {
+   "verdict": "ok",
+   "note": "added choice from body paragraph fs-id1165039439675 (friction opposes the drag force)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b50173536286f22e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -130477,6 +131264,14 @@
   "b5296f21017e2a4d": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "b52a186933682048": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1165037982849 part (b)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "b52b11807f9e0092": {
    "verdict": "ok",
@@ -130598,6 +131393,14 @@
   "b5543c09b4b29c29": {
    "verdict": "ok",
    "note": "glossary recall: assimilation (fs-idp6058704) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b5553b61792d8531": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036900436 part (b)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -133383,6 +134186,14 @@
     "result": "agrees"
    }
   },
+  "b9607d5e4e273619": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038251129; two figures (figures only)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b96e91df4e90e2b7": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -133750,6 +134561,14 @@
    "note": "orchestrator solve (solve-check.mjs) | prior derivation (before the Oct 5 2026 re-review edit): parent: option order seeded-shuffled for MC position balance; options and keyed answer text unchanged from previously verified form (Which conic section does the equation $x+3y=6$ represent?)",
    "solved": {
     "by": "fable-solver",
+    "result": "agrees"
+   }
+  },
+  "ba02a67ce19bbe91": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1165039026512 part (b) (5.5); own value: over 1000.0 kg: 0.159014, 0.763938",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -134184,6 +135003,14 @@
   "ba86989a50a97023": {
    "verdict": "ok",
    "note": "selfcheck fs-idp39153568; model answer is the source solution verbatim (penguin mark-and-release estimate). | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "ba86f7f80cb0dc89": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039235972 (Problem 85(b)); own working A larger, cos < 1; source prints N_A > N_B",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "ba9041288f961ba9": {
    "verdict": "ok",
@@ -135446,6 +136273,10 @@
     "result": "agrees"
    }
   },
+  "bc3a9f1075ebd3c6": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039109374, description"
+  },
   "bc3afcb647e99ad9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -136180,6 +137011,15 @@
     "result": "agrees"
    }
   },
+  "bd33b430a5983c47": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038385707; source prints 497 (the net force), corrected by ruling, 498.67 recomputed",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key 499 is the parent's corrected key (erratum 6382, DISCLOSED_DEVIATIONS): the glove's force includes the ball's weight; the source's 497 is the net force. The solver agrees with the key."
+   }
+  },
   "bd33c579534fdc2a": {
    "verdict": "ok",
    "note": "source exercise fs-idm39473840 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -136357,6 +137197,14 @@
   "bd747c2d77e14e73": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "bd794fc8f4283f09": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1165039188783 (exercise fs-id1165039109374), direction: arctan(12/8.0) = 56.31 deg; source 56 deg",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -136642,6 +137490,14 @@
   "bdcf24b0ba69425d": {
    "verdict": "ok",
    "note": "key-term recall from the Glossary appendix: Ghon complex (m58950) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "bdd829d30b699fd6": {
+   "verdict": "ok",
+   "note": "select-the-kind filler from the body sentence on the forces exerted by the two students (Force and Acceleration); own value: external",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -136934,6 +137790,14 @@
    "verdict": "ok",
    "note": "Practice item, source exercise fs-id1165134319666. Solved 5x-6y=-61, 4x+3y=-2 via X=A^-1 B in exact rational arithmetic: X=(-5,6). Matches source; verified by substitution into both equations. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "be3b47e2422a31d6": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165037939746 part (a); worked with the stem's 1.62 m/s²; figures only",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "be3dcc3d5d202df1": {
    "verdict": "ok",
    "note": "parent re-read: model answer is source solution eip-951's advantage/disadvantage lists set as sentences; six checkpoints cover its eight bullets | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -137062,6 +137926,14 @@
   "be601290fdb8d7b2": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "be60d6aacd2d5956": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039479801 (Problem 109(a)); own working (0.900, 0.600); source prints same",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -137979,6 +138851,14 @@
     "result": "agrees"
    }
   },
+  "bfbe461b593b52e3": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1165038202036 part (b); 6.0 x 3.0 = 18",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "bfbefb281c415306": {
    "verdict": "ok",
    "note": "glossary recall: PTH — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -138558,6 +139438,14 @@
     "result": "agrees"
    }
   },
+  "c073006431be6bef": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039368862 part (b), direction: arctan(10.0/5.0) = 63.43 deg; source 63 deg",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c079721d18412b1a": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -138669,6 +139557,14 @@
   "c098f0c1e978658c": {
    "verdict": "ok",
    "note": "KC 1 5.5 § Characteristics, m58806",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "c09a2ed3c85b3987": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039464319 (Problem 95(b)); own working 599.37 (601.4 with 14.1 carried); source prints 601 N",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -140433,6 +141329,14 @@
    "note": "source exercise fs-idm20960192 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "c3319bb854a4e4f2": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039368862 part (a), y-component: 4.0 + 6.0 = 10.0; source 10.0",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -144067,6 +144971,14 @@
     "result": "agrees"
    }
   },
+  "c88d4bf1ab91d53d": {
+   "verdict": "ok",
+   "note": "cloze from body sentence \"If we cannot name the reaction force, then the force we are considering is fictitious.\" (Real Forces and Inertial Frames)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c890d7a3c89723bc": {
    "verdict": "ok",
    "note": "Cushing syndrome: re-read against m46489 body sentence named in the ledger; key printed verbatim",
@@ -147508,6 +148420,14 @@
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "cd252f3439142edc": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036763040 part (b), ratio",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "cd2720cb08962ed5": {
    "verdict": "ok",
    "note": "CYL1 sample form with \"Sample answer:\" label (ruling C3); rubric two clauses; source answer whole"
@@ -150905,6 +151825,14 @@
     "result": "agrees"
    }
   },
+  "d23e08894b477edd": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039472426 (Problem 89); own working (50 - 30)/50 = 0.40; source prints 0.40 or 40%",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d23ff5d98f711fe6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -152102,6 +153030,14 @@
     "result": "agrees"
    }
   },
+  "d42394b0014568c4": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039470570 (P 31); own value: (1000.0/3.6)/1.10 = 252.525",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d423c655e985779d": {
    "verdict": "ok",
    "note": "glossary recall: polyp (fs-idm244410240) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -152112,6 +153048,10 @@
   },
   "d4273d774e663b20": {
    "verdict": "ok"
+  },
+  "d427bd423b39e65d": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038009654; stem's 'weight' corrected to 'weigh'"
   },
   "d429e1959fe86db5": {
    "verdict": "ok",
@@ -154902,6 +155842,14 @@
     "result": "agrees"
    }
   },
+  "d7d7fbcb73823fbf": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039443644 part (b), angle: arctan(150.0/659.8) = 12.81 deg; source 12.8 deg",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d7db3bb4ac8673cc": {
    "verdict": "ok",
    "solved": {
@@ -155105,6 +156053,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "d8218549a8a4e25b": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036799011 part (c)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key 15 stands by rule (e), as its sibling; the solver's value agrees (14.6)."
    }
   },
   "d8235529a963a43c": {
@@ -156108,6 +157065,14 @@
    "verdict": "ok",
    "note": "Repaired 2026-08-15. 'What number is 35% of 250?' had TWO correct options: n/250=35/100 and n/35=250/100 are the same proportion by alternation (both give n=87.5). The alternated distractor was replaced with n/100=35/250 (n=14); the four options now yield 714.29, 87.50, 14.00, 714.29 so only the declared answer is correct. | carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "d9ad21c682f7ac91": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038364528 part (a), force",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d9b197e4700c1282": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs) | prior derivation (before the Oct 5 2026 re-review edit): Practice P3 (x(t)=-sqrt t, y(t)=t): eliminated t=y, x=-sqrt(y) so x<=0, y=x^2; independently derived left-half-upward-parabola vertex at origin, matches source solution alt-text 'left half of an upward opening parabola'. Arrow direction (toward more negative x as t increases) confirmed since x=-sqrt(t) decreases monotonically as t increases.",
@@ -156159,6 +157124,14 @@
     "by": "orchestrator-solver",
     "result": "adjudicated",
     "note": "The source's question and its answer \"No\"; the model answer of the self-check that follows carries a Source note that the answer takes the motion to begin at t = 0. Kept as printed (erratum 5540)."
+   }
+  },
+  "d9c496863bacd6cd": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039235972 (Problem 85(c)); own working A; source prints N_A > N_B",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
    }
   },
   "d9cb4f540447a7df": {
@@ -158606,6 +159579,10 @@
     "result": "agrees"
    }
   },
+  "dd4fb1d6d979ded1": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039385177 (Conceptual Question 1), solution whole"
+  },
   "dd5382800469a0fa": {
    "verdict": "ok"
   },
@@ -159863,6 +160840,15 @@
    "verdict": "ok",
    "note": "KC 7 43.5 § body Contraception and Birth Control (fs-idp134497552), m66677 — parent re-read against the module"
   },
+  "df3981f0b2264308": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1165039418564 (5.3); own value: 6e6/6.0e7 = 0.100",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key 0.10 stands. physics.md, 'The figures of a measured key', rule (e): a one-figure datum yields a two-figure key; the solver's 0.1 grades as the form verdict, not incorrect."
+   }
+  },
   "df3bb0011dfaad77": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -160359,6 +161345,14 @@
   "dfc8743b84cc556e": {
    "verdict": "ok",
    "note": "source exercise fs-id1172100747502 (prose-key) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "dfc88b914dda6d17": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039462275 (Problem 99); own working 120 hypot(5.0, 6.0) = 937.2; source prints 936 N",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -161701,6 +162695,10 @@
     "result": "agrees"
    }
   },
+  "e1a86e559ce4b3f8": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038020365 part (d)"
+  },
   "e1a8b8f0af40d3c8": {
    "verdict": "ok",
    "note": "body cloze fs-id2644060: 'nerves that connect to the diencephalon and brain stem' — key diencephalon",
@@ -162012,6 +163010,14 @@
    "note": "m66407 glossary 'audition'. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "e20527725f181159": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039423385 part (b), direction; 71.35",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -162678,6 +163684,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "e2ee8c9038895ad5": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038966002 (Problem 75); own working F up = w down; source prints image Diver, two equal arrows"
   },
   "e2f51827c8c63f4f": {
    "verdict": "ok",
@@ -164330,6 +165340,14 @@
   "e52993e93e6966ce": {
    "verdict": "ok",
    "note": "body CYU 3, selfcheck; beta cells of the islets of Langerhans destroyed, causing lack of insulin -> hyperglycemia, per m58893's Type 1 Diabetes subsection verbatim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "e529f648b0c41ad6": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039235972 (Problem 85(a), box A); own working mg; source prints mg",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "e52b21e2cda1ce6b": {
    "verdict": "ok",
@@ -166418,6 +167436,15 @@
     "result": "agrees"
    }
   },
+  "e896b6eaeff3f4bf": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039472721 (Problem 97); own working v0 t/2 twice, v0 = Ft/m; source prints Ft^2/m",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The three equal forms are all taken: key Ft^2/m with accept v_0t and mv_0^2/F, as decision 3 ruled; the live item grades the solver's answer correct."
+   }
+  },
   "e898133ad723db8c": {
    "verdict": "ok"
   },
@@ -168195,6 +169222,14 @@
   "eaf5118ae69f5489": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "eaf56898ccb5ef78": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039483578 (Problem 105(a), T1); own working 2mg/sin(theta); source prints same",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -171356,6 +172391,14 @@
    "verdict": "ok",
    "note": "KC 3 15.1 § body The Genetic Code Is Degenerate and Universal (fs-id913366), m66497 — parent re-read against the module"
   },
+  "ef30f3fa3cb0659e": {
+   "verdict": "ok",
+   "note": "cloze from body sentence \"Newton’s third law represents a certain symmetry in nature: Forces always occur in pairs …\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ef3158691dfe5ea7": {
    "verdict": "ok",
    "note": "source exercise fs-idm55768576 part (b): 264/760 x 101325 = 35197 Pa -> 3.52e4, source 35,200; keyed plain 35200 at sig-figs:3 per ruling G2",
@@ -172456,6 +173499,14 @@
     "result": "agrees"
    }
   },
+  "f0e02e7e9c418eb8": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165036763040 part (a)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f0e2d14e3088a525": {
    "verdict": "ok"
   },
@@ -173449,6 +174500,10 @@
     "result": "agrees"
    }
   },
+  "f23d8d469aa08eed": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039487882 part (b) (P 27); own value: a_ship = F/m_ship = m_astro a_astro/m_ship; a_meas = sum of magnitudes"
+  },
   "f2405baaf2c7149b": {
    "verdict": "ok",
    "note": "Visual Connection selfcheck (exercise fs-idm2452752); model answer is the CNXML solution verbatim, checks decompose its two clauses. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -173961,6 +175016,14 @@
   "f2dbf3ac8c64ecd6": {
    "verdict": "ok",
    "note": "KC 2 5.1 § Review Exercise 445, m53636",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f2dc96ef91cbd377": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039458637 (Problem 81); own working 253.675; source prints 254 deg",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -175484,9 +176547,25 @@
     "result": "agrees"
    }
   },
+  "f4d093a74cbc38f2": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039439518 (Problem 77(b)); own working 2592.6; source prints 2590 N",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f4d5b05e7e65064a": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f4d5d939caad03ed": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038232194, F_EH = -14 j",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -178358,6 +179437,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idm34556656 (module ex 6, printed 13); model answer = source solution verbatim"
   },
+  "f8782cef677e609e": {
+   "verdict": "ok",
+   "note": "cloze from body sentence \"Real forces have some physical origin, such as a gravitational pull.\" (Real Forces and Inertial Frames)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f8789c36391f6c38": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -180871,6 +181958,14 @@
     "result": "agrees"
    }
   },
+  "fbadfa1e9f727494": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039484259 (Problem 107(d)); own working (18.136, 10.882); source prints (18.1, 10.9) m/s^2",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "fbb2aea4ccbca475": {
    "verdict": "ok",
    "note": "glossary recall: barcoding (fs-idm48647456) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -181906,6 +183001,14 @@
     "result": "agrees"
    }
   },
+  "fd42d0ba25384600": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1165036750933; source prints 2.78 (rounded 18 kg), corrected by ruling, 2.722 recomputed",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "fd431fef84392a56": {
    "verdict": "ok",
    "note": "log(S)=c iff b^c=S with b=10,c=-2,S=1/100: 10^{-2}=1/100. Verified 10^-2=0.01 numerically."
@@ -182845,6 +183948,14 @@
     "result": "agrees"
    }
   },
+  "fea3c397a9b42558": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165037939746 part (b), on the Moon; worked with 1.62 m/s²; figures only",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "fea7bf8bdee08720": {
    "verdict": "ok",
    "note": "Computed Math.log10(0.001)=-3 exactly (10^-3=0.001); matches CNXML Section Exercise 47 (fs-id1165137755960). | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -182909,6 +184020,14 @@
     "result": "agrees"
    }
   },
+  "fec54f4aa56e65eb": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165039235972 (Problem 85(a), box B); own working mg cos(theta); source prints mg cos(theta)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "fec64c45b9a47853": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -182936,6 +184055,14 @@
   "fecddc1a523695f7": {
    "verdict": "ok",
    "note": "source exercise fs-id1172101856437 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "fecde6c30dcf9720": {
+   "verdict": "ok",
+   "note": "Check Your Understanding fs-id1165039069953 (5.4); own value: 2200*10/550 = 40.0",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -183659,6 +184786,14 @@
     "result": "agrees"
    }
   },
+  "ffbae39ced6749d0": {
+   "verdict": "ok",
+   "note": "cloze from body sentence \"An easy way to remember the size of a newton ... it has a weight of about 1 N\" (fs-id1165039004666)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ffbb2aac12d2968f": {
    "verdict": "ok",
    "note": "18.5 RQ fs-id2123883 key B; fs-id2078704 hemophilia = inadequate production of one or more clotting factors; glossary fs-id2335865.",
@@ -183702,6 +184837,14 @@
   "ffc12a58f945b5b1": {
    "verdict": "ok",
    "note": "cloze sacral from fs-id2796380",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "ffc3940531ca626a": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038232194, F_HP = -14 j",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

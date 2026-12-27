@@ -20,8 +20,9 @@
   its asterisks and its backslash). A clause holds no link, so `](` is
   escaped first: `Na[Al(OH)₄](aq)` is a formula with its state symbol, which
   Markdown would read as a link to "aq" (Chemistry 18's two clauses). The
-  lint still refuses `$` math and HTML tags in a clause, so the escape never
-  lands inside a formula. The clause stands in one span: its label is a flex
+  lint still refuses HTML tags in a clause, and `$` math unless it is copied
+  exactly from the model answer for a subscript Unicode has no letter for
+  (December 27, 2026), so the escape never lands inside a formula. The clause stands in one span: its label is a flex
   row, and without the span every italic name in a clause was a flex item
   of its own, set in a column beside the words around it (December 24, 2026:
   Microbiology 22.1's third clause ran 65 px past a phone's screen).

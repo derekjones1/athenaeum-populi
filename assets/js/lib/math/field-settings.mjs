@@ -40,6 +40,12 @@ export function fieldSettings({ answer, accept, question, form } = {}, defaults 
   // i, j, k, stood in the field as ξ + yj (Calculus Volume 3 §6.1, December
   // 23, 2026).
   if (!holdsXi(answer, accept, question)) delete inlineShortcuts.xi;
+  // …and `mi` is m times i in a vector whose components hold m: `5/m→i` is
+  // safe, but `mi+3mj` stood as the mile (Physics 1's Chapter 5 Review,
+  // December 27, 2026). A vector of numbers keeps it, for its unit.
+  if (/\\langle(?![a-zA-Z])/.test(String(answer ?? '')) && String(answer).replace(/\\(?:text[a-z]*|operatorname)\s*\{[^{}]*\}|\\[a-zA-Z]+/g, ' ').includes('m')) {
+    delete inlineShortcuts.mi;
+  }
   // A dimension typed in small letters, `lt^-1`, stood in the field as `<^{-1}`
   // and was told to fill in its empty boxes. No shortcut spelled with the
   // letters of a dimension (`lt`, `gt`, `mm`, …) works in such a field, so the

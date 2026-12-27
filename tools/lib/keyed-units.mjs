@@ -24,6 +24,7 @@
 import {
   CHAPTER_LEVEL_CLASSES, descendants, firstElement, localName, normalizeText, normalizeWhitespace, parseXml, phraseCoverage, tokenSimilarity,
 } from './openstax-source.mjs';
+import { stemOf } from './media-stem.mjs';
 import { numeralFromNumber, readNumeral } from '../../assets/js/lib/math/significant-figures.mjs';
 import { ELEMENTS, chemCanon } from '../../assets/js/lib/text/check-chem.mjs';
 
@@ -521,7 +522,7 @@ function stemText(node, { marked = false, lists = localName(node) === 'problem' 
       // image dropped (playbook "Figures"): no drawing a model answer owes.
       if (/^\s*This table\b/i.test(candidate.attributes?.alt || '')) return;
       const image = descendants(candidate, (child) => localName(child) === 'image')[0];
-      const file = (image?.attributes?.src || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '');
+      const file = stemOf(image?.attributes?.src || '');
       if (file) parts.push(` ⟦media:${file}⟧ `);
       return;
     }
@@ -1649,7 +1650,7 @@ export function keyedUnits(xml, { linked = null, scope = null } = {}) {
   const alts = new Map();
   for (const media of descendants(document, (node) => localName(node) === 'media')) {
     const image = descendants(media, (child) => localName(child) === 'image')[0];
-    const file = (image?.attributes?.src || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '');
+    const file = stemOf(image?.attributes?.src || '');
     if (file && !alts.has(file)) alts.set(file, media.attributes?.alt || '');
   }
   const inScope = (unit) => !scope || CHAPTER_LEVEL_CLASSES.includes(unit.cls) === (scope === 'chapter');
@@ -1780,7 +1781,14 @@ function splitUnits(whole) {
       const other = unit.measured === undefined ? null : /^(?:the )?same as (?:in )?(?:part )?\(?([a-z])\)?[.;,\s]*$/i.exec(String(answers?.parts.find((candidate) => candidate.label === label)?.text ?? '').trim())?.[1].toLowerCase();
       return other && other !== label && answers.parts.some((candidate) => candidate.label === other) ? other : label;
     };
-    for (const part of lettered.parts) {
+    // Images alone, unlettered, under a stem of as many lettered parts — 5.7's
+    // Check Your Understanding, "(a) Draw the free-body diagram … (b) Redraw
+    // it showing components", answered "[2Carts(a)] ; [2Carts(b)]" — are one
+    // image to a part, in order. Fewer images, more, or any word beside them
+    // is the whole answer of every part, as before.
+    const images = marksIn(answerMarked ?? '');
+    const imagePerPart = !answers && !drawn && images.length === lettered.parts.length && !/[\p{L}\p{N}]/u.test(unit.answer);
+    for (const [at, part] of lettered.parts.entries()) {
       const segment = answers?.parts.find((candidate) => candidate.label === part.label);
       units.push({
         ...unit,
@@ -1803,7 +1811,7 @@ function splitUnits(whole) {
         ...(answers?.lead && String(answers.lead).trim() ? { answerLead: String(answers.lead).trim() } : {}),
         // A lettered stem whose solution is not lettered answers every part
         // with the whole solution.
-        answer: answers ? (segment ? segment.text.replace(/[;,]\s*$/, '').replace(categories ? /[;,.]?\s*[A-Za-z][A-Za-z -]*:\s*$/ : /$^/, '') : '') : unit.answer,
+        answer: answers ? (segment ? segment.text.replace(/[;,]\s*$/, '').replace(categories ? /[;,.]?\s*[A-Za-z][A-Za-z -]*:\s*$/ : /$^/, '') : '') : imagePerPart ? '' : unit.answer,
         ...(unit.measured !== undefined ? { measured: answers ? measures?.parts.find((candidate) => candidate.label === toldBy(part.label))?.text ?? '' : unit.measured } : {}),
         // The category head its letter stands under (`categoryHeadParts`).
         ...(categories ? { category: categories.get(part.label) } : {}),
@@ -1815,7 +1823,7 @@ function splitUnits(whole) {
         answered: answers ? Boolean(segment) : true,
         // The images this part's answer holds, by file stem: a drawing
         // answer is confirmed by the page showing THAT image.
-        answerMedia: drawn ? (drawn.parts.find((candidate) => candidate.label === part.label)?.media ?? []) : marksIn(answerMarked ?? ''),
+        answerMedia: drawn ? (drawn.parts.find((candidate) => candidate.label === part.label)?.media ?? []) : imagePerPart ? [images[at]] : images,
       });
     }
   }
@@ -2197,7 +2205,16 @@ function ownScore(unit, question, item = {}) {
       if (partUnit && item.type === 'fillin' && unit.lead && underOwnLead) {
         return closingPartUnit(question) === partUnit ? { score: 1, words, near, exact: 0 } : { score: 0, words: 0 };
       }
-      const share = words >= RESTATED_WORDS && underOwnLead ? phraseCoverage(unit.partText, question) : 0;
+      // (A Physics part of several sentences is divided, one item per thing it
+      // asks (docs/subjects/physics.md, "Several questions in one stem"), so
+      // it is also read without the later sentences an item leaves to its
+      // sibling. 5.6's printed 47(b), "Calculate the tension in a horizontal
+      // strand … Compare this with the tension in the vertical strand": its
+      // first item restates the mass part (a) gives, and read more like (a).)
+      const divided = (unit.measured !== undefined || unit.physics) && underOwnLead ? sentencesOf(unit.partText) : [];
+      const kept = divided.filter((sentence, at) => at === 0 || phraseCoverage(sentence, question) >= RESTATED_FLOOR).join(' ');
+      const share = words >= RESTATED_WORDS && underOwnLead
+        ? Math.max(phraseCoverage(unit.partText, question), divided.length > 1 && plain(kept).split(' ').length >= 2 * RESTATED_WORDS ? phraseCoverage(kept, question) : 0) : 0;
       if (share >= RESTATED_FLOOR) return { score: RESTATED_SCORE * share, words, near, exact };
       // A part that asks a number and then for words about it — "… How many
       // moles of CO 2 were in the new equilibrium mixture? Compare this with
@@ -3841,6 +3858,16 @@ const askingText = (stem) => sentencesOf(stem).map((sentence) => {
 const MANY = /\b(?:and|each|both|these|those|every|two|three|four|five|respectively|following|versus)\b|\bcompare the\b.*\bwith that of\b/i;
 
 /**
+ * An answer that ranks two quantities by their letters and then gives the
+ * reason or the case: "N_A > N_B because for θ < 90°, cos θ < 1", "N_A > N_B
+ * when θ = 10°" (Physics 1's Chapter 5 review, Additional Problem 85(b) and
+ * (c)). The ranking is the answer, and a choice carries it; a number after
+ * "because" or "when" is the reason's or the case's, and nothing asks it. The
+ * comparison holds no number, and no other sentence or clause follows.
+ */
+const COMPARED_IN_LETTERS = /^\s*\$[^$=\d]*[<>][^$=\d]*\$\s+(?:because|since|when|if|as|for)\b(?:\$[^$]*\$|[^$;.])*[;.]?\s*$/;
+
+/**
  * The quantities of a Physics answer a page owes an item each, or []: every
  * number, vector, coordinate, and labelled expression it prints as a result
  * (`measuredQuantities`), one value once however often it is written.
@@ -3863,6 +3890,7 @@ const MANY = /\b(?:and|each|both|these|those|every|two|three|four|five|respectiv
  * one `oneOf`: an item for any of them carries them.
  */
 export function owedMeasures(measured, stem = '') {
+  if (COMPARED_IN_LETTERS.test(String(measured ?? ''))) return [];
   const bare = bareMeasures(measured, stem);
   if (bare.length) return bare;
   const asks = askingText(stem);

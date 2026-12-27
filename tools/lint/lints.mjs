@@ -377,7 +377,7 @@ export const EMPHASIS_CLOSED_AFTER_HYPHEN = /(?<![*\w\\])(\*{1,2})([A-Za-z]+)-\1
 import { phraseCoverage } from '../lib/openstax-source.mjs';
 // Chemistry holds a checkpoint to the stricter reading: a run of the model
 // answer's words, read through its TeX and markup.
-import { cutAtSum, isWordRun } from '../lib/rubric-run.mjs';
+import { clauseMathProblem, cutAtSum, isWordRun } from '../lib/rubric-run.mjs';
 
 /**
  * A checkpoint and its model answer as the coverage measure reads them: a
@@ -786,6 +786,9 @@ const EXPONENTIAL_FORM_PROMPT_RE = /\b(?:to|in) exponential form\b/i;
  */
 const LOG_EXPANSION_PROMPT_RE = /\bas a sum\b[^.?!]*\blogarithms\b/i;
 
+/** The forms a "Enter the ratio" ask takes (`NAMED_FORM_ASKS`). */
+const RATIO_TOKENS = ['fraction', 'improper-fraction', 'fraction-or-mixed-number', 'reduced-fraction'];
+
 /**
  * Prompts that ask for a NAMED form, paired with the answerForm token(s) that
  * grade it. These prompts usually print nothing to retype — the two-points
@@ -954,7 +957,7 @@ export const NAMED_FORM_ASKS = [
     // and its %-shaped key is owned by the percent rules.
     ask: /\bthe percent as a ratio\b|\benter the ratio\b|\bwrite this as a ratio\b/i,
     name: 'a ratio (fraction)',
-    tokens: ['fraction', 'improper-fraction', 'fraction-or-mixed-number', 'reduced-fraction'],
+    tokens: RATIO_TOKENS,
   },
 ];
 
@@ -3325,7 +3328,14 @@ export function lintHugo(src, filename = '', options = {}) {
       const bothShapes = /\bas a (?:fraction,? or (?:as )?a decimal|decimal,? or (?:as )?a fraction)\b/i.test(q);
       for (const { ask, name, tokens } of NAMED_FORM_ASKS) {
         const answered = bothShapes && (tokens.includes('fraction') || tokens.includes('decimal')) && declared.includes('decimal-or-fraction');
-        if (ask.test(q) && !answered && !tokens.some((token) => declared.includes(token))) {
+        // On Physics the ratio of two measured quantities is a measured
+        // number, `5.00` under `sig-figs:3` ("Enter the ratio of this force
+        // to his weight.", 5.4 and 5.6, December 27, 2026): the token already
+        // names its shape. A ratio keyed as a fraction, or with no
+        // significant figures declared, is asked for one as everywhere.
+        const measuredRatio = tokens === RATIO_TOKENS && subjectOf(filename) === 'physics' && declared.some((token) => /^sig-figs:/.test(token))
+          && !/\bpercent as a ratio\b/i.test(q);
+        if (ask.test(q) && !answered && !measuredRatio && !tokens.some((token) => declared.includes(token))) {
           err(index, `${where}: the question asks for ${name}, but value grading accepts a right value in any shape — add answerForm ${tokens.map((t) => JSON.stringify(t)).join(' or ')} so the wrong form reports 'form' instead of 'correct'`);
         }
       }
@@ -3986,8 +3996,9 @@ export function lintHugo(src, filename = '', options = {}) {
         if (cut) {
           err(index, `${where}: checkpoint ${JSON.stringify(checkpoint)} is half of a sum — the model answer states it with ${JSON.stringify(cut)} and the rest, so the clause carries the whole statement, "A is B ${cut} C"`);
         }
-        if (UNESCAPED_DOLLAR_RE.test(checkpoint)) {
-          err(index, `${where}: checkpoint ${JSON.stringify(checkpoint)} must not contain \`$\` math — checkpoints are checkbox labels`);
+        const misset = UNESCAPED_DOLLAR_RE.test(checkpoint) ? clauseMathProblem(checkpoint, modelPart) : null;
+        if (misset) {
+          err(index, `${where}: checkpoint ${JSON.stringify(checkpoint)} must not contain \`$\` math — ${misset}`);
         } else if (/<[a-z][a-z0-9]*(\s[^>]*)?>/i.test(checkpoint)) {
           // Checkpoint labels rendered as PLAIN TEXT until December 10,
           // 2026, so a raw tag printed as literal tag soup — caught on a
@@ -4210,6 +4221,18 @@ export function lintHugo(src, filename = '', options = {}) {
       // phrase (a named part, a full checkpoint clause), so a one-word
       // member proves nothing and is skipped.
       const isMultiWord = (s) => normalizeText(s).split(' ').filter(Boolean).length >= 2;
+      // A choice among a figure's own printed labels, "Pulley 1" to "Pulley
+      // 5" (Physics 1 5.6's traction leg, December 27, 2026): an alt states
+      // the labels a figure prints, and must, since the options name them.
+      // Read only where every option is one noun with a number or a letter
+      // after it, and only where the alt names another option too: an alt
+      // that names the keyed one alone singles it out, and is still a leak.
+      const labelsPrinted = (answer, inner, printed) => {
+        const options = String(inner ?? '').split('\n').map((line) => normalizeText(line)).filter(Boolean);
+        const parts = options.map((option) => /^(\p{L}[\p{L} ]*) (\d{1,2}|\p{L})$/u.exec(option));
+        return options.length >= 2 && parts.every((part) => part && part[1] === parts[0][1])
+          && options.some((option) => option !== normalizeText(answer) && containsWholeWordRun(printed, option));
+      };
       if (next.kind === 'textin') {
         // An equation field's accept members are equations, not words
         // (November 30, 2026): searched for as equations, either way round.
@@ -4227,7 +4250,7 @@ export function lintHugo(src, filename = '', options = {}) {
         }
       } else if (next.kind === 'multiplechoice') {
         const answer = next.params.answer;
-        if (answer && isMultiWord(answer) && containsWholeWordRun(figText, normalizeText(answer))) {
+        if (answer && isMultiWord(answer) && containsWholeWordRun(figText, normalizeText(answer)) && !labelsPrinted(answer, next.inner, figText)) {
           err(index, `${where}: its alt/longdesc prints the answer of the item directly below it (${JSON.stringify(answer)}) — describe what is shown, never what the item asks for`);
         }
       } else if (next.kind === 'selfcheck' && next.closed) {

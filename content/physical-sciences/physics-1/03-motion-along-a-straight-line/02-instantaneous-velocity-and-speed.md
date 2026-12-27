@@ -43,7 +43,7 @@ In a graph of position versus time, the instantaneous velocity is the slope of t
 **Example.** *Finding Velocity from a Position-Versus-Time Graph.* Given the position-versus-time graph in the figure below, find the velocity-versus-time graph.
 
 {{< mediafigure src="physics-1/CNX_UPhysics_03_02_PosGraph" kind="diagram" alt="A graph titled Position vs. Time, with position in meters from 0 to 1 and time in seconds from 0 to 2. The graph is three straight segments: it rises from 0 at 0 s to 0.5 m at about 0.5 s, stays level at 0.5 m until 1 s, and falls back to 0 at 2 s." >}}
-The object starts out in the positive direction, stops for a short time, and then reverses direction, heading back toward the origin. Notice that the object comes to rest instantaneously, which would require an infinite force. Thus, the graph is an approximation of motion in the real world. (The concept of force is discussed in Newton’s Laws of Motion.)
+The object starts out in the positive direction, stops for a short time, and then reverses direction, heading back toward the origin. Notice that the object comes to rest instantaneously, which would require an infinite force. Thus, the graph is an approximation of motion in the real world. (The concept of force is discussed in the chapter on Newton’s laws ([Section 5.1 Forces](/physical-sciences/physics-1/05-newtons-laws-of-motion/01-forces/)).)
 {{< /mediafigure >}}
 
 **Strategy.** The graph contains three straight lines during three time intervals. We find the velocity during each time interval by taking the slope of the line using the grid.

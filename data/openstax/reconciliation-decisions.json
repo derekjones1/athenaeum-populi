@@ -25739,6 +25739,593 @@
       "status": "correct-local-source-defect",
       "errataEntry": 5997,
       "rationale": "The two speeds in the stem disagree. The key is worked from 23.0 m/s, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58297",
+      "sourceElementIds": [
+        "fs-id1165039507155"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6378,
+      "rationale": "The source works the second time from the speed rounded to 12.96 m/s. The fill-in keys 9.258 and accepts 9.259, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58297",
+      "sourceElementIds": [
+        "fs-id1165039466306"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6379,
+      "rationale": "The source rounds the acceleration first. The fill-in keys −7810 and accepts −7800, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/04-mass-and-weight.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58298",
+      "sourceElementIds": [
+        "fs-id1165036750933"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6380,
+      "rationale": "The source works from the example’s rounded 18 kg. The fill-in keys 2.7 and accepts 2.8, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/01-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58295",
+      "sourceElementIds": [
+        "fs-id1165039329617"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6381,
+      "rationale": "The third component is F_z and the components are scalars. Corrected on the page, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/04-mass-and-weight.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58298",
+      "sourceElementIds": [
+        "fs-id1165038385707"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6382,
+      "rationale": "The source gives the net force on the ball and leaves out its weight. The fill-in keys 499, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/06-common-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58300",
+      "sourceElementIds": [
+        "fs-id1165038204761"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6383,
+      "rationale": "The printed answers are scrambled. The fill-ins key 0.11 m/s² and 1.222 × 10⁴ N, with a Source note and footer clauses. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58301",
+      "sourceElementIds": [
+        "fs-id1165039072013"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6384,
+      "rationale": "The source rounds the force first. The fill-in keys 5.8 and accepts 5.9, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58301",
+      "sourceElementIds": [
+        "fs-id1165039439518"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6385,
+      "rationale": "The car’s final speed is zero and a magnitude is asked. The fill-in keys mv₀²/(2x), with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58301",
+      "sourceElementIds": [
+        "fs-id1165039470594"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6386,
+      "rationale": "The source’s own acceleration gives x³. The fill-in keys 2mk²x³, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58301",
+      "sourceElementIds": [
+        "fs-id1165039464319"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6387,
+      "rationale": "The source squares a rounded speed. The fill-in keys 599, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58301",
+      "sourceElementIds": [
+        "fs-id1165039235972"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6389,
+      "rationale": "The answer assumes equal masses the stem does not state. The sentence is added, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58297",
+      "sourceElementIds": [
+        "fs-id1165039487882"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6391,
+      "rationale": "The stem is garbled and (c) is half answered. The words are dropped and the answer completed, with Source notes and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58301",
+      "sourceElementIds": [
+        "fs-id1165039484259"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6392,
+      "rationale": "The unit of a velocity is m/s. The fill-in asks it, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/04-mass-and-weight.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58298",
+      "sourceElementIds": [
+        "fs-id1165036731263"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6393,
+      "rationale": "The answer leaves out your gravitational pull on Earth. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/05-newtons-third-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58299",
+      "sourceElementIds": [
+        "fs-id1165038018116"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6394,
+      "rationale": "The reason given does not explain the equal magnitude. The third-law sentence is added, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/05-newtons-third-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58299",
+      "sourceElementIds": [
+        "fs-id1165038027844"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6396,
+      "rationale": "Propellant gas, not the case, leaves the rear. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/01-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58295",
+      "sourceElementIds": [
+        "fs-id1165039119207"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6398,
+      "rationale": "Panel (b) shows no angle. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/02-newtons-first-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58296",
+      "sourceElementIds": [
+        "fs-id1165039076598"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6398,
+      "rationale": "Panel (b) shows no balancing force. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/02-newtons-first-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58296",
+      "sourceElementIds": [
+        "fs-id1165039224451"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6401,
+      "rationale": "The frame point needs zero net force, and friction can also propel. Condition restored and a Source note added, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/02-newtons-first-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58296",
+      "sourceElementIds": [
+        "fs-id1165039078766"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6402,
+      "rationale": "The bound leaves out the revolution and the 10¹⁰ figure does not hold. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/02-newtons-first-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58296",
+      "sourceElementIds": [
+        "fs-id1165039401582"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6403,
+      "rationale": "The drawing gives the wrong reason. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58297",
+      "sourceElementIds": [
+        "fs-id1165039053608"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6406,
+      "rationale": "The source divides a rounded total. Corrected to 2.6 × 10⁴ N, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58297",
+      "sourceElementIds": [
+        "fs-id1165039458298"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6407,
+      "rationale": "The source works from rounded components. Corrected to 8.3 m/s², with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58297",
+      "sourceElementIds": [
+        "fs-id1165038998398"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6408,
+      "rationale": "The run was in 1954. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58297",
+      "sourceElementIds": [
+        "fs-id1165039341208"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6409,
+      "rationale": "The comparison needs equal masses. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58297",
+      "sourceElementIds": [
+        "fs-id1165039109910"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6410,
+      "rationale": "The students are not part of the system. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58297",
+      "sourceElementIds": [
+        "fs-id1165039295994"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6411,
+      "rationale": "The name and the mass are wrong. A Source note says so, the key follows the stem, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58297",
+      "sourceElementIds": [
+        "fs-id1165038998097"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6412,
+      "rationale": "Forward motion does not imply a net force. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58297",
+      "sourceElementIds": [
+        "fs-id1165039028823"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6413,
+      "rationale": "The forces are shown in the rocket-sled example. The reference is corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58297",
+      "sourceElementIds": [
+        "fs-id1165039420955"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6414,
+      "rationale": "The quotation is a paraphrase. A Source note gives Motte’s wording, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58297",
+      "sourceElementIds": [
+        "fs-id1165039083134"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6416,
+      "rationale": "Section 5.5 treats the canceling of internal forces. The reference is corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/04-mass-and-weight.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58298",
+      "sourceElementIds": [
+        "fs-id1165038344218"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6418,
+      "rationale": "The equation is a vector equation. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/04-mass-and-weight.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58298",
+      "sourceElementIds": [
+        "fs-id1171239071304"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6419,
+      "rationale": "The example computes with a rounded mass. Digits carried, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/04-mass-and-weight.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58298",
+      "sourceElementIds": [
+        "fs-id1165038239052"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6420,
+      "rationale": "Denver’s g is the larger. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/04-mass-and-weight.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58298",
+      "sourceElementIds": [
+        "fs-id1165037984224"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6421,
+      "rationale": "The Moon value and the standard kilogram are out of date. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/04-mass-and-weight.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58298",
+      "sourceElementIds": [
+        "fs-id1165037972587"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6422,
+      "rationale": "Both points lose a condition. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/05-newtons-third-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58299",
+      "sourceElementIds": [
+        "fs-id1165036900950",
+        "fs-id1165038232147",
+        "fs-id1165038170737"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6424,
+      "rationale": "The signs of w contradict the figure and caption. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/05-newtons-third-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58299",
+      "sourceElementIds": [
+        "fs-id1165038232535"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6425,
+      "rationale": "The arrows are not to scale. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/05-newtons-third-law.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58299",
+      "sourceElementIds": [
+        "fs-id1165038343911"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6427,
+      "rationale": "The statement holds only for an action-reaction pair. Limited, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/06-common-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58300",
+      "sourceElementIds": [
+        "fs-id1165038223675"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6428,
+      "rationale": "The x-axis points down the slope. Sign corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/06-common-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58300",
+      "sourceElementIds": [
+        "fs-id1165038020301"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6429,
+      "rationale": "Friction opposes relative motion, not forward motion. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/07-drawing-free-body-diagrams.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58301",
+      "sourceElementIds": [
+        "fs-id1165039294194"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6429,
+      "rationale": "The caption leaves out what the motion is relative to. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/06-common-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58300",
+      "sourceElementIds": [
+        "fs-id1165038003522"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6430,
+      "rationale": "True only where friction does not balance w_x. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/06-common-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58300",
+      "sourceElementIds": [
+        "fs-id1165037934793",
+        "fs-id1165036778505"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6431,
+      "rationale": "Words are missing and “angle” stands for “triangle”. Repaired, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/06-common-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58300",
+      "sourceElementIds": [
+        "fs-id1165038013953"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6432,
+      "rationale": "The system is the point of the wire. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/06-common-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58300",
+      "sourceElementIds": [
+        "fs-id1165038339688",
+        "fs-id1165036894750"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6433,
+      "rationale": "The source rounds the sine first. Corrected to 3940 N, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/06-common-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58300",
+      "sourceElementIds": [
+        "fs-id1165038342429"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6434,
+      "rationale": "The apparent force points east. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/06-common-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58300",
+      "sourceElementIds": [
+        "fs-id1165038398390"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6435,
+      "rationale": "The reason needs the hemisphere. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/06-common-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58300",
+      "sourceElementIds": [
+        "fs-id1165036895852"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6436,
+      "rationale": "The direction of the acceleration decides. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/07-drawing-free-body-diagrams.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58301",
+      "sourceElementIds": [
+        "fs-id1165039294194"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6438,
+      "rationale": "B’s motion is relative to A. The caption is corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/07-drawing-free-body-diagrams.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58301",
+      "sourceElementIds": [
+        "fs-id1165039292034"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6439,
+      "rationale": "These forces come from object A. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/07-drawing-free-body-diagrams.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58301",
+      "sourceElementIds": [
+        "fs-id1165039303248"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6440,
+      "rationale": "Two directions, and the tension needs an ideal pulley. The magnitude is given, with a Source note that also names the pulley’s conditions, and footer clauses. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/05-newtons-laws-of-motion/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58301",
+      "sourceElementIds": [
+        "fs-id1165039472426"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6448,
+      "rationale": "The answer assumes a weightless box. The words are added, with a footer clause. Decided December 27, 2026."
     }
   ]
 }

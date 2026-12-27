@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { exponentHoldsSeparator, fractionHoldsSeparator, subscriptHoldsMore, sumLacksLowerLimit, typingHelp, EXPONENT_CARET_HELP, FRACTION_CARET_HELP, SUBSCRIPT_CARET_HELP, SUM_LIMIT_HELP } from './fraction-caret.mjs';
+import { exponentHoldsSeparator, fractionHoldsSeparator, subscriptHoldsMore, sumLacksLowerLimit, typingHelp, unitVectorLetters, EXPONENT_CARET_HELP, EXPONENT_UNIT_VECTOR_HELP, FRACTION_UNIT_VECTOR_HELP, FRACTION_CARET_HELP, SUBSCRIPT_CARET_HELP, SUM_LIMIT_HELP } from './fraction-caret.mjs';
 
 test('a comma, an equals sign, or an inequality sign loose in a denominator is the caret left under the bar', () => {
   // What the field holds after `(2,pi/3,2)`, `y=1/2x=3` and the like typed
@@ -308,4 +308,27 @@ test('a `_` typed at a sum is no subscript left too late', () => {
   // An index left too late under a sum's own term is still one.
   assert.equal(subscriptHoldsMore(String.raw`\sum_{n=0}^{\infty}a_{nx^n}`), true);
   assert.equal(typingHelp(String.raw`\Sigma_{n=0}^{\infty}x^{n}`), '');
+});
+
+// Physics 1's Chapter 5 Review, 107(a) and 101 (December 27, 2026): the line
+// above a vector's field says "type it with the unit vectors, as in 3i-4j".
+test('a unit vector in a denominator or an exponent is the caret left behind, where the key is a vector', () => {
+  const S = String.raw;
+  const [letters, numbers] = [S`\langle \frac{5.00}{m},\frac{3.00}{m}\rangle`, S`\langle -2.5\times10^{2},-4.3\times10^{2}\rangle`].map((answer) => unitVectorLetters({ answer }));
+  assert.deepEqual([letters, numbers], ['ijk', 'ijk']);
+  assert.equal(unitVectorLetters({ answer: '3i-4j', form: 'unit-vector-form decimal' }), 'ijk');
+  assert.equal(unitVectorLetters({ answer: S`\langle \frac{a}{k},b\rangle` }), 'ij', 'a constant the key writes is a letter');
+  assert.equal(unitVectorLetters({ answer: S`\langle \sin t,\frac{1}{\sqrt{2}}\rangle` }), 'ijk', 'the i of \\sin is no letter');
+  for (const answer of [S`\frac{1}{k}`, '3x', '', undefined]) assert.equal(unitVectorLetters({ answer }), '');
+  for (const latex of [S`\frac{5}{\operatorname{mi}+\frac{3}{mj}}`, S`\frac{5}{\operatorname{\mathrm{mi}}+\frac{3}{mj}}`, S`\frac{5}{\operatorname{\mathrm{mi}}}`, S`\frac{5}{mi+\frac{3}{mj}}`, S`\frac{3}{5i-\frac{4}{5j}}`, S`\frac{5}{m\hat{i}}`, S`\frac{5}{m\hat{\mathbf{i}}}`, S`2i+\frac{3}{4k}`]) {
+    assert.equal(typingHelp(latex, { unitVectors: 'ijk' }), FRACTION_UNIT_VECTOR_HELP, latex);
+    assert.equal(typingHelp(latex), '', `${latex}, no vector`);
+  }
+  for (const latex of [S`-2.5\cdot10^{2i-4.3\cdot10^{2j}}`, S`e^{2ti}`]) assert.equal(typingHelp(latex, { unitVectors: 'ijk' }), EXPONENT_UNIT_VECTOR_HELP, latex);
+  assert.equal(typingHelp(S`\langle\frac{5}{m,\frac{3}{m>}}`, { unitVectors: 'ijk' }), FRACTION_CARET_HELP, 'the separator’s own line first');
+  // Where the letter belongs: after the fraction, on top of it, in a unit, a command, or parentheses; and a k the key writes.
+  for (const latex of [S`\frac{5}{m}i+\frac{3}{m}j`, S`\frac{5i+3j}{m}`, S`10^{2}i`, S`\frac{5N}{\operatorname{kg}}`, S`\frac{5N}{\operatorname{\mathrm{kg}}}`, S`\frac{5}{\mathrm{min}}`, S`\frac{5N}{kg}i`, S`\frac{1}{\sin t}i`, S`\frac{1}{\pi}i`, S`\frac{1}{\min}`, S`\frac{1}{\left(i\right)}`]) {
+    assert.equal(typingHelp(latex, { unitVectors: 'ijk' }), '', latex);
+  }
+  assert.equal(typingHelp(S`\frac{a}{k}i`, { unitVectors: 'ij' }), '');
 });

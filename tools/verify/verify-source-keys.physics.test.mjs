@@ -229,10 +229,12 @@ test('2.2\'s own Check Your Understanding vector holds a key to −5.0 and −3.
 
 test('a key at other figures is the source\'s number only where one rounds to the other', () => {
   const reads = (printed, key, figures) => atOtherFigures(keyNumeral(printed), keyNumeral(key), figures);
-  for (const [printed, key, figures] of [['1.94', '1.9', 2], ['7.24', '7.2', 2], ['211', '211.0', 4], ['30.8', '31', 2], ['134', '130', 2], ['63.5', '63', 2], ['63.5', '64', 2], ['-10.39', '-10', 2], ['5.00', '5.0', 2]]) {
+  for (const [printed, key, figures] of [['1.94', '1.9', 2], ['7.24', '7.2', 2], ['211', '211.0', 4], ['30.8', '31', 2], ['134', '130', 2], ['63.5', '63', 2], ['63.5', '64', 2], ['-10.39', '-10', 2], ['5.00', '5.0', 2],
+    // A print that ends in zeros is read at two figures too: 5.4's printed 41.
+    ['150', '154', 3], ['110', '113', 3], ['1500', '1510', 3], ['600', '604', 3], ['-7800', '-7810', 3]]) {
     assert.equal(reads(printed, key, figures), true, `${printed} as ${key}`);
   }
-  for (const [printed, key, figures] of [['3.290', '3.291', 4], ['1.94', '2.0', 2], ['63.4', '64', 2], ['134', '140', 2], ['80', '82', 2], ['15.97', '-16', 2], ['0.3', '0', 1], ['0', '0.3', 1], ['110', '113', 3]]) {
+  for (const [printed, key, figures] of [['3.290', '3.291', 4], ['1.94', '2.0', 2], ['63.4', '64', 2], ['134', '140', 2], ['80', '82', 2], ['15.97', '-16', 2], ['0.3', '0', 1], ['0', '0.3', 1], ['150', '156', 3], ['600', '612', 3], ['1.50\\times10^{2}', '1.54\\times10^{2}', 3], ['150', '-154', 3]]) {
     assert.equal(reads(printed, key, figures), false, `${printed} as ${key}`);
   }
 });
@@ -339,7 +341,7 @@ test('a source answer that is the word "proof" is confirmed by an argument, and 
   const argued = run(check('Vector addition is commutative, so the two total displacements are equal, and both trips start from the same point, so they end at the same point.'), xml);
   assert.deepEqual(argued.failures, []);
   assert.equal(argued.counts.selfcheck.proof, 1);
-  assert.match(uncomparedLines(argued.uncompared).join('\n'), /1 self-check\(s\) whose source answer is only "proof"[\s\S]*q1/);
+  assert.match(uncomparedLines(argued.uncompared).join('\n'), /1 self-check\(s\) whose source answer is only "proof", or "see" and a link[\s\S]*q1/);
   assert.match(run(check('The two are equal.'), xml).failures[0].detail, /no argument/);
 });
 

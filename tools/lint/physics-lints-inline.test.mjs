@@ -70,7 +70,7 @@ const ON = [
   ['example-pair-is-a-key', fillin({ question: 'What is the change? Enter the change as a signed number, the sign first, as +2 or −3.', answer: '-3', answerForm: 'whole-number', hint: 'See the axis.' }), /its closing's example pair/],
   ['inline-equation-runs-on', fillin({ question: 'Its position is $x = 3t$ Find its speed.', answer: '3', hint: 'See the example.' }), /runs into the next sentence/],
   ['own-heading-called-section', '## Adding vectors\n\nText.\n\n## Practice\n\nSee the Adding vectors section.', /names a heading of this page/],
-  ['choice-selfcheck-stem', `${mc({ question: 'Can a vector have zero length?', answer: 'yes', hint: 'One.' }, ['yes', 'no'])}\n\n${selfcheck('Can a vector have zero length? Explain your answer.', 'Another.', 'Yes, it can.', ['it can'])}`, /the choice's question drops/],
+  ['choice-selfcheck-stem', `${mc({ question: 'A vector has a length. Can it be zero?', answer: 'yes', hint: 'One.' }, ['yes', 'no'])}\n\n${selfcheck('A vector has a length. Explain your answer. Can it be zero?', 'Another.', 'Yes, it can.', ['it can'])}`, /the choice's question drops/],
   ['chapter-landing-link', 'See [Chapter 5](/physical-sciences/physics-1/05-newtons-laws-of-motion/).', /goes to a chapter's landing.*Section 2\.1/],
   ['data-figures-note', '*Source note:* the answer graded here is written to the significant figures its data give.', /word for word/],
   ['kept-as-printed-needs-note', '<small>Changes: one sign is kept as printed.</small>', /carries no `\*Source note:\*`/],

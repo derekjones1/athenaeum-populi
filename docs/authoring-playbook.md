@@ -575,7 +575,9 @@ challenge and reproduce the work
 Checkpoints come from the model answer, never extend it — the lint holds
 each clause to the model answer's own words (in Chemistry, to a run of
 them: `docs/subjects/chemistry.md`, "Selfchecks") — and contain no `$` math
-(they are checkbox labels).
+(they are checkbox labels), one case apart: a clause may hold inline math
+copied exactly from the model answer when Unicode has no letter for its
+subscript (a capital R under a vector, December 27, 2026).
 
 **Sort into bins (`sortbins`)** — categorize 4–12 items into 2–4 labelled
 bins, graded in the browser as the label→bin mapping. Built from a source

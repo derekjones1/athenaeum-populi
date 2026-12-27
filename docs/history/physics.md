@@ -1480,3 +1480,100 @@ row. Neither changed a page.
 The block's consolidation (`docs/briefs/consolidate.md`, "Consolidating a
 whole document") of `physics.md`, `docs/briefs/physics/run.md`, and the
 briefs beside it, then Chapter 5, Newton’s Laws of Motion.
+
+## Chapter 5, Newton’s Laws of Motion (December 27, 2026)
+
+Seven sections and the Chapter Review: 157 items on the pages, 126 of them
+graded and 31 self-checks, and errata 6378 to 6450 (6426 withdrawn and
+unused, 72 entries) with 53 entries in the decisions register.
+
+### What was written
+
+- **5.1 Forces** 16 graded items, **5.2 Newton’s First Law** 11, **5.3
+  Newton’s Second Law** 17, **5.4 Mass and Weight** 13, **5.5 Newton’s Third
+  Law** 12, **5.6 Common Forces** 23, **5.7 Drawing Free-Body Diagrams** 2
+  (its exercises are mostly drawings), and the **Chapter 5 Review**: 14 key
+  equations and 32 graded items.
+- **Eleven keys differ from the source's print** and have a deviation line:
+  Problems 25 and 35 of 5.3, Check Your Understanding 5.6 and Problem 49 of
+  5.4, the two scrambled answers of Problem 57 of 5.6, and Problems 73, 77
+  (a), 83, 95 (b), and 107 (d) of the Review.
+- **Problem 41 of 5.4 was ruled a correction and withdrawn**: the source's
+  150 kg and 1.5 × 10³ N are the keys 154 and 1510 at the print's own two
+  figures, so its keys differ in figures only (amendment A1). The sentence
+  added to its stem, the Moon's 1.62 m/s², stays.
+- **The finished pages the run touched:** Section 1.5's choice lost
+  “ Explain why.” (the self-check under it asks that; its record carried),
+  Section 3.2 gained a link to Section 5.1, and the appendices landing moved
+  from weight 6 to 7. `data/media/physics-1.json` gained the images of
+  Chapters 5 and 6; Chapter 6's 67 were vendored in this run, ahead of its
+  authoring.
+
+### What the readings found
+
+Every checker's blind answers, from a masked page, agreed with every graded
+key. The claim pass, split in two readers, had 35 findings on the
+introduction and 5.1 to 5.4 and 24 on 5.5 to 5.7, none of which moved a key;
+the consistency reading 20; the four rendered-page readings 6 wrong, 18
+misleading, and 12 cosmetic, among them source errors carried faithfully and
+right answers the field took badly. The fix checks proposed 11 and 12
+changes, with 2 and 3 judgment calls.
+
+The blind solve answered 127 items: 115 agreed outright, 2 were equal forms
+the live items accept, and 10 flags were adjudicated (ties, one-figure data,
+two readings of a rope). One was a choice the solver could not answer, Review
+93 (b), about the learner's own drawing; it became a self-check, and 126
+records were filed. No key was wrong.
+
+### The gates, lints, grader, and field
+
+- **Gates:** a print that ends in zeros with no decimal point is also read at
+  its fewest figures, never under two (154 against 150); unlettered answer
+  images, one to each lettered part, go to their parts in order; a part that
+  leaves out its sibling's later sentences, and a “see [figure]” answer, are
+  read for what they are; an inner Source note that says it added to or
+  changed an answer now asks for a `solution` line; an expression or a
+  comparison in letters no longer owes an item of its own where a sibling or
+  the letters carry it.
+- **Lints:** in Physics, “Enter the ratio of …” needs no fraction form on a
+  measured item, and a choice may drop “Explain your answer.”; the angle
+  lint advises `$\theta$ = $5^\circ$`; an alt may name the keyed numbered
+  label beside another; a rubric clause may hold math copied from the model
+  answer whose subscript has no Unicode letter.
+- **Grader:** a leading minus over one bracketed vector is distributed (one
+  test line pinned at the pilot moved from `form` to `correct`); `40%` where
+  a fraction is asked as a decimal is told the form.
+- **Field:** a unit vector typed into a denominator or an exponent shows a
+  line that says to press the right arrow; `mi` is not turned into the mile
+  where the key holds the letter m. Three browser tests were added.
+
+### What the parent got wrong, and what it cost
+
+Two rulings took a difference of figures for a difference of value: Problem
+41's correction (above), and erratum 6426 on Example 5.11's 29 N, which was
+withdrawn; the page's carried-digits note stays.
+
+### What it cost (subagent tokens, thousands)
+
+The run facts' Clerks 123 and 117 and the values readings 297 and 317
+(Chapters 5 and 6); seven section authors about 269 to 361 each; the
+Review's author 187; checkers 241 to 320, the Review's 333; the claim pass
+220 and 233; the consistency reading 96; rendered-page readers 292 to 354,
+the Review's 265; fix checks 263 and 264; the gate agent 352 over four
+rounds; the blind solver 176; the errata drafter 203 and its verifier 238;
+the pins Clerk 68.
+
+### For Derek
+
+The open questions are in `physics.md`, “Open, for Derek”, each with its
+recommendation: the added sentence on the Moon's gravity in Problem 41, the
+grader's distributed minus, the credit the source prints under the hurricane
+photograph, the block-1 consolidation still owed, and the percent message.
+
+### The next run
+
+Chapter 6, Applications of Newton’s Laws. No Knowledge Check is due until
+block 2, Chapters 5 to 8, closes. The consolidation of the Physics documents
+owed since block 1 was not done.
+
+Close-out: `npm test` green (17,547 tests; the first run failed once, on three new browser tests written in a form the locator gate could not read, rewritten); `verify:replay` and `source:verify` pass; the build audit passes at 9,325 of 20,000 files; the browser suite passes 376 with 2 skipped; `verify:typed` grades all 126 keys correct as typed, and the 12 of 159 variants not graded correct are each the verdict the playbook asks for; `type-keys.mjs` types 94 of 94 fill-in keys. After the lessons, two lints were added for Physics (`tools/lint/physics-page-keys.mjs`): a hint that prints another text item's key, and an answer display that shows a later part's key; neither fires on the book. Tried on Chemistry, the first finds six hints, listed in `physics.md`, "Open, for Derek".
