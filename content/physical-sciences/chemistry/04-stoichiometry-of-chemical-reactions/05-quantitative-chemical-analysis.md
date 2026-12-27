@@ -68,7 +68,8 @@ $$\begin{aligned} &\frac{35.23\ \text{mL}\ \ce{NaOH}}{50.00\ \text{mL solution}}
 {{< fillin
   question="A 20.00-mL sample of aqueous oxalic acid, H₂C₂O₄, was titrated with a 0.09113-*M* solution of potassium permanganate, KMnO₄ (see net ionic equation below). $\ce{2MnO4^-(aq) + 5H2C2O4(aq) + 6H+(aq) ->}$ $\ce{10CO2(g) + 2Mn^2+(aq) + 8H2O(l)}$. A volume of 23.24 mL was required to reach the end point. What is the oxalic acid molarity? Enter the molarity in mol/L."
   answer="0.2647"
-  answerForm="sig-figs:4 last-digit:1"
+  accept="0.2648"
+  answerForm="sig-figs:4 last-digit:0"
   answerDisplay="$0.2647\ M$"
   hint="Volume of permanganate solution to moles of permanganate to moles of oxalic acid, with the mole ratio from the net ionic equation, then the definition of molarity."
 >}}

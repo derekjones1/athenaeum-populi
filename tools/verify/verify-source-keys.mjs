@@ -1172,7 +1172,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     erratum: 3027,
     sourcePrint: '0.2648',
-    reason: 'the Check Your Learning answer prints "0.2648 M" for 23.24 mL of 0.09113 M KMnO4 against 20.00 mL of oxalic acid; the data give 23.24 × 0.09113 × 5/2 ÷ 20.00 = 0.264733, which is 0.2647 M to four figures (0.2648 follows from rounding the intermediate to 2.118 mmol), so the fill-in keys 0.2647 with the one-unit allowance, which still grades the source\'s 0.2648 right',
+    reason: 'the Check Your Learning answer prints "0.2648 M" for 23.24 mL of 0.09113 M KMnO4 against 20.00 mL of oxalic acid; the data give 23.24 × 0.09113 × 5/2 ÷ 20.00 = 0.264733, which is 0.2647 M to four figures (0.2648 follows from rounding the intermediate to 2.118 mmol), so the fill-in keys 0.2647 under last-digit:0 with the source\'s 0.2648 in accept, which still grades it right',
   },
   {
     page: 'content/physical-sciences/chemistry/05-thermochemistry/01-energy-basics.md',
@@ -2180,7 +2180,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     erratum: 3675,
     sourcePrint: '6.5156',
-    reason: 'the source answer prints pH = pOH = 6.5156, the logarithm of its own rounded 3.051 × 10−7; the stem\'s Kw = 9.311 × 10−14 gives [H3O+] = 3.05139 × 10−7 and pH = 6.51550, so the two fill-ins key 6.5155 at decimal-places:4 last-digit:1 (the source\'s 6.5156 still graded right), with one Source note',
+    reason: 'the source answer prints pH = pOH = 6.5156, the logarithm of its own rounded 3.051 × 10−7; the stem\'s Kw = 9.311 × 10−14 gives [H3O+] = 3.05139 × 10−7 and pH = 6.51550, so the two fill-ins key 6.5155 at decimal-places:4 last-digit:0 with the source\'s 6.5156 in accept (still graded right), with one Source note',
   },
   {
     page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/02-ph-and-poh.md',

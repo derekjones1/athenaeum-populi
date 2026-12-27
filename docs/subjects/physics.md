@@ -557,7 +557,7 @@ this book adds four:
   `accept="520"`, −8.225 is `-8.23` with `-8.22`, 0.4949 is `0.49` with `0.50`
   (0.495 on the way), 59.47 is `59` with `60`. Without the member the value at
   one more figure is `incorrect`: 0.495, and the source's own 59.5. Never
-  `last-digit:1`, against Chemistry's rule for a tie: it takes 540 too.
+  `last-digit:1`: it takes 540 too.
 - **A printed negative angle is keyed negative.** Where the source prints a
   direction as a negative angle (−63.5°), the key is that angle and the
   closing gives its range ("measured counterclockwise from the positive
@@ -577,7 +577,11 @@ once it is seen to grade so. Never `last-digit:1`, which also passes the
 neighbour on the far side: 4.3's Problem 59 (a) is `15` with `accept="16"`,
 and 14 is a wrong method's answer. A print two or more units away has no
 `accept`. `polar-coordinates` and `graphical-method` have their own rules
-above.
+above. Every corrected key of the book has this form (lint:
+`corrected-key-last-digit`; Derek, December 26, 2026, when the five keys of
+Chapters 2 and 3 that predated it were converted), and Chemistry's
+corrected keys whose numbers are all in the stem have it too
+(`chemistry.md`, "A key the source's own arithmetic misrounds").
 
 **A key that differs from the print only in its figures is not a correction
 (decided December 23, 2026, Derek):** it takes no Source note, no erratum, and
@@ -1171,7 +1175,6 @@ the rest of its module.
 | No gate reads body text or key terms against the source, so a corrected body sentence rests on its Source note and its erratum alone | no date; the fix-check reader and the errata verifier read each one |
 | The Knowledge Check quota, and whether the Additional and Challenge Problems feed the checks ("Decided", 7) | when block 1 is authored |
 | The footer reading of Chapters 1 to 4: every footer read whole for a key said in other words, a stated multiple-choice key or its distractor list, a figure file name that holds a key, a false place, and a count that is not the page's — what the lint cannot see and the three life-sciences books' second readers found (`docs/re-review/brief-footer-keys-reader.md`; `--choices` of `tools/lint/footer-text-key-report.mjs`). Derek, December 24, 2026: the life-sciences books first, the physics part when the first block is done; Chapter 3's footers are in it, unread | when block 1 is authored, before its Knowledge Check (`run.md`, step 11) |
-| Five corrected keys still under `last-digit:1`, to be `last-digit:0` with the source's rounded print in `accept` ("The figures of a measured key"): 2.2's $y$-coordinate of $P_2$ (3.291), 3.5's boulder (6.10), and three of the Chapter 3 Review (7.9 × 10⁻⁸, 2880, 33.4) | at the footer reading of Chapters 1 to 4, if Derek adopts it ("Open, for Derek") |
 | Three closings of Section 2.1 that say "Enter the angle in degrees, …" under a stem that names no angle (measured west of north, south of east, north of east): each closes with what the angle is of | at the next edit of that page |
 | "(Time is in seconds.)" in the stems of Section 4.2's Problems 29 (a) and (b), to be moved to the end of the closing as the `function-of-time` row has it | at the next edit of that page |
 | A ruling on Section 9.6's example, which says "From Appendix D" and uses 3.82 × 10⁸ m for the Moon's distance; Appendix D gives 0.384 million km (erratum 5447) | at Chapter 9's values reading |
@@ -1239,18 +1242,11 @@ pilot had not met were probed on the grader. What a later run needs from it:
 
 ## Open, for Derek
 
-Three questions of the Chapter 4 run are open; the pages carry the recommended
-form.
+Two questions of the Chapter 4 run are open; the pages carry the recommended
+form. The third, the corrected keys that still used `last-digit:1`, was
+decided on December 26, 2026 — both books, now — and done that day (the
+table below).
 
-- **Corrected keys that still use `last-digit:1`.** Physics keys a corrected
-  answer `last-digit:0` with the source's rounded print in `accept` ("The
-  figures of a measured key"). Chemistry's rule (`chemistry.md`, "Numeric
-  keys", "A key the source's own arithmetic misrounds") and five earlier
-  Physics keys ("Owed, and when") have `last-digit:1`. **Recommended:** the
-  five Physics keys take the new form at the footer reading of Chapters 1 to
-  4, the next run; Chemistry's finished keys stay until that book's next
-  re-review, because they have passed a blind solve and no wrong method is
-  known to give a neighbour of one.
 - **A wrong method's answer that rounds to the key at fewer figures** (90
   against 89) is told that it agrees as far as it goes. Of the 1,199 items
   keyed at two or more figures, 431 have a one-figure neighbour graded `form`.
@@ -1291,6 +1287,7 @@ The questions decided so far, each recorded where its rule is:
 |---|---|---|---|
 | A key that differs from the print only in its figures | one footer clause, no note and no erratum | December 23, 2026 | "The figures of a measured key" |
 | A corrected key whose fault is a sign or a direction | the ordinary corrected-key note, which never says so | December 23, 2026 | "The figures of a measured key" |
+| Corrected keys still under `last-digit:1`, here and in Chemistry | `last-digit:0` with the source's rounded print in `accept`, in both books at once: five Physics keys and ten Chemistry keys | December 26, 2026 | "The figures of a measured key"; `chemistry.md`, "A key the source's own arithmetic misrounds" |
 | The icon on a boxed equation | an `equationbox`, with no icon | December 23, 2026 | "Worked examples and body claims" |
 | An on-screen sentence about graded figures | none | December 23, 2026 | "The figures of a measured key" |
 | A hint that says "add the components" | refused; the rule and the lint as they stand | December 23, 2026 | "The gates", Lints |

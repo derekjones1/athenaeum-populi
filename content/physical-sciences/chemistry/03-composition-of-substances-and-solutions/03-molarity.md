@@ -394,7 +394,8 @@ determine the mass of glucose from the number of moles and its molar mass
 {{< fillin
   question="Calculate the number of moles and the mass of the solute in the following solution: 325 mL of $1.8 \times 10^{-6}$ *M* FeSO₄, the minimum concentration of iron sulfate detectable by taste in drinking water. Enter the number of moles."
   answer="5.8\times10^{-7}"
-  answerForm="sig-figs:2 last-digit:1"
+  accept="5.9\times10^{-7}"
+  answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$5.8 \times 10^{-7}\ \text{mol}\ \ce{FeSO4}$"
   hint="Rearrange the definition of molarity for moles of solute, with the volume in liters."
 >}}

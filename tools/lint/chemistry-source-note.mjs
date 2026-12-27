@@ -109,6 +109,53 @@ export function correctedKeyNoteTemplate(text, items = [], filename = '') {
 }
 
 /**
+ * A corrected key of a Physics page under `last-digit:1` or `2` (December
+ * 26, 2026, Derek; docs/subjects/physics.md, "The figures of a measured
+ * key"). A key that corrects the source is `last-digit:0`, and where the
+ * source's print, rounded to the key's figures, is one unit of the last
+ * figure away, that rounded print is the item's `accept`: `last-digit:1`
+ * passes the source's print and also the neighbour on the far side, which
+ * nothing vouches for (4.3's Problem 59 (a): 15 with 16 accepted, and 14 is
+ * a wrong method's answer). Read: each corrected-key note of the visible
+ * page and the `fillin` it stands under — the last one before it, or the
+ * last two to six where the note says "the two items above" or names two
+ * quantities "above". Not read: an angle coordinate under the `decimal`
+ * token, which the `polar-coordinates` row gives `last-digit:1` for its own
+ * cause (the angle rounded in degrees converts one unit away), and every
+ * page that is not Physics: a Chemistry key that uses a fetched value (an
+ * atomic mass, an appendix's constant) takes `last-digit:1` for that,
+ * corrected or not, and no lint can tell where a key's numbers come from
+ * (docs/subjects/chemistry.md, "Numeric keys").
+ *
+ * Measured December 26, 2026 (Physics 1, every page): 5 hits before the
+ * five keys of Sections 2.2 and 3.5 and the Chapter 3 Review were
+ * converted, 0 after. On.
+ */
+const ITEMS_ABOVE = { two: 2, three: 3, four: 4, five: 5, six: 6 };
+const SHORTCODE = /\{\{< (\w+)\b[\s\S]*?>\}\}/g;
+export function correctedKeyLastDigit(text, items = [], filename = '') {
+  if (bookProfileOf(filename)?.subject !== 'physics') return [];
+  const visible = String(text).replace(/<small>[\s\S]*?<\/small>/g, (footer) => footer.replace(/[^\n]/g, ' '));
+  const shortcodes = [...visible.matchAll(SHORTCODE)].map((match) => ({ kind: match[1], body: match[0], end: match.index + match[0].length }));
+  const hits = [];
+  for (const note of visible.matchAll(GRADED_NOTE)) {
+    const written = note[0].trimEnd();
+    if (!CORRECTED.test(written)) continue;
+    const counted = /\bfor the (two|three|four|five|six) items above\b/.exec(written);
+    const count = counted ? ITEMS_ABOVE[counted[1]] : /\bgraded for the [^;.]*? and the [^;.]*? above\b/.test(written) ? 2 : 1;
+    for (const item of shortcodes.filter((shortcode) => shortcode.end <= note.index).slice(-count)) {
+      if (item.kind !== 'fillin') continue;
+      const form = /\banswerForm="([^"]*)"/.exec(item.body)?.[1] ?? '';
+      const allowance = /\blast-digit:([12])\b/.exec(form);
+      if (!allowance || /(?:^| )decimal(?: |$)/.test(form)) continue;
+      const key = /\banswer="([^"]*)"/.exec(item.body)?.[1] ?? '';
+      hits.push({ index: note.index, message: `the corrected key ${JSON.stringify(key)} is under "last-digit:${allowance[1]}" — a key that corrects the source takes "last-digit:0", and where the source's print, rounded to the key's figures, is one unit of the last figure away, that rounded print is its accept; "last-digit:1" also passes the neighbour on the far side (docs/subjects/physics.md, "The figures of a measured key")` });
+    }
+  }
+  return hits;
+}
+
+/**
  * A Source note between a sentence that runs into a display and that
  * display (December 4, 2026; the block-end consolidation, playbook "Source
  * defects and Source notes": "A note never stands between a sentence that
@@ -145,5 +192,5 @@ export function sourceNoteBeforeDisplay(text) {
   return hits;
 }
 
-export const SOURCE_NOTE_LINTS = Object.freeze({ 'corrected-key-note-template': correctedKeyNoteTemplate, 'source-note-before-display': sourceNoteBeforeDisplay });
-export const SOURCE_NOTE_LINTS_ON = Object.freeze(['corrected-key-note-template', 'source-note-before-display']);
+export const SOURCE_NOTE_LINTS = Object.freeze({ 'corrected-key-note-template': correctedKeyNoteTemplate, 'corrected-key-last-digit': correctedKeyLastDigit, 'source-note-before-display': sourceNoteBeforeDisplay });
+export const SOURCE_NOTE_LINTS_ON = Object.freeze(['corrected-key-note-template', 'corrected-key-last-digit', 'source-note-before-display']);

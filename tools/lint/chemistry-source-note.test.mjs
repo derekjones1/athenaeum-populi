@@ -105,6 +105,25 @@ test('the lint is on for Chemistry and lintLeaks runs it', () => {
   assert.equal(errors(DRIFTED[0][0], 'content/life-health-sciences/biology/01-the-study-of-life/01-the-science-of-biology.md').length, 0, 'Chemistry only');
 });
 
+// ---- a corrected key under last-digit:1 (Physics) ---------------------------
+test('a Physics corrected key is last-digit:0, with the source’s rounded print in accept', () => {
+  const lint = SOURCE_NOTE_LINTS['corrected-key-last-digit'];
+  const PHYSICS = 'content/physical-sciences/physics-1/03-motion-along-a-straight-line/05-free-fall.md';
+  const item = (form, rest = '') => `{{< fillin\n  question="How long? Enter the time in seconds."\n  answer="6.10"\n${rest}  answerForm="${form}"\n  hint="Look."\n>}}`;
+  const note = `${HERE} for the time; the source’s value does not follow from the stem’s data.`;
+  const page = (...blocks) => `Body.\n\n${blocks.join('\n\n')}\n`;
+  assert.equal(lint(page(item('sig-figs:3 last-digit:1'), note), [], PHYSICS).length, 1, 'the old form');
+  assert.match(lint(page(item('sig-figs:3 last-digit:2'), note), [], PHYSICS)[0].message, /"6\.10" is under "last-digit:2"/);
+  assert.equal(lint(page(item('sig-figs:3 last-digit:0', '  accept="6.09"\n'), note), [], PHYSICS).length, 0, 'the new form');
+  assert.equal(lint(page(item('sig-figs:3 last-digit:1')), [], PHYSICS).length, 0, 'no corrected-key note, no reading');
+  assert.equal(lint(page(item('sig-figs:4 last-digit:1 decimal'), note), [], PHYSICS).length, 0, 'the polar angle keeps its own rule');
+  assert.equal(lint(page(item('sig-figs:3 last-digit:1'), item('sig-figs:3 last-digit:0'), note), [], PHYSICS).length, 0, 'the note is the nearer item’s');
+  const plural = '*Source note:* the answers graded for the two items above are not the ones the source prints; the source’s values do not follow from the stem’s data.';
+  assert.equal(lint(page(item('sig-figs:3 last-digit:1'), item('sig-figs:3 last-digit:0'), plural), [], PHYSICS).length, 1, 'a plural note reaches both');
+  assert.equal(lint(page(item('sig-figs:3 last-digit:1'), note), [], CHEM).length, 0, 'Chemistry: a fetched value keeps its allowance');
+  assert.ok(SOURCE_NOTE_LINTS_ON.includes('corrected-key-last-digit'));
+});
+
 // ---- a Source note between a sentence and the display it runs into ----------
 const NOTE = '*Source note:* the source prints the cathode reaction with one electron.';
 const DISPLAY = '$$\\ce{O2 + 4H+ + 4e- -> 2H2O}$$';

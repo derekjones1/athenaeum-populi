@@ -299,7 +299,8 @@ Therefore, the rock is approximately 1.7 billion years old.
 {{< fillin
   question="A sample of rock contains $6.14 \times 10^{-4}$ g of Rb-87 and $3.51 \times 10^{-5}$ g of Sr-87. Calculate the age of the rock. (The half-life of the $\beta$ decay of Rb-87 is $4.7 \times 10^{10}$ y.) Enter the age in years."
   answer="3.8\times10^{9}"
-  answerForm="sig-figs:2 last-digit:1"
+  accept="3.7\times10^{9}"
+  answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$3.8 \times 10^{9}\ \text{y}$"
   hint="Use the method of the rock-dating example above: each strontium-87 atom was once a rubidium-87 atom, and each isotope’s molar mass is taken as its mass number."
 >}}

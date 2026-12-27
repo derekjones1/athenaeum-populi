@@ -58,7 +58,7 @@ export const REVIEW_NAMED_RULINGS = Object.freeze(Object.fromEntries([
   ]),
   ...ruled('on', 'A rule about a Source note, which a corrected key takes here too.', [
     'source-note-splits-lead-in', 'answer-graded-opening', 'corrected-key-source-value', 'source-note-before-introduced-figure',
-    'corrected-key-note-template', 'source-note-before-display',
+    'corrected-key-note-template', 'corrected-key-last-digit', 'source-note-before-display',
   ]),
   ...ruled('on', 'A rule about the footer or the frontmatter\'s plain text.', [
     'markup-in-description', 'added-closing-undisclosed', 'footer-quotes-textin-key', 'footer-prints-choice-key', 'stale-unwritten-clause',

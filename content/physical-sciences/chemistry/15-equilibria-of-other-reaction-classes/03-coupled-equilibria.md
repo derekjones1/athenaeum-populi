@@ -526,7 +526,7 @@ no effect
 {{< fillin
   question="A 0.125-*M* solution of Mn(NO₃)₂ is saturated with H₂S ([H₂S] = 0.10 *M*). At what pH does MnS begin to precipitate? $\ce{MnS(s) <=> Mn^2+(aq) + S^2-(aq)}$, with $K_\text{sp}$ = $2.3 \times 10^{-13}$; $\ce{H2S(aq) + 2H2O(l) <=>}$ $\ce{2H3O+(aq) + S^2-(aq)}$, with $K$ = $1.0 \times 10^{-26}$. Enter the pH."
   answer="7.63"
-  answerForm="decimal-places:2 last-digit:1"
+  answerForm="decimal-places:2 last-digit:0"
   answerDisplay="$7.63$"
   hint="Find the sulfide ion concentration at which MnS begins to precipitate from its solubility product, then use the equilibrium constant of the hydrogen sulfide reaction to find the hydronium ion concentration that gives it."
 >}}
@@ -561,7 +561,8 @@ no effect
 {{< fillin
   question="The following question is taken from a Chemistry Advanced Placement Examination and is used with the permission of the Educational Testing Service. Solve the following problem: $\ce{MgF2(s) <=> Mg^2+(aq) + 2F-(aq)}$. In a saturated solution of MgF₂ at 18 °C, the concentration of Mg²⁺ is $1.21 \times 10^{-3}$ *M*. The equilibrium is represented by the preceding equation. Predict whether a precipitate of MgF₂ will form when 100.0 mL of a $3.00 \times 10^{-3}$-*M* solution of Mg(NO₃)₂ is mixed with 200.0 mL of a $2.00 \times 10^{-3}$-*M* solution of NaF at 18 °C. Show the calculations to support your prediction. Enter the reaction quotient, $Q$."
   answer="1.78\times10^{-9}"
-  answerForm="sig-figs:3 last-digit:1"
+  accept="1.77\times10^{-9}"
+  answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$1.78 \times 10^{-9}$"
   hint="Find each ion’s concentration in the final volume of the mixture, then write the reaction quotient as the solubility product expression is written."
 >}}

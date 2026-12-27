@@ -86,7 +86,8 @@ This page holds the key equations of Chapter 3 and the problems the book sets on
 {{< fillin
   question="An electron is moving in a straight line with a velocity of $4.0 \times 10^{5}$ m/s. It enters a region 5.0 cm long where it undergoes an acceleration of $6.0 \times 10^{12}$ m/s² along the same straight line. How long does the electron take to cross the region? Enter the time in seconds."
   answer="7.9\times10^{-8}"
-  answerForm="sig-figs:2 last-digit:1"
+  accept="7.8\times10^{-8}"
+  answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$7.9 \times 10^{-8}\ \text{s}$"
   hint="Find the velocity at the far end of the region first, and carry it unrounded into a key equation that holds the time."
 >}}
@@ -186,7 +187,8 @@ she never finishes the race
 {{< fillin
   question="A soft tennis ball is dropped onto a hard floor from a height of 1.50 m and rebounds to a height of 1.10 m. Calculate its acceleration during contact with the floor if that contact lasts 3.50 ms ($3.50 \times 10^{-3}$ s). Use $g$ = 9.80 m/s². Enter the acceleration in m/s², with upward as the positive direction."
   answer="2880"
-  answerForm="sig-figs:3 last-digit:1"
+  accept="2870"
+  answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$2{,}880\ \text{m/s}^2$"
   hint="Use the key equation for average acceleration, ask which way the ball moves just before and just after the contact, and carry both velocities unrounded."
 >}}
@@ -254,7 +256,8 @@ she never finishes the race
 {{< fillin
   question="An object is dropped from a height of 75.0 m above ground level. Determine the distance traveled during the last second of motion before hitting the ground. Use $g$ = 9.80 m/s². Enter the distance in meters."
   answer="33.4"
-  answerForm="sig-figs:3 last-digit:1"
+  accept="33.3"
+  answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$33.4\ \text{m}$"
   hint="Find the time of the whole fall first, and ask where the object is one second before it lands."
 >}}

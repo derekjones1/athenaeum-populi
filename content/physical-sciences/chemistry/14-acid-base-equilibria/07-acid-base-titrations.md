@@ -72,7 +72,8 @@ $$\begin{aligned}
 {{< fillin
   question="Calculate the pH for the strong acid/strong base titration between 50.0 mL of 0.100 *M* HNO₃(*aq*) and 0.200 *M* NaOH (titrant) at the listed volumes of added base: 0.00 mL, 15.0 mL, 25.0 mL, and 40.0 mL. Enter the pH at 15.0 mL of added base."
   answer="1.512"
-  answerForm="decimal-places:3 last-digit:1"
+  accept="1.511"
+  answerForm="decimal-places:3 last-digit:0"
   answerDisplay="$1.512$"
   hint="Find the amounts of acid and base present at this volume, decide which stage of the titration it is, and work as the example above does for that stage."
 >}}

@@ -142,6 +142,7 @@ export const PHYSICS_LINT_RULINGS = Object.freeze({
   "webp-footer-clause": { ruling: "on", why: "Adapted December 23, 2026: Every numbered page with a mediafigure; an apfigure is not counted." },
   // chemistry-source-note.mjs
   "corrected-key-note-template": { ruling: "on", why: "Adapted December 23, 2026: Appendix links A–G and Section 1.6 of Physics 1; off Chemistry the section may also be named in plain text, since the chapter 2 pilot precedes Section 1.6 (section-reference-unlinked asks for the link once it is written). On Physics the note is also refused the words sign, direction, opposite, and reversed after the quantity it names (decided December 23, 2026)." },
+  "corrected-key-last-digit": { ruling: "on", why: "Written for this book, December 26, 2026: a corrected key is last-digit:0 with the source's rounded print in accept." },
   "source-note-before-display": { ruling: "on", why: "Page order only." },
   // chemistry-page.mjs
   "nuclide-closing": { ruling: "off", why: "Nuclide keys only." },

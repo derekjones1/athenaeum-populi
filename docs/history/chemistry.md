@@ -20755,3 +20755,42 @@ lint, Chemistry only; Physics ruled the other way at 3.2).
   retired; the site-wide one now refuses TeX between `\[ \]` or `\( \)`,
   which would print as typed.
 - No run is queued on Chemistry. Errata begin at 6378.
+
+## Corrected keys take `last-digit:0` with the source's print in `accept` (December 26, 2026)
+
+Derek adopted for Chemistry, the same day as for Physics 1, the form Physics
+1's Chapter 4 run wrote for a corrected key: `last-digit:0`, and the source's
+print, rounded to the key's figures, in `accept` where it is one unit of the
+last figure away. `last-digit:1` had passed the source's print and also the
+neighbour on the far side.
+
+- **Read:** the 65 fill-ins under `last-digit:1` or `2` that stand under a
+  corrected-key Source note. 53 use a fetched value (an atomic mass, an
+  appendix, a constant, a section's table) and keep the allowance their data
+  give them.
+- **Converted, ten:** 3.3's moles of FeSO₄ (5.8 × 10⁻⁷, accepting the tie
+  rounded half up, 5.9 × 10⁻⁷), 4.5's oxalic acid (0.2647, 0.2648), 13.4's
+  [I₂] (1.07, 1.06) and [HI] (1.87, 1.88), 14.2's pH and pOH at 60 °C
+  (6.5155, 6.5156), 14.7's pH at 15.0 mL (1.512, 1.511), 15.3's reaction
+  quotient (1.78 × 10⁻⁹, 1.77 × 10⁻⁹) and its pH of 7.63 (no `accept`: the
+  print, 7.66, is three units away), and 21.3's rock age (3.8 × 10⁹ y,
+  3.7 × 10⁹).
+- **Checks:** the grader probed on each new form (key, source print, far
+  neighbour, the print at its own figures); nine items solved blind by a
+  fresh Fable solver, all in agreement, the tie of 3.3 flagged as also
+  defensible and adjudicated to erratum 2998; `verify-section` on the seven
+  pages; `npm test`. No erratum and no baseline moved.
+- **The rule:** `chemistry.md`, "A key the source's own arithmetic
+  misrounds" and the tie rule above it. No lint: nothing mechanical tells a
+  key whose numbers are all in the stem from one that fetches a value.
+
+### For Derek
+
+Two corrected keys have every number in the stem and still carry
+`last-digit:1`, which never served the source's print: 4.5's 35.0 mL (the
+print, 34.99, rounds to the key) and 21.2's 148.4 MeV (the print, 148.8, is
+four units away). Under `last-digit:0` a learner who rounds at each step is
+marked incorrect at 34.9 and at 148.3 (the mass defect, 0.15925 amu, is a tie
+at the fourth place). **Recommended:** leave both. The allowance there is for
+the step-rounder, a question of December's "Not acted on" list, and not the
+corrected-key form.

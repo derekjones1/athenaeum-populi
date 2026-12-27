@@ -1337,3 +1337,24 @@ Block 1 is closed. Next, in this order: the footer reading of Chapters 1 to 4
 (`docs/re-review/brief-footer-keys-reader.md`, one reader per chapter, with
 the five keys above), then the block's Knowledge Check, whose kit is not
 written for this book (`physics.md`, "Owed, and when").
+
+## The five corrected keys converted (December 26, 2026)
+
+Derek decided the first open question of the Chapter 4 run for both books
+at once, ahead of the footer reading: every corrected key is `last-digit:0`
+with the source's rounded print in `accept`.
+
+- **Converted:** 2.2's $y$-coordinate of $P_2$ (3.291, accepting 3.290),
+  3.5's boulder (6.10, 6.09), and the Chapter 3 Review's 7.9 × 10⁻⁸ s
+  (7.8 × 10⁻⁸), 2880 m/s² (2870), and 33.4 m (33.3). 2.2's angle coordinate
+  of point $A$ keeps `last-digit:1 decimal`, the `polar-coordinates` row's
+  own rule.
+- **Lint:** `corrected-key-last-digit`, on for Physics (5 hits before, 0
+  after). Chemistry's ten keys of the same form are in
+  `docs/history/chemistry.md`.
+- **Checks:** grader probes of each form, the five items solved blind by a
+  fresh Fable solver with none in disagreement, `verify-section` on the three
+  pages, `npm test`.
+
+The next run is unchanged, less the five keys: the footer reading of
+Chapters 1 to 4, then the block's Knowledge Check.

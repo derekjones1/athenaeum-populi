@@ -304,7 +304,8 @@ y₀ = 0 m
 {{< fillin
   question="There is a 250-m-high cliff at Half Dome in Yosemite National Park in California. Suppose a boulder breaks loose from the top of this cliff. Assuming a reaction time of 0.300 s, how long a time will a tourist at the bottom have to get out of the way after hearing the sound of the rock breaking loose (neglecting the height of the tourist, which would become negligible anyway if hit)? The speed of sound is 335.0 m/s on this day. Use $g$ = 9.80 m/s². Enter the time in seconds."
   answer="6.10"
-  answerForm="sig-figs:3 last-digit:1"
+  accept="6.09"
+  answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$6.10\ \text{s}$"
   hint="Draw a time line that starts when the boulder breaks loose, and mark on it when the sound arrives, when the tourist reacts, and when the boulder lands."
 >}}

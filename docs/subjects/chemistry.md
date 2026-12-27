@@ -765,15 +765,24 @@ finished page; an author still lists only the first two kinds.
     other way is decided by the book's own rounding rule, Section 1.5's
     round-half-to-even (3.51(d), exactly
     5.85 × 10⁻⁷: the rule decides the KEY, with the Source note of "Source
-    defects" in 1.6's wording, and the item takes `last-digit:1` so that
-    the tie rounded half up is right too — the item tests molarity, not
-    rounding; a rounding drill of 1.5 keeps `last-digit:0`).
+    defects" in 1.6's wording, and the tie rounded half up is the item's
+    `accept` under `last-digit:0` — the item tests molarity, not
+    rounding; a rounding drill of 1.5 takes no `accept`).
   - **A key the source's own arithmetic misrounds** — every number in the
     stem, the unrounded result one unit from the printed answer (4.5's
     oxalic acid Check Your Learning, 0.264733 printed as 0.2648) — is a
-    source defect: the page keys the computed value with a Source note, and
-    takes `last-digit:1` so that the source's printed value is still right
-    (a one-figure key keeps `0`: lint).
+    source defect: the page keys the computed value with a Source note,
+    under `last-digit:0`, **and the source's print, rounded to the key's
+    figures, is the item's `accept` where it stands ONE unit of the last
+    figure away** (`answer="0.2647" accept="0.2648"`), so that the source's
+    printed value is still right. Never `last-digit:1` for this (Physics'
+    form, `physics.md`, "The figures of a measured key"): it also passes
+    the neighbour on the far side, 0.2646, which nothing vouches for. A print two or more units away has no
+    `accept` (15.3's pH of 7.63, printed 7.66). **This is the form of every
+    corrected key whose numbers are all in the stem**; a corrected key that
+    uses a fetched value keeps the `last-digit:1` its data give it
+    ("`last-digit` is decided by where the numbers come from"), and no lint
+    can tell the two apart, so the checker reads each one.
     A slip of arithmetic or of copying in a worked example (3.2's 8.624 for
     the 8.641 of the line above) is corrected the same way.
   - **No width is chosen, and no key has a second value.**

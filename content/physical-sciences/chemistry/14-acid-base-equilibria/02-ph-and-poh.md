@@ -261,7 +261,8 @@ neutral
 {{< fillin
   question="The ionization constant for water ($K_\text{w}$) is $9.311 \times 10^{-14}$ at 60 °C. Calculate [H₃O⁺], [OH⁻], pH, and pOH for pure water at 60 °C. Enter the pH."
   answer="6.5155"
-  answerForm="decimal-places:4 last-digit:1"
+  accept="6.5156"
+  answerForm="decimal-places:4 last-digit:0"
   answerDisplay="$6.5155$"
   hint="Write the ion-product expression for pure water, and ask what makes a solution neutral; then use the definitions of pH and pOH."
 >}}
@@ -269,7 +270,8 @@ neutral
 {{< fillin
   question="The ionization constant for water ($K_\text{w}$) is $9.311 \times 10^{-14}$ at 60 °C. Calculate [H₃O⁺], [OH⁻], pH, and pOH for pure water at 60 °C. Enter the pOH."
   answer="6.5155"
-  answerForm="decimal-places:4 last-digit:1"
+  accept="6.5156"
+  answerForm="decimal-places:4 last-digit:0"
   answerDisplay="$6.5155$"
   hint="Write the ion-product expression for pure water, and ask what makes a solution neutral; then use the definitions of pH and pOH."
 >}}

@@ -468,7 +468,8 @@ both trips start from the same point
 {{< fillin
   question="Two points in a plane have polar coordinates $P_1$(2.500 m, $\pi/6$) and $P_2$(3.800 m, $2\pi/3$). Determine their Cartesian coordinates and the distance between them in the Cartesian coordinate system. Enter the $y$-coordinate of $P_2$ in meters."
   answer="3.291"
-  answerForm="sig-figs:4 last-digit:1"
+  accept="3.290"
+  answerForm="sig-figs:4 last-digit:0"
   answerDisplay="$3.291\ \text{m}$"
   hint="Use the equations that connect the polar coordinates and the rectangular coordinates of a point."
 >}}

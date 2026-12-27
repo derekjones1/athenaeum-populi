@@ -66,7 +66,7 @@ test('a fragment with a wrong key adds a keys-gate failure', { skip: noSources }
 
 test('a fragment whose form a lint refuses adds that lint', { skip: noSources }, () => {
   const line = lineOf(PAGE_2, 'fillin', 'pure water at 60 °C. Enter the pH.');
-  const refused = itemAt(PAGE_2, line).replace('decimal-places:4 last-digit:1', 'sig-figs:5 last-digit:1');
+  const refused = itemAt(PAGE_2, line).replace('decimal-places:4 last-digit:0', 'sig-figs:5 last-digit:0');
   const { text, status } = tryIt(['--page', PAGE_2, '--fragment', fragment(refused), '--replace', String(line)]);
   assert.equal(status, 1, text);
   assert.match(text, /verify-section: 1 added, 0 removed/);
