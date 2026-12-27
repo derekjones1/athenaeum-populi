@@ -31,7 +31,7 @@ export const REVIEW_NAMED_RULINGS = Object.freeze(Object.fromEntries([
   ...ruled('on', 'A rule about an item: its stem, closing, unit, hint, or display.', [
     'percent-closing', 'display-unit-spellings', 'minus-in-word', 'redundant-unit-closing', 'italic-species-in-items',
     'repeated-sentence-in-stem', 'direction-options', 'written-ask-over-number-field', 'percent-closing-wording',
-    'sub-in-textin-question', 'selfcheck-question-unpunctuated', 'passthrough-delimiter-in-item', 'closing-names-symbol',
+    'sub-in-textin-question', 'selfcheck-question-unpunctuated', 'closing-names-symbol',
     'question-asked-twice', 'repeated-stem', 'number-field-asks-choice', 'hint-names-operation', 'stem-unpunctuated',
     'underlined-item-unnamed', 'choice-opens-with-blank', 'display-sign', 'display-names-quantity', 'answers-vary-first',
     'angle-closing', 'drawn-names-place', 'cloze-hint-reread',

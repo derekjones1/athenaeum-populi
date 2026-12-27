@@ -1692,8 +1692,8 @@ one line each, "name, formula", in Unicode.) KaTeX's mhchem is built in:
   same in a sentence and in a label.
 - **A `textin` question prints a power of ten in Unicode** (`7.1 × 10⁻¹²`;
   lint: no `$…$`).
-- **A bracketed complex salt in a stem escapes ONE bracket**:
-  `\[Ni(NH₃)₆](NO₃)₂` (lint: a `\[…\]` pair is the site's display math).
+- **A bracketed complex salt in a stem escapes its opening bracket**:
+  `\[Ni(NH₃)₆](NO₃)₂`, or Markdown reads a link. Escaping both is the same.
 
 ## Shape rows
 
@@ -3931,7 +3931,7 @@ else except what a rule below adds.
   `{}^\circ\text{C}`; a minus sign in a text cell is U+2212, whatever dash
   the source typed; a micro prefix is µ (U+00B5). **A complex is set in
   `\ce`** — `$\ce{[Co(en)3](ClO4)3}$` — because Markdown reads `[…](…)` as
-  a link, and `\[…\]` is the site's display math (lint, both; #821).
+  a link (lint; #821).
 - **Every equation in a data table is balanced by a run**, atoms and
   charge, before the page ships: a source cell that does not balance is a
   source defect.

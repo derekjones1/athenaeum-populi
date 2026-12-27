@@ -12,6 +12,8 @@ the production architecture.
   Nextra metadata, and a server-side application runtime are not part of the
   authoring or delivery path.
 - Hugo renders passthrough math at build time with its embedded KaTeX engine.
+  Dollars are the only delimiters: `$…$` inline, `$$…$$` display. `\[…\]` and
+  `\(…\)` print as brackets, and a lint refuses TeX between them.
   The vendored KaTeX 0.16.22 assets must remain version-matched to Hugo's
   generated markup. Math pages preload the KaTeX font faces the corpus uses
   (with `crossorigin`, or the CORS-mode font fetch double-downloads) so the

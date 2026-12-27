@@ -20749,5 +20749,9 @@ lint, Chemistry only; Physics ruled the other way at 3.2).
 
 - **#821** was put right on Appendix G itself. Its cause is in `hugo.toml`,
   which also reads `\[ \]` and `\( \)` as math. Recommended: drop the two pairs;
-  no page of the library uses them for math.
+  no page of the library uses them for math. **Applied December 26, 2026:**
+  dollars are the only delimiters, and the whole site built before and after
+  is byte for byte the same. The lint `passthrough-delimiter-in-item` is
+  retired; the site-wide one now refuses TeX between `\[ \]` or `\( \)`,
+  which would print as typed.
 - No run is queued on Chemistry. Errata begin at 6378.

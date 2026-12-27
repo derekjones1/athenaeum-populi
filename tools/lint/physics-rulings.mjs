@@ -76,7 +76,6 @@ export const PHYSICS_LINT_RULINGS = Object.freeze({
   "selfcheck-question-unpunctuated": { ruling: "on", why: "General stem rule." },
   "unbraced-exponent": { ruling: "on", why: "General KaTeX rule." },
   "concentration-from-logarithm-exact": { ruling: "off", why: "pH, pOH, and K_w only." },
-  "passthrough-delimiter-in-item": { ruling: "on", why: "A site rendering rule." },
   // chemistry-ch16.mjs
   "closing-names-symbol": { ruling: "on", why: "A stem-form rule with no Chemistry data in its code." },
   "unlinked-section-in-stem": { ruling: "on", why: "Adapted December 23, 2026: A plain \"Section N.M\" in a stem is a hit only where that page exists in the page's own book, and the message gives that book's path." },

@@ -36,11 +36,13 @@ disableKinds = ["taxonomy", "term"]
     unsafe = true          # required: content contains raw HTML / component markup
   [markup.goldmark.extensions.passthrough]
     enable = true
-    # The corpus uses $...$ inline and $$...$$ block delimiters.
-    # We MUST accept `$` inline for parity, plus the \(...\) / \[...\] forms.
+    # Dollars are the only math delimiters: $...$ inline, $$...$$ display.
+    # Not \(...\) or \[...\]: no page writes math with them, and Markdown needs
+    # `\[` as an escaped bracket — Chemistry's Appendix G lost the brackets of
+    # its complexes, `\[Co(NH₃)₆\]Cl₂`, to them.
     [markup.goldmark.extensions.passthrough.delimiters]
-      block  = [['$$', '$$'], ['\[', '\]']]
-      inline = [['$', '$'],   ['\(', '\)']]
+      block  = [['$$', '$$']]
+      inline = [['$', '$']]
 
 # --- Params -----------------------------------------------------------------
 [params]

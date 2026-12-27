@@ -3563,6 +3563,12 @@ test('a complex salt whose brackets Markdown would read as a link is an error', 
   );
 });
 
+test('TeX between escaped brackets is an error; brackets alone are brackets', () => {
+  const about = (text) => lintHugo(text, 'content/math/prealgebra/x.md').errors.filter((e) => e.includes('is not math on this site'));
+  for (const tex of ['So \\(x^2\\) is even.\n', '\\[\n\\frac{1}{2}\n\\]\n', 'The term \\(a_n\\).\n']) assert.equal(about(tex).length, 1, tex);
+  for (const plain of ['\\[Co(NH₃)₆\\]Cl₂ and \\(a\\).\n', '\\[PCl₄⁺]\\[PCl₆⁻]\n', '$$\\begin{aligned} a &= b^2 \\\\[6pt] &= \\left[c_1\\right] \\end{aligned}$$\n']) assert.deepEqual(about(plain), [], plain);
+});
+
 test('an appendix page needs the attribution footer and nothing a section needs', () => {
   const appendix = 'content/physical-sciences/chemistry/appendices/d-fundamental-physical-constants.md';
   const body = '---\ntitle: "Appendix D: Fundamental Physical Constants"\nsource_appendix: "D"\n---\n\n**Fundamental Physical Constants**\n\n| Name and Symbol | Value |\n|---|---|\n| atomic mass unit (amu) | $1.6605402 \\times 10^{-27}$ kg |\n';

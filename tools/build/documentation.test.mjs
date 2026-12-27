@@ -400,6 +400,10 @@ test('hugo.toml keeps the tested build-time math configuration', () => {
   const mathParams = hugoConfig.match(/\[params\.math\]([\s\S]*?)\[params\.math\.katex\]/)?.[1];
   assert.ok(mathParams, 'hugo.toml must keep the tested build-time math configuration');
   assert.doesNotMatch(mathParams, /^\s*(?:enable|render)\s*=/m);
+  // Dollars only: `\[…\]` as a delimiter took the brackets off Appendix G's
+  // complexes (the Chemistry review of December 24, 2026, #821).
+  assert.match(hugoConfig, /^\s*block\s*=\s*\[\['\$\$', '\$\$'\]\]$/m);
+  assert.match(hugoConfig, /^\s*inline\s*=\s*\[\['\$', '\$'\]\]$/m);
 });
 
 test('package.json keeps the scripts the test gate composes', () => {
