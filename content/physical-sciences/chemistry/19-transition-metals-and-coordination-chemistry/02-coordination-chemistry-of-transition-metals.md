@@ -579,10 +579,10 @@ each H₂O ligand is across the platinum from the other
 {{< mediafigure src="chemistry/CNX_Chem_19_02_Answer4b_img" kind="diagram" alt="Three square planar structures, unlabeled, each a platinum atom with hashed wedges to its upper left and upper right and solid wedges to its lower left and lower right, NH₃ at the lower right of each. First: Br at the upper left, Cl at the upper right, py at the lower left. Second: py at the upper left, Br at the upper right, Cl at the lower left. Third: Cl at the upper left, py at the upper right, Br at the lower left." >}}
 {{< /mediafigure >}}
 
-The drawing shows three square planar isomers, which differ in the ligand across the platinum from NH₃: Br in the first, py in the second, and Cl in the third.
+The drawing shows three square planar isomers. They differ in the ligand across the platinum from NH₃: Br in the first, py in the second, and Cl in the third.
 ===CHECKS===
 three square planar isomers
-which differ in the ligand across the platinum from NH₃
+they differ in the ligand across the platinum from NH₃
 {{< /selfcheck >}}
 
 {{< selfcheck question="Sketch the structure of the following complex: [Zn(NH₃)₃Cl]⁺ (tetrahedral). Indicate any *cis*, *trans*, and optical isomers." hint="Use the geometry the stem names, or the one the Structures of Complexes subsection gives for the coordination number, and ask which arrangements put like ligands at *cis* or *trans* positions and which have a nonsuperimposable mirror image." >}}

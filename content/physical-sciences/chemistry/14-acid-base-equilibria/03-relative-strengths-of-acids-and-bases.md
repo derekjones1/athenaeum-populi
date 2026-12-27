@@ -538,8 +538,7 @@ In this case, protons are transferred from hydronium ions in solution to Al(H₂
 The salt ionizes in solution, but the anion slightly reacts with water to form the weak acid. This reaction also forms OH⁻, which causes the solution to be basic.
 ===CHECKS===
 the anion slightly reacts with water to form the weak acid
-this reaction also forms OH⁻
-which causes the solution to be basic
+this reaction also forms OH⁻, which causes the solution to be basic
 {{< /selfcheck >}}
 
 {{< selfcheck question="The odor of vinegar is due to the presence of acetic acid, CH₃CO₂H, a weak acid. List, in order of descending concentration, all of the ionic and molecular species present in a 1-*M* aqueous solution of this acid." hint="Recall how small a fraction of a weak acid ionizes, which species its ionization forms, and that water is the solvent." >}}

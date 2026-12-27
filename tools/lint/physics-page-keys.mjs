@@ -1,7 +1,7 @@
 /**
  * Two leaks a Physics page is read for as a WHOLE, both from the checkers of
- * Chapter 5 (December 27, 2026). Every other leak lint reads one item, or an
- * item and the one directly above it.
+ * Chapter 5 (December 27, 2026) — every other leak lint reads one item, or an
+ * item and the one directly above it — and one form of a key.
  *
  *   hintPrintsPageKey      a hint that prints the key, or an `accept` member,
  *                          of ANOTHER text item of the page. Section 5.1 had
@@ -16,7 +16,12 @@
  *                          two items on the learner is asked for the angle,
  *                          arctan(½ tan θ).
  *
- * `physicsPageKeyHits(text, items)` runs both.
+ *   plainLongKey           a scalar `fillin` key of five or more digits before
+ *                          its point, written plain: `18700` is keyed
+ *                          `1.87\times10^{4}` (docs/subjects/physics.md, "The
+ *                          figures of a measured key").
+ *
+ * `physicsPageKeyHits(text, items)` runs all three.
  */
 import { foldedForms, normalizeText } from '../../assets/js/lib/text/check-text.mjs';
 import { exerciseFamilies } from './chemistry-ch20.mjs';
@@ -137,4 +142,25 @@ export function displayPrintsLaterKey(text, items) {
   });
 }
 
-export const physicsPageKeyHits = (text, items) => [...hintPrintsPageKey(text, items), ...displayPrintsLaterKey(text, items)];
+/* ---- a long key written plain ---------------------------------------------- */
+
+/**
+ * A key under `whole-number` is left alone: it is a count, and a plain key of
+ * that form refuses powers of ten as `form`. Digits after the point are not
+ * counted (`0.01745` is plain), and a bare comma
+ * makes a list (`120,350`), which is no scalar. Measured December 27, 2026: 0 in Physics, with
+ * or without the `whole-number` exception. It is on for Physics only; the other
+ * books' plain keys (Chemistry 4, the mathematics books 179) follow their own
+ * books' rules.
+ */
+export function plainLongKey(items) {
+  return items.flatMap((item) => {
+    if (item.kind !== 'fillin' || /(?:^|\s)whole-number(?:\s|$)/.test(String(item.params?.answerForm ?? ''))) return [];
+    const key = squash(item.params?.answer);
+    const [, whole] = /^[+-]?0*(\d*)(?:\.\d*)?$/.exec(key.replace(/−/g, '-').replace(/\{,\}|\\[,;:! ]/g, '')) ?? [];
+    if (!whole || whole.length < 5) return [];
+    return [{ index: item.index, message: `fillin (${squash(item.params.question).slice(0, 40)}…): the key ${JSON.stringify(key)} has ${whole.length} digits before its point and is written plain — key it in powers of ten, as in "1.87\\times10^{4}", and its answerDisplay the same way` }];
+  });
+}
+
+export const physicsPageKeyHits = (text, items) => [...hintPrintsPageKey(text, items), ...displayPrintsLaterKey(text, items), ...plainLongKey(items)];

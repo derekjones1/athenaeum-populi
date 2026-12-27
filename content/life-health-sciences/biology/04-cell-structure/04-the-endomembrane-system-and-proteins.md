@@ -150,8 +150,7 @@ Golgi apparatus
 {{< selfcheck question="In your opinion, is the nuclear membrane part of the endomembrane system? Why or why not? Defend your answer." hint="Reread the first two paragraphs of the section's first subsection." >}}
 Since the external surface of the nuclear membrane is continuous with the rough endoplasmic reticulum, which is part of the endomembrane system, then it is correct to say that it is part of the system.
 ===CHECKS===
-the external surface of the nuclear membrane is continuous with the rough endoplasmic reticulum
-which is part of the endomembrane system
+the external surface of the nuclear membrane is continuous with the rough endoplasmic reticulum, which is part of the endomembrane system
 it is correct to say that it is part of the system
 {{< /selfcheck >}}
 

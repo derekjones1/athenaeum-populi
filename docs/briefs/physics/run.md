@@ -11,8 +11,7 @@ both briefs.
 
 The kit descends from Chemistry's (`docs/briefs/chemistry/`), with two
 readings moved: the VALUES reading comes before the run facts, and the
-checker solves from a masked page the parent hands it. Chapters 1 to 6,
-each with its Chapter Review page, have been run from it; a Knowledge Check
+checker solves from a masked page the parent hands it. A Knowledge Check
 has its own recipe, `kc-run.md`.
 
 ## 0. Shape, and why
@@ -30,9 +29,7 @@ here adds or changes:
   agent's token figure goes there on one line as it reports.
 - **No agent runs a git command**, "not even a read-only one": say so in every
   prompt. The parent runs them.
-- **The values agent is not one of the agents a small run drops.** Almost
-  every ruling of the pilot's wave came from its report, and its two authors
-  asked the parent nothing about figure counts.
+- **The values agent is not one of the agents a small run drops.**
 - **An agent that reports what it was not given** (a reader that opened a
   rulings file) is weighed on the matters that file touched, not discarded.
 
@@ -52,15 +49,16 @@ here adds or changes:
    --dry-run`, then without `--dry-run`. The manifest is
    `data/media/physics-1.json`; its `kind` is a guess, and the author sets it
    from the picture.
-4. **PDF pages.** The PDF is
-   `sources/Physical Science/university-physics-volume-1_-_WEB.pdf`; printed
-   folio = index − 12 (held for Chapter 2; re-check). Find the chapter's index
-   range with `pdftotext`, then `pdftoppm -f A -l B -r 110 -png "<pdf>"
-   $SP/pdf/chNN/p`, and the answer-key pages as `key`. The chapter's end
-   matter is pooled as "Chapter Review" (Key Terms, Key Equations, Summary,
-   Conceptual Questions, Problems, Additional Problems, Challenge Problems).
-   A section's range runs to the page where the next one begins, and both
-   authors get that page. Open the LAST page of each range before the wave.
+4. **PDF pages.** The PDF is `sources/Physical
+   Science/university-physics-volume-1_-_WEB.pdf`; printed folio = index − 12
+   (re-check). Find the chapter's index range with `pdftotext`, then `pdftoppm
+   -f A -l B -r 110 -png "<pdf>" $SP/pdf/chNN/p`, and the answer-key pages as
+   `key`. The files are named by the index with no leading zero (`p-323.png`).
+   The chapter's end matter is pooled as "Chapter Review" (Key Terms, Key
+   Equations, Summary, Conceptual Questions, Problems, Additional Problems,
+   Challenge Problems). A section's range runs to the page where the next one
+   begins, and both authors get that page. Open the LAST page of each range
+   before the wave.
 5. **Extraction** (`tools/source/physics-prep.py`):
    `python3 tools/source/physics-prep.py inventory N > $SP/chN-inventory.txt`,
    and per module `python3 tools/source/physics-prep.py keys <moduleId> >
@@ -78,32 +76,36 @@ here adds or changes:
    `chemistry.md` "Numeric keys"; report `$SP/values-N.M.md`, one per section.
    **It lists EVERY number of a worked example, saying of each whether it
    reproduces from the example's data and from the intermediate values the
-   example prints**, each line evaluated with the numbers printed in it; none is
-   passed over in silence. For every keyed answer and every such number it gives,
-   from the stem's data and by a script it keeps: the data with their figure
-   counts, the unrounded value, the key the data give, the source's print,
-   and a class — the same, figures only, value, exact, read from a drawing —
-   and for each vector its components and its angle from +x. It names each
-   answer's shape row, each datum only a figure gives, each angle printed
-   bare, each example step worked from a rounded value, and each figure whose
-   drawn angles or lengths leave their labels. It runs every derivation in
-   letters once with numbers, converts every quantity a stem or a table prints
-   in two units, gives each value to one more figure than its key (a tie, a
-   double rounding), and lists each key that equals a number of its own stem
-   **at the key's figures**, powers of ten included (a mass of 2.50 × 10³ kg
-   beside a key of 2500 m).
-   What the rules do not settle it
-   writes as a PROPOSAL; the run facts say which stand, and **each proposal
-   and each fault it lists gets a line: a decision, or the notes' held list**.
-   **Stem data that do not agree always get the decision line**, in the run
-   facts, before the wave.
+   example prints**, each line evaluated with the numbers printed in it; none
+   is passed over in silence. For every keyed answer and every such number it
+   gives, from the stem's data and by a script it keeps: the data with their
+   figure counts, the unrounded value, the key the data give, the source's
+   print, and a class — the same, figures only, value, exact, read from a
+   drawing — and for each vector its components and its angle from +x. It
+   names each answer's shape row, each datum only a figure gives, each angle
+   printed bare, each example step worked from a rounded value, and each
+   figure whose drawn angles or lengths leave their labels. **It tests the
+   words around the numbers too**: each "more than" and "less than" (529 W is
+   not "more than one horsepower"), the sign of each dot product, both
+   branches of a ±, each claim of a Significance paragraph against the
+   example's own results, each back-reference ("as we saw", "a few paragraphs
+   earlier") against the passage it names, and each constant against the
+   appendix the text links. It runs every derivation in letters once with
+   numbers, each printed line of it, converts every quantity a stem or a table
+   prints in two units, gives each value to one more figure than its key (a
+   tie, a double rounding, an edge that a rounded intermediate carries it
+   across), and lists each key that equals a number of its own stem **at the
+   key's figures**, powers of ten included (a mass of 2.50 × 10³ kg beside a
+   key of 2500 m). What the rules do not settle it writes as a PROPOSAL; the
+   run facts say which stand, and **each proposal and each fault it lists gets
+   a line: a decision, or the notes' held list**. **Stem data that do not
+   agree always get the decision line**, in the run facts, before the wave.
    **A fault of the body or of a worked example goes in a file of its own**,
    `$SP/values-faults.md`, which the parent moves into `$SP/parent-only/`
-   before the wave: the authors read `values-N.M.md`, and one of Chapter 3's
-   corrected a held fault it had read there. It also lists every
-   item whose key needs $g$ and whether its stem prints a value
-   (`physics.md`, "The value of $g$"), and every answer that is a function,
-   with each coefficient's class (`physics.md`, the `function-of-time` row).
+   before the wave: the authors read `values-N.M.md`. It also lists every item
+   whose key needs $g$ and whether its stem prints a value (`physics.md`, "The
+   value of $g$"), and every answer that is a function, with each
+   coefficient's class (`physics.md`, the `function-of-time` row).
 8. **Appendices and constants.** The seven appendices are on disk
    (`content/physical-sciences/physics-1/appendices/`; `physics.md`,
    "Decided", 6); a reference to one is a link to its page. The facts list
@@ -113,9 +115,12 @@ here adds or changes:
 9. **Run facts** — copy `run-facts-template.md` to `$SP/run-facts.md`. A Clerk
    fills the facts from the inventory and the raw CNXML; the parent writes the
    decisions from the values reading, each with the playbook rule open. The
-   template's list names the decision every chapter needs a line for. **No two
-   decisions give one key two forms**: a later decision strikes the earlier line
-   in the same edit, in the first assembly as in an amendment.
+   template's list names the decision every chapter needs a line for. **They
+   name no file outside the folder the agents are given as `$SP`**: a stem
+   that was tried is copied into it or not named, since a reader opens what
+   the facts cite. **No two decisions give one key two forms**: a later
+   decision strikes the earlier line in the same edit, in the first assembly
+   as in an amendment.
    - **Each decision is probed on the grader before the wave**
      (`node tools/verify/probe-answer.mjs --page <a page of the book>
      '[["<response>","<key>","<form>"]]'`): the key, a second ordinary
@@ -126,12 +131,10 @@ here adds or changes:
      wrong nonzero vector.** An `answerForm` the grader does not know is
      answered as such.
    - **A closing is copied from `author.md` §4 or from its row in
-     `physics.md`, word for word**, never written from memory: the parent's
-     "meters per second" went onto five pages of Chapter 3 and came off each.
+     `physics.md`, word for word**, never written from memory.
    - **A sentence a decision adds to a stem is tried with `npm run ruling:try`
-     before the wave**: ten added words on a short stem unpaired the item. **So
-     is every closing a decision dictates**, since a lint can refuse it: three
-     of Chapter 4's were refused after the authors had used them.
+     before the wave**. **So is every closing a decision dictates**, since a
+     lint can refuse it.
    - **An answer measured on a drawing is simulated before it is keyed**, not
      given an allowance by rule of thumb.
    - **A shape no row covers is ruled here, never by an author.** It goes
@@ -165,10 +168,11 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
   the source gates**: `node tools/source/openstax-source.mjs build-map`, `npm
   run verify:source-keys`, `npm run verify:source-coverage`, `npm run
   verify:source-tables`. The gates skip a page with no map row, so the map
-  comes first. An author does not run them, and `verify-section`'s "verified"
-  does not speak for them (its last line says so).
-  Failures that are wrong keys go to the author; **failures that are a form
-  the gate cannot read go into the gate agent's next prompt**.
+  comes first, **and before the page's checker starts**, who runs them too. An
+  author does not run them, and `verify-section`'s "verified" does not speak
+  for them (its last line says so). Failures that are wrong keys go to the
+  author; **failures that are a form the gate cannot read go into the gate
+  agent's next prompt**.
 - **When the wave's last page has landed, every page of the run is verified
   again** (`npm run verify-section -- <page>`): a sibling section an author
   named in plain text is on disk now, and becomes a link.
@@ -186,15 +190,12 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
   The prompt gives that folder, "read `$SP/checker.md`", the report path, and
   the path of a file named "open after solving" that holds the live page's
   path — nothing else about the page. A prompt that names the live page
-  invites opening it first: the pilot's first checker of Section 2.2 did, and
-  its reading was not blind.
+  invites opening it first.
   **The prompt names `$SP/run-facts.md` only in the "open after solving"
-  file**: the run facts print the keys the parent decided. The checker of the
-  Chapter 2 Review page was handed the run facts in its prompt, opened them
-  before solving, and its match of all twenty keys was not a blind one; the
-  blind solve was that page's one cold reading.
+  file**: the run facts print the keys the parent decided.
 - **Rulings round 1**: the checker's findings, ruled by the parent into
-  `$SP/rulings-N.M.md` and sent to the page's author. **Two findings are HELD
+  `$SP/rulings-N.M.md` and sent to the page's author. Every rounding edge the
+  checker names is ruled here, not after the solve. **Two findings are HELD
   out of it: a false statement in the body, and a worked example that does
   not come out.** The parent notes them, tells the author to leave the
   passages as they are, and lets the claim pass find them on its own. The
@@ -217,10 +218,9 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
   consistency reader (one, with the inventory and the earlier pages to match,
   `$SP/consistency-chNN.md`); and a rendered-page reader for each section or
   two (`$SP/render-N.M.md`), for a chapter with a new shape, a new kind of
-  figure, or a new shortcode. The pilot's four were the chapter's two plus one
-  per section. Each prompt lists its reader's inputs in full, the answer
-  shapes new to the chapter among them. None is told what the parent suspects
-  or what another reader found.
+  figure, or a new shortcode. Each prompt lists its reader's inputs in full,
+  the answer shapes new to the chapter among them. None is told what the
+  parent suspects or what another reader found.
 - **Rulings round 2 gathers all of them**, in `$SP/rulings-N.M-r2.md`, one
   file per author, with what binds every page once in
   `$SP/rulings-r2-common.md`. **An author gets rounds, never one reader at a time**, and
@@ -231,35 +231,27 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
   that lists each `.katex-display` wider than its box with its TeX, and the
   parent rules the list (`physics.md`, "Stems, closings, and displays"); it
   does not wait for a reader to see a cut.
+- **The parent opens every `apfigure` of the run on the built page**, beside the
+  source's drawing, before the solve.
 - **An amendment to a decision is written into the run facts in the same
   hour**, naming the decision it replaces, **which is struck from the list in
   the same edit**, and the consistency reader reads the amendments against the
-  playbooks: the pilot's rule on follow-ups was
-  first written backwards, and only that reader saw it.
+  playbooks.
 - **An image two pages use** is described once: the second page's author
   copies the first's alt after the first's last round.
 - **Rewritten hints, stems, Source notes, and footers are read once more** by
   a checker who wrote none of them (`$SP/fix-check.md`, report
   `$SP/fix-check-chNN.md`), before the solve.
-  Chapter 2's found the word "torque", a text item's key, in Section 2.4's
-  footer; the lint now refuses that (`tools/lint/footer-text-key.mjs`), and
-  the reader still reads a footer for a key said in other words.
 - **A Source note the parent adds goes after a figure the paragraph points
   at, never between them, and links a section whose page exists** (both are
-  lints; a note added at close-out met both).
-- **A bracketed product in a stem is braced** —
-  `${(\vec{\mathbf{A}} \times \vec{\mathbf{F}})} \cdot \vec{\mathbf{D}}$` —
-  so that KaTeX cannot break the line inside the bracket (the render reader
-  of Section 2.4 saw three such breaks on a phone). Braces change the item's
-  hash and nothing a gate reads.
-- **A fix-check's proposals come as OLD and NEW text, each OLD found once**,
-  so the parent applies them by script and re-verifies; two readers' clauses
-  for one footer are read together afterward (two footers of Chapter 1 took
-  the same clause twice).
+  lints).
+- **A fix-check's proposals come as OLD and NEW text, each OLD found once**, so
+  the parent applies them by script and re-verifies; two readers' clauses for
+  one footer are read together afterward (two footers took the same clause
+  twice).
 - **A page that fails `verify-section` on a form no other book has is not
   reworded to pass**: the author names the tool and the line, and the gate
-  agent rules it (the unit of "10⁹ m"; the unit choices of a review problem
-  that ask once).
+  agent rules it.
 - **`npm run verify:replay` before the solve.** A sound coincidence — a stem's
   7.2-km leg inside a drawing's allowance around 7.3 — is the parent's entry
   in `SOUND_COINCIDENCES`, with its reason, once the stem is final.
@@ -273,38 +265,25 @@ one cause, set against the page's other items; a cause is computed before it
 is stated; a quotation is opened. Here also:
 
 - **A note the parent words is read against the stem, the figure, and the keys
-  of the items around it before it is sent**: "leaves the rim" was false of a box
-  that starts halfway out, and ten times a number one note printed was the next
-  item's key. **A Source note on a sum or a difference of vectors is read against
-  every item on the greatest or smallest resultant.**
+  of the items around it before it is sent.** **A Source note on a sum or a
+  difference of vectors is read against every item on the greatest or smallest
+  resultant.**
 - **An example in a typing line, and a replacement item, are read against
-  every key of the chapter before they are sent** (Chapter 1): the parent's
-  typing line "LT^-2 or L/T^2" was the key of two items; its closing "or as 1"
-  gave away a dimensionless part; and the fill-in it ruled in place of a
-  choice asked for a number the body prints. **So is every sentence a ruling
-  adds, against every `textin` key and `accept` of its page**: a sentence the
-  parent ruled into a model answer printed "length", the key of the page's one
-  cloze.
-- **A ruling's reason that names another page is opened on that page**: "the
-  word Section 1.4 uses" was not on that page. A note that links an example is
-  read against the whole example: the one Section 3.2's note cited for the
-  meaning of a negative time calls its own negative root "not physically
-  meaningful".
+  every key of the chapter before they are sent.** **So is every sentence a
+  ruling adds, against every `textin` key and `accept` of its page.**
+- **A ruling's reason that names another page is opened on that page.** A note
+  that links an example is read against the whole example.
 - **A Source note that says "does not follow from the stem's data" is tested
   from rounded intermediate results first**; where one gives the source's
   number, the note says that instead.
 - **A Source note or a stem that gives a stem's time a new reading names the
   direction of each passing**, and the velocity is computed at both ends of
   the interval: a thrown object passes every height below its top twice.
-- **A checker's "open after solving" file is the only place that names the
-  run facts**; a checker handed them with the prompt is not blind (Chapter
-  2's review checker was).
 - **An allowance is ruled by a simulation or a computed route, and its reason
   is probed.** "So that the source's print still grades correct" was false for
   1.647π against 5.176.
 - **A ruling on one item is set beside the like items of every page of the
-  run**: two stems for one exercise's questions stood on the pilot's two pages
-  until the consistency reader.
+  run.**
 
 ## 3. The Chapter Review page
 
@@ -321,11 +300,11 @@ the chapter's blind solve.
 - **The author** gets `author.md` with §3a, the checker `checker.md` with §5a.
 - **The landing** gains its last bullet of `## Sections` in the same change as
   the page, word for word: `- **Chapter Review** — the chapter’s key equations
-  and its Additional and Challenge Problems.` `npm run validate` refuses the
-  page without the bullet and the bullet without the page.
+  and its Additional and Challenge Problems.` Chapter 8, which has no Challenge
+  Problems, ends "and its Additional Problems." (lint), and its page has no such
+  heading. `npm run validate` refuses the page without the bullet and the bullet
+  without the page.
 - **The map** gains the page's row under `reviews`, not `sections`.
-- Chapter 1's Key Equations and problems are in two modules (m58274, m58275).
-  Chapter 8 has no Challenge Problems, so its page has no such heading.
 - **On the built site**, look at the page once: last in the chapter's sidebar
   list, "next" going to the next chapter or the Knowledge Check, and the
   equations table on a phone's width.
@@ -375,25 +354,24 @@ draft.
 
 1. **Errata**, after the last block of `docs/openstax-errata.md`, from the
    numbers reserved in the notes. The drafter works from the authors' lists of
-   source faults, `$SP/errataN/N.M.txt`. A corrected KEY has a `DISCLOSED_DEVIATIONS`
-   line (`tools/verify/verify-source-keys.mjs`), a decisions entry
+   source faults, `$SP/errataN/N.M.txt` (the folder is `errataN` as written,
+   the N not replaced). A corrected KEY has a `DISCLOSED_DEVIATIONS` line
+   (`tools/verify/verify-source-keys.mjs`), a decisions entry
    (`data/openstax/reconciliation-decisions.json`, appended by a script that
    keeps the file's last byte), and an erratum; a corrected body claim, a
    decisions entry and an erratum; an alt, a typo, a figure off its labels, or
-   a misrounding no item keys, an erratum only. **A key, or an example's rounded
-   step, that differs only in figures has none of the three** (`physics.md`,
-   "The figures of a measured key", has the test). The drafter starts after the solve's edits
-   are in, and reports every footer that does not disclose what its erratum
-   says.
+   a misrounding no item keys, an erratum only. **A key, or an example's
+   rounded step, that differs only in figures has none of the three**
+   (`physics.md`, "The figures of a measured key", has the test). The drafter
+   starts after the solve's edits are in, and reports every footer that does
+   not disclose what its erratum says.
 2. `node tools/source/openstax-source.mjs build-map` again.
 3. **Pins.** The corpus total and the book's count in "committed provenance
    maps all N local sections" (`tools/source/openstax-source.test.mjs`). The
    cover, `content/physical-sciences/physics-1/_index.md`: the chapter moves
-   from "Planned contents" to `## Chapters`, under its unit. **With the first
-   finished chapter the book's status moves from `scaffolded` to
-   `in-progress`** in the lock, on the cover, in the test that pins it
-   (`tools/source/openstax-source.test.mjs`), and wherever `AGENTS.md`,
-   `README.md`, and `docs/source/openstax-source-workflow.md` say it.
+   from "Planned contents" to `## Chapters`, under its unit. When the book's
+   last section lands, the status flips to `complete` in every place
+   `docs/subjects/life-sciences.md`, "Where the files go", lists.
    `docs/source/claim-pass-ledger.md` gains the chapter's row. The earlier
    pages' plain-text references to a section now on disk become links
    (`grep -rn 'Section N\.' content/physical-sciences/physics-1`), hints
@@ -408,7 +386,7 @@ draft.
    `--book physical-sciences/physics-1` for the rebuild and
    `content/physical-sciences/physics-1` for `ledger:provenance`. The Chapter
    Review's results are `<N>.review.json` in the same folder as the
-   sections' `<N.M>.json` (the rebuild reads both names; December 24, 2026);
+   sections' `<N.M>.json` (the rebuild reads both names);
    a finished page the run edited has its records carried.
 7. `npm run baseline:update`; `npm test > $SP/test-final.log 2>&1`; `npm run
    verify:replay`; `npm run source:verify`; `npm run build && npm run
@@ -433,16 +411,11 @@ draft.
 11. **The next run.** Read the block table in `physics.md`, "Decided", 7: a
     chapter that closes a block is followed by that block's Knowledge Check
     (`docs/briefs/physics/kc-run.md`). **The footers of a block are read whole before its
-    Knowledge Check**, as block 1's were on December 26, 2026: one
+    Knowledge Check**: one
     Author-kind reader per chapter on
     `docs/re-review/brief-footer-keys-reader.md`, told that no footer was
     reworded first and that every stated count is counted on the page.
 
 ## What a run cost
 
-The pilot's two sections, in thousands of subagent tokens: the prep tool 152;
-the briefs 225 and 143 (not spent again); the values reading 163; gate rounds
-243 and 249, and two more by a fresh agent; authors 328 and 352, each with two
-rulings rounds; checkers 234 and 299; the claim pass 180; the consistency
-reader 245; rendered-page readers 218 and 193. Later runs are recorded in
-`docs/history/physics.md`.
+The runs are recorded in `docs/history/physics.md`.

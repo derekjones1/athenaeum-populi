@@ -1,4 +1,4 @@
-/** The two whole-page leaks of a Physics page (physics-page-keys.mjs, December 27, 2026). */
+/** The two whole-page leaks of a Physics page, and its long keys (physics-page-keys.mjs, December 27, 2026). */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -95,6 +95,25 @@ test('a display that prints a later choice in words is refused', () => {
   assert.equal(pair(part('What is the force?', '14', '$14\\ \\text{N}$'), choice(`${STEM} Which way does it point?`, 'upward')), 0);
 });
 
+/* ---- (C) a long key written plain ------------------------------------------ */
+
+const LONG = /digits before its point and is written plain/;
+const longHits = (answer, form, page = PAGE) => errorsOf(`## Practice\n\n{{< fillin\n  question="A truck pulls. What is the force? Enter it in newtons."\n  answer="${answer}"\n  answerForm="${form}"\n  answerDisplay="$F$"\n  hint="h"\n>}}\n`, page, LONG);
+
+test('a scalar key of five or more digits is keyed in powers of ten', () => {
+  const [hit, ...more] = longHits('18700', 'sig-figs:3 last-digit:0');
+  assert.equal(more.length, 0);
+  assert.match(hit, /the key "18700" has 5 digits/);
+  for (const key of ['-18700', '−18700', '18700.5', '18{,}700', '1870000', '10000']) assert.equal(longHits(key, 'sig-figs:3 last-digit:0').length, 1, key);
+  assert.equal(longHits('28684', 'decimal').length, 1, 'whatever its form');
+  for (const key of ['1870', '-9999', '1870.25', '0.01745', '0.00769', '00012', '1.87\\times10^{4}', '10^{5}', '\\langle 17000,10000\\rangle', '12000t', '17000,10000', '120,350']) assert.equal(longHits(key, 'sig-figs:3 last-digit:0').length, 0, key);
+});
+
+test('a count under whole-number stays plain, and other books are not read', () => {
+  assert.equal(longHits('12500', 'whole-number').length, 0);
+  assert.equal(longHits('18700', 'sig-figs:3 last-digit:0', CHEMISTRY).length, 0);
+});
+
 /* ---- where they run -------------------------------------------------------- */
 
 test('they run on a Physics page, and the finished pages are clean', () => {
@@ -106,11 +125,14 @@ test('they run on a Physics page, and the finished pages are clean', () => {
   const files = readdirSync(root, { recursive: true }).filter((file) => String(file).endsWith('.md'));
   assert.ok(files.length > 30);
   let displays = 0;
+  let powers = 0;
   for (const file of files) {
     const text = readFileSync(new URL(String(file), root), 'utf8');
     const items = ['multiplechoice', 'fillin', 'textin', 'selfcheck', 'sortbins', 'graphplot'].flatMap((kind) => [...shortcodes(text, kind)].map((sc) => ({ kind, ...sc }))).sort((a, b) => a.index - b.index);
     displays += items.filter((item) => item.params.answerDisplay).length;
+    powers += items.filter((item) => item.kind === 'fillin' && /10\^\{?[4-9]/.test(item.params.answer)).length;
     assert.deepEqual(physicsPageKeyHits(text, items).map((hit) => hit.message), [], String(file));
   }
   assert.ok(displays > 400, `${displays} displays read`);
+  assert.ok(powers > 10, `${powers} long keys in powers of ten read`);
 });

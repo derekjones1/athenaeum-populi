@@ -5324,6 +5324,1144 @@
       "alt": "A photograph of a model plane in a wind tunnel.",
       "caption": "NASA researchers test a model plane in a wind tunnel. (credit: NASA/Ames)"
     },
+    "CNX_UPhysics_07_00_CO": {
+      "source": "media/CNX_UPhysics_07_00_CO.jpg",
+      "sourceSha256": "562b3a9f6ee4b27784a775e2bb762b81bbe9283aa49e7a8fbd3d8f84ca5620bf",
+      "module": "m58307",
+      "kind": "photo",
+      "width": 975,
+      "height": 450,
+      "variants": [
+        {
+          "width": 800,
+          "height": 369,
+          "file": "CNX_UPhysics_07_00_CO-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 450,
+          "file": "CNX_UPhysics_07_00_CO-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photo of 6 runners arriving at the finish line of a race.",
+      "caption": "A sprinter exerts her maximum power with the greatest force in the short time her foot is in contact with the ground. This adds to her kinetic energy, preventing her from slowing down during the race. Pushing back hard on the track generates a reaction force that propels the sprinter forward to win at the finish. (credit: modification of work by Marie-Lan Nguyen)"
+    },
+    "CNX_UPhysics_07_01_Couch": {
+      "source": "media/CNX_UPhysics_07_01_Couch.jpg",
+      "sourceSha256": "763e957135e3928aab9cacd87af078bd26a76195e50407cb8440f2d6411bdb66",
+      "module": "m58719",
+      "kind": "photo",
+      "width": 338,
+      "height": 125,
+      "variants": [
+        {
+          "width": 338,
+          "height": 125,
+          "file": "CNX_UPhysics_07_01_Couch-338.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Points A and B are connected by a segment to the right, length 3 m, and a vertical segment up of length 1 m. These segments are path a, shown in blue. A and B are also connected by a straight segment, shown in orange as path b. the segments of path a form the sides of a right triangle, and path b is the hypotenuse of the triangle.",
+      "caption": "Top view of paths for moving a couch."
+    },
+    "CNX_UPhysics_07_01_CrateIncl_img": {
+      "source": "media/CNX_UPhysics_07_01_CrateIncl_img.jpg",
+      "sourceSha256": "c6b5e7937ca863ecc09246f0ac8b6ffe8547887621b98cbf65b2e1e1763cd42e",
+      "module": "m58310",
+      "kind": "photo",
+      "width": 380,
+      "height": 223,
+      "variants": [
+        {
+          "width": 380,
+          "height": 223,
+          "file": "CNX_UPhysics_07_01_CrateIncl_img-380.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A 40 kilogram block is on a slope that makes an angle of 30 degrees to the horizontal. A force vector F pushes the block horizontally into the slope.",
+      "caption": ""
+    },
+    "CNX_UPhysics_07_01_FsprArea": {
+      "source": "media/CNX_UPhysics_07_01_FsprArea.jpg",
+      "sourceSha256": "832af3891c6788356808b41bc004b0ea4633c7ca0b4b6241170bfd40984dab21",
+      "module": "m58719",
+      "kind": "photo",
+      "width": 335,
+      "height": 261,
+      "variants": [
+        {
+          "width": 335,
+          "height": 261,
+          "file": "CNX_UPhysics_07_01_FsprArea-335.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A linear function f(x) = -k x is plotted, with the x range extending from some x value to some positive x value. The graph is a straight line with negative slope crossing through the origin. The area under the curve to the left of the origin from –x sub A to the origin (where x is negative and f(x) is positive) is shaded in red and is a positive area. Two negative areas are shaded in gray. From the origin to some positive x sub A is a triangular area below the x axis shaded in light gray. From x sub A to a larger x sub B is a trapezoid below the x axis shaded in dark gray.",
+      "caption": "Curve of the spring force f ( x ) = − k x versus x , showing areas under the line, between x A and x B , for both positive and negative values of x A . When x A is negative, the total area under the curve for the integral in is the sum of positive and negative triangular areas. When x A is positive, the total area under the curve is the difference between two negative triangles."
+    },
+    "CNX_UPhysics_07_01_Mower": {
+      "source": "media/CNX_UPhysics_07_01_Mower.jpg",
+      "sourceSha256": "fca9aae47e3f8a7751c5ba6229ed6b60662b829f868da608518a4eed78b70f8e",
+      "module": "m58719",
+      "kind": "photo",
+      "width": 595,
+      "height": 803,
+      "variants": [
+        {
+          "width": 595,
+          "height": 803,
+          "file": "CNX_UPhysics_07_01_Mower-595.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows a person pushing a lawn mower with a constant force. The displacement is a horizontal vector d pointing to the right. The force F is a vector pointing down and to the right, along the handle of the lawn mower, at an angle theta below the horizontal. The component of the force parallel to the displacement is F cosine theta. The equation W equals F d cosine theta is shown in the figure. Figure b shows a person holding a briefcase. The force F is upward. The displacement is zero. Figure c shows the person in b walking horizontally while holding the briefcase. The force F is upward, as in b. The displacement d is horizontal to the right. Theta equals ninety degrees and cosine theta equals zero.",
+      "caption": "Work done by a constant force. (a) A person pushes a lawn mower with a constant force. The component of the force parallel to the displacement is the work done, as shown in the equation in the figure. (b) A person holds a briefcase. No work is done because the displacement is zero. (c) The person in (b) walks horizontally while holding the briefcase. No work is done because cos θ is zero."
+    },
+    "CNX_UPhysics_07_01_P17_img": {
+      "source": "media/CNX_UPhysics_07_01_P17_img.jpg",
+      "sourceSha256": "ba556f450d42ca7e6e245acce9dbb2a6b77a6d61eb3b0d2427338b6da2db30e3",
+      "module": "m58719",
+      "kind": "photo",
+      "width": 313,
+      "height": 521,
+      "variants": [
+        {
+          "width": 313,
+          "height": 521,
+          "file": "CNX_UPhysics_07_01_P17_img-313.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of a person bungee jumping from a bridge above a river is accompanied by an illustration of the situation. The illustration shows the jumper at the his lowest position, and the bungee stretched by a distance l minus l sub zero.",
+      "caption": "(credit: modification of work by Graeme Churchard)"
+    },
+    "CNX_UPhysics_07_01_PullWagon_img": {
+      "source": "media/CNX_UPhysics_07_01_PullWagon_img.jpg",
+      "sourceSha256": "30899ff302e0d38963aafddff8b2c9ce0e2d565662760e74393fbc74ef7b8101",
+      "module": "m58719",
+      "kind": "photo",
+      "width": 465,
+      "height": 329,
+      "variants": [
+        {
+          "width": 465,
+          "height": 329,
+          "file": "CNX_UPhysics_07_01_PullWagon_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A person is pulling a wagon with a girl in it. The person is pulling with force vector F of 50 Newtons at an angle of 30 degrees to the horizontal. The displacement is a vector d of 30 meters.",
+      "caption": ""
+    },
+    "CNX_UPhysics_07_01_PushCrate_img": {
+      "source": "media/CNX_UPhysics_07_01_PushCrate_img.jpg",
+      "sourceSha256": "03c3343a9873d3ac90f20f1cfaef9721a14b74db6d541dfb11c5615d3976be8c",
+      "module": "m58719",
+      "kind": "photo",
+      "width": 465,
+      "height": 207,
+      "variants": [
+        {
+          "width": 465,
+          "height": 207,
+          "file": "CNX_UPhysics_07_01_PushCrate_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A person is pushing a crate up a ramp. The person is pushing with force F parallel to the ramp.",
+      "caption": ""
+    },
+    "CNX_UPhysics_07_01_RescueSled_img": {
+      "source": "media/CNX_UPhysics_07_01_RescueSled_img.jpg",
+      "sourceSha256": "eda987d9188e280d346ca8074a6200f55d10ee4b9e83f961ac1d1821b01b4044",
+      "module": "m58719",
+      "kind": "photo",
+      "width": 286,
+      "height": 517,
+      "variants": [
+        {
+          "width": 286,
+          "height": 517,
+          "file": "CNX_UPhysics_07_01_RescueSled_img-286.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure is an illustration of a person in a sled on a slope that forms an angle of 60 degrees with the horizontal. Three forces acting on the sled are shown as vectors: w points vertically down, f and T point upslope, parallel to the slope.",
+      "caption": ""
+    },
+    "CNX_UPhysics_07_01_Shelf": {
+      "source": "media/CNX_UPhysics_07_01_Shelf.jpg",
+      "sourceSha256": "9074be8e9f9e2c165c08ab58dbd8c44ad785318be32109867f086f701f48b9ec",
+      "module": "m58719",
+      "kind": "photo",
+      "width": 481,
+      "height": 273,
+      "variants": [
+        {
+          "width": 481,
+          "height": 273,
+          "file": "CNX_UPhysics_07_01_Shelf-481.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Point A is at a shelf at the top of a bookcase. Point B is a location on a table, to the right of the bookcase. The vertical distance from the shelf to the level of the table is 1 m, and the horizontal distance from the bookcase to the table is 3 m. Path a is a straight line from the shelf down 1 m. Path b is a horizontal segment from the bookcase to the table, and then diagonally up and to the left to the shelf.",
+      "caption": "Side view of the paths for moving a book to and from a shelf."
+    },
+    "CNX_UPhysics_07_01_Situps_img": {
+      "source": "media/CNX_UPhysics_07_01_Situps_img.jpg",
+      "sourceSha256": "387ab0c9b1c79055a79b329c461b156206c618d4e19693a3cc44ed076a3dfc8d",
+      "module": "m58719",
+      "kind": "photo",
+      "width": 383,
+      "height": 513,
+      "variants": [
+        {
+          "width": 383,
+          "height": 513,
+          "file": "CNX_UPhysics_07_01_Situps_img-383.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Illustrations of a person doing sit ups while on a slanted board (with feet above the head) and of a person doing sit ups while on a horizontal surface.",
+      "caption": ""
+    },
+    "CNX_UPhysics_07_01_Spring": {
+      "source": "media/CNX_UPhysics_07_01_Spring.jpg",
+      "sourceSha256": "cc91a8f837f9703b4afc60c005bfa0a5cae0b5cc2395099fdf2db059fc744c4c",
+      "module": "m58719",
+      "kind": "photo",
+      "width": 350,
+      "height": 478,
+      "variants": [
+        {
+          "width": 350,
+          "height": 478,
+          "file": "CNX_UPhysics_07_01_Spring-350.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A horizontal spring whose left end is attached to a wall is shown in three different states. In all the diagrams, the displacement x is measured as the displacement to the right of the right end of the spring from its equilibrium location. In figure a, the spring is relaxed and the right end is at x = 0. In figure b, the spring is stretched. The right end of the spring is a vector delta x to the right of x = 0 and feels a leftward force F equals minus k times the vector delta x. In figure c, the spring is compressed. The right end of the spring is a vector delta x to the left of x = 0 and feels a rightward force F equals minus k times the vector delta x.",
+      "caption": "(a) The spring exerts no force at its equilibrium position. The spring exerts a force in the opposite direction to (b) an extension or stretch, and (c) a compression."
+    },
+    "CNX_UPhysics_07_01_Sum-Area": {
+      "source": "media/CNX_UPhysics_07_01_Sum-Area.jpg",
+      "sourceSha256": "ba776980fd7f04f85dfc6691633d57f5be91069edcc4750ee78eba2679eb35a8",
+      "module": "m58719",
+      "kind": "photo",
+      "width": 400,
+      "height": 253,
+      "variants": [
+        {
+          "width": 400,
+          "height": 253,
+          "file": "CNX_UPhysics_07_01_Sum-Area-400.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A graph of a generic function f of x is shown. The area within a narrow vertical strip of width dx and extending from the x axis up to the function f (x) is highlighted. The area f(x) curve and the x axis from x = x sub 1 to x = x sub 2 is shaded. The shaded area is the sum of the strip areas.",
+      "caption": "A curve of f(x) versus x showing the area of an infinitesimal strip, f(x)dx , and the sum of such areas, which is the integral of f(x) from x 1 to x 2 ."
+    },
+    "CNX_UPhysics_07_01_VarForce": {
+      "source": "media/CNX_UPhysics_07_01_VarForce.jpg",
+      "sourceSha256": "aa28401f6eacb63e1f06adf481440be158ecd09366fc4f9b95497f80a89e77eb",
+      "module": "m58719",
+      "kind": "photo",
+      "width": 274,
+      "height": 195,
+      "variants": [
+        {
+          "width": 274,
+          "height": 195,
+          "file": "CNX_UPhysics_07_01_VarForce-274.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A graph of y in meters versus x in meters is shown. A parabolic path labeled as y of x starts at 0, 0 and curves up and to the right. The point (2, 2) is on the parabola. Vector F of x, y is shown at a point between the origin and coordinate 2, 2. Vector F points to the right and up, at some angle to the curve y of x.",
+      "caption": "The parabolic path of a particle acted on by a given force."
+    },
+    "CNX_UPhysics_07_01_Work": {
+      "source": "media/CNX_UPhysics_07_01_Work.jpg",
+      "sourceSha256": "c9859d8c64d124dc8ed47f95534021c912748aacca6bf14390b87e8a50593f2f",
+      "module": "m58719",
+      "kind": "photo",
+      "width": 236,
+      "height": 157,
+      "variants": [
+        {
+          "width": 236,
+          "height": 157,
+          "file": "CNX_UPhysics_07_01_Work-236.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A curved path connecting two points, A and B, is shown. The vector d r is a small displacement tangent to the path. The force F is a vector at the location of the displacement d r, at an angle theta to d r.",
+      "caption": "Vectors used to define work. The force acting on a particle and its infinitesimal displacement are shown at one point along the path between A and B . The infinitesimal work is the dot product of these two vectors; the total work is the integral of the dot product along the path."
+    },
+    "CNX_UPhysics_07_02_Train": {
+      "source": "media/CNX_UPhysics_07_02_Train.jpg",
+      "sourceSha256": "fd1603c62a7990c32cbd5e490bba80820ef099135c0c326fffdbee120ba15806",
+      "module": "m58308",
+      "kind": "photo",
+      "width": 895,
+      "height": 171,
+      "variants": [
+        {
+          "width": 800,
+          "height": 153,
+          "file": "CNX_UPhysics_07_02_Train-800.webp"
+        },
+        {
+          "width": 895,
+          "height": 171,
+          "file": "CNX_UPhysics_07_02_Train-895.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two illustrations of a person walking in a train car. In figure a, the person is moving to the right with velocity vector v sub P C and the train is moving to the right with velocity vector v sub C T. In figure b, the person is moving to the left with velocity vector v sub P C and the train is moving to the right with velocity vector v sub C T.",
+      "caption": "The possible motions of a person walking in a train are (a) toward the front of the car and (b) toward the back of the car."
+    },
+    "CNX_UPhysics_07_03_BlockPath_img": {
+      "source": "media/CNX_UPhysics_07_03_BlockPath_img.jpg",
+      "sourceSha256": "b577468fb75c9df705f177230eb2ab876c2fad76008d773b5d0e29b938f4c433",
+      "module": "m58309",
+      "kind": "photo",
+      "width": 382,
+      "height": 162,
+      "variants": [
+        {
+          "width": 382,
+          "height": 162,
+          "file": "CNX_UPhysics_07_03_BlockPath_img-382.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A block slides down an irregularly curved path. The block starts near the top of the path at an elevation of 2.0 meters. At the bottom of the path it is moving horizontally at 4.0 meters per second.",
+      "caption": ""
+    },
+    "CNX_UPhysics_07_03_BlockSlide_img": {
+      "source": "media/CNX_UPhysics_07_03_BlockSlide_img.jpg",
+      "sourceSha256": "632831b60036b4d45de3638d4b5a7c157d477cda3ede4da699da608f3f8b66d8",
+      "module": "m58309",
+      "kind": "photo",
+      "width": 389,
+      "height": 170,
+      "variants": [
+        {
+          "width": 389,
+          "height": 170,
+          "file": "CNX_UPhysics_07_03_BlockSlide_img-389.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A block slides along a track that curves down and then levels off and becomes horizontal. Point A is near the top of the track, 4.0 meters above the horizontal part of the track. Points B and C are on the horizontal section and are separated by 10 meters. The Block starts at point A.",
+      "caption": ""
+    },
+    "CNX_UPhysics_07_03_Ex2": {
+      "source": "media/CNX_UPhysics_07_03_Ex2.jpg",
+      "sourceSha256": "be093536b9087ac149d126872427bf8601fb46e2dafd2b8ad899da31f90267ae",
+      "module": "m58309",
+      "kind": "photo",
+      "width": 745,
+      "height": 190,
+      "variants": [
+        {
+          "width": 745,
+          "height": 190,
+          "file": "CNX_UPhysics_07_03_Ex2-745.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "In figure a, a bullet is moving horizontally at a speed of 335 meters per second toward a set of 8 boards, arranged in a horizontal stack. In figure b, the bullet has passed through the stack of boards and has stopped at the far end of the last board. The stopping distance is indicated as the width of the stack of boards.",
+      "caption": "The boards exert a force to stop the bullet. As a result, the boards do work and the bullet loses kinetic energy."
+    },
+    "CNX_UPhysics_07_03_HorsePull": {
+      "source": "media/CNX_UPhysics_07_03_HorsePull.jpg",
+      "sourceSha256": "426397be7b380e22f832642b6f1dee4e1074735327587c5ec00ace58aa57b7e7",
+      "module": "m58309",
+      "kind": "photo",
+      "width": 619,
+      "height": 417,
+      "variants": [
+        {
+          "width": 619,
+          "height": 417,
+          "file": "CNX_UPhysics_07_03_HorsePull-619.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of horses pulling a loaded cart at a fair.",
+      "caption": "Horse pulls are common events at state fairs. The work done by the horses pulling on the load results in a change in kinetic energy of the load, ultimately going faster. (credit: modification of work by “Jassen”/ Flickr)"
+    },
+    "CNX_UPhysics_07_03_Loop": {
+      "source": "media/CNX_UPhysics_07_03_Loop.jpg",
+      "sourceSha256": "254a59b545b30c26cbaa8177d12b1a94823fe3c29d3f971cacd6aaf50505badf",
+      "module": "m58309",
+      "kind": "photo",
+      "width": 480,
+      "height": 244,
+      "variants": [
+        {
+          "width": 480,
+          "height": 244,
+          "file": "CNX_UPhysics_07_03_Loop-480.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A track descends to the ground, forms a circular loop of radius R, then continues horizontally at ground level. Point 1 is before the loop, near the start of the track at elevation y sub 1 above the ground. Point 2 is at the top of the loop, at elevation y sub 2 = 2 R. At point 2, there are 2 forces, N and m g. Both forces point vertically down.",
+      "caption": "A frictionless track for a toy car has a loop-the-loop in it. How high must the car start so that it can go around the loop without falling off?"
+    },
+    "CNX_UPhysics_07_03_Mower_img": {
+      "source": "media/CNX_UPhysics_07_03_Mower_img.jpg",
+      "sourceSha256": "aa35fb64b57808339f1c994ed681f9cd5cac5c1ad3acf75eae02d17588938937",
+      "module": "m58309",
+      "kind": "photo",
+      "width": 487,
+      "height": 276,
+      "variants": [
+        {
+          "width": 487,
+          "height": 276,
+          "file": "CNX_UPhysics_07_03_Mower_img-487.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A person pushing a lawn mower with a force F. Force is represented by a vector parallel to the mower handle, making an angle theta below the horizontal. The distance moved by the mower is represented by horizontal vector d. The horizontal component of vector F along vector d is F cosine theta. Work done by the person, W, is equal to F d cosine theta.",
+      "caption": ""
+    },
+    "CNX_UPhysics_07_04_ChProb_img": {
+      "source": "media/CNX_UPhysics_07_04_ChProb_img.jpg",
+      "sourceSha256": "ba33911164873932dffa9fd699c5a56e3f46f05efca45f609f8458d8909e19d3",
+      "module": "m58310",
+      "kind": "photo",
+      "width": 369,
+      "height": 207,
+      "variants": [
+        {
+          "width": 369,
+          "height": 207,
+          "file": "CNX_UPhysics_07_04_ChProb_img-369.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This graph shows the function F(x) in Newtons as a function of x in meters. F(x) is constant at 1.0 N from x = 0 to x=1.0 m. It rises linearly to 5.0 N at x = 2.0 m then decreases linearly to 1.0 N at x = 4.0 m where it then drops instantly to 0 Newtons. F(x) then decreases linearly from 0 N at 4.0 m to -4.0 N at x=6.0 m.",
+      "caption": ""
+    },
+    "CNX_UPhysics_07_04_Ex2": {
+      "source": "media/CNX_UPhysics_07_04_Ex2.jpg",
+      "sourceSha256": "1c9a1bc3e78c903b688da85e418fb18427bf0d31dddbe40afdc3d11f4ba6705d",
+      "module": "m58310",
+      "kind": "photo",
+      "width": 638,
+      "height": 169,
+      "variants": [
+        {
+          "width": 638,
+          "height": 169,
+          "file": "CNX_UPhysics_07_04_Ex2-638.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An automobile is shown moving up along a 15 percent grade at a speed of v = 90 kilometers per hour. The car has mass m = 1200 kilograms.",
+      "caption": "We want to calculate the power needed to move a car up a hill at constant speed."
+    },
+    "CNX_UPhysics_07_04_Pullup": {
+      "source": "media/CNX_UPhysics_07_04_Pullup.jpg",
+      "sourceSha256": "2c1f15e3f79c72fe356d2ea940d46d7aa7f79cc4d6981736917ba2e6419344d0",
+      "module": "m58310",
+      "kind": "photo",
+      "width": 401,
+      "height": 394,
+      "variants": [
+        {
+          "width": 401,
+          "height": 394,
+          "file": "CNX_UPhysics_07_04_Pullup-401.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure is an illustration of a person doing a pull up. The person moves a vertical distance of Delta y during the pull up. A downward force of m times vector g is shown acting on the person both at the top and bottom positions of the pull up.",
+      "caption": "What is the power expended in doing ten pull-ups in ten seconds?"
+    },
+    "CNX_UPhysics_07_AP_P1_img": {
+      "source": "media/CNX_UPhysics_07_AP_P1_img.jpg",
+      "sourceSha256": "f4873a61df44d7c4c95c7b081b383f6031581c45151aad5a520bc0ecbf386a6f",
+      "module": "m58310",
+      "kind": "photo",
+      "width": 465,
+      "height": 277,
+      "variants": [
+        {
+          "width": 465,
+          "height": 277,
+          "file": "CNX_UPhysics_07_AP_P1_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure is an illustration of cart being pulled with a force F applied up and to the right at an angle of theta above the horizontal. The displacement is horizontally to the right. The force F sub w acts vertically downward at the center of the cart. Force F sub N 1 acts vertically upward on the rear wheel. Force F sub r 1 acts to horizontally the left on the rear wheel. Force F sub N 2 acts vertically upward on the front wheel. Force F sub r 2 acts horizontally to the left on the front wheel.",
+      "caption": ""
+    },
+    "CNX_UPhysics_07_AP_P7_img": {
+      "source": "media/CNX_UPhysics_07_AP_P7_img.jpg",
+      "sourceSha256": "31ffd3329ebbe067fe282b616087b466523099434eb81fec8ba76165d8e30989",
+      "module": "m58310",
+      "kind": "photo",
+      "width": 409,
+      "height": 324,
+      "variants": [
+        {
+          "width": 409,
+          "height": 324,
+          "file": "CNX_UPhysics_07_AP_P7_img-409.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure shows the three dimensional 30 meter by 10 meter by 10 meter box defined by the paths described in the problem. The starting point A is at the bottom front left corner. Point B is 30 meters to the right of A. Point C is 10 meters behind point B. Point D is 10 meters above point C. Point E is directly above point B and in front of point D. Point F is directly above point A and to the left of point E. Two paths, both starting at A and ending at E, are indicated by arrows. One path starts at A, goes right to B, back to C, up the elevator to D, and forward to E. The other path starts at A, goes up the elevator to F, then to the right to E.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_00_CO": {
+      "source": "media/CNX_UPhysics_08_00_CO.jpg",
+      "sourceSha256": "ad62efb527fad2442f9202bc5663ee621c41e888d99955e23ae5605f10ac4d39",
+      "module": "m58311",
+      "kind": "photo",
+      "width": 975,
+      "height": 450,
+      "variants": [
+        {
+          "width": 800,
+          "height": 369,
+          "file": "CNX_UPhysics_08_00_CO-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 450,
+          "file": "CNX_UPhysics_08_00_CO-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of a ball machine, consisting of a complex set of tracks.",
+      "caption": "Shown here is part of a Ball Machine sculpture by George Rhoads. A ball in this contraption is lifted, rolls, falls, bounces, and collides with various objects, but throughout its travels, its kinetic energy changes in definite, predictable amounts, which depend on its position and the objects with which it interacts. (credit: modification of work by Roland Tanglao)"
+    },
+    "CNX_UPhysics_08_01_Bungee": {
+      "source": "media/CNX_UPhysics_08_01_Bungee.jpg",
+      "sourceSha256": "e414e5b5351f786338eb36077525f8ae0bd285b9f09eeb8a29140800e758e334",
+      "module": "m58312",
+      "kind": "photo",
+      "width": 731,
+      "height": 531,
+      "variants": [
+        {
+          "width": 731,
+          "height": 531,
+          "file": "CNX_UPhysics_08_01_Bungee-731.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of a bungee jumper.",
+      "caption": "A bungee jumper transforms gravitational potential energy at the start of the jump into elastic potential energy at the bottom of the jump."
+    },
+    "CNX_UPhysics_08_01_GrBlueHill": {
+      "source": "media/CNX_UPhysics_08_01_GrBlueHill.jpg",
+      "sourceSha256": "038e063a52156edd27bc8d2c3f0d44f0007dfbf765c2602ca2b385d04ab9b62d",
+      "module": "m58312",
+      "kind": "photo",
+      "width": 896,
+      "height": 194,
+      "variants": [
+        {
+          "width": 800,
+          "height": 173,
+          "file": "CNX_UPhysics_08_01_GrBlueHill-800.webp"
+        },
+        {
+          "width": 896,
+          "height": 194,
+          "file": "CNX_UPhysics_08_01_GrBlueHill-896.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Sketch of the profile of Great Blue Hill, Milton, MA. The summit is 195 meters above sea level. The base of the hill is 147 meters below the summit.",
+      "caption": "Sketch of the profile of Great Blue Hill, Milton, MA. The altitudes of the three levels are indicated."
+    },
+    "CNX_UPhysics_08_01_VertM-S_new": {
+      "source": "media/CNX_UPhysics_08_01_VertM-S_new.jpg",
+      "sourceSha256": "f1a0114d1b572dbd914d8ac118ad209b10e9ced9c28cd873e47d16a547817771",
+      "module": "m58312",
+      "kind": "photo",
+      "width": 223,
+      "height": 277,
+      "variants": [
+        {
+          "width": 223,
+          "height": 277,
+          "file": "CNX_UPhysics_08_01_VertM-S_new-223.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A vertical mass spring system is illustrated. The upper end of the spring is attached to the ceiling. A block of mass m is attached to the lower end. The spring is drawn at two positions. On the left, the mass is in the equilibrium position. To the right of this, the spring is drawn with the mass pulled down a distance y sub pull. This position of the mass is labeled as h equal to zero. A graph of y as a function of X is shown to the rightly the illustrations, with y equals zero aligned with the equilibrium position in the illustrations. The plot is sinusoidal, with the minimum y at x=0 and even with the lower mass position in the illustrations.",
+      "caption": "A vertical mass-spring system, with the positive y -axis pointing upward. The mass is initially at an unstretched spring length, point A. Then it is released, expanding past point B to point C, where it comes to a stop."
+    },
+    "CNX_UPhysics_08_01_football": {
+      "source": "media/CNX_UPhysics_08_01_football.jpg",
+      "sourceSha256": "8d5b5f2350966eb09b752712d31a394f65c5b056f7e80fbd9d1ca3d841df6f0e",
+      "module": "m58312",
+      "kind": "photo",
+      "width": 942,
+      "height": 378,
+      "variants": [
+        {
+          "width": 800,
+          "height": 321,
+          "file": "CNX_UPhysics_08_01_football-800.webp"
+        },
+        {
+          "width": 942,
+          "height": 378,
+          "file": "CNX_UPhysics_08_01_football-942.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of a football’s trajectory and energy. The kicker kicks the ball, doing work on it and giving it maximum kinetic energy. The potential energy is minimum. This is point one. On the way up, at point two, the kinetic energy of the ball decreases and its potential energy decreases. At the highest point, point three, the kinetic energy of the ball is at its minimum and its potential energy is maximum. As the ball descends, point four, the kinetic energy increases and the potential energy decreases. The receiver catches the ball at the same height above the ground as it was kicked, at point five. The kinetic energy equals maximum, potential energy is minimum.",
+      "caption": "As a football starts its descent toward the wide receiver, gravitational potential energy is converted back into kinetic energy."
+    },
+    "CNX_UPhysics_08_02_Grinding": {
+      "source": "media/CNX_UPhysics_08_02_Grinding.jpg",
+      "sourceSha256": "83eac8ed406d17b392094108c2870dff39d100cb7c4ad076ad500fa225879a66",
+      "module": "m58313",
+      "kind": "photo",
+      "width": 488,
+      "height": 334,
+      "variants": [
+        {
+          "width": 488,
+          "height": 334,
+          "file": "CNX_UPhysics_08_02_Grinding-488.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of a grinding wheel being used.",
+      "caption": "A grinding wheel applies a non-conservative force, because the work done depends on how many rotations the wheel makes, so it is path-dependent. (credit: modification of work by Grantez Stephens, U.S. Navy)"
+    },
+    "CNX_UPhysics_08_02_P10_img": {
+      "source": "media/CNX_UPhysics_08_02_P10_img.jpg",
+      "sourceSha256": "fe60efa9fba280a1bba04da998c943de818d42a364492a59cbfa62fe368e3a11",
+      "module": "m58313",
+      "kind": "photo",
+      "width": 467,
+      "height": 160,
+      "variants": [
+        {
+          "width": 467,
+          "height": 160,
+          "file": "CNX_UPhysics_08_02_P10_img-467.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A drawing of a crate on rollers being pushed across the floor of a freight car. The crate has mass m,it is being pushed to the right with a force F, and the car has a velocity v sub zero to the right.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_02_P11_img": {
+      "source": "media/CNX_UPhysics_08_02_P11_img.jpg",
+      "sourceSha256": "1fc2a5f88b9a1502319cb796b4c2a5b151394943e6d6ae3bc993faab3223c10f",
+      "module": "m58314",
+      "kind": "photo",
+      "width": 467,
+      "height": 156,
+      "variants": [
+        {
+          "width": 467,
+          "height": 156,
+          "file": "CNX_UPhysics_08_02_P11_img-467.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure is a drawing of a skier who has gone up a slope that is 8.0 meters long. The vertical distance between the top of the slope and its bottom is 1.8 meters.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_02_P9_img": {
+      "source": "media/CNX_UPhysics_08_02_P9_img.jpg",
+      "sourceSha256": "58ec01f5fb7d4a380cae4c00dfb438a4fd809ce654c2f7a6e807c6944bf36c91",
+      "module": "m58661",
+      "kind": "photo",
+      "width": 465,
+      "height": 153,
+      "variants": [
+        {
+          "width": 465,
+          "height": 153,
+          "file": "CNX_UPhysics_08_02_P9_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A skier is shown on level ground. In front of him, the ground slopes up at an angle of 35 degrees above the horizontal, then becomes level again. The vertical rise is 2.5 meters. The skier has initial horizontal, forward velocity v sub i and initial kinetic energy K sub i. The velocity a the top of the rise is v sub f, whose value is unknown.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_03_EnergyBars": {
+      "source": "media/CNX_UPhysics_08_03_EnergyBars.jpg",
+      "sourceSha256": "accf67ba6afea46d615a576f0e1e53da827ece9224b7facb04402864147a86cd",
+      "module": "m58314",
+      "kind": "photo",
+      "width": 817,
+      "height": 281,
+      "variants": [
+        {
+          "width": 800,
+          "height": 275,
+          "file": "CNX_UPhysics_08_03_EnergyBars-800.webp"
+        },
+        {
+          "width": 817,
+          "height": 281,
+          "file": "CNX_UPhysics_08_03_EnergyBars-817.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Bar graphs representing the total energy (E), potential energy (U), and kinetic energy (K) of the particle in different positions are shown. In figure (a), the total energy of the system equals the potential energy and the kinetic energy is zero. In figure (b), the kinetic and potential energies are equal, and the kinetic energy plus potential energy bar graphs equal the total energy. In figure (c) the kinetic energy bar graph is equal to the total energy of the system and the potential energy is zero. The total energy bar is the same height in all three graphs.",
+      "caption": "Bar graphs representing the total energy ( E ), potential energy ( U ), and kinetic energy ( K ) of the particle in different positions. (a) The total energy of the system equals the potential energy and the kinetic energy is zero, which is found at the highest point the particle reaches. (b) The particle is midway between the highest and lowest point, so the kinetic energy plus potential energy bar graphs equal the total energy. (c) The particle is at the lowest point of the swing, so the kinetic energy bar graph is the highest and equal to the total energy of the system."
+    },
+    "CNX_UPhysics_08_03_Helicopter": {
+      "source": "media/CNX_UPhysics_08_03_Helicopter.jpg",
+      "sourceSha256": "9a895f04c3efdc84c048b87737290ea16d46e0c485eda14f572e7ec4c17f2881",
+      "module": "m58314",
+      "kind": "photo",
+      "width": 686,
+      "height": 546,
+      "variants": [
+        {
+          "width": 686,
+          "height": 546,
+          "file": "CNX_UPhysics_08_03_Helicopter-686.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of a helicopter and a panel an unspecified distance below it, where terminal velocity is reached. The panel begins its fall from the helicopter. Bar graphs are shown for the panel at the start of its fall and once it has reached terminal velocity. At the start, the potential energy U is equal to the total energy E, and the kinetic energy is zero. Once the panel reaches terminal velocity, the kinetic energy is no longer zero, the potential energy has decreased, and the total energy is still the sum of the kinetic plus potential energies, but this total has also decreased.",
+      "caption": "A helicopter loses a panel that falls until it reaches terminal velocity of 45 m/s. How much did air resistance contribute to the dissipation of energy in this problem?"
+    },
+    "CNX_UPhysics_08_03_P13_img": {
+      "source": "media/CNX_UPhysics_08_03_P13_img.jpg",
+      "sourceSha256": "5b97c693a7c003104affdd877db2f57e2b1d94f4aea4e0ce5266fbfd98df0ac0",
+      "module": "m58661",
+      "kind": "photo",
+      "width": 379,
+      "height": 219,
+      "variants": [
+        {
+          "width": 379,
+          "height": 219,
+          "file": "CNX_UPhysics_08_03_P13_img-379.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A block, labeled as block 1, is suspended by a string that goes up, over a pulley, bends 90 degrees to the left, and connects to another block, labeled as block 2. Block 2 is sliding to the right on a horizontal surface. Block 1 is not in contact with any surface and is moving downward.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_03_P14_img": {
+      "source": "media/CNX_UPhysics_08_03_P14_img.jpg",
+      "sourceSha256": "6adac2bc269ac6bccb4979e81b598b75612f2174ee1b1597e02c19e5edd313c4",
+      "module": "m58661",
+      "kind": "photo",
+      "width": 383,
+      "height": 413,
+      "variants": [
+        {
+          "width": 383,
+          "height": 413,
+          "file": "CNX_UPhysics_08_03_P14_img-383.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A sphere of radius R is shown. A block is shown at two locations on the surface of the sphere and moving clockwise. It is shown at the top, and at an angle of theta measured clockwise from the vertical.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_03_P16_img": {
+      "source": "media/CNX_UPhysics_08_03_P16_img.jpg",
+      "sourceSha256": "ba0780422a182cd4faefb9aac5a1fab449a5eece707d6ea096b514fb3f3bb1f8",
+      "module": "m58661",
+      "kind": "photo",
+      "width": 460,
+      "height": 177,
+      "variants": [
+        {
+          "width": 460,
+          "height": 177,
+          "file": "CNX_UPhysics_08_03_P16_img-460.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A block is shown at the top of a downward sloping ramp. The ramp makes an angle of 30 degrees with the horizontal. The block is a vertical distance of 2.0 meters above the ground. To the right of the ramp, on the horizontal ground, is a horizontal spring. The far end of the spring is attached to a wall.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_03_P17_img": {
+      "source": "media/CNX_UPhysics_08_03_P17_img.jpg",
+      "sourceSha256": "f838797c1e8e7a6042feb187b864169fcb26e047038fed8975ad8249ad94e7ca",
+      "module": "m58661",
+      "kind": "photo",
+      "width": 385,
+      "height": 227,
+      "variants": [
+        {
+          "width": 385,
+          "height": 227,
+          "file": "CNX_UPhysics_08_03_P17_img-385.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A small ball is shown attached to a string of length a. A small peg is located a distance h below the point where the string is supported. The ball is released when the string is horizontal and swings in a circular arc.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_03_P18_img": {
+      "source": "media/CNX_UPhysics_08_03_P18_img.jpg",
+      "sourceSha256": "98b526a2326f4ba3f29db3e8a9455a2ec4c9bf9c08af0b42e21b175dc719f0d1",
+      "module": "m58661",
+      "kind": "photo",
+      "width": 456,
+      "height": 265,
+      "variants": [
+        {
+          "width": 456,
+          "height": 265,
+          "file": "CNX_UPhysics_08_03_P18_img-456.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A block is shown at rest at the top of a ramp, a vertical distance h above a horizontal platform. The platform is a distance H above the floor. The block is shows to be moving horizontally to the right with speed v on the platform and to land on the floor a horizontal distance D from where it drops off the platform.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_03_P19_img": {
+      "source": "media/CNX_UPhysics_08_03_P19_img.jpg",
+      "sourceSha256": "c28704795ea8ee79f70266699b549977c54e17a7c1e6fa94d1d8fa0cec1de75f",
+      "module": "m58661",
+      "kind": "photo",
+      "width": 458,
+      "height": 163,
+      "variants": [
+        {
+          "width": 458,
+          "height": 163,
+          "file": "CNX_UPhysics_08_03_P19_img-458.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A block of mass m is shown at the top of a downward sloping ramp. The block is a vertical distance h above the ground and is at rest (v=0.) To the right of the ramp, on the horizontal ground, is a mass M attached to a horizontal spring. The far end of the spring is attached to a wall.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_03_P21_img": {
+      "source": "media/CNX_UPhysics_08_03_P21_img.jpg",
+      "sourceSha256": "2e689263b7ed89a18366a4bc25fffcbb933f3b441f74c1fb7a34fb72f80f68db",
+      "module": "m58661",
+      "kind": "photo",
+      "width": 460,
+      "height": 204,
+      "variants": [
+        {
+          "width": 460,
+          "height": 204,
+          "file": "CNX_UPhysics_08_03_P21_img-460.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure shows a ramp that is at an angle of 30 degrees to the horizontal. A spring lies on the ramp, near its bottom. The lower end of the spring is attached to the ramp. The upper end of the spring is attached to a block. The block rests on the surface of the ramp.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_03_P25_img": {
+      "source": "media/CNX_UPhysics_08_03_P25_img.jpg",
+      "sourceSha256": "6f4b2adf0cb64014fd05b1a6c967e2a60bfd8f078e07d64d2746b9a641161d0c",
+      "module": "m58661",
+      "kind": "photo",
+      "width": 402,
+      "height": 223,
+      "variants": [
+        {
+          "width": 402,
+          "height": 223,
+          "file": "CNX_UPhysics_08_03_P25_img-402.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A block, labeled as m sub1, is on an upward sloping ramp that makes an angle theta to the horizontal. The mass is connected to a string that goes up and over a pulley at the top of the ramp, then straight down and connects to another block, labeled as m sub 2. Block m sub 2 is not in contact with any surface.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_03_P30_img": {
+      "source": "media/CNX_UPhysics_08_03_P30_img.jpg",
+      "sourceSha256": "7def21b424c0812d5c7dcf61509c294b320949c11972e13bf5f32fb50fa1fe0e",
+      "module": "m58661",
+      "kind": "photo",
+      "width": 467,
+      "height": 377,
+      "variants": [
+        {
+          "width": 467,
+          "height": 377,
+          "file": "CNX_UPhysics_08_03_P30_img-467.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A roller coaster track with three hills is shown. The first hill is the tallest at 50 meters above the ground, the second is the smallest, and the third hill is of intermediate height at 40 meters above the ground. The car starts with v = 0 at the top of the first hill. Point A is the low point between the second and third hill, 20 meters above the ground. Point B is at the top of the third hill, 40 meters above the ground. Point C is at the ground near the end of the track.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_03_P8_img": {
+      "source": "media/CNX_UPhysics_08_03_P8_img.jpg",
+      "sourceSha256": "999b24559f60026890b83dea57a206ea3d503049860577450b8c04693cdee773",
+      "module": "m58314",
+      "kind": "photo",
+      "width": 379,
+      "height": 217,
+      "variants": [
+        {
+          "width": 379,
+          "height": 217,
+          "file": "CNX_UPhysics_08_03_P8_img-379.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A track has a loop of radius R. The top of the track is a vertical distance four R above the bottom of the loop. A block is shown sliding on the track. Position A is at the top of the track. Position B is half way up the loop.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_03_P9_img": {
+      "source": "media/CNX_UPhysics_08_03_P9_img.jpg",
+      "sourceSha256": "218ccb3bf1d817a872b1e34507851fcf3e09623bfee3f801bcc03d95c8306fb0",
+      "module": "m58314",
+      "kind": "photo",
+      "width": 353,
+      "height": 328,
+      "variants": [
+        {
+          "width": 353,
+          "height": 328,
+          "file": "CNX_UPhysics_08_03_P9_img-353.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three drawings of a gun, aimed directly upward, are shown. On the left, the spring is compressed an unknown distance d. The projectile is resting on the top of the spring. In the middle drawing, the spring is expanded. The projectile is still at the top of the spring but now moving upward with velocity v. On the right, the spring is expanded. The projectile is 5.0 meters above the top of the spring. It has zero velocity.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_03_Q2_img": {
+      "source": "media/CNX_UPhysics_08_03_Q2_img.jpg",
+      "sourceSha256": "3752274bb1b67c2d4737d2e98e02b95c40290320a0b43b9f39bd6ae950ce9050",
+      "module": "m58314",
+      "kind": "photo",
+      "width": 469,
+      "height": 260,
+      "variants": [
+        {
+          "width": 469,
+          "height": 260,
+          "file": "CNX_UPhysics_08_03_Q2_img-469.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A car coasts down a hill up over a small crest, then down hill. At the bottom of the hill, it stops for gasoline.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_03_Q5_img": {
+      "source": "media/CNX_UPhysics_08_03_Q5_img.jpg",
+      "sourceSha256": "9a1423cfd42348c34f5cf27ef95b2b118282ad08f3124fbbf67fee03ef98abdf",
+      "module": "m58314",
+      "kind": "photo",
+      "width": 465,
+      "height": 190,
+      "variants": [
+        {
+          "width": 465,
+          "height": 190,
+          "file": "CNX_UPhysics_08_03_Q5_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure is a drawing of a man pulling a bowling ball that is suspended from the ceiling by a rope away from its equilibrium position and holding it adjacent to his nose. In a second picture, the ball swings directly away from him.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_03_SimpPend": {
+      "source": "media/CNX_UPhysics_08_03_SimpPend.jpg",
+      "sourceSha256": "ebd700d13e92aa06ee5fdfeccb917dc637049353e9411e9ffd0495ebb38b46d5",
+      "module": "m58314",
+      "kind": "photo",
+      "width": 348,
+      "height": 300,
+      "variants": [
+        {
+          "width": 348,
+          "height": 300,
+          "file": "CNX_UPhysics_08_03_SimpPend-348.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure is an illustration of a pendulum consisting of a ball hanging from a string. The string is one meter long, and the ball has mass m. It is shown at the position where the string makes an angle of thirty degrees to the vertical. At this location, the ball is a height h above its minimum height. The circular arc of the ball’s trajectory is indicated by a dashed curve.",
+      "caption": "A particle hung from a string constitutes a simple pendulum. It is shown when released from rest, along with some distances used in analyzing the motion."
+    },
+    "CNX_UPhysics_08_04_P5_img": {
+      "source": "media/CNX_UPhysics_08_04_P5_img.jpg",
+      "sourceSha256": "35b65e3f81e66e794591f53abe566323a32757f97ca7e1e568cccc3c28901339",
+      "module": "m58315",
+      "kind": "photo",
+      "width": 465,
+      "height": 208,
+      "variants": [
+        {
+          "width": 465,
+          "height": 208,
+          "file": "CNX_UPhysics_08_04_P5_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A graph of F of x, measured in Newtons, as a function of x, measured in meters. The horizontal scale runs from 0 to 8.0, and the vertical scale from-10.0 top 10.0. The function is constant at -5.0 N for x less than 3.0 meters. It increases linearly to 5.0 N at 5.0 meters, then remains constant at 5.0 for x larger than 5.0 m.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_04_P6_img": {
+      "source": "media/CNX_UPhysics_08_04_P6_img.jpg",
+      "sourceSha256": "eb222a2400edbbc48f0c56c3eb734ed0399f1321be1bbc25ddcf989e50c51537",
+      "module": "m58315",
+      "kind": "photo",
+      "width": 467,
+      "height": 288,
+      "variants": [
+        {
+          "width": 467,
+          "height": 288,
+          "file": "CNX_UPhysics_08_04_P6_img-467.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The energy I of x in Joules is plotted as a function of x in meters. The horizontal scale runs from less thqan zero to over 20 meters, but is labeled only from 0 to 20. The vertical scale runs from –12.0 to 12 Joules. U of x is a cponstant 4.0 Joules for all x less than 4.0 meters. It rises linearly to 12.0 Joules at 6.0 meters, then decreases linearly to –12.0 Joules at 10.0 meters. It remains –12.0 Joules from 10.0 to 14.0 meters, then rises to 12.0 Joules at 18 meters. It remains at 12.0 joules for all x larger than 18 meters.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_04_P7_img": {
+      "source": "media/CNX_UPhysics_08_04_P7_img.jpg",
+      "sourceSha256": "5d4f14fe1dd6cffc1eab275bb8d42ff99db53973df3ff1accc59cd1ae268f270",
+      "module": "m58315",
+      "kind": "photo",
+      "width": 465,
+      "height": 285,
+      "variants": [
+        {
+          "width": 465,
+          "height": 285,
+          "file": "CNX_UPhysics_08_04_P7_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The potential energy function U of x equal to k x squared over two plus A e to the alpha x squared is plotted as a function of x, with k=0.02, A=1, and alpha equal to one. The horizontal scale runs from –25 to 25 and the vertical scale runs from 0 to 4.5. The function is an upward opening parabola with a small Gaussian upward bump at the center. For the parameters chosen in this plot, the bump has a maximum value of one.",
+      "caption": ""
+    },
+    "CNX_UPhysics_08_04_PE2blWell": {
+      "source": "media/CNX_UPhysics_08_04_PE2blWell.jpg",
+      "sourceSha256": "54f830fa9018f8a0b96ed7d893d1637e54f319041d76c2a15a5ec79bcd2d682c",
+      "module": "m58315",
+      "kind": "photo",
+      "width": 712,
+      "height": 521,
+      "variants": [
+        {
+          "width": 712,
+          "height": 521,
+          "file": "CNX_UPhysics_08_04_PE2blWell-712.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The potential energy graph U in units of Joules as a function of x in units of meters for a one-dimensional, quartic and quadratic potential energy, is shown with various quantities indicated. The horizontal scale runs from –1.2 to 1.2, labeled at 0.5 m intervals and with grid lines every 0.1 m. The vertical scale runs from –0.55 to +0.55, labeled at 0.1 J intervals with grid lines every 0.05 J. The function U of x equals 2 times the quantity x to the fourth minus x squared. This function goes to infinity at plus and minus infinite x, is zero at x equal to zero and has a minimum value of –0.5 J at x approximately equal to –0.7 m and +0.7 m. The minimum at positive x is labeled as point Q and the minimum at negative x is labeled as point minus Q. The U of x graph crosses U=0, the x axis, in two locations, at x=-1 and x=+1. The total energy E is equal to –0.25 J and is shown as a horizontal line at that value. It intersects the U of x graph at four locations, described from left to right. The leftmost point is at an x value between –0.95 and –0.9 and is labeled as point minus R. The next location at which U=-0.25 is at an x value between –0.4 and –0.35 and is labeled as point minus P. The next location at which U=-0.25 is at an x value between 0.35 and 0.4 and is labeled as point P. The rightmost location at which U=-0.25 is at an x value between 0.9 and 0.95 and is labeled as point R.",
+      "caption": "The potential energy graph for a one-dimensional, quartic and quadratic potential energy, with various quantities indicated."
+    },
+    "CNX_UPhysics_08_04_PEgrav": {
+      "source": "media/CNX_UPhysics_08_04_PEgrav.jpg",
+      "sourceSha256": "64da23484888b97d6087ad5ade43817895e1e4af78f96bd1f8c4442ae3844a37",
+      "module": "m58315",
+      "kind": "photo",
+      "width": 522,
+      "height": 303,
+      "variants": [
+        {
+          "width": 522,
+          "height": 303,
+          "file": "CNX_UPhysics_08_04_PEgrav-522.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The energy, in units of Joules, is plotted as a function of height above the ground in meters. The graph of potential energy U is a straight red line through the origin, where y sub zero equals zero. The equation of the line is given as U of y equals m g y. The graph of the total energy E which is equal to K plus U is a constant, which appears as a black horizontal line. The height above the ground where the E and U graphs intersect is y sub max. The energy between the red U line and the horizontal axis us U sub A. The energy between the red U of y line and the black E line is K sub A.",
+      "caption": "The potential energy graph for an object in vertical free fall, with various quantities indicated."
+    },
+    "CNX_UPhysics_08_04_PEspring": {
+      "source": "media/CNX_UPhysics_08_04_PEspring.jpg",
+      "sourceSha256": "cdb464ebcc31783a2f2270b008ee94f414f5a0eecc82d3a014a1f10b12578018",
+      "module": "m58315",
+      "kind": "photo",
+      "width": 894,
+      "height": 364,
+      "variants": [
+        {
+          "width": 800,
+          "height": 326,
+          "file": "CNX_UPhysics_08_04_PEspring-800.webp"
+        },
+        {
+          "width": 894,
+          "height": 364,
+          "file": "CNX_UPhysics_08_04_PEspring-894.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a is an illustration of a glider between springs on a horizontal air track. Figure b is a graph of energy in Joules as a function of displacement from unstretched length in meters. The potential energy U of x is plotted as a red upward opening parabola. The function U of x is equal to one half k x squared. The equilibrium point is at the minimum of the parabola, where x sub zero equals zero. The total energy E which is equal to K plus U and is constant is plotted as a horizontal black line. The points where the total E line meets the potential U curve are labeled as turning points. One turning point is at minus x sub max, and the other is at plus x sub max.",
+      "caption": "(a) A glider between springs on an air track is an example of a horizontal mass-spring system. (b) The potential energy diagram for this system, with various quantities indicated."
+    },
+    "CNX_UPhysics_08_05_EnerForms": {
+      "source": "media/CNX_UPhysics_08_05_EnerForms.jpg",
+      "sourceSha256": "3b21cb7dd58fa9a0a15dae9989540e4b0612bdf725ab17cf6afdad110c7b4fb1",
+      "module": "m58661",
+      "kind": "photo",
+      "width": 975,
+      "height": 744,
+      "variants": [
+        {
+          "width": 800,
+          "height": 610,
+          "file": "CNX_UPhysics_08_05_EnerForms-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 744,
+          "file": "CNX_UPhysics_08_05_EnerForms-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Examples of the uses of different forms of energy are shown via photographs and conversions from one form to another via arrows. A photograph of the sun illustrates nuclear energy. Nuclear fusion produces energy in the sun, which is the ultimate source of all energy on earth (see chapter 43.) the sun’s nuclear energy may be converted to thermal, radiant, electrical, or chemical energy. Thermal energy is illustrated by a photograph of wind mills. Wind arises from movement of air as the atmosphere tries to equalize global temperatures (see chapter 18.) Radiant energy is illustrated by a photograph of solar panels. Many materials absorb radiant energy as heat or electricity (see chapters 18, 33, and 39.) electrical energy is illustrated by a photograph of a of a laptop computer. Mechanical energy produces electricity by moving a conductor through a magnetic field (see chapter 29.) chemical energy is illustrated by a photograph of a gas burner flame. Burning is the oxidation of carbon compounds, as in an engine (see chapter 21.) Thermal energy and electrical energy can be converted into radiant or chemical energy.",
+      "caption": "Energy that we use in society takes many forms, which be converted from one into another depending on the process involved. We will study many of these forms of energy in later chapters in this text. (credit “sun”: modification of work by EIT - SOHO Consortium, ESA, NASA credit “solar panels”: “modification of work by “kjkolb”/Wikimedia Commons; credit “gas burner”: modification of work by Steven Depolo)"
+    },
+    "CNX_UPhysics_08_05_EnergyRes": {
+      "source": "media/CNX_UPhysics_08_05_EnergyRes.jpg",
+      "sourceSha256": "109280cab0d6b2027ddadc1a56bcb2a2fe7b56d4b9bf99608e72c0c6be1bb25a",
+      "module": "m58661",
+      "kind": "photo",
+      "width": 796,
+      "height": 433,
+      "variants": [
+        {
+          "width": 796,
+          "height": 433,
+          "file": "CNX_UPhysics_08_05_EnergyRes-796.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure presents pie charts of the total world energy consumption by source in 2010. A pie chart of the total energy consumption indicates that Fossil fuels accout for 80.6 percent, Renewables for16.7 percent, and nuclear for 2.7 percent. A second pie chart breaks down the renewable sources. In this pie chart, biomass heat accounts for 11.44 percent of the renewable sources, solar hot water for 0.17 percent, geothermal heat for 0.12 percent, hydropower for 3.34 percent, ethanol for 0.50 percent, biodiesel for 0.17 percent, biomass electricity for 0.28 percent, wind power for 0.51 percent, geothermal electricity for 0.07 percent, solar P V power for 0.06 percent, solar C S P for 0.002 percent, and ocian power for 0.001 percent.",
+      "caption": "World energy consumption by source; the percentage of renewables is increasing, accounting for 19% in 2012."
+    },
+    "CNX_UPhysics_08_05_SolarCell": {
+      "source": "media/CNX_UPhysics_08_05_SolarCell.jpg",
+      "sourceSha256": "3078c65eeee20fcbbcf61eb0580c24235afc21deae30df8f3cf82b88fd3d1fc9",
+      "module": "m58661",
+      "kind": "photo",
+      "width": 731,
+      "height": 416,
+      "variants": [
+        {
+          "width": 731,
+          "height": 416,
+          "file": "CNX_UPhysics_08_05_SolarCell-731.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of a large solar cell array.",
+      "caption": "Solar cell arrays found in a sunny area converting the solar energy into stored electrical energy. (credit: modification of work by Sarah Swenty, U.S. Fish and Wildlife Service)"
+    },
     "new-feaa": {
       "source": "media/new-feaa.jpg",
       "sourceSha256": "8bc3e4399b41b78b0f0bf73d5cc77d7c37b84764f53b9fd79f935ff6cfd856de",

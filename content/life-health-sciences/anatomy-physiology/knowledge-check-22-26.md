@@ -44,14 +44,14 @@ the epiglottis
 
 {{< selfcheck question="How large is an alveolus, what do its elastic walls allow, and what do the alveolar pores that connect alveoli to their neighbors do?" >}}
 An alveolus is approximately 200 µm in diameter with elastic walls that allow
-the alveolus to stretch during air intake, which greatly increases the surface
-area available for gas exchange. Alveoli are connected to their neighbors by
-alveolar pores, which help maintain equal air pressure throughout the alveoli
-and lung.
+the alveolus to stretch during air intake. This stretching greatly increases
+the surface area available for gas exchange. Alveoli are connected to their
+neighbors by alveolar pores, which help maintain equal air pressure throughout
+the alveoli and lung.
 ===CHECKS===
 an alveolus is approximately 200 µm in diameter
 elastic walls that allow the alveolus to stretch during air intake
-which greatly increases the surface area available for gas exchange
+this stretching greatly increases the surface area available for gas exchange
 alveolar pores, which help maintain equal air pressure throughout the alveoli and lung
 {{< /selfcheck >}}
 

@@ -1758,3 +1758,1308 @@ Chapters 5 to 8, closes. The consolidation of the Physics documents owed since
 block 1 is still owed.
 
 Close-out results: the ledger holds a record for every item (150 section results and 133 blind-solve records merged, one stranded record pruned, none unverified); `npm test` 17,566 passing of 17,569 with none failing; `verify:replay` and `source:verify` pass; the build audit passes at 9,338 of 20,000 files, after the sign ≃ of Section 6.4 was named in `data/math-symbols.json`; the browser suite 377 passed and 2 skipped; `verify:typed` 133 items all correct, and with `--variants` one not correct, a unit typed after Problem 125's expression, as the playbook says; `type-keys.mjs` `{"correct":122}`; 44 of 44 external links answer.
+
+## The Physics documents consolidated at the end of block 1 (December 27, 2026)
+
+Done on December 27, 2026, after Chapters 5 and 6 and before Chapter 7, by
+`docs/briefs/consolidate.md`, “Consolidating a whole document”: only the cuts
+that cannot lose a rule. A rule a gate holds became one line that names the
+gate, a sentence another row, section, or gate states was cut, a rule went to
+the file of the reader who acts on it, and provenance and superseded text came
+here. No sentence was reworded for length. Five rewriters took the subject
+playbook in three parts, the parent’s recipes, and the agents’ briefs, each
+with a ledger of one row per change.
+
+The words of each document, before and after: `physics.md` 18,913 to 15,501;
+`run.md` 4,308 to 3,764; `author.md` 5,652 to 4,983; `checker.md` 4,133 to
+4,121; `claim-pass.md` 2,054 to 2,037; `consistency.md` 610 to 510;
+`fix-check.md` 490 to 515; `kc-run.md` 3,002 to 2,815; `kc-prompts/checker.md`
+1,739 to 1,736. Unchanged: `run-facts-template.md` (1,290), `render-reader.md`
+(1,190), `solve.md` (1,323), `kc-prompts/README.md` (268),
+`kc-prompts/author.md` (2,438), `kc-prompts/second-checker.md` (617),
+`kc-prompts/solver.md` (404), `kc-prompts/sweep.md` (845). Together, 49,276 to
+44,357.
+
+Five second readers, who had not seen the rewriters’ notes, read the old text
+against the new, with the gates’ code open. They found seven rules, reasons, or
+facts to restore; thirteen tags that claimed more than their gate holds; two
+sentences whose meaning a cut had changed; nine sentences out of date or
+incomplete, most from before this session; one line owed to the recipe, for the
+book’s status at its last section; and one passage missing from this record.
+All was applied: twelve tags now name the part their gate holds, and for the
+thirteenth, “no $D$ =” in an `answerDisplay`, the lint is extended instead. The
+rubric-clause lint is turned on for every book the same day. Six of the
+rewriters’ moves were made and three were left. A passage below that a second
+reader had restored stands in both places.
+
+### Text moved from the operative documents
+
+<details>
+<summary>Every passage, verbatim, by the document it stood in (headings set lower)</summary>
+
+#### Moved to history from docs/subjects/physics.md, part A (first line to the end of "Stems, closings, and displays")
+
+Each passage is verbatim, as it stood; where a clause was taken out of a sentence, the passage is the sentence or the run of words that held it.
+
+##### The opening paragraph
+
+University Physics Volume 1 was pinned on December 23, 2026. This file records
+the source, what the scan found, what is **Decided** (Derek's), the authoring
+rules, and the state of the gates. The authoring rules were ruled in the
+pilot, Sections 2.1 and 2.2, by the parent of that run: a rule here that
+carries no mark is one of those, and Derek may change it. A line that says
+**Recommended** is a proposal waiting for him, listed under "Open, for Derek";
+the pages follow it meanwhile. The pilot's five were decided on December 23,
+2026, and the readiness scan's two, the ten of Chapters 2 and 1, and the
+thirteen of Chapter 3 on December 24, 2026, and Chapter 4's three on
+December 26, 2026; the six of the Chapter 5 run and the six of the Chapter 6
+run are open. A chapter is run from `docs/briefs/physics/run.md`.
+
+##### The name on the site, first paragraph
+
+**Decided December 23, 2026 (Derek): the three volumes are labelled
+Physics 1, Physics 2, and Physics 3 on the site.** The page title, the
+shelf card,
+
+##### Source and authority, "The baseline is `4e253dc3`"
+
+ It was checked, not assumed: that
+  commit puts a space into "the force *F*" in Section 10.8, and the PDF
+  prints the space (page 507), so the PDF holds it.
+
+##### Where the files go
+
+The lock's `authoringStatus` is `in-progress` since Chapter 2 was
+finished (December 24, 2026), and the cover's `authoring_status` copies it.
+
+##### What the scan found, the table
+
+| | Count |
+|---|---|
+| Words of module text | about 436,000 |
+| Learning objectives (`md:abstract` items) | 330 (1 to 8 per section, median 3) |
+| Worked `<example>`s | 217 |
+| Check Your Understanding exercises, keyed / unkeyed | 152 / 1 |
+| Conceptual Questions, keyed / unkeyed | 189 / 187 |
+| Problems, keyed / unkeyed | 518 / 518 |
+| Additional Problems (per chapter), keyed / unkeyed | 162 / 164 |
+| Challenge Problems (per chapter), keyed / unkeyed | 58 / 52 |
+| `m:math` expressions / display `<equation>`s | 9,187 / 1,591 |
+| Vector arrows / unit-vector hats in the MathML | 2,918 / 1,471 |
+| Struck-through terms (`m:menclose`, unit cancellation) | 14 |
+| `<figure>`s / image references (all JPEG, every one with an alt, median 285 characters) | 502 / 788 |
+| Tables | 45 |
+| Modules with a `<glossary>` / definitions | 89 / 321 |
+| Embedded simulations (`<iframe>`, all `openstax.org/l/…`, each in an Interactive box) | 9 |
+
+##### What the scan found, "Only the odd-numbered exercises are keyed"
+
+- **Only the odd-numbered exercises are keyed**, as in the printed book's
+  Answer Key, and none is multiple choice.
+
+##### What the scan found, "The keyed answers."
+
+- **The keyed answers.** Of the 927 keyed chapter-review exercises: the
+  problems' answers are short (a median of four words) and nearly all hold
+  a number; 277 ask two or more lettered parts; 27 are a drawing; 130
+  stems hold or point at a figure, a table, or another exercise. The Conceptual Questions' answers are prose (a
+  median of 27 words; 158 hold no number). Of the Check Your Understanding
+  answers, 109 hold a number, 37 are prose, and 4 are a drawing.
+
+##### What the scan found, "Answer shapes Chemistry and Calculus have not met"
+
+- **Answer shapes Chemistry and Calculus have not met**, from Sections 2.1
+  and 2.2 alone: a vector in unit-vector form with a unit
+  ("D = (−5.0 î − 3.0 ĵ) cm"), a magnitude with a direction ("30.8 m,
+  35.7° west of north", which the source also prints two other ways),
+  compass components ("3.8 km east, 3.2 km north"), one value in two units
+  ("35.2 m/s = 126.7 km/h"), points with units, "proof", and "answers may
+  vary".
+
+##### What the scan found, the parser
+
+- The parser's `EXCLUDED_CORE_SECTION_CLASSES` gained the four `review-…`
+  classes for this book.
+
+##### Decided, the opening paragraph
+
+**Decided December 23, 2026 (Derek)**, each as it was recommended, with the
+page's style in his words: "following a similar style to math and all the
+other content we've authored. Questions in line, favoring fill in but using
+multiple choice when needed."
+
+##### Decided, 4
+
+ `verify:source-coverage`
+   prints how many chapter-level keyed exercises still await their page.
+
+##### Decided, 5
+
+ Neither pilot section has an `apfigure`.
+
+##### Decided, 6
+
+(`chemistry.md`, "Appendices"), authored on December 24, 2026 under
+   `appendices/`,
+
+##### Decided, 6, "What applies across disciplines is reused"
+
+**What applies across disciplines is reused** (decided December 24, 2026,
+     Derek). One store
+
+##### Decided, 7
+
+the Additional and Challenge
+   Problems do not feed the checks (decided December 26, 2026, Derek;
+   "Knowledge Checks").
+
+##### Decided, 8
+
+8. **The pilot is Sections 2.1 and 2.2** (Scalars and Vectors; Coordinate
+   Systems and Components of a Vector): the first sections with what is new
+   in this book — vector notation in the prose, 22 figures of vectors, the
+   answer shapes below — with 7 worked examples, 7 Check Your Understanding
+   items, 10 keyed Conceptual Questions, and 11 keyed Problems between
+   them. Both are authored. Chapter 1 was authored next, with the rules
+   written; its forms were not all Chemistry's (five rows of "Answer
+   shapes" are its own).
+
+##### Answer shapes, the opening paragraph
+
+(`tools/verify/probe-answer.mjs`) and stands on a page of Chapter 2 — seven
+rows were ruled in the run that finished the chapter, December 24, 2026 — or,
+the last seven, of Chapter 1 (five) and Chapter 3 (two), but `function-of-time`, which was ruled from a survey of the book's keyed answers
+and stands on Sections 3.2 and 3.6 and the Chapter 3 Review, and `path`, which
+stands on Section 4.2.
+
+##### Answer shapes, row `one-figure-percent`
+
+ (decided December 24, 2026, Derek: without it 1.6 for 2 is refused with no reason a learner could find)
+
+##### Answer shapes, row `one-figure-percent`
+
+ the book never teaches the root of squares (decided December 24, 2026, Derek).
+
+##### Answer shapes, after the vector verdicts
+
+**Decided December 23, 2026 (Derek):** how a vector is typed is
+said once on a page, directly above its first vector item, as Calculus
+Volume 3 does (ruling 178), in this book's writing:
+
+##### Answers measured on a drawing, "The form is"
+
+who widens `last-digit` or the place** (ruled in the pilot).
+
+##### Stems, closings, and displays, "A downward velocity"
+
+that the source's answer prints no direction (Derek, December 24, 2026).
+
+##### Stems, closings, and displays, "An angle's degree in a question string is math"
+
+("0°C") stays
+  as printed (decided December 24, 2026, Derek).
+
+##### Stems, closings, and displays, "A display that a phone (390 px) cuts"
+
+(4.5's Problem 69 (b); decided December 26, 2026).
+
+#### Part B — text moved to history, verbatim
+
+From `docs/subjects/physics.md`, "The figures of a measured key" to "Knowledge Checks". Each piece stands under the heading and the bold opening it came from; a blank line parts two pieces of one passage.
+
+##### The figures of a measured key
+
+**(b) A magnitude found from components**
+
+> components of 15.0, 31.7, and 2.5 m/s give 35.2 m/s.
+
+**(e) Two figures at least**
+
+> (decided December 24, 2026, Derek)
+>
+> The blind solver counted each of these keys at one figure and flagged it;
+>
+> (Derek, December 24, 2026)
+
+**(e), the exception**
+
+> (Derek, December 24, 2026)
+
+**`last-digit` is `0` where every datum is in the stem**
+
+> above. Every corrected key of the book has this form (lint:
+> `corrected-key-last-digit`; Derek, December 26, 2026, when the five keys of
+> Chapters 2 and 3 that predated it were converted), and Chemistry's
+> corrected keys whose numbers are all in the stem have it too
+> (`chemistry.md`, "A key the source's own arithmetic misrounds").
+
+**A key that differs from the print only in its figures is not a correction**
+
+> (decided December 23, 2026, Derek)
+>
+> Chemistry's per-item note would have stood on about one key in three:
+> of the pilot's 43 measured keys, 13 differ from the print only in figures and
+> 2 in value.
+
+**Each stands on a page with such a key and on no other**
+
+> Section 2.1 carries
+> only the second, Section 2.2 only the first.
+
+**A corrected key whose fault is a wrong sign or direction**
+
+> (decided December 23, 2026, Derek)
+
+**A corrected key whose fault is a wrong sign or direction**
+
+> ; no case yet
+
+**A response at fewer figures than the key is `form`**
+
+> (decided December 24, 2026, Derek)
+>
+> , by Chemistry's rulings of November 24–25, 2026
+
+**A worked example keeps the source's figures**
+
+> (decided December 23, 2026, Derek)
+
+##### The value of $g$
+
+**Opening paragraph**
+
+> **Decided December 24, 2026 (Derek).**
+
+**It stands after the stem's last source sentence**
+
+> since a datum comes before the ask.
+>
+> A `textin` takes no math, so
+> there it is `Use *g* = 9.80 m/s².`
+
+**Worked examples and body text keep the value**
+
+> and Section
+> 3.5's sentence is transcribed as printed.
+
+**$g$ is a magnitude and stays positive**
+
+> (3.5's problem-solving strategy)
+
+**The Moon's $g$ is printed four ways**
+
+> The values readings of Chapters 5, 13,
+> and 15 list each.
+
+##### Worked examples and body claims
+
+**An example prints the parts the source titles and no others**
+
+> six of
+> Chapter 2's first seven examples have no Significance, and none is
+> supplied.
+
+**A boxed equation (`equation-callout`) is an `equationbox`**
+
+> (decided
+> December 23, 2026, Derek)
+>
+> It has
+> the info callout's ground and no icon
+>
+> (2 of the book's 213 hold
+> more than one: 4.2's two, 15.1's six)
+>
+> Both ways are a lint: a callout holding only displays
+> is refused, and so is a box holding anything else.
+
+**A titled law or definition is a `titledbox`**
+
+> (decided December 24, 2026, Derek)
+
+**A titled law or definition is a `titledbox`**
+
+> The book has 52: 42 hold a paragraph and a display, 9 are prose
+> only, and one (3.4) is displays only; none holds a figure, a list, a table,
+> or an exercise.
+
+**A Source note that corrects a paragraph stands after that paragraph**
+
+> (three notes of Sections 1.1 and 1.2)
+
+**A worked order-of-magnitude estimate**
+
+> (decided December 24, 2026, Derek)
+
+**A statement about the world that the claim pass finds false or dated**
+
+> (the Whirlpool Galaxy's distance, the 2019 kilogram, the
+> degree Celsius and the liter beside the SI)
+
+##### The practice floor and fillers
+
+**Opening paragraph**
+
+> The pilot
+> met it with keyed items and fillers under `chemistry.md`, "Added items". Three
+> of the two sections' eleven objectives had no keyed end-of-section exercise —
+> two in 2.1, one in 2.2 — and a third in 2.1 had one item; five fillers in 2.1
+> and two in 2.2 filled them.
+
+**A cloze's everyday synonyms are tried on the grader**
+
+> (Chapter 1, December 24, 2026)
+
+**A hint to a text-recall item names the subsection**
+
+> handed over three keys in Sections 1.6 and 1.7
+
+**No hint of the page prints a text item's key**
+
+> (lint: the item's
+> own hint only)
+
+##### Figures
+
+**An item that reads a figure higher on its own page links it**
+
+> (decided
+> December 24, 2026, Derek)
+>
+> (four items of Section 1.1)
+>
+> ; `ledger-carry` reads the link as its words and the
+> `id` as no change to the figure. The shortcode is every book's.
+
+**A diagram wider than a phone's column has an "Enlarge figure" link**
+
+> - **A diagram wider than a phone's column has an "Enlarge figure" link on a
+> phone (decided December 24, 2026, Derek).** The template writes it, in
+> every book, for a `diagram` 343 to 704 px wide — at its own pixels in the
+> desk's column, under them on a 390 px screen — marked `data-narrow`, which
+> the stylesheet hides from 48rem up; a photo has none. Where the desk draws
+> such a drawing below nine tenths of its width (one inside a self-check's
+> model answer: 625 px at 487), the script marks the link `data-under` and it
+> stays. Nothing is authored (`docs/authoring-playbook.md`, `mediafigure`;
+> two browser tests). 52 drawings on 12 pages of Physics and 437 in the
+> finished books (Biology 257, Chemistry 66, Anatomy and Physiology 57,
+> Microbiology 57), every one read at both widths on December 24, 2026.
+
+##### The footer
+
+**Opening paragraph**
+
+> The clauses both pilot pages carry, each where the page has the
+> thing:
+
+##### Interactive boxes and simulations
+
+**Opening paragraph**
+
+> Each
+> was followed on December 23,
+> 2026: 46 land (26 on PhET simulations, 11 on YouTube, 5 on Wolfram
+> Demonstrations, the rest one each).
+
+**The paragraph under the table**
+
+> Section 2.1's two (the vector toolkit at The Physics Classroom and PhET's
+> Vector Addition) both land.
+
+**The paragraph under the table**
+
+> the
+> writer replaces the file whole, so a shared one would lose the other
+> book's rows.
+
+##### Answers that are a drawing
+
+**Opening paragraph**
+
+> Six stand on
+> Sections 3.2, 3.3, and 3.4:
+
+**The model answer is the source's answer figure**
+
+> (Derek, December 24, 2026)
+
+##### The Chapter Review page
+
+**Opening paragraph**
+
+> (decided December 23, 2026, Derek; built December 24, 2026)
+>
+> (decided December 24, 2026, Derek)
+
+**"Key equations" is the page type's name**
+
+> (decided December
+> 24, 2026, Derek)
+
+**A key equation stands as the source prints it, with no note**
+
+> (decided
+> December 24, 2026, Derek)
+
+**A wide row scrolls sideways inside the table**
+
+> (decided December 24, 2026,
+> Derek)
+
+##### Knowledge Checks
+
+**Opening paragraph**
+
+> **Decided December 26, 2026 (Derek)**, each as recommended:
+
+**Block table, row 1**
+
+> December 26, 2026
+
+#### Moved to history: `docs/subjects/physics.md`, part C (verbatim)
+
+
+##### From: ## The gates
+
+on December 23, 2026
+
+
+##### From: The gates — **Lints.**
+
+33 of the 75 were adapted first: they
+  named Chemistry's paths, or refused sound physics.
+
+- **The Chapter Review page** has its own twelve lints and its own rulings
+  ("The Chapter Review page", above).
+
+(the same opening sentence, or the neighbours `exerciseFamilies`
+  joins)
+
+Tried on Chemistry, the hint rule
+  finds six hints (6.5, 20.2, 21.1); both stay off for that book until those
+  are read.
+
+The rule that a titled callout is a `titledbox` reads numbered
+  sections only, since a Knowledge Check opens with a titled callout of its
+  own.
+
+- **`tools/lint/physics-closing-unit.mjs`** refuses a spelled-out quotient unit
+  in a closing, and **`tools/lint/physics-page-form.mjs`** holds eight forms:
+  the bar of an average, the positive direction, a footer count from 10 up in
+  digits, a Source note inside the model answer it speaks of, a
+  `followup`'s value at its fill-in's figures, a stem figure named by the item
+  directly under it, no hint that sends the learner to one sentence, and no
+  rubric clause that is cut off before the object of its last word or opens on
+  "which". The last three are on for this book alone; 41 clauses of other books
+  open on "which" and are unlinted ("Open, for Derek").
+
+Any clause may hold inline math
+  copied exactly from the model answer where Unicode has no letter for its
+  subscript (`docs/authoring-playbook.md`, `selfcheck`).
+
+decided December 23, 2026, Derek, as it stands:
+
+; a boxed equation is an
+  `equationbox` and never an info callout, on every book; a titled law or
+  definition is a `titledbox`; a corrected key's note on this book never says
+  the sign or the direction is the fault
+
+
+##### From: The gates — **Source gates.**
+
+- `tools/lib/keyed-units.mjs` reads this book: the section classes
+  `review-conceptual-questions` and `review-problems`, the chapter-level
+  `review-additional-problems` and `review-challenge`, a Check Your
+  Understanding (`<note class="check-understanding">`), an answer lettered
+  "a. …; b. …" as one unit per part, one value in two units, and a
+  magnitude with its direction.
+
+Swept over the book's 564 single-number answers: every wrong key
+  refused, 562 right keys confirmed, 2 refused for pairing with a
+  neighbouring exercise.
+
+and prints, on every run, "Physics 1: 220 keyed
+  Additional and Challenge Problem(s) awaiting the Chapter Review page"
+
+With one quantity's item
+  cut, coverage names the part and the quantity ("(a) in part: … no item
+  carries: v_1 = −18.9 m/s").
+
+(3.5's 0.75 s, 3.1's "about Mach 2")
+
+(Derek, December 24, 2026)
+
+(1.6 line 204; the
+  Chapter 2 review line 292)
+
+, from Chapter 3:**
+
+
+##### From: The gates — **The Chapter Review page.**
+
+Chapter 2 has 62 cells and the whole book 514.
+
+(Chapter 2, printed 73)
+
+Its answer is a fill-in, `(2r,\pi+\varphi)`; as
+  a self-check the same answer reads as different words.
+
+
+##### From: The gates — **Tools.**
+
+Before, it printed
+  every over-accent as an overline.
+
+All 17 chapters draft without a warning and pass the gate.
+
+
+##### From: The gates — **Owed, and when.**
+
+, and Section 2.4's route for the titled boxes
+
+
+##### From: ### What the readiness scan found
+
+was sorted by form on December 24, 2026 — by pattern
+
+— and the forms the
+pilot had not met were probed on the grader. What a later run needs from it:
+
+- **A function of time** is in the answer of 19 keyed exercises, 14 of them in
+  Chapters 3 and 4, and in 10 it is a vector ("v(t) = (10 − 4t) m/s"; "v(t) =
+  8.0t î + 6.0t² k̂"); ten more hold a wave function of $x$ and $t$, eight of
+  them in Chapter 16. The grader
+
+(26 probes, each one
+  verdict over five runs)
+
+(December 24,
+  2026), and a unit typed after one is the `unit` verdict where the closing
+  names the unit
+
+A survey of the keyed answers that day found
+
+; the earlier count took in functions that stand only in an answer's
+  working
+
+- **Sections 2.3 and 2.4 need no grader work.** A vector product as a number
+  times $\hat{\mathbf{k}}$ grades against `\langle 0,0,-40.1\rangle`; an answer
+  that is either of two vectors takes the second in `accept`; a unit vector,
+  a direction angle left as an arctangent, and a polar coordinate in letters
+  grade as keyed (24 probes). Each still gets its row at the values reading.
+
+- **The source prints the acceleration due to gravity four ways**: 9.8 m/s²
+  44 times, 9.80 m/s² 38 times, 9.81 m/s² 4 times, and a local value twice.
+  Section 3.5 gives 9.81 as the average and then says the text uses "9.8
+  m/s² rounded to two significant figures … unless specified otherwise";
+  eight exercise stems print 9.80, two print 9.8. "The value of $g$".
+
+- **A titled law or definition** (52 boxes, 43 holding a display equation)
+  first stands in Section 2.4: "Scalar Product (Dot Product)" and "Vector
+  Product (Cross Product)". "Worked examples and body claims".
+
+Three more, in Sections 2.3 and
+  2.4, use "the preceding figure", which stands in an earlier exercise.
+
+,
+  which needed no `apfigure`: no graded item there reads a value off a scale
+
+A key
+  computed from a constant uses the value Appendix C prints ("Decided", 6).
+
+- **Six printed answers did not follow from their data in that survey**, none
+  read against the PDF yet: 3.6 Problem 81 (a) (the sign of an acceleration),
+  Chapter 5 Additional Problem 83 (a power), 9.6 Problem 65,
+
+(3.6's is erratum 5532)
+
+
+##### From: ## Open, for Derek
+
+Six questions are open, five of the Chapter 5 run and one of the Chapter 6 run
+(December 27, 2026); the pages and the grader carry the recommended form until
+Derek decides. Chapter 5's:
+
+(December 27, 2026)
+
+Chapter 6's:
+
+(Derek, December 27, 2026)
+
+The other five questions of the Chapter 6 run were decided on December 27,
+2026, each as recommended ("Apply your recommendations"), and the consolidation
+owed since block 1 was run the same day:
+
+- **The lint for a rubric clause that is cut off or has no subject runs on
+  every book.** The 41 clauses of other books that opened on "which" were
+  reworded in a re-review run that day ("The gates", Lints).
+- **The Chapter 6 Review's Problem 119 keeps the source's printed 0.21 in
+  `accept`** beside the corrected key 0.22: the standing rule for a corrected
+  key whose print is one unit away.
+- **Section 6.4's Problem 79** stays keyed `110` with `accept="120"` under
+  `sig-figs:2`.
+- **A scalar key of five or more digits is keyed in powers of ten** ("The
+  figures of a measured key"); the Chapter 6 Review's two plain keys were
+  converted that day.
+- **A minus typed straight after a fraction stays in its denominator**, and the
+  field's line tells the learner to press the right-arrow key first.
+
+The three questions of the Chapter 4 run were decided on
+December 26, 2026. The corrected keys that still used `last-digit:1` — both
+books, now — were done that day (the table below). The other two were decided
+as recommended ("if you think we should leave it then let's close it out"),
+and both left the pages and the grader as they stood:
+
+- **A wrong method's answer that rounds to the key at fewer figures** (90
+  against 89) is told that it agrees as far as it goes. Of the 1,199 items
+  keyed at two or more figures, 431 have a one-figure neighbour graded `form`.
+  90 is 89 at one figure, so no rule that keeps "the key at fewer figures is
+  `form`" can refuse it; and 153 against 150 is told "That value is right —
+  now round it", which the grader cannot tell from a right value left
+  unrounded. The narrowest change reaches 141 items and reverses a written
+  Chemistry ruling. **Decided December 26, 2026 (Derek): the grader stays, and
+  nothing is done where an item's neighbour is a known wrong method** (90° in
+  the Chapter 4 Review's Problem 85), since a second attempt at two figures is
+  then refused.
+- **Section 4.5's Problem 69 (b)** scrolls on a phone, and its unit is out of
+  view until it does ("Stems, closings, and displays"). **Decided December 26,
+  2026 (Derek): it stays.** The alternative is to teach the keys gate to read
+  a broken row, which is owed only if a second case appears.
+
+Chapter 3's thirteen questions were decided on December 24,
+2026, each as recommended ("apply your recommendations"); twelve left the
+pages as they stood, and the thirteenth, the "Enlarge figure" link on a
+phone, was built that day ("Figures").
+
+The question on the three life-sciences books whose footers printed their
+text items' answers was decided on December 24, 2026 — now, before the
+block — and done that day:
+5,286 places on 492 pages reworded, each clause naming its items by count,
+kind, and place, and `FOOTER_TEXT_KEY_OWED` empty. The three runs, and what
+each left for Derek with its recommendation (process bookkeeping in those
+books' footers; corrections with no Source note; self-check answers and sort
+items a footer names), are in `docs/history/anatomy-physiology.md`,
+`docs/history/biology.md`, and `docs/history/microbiology.md`. The physics
+part — the footer reading of Chapters 1 to 4 — was done on December 26, 2026
+(`docs/history/physics.md`).
+
+The ten questions of the runs that finished Chapter 2 and authored Chapter 1
+were decided on December 24, 2026, each as recommended.
+
+The questions decided so far, each recorded where its rule is:
+
+| Question | Decided | Date | Where |
+|---|---|---|---|
+| A key that differs from the print only in its figures | one footer clause, no note and no erratum | December 23, 2026 | "The figures of a measured key" |
+| A corrected key whose fault is a sign or a direction | the ordinary corrected-key note, which never says so | December 23, 2026 | "The figures of a measured key" |
+| Corrected keys still under `last-digit:1`, here and in Chemistry | `last-digit:0` with the source's rounded print in `accept`, in both books at once: five Physics keys and ten Chemistry keys | December 26, 2026 | "The figures of a measured key"; `chemistry.md`, "A key the source's own arithmetic misrounds" |
+| The icon on a boxed equation | an `equationbox`, with no icon | December 23, 2026 | "Worked examples and body claims" |
+| An on-screen sentence about graded figures | none | December 23, 2026 | "The figures of a measured key" |
+| A hint that says "add the components" | refused; the rule and the lint as they stand | December 23, 2026 | "The gates", Lints |
+| Which value of $g$ a key uses | 9.80 m/s², three figures, said in the item, unless the stem prints its own | December 24, 2026 | "The value of $g$" |
+| The icon on a titled law or definition | a `titledbox`, with no icon | December 24, 2026 | "Worked examples and body claims" |
+| A key that strict counting leaves at one significant figure | two figures; the one-figure answer is `form` | December 24, 2026 | "The figures of a measured key", (e) |
+| A key equation the source prints without the condition its section teaches | as printed, with no note | December 24, 2026 | "The Chapter Review page" |
+| A wide key-equation row on a phone | the table scrolls sideways inside itself | December 24, 2026 | "The Chapter Review page" |
+| A response of 360 to a key of 361 yd | `form`, as it stands | December 24, 2026 | "The figures of a measured key" |
+| A worked order-of-magnitude estimate that rounds at every step | the source's rounded steps | December 24, 2026 | "Worked examples and body claims" |
+| An item that reads a figure higher on its own page | the figure takes an `id` and the stem links it | December 24, 2026 | "Figures" |
+| "Key equations" for a chapter with one | the plural | December 24, 2026 | "The Chapter Review page" |
+| A percent uncertainty combined as a root of squares | `incorrect`, with the hint to the section's rule | December 24, 2026 | "Answer shapes", `one-figure-percent` |
+| The count of figures said in the closing of an uncertainty | said, for an uncertainty only | December 24, 2026 | "Answer shapes", `one-figure-percent` |
+| A compound unit the source prints closed up ("0°C") | as printed | December 24, 2026 | "Stems, closings, and displays" |
+| When the life-sciences footers that print their text items' answers are reworded | now, one book at a time; the physics part when block 1 is done | December 24, 2026 | "Owed, and when"; `docs/re-review/brief-footer-keys.md` |
+| A one-figure whole-number key of a measured quantity (−6 m/s, 1 km) | `decimal`, which takes `-6` and `-6.0` | December 24, 2026 | "The figures of a measured key", (e), the exception |
+| A one-figure datum beside two-figure data (5 s with 30 m/s) | two figures keyed, as (e) decides for a strict one-figure key | December 24, 2026 | "The figures of a measured key", (e) |
+| A "sketch the graph" answer | a self-check that shows the source's answer figure; no interval of it is graded | December 24, 2026 | "Answers that are a drawing" |
+| Section 3.4's Problem 47 (c) and (d) | one sort, with the time d left out; if d is ever sorted, it is "positive" | December 24, 2026 | the page's footer |
+| A working value the source's answer prints and no question asks (0.75 s, "about Mach 2") | an entry of the coverage gate's register, with no item | December 24, 2026 | "The gates", `WORKING_VALUES` |
+| Section 3.6's Problem 79 | keyed at $t_0$, in terms of $A$, $B$, and $t_0$: the source's own key | December 24, 2026 | the page's footer |
+| A downward velocity the source prints positive (Problems 71 (c), 103 (a), 107 (b)) | asked as a magnitude; no key corrected | December 24, 2026 | "Stems, closings, and displays" |
+| Problem 101, impossible as the source tells it | kept, with the reading that gives the source's answer in its stem and a Source note | December 24, 2026 | "Stems, closings, and displays"; the page |
+| Sentences added to stems (Problems 99 and 91, Conceptual Question 11, Check Your Understanding 3.8, "Give the reason for your answer.") | as they stand, each named in its footer | December 24, 2026 | the pages' footers |
+| A world claim with no note (Tokyo to Kyoto, the Chelyabinsk numbers, the range of $g$, the Verrazzano spelling) | the four are left; no key rests on three, and the Chelyabinsk keys follow from the stem as printed | December 24, 2026 | "Worked examples and body claims" |
+| The "Enlarge figure" link on a phone | built: a `diagram` 343 to 704 px wide has it on a phone, and on a desk where it is drawn under nine tenths of its width | December 24, 2026 | "Figures" |
+| Problem 107 (b), which accepts 60 beside its key 59 | kept; without it the source's own 59.5 is marked wrong | December 24, 2026 | the page |
+| The Chapter Review's lead sentence, where a section has no key terms (3.6, 1.7) | the template is left | December 24, 2026 | "The Chapter Review page" |
+
+; the
+pages carry the recommended form until Derek decides
+
+#### Text removed from the parent's Physics recipes, verbatim (part D)
+
+Line breaks are joined; every word is as it stood. `run-facts-template.md` lost nothing.
+
+###### Text removed from docs/briefs/physics/run.md, verbatim
+
+- From Introduction, second paragraph (after "the checker solves from a masked page the parent hands it."):
+
+  ```
+  Chapters 1 to 6, each with its Chapter Review page, have been run from it;
+  ```
+
+- From §0, "**The values agent is not one of the agents a small run drops.**":
+
+  ```
+  Almost every ruling of the pilot's wave came from its report, and its two authors asked the parent nothing about figure counts.
+  ```
+
+- From §1, 4. **PDF pages.** (inside "(held for Chapter 2; re-check)"):
+
+  ```
+  held for Chapter 2;
+  ```
+
+- From §1, 7. The values reading, "**A fault of the body or of a worked example goes in a file of its own**":
+
+  ```
+  , and one of Chapter 3's corrected a held fault it had read there
+  ```
+
+- From §1, 9. Run facts, "**A closing is copied from `author.md` §4 or from its row in `physics.md`, word for word**":
+
+  ```
+  : the parent's "meters per second" went onto five pages of Chapter 3 and came off each
+  ```
+
+- From §1, 9. Run facts, "**A sentence a decision adds to a stem is tried with `npm run ruling:try` before the wave**":
+
+  ```
+  : ten added words on a short stem unpaired the item
+  ```
+
+- From the same bullet, "**So is every closing a decision dictates**, since a lint can refuse it":
+
+  ```
+  : three of Chapter 4's were refused after the authors had used them
+  ```
+
+- From §2, "**The checker gets a masked page from the parent.**" (after "invites opening it first"):
+
+  ```
+  : the pilot's first checker of Section 2.2 did, and its reading was not blind
+  ```
+
+- From the same bullet, "**The prompt names `$SP/run-facts.md` only in the "open after solving" file**":
+
+  ```
+  The checker of the Chapter 2 Review page was handed the run facts in its prompt, opened them before solving, and its match of all twenty keys was not a blind one; the blind solve was that page's one cold reading.
+  ```
+
+- From §2, "**Then the readers at once**":
+
+  ```
+  The pilot's four were the chapter's two plus one per section.
+  ```
+
+- From §2, "**An amendment to a decision is written into the run facts in the same hour**":
+
+  ```
+  : the pilot's rule on follow-ups was first written backwards, and only that reader saw it
+  ```
+
+- From §2, "**Rewritten hints, stems, Source notes, and footers are read once more**":
+
+  ```
+  Chapter 2's found the word "torque", a text item's key, in Section 2.4's footer; the lint now refuses that (`tools/lint/footer-text-key.mjs`), and
+  ```
+
+- From §2, "**A Source note the parent adds goes after a figure the paragraph points at …**" (inside "(both are lints; …)"):
+
+  ```
+  ; a note added at close-out met both
+  ```
+
+- From §2, "**A bracketed product in a stem is braced**":
+
+  ```
+  (the render reader of Section 2.4 saw three such breaks on a phone)
+  ```
+
+- From §2, "**A fix-check's proposals come as OLD and NEW text, each OLD found once**":
+
+  ```
+  (two footers of Chapter 1 took the same clause twice)
+  ```
+
+- From §2, "**A page that fails `verify-section` on a form no other book has is not reworded to pass**":
+
+  ```
+  (the unit of "10⁹ m"; the unit choices of a review problem that ask once)
+  ```
+
+- From "Before a ruling is sent", "**A note the parent words is read against the stem, the figure, and the keys of the items around it before it is sent**":
+
+  ```
+  : "leaves the rim" was false of a box that starts halfway out, and ten times a number one note printed was the next item's key
+  ```
+
+- From "Before a ruling is sent", "**An example in a typing line, and a replacement item, are read against every key of the chapter before they are sent**":
+
+  ```
+  (Chapter 1): the parent's typing line "LT^-2 or L/T^2" was the key of two items; its closing "or as 1" gave away a dimensionless part; and the fill-in it ruled in place of a choice asked for a number the body prints.
+  ```
+
+- From the same bullet, "**So is every sentence a ruling adds, against every `textin` key and `accept` of its page**":
+
+  ```
+  : a sentence the parent ruled into a model answer printed "length", the key of the page's one cloze
+  ```
+
+- From "Before a ruling is sent", "**A ruling's reason that names another page is opened on that page**":
+
+  ```
+  : "the word Section 1.4 uses" was not on that page
+  ```
+
+- From the same bullet, after "A note that links an example is read against the whole example":
+
+  ```
+  : the one Section 3.2's note cited for the meaning of a negative time calls its own negative root "not physically meaningful"
+  ```
+
+- From "Before a ruling is sent", a bullet cut whole (its rule stands in §2, "The checker gets a masked page from the parent"):
+
+  ```
+  - **A checker's "open after solving" file is the only place that names the run facts**; a checker handed them with the prompt is not blind (Chapter 2's review checker was).
+  ```
+
+- From "Before a ruling is sent", "**An allowance is ruled by a simulation or a computed route, and its reason is probed.**":
+
+  ```
+  "So that the source's print still grades correct" was false for 1.647π against 5.176.
+  ```
+
+- From "Before a ruling is sent", "**A ruling on one item is set beside the like items of every page of the run**":
+
+  ```
+  : two stems for one exercise's questions stood on the pilot's two pages until the consistency reader
+  ```
+
+- From §3 The Chapter Review page (before "Chapter 8 has no Challenge Problems"):
+
+  ```
+  Chapter 1's Key Equations and problems are in two modules (m58274, m58275).
+  ```
+
+- From §5, 3. **Pins.** (after "under its unit."):
+
+  ```
+  **With the first finished chapter the book's status moves from `scaffolded` to `in-progress`** in the lock, on the cover, in the test that pins it (`tools/source/openstax-source.test.mjs`), and wherever `AGENTS.md`, `README.md`, and `docs/source/openstax-source-workflow.md` say it.
+  ```
+
+- From §5, 6. **Ledger.** (inside "(the rebuild reads both names; …)"):
+
+  ```
+  ; December 24, 2026
+  ```
+
+- From §5, 11. **The next run.**, "**The footers of a block are read whole before its Knowledge Check**":
+
+  ```
+  , as block 1's were on December 26, 2026
+  ```
+
+- From ## What a run cost:
+
+  ```
+  The pilot's two sections, in thousands of subagent tokens: the prep tool 152; the briefs 225 and 143 (not spent again); the values reading 163; gate rounds 243 and 249, and two more by a fresh agent; authors 328 and 352, each with two rulings rounds; checkers 234 and 299; the claim pass 180; the consistency reader 245; rendered-page readers 218 and 193. Later runs are recorded in `docs/history/physics.md`.
+  ```
+
+###### Text removed from docs/briefs/physics/kc-run.md, verbatim
+
+- From §1, 8. **The gate probe** (the bold opening, "mandatory for block 1**, and for any later block with a shape no earlier check carried"):
+
+  ```
+  for block 1**, and
+  ```
+
+- From §4, 3. **The axe list** (after "with a comment on what is new on it"):
+
+  ```
+  (block 1: the first check with vector and function-of-time fill-ins)
+  ```
+
+- From §5, "**The figures decided the examples.**":
+
+  ```
+  Four sections (1.1, 1.5, 1.7, 4.4) are written items only.
+  ```
+
+- From §5, "**No reader disagreed with a key.**":
+
+  ```
+  Four checkers and the solver matched all 24 fill-ins.
+  ```
+
+- From the same bullet, after "a hint of a SIBLING section":
+
+  ```
+  (4.2's hint on eliminating $t$, under 4.3's self-check)
+  ```
+
+- From the same bullet, after "two Practice stems of another chapter":
+
+  ```
+  (3.3's on signs, under 1.7's choice)
+  ```
+
+- From §5, "**A replacement of a replacement is a drop.**" (after "one kept its tell"):
+
+  ```
+  (the null vector)
+  ```
+
+- From the same bullet, after "one doubled an objective":
+
+  ```
+  (4.3's range)
+  ```
+
+- From §5, "**A closing the parent rules is linted before the wave** (`run.md` says so)":
+
+  ```
+  : "Enter the angle $\varphi$ in degrees." was refused for naming no reference, after the author had used it
+  ```
+
+- From §5, "**A stem bent to a gate is found late.**":
+
+  ```
+  Trooper's closing named $\vec{\mathbf{L}}_1$ only because `kc sources` needed it; the sweep flagged the undefined name, and the gate was taught to bind a leg by its data.
+  ```
+
+- From §5, a bullet cut whole (stated by §1, steps 5 and 7, and §3, step 1):
+
+  ```
+  - **Each chapter's scratch page carries the typing line and its own footer** (`foot.md` or `foot-g.md`); the parent keeps the first line and assembles with `foot-g.md`.
+  ```
+
+- From §5, a bullet cut whole (stated by §3, step 3):
+
+  ```
+  - **The masked pages go in a folder per chapter**: four `chapter-review.md` files in one folder left one.
+  ```
+
+- From §5, a bullet cut whole:
+
+  ```
+  - **Costs** (thousands of subagent tokens): the kit 280 (not spent again); the example rulings 90; gate rounds 296, 156, and 219 (a fresh agent); four authors 229–310, one with two rounds of rulings; four checkers 200–248; two sweeps 303 and 350; the second checker 264; the solver 123.
+  ```
+
+#### Physics briefs — text moved to history (part E), verbatim
+
+##### docs/briefs/physics/author.md
+
+###### §3, item 7 (Figures), the `PILOT:` line on a lone point label
+"(no case in Sections 2.1–2.2)"
+
+###### §4, "A "use a graphical method" exercise"
+"(ruled in the pilot)"
+
+###### §4, "Run the arithmetic yourself", the `PILOT:` line on a wrong sign or direction
+"`PILOT:` (no case in Sections 2.1–2.2)"
+
+(Its first case is Section 3.6's Problem 81 (a), keyed −1.5 where the source prints 1.5, erratum 5532: the item takes the ordinary corrected-key note. The line is now a rule. This parenthesis is the rewriter's, not moved text.)
+
+###### §5, "`npm run verify-section -- <your page>`"
+"and adapted before any Physics page existed"
+
+"(Chapter 6's Review)"
+
+##### docs/briefs/physics/checker.md
+
+###### §2, "A symbolic key"
+": Conceptual Question 21's last "=" had lost its sign."
+
+##### docs/briefs/physics/claim-pass.md
+
+###### Claims that hide, "A caption is read against its image"
+"(a race captioned with the wrong track and year; a "hurricane" that was a low near Iceland)"
+
+##### docs/briefs/physics/fix-check.md
+
+###### What to read, on every page, 4, "Every `*Source note:*`"
+": a note true of a drawing's right-hand tube was false of its left-hand one."
+
+##### docs/briefs/physics/consistency.md
+
+###### Axes, "An exercise the source repeats in two sections"
+"(two cases in 2.1 and 2.2: the trapper, and "If two vectors are equal…")"
+
+##### docs/briefs/physics/kc-prompts/checker.md
+
+###### The block as a whole
+"(no gate refuses one)"
+
+</details>
+
+### Lints proposed, not written
+
+- `order-of-magnitude`: a key `10^{n}` is under `sig-figs:1 last-digit:0`, and
+  its closing ends “as a power of ten.”
+- `dimension`: a key in powers of L, M, T closes “… as a product of powers of
+  L, M, and T.”
+- `dimension`: the line “*To enter a dimension, …*” stands once, word for word,
+  directly above the page’s first `dimension` item.
+- `one-figure-percent`: a `sig-figs:1` key whose question says “uncertainty”
+  says “to one significant figure”.
+- A `drawn` length at `sig-figs:3` has `last-digit:2`.
+- A scalar key `0` declares `whole-number`.
+- A question’s inline math that holds a unit-vector hat holds no unit in
+  `\text{…}`.
+- `last-digit:1` or `2` is refused on a `fillin` whose `answer` opens with
+  `\langle`.
+- The keys gate asks for the source’s rounded print in a corrected key’s
+  `accept` where it is one unit away, and refuses it where it is two or more.
+- A combining arrow or a hatted letter (î, ĵ, k̂) is refused in a `mediafigure`
+  `alt`.
+- An example’s **Strategy.**, **Solution.**, and **Significance.** are compared
+  with the titles inside the CNXML `<example>`.
+- A page’s `titledbox` titles are compared, in order and word for word, with
+  the `<title>`s of the module’s `<note>`s that have no class.
+- On a Knowledge Check, either figures clause in the footer and any link to an
+  appendix is refused.
+- A source gate lists each item whose matched source solution prints 9.8, 9.80,
+  or 9.81 and whose stem prints neither a value nor the sentence on $g$ (it
+  would hold only part).
+- In a stem’s inline math, a bracket that holds `\times` or `\cdot` stands
+  inside its own braces (one stem of the book does not:
+  `02-vectors/chapter-review.md`, line 224).
+- One shared tool lists each display wider than its box at 390 px, with its
+  TeX, in place of a script per author.
+- On a check, each two-figure key found as a number in another item’s stem,
+  option, rubric, or display is printed as a candidate by `kc leaks`, never
+  failing.
+- An `accept` member the module does not print is listed, not refused.
+- `verify-section` runs the replay check on its page.
+- The test in `tools/build/documentation.test.mjs` that refuses dates, chapter
+  tags, and the name of who ruled reads the other nine Physics briefs too (none
+  has a hit).
+
+## Chapter 7, Work and Kinetic Energy (December 27, 2026)
+
+Four sections and the Chapter Review: 115 items on the pages, 98 of them graded
+and 17 self-checks. Errata 6553–6556, 6562, and 6564–6623 (65 entries in the
+chapter’s index, 39 of them marked for the decisions register).
+`DISCLOSED_DEVIATIONS` took three key lines (6553 to 6555) and two solution
+lines (6556 and 6562).
+
+### Before the wave
+
+The recommendations taken at the start of the run were applied first: the 41
+rubric clauses of other books were reworded and their ledger records carried;
+two keys of the Chapter 6 Review went to powers of ten, under a new Physics
+lint that refuses a plain key with five or more digits before its point;
+`tools/build/keyboard-writings.mjs` now passes `{ names }` to `mendField`, which
+was owed from Chapter 6; `display-names-quantity` reads `$D$ = 16 m`; and the
+grader reads a capital D that the key writes bare as a letter. Capital N has the
+same fault as D had, and no key writes it.
+
+### What was written
+
+- **7.1 Work** 28 graded items and 8 self-checks, **7.2 Kinetic Energy** 12 and
+  2, **7.3 Work-Energy Theorem** 12 and 3, **7.4 Power** 19 and 3, and the
+  **Chapter 7 Review** 27 and 1.
+- **Three keys differ from the source’s print**: Problem 39 (a) of 7.1, 2.31
+  for 2.32 kN; Problem 61 of 7.3, 0.24 for 0.25; Problem 75 (a) of 7.4, 223 for
+  224 s. Each source print stands in `accept`. Two model answers are completed
+  where the source stops short: Conceptual Question 1 of 7.1 and the Review’s
+  Problem 107 (d).
+- **Problem 101’s graph is redrawn** as an `apfigure` with its peak at the 5.0 N
+  that the stem’s data and the source’s key give; the source’s drawing sets it a
+  little lower.
+- **The finished page the run touched:** Section 1.1 had a rubric clause joined
+  for the purpose-clause lint.
+
+### What the readings found
+
+Every checker’s blind answers, from a masked page, agreed with every graded key,
+on the four sections and on the Review. The claim pass had 14 firm findings and
+19 loose; the consistency reading 12 numbered findings; the five rendered-page
+readings 3 wrong, 6 misleading, and 10 cosmetic; the fix check 4 proposed changes
+and 3 judgment calls.
+
+These faults in the source’s body were among those held until two or more
+readers had found them:
+
+- 7.1: a “maximum work” put at cos θ = ±1; a lawn-mower caption that calls a
+  component of force the work; static friction said to do positive work on a
+  driven car.
+- 7.2: the mass of the neutron as 1.68 × 10⁻²⁷ kg; a kinetic energy of 1.80 kJ
+  for 1.81, and a speed of 76.0 m/s for 76.1.
+- 7.3: a lost minus sign between the height and the distance down the plane; 40
+  grains given as 2.60 g; a bullet said to lose all its kinetic energy; a loop
+  drawn with too low a starting point.
+- 7.4: 529 W called “more than one horsepower”; the power against gravity
+  written as m**g**·**v**, which is negative uphill.
+
+### The blind solve
+
+98 items: 85 agreed outright, none disagreed, and 13 flags were adjudicated:
+typing (100 and 1.0 × 10², and its like), exact ties, figures, and one yes-or-no
+question. One edit followed the solve: Section 7.1’s Problem 39 (b) takes 21.9 in
+`accept` beside 22.0, since the unrounded 21.950 kJ sits on the edge and the
+subtraction rule’s 11.8 m carries it across.
+
+### What the parent got wrong
+
+- The run facts named the path to the folder of decided stems, and the author of
+  7.2 read its fragments. They held only stems already decided.
+
+### The gates, lints, grader, and field
+
+- **Gates:** N·m is read as J where the closing asks a work or an energy; a stem
+  that uses polar coordinates is paired on its own words and points; a problem
+  with cases owes each case, and a repeated question is read once; a ratio
+  stated in words is confirmed, the right way round only; “twice” and “so no work
+  is done” are read; units in a fraction or bracketed sum that holds a variable
+  stay in the math; a chapter of another volume named with its title, and “this
+  chapter on …”, pass `chapterWithoutSection`.
+- **Lints:** `whole-number` passes on a Physics ratio; a `*Source note:*`
+  paragraph is not counted among a model answer’s sentences; the purpose clause
+  cut from its subject (opening on “to” and a verb) is an error on Physics.
+- **Grader:** `probe-answer.mjs` grades against the fill-in at a page and line
+  with `--page` and `--item`, and prints a note where a case has no question and
+  the question could turn the verdict.
+
+### What it cost (subagent tokens, thousands)
+
+Landing Clerk 58; the facts Clerks 164 and 183 (both chapters); the values
+reading 312 and its decisions 299; section authors 364 (7.1), 301 (7.2), 315
+(7.3), and 291 (7.4); the Review’s author 354; checkers 295, 264, 227,
+and 239, the Review’s 233; the claim pass 234; the consistency reading 151;
+rendered-page readers 327 (7.1 and 7.2) and 231 (7.3 and 7.4), the Review’s
+not recorded; the fix check 312; the gate agent 353 in the first round, its
+second not recorded; the blind solver 131; the errata drafter 166 and
+its verifier 208.
+
+### For Derek
+
+No question is added by this chapter alone. The three questions this run
+added to `physics.md`, “Open, for Derek”, are about lints that run on Physics
+only: plain keys of five or more digits (183 in the other books), rubric
+clauses that open on a purpose (30), and a lint for a bare “it” or “they”
+that was measured and left off. Each carries its recommendation there.
+
+### The next run
+
+Chapter 8, in the same run (below).
+
+Close-out results are given once, under Chapter 8.
+
+## Chapter 8, Potential Energy and Conservation of Energy (December 27, 2026)
+
+Five sections and the Chapter Review (the source chapter has no Challenge
+Problems): 110 items on the pages, 92 of them graded and 18 self-checks. Errata
+6557–6561, 6563, and 6624–6720. `DISCLOSED_DEVIATIONS` took one key line
+(6557) and four solution lines (6558 to 6561); 6563, the sign of a closed-path
+integral in the key equations, is in the table gate’s `KEY_EQUATION_NOTES`.
+
+### What was written
+
+- **8.1 Potential Energy of a System** 20 graded items and 5 self-checks, **8.2
+  Conservative and Non-Conservative Forces** 11 and 2, **8.3 Conservation of
+  Energy** 11 and 5, **8.4 Potential Energy Diagrams and Stability** 14 and 3,
+  **8.5 Sources of Energy** 20 and 1, and the **Chapter 8 Review** 16 and 2.
+- **One key differs from the source’s print**: Problem 27 (c) of 8.2, the force
+  12a/x¹³ − 6b/x⁷ where the source prints ∼ x⁶. Four model answers are corrected
+  or completed: Check Your Understanding 8.4, Problem 51 (c), Conceptual
+  Question 7 of 8.2, and 8.3’s answer on E = K + U.
+- **Section 8.4’s Problem 49** has the book’s first `apfigure`.
+
+### What the readings found
+
+Every checker’s blind answers, from a masked page, agreed with every graded key,
+on the five sections and on the Review. The claim pass had 22 firm findings and
+28 loose; the consistency reading ruled on two questions of rule (a condition on
+a symbol, and references to other chapters and sections) beside its other
+findings; the rendered-page readings had 5 wrong, 6 misleading, and 10 cosmetic;
+the fix check 4 proposed changes and 2 judgment calls. It also read all 59 Source
+notes against the CNXML.
+
+These faults in the source’s body were among those held until two or more
+readers had found them:
+
+- 8.1: an example’s Significance giving 1 J and 8 J where its own part (b) gives
+  1.5 J and 8.5 J; a Significance saying every solution is the same for any
+  choice of zero; a Strategy equating potential and kinetic energy at a point.
+- 8.2: ±8 N for ∓8 N; the wrong equation named as the condition for an exact
+  differential.
+- 8.3: a time that comes out negative.
+- 8.4: the restoring force written F = ±kx.
+- 8.5: concentrating solar power and photovoltaics run together.
+
+### The blind solve
+
+92 items: 69 agreed outright, 22 were flagged for figures, ties, or typing, and
+one expression was written another way (m taken out of the root), which the live
+item marks correct. All were adjudicated, none was a disagreement, and no edit
+followed. Some flagged values belong to a wrong method, which the grader marks
+incorrect.
+
+### What the parent got wrong
+
+- The author of 8.2 opened a file of tried stems that stood outside the authors’
+  folder, the same slip as 7.2’s. The lesson: the run facts name no file outside
+  that folder; tried stems are copied into it or not named.
+
+### The gates, lints, grader, and field
+
+- **Gates:** 8.2’s Problem 27 (b) is found again (the item’s last question is
+  read first); lettered questions, “Repeat part (d) if …”, the two values of a
+  difference, and a plus branch are read; `render-page-figures.mjs` reads an
+  `apfigure` with no `kind` and a spec on many lines, and fails on a bad one (it
+  had skipped 27 figures on 6 finished math pages, all of which now build); the
+  Chapter Review’s bullet is built from the sets the source chapter keys; a break
+  before a relation sign in a key equation is typesetting.
+- **Lints:** a coefficient with its unit may stand before a function name or a
+  brace; `\pm` is read, on Chemistry too; `$x < 1$` stays refused and is written
+  `$x$ < 1`.
+- **Grader:** ± given for one value is told that ± gives two answers; a ratio
+  typed as `a:b` is told to give a single number.
+- **Layout:** a value is no longer parted at a line end before <, >, ≤, ≥, ≈, ≪,
+  ≫, or ±; 14 parted values on the measured pages became none.
+- **An `apfigure` axis title with a unit** goes in `texts` with `\mathit{…}` round
+  the variable, and `xLabel` and `yLabel` stay empty, since the engine sets the
+  whole label in italic.
+
+### What it cost (subagent tokens, thousands)
+
+The values reading 281 and its decisions 296; section authors 306 (8.1), 306
+(8.2), 345 (8.3), 203 (8.4), and 291 (8.5); the Review’s author
+not recorded; checkers 271, 264, 286, 318, and 289, the Review’s 269; the claim
+pass 249; the consistency reading 167; rendered-page readers 211 (8.1), 257 (8.2
+and 8.3), 8.4 and 8.5 not recorded, and the Review’s not recorded; the fix check
+335; a fresh gate agent for both chapters’ last items 327; the blind solver 143;
+one pins Clerk for both chapters 78; the errata drafter 197 and its
+verifier 237; the lessons 274 and these entries 189.
+
+### For Derek
+
+The three questions named under Chapter 7. Two rulings made at this
+chapter’s solve stand unless Derek says otherwise: Section 8.5’s pogo-stick
+stem keeps the source’s “from the uncompressed spring” (the solver and the
+checker both keyed 34 cm from it, and the hint names the level), and the
+Source notes that state a true clarification where the errata verifier
+withdrew the erratum stay on the pages.
+
+### The next run
+
+Knowledge Check 2, Chapters 5 to 8: block 2 has closed.
+
+Close-out results, for both chapters together: `npm test` 17,617 passing and
+none failing; the ledger 26,513 exercises, every one re-derived;
+`verify:replay`, `source:verify`, the three source gates, and the lint clean;
+the build audit 9,434 of 20,000 files; the browser suite 377 passed and 2
+skipped; `verify:typed` 98 of 98 keys (Chapter 7) and 92 of 92 (Chapter 8)
+graded correct as typed, the variants the same but for one unit verdict on a
+typed “(10x)m”, which is the verdict meant; `type-keys.mjs` 87 and 74 correct;
+61 of the book’s 62 outside links open, and the one refused is a publisher’s
+page that answers 403 to a script. The errata verifiers confirmed 56 entries
+of Chapter 7, corrected 5, and withdrew 8 (6566, 6570, 6589, 6612, 6614, 6615,
+6619, 6621); of Chapter 8 they confirmed 77, corrected 11, and withdrew 15
+(6625, 6632, 6649, 6659, 6664, 6665, 6668, 6684, 6686, 6697, 6699, 6708, 6711,
+6712, 6714). Two page notes followed: Section 7.3’s note on the normal force
+names a recoiling wedge in place of an elevator, and Section 8.4’s note on the
+Summary’s second point is removed with its footer clause. Both chapters are
+in one commit.

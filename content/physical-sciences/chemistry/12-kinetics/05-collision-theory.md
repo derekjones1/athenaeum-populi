@@ -246,8 +246,8 @@ After finding $k$ at several different temperatures, a plot of $\ln k$ versus $\
 ===CHECKS===
 after finding k at several different temperatures
 a plot of ln k versus 1/T
-gives a straight line with the slope −Eₐ/R
-from which Eₐ may be determined
+gives a straight line
+the slope −Eₐ/R from which Eₐ may be determined
 {{< /selfcheck >}}
 
 {{< fillin

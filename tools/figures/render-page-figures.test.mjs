@@ -91,3 +91,47 @@ test('a failed Chrome launch is tried once more, then reported by name, and neve
   assert.deepEqual(run(1), { ok: true, calls: 2, said: [] });
   assert.deepEqual(run(9), { ok: false, calls: 2, said: ['A601 SHOT ERROR: Command failed (ETIMEDOUT)'] });
 });
+
+test('an apfigure with no kind, or a spec on many lines, is read as the shortcode reads it, never skipped (December 27, 2026)', () => {
+  const page = [
+    '{{< apfigure >}}', // 1
+    '{"ariaLabel":"No kind is a graph."}', // 2
+    '{{< /apfigure >}}', // 3
+    '{{< apfigure kind="graph" >}}', // 4
+    '{', // 5
+    '  "ariaLabel": "Many lines."', // 6
+    '}', // 7
+    '{{< /apfigure >}}', // 8
+    '{{< apfigure kind="graph" >}}{"ariaLabel":"One line."}{{< /apfigure >}}', // 9
+    '{{< apfigure kind="chart" >}}', // 10
+    '{"ariaLabel":"No builder."}', // 11
+    '{{< /apfigure >}}', // 12
+    '{{< apfigure >}}', // 13
+    '{"ariaLabel":"Never closed."}', // 14
+    '{{< apfigure >}}', // 15
+    '{"ariaLabel":"The next one."}', // 16
+    '{{< /apfigure >}}', // 17
+  ].join('\n');
+  const { specs } = extractRenderables(page);
+  assert.deepEqual(specs.map((s) => [s.line, s.kind, s.spec?.ariaLabel ?? null]), [
+    [1, 'graph', 'No kind is a graph.'], [4, 'graph', 'Many lines.'], [9, 'graph', 'One line.'], [10, 'chart', null], [13, 'graph', null], [15, 'graph', 'The next one.'],
+  ]);
+  assert.match(specs[3].error, /no builder for kind "chart"/);
+  assert.match(specs[4].error, /closes it/);
+});
+
+test('a spec that does not parse or build ends the run with exit code 1', async () => {
+  const { mkdtempSync, rmSync, writeFileSync } = await import('node:fs');
+  const { spawnSync } = await import('node:child_process');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const directory = mkdtempSync(join(tmpdir(), 'render-page-'));
+  try {
+    for (const [spec, said] of [['{"ariaLabel":', /A1 SPEC ERROR/], ['{"ariaLabel":"a","noSuchKey":1}', /A1 BUILD ERROR/]]) {
+      writeFileSync(join(directory, 'page.md'), `{{< apfigure >}}\n${spec}\n{{< /apfigure >}}\n`);
+      const run = spawnSync(process.execPath, [new URL('./render-page-figures.mjs', import.meta.url).pathname, join(directory, 'page.md'), join(directory, 'out')], { encoding: 'utf8' });
+      assert.match(run.stdout, said);
+      assert.equal(run.status, 1, String(said));
+    }
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+});

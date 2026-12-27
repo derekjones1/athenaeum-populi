@@ -236,3 +236,33 @@ test('Chapter 4: the limit of the instantaneous acceleration is drafted as Î”t â
   assert.equal(draftKeyEquations(xml, { warn: (message) => warnings.push(message), notes: { typeset: [['Range', '\\lim', 'x']] } }).includes('Source note'), false);
   assert.match(warnings.join(), /has nothing to correct/);
 });
+
+test('Chapter 8: the work over a closed path is drafted with the circle on its integral and its Source note, and held to both (erratum 6563)', pinned, () => {
+  const xml = readFileSync(path.join(checkout, 'modules/m58661/index.cnxml'), 'utf8');
+  const notes = KEY_EQUATION_NOTES[`${BUNDLE}:m58661`];
+  const warnings = [];
+  const page = draftKeyEquations(xml, { warn: (message) => warnings.push(message), notes });
+  assert.deepEqual(warnings, []);
+  assert.equal(page.match(/\\oint/g).length, 1);
+  assert.doesNotMatch(page, /\\int(?![a-z])/);
+  const errorsOf = (text) => compareKeyEquations(xml, text, notes).errors;
+  assert.deepEqual(errorsOf(page), []);
+  assert.match(errorsOf(page.replace(/\*Source note:\*[^\n]*/, '')).join(), /erratum 6563.*no Source note under the table/);
+  assert.match(errorsOf(draftKeyEquations(xml)).join(), /stale deviation/, 'the source\'s plain sign leaves the entry unused');
+  assert.equal(compareKeyEquations(xml, page).errors.length, 1, 'without the entry');
+});
+
+test('a key equation set on aligned rows is the equation on one: only a break before a relation sign is typesetting (Chapter 8)', pinned, () => {
+  const xml = readFileSync(path.join(checkout, 'modules/m58661/index.cnxml'), 'utf8');
+  const notes = KEY_EQUATION_NOTES[`${BUNDLE}:m58661`];
+  const LAST = /^(\| Conservation of energy[^|]*\| )\$[^|]*\$( \|)$/m;
+  const page = draftKeyEquations(xml, { notes });
+  assert.match(page, LAST);
+  const errors = (tex) => compareKeyEquations(xml, page.replace(LAST, (_, name, end) => `${name}$${tex}$${end}`), notes).errors;
+  const rows = (first, second) => String.raw`\begin{aligned} ${first} \\ ${second} \end{aligned}`;
+  assert.deepEqual(errors(rows(String.raw`0 = W_{\text{nc},AB} &= \Delta(K + U)_{AB}`, String.raw`&= \Delta E_{AB}`)), []);
+  // Another value, a lost row, and a break that is before no relation are differences.
+  assert.equal(errors(rows(String.raw`0 = W_{\text{nc},AB} &= \Delta(K + U)_{AB}`, String.raw`&= \Delta K_{AB}`)).length, 1);
+  assert.equal(errors(String.raw`0 = W_{\text{nc},AB} = \Delta(K + U)_{AB}`).length, 1);
+  assert.equal(errors(rows(String.raw`0 = W_{\text{nc},AB} = \Delta(K + U)_{AB} =`, String.raw`\Delta E_{AB}`)).length, 1);
+});

@@ -1092,15 +1092,15 @@ a significant increase in capillary density
 The decline in muscle mass causes a loss of strength, including the strength
 required for posture and mobility. This may be caused by a reduction in FG
 fibers that hydrolyze ATP quickly to produce short, powerful contractions.
-Muscles in older people sometimes possess greater numbers of SO fibers, which
-are responsible for longer contractions and do not produce powerful
+Muscles in older people sometimes possess greater numbers of SO fibers. SO
+fibers are responsible for longer contractions and do not produce powerful
 movements. There may also be a reduction in the size of motor units,
 resulting in fewer fibers being stimulated and less muscle tension being
 produced.
 ===CHECKS===
 a reduction in FG fibers that hydrolyze ATP quickly to produce short, powerful contractions
 muscles in older people sometimes possess greater numbers of SO fibers
-which are responsible for longer contractions and do not produce powerful movements
+SO fibers are responsible for longer contractions and do not produce powerful movements
 a reduction in the size of motor units, resulting in fewer fibers being stimulated and less muscle tension being produced
 {{< /selfcheck >}}
 

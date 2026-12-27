@@ -26,10 +26,10 @@ test('image-with-two-alts: one image file has one alt in a book', () => {
 });
 
 test('display-names-quantity: the display is the value with its unit, alone', () => {
-  for (const display of ['$D = 16\\ \\text{m}$', '$|\\vec{\\mathbf{G}}| = 28\\ \\text{cm}$', '$\\theta_G = 291^\\circ$', 'D = 16 m']) {
+  for (const display of ['$D = 16\\ \\text{m}$', '$|\\vec{\\mathbf{G}}| = 28\\ \\text{cm}$', '$\\theta_G = 291^\\circ$', 'D = 16 m', '$D$ = 16 m', '$D$ = $16\\ \\text{m}$', '$\\theta_G$ = 291°']) {
     assert.equal(count('display-names-quantity', fillin('How far?', { display })), 1, display);
   }
-  for (const display of ['$16\\ \\text{m}$', '$-16\\ \\text{m}\\ \\hat{\\mathbf{u}}$', '$36^\\circ$ west of north', '$|A - B|$']) {
+  for (const display of ['$16\\ \\text{m}$', '$-16\\ \\text{m}\\ \\hat{\\mathbf{u}}$', '$36^\\circ$ west of north', '$|A - B|$', '$16$ m at $t = 2$ s', '$16$ = $4^2$']) {
     assert.equal(count('display-names-quantity', fillin('How far?', { display })), 0, display);
   }
   assert.equal(count('display-names-quantity', fillin('Write the equation.', { answer: 'y=2x', display: '$y = 2x$' })), 0, 'a key that is an equation');

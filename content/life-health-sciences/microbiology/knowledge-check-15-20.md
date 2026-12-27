@@ -652,10 +652,10 @@ a *Chlamydia* infection
 >}}
 
 {{< selfcheck question="What is a minor cross-match, and why is it rarely performed in practice?" >}}
-In a minor cross-match, a small aliquot of donor serum is mixed with patient red blood cells, which allows the detection of agglutinizing antibodies in the donor serum. This test is rarely necessary because transfusions generally use packed red blood cells with most of the plasma removed by centrifugation.
+In a minor cross-match, a small aliquot of donor serum is mixed with patient red blood cells. This assay allows the detection of agglutinizing antibodies in the donor serum. This test is rarely necessary because transfusions generally use packed red blood cells with most of the plasma removed by centrifugation.
 ===CHECKS===
 a small aliquot of donor serum is mixed with patient red blood cells
-which allows the detection of agglutinizing antibodies in the donor serum
+this assay allows the detection of agglutinizing antibodies in the donor serum
 this test is rarely necessary because transfusions generally use packed red blood cells with most of the plasma removed by centrifugation
 {{< /selfcheck >}}
 

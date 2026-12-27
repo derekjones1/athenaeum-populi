@@ -766,14 +766,14 @@ follicle-stimulating hormone
 Positive feedback loops are characterized by the release of additional hormone
 in response to an original hormone release. The release of oxytocin during
 childbirth is a positive feedback loop. The initial release of oxytocin begins
-to signal the uterine muscles to contract, which pushes the fetus toward the
-cervix, causing it to stretch. This, in turn, signals the pituitary gland to
-release more oxytocin, causing labor contractions to intensify. The release of
-oxytocin decreases after the birth of the child.
+to signal the uterine muscles to contract. The contractions push the fetus
+toward the cervix, causing it to stretch. This, in turn, signals the pituitary
+gland to release more oxytocin, causing labor contractions to intensify. The
+release of oxytocin decreases after the birth of the child.
 ===CHECKS===
 the release of additional hormone in response to an original hormone release
 the initial release of oxytocin begins to signal the uterine muscles to contract
-which pushes the fetus toward the cervix, causing it to stretch
+the contractions push the fetus toward the cervix, causing it to stretch
 this, in turn, signals the pituitary gland to release more oxytocin, causing labor contractions to intensify
 the release of oxytocin decreases after the birth of the child
 {{< /selfcheck >}}
@@ -819,14 +819,14 @@ ADH levels are not high enough to trigger water reabsorption in the kidneys
 {{< selfcheck question="How do low blood levels of T₃ and T₄ lead to more thyroid hormone secretion, and what keeps the levels in check?" >}}
 The release of T₃ and T₄ from the thyroid gland is regulated by
 thyroid-stimulating hormone (TSH). Low blood levels of T₃ and T₄ stimulate the
-release of thyrotropin-releasing hormone (TRH) from the hypothalamus, which
+release of thyrotropin-releasing hormone (TRH) from the hypothalamus. TRH
 triggers secretion of TSH from the anterior pituitary. In turn, TSH stimulates
 the thyroid gland to secrete T₃ and T₄. The levels of TRH, TSH, T₃, and T₄ are
 regulated by a negative feedback system in which increasing levels of T₃ and
 T₄ decrease the production and secretion of TSH.
 ===CHECKS===
 low blood levels of T₃ and T₄ stimulate the release of thyrotropin-releasing hormone (TRH) from the hypothalamus
-which triggers secretion of TSH from the anterior pituitary
+TRH triggers secretion of TSH from the anterior pituitary
 TSH stimulates the thyroid gland to secrete T₃ and T₄
 a negative feedback system in which increasing levels of T₃ and T₄ decrease the production and secretion of TSH
 {{< /selfcheck >}}

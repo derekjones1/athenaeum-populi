@@ -115,11 +115,11 @@ genetic structure
 >}}
 
 {{< selfcheck question="If populations in nature are always changing, what use is the Hardy-Weinberg principle to scientists?" >}}
-Populations in nature are constantly changing in genetic makeup due to drift, mutation, possibly migration, and selection. However, the Hardy-Weinberg principle gives scientists a mathematical baseline of a non-evolving population to which they can compare evolving populations and thereby infer what evolutionary forces might be at play.
+Populations in nature are constantly changing in genetic makeup due to drift, mutation, possibly migration, and selection. However, the Hardy-Weinberg principle gives scientists a mathematical baseline of a non-evolving population. Scientists can compare evolving populations to this baseline and thereby infer what evolutionary forces might be at play.
 ===CHECKS===
 populations in nature are constantly changing in genetic makeup due to drift, mutation, possibly migration, and selection
 the Hardy-Weinberg principle gives scientists a mathematical baseline of a non-evolving population
-to which they can compare evolving populations and thereby infer what evolutionary forces might be at play
+scientists can compare evolving populations to this baseline and thereby infer what evolutionary forces might be at play
 {{< /selfcheck >}}
 
 ### 19.2 Population Genetics

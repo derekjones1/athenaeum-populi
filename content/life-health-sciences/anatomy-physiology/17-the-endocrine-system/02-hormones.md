@@ -240,8 +240,7 @@ insulin
 >}}
 An intracellular hormone receptor is located within the cell. A hydrophobic hormone diffuses through the cell membrane and binds to the intracellular hormone receptor, which may be in the cytosol or in the cell nucleus. This hormone–receptor complex binds to a segment of DNA. This initiates the transcription of a target gene, the end result of which is protein assembly and the hormonal response.
 ===CHECKS===
-A hydrophobic hormone diffuses through the cell membrane and binds to the intracellular hormone receptor
-which may be in the cytosol or in the cell nucleus
+A hydrophobic hormone diffuses through the cell membrane and binds to the intracellular hormone receptor, which may be in the cytosol or in the cell nucleus
 This hormone–receptor complex binds to a segment of DNA
 This initiates the transcription of a target gene, the end result of which is protein assembly and the hormonal response
 {{< /selfcheck >}}

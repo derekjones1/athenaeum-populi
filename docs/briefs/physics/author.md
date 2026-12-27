@@ -72,11 +72,11 @@ other chapters' pages beyond the exemplars, or the checker brief.
   `sources/openstax/osbooks-university-physics-bundle/modules/<moduleId>/index.cnxml`.
   Read the raw file; `python3 tools/source/cnxml-preview.py <file>` is a
   reading aid.
-- **Visual authority:** `$SP/pdf/chNN/p-NNNN.png` (your range is in the run
-  facts, with the chapter's pooled Chapter Review pages and the answer-key
-  pages). **The PDF is older than the CNXML** (`physics.md`, "Source and
-  authority"): where they differ, the CNXML wins and the difference is
-  reported, not "fixed".
+- **Visual authority:** `$SP/pdf/chNN/p-323.png` and so on, the page index
+  with no leading zero (your range is in the run facts, with the chapter's
+  pooled Chapter Review pages and the answer-key pages). **The PDF is older
+  than the CNXML** (`physics.md`, "Source and authority"): where they differ,
+  the CNXML wins and the difference is reported, not "fixed".
 - **Pre-extracted by the parent** (a convenience, never the authority):
   `$SP/keys-N.M.txt`, the output of `tools/source/physics-prep.py keys
   <moduleId>`.
@@ -104,11 +104,10 @@ playbooks'. What follows is what they do not print or what goes wrong.
    note too (`physics.md`, "Stems, closings, and displays").
 4. **Notation** (`physics.md`, "Decided", 2; `chemistry.md`, "Notation"): a
    quantity in a sentence is prose (`6.0 km`, `−5.0 cm`); a symbol given its
-   value there — body, solution, model answer, or stem — is the symbol in
-   math and the rest prose (`$a$ = −9.8 m/s²`); an equation or a condition
-   is all math (`$\sum F_x = 0$`, `$t = 0$`). A sentence's comma or period
-   is outside the math span, and a display equation ends with none: this is
-   Chemistry's typesetting, not Calculus's. A vector is
+   value there — body, solution, model answer, or stem — is the symbol in math
+   and the rest prose (`$a$ = −9.8 m/s²`), a condition included (`$x$ < 1`);
+   an equation, a bare zero, two symbols, or a range with two ends is all math
+   (`$\sum F_x = 0$`, `$t = 0$`, `$0 \le x \le 4.88$ m`). A vector is
    `$\vec{\mathbf{A}}$`, a unit vector `$\hat{\mathbf{i}}$`, a magnitude
    `$A$`. A source display `<equation>` is `$$…$$` with `\text{…}` units and
    `\cancel{\text{…}}` for a struck-through unit. Transcribe each MathML
@@ -117,21 +116,15 @@ playbooks'. What follows is what they do not print or what goes wrong.
 5. **Feature boxes** as callouts: `**Interactive**` ("Interactive boxes and
    simulations" of `physics.md`: the link on the noun phrase that names the
    destination, never an embedded frame), `**Problem-Solving Strategy**` with
-   its title in italics. A titled law or definition is a `titledbox`: `{{<
-   titledbox title="…" >}}` with the source's title, the note's paragraphs and
-   displays, and `{{< /titledbox >}}` (lint; an info callout under such a
-   title is refused). A boxed equation (`equation-callout`) is an
-   `equationbox`: `{{< equationbox >}}`, the `$$…$$` display or displays the
-   source boxes, and `{{< /equationbox >}}`, in mid-sentence too, and nothing
-   else inside (lint; an info callout holding only a display is refused).
+   its title in italics. A titled law or definition is a `titledbox`, never an
+   info callout (lint); a boxed equation (`equation-callout`) is an
+   `equationbox`, never an info callout or a bare display (lint: the callout
+   only) (`physics.md`, "Worked examples and body claims").
 6. **Questions are in line** (`physics.md`, "Decided", 1). A worked example
-   is prose at its source position. A Check Your Understanding is the
-   interactive item or items its keyed answer's shape calls for, at ITS
-   source position, with no label and its printed answer never as prose.
-   A worked example is `**Example.** *Its title.*` and the problem,
-   then `**Strategy.**`, `**Solution.**`, and `**Significance.**`, each a
-   bold run-in opening its first paragraph, only those the source titles;
-   report an example whose parts do not fit.
+   is `**Example.** *Its title.*` and the problem, then `**Strategy.**`,
+   `**Solution.**`, and `**Significance.**`, each a bold run-in opening its
+   first paragraph, only those the source titles; report an example whose
+   parts do not fit.
 7. **Figures** are the source's rasters through `mediafigure`: caption
    verbatim with its credit; `alt` ≤ 600 plain-text characters written from
    the IMAGE — every count taken by counting, and every "each", "all", and
@@ -151,7 +144,11 @@ playbooks'. What follows is what they do not print or what goes wrong.
    written from an inventory of the image you put in your ledger first.
    Refer to a figure by describing it, never by number.
    **The one exception is a graph that a graded item reads a value from**:
-   it is drawn as an `apfigure` (`physics.md`, "Decided", 5). Render the
+   it is drawn as an `apfigure` (`physics.md`, "Decided", 5):
+   `{{< apfigure kind="graph" >}}`, the spec as JSON on one line. An axis title
+   with a unit goes in `texts`, its variable in `\mathit{}`
+   (`"\\mathit{F}(\\mathit{x}) (N)"`), with `xLabel` and `yLabel` empty: the
+   engine sets those whole in italic, the unit too. Render the
    spec while you work: `node tools/figures/render-figure.mjs <kind>
    '<spec>' > $SP/fig-N.M-<n>.svg`, and `node
    tools/figures/render-page-figures.mjs <page> $SP/render-N.M --svg-only`
@@ -162,9 +159,8 @@ playbooks'. What follows is what they do not print or what goes wrong.
    the engine requires it, and the footer says so. Run `node
    tools/figures/check-figure-overlaps.mjs <page>`. An engine fault is
    reported, not drawn around.
-   `PILOT:` (no case in Sections 2.1–2.2) in a drawn label a lone point
-   label is italic (*P*) and "point P" is upright; report a figure where
-   that looks wrong.
+   `PILOT:` in a drawn label a lone point label is italic (*P*) and "point P"
+   is upright; report a figure where that looks wrong.
    Tables are Markdown from the CELLS, checked against the PDF. **A
    reference to another section is a link to that section's page**, named by
    number and title with what is meant in words beside it (`chemistry.md`,
@@ -206,15 +202,19 @@ it. Only this differs:
 5. **`## Key equations`** is the output of `node
    tools/source/appendix-draft.mjs --book physics-1 --key-equations N`, pasted
    as printed. One source row is one page row, and a stacked cell stays one
-   cell. Compare each row with the raw CNXML; a wrong row in the source is
-   corrected with a Source note under the table.
+   cell. Compare each row with the raw CNXML and with the section's own
+   equation; a row that prints a wrong symbol is corrected in the row, and a
+   condition the row leaves out takes no note (`physics.md`, "The Chapter
+   Review page"). Report a corrected row: its `KEY_EQUATION_NOTES` entry is
+   the parent's.
 6. **The problems** stand in the source's order, every keyed one, and nothing
    is added: no filler, no floor, no graph question of your own. Make a
    fill-in of every part that can be one, and use another kind only where the
    answer is not a number, a vector, or an expression.
 7. **A problem that says "the preceding problem"** restates that problem's
    data in its own stem, never its answer, whether or not the preceding one is
-   on the page. The footer says so.
+   on the page — every given its key needs, a condition included (the skier's
+   slope without friction, Chapter 8). The footer says so.
 8. **A reference to a section** is a link, since the page is in no section.
 9. **The footer** opens "This chapter review is adapted from [University
    Physics Volume 1, Chapter N: <chapter
@@ -230,63 +230,32 @@ four problems.
 
 - **The form follows the keyed answer's shape, a fill-in first**
   (`physics.md`, "Decided", 2, and "Answer shapes"; the shape's row in
-  `chemistry.md`): a fill-in for a number, a vector, a point's coordinate,
-  an angle, or an expression, one per quantity asked; a multiple choice
-  where the answer is a choice among things the stem prints or a word a math
-  field cannot take; a self-check for an explanation, a proof, a drawing, or
-  "answers may vary". Do not grade what the source does not key; do not turn
+  `chemistry.md`). Do not grade what the source does not key; do not turn
   an explanation into a multiple choice with invented options. An ask no row
   covers is reported, and no shape is improvised for it: build it as a
   `selfcheck` until the parent rules.
 - **The stem is the source's, verbatim.** What you add comes after it; the
   closing sentence names, in this order, the quantity, the unit, the place or
   form, an angle's reference, and its range, and prints no number but a
-  range's: "Enter the magnitude in meters." An angle's degree in a question
-  string is math (`$45.0^\circ$`). A datum the source assumes and the module
-  never states goes in the stem in parentheses. A lettered part's stem is
-  the lead-in followed by that part, with the letter dropped. One named unit
-  is spelled out, a quotient or product unit is its symbol ("m/s", "N·m")
-  (lint); "with its sign" is never written (lint); a part that leans on an earlier
-  part restates that part's given data inline, never its answer.
+  range's: "Enter the magnitude in meters." One named unit is spelled out, a
+  quotient or product unit is its symbol ("m/s", "N·m") (lint).
   `chemistry.md`, "Stems", has each rule once.
 - **Every sentence you add** — to a stem, a note, a model answer, the
   footer — is read against every `textin` key and `accept` list of the page
   before you file it, a sentence a ruling gave you word for word included.
 - **An answer with several quantities or replies** is one item for each
-  (`physics.md`, "Several questions in one stem"). **Separate question
-  sentences are divided**: each item keeps the givens and its own question.
-  **ONE sentence that asks several quantities is repeated whole** on each
-  item. Either way the closing names the one it asks for: the source gate
-  reads that sentence to tell the numbers apart. A question that, by being
-  asked, gives away the answer of the item above it goes in a `followup`
-  there. Where the stem says "Explain" and the source's answer explains
-  nothing, the explanation is not asked. One value printed in two units under a
-  stem that asks it once is ONE item (`chemistry.md`, the `two-units` row).
-- **Vectors** (`physics.md`, "Answer shapes", the `vector` row): ONE
-  `fillin`, keyed in angle brackets at the data's figures with a zero
-  component a bare `0`, under `sig-figs:<n> last-digit:<k>`; the
-  `answerDisplay` is the book's own writing with its unit. The line on how a
-  vector is typed is copied word for word from that section and stands once
-  on the page, directly above its first vector item.
-- **A vector along a line** ("−16 m û") is one signed-number `fillin` (the
-  `vector-along-a-line` row).
-- **Angles.** The closing pins the reference: the one the source's first
-  print uses ("measured west of north"), or, for a bare angle, the one the
-  stem's words and the section give ("measured north of east";
-  "measured counterclockwise from the positive $x$-axis", only in a section
-  that has one). A keyed angle past 180° takes its range. A
-  second reference the source prints is not a second item.
-- **Points** are one `fillin` per coordinate, each naming the point and the
-  axis; `sig-figs` on a pair is refused (lint).
-  Polar coordinates are one `fillin` each too, the angle in radians "as a
-  decimal" with its reference and range (the `polar-coordinates` row, which
-  says when the angle takes `last-digit:1`).
-- **Symbolic answers**: no `answerForm` unless the stem asks a form, the
-  closing naming the letters. The book's variables run over every real.
-  A proof is a `selfcheck` whose model answer is the argument.
-- A function of time or of a place is the `function-of-time` row: one fill-in,
-  exact coefficients, the unit named in the closing; a coefficient that must
-  be rounded is its own fill-in and is ruled by the parent.
+  (`physics.md`, "Several questions in one stem"). The closing names the one
+  it asks for: the source gate reads that sentence to tell the numbers apart.
+  One value printed in two units under a stem that asks it once is ONE item
+  (`chemistry.md`, the `two-units` row).
+- **Vectors** (`physics.md`, "Answer shapes", the `vector` row). The line on
+  how a vector is typed is copied from that section (lint: its words and its
+  place).
+- **Angles** (the `magnitude-and-direction` row; `physics.md`, "Stems,
+  closings, and displays").
+- A function of time or of a place is the `function-of-time` row; a
+  coefficient that must be rounded is its own fill-in and is ruled by the
+  parent.
 - **The closing sentences** in `physics.md`'s rows are used word for word,
   the noun and unit the item's. Report each item where one is false,
   awkward, or silent, with the sentence you would write.
@@ -295,15 +264,13 @@ four problems.
   Where the source's stem names no directions, close it with a question that
   does ("Are the two vectors parallel or antiparallel?").
 - **A "use a graphical method" exercise** whose answer is a number is the
-  `graphical-method` row (`physics.md`, "Answers measured on a drawing"): the
-  key computed from the data and rounded to the place a careful construction
-  gives, the closing naming that place, the form `sig-figs:<n>
-  last-digit:<k> drawn`. **Simulate the drawing before you key it** — a few
-  thousand constructions, every length off by up to 0.5 mm at a scale that
-  fits a page and every angle by up to 0.5°, the final reading included — and
-  put in your ledger the exact value, the range, and the share of drawings
-  the item would refuse. More than about 1 percent refused is reported to
-  the parent, who widens `last-digit` or the place (ruled in the pilot).
+  `graphical-method` row (`physics.md`, "Answers measured on a drawing").
+  **Simulate the drawing before you key it** — a few thousand constructions,
+  every length off by up to 0.5 mm at a scale that fits a page and every
+  angle by up to 0.5°, the final reading included — and put in your ledger
+  the exact value, the range, and the share of drawings the item would
+  refuse. More than about 1 percent refused is reported to the parent, who
+  widens `last-digit` or the place.
 - **Numeric keys** (`chemistry.md`, "Numeric keys", "Measured quantities").
   The key is a bare number, to the figures the stem's data give — a
   whole-number datum counts every printed digit, trailing zeros included.
@@ -322,23 +289,20 @@ four problems.
   carries the one clause that section gives. List every one in your ledger
   under "Figures only" (item, stem's data, your key, source's print) and give
   the count in your report.
-- **A key that needs $g$** (`physics.md`, "The value of $g$"): where the stem,
-  its figure, and what the item repeats print no value, add
-  `Use $g$ = 9.80 m/s².` before "Enter …" and compute with 9.80, three
-  figures. A stem that prints a value keeps it. An item whose key is 9.8 or
-  9.80 takes no sentence and is reported. List every item that carries the
-  sentence, with the value the source's working used.
-- **Run the arithmetic yourself** (`python3 -c`), from the stem's numbers
-  and the page's own constants, before you look at the source key; record
-  both in your ledger. For a vector, compute every component, its sign, and
-  the quadrant of its angle. A key that differs in VALUE, sign, or direction
-  is a suspected source defect: transcribe the source's key, report it, and
-  the parent rules.
-  `PILOT:` (no case in Sections 2.1–2.2) a key the parent has ruled wrong in
-  its sign or direction takes the ordinary corrected-key Source note, which
-  names the quantity and, after it, never says "sign", "direction",
-  "opposite", or "reversed" (lint; `physics.md`, "The figures of a measured
-  key").
+- **A key that needs $g$** (`physics.md`, "The value of $g$"): where the
+  stem, its figure, and what the item repeats print no value, add `Use $g$ =
+  9.80 m/s².` before "Enter …" and compute with 9.80, three figures. List
+  every item that carries the sentence, with the value the source's working
+  used.
+- **Run the arithmetic yourself** (`python3 -c`), from the stem's numbers and
+  the page's own constants, before you look at the source key; record both in
+  your ledger. For a vector, compute every component, its sign, and the
+  quadrant of its angle. A key that differs in VALUE, sign, or direction is a
+  suspected source defect: transcribe the source's key, report it, and the
+  parent rules. A key the parent has ruled wrong in its sign or direction
+  takes the ordinary corrected-key Source note, which names the quantity and,
+  after it, never says "sign", "direction", "opposite", or "reversed" (lint;
+  `physics.md`, "The figures of a measured key").
 - **Grade every key on the real grader before you file**:
   `node tools/verify/probe-answer.mjs --page <your page> '[["<response>","<key>","<form or empty>"]]'`
   (JSON, so each backslash is doubled). The key as a learner types it, the
@@ -382,33 +346,28 @@ four problems.
   `selfcheck` (the `yes-or-no` and `choice-with-reason` rows).
 - **`sortbins`** where an exercise sorts TEN OR MORE short lettered parts
   into the stem's own categories; fewer stay one `multiplechoice` per part.
-- **A group of more than about twenty items is read for seams** and divided
-  by `#### ` labels where its run changes kind, the items left in source
-  order ("Added items", "A long group is divided").
 - **`selfcheck`** carries the source solution as the model answer, its first
-  letter capitalized and a closing period added and nothing else reworded,
-  and 2–6 lowercase `===CHECKS===` clauses (one where the answer is one
-  sentence making one point), each COPIED from the model answer as a run of
-  its words (lint), each a whole statement, with its subject, that checks
-  something. **One clause checks the thing the question asks, and none checks
-  what it does not ask**, and a "Give
-  an example of … and identify …" sample is read against each clause, not its
-  opening sentence alone: where the source's sample skips half the question,
-  complete it, with a Source note inside the model answer. "List the knowns"
-  has a clause for every known, those the stem gives in words (from rest)
-  among them. The
-  bare-value and "answers may vary" forms are `chemistry.md`'s
-  ("Selfchecks"). A drawing's model answer shows the source's answer figure
-  with its description; its clauses state relationships — tail to head,
-  which way, between which axes — never positions on the page (the `drawing`
-  row).
+  letter capitalized and a closing period added and nothing else reworded, and
+  2–6 lowercase `===CHECKS===` clauses (one where the answer is one sentence
+  making one point), each COPIED from the model answer as a run of its words
+  (lint), each a whole statement, with its subject, that checks something.
+  **Each question the stem asks has its clause, a reason asked for two answers
+  has one for each, and none checks what the stem does not ask.** The rubric
+  of a "show that … equals X" has a clause that reaches X. **When a note or a
+  ruling rewords the model answer, read every clause again**: a run of its
+  words can grade what the note corrects. A "Give an example of … and identify
+  …" sample is read against each clause, not its opening sentence alone: where
+  the source's sample skips half the question, complete it, with a Source note
+  inside the model answer. "List the knowns" has a clause for every known,
+  those the stem gives in words (from rest) among them. The bare-value and
+  "answers may vary" forms are `chemistry.md`'s ("Selfchecks"). A drawing's
+  model answer shows the source's answer figure with its description; its
+  clauses state relationships — tail to head, which way, between which axes —
+  never positions on the page (the `drawing` row).
 - **Part letters do not reach the page.** A stem or model answer that names
   another part by letter names it by position ("the previous item"); a keyed
-  exercise that leans on an omitted one restates that exercise's text
-  verbatim in its own question ("Stems"). **A "Repeat the preceding problem
-  for …" stem keeps its own words for the new condition and drops the clause of
-  the restated text that contradicts it** (6.2: "only half the weight" under
-  four-wheel drive).
+  exercise that leans on an omitted one restates that exercise's text verbatim
+  in its own question ("Stems").
 - **Fillers** (glossary-recall `textin`, summary or body cloze,
   select-the-term multiple choice) only where an objective group is short of
   the floor, each from ONE module sentence or glossary entry you name in
@@ -422,15 +381,15 @@ four problems.
   where no cloze is unique. Never key a filler on a working word of the
   page's own stems (`vector`, `magnitude`). **Report your keyed count per
   objective group before any filler**: the floor is set from it.
-- **The leak rules** are `chemistry-inherited.md`, "Leaks and each thing
-  once": nothing directly above a `textin` prints its key; a hint says where
-  to look and never states the key or the fact that decides the item, **and no
-  hint prints the key or an `accept` member of any `textin` on the page, in its
-  own group or another** (lint: its own item only). A
-  magnitude's `answerDisplay` never prints the angle the next item asks; a
-  vector item's display never answers a component item below it. Before you
-  finish, read every hint, alt, display, and note against every key of the
-  page.
+- **The leak rules** are `chemistry-inherited.md`, "Leaks and each thing once":
+  nothing directly above a `textin` prints its key; a hint says where to look
+  and never states the key or the fact that decides the item, **and no hint
+  prints the key or an `accept` member of any `textin` on the page, in its own
+  group or another** (lint, but for a one-word working word such as "mass" in
+  another item's hint). A magnitude's `answerDisplay` never prints the angle
+  the next item asks; a vector item's display never answers a component item
+  below it. Before you finish, read every hint, alt, display, and note against
+  every key of the page.
 - **Hints**: every item has one. It names the tool — the equation by its
   name, the table, the definition to recall, the right triangle to draw —
   never the arithmetic on the item's own numbers, a remark about this
@@ -455,13 +414,16 @@ four problems.
   (an added item goes above a keyed `selfcheck` whose model answer prints
   its key, and re-asks no `selfcheck` of the page, the body's Check Your
   Understanding included).
-- **Source notes and the footer never give a key away.** A Source note
-  beside an unanswered item says THAT the source's answer differs, never the
-  corrected fact, the source's value, or the direction of the error, and prints
-  no neighbouring item's value, nor ten times or a tenth of a key; the
-  footer says what changed, never what an answer is, its sign included: it
-  names a corrected value without giving it, and names an added item by where
-  its sentence is, never by a sentence that holds the answer.
+- **Source notes and the footer never give a key away.** A Source note beside
+  an unanswered item says THAT the source's answer differs, never the
+  corrected fact, the source's value, or the direction of the error, and
+  prints no neighbouring item's value, nor ten times or a tenth of a key,
+  **nor settles the question of an item near it** (7.1: a note naming the
+  paths on which friction changes, above "Can kinetic friction ever be a
+  constant force for all paths?"); the footer says what changed, never what an
+  answer is, its sign included: it names a corrected value without giving it,
+  and names an added item by where its sentence is, never by a sentence that
+  holds the answer.
 - **A display equation row fits the column** — about 60 rendered characters.
   A longer row is broken onto its own aligned row. **Measure every display for
   a 390 px screen before you hand the page back**, since you cannot see it in
@@ -477,12 +439,7 @@ four problems.
   above](#orders-of-magnitude)` (`physics.md`, "Figures"). A part that is only an image has its `mediafigure` directly
   above its items, never under another part's.
 - **A `textin` question takes no math**: a symbol there is italic (*F*,
-  *v*₀) as the body prints it, and a power of ten is Unicode. An `accept`
-  member is another name the module itself prints, or the key's words
-  spelled another way the grader does not fold ("Exercises").
-- **A body cross-reference to end-of-section exercises** names only
-  exercises the page renders. An exercise answered from a linked simulation
-  is a `selfcheck`.
+  *v*₀) as the body prints it, and a power of ten is Unicode.
 - At most 2–3 interactive items in a row in the BODY; one source unit's
   items are not a run; the Practice block is exempt.
 
@@ -491,13 +448,12 @@ four problems.
 - `npm run verify-section -- <your page>` until it prints `verified` with no
   ✗; run it again immediately before you report. **A rule that fires on
   sound content is REPORTED, not worked around**: most lints were written
-  for Chemistry and adapted before any Physics page existed, and one that
-  misreads physics is exactly what the parent needs to hear. A crash inside
+  for Chemistry, and one that misreads physics is exactly what the parent needs to hear. A crash inside
   tool code while the gate agent is editing a lint is no verdict: run it once
   more.
   Then `npm run verify:replay`: a line it prints for your page — a key that a
   number of its own stem gives — is fixed or reported, never left for the
-  parent to find (Chapter 6's Review).
+  parent to find.
   `verify-section` does not run the source gates, so the parent matches your
   items to the source's exercises by their STEMS after you report: keep each
   stem the source's words, and say which items you could not shape as the
@@ -526,9 +482,11 @@ four problems.
   from (`source exercise <id> part (b)`, `Check Your Understanding <id>`,
   `glossary recall: <term>`, `cloze from summary sentence "…"`).
 - **The list of source faults** `$SP/errataN/N.M.txt` (`N.review.txt` for the
-  Chapter Review page), written as you go and through every rulings round: one
-  line for each fault you correct, note, or leave — element id | what is wrong |
-  what the page does. The errata are drafted from it.
+  Chapter Review page; the folder is named `errataN` as written, the N not
+  replaced, unless the run facts name another), written as you go and through
+  every rulings round: one line for each fault you correct, note, or leave —
+  element id | what is wrong | what the page does. The errata are drafted from
+  it.
 - **Final message, ten lines at most:** counts (figures, and which are
   `apfigure`; items by kind; key terms; keyed exercises carried and unkeyed
   omitted; keyed items per objective group; "Figures only" keys), the

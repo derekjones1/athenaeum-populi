@@ -124,7 +124,7 @@ import { acceptedKeys, checkAnswer } from '../../assets/js/lib/math/check-answer
 import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
 import {
-  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, letterUnits, listedLetters, sortedLetters, timesAsked, unitOfAsked, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, answerDrawings, askedMeasures, COMPONENT_LABEL, WHOLE_SIZE_ASK, atMoment, bracketedVector, closingMeasure, equationsSet, exactValues, extremeClause, trigNames, letteredAnswer, listedReplies, listedReply, leadingUnit, printsEveryQuestion, timesNamed, answerDimensions, dimensionOf, prefixOf, printsExpression, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked, withoutClosing,
+  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, letterUnits, listedLetters, sortedLetters, timesAsked, differenceSides, differenceStated, multipleStated, placesNamed, rangeEndAsked, ratioStated, saysNone, caseAsked, unitOfAsked, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, answerDrawings, askedMeasures, COMPONENT_LABEL, WHOLE_SIZE_ASK, atMoment, bracketedVector, closingMeasure, equationsSet, exactValues, extremeClause, trigNames, letteredAnswer, listedReplies, listedReply, leadingUnit, printsEveryQuestion, timesNamed, answerDimensions, dimensionOf, prefixOf, printsExpression, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked, withoutClosing,
 } from '../lib/keyed-units.mjs';
 
 /** A page question must share this much of a source problem's vocabulary to
@@ -3936,6 +3936,89 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     key: '10.2',
     sourcePrint: '10.1 s',
     reason: 'the answer to Challenge Problem 133(d) prints 10.1 s; from 98.0 m/s with 1520 − 490 = 1030 m to fall, x(t) = 107.15t − 100.0(1 − e^(−0.09146t)) reaches 1030 m at t = 10.18 s (at 10.1 s the skydiver has fallen 1022 m), so the fill-in keys 10.2 and accepts 10.1',
+  },
+  // Chapters 7 and 8 (Physics 1), December 27, 2026: the numbers are reserved, and the parent logs the errata at the close-out.
+  {
+    page: 'content/physical-sciences/physics-1/07-work-and-kinetic-energy/01-work.md',
+    exercise: 'fs-id1165039434039(a)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6553,
+    key: '2.31',
+    sourcePrint: '2.32 kN',
+    reason: 'the answer to Problem 39(a) prints a tension of 2.32 kN; the stem’s two spring constants give 204(4.88) + 111(16.7 − 4.88) = 995.5 + 1312.0 = 2307.5 N, so the fill-in keys 2.31 and accepts 2.32',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/07-work-and-kinetic-energy/01-work.md',
+    exercise: 'fs-id1165039296456',
+    kind: 'solution',
+    erratum: 6556,
+    reason: 'Conceptual Question 1 asks three things, the last of them how energy is changed in form without work, and the source’s answer ends at “no energy is transferred”; the model answer keeps the source’s words and adds one sentence that answers it; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/07-work-and-kinetic-energy/03-work-energy-theorem.md',
+    exercise: 'fs-id1165036886605',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6554,
+    key: '0.24',
+    sourcePrint: '0.25',
+    reason: 'the answer to Problem 61 prints 0.25; the spring’s 14.4 J over the friction’s (3.0)(9.80)(2.0) = 58.8 J is 0.2449, which the print rounded to 0.245 and then again, so the fill-in keys 0.24 and accepts 0.25',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/07-work-and-kinetic-energy/04-power.md',
+    exercise: 'fs-id1165036763179(a)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6555,
+    key: '223',
+    sourcePrint: '224 s',
+    reason: 'the answer to Problem 75(a) prints 224 s; the work is 1.50 × 10⁵ kg times ½(250)² + 9.80(12,000) = 148,850 m²/s², or 2.2328 × 10¹⁰ J, which 100 MW does in 223.3 s, so the fill-in keys 223 and accepts 224',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md',
+    exercise: 'fs-id1165039237492',
+    kind: 'solution',
+    erratum: 6558,
+    reason: 'the answer to Check Your Understanding 8.4 gives no reply to the question on the speed at point B, and its reason speaks of a downward force that pulls the mass down, where the example releases the block from rest; the model answer gives both replies, with the reason from the balance of energies; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/02-conservative-and-non-conservative-forces.md',
+    exercise: 'fs-id1165035907249(c)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6557,
+    key: '\\frac{12a}{x^{13}}-\\frac{6b}{x^{7}}',
+    sourcePrint: '∼ x^{6}',
+    reason: 'the answer to Problem 27(c) prints ∼ x⁶; the force is minus the derivative of a/x¹² − b/x⁶, which is 12a/x¹³ − 6b/x⁷, no power of x alone, so the fill-in keys that expression',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/04-potential-energy-diagrams-and-stability.md',
+    exercise: 'fs-id1165037046686(c)',
+    kind: 'solution',
+    erratum: 6559,
+    reason: 'the answer to Problem 51(c) writes the velocity in its inequality as v, where the stem names it v with the subscript a; the model answer writes the subscript; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/02-conservative-and-non-conservative-forces.md',
+    exercise: 'fs-id1165039277023',
+    kind: 'solution',
+    erratum: 6560,
+    reason: 'the answer to Conceptual Question 7 says only that a non-conservative force takes energy away from the system; such a force can add energy too, as a push does, and what marks it is that its work depends on the path; the model answer keeps the source’s sentence and adds one that says so; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/03-conservation-of-energy.md',
+    exercise: 'fs-id1165037215522',
+    kind: 'solution',
+    erratum: 6561,
+    reason: 'the answer on “E = K + U constant is a special case of the work-energy theorem” makes the condition that no non-conservative forces act on the object; such a force may act and do no work, as the normal force does, so the model answer writes that the non-conservative forces do no work; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/07-work-and-kinetic-energy/chapter-review.md',
+    exercise: 'fs-id1165038015692(d)',
+    kind: 'solution',
+    erratum: 6562,
+    reason: 'the answer to Challenge Problem 107(d), which asks what the results say about air resistance, gives only the mileages of a resistance proportional to speed; the model answer keeps the source’s sentence and adds one that answers the question; a Source note on the page says so',
   },
   // The outside review of the whole book, December 24, 2026.
   {
@@ -8215,6 +8298,39 @@ function byMoment(list, question, closing) {
 const UNSIGNED_ASK = /\bEnter the (?:(?!and\b)[a-z]+ ){0,3}?(?:height|distance|depth|length|speed|magnitude|duration|time)\b/i;
 
 /**
+ * A Physics answer that is an expression with the choice of axis after it, "10x
+ * with x-axis pointed away from the wall and origin at the wall" (8.4's printed
+ * 45), without those words: they made it no expression, and `10x` and `-10x`
+ * were both "not compared".
+ */
+const expressionBeforeWith = (measured) => String(measured ?? '').replace(/^(\s*[$\d][^;:=]*?)\s+with\s+(?:the\s+)?\$?[a-z]\$?\s*-\s*axis\b[^;]*$/i, (match, own) => (own.includes('$') ? own : `$${own.trim()}$`));
+
+/**
+ * The expressions an answer prints with a "±" before them — "x(t) = ±√(2E/k)
+ * sin(…) and v₀ = ±√(2E/m)" (8.4's Check Your Understanding 8.11) — on the plus
+ * branch, where the item's stem says which way the particle moves: "Take the
+ * particle to move in the positive direction at $t = 0$." Without that sentence
+ * the source answers with two, and one of them is no key.
+ */
+const onPositiveBranch = (quantities, question) => (/\bTake the [a-z]+ to (?:be moving|move|start) in the positive (?:\$?[a-z]\$?-)?direction\b/.test(String(question))
+  ? quantities.map((entry) => (/^\s*\\pm(?![a-z])/.test(entry.tex ?? '') ? { ...entry, tex: entry.tex.replace(/^\s*\\pm\s*/, '') } : entry)) : quantities);
+
+/**
+ * Whether a key varies as the power of one letter the source prints after a
+ * "∼" ("∼ x^{6}"): with the letter doubled, the key is 2⁶ times itself. Null
+ * where the source prints no such answer, or the grader cannot read the key.
+ */
+function variesAs(tex, answer, options) {
+  const said = /^\s*(?:[∼~∝]|\\sim\b|\\propto\b)\s*([A-Za-z])\s*\^\s*(?:\{\s*([-−]?\d+)\s*\}|(\d))\s*$/.exec(String(tex));
+  if (!said) return null;
+  // (Letter by letter, "4ax^{6}" too; a command's name, `\exp`, holds no letter.)
+  const doubled = String(answer).replace(/\\[A-Za-z]+|[A-Za-z]/g, (token) => (token === said[1] ? `\\left(2${token}\\right)` : token));
+  if (doubled === String(answer)) return false;
+  const verdict = gradedAlike(`2^{${(said[2] ?? said[3]).replace('−', '-')}}\\cdot\\left(${answer}\\right)`, doubled, options);
+  return verdict === 'unread' ? null : verdict === 'equal';
+}
+
+/**
  * A fill-in on a Physics unit (`unit.measured`; Physics 1 gate rulings,
  * December 23, 2026), held to the quantity its closing sentence asks
  * (keyed-units.mjs `measuredQuantities`, `askedMeasures`):
@@ -8235,11 +8351,26 @@ const UNSIGNED_ASK = /\bEnter the (?:(?!and\b)[a-z]+ ){0,3}?(?:height|distance|d
  */
 export function judgeMeasuredFillin(item, unit, exercise, file = '') {
   if (DIMENSION_ASK.test(askedClosing(item.question))) return judgeDimension(item, unit, exercise);
-  const quantities = measuredQuantities(unit.measured);
   const closing = askedClosing(item.question);
   const answers = `source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}`;
   const keys = `fillin keys ${JSON.stringify(item.answer)}`;
   const differs = (detail) => ({ status: 'key-differs', exercise, detail });
+  // A ratio the source states of two things, in letters or in words, is the
+  // one number a closing that asks that ratio is held to (`ratioStated`).
+  const ratio = keyNumeral(item.answer) ? ratioStated(unit.measured, closing) : null;
+  if (ratio?.reversed) return differs(`${keys} for a ratio the source states the other way round: ${answers} — name the two things in the order the source compares them`);
+  const lone = (numeral) => ({ kind: 'number', numeral, unit: null, direction: null, label: null, step: false, aside: false, clean: true });
+  // …as is the multiple it states of the thing the closing names, …
+  const multiple = keyNumeral(item.answer) ? multipleStated(unit.answer, closing) : null;
+  // …the far end of the range it states, …
+  const end = keyNumeral(item.answer) ? rangeEndAsked(unit.measured, closing) : null;
+  // …and, of the two values a difference is of, the one at the place the closing names.
+  const difference = keyNumeral(item.answer) ? differenceStated(unit.measured, unit.stem) : null;
+  const listedPlaces = difference ? placesNamed(String(item.question).slice(0, String(item.question).lastIndexOf(closing)).split(/(?<=\?)\s/)[0]) : [];
+  const [atPlace, ...morePlaces] = difference ? placesNamed(closing) : [];
+  const sideAt = !morePlaces.length ? listedPlaces.slice(0, 2).indexOf(atPlace) : -1;
+  const ofDifference = difference && (sideAt === -1 ? difference.values : [difference.values[sideAt]]);
+  const quantities = ratio ? [lone(ratio.numeral)] : multiple ? [lone(multiple)] : end ? [end] : ofDifference || onPositiveBranch(measuredQuantities(expressionBeforeWith(unit.measured)), item.question);
   const uncompared = (why) => ({ status: 'symbolic', exercise, uncompared: true, detail: `${keys}, not compared with the source: ${why} (${answers})` });
   const figures = declaredFigures(item.form);
   // A key at other figures than the source's print is this book's own rule,
@@ -8371,6 +8502,12 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
       const brackets = verdict !== 'equal' && listed?.kind === 'vector' ? bracketedVector(tex, listed.members.length) : null;
       return brackets ? gradedAlike(brackets, item.answer, options) : verdict;
     };
+    // ("How does the force vary with the separation distance?", answered
+    // "∼ x⁶": 8.2's printed 27(c). The key is that power of the letter times
+    // anything the letter is not in, or it is not what the source says.)
+    const varies = own.length === 1 && !key ? variesAs(own[0].tex, item.answer, options) : null;
+    if (varies === true) return { status: 'confirmed', exercise };
+    if (varies === false) return differs(`${keys}, which does not vary as source ${unit.id} says (${JSON.stringify(own[0].tex)})`);
     const readings = own.map((entry) => ({ entry, verdict: read(withoutUnit(entry.tex, asked)) }));
     const equal = readings.filter(({ verdict }) => verdict === 'equal');
     if (equal.length) {
@@ -8392,7 +8529,9 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
   }
   if (!left.length) {
     const value = Number(`${key.negative ? '-' : ''}${key.mantissa}e${key.exponent}`);
-    if (numberWords(unit.answer).includes(value)) return { status: 'confirmed', exercise };
+    const none = saysNone(unit.answer, closing);
+    if (numberWords(unit.answer).includes(value) || (none && value === 0)) return { status: 'confirmed', exercise };
+    if (none) return differs(`${keys}, and ${answers}: there is none`);
     return uncompared('it prints no number');
   }
   // (A point's coordinates carry its name: "point $A$".)
@@ -8571,9 +8710,16 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
   // [Appendix G](…).)"): the item is bound to its unit without it. Its
   // "standard" tied 16.3's printed 21(d) and (e) to Example 16.6's Check
   // Your Learning, "Calculate the standard entropy change …".
-  const unit = unitFor(greek(unlinked(withoutAppendixParenthesis(linkedItem.question))), units, item);
-  if (!unit) return null;
-  const exercise = { id: unit.id, group: unit.group };
+  const whole = unitFor(greek(unlinked(withoutAppendixParenthesis(linkedItem.question))), units, item);
+  if (!whole) return null;
+  const exercise = { id: whole.id, group: whole.group };
+  // An answer in cases ("If crate goes up: … If crate goes down: …", Chapter
+  // 7's printed Additional Problem 99): a key is held to the case its item names.
+  const inCase = whole.cases && item.type !== 'selfcheck' ? caseAsked(whole.cases, item.question) : null;
+  if (whole.cases && item.type === 'fillin' && !inCase) {
+    return { status: 'key-differs', exercise, detail: `source ${whole.id} answers ${JSON.stringify(whole.answer.slice(0, 140))}, one answer per case; the item's closing sentence must name the case it keys (${whole.cases.map((entry) => entry.when).join(', ')})` };
+  }
+  const unit = inCase ? { ...whole, answer: inCase.answer, measured: inCase.measured } : whole;
   // A `*Source note:*` in a Physics model answer is the page's, not the
   // source's: the answer is read without it, and is then the source's whole
   // (`everyWordOf`), since the note is no longer there to excuse a shortfall.
@@ -10047,6 +10193,34 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
         ? { status: 'key-differs', exercise, detail: `source ${unit.id} answers with a drawing (${missing.join(', ')}) beside its equation, which the selfcheck's model answer does not show` }
         : { status: 'confirmed', exercise, besideEquation: true, ...(/\p{L}{2,}/u.test(words) ? { added: true, describing: addedSentences(item.model, unit.answer, item.question) } : {}) };
     }
+  }
+  // A difference of two values, "( 4.63 J ) − ( −2.38 J ) = 7.00 J" (8.1's
+  // Check Your Understanding 8.1), printed again at the figures the page keys
+  // the two at: value for value, and right as it is printed.
+  const difference = item.type === 'selfcheck' && unit.measured !== undefined && differenceStated(unit.measured, unit.stem);
+  if (difference) {
+    const ours = differenceSides(item.model);
+    if (ours) {
+      const pairs = [[difference.values[0], ours.values[0]], [difference.values[1], ours.values[1]], [difference.total, ours.total]];
+      const amount = ({ numeral }) => Number(`${numeral.negative ? '-' : ''}${numeral.mantissa}e${numeral.exponent}`);
+      const last = Math.min(...[...ours.values, ours.total].map(({ numeral }) => numeral.exponent));
+      const wrong = pairs.find(([theirs, own]) => theirs.unit !== own.unit || !atOtherFigures(theirs.numeral, own.numeral, own.numeral.sigMax));
+      const adds = Math.abs(amount(ours.values[1]) - amount(ours.values[0]) - amount(ours.total)) < 10 ** last / 2;
+      return wrong || !adds
+        ? { status: 'diverges', exercise, coverage: 0, detail: `the model answer's ${wrong ? wrong[1].numeral.printed : 'difference'} is not source ${unit.id}'s ${JSON.stringify(unit.answer.slice(0, 140))}${wrong ? '' : ' as it is printed'}` }
+        : { status: 'reworded', exercise, coverage: 1, detail: 'the source’s difference, at the figures the page keys its two values at' };
+    }
+  }
+  // ("same equilibrium points and types as in example", 8.4's Check Your
+  // Understanding 8.10(b): the model answer says that and then which they are,
+  // with no number the example's Solution does not print. Its sentences are the
+  // page's, listed to be read against the example.)
+  if (item.type === 'selfcheck' && unit.exampleAnswer && /\bsame\b.*\bas in (?:the )?example\b/i.test(unit.answer)
+    && phraseCoverage(unit.answer.replace(/\s*\bas in (?:the )?example\b.*$/i, ''), item.model) >= 0.95) {
+    const theirs = printedNumerals(texAsText(unit.exampleAnswer)).map((numeral) => ({ ...numeral, negative: false }));
+    const foreign = printedNumerals(texAsText(item.model)).find((numeral) => !theirs.some((other) => sameNumeral(other, { ...numeral, negative: false })));
+    if (foreign) return { status: 'diverges', exercise, coverage: 0, detail: `the model answer prints ${foreign.printed}, and source ${unit.id} answers ${JSON.stringify(unit.answer)}, whose Solution prints no such number` };
+    return { status: 'reworded', exercise, coverage: 1, detail: 'the source’s "same … as in example", with the example’s own results', addedSentences: addedSentences(item.model, unit.answer, item.question) };
   }
   let judged = judgeSelfcheck(item, {
     checkQuestions: null,

@@ -20794,3 +20794,17 @@ marked incorrect at 34.9 and at 148.3 (the mass defect, 0.15925 amu, is a tie
 at the fourth place). **Recommended:** leave both. The allowance there is for
 the step-rounder, a question of December's "Not acted on" list, and not the
 corrected-key form.
+
+## Rubric clauses that open on “which” reworded (December 27, 2026)
+
+In a Physics 1 run the rubric-clause lint (`cutClauseHits`), which refuses a
+clause cut from its subject, was turned on for every book, and the clauses it
+refused were reworded.
+
+9 clauses on 9 pages: Sections 7.6, 10.4, 12.5, 14.3, 18.10, 19.1, and 19.2, and
+the Knowledge Checks for Chapters 9–11 and 18–21.
+
+Each clause is now a run of its model answer that says what it speaks of. In
+19.2 the page’s own sentence under the drawing is split in two; the other model
+answers are untouched. No key changed, and the items’ ledger records were
+carried.

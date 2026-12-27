@@ -433,8 +433,7 @@ organogenesis
 >}}
 Folate, one of the B vitamins, is important for the healthy formation of the embryonic neural tube, which occurs in the first few weeks following conception—often before a woman even realizes she is pregnant. A folate-deficient environment increases the risk of a neural tube defect, such as spina bifida, in the newborn.
 ===CHECKS===
-Folate, one of the B vitamins, is important for the healthy formation of the embryonic neural tube
-which occurs in the first few weeks following conception
+Folate, one of the B vitamins, is important for the healthy formation of the embryonic neural tube, which occurs in the first few weeks following conception
 often before a woman even realizes she is pregnant
 A folate-deficient environment increases the risk of a neural tube defect
 {{< /selfcheck >}}

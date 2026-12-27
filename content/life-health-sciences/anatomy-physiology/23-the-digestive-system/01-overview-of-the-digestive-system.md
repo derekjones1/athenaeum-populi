@@ -260,8 +260,7 @@ The enteric nervous system helps regulate alimentary canal motility and the secr
 ===CHECKS===
 The enteric nervous system helps regulate alimentary canal motility and the secretion of digestive juices
 thus facilitating digestion
-If a person becomes overly anxious, sympathetic innervation of the alimentary canal is stimulated
-which can result in a slowing of digestive activity
+If a person becomes overly anxious, sympathetic innervation of the alimentary canal is stimulated, which can result in a slowing of digestive activity
 {{< /selfcheck >}}
 
 ### Explain how the peritoneum anchors the digestive organs

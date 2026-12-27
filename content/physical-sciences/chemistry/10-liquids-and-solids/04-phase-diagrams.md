@@ -145,8 +145,7 @@ Like a gas, a supercritical fluid will expand and fill a container, but its dens
 {{< selfcheck question="Ammonia can be liquefied by compression at room temperature; oxygen cannot be liquefied under these conditions. Why do the two gases exhibit different behavior?" hint="Compare each gas’s critical temperature, from the table of critical temperatures and pressures above, with room temperature." >}}
 The critical temperature of ammonia is 405.5 K, which is higher than room temperature. The critical temperature of oxygen is below room temperature; thus oxygen cannot be liquefied at room temperature.
 ===CHECKS===
-the critical temperature of ammonia
-which is higher than room temperature
+the critical temperature of ammonia is 405.5 K, which is higher than room temperature
 the critical temperature of oxygen is below room temperature
 thus oxygen cannot be liquefied at room temperature
 {{< /selfcheck >}}

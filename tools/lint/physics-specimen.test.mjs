@@ -78,10 +78,12 @@ const added = (passage) => lint(specimen.replace('## Key terms', () => `${passag
 const field = (question, answer, form) => `{{< fillin\n  question="${question}"\n  answer="${answer}"\n  answerForm="${form}"\n  answerDisplay="$${answer}$"\n  hint="Read the figure."\n>}}`;
 const choice = (question, answer, options) => `{{< multiplechoice\n  question="${question}"\n  answer="${answer}"\n  hint="One hint."\n>}}\n${options.join('\n')}\n{{< /multiplechoice >}}`;
 
-test('5.4: the ratio of two measured quantities is a measured number, and any other ratio is still asked for its form', () => {
+test('5.4 and 7.2: a measured ratio is a measured number, an exact one a count, and a ratio with no form is still asked for one', () => {
   const ratio = (answer, form, closing = 'Enter the ratio of this force to his weight.') => added(field(`A sled exerts a force of 3680 N on a passenger who weighs 735 N. ${closing}`, answer, form)).length;
   assert.equal(ratio('5.00', 'sig-figs:3 last-digit:0'), 0);
-  assert.equal(ratio('5', 'whole-number'), 1);
+  assert.equal(ratio('2', 'whole-number', 'Enter the ratio of the kinetic energy of the first particle to the kinetic energy of the second particle.'), 0);
+  assert.equal(ratio('5', ''), 1);
+  assert.equal(ratio('5', 'whole-number', 'Write the percent as a ratio.'), 1);
   assert.equal(ratio('0.20', 'sig-figs:2 last-digit:0', 'Write the percent as a ratio.'), 1);
 });
 

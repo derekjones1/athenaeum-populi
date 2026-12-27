@@ -264,8 +264,8 @@ The right leg would feel painful stimuli, but not touch, because the spinothalam
 ===CHECKS===
 The right leg would feel painful stimuli, but not touch
 the spinothalamic tract decussates at the level of entry, which would be below the injury
-the dorsal column system does not decussate until reaching the brain stem
-which would be above the injury and thus those fibers would be damaged
+the dorsal column system does not decussate until reaching the brain stem, which would be above the injury
+thus those fibers would be damaged
 {{< /selfcheck >}}
 
 ### Describe the pathway of somatosensory input from the face and compare it to the ascending pathways in the spinal cord

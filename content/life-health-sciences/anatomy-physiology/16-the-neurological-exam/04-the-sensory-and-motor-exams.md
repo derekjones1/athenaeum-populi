@@ -200,8 +200,7 @@ Romberg test
 Where spinal nerves innervate the skin is represented by “slices” of the body surface referred to as dermatomes. The fibers originating in each region are contained within the same spinal nerve, which relates to the perception of that localization.
 ===CHECKS===
 Where spinal nerves innervate the skin is represented by “slices” of the body surface referred to as dermatomes
-The fibers originating in each region are contained within the same spinal nerve
-which relates to the perception of that localization
+The fibers originating in each region are contained within the same spinal nerve, which relates to the perception of that localization
 {{< /selfcheck >}}
 
 ### Differentiate between upper motor neuron and lower motor neuron diseases

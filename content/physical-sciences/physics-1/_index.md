@@ -36,8 +36,9 @@ and sound.
 ## Chapters
 
 Units and Measurement, Vectors, Motion Along a Straight Line, Motion in Two
-and Three Dimensions, Newton’s Laws of Motion, and Applications of Newton’s
-Laws are published.
+and Three Dimensions, Newton’s Laws of Motion, Applications of Newton’s
+Laws, Work and Kinetic Energy, and Potential Energy and Conservation of
+Energy are published.
 
 ### Unit 1: Mechanics
 
@@ -57,16 +58,16 @@ Laws are published.
   laws, mass and weight, common forces, and drawing free-body diagrams.
 - **Applications of Newton’s Laws** — solving problems with Newton’s laws,
   friction, centripetal force, and drag force and terminal speed.
-
-## Planned contents
-
-### Unit 1: Mechanics
-
 - **Work and Kinetic Energy** — work, kinetic energy, the work-energy
   theorem, and power.
 - **Potential Energy and Conservation of Energy** — the potential energy of
   a system, conservative and non-conservative forces, conservation of
   energy, potential energy diagrams and stability, and sources of energy.
+
+## Planned contents
+
+### Unit 1: Mechanics
+
 - **Linear Momentum and Collisions** — linear momentum, impulse and
   collisions, conservation of linear momentum, types of collisions,
   collisions in multiple dimensions, center of mass, and rocket propulsion.

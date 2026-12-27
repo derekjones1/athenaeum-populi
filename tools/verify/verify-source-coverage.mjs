@@ -123,7 +123,7 @@ import { nuclearEquations } from '../../assets/js/lib/text/check-nuclear.mjs';
 import { mathSpans, shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
-  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, alignmentsApart, alternativeVectors, askedMeasures, atMoment, closingMeasure, componentAsked, measuredQuantities, namesSymbol, owedMeasures, sameMeasure, exactCoordinate, letterUnits, listedReplies, listedReplyAt, prefixOf, timesAsked, unitOfAsked, symbolName, partBySigns, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, answerDimensions, dimensionOf, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, sharedEnding, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, firstLettered, unletteredFirstPart, unlinked,
+  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, alignmentsApart, alternativeVectors, askedMeasures, atMoment, closingMeasure, componentAsked, measuredQuantities, namesSymbol, owedMeasures, sameMeasure, exactCoordinate, letterUnits, listedReplies, listedReplyAt, prefixOf, timesAsked, ratioStated, partAsked, repeatedQuestions, caseAsked, unitOfAsked, symbolName, partBySigns, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, answerDimensions, dimensionOf, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, sharedEnding, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, firstLettered, unletteredFirstPart, unlinked,
 } from '../lib/keyed-units.mjs';
 import { ASKS_YES_NO, DISCLOSED_DEVIATIONS, JUDGED_VERBS, MATCH_FLOOR, REAGENT_ADDED, answerEquations, judgedVerdict, askedClosing, askedQuestionOf, atOtherFigures, declaredFigures, ionsNamedInWords, keyMembers, keyNumeral, lawsForReaction, questionReplies, sameNumeral, sourceMassActions, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
 
@@ -788,11 +788,15 @@ export function sourceExercises(xml, { scope = 'section' } = {}) {
   if (measured.size) for (const exercise of found) exercise.physics = true;
   // …and the words of a problem that repeats another's, beside the parts and the lead-in it borrows (`unitScore`).
   for (const exercise of found) {
-    const referring = keyed.find((unit) => (unit.group ?? unit.id) === exercise.id)?.referring;
-    if (referring) exercise.referring = referring;
+    const theirs = keyed.find((unit) => (unit.group ?? unit.id) === exercise.id);
+    if (theirs?.referring) exercise.referring = theirs.referring;
+    if (theirs?.fromExample) exercise.fromExample = true;
+    if (theirs?.ownWords) Object.assign(exercise, { ownWords: theirs.ownWords, refersTo: theirs.refersTo, refersStem: theirs.refersStem });
   }
   if (measured.size) for (const exercise of found) if (unletteredFirstPart({ answer: exercise.answer, measured: '' }, exercise.marked ?? exercise.stem)) exercise.marked = firstLettered(exercise.marked ?? exercise.stem);
-  return { exercises: found, checkQuestions, answerMedia, ...(measured.size ? { measured } : {}) };
+  // …and an answer in cases, "If crate goes up: … If crate goes down: …" (keyed-units `answerCases`).
+  const cases = new Map(keyed.filter((unit) => unit.cases).map((unit) => [unit.id, unit.cases]));
+  return { exercises: found, checkQuestions, answerMedia, ...(measured.size ? { measured, cases } : {}) };
 }
 
 /**
@@ -981,6 +985,11 @@ export function scoreItem(unit, item) {
     const { score } = reading;
     return score > 0 ? { score, how: score === 1 ? 'part' : 'part-restated', tie: readingRank(reading), near: reading.near ?? 0 } : { score: 0, how: null, tie: 0 };
   }
+  // "Answer the preceding problem using polar coordinates." is read as the keys gate reads it (keyed-units `referringWords`).
+  if (unit.ownWords) {
+    const reading = unitScore(unit, item.question, item);
+    if (reading.score > 0) return { score: Math.max(reading.score, PASS_FLOOR), how: 'referring', tie: readingRank(reading), near: reading.near ?? 0 };
+  }
   // One member of an unlettered list asked as a multiple choice (6.5's yes
   // or no; 7.1's categories, the member after the question's last colon):
   // the member printed under the exercise's lead-in is this exercise's,
@@ -1059,8 +1068,10 @@ function unitsOf(exercise, orientation = 0) {
     const divided = sequentialParts(exercise.marked ?? exercise.stem);
     const lettered = exercise.physics ? sharedEnding(divided) : divided;
     if (!lettered) return [{ ...exercise, group: exercise.id }];
-    return lettered.parts.map((part) => ({
+    const repeated = exercise.physics ? repeatedQuestions(lettered.parts) : [];
+    return lettered.parts.map((part, at) => ({
       ...exercise,
+      ...(repeated[at] ?? {}),
       id: `${exercise.id}(${part.label})`,
       stem: closingStem(lettered, part),
       lead: lettered.lead,
@@ -1173,7 +1184,10 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
     for (const group of new Set(theirs.map((candidate) => units[candidate.unitIndex].group))) {
       const own = theirs.filter((candidate) => units[candidate.unitIndex].group === group)
         .sort((a, b) => b.score - a.score || (b.tie || 0) - (a.tie || 0));
-      const printed = partBySigns(units[own[0].unitIndex], units, item.question);
+      // (First, as there, the part whose question is the item's last one,
+      // however whole the stem prints an earlier part's: 8.2's printed 27(b).)
+      const printed = partAsked(item.question, own.map((candidate) => units[candidate.unitIndex]))
+        ?? partBySigns(units[own[0].unitIndex], units, item.question);
       if (!printed || omittable(printed)) continue;
       for (const candidate of own) candidates.splice(candidates.indexOf(candidate), 1);
       candidates.push({ ...own[0], score: 1, how: 'part', unitIndex: units.indexOf(printed) });
@@ -1224,6 +1238,21 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
     const held = bestUnitOf.get(candidate.itemIndex);
     if (!held || candidate.score > held.score) bestUnitOf.set(candidate.itemIndex, candidate);
   }
+  // …and a Physics fill-in that prints two parts whole asks the one answered
+  // with a number, as the keys gate reads it (keyed-units.mjs `unitFor`): 7.1's
+  // Check Your Understanding 7.4, "Does the spring force do (a) positive or
+  // negative work and (b) what is the magnitude?", whose fill-in read most like (a).
+  for (const [itemIndex, held] of bestUnitOf) {
+    const unit = units[held.unitIndex];
+    if (items[itemIndex].type !== 'fillin' || unit.measured === undefined || !unit.partText || printedNumerals(unit.measured).length) continue;
+    const top = padded(plain(unit.partText));
+    const numeric = candidates.find((candidate) => {
+      const other = units[candidate.unitIndex];
+      return candidate.itemIndex === itemIndex && candidate.score === held.score && other.group === unit.group && other.partText
+        && printedNumerals(other.measured ?? '').length > 0 && !top.includes(padded(plain(other.partText)));
+    });
+    if (numeric) bestUnitOf.set(itemIndex, numeric);
+  }
   // A part answered in two units ("1310 J; 313 cal", Chemistry 2e 5.1) is
   // carried as one fill-in per unit, each closing with a sentence that names
   // its unit; the part is rendered only when every unit has its item.
@@ -1268,13 +1297,19 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
       return carrier ? [`WORKING_VALUES files ${JSON.stringify(entry.printed)} for ${unit.id} as working no item asks for, and the item at line ${carrier.line} carries it — drop the entry, or the item`] : [];
     });
   };
-  const quantitiesLacking = (unit, unitIndex) => {
+  const quantitiesLacking = (unit, unitIndex, inCase = null) => {
     if (!keyedOnly || !unit.answer) return [];
-    const measured = source.measured?.get(unit.id);
+    // (An answer in cases owes each case its own items: a fill-in carries the
+    // case it names and no other, 7's printed Additional Problem 99.)
+    const cases = inCase ? null : source.cases?.get(unit.id);
+    if (cases) return cases.flatMap((one) => quantitiesLacking(unit, unitIndex, { cases, one }).map((entry) => ({ ...entry, printed: `${entry.printed} (if ${one.when})` })));
+    const measured = inCase?.one.measured ?? source.measured?.get(unit.id);
     if (measured !== undefined) {
-      const own = items.filter((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);
+      const own = items.filter((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex
+        && (!inCase || item.type !== 'fillin' || caseAsked(inCase.cases, item.question) === inCase.one));
       const either = alternativeVectors(measured);
-      const owes = owedMeasures(measured, unit.stem).filter((entry) => !workingOf(unit).some((other) => other.printed === measurePrint(entry)));
+      // (A part that repeats earlier questions is asked in their words: `repeats`.)
+      const owes = owedMeasures(measured, [unit.stem, ...(unit.repeats?.asks ?? [])].join(' ')).filter((entry) => !workingOf(unit).some((other) => other.printed === measurePrint(entry)));
       // A key the page corrects on purpose, filed with its erratum in the keys
       // gate's DISCLOSED_DEVIATIONS (2.3's printed 61(a), a component printed
       // with the wrong sign), is no quantity the source prints: its item
@@ -1708,12 +1743,17 @@ function carriesMeasure(entry, measured, item) {
     // (An equation of a set of aligned ones stands after its line break: 4.5's printed 69(b).)
     if (item.type === 'selfcheck') return namesSymbol(alignmentsApart(item.model), entry.label) || symbolName(alignmentsApart(item.model)).includes(symbolName(entry.tex));
     if (item.type === 'fillin' && keyNumeral(item.answer) && timesAsked(entry, askedClosing(item.question))) return true;
+    // ("W(bullet) = 20 × W(crate)" under "Enter the ratio of the work … to the work …": 7.3's printed 57.)
+    const ratio = item.type === 'fillin' && keyNumeral(item.answer) ? ratioStated(measured, askedClosing(item.question)) : null;
+    if (ratio?.numeral && ratio.label === entry.label) return true;
     if (item.type !== 'fillin' || keyNumeral(item.answer)) return false;
     const closing = askedClosing(item.question);
     const labels = measuredQuantities(measured).filter((other) => other.label && !other.step).map((other) => other.label);
     return namesSymbol(closing, entry.label) || !labels.some((label) => namesSymbol(closing, label));
   }
   if (item.type === 'fillin') {
+    // (One of the two values a difference is of: the answer's own last number is neither, `differenceStated`.)
+    if (entry.ofDifference) { const key = keyNumeral(item.answer); return key !== null && keysNumeral(entry.numeral, key, item); }
     // ("|A − B| = 2√2": a value left exact, keyed as it stands or as a decimal.)
     if (entry.numeral?.exact && entry.coordinate === undefined) {
       const key = keyNumeral(item.answer) ?? exactCoordinate(item.answer)?.numeral;

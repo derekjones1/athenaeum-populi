@@ -351,14 +351,25 @@ export function plainAnswerDisplays(text) {
  * "(an|the) (earlier|previous|preceding|later|next) chapter" — singular. It passes when "Section N.M" — a link or plain text, for a page
  * not yet written — follows in the same sentence ("…the chapter on
  * thermochemistry ([Section 5.3 Enthalpy](…))", "a later chapter of this
- * text (Section 16.1 Spontaneity)"). Not read: the plural "later
+ * text (Section 16.1 Spontaneity)"), or where the chapters are another
+ * volume's (`OTHER_VOLUME`). Not read: the plural "later
  * chapters" / "subsequent chapters" (no one section to name), "this
- * chapter", code, front matter, the footer (it quotes the source's words),
+ * chapter" (with a topic too: "this chapter on energy and work"), code, front matter, the footer (it quotes the source's words),
  * and an alt, longdesc, or title attribute. A Source note IS read.
  */
 export function chapterWithoutSection(text) {
-  return unresolvedReferences(text, /\bchapters? (?:on|covering)\b(?=\s+\w)|\b(?:an|the)\s+(?:earlier|previous|preceding|later|next)\s+(?:text\s+)?chapter\b(?!s)/gi);
+  return unresolvedReferences(text, /(?<!\bthis )\bchapters? (?:on|covering)\b(?=\s+\w)|\b(?:an|the)\s+(?:earlier|previous|preceding|later|next)\s+(?:text\s+)?chapter\b(?!s)/gi)
+    .filter((hit) => !hit.volume);
 }
+
+/**
+ * Another volume of the source, named in italics right after the chapters it
+ * is said to hold ("the chapters on thermodynamics in *University Physics
+ * Volume 2*", Physics 7.2 and 8.5): this book has no section of it to name.
+ * Only the title of the source's Volume 2 or 3 passes, and only as the
+ * place of the chapters named ("in", "of").
+ */
+const OTHER_VOLUME = /^[^.?!*]{0,60}?\s(?:in|of)\s+\*University Physics Volume [23]\*/;
 
 /**
  * Each match of `reference` (a global pattern) in the page's prose with no
@@ -385,7 +396,7 @@ export function unresolvedReferences(text, reference) {
     const before = prose.slice(0, match.index);
     const open = before.lastIndexOf('[');
     if (open !== -1 && !before.slice(open).includes(']') && /^[^\[\]\n]*\]\(https?:\/\//.test(rest)) continue;
-    hits.push({ index: match.index, written: String(text).slice(match.index, match.index + match[0].length + 50).replace(/\s+/g, ' ').trim() });
+    hits.push({ index: match.index, written: String(text).slice(match.index, match.index + match[0].length + 50).replace(/\s+/g, ' ').trim(), ...(OTHER_VOLUME.test(sentence) ? { volume: true } : {}) });
   }
   return hits;
 }

@@ -123,8 +123,7 @@ The chemistry of sulfur with an oxidation state of 2− is similar to that of ox
 {{< selfcheck question="Oxygen forms double bonds in O₂, but sulfur forms single bonds in S₈. Why?" hint="Reread the passages in Section 18.4 Structure and General Properties of the Nonmetals on the π bonds of the first member of each group and on sulfur vapor, and compare the bonds sulfur and oxygen form." >}}
 Sulfur is able to form sulfur–sulfur double bonds only at high temperatures (substantially endothermic conditions), which is not the case for oxygen. Oxygen, the first member of group 16, forms π bonds to itself because of its smaller size, which allows better overlap of atomic orbitals; sulfur does not normally form stable π bonds to itself.
 ===CHECKS===
-sulfur is able to form sulfur–sulfur double bonds only at high temperatures (substantially endothermic conditions)
-which is not the case for oxygen
+sulfur is able to form sulfur–sulfur double bonds only at high temperatures (substantially endothermic conditions), which is not the case for oxygen
 oxygen, the first member of group 16, forms π bonds to itself because of its smaller size, which allows better overlap of atomic orbitals
 sulfur does not normally form stable π bonds to itself
 {{< /selfcheck >}}

@@ -252,8 +252,8 @@ Carbon dioxide can be transported by three mechanisms: dissolved in plasma, as b
 Carbon dioxide can be transported by three mechanisms: dissolved in plasma, as bicarbonate, or as carbaminohemoglobin
 Dissolved in plasma, carbon dioxide molecules simply diffuse into the blood from the tissues
 Bicarbonate is created by a chemical reaction that occurs mostly in erythrocytes
-joining carbon dioxide and water by carbonic anhydrase, producing carbonic acid
-which breaks down into bicarbonate and hydrogen ions
+joining carbon dioxide and water by carbonic anhydrase
+producing carbonic acid, which breaks down into bicarbonate and hydrogen ions
 Carbaminohemoglobin is the bound form of hemoglobin and carbon dioxide
 {{< /selfcheck >}}
 

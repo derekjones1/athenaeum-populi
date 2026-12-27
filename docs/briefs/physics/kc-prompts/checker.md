@@ -39,7 +39,7 @@ __SECTIONS__
 5. Accept lists: every member printed by a module of the block for the same thing, or a spelling the grader does not fold; no regular plural, no ordinary word, no word the stem prints.
 
 ## The block as a whole
-- Each section has two or three items, at least one auto-graded; its items serve different objectives; no two are answers of one example; a section with a usable worked example for an objective did not spend that objective on a recall item without a reason in the ledger. No group for the Chapter Review page, no `hint=`, **no figure** (no gate refuses one).
+- Each section has two or three items, at least one auto-graded; its items serve different objectives; no two are answers of one example; a section with a usable worked example for an objective did not spend that objective on a recall item without a reason in the ledger. No group for the Chapter Review page, no `hint=`, **no figure** (lint).
 - **The vector typing line**, where the block has a vector item: once, in `physics.md`'s words, directly above the block's first vector item (a lint holds its place), its example no item's key; otherwise absent.
 - **Leaks**: read every stem, option, rubric, and `answerDisplay` against every OTHER item's key. `kc leaks` reads no two-figure number, and reads a vector and a function only where the whole key is printed, so these are still yours: a vector's display above an item on its component, a magnitude's display with the angle in it, a stem that restates another item's answer.
 - Key positions across the block's multiple choices; numeric options ascending; how many choices have two options.

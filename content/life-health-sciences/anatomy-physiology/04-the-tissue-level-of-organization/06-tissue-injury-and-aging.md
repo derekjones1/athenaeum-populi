@@ -166,8 +166,7 @@ Since NSAIDs or other anti-inflammatory drugs inhibit the formation of blood clo
 ===CHECKS===
 NSAIDs or other anti-inflammatory drugs inhibit the formation of blood clots
 regular and prolonged use of these drugs may promote internal bleeding, such as bleeding in the stomach
-Excessive levels of cortisol would suppress inflammation
-which could slow the wound healing process
+Excessive levels of cortisol would suppress inflammation, which could slow the wound healing process
 {{< /selfcheck >}}
 
 ### Explain the process of tissue repair

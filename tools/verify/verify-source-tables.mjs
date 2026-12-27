@@ -820,14 +820,16 @@ export function compareSectionTables(moduleXml, markdown, notes = {}) {
  * 2026). It is read as a reference page is, cell for cell and in order: the
  * page row n is the source row n, its name and its equation. A cell that
  * stacks equations under a brace is one cell, a `cases` display, since the
- * words before the brace ("A = B ⇔") belong to all its lines. Three things
+ * words before the brace ("A = B ⇔") belong to all its lines. Four things
  * are typesetting here and are folded on both sides (`keyEquationFold`):
  * where the print breaks a name across lines, the comma or period that ends
- * an equation or a line of one, and the Greek capitals Τ and Β the source
- * types for the Latin T and B.
+ * an equation or a line of one, the Greek capitals Τ and Β the source types
+ * for the Latin T and B, and a break before a relation sign, where a line goes
+ * on with the one above it (Chapter 8's last equation, set on two aligned rows
+ * to fit a phone). A break anywhere else parts two equations and is held.
  */
 const keyEquationFold = (skeleton, { name = false } = {}) => (name ? skeleton.replace(/⏎/g, '')
-  : skeleton.split('⏎').map((line) => line.replace(/(?<!\.)[.,]$/, '')).join('⏎')).replace(/Τ/g, 'T').replace(/Β/g, 'B');
+  : skeleton.split('⏎').map((line) => line.replace(/(?<!\.)[.,]$/, '')).join('⏎').replace(/⏎(?=[=≈≡<>≤≥≠∝])/g, '')).replace(/Τ/g, 'T').replace(/Β/g, 'B');
 
 /**
  * Hold a review page's key equations to the module's `key-equations`
@@ -904,6 +906,14 @@ export const KEY_EQUATION_NOTES = Object.freeze({
     ],
     typeset: [['Instantaneous acceleration', '\\lim_{t\\to0}', '\\lim_{\\Delta t\\to0}']],
     note: '*Source note:* in the row for the instantaneous acceleration, the source prints the limit as $t \\to 0$. It is taken as $\\Delta t \\to 0$, as in Section 4.2.',
+  },
+  'university-physics-bundle:m58661': {
+    deviations: [
+      ['W_c_l_o_s_e_d_p_a_t_h=∫F⃗_c_o_n_s·dr⃗=0', 'W_c_l_o_s_e_d_p_a_t_h=∮F⃗_c_o_n_s·dr⃗=0',
+        'erratum 6563: the work over a closed path is an integral with the circle of a closed path, as Section 8.2 prints it; the table prints a plain integral sign'],
+    ],
+    typeset: [['Work done by conservative force over a closed path', '\\int', '\\oint']],
+    note: '*Source note:* in the row for the work done over a closed path, the source prints a plain integral sign. The circle that marks a closed path is added here, as in Section 8.2.',
   },
 });
 

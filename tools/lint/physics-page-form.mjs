@@ -1,7 +1,7 @@
 /**
- * Eight forms a Physics page is held to, five asked for by the readings of
- * Chapter 3 (December 24, 2026), two by the checkers of Chapter 4, and one by
- * those of Chapter 6:
+ * Nine forms a Physics page is held to, five asked for by the readings of
+ * Chapter 3 (December 24, 2026), two by the checkers of Chapter 4, one by
+ * those of Chapter 6, which is on for every book, and one by those of Chapter 7:
  *
  *   averageBarHits      the bar of an average is `\overline{v}`; `\bar{v}`
  *                       draws a short macron the book does not use
@@ -24,15 +24,19 @@
  *   cutClauseHits       a rubric clause is a statement: it is not cut off
  *                       before the object of its last word ("an acceleration
  *                       of at most"), and it does not open on "which"
+ *   purposeClauseHits   nor on "to" and a verb, what a thing is for without
+ *                       the thing
  *
- * `physicsPageFormHits(text, items, filename)` runs all eight. Measured
+ * `physicsPageFormHits(text, items, filename)` runs all but `cutClauseHits`;
+ * lints-leaks.mjs runs `cutClauseHits` itself, on every book's pages. Measured
  * December 26, 2026 over the library: stemFigureHits 0 of Physics' 14 figures
  * (about 50 on finished pages of other books, most of them pictures the stem
  * does not need); rereadSentenceHits 2 in Physics, one hint of Section 1.5
  * printed twice (the life sciences' rule is another: there a hint may name
  * the sentence). cutClauseHits, December 27, 2026: 1 in Physics, 4.5's "which
  * grows in proportion to the time"; no clause of any book cut off after its
- * preposition; the other books' 41 clauses that open on "which" are not read. The first five, measured on the
+ * preposition; the other books' 41 clauses that opened on "which" were reworded
+ * that day, and the lint reads every book. The first five, measured on the
  * whole book the same day: averageBarHits, positiveDirection, and
  * followupValueHits 0; footerCountHits 5, on finished pages (1.3 twice, 2.2,
  * 2.4, Appendix B); answerNoteHits 1 (the Chapter 2 Review page).
@@ -206,9 +210,41 @@ export function cutClauseHits(text) {
   });
 }
 
+/* ---- a rubric clause that is only a purpose --------------------------------- */
+
+/** "to uncover", "to regenerate"; not the preposition of "to a stationary observer" or "to its midpoint". */
+const INFINITIVE = /^to (?!(?:an?|the|this|that|these|those|its|his|her|their|our|your|my|one|two|three|each|every|both|all|any|some|either|another|other|what|which|whom|whose|it|them|us|you|me|him)\b)[a-z]+\b/i;
+
+/**
+ * A clause that opens, in mid-sentence, on "to" and a verb says what something
+ * is FOR and not what ("to uncover the fundamental mechanisms that underlie
+ * every phenomenon", 1.1): the run starts at the thing that does it. A comma
+ * brings the statement after it ("to balance the acid, the respiration rate
+ * goes up"), and a purpose that is the whole answer has no words before it to
+ * take; both stand.
+ *
+ * On for Physics since December 27, 2026, when its one clause (1.1) was
+ * reworded. It is off elsewhere: 30 stand in four finished books (Anatomy and
+ * Physiology 11, Microbiology 1, Biology 6, Chemistry 12).
+ * Its twin, a clause that opens on "it" or "they" with no noun before it, was
+ * measured the same day and is not written: 24 in Physics and
+ * 280 in the other books. Each of Physics' is the source's own sentence, or
+ * half of one, whose noun the stem or the clause above names ("they are
+ * orthogonal").
+ */
+export function purposeClauseHits(text) {
+  const src = String(text);
+  return checkpointLines(src).flatMap(({ index, line, group }) => {
+    if (!INFINITIVE.test(line) || /,\s/.test(line)) return [];
+    const places = placesOf(line, src.slice(src.lastIndexOf('>}}', group) + 3, group));
+    if (!places.length || !places.every(({ before }) => before.trim() && !/[.?!:][)”’"]?\s*$|\n\s*$/.test(before))) return [];
+    return [{ index, message: `checkpoint "${line}" says only what something is for — start the run at the words before it ("${squash(places[0].before).slice(-40)}")` }];
+  });
+}
+
 export function physicsPageFormHits(text, items, filename) {
   return [
     ...averageBarHits(text), ...positiveDirection(items), ...footerCountHits(text), ...answerNoteHits(text), ...followupValueHits(text, items, filename),
-    ...stemFigureHits(text, filename), ...rereadSentenceHits(items), ...cutClauseHits(text),
+    ...stemFigureHits(text, filename), ...rereadSentenceHits(items), ...purposeClauseHits(text),
   ];
 }

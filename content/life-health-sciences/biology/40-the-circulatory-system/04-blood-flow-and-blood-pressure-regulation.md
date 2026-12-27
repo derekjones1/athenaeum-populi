@@ -151,10 +151,8 @@ a low cardiac output and low peripheral resistance
 {{< selfcheck question="How does blood pressure change during heavy exercise?" hint="Reread the paragraph of the section's last subsection that discusses exercise and heavy exertion." >}}
 The heart rate increases, which increases the hydrostatic pressure against the artery walls. At the same time, the arterioles dilate in response to the increased exercise, which reduces peripheral resistance.
 ===CHECKS===
-the heart rate increases
-which increases the hydrostatic pressure against the artery walls
-the arterioles dilate in response to the increased exercise
-which reduces peripheral resistance
+the heart rate increases, which increases the hydrostatic pressure against the artery walls
+the arterioles dilate in response to the increased exercise, which reduces peripheral resistance
 {{< /selfcheck >}}
 
 ---

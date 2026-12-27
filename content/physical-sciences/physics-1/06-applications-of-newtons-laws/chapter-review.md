@@ -97,9 +97,9 @@ the time of 2.00 s is not unreasonable for an elevator
 
 {{< fillin
   question="The two barges shown in the figure above are coupled by a cable of negligible mass. The mass of the front barge is $2.00 \times 10^{3}$ kg and the mass of the rear barge is $3.00 \times 10^{3}$ kg. A tugboat pulls the front barge with a horizontal force of magnitude $20.0 \times 10^{3}$ N, and the frictional forces of the water on the front and rear barges are $8.00 \times 10^{3}$ N and $10.0 \times 10^{3}$ N, respectively. Find the horizontal acceleration of the barges and the tension in the connecting cable. Enter the tension in newtons."
-  answer="11200"
+  answer="1.12\times10^{4}"
   answerForm="sig-figs:3 last-digit:0"
-  answerDisplay="$11{,}200\ \text{N}$"
+  answerDisplay="$1.12 \times 10^{4}\ \text{N}$"
   hint="Apply Newton’s second law to the two barges together, then to one of them alone."
 >}}
 
@@ -261,9 +261,9 @@ the time of 2.00 s is not unreasonable for an elevator
 
 {{< fillin
   question="An airplane flies at 120.0 m/s and banks at a $30^\circ$ angle. If its mass is $2.50 \times 10^{3}$ kg, what is the magnitude of the lift force? Use $g$ = 9.80 m/s². Enter the magnitude in newtons."
-  answer="28000"
+  answer="2.8\times10^{4}"
   answerForm="sig-figs:2 last-digit:0"
-  answerDisplay="$28{,}000\ \text{N}$"
+  answerDisplay="$2.8 \times 10^{4}\ \text{N}$"
   hint="Draw the lift force and the weight of the airplane, and apply Newton’s second law along the vertical and along the horizontal."
 >}}
 

@@ -18,7 +18,7 @@ import {
   acceptedKeys, ANSWER_FORM_TOKENS, bracketsAsParentheses, checkAnswer, checkFormAsGraded, describeAnswerForm,
   describeFormFeedback, describeIncorrectFeedback, READING_NEAR_MISS_FEEDBACK, multipleUnitFeedback, READING_UNWORKED_FEEDBACK, readingKeyProblem, NEAR_MISS_FEEDBACK, NEAR_MISS_TABLE_SENTENCE, WRONG_SIGN_FEEDBACK, THOUSAND_FEEDBACK, measuredKeyProblem, parseAnswerForm,
   preprocess, checkForm, VECTOR_FEEDBACK, UNEVALUATED_DERIVATIVE_FEEDBACK, UNEVALUATED_LIMIT_FEEDBACK, UNEVALUATED_SERIES_FEEDBACK, EXACT_VALUE_FEEDBACK,
-  readKeyboard, describeUnitFeedback, COMPONENT_UNIT_FEEDBACK,
+  readKeyboard, describeUnitFeedback, COMPONENT_UNIT_FEEDBACK, PLUS_MINUS_FEEDBACK, RATIO_FEEDBACK, RATIO_FORM_FEEDBACK,
 } from './check-answer.mjs';
 
 const ANSWER = 'x^2 + 5x + 6';
@@ -2156,9 +2156,10 @@ const diagnostic = [
   ['\\sin^2(x)+\\cos^2(x)', '1', 'correct'],
   ['e^x', '\\exp(x)', 'correct'],
   ['1,23', '123', 'incorrect'], // not a grouping comma — not silently fixed
-  // `D` and `N` are reserved function symbols in the Compute Engine, so they
-  // are unusable as bare variables even in slash form. No authored answer uses
-  // them; recorded here so the limitation is visible if one ever does.
+  // `N` is a reserved function symbol in the Compute Engine, so it is unusable
+  // as a bare variable even in slash form. No authored answer uses it; recorded
+  // here so the limitation is visible if one ever does. `D` is reserved too, and
+  // is read as a letter where the key writes it (withDAsLetter).
   ['\\frac{D}{t}', 'D/t', 'correct'],
   ['\\frac{N}{t}', 'N/t', 'correct'],
 ];
@@ -9555,4 +9556,77 @@ test('a percent typed where the fraction is asked as a decimal is the right valu
   ]) assert.equal(checkAnswer(response, answer, { form: response.startsWith('41') ? 'sig-figs:3 last-digit:1' : form, question }), verdict, `${response} against ${answer}`);
   assert.equal(describeFormFeedback('40\\%', form, '0.40', { question: asks }), 'That value is right — now write it as a decimal.');
   assert.doesNotMatch(describeIncorrectFeedback('0.40\\%', form, '0.40', { question: asks }), /right/);
+});
+
+// Physics 1's Chapter 8 Review, 73: the work of F = bx³ from 0 to D. The
+// engine keeps D for the derivative, so the key was `invalid` against itself
+// (December 27, 2026).
+test('a capital D that the key writes as a letter is a letter', async () => {
+  const { checkFormAsGraded, describeFormFeedback } = await import('./check-answer.mjs');
+  const key = '\\frac{bD^{4}}{4}';
+  const question = 'A force acts from $x$ = 0 to $x = D$. Enter the work in joules, in terms of $b$ and $D$.';
+  for (const variables of [undefined, 'real']) {
+    for (const [verdict, ...responses] of [
+      ['correct', key, 'bD^4/4', '\\frac{bD^4}{4}', '\\frac{1}{4}bD^{4}', '0.25bD^4', 'D^4b/4', 'b\\frac{D^4}{4}', 'bD(D^3)/4', 'W=bD^4/4', '\\frac{b(D)^4}{4}', '\\frac{\\left(bD^4\\right)}{4}', '\\left(\\frac14\\right)bD^4'],
+      ['incorrect', 'bD^3', 'bD^4', '\\frac{bD^3}{3}', '\\frac{br^4}{4}', 'bD^3/4', 'bD^4/2', 'bd^4/4', '-bD^4/4', 'D^4/4', 'D', '4', 'bQ^4/4', 'bB^4/4'],
+      ['unit', 'bD^4/4\\text{ J}'],
+      ['form', '\\int_0^{D}bx^3\\differentialD x'],
+      ['invalid', 'bD^4/'],
+    ]) for (const response of responses) assert.equal(checkAnswer(response, key, { question, variables }), verdict, response);
+  }
+  for (const [response, answer, options, verdict] of [
+    ['1+D', 'D+1', {}, 'correct'], ['Db', 'bD', {}, 'correct'], ['\\frac{D}{t}', 'D/t', {}, 'correct'],
+    // An accepted key's D, and the letter a `solved:` form names.
+    ['bD^4/4', 'x^2', { accept: '\\frac{bD^4}{4}' }, 'correct'],
+    ['D=\\sqrt{\\frac{2W}{k}}', 'D=\\sqrt{\\frac{2W}{k}}', { form: 'solved:D' }, 'correct'],
+    ['W=\\frac{kD^2}{2}', 'D=\\sqrt{\\frac{2W}{k}}', { form: 'solved:D' }, checkAnswer('W=\\frac{kL^2}{2}', 'L=\\sqrt{\\frac{2W}{k}}', { form: 'solved:L' })],
+    // Upright letters are no variable, and a key that writes no D is graded as before.
+    ['bD^4/4\\text{ Da}', key, {}, checkAnswer('bL^4/4\\text{ Da}', '\\frac{bL^{4}}{4}', {})],
+    // …a derivative among them, in either writing.
+    ['\\frac{d}{dx}(x^2+3x)', '2x+3', {}, 'form'], ['D(x^2+3x, x)', '2x+3', {}, checkAnswer('\\frac{d}{dx}(x^2+3x)', '2x+3', {})],
+    ['D^2', '9', {}, 'invalid'], ['3D^2', '3x^2', {}, 'invalid'], ['D(6,1)', '(6,1)', {}, 'correct'],
+  ]) assert.equal(checkAnswer(response, answer, options), verdict, `${response} against ${answer}`);
+  assert.equal(checkFormAsGraded('D=\\sqrt{A}', 'solved:D', 'D=\\sqrt{A}'), true);
+  assert.equal(checkFormAsGraded('D^2=A', 'solved:D', 'D=\\sqrt{A}'), false);
+  assert.match(describeFormFeedback('\\int_0^{D}bx^3\\differentialD x', '', key, { question }), /still asks for the integral/);
+});
+
+test('a ratio typed with a colon is told to be one number, where the closing asks a ratio (Physics 1 Sections 7.2 and 7.3)', () => {
+  const question = 'Compare them. Enter the ratio of the work on the bullet to the work on the crate as a single number.';
+  const graded = (typed, key, form, ask = question) => {
+    const verdict = checkAnswer(typed, key, { form, question: ask });
+    const line = verdict === 'form' ? describeFormFeedback(typed, form, key, { form, question: ask }) : verdict === 'incorrect' ? describeIncorrectFeedback(typed, form, key, { question: ask }) : '';
+    return [verdict, line];
+  };
+  const TWO = 'sig-figs:2 last-digit:0';
+  for (const typed of ['20:1', R`20\colon1`, '20 : 1', '40:2']) assert.deepEqual(graded(typed, '20', TWO), ['form', RATIO_FORM_FEEDBACK], typed);
+  assert.deepEqual(graded('2:1', '2', 'whole-number'), ['form', RATIO_FORM_FEEDBACK]);
+  assert.deepEqual(graded('12:49', '0.24', TWO), ['form', RATIO_FORM_FEEDBACK], 'its quotient still to round');
+  for (const typed of ['1:20', '30:1', '20:0', '0:20']) assert.deepEqual(graded(typed, '20', TWO), ['incorrect', RATIO_FEEDBACK], typed);
+  assert.doesNotMatch(RATIO_FEEDBACK, /right/);
+  assert.deepEqual(graded('20', '20', TWO), ['correct', '']);
+  // Asked for no ratio, or keyed with no plain number, a colon is what it was.
+  assert.deepEqual(graded('2:1', '2', 'whole-number', 'Enter the number of blocks.'), ['incorrect', '']);
+  assert.deepEqual(graded('41:100', R`\frac{41}{100}`, 'fraction'), ['incorrect', '']);
+});
+
+test('a ± for one value is refused with its reason, and the size is not confirmed (Physics 1 Section 8.4)', () => {
+  const line = (typed, key, form = '') => {
+    assert.equal(checkAnswer(typed, key, { form }), 'incorrect', `${typed} against ${key}`);
+    return describeIncorrectFeedback(typed, form, key, {});
+  };
+  const VELOCITY = R`\sqrt{\frac{2E}{m}}`;
+  const POSITION = R`\sqrt{\frac{2E}{k}}\sin\left(\sqrt{\frac{k}{m}}t\right)`;
+  assert.equal(line(`\\pm${VELOCITY}`, VELOCITY), PLUS_MINUS_FEEDBACK);
+  assert.equal(line(`\\pm${POSITION}`, POSITION), PLUS_MINUS_FEEDBACK);
+  assert.equal(line(R`\pm\frac{\sqrt{2Em}}{m}`, VELOCITY), PLUS_MINUS_FEEDBACK, 'the size written another way');
+  assert.equal(line(R`\pm\sqrt{\frac{E}{m}}`, VELOCITY), PLUS_MINUS_FEEDBACK, 'the same line over a wrong size');
+  assert.equal(line(R`\pm6`, '6', 'whole-number'), PLUS_MINUS_FEEDBACK);
+  assert.doesNotMatch(PLUS_MINUS_FEEDBACK, /right/);
+  // A key of several values, of a relation, or with ± of its own is not one value.
+  assert.equal(line(R`\pm4`, '3,-3'), '');
+  assert.equal(line(R`\pm4`, R`\pm3`), '');
+  assert.equal(line(R`\pm4`, 'x=3'), '');
+  assert.equal(line(VELOCITY.replace('2E', 'E'), VELOCITY), '', 'no ± in the response');
+  assert.equal(checkAnswer(R`\pm3`, '3,-3', {}), 'correct');
 });

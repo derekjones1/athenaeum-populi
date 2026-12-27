@@ -178,7 +178,11 @@ export function repeatedSentenceInStem(text, items) {
  * about it. Anything else on the left is an equation and stays all math —
  * `\sum F_x = 0`, `\int F\,dx = 5\ \text{J}`, `\sin\theta = 0.5`,
  * `mg = 98\ \text{N}` — and so does a bare zero, which states a condition
- * (`$t = 0$`, `$\vec{\mathbf{F}}_{\text{net}} = 0$`, `$v > 0$`). Alone in a
+ * (`$t = 0$`, `$\vec{\mathbf{F}}_{\text{net}} = 0$`, `$v > 0$`). A condition on
+ * any other number is written as a value is, `$x$ < 1`, and so is a pair,
+ * `$x = \pm 6\ \text{cm}$` → `$x$ = ±6 cm`; a range with two ends,
+ * `$0 \le x \le 4.88$`, stays math (the consistency reading of Chapter 8,
+ * December 27, 2026). Alone in a
  * table's cell a zero is a datum like the cells beside it, so the one rule
  * holds a whole column: `| $t_0$ = 0 |` over `| $t_1$ = 9 |` (3.1's table).
  */
@@ -186,7 +190,9 @@ export function repeatedSentenceInStem(text, items) {
 // `$x \ll 0.25$` → `$x$ ≪ 0.25`; measured December 1, 2026: those two on
 // the new 14.3 page, no other symbol given a number on the whole of content/).
 const RELATIONS = { '=': '=', '<': '<', '>': '>', '\\approx': '≈', '\\le': '≤', '\\leq': '≤', '\\ge': '≥', '\\geq': '≥', '\\ll': '≪', '\\gg': '≫', '≪': '≪', '≫': '≫' };
-const SYMBOL_RELATION_NUMBER = /^([^=<>≪≫]*?)\s*(=|<|>|≪|≫|\\approx|\\leq?|\\geq?|\\ll|\\gg)(?![A-Za-z])\s*([+\-−]?\d[\d.]*(?:\{,\}\d{3})*)(\s*\\times\s*10\s*\^\s*(?:\{[^{}]*\}|-?\d))?\s*$/;
+const SYMBOL_RELATION_NUMBER = /^([^=<>≪≫]*?)\s*(=|<|>|≪|≫|\\approx|\\leq?|\\geq?|\\ll|\\gg)(?![A-Za-z])\s*((?:[+\-−±]|\\pm(?![A-Za-z]))?\s*\d[\d.]*(?:\{,\}\d{3})*)(\s*\\times\s*10\s*\^\s*(?:\{[^{}]*\}|-?\d))?\s*$/;
+/** The number of a match as prose prints it: `\pm 6` → "±6", `-3` → "−3", `1{,}200` → "1,200". */
+const numberInProse = (number) => number.replace(/^\\pm\s*|^±\s*/, '±').replace(/^-\s*/, '−').replace(/^([+−])\s+/, '$1').replace(/\{,\}/g, ',');
 /** `{ symbol, relation, number, power, fix }` when `tex` is a symbol given one number, else null; `fix` is the house writing. */
 export function symbolGivenNumber(tex) {
   const m = SYMBOL_RELATION_NUMBER.exec(String(tex).trim());
@@ -195,7 +201,7 @@ export function symbolGivenNumber(tex) {
   // A symbol, not arithmetic: no operator outside a sub- or superscript group.
   const bare = symbol.replace(/[_^]\s*(?:\{[^{}]*\}|\\[A-Za-z]+|.)/g, '');
   if (!symbol || !/[A-Za-z]/.test(bare) || /^[\d(+\-−]/.test(symbol) || /[+\-−/,;]|\\(?:t?frac|times|div|cdot|pm|ce|to|rightarrow|approx|leq?|geq?|neq?)(?![A-Za-z])/.test(bare)) return null;
-  const number = m[3].replace(/^-/, '−').replace(/\{,\}/g, ',');
+  const number = numberInProse(m[3]);
   const fix = m[4] ? `$${symbol}$ ${RELATIONS[m[2]]} $${m[3]}${m[4].replace(/^\s*/, ' ')}$` : `$${symbol}$ ${RELATIONS[m[2]]} ${number}`;
   return { symbol, relation: RELATIONS[m[2]], number: m[3], power: m[4] ?? '', fix };
 }
@@ -243,7 +249,7 @@ export function physicsSymbolGivenNumber(tex, { datum = false } = {}) {
   const unit = unitInProse(m[5]);
   if (unit === null || !PHYSICS_SYMBOL.test(symbol)) return null;
   if (!datum && !unit && !m[4] && /^[+\-−]?0(?:\.0*)?$/.test(m[3])) return null;
-  const number = m[3].replace(/^-/, '−').replace(/\{,\}/g, ',');
+  const number = numberInProse(m[3]);
   const fix = m[4] ? `$${symbol}$ ${RELATIONS[m[2]]} $${m[3]}${m[4].replace(/^\s*/, ' ')}$${unit}` : `$${symbol}$ ${RELATIONS[m[2]]} ${number}${unit}`;
   return { symbol, relation: RELATIONS[m[2]], number: m[3], power: m[4] ?? '', unit: unit.trim(), fix };
 }
@@ -265,8 +271,12 @@ export function symbolGivenNumberSpans(text, filename = '') {
     // the plain sign is refused there (lints.mjs, `UNICODE_MATH`): of the two
     // rules, this one told the author of 5.6's bird to write what the other
     // refused (Physics 1, December 27, 2026).
-    const fix = found.unit === '°' && ['question', 'hint'].includes(param)
-      ? `$${found.symbol}$ ${found.relation} $${found.number.replace(/−/g, '-')}^\\circ$` : found.fix;
+    // So are the plain ≤ and ≥: there each is a math span of its own,
+    // `$x$ $\ge$ 4.88 m` (the consistency reading of Chapter 8).
+    const inItem = ['question', 'hint'].includes(param);
+    const relation = inItem ? { '≤': '$\\le$', '≥': '$\\ge$' }[found.relation] ?? found.relation : found.relation;
+    const fix = found.unit === '°' && inItem
+      ? `$${found.symbol}$ ${relation} $${found.number.replace(/−/g, '-')}^\\circ$` : found.fix.replace(`$ ${found.relation} `, () => `$ ${relation} `);
     spans.push({ index: span.index, length: span.length, tex: span.tex, fix });
   }
   return spans;
@@ -286,7 +296,10 @@ export function angleSetAsMath(text, filename = '') {
 }
 export function symbolGivenNumberInMath(text, items, filename = '') {
   const angles = angleSetAsMath(text, filename).map((hit) => ({ index: hit.index, message: `\`${hit.written}\` sets an angle's degree as math in running text — body prose keeps the plain sign: \`${hit.fix}\` (a question string keeps the math)` }));
-  return [...angles, ...symbolGivenNumberSpans(text, filename).map((span) => ({ index: span.index, message: `\`$${span.tex}$\` sets a symbol and its number in one math span — the symbol is math and the relation and the number are prose: \`${span.fix}\` (playbook "Notation"; an expression with a symbol on each side stays all math)` }))];
+  const stays = subjectOf(filename) === 'physics'
+    ? 'a condition on a number is written so too; a bare zero, `$t = 0$`, a range with two ends, and an expression with a symbol on each side stay all math'
+    : 'an expression with a symbol on each side stays all math';
+  return [...angles, ...symbolGivenNumberSpans(text, filename).map((span) => ({ index: span.index, message: `\`$${span.tex}$\` sets a symbol and its number in one math span — the symbol is math and the relation and the number are prose: \`${span.fix}\` (playbook "Notation"; ${stays})` }))];
 }
 
 /*

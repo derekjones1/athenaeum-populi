@@ -3260,6 +3260,17 @@ test('selfcheck rubric checkpoints — covered clauses pass, everything else is 
     oneClause('Cells divide to grow.\n\nThey also divide to repair damaged tissue.', 'cells divide to grow').some((e) => e.includes('a rubric is 2–6 clauses')),
     'two paragraphs take two clauses',
   );
+  // A Source note inside the answer is not a sentence of it (Physics 1's 7.3 and 7.4, December 27, 2026).
+  const NOTE = '*Source note:* the source gives one case. The other is sound too.';
+  assert.deepEqual(oneClause(`Cells divide to grow.\n\n${NOTE}`, 'cells divide to grow'), [], 'one sentence and a Source note carry one clause');
+  assert(
+    oneClause(`Cells divide to grow. They also divide to repair damaged tissue.\n\n${NOTE}`, 'cells divide to grow').some((e) => e.includes('a rubric is 2–6 clauses')),
+    'two sentences and a Source note take two clauses',
+  );
+  assert(
+    oneClause('Cells divide to grow.\n\n*Note:* they also repair tissue.', 'cells divide to grow').some((e) => e.includes('a rubric is 2–6 clauses')),
+    'another paragraph is counted',
+  );
   assert(
     lintHugo(checkpointed('Model.\n===CHECKS==='), 'content/test.md').errors.some((e) => e.includes('0 checkpoint(s)')),
     'no checkpoint is not a rubric',

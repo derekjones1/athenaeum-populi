@@ -872,5 +872,12 @@
   {"keys":"(10i+20tj)kg*m/s","latex":"\\left(10i+20tj\\right)kg\\cdot\\frac{m}{s}","key":"\\langle 10,20t\\rangle","verdict":"unit"},
   {"keys":"(-5.0i-3.0j)m/s","latex":"\\frac{\\left(-5.0i-3.0j\\right)m}{s}","key":"\\langle -5.0,-3.0\\rangle","form":"sig-figs:2 last-digit:0","verdict":"unit"},
   {"keys":"mgN","latex":"mgN","key":"mg","question":"Enter the answer in meters per second, as an expression in its letters.","verdict":"unit"},
-  {"keys":"mgN","latex":"mgN","key":"mg","question":"A block of mass $m$ is pushed up by the normal force $N$. Enter $N$ in newtons, in terms of $m$ and $g$.","verdict":"incorrect"}
+  {"keys":"mgN","latex":"mgN","key":"mg","question":"A block of mass $m$ is pushed up by the normal force $N$. Enter $N$ in newtons, in terms of $m$ and $g$.","verdict":"incorrect"},
+  {"keys":"F/4→-mu_kg","latex":"\\frac{F}{4}-\\mu_{k}g","key":"\\frac{F}{4}-\\mu_k g","question":"In the figure above, the coefficient of kinetic friction between the surface and the blocks is $\\mu_\\text{k}$. If $M$ = 1.0 kg, find an expression for the magnitude of the acceleration of either block (in terms of $F$, $\\mu_\\text{k}$, and $g$). Enter the acceleration in m/s², in terms of $F$, $\\mu_\\text{k}$, and $g$, with $F$ in newtons.","verdict":"correct"},
+  {"keys":"F/4→-gmu_k","latex":"\\frac{F}{4}-g\\mu_{k}","key":"\\frac{F}{4}-\\mu_k g","question":"In the figure above, the coefficient of kinetic friction between the surface and the blocks is $\\mu_\\text{k}$. If $M$ = 1.0 kg, find an expression for the magnitude of the acceleration of either block (in terms of $F$, $\\mu_\\text{k}$, and $g$). Enter the acceleration in m/s², in terms of $F$, $\\mu_\\text{k}$, and $g$, with $F$ in newtons.","verdict":"correct"},
+  {"keys":"F/4→+mu_kg","latex":"\\frac{F}{4}+\\mu_{k}g","key":"\\frac{F}{4}-\\mu_k g","question":"In the figure above, the coefficient of kinetic friction between the surface and the blocks is $\\mu_\\text{k}$. If $M$ = 1.0 kg, find an expression for the magnitude of the acceleration of either block (in terms of $F$, $\\mu_\\text{k}$, and $g$). Enter the acceleration in m/s², in terms of $F$, $\\mu_\\text{k}$, and $g$, with $F$ in newtons.","verdict":"incorrect"},
+  {"keys":"bD^4/4","latex":"\\frac{bD^4}{4}","key":"\\frac{bD^{4}}{4}","verdict":"correct"},
+  {"keys":"1/4→bD^4","latex":"\\frac14bD^4","key":"\\frac{bD^{4}}{4}","verdict":"correct"},
+  {"keys":"0.25bD^4","latex":"0.25bD^4","key":"\\frac{bD^{4}}{4}","verdict":"correct"},
+  {"keys":"bd^4/4","latex":"\\frac{bd^4}{4}","key":"\\frac{bD^{4}}{4}","verdict":"incorrect"}
 ]

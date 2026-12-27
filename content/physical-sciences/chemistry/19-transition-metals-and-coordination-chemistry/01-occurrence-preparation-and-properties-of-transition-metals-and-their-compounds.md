@@ -242,8 +242,7 @@ $$\ce{4Ag(s) + 8CN-(aq) -> 4[Ag(CN)2]-(aq)}\text{?}$$
 {{< selfcheck question="During the refining of iron, carbon must be present in the blast furnace. Why is carbon necessary to convert iron oxide into iron?" hint="Reread the Isolation of Iron subsection on what the coke becomes in the furnace and what that product does to the iron oxides." >}}
 The carbon is converted into CO, which is the reducing agent that gives up electrons so that iron(III) can be reduced to iron(0).
 ===CHECKS===
-the carbon is converted into CO
-which is the reducing agent that gives up electrons
+the carbon is converted into CO, which is the reducing agent that gives up electrons
 so that iron(III) can be reduced to iron(0)
 {{< /selfcheck >}}
 

@@ -271,8 +271,7 @@ all of the above
 {{< selfcheck question="A researcher wants to study cancer cells from a patient with breast cancer. Is cloning the cancer cells an option?" hint="Reread the Summary's sentence on the three meanings of cloning." >}}
 Cellular cloning of the breast cancer cells will establish a cell line, which can be used for further analysis.
 ===CHECKS===
-cellular cloning of the breast cancer cells will establish a cell line
-which can be used for further analysis
+cellular cloning of the breast cancer cells will establish a cell line, which can be used for further analysis
 {{< /selfcheck >}}
 
 ### Describe biotechnology uses in medicine and agriculture

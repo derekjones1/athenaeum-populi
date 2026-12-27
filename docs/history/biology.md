@@ -221,3 +221,17 @@ they stood after that book.
 About 3.6 million subagent tokens (Opus): 2.0 million in the eleven
 rewording agents, 1.6 million in the eleven readers. `npm test` green on
 the final tree.
+
+## Rubric clauses that open on “which” reworded (December 27, 2026)
+
+In a Physics 1 run the rubric-clause lint (`cutClauseHits`), which refuses a
+clause cut from its subject, was turned on for every book, and the clauses it
+refused were reworded.
+
+10 clauses on 6 pages: Sections 4.4, 17.1, and 40.4 (two clauses), and the
+Knowledge Checks for Chapters 11–17 (two), 18–20, and 21–29 (three).
+
+Each clause is now a run of its model answer that says what it speaks of. Two
+model answers, on the Hardy-Weinberg principle (18–20) and on zygomycetes
+(21–29), have one sentence split in two, with no claim added; the others are
+untouched. No key changed, and the items’ ledger records were carried.

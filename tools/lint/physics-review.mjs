@@ -15,7 +15,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { blankPreservingOffsets, parseFrontmatter } from '../lib/content.mjs';
 import { bookProfileOf, chaptersOfBook, isChapterLanding, reviewChapterOf, reviewDescriptionEnding, sectionOfPage, subjectOf } from '../lib/books.mjs';
-import { parseCollectionXml } from '../lib/openstax-source.mjs';
+import { keyedUnits } from '../lib/keyed-units.mjs';
+import { CHAPTER_LEVEL_CLASSES, parseCollectionXml } from '../lib/openstax-source.mjs';
 import { isKnowledgeCheckPage } from '../lib/practice-index.mjs';
 import { descriptionOf } from './chemistry-page.mjs';
 import { gradedBlock } from './graded-block.mjs';
@@ -25,7 +26,10 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 export const REVIEW_HEADINGS = Object.freeze(['Key equations', 'Additional problems', 'Challenge problems']);
 export const KEY_EQUATIONS_HEADER = '| Name | Equation |';
 export const VECTOR_TYPING_LINE = '*To enter a vector, type it with the unit vectors, as in 3i-4j, or list its components between < and >, as in <3,-4>. No hats are needed.*';
-export const LANDING_BULLET = '- **Chapter Review** — the chapter’s key equations and its Additional and Challenge Problems.';
+const SET_NAMES = Object.freeze({ 'review-additional-problems': 'Additional', 'review-challenge': 'Challenge' });
+/** The landing's bullet for a chapter with the given sets of keyed problems: Chapter 8 of Volume 1 has no Challenge Problems. */
+export const landingBullet = (sets) => `- **Chapter Review** — the chapter’s key equations and its ${CHAPTER_LEVEL_CLASSES.filter((name) => sets.includes(name)).map((name) => SET_NAMES[name]).join(' and ')} Problems.`;
+export const LANDING_BULLET = landingBullet(CHAPTER_LEVEL_CLASSES);
 /** The page's one paragraph of its own. */
 export const reviewLead = (chapter) => `This page holds the key equations of Chapter ${chapter} and the problems the book sets on the chapter as a whole. The summary, key terms, and practice of each section are on that section’s page.`;
 
@@ -77,14 +81,27 @@ export function reviewDescription(text, items, filename = '') {
 /* 4. The weight is the source chapter's number of numbered sections, plus
  *    one: the page is the chapter's last whatever is written yet. Read from
  *    the pinned collection, so silent where the checkout is absent. */
-const sectionCounts = new Map();
-function sourceSectionCount(book, chapter) {
-  if (!sectionCounts.has(book.key)) {
+const collections = new Map();
+/** The pinned collection's row for a chapter, or null where the checkout is absent. */
+function sourceChapterRow(book, chapter) {
+  if (!collections.has(book.key)) {
     const lock = JSON.parse(readFileSync(path.join(root, 'data/openstax/source-lock.json'), 'utf8'));
     const file = path.join(root, book.bundleDir, lock.bundles[book.bundle].books[book.lockBook].collectionPath);
-    sectionCounts.set(book.key, existsSync(file) ? new Map(parseCollectionXml(readFileSync(file, 'utf8')).chapters.map((row) => [row.chapter, row.sectionModuleIds.length])) : null);
+    collections.set(book.key, existsSync(file) ? new Map(parseCollectionXml(readFileSync(file, 'utf8')).chapters.map((row) => [row.chapter, row])) : null);
   }
-  return sectionCounts.get(book.key)?.get(chapter) ?? null;
+  return collections.get(book.key)?.get(chapter) ?? null;
+}
+const sourceSectionCount = (book, chapter) => sourceChapterRow(book, chapter)?.sectionModuleIds.length ?? null;
+/** The classes of the chapter-level problems a source chapter keys, or null where the checkout is absent. */
+export function sourceReviewSets(book, chapter) {
+  const row = sourceChapterRow(book, chapter);
+  if (!row) return null;
+  const files = row.moduleIds.map((id) => path.join(root, book.bundleDir, 'modules', id, 'index.cnxml'));
+  if (!files.every((file) => existsSync(file))) return null;
+  const held = new Set(files.map((file) => readFileSync(file, 'utf8'))
+    .filter((xml) => CHAPTER_LEVEL_CLASSES.some((name) => xml.includes(`class="${name}"`)))
+    .flatMap((xml) => keyedUnits(xml, { scope: 'chapter' }).map((unit) => unit.cls)));
+  return CHAPTER_LEVEL_CLASSES.filter((name) => held.has(name));
 }
 export function reviewWeight(text, items, filename = '', { count = sourceSectionCount } = {}) {
   const page = pageOf(text, filename);
@@ -227,8 +244,11 @@ export function vectorTypingLine(text, items, filename = '') {
   return hits;
 }
 
-/* 12. The landing's bullet for the page: the last of `## Sections`, word for word. */
-export function reviewLandingBullet(text, items, filename = '') {
+/* 12. The landing's bullet for the page: the last of `## Sections`, word for
+ *     word, naming the sets of problems the source chapter keys. Where the
+ *     checkout is absent, either wording stands. */
+const EVERY_BULLET = Object.freeze([LANDING_BULLET, ...CHAPTER_LEVEL_CLASSES.map((name) => landingBullet([name]))]);
+export function reviewLandingBullet(text, items, filename = '', { sets = sourceReviewSets } = {}) {
   if (!isChapterLanding(filename)) return [];
   const src = String(text);
   const heading = /^## Sections[ \t]*$/m.exec(src);
@@ -238,8 +258,10 @@ export function reviewLandingBullet(text, items, filename = '') {
   const bullets = [...block.matchAll(/^- [^\n]*(?:\n[ \t]+\S[^\n]*)*/gm)];
   return bullets.flatMap((bullet, i) => {
     if (!/^- \*\*Chapter (?:\d+ )?Review\*\*/.test(bullet[0])) return [];
+    const held = sets(bookProfileOf(filename), Number(/\/(\d\d)-[^/]+\/_index\.md$/.exec(String(filename).replaceAll('\\', '/'))[1]));
+    const wanted = held?.length ? [landingBullet(held)] : EVERY_BULLET;
     const index = from + bullet.index;
-    if (flat(bullet[0]) !== LANDING_BULLET) return [{ index, message: `the Chapter Review page's bullet is, word for word, \`${LANDING_BULLET}\`` }];
+    if (!wanted.includes(flat(bullet[0]))) return [{ index, message: `the Chapter Review page's bullet is, word for word, \`${wanted[0]}\`` }];
     return i === bullets.length - 1 ? [] : [{ index, message: 'the Chapter Review bullet is the last of `## Sections`, as the page is the chapter\'s last' }];
   });
 }

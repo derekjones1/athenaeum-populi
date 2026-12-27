@@ -255,8 +255,8 @@ iodine
 {{< selfcheck question="How does chlorine bleach wood pulp and cotton cloth?" >}}
 The chlorine reacts with water to form hypochlorous acid, which oxidizes colored substances to colorless ones.
 ===CHECKS===
-the chlorine reacts with water to form hypochlorous acid
-which oxidizes colored substances to colorless ones
+the chlorine reacts with water
+hypochlorous acid, which oxidizes colored substances to colorless ones
 {{< /selfcheck >}}
 
 {{< textin

@@ -3330,10 +3330,11 @@ export function lintHugo(src, filename = '', options = {}) {
         const answered = bothShapes && (tokens.includes('fraction') || tokens.includes('decimal')) && declared.includes('decimal-or-fraction');
         // On Physics the ratio of two measured quantities is a measured
         // number, `5.00` under `sig-figs:3` ("Enter the ratio of this force
-        // to his weight.", 5.4 and 5.6, December 27, 2026): the token already
-        // names its shape. A ratio keyed as a fraction, or with no
-        // significant figures declared, is asked for one as everywhere.
-        const measuredRatio = tokens === RATIO_TOKENS && subjectOf(filename) === 'physics' && declared.some((token) => /^sig-figs:/.test(token))
+        // to his weight.", 5.4 and 5.6, December 27, 2026), and an exact
+        // factor is a count, `2` under `whole-number` (7.2's Conceptual
+        // Question 9): either token already names its shape. A ratio keyed as
+        // a fraction, or with neither declared, is asked for one as everywhere.
+        const measuredRatio = tokens === RATIO_TOKENS && subjectOf(filename) === 'physics' && declared.some((token) => /^(?:sig-figs:|whole-number$)/.test(token))
           && !/\bpercent as a ratio\b/i.test(q);
         if (ask.test(q) && !answered && !measuredRatio && !tokens.some((token) => declared.includes(token))) {
           err(index, `${where}: the question asks for ${name}, but value grading accepts a right value in any shape — add answerForm ${tokens.map((t) => JSON.stringify(t)).join(' or ')} so the wrong form reports 'form' instead of 'correct'`);
@@ -3962,8 +3963,11 @@ export function lintHugo(src, filename = '', options = {}) {
     // One line of prose with no sentence end inside it: a full stop, question
     // mark, or exclamation mark followed by a capital, a quotation mark, a
     // bracket, or math opens a second sentence ("e.g. the" does not).
+    // A `*Source note:*` paragraph inside the answer is the site's word on the
+    // source, not a point the learner makes, and is not counted (Physics 1's
+    // 7.3 and 7.4, December 27, 2026).
     const isOneSentence = (model) => {
-      const lines = model.split('\n').map((line) => line.trim()).filter(Boolean);
+      const lines = model.split(/\n[ \t]*\n/).filter((block) => !/^\s*\*Source note:\*/.test(block)).join('\n').split('\n').map((line) => line.trim()).filter(Boolean);
       return lines.length === 1 && !/[.!?]["”’)]*\s+(?=[\p{Lu}"“‘(\[$\\*_])/u.test(lines[0]);
     };
     // Every regular-section selfcheck carries a rubric — the corpus was clean

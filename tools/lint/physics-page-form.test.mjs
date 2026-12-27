@@ -1,7 +1,7 @@
 /** The eight forms of a Physics page (physics-page-form.mjs), and three rules the Chapter 3 readings narrowed (December 24, 2026). */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { averageBarHits, answerNoteHits, cutClauseHits, followupValueHits, footerCountHits, positiveDirection, rereadSentenceHits, stemFigureHits } from './physics-page-form.mjs';
+import { averageBarHits, answerNoteHits, cutClauseHits, followupValueHits, footerCountHits, positiveDirection, purposeClauseHits, rereadSentenceHits, stemFigureHits } from './physics-page-form.mjs';
 import { choiceSelfcheckStems } from './chemistry-readings.mjs';
 import { stemPremiseCheckpoint } from './chemistry-ch13b.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
@@ -185,5 +185,25 @@ test('a rubric clause is a statement: not cut off before its object, and not ope
   const page = `## Practice\n\n${selfcheck('Does it slip?', MODEL, ['which is less than that of the truck', 'the cabinet will slip'])}\n`;
   const said = (file) => lintLeaks(page, file).errors.filter((error) => /does not say what it speaks of/.test(error)).length;
   assert.equal(said(PAGE), 1, 'dispatched');
-  assert.equal(said(CHEMISTRY), 0, 'a Physics rule');
+  for (const file of [CHEMISTRY, 'content/life-health-sciences/biology/01-the-study-of-life/01-the-science-of-biology.md', 'content/math/calculus-volume-2/01-integration/01-approximating-areas.md']) {
+    assert.equal(said(file), 1, `every book: ${file}`);
+    // Alone: the other forms of the module stay Physics'.
+    assert.equal(lintLeaks('The average is $\\bar{v}$.\n', file).errors.filter((error) => /average bar/.test(error)).length, 0, file);
+  }
+  assert.equal(lintLeaks('The average is $\\bar{v}$.\n', PAGE).errors.filter((error) => /average bar/.test(error)).length, 1);
+});
+
+test('a rubric clause that opens on "to" and a verb says what something is for and not what (1.1, December 27, 2026)', () => {
+  const MODEL = 'Physics describes the interactions of energy and matter to uncover the fundamental mechanisms. To a stationary observer the path is a parabola. In the kidney, to balance the acid, the rate goes up.';
+  const hits = (clause, model = MODEL) => purposeClauseHits(`${selfcheck('What is it?', model, [clause, 'the end'])}\n`);
+  assert.equal(hits('to uncover the fundamental mechanisms').length, 1);
+  assert.match(hits('to uncover the fundamental mechanisms')[0].message, /says only what something is for/);
+  assert.equal(hits('describes the interactions of energy and matter to uncover the fundamental mechanisms').length, 0);
+  assert.equal(hits('to a stationary observer the path is a parabola').length, 0, 'a preposition');
+  assert.equal(hits('to a stationary observer the path is a parabola', 'The hat falls straight down, but to a stationary observer the path is a parabola.').length, 0, 'a preposition in mid-sentence');
+  assert.equal(hits('to balance the acid, the rate goes up').length, 0, 'the statement follows the comma');
+  assert.equal(hits('to uncover the mechanisms', 'To uncover the mechanisms.').length, 0, 'the whole answer is the purpose');
+  const said = (file) => lintLeaks(`${selfcheck('What is it?', MODEL, ['to uncover the fundamental mechanisms', 'the rate goes up'])}\n`, file).errors.filter((error) => /says only what something is for/.test(error)).length;
+  assert.equal(said(PAGE), 1, 'an error on a Physics page');
+  assert.equal(said(CHEMISTRY), 0, 'and on no other book: 30 stand in four finished ones');
 });

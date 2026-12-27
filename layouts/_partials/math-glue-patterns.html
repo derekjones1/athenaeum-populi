@@ -15,7 +15,11 @@
             formula, "(ii) " — set in `.ap-math-label`, so it scrolls and
             wraps with the formula after it;
     value   a run typed straight after it, " = <number> <unit>" or " = ?",
-            before any punctuation that follows;
+            before any punctuation that follows. The sign may be another
+            relation, "$|x|$ < 1" or "$x$ ≥ 4.88 m" (Physics 1 §8.4 broke
+            before the "<" on a phone, December 27, 2026), which the body's
+            HTML writes "&lt;" and "&gt;" and an item's text "<" and ">";
+            and the number may be "±6 cm";
     open    an opening bracket or quote typed straight before it, "(" in
             "the volume ($V$)" — plain text at the front of the span. The
             rendered-page reading of Chemistry 9.2 saw "(" end a line with
@@ -39,9 +43,10 @@
 {{- $super := `[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]` -}}
 {{- $unitWord := printf `[A-Za-zµΩ°][A-Za-z°]{0,3}(?:%s+|\b)` $super -}}
 {{- $unit := printf `%s(?:/[A-Za-z°]{1,4}(?:%s+|\b))?(?: (?:[A-Za-z]{1,4}%s+|°C\b))?` $unitWord $super $super -}}
-{{- $number := `[−+-]?[0-9]+(?:[.,][0-9]+)*` -}}
+{{- $relation := `(?:[=<>≤≥≈≪≫]|&lt;|&gt;)` -}}
+{{- $number := `[−+±-]?[0-9]+(?:[.,][0-9]+)*` -}}
 {{- return (dict
   "label" `\((?:[ivx]{1,4}|[a-z])\)`
-  "value" (printf ` ?= ?(?:\?|%s(?: %s)?)` $number $unit)
+  "value" (printf ` ?%s ?(?:\?|%s(?: %s)?)` $relation $number $unit)
   "open" `(?:[(\[“‘]|&ldquo;|&lsquo;)+`
 ) -}}

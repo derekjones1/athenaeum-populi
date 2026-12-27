@@ -129,7 +129,7 @@ import { DISPLAY_SIGN_LINTS, DISPLAY_SIGN_LINTS_ON } from './chemistry-display-s
 import { SOURCE_NOTE_LINTS, SOURCE_NOTE_LINTS_ON } from './chemistry-source-note.mjs';
 import { PAGE_LINTS, PAGE_LINTS_ON } from './chemistry-page.mjs';
 import { closingUnitHits } from './physics-closing-unit.mjs';
-import { physicsPageFormHits } from './physics-page-form.mjs';
+import { cutClauseHits, physicsPageFormHits } from './physics-page-form.mjs';
 import { physicsPageKeyHits } from './physics-page-keys.mjs';
 import { runsOnPhysics } from './physics-rulings.mjs';
 import { physicsBoxHits } from './physics-boxes.mjs';
@@ -1029,11 +1029,54 @@ export const STEM_NUMBER_UNIT = /\d(?:\{,\}\d)*\s*(?:\\ |\\,)\s*\\(?:text|mathrm
  * `(-3\ \text{m/s}^2)t^2` (Physics 1's Check Your Understanding 3.2). It is
  * part of an expression, and its unit cannot leave the math. A unit vector
  * after the parenthesis is no variable: `(2.0\ \text{km})\hat{\mathbf{i}}`
- * is a value with its direction.
+ * is a value with its direction. It multiplies a function or a bracketed sum
+ * the same way: `(10\ \text{N})\sin[(0.1\ \text{m}^{-1})x]` and
+ * `(10\ \text{m})\{1 + \cos[…]\}` (7.1's printed 43).
  */
-const COEFFICIENT_UNIT = /(?:\left\s*)?\(\s*[+\-−]?\s*[\d.]+(?:\{,\}\d+)*\s*(?:\\ |\\,)\s*\\(?:text|mathrm)\s*\{[^{}]*\}(?:\s*\^\s*(?:\{[^{}]*\}|-?\d))?\s*(?:\\right\s*)?\)(?=\s*(?:[A-Za-z]|\\(?:alpha|beta|gamma|delta|theta|phi|omega|tau|lambda|mu|rho)(?![A-Za-z])))/g;
-/** `STEM_NUMBER_UNIT` on a span without such coefficients: a value set with its unit inside a stem's math. */
-export const stemValueUnit = (tex) => STEM_NUMBER_UNIT.test(String(tex).replace(COEFFICIENT_UNIT, ' '));
+const COEFFICIENT_UNIT = /(?:\left\s*)?\(\s*[+\-−]?\s*[\d.]+(?:\{,\}\d+)*\s*(?:\\ |\\,)\s*\\(?:text|mathrm)\s*\{[^{}]*\}(?:\s*\^\s*(?:\{[^{}]*\}|-?\d))?\s*(?:\\right\s*)?\)(?=\s*(?:[A-Za-z]|(?:\\left\s*)?\\\{|\\(?:sin|cos|tan|exp|ln)(?![A-Za-z])|\\(?:alpha|beta|gamma|delta|theta|phi|omega|tau|lambda|mu|rho)(?![A-Za-z])))/g;
+const GROUP_PAIRS = { '{': '}', '(': ')', '[': ']' };
+/** The index after the group that opens at `at`, its brackets balanced, or -1. */
+const groupEnd = (tex, at) => {
+  const open = [];
+  for (let index = at; index < tex.length; index += 1) {
+    if (GROUP_PAIRS[tex[index]]) open.push(GROUP_PAIRS[tex[index]]);
+    else if (tex[index] === open.at(-1)) {
+      open.pop();
+      if (!open.length) return index + 1;
+    }
+  }
+  return -1;
+};
+/** Whether TeX holds a letter that stands for a quantity, its units and its commands aside. */
+const holdsVariable = (tex) => /[A-Za-z]/.test(tex.replace(/\\(?:text|mathrm)\s*\{[^{}]*\}/g, ' ').replace(/\\(?:alpha|beta|gamma|delta|theta|phi|omega|tau|lambda|mu|rho)(?![A-Za-z])/g, 'x').replace(/\\[A-Za-z]+/g, ' '));
+/**
+ * A span without its fractions and its bracketed sums that hold a variable:
+ * `\frac{x + 9\ \text{m}}{9\ \text{m}}` (Physics 1's 7.1, printed 41) is
+ * an expression as a coefficient is, and its units cannot leave the math. A
+ * fraction of numbers alone, a bracket with no variable, and a bracket that
+ * holds an equation are values, and stay.
+ */
+const withoutExpressions = (tex) => {
+  let out = '';
+  for (let at = 0; at < tex.length;) {
+    const fraction = /^\\[dt]?frac\s*(?=\{)/.exec(tex.slice(at));
+    if (fraction) {
+      const middle = groupEnd(tex, at + fraction[0].length);
+      const next = middle === -1 ? -1 : middle + /^\s*/.exec(tex.slice(middle))[0].length;
+      const end = tex[next] === '{' ? groupEnd(tex, next) : -1;
+      if (end !== -1 && holdsVariable(tex.slice(at, end))) { out += ' '; at = end; continue; }
+    } else if ('(['.includes(tex[at])) {
+      const end = groupEnd(tex, at);
+      const inside = end === -1 ? '' : tex.slice(at + 1, end - 1);
+      if (/[+\-−]/.test(inside) && !inside.includes('=') && holdsVariable(inside)) { out += ' '; at = end; continue; }
+    }
+    out += tex[at];
+    at += 1;
+  }
+  return out;
+};
+/** `STEM_NUMBER_UNIT` on a span without such coefficients and expressions: a value set with its unit inside a stem's math. */
+export const stemValueUnit = (tex) => STEM_NUMBER_UNIT.test(withoutExpressions(String(tex).replace(COEFFICIENT_UNIT, ' ')));
 
 /**
  * Is this inline math nothing but a symbol set equal to a value with its
@@ -2168,7 +2211,9 @@ export function lintLeaks(src, filename = '') {
   if (physics) for (const hit of closingUnitHits(items)) err(hit.index, hit.message);
   // …and seven forms the Chapter 3 and 4 readings asked for (physics-page-form.mjs).
   if (physics) for (const hit of physicsPageFormHits(text, items, filename)) err(hit.index, hit.message);
-  // …and a hint against every text key of the page, an answerDisplay against the later parts of its exercise (physics-page-keys.mjs).
+  // Every book: a rubric clause is a statement, not cut off and not opened on "which" (physics-page-form.mjs).
+  for (const hit of cutClauseHits(text)) err(hit.index, hit.message);
+  // Physics: a hint against every text key of the page, an answerDisplay against the later parts of its exercise, a long key written plain (physics-page-keys.mjs).
   if (physics) for (const hit of physicsPageKeyHits(text, items)) err(hit.index, hit.message);
 
   // The titled box (every book), and Physics' box counts and value of g (physics-boxes.mjs).

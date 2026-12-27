@@ -1558,10 +1558,69 @@ export function referencedExercise(exercise, document) {
   return referenced && referenced !== exercise && firstElement(referenced, 'problem') ? referenced : null;
 }
 
+const REFERS_WHOLE = /^(?:Answer|Repeat|Redo|Rework|Solve|Work|Do) the (?:preceding|previous) (?:problem|exercise)\b[\s,]*(.*?)[.?!\s]*$/i;
+/**
+ * What a Physics stem says beside "Answer the preceding problem" — "using
+ * polar coordinates" (Chapter 7's printed Challenge Problems 103 and 105) — as
+ * `{ ownWords }`, or `{}`: three words or more that the problem it refers to
+ * does not print itself. Three words of eight are under the share that tells
+ * an item prints a stem's own words, so `unitScore` looks for these alone.
+ */
+export function referringWords(stem, refersStem) {
+  const ownWords = plain(REFERS_WHOLE.exec(String(stem ?? '').trim())?.[1] ?? '');
+  return ownWords.split(' ').length >= 3 && !padded(plain(refersStem)).includes(padded(ownWords)) ? { ownWords } : {};
+}
+
+/**
+ * A Physics stem whose letters stand inside a run of math — "Find the
+ * particle’s speed at x = ( a ) 2.0 m , ( b ) 4.0 m , ( c ) 10.0 m , ( d ) Does
+ * the particle turn around …? (e) Repeat part (d) if …" (Chapter 8's printed
+ * 49), each letter spaced as MathML reads — with them written as any other
+ * stem's, or null: only where they are then exactly the letters its answer has.
+ */
+function lettersFromMath(own, solution) {
+  const closed = own.replace(/\(\s+([a-z])\s+\)(?=\s)/g, '($1)');
+  const parts = closed === own ? null : sequentialParts(closed)?.parts;
+  const theirs = parts && letteredAnswer(answerText(solution), parts.map((part) => part.label))?.parts;
+  return theirs && theirs.length === parts.length && theirs.every((part, at) => part.label === parts[at].label) ? closed : null;
+}
+
+/**
+ * The lettered questions of the worked example a Physics stem with no letters
+ * of its own repeats — "Repeat [Example 8.10] when the particle’s mechanical
+ * energy is +0.25 J.", answered "a. yes, …; b. same equilibrium points …" — or
+ * null: the answer must letter exactly the example's questions.
+ */
+function questionsOfExample(exercise, document) {
+  const problem = firstElement(exercise, 'problem');
+  const solution = firstElement(exercise, 'solution');
+  if (!solution || !isMeasuredModule(document) || sequentialParts(markedProblem(problem)) || !/^\s*(?:Repeat|Redo|Rework)\b/i.test(stemText(problem))) return null;
+  const targets = descendants(problem, (node) => localName(node) === 'link' && node.attributes['target-id']).map((link) => link.attributes['target-id']);
+  const example = descendants(document, (node) => localName(node) === 'example' && targets.includes(node.attributes.id))[0];
+  const asked = example && (example.children || []).filter((child) => typeof child !== 'string' && localName(child) === 'para')[0];
+  const parts = asked ? sequentialParts(markedStemText(asked))?.parts : null;
+  const theirs = parts && letteredAnswer(answerText(solution), parts.map((part) => part.label))?.parts;
+  return theirs && theirs.length === parts.length && theirs.every((part, at) => part.label === parts[at].label) ? parts : null;
+}
+
+/** The Solution of the example such a stem repeats (`questionsOfExample`), which an answer "same equilibrium points and types as in example" takes its own from. */
+function repeatedExample(exercise, document) {
+  const targets = descendants(firstElement(exercise, 'problem'), (node) => localName(node) === 'link' && node.attributes['target-id']).map((link) => link.attributes['target-id']);
+  return workedExamples(document).find((example) => targets.includes(example.id))?.answer ?? '';
+}
+
+const withParts = (stem, parts) => `${stem} ${parts.map((part) => `(${part.label}) ${part.text} ${part.media.map((file) => `⟦media:${file}⟧`).join(' ')}`).join(' ')}`;
+
 export function splittingStem(exercise, document) {
   const problem = firstElement(exercise, 'problem');
   const own = markedProblem(problem);
   const solution = firstElement(exercise, 'solution');
+  if (solution && !sequentialParts(own) && isMeasuredModule(document)) {
+    const closed = lettersFromMath(own, solution);
+    if (closed) return closed;
+    const lent = questionsOfExample(exercise, document);
+    if (lent) return withParts(own, lent);
+  }
   // …or names the parts it says yes to ("This situation occurs in (a) and
   // (b).", 13.2: one yes or no per part of the exercise it refers to).
   if (sequentialParts(own) || !solution || !(sequentialParts(answerText(solution), { answer: true }) || namedParts(answerText(solution)))) return own;
@@ -1573,7 +1632,7 @@ export function splittingStem(exercise, document) {
   // On dry concrete.", and the item that repeats it prints them all. They are
   // the borrowed parts' lead-in as much as "Repeat the preceding problem …" is.)
   const given = isMeasuredModule(document) ? ` ${theirs.lead}` : '';
-  return `${own}${given} ${theirs.parts.map((part) => `(${part.label}) ${part.text} ${part.media.map((file) => `⟦media:${file}⟧`).join(' ')}`).join(' ')}`;
+  return withParts(`${own}${given}`, theirs.parts);
 }
 
 /**
@@ -1645,8 +1704,9 @@ export function keyedUnits(xml, { linked = null, scope = null } = {}) {
         keyed: Boolean(solution), answer: solution ? answerText(solution) : '',
         answerMarked: solution ? markedStemText(solution) : '',
         ...(physics ? { measured: solution ? measuredText(solution) : '' } : {}),
-        ...(referenced ? { refersTo: referenced.attributes.id || '', refersStem: stemText(firstElement(referenced, 'problem')), ...(physics && splittingStem(exercise, document) !== markedProblem(problem) ? { referring: stemText(problem) } : {}) } : {}),
+        ...(referenced ? { refersTo: referenced.attributes.id || '', refersStem: stemText(firstElement(referenced, 'problem')), ...(physics && splittingStem(exercise, document) !== markedProblem(problem) ? { referring: stemText(problem) } : {}), ...(physics ? referringWords(stemText(problem), stemText(firstElement(referenced, 'problem'))) : {}) } : {}),
         ...(elsewhere ?? {}),
+        ...(physics && !referenced && questionsOfExample(exercise, document) ? { referring: stemText(problem), fromExample: true, exampleAnswer: repeatedExample(exercise, document) } : {}),
       });
     }
   }
@@ -1768,6 +1828,87 @@ export function unletteredFirstPart({ answer, measured }, marked) {
   return read && answers && read.parts.length === answers.parts.length && !answers.lead ? read : null;
 }
 
+const SAME_QUESTIONS = /^Answer the same questions?\s+((?:if|for|when|with|assuming)\b.+?)[.?!\s]*$/i;
+/** "Repeat part (d) if v = 2.0 m/s at x = 0." (Chapter 8's printed 49(e)): one earlier part's question. */
+const REPEAT_PART = /^Repeat part \(([a-z])\)\s+((?:if|for|when|with|assuming)\b.+?)[.?!\s]*$/i;
+/**
+ * What ties a Physics part that asks its earlier parts' questions over again
+ * to them — "(c) Answer the same questions if the force of air resistance is
+ * proportional to the speed of the automobile." (Chapter 7's printed Challenge
+ * Problem 107) — one record per part, in order: `repeats: { condition, asks }`
+ * for that part, `repeatedUnder: [condition]` for each it repeats, `{}` for
+ * any other. The page prints the earlier question and the condition, so by
+ * its words the item is the earlier part's: `unitScore` gives it to this one.
+ * Both source gates read a stem's parts through this.
+ */
+export function repeatedQuestions(parts) {
+  const only = parts.map((part) => REPEAT_PART.exec(part.text.trim()));
+  const conditions = parts.map((part, at) => only[at]?.[2] ?? SAME_QUESTIONS.exec(part.text.trim())?.[1] ?? null);
+  const asksOf = (at, index) => index < at && conditions[index] === null && (!only[at] || only[at][1] === parts[index].label);
+  return parts.map((part, at) => {
+    if (conditions[at] === null) {
+      const later = conditions.filter((condition, index) => condition !== null && asksOf(index, at));
+      return later.length ? { repeatedUnder: later } : {};
+    }
+    const asks = parts.filter((_, index) => asksOf(at, index)).flatMap((earlier) => sentencesOf(earlier.text).filter((sentence) => ASKS.test(sentence)));
+    return asks.length ? { repeats: { condition: conditions[at], asks } } : {};
+  });
+}
+
+/** Whether a question prints the condition a part repeats its siblings' questions under, and not that part's own "Answer the same questions". */
+// (…or prints the values it sets as the stem's own given, one of them new: "The velocity of the particle at $x$ = 0 is $v$ = 2.0 m/s. Does the particle turn around …?" for "if v = 2.0 m/s at x = 0", 8.4's printed 49(e).)
+const underCondition = (condition, question, lead = '') => {
+  if (/\banswer the same questions?\b/i.test(question)) return false;
+  const asked = padded(plain(question));
+  if (asked.includes(padded(plain(condition)))) return true;
+  const set = [...hyphens(condition).matchAll(/(?<![A-Za-z])[A-Za-z]\s*=\s*-?\d+(?:\.\d+)?/g)].map(([equation]) => padded(plain(equation)));
+  return set.length > 0 && set.every((equation) => asked.includes(equation)) && set.some((equation) => !padded(plain(lead)).includes(equation));
+};
+
+/**
+ * An answer that letters its parts once per case — "If crate goes up: a. 3.46
+ * kJ; … d. 0; If crate goes down: a. −0.39 kJ; … d. 0" (Chapter 7's printed
+ * Additional Problem 99) — as `[{ when, parts }]`, or null. Every case letters
+ * exactly the stem's parts. Read as one run, (d) held the whole second case
+ * and the other parts had the first alone.
+ */
+export function answerCases(answer, labels) {
+  const text = String(answer ?? '').trim();
+  const heads = [...text.matchAll(/(?:^|[;.]\s*)(?:If|When|For)\s+([^:;.=$]{3,60}):\s*(?=(?:a\.|\(a\))\s)/g)];
+  if (heads.length < 2 || heads[0].index !== 0) return null;
+  const cases = heads.map((head, at) => ({
+    when: head[1].trim(),
+    parts: letteredAnswer(text.slice(head.index + head[0].length, heads[at + 1]?.index ?? text.length), labels)?.parts ?? [],
+  }));
+  return cases.every(({ parts }) => parts.length === labels.length && parts.every((part, at) => part.label === labels[at])) ? cases : null;
+}
+
+/** A unit's parts by label where its answer comes in cases (`answerCases`): the part's answer and measured reading in every case, and `cases` where they differ — one answer in every case is that answer. Null for any other answer. */
+function casesOfAnswer(unit, labels) {
+  const said = answerCases(unit.answer, labels);
+  const read = said && answerCases(unit.measured, labels);
+  if (!read || read.length !== said.length) return null;
+  const bare = (text) => text.replace(/[\s;,]+$/, '');
+  return new Map(labels.map((label, at) => {
+    const cases = said.map(({ when, parts }, index) => ({ when, answer: bare(parts[at].text), measured: bare(read[index].parts[at].text) }));
+    if (new Set(cases.map((entry) => entry.measured)).size === 1) return [label, { answer: cases[0].answer, measured: cases[0].measured }];
+    return [label, { cases, answer: cases.map((entry) => `If ${entry.when}: ${entry.answer}`).join('; '), measured: cases.map((entry) => entry.measured).join('; ') }];
+  }));
+}
+
+/** The case of a unit's `cases` a question names — its closing sentence, or else the whole of it — by the words no other case has ("up", "down"), or null. */
+export function caseAsked(cases, question) {
+  const words = (entry) => plain(entry.when).split(' ');
+  for (const text of [lastSentence(question), question].map((one) => padded(plain(one)))) {
+    const named = cases.filter((entry) => {
+      const own = words(entry).filter((word) => !cases.some((other) => other !== entry && words(other).includes(word)));
+      return own.length > 0 && own.every((word) => text.includes(padded(word)));
+    });
+    if (named.length === 1) return named[0];
+  }
+  return null;
+}
+
 /** Whole exercises as units: one each, or one per lettered part (`keyedUnits`). */
 function splitUnits(whole) {
   const units = [];
@@ -1787,6 +1928,8 @@ function splitUnits(whole) {
       units.push({ ...unit, group: unit.id, label: null, lead: '', partText: null, media: [...marksIn(marked ?? ''), ...(unit.stemMedia ?? [])], answerMedia: marksIn(answerMarked ?? '') });
       continue;
     }
+    const repeated = unit.measured === undefined ? [] : repeatedQuestions(lettered.parts);
+    const inCases = unit.measured ? casesOfAnswer(unit, lettered.parts.map((part) => part.label)) : null;
     const byRole = roleFirstParts(unit.answer) ?? categoryLetterParts(unit.answer);
     const categories = byRole ? null : categoryHeadParts(unit.answer, lettered.parts.map((part) => part.label));
     const named = byRole ? null : (namedParts(unit.answer) ?? echoedNamedPart(marked ?? unit.stem, unit.answer));
@@ -1849,6 +1992,8 @@ function splitUnits(whole) {
         // The images this part's answer holds, by file stem: a drawing
         // answer is confirmed by the page showing THAT image.
         answerMedia: drawn ? (drawn.parts.find((candidate) => candidate.label === part.label)?.media ?? []) : imagePerPart ? [images[at]] : images,
+        ...(repeated[at] ?? {}),
+        ...(inCases?.get(part.label) ?? {}),
       });
     }
   }
@@ -1947,9 +2092,26 @@ export function printsExpression(unit, question) {
  * are told apart by the case the question prints.
  */
 export function partBySigns(chosen, units, linkedQuestion) {
-  if (chosen.measured === undefined || !chosen.partText) return null;
+  // (A part that repeats its siblings' questions is told by its condition, `repeatedQuestions`, and its item prints a sibling's words.)
+  if (chosen.measured === undefined || !chosen.partText || chosen.repeats) return null;
   const question = unlinked(linkedQuestion);
-  return signedPart(chosen, units, question) ?? extendedPart(chosen, units, question);
+  return namedByClosing(chosen, units, question) ?? signedPart(chosen, units, question) ?? extendedPart(chosen, units, question);
+}
+
+/**
+ * Of parts that are one datum each — "Find the particle’s speed at x = (a) 2.0
+ * m, (b) 4.0 m, (c) 10.0 m" — the one the closing sentence prints, where every
+ * item prints the whole list ("Enter the speed at $x$ = 4.0 m, in m/s."), or
+ * null: none, or more than one.
+ */
+function namedByClosing(chosen, units, question) {
+  const closing = lastSentence(question);
+  if (!/^Enter\b/.test(closing)) return null;
+  const datum = (unit) => /^[−–-]?\d/.test(ownPart(unit).trim()) && plain(ownPart(unit)).split(' ').length <= 4;
+  if (!datum(chosen)) return null;
+  const said = padded(plain(closing));
+  const named = units.filter((unit) => unit.group === chosen.group && unit.partText && datum(unit) && said.includes(padded(plain(ownPart(unit)))));
+  return named.length === 1 ? named[0] : null;
 }
 
 /**
@@ -2011,6 +2173,26 @@ function jointAsk(unit, question) {
 
 export function unitScore(unit, linkedQuestion, item = {}) {
   const question = jointAsk(unit, unlinked(linkedQuestion));
+  // A part's question asked over again under a later part's condition is that later part's (`repeatedQuestions`).
+  if (unit.repeatedUnder?.some((condition) => underCondition(condition, question, unit.lead))) return { score: 0, words: 0 };
+  if (unit.repeats && underCondition(unit.repeats.condition, question, unit.lead)) {
+    const { condition, asks } = unit.repeats;
+    const ask = asks.find((one) => phraseCoverage(plain(one), plain(question)) >= RESTATED_FLOOR);
+    if (ask) return { score: 1, words: plain(condition).split(' ').length, near: tokenSimilarity(question, `${unit.lead ?? ''} ${ask} ${condition}`), exact: tight(condition).length };
+  }
+  // "Answer the preceding problem using polar coordinates." (`referringWords`):
+  // the item prints those last words and, for the rest, the problem before.
+  // Two such problems are one text, told apart by the points the two before
+  // them print, "centered at (0, 2 m)" and "(2 m, 0)", which are one bag of
+  // words: every point must stand in the question as it is printed.
+  if (unit.ownWords && (unit.partText === null || unit.partText === undefined)) {
+    const points = String(unit.refersStem).match(/\([^()]*\d[^()]*,[^()]*\)/g) ?? [];
+    const prints = padded(plain(question)).includes(padded(unit.ownWords)) || (unit.ownWords.split(' ').length >= RESTATED_WORDS && phraseCoverage(unit.ownWords, plain(question)) >= RESTATED_FLOOR);
+    // (Read by the share of that problem's words it prints, a hint aside: the
+    // example's name and a parenthesis with its force are half of 103's item.)
+    const share = phraseCoverage(String(unit.refersStem).replace(/\(\s*Hint\s*:[^()]*\)/gi, ' '), question);
+    if (prints && share >= RESTATED_FLOOR && points.every((point) => tight(question).includes(tight(point)))) return { score: share, words: 0, near: share, exact: 0, refers: unit.refersTo };
+  }
   const reading = ownScore(unit, question, item);
   // (A Physics part borrowed with its lead-in, `referring`, is the referring
   // problem's only where the question prints that problem's own words, "for a
@@ -2285,6 +2467,15 @@ function ownScore(unit, question, item = {}) {
       // a lead-in it reads like.
       if (unit.lead && tokenSimilarity(unit.lead, question) >= LEAD_FLOOR && relistedPart(unit.partText, question)) {
         return { score: 1, words, near, exact: 0 };
+      }
+      // A part lent by an example ("Is the motion of the particle confined to
+      // any regions on the x-axis, and if so, what are they?", 8.4's Check Your
+      // Understanding 8.10(a)) is asked piece by piece, in the page's words: a
+      // yes or no is the part's answered so, a fill-in the part's whose answer
+      // prints a number. (`unitScore` holds the item to the stem's own words.)
+      if (unit.fromExample && ((item.type === 'fillin' && /\d/.test(unit.measured ?? ''))
+        || (item.type === 'multiplechoice' && item.options?.some((option) => /^(?:yes|no)$/i.test(option.trim())) && /^\s*(?:yes|no)\b/i.test(unit.measured ?? '')))) {
+        return { score: RESTATED_SCORE * RESTATED_FLOOR, words: 0, near, exact: 0 };
       }
       return { score: 0, words: 0 };
     }
@@ -2676,6 +2867,23 @@ export function lastAsk(text) {
   return [...sentences].reverse().find((sentence) => sentence.endsWith('?')) || '';
 }
 
+/**
+ * Of the parts of one exercise an item prints (`ranked`, best reading first),
+ * the one whose own question is the item's LAST question, or null where that
+ * is the first of them, or no one part. Both source gates read a restated
+ * stem by it (8.2's printed Problem 27(b), whose stem prints (a)'s question
+ * whole before its own: the coverage gate gave the item to (a)).
+ */
+export function partAsked(question, ranked) {
+  const asked = lastAsk(question);
+  if (!asked || !ranked[0]?.partText) return null;
+  const pageAsk = plain(asked.replace(/\bthe\s+(?:item\s+before\s+the\s+previous\s+one|(?:(?:two|three)\s+)?previous\s+items?|(?:first|second|third|fourth|last)\s+items?(?:\s+of\s+this\s+exercise)?)\b/gi, ' '));
+  const askOf = (unit) => lastAsk(unit.partText || '');
+  const asks = (unit) => Boolean(askOf(unit)) && tokenSimilarity(pageAsk, plain(askOf(unit).replace(/\b(?:parts?\s+)?\([a-z]\)/gi, ' '))) >= ASK_SAME;
+  const own = ranked.filter((unit) => unit.group === ranked[0].group && unit.partText && asks(unit));
+  return own.length === 1 && !asks(ranked[0]) ? own[0] : null;
+}
+
 export function unitFor(linkedQuestion, units, item = {}) {
   const question = unlinked(linkedQuestion);
   const groups = new Map();
@@ -2796,13 +3004,8 @@ export function unitFor(linkedQuestion, units, item = {}) {
   // part's. The two asks are read folded (`plain`), the page's name for a
   // part ("the previous item", "Stems") and the source's letter ("in (a)",
   // "part (a)") set aside.
-  if (asked && ranked[0].unit.partText) {
-    const pageAsk = plain(asked.replace(/\bthe\s+(?:item\s+before\s+the\s+previous\s+one|(?:(?:two|three)\s+)?previous\s+items?|(?:first|second|third|fourth|last)\s+items?(?:\s+of\s+this\s+exercise)?)\b/gi, ' '));
-    const askOf = (unit) => lastAsk(unit.partText || '');
-    const asks = (unit) => Boolean(askOf(unit)) && tokenSimilarity(pageAsk, plain(askOf(unit).replace(/\b(?:parts?\s+)?\([a-z]\)/gi, ' '))) >= ASK_SAME;
-    const own = ranked.filter(({ unit }) => unit.group === ranked[0].unit.group && unit.partText && asks(unit));
-    if (own.length === 1 && !asks(ranked[0].unit)) return own[0].unit;
-  }
+  const lastAsked = partAsked(question, ranked.map(({ unit }) => unit));
+  if (lastAsked) return lastAsked;
   // An outline-then-answer exercise (9.3: "(a) Outline the steps necessary
   // to answer the following question: What volume of O₂ …? (b) Answer the
   // question."): the fill-in for (b) must print (a)'s question to be
@@ -3517,6 +3720,104 @@ export function timesAsked(entry, closing) {
   return match ? readNumeral(match[1]) : null;
 }
 
+const TIMES_WORD = { twice: '2', double: '2', thrice: '3', triple: '3', half: '0.5', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10' };
+const RATIO_IN_LETTERS = new RegExp(String.raw`([A-Za-z](?:_\{[^{}]*\})?)\s*\(\s*([A-Za-z][A-Za-z ]*?)\s*\)\s*=\s*(${NUMBER})\s*(?:\\times|\\cdot|×)?\s*\1\s*\(\s*([A-Za-z][A-Za-z ]*?)\s*\)`);
+const RATIO_IN_WORDS = new RegExp(String.raw`(?:^|[,;.]\s+)(?:(?:so|and|thus|therefore)\s+)?(?:the\s+)?([A-Za-z][A-Za-z -]*?)\s+has\s+(twice|double|triple|thrice|half|(?:two|three|four|five|six|seven|eight|nine|ten|\d+(?:\.\d+)?)\s+times)\s+the\s+([A-Za-z][A-Za-z ]*?)\s+of\s+(?:the\s+)?([A-Za-z][A-Za-z -]*?)\s*(?=[.;,]|$|\s(?:because|since)\b)`, 'i');
+/**
+ * The ratio a Physics answer states of two things under a closing that asks
+ * "the ratio of … to …" (the `comparison` row): `{ label, numeral }` for
+ * "W(bullet) = 20 × W(crate)" (7.3's printed 57) and "the first particle has
+ * twice the kinetic energy of the second particle" (7.2's Conceptual Question
+ * 9; its reason may follow, "… of the first because kinetic energy is …", 7.3's
+ * Conceptual Question 13), `{ reversed: true }` where the closing asks it the other way round, or
+ * null. Which way is read from the words that tell the two things apart.
+ */
+export function ratioStated(measured, closing) {
+  if (!/\bEnter the ratio of\b/i.test(String(closing ?? ''))) return null;
+  const text = hyphens(measured).replace(/\$/g, ' ').replace(/\s+/g, ' ');
+  const letters = RATIO_IN_LETTERS.exec(text);
+  const said = letters ? null : RATIO_IN_WORDS.exec(text);
+  if (!letters && !said) return null;
+  const [one, times, other] = letters ? [letters[2], letters[3], letters[4]] : [said[1], said[2], said[4]];
+  const asked = padded(plain(closing));
+  if (said && !asked.includes(padded(plain(said[3])))) return null;
+  const at = (name, rival) => {
+    const own = plain(name).split(' ').filter((word) => !plain(rival).split(' ').includes(word));
+    return own.length && own.every((word) => asked.includes(padded(word))) ? asked.indexOf(padded(own[0])) : -1;
+  };
+  const [first, second] = [at(one, other), at(other, one)];
+  if (first === -1 || second === -1) return null;
+  if (first > second) return { reversed: true };
+  const digits = TIMES_WORD[times.toLowerCase().split(' ')[0]] ?? times.split(' ')[0];
+  return { label: letters ? symbolName(letters[1]) : null, numeral: { ...readNumeral(digits), printed: digits } };
+}
+
+/**
+ * The values an answer states as the two sides of one difference — "( 4.63 J ) −
+ * ( −2.38 J ) = 7.00 J" (8.1's Check Your Understanding 8.1, which asks "What
+ * are the potential energies … at x = 1 m and x = 2 m …? Verify that the
+ * difference … is still 7 J.") — as `{ values, total }`, each a measured
+ * quantity, or null. Only where the stem asks for more than one value: the
+ * whole answer read as its last number, 7.00 J, refused both. `values` stand as
+ * the stem lists them, the earlier first: a difference is the later less the
+ * earlier. `places` are the "x = 1 m" the stem lists, one per value, or [].
+ */
+export function differenceStated(measured, stem) {
+  return /\bwhat are\b/i.test(String(stem ?? '')) ? differenceSides(measured) : null;
+}
+/** The two sides and the result of "(a) − (b) = c", and nothing else, whatever asks it (`differenceStated`), or null. */
+export function differenceSides(measured) {
+  const text = hyphens(measured).replace(/\$|\\[ ,;](?=\s*\\text)/g, ' ').replace(/\s+/g, ' ').trim();
+  const match = /^\(([^()]*)\)\s*-\s*\(([^()]*)\)\s*=([^=()]*)$/.exec(text);
+  if (!match) return null;
+  const [later, earlier, total] = match.slice(1).map((side) => { const read = measuredQuantities(side); return read.length === 1 && read[0].kind === 'number' ? read[0] : null; });
+  return later && earlier && total ? { values: [earlier, later].map((value) => ({ ...value, ofDifference: true })), total } : null;
+}
+/** The places a question lists, "$x$ = 1 m and $x$ = 2 m", in order, once each. */
+export const placesNamed = (text) => [...new Set([...String(text ?? '').matchAll(/\$([a-z])(?:\$\s*=\s*|\s*=\s*)([−–-]?\d+(?:\.\d+)?)/g)].map((match) => `${match[1]} = ${Number(hyphens(match[2]))}`))];
+
+/**
+ * The end of a range an answer states — "motion confined to −1.055 m ≤ x ≤
+ * 1.055 m" (8.4's Check Your Understanding 8.10(a)) — that a closing asks as
+ * "the greatest distance from the origin", as a measured quantity, or null.
+ */
+export function rangeEndAsked(measured, closing) {
+  if (!/\b(?:greatest|largest|farthest|maximum) distance from the origin\b/i.test(String(closing ?? ''))) return null;
+  const text = hyphens(measured).replace(/\$/g, ' ');
+  const match = new RegExp(String.raw`(${MEASURE_SIDE})\\le(?![a-z])\s*[a-z]\s*\\le(?![a-z])\s*(${MEASURE_SIDE})`).exec(text);
+  if (!match) return null;
+  const ends = [match[1], match[2]].map((side) => measuredQuantities(side)[0]).filter((entry) => entry?.kind === 'number');
+  if (ends.length !== 2) return null;
+  const far = ends.reduce((one, other) => (Math.abs(valueOf(other.numeral)) >= Math.abs(valueOf(one.numeral)) ? other : one));
+  return { ...far, numeral: { ...far.numeral, negative: false } };
+}
+const MEASURE_SIDE = String.raw`[+-]?\s*\d+(?:\.\d+)?\s*(?:\\text\{[^{}]*\}\s*)?`;
+
+/**
+ * The multiple an answer states in words under a closing that asks one of the
+ * same thing — "Four times the original height would double the impact speed."
+ * under "Enter the new height as a multiple of the original height." (8.3's
+ * Conceptual Question 17) — as a numeral, or null. Read as number words, the
+ * answer held 4 and 2 both.
+ */
+export function multipleStated(answer, closing) {
+  const thing = /\bas a multiple of (the [a-z][a-z ]*?)[.,]?\s*$/i.exec(String(closing ?? '').trim())?.[1];
+  if (!thing) return null;
+  const said = [...String(answer ?? '').matchAll(new RegExp(String.raw`\b(?:(twice|double|triple|thrice|half)|(two|three|four|five|six|seven|eight|nine|ten|\d+(?:\.\d+)?)\s+times)\s+${thing}\b`, 'gi'))];
+  if (said.length !== 1) return null;
+  const word = (said[0][1] ?? said[0][2]).toLowerCase();
+  const digits = TIMES_WORD[word] ?? word;
+  return { ...readNumeral(digits), printed: digits };
+}
+
+/** Whether an answer says in words that there is none of what a closing asks: "so no work is done" under "Enter the work in joules." (7.1's Conceptual Question 5). */
+export function saysNone(answer, closing) {
+  // (An answer that opens "Zero, since the total energy of the system is zero …", 8.5's printed 65(a), says so of whatever is asked.)
+  if (/^\s*zero\b(?=\s*(?:[.,;:]|$|since\b|because\b))/i.test(String(answer ?? ''))) return true;
+  const noun = /\bEnter the (?:[a-z]+ ){0,3}?([a-z]+)(?= (?:in|done|on|by)\b|[.,])/i.exec(String(closing ?? ''))?.[1];
+  return Boolean(noun) && new RegExp(String.raw`\bno (?:net |total )?${noun}\b|\b${noun} (?:[a-z]+ ){0,3}?is zero\b`, 'i').test(String(answer ?? ''));
+}
+
 /** A text's displayed equations with their alignment taken out: "a &= b \\\\[6pt] c &= d" is two statements, and a line that opens with "=" goes on with the one above it. */
 export const alignmentsApart = (text) => String(text ?? '').replace(/\\(?:begin|end)\s*\{aligned\}/g, ' ').replace(/&/g, ' ')
   .replace(/\\\\(?:\s*\[[^\]]*\])?/g, ' ; ').replace(/;\s*(?==)/g, ' ');
@@ -3711,6 +4012,21 @@ export const WHOLE_SIZE_ASK = /\bEnter the (?!.*\b(?:horizontal|vertical|compone
 /** The label of one component of a vector: C_x, D_1y, v_0x, B_total,x. */
 export const COMPONENT_LABEL = /_(?:\d?[xyz]|[xyz]\d?|[A-Za-z]+,?[xyz])$/;
 
+/**
+ * Work the source prints in N·m ("15 N · m", Chapter 7's printed 85 to 91) is
+ * that number of joules where the closing asks a work or an energy in joules.
+ * A torque is not: neither one its symbol names, nor any under a question that
+ * asks a torque and no work.
+ */
+const ENERGY_WORDS = /\b(?:work|energy|energies)\b/i;
+const TORQUE_WORDS = /\b(?:torques?|moments?)\b/i;
+const asksEnergy = (question) => {
+  const closing = lastSentence(question);
+  const before = String(question).slice(0, String(question).lastIndexOf(closing));
+  return ENERGY_WORDS.test(closing) && !TORQUE_WORDS.test(closing) && (ENERGY_WORDS.test(before) || !TORQUE_WORDS.test(before));
+};
+const inNewtonMeters = (entry) => entry.unit === 'N1 m1' && symbolKind(entry.label) !== 'L1 N1';
+
 export function askedMeasures(quantities, question) {
   const closing = lastSentence(question);
   const all = quantities.flatMap((entry) => {
@@ -3774,7 +4090,7 @@ export function askedMeasures(quantities, question) {
     const under = left.filter((entry) => entry.unit === unit);
     const bare = left.filter((entry) => !entry.unit);
     // (A quotient left in another unit is worth turning; a number printed in another is not the one asked.)
-    const turned = under.length ? [] : left.flatMap((entry) => turnedInto(entry, unit));
+    const turned = under.length ? [] : left.flatMap((entry) => turnedInto(entry, unit)).concat(unit === 'J1' && asksEnergy(question) ? left.filter(inNewtonMeters).map((entry) => ({ ...entry, unit })) : []);
     if (!under.length && !turned.length && !bare.length && left.length) units = [...new Set(left.map((entry) => entry.unit))];
     left = under.length ? under : turned.length ? turned : bare;
   }
@@ -3814,6 +4130,12 @@ const magnitudeOf = ({ numeral, unit }) => {
 /** Whether two measures are one value printed in two units ("115 m/s, 414 km/h"; "0.40 or 40%"), to a part in a hundred. */
 export const sameMeasure = (a, b) => a.unit !== b.unit && magnitudeOf(a) !== 0 && Math.abs(magnitudeOf(a) / magnitudeOf(b) - 1) < 0.01;
 
+/** The measures a stem prints, each `{ numeral, unit }`. */
+const givenMeasures = (stem) => [...String(stem).matchAll(/(?<![\w.])[+−–-]?\d[\d,]*(?:\.\d+)?(?:\s*×\s*10\s*\^?\{?\s*[−–-]?\d+\}?)?/g)].flatMap((match) => {
+  const [numeral] = printedNumerals(match[0].replace(/×\s*10\s*\^?\{?\s*([−–-]?\d+)\}?/, '× 10^{$1}'));
+  return numeral ? [{ numeral, unit: leadingUnit(String(stem).slice(match.index + match[0].length).replace(/^-(?=[A-Za-z])/, ''))?.unit ?? null }] : [];
+});
+
 /**
  * The quantities of an answer that is nothing but bare measures and vectors —
  * "30.8 m, 35.7° west of north", "3.8 km east, 3.2 km north, 7.0 km" (decided
@@ -3833,7 +4155,11 @@ function bareMeasures(measured, stem = '') {
   if (pieces.length === 1) return [];
   // (One value written twice in one unit, "4.79 × 10² Mg or 479 Mg", is one quantity: 1.2's Check Your Understanding.)
   const rewritten = (a, b) => a.unit === b.unit && /\sor\s/.test(String(measured)) && magnitudeOf(a) !== 0 && Math.abs(magnitudeOf(a) / magnitudeOf(b) - 1) < 1e-9;
-  return quantities.filter((entry, index) => !(entry.kind === 'number' && quantities.slice(0, index).some((other) => other.kind === 'number' && (sameMeasure(other, entry) || rewritten(other, entry))))
+  // (A value the answer gives another "at", and the stem gives too, is that one's condition: "79.6 MJ at 30 m/s", Chapter 7's printed 107(c). An angle is where a force points: "1620 N at 30°".)
+  const atGiven = (entry, index) => index > 0 && entry.kind === 'number' && entry.unit && kindOf(entry.unit) !== 'A1' && entry.unit !== quantities[index - 1].unit
+    && new RegExp(String.raw`\bat \$?\s*${hyphens(entry.numeral.printed).replace(/[.\\^{}]/g, '\\$&')}(?![\d.])`).test(hyphens(measured))
+    && givenMeasures(stem).some((other) => other.unit === entry.unit && valueOf(other.numeral) === valueOf(entry.numeral));
+  return quantities.filter((entry, index) => !atGiven(entry, index) && !(entry.kind === 'number' && quantities.slice(0, index).some((other) => other.kind === 'number' && (sameMeasure(other, entry) || rewritten(other, entry))))
     && !(PERCENT_UNIT.test(entry.unit ?? '') && quantities.length === 2 && UNCERTAINTY_ASK.test(String(stem)) && quantities.some((other) => other.kind === 'number' && other.unit && !PERCENT_UNIT.test(other.unit))));
 }
 
@@ -3939,16 +4265,15 @@ const COMPARED_IN_LETTERS = /^\s*\$[^$=\d]*[<>][^$=\d]*\$\s+(?:because|since|whe
  */
 export function owedMeasures(measured, stem = '') {
   if (COMPARED_IN_LETTERS.test(String(measured ?? ''))) return [];
+  const difference = differenceStated(measured, stem);
+  if (difference) return difference.values;
   const bare = bareMeasures(measured, stem);
   if (bare.length) return bare;
   const asks = askingText(stem);
   const knowns = /\bknowns\b/i.test(asks);
   // The stem's own measures: a value it prints with another unit is another value ("t = 1.0 s" gives no −1.0 cm/s).
   const names = (unit) => String(unit ?? '').replace(/-?\d+/g, '').split(' ').sort().join(' ');
-  const given = [...String(stem).matchAll(/(?<![\w.])[+−–-]?\d[\d,]*(?:\.\d+)?(?:\s*×\s*10\s*\^?\{?\s*[−–-]?\d+\}?)?/g)].flatMap((match) => {
-    const [numeral] = printedNumerals(match[0].replace(/×\s*10\s*\^?\{?\s*([−–-]?\d+)\}?/, '× 10^{$1}'));
-    return numeral ? [{ numeral, unit: leadingUnit(String(stem).slice(match.index + match[0].length).replace(/^-(?=[A-Za-z])/, ''))?.unit ?? null }] : [];
-  });
+  const given = givenMeasures(stem);
   // (A case of a function given piece by piece is what is asked, though the stem's own function prints its number.)
   const isGiven = (entry) => !entry.when && given.some((other) => Math.abs(valueOf(other.numeral)) === Math.abs(valueOf(entry.numeral)) && (!other.unit || !entry.unit || names(other.unit) === names(entry.unit)));
   const read = measuredQuantities(measured).filter((entry) => !entry.aside && !entry.step).flatMap((entry) => {

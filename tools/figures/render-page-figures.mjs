@@ -11,7 +11,8 @@
  * per display block (line = the page line the figure or block starts on),
  * clearing that directory's old renders first so a line shift after an edit
  * never leaves a stale image under a live name. Prints one line per render:
- * the name and the SVG's aria-label, or the block's first TeX line.
+ * the name and the SVG's aria-label, or the block's first TeX line. Exits 1
+ * when a spec does not parse, does not build, or did not draw.
  *
  * Why it exists: the math re-review pilot (Prealgebra 1.2, September 26,
  * 2026) found a base-10-block figure drawing 3 rods and 7 ones under an alt
@@ -47,14 +48,23 @@ export function extractRenderables(markdown) {
   const blocks = [];
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    const ap = line.match(/^\{\{<\s*apfigure\s+kind="(graph|numberline|figure|space)"\s*>\}\}/);
+    const ap = line.match(/\{\{<\s*apfigure\b([^>]*)>\}\}(.*)$/);
     if (ap) {
-      // The spec is the next non-blank line; a malformed one is reported, not thrown.
-      let j = i + 1;
-      while (j < lines.length && !lines[j].trim()) j++;
-      let spec = null; let error = null;
-      try { spec = JSON.parse(lines[j] || ''); } catch (err) { error = err.message; }
-      specs.push({ line: i + 1, kind: ap[1], spec, error });
+      // Read as the shortcode reads it: `kind` is "graph" where the tag names
+      // none, and the spec is everything up to the closing tag, on one line or
+      // on many. Both were skipped with no word until December 27, 2026: Physics
+      // 8.4's first graph was drawn wrong and never rendered. A malformed spec,
+      // a kind there is no builder for, or a missing closing tag is reported.
+      const kind = /\bkind="([^"]*)"/.exec(ap[1])?.[1] ?? 'graph';
+      const CLOSE = /\{\{<\s*\/apfigure\s*>\}\}/;
+      let j = i;
+      let inner = ap[2];
+      while (!CLOSE.test(inner) && j + 1 < lines.length && !/\{\{<\s*apfigure\b/.test(lines[j + 1])) { j += 1; inner += `\n${lines[j]}`; }
+      let spec = null;
+      let error = !CLOSE.test(inner) ? 'no {{< /apfigure >}} closes it' : ['graph', 'numberline', 'figure', 'space'].includes(kind) ? null : `no builder for kind ${JSON.stringify(kind)}`;
+      try { if (!error) spec = JSON.parse(inner.split(CLOSE)[0]); } catch (err) { error = err.message; }
+      specs.push({ line: i + 1, kind, spec, error });
+      if (!error) i = j;
       continue;
     }
     // A graph choice (`multiplechoice mode="graph"`) holds one graph spec per
@@ -145,12 +155,13 @@ async function main() {
     const core = await import(pathToFileURL(join(ROOT, 'assets/js/lib/math/graph-core.mjs')).href);
     const builders = { graph: core.buildGraph, numberline: core.buildNumberLine, figure: core.buildFigure, space: core.buildSpace };
     for (const { line, kind, spec, error, option, choiceLine } of specs) {
-      if (error) { console.log(`A${line} SPEC ERROR: ${error}`); continue; }
+      if (error) { console.log(`A${line} SPEC ERROR: ${error}`); process.exitCode = 1; continue; }
       let svg;
       try {
         svg = core.toSvgString(spec, { builder: builders[kind], color: null });
       } catch (err) {
         console.log(`A${line} BUILD ERROR: ${err.message}`);
+        process.exitCode = 1;
         continue;
       }
       const { w, h } = viewBoxSize(svg);

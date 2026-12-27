@@ -122,7 +122,7 @@ a viroid
 Once introduced into the body, the PrP<sup>sc</sup> contained within the prion binds to PrP<sup>c</sup> and converts it to PrP<sup>sc</sup>. This leads to an exponential increase of the PrP<sup>sc</sup> protein, which aggregates.
 ===CHECKS===
 the PrPsc contained within the prion binds to PrPc and converts it to PrPsc
-which aggregates
+this leads to an exponential increase of the PrPsc protein, which aggregates
 {{< /selfcheck >}}
 
 ## Chapter 22: Prokaryotes: Bacteria and Archaea
@@ -408,12 +408,12 @@ Basidiomycota
 >}}
 
 {{< selfcheck question="Describe how sexual reproduction proceeds in the zygomycetes, from the fusion of compatible mating strains to the formation of new haploid spores." >}}
-Two opposing mating strains must be in close proximity for gametangia from the hyphae to be produced and fuse, leading to karyogamy. The developing diploid zygospores have thick coats that protect them from desiccation and other hazards, and they may remain dormant until environmental conditions are favorable. When the zygospore germinates, it undergoes meiosis and produces haploid spores, which grow into a new organism.
+Two opposing mating strains must be in close proximity for gametangia from the hyphae to be produced and fuse, leading to karyogamy. The developing diploid zygospores have thick coats that protect them from desiccation and other hazards, and they may remain dormant until environmental conditions are favorable. When the zygospore germinates, it undergoes meiosis and produces haploid spores. The spores grow into a new organism.
 ===CHECKS===
 two opposing mating strains must be in close proximity for gametangia from the hyphae to be produced and fuse, leading to karyogamy
 the developing diploid zygospores have thick coats that protect them from desiccation and other hazards
 when the zygospore germinates, it undergoes meiosis and produces haploid spores
-which grow into a new organism
+the spores grow into a new organism
 {{< /selfcheck >}}
 
 ### 24.3 Ecology of Fungi
@@ -1042,8 +1042,7 @@ ovoviviparous
 Nearly all bony fishes have an ossified skeleton with specialized bone cells (osteocytes) that produce and maintain a calcium phosphate matrix. This characteristic has been reversed only in a few groups of Osteichthyes, such as sturgeons and paddlefish, which have primarily cartilaginous skeletons.
 ===CHECKS===
 nearly all bony fishes have an ossified skeleton with specialized bone cells (osteocytes)
-reversed only in a few groups of Osteichthyes, such as sturgeons and paddlefish
-which have primarily cartilaginous skeletons
+this characteristic has been reversed only in a few groups of Osteichthyes, such as sturgeons and paddlefish, which have primarily cartilaginous skeletons
 {{< /selfcheck >}}
 
 ### 29.3 Amphibians

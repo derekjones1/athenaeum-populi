@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { bookProfileOf } from '../lib/books.mjs';
 import { lintHugo } from './lints.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
-import { LANDING_BULLET, REVIEW_LINTS, VECTOR_TYPING_LINE, reviewLead } from './physics-review.mjs';
+import { LANDING_BULLET, REVIEW_LINTS, VECTOR_TYPING_LINE, landingBullet, reviewLead, sourceReviewSets } from './physics-review.mjs';
 
 const PAGE = 'content/physical-sciences/physics-1/02-vectors/chapter-review.md';
 const SECTION = 'content/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors.md';
@@ -133,6 +134,30 @@ test('review-landing-bullet: word for word, and last', () => {
   // The landing's description rule passes over the bullet, which names no topic.
   const errors = lintLeaks(`---\ntitle: Vectors\ndescription: Scalars and vectors.\nsource_chapter: "2"\n---\n\n## Sections\n\n${section}\n${LANDING_BULLET}\n`, LANDING).errors;
   assert.deepEqual(errors.filter((error) => /Chapter Review/.test(error)), []);
+});
+
+test('review-landing-bullet: it names the sets the source chapter keys (Chapter 8 has no Challenge Problems)', () => {
+  const EIGHT = 'content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/_index.md';
+  const landing = (bullet) => `---\ntitle: Energy\n---\n\n## Sections\n\n${bullet}\n`;
+  const BOTH = ['review-additional-problems', 'review-challenge'];
+  const ONE = '- **Chapter Review** — the chapter’s key equations and its Additional Problems.';
+  assert.equal(landingBullet(BOTH), LANDING_BULLET);
+  assert.equal(LANDING_BULLET, '- **Chapter Review** — the chapter’s key equations and its Additional and Challenge Problems.');
+  assert.equal(landingBullet(['review-additional-problems']), ONE);
+  const said = (bullet, held, file = EIGHT) => run('review-landing-bullet', landing(bullet), file, { sets: () => held });
+  assert.deepEqual(said(ONE, ['review-additional-problems']), []);
+  assert.match(said(LANDING_BULLET, ['review-additional-problems'])[0], /word for word, `- \*\*Chapter Review\*\* — the chapter’s key equations and its Additional Problems\.`/);
+  assert.match(said(ONE, BOTH)[0], /Additional and Challenge Problems/);
+  assert.deepEqual(said(LANDING_BULLET, BOTH), []);
+  // With the checkout absent nothing says which: either wording, and no third.
+  assert.deepEqual([said(ONE, null), said(LANDING_BULLET, null)], [[], []]);
+  assert.match(said('- **Chapter Review** — more problems.', null)[0], /word for word/);
+});
+
+test('the sets a chapter keys are read from the pinned source', { skip: !existsSync(new URL('../../sources/openstax/osbooks-university-physics-bundle/modules', import.meta.url)) && !process.env.ATHENAEUM_REQUIRE_SOURCES && 'run npm run source:fetch first' }, () => {
+  const book = bookProfileOf(LANDING);
+  assert.deepEqual(sourceReviewSets(book, 8), ['review-additional-problems']);
+  for (const chapter of [1, 2, 7, 17]) assert.deepEqual(sourceReviewSets(book, chapter), ['review-additional-problems', 'review-challenge'], `Chapter ${chapter}`);
 });
 
 test('the leak rules read the problem headings as they read Practice', () => {

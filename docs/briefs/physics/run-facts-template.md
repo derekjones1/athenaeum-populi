@@ -16,21 +16,21 @@ Delete a heading that does not apply.
   pages on disk, with their site paths, to link to: <…>. Everything else is
   plain text.
 
-| Section | Module | Output file | PDF pages (p-NNNN.png) | Printed offset: Conceptual Questions | Printed offset: Problems |
+| Section | Module | Output file | PDF pages (p-323.png …) | Printed offset: Conceptual Questions | Printed offset: Problems |
 |---|---|---|---|---|---|
 | N.1 Title | mNNNNN | `01-<slug>.md` | A–B | +0 | +n |
 
-- PDF pages are `$SP/pdf/chNN/p-NNNN.png` (NNNN = PDF index; printed folio =
-  index − 12, <checked for this chapter>). The ranges are the parent's first
-  read: confirm your first and last page by looking. The PDF pools the
-  chapter's end matter as "Chapter Review": Key Terms p-…, Key Equations
-  p-…, Summary p-…, Conceptual Questions p-…, Problems p-…, Additional
-  Problems p-…, Challenge Problems p-….
+- PDF pages are `$SP/pdf/chNN/p-323.png` and so on (the number is the PDF
+  index, no leading zero; printed folio = index − 12, <checked for this
+  chapter>). The ranges are the parent's first read: confirm your first and
+  last page by looking. The PDF pools the chapter's end matter as "Chapter
+  Review": Key Terms p-…, Key Equations p-…, Summary p-…, Conceptual Questions
+  p-…, Problems p-…, Additional Problems p-…, Challenge Problems p-….
 - **The printed numbers** run through the chapter, Conceptual Questions
   first, then Problems, so a section has one offset for each set: a module's
   nth exercise of a set is printed as n plus that set's offset. Check Your
   Understanding is numbered N.1, N.2, … by itself. The answer key:
-  `$SP/pdf/chNN/key-NNNN.png` to `key-NNNN.png`.
+  `$SP/pdf/chNN/key-918.png` to `key-<…>.png`.
 - **The PDF is older than the pin.** Modules of this run corrected upstream
   since (`physics.md`, "Source and authority"): <ids, or none>. There the
   CNXML is the corrected text: follow it and do not report the difference as
@@ -128,13 +128,14 @@ line of a brief that this run settles is answered here by name.
    where it is not asked.
 5. **Angles**: per bare angle, the reference and range its closing pins.
 6. **Keys whose VALUE differs from the print**, each first compared with the
-   print at the print's own figures: the key, its `accept`
-   (`physics.md`, "The figures of a measured key") and what its form lets
-   through, the Source note, the erratum. Ties, and values
-   that round twice across a boundary: the key and its `accept`. Stems that
-   print one quantity in two units that disagree: which one the key uses, and
-   the note. Stems that cannot be solved as told: the sentence added. A body or
-   example fault the parent suspects is NOT listed here (`run.md` §2).
+   print at the print's own figures: the key, its `accept` (`physics.md`, "The
+   figures of a measured key") and what its form lets through, the Source
+   note, the erratum. Ties, and values that round twice across a boundary or
+   that a rounded intermediate carries across it: the key and its `accept`.
+   Stems that print one quantity in two units that disagree: which one the key
+   uses, and the note. Stems that cannot be solved as told: the sentence
+   added. A body or example fault the parent suspects is NOT listed here
+   (`run.md` §2).
 7. **Worked examples**: each number that does not reproduce, marked computed
    (corrected) or read from a drawing (kept, with a note).
 8. **The answer's own images**: each opened, and whether it is a drawing the

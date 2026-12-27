@@ -177,6 +177,19 @@ test('l. a reference to one other chapter names its section; the plural and "thi
   assert.equal(hits('---\ntitle: "the chapter on gases"\n---\n{{< mediafigure src="chemistry/x" alt="A cover of the chapter on gases." >}}\n'), 0);
 });
 
+test('l. another volume of the source has no section to name, and "this chapter on …" is the page’s own (Physics 7.2 and 8.5, December 27, 2026)', () => {
+  const hits = (text) => chapterWithoutSection(text).length;
+  assert.equal(hits('How to make use of thermal energy will be the subject of the chapters on thermodynamics in *University Physics Volume 2*. In part (c), …\n'), 0);
+  assert.equal(hits('We will discuss this idea in more detail in the chapters on thermodynamics in *University Physics Volume 2*.\n'), 0);
+  // The volume must be where the chapters are, in the same sentence, and not this book's own.
+  assert.equal(hits('It is the subject of the chapters on thermodynamics. See *University Physics Volume 2*.\n'), 1, 'another sentence');
+  assert.equal(hits('It is the subject of the chapters on thermodynamics, as *University Physics Volume 2* says.\n'), 1, 'not the place of the chapters');
+  assert.equal(hits('It is the subject of the chapters on vectors in *University Physics Volume 1*.\n'), 1, 'the volume this book is made from');
+  assert.equal(hits('It is the subject of the chapters on thermodynamics in *Another Book*.\n'), 1);
+  assert.equal(hits('As we finish this chapter on energy and work, it is relevant to draw some distinctions.\n'), 0);
+  assert.equal(hits('As we finish the chapter on energy and work, it is relevant to draw some distinctions.\n'), 1);
+});
+
 test('h. a Greek letter outside math in a multiple choice or a fill-in: question, hint, key, and option alike (November 26, 2026)', () => {
   const found = (text) => greekOutsideMathInGradedItems(text).map((hit) => `${hit.letter} ${hit.tex}`);
   const mc = '{{< multiplechoice question="Which particle is emitted?" answer="α particle" hint="Compare the β value." >}}\nα particle\n$\\beta$ particle\nγ ray\n{{< /multiplechoice >}}\n';

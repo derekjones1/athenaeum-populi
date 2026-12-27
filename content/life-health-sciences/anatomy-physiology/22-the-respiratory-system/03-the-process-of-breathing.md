@@ -352,8 +352,7 @@ Lung compliance refers to the ability of lung tissue to stretch under pressure, 
 ===CHECKS===
 the ability of lung tissue to stretch under pressure
 determined in part by the surface tension of the alveoli and the ability of the connective tissue to stretch
-Lung compliance plays a role in determining how much the lungs can change in volume
-which in turn helps to determine pressure and air movement
+Lung compliance plays a role in determining how much the lungs can change in volume, which in turn helps to determine pressure and air movement
 {{< /selfcheck >}}
 
 {{< multiplechoice

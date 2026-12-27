@@ -4303,3 +4303,22 @@ holds it on Section 9.2.
 About 5.5 million subagent tokens (Opus): 2.6 million in the 21 rewording
 agents (84k to 150k each), 2.9 million in the 21 readers. `npm test` green
 on the final tree.
+
+## Rubric clauses that open on “which” reworded (December 27, 2026)
+
+In a Physics 1 run the rubric-clause lint (`cutClauseHits`), which refuses a
+clause cut from its subject, was turned on for every book, and the clauses it
+refused were reworded.
+
+19 clauses on 18 pages:
+
+- Sections 4.6, 5.1, 6.7, 10.2, 14.1, 14.2, 16.4, 17.2, 17.3, 22.3, 22.5, 23.1,
+  23.2, and 28.2;
+- the Knowledge Checks for Chapters 5–11, 12–17 (two clauses), 18–21, and 22–26.
+
+Each clause is now a run of its model answer that says what it speaks of. In 11
+the run starts earlier and the model answer is untouched. In 8 (5.1, 10.2, 23.2,
+and the five Knowledge Check clauses) a sentence of the model answer is split in
+two and the subject repeated, with no claim added; the footers of 5.1, 10.2, and
+23.2 gained a clause that says so. No key changed, and the items’ ledger records
+were carried.

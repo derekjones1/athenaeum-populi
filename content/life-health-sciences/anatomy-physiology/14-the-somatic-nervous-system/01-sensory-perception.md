@@ -163,8 +163,7 @@ View the [University of Michigan histology slide](http://openstax.org/l/cochleaM
 >}}
 The hair cells are located in the organ of Corti, which is located on the basilar membrane. The stereocilia of those cells would normally be attached to the tectorial membrane (though they are detached in the micrograph because of processing of the tissue).
 ===CHECKS===
-The hair cells are located in the organ of Corti
-which is located on the basilar membrane
+The hair cells are located in the organ of Corti, which is located on the basilar membrane
 The stereocilia of those cells would normally be attached to the tectorial membrane
 {{< /selfcheck >}}
 

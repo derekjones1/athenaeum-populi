@@ -1226,6 +1226,16 @@ test('a coefficient with its unit that multiplies a variable is part of an expre
   for (const tex of [String.raw`a = -3\ \text{m/s}^2`, String.raw`x(t) = (-3\ \text{m/s}^2)t^2 + 5\ \text{m}`, String.raw`(2.0\ \text{km})\hat{\mathbf{i}}`, String.raw`(3\ \text{m})(4\ \text{m})`]) assert.equal(stemValueUnit(tex), true, tex);
 });
 
+test('a coefficient with its unit multiplies a function or a braced sum too (Physics 1, 7.1, Problem 43)', () => {
+  for (const tex of [String.raw`y(x) = {(10\ \text{m})\{1 + \cos[(0.1\ \text{m}^{-1})x]\}}`, String.raw`F(x) = {(10\ \text{N})\sin[(0.1\ \text{m}^{-1})x]}`, String.raw`y = (10\ \text{m})\left\{1 + x\right\}`, String.raw`v = (2\ \text{m/s})\exp(-t)`, String.raw`v = (2\ \text{m/s})\ln x`]) assert.equal(stemValueUnit(tex), false, tex);
+  for (const tex of [String.raw`F(x) = (10\ \text{N})\sin(x) + 5\ \text{N}`, String.raw`(10\ \text{m})\times 3`, String.raw`(10\ \text{m})\ {}`]) assert.equal(stemValueUnit(tex), true, tex);
+});
+
+test('a unit inside a fraction or a bracketed sum that holds a variable is part of an expression (Physics 1, 7.1)', () => {
+  for (const tex of [String.raw`F(x) = a\left[\frac{x + 9\ \text{m}}{9\ \text{m}} - \left(\frac{9\ \text{m}}{x + 9\ \text{m}}\right)^2\right]`, String.raw`\frac{x}{9\ \text{m}}`, String.raw`F = k(x + 9\ \text{m})`, String.raw`F = k[x - 9\ \text{m}]`]) assert.equal(stemValueUnit(tex), false, tex);
+  for (const tex of [String.raw`a = -3\ \text{m/s}^2`, String.raw`F = \frac{x}{9\ \text{m}} + 5\ \text{N}`, String.raw`v = \frac{10\ \text{m}}{2\ \text{s}}`, String.raw`(x = 9\ \text{m})`, String.raw`(9\ \text{m} + 3\ \text{m})`, String.raw`(x, 9\ \text{m})`]) assert.equal(stemValueUnit(tex), true, tex);
+});
+
 test('an equation between two numbers gives no symbol a value (Physics 1, Example 3.1)', () => {
   for (const tex of [String.raw`\lvert -0.75\rvert\ \text{km} = 0.75\ \text{km}`, String.raw`\left|-0.75\right|\ \text{km} = 0.75\ \text{km}`]) assert.equal(symbolValueUnit(tex), false, tex);
   for (const tex of [String.raw`\lvert x\rvert = 0.75\ \text{km}`, String.raw`\Delta x = 0.75\ \text{km}`, String.raw`\theta = 0.75\ \text{rad}`]) assert.equal(symbolValueUnit(tex), true, tex);

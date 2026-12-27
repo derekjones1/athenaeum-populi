@@ -168,8 +168,8 @@ The ammonium ion displays a tetrahedral electron-pair geometry as well as a tetr
 {{< selfcheck question="Identify a molecule with trigonal bipyramidal molecular structure." hint="Use the procedure above: ask how many regions of electron density, and how many of them lone pairs, give that molecular structure." >}}
 A good answer identifies a molecule whose central atom has five regions of electron density and no lone pairs. Sample answer: Any molecule with five electron pairs around the central atom, none of them lone pairs, will be trigonal bipyramidal. PF₅ is a common example.
 ===CHECKS===
-identifies a molecule
-whose central atom has five regions of electron density and no lone pairs
+a molecule whose central atom has five regions of electron density
+and no lone pairs
 {{< /selfcheck >}}
 
 The next several examples illustrate the effect of lone pairs of electrons on molecular structure.

@@ -8,16 +8,20 @@ false "all clean" is worse than a false alarm. `SP` is the scratchpad
 directory named in your task.
 
 Repository root: `/Users/derek/athenaeum-populi`. **Do not edit any file**
-except your report (`$SP/checker-N.M.md`, or the name your task gives),
-which you append to as you go, and files under `$SP/checker-N.M/` (packets,
-renders). **Never run a git command. Do not spawn sub-agents.** No `npm
-test`, `npm run build`, `npm run ci`, `build-map`, `ledger:merge`,
-`baseline:update`, or `source:*` except `npm run source:diff -- <page>`.
-**Do not read the author's ledger, results, or report** (`$SP/ledger-*`,
-`$SP/report-*`). You may read `$SP/keys-N.M.txt` only AFTER forming your own
-answer to an item. **Never read or grep `$SP/parent-only/`** — the parent's
-notes are there, and a reader who has seen what the parent suspects is no
-longer an independent reading. Search the repository, never the scratchpad.
+except your report (`$SP/checker-N.M.md`, or the name your task gives), which
+you append to as you go, and files under `$SP/checker-N.M/` (packets,
+renders). **Never run a git command. Do not spawn sub-agents.** No `npm test`,
+`npm run build`, `npm run ci`, `build-map`, `ledger:merge`, `baseline:update`,
+or `source:*` except `npm run source:diff -- <page>`. **Do not read the
+author's ledger, results, or report** (`$SP/ledger-*`, `$SP/report-*`). You
+may read `$SP/keys-N.M.txt` only AFTER forming your own answer to an item.
+**Never read or grep `$SP/parent-only/`** — the parent's notes are there, and
+a reader who has seen what the parent suspects is no longer an independent
+reading. Search the repository, never the scratchpad. **In `$SP` you open
+only** this brief, your packets and masked page, your own folder, `pdf/`, and,
+after solving, the "open after solving" file, `run-facts.md`, `keys-N.M.txt`,
+and `values-N.M.md`; a path the run facts cite outside `$SP` is the parent's.
+A file you opened beyond these is named at the top of your report.
 
 **Solve first.** Your task names a folder with the item packets and the
 MASKED page, which the parent emitted, and a file named "open after solving"
@@ -50,15 +54,15 @@ you would rule instead.
 
 Every `fillin`, `multiplechoice`, `textin`, `selfcheck`, `sortbins` on the
 page, body and Practice, in order, with question, key, form, and hint. Then
-enumerate the module's `<exercise>`s and worked `<example>`s from the raw
-CNXML and tick each off by hand: **every keyed exercise, every lettered part
-of it, and every quantity it answers has a component; every Check Your
-Understanding has its item or items; no unkeyed exercise was given a key.**
-Two things the coverage gate does not see are yours alone (`physics.md`,
-"The gates", limits): one item per COORDINATE of a point, and an answer with
-its working in it. The chapter-level Additional and Challenge Problems and
-Key Equations belong to the Chapter Review page: absent here is right. A
-missing part is the defect this pass exists to catch.
+enumerate the module's `<exercise>`s and worked `<example>`s from the raw CNXML
+and tick each off by hand: **every keyed exercise, every lettered part of it,
+and every quantity it answers has a component; every Check Your Understanding
+has its item or items; no unkeyed exercise was given a key.** What the coverage
+gate does not see is yours alone (`physics.md`, "The gates", "Limits, for the
+checker to cover"): a reason in words beside a number or a choice, and a part
+whose sibling's item was taken for its own. The chapter-level Additional and
+Challenge Problems and Key Equations belong to the Chapter Review page: absent
+here is right. A missing part is the defect this pass exists to catch.
 
 ## 2. Answer every graded item yourself, key covered
 
@@ -75,7 +79,8 @@ missing part is the defect this pass exists to catch.
   figures is not a defect: count them and list them, and check that the
   footer carries the clause that goes with them and no other (`physics.md`,
   "The figures of a measured key"). **Report a rounding edge with both
-  values.**
+  values**, one that a rightly rounded intermediate carries across included
+  (21.950, which 11.8 for a difference of 11.82 makes 21.90).
 - **The value of $g$** (no lint can tell that a key needs it): for each item
   whose key you computed with $g$, the stem prints a value or carries
   `Use $g$ = 9.80 m/s².`; an item whose key does not need $g$ carries no such
@@ -109,8 +114,7 @@ missing part is the defect this pass exists to catch.
 - **A symbolic key:** derive it, check its units, and test it at a limit (a
   zero time, a zero angle). The closing names every letter the key holds. **A
   derivation in letters, in a model answer too, is run once with numbers**,
-  each step's two sides compared: Conceptual Question 21's last "=" had lost
-  its sign.
+  each step's two sides compared.
 - **A graph reading (`reading:<division>`):** open the figure itself. Read
   the value off it BEFORE looking at the key; then check that the figure is
   an `apfigure`, that the key is what the graph as drawn gives at the point
@@ -120,26 +124,26 @@ missing part is the defect this pass exists to catch.
   of the key. Report a figure too coarse or too small to be read that
   closely.
 - **Grade each fill-in through the real grader**: `node
-  tools/verify/probe-answer.mjs --page <page>
-  '[["<response>","<key>","<form or empty>","","<accept or empty>",null,"<the
-  item's question>"]]'` (JSON, each backslash doubled), always with `--page`.
-  **The seventh member is the item's whole question**: without it a right
-  answer typed with its unit (`-6t m/s`, `1s`) prints `incorrect` where the
-  page says `unit`. The fifth is its `accept`, members separated by `;;`. Try your own answer, the source's own
+  tools/verify/probe-answer.mjs --page <page> '[["<response>","<key>","<form
+  or empty>","","<accept or empty>",null,"<the item's question>"]]'` (JSON,
+  each backslash doubled), always with `--page`. **The seventh member is the
+  item's whole question**: without it a right answer typed with its unit (`-6t
+  m/s`, `1s`) prints `incorrect` where the page says `unit`. The fifth is its
+  `accept`, members separated by `;;`. Try your own answer, the source's own
   writing, the unrounded readout, the answer with its unit, every number the
   stem prints **and the same number rounded to the key's figures**, and the
   likely blunders (sine for cosine, the opposite sign, a leg left out, two
-  legs simply added); for a vector, `<a,b>` and `ai+bj` both. Your answer and the key
-  must be `correct`; a number retyped from the stem must never be. Where an
-  item's `accept` is there to keep the source's print right, probe that print,
-  and the value one unit from the key on the other side, which must not be
-  `correct`. A count declares `whole-number`, never `decimal`; a measured key
-  whose data give one figure and whose value is a whole number of one digit
-  declares `decimal`. **For each key compute
-  the value to one more figure than the key has**: a tie, or a value that
-  rounds twice across the boundary, needs the other rounding in `accept`
-  under `last-digit:0`, and under `last-digit:1` the value on the far side
-  grades correct (540 for 525).
+  legs simply added); for a vector, `<a,b>` and `ai+bj` both. Your answer and
+  the key must be `correct`; a number retyped from the stem must never be.
+  Where an item's `accept` is there to keep the source's print right, probe
+  that print, and the value one unit from the key on the other side, which
+  must not be `correct`. A count declares `whole-number`, never `decimal`; a
+  measured key whose data give one figure and whose value is a whole number of
+  one digit declares `decimal`. **For each key compute the value to one more
+  figure than the key has**: a tie, or a value that rounds twice across the
+  boundary, or that a rounded intermediate carries across it, needs the other
+  rounding in `accept` under `last-digit:0`, and under `last-digit:1` the
+  value on the far side grades correct (540 for 525).
 - **A multiple choice:** the options are exactly the set the source stem
   names, in its order; the key is the source's. A direction choice's options
   are the directions its stem names. A stem that asks two questions with two
@@ -147,12 +151,13 @@ missing part is the defect this pass exists to catch.
   that asks two quantities stands whole on both.
 - **A `selfcheck`:** the model answer is the source solution; each rubric
   clause is a run of the model answer's words (the lint holds that; read for
-  what it cannot — a clause that checks nothing, a clause with no subject,
-  no clause on the thing the question asks, and a clause on a thing it does not
-  ask). **Read the model answer, a
-  "Sample answer:" too, against each clause**, and against every question the
-  stem asks. A proof's model answer is
-  an argument: follow it step by step. An answer a `fillin` or a
+  what it cannot — a clause that checks nothing, a clause that is no whole
+  statement, a clause with no subject, a question of the stem, or a reason it
+  asks for, with no clause, a "show that … equals X" with none that reaches X,
+  and a clause on a thing the stem does not ask or that a note inside the
+  answer corrects). **Read the model answer, a "Sample answer:" too, against
+  each clause**, and against every question the stem asks. A proof's model
+  answer is an argument: follow it step by step. An answer a `fillin` or a
   `multiplechoice` could have taken is a finding.
 - **A filler:** ONE module sentence or glossary entry fixes its key; no
   other answer fits the blank; and the blank is not one half of a contrast
@@ -179,6 +184,11 @@ The module is
   numbers its closing does not tell apart: **both of those lists are yours
   to clear, item by item.** A gate that crashes inside tool code while
   another session is editing the tools is re-run once before it is reported.
+  Then run `node tools/verify/verify-source-coverage.mjs <page>`:
+  `verify-section`'s "verified" does not speak for it. Both skip a page the
+  source map does not hold; there, judge the page's items with `npm run
+  ruling:try -- --module <id> --book physical-sciences/physics-1 --fragment
+  <file>`, the file a copy of them in your folder, and say so.
 - **Every display equation and every inline math span against its MathML**:
   each number, exponent, unit, subscript, arrow, hat, sign, and
   struck-through unit. A magnitude set as a vector, a vector set as its
@@ -186,10 +196,11 @@ The module is
   defect.
 - **Notation, on the rendered rule** (`physics.md`, "Decided", 2;
   `chemistry.md`, "Notation"): a quantity in a sentence is prose; a symbol
-  given its value is math, its value and unit prose; an equation or a
-  condition is all math; punctuation is outside the math span and a display
-  ends with none; a symbol in a text-in stem is italic. Report every
-  departure, and every place the rule itself gave an awkward result.
+  given its value is math, its value and unit prose, a condition included
+  (`$x$ < 1`); an equation, a bare zero, two symbols, or a range with two ends
+  is all math; punctuation is outside the math span and a display ends with
+  none; a symbol in a text-in stem is italic. Report every departure, and
+  every place the rule itself gave an awkward result.
 - Objectives, section titles, feature boxes (name, title, link), boxed
   equations and laws, worked examples (title, problem, Strategy, every
   solution step, Significance), tables cell by cell against the PDF,
@@ -298,19 +309,20 @@ picture. Caption verbatim with its credit.
 
 ## 5. Leaks and footer
 
-- Nothing directly above a `textin` prints its key; no hint states its
-  item's key or the fact that decides it; **no hint prints the key or an
-  `accept` member of any `textin` on the page, in its own group or another**
-  (search every hint for each; the lint reads the item's own); no stem, alt,
+- Nothing directly above a `textin` prints its key; no hint states its item's
+  key or the fact that decides it; **no hint prints the key or an `accept`
+  member of any `textin` on the page, in its own group or another** (search
+  every hint for each; the lint reads them all but for a one-word working word
+  such as "mass" in another item's hint, which is yours); no stem, alt,
   `ariaLabel`, or `answerDisplay` prints another item's key — a magnitude's
   display with the angle in it, a vector's display above an item on its
   component, an expression that holds a later part's key, a stem that restates
-  an earlier part's answer. Read every stem against every
-  OTHER item's key and against the body's displays: the source's own
-  exercises overlap (Sections 2.1 and 2.2 both send a trapper to the lake),
-  and both pages' footers disclose an overlap, printing no value.
-- **The vector typing line** stands once, directly above the page's first
-  vector item, in `physics.md`'s words, and its example is no item's key.
+  an earlier part's answer. Read every stem against every OTHER item's key and
+  against the body's displays: the source's own exercises overlap (Sections 2.1
+  and 2.2 both send a trapper to the lake), and both pages' footers disclose an
+  overlap, printing no value.
+- **The vector typing line** (lint: its words and its place): its example is
+  no item's key.
 - Every count and claim in the footer's `Changes:` clause against a tally
   you take yourself — its REASONS too ("the source alt omits…" is a claim
   about the source alt: open it). It prints no item's key: check each added
@@ -326,17 +338,14 @@ picture. Caption verbatim with its credit.
   Understanding is answered by that item's reveal.
 - A Source note beside an unanswered item: could a learner work the key out
   from it (the source's value, "the opposite direction"), or a neighbouring
-  item's (its value, ten times or a tenth of it)? It says THAT the
-  source's answer differs, never what the corrected fact is. **A corrected
-  key is searched for in the self-check under it and in every model answer
-  of the page that repeats the source's value.**
+  item's (its value, ten times or a tenth of it, or the fact that settles its
+  question)? It says THAT the source's answer differs, never what the
+  corrected fact is. **A corrected key is searched for in the self-check under
+  it and in every model answer of the page that repeats the source's value.**
 - A select-the-term multiple choice under an objective heading that names
   its key: does the heading name at least one other option too? A stem or
   model answer that names a part by its letter on a page that prints no
   letters is a defect ("Stems").
-- A selfcheck rubric: is every clause a whole statement in the model
-  answer's words that checks something, and can the page's own model answer
-  meet every clause?
 - A phrase in the stems, or a sentence in the hints, that appears only on
   items with one kind of key ("with its sign" on the negative answers alone)
   is a leak by contrast: read the stems of like items side by side.
@@ -368,7 +377,8 @@ groups, and the floor, which the page does not have. Also check:
 - **A hint that names a key equation** uses a name that only one row of the
   table can answer to.
 - **A problem that leaned on another one** now has all its data in its stem,
-  and prints no other item's answer.
+  each condition of the other problem that its key needs included, and prints no
+  other item's answer.
 - **Each problem can be solved from the chapter's sections.** Name any that
   needs a later chapter.
 - **A problem the source also asks in a section** (Chapter 10's review and

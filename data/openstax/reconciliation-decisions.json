@@ -26960,6 +26960,981 @@
       "status": "correct-local-source-defect",
       "errataEntry": 6552,
       "rationale": "The string pulls the mass, not the nail. A Source note in the model answer says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/01-work.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58719",
+      "sourceElementIds": [
+        "fs-id1165039434039"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6553,
+      "rationale": "The stem’s spring constants give 2.31 kN, not 2.32. The key is 2.31 with 2.32 accepted, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/03-work-energy-theorem.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58309",
+      "sourceElementIds": [
+        "fs-id1165036886605"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6554,
+      "rationale": "The data give 0.2449, 0.24 to two figures. The key is 0.24 with 0.25 accepted, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/04-power.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58310",
+      "sourceElementIds": [
+        "fs-id1165036967816",
+        "fs-id1165037046391"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6555,
+      "rationale": "The stem’s data give 223.3 s, not 224 s. The key is 223 with 224 accepted, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/01-work.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58719",
+      "sourceElementIds": [
+        "fs-id1165039296456",
+        "fs-id1165039324212"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6556,
+      "rationale": "The question asks how energy changes in form and the answer does not say. A sentence and a note are added inside the model answer, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58310",
+      "sourceElementIds": [
+        "fs-id1165036867244"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6562,
+      "rationale": "The answer does not say what the mileages tell about air resistance. A sentence is added to the model answer, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/01-work.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58719",
+      "sourceElementIds": [
+        "fs-id1165039329598"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6565,
+      "rationale": "At cos θ = −1 the work is the most negative, not the maximum. The sentence says greatest magnitude, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/01-work.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58719",
+      "sourceElementIds": [
+        "CNX_UPhysics_07_01_Mower"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6567,
+      "rationale": "A force component is not work. The caption adds “times the magnitude of the displacement”, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/01-work.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58719",
+      "sourceElementIds": [
+        "fs-id1165039115149"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6568,
+      "rationale": "The volume never works out the comparison with a sixth of a gram of fat. A Source note names Section 8.1’s table, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/01-work.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58719",
+      "sourceElementIds": [
+        "fs-id1165035633954"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6569,
+      "rationale": "Chapter 8 does not take up the case promised. A Source note says what Section 8.3 covers, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/01-work.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58719",
+      "sourceElementIds": [
+        "fs-id1165039104500"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6571,
+      "rationale": "Static friction does no work on a rolling wheel. A Source note says the sentence treats the car as a particle, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/01-work.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58719",
+      "sourceElementIds": [
+        "fs-id1165039385638"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6578,
+      "rationale": "The squares must be of positions measured from equilibrium. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/01-work.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58719",
+      "sourceElementIds": [
+        "fs-id1165035726285"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6579,
+      "rationale": "The printed 3.14 kJ is the work the man does, which the stem’s wording does not ask. A sentence, a Source note, and a footer clause say which work is meant. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/02-kinetic-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58308",
+      "sourceElementIds": [
+        "fs-id1165038359588"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6583,
+      "rationale": "The name is from the nineteenth century and the older quantity was called living force. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/02-kinetic-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58308",
+      "sourceElementIds": [
+        "fs-id1165038192950"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6585,
+      "rationale": "The neutron mass is misrounded. The page prints 1.675 × 10⁻²⁷ kg, with a Source note and a footer clause; the result is unchanged. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/02-kinetic-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58308",
+      "sourceElementIds": [
+        "fs-id1165038031612"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6586,
+      "rationale": "The sentence leaves out the one-half. A Source note supplies it, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/02-kinetic-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58308",
+      "sourceElementIds": [
+        "fs-id1165037030586"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6587,
+      "rationale": "An average kinetic energy needs the rms speed, not the average speed. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/02-kinetic-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58308",
+      "sourceElementIds": [
+        "fs-id1165037154540"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6588,
+      "rationale": "The product is 1.81 kJ, not 1.80. The page corrects it and prints the carried operand, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/02-kinetic-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58308",
+      "sourceElementIds": [
+        "fs-id1165038340525"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6588,
+      "rationale": "The speed is recomputed from the corrected energy: 1.805 kJ gives 76.1 m/s, where the source’s rounded 1.8 kJ gives 76.0. A Source note and a footer clause say so. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/02-kinetic-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58308",
+      "sourceElementIds": [
+        "fs-id1165038163324"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6591,
+      "rationale": "A body at rest has zero kinetic energy. The point reads “always positive or zero”, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/03-work-energy-theorem.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58309",
+      "sourceElementIds": [
+        "fs-id1165037941283"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6593,
+      "rationale": "Chapter 5 finds only the acceleration. A Source note names where the acceleration and the kinematic equation are. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/03-work-energy-theorem.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58309",
+      "sourceElementIds": [
+        "fs-id1165038050933"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6594,
+      "rationale": "The linked equation is the definition of work, not the theorem. The sentence is corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/03-work-energy-theorem.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58309",
+      "sourceElementIds": [
+        "fs-id1165038021515"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6596,
+      "rationale": "s runs down the plane and y up, so the relation needs a minus sign. It is inserted, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/03-work-energy-theorem.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58309",
+      "sourceElementIds": [
+        "fs-id1165036784442"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6597,
+      "rationale": "A moving surface’s normal force can do work. A Source note says the statement is for a surface at rest, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/03-work-energy-theorem.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58309",
+      "sourceElementIds": [
+        "fs-id1165038009753"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6601,
+      "rationale": "40 grains is 2.59 g, not 2.60 g. The page corrects it, with a Source note and a footer clause; 960 N stands. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/03-work-energy-theorem.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58309",
+      "sourceElementIds": [
+        "fs-id1165038358241"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6602,
+      "rationale": "The block rises in both cases, so the bullet keeps some kinetic energy. The sentences are corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/03-work-energy-theorem.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58309",
+      "sourceElementIds": [
+        "fs-id1165036967810"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6603,
+      "rationale": "The two works are done on different bodies and do not cancel. A Source note inside the model answer says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/04-power.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58310",
+      "sourceElementIds": [
+        "fs-id1165037985721"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6604,
+      "rationale": "Equal work needs equal masses too. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/04-power.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58310",
+      "sourceElementIds": [
+        "fs-id1165038158684"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6605,
+      "rationale": "Going down the work against gravity is negative. The sentence says “going up”, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/04-power.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58310",
+      "sourceElementIds": [
+        "fs-id1165036966381"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6607,
+      "rationale": "529 W is 0.71 hp. The sentence says “somewhat less than”, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/04-power.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58310",
+      "sourceElementIds": [
+        "fs-id1165036771408"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6608,
+      "rationale": "Uphill, m g · v is negative. A minus sign is added before the product, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/04-power.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58310",
+      "sourceElementIds": [
+        "fs-id1165036771408"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6609,
+      "rationale": "The problem’s 25% covers friction too. “Friction” is added, with the paragraph’s Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/04-power.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58310",
+      "sourceElementIds": [
+        "fs-id1165038299407"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6610,
+      "rationale": "Power is negative for any angle over 90°. A Source note inside the model answer says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/04-power.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58310",
+      "sourceElementIds": [
+        "fs-id1165036967816"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6611,
+      "rationale": "The answer assumes the altitude is reached in the 1200 s. A sentence is added to the stem, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58310",
+      "sourceElementIds": [
+        "fs-id1165036730798"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6616,
+      "rationale": "The rate falls from 320 J/s to zero; 160 J/s is the average. The item asks for the average, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58310",
+      "sourceElementIds": [
+        "fs-id1165036994603"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6618,
+      "rationale": "The stem does not say which way the crate moves. The page asks for each direction, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58310",
+      "sourceElementIds": [
+        "fs-id1165036867244"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6623,
+      "rationale": "The mileages rest on about 140 MJ per gallon, which the problem does not give. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/02-conservative-and-non-conservative-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58313",
+      "sourceElementIds": [
+        "fs-id1165035907249"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6557,
+      "rationale": "The force is 12a/x¹³ − 6b/x⁷, not proportional to x⁶. The fill-in keys it, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58312",
+      "sourceElementIds": [
+        "fs-id1165039237492"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6558,
+      "rationale": "The source’s answer leaves out the speed and speaks of a force that pulls a released block down. The model answer gives both replies, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/04-potential-energy-diagrams-and-stability.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58315",
+      "sourceElementIds": [
+        "fs-id1165037046686"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6559,
+      "rationale": "The stem names the velocity v_a. The model answer writes it, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/02-conservative-and-non-conservative-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58313",
+      "sourceElementIds": [
+        "fs-id1165039277023"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6560,
+      "rationale": "A non-conservative force can add energy too. The model answer keeps the source’s sentence and adds one, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/03-conservation-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58314",
+      "sourceElementIds": [
+        "fs-id1165037215522"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6561,
+      "rationale": "Such a force may act and do no work. The model answer says that they do no work, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58661",
+      "sourceElementIds": [
+        "fs-id1170904202787"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6563,
+      "rationale": "A closed path takes the closed-path integral sign, as Section 8.2 prints. The page prints it, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58312",
+      "sourceElementIds": [
+        "fs-id1165035849830"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6627,
+      "rationale": "The constant comes from the equation with an arbitrary constant, not from the relation of kinetic to potential energy. The page names it, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58312",
+      "sourceElementIds": [
+        "fs-id1165035849830",
+        "fs-id1165039484769",
+        "fs-id1165039187844"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6628,
+      "rationale": "The function is 0.5 J at x = 0, not zero. The three phrases are corrected, with Source notes and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58312",
+      "sourceElementIds": [
+        "fs-id1165039187844"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6629,
+      "rationale": "Part (b) gives 1.5 J and 8.5 J. The page prints them, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58312",
+      "sourceElementIds": [
+        "fs-id1165039045528"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6631,
+      "rationale": "Section 7.1 finds the work of gravity and of a spring, not their potential energies. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58312",
+      "sourceElementIds": [
+        "fs-id1165036146944"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6635,
+      "rationale": "A total of zero makes the potential energy the negative of the kinetic energy. The page says so, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58312",
+      "sourceElementIds": [
+        "fs-id1165036084542"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6636,
+      "rationale": "−0.40 m is the coordinate, and the expansion is 0.40 m. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58312",
+      "sourceElementIds": [
+        "fs-id1165036080825"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6638,
+      "rationale": "The total potential energy of part (b) depends on the zeros. The sentence is corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58312",
+      "sourceElementIds": [
+        "fs-id1165039237492"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6640,
+      "rationale": "The equation the stem names has no mass; the block and point B are the example’s. The item names the example, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58312",
+      "sourceElementIds": [
+        "fs-id1165036086155"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6641,
+      "rationale": "The best estimate of the Hiroshima yield is 15 kilotons. The cell is kept, with a Source note under the table and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58312",
+      "sourceElementIds": [
+        "fs-id1165036086155"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6642,
+      "rationale": "World energy use has grown since the figure. The cell is kept, with a Source note under the table and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58312",
+      "sourceElementIds": [
+        "fs-id1165039512018"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6643,
+      "rationale": "Only the work of conservative forces gives a difference of potential energy. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58312",
+      "sourceElementIds": [
+        "fs-id1165035664421"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6644,
+      "rationale": "The question starts where the javelin is picked up, not where it is thrown. A Source note inside the model answer says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/02-conservative-and-non-conservative-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58313",
+      "sourceElementIds": [
+        "fs-id1165035652902"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6648,
+      "rationale": "Constant total energy and path-independent work are two statements. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/02-conservative-and-non-conservative-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58313",
+      "sourceElementIds": [
+        "fs-id1165039258383"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6652,
+      "rationale": "The display has a minus sign. The sentence says “the negative of”, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/02-conservative-and-non-conservative-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58313",
+      "sourceElementIds": [
+        "fs-id1165039242685"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6655,
+      "rationale": "The condition is the equation of the cross derivatives, not the equation for F_l. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/02-conservative-and-non-conservative-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58313",
+      "sourceElementIds": [
+        "fs-id1165039421694"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6657,
+      "rationale": "The force at +1 m is −8 N, so the signs read ∓. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/02-conservative-and-non-conservative-forces.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58313",
+      "sourceElementIds": [
+        "fs-id1165039396976"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6658,
+      "rationale": "The stem names no positions for the forces. A sentence is added to both items, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/03-conservation-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58314",
+      "sourceElementIds": [
+        "fs-id1165038158548"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6661,
+      "rationale": "The equation linked is not the one described, and Section 8.1 does not make the step. The page names the equation meant, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/03-conservation-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58314",
+      "sourceElementIds": [
+        "fs-id1165037156176"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6662,
+      "rationale": "The work of an outside force also changes the mechanical energy. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/03-conservation-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58314",
+      "sourceElementIds": [
+        "fs-id1165037982015"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6663,
+      "rationale": "The tension also acts; only gravity does work. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/03-conservation-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58314",
+      "sourceElementIds": [
+        "fs-id1165038037942"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6667,
+      "rationale": "Energy, not work, is dissipated. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/03-conservation-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58314",
+      "sourceElementIds": [
+        "fs-id1165037941141",
+        "fs-id1165037899384",
+        "fs-id1165038166159"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6669,
+      "rationale": "The particle moves toward smaller x, so the minus root holds and the time is positive. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/03-conservation-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58314",
+      "sourceElementIds": [
+        "fs-id1165038369392"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6670,
+      "rationale": "U(x) is substituted in the equation for the time. The stem names it, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/03-conservation-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58314",
+      "sourceElementIds": [
+        "fs-id1165038010329"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6671,
+      "rationale": "The later example uses the equation for the time. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/03-conservation-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58314",
+      "sourceElementIds": [
+        "fs-id1165037060538"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6672,
+      "rationale": "The body’s definition of a conserved quantity has no path. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/03-conservation-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58314",
+      "sourceElementIds": [
+        "fs-id1165037202426"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6673,
+      "rationale": "The answer leaves out events the question asks for. A Source note inside the model answer gives them, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/04-potential-energy-diagrams-and-stability.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58315",
+      "sourceElementIds": [
+        "fs-id1165037878024"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6677,
+      "rationale": "A speed has no sign and only +v₀ is the launch velocity. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/04-potential-energy-diagrams-and-stability.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58315",
+      "sourceElementIds": [
+        "fs-id1165038151391"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6678,
+      "rationale": "The restoring force is −kx on both sides. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/04-potential-energy-diagrams-and-stability.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58315",
+      "sourceElementIds": [
+        "fs-id1165037156881"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6679,
+      "rationale": "The comparison holds only between −1 and 1. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/04-potential-energy-diagrams-and-stability.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58315",
+      "sourceElementIds": [
+        "fs-id1165037873047",
+        "fs-id1165036887688"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6681,
+      "rationale": "The positive root is for motion toward larger x, and the angle added is ±π/2. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/04-potential-energy-diagrams-and-stability.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58315",
+      "sourceElementIds": [
+        "fs-id1165036847394"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6683,
+      "rationale": "No earlier passage calls the system a harmonic oscillator. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/05-sources-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58661",
+      "sourceElementIds": [
+        "fs-id1165036996696"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6694,
+      "rationale": "Geothermal and nuclear energy do not all come from the Sun. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/05-sources-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58661",
+      "sourceElementIds": [
+        "fs-id1165038024200"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6696,
+      "rationale": "Thermal energy and heat are different quantities. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/05-sources-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58661",
+      "sourceElementIds": [
+        "fs-id1165037004109"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6700,
+      "rationale": "Jet engines burn a kerosene-type fuel. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/05-sources-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58661",
+      "sourceElementIds": [
+        "fs-id1165036782788"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6702,
+      "rationale": "The La Rance tidal station has generated electricity since 1966. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/05-sources-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58661",
+      "sourceElementIds": [
+        "fs-id1165038203972"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6703,
+      "rationale": "CSP converts sunlight to heat, not through photovoltaics. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/05-sources-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58661",
+      "sourceElementIds": [
+        "fs-id1165038203972"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6704,
+      "rationale": "A solar cell works by the photovoltaic effect. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/05-sources-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58661",
+      "sourceElementIds": [
+        "fs-id1165038203972"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6705,
+      "rationale": "The photograph shows photovoltaic panels. The reference is moved, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/05-sources-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58661",
+      "sourceElementIds": [
+        "fs-id1165036775974"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6706,
+      "rationale": "A solar cell stores no energy. “stored” is left out, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/05-sources-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58661",
+      "sourceElementIds": [
+        "fs-id1165037159935"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6707,
+      "rationale": "Noether’s theorem derives the law from symmetry in time. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/05-sources-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58661",
+      "sourceElementIds": [
+        "fs-id1165037976761"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6710,
+      "rationale": "The stem does not say the launch direction and gives two heights. A sentence is added, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58661",
+      "sourceElementIds": [
+        "fs-id1165038034408"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6715,
+      "rationale": "The printed equation does not give the source’s answer. The hint is corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58661",
+      "sourceElementIds": [
+        "fs-id1165038034408"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6716,
+      "rationale": "The lost kinetic energy is not stored. A Source note says where it goes, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58661",
+      "sourceElementIds": [
+        "fs-id1165036783994"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6717,
+      "rationale": "No path is given. The item says “a hilly path”, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58661",
+      "sourceElementIds": [
+        "fs-id1165036884270"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6718,
+      "rationale": "The point of the tire is at rest, not its displacement. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58661",
+      "sourceElementIds": [
+        "fs-id1165036770551"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6719,
+      "rationale": "The answer gives only the energy lost. The model answer describes the change, with a Source note and a footer clause. Decided December 27, 2026."
     }
   ]
 }

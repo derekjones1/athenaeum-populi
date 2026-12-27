@@ -1870,7 +1870,10 @@ Each explains a lint error or a grader behavior an author will still meet:
   before typing a comma, =, or an inequality sign." under the field, before
   any Check (`assets/js/lib/math/fraction-caret.mjs`; typed in
   `tests/vectors-in-space.spec.mjs`; inequality signs since December 23,
-  2026). No stem or typing line says it. An exponent is the same trap and
+  2026). A + or − typed there has a line of its own where the key adds to or
+  subtracts from a fraction over a number: "If the + or − comes after the
+  fraction, press the right-arrow key (→) before typing it."
+  No stem or typing line says it. An exponent is the same trap and
   has the same line, "… to leave the exponent before typing …": after
   `e^y` the caret stays raised, so `e^y<=x` is `e^{y\le x}` and `e^x=1` is
   `e^{x=1}` (a one-digit exponent, `x^2=4`, leaves by itself). The upper

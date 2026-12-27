@@ -119,10 +119,10 @@ solve", and "Edits after the solve" (the ledger snapshot first).
    footer is written twice, `foot.md` without the clause on $g$ and
    `foot-g.md` with it: a chapter's scratch page takes the one its block
    calls for, and the assembled page takes one of the two.
-8. **The gate probe — mandatory for block 1**, and for any later block with a
-   shape no earlier check carried. After the rulings, so that only shapes the
-   block uses are probed; one Author-kind agent. On hand-built items on a
-   scratch page, from the block's own usable examples:
+8. **The gate probe — mandatory** for any later block with a shape no earlier
+   check carried. After the rulings, so that only shapes the block uses are
+   probed; one Author-kind agent. On hand-built items on a scratch page, from
+   the block's own usable examples:
 
    | Shape | Right key | Wrong keys |
    |---|---|---|
@@ -221,8 +221,7 @@ All of this is before the blind solve.
 2. **Errata** and claim findings as in `run.md` §5 step 1; a section page the
    run corrected has its records carried.
 3. **The axe list**: the check's route in `REPRESENTATIVE_PAGES`,
-   `tests/accessibility.spec.mjs`, with a comment on what is new on it
-   (block 1: the first check with vector and function-of-time fill-ins). It
+   `tests/accessibility.spec.mjs`, with a comment on what is new on it. It
    does not join by itself, as a Chapter Review page does.
 4. `npm run kc -- weights content/physical-sciences/physics-1` prints no
    difference; then `npm run baseline:update`, `npm test`, `npm run
@@ -261,39 +260,25 @@ All of this is before the blind solve.
 
 **Block 1, chapters 1–4 (`docs/history/physics.md`, "Knowledge Check 1").**
 
-- **The figures decided the examples.** 34 of 57 were usable: eleven print
-  an answer at other figures than their data give, eight were corrected by
-  their page in the part asked, and the rest fall to a drawing, a factor, an
-  echo, or a shape no row takes. Four sections (1.1, 1.5, 1.7, 4.4) are
-  written items only. The drafter ran every trial stem through `kc sources`
-  itself, which is where both parser limits of the block first showed.
-- **No reader disagreed with a key.** Four checkers and the solver matched
-  all 24 fill-ins. Every hard finding was a written item whose fact a page
-  already prints outside its body: an objective heading, a description, a
-  hint of a SIBLING section (4.2's hint on eliminating $t$, under 4.3's
-  self-check), two Practice stems of another chapter (3.3's on signs, under
-  1.7's choice). The sweeps found all four; no checker did.
-- **A replacement of a replacement is a drop.** Both items the second
-  checker failed were replacements: one kept its tell (the null vector), one
-  doubled an objective (4.3's range). Each section stands at two.
+- **The figures decided the examples.** 34 of 57 were usable: eleven print an
+  answer at other figures than their data give, eight were corrected by their
+  page in the part asked, and the rest fall to a drawing, a factor, an echo,
+  or a shape no row takes. The drafter ran every trial stem through `kc
+  sources` itself, which is where both parser limits of the block first
+  showed.
+- **No reader disagreed with a key.** Every hard finding was a written item
+  whose fact a page already prints outside its body: an objective heading, a
+  description, a hint of a SIBLING section, two Practice stems of another
+  chapter. The sweeps found all four; no checker did.
+- **A replacement of a replacement is a drop.** Both items the second checker
+  failed were replacements: one kept its tell, one doubled an objective. Each
+  of those two sections stands at two items.
 - **A closing the parent rules is linted before the wave** (`run.md` says
-  so): "Enter the angle $\varphi$ in degrees." was refused for naming no
-  reference, after the author had used it.
-- **A stem bent to a gate is found late.** Trooper's closing named
-  $\vec{\mathbf{L}}_1$ only because `kc sources` needed it; the sweep
-  flagged the undefined name, and the gate was taught to bind a leg by its
-  data. Rule the trial stems' wording, not only their verdicts.
-- **Each chapter's scratch page carries the typing line and its own
-  footer** (`foot.md` or `foot-g.md`); the parent keeps the first line and
-  assembles with `foot-g.md`.
-- **The masked pages go in a folder per chapter**: four `chapter-review.md`
-  files in one folder left one.
+  so).
+- **A stem bent to a gate is found late.** Rule the trial stems' wording, not
+  only their verdicts.
 - **A cloze's synonym surfaces at the solve**: "placekeepers" was added to
   `accept` afterward and its record carried.
-- **Costs** (thousands of subagent tokens): the kit 280 (not spent again);
-  the example rulings 90; gate rounds 296, 156, and 219 (a fresh agent);
-  four authors 229–310, one with two rounds of rulings; four checkers
-  200–248; two sweeps 303 and 350; the second checker 264; the solver 123.
 
 `docs/briefs/chemistry/kc-run.md` §5 binds, read once, for what holds on any
 check that re-asks worked examples. Its lessons by their bold opening words:

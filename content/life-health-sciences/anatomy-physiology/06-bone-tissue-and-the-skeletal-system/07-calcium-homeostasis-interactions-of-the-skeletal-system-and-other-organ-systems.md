@@ -129,8 +129,8 @@ Under “normal” conditions, receptors in the parathyroid glands bind blood ca
 ===CHECKS===
 receptors in the parathyroid glands bind blood calcium
 When the receptors are full, the parathyroid gland stops secreting PTH
-the parathyroid glands are not responding to the signal that there is sufficient calcium in the blood and they keep releasing PTH
-which causes the bone to release more calcium into the blood
+the parathyroid glands are not responding to the signal that there is sufficient calcium in the blood
+they keep releasing PTH, which causes the bone to release more calcium into the blood
 the bones become fragile and hypercalcemia can result
 {{< /selfcheck >}}
 

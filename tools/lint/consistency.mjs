@@ -59,9 +59,12 @@ export function imageWithTwoAlts(text, items, filename = '', { images } = {}) {
 }
 
 /* 2. An `answerDisplay` that names its quantity ("D = 16 m"): the display is
- *    the value with its unit. A key that is itself an equation is shown whole. */
+ *    the value with its unit. The name may have a math span of its own that
+ *    closes before the sign, "$D$ = 16 m" (December 27, 2026; no book had one).
+ *    A key that is itself an equation is shown whole. */
+const NAMES_QUANTITY = /^\s*(?:\$?[^$"=]*[A-Za-z][^$"=]*|\$[^$"=]*[A-Za-z][^$"=]*\$\s*)=/;
 export function displayNamesQuantity(text, items) {
-  return items.filter((item) => item.kind === 'fillin' && /^\s*\$?[^$"=]*[A-Za-z][^$"=]*=/.test(String(item.params.answerDisplay ?? '')) && !String(item.params.answer ?? '').includes('='))
+  return items.filter((item) => item.kind === 'fillin' && NAMES_QUANTITY.test(String(item.params.answerDisplay ?? '')) && !String(item.params.answer ?? '').includes('='))
     .map((item) => ({ index: item.index, message: `fillin (${short(item.params.question, 50)}…): the answerDisplay ${JSON.stringify(short(item.params.answerDisplay))} names its quantity — the display is the value with its unit, alone; the question has named the quantity` }));
 }
 

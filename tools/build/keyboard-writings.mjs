@@ -63,7 +63,7 @@ try {
     // A new field each time, set as fill-in.js sets an item with this key
     // (field-settings.mjs): MathLive remembers the last keystrokes, and a
     // cleared field reads them on.
-    await page.evaluate(({ inlineShortcuts, smartSuperscript, scientificNotationTemplate }) => {
+    await page.evaluate(({ inlineShortcuts, names, smartSuperscript, scientificNotationTemplate }) => {
       const model = document.querySelector('fill-in math-field:not(#recorder)');
       document.querySelector('#recorder')?.remove();
       const el = document.createElement('math-field');
@@ -73,8 +73,9 @@ try {
       if (!smartSuperscript) el.smartSuperscript = false;
       el.focus();
       el.constructor.scientificNotationTemplate = scientificNotationTemplate;
-      // And mended as fill-in.js mends an item's field (lib/math/field-mending.mjs).
-      customElements.get('fill-in')?.mendField?.(el);
+      // And mended as fill-in.js mends an item's field (lib/math/field-mending.mjs),
+      // with the names whose subscript the next letter leaves.
+      customElements.get('fill-in')?.mendField?.(el, { names });
     }, settings);
     const field = page.locator('#recorder');
     await expect.poll(() => field.evaluate((el) => document.activeElement === el)).toBe(true);

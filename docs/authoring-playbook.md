@@ -578,6 +578,11 @@ them: `docs/subjects/chemistry.md`, "Selfchecks") — and contain no `$` math
 (they are checkbox labels), one case apart: a clause may hold inline math
 copied exactly from the model answer when Unicode has no letter for its
 subscript (a capital R under a vector, December 27, 2026).
+**A checkpoint is not cut off before the object of its last word ("an
+acceleration of at most"), and does not open, in mid-sentence, on "which",
+"who", "whom", or "whose"**, with or without a preposition before it (lint, on
+every book: the governing words its code lists; an ending on "to", "of", "the",
+or "than" is read on Chemistry and Physics only).
 
 **Sort into bins (`sortbins`)** — categorize 4–12 items into 2–4 labelled
 bins, graded in the browser as the label→bin mapping. Built from a source

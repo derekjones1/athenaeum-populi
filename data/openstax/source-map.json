@@ -306,12 +306,12 @@
       "authoringStatus": "in-progress",
       "upstreamChapters": 17,
       "upstreamSections": 99,
-      "localChapters": 6,
-      "mappedSections": 33,
+      "localChapters": 8,
+      "mappedSections": 42,
       "upstreamAppendices": 7,
       "mappedAppendices": 7,
       "upstreamReviews": 17,
-      "mappedReviews": 6,
+      "mappedReviews": 8,
       "units": [
         {
           "index": 1,
@@ -9849,6 +9849,87 @@
       "moduleId": "m58306",
       "sourceTitle": "Drag Force and Terminal Speed",
       "moduleSha256": "05577d25e3fe842b55dbd90e6127d1d6c26e68c50dd00630de112bfc64970117"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/01-work.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "7.1",
+      "moduleId": "m58719",
+      "sourceTitle": "Work",
+      "moduleSha256": "c94baea42a6817b5cc6bace6974f2dce1192a419ad6d353861c7daffb63ed6af"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/02-kinetic-energy.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "7.2",
+      "moduleId": "m58308",
+      "sourceTitle": "Kinetic Energy",
+      "moduleSha256": "b62469b558e3ffe9e3c6c0f7d7930119aba89a5886c7a95dbe0670d065c2cc77"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/03-work-energy-theorem.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "7.3",
+      "moduleId": "m58309",
+      "sourceTitle": "Work-Energy Theorem",
+      "moduleSha256": "b4262183ef5296717c5797f734ac1b6eec5d67ed731580a5388bc364eeb7b8bf"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/04-power.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "7.4",
+      "moduleId": "m58310",
+      "sourceTitle": "Power",
+      "moduleSha256": "4b37b5573d47afdd966e97df64602c0678a86c2e4c4f955092ab970acf82a8e6"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "8.1",
+      "moduleId": "m58312",
+      "sourceTitle": "Potential Energy of a System",
+      "moduleSha256": "bd10238523aa9e0c141226532128a4fd1b129cd07fa21aa09f5af4b7a67894b4"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/02-conservative-and-non-conservative-forces.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "8.2",
+      "moduleId": "m58313",
+      "sourceTitle": "Conservative and Non-Conservative Forces",
+      "moduleSha256": "47f9563b225b86f809f4b778ca5b6bf588e0378a88426c0e1a9fb999e638620e"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/03-conservation-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "8.3",
+      "moduleId": "m58314",
+      "sourceTitle": "Conservation of Energy",
+      "moduleSha256": "6d99ce22b67a1d00e08301da806d71001f105e39e9577a95da3b5d640e927745"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/04-potential-energy-diagrams-and-stability.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "8.4",
+      "moduleId": "m58315",
+      "sourceTitle": "Potential Energy Diagrams and Stability",
+      "moduleSha256": "99812477eb69940e6299746237f821233fcf100badbe88a8eaf8e190dc2cd1af"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/05-sources-of-energy.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "8.5",
+      "moduleId": "m58661",
+      "sourceTitle": "Sources of Energy",
+      "moduleSha256": "68efd9d273e788e2be248f74e6048d82368e11b4ca143a8937cf673cb67c3b95"
     }
   ],
   "appendices": [
@@ -10089,6 +10170,24 @@
       "moduleId": "m58306",
       "sourceTitle": "Applications of Newton's Laws",
       "moduleSha256": "05577d25e3fe842b55dbd90e6127d1d6c26e68c50dd00630de112bfc64970117"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/07-work-and-kinetic-energy/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceChapter": "7",
+      "moduleId": "m58310",
+      "sourceTitle": "Work and Kinetic Energy",
+      "moduleSha256": "4b37b5573d47afdd966e97df64602c0678a86c2e4c4f955092ab970acf82a8e6"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceChapter": "8",
+      "moduleId": "m58661",
+      "sourceTitle": "Potential Energy and Conservation of Energy",
+      "moduleSha256": "68efd9d273e788e2be248f74e6048d82368e11b4ca143a8937cf673cb67c3b95"
     }
   ]
 }

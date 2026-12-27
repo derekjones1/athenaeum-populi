@@ -7,7 +7,7 @@
  * section its Source notes cite — in forty-odd places. University Physics
  * Volume 1 ("Physics 1") is the second, built on the same page, so each of
  * those gates reads its book from here instead (docs/subjects/physics.md,
- * "Engine and gate work"; ruled gate by gate on December 23, 2026).
+ * "The gates"; ruled gate by gate on December 23, 2026).
  * Physics 2 and Physics 3 are added as rows when each is pinned.
  *
  *   const book = bookProfileOf(filename);   // null outside these books

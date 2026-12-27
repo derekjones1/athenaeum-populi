@@ -11,6 +11,7 @@ import { danglingCheckpoint, signOutsideVariableMath } from './chemistry-ch13b.m
 import { addedClosingUndisclosed, clauseScope, inChapterReferenceWithoutSection, nextSectionReferenceWithoutSection } from './chemistry-ch14b.mjs';
 import { headingDepthsOff, hintPrintsKeyWord } from './chemistry-ch14c.mjs';
 import { subInTextinQuestion } from './chemistry-ch15.mjs';
+import { lintHugo } from './lints.mjs';
 
 const PHYS = 'content/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors.md';
 const CHEM = 'content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/02-equilibrium-constants.md';
@@ -231,4 +232,23 @@ test('a zero alone in a table cell is a datum, held to the form of its column; i
   const fixes = (text) => symbolGivenNumberSpans(text, PAGE).map(({ fix }) => fix);
   assert.deepEqual(fixes('| $t_0 = 0$ | $x_0 = 0$ | $\\Delta x_1 = x_1 - x_0 = 0.5$ |\n| $t_1 = 9$ | $x_1$ = 0.5 | $v > 0$ |\n'), ['$t_0$ = 0', '$x_0$ = 0', '$t_1$ = 9', '$v$ > 0']);
   assert.deepEqual(fixes('| $t_0$ = 0 | starts at $t = 0$ |\nThe car starts at $t = 0$, where $v > 0$.\n'), []);
+});
+
+test('a condition on a number is written as a value is; a bare zero, a range, and two symbols stay math; ± is read (8.4, December 27, 2026)', () => {
+  const PAGE = 'content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/04-potential-energy-diagrams-and-stability.md';
+  const S = String.raw;
+  const fixes = (text, file = PAGE) => symbolGivenNumberSpans(text, file).map(({ fix }) => fix);
+  assert.deepEqual(fixes(S`It holds for $x < 1$, for $|x| < 1$, and for $x \ge 4.88\ \text{m}$.`), ['$x$ < 1', '$|x|$ < 1', '$x$ ≥ 4.88 m']);
+  assert.deepEqual(fixes(S`At $x = 0$ and $E > 0$, on $0 \le x \le 4.88$, where $x = a$ and $-x_\text{max} \le x$.`), []);
+  assert.deepEqual(fixes(S`At $x = \pm 6\ \text{cm}$, $x = ±6$, and $q = \pm 3 \times 10^{5}$ it rests; $x = \pm\sqrt{2}$ and $x = \pm a$ are expressions.`), ['$x$ = ±6 cm', '$x$ = ±6', S`$q$ = $\pm 3 \times 10^{5}$`]);
+  assert.deepEqual(fixes(S`Here $n = \pm 1$.`, 'content/physical-sciences/chemistry/06-electronic-structure/03-x.md'), ['$n$ = ±1']);
+  // In a question or a hint the plain ≤ and ≥ are refused (UNICODE_MATH): the
+  // writing the message advises is one that the other lint takes.
+  const stem = (span) => `{{< fillin question="Find it for ${span}. Enter the work in joules." answer="2" answerForm="whole-number" hint="Look at ${span}." >}}`;
+  assert.deepEqual(fixes(stem(S`$x \ge 4.88\ \text{m}$`)), Array(2).fill(S`$x$ $\ge$ 4.88 m`));
+  assert.deepEqual(fixes(stem(S`$\theta \le 30^\circ$`)), Array(2).fill(S`$\theta$ $\le$ $30^\circ$`));
+  assert.deepEqual(fixes(stem('$x < 1$')), Array(2).fill('$x$ < 1'));
+  const said = (span) => lintHugo(stem(span), PAGE).errors.filter((error) => /unicode math character/.test(error)).length;
+  assert.deepEqual([said(S`$x$ $\ge$ 4.88 m`), said('$x$ ≥ 4.88 m')], [0, 2]);
+  assert.match(symbolGivenNumberInMath('It holds for $x < 1$.', [], PAGE)[0].message, /`\$x\$ < 1` .*a condition on a number is written so too; a bare zero/);
 });

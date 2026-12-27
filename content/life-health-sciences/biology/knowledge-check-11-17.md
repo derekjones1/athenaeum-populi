@@ -201,8 +201,7 @@ Cri-du-chat syndrome occurs with nervous system abnormalities and identifiable p
 ===CHECKS===
 occurs with nervous system abnormalities and identifiable physical features
 result from a deletion of most of 5p, the small arm of chromosome 5
-infants with this genotype emit a characteristic high-pitched cry
-on which the disorder's name is based
+infants with this genotype emit a characteristic high-pitched cry, on which the disorder's name is based
 {{< /selfcheck >}}
 
 ## Chapter 14: DNA Structure and Function
@@ -571,8 +570,7 @@ A gene is imprinted when it is silenced during the development of the gametes of
 ===CHECKS===
 a gene is imprinted when it is silenced during the development of the gametes of one parent
 it is transmitted to the offspring in that silenced condition
-parental diet or other environmental conditions may also affect the methylation patterns of genes
-which in turn modifies gene expression
+parental diet or other environmental conditions may also affect the methylation patterns of genes, which in turn modifies gene expression
 {{< /selfcheck >}}
 
 ### 16.4 Eukaryotic Transcription Gene Regulation

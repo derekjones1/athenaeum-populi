@@ -1806,3 +1806,14 @@ in columns without widening the page. 21 built pages carried such a clause:
 - A table in a model answer needed nothing: the theme's table rule applies
   there as in the body. Four Chemistry reveals hold one (6.3, 7.2, 11.5,
   15.2); the walk opens them and none widens the page.
+
+## Rubric clauses that open on “which” reworded (December 27, 2026)
+
+In a Physics 1 run the rubric-clause lint (`cutClauseHits`), which refuses a
+clause cut from its subject, was turned on for every book, and the clauses it
+refused were reworded.
+
+One clause on one page, the Knowledge Check for Chapters 15–20 (the minor
+cross-match). The model answer’s sentence is split in two so that the clause has
+its subject, with no claim added, and the clause is a run of it. No key changed,
+and the item’s ledger record was carried.

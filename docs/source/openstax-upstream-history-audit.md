@@ -19,11 +19,11 @@
 
 ## Coverage
 
-- Mapped local sections: 1056
-- Sections changed upstream: 159
-- Content-level changes: 97
+- Mapped local sections: 1065
+- Sections changed upstream: 160
+- Content-level changes: 98
 - Markup/metadata-only changes: 62
-- Changed Try It records: 10
+- Changed Try It records: 11
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
 
@@ -40,7 +40,7 @@
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
-- physics-1 (`university-physics-bundle`): `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8` — in-progress, 33 sections mapped
+- physics-1 (`university-physics-bundle`): `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8` — in-progress, 42 sections mapped
 
 ## Changed mapped sections
 
@@ -880,6 +880,14 @@ Module `m58304`; content-changed. Changed lanes: instructionalText.
 
 Module `m58306`; markup-or-metadata-only. Changed lanes: raw XML only.
 
+
+### physics-1 8.1 — [content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md](../../content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/01-potential-energy-of-a-system.md)
+
+Module `m58312`; content-changed. Changed lanes: tries.
+
+- Try It `fs-id1165035834925` (not-retained-or-unresolved)
+  - Before: When the length of the spring in changes from an initial value of 22.0 cm to a final value, the elastic potential energy it contributes changes by −0.0800J. Find the final length.
+  - Current: When the length of the spring in changes from an initial value of 22.0 cm to a final value, the elastic potential energy it contributes changes by 0.0800J. Find the final length.
 
 ### physics-1 Chapter 3 Review — [content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md](../../content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md)
 

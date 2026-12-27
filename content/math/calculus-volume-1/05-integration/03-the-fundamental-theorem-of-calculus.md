@@ -497,8 +497,7 @@ $10^9\left(11.21-\tfrac{1}{12}\int_3^9\cos\left(\tfrac{\pi t}{6}\right)dt\right)
 {{< selfcheck question="Explain why, if $f$ is continuous over $[a,b]$ and is not equal to a constant, there is at least one point $M\in[a,b]$ such that ${\displaystyle f(M)>\frac{1}{b-a}\int_a^bf(t)\,dt}$ and at least one point $m\in[a,b]$ such that ${\displaystyle f(m)<\frac{1}{b-a}\int_a^bf(t)\,dt}.$" hint="Compare the average value of $f$ with the largest and smallest values $f$ takes on $[a,b].$" >}}
 If $f$ is not constant, then its average is strictly smaller than the maximum and larger than the minimum, which are attained over $[a,b]$ by the extreme value theorem.
 ===CHECKS===
-its average is strictly smaller than the maximum and larger than the minimum
-which are attained over [a,b] by the extreme value theorem
+its average is strictly smaller than the maximum and larger than the minimum, which are attained over [a,b] by the extreme value theorem
 {{< /selfcheck >}}
 
 A point on an ellipse with major axis length $2a$ and minor axis length $2b$ has the coordinates $(a\cos\theta,b\sin\theta),$ $0\le\theta\le2\pi.$

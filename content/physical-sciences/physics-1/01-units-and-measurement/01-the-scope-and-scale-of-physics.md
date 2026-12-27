@@ -132,8 +132,7 @@ The study of science in general, and physics in particular, is an adventure much
 {{< selfcheck question="What is physics?" hint="Reread the paragraph of The Scope of Physics subsection that gives the Greek origin of the word." >}}
 Physics is the science concerned with describing the interactions of energy, matter, space, and time to uncover the fundamental mechanisms that underlie every phenomenon.
 ===CHECKS===
-the science concerned with describing the interactions of energy, matter, space, and time
-to uncover the fundamental mechanisms that underlie every phenomenon
+the science concerned with describing the interactions of energy, matter, space, and time to uncover the fundamental mechanisms that underlie every phenomenon
 {{< /selfcheck >}}
 
 {{< textin

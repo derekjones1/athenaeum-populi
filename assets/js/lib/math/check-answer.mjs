@@ -221,6 +221,51 @@ const keyVariables = (answerRaw, accept) => {
   return letters;
 };
 
+/* ---- a capital D that the key writes as a letter --------------------------
+ * The engine keeps `D` for the derivative operator, so `D^4`, `D/4` and `D+1`
+ * are not valid and `bD` is a pair, not a product: `\frac{bD^{4}}{4}` graded
+ * `invalid` against itself (Physics 1's Chapter 8 Review, Problem 73,
+ * December 27, 2026). Where the key, or an accepted key, writes D bare — by
+ * capitalLetterUses, so not only applied as `D(2)` or subscripted as `D_1` —
+ * the whole item is graded with another capital in its place, one that neither
+ * the item's math nor the response holds. No key of the library wrote a D that
+ * day, so no verdict on the site moved.
+ * ------------------------------------------------------------------------ */
+const D_STAND_INS = [...'QBPMRYZH'];
+/** `source` with each `D` spelled `letter`, commands and upright groups left alone. */
+function renameD(source, letter) {
+  let out = '';
+  for (let i = 0; i < source.length; i += 1) {
+    let end = i + 1;
+    if (source[i] === '\\') {
+      const upright = UPRIGHT_GROUP.exec(source.slice(i));
+      end = upright ? groupEnd(source, i + upright[0].length - 1, '{}') + 1 : i + Math.max(2, (/^\\[a-zA-Z]+/.exec(source.slice(i)) ?? [''])[0].length);
+    }
+    out += source[i] === 'D' ? letter : source.slice(i, end);
+    i = end - 1;
+  }
+  return out;
+}
+/** `{ student, answer, options }` with the key's letter D renamed, or null where the key writes none. */
+function withDAsLetter(student, answer, options) {
+  if (!/D/.test(`${answer ?? ''}${options.accept ?? ''}`) || !keyVariables(answer, options.accept).has('D')) return null;
+  const MATH = /\$[^$]*\$/g;
+  const held = [student, answer, options.accept, ...(String(options.question ?? '').match(MATH) ?? [])].join(' ');
+  const letter = D_STAND_INS.find((name) => !held.includes(name));
+  if (!letter) return null;
+  const renamed = (value) => (typeof value === 'string' ? renameD(value, letter) : value);
+  return {
+    student: renamed(student),
+    answer: renamed(answer),
+    options: {
+      ...options,
+      accept: renamed(options.accept),
+      question: typeof options.question === 'string' ? options.question.replace(MATH, renamed) : options.question,
+      form: typeof options.form === 'string' ? options.form.replace(/:D(?=\s|$)/g, `:${letter}`) : options.form,
+    },
+  };
+}
+
 const PARSE_CACHE_LIMIT = 256;
 const parseCache = new Map();
 function parseLatex(written) {
@@ -580,10 +625,11 @@ function isFinishedPositive(text) {
  * genuine calculus notation such as `\frac{d}{dx}f(x)` still reaches the
  * engine as a derivative.
  *
- * Known limitation, deliberately not worked around here: `D` and `N` are
- * reserved *function* symbols in the Compute Engine, so `D/t` and `N/t` are
- * invalid in slash form too. Renaming a student's symbol would be guesswork,
- * and no authored answer in this repository uses either as a variable.
+ * `D` and `N` are reserved *function* symbols in the Compute Engine, so
+ * `D/t` and `N/t` are invalid in slash form too. A D that the item's KEY
+ * writes as a letter is renamed for the grading (withDAsLetter); against any
+ * other key a typed D is left as it is, since renaming it would be guesswork.
+ * N has no such reading: it is also the newton, and no authored key writes it.
  */
 function fixLoneDifferentialNumerator(value) {
   const opener = /\\(?:frac|tfrac|dfrac|cfrac)\s*\{\s*d\s*\}\s*\{/g;
@@ -8936,13 +8982,16 @@ function fractionTakenIntoFunction(studentRaw, spec, answerRaw) {
  * quantity: a unit or two outside its allowance (NEAR_MISS_FEEDBACK, with
  * NEAR_MISS_TABLE_SENTENCE where a factor is looked up); right but for its
  * sign (WRONG_SIGN_FEEDBACK); its digits right and a thousand times off
- * (THOUSAND_FEEDBACK). A near miss of a value measured on a drawing
+ * (THOUSAND_FEEDBACK). A ratio typed with a colon and a ± where one value is
+ * asked have their own sentences (colonRatio, plusMinusForOneValue). A near miss of a value measured on a drawing
  * (`drawn`) has its own sentence. `tableExample` is the page's book's word
  * for a looked-up value (nearMissTableSentence).
  */
 export function describeIncorrectFeedback(studentRaw, spec, answerRaw, { tableExample, question, hint } = {}) {
   const multiple = multipleInAnotherUnit(readKeyboard(studentRaw, answerRaw), question);
   if (multiple) return multipleUnitFeedback(multiple);
+  if (colonRatio(readKeyboard(studentRaw, answerRaw), answerRaw, question) !== null) return RATIO_FEEDBACK;
+  if (plusMinusForOneValue(readKeyboard(studentRaw, answerRaw), answerRaw)) return PLUS_MINUS_FEEDBACK;
   studentRaw = withoutDerivativeLabels(readKeyboard(studentRaw, answerRaw), answerRaw, spec);
   const charge = answerRaw === undefined ? null : chargeVerdict(studentRaw, answerRaw, spec);
   if (charge) return charge.verdict === 'incorrect' ? charge.message : '';
@@ -9050,6 +9099,7 @@ function unfinishedCircle(studentRaw) {
 /** `options` are the item's own (mode, question, variables, accept), as checkAnswer takes them. */
 export function describeFormFeedback(studentRaw, spec, answerRaw, options = {}) {
   if (isDimension(answerRaw) && dimensionInCapitals(studentRaw, options.question) !== null) return DIMENSION_CAPITALS_FEEDBACK;
+  if (colonRatio(readKeyboard(studentRaw, answerRaw), answerRaw, options.question) !== null) return RATIO_FORM_FEEDBACK;
   studentRaw = componentNumber(studentRaw, answerRaw, options.question) ?? studentRaw;
   answerRaw = keyOfFormVerdict(studentRaw, answerRaw, spec, options);
   studentRaw = withoutDerivativeLabels(readKeyboard(studentRaw, answerRaw), answerRaw, spec);
@@ -10687,6 +10737,8 @@ function variableLabelValue(preprocessed, spec) {
 }
 
 export function checkFormAsGraded(raw, spec, answerRaw) {
+  const lettered = withDAsLetter(raw, answerRaw, { form: spec });
+  if (lettered) return checkFormAsGraded(lettered.student, lettered.options.form, lettered.answer);
   raw = readKeyboard(raw, answerRaw);
   // A charge is read whole by `chargeVerdict`: every writing it grades — a
   // number then a sign, a sign then a number, a bare size — is one a learner
@@ -14578,6 +14630,39 @@ function componentNumber(response, answerRaw, question) {
   if (/^[+-]?$/.test(before)) return `${before}1`;
   return /^\([^()]*\)$/.test(before) ? before.slice(1, -1).trim() : before;
 }
+/**
+ * A ratio typed with a colon, `20:1`, where the closing asks "Enter the ratio
+ * of … to …" and the key is one number: its value as a numeral, '' where it
+ * has none, or null for any other response. The right ratio is `form`, as
+ * `20/1` is, and every other one `incorrect`; both are told to enter one
+ * number. Both were `incorrect` with no reason (Physics 1 Sections 7.2 and
+ * 7.3, December 27, 2026).
+ */
+const RATIO_CLOSING = /\bEnter the ratio of\b/;
+const COLON_RATIO = /^(\d+(?:\.\d*)?|\.\d+)(?::|∶|\\colon(?![a-zA-Z]))(\d+(?:\.\d*)?|\.\d+)$/;
+function colonRatio(response, answerRaw, question) {
+  if (!RATIO_CLOSING.test(String(question ?? '')) || !PLAIN_NUMBER_KEY.test(String(answerRaw ?? '').trim())) return null;
+  const typed = COLON_RATIO.exec(bareLatex(String(response ?? '')).replace(/\\[,;:! ]|[\s{}]/g, ''));
+  if (!typed) return null;
+  const value = String(Number((Number(typed[1]) / Number(typed[2])).toPrecision(12)));
+  return PLAIN_NUMBER_KEY.test(value) ? value : '';
+}
+export const RATIO_FORM_FEEDBACK = 'That ratio is right — now enter it as a single number: divide the first number by the second.';
+export const RATIO_FEEDBACK = 'Enter the ratio as a single number: divide the first number by the second.';
+
+/**
+ * Whether a response writes ± where the key is one value: `\pm\sqrt{2E/m}` for
+ * a velocity whose direction the question gives (Physics 1 Section 8.4, Check
+ * Your Understanding 8.11). It is two answers and stays `incorrect`, and the
+ * line says why; it does not say that the size is right. A key that lists
+ * values, states a relation, or writes ± itself is not one value.
+ */
+function plusMinusForOneValue(response, answerRaw) {
+  const key = String(answerRaw ?? '').trim();
+  return Boolean(key) && String(response ?? '').search(PLUS_MINUS) !== -1
+    && !/[,;=<>]|\\(?:pm|mp|le|leq|ge|geq|lt|gt|ne|neq|approx|cup|text|mathrm|begin|emptyset|varnothing|langle)(?![a-zA-Z])|[±∓≤≥≠≈∪∅]/.test(key.replace(/\{,\}/g, '').replace(/\\[,;]/g, ' '));
+}
+export const PLUS_MINUS_FEEDBACK = 'The sign ± gives two answers, and the question asks for one. Decide which sign the question calls for, and enter that answer alone.';
 export const COMPONENT_UNIT_FEEDBACK = 'That number is right — the question asks for one component, so enter the number alone, with no unit vector and no unit.';
 /** The sentence of a `unit` verdict where the field's own does not fit, or ''. */
 export function describeUnitFeedback(studentRaw, answerRaw, options = {}) {
@@ -14586,6 +14671,8 @@ export function describeUnitFeedback(studentRaw, answerRaw, options = {}) {
 
 export function checkAnswer(studentRaw, answerRaw, options = {}) {
   if (gradingDepth === 0) {
+    const lettered = withDAsLetter(studentRaw, answerRaw, options);
+    if (lettered) return checkAnswer(lettered.student, lettered.answer, lettered.options);
     forgetGradedSymbols();
     realVariables = options.variables === 'real';
     keyVariableLetters = keyVariables(answerRaw, options.accept);
@@ -14596,6 +14683,8 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
       const alone = checkAnswer(component, answerRaw, options);
       return alone === 'correct' ? 'unit' : alone;
     }
+    const ratio = colonRatio(readKeyboard(studentRaw, answerRaw), answerRaw, options.question);
+    if (ratio !== null) return ratio && ['correct', 'form'].includes(checkAnswer(ratio, answerRaw, options)) ? 'form' : 'incorrect';
   }
   gradingDepth += 1;
   try {

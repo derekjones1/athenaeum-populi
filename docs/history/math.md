@@ -5477,3 +5477,13 @@ solved again blind. The 21 derived pages were written from their origins.
 ### Next
 
 No run is queued on the math shelf. Errata begin at 5917 and rulings at 333.
+
+## Rubric clauses that open on “which” reworded (December 27, 2026)
+
+In a Physics 1 run the rubric-clause lint (`cutClauseHits`), which refuses a
+clause cut from its subject, was turned on for every book, and the clauses it
+refused were reworded.
+
+One clause on each of two pages: Calculus Volume I, Section 5.3, and Volume II,
+Section 1.3. In each, two clauses became one, a run of the model answer, which is
+untouched. No key changed, and the ledger records were carried.

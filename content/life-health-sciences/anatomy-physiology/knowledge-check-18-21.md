@@ -791,14 +791,14 @@ cytotoxic T cells
 These diseases can be localized and crippling, as in rheumatoid arthritis, or
 diffuse in the body with multiple symptoms that differ in different
 individuals, as is the case with systemic lupus erythematosus. Overall, there
-are more than 80 different autoimmune diseases, which are a significant health
-problem in the elderly.
+are more than 80 different autoimmune diseases. Autoimmune diseases are a
+significant health problem in the elderly.
 ===CHECKS===
 these diseases can be localized and crippling, as in rheumatoid arthritis
 or diffuse in the body with multiple symptoms that differ in different individuals
 as is the case with systemic lupus erythematosus
 there are more than 80 different autoimmune diseases
-which are a significant health problem in the elderly
+autoimmune diseases are a significant health problem in the elderly
 {{< /selfcheck >}}
 
 ### 21.7 Transplantation and Cancer Immunology

@@ -73,8 +73,7 @@ due to the small surface area of the skates
 {{< selfcheck question="Describe the three-step procedure by which the approximate molar mass of a volatile liquid can be determined." >}}
 The approximate molar mass of a volatile liquid can be determined by: heating a sample of the liquid in a flask with a tiny hole at the top, which converts the liquid into gas that may escape through the hole; removing the flask from heat at the instant when the last bit of liquid becomes gas, at which time the flask will be filled with only gaseous sample at ambient pressure; and sealing the flask and permitting the gaseous sample to condense to liquid, and then weighing the flask to determine the sample’s mass.
 ===CHECKS===
-heating a sample of the liquid in a flask with a tiny hole at the top
-which converts the liquid into gas that may escape through the hole
+heating a sample of the liquid in a flask with a tiny hole at the top, which converts the liquid into gas that may escape through the hole
 removing the flask from heat at the instant when the last bit of liquid becomes gas
 the flask will be filled with only gaseous sample at ambient pressure
 sealing the flask and permitting the gaseous sample to condense to liquid
