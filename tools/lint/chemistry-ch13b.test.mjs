@@ -150,6 +150,24 @@ test('a rubric clause does not only restate a premise the stem asserts (December
   assert.ok(CH13B_LINTS_ON.includes('stem-premise-checkpoint'), 'on for Chemistry since December 9, 2026');
 });
 
+test('a rubric clause is a premise only with the stem\'s own equation, not with its letters (Physics 1\'s Knowledge Check, December 26, 2026)', () => {
+  const hits = (question, clause) => stemPremiseCheckpoint(`{{< selfcheck question="${question}" >}}\nModel.\n===CHECKS===\n${clause}\n{{< /selfcheck >}}\n`).length;
+  const V = String.raw`The velocity is given by $v(t) = \int a(t)\,dt + C_1$. Derive the kinematic equation for a constant acceleration.`;
+  // Another equation in the same letters, and an operator the stem does not print.
+  for (const clause of ['v(t) = at + C₁', String.raw`$v(t) = at + C_1$`, 'the velocity is v(t) = at + C₁']) assert.equal(hits(V, clause), 0, clause);
+  assert.equal(hits('The product v dt is a small displacement. Explain.', '∫v dt'), 0, 'an integral sign');
+  assert.equal(hits('The product v dt is a small displacement. Explain.', 'v dt'), 1);
+  assert.equal(hits('A force F acts on the mass m and gives it the acceleration a. Explain.', 'F = m/a'), 0);
+  // The stem's own equation: in TeX or in print, either way round, inside a sentence, one of a list, and without its unit.
+  for (const clause of ['v(t) = ∫a(t) dt + C₁', String.raw`$v(t) = \int a(t)\,dt + C_1$`, '∫a(t) dt + C₁ = v(t)', 'the velocity is given by v(t) = ∫a(t) dt + C₁']) assert.equal(hits(V, clause), 1, clause);
+  assert.equal(hits(String.raw`Two are given: (a) $C = A + \vec{\mathbf{B}}$, and (b) $C = \vec{\mathbf{A}}/B$. Discuss them.`, 'C = A/B'), 1);
+  assert.equal(hits(String.raw`The frame moves at $\vec{\mathbf{v}} = (4.0\hat{\mathbf{i}} + 3.0\hat{\mathbf{j}})$ m/s. Discuss the motion.`, 'v = (4.0î + 3.0ĵ)'), 1);
+  assert.equal(hits('The energy is $U = mgh$ here. Discuss it.', 'U = mgh'), 1);
+  // A datum under its symbol, and a symbol named in words, are read by their words as before.
+  assert.equal(hits('A car accelerates at a rate of 2.40 m/s². Discuss the motion.', 'a = 2.40 m/s²'), 1);
+  assert.equal(hits('The pressure is P. Discuss it.', 'P = pressure'), 1);
+});
+
 test('stem-premise-checkpoint is on for the life-sciences books (December 9, 2026, 21 clauses fixed)', () => {
   const page = '{{< selfcheck question="Why are alkylating agents not used as antiseptics?" hint="h" >}}\nFormaldehyde is very irritating to living tissues and is also carcinogenic, so it is not used as an antiseptic.\n===CHECKS===\nformaldehyde is very irritating to living tissues\nnot used as an antiseptic\n{{< /selfcheck >}}\n';
   for (const book of ['biology/knowledge-check-21-29.md', 'anatomy-physiology/knowledge-check-05-11.md', 'microbiology/13-control-of-microbial-growth/03-using-chemicals-to-control-microorganisms.md']) {

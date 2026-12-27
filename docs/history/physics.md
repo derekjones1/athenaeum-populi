@@ -1358,3 +1358,122 @@ with the source's rounded print in `accept`.
 
 The next run is unchanged, less the five keys: the footer reading of
 Chapters 1 to 4, then the block's Knowledge Check.
+
+## The footer reading of Chapters 1 to 4, and two decisions on the checks (December 26, 2026)
+
+Block 1's footers were read whole, one Author-kind reader per chapter, on
+`docs/re-review/brief-footer-keys-reader.md`; no footer had been reworded
+first, since the lint was on while the pages were authored.
+
+- **Read:** 26 pages, about 480 clauses, every stated count counted on the
+  page or against the prep tool's inventory. No key said in other words, no
+  stated multiple-choice key, no false place.
+- **Changed, nine footers:** one wrong count (2.2 said all 10 figures had
+  extended descriptions; three have); missing clauses on 1.1 (a question
+  carried as two items), 1.2 (a `followup`), 2.2 ("without their label"),
+  3.4 (a magnitude asked), 4.2 (the simulation kept as a link), 4.5 (a
+  magnitude asked), and 4.3 (words left out of a second part); one sentence
+  of 4.3 reworded.
+- **Left, by ruling:** three clauses that say where a page prints an answer
+  without its value (1.3, 2.2, 2.3), the form the rewording brief allows.
+- **The two owed stem edits, made with it:** Section 2.1's three closings now
+  say what the angle is of, and Section 4.2's Problems 29 (a) and (b) name
+  the unit of time in the closing. The five items were solved blind again by
+  a fresh solver, none in disagreement, and their records replaced. The
+  solver noted that the castaway's seven-vector drawing can leave its
+  `last-digit:2` allowance; the allowance was simulated in the pilot and
+  stands.
+- **Decided (Derek):** a check's calculation items re-ask worked examples
+  and the rest are written from the modules, as Chemistry's are, and the
+  Additional and Challenge Problems do not feed it; the quota is two or
+  three items per section (`physics.md`, "Knowledge Checks").
+- **Cost (subagent tokens, thousands):** readers 153, 232, 219, and 204; the
+  solver 87.
+
+## Knowledge Check 1, Chapters 1 to 4 (December 26, 2026)
+
+The book's first check, `knowledge-check-01-04.md`, and the kit it was run
+from: `docs/briefs/physics/kc-run.md` and `kc-prompts/` beside it, adapted
+from Chemistry's, with the rules in `physics.md`, "Knowledge Checks".
+
+### What was written
+
+60 items under 22 section headings: 24 fill-ins that re-ask worked examples
+(measured numbers, five vectors and functions of time, an exact radical, an
+exact angle), a text question and a choice from two more examples, 20 written
+recall items, and 14 self-checks with rubrics. Sixteen sections have three
+items and six have two (1.3, 1.7, 2.3, 3.2, 3.6, 4.3). The sentence on $g$
+stands on three items; the vector typing line stands once, in Section 2.2.
+
+### Before the wave
+
+- **The examples.** One Author-kind drafter proposed a ruling on each of the
+  block's 57 worked examples, with its own computation, the figures the data
+  give, the echoes by file and line, and the gate's verdict on a trial stem;
+  the parent ruled 34 usable (`kc-run.md` §5 has the reasons for the rest).
+- **The gates, three rounds.** The typing line and "no figure" became lints
+  on a check; `kc leaks` learned vector keys, function keys, and a choice
+  whose option set is a section item's; `kc sources` now holds a Physics key
+  to the section page's own Solution, reads a braced system at the head of a
+  Solution (2.3), a rectangular pair after a polar one (2.2), and a leg of a
+  many-leg example by its data; three wrong keys the probe saw confirmed
+  (5.9 for 6, a magnitude for a vector, 7/3 for the radical) are refused;
+  the premise lint reads an equation as an equation; the documentation test
+  holds the kit. 177 typed probes of 16 shapes: no wrong value graded
+  correct.
+
+### What the readings found
+
+- **Checkers** (masked pages, 51 key-covered items answered blind): no
+  disagreement with a key, no hard finding, 18 soft; a cloze with a second
+  answer (1.6), a self-check premise false for parallel vectors (2.1), a
+  model answer that left out the integral its stem asks for (3.6), accept
+  members.
+- **Sweeps**: three hard — 1.7's choice on the sign of an answer (two
+  Practice stems of Section 3.3 state it), 4.2's self-check (the page's
+  objective, description, and two hints print its rubric), 4.3's self-check
+  (a hint of 4.2 prints its method). Each was replaced.
+- **Second checker** (15 replacements and rewrites): 13 pass; the two that
+  failed were dropped.
+- **Blind solve**: 46 graded items, none in disagreement; all 24 fill-ins
+  were answered from the stem before a page was opened and match the pages'
+  prints and figure counts. Eleven second writings were adjudicated, ten as
+  forms the grader already takes or refuses by rule, one ("placekeepers")
+  added to `accept`.
+
+### Ruled, and standing
+
+4.2 has no item on its constant-acceleration objectives (its self-check on
+them was the one the page prints); 4.5's heading item keeps its key though
+two Source notes touch its part, both on wording and notation; 4.4's `polar`
+stands though a Source note beside its sentence prints the word, since the
+note corrects the next sentence. The solver noted that Section 4.5's
+Solution writes 80.0 and 70.0 km/h for the stem's 80 and 70; the key rests
+on rule (b) and is the source's.
+
+### Verified at close-out
+
+`npm test` green (17,518 tests, 17,515 pass, none fail, 3 todo);
+`verify:replay` ✓; `source:verify` ✓; the ledger ✓ (25,981 exercises, each
+with a record); the build and `check:build` ✓ (9,139 files; the check's page
+is 329 kB); the whole browser suite ✓ (373 passed, 2 skipped), the check's
+route on the axe list; the keys typed into the real fields, 46 items and none
+not graded correct, the three variant verdicts each the playbook's, and
+`type-keys.mjs` 24 of 24.
+
+### What it cost (subagent tokens, thousands)
+
+The kit 280; the example rulings 90; gate rounds 296, 156, and 219; authors
+229, 310, 229, and 294; checkers 217, 200, 248, and 238; sweeps 303 and 350;
+the second checker 264; the blind solver 123.
+
+### For Derek
+
+Nothing is open. The two questions of the Chapter 4 run remain in
+`physics.md`, "Open, for Derek", with their recommendations.
+
+### The next run
+
+The block's consolidation (`docs/briefs/consolidate.md`, "Consolidating a
+whole document") of `physics.md`, `docs/briefs/physics/run.md`, and the
+briefs beside it, then Chapter 5, Newton’s Laws of Motion.

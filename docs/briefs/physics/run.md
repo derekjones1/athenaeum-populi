@@ -12,8 +12,8 @@ both briefs.
 The kit descends from Chemistry's (`docs/briefs/chemistry/`), with two
 readings moved: the VALUES reading comes before the run facts, and the
 checker solves from a masked page the parent hands it. Chapters 1 to 4,
-each with its Chapter Review page, have been run from it; no Knowledge Check
-has.
+each with its Chapter Review page, have been run from it; a Knowledge Check
+has its own recipe, `kc-run.md`.
 
 ## 0. Shape, and why
 
@@ -414,18 +414,12 @@ draft.
 10. **Commit** the run's own files at a green close-out, leaving unrelated
     work and saying what was left.
 11. **The next run.** Read the block table in `physics.md`, "Decided", 7: a
-    chapter that closes a block is followed by that block's Knowledge Check,
-    whose kit is not written for this book. Chemistry's
-    (`docs/briefs/chemistry/kc-run.md`) is the one to adapt; what the tool
-    still owes that kit is in `physics.md`, "Owed, and when". **A chapter
-    that closes block 1 (Chapter 4) is also followed by the footer reading
-    of Chapters 1 to 4** (Derek, December 24, 2026: the life-sciences
-    footers were reworded first, "and then we'll process the physics part
-    when the first block there is done"): one Author-kind reader per
-    chapter on `docs/re-review/brief-footer-keys-reader.md`, with
-    `node tools/lint/footer-text-key-report.mjs --choices` over the
-    chapter, before the block's Knowledge Check. It is in `physics.md`,
-    "Owed, and when".
+    chapter that closes a block is followed by that block's Knowledge Check
+    (`docs/briefs/physics/kc-run.md`). **The footers of a block are read whole before its
+    Knowledge Check**, as block 1's were on December 26, 2026: one
+    Author-kind reader per chapter on
+    `docs/re-review/brief-footer-keys-reader.md`, told that no footer was
+    reworded first and that every stated count is counted on the page.
 
 ## What a run cost
 

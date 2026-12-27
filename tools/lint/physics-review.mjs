@@ -3,7 +3,8 @@
  * Physics 1; docs/subjects/physics.md, "The Chapter Review page"). Each lint
  * is `(text, items, filename, options?) → [{ index, message }]` and reads
  * that page only, but for `review-landing-bullet`, which reads the chapter
- * landing that lists it. The rules the page shares with a section page are
+ * landing that lists it, and `vector-typing-line`, which reads every page of
+ * the book that asks for a vector. The rules the page shares with a section page are
  * ruled in physics-review-rulings.mjs; the frontmatter's presence and the
  * landing's list are validate-content.mjs's.
  *
@@ -15,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { blankPreservingOffsets, parseFrontmatter } from '../lib/content.mjs';
 import { bookProfileOf, chaptersOfBook, isChapterLanding, reviewChapterOf, reviewDescriptionEnding, sectionOfPage, subjectOf } from '../lib/books.mjs';
 import { parseCollectionXml } from '../lib/openstax-source.mjs';
+import { isKnowledgeCheckPage } from '../lib/practice-index.mjs';
 import { descriptionOf } from './chemistry-page.mjs';
 import { gradedBlock } from './graded-block.mjs';
 
@@ -204,10 +206,12 @@ export function reviewFooter(text, items, filename = '', { chapters } = {}) {
  *     vector item, and only where the page has one (Decided December 23,
  *     2026, Derek; physics.md, "Answer shapes"). */
 export function vectorTypingLine(text, items, filename = '') {
-  // A Chapter Review page, and a numbered section of a Physics book: the
-  // rule is one rule for every page that asks for a vector (physics.md,
-  // "Answer shapes").
-  if (!pageOf(text, filename) && !(subjectOf(filename) === 'physics' && sectionOfPage(filename) !== null)) return [];
+  // A Chapter Review page, and a numbered section or a Knowledge Check of a
+  // Physics book: the rule is one rule for every page that asks for a vector
+  // (physics.md, "Answer shapes" and "Knowledge Checks"). On a check the line
+  // stands under the item's own `### N.M` heading, since nothing but the item
+  // may stand between them.
+  if (!pageOf(text, filename) && !(subjectOf(filename) === 'physics' && (sectionOfPage(filename) !== null || isKnowledgeCheckPage(filename)))) return [];
   const src = String(text);
   const first = items.find((item) => item.kind === 'fillin' && /\\langle\b/.test(String(item.params?.answer ?? '')));
   const lines = [...src.matchAll(/^\*To enter a vector\b[^\n]*$/gm)];

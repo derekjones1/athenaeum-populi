@@ -43,7 +43,17 @@
  *       recurs across unrelated sections. A fill-in is read too: its stem as
  *       printed text, and its key as a NUMBER of three digits or more that
  *       another item's stem or options print (a worked example whose answer
- *       is the next example's given datum).
+ *       is the next example's given datum). A plain number of two figures is
+ *       NOT read: it recurs by chance and would drown the page, so it stays
+ *       the reader's. On a Physics check two more keys are read: a VECTOR
+ *       (`\langle a,b\rangle`) where another item's stem, or one of its
+ *       options, prints every nonzero component, signs aside and whatever the
+ *       figures; and a FUNCTION or an expression where another item's stem
+ *       prints it in its math (spaces, braces, and units aside). Then one line
+ *       for every multiple choice whose options are the option set of one on a
+ *       section or Chapter Review page of the book, or hold all of it but one,
+ *       with each such item's file and line; a yes/no or true/false set is
+ *       passed over.
  *   examples <book-dir> <first>-<last>
  *       The worked examples of every mapped section of those chapters, from
  *       the pinned CNXML: title, question, the end of the Solution, the
@@ -57,7 +67,13 @@
  *       question from the module of the `### N.M` section it sits under, and
  *       its key must be what that example's Solution prints — to the
  *       significant figures a declared `sig-figs:<n>` names, and not a
- *       number the question itself gives. Exit 1 on any other item. A
+ *       number the question itself gives. A Physics fill-in is held to the
+ *       SECTION PAGE too: the page's own worked example must print the key,
+ *       since a page that corrected its example has made the CNXML's print the
+ *       wrong key; a `*Source note:*` inside or right after that example is
+ *       printed as a "read it" line. Where the Solution works several legs
+ *       ("On the first leg, …", 2.2's Trooper) and the stem prints the data
+ *       of exactly one, the item is held to that leg. Exit 1 on any other item. A
  *       directory is walked for `knowledge-check-XX-YY.md`; a check of a
  *       book that is not keyed-only is passed over. An absent source bundle
  *       is skipped, and fails under ATHENAEUM_REQUIRE_SOURCES=1.
@@ -66,9 +82,10 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import path from 'node:path';
 import { parseCliArgs } from '../lib/cli.mjs';
 import { bookKeyOf, parseFrontmatter, shortcodes } from '../lib/content.mjs';
-import { KEYED_ONLY_BOOKS, isMeasuredModule, moduleAliases, printedNumerals, sequentialParts, solutionStart, unitFor, unlinked, workedExampleUnits, workedExamples } from '../lib/keyed-units.mjs';
+import { subjectOf } from '../lib/books.mjs';
+import { KEYED_ONLY_BOOKS, alignmentsApart, isMeasuredModule, measuredQuantities, moduleAliases, namesSymbol, printedNumerals, sequentialParts, solutionStart, unitFor, unlinked, vectorComponent, workedExampleUnits, workedExamples } from '../lib/keyed-units.mjs';
 import { bundleSourceDirectory, descendants, elementChildren, firstElement, loadSourceLock, localName, parseXml, textContent } from '../lib/openstax-source.mjs';
-import { ELEMENT_DATA_BOOKS, askedConfigurations, judgeKeyedUnit, keyNumeral, pageItems, rateChain, sameNumeral, sourceMassActions } from '../verify/verify-source-keys.mjs';
+import { ELEMENT_DATA_BOOKS, askedConfigurations, judgeKeyedUnit, judgeMeasuredFillin, keyMembers, keyNumeral, pageItems, rateChain, sameNumeral, sourceMassActions } from '../verify/verify-source-keys.mjs';
 import { loadElements } from '../lib/elements.mjs';
 import { normalizeStem } from '../lib/practice-index.mjs';
 import { extractExercises, readLedger } from '../verify/answer-ledger.mjs';
@@ -205,6 +222,58 @@ const numeralText = (text) => String(text ?? '').replace(/\\times\s*/g, ' × ').
 
 const COUNT_KEY = /^(?:\d[\d ,.]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|hundred)$/;
 
+/**
+ * An expression with only its characters, for a match by print: spaces,
+ * braces, delimiters, and units gone, a lone coefficient out of its
+ * parentheses, and a unit vector a bar, which ends its coefficient —
+ * "(1.5\ \text{m/s}^3)t^2" and "1.5t^{2}" are one.
+ */
+const bareTex = (tex) => String(tex ?? '').replace(/\u2212/g, '-').replace(/\\hat\s*\{\s*(?:\\mathbf\s*\{\s*)?(?:\\[ij]math|[ijk])\s*\}?\s*\}/g, '|').replace(/\\(?:left|right|displaystyle|mathbf|mathrm|vec|hat)(?![a-zA-Z])/g, '')
+  .replace(/(?<!_\s*\{?\s*)(?:\\[ ,;:!]|\s|~)*\\text\s*\{[^{}]*\}(?:\s*\^\s*(?:\{[^{}]*\}|\d))?/g, ' ')
+  .replace(/\\[ ,;:!]|[\s{}~]|\\cdot(?![a-zA-Z])/g, '').replace(/\((-?[\d.]+)\)(?=[a-zA-Z\\])/g, '$1');
+
+/** The formulas a text prints between dollar signs, each as its characters. */
+const printedFormulas = (text) => [...String(text ?? '').matchAll(/\$\$?([^$]+)\$\$?/g)].map((match) => bareTex(match[1]));
+
+/** Whether a formula prints an expression whole: not the end of a longer number or name, nor a base whose power it leaves out. */
+function formulaPrints(formula, expression) {
+  for (let at = formula.indexOf(expression); at !== -1; at = formula.indexOf(expression, at + 1)) {
+    if (!/[\w.\\]$/.test(formula.slice(0, at)) && !/^(?:[\w^]|\.\d)/.test(formula.slice(at + expression.length))) return true;
+  }
+  return false;
+}
+
+/** An expression worth looking for: not one symbol or one number, which stems print everywhere. */
+const isExpression = (bare) => bare.length >= 2 && !/^-?\\?[a-zA-Z]+(?:_\w+)?$/.test(bare) && !/^-?[\d.,]+$/.test(bare);
+
+/**
+ * A Physics fill-in's key as the vector or the expression a neighbour could
+ * print: `{ written, pieces }`, each piece a `numeral` or an `expression`, all
+ * of which one print must hold; null for a plain number or a lone symbol.
+ */
+function shapedKey(answer) {
+  const listed = keyMembers(answer);
+  if (listed?.kind === 'vector') {
+    const pieces = listed.members.map((member) => ({ numeral: keyNumeral(member), expression: bareTex(member) }))
+      .filter(({ numeral }) => !numeral || numeral.mantissa !== 0n);
+    return pieces.length ? { written: String(answer), vector: true, pieces } : null;
+  }
+  const expression = bareTex(answer);
+  return !keyNumeral(answer) && isExpression(expression) ? { written: String(answer), vector: false, pieces: [{ numeral: null, expression }] } : null;
+}
+
+/** The runs of an item's print a shaped key is looked for in: its stem, and, for a vector, each option by itself. */
+const shapedRuns = (item, vector) => [['stem', item.raw.stem], ...(vector ? String(item.raw.option).split('\n').map((line) => ['option', line]) : [])];
+
+/** Whether one run of print holds every piece of a shaped key, a number by its value with its sign aside. */
+function printsShaped(text, { pieces }) {
+  const numerals = printedNumerals(numeralText(text));
+  const formulas = printedFormulas(text);
+  return pieces.every(({ numeral, expression }) => (numeral
+    ? numerals.some((printed) => sameNumeral({ ...printed, negative: false }, { ...numeral, negative: false }))
+    : formulas.some((formula) => formulaPrints(formula, expression))));
+}
+
 /** Each item's keys and the text it prints, in page order. */
 export function checkItems(markdown) {
   const items = [];
@@ -238,6 +307,7 @@ export function checkItems(markdown) {
         // A count key ("three") shares its option list with every other count
         // item on the page; it is never the leak this report is for.
         keys: keys.map((key) => normalizeText(key ?? '')).filter((key) => key.length >= 3 && !COUNT_KEY.test(key)),
+        shaped: kind === 'fillin' ? shapedKey(p.answer) : null,
         number: number && String(number.mantissa).length >= 3 ? { numeral: number, written: String(p.answer) } : null,
         numerals: Object.fromEntries(Object.entries(printed).map(([part, text]) => [part, printedNumerals(numeralText(text))])),
         printed: Object.fromEntries(Object.entries(printed).map(([part, text]) => [part, ` ${normalizeText(text)} `])),
@@ -249,10 +319,19 @@ export function checkItems(markdown) {
   return items.sort((a, b) => a.index - b.index);
 }
 
-export function findLeaks(markdown) {
+/** `file` is the page's path: a vector and an expression are read on a Physics check alone. */
+export function findLeaks(markdown, { file = '' } = {}) {
   const items = checkItems(markdown);
+  const physics = subjectOf(file) === 'physics';
   const leaks = [];
   for (const owner of items) {
+    if (physics && owner.shaped) {
+      for (const other of items) {
+        if (other === owner) continue;
+        const hit = shapedRuns(other, owner.shaped.vector).find(([, text]) => text && printsShaped(text, owner.shaped));
+        if (hit) leaks.push({ key: owner.shaped.written, keyLine: owner.line, printedLine: other.line, part: hit[0], as: owner.shaped.vector ? 'every nonzero component' : 'the expression', distance: Math.abs(other.index - owner.index) });
+      }
+    }
     if (owner.number) {
       for (const other of items) {
         if (other === owner) continue;
@@ -286,6 +365,47 @@ export function findLeaks(markdown) {
     }
   }
   return leaks.sort((a, b) => a.distance - b.distance);
+}
+
+/** A multiple choice's options as a set: their print without its dress (case, spaces, braces, and Markdown aside, every sign kept). */
+const optionSet = (inner) => new Set(String(inner ?? '').split('\n').map((line) => line.toLowerCase().replace(/\\(?:[ ,;:!]|left(?![a-z])|right(?![a-z]))|[\s${}*]/g, '').replace(/−/g, '-').replace(/\.$/, '')).filter(Boolean));
+const YES_NO = new Set(['yes', 'no', 'true', 'false']);
+
+/** Every multiple choice of a text whose options are a set of its own, not yes/no or true/false: `{ line, options }`. */
+const optionSets = (markdown) => [...shortcodes(markdown, 'multiplechoice')]
+  .map((sc) => ({ line: markdown.slice(0, sc.index).split('\n').length, options: optionSet(sc.inner) }))
+  .filter(({ options }) => options.size > 1 && [...options].some((option) => !YES_NO.has(option)));
+
+/**
+ * The check's multiple choices that offer the options of one a section or
+ * Chapter Review page already asks: the same set, or all of the page's but
+ * one (of three or more). `pages` are `{ file, markdown }`. A learner who did
+ * the page's item meets the choice again, whatever the stem now says; it is a
+ * line to read and never a failure, since a closed set ("scalar", "vector")
+ * can carry two sound questions.
+ * @returns {{ line: number, asked: { file: string, line: number, shared: number, of: number, same: boolean }[] }[]}
+ *   one entry per item of the check, `asked` with the whole sets first
+ */
+export function sharedOptionSets(markdown, pages) {
+  const theirs = pages.flatMap(({ file, markdown: text }) => optionSets(text).map((item) => ({ file, ...item })));
+  return optionSets(markdown).map(({ line, options }) => ({
+    line,
+    asked: theirs.map((page) => {
+      const shared = [...page.options].filter((option) => options.has(option)).length;
+      return { file: page.file, line: page.line, shared, of: page.options.size, same: shared === page.options.size && shared === options.size };
+    }).filter(({ same, shared, of }) => same || (of >= 3 && shared >= of - 1)).sort((a, b) => Number(b.same) - Number(a.same)),
+  })).filter(({ asked }) => asked.length);
+}
+
+/** The section and Chapter Review pages of the book a check's path names (a scratch copy's, at a mirrored path, too): every page but the checks. */
+export function bookPages(filePath, root = ROOT) {
+  const key = bookKeyOf(filePath);
+  const directory = path.join(root, 'content', key);
+  if (!key || !existsSync(directory)) return [];
+  return readdirSync(directory, { withFileTypes: true, recursive: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.md') && !CHECK_FILE.test(entry.name))
+    .map((entry) => path.join(entry.parentPath ?? entry.path, entry.name)).sort()
+    .map((file) => ({ file: path.relative(root, file), markdown: readFileSync(file, 'utf8') }));
 }
 
 /* ---- examples and sources: a keyed-only book's check ------------------------ */
@@ -723,8 +843,82 @@ export function askedQuantityValues(answer, question) {
 }
 
 /**
+ * The one case of a Physics Solution an item's closing names, where the
+ * Solution works several under their names — "For the gold coin, the
+ * coordinates are … For the silver coin, the coordinates are …" (2.2's Polar
+ * Coordinates, asked for "the $x$-coordinate of the gold coin"): the text from
+ * that name to the next. The Solution whole where the closing names none of
+ * them, or more than one.
+ */
+export function closingCase(text, question) {
+  const said = String(text ?? '');
+  const closing = String(question ?? '').split(/(?<=[.?!])\s+/).filter((sentence) => /^Enter\b/.test(sentence)).at(-1) ?? '';
+  const heads = [...said.matchAll(/(?<=^|[.;]\s+|\n)For the ([a-z]+(?: [a-z]+){0,3}),\s/g)];
+  const named = heads.filter((head) => new RegExp(`\\b${head[1]}\\b`, 'i').test(closing));
+  if (new Set(heads.map((head) => head[1])).size < 2 || named.length !== 1) return said;
+  return said.slice(named[0].index, heads[heads.indexOf(named[0]) + 1]?.index ?? said.length).trim();
+}
+
+/** Where a Physics Solution opens one leg of several: "On the first leg, …", "On the last leg, …" (2.2's Trooper, m58278). */
+const LEG_HEAD = /(?<=^|[.;:]\s+|\n)On the (?:first|second|third|fourth|fifth|sixth|last) ([a-z]+)\b/g;
+/** A direction in words, with the angle that opens it: "southeast", "north", "30° west of north". */
+const COMPASS = /(?:(\d[\d.]*) ?° ?)?\b(north|south|east|west)(?:(east|west)| of (north|south|east|west))?\b/gi;
+const compassIn = (text) => [...String(text).replace(/\^\s*(?:\{\s*)?\\circ(?:\s*\})?/g, '°').replace(/\$|\\[ ,;:!]/g, ' ').replace(/\s+/g, ' ').matchAll(COMPASS)]
+  .map(([, angle, first, joined, of]) => `${angle ?? ''} ${first}${joined ?? ''} ${of ?? ''}`.toLowerCase());
+
+/** One leg of a Solution, from its head ("On the first leg") to the next; the text whole where it does not open the leg once. */
+export function legCut(text, leg) {
+  const said = String(text ?? '');
+  if (!leg) return said;
+  const heads = [...said.matchAll(LEG_HEAD)];
+  const own = heads.filter((head) => head[0] === leg);
+  return own.length === 1 ? said.slice(own[0].index, heads[heads.indexOf(own[0]) + 1]?.index ?? said.length).trim() : said;
+}
+
+/**
+ * The one leg of a Physics worked example an item restates by its data,
+ * where the Solution works several under "On the first leg, … On the second
+ * leg, …" and the source's question gives each its own ("On one of the legs
+ * he walks 200.0 m southeast, then he runs north some 300.0 m."): the head
+ * that opens it in the Solution, or null. A leg's data are the numbers, at
+ * their figures, and the directions in words that its Solution and the
+ * source's question both print. The stem must print all the data of exactly
+ * one leg and no datum of another; two legs' data, or none, bind nothing. The
+ * closing is not read for a direction, since it places the axes ("the
+ * $y$-axis to the north").
+ */
+export function restatedLeg(answer, sourceQuestion, question) {
+  const said = String(answer ?? '');
+  const heads = [...said.matchAll(LEG_HEAD)];
+  if (new Set(heads.map((head) => head[0])).size < 2 || new Set(heads.map((head) => head[1])).size !== 1) return null;
+  const stem = String(question ?? '').split(/(?<=[.?!])\s+/).filter((sentence) => !/^Enter\b/.test(sentence)).join(' ');
+  const dataOf = (words, numbers = words) => [
+    ...printedNumerals(numeralText(numbers)).map((numeral) => ({ numeral })), ...compassIn(words).map((direction) => ({ direction })),
+  ];
+  const same = (a, b) => (a.numeral ? Boolean(b.numeral) && samePrint(a.numeral, b.numeral) : a.direction === b.direction);
+  const among = (datum, list) => list.some((other) => same(datum, other));
+  const given = dataOf(sourceQuestion);
+  const printed = dataOf(stem, question);
+  const legs = heads.map((head) => ({ head: head[0], data: dataOf(legCut(said, head[0])).filter((datum) => among(datum, given)) }));
+  const whole = legs.filter(({ data }) => data.length && data.every((datum) => among(datum, printed)));
+  if (whole.length !== 1) return null;
+  const [own] = whole;
+  return legs.some((leg) => leg !== own && leg.data.some((datum) => among(datum, printed) && !among(datum, own.data))) ? null : own.head;
+}
+
+/** The symbol of another leg that an item's closing names, though its stem gives the data of `unit.leg`; null where it names none. */
+function otherLegNamed(unit, whole, question) {
+  const labels = (text) => new Set(measuredQuantities(text).map((entry) => entry.label).filter(Boolean));
+  const own = labels(unit.measured);
+  const closing = String(question ?? '').split(/(?<=[.?!])\s+/).filter((sentence) => /^Enter\b/.test(sentence)).at(-1) ?? '';
+  return [...labels(whole.measured)].find((label) => !own.has(label) && namesSymbol(closing, label)) ?? null;
+}
+
+/**
  * The part of a worked Solution an item is held to: its lettered part's own
- * answer, then the case its stem restates; for a multiple choice whose
+ * answer, then the case its stem restates, or, in Physics, the case its
+ * closing names (`closingCase`) and the one leg whose data its stem prints
+ * (`restatedLeg`, carried as `leg`); for a multiple choice whose
  * options are rate chains, the chain after the Solution's lead-in ("… the
  * rates for the consumption of reactants and formation of products are: −
  * ( 1 )/( 4 ) ( Δ [ NH 3 ] )/( Δ t ) = …", 12.1).
@@ -735,11 +929,106 @@ function heldUnit(unit, item) {
     const tail = answer.slice(answer.lastIndexOf(':') + 1).trim();
     if (rateChain(tail)) answer = tail;
   }
+  if (item.type === 'fillin' && unit.measured !== undefined) {
+    const leg = restatedLeg(answer, unit.stem, item.question);
+    const cut = (text) => legCut(closingCase(text, item.question), leg);
+    const measured = cut(unit.measured);
+    if (measured !== unit.measured) return { ...unit, answer: cut(answer), measured, ...(leg ? { leg } : {}) };
+  }
   return answer === unit.answer ? unit : { ...unit, answer };
 }
 
 /** A page's prose with every shortcode tag taken out: what its body prints, without its items' parameters. */
 const bodyOf = (markdown) => String(markdown).replace(/\{\{<[\s\S]*?>\}\}/g, ' ');
+
+/** Each worked example of a module by its id: `{ title, nth }`, the title it prints and how many of that title stand before it. */
+export function exampleTitles(document) {
+  const seen = new Map();
+  return new Map(workedExamples(document).map(({ id, title }) => {
+    const nth = seen.get(titleKey(title)) ?? 0;
+    seen.set(titleKey(title), nth + 1);
+    return [id, { title, nth }];
+  }));
+}
+
+/** A title as its letters and digits: the page's "1 $g$." is the source's "1 g". */
+const titleKey = (title) => String(title ?? '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+/** What ends a worked example on a section page: the next one, a heading, or an item. */
+const EXAMPLE_ENDS = /^(?:\*\*Example\.\*\*|#{1,6} |\{\{<\s*(?:fillin|multiplechoice|textin|selfcheck|sortbins|graphplot|followup)\b)/m;
+
+/**
+ * A worked example as a section page prints it, found by its title
+ * (`**Example.** *Title.* …`): `{ solution, notes }`, the Solution without its
+ * Significance and without any note, and every `*Source note:*` that stands
+ * inside the example or after it before the next heading, item, or example,
+ * as `{ line, text }`. `nth` counts the examples of one title from 0 (3.4 has
+ * two titled "Calculating Final Velocity"). Null where the page has no such
+ * example.
+ */
+export function pageExample(markdown, title, nth = 0) {
+  const page = String(markdown);
+  let before = 0;
+  for (const open of page.matchAll(/^\*\*Example\.\*\* \*((?:[^*\n]|\*\*[^*\n]*\*\*)+)\*/gm)) {
+    if (titleKey(open[1]) !== titleKey(title) || (before += 1) <= nth) continue;
+    const rest = page.slice(open.index + open[0].length);
+    const end = rest.search(EXAMPLE_ENDS);
+    const body = end === -1 ? rest : rest.slice(0, end);
+    const notes = [...body.matchAll(/^\*Source note[\s\S]*?(?=\n[ \t]*\n|(?![\s\S]))/gm)]
+      .map((note) => ({ line: page.slice(0, open.index + open[0].length + note.index).split('\n').length, text: note[0].replace(/\s+/g, ' ').trim() }));
+    // (A figure's caption and description are no part of the Solution's print.)
+    const said = bodyOf(body.replace(/\{\{<\s*(mediafigure|apfigure)\b[\s\S]*?\{\{<\s*\/\1\s*>\}\}/g, ' ')).replace(/^\*Source note[\s\S]*?(?=\n[ \t]*\n|(?![\s\S]))/gm, ' ');
+    const from = /^\*\*Solution\b[^*]*\*\*/m.exec(said) ?? /^\*\*Strategy\b[^*]*\*\*/m.exec(said);
+    const worked = from ? said.slice(from.index + from[0].length) : said;
+    return { solution: worked.split(/^\*\*Significance\b/m)[0].trim(), notes };
+  }
+  return null;
+}
+
+/** A page's Solution as the judges' `measured` reads a module's (../lib/keyed-units.mjs): the same TeX without its dress. */
+export const pageMeasured = (text) => alignmentsApart(String(text).replace(/\$\$([^$]*)\$\$/g, '$$$1$$ ; ').replace(/\n[ \t]*\n/g, ' ; '))
+  .replace(/;\s*(?=\\approx)/g, ' ')
+  .replace(/\\(?:mathbf|boldsymbol|mathrm)\s*\{([^{}]*)\}/g, '$1').replace(/\\(?:left|right)(?![a-zA-Z])/g, '')
+  .replace(/\\[ ,;:!]/g, ' ').replace(/\{,\}/g, '').replace(/\^\\circ/g, '^{\\circ}').replace(/([_^])\s*([\w])/g, '$1{$2}').replace(/\s+/g, ' ');
+
+/** Two numerals of one value printed to one place: the same figures, not only the same number. */
+const samePrint = (a, b) => sameNumeral(a, b) && a.exponent === b.exponent;
+
+/**
+ * A Physics fill-in the CNXML confirmed, held to the section page that prints
+ * the same worked example. A page may have corrected it, and then the source's
+ * print is the wrong key, which the CNXML alone confirms. A number and a
+ * vector must stand in the page's Solution (in the asked part of a lettered
+ * one) at the key's figures; an expression goes through the grader, as against
+ * the module. Returns `{ failure }`, `{ named }` (what could not be compared),
+ * or `{}`, and `notes`, the example's Source notes.
+ */
+export function heldToPage(item, unit, { title, nth = 0 } = {}, sectionPage, file = '') {
+  if (!sectionPage) return { named: 'NOT held to the section page, which is not on disk', notes: [] };
+  const example = pageExample(sectionPage, title, nth);
+  if (!example) return { named: `NOT held to the section page, which prints no worked example titled ${JSON.stringify(title)}`, notes: [] };
+  const { notes } = example;
+  const solution = legCut(closingCase(partAnswer(example.solution, unit.label), item.question), unit.leg);
+  const differs = { failure: `keys ${JSON.stringify(item.answer)}, as the source prints it, and the Solution of ${JSON.stringify(title)} on the section page does not print it — where the page corrected its worked example the source's print is the wrong key; choose another example`, notes };
+  const key = keyNumeral(item.answer);
+  if (key) {
+    const printed = [...printedNumerals(numeralText(solution)), ...measuredQuantities(pageMeasured(solution)).filter((entry) => entry.kind === 'number').map((entry) => entry.numeral)];
+    return printed.some((numeral) => samePrint(numeral, key)) ? { notes } : differs;
+  }
+  const listed = keyMembers(item.answer);
+  const members = listed?.members.map((member) => keyNumeral(member));
+  if (listed?.kind === 'vector' && members.every(Boolean)) {
+    const vectors = measuredQuantities(pageMeasured(solution)).filter((entry) => entry.kind === 'vector');
+    const same = (vector) => members.every((member, at) => {
+      const printed = vectorComponent(vector, at);
+      return printed ? samePrint(printed, member) || (printed.exact && sameNumeral(printed, member)) || (member.mantissa === 0n && printed.mantissa === 0n) : member.mantissa === 0n;
+    }) && (members.length > 2 || (vectorComponent(vector, 2)?.mantissa ?? 0n) === 0n);
+    return vectors.some(same) ? { notes } : differs;
+  }
+  const verdict = judgeMeasuredFillin(item, { ...unit, answer: solution, measured: pageMeasured(solution) }, { id: unit.id }, file);
+  if (verdict.status === 'confirmed') return { notes };
+  return verdict.uncompared ? { named: 'NOT compared with the section page: its Solution prints no expression the gate can read against the key', notes } : differs;
+}
 
 /**
  * `sources` for one page. `moduleOf(section)` returns the module's CNXML for
@@ -755,17 +1044,20 @@ const bodyOf = (markdown) => String(markdown).replace(/\{\{<[\s\S]*?>\}\}/g, ' '
  * can never give two answers to one question.
  * A Physics key the gate could not compare with the Solution, or could not
  * pin to one of several numbers it prints, is `named`, never counted silently
- * (verify-source-keys `judgeMeasuredFillin`; December 23, 2026). `file` is
+ * (verify-source-keys `judgeMeasuredFillin`; December 23, 2026). A Physics key
+ * the module confirms is then held to the section page (`heldToPage`), which
+ * `pageOf` gives; without a `pageOf` it is held to the module alone. `file` is
  * the page's path, for the book's grader.
  * @returns {{ confirmed: number, failures: { line: number, detail: string }[], named?: { line: number, detail: string }[] }}
  */
-export function checkSources(markdown, moduleOf, { elements = null, pageOf = () => null, file = '' } = {}) {
+export function checkSources(markdown, moduleOf, { elements = null, pageOf = null, file = '' } = {}) {
   const sectionOf = sectionAtLine(markdown);
   const read = new Map();
   const unitsOf = (section) => {
     if (!read.has(section)) {
       const xml = moduleOf(section);
-      read.set(section, xml ? { units: workedExampleUnits(withListedParts(xml)), aliases: moduleAliases(xml) } : null);
+      const document = xml ? withListedParts(xml) : null;
+      read.set(section, xml ? { units: workedExampleUnits(document), aliases: moduleAliases(xml), titles: exampleTitles(document) } : null);
     }
     return read.get(section);
   };
@@ -859,11 +1151,16 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = () 
       failures.push({ line: item.line, detail: notAnExample });
       continue;
     }
+    const otherLeg = held?.leg ? otherLegNamed(held, found, item.question) : null;
+    if (otherLeg) {
+      failures.push({ line: item.line, detail: `${what}: its stem prints the data the Solution of worked example ${found.id} works under ${JSON.stringify(held.leg)}, and its closing names ${otherLeg}, another's — name the quantity the stem gives the data of, or no symbol` });
+      continue;
+    }
     if (verdict.uncompared) { named.push({ line: item.line, detail: `NOT compared: ${verdict.detail}` }); continue; }
     if (verdict.several) named.push({ line: item.line, detail: `read it: ${verdict.several}` });
     if (verdict.status === 'data-differs') {
       const key = keyNumeral(item.answer);
-      const sectionPage = pageOf(section);
+      const sectionPage = pageOf?.(section);
       const printed = sectionPage ? printedNumerals(numeralText(bodyOf(sectionPage))) : [];
       if (!printed.some((numeral) => sameNumeral(numeral, key) && numeral.exponent === key.exponent)) {
         failures.push({ line: item.line, detail: `${what} keys ${JSON.stringify(item.answer)} where the source's Solution of worked example ${verdict.exercise.id} prints ${verdict.sourcePrint}, and the body of Section ${section}'s page does not print ${item.answer} — a check item keys what the section's own worked example prints, recomputed from this book's periodic table` });
@@ -904,6 +1201,13 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = () 
         ? `${what} keys ${JSON.stringify(item.answer)}, which is not the value the Solution of worked example ${unit?.id ?? verdict.exercise.id} gives the case its stem names; it gives ${cases.map((numeral) => numeral.printed).join(' or ')}`
         : `${what}: its "Answer for …" sentence names no case the Solution of worked example ${unit?.id ?? verdict.exercise.id} names — name the case in the Solution's own word or formula ("Answer for the aldehyde, CH₂O.")` });
       continue;
+    }
+    if (held?.measured !== undefined && pageOf) {
+      const title = source.titles.get(held.group ?? held.id);
+      const { failure, named: unread, notes } = heldToPage(item, held, title, pageOf(section), file);
+      for (const note of notes) named.push({ line: item.line, detail: `read it: a Source note stands with this item's worked example on Section ${section}'s page (line ${note.line}): ${JSON.stringify(note.text.slice(0, 200))}` });
+      if (failure) { failures.push({ line: item.line, detail: `${what} ${failure}` }); continue; }
+      if (unread) named.push({ line: item.line, detail: `${unread}: ${what}` });
     }
     confirmed += 1;
   }
@@ -976,9 +1280,16 @@ function main() {
     process.exit(missing.length || unused.length ? 1 : 0);
   }
   if (command === 'leaks') {
-    const leaks = findLeaks(readFileSync(positional[0], 'utf8'));
+    const leaks = findLeaks(readFileSync(positional[0], 'utf8'), { file: positional[0] });
     for (const leak of leaks) console.log(`  key "${leak.key}" (line ${leak.keyLine}) printed as "${leak.as}" in the ${leak.part} at line ${leak.printedLine}`);
+    const sets = sharedOptionSets(readFileSync(positional[0], 'utf8'), bookPages(positional[0]));
+    for (const { line, asked } of sets) {
+      const [first] = asked;
+      const places = [...Map.groupBy(asked, (item) => item.file)].map(([file, items]) => `${file}:${items.map((item) => item.line).join(',')}`);
+      console.log(`  options at line ${line} are ${first.same ? 'the whole set' : `${first.shared} of the ${first.of}`} of ${asked.length} multiple choice item(s) the book already asks: ${places.join('; ')}`);
+    }
     console.log(`${leaks.length} candidate leak(s) — read each; this is not a verdict`);
+    if (sets.length) console.log(`${sets.length} item(s) with the option set of a section or Chapter Review item — read each beside the page's`);
   }
   if (command === 'examples') {
     const [bookDir, range] = positional;

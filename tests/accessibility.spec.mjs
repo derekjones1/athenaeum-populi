@@ -100,6 +100,12 @@ const REPRESENTATIVE_PAGES = [
     path: '/physical-sciences/physics-1/appendices/f-chemistry/',
   },
   {
+    // Physics 1's first check: vector and function-of-time fill-ins under
+    // one typing line, measured numbers, and no hints or figures.
+    name: 'physics block 1 knowledge check (chapters 01–04)',
+    path: '/physical-sciences/physics-1/knowledge-check-01-04/',
+  },
+  {
     // A check with measured fill-ins, typed formulas, and no hints; the
     // periodic-table control sits on its rail as on a section page.
     name: 'chemistry block 1 knowledge check (chapters 01–03)',

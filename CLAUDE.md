@@ -43,7 +43,11 @@ To author a Physics 1 chapter ("author chapter N of Physics 1"), follow
 `docs/briefs/physics/run.md` the same way: the briefs beside it, the prep
 tool `tools/source/physics-prep.py`, the values reading before the run
 facts, the masked page handed to each checker, and every reading and ruling
-before the blind solve.
+before the blind solve. A chapter that closes a block is followed by that
+block's Knowledge Check ("author the Knowledge Check for chapters X–Y of
+Physics 1"): `docs/briefs/physics/kc-run.md` and the prompts in
+`kc-prompts/` beside it, under `docs/knowledge-check-playbook-chemistry.md`
+as `docs/subjects/physics.md`, "Knowledge Checks", amends it.
 
 To author a Calculus chapter ("author chapter N of Calculus Volume V"),
 follow `docs/briefs/calculus/run.md`: the briefs beside it, the book's rules

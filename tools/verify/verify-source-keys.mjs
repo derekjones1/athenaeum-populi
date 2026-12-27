@@ -124,7 +124,7 @@ import { acceptedKeys, checkAnswer } from '../../assets/js/lib/math/check-answer
 import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
 import {
-  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, letterUnits, listedLetters, sortedLetters, timesAsked, unitOfAsked, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, answerDrawings, askedMeasures, atMoment, bracketedVector, closingMeasure, equationsSet, exactValues, extremeClause, trigNames, letteredAnswer, listedReplies, listedReply, leadingUnit, printsEveryQuestion, timesNamed, answerDimensions, dimensionOf, prefixOf, printsExpression, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked, withoutClosing,
+  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, letterUnits, listedLetters, sortedLetters, timesAsked, unitOfAsked, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, answerDrawings, askedMeasures, COMPONENT_LABEL, WHOLE_SIZE_ASK, atMoment, bracketedVector, closingMeasure, equationsSet, exactValues, extremeClause, trigNames, letteredAnswer, listedReplies, listedReply, leadingUnit, printsEveryQuestion, timesNamed, answerDimensions, dimensionOf, prefixOf, printsExpression, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked, withoutClosing,
 } from '../lib/keyed-units.mjs';
 
 /** A page question must share this much of a source problem's vocabulary to
@@ -8088,6 +8088,9 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
   }
 
   const key = keyNumeral(item.answer);
+  // The size the Solution prints beside its vector ("= 2.0 î + 0 ĵ + 9.0 k̂
+  // μm … = 9.2 μm", 4.1's Brownian motion) is no vector.
+  if (key && key.mantissa !== 0n && /\bas a vector\b/i.test(closing)) return differs(`${keys}, a number, under a closing that asks a vector, and ${answers}`);
   // The one value a source leaves as a multiple of π or a radical ("5 π m",
   // Chapter 2's printed 79(b)), keyed as a measured number: its value at the
   // figures the key declares, in the unit the closing names.
@@ -8106,7 +8109,9 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
     if (!expressions.length) return uncompared('it prints no expression the gate can read');
     // A closing that names one symbol holds the item to that symbol's equation.
     const named = expressions.filter((entry) => namesSymbol(closing, entry.label));
-    const own = named.length ? named : expressions;
+    // (An exact magnitude is none of the components printed with it: C_z = 7/3 beside C = √(23/3), 2.3.)
+    const whole = !named.length && WHOLE_SIZE_ASK.test(closing) ? expressions.filter((entry) => !COMPONENT_LABEL.test(entry.label ?? '')) : [];
+    const own = named.length ? named : whole.length ? whole : expressions;
     const options = { mode: item.mode, ...graderOptionsFor(file) };
     // (The unit printed after a function, "−6t m/s", is the closing's, not a factor: 3.2.)
     // (Unit vectors with functions for coefficients are read as the brackets the key is in: `bracketedVector`.)

@@ -261,10 +261,10 @@ multiple choice when needed."
    | 4 | 12–14 | 18 | static equilibrium, gravitation, and fluids |
    | 5 | 15–17 | 20 | oscillations, waves, and sound |
 
-   The quota in `BOOK_RULES` is Chemistry's (two or three items per
-   section, one auto-graded, fill-ins allowed) until block 1 is authored,
-   when the per-section quota, and whether the Additional and Challenge
-   Problems feed the checks, are set.
+   The quota is Chemistry's — two or three items per section, one
+   auto-graded, fill-ins allowed — and the Additional and Challenge
+   Problems do not feed the checks (decided December 26, 2026, Derek;
+   "Knowledge Checks").
 8. **The pilot is Sections 2.1 and 2.2** (Scalars and Vectors; Coordinate
    Systems and Components of a Vector): the first sections with what is new
    in this book — vector notation in the prose, 22 figures of vectors, the
@@ -975,6 +975,71 @@ the answer can be typed (decided December 24, 2026, Derek).
   Appendices outside every unit (`layouts/_partials/sidebar-unit-of.html`; a
   browser test holds it).
 
+## Knowledge Checks
+
+**Decided December 26, 2026 (Derek)**, each as recommended: the checks are
+Chemistry's. `docs/knowledge-check-playbook-chemistry.md` binds — placement,
+"Content rules", "Source and answer audit", Verify — read with "physics" for
+"chemistry" and with what follows; a run follows
+`docs/briefs/physics/kc-run.md`.
+
+- **The items.** A calculation item re-asks a worked example's own question
+  and keys what its Solution prints on the section page; every other item is
+  written from the module text. **The Additional and Challenge Problems do
+  not feed a check**: each is an item of its Chapter Review page, and the
+  duplicate-stem lint refuses it.
+- **The quota** is two or three items per section, one of them auto-graded,
+  fill-ins allowed (`BOOK_RULES`); a thin section stands at two.
+- **The pages.** `knowledge-check-XX-YY.md` beside the chapter folders, titled
+  `Knowledge Check: Chapters 1–4`, one `## Chapter N: Title` per chapter and
+  one `### N.M Title` per section. **A Chapter Review page has no group**; it
+  is read for echoes like any page of the block.
+
+| Block | Chapters | Sections | Items | File |
+|---|---|---|---|---|
+| 1 | 1–4 | 22 | 44–66 (60, authored December 26, 2026) | `knowledge-check-01-04.md` |
+| 2 | 5–8 | 20 | 40–60 | `knowledge-check-05-08.md` |
+| 3 | 9–11 | 19 | 38–57 | `knowledge-check-09-11.md` |
+| 4 | 12–14 | 18 | 36–54 | `knowledge-check-12-14.md` |
+| 5 | 15–17 | 20 | 40–60 | `knowledge-check-15-17.md` |
+
+**A usable example**, where this book differs from Chemistry's test:
+
+- **Its data are in its question's words.** A check has no figure: an example
+  that takes a length, an angle, or a direction from a drawing is not used. A
+  pointer to a figure that gives the question nothing it lacks is dropped.
+  **An answer the example measures on a drawing** with a ruler and a
+  protractor (Section 2.1's construction of the resultant) is not used
+  either: its key is a reading, not a result of its data.
+- **It needs no table and no constant its question does not print**: a factor
+  of Appendix B, a constant of Appendix C, a datum of Appendix D, a value the
+  section's own table gives. A metric prefix and the definitions of the minute
+  and the hour are known. No stem gains a number, **but for $g$**: an example
+  whose answer needs $g$ and whose question prints no value takes `Use $g$ =
+  9.80 m/s².` ("The value of $g$") and is used only where 9.80 gives the
+  answer the section page prints.
+- **Its printed answer has the figures its data give** ("The figures of a
+  measured key", (a) to (e)), and the item keys it as printed under that
+  count. An answer printed at other figures is not re-keyed on a check: the
+  example is not used.
+- **Its answer is one of the rows of "Answer shapes"**, with that row's
+  closing, and a lettered example gives one part. An estimate whose inputs are
+  the solver's own choices (Section 1.5's) is not a calculation item.
+- **The page corrected nothing in the part asked**, and no item of the block
+  — a Check Your Understanding, a Practice item, a Chapter Review problem —
+  asks the same data for the same answer, or keys a number the stem prints.
+- **A written item** follows `chemistry.md`, "Added items", and "The practice
+  floor and fillers" above; a `selfcheck` carries its rubric.
+
+**The page.** The head's callout says which chapters the check covers, that
+its calculation questions re-ask worked examples of those chapters, that the
+others are written from the chapters' text, and that there are no hints. The
+line on how to type a vector stands once, directly above the first vector
+item (lint), and the page has no figure (lint). The
+footer is the section page's form and prints no key; it carries neither
+clause on figures, since every key is the print. No check item needs an
+appendix, so the page links none.
+
 ## The gates
 
 Every tool, lint, and browser test that was scoped to a book by its path
@@ -1173,10 +1238,6 @@ the rest of its module.
 |---|---|
 | Units the source gates do not read: `d` for day, `mol`, the light-nanosecond, s/beat, mpg, "in.", "million km" | at the values reading of the chapter that prints each |
 | No gate reads body text or key terms against the source, so a corrected body sentence rests on its Source note and its erratum alone | no date; the fix-check reader and the errata verifier read each one |
-| The Knowledge Check quota, and whether the Additional and Challenge Problems feed the checks ("Decided", 7) | when block 1 is authored |
-| The footer reading of Chapters 1 to 4: every footer read whole for a key said in other words, a stated multiple-choice key or its distractor list, a figure file name that holds a key, a false place, and a count that is not the page's — what the lint cannot see and the three life-sciences books' second readers found (`docs/re-review/brief-footer-keys-reader.md`; `--choices` of `tools/lint/footer-text-key-report.mjs`). Derek, December 24, 2026: the life-sciences books first, the physics part when the first block is done; Chapter 3's footers are in it, unread | when block 1 is authored, before its Knowledge Check (`run.md`, step 11) |
-| Three closings of Section 2.1 that say "Enter the angle in degrees, …" under a stem that names no angle (measured west of north, south of east, north of east): each closes with what the angle is of | at the next edit of that page |
-| "(Time is in seconds.)" in the stems of Section 4.2's Problems 29 (a) and (b), to be moved to the end of the closing as the `function-of-time` row has it | at the next edit of that page |
 | A ruling on Section 9.6's example, which says "From Appendix D" and uses 3.82 × 10⁸ m for the Moon's distance; Appendix D gives 0.384 million km (erratum 5447) | at Chapter 9's values reading |
 | The coefficients of a wave function; and an unfinished sum of two waves, which grades `correct` against the product key (16.5's Problem 101, 16.6's Problem 107, the chapter's Challenge Problem 147), with no form token that asks for the product | at Chapter 16's values reading |
 | The axe list in `tests/accessibility.spec.mjs` | with each Knowledge Check, and Section 2.4's route for the titled boxes; a Chapter Review page joins it by itself |
@@ -1276,7 +1337,8 @@ each left for Derek with its recommendation (process bookkeeping in those
 books' footers; corrections with no Source note; self-check answers and sort
 items a footer names), are in `docs/history/anatomy-physiology.md`,
 `docs/history/biology.md`, and `docs/history/microbiology.md`. The physics
-part — the footer reading of Chapters 1 to 4 — is in "Owed, and when".
+part — the footer reading of Chapters 1 to 4 — was done on December 26, 2026
+(`docs/history/physics.md`).
 
 The ten questions of the runs that finished Chapter 2 and authored Chapter 1
 were decided on December 24, 2026, each as recommended.

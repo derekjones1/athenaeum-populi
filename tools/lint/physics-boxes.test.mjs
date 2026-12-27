@@ -172,6 +172,18 @@ test('the footer names the added sentence where an item carries it, and only the
   assert.deepEqual(hits(fillin(`${WEIGH} Use $g$ = 9.8 m/s². ${ENTER}`), CHEMISTRY), [], 'a Physics rule');
 });
 
+test('a Knowledge Check is held to the sentence and to its footer clause, both ways, through the whole lint', () => {
+  const check = (stem, foot) => `---\ntitle: "Knowledge Check: Chapters 1–4"\n---\n\n## Chapter 3: Motion Along a Straight Line\n\n### 3.5 Free Fall\n\n${fillin(stem).replace(/ hint="[^"]*"/, '')}${foot}`;
+  const said = (stem, foot, file = KC) => lintLeaks(check(stem, foot), file).errors.filter((error) => /value of g/.test(error));
+  const given = `${WEIGH} ${GRAVITY_SENTENCE} ${ENTER}`;
+  assert.deepEqual(said(given, NAMED), []);
+  assert.deepEqual(said(`${WEIGH} ${ENTER}`, footer('none')), []);
+  one(said(`A 5.00-kg block falls at 9.8 m/s². What is its weight? ${GRAVITY_SENTENCE} ${ENTER}`, NAMED), /prints its own value of g/, 'beside the stem\'s own');
+  one(said(`${WEIGH} Use $g$ = 9.8 m/s². ${ENTER}`, footer('none')), /in another form/, 'another form');
+  one(said(given, footer('none')), /the footer does not say so/, 'the sentence with no clause');
+  one(said(`${WEIGH} ${ENTER}`, NAMED), /no item carries/, 'the clause with no sentence');
+});
+
 test('a sound Physics page that gives g reports nothing through the whole lint', () => {
   const specimen = readFileSync(fileURLToPath(new URL('../fixtures/physics-specimen.md', import.meta.url)), 'utf8');
   const page = 'content/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors.md';

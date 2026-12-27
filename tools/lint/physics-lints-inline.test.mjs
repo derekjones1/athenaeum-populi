@@ -219,10 +219,22 @@ test('the rules of lints.mjs: a named picture, the footer\'s kinds, and a check\
   assert.equal(hits(hugo(say, PAGE), /lists what to say/).length, 0, 'a section page is not a check');
 });
 
-test('Physics 1 has the default practice floor and Chemistry\'s Knowledge Check quota', () => {
+test('a Physics or Chemistry Knowledge Check has no figure', () => {
+  const found = (body, file) => hits(hugo(body, file), /a check has no figure: an example that needs its drawing is not used/).length;
+  const FIGURES = ['{{< mediafigure src="physics-1/x" kind="diagram" alt="A block." >}}\nA block.\n{{< /mediafigure >}}',
+    '{{< apfigure src="x" alt="A block." >}}\nA block.\n{{< /apfigure >}}', '![A block.](/images/block.png)', '<img src="/images/block.png" alt="A block.">'];
+  for (const figure of FIGURES) {
+    for (const check of [CHECK, 'content/physical-sciences/chemistry/knowledge-check-09-11.md']) assert.equal(found(`### 2.1 Vectors\n\n${figure}`, check), 1, `${check}: ${figure}`);
+    assert.equal(found(figure, PAGE), 0, 'a section page has its figures');
+    assert.equal(found(figure, 'content/math/precalculus/knowledge-check-01-06.md'), 0, 'the math checks have theirs');
+  }
+  assert.equal(found(`<!-- ${FIGURES[0]} -->`, CHECK), 0, 'a comment prints none');
+});
+
+test('Physics 1 has the default practice floor and its own Knowledge Check quota: two or three per section, one auto-graded, fill-ins allowed', () => {
   const rules = bookRulesFor('physical-sciences/physics-1');
   assert.deepEqual(rules.practice, BOOK_RULES.default.practice);
-  assert.deepEqual(rules.knowledgeCheck, BOOK_RULES['physical-sciences/chemistry'].knowledgeCheck);
+  assert.deepEqual(rules.knowledgeCheck, { perSection: { min: 2, max: 3 }, autoGraded: 1, fillins: true });
   const one = `## Chapter 2\n\n### 2.1 Scalars and Vectors\n\n${mc({ question: 'Which way?', answer: 'north' })}`;
   assert.equal(hits(hugo(one, CHECK), /quota is 2 to 3 per section/).length, 1);
 });

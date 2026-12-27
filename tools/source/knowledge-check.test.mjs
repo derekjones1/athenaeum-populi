@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { assemble, bookSections, chapterBlocks, checkSources, findLeaks, plannedWeights, printedOrderings, proseConfigurations, proseQuantumSets, provenanceResults, solutionPrints, withListedParts } from './knowledge-check.mjs';
+import { assemble, bookSections, chapterBlocks, checkSources, closingCase, exampleTitles, findLeaks, heldToPage, pageExample, plannedWeights, printedOrderings, restatedLeg, proseConfigurations, proseQuantumSets, provenanceResults, sharedOptionSets, solutionPrints, withListedParts } from './knowledge-check.mjs';
 import { workedExampleUnits, workedExamples } from '../lib/keyed-units.mjs';
 import { loadElements } from '../lib/elements.mjs';
 
@@ -127,6 +127,28 @@ test('leaks report a key printed by another item, through the plural fold, but n
   ].join('\n\n');
   const leaks = findLeaks(page);
   assert.deepEqual(leaks.map((l) => [l.key, l.as, l.part, l.printedLine]), [['dermatophyte', 'dermatophytes', 'stem', 3]]);
+});
+
+test('leaks name a multiple choice that offers the option set of one a section or Chapter Review page asks', () => {
+  const choice = (...options) => `{{< multiplechoice question="Which?" answer="${options[0]}" >}}\n${options.join('\n')}\n{{< /multiplechoice >}}\n`;
+  const pages = [
+    { file: 'a.md', markdown: `Text.\n\n${choice('scalar component', 'unit vector', 'component form', 'vector component')}` },
+    { file: 'b.md', markdown: `${choice('Yes', 'No')}\n${choice('up', 'down')}\n${choice('$-\\hat{\\mathbf{i}}$', '$\\hat{\\mathbf{j}}$')}` },
+  ];
+  const read = (...options) => sharedOptionSets(`Head.\n\n${choice(...options)}`, pages).flatMap(({ line, asked }) => asked.map((item) => [line, item.file, item.line, item.shared, item.of, item.same]));
+  assert.deepEqual(read('Unit vector', 'vector component', 'scalar component', 'component form'), [[3, 'a.md', 3, 4, 4, true]], 'the set in another order and case');
+  assert.deepEqual(read('unit vector', 'vector component', 'scalar component', 'position vector'), [[3, 'a.md', 3, 3, 4, false]], 'all but one');
+  assert.deepEqual(read('unit vector', 'vector component', 'position vector', 'null vector'), [], 'two of four');
+  assert.deepEqual(read('Yes', 'No'), []);
+  assert.deepEqual(read('True', 'False'), []);
+  assert.deepEqual(read('down', 'up').length, 1, 'a pair, whole');
+  assert.deepEqual(read('up', 'left', 'right'), [], 'one of a pair is no set');
+  assert.deepEqual(read('$\\hat{\\mathbf{i}}$', '$\\hat{\\mathbf{j}}$'), [], 'a sign is part of an option');
+  // Through the command: the pages of the book the path names, and never a failure.
+  const page = path.join(ROOT, 'content/physical-sciences/chemistry/knowledge-check-12-15.md');
+  const run = spawnSync(process.execPath, [SCRIPT, 'leaks', page], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  assert.match(run.stdout, /options at line \d+ are 4 of the 5 of 1 multiple choice item\(s\) the book already asks: content\/physical-sciences\/chemistry\/12-kinetics\/02-[\w-]+\.md:\d+\n/);
 });
 
 test('leaks read a fill-in: its key as a number another item prints, however it is written', () => {
@@ -593,4 +615,196 @@ test('sources confirm the value an equation ends on, and not the time its words 
   () => physicsModule('m58283'), { file: 'content/physical-sciences/physics-1/knowledge-check-01-04.md' });
   assert.deepEqual(one('9.0'), { confirmed: 1, failures: [] });
   for (const wrong of ['2.0', '8.0']) assert.equal(one(wrong).failures.length, 1, wrong);
+});
+
+/* ---- a Physics check (December 26, 2026, before Knowledge Check block 1) ---- */
+
+const PHYSICS_CHECK = 'content/physical-sciences/physics-1/knowledge-check-01-04.md';
+
+test('leaks read a Physics vector key: another stem or option that prints every nonzero component, signs aside', () => {
+  const vector = '{{< fillin question="Find the displacement. Enter it as a vector." answer="\\langle -4.0,2.9,0\\rangle" answerForm="sig-figs:2 last-digit:0" >}}';
+  const leaks = (other, file = PHYSICS_CHECK) => findLeaks([vector, other].join('\n\n'), { file }).map((leak) => [leak.key, leak.printedLine, leak.part]);
+  const stem = (text) => `{{< fillin question="${text}" answer="7" answerForm="whole-number" >}}`;
+  const KEY = '\\langle -4.0,2.9,0\\rangle';
+  assert.deepEqual(leaks(stem('A pointer has $\\vec{\\mathbf{D}} = (-4.0\\hat{\\mathbf{i}} + 2.9\\hat{\\mathbf{j}})$ cm. How far does it move?')), [[KEY, 3, 'stem']]);
+  assert.deepEqual(leaks(stem('It moves 4.0 cm to the left and 2.90 cm up. How far is that?')), [[KEY, 3, 'stem']], 'the sign in words, and other figures');
+  assert.deepEqual(leaks(stem('It moves 4.0 cm to the left. How far is that?')), [], 'one component of two');
+  const choice = (...options) => `{{< multiplechoice question="Which?" answer="${options[0]}" >}}\n${options.join('\n')}\n{{< /multiplechoice >}}`;
+  assert.deepEqual(leaks(choice('4.0 cm left and 2.9 cm up', '1 cm down')), [[KEY, 3, 'option']]);
+  assert.deepEqual(leaks(choice('4.0 cm left', '2.9 cm up')), [], 'two options print it between them');
+  assert.deepEqual(leaks(stem('It moves 4.0 cm left and 2.9 cm up. How far?'), 'content/math/calculus-volume-3/knowledge-check-01-04.md'), [], 'a Physics reading');
+});
+
+test('leaks read a Physics function or symbolic key: another stem that prints it, however it is spaced, braced, or given units', () => {
+  const pair = (key, text, file = PHYSICS_CHECK) => findLeaks([
+    `{{< fillin question="Find it." answer="${key}" >}}`, `{{< fillin question="${text}" answer="7" answerForm="whole-number" >}}`].join('\n\n'), { file })
+    .filter((leak) => leak.keyLine === 1).map((leak) => leak.part);
+  assert.deepEqual(pair('3.0+1.5t^2', 'A car has $v(t) = 3.0 + 1.5\\,t^{2}$. How fast is it?'), ['stem']);
+  assert.deepEqual(pair('3.0+1.5t^2', 'A car has $v(t) = 3.0\\ \\text{m/s} + (1.5\\ \\text{m/s}^3)t^2$. How fast is it?'), ['stem'], 'with its units');
+  assert.deepEqual(pair('\\langle 8.0t,0,6.0t^2\\rangle', 'It has $\\vec{\\mathbf{v}}(t) = 8.0t\\hat{\\mathbf{i}} + 6.0t^2\\hat{\\mathbf{k}}$. How fast is it?'), ['stem'], 'a vector of functions');
+  assert.deepEqual(pair('v_\\text{f}-v_0', 'The change is $v_{\\text{f}} - v_{0}$. What is it for a car?'), ['stem'], 'a subscript in words is kept');
+  assert.deepEqual(pair('1.5t^2', 'A car has $x(t) = 11.5t^2$. How far?'), [], 'the end of a longer number');
+  assert.deepEqual(pair('1.5t', 'A car has $x(t) = 1.5t^2$. How far?'), [], 'a power left out');
+  assert.deepEqual(pair('v_0', 'The speed is $v_0$. How far?'), [], 'one symbol is in every stem');
+  assert.deepEqual(pair('25', 'It takes 25 s. How far?'), [], 'a plain number of two figures stays the reader\'s');
+  assert.deepEqual(pair('3.0+1.5t^2', 'A car has $v(t) = 3.0 + 1.5t^2$. How fast?', 'content/math/calculus-volume-1/knowledge-check-01-03.md'), [], 'a Physics reading');
+});
+
+const WALK = `<document xmlns="http://cnx.rice.edu/cnxml" xmlns:m="http://www.w3.org/1998/Math/MathML"><content><section id="s"><title>Vectors</title>
+<example id="ex1"><para><title>A Walk</title>A hiker walks 3.00 km east and then 4.00 km north. Find the length of the displacement.</para>
+<para><title>Strategy</title>We use the theorem of Pythagoras here.</para>
+<para><title>Solution</title>The length is <m:math><m:mi>D</m:mi><m:mo>=</m:mo><m:mn>5.00</m:mn><m:mtext>km</m:mtext></m:math>.</para>
+<para><title>Significance</title>A drive would be 7.00 km.</para></example></section>
+<section class="review-problems"><title>Problems</title></section></content></document>`;
+const walkPage = (solution, { title = 'A Walk', after = '' } = {}) => `---\ntitle: "x"\n---\n\nThe length is 5.00 km.\n\n**Example.** *${title}.* A hiker walks 3.00 km east.\n\n**Strategy.** Think.\n\n**Solution.** ${solution}\n\n**Significance.** Not 5.00 km by road.\n\n${after}## Next\n\n*Source note:* another example's, 5.00 km.\n`;
+
+test('sources hold a Physics key to the section page: an example the page corrected is refused at the source\'s print, and its note is named', () => {
+  const page = '### 2.1 Vectors\n\n{{< fillin question="A hiker walks 3.00 km east and then 4.00 km north. Find the length of the displacement. Enter the length in kilometers." answer="5.00" answerForm="sig-figs:3 last-digit:0" >}}\n';
+  const sources = (section) => checkSources(page, () => WALK, { file: PHYSICS_CHECK, pageOf: () => section });
+  assert.deepEqual(sources(walkPage('The length is\n\n$$D = 5.00\\ \\text{km}$$')), { confirmed: 1, failures: [] });
+  // The page's print is the corrected one: the 5.00 in the body, in the Significance, and in the note confirm nothing.
+  const NOTE = '*Source note:* the source prints 5.00 km for this length.\n\n';
+  const corrected = sources(walkPage('The length is\n\n$$D = 5.01\\ \\text{km}$$', { after: NOTE }));
+  assert.equal(corrected.confirmed, 0);
+  assert.match(corrected.failures[0].detail, /keys "5\.00", as the source prints it, and the Solution of "A Walk" on the section page does not print it/);
+  assert.match(corrected.named[0].detail, /read it: a Source note stands with this item's worked example on Section 2\.1's page \(line \d+\): "\*Source note:\* the source prints 5\.00 km/);
+  assert.equal(sources(walkPage('$$D = 5.0\\ \\text{km}$$')).failures.length, 1, 'the same number at other figures');
+  // A note with an example whose value stands is printed, and fails nothing.
+  const noted = sources(walkPage(`$$D = 5.00\\ \\text{km}$$\n\n${NOTE.trim()}`));
+  assert.deepEqual([noted.confirmed, noted.failures.length, noted.named.length], [1, 0, 1]);
+  assert.match(sources(walkPage('$D$ = 5.00 km', { title: 'Another Walk' })).named[0].detail, /NOT held to the section page, which prints no worked example titled "A Walk"/);
+});
+
+test('a key against the page\'s Solution: a vector whole, a function by the grader, a lettered part\'s own value', () => {
+  const held = (answer, solution, unit = {}) => {
+    const { failure, named } = heldToPage({ type: 'fillin', question: 'Find it. Enter it.', answer, form: '' }, { id: 'ex1', label: null, stem: '', answer: '', ...unit }, { title: 'A Walk' }, walkPage(solution), PHYSICS_CHECK);
+    return failure ? 'refused' : named ?? 'held';
+  };
+  const VECTOR = '$$\\begin{aligned} \\vec{\\mathbf{D}} &= D_x\\hat{\\mathbf{i}} + D_y\\hat{\\mathbf{j}} \\\\ &= (-4.0\\hat{\\mathbf{i}} + 2.9\\hat{\\mathbf{j}})\\ \\text{cm} \\end{aligned}$$';
+  assert.equal(held('\\langle -4.0,2.9\\rangle', VECTOR), 'held');
+  for (const wrong of ['\\langle 4.0,2.9\\rangle', '\\langle 2.9,-4.0\\rangle', '\\langle -4.0,2.8\\rangle', '\\langle -4.0,2.9,1.0\\rangle']) assert.equal(held(wrong, VECTOR), 'refused', wrong);
+  const FUNCTION = '(a) $v(t) = \\frac{dx(t)}{dt} = (3.0\\ \\text{m/s}) + (1.5\\ \\text{m/s}^3)t^2$. (b) The speed is 9.5 m/s.';
+  assert.equal(held('3.0+1.5t^2', FUNCTION), 'held');
+  assert.equal(held('3.0+1.6t^2', FUNCTION), 'refused');
+  assert.equal(held('9.5', FUNCTION, { label: 'b' }), 'held');
+  assert.equal(held('9.5', FUNCTION, { label: 'a' }), 'refused', 'a sibling part\'s value');
+});
+
+test('the worked example a page prints: the nth of one title, and no figure\'s caption', () => {
+  const page = '**Example.** *Final Velocity.* One?\n\n**Solution.** It is 10 m/s.\n\n**Example.** *Final Velocity.* Two?\n\n{{< mediafigure src="x" kind="diagram" alt="a" >}}\nAt 99 m/s.\n{{< /mediafigure >}}\n\n**Solution.** It is 145 m/s.\n';
+  assert.equal(pageExample(page, 'Final Velocity').solution, 'It is 10 m/s.');
+  assert.equal(pageExample(page, 'Final velocity', 1).solution, 'It is 145 m/s.');
+  assert.equal(pageExample(page, 'Final Velocity', 2), null);
+});
+
+test('Physics chapters 1–4: every worked example is found on its section page, and two the pages corrected are refused at the source\'s print', { skip: noPhysics }, () => {
+  const { sections } = bookSections(path.join(ROOT, 'content/physical-sciences/physics-1'));
+  const pageOf = (section) => readFileSync(path.join(ROOT, sections.get(section).localPath), 'utf8');
+  let read = 0;
+  for (const [section, { moduleId }] of sections) {
+    if (Number(section.split('.')[0]) > 4) continue;
+    for (const { title, nth } of exampleTitles(withListedParts(physicsModule(moduleId))).values()) {
+      assert.ok(pageExample(pageOf(section), title, nth)?.solution, `${section} ${title}`);
+      read += 1;
+    }
+  }
+  assert.ok(read >= 57, `the examples are read (${read})`);
+  // 2.4's wrench: the source prints 3.53 N·m, the page 3.54. 4.3's shell: 264 m, and the page 265.
+  for (const [section, id, label, source, page] of [['2.4', 'fs-id1167131452799', null, '3.53', '3.54'], ['4.3', 'fs-id1165167708608', 'd', '264', '265']]) {
+    const document = withListedParts(physicsModule(sections.get(section).moduleId));
+    const unit = workedExampleUnits(document).find((candidate) => candidate.group === id && (label === null || candidate.label === label));
+    const held = (answer) => heldToPage({ type: 'fillin', question: 'Find it. Enter it.', answer, form: 'sig-figs:3 last-digit:0' }, unit, exampleTitles(document).get(id), pageOf(section), PHYSICS_CHECK);
+    assert.match(held(source).failure ?? '(held)', /does not print it/, `${section} ${source}`);
+    assert.equal(held(page).failure, undefined, `${section} ${page}`);
+    assert.ok(held(source).notes.some((note) => note.text.includes(source)), `${section}: its Source note is read`);
+  }
+});
+
+/** A fill-in on a scratch Physics check, through the module and the section page as `npm run kc -- sources` reads them: 'confirmed', 'refused', or 'uncompared', with "+" where a line to read is printed (a Source note's aside). */
+const physicsVerdict = (section, question, answer, form = 'sig-figs:2 last-digit:0') => {
+  const { modulePath, localPath } = bookSections(path.join(ROOT, 'content/physical-sciences/physics-1')).sections.get(section);
+  const { confirmed, failures, named = [] } = checkSources(`### ${section} T\n\n{{< fillin question="${question}" answer="${answer}"${form ? ` answerForm="${form}"` : ''} >}}\n`,
+    () => readFileSync(modulePath, 'utf8'), { file: PHYSICS_CHECK, pageOf: () => readFileSync(path.join(ROOT, localPath), 'utf8') });
+  const read = named.some((note) => !/a Source note stands/.test(note.detail)) ? '+' : '';
+  return `${confirmed ? 'confirmed' : failures.length ? 'refused' : 'uncompared'}${failures.length ? '' : read}`;
+};
+
+test('a Solution that opens with a braced system is read past it, and a distance is never one of its components (2.3\'s skier, m58279)', { skip: noPhysics }, () => {
+  const SKIER = 'Starting at a ski lodge, a cross-country skier goes 5.0 km north, then 3.0 km west, and finally 4.0 km southwest before taking a rest. Find their total displacement vector relative to the lodge when they are at the rest point. How far and in what direction must they ski from the rest point to return directly to the lodge?';
+  const distance = (answer) => physicsVerdict('2.3', `${SKIER} Enter the distance in kilometers.`, answer);
+  assert.equal(distance('6.2'), 'confirmed');
+  for (const wrong of ['6.3', '5.8', '2.2', '2.8', '-5.8', '-2.8', '5.0', '3.0', '21']) assert.equal(distance(wrong), 'refused', wrong);
+  const vector = (answer) => physicsVerdict('2.3', `${SKIER} Enter the total displacement $\\vec{\\mathbf{D}}$ as a vector, in kilometers, with the $+x$-axis east and the $+y$-axis north.`, answer);
+  assert.equal(vector('\\langle -5.8,2.2\\rangle'), 'confirmed');
+  for (const wrong of ['\\langle 5.8,-2.2\\rangle', '\\langle 2.2,-5.8\\rangle', '\\langle -2.8,-2.8\\rangle']) assert.equal(vector(wrong), 'refused', wrong);
+  // The source prints 21° and the page 20°: neither is a key.
+  for (const angle of ['21', '20']) assert.equal(physicsVerdict('2.3', `${SKIER} Enter the direction as an angle in degrees, measured south of east.`, angle), 'refused', angle);
+});
+
+test('a brace that opens a system is dropped, and a piecewise function keeps its own', () => {
+  const measured = (rows) => workedExamples(WALK.replace(/<m:math>[\s\S]*?<\/m:math>/, `<m:math><m:mrow><m:mo>{</m:mo><m:mtable>${rows.map((row) => `<m:mtr><m:mtd>${row}</m:mtd></m:mtr>`).join('')}</m:mtable></m:mrow></m:math>`))[0].measured;
+  const equation = (name, value) => `<m:mi>${name}</m:mi><m:mo>=</m:mo><m:mn>${value}</m:mn>`;
+  assert.match(measured([equation('x', '3.0'), equation('y', '4.0')]), /\$x = 3\.0 ; y = 4\.0\$/);
+  assert.match(measured(['<m:mn>3</m:mn><m:mo>,</m:mo><m:mi>t</m:mi><m:mo>&lt;</m:mo><m:mi>T</m:mi>', '<m:mn>4</m:mn>']), /\$\{ 3/);
+});
+
+test('a closing that names one case of a Solution is held to that case (2.2\'s two coins, m58278)', { skip: noPhysics }, () => {
+  const COINS = 'A treasure hunter finds one silver coin at a location 20.0 m away from a dry well in the direction 20° north of east and finds one gold coin at a location 10.0 m away from the well in the direction 20° north of west. What are the polar and rectangular coordinates of these findings with respect to the well?';
+  const ask = (axis, coin, answer, form) => physicsVerdict('2.2', `${COINS} Enter the $${axis}$-coordinate of the ${coin} coin in meters, with the well at the origin and the $+x$-axis east.`, answer, form);
+  assert.equal(ask('x', 'gold', '-9.4'), 'confirmed');
+  assert.equal(ask('y', 'gold', '3.4'), 'confirmed');
+  // The other coordinate, the polar pair, its angle in radians, and the silver coin's four values.
+  for (const wrong of ['9.4', '3.4', '10.0', '2.8', '18.9', '18.8', '6.8', '20.0']) assert.equal(ask('x', 'gold', wrong, `sig-figs:${wrong.replace(/\D/g, '').length} last-digit:0`), 'refused', wrong);
+  for (const wrong of ['-9.4', '6.8', '10.0']) assert.equal(ask('y', 'gold', wrong), 'refused', wrong);
+  assert.equal(ask('x', 'silver', '-9.4'), 'refused');
+  assert.equal(ask('x', 'silver', '18.9', 'sig-figs:3 last-digit:0'), 'refused', 'the page prints 18.8');
+  const two = 'They are found. For the gold coin, x = 1. For the silver coin, x = 2.';
+  assert.equal(closingCase(two, 'Where? Enter the $x$-coordinate of the silver coin.'), 'For the silver coin, x = 2.');
+  for (const none of ['Where? Enter the $x$-coordinate.', 'Where is the gold coin? Enter it.', 'Where? Enter the distance from the gold coin to the silver coin.']) assert.equal(closingCase(two, none), two, none);
+});
+
+test('a stem that prints the data of one leg of a Solution is held to that leg (2.2\'s Trooper, m58278)', { skip: noPhysics }, () => {
+  const LEAD = 'A rescue party for a missing child follows a search dog named Trooper. Trooper wanders a lot and makes many trial sniffs along many different paths. Trooper eventually finds the child and the story has a happy ending, but his displacements on various legs seem to be truly convoluted.';
+  const FIND = 'Find the scalar components of Trooper’s displacement vector and his displacement vector in vector component form for this leg.';
+  const CLOSING = 'Enter the displacement as a vector, in meters, with the $x$-axis to the east and the $y$-axis to the north.';
+  const ask = (data, answer, closing = CLOSING) => physicsVerdict('2.2', `${LEAD} ${data} ${FIND} ${closing}`, answer, `sig-figs:${answer.includes('.4') || answer.includes('300') ? 4 : 3} last-digit:0`);
+  const LEGS = [
+    ['On one of the legs he walks 200.0 m southeast.', '\\langle 141.4,-141.4\\rangle'],
+    ['On one of the legs he runs north some 300.0 m.', '\\langle 0,300.0\\rangle'],
+    ['On one of the legs he examines the scents carefully for 50.0 m in the direction 30° west of north.', '\\langle -25.0,43.3\\rangle'],
+    ['On one of the legs he goes directly south for 80.0 m.', '\\langle 0,-80.0\\rangle'],
+  ];
+  const LAST = '\\langle -58.6,-138.1\\rangle';
+  for (const [data, own] of LEGS) {
+    assert.equal(ask(data, own), 'confirmed', own);
+    for (const other of [...LEGS.map(([, key]) => key), LAST].filter((key) => key !== own)) assert.equal(ask(data, other), 'refused', `${data} ${other}`);
+  }
+  const [[FIRST, KEY], [, NORTH]] = LEGS;
+  assert.equal(ask(FIRST, '\\langle -141.4,141.4\\rangle'), 'refused', 'the opposite direction');
+  // Two legs' data, one leg's distance with another's direction, a distance alone, or none: no leg is bound, and the five vectors are not told apart.
+  for (const data of ['On one of the legs he walks 200.0 m southeast, then he runs north some 300.0 m.', 'On one of the legs he walks 200.0 m southeast, then he turns 30° west of north.', 'On one of the legs he walks 200.0 m north.', 'On one of the legs he walks 200.0 m.', 'On one of the legs he walks.']) assert.equal(ask(data, KEY), 'refused', data);
+  // A closing that names the leg's own vector still confirms; one that names another leg's is refused at either key.
+  const named = (n) => `Enter the displacement $\\vec{\\mathbf{L}}_${n}$ as a vector, in meters, with the $x$-axis to the east and the $y$-axis to the north.`;
+  assert.equal(ask(FIRST, KEY, named(1)), 'confirmed');
+  for (const key of [KEY, NORTH]) assert.equal(ask(FIRST, key, named(2)), 'refused', key);
+  const TWO = 'On the first lap, d = 2.0 m. On the second lap, d = 3.0 m.';
+  assert.equal(restatedLeg(TWO, 'It rolls 2.0 m, then 3.0 m.', 'It rolls 3.0 m. Enter it.'), 'On the second lap');
+  assert.equal(restatedLeg(TWO, 'It rolls 2.0 m, then 3.0 m.', 'It rolls 3 m. Enter it.'), null, 'the datum at other figures');
+});
+
+test('a value of another shape or figure count than the closing asks is refused (the block 1 probe, December 26, 2026)', { skip: noPhysics }, () => {
+  // 1.6's "= 5.9% ≈ 6%": the figure count the closing says is the final print's.
+  const APPLES = 'A grocery store sells 5-lb bags of apples. Let’s say we purchase four bags during the course of a month and weigh the bags each time. We obtain the following measurements: Week 1 weight: 4.8 lb; Week 2 weight: 5.3 lb; Week 3 weight: 4.9 lb; Week 4 weight: 5.4 lb. We then determine the average weight of the 5-lb bag of apples is 5.1 ± 0.3 lb from using half of the range. What is the percent uncertainty of the bag’s weight? Enter the percent uncertainty as a number, without the percent sign, to one significant figure.';
+  assert.equal(physicsVerdict('1.6', APPLES, '6', 'sig-figs:1 last-digit:0'), 'confirmed');
+  assert.equal(physicsVerdict('1.6', APPLES, '5.9'), 'refused');
+  // 4.1's vector and, after it, the vector's size: 9.2 is no vector.
+  const BROWN = String.raw`Brownian motion is a chaotic random motion of particles suspended in a fluid, resulting from collisions with the molecules of the fluid. This motion is three-dimensional. The displacements in numerical order of a particle undergoing Brownian motion could look like the following, in micrometers: $\Delta\vec{\mathbf{r}}_1 = 2.0\hat{\mathbf{i}} + \hat{\mathbf{j}} + 3.0\hat{\mathbf{k}}$; $\Delta\vec{\mathbf{r}}_2 = -\hat{\mathbf{i}} + 3.0\hat{\mathbf{k}}$; $\Delta\vec{\mathbf{r}}_3 = 4.0\hat{\mathbf{i}} - 2.0\hat{\mathbf{j}} + \hat{\mathbf{k}}$; $\Delta\vec{\mathbf{r}}_4 = -3.0\hat{\mathbf{i}} + \hat{\mathbf{j}} + 2.0\hat{\mathbf{k}}$. What is the total displacement of the particle from the origin?`;
+  const vector = `${BROWN} Enter the total displacement as a vector, in micrometers.`;
+  assert.equal(physicsVerdict('4.1', vector, '\\langle 2.0,0,9.0\\rangle'), 'confirmed');
+  assert.equal(physicsVerdict('4.1', vector, '9.2'), 'refused');
+  assert.equal(physicsVerdict('4.1', `${BROWN} Enter the magnitude of the total displacement in micrometers.`, '9.2'), 'confirmed');
+  // 2.3's C = √(23/3), and C_z = 7/3 on the way to it.
+  const ALGEBRA = String.raw`Find the magnitude of the vector $\vec{\mathbf{C}}$ that satisfies the equation $2\vec{\mathbf{A}} - 6\vec{\mathbf{B}} + 3\vec{\mathbf{C}} = 2\hat{\mathbf{j}}$, where $\vec{\mathbf{A}} = \hat{\mathbf{i}} - 2\hat{\mathbf{k}}$ and $\vec{\mathbf{B}} = -\hat{\mathbf{j}} + \hat{\mathbf{k}}/2$. Enter the exact magnitude.`;
+  assert.equal(physicsVerdict('2.3', ALGEBRA, '\\sqrt{\\frac{23}{3}}', ''), 'confirmed+');
+  for (const part of ['\\frac{7}{3}', '-\\frac{4}{3}', '-\\frac{2}{3}']) assert.equal(physicsVerdict('2.3', ALGEBRA, part, ''), 'refused', part);
 });

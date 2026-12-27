@@ -507,7 +507,7 @@ no
 >}}
 
 {{< fillin
-  question="Suppose you walk 18.0 m straight west and then 25.0 m straight north. How far are you from your starting point and what is the compass direction of a line connecting your starting point to your final position? Use a graphical method. Enter the angle in degrees, to the nearest degree, measured west of north."
+  question="Suppose you walk 18.0 m straight west and then 25.0 m straight north. How far are you from your starting point and what is the compass direction of a line connecting your starting point to your final position? Use a graphical method. Enter the compass direction of that line as an angle in degrees, to the nearest degree, measured west of north."
   answer="36"
   answerForm="sig-figs:2 last-digit:1 drawn"
   answerDisplay="$36^\circ$ west of north"
@@ -539,7 +539,7 @@ no
 >}}
 
 {{< fillin
-  question="In an attempt to escape a desert island, a castaway builds a raft and sets out to sea. The wind shifts a great deal during the day and he is blown along the following directions: 2.50 km and $45.0^\circ$ north of west, then 4.70 km and $60.0^\circ$ south of east, then 1.30 km and $25.0^\circ$ south of west, then 5.10 km straight east, then 1.70 km and $5.00^\circ$ east of north, then 7.20 km and $55.0^\circ$ south of west, and finally 2.80 km and $10.0^\circ$ north of east. Use a graphical method to find the castaway’s final position relative to the island. Enter the angle in degrees, to the nearest degree, measured south of east."
+  question="In an attempt to escape a desert island, a castaway builds a raft and sets out to sea. The wind shifts a great deal during the day and he is blown along the following directions: 2.50 km and $45.0^\circ$ north of west, then 4.70 km and $60.0^\circ$ south of east, then 1.30 km and $25.0^\circ$ south of west, then 5.10 km straight east, then 1.70 km and $5.00^\circ$ east of north, then 7.20 km and $55.0^\circ$ south of west, and finally 2.80 km and $10.0^\circ$ north of east. Use a graphical method to find the castaway’s final position relative to the island. Enter the direction of the castaway’s final position as an angle in degrees, to the nearest degree, measured south of east."
   answer="63"
   answerForm="sig-figs:2 last-digit:2 drawn"
   answerDisplay="$63^\circ$ south of east"
@@ -582,7 +582,7 @@ no
 >}}
 
 {{< fillin
-  question="A pedestrian walks 6.0 km east and then 13.0 km north. Use a graphical method to find the pedestrian’s resultant displacement and geographic direction. Enter the angle in degrees, to the nearest degree, measured north of east."
+  question="A pedestrian walks 6.0 km east and then 13.0 km north. Use a graphical method to find the pedestrian’s resultant displacement and geographic direction. Enter the direction of the resultant displacement as an angle in degrees, to the nearest degree, measured north of east."
   answer="65"
   answerForm="sig-figs:2 last-digit:1 drawn"
   answerDisplay="$65^\circ$ north of east"

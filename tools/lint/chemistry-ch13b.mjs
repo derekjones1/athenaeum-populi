@@ -278,7 +278,8 @@ export function writtenAskOverNumberField(text) {
  * prints a reaction arrow is not a premise (an equation's clause repeats it);
  * and never a sentence that prints "or" or "whether" (its alternatives are a
  * choice the clause may make: "HClO₄ or HBrO₄?" → "HClO₄ is the stronger
- * acid"; "K₂O or Na₂O."). A premise that prints "not" is matched only by a
+ * acid"; "K₂O or Na₂O."). An equation or an operator the stem does not print
+ * is something the clause adds (`addsFormula`). A premise that prints "not" is matched only by a
  * clause that does (a clause denying the premise is an answer). Measured
  * December 9, 2026 (the 18.7 reading); see CH13B_LINTS_ON.
  */
@@ -326,20 +327,91 @@ export function stemPremises(question) {
 const KNOWNS_ASK = /\b(?:list|identify|state|name|give|write(?: down)?) (?:all )?(?:of )?the knowns?\b/i;
 const SYMBOL_VALUE = /^[\p{L}Δ][\p{L}\p{N}₀-₉ₐ-ₜ′]{0,3} = [+−-]?\d[\d,.]*(?: ?× ?10[⁻⁰¹²³⁴-⁹]+)?(?: ?(?:°|%|[\p{L}Ωμ°][\p{L}Ωμ·/²³⁻¹⁴]*))?$/u;
 const isSymbolValue = (line) => line.split(/, (?:and )?| and /).every((part) => SYMBOL_VALUE.test(part.trim()));
+/*
+ * An equation is not a bag of its letters (Physics 1's Knowledge Check of
+ * chapters 1–4, December 26, 2026): over the stem's "v(t) = ∫a(t) dt + C₁"
+ * the clause "v(t) = at + C₁" is the result asked for, and the words the
+ * comparison reads ("at" a stop word, "∫" no letter) are the stem's. A clause
+ * that prints an equation restates the stem only where the stem prints that
+ * equation, its sides either way round; one that prints an operator (∫, ∑, ∏,
+ * √, ∂, ∇) only where the stem prints the operator. An equation is compared by its
+ * characters, spaces, brackets, and multiplication signs aside. A symbol
+ * with its value ("a = 2.40 m/s²") is a datum and is read by its words as
+ * before, and so is an "=" with a word on either side ("P = pressure").
+ */
+const TEX_OPERATORS = { int: '∫', sum: '∑', prod: '∏', sqrt: '√', partial: '∂', nabla: '∇' };
+const OPERATORS = /[∫∑∏√∂∇]/gu;
+const formulaText = (text) => readPlain(String(text).replace(/\\(int|sum|prod|sqrt|partial|nabla)(?![A-Za-z])/g, (whole, name) => `${TEX_OPERATORS[name]} `)).replace(/(?<=[\s\d(=+/])[-–]|^[-–]/g, '−');
+const FUNCTION_WORD = /^(?:sin|cos|tan|cot|sec|csc|log|ln|exp|lim)$/;
+const PROSE_WORD = /^(?:[a-z]{3,}|an|as|at|be|by|do|if|in|is|it|no|of|on|or|so|to|up|we)$/i;
+/** Whether a word beside an "=" is prose: not "mgh", nor "at" in "v = at + C₁", nor "a" before anything but a word ("a constant"). */
+function isProse(tokens, at) {
+  const bare = (token) => String(token ?? '').replace(/[()[\]]|[,;:.?!]+$/g, '');
+  const word = bare(tokens[at]);
+  if (/^a$/i.test(word)) return PROSE_WORD.test(bare(tokens[at + 1])) && !FUNCTION_WORD.test(bare(tokens[at + 1]));
+  if (!PROSE_WORD.test(word) || FUNCTION_WORD.test(word) || /^[b-df-hj-np-tv-xz]{2,4}$/i.test(word)) return false;
+  return !(/^(?:at|do|is|no|of|to|up)$/.test(word) && (at === 0 ? tokens.opens : /[=+−/×·∫]$/.test(tokens[at - 1])));
+}
+/** The words of a side of an equation nearest its "=" (`step` 1 to the right of it, −1 to the left), to the first word of prose. */
+function equationSide(words, step) {
+  const tokens = Object.assign([...words], { opens: step > 0 });
+  const ends = (token) => /[,;:.?!]$/.test(token ?? '');
+  const side = [];
+  for (let at = step > 0 ? 0 : tokens.length - 1; at >= 0 && at < tokens.length; at += step) {
+    if (isProse(tokens, at)) break;
+    // The label of a list, "…, (c) C = A/B", is no factor of the left side; "f (x) =" is.
+    if (step < 0 && side.length && /^\([a-z]\)$/.test(tokens[at]) && (at === 0 || ends(tokens[at - 1]) || isProse(tokens, at - 1))) break;
+    side.push(tokens[at]);
+    if (ends(tokens[step > 0 ? at : at - 1])) break;
+  }
+  return (step > 0 ? side : side.reverse()).join(' ').replace(/[,;:.?!]+$/, '');
+}
+const VALUE = /^[+−±]? ?\d[\d.,]*(?: ?× ?10[+−]?\d+)?(?:[°%]| .*)?$/u;
+/** The equations a text prints, each the list of its sides; one whose side is prose is left out. */
+function printedEquations(text) {
+  const chains = [];
+  for (const run of formulaText(text).split(/(?<=[.?!;])\s+/)) {
+    const pieces = run.split('=').map((piece) => piece.trim().split(/\s+/).filter(Boolean));
+    let chain = [];
+    for (let at = 0; at + 1 < pieces.length; at += 1) {
+      const left = equationSide(pieces[at], -1);
+      const right = equationSide(pieces[at + 1], 1);
+      if (!left || !right) { chain = []; continue; }
+      // (A side between two "=" is read whole or it ends the chain.)
+      if (!chain.length || chain.at(-1) !== left) chains.push(chain = [left]);
+      chain.push(right);
+    }
+  }
+  return chains;
+}
+/** A unit after a bracketed vector or sum, "(4.0î + 3.0ĵ) m/s", which a clause may leave out. */
+const BRACKET_UNIT = /\)\s+(?:[kcmμn]?(?:m|s|g|N|J|W|Pa|V|A|K|C|T)|h|min|rad|mol|L)(?:\s*[/·⋅]\s*(?:[kcmμn]?[msgN]|h|min))?\d?$/u;
+const bareSide = (side) => side.trim().replace(BRACKET_UNIT, ')').replace(/[\s()[\]{}·×*]/g, '');
+const isValueSide = (side) => VALUE.test(side) && !/ [+−/] |[∫∑∏√]/.test(side);
+/** Whether a clause prints an equation or an operator the stem does not. */
+export function addsFormula(clause, stem) {
+  const operators = (text) => formulaText(text).match(OPERATORS) ?? [];
+  const known = new Set(operators(stem));
+  if (operators(clause).some((operator) => !known.has(operator))) return true;
+  const printed = printedEquations(stem).map((chain) => new Set(chain.map(bareSide)));
+  return printedEquations(clause).filter((chain) => !chain.slice(1).every(isValueSide))
+    .some((chain) => !printed.some((sides) => chain.every((side) => sides.has(bareSide(side)))));
+}
 export function stemPremiseCheckpoint(text) {
   const hits = [];
   for (const sc of shortcodes(String(text), 'selfcheck')) {
     const [, tail] = String(sc.inner ?? '').split(/^[ \t]*===CHECKS===[ \t]*$/m);
     if (!tail) continue;
     // A link's text names another page, not a premise: "(STP is defined in [Section 9.2 …](…).)".
-    const premises = stemPremises(readPlain(String(sc.params.question ?? '').replace(/\[[^\]]*\]\([^)]*\)/g, ' '))).map((words) => new Set(words));
+    const stem = String(sc.params.question ?? '').replace(/\[[^\]]*\]\([^)]*\)/g, ' ');
+    const premises = stemPremises(readPlain(stem)).map((words) => new Set(words));
     const knowns = KNOWNS_ASK.test(String(sc.params.question ?? ''));
     for (const line of tail.split('\n').map((l) => l.trim()).filter(Boolean)) {
       if (knowns && isSymbolValue(line)) continue;
       const words = premiseWords(readPlain(line));
       if (words.filter((w) => w !== 'not').length < 2) continue;
       const premise = premises.find((p) => words.every((w) => p.has(w)) && p.has('not') === words.includes('not'));
-      if (premise) hits.push({ index: sc.index, message: `selfcheck: checkpoint "${line}" only restates what the stem already tells the learner — a clause is something the answer adds: cut it, or take a run of the model answer that gives the reason, the choice, or the value asked for` });
+      if (premise && !addsFormula(line, stem)) hits.push({ index: sc.index, message: `selfcheck: checkpoint "${line}" only restates what the stem already tells the learner — a clause is something the answer adds: cut it, or take a run of the model answer that gives the reason, the choice, or the value asked for` });
     }
   }
   return hits;

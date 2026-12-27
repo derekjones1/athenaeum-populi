@@ -1506,6 +1506,22 @@ test('the Chemistry Knowledge Check edition states what the lint, the gate, and 
   assert.match(flat(edition), /works each fill-in from the stem and Appendix A first/);
 });
 
+test('the Physics Knowledge Check kit is there, forbids git in every prompt, and has the solver compute first', () => {
+  // The kit of December 26, 2026, held as Chemistry's is. Its quota and gate
+  // are the lint's and `npm run kc -- sources`'s, tested beside them.
+  assert.match(read('CLAUDE.md'), /docs\/briefs\/physics\/kc-run\.md/);
+  assert.match(read('AGENTS.md'), /docs\/briefs\/physics\/kc-run\.md/);
+  assert.match(read('docs/subjects/physics.md'), /docs\/briefs\/physics\/kc-run\.md/);
+  for (const name of ['kc-run.md', 'kc-prompts/README.md', 'kc-prompts/author.md', 'kc-prompts/checker.md',
+    'kc-prompts/sweep.md', 'kc-prompts/second-checker.md', 'kc-prompts/solver.md']) {
+    assert.ok(exists(`docs/briefs/physics/${name}`), `docs/briefs/physics/${name}`);
+  }
+  for (const name of ['author', 'checker', 'sweep', 'second-checker', 'solver']) {
+    assert.match(read(`docs/briefs/physics/kc-prompts/${name}.md`), /[Nn]ever (?:run )?(?:a )?(?:npm or )?git/, `${name}.md`);
+  }
+  assert.match(read('docs/briefs/physics/kc-prompts/solver.md'), /PASS ONE, before you open any file/);
+});
+
 // The punctuation after inline math (November 12, 2026). Body math is glued
 // to its punctuation by a partial that only a layout can call, so the two
 // `docs` layouts are copies of the vendored theme's with that one call. A
@@ -1836,7 +1852,10 @@ test('the Chemistry playbook, its page of inherited rules, and the run recipe ca
     // The 18–21 block's consolidation (December 13, 2026) adds the rest of the Knowledge Check prompts.
     'kc-prompts/README.md', 'kc-prompts/checker.md', 'kc-prompts/second-checker.md', 'kc-prompts/solver.md', 'kc-prompts/sweep.md']
     .map((name) => [`docs/briefs/chemistry/${name}`, read(`docs/briefs/chemistry/${name}`)]);
-  const otherKits = [['docs/briefs/anatomy-physiology/kc-run.md', read('docs/briefs/anatomy-physiology/kc-run.md'), 'docs/history/anatomy-physiology.md']];
+  const otherKits = [['docs/briefs/anatomy-physiology/kc-run.md', read('docs/briefs/anatomy-physiology/kc-run.md'), 'docs/history/anatomy-physiology.md'],
+    // The Physics Knowledge Check kit, written December 26, 2026 with no such mark in it.
+    ...['kc-run.md', 'kc-prompts/README.md', 'kc-prompts/author.md', 'kc-prompts/checker.md', 'kc-prompts/second-checker.md', 'kc-prompts/solver.md', 'kc-prompts/sweep.md']
+      .map((name) => [`docs/briefs/physics/${name}`, read(`docs/briefs/physics/${name}`), 'docs/history/physics.md'])];
   for (const [name, text, history = 'docs/history/chemistry.md'] of [['docs/subjects/chemistry.md', rules], ['docs/briefs/chemistry/run.md', read('docs/briefs/chemistry/run.md')],
     ['docs/subjects/chemistry-inherited.md', read('docs/subjects/chemistry-inherited.md')], ...briefs,
     ['docs/knowledge-check-playbook-chemistry.md', read('docs/knowledge-check-playbook-chemistry.md')], ...otherKits]) {

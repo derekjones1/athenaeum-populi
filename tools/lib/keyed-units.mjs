@@ -2845,7 +2845,19 @@ function mathTex(node) {
     case 'mtable': return kids.map(mathTex).map((row) => row.trim()).filter(Boolean)
       // (A row that opens with "=" goes on with the row above it.)
       .reduce((text, row) => (text ? `${text}${/^(?:=|\\approx)/.test(row) ? ' ' : ' ; '}${row}` : row), '');
-    default: return kids.length ? all() : texChars(own());
+    default: {
+      if (!kids.length) return texChars(own());
+      // A brace that opens a system of equations and is never closed ("{ D_x =
+      // …; D_y = …", 2.3's Solutions) groups its rows on the page and nothing
+      // in TeX: kept, everything after it was one expression inside it. A
+      // piecewise function's, whose rows are values and not equations, stays.
+      const brace = (kid) => (localName(kid) === 'mo' ? (kid.children || []).join('').trim() : '');
+      if (kids.length > 1 && brace(kids[0]) === '{' && !kids.some((kid) => brace(kid) === '}')) {
+        const system = normalizeWhitespace(kids.slice(1).map(mathTex).join(' '));
+        if (system.split(' ; ').every((row) => /=/.test(row))) return system;
+      }
+      return all();
+    }
   }
 }
 
@@ -3629,6 +3641,11 @@ export function angleOfAsked(closing) {
  * the answer prints where the closing's is none of them.
  */
 const CONDITION = /\bat \$[^$=]+(?:\$\s*=\s*[−+-]?\d|=\s*[−+-]?\d[^$]*\$)/g;
+/** A closing that asks a whole length, speed, or magnitude, and no part of one along an axis. */
+export const WHOLE_SIZE_ASK = /\bEnter the (?!.*\b(?:horizontal|vertical|component|coordinate)\b)(?:(?!and\b)[a-z]+ ){0,3}?(?:distance|length|speed|magnitude)\b/i;
+/** The label of one component of a vector: C_x, D_1y, v_0x, B_total,x. */
+export const COMPONENT_LABEL = /_(?:\d?[xyz]|[xyz]\d?|[A-Za-z]+,?[xyz])$/;
+
 export function askedMeasures(quantities, question) {
   const closing = lastSentence(question);
   const all = quantities.flatMap((entry) => {
@@ -3696,6 +3713,12 @@ export function askedMeasures(quantities, question) {
     if (!under.length && !turned.length && !bare.length && left.length) units = [...new Set(left.map((entry) => entry.unit))];
     left = under.length ? under : turned.length ? turned : bare;
   }
+  // A distance is never one component of the vector it is the length of, where
+  // the answer prints any other value in that unit ("D_y = 2.2 km … B = 6.2
+  // km", 2.3's skier; Knowledge Check block 1, December 26, 2026).
+  if (!named.length && !axis && WHOLE_SIZE_ASK.test(closing)) left = narrowed(left, (entry) => !COMPONENT_LABEL.test(entry.label ?? ''));
+  // "… to one significant figure" asks the 6 of "= 5.9% ≈ 6%" (1.6's bag of apples).
+  if (/\bto one significant figure\b/i.test(closing)) left = narrowed(left, (entry) => entry.numeral.sigMin <= 1);
   const direction = compassOf(closing);
   if (direction) left = narrowed(left, (entry) => entry.direction === direction);
   // …a closing that names none asks the one print with none ("3.8 km east,

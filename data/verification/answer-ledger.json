@@ -1945,6 +1945,15 @@
    "verdict": "ok",
    "note": "KC 5 24.2 § Oral Thrush, m58925"
   },
+  "02a10669f1a597e6": {
+   "verdict": "ok",
+   "note": "KC 1 3.6 § Example: Motion of a Motorboat, m58287",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The same function with the 5.0 written 5; the grader takes it (probed), as it takes the solver's own writing."
+   }
+  },
   "02a2a1cf5ef450a1": {
    "verdict": "ok",
    "note": "source exercise fs-idp89003008 part (a) (source Mn^{+1} in book print)",
@@ -2733,6 +2742,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "038ad4a96cd883d6": {
+   "verdict": "ok",
+   "note": "KC 1 2.4 § Example: Angle between Two Forces, m58280",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Rule (c) of \"The figures of a measured key\": a three-figure cosine gives the acute angle to 90° to the tenth, so 116.0, which is also what the section page and the source print; 116 grades form."
    }
   },
   "038c9582988cdd70": {
@@ -4338,6 +4356,14 @@
     "result": "agrees"
    }
   },
+  "05ab9bae94e70ab5": {
+   "verdict": "ok",
+   "note": "KC 1 1.7 § Significance, m58275",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "05b06c03c8235ee1": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -4475,6 +4501,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "05e81f011d022fa5": {
+   "verdict": "ok",
+   "note": "KC 1 1.3 § Unit Conversion (body, the Mars Climate Orbiter), m58271"
   },
   "05ecfacc30c669d5": {
    "verdict": "ok",
@@ -6959,6 +6989,10 @@
     "result": "agrees"
    }
   },
+  "093c4de3623eada9": {
+   "verdict": "ok",
+   "note": "KC 1 3.4 § Notation, m58285"
+  },
   "093f4334770802e6": {
    "verdict": "ok"
   },
@@ -7040,6 +7074,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "09590b90b9331524": {
+   "verdict": "ok",
+   "note": "KC 1 4.5 § glossary, m58293",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "In the item's accept list."
    }
   },
   "095ac0ada6f90dfb": {
@@ -7790,6 +7833,15 @@
   "0a649acf8b22d17b": {
    "verdict": "ok",
    "note": "source exercise fs-idp12972608 solution, carried whole as model answer"
+  },
+  "0a6682c800bc1daa": {
+   "verdict": "ok",
+   "note": "KC 1 1.6 § Zeros, m58274 | Accept members added after the blind solve, December 26, 2026: the solver's synonym",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A synonym the module does not print (m58274 prints \"placeholders\"); the grader refused it, and it is added to accept after the solve as a sound everyday synonym (physics.md, \"The practice floor and fillers\")."
+   }
   },
   "0a66bf2402a9c2f0": {
    "verdict": "ok",
@@ -12822,6 +12874,14 @@
    "note": "source exercise fs-id1167662550707 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "113641a446ca3ce1": {
+   "verdict": "ok",
+   "note": "KC 1 3.1 § summary, m58282",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -21712,6 +21772,10 @@
     "result": "agrees"
    }
   },
+  "1cd700dcae03d337": {
+   "verdict": "ok",
+   "note": "KC 1 4.2 § summary, m58290"
+  },
   "1cd729d42420f728": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -28229,6 +28293,14 @@
     "result": "agrees"
    }
   },
+  "260f8670073a5a9a": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132674455 (figures) — provenance backfilled 2026-12-27 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "26147706ce38a43a": {
    "verdict": "ok",
    "note": "source exercise fs-idp46610176 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -33775,14 +33847,6 @@
     "result": "agrees"
    }
   },
-  "2dbbc0e34ac9cc9c": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1167132559167 (direction); atan(18/25) = 35.754 -> 36 west of north (form token `drawn` added by the parent after gate round 3b; key and stem unchanged)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "2dbc2057ffb571fd": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -34686,6 +34750,14 @@
   "2ef519a253294dcb": {
    "verdict": "ok",
    "note": "Practice, § Explain how certain individuals…, selfcheck. Source exercise fs-id1172098548728 (Critical Thinking) — unkeyed, source prints no <solution>. Model answer built by inverting the module's own intact-vs-broken-neck prediction (§ Disproving Spontaneous Generation): this is the one item on the page whose answer requires one step of logical inversion of module sentences rather than only recombining them — flag for checker attention. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "2ef76e273728eba3": {
+   "verdict": "ok",
+   "note": "KC 1 4.3 § Example: A Fireworks Projectile Explodes High and Away, m58291",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "2ef77129cf602485": {
    "verdict": "ok",
@@ -36320,6 +36392,14 @@
     "result": "agrees"
    }
   },
+  "313ccd3c06c4ec31": {
+   "verdict": "ok",
+   "note": "KC 1 1.5 § Get areas and volumes from lengths, m58273",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "313d68e63fbd66fe": {
    "verdict": "ok",
    "note": "source exercise fs-id1165038184323 (Problem 19), y: 0 + 80.3 = 80.3 m",
@@ -37521,6 +37601,14 @@
   "32d948ad91a300ac": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "32da462ac5a13460": {
+   "verdict": "ok",
+   "note": "KC 1 1.1 § Building Models, m58269",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -39171,6 +39259,10 @@
   "354f379854e5311e": {
    "verdict": "ok"
   },
+  "35510a330c063bb5": {
+   "verdict": "ok",
+   "note": "KC 1 3.6 § Kinematic Equations from Integral Calculus, m58287"
+  },
   "355390334bbac7c5": {
    "verdict": "ok"
   },
@@ -39578,14 +39670,6 @@
   "35db2f345323f7f6": {
    "verdict": "ok",
    "note": "author-built from § Life Cycle of Viruses with Animal Hosts: \"Examples of this are demonstrated by the poliovirus , which exhibits tropism for the tissues of the brain and spinal cord, or the influenza…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "35dbc5c296504bbd": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1167132674455 (direction); 63.47 -> 63 south of east (form token `drawn` added by the parent after gate round 3b; key and stem unchanged)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -52950,6 +53034,14 @@
    "verdict": "ok",
    "note": "model answer read against m46489 solution or named paragraph"
   },
+  "4831267a95b58da3": {
+   "verdict": "ok",
+   "note": "KC 1 2.1 § Example: A Ladybug Walker, m58277",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4833dbc157177712": {
    "verdict": "ok",
    "note": "135 deg is between 90 and 180, terminal side in QII | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -53219,6 +53311,14 @@
   "48876a631e2c352b": {
    "verdict": "ok",
    "note": "body cloze from § Initiation: \"Two replication forks are formed at the origin of replication, allowing for bidirectional replication and formation of a structure that loo…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "488791f41535dbc0": {
+   "verdict": "ok",
+   "note": "KC 1 2.3 § Example: Displacement of a Skier, m58279",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -54301,6 +54401,14 @@
     "result": "agrees"
    }
   },
+  "49fdddab7c5d986e": {
+   "verdict": "ok",
+   "note": "KC 1 2.2 § Example: Magnitude and Direction of the Displacement Vector, m58278",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4a0078faf1dcaf94": {
    "verdict": "ok",
    "note": "Review Question fs-idp45217456, solution D (bacteria and archaea). | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -55039,6 +55147,14 @@
   "4aff9d8fbf2e1d30": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "4b0b76d0d276084c": {
+   "verdict": "ok",
+   "note": "KC 1 1.2 § The meter, m58270",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "4b12ccb78ff39f3e": {
    "verdict": "ok",
@@ -56680,6 +56796,15 @@
     "result": "agrees"
    }
   },
+  "4d286e581bf59c03": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038303902 part (b) (confirmed) — provenance backfilled 2026-12-27 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The second form is the same vector typed between angle brackets, which the page's typing line allows and the grader takes; one answer, no disagreement."
+   }
+  },
   "4d2b96c22bf11c80": {
    "verdict": "ok",
    "note": "Calculus Volume 1 §2.3 (m53492), exercise 129 part b: the model answer is the printed solution (\"∞. The magnitude of the electric field as you approach the particle q becomes infinite. It does not make physical sense to evaluate negative distance.\"). Read against the raw CNXML by the section author and the independent checker, and re-read by the parent after the last fix round (December 13, 2026)."
@@ -57067,6 +57192,14 @@
    "note": "multiplechoice fs-id1772148. Re-derived: the section states activation energy determines reaction rate ('the higher the activation energy, the slower the chemical reaction') and separately shows (Figure 6.9/6.10) that catalyzed vs. uncatalyzed reactions share the same ΔG but different activation energies, so ΔG cannot be used to compare activation energies — only rate can. Matches the CNXML's keyed solution 'B', 'Compare their reaction rates.' | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "4de94c85d69fd614": {
+   "verdict": "ok",
+   "note": "KC 1 3.5 § Example: Free Fall of a Ball, m58286",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -60047,14 +60180,6 @@
    "note": "Glossary recall (fs-id3294130 'origin'): answer and accept list match the glossary definition and its parenthetical 'ORI'/'origin of replication' forms. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "523e32712c56c875": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1167132526027 (direction); atan(13/6) = 65.22 -> 65 north of east (form token `drawn` added by the parent after gate round 3b; key and stem unchanged)",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -64148,6 +64273,14 @@
     "result": "agrees"
    }
   },
+  "57f6728f92d56165": {
+   "verdict": "ok",
+   "note": "KC 1 2.3 § Example: Vector Algebra, m58279",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "57fa9c1d705905d2": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -67060,6 +67193,15 @@
    "verdict": "ok",
    "note": "source exercise fs-idm165679168 part (c), solution fs-idm101918992, that part’s segment | hint reworded by the parent after the fix check or the blind solve (hint-only edit); stem, options, key, and model answer unchanged"
   },
+  "5bde78dd14285bb5": {
+   "verdict": "ok",
+   "note": "KC 1 1.2 § Example: Using Metric Prefixes, m58270",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The same prefix written with its hyphen; the text grader takes \"peta-\" (probed)."
+   }
+  },
   "5be0affd7e06b77e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -69149,6 +69291,14 @@
   "5eb5832187c0dde1": {
    "verdict": "ok",
    "note": "cloze adrenergic from fs-id2525262, referent added; accept adrenergic receptor|α-adrenergic|alpha-adrenergic | carried 2026-11-27 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "5eb80ca06e6e033b": {
+   "verdict": "ok",
+   "note": "KC 1 4.4 § Nonuniform Circular Motion, m58292",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -72165,6 +72315,15 @@
     "result": "agrees"
    }
   },
+  "6366e31f6957c07f": {
+   "verdict": "ok",
+   "note": "KC 1 4.2 § Instantaneous Acceleration, m58290",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The plural; the text grader takes it (probed)."
+   }
+  },
   "63681d5ca89c8faf": {
    "verdict": "ok",
    "note": "re-read against m46411 CNXML and the page",
@@ -72899,6 +73058,15 @@
     "result": "agrees"
    }
   },
+  "64be2c5ec779ee2c": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038303902 part (a) (confirmed) — provenance backfilled 2026-12-27 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The second form is the same vector typed between angle brackets, which the page's typing line allows and the grader takes; one answer, no disagreement."
+   }
+  },
   "64bfc7b1423bfded": {
    "verdict": "ok",
    "note": "source exercise fs-idm415648752 part (d): name tellurium | re-stemmed November 14, 2026: the stem's words \"periodic table\" linked to Appendix A; key unchanged",
@@ -73256,6 +73424,14 @@
   "656233c2ba3e0c7c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "6562bfea36070db4": {
+   "verdict": "ok",
+   "note": "KC 1 3.3 § Example: Calculating Instantaneous Acceleration, m58284",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -75027,6 +75203,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "67da77f2a4feed78": {
+   "verdict": "ok",
+   "note": "KC 1 2.1 § Algebra of Vectors in Two Dimensions, m58277"
   },
   "67dd8a6f7329bd4a": {
    "verdict": "ok",
@@ -76846,6 +77026,14 @@
   "6a96db148990baaa": {
    "verdict": "ok",
    "note": "RQ fs-id1954936 key B mesencephalon; body fs-id2168764 'The mesencephalon does not differentiate into any finer divisions.'",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "6a9aa544daf9f87c": {
+   "verdict": "ok",
+   "note": "KC 1 2.1 § summary, m58277",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -82092,6 +82280,15 @@
     "result": "agrees"
    }
   },
+  "720d54c0c46b1651": {
+   "verdict": "ok",
+   "note": "KC 1 4.2 § Example: Finding an Acceleration Vector, m58290",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The same vector function between angle brackets and with 2t for 2.0t; the grader takes each (probed)."
+   }
+  },
   "720e6464b60822cd": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -83118,6 +83315,10 @@
   "73743ee0cd84a8b2": {
    "verdict": "ok",
    "note": "CT model answer = source solution verbatim; checks are its clauses."
+  },
+  "737535aa3d29fa1a": {
+   "verdict": "ok",
+   "note": "KC 1 1.5 § Get big lengths from smaller lengths, m58273"
   },
   "737690c6f980a482": {
    "verdict": "ok"
@@ -87513,6 +87714,14 @@
    "note": "KC 2 4.6 § body Extracellular Matrix of Animal Cells (fs-id1322851), m66455 — parent re-read against the module | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "797624b661aacdc7": {
+   "verdict": "ok",
+   "note": "KC 1 2.4 § Example: The Torque of a Force, m58280",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -94459,6 +94668,14 @@
   "82da776c63002149": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "82dce1b50212b165": {
+   "verdict": "ok",
+   "note": "KC 1 3.2 § Example: Instantaneous Velocity Versus Average Velocity, m58283",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -102280,6 +102497,15 @@
     "result": "agrees"
    }
   },
+  "8dff9d98eb827e7d": {
+   "verdict": "ok",
+   "note": "KC 1 1.1 § Order of magnitude, m58269",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The item accepts \"log\"; the grader takes both."
+   }
+  },
   "8e010e4a49a689d9": {
    "verdict": "ok",
    "note": "glossary recall: frequency-dependent selection (fs-idm77374592) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -104225,6 +104451,14 @@
     "result": "agrees"
    }
   },
+  "90a455be14d56216": {
+   "verdict": "ok",
+   "note": "KC 1 1.5 § If all else fails, bound it, m58273",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "90a73abc1d2fad5e": {
    "verdict": "ok",
    "note": "author-built from § Natural Killer Cells: \"Natural killer cell with perforin-containing granules.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -104340,6 +104574,14 @@
   "90daba897bd937a0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "90dd20698a19c88e": {
+   "verdict": "ok",
+   "note": "KC 1 4.5 § Example: Flying a Plane in a Wind, m58293",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -106476,6 +106718,14 @@
   "939f000a354dd8ee": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "93a10d4b72769bc1": {
+   "verdict": "ok",
+   "note": "KC 1 1.1 § The Scope of Physics, m58269",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -109111,6 +109361,14 @@
     "result": "agrees"
    }
   },
+  "9712adb69b04082e": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132559167 (figures) — provenance backfilled 2026-12-27 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9712e18cd09f5d39": {
    "verdict": "ok",
    "note": "Review Q7 (fs-id1433213), solution A = prophase; matches the Prophase paragraph ('now become visible under a light microscope'). | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -110332,6 +110590,14 @@
     "result": "agrees"
    }
   },
+  "98c4e0ae3911a9ac": {
+   "verdict": "ok",
+   "note": "KC 1 3.4 § Example: How Far Does a Car Go?, m58285",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "98d2a07bfc829cca": {
    "verdict": "ok",
    "note": "glossary recall: spirometry (fs-idm114998160) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -110351,6 +110617,14 @@
   "98d4dcbd077e65df": {
    "verdict": "ok",
    "note": "sinx=1/8,QI ⇒ cosx=√63/8=3√7/8. sin2x=2sinxcosx=3√7/32; cos2x=1-2sin²x=31/32; tan2x=3√7/31. All three node-checked against the source solution. | carried 2026-10-06 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "98d601591e497b42": {
+   "verdict": "ok",
+   "note": "KC 1 4.1 § Example: Calculating the Velocity Vector, m58289",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "98d6698140b469ce": {
    "verdict": "ok",
@@ -120116,6 +120390,10 @@
     "result": "agrees"
    }
   },
+  "a67271c4b1a3077b": {
+   "verdict": "ok",
+   "note": "KC 1 3.5 § One-Dimensional Motion Involving Gravity, m58286"
+  },
   "a67611f952f594e6": {
    "verdict": "ok",
    "note": "body cloze fs-id2643758 lymphoid bullet, last sentence; accept thymus gland (checker fix)",
@@ -123367,6 +123645,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "ab290118a0222b9d": {
+   "verdict": "ok",
+   "note": "KC 1 4.5 § Example: Motion of a Car Relative to a Truck, m58293",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Rule (b): 70 and 80 km/h are good to the unit, so the magnitude is 106, as the section page and the source print; the two-figure writing grades form."
    }
   },
   "ab2da05e0513c3bc": {
@@ -130665,6 +130952,10 @@
    "verdict": "ok",
    "note": "m66375 Visual Connection solution fs-id1778807 (pH decrease/amino acid transport, tied to fig-ch05_03_04): model answer verbatim match. Three CHECKS clauses restate H+ increase, electrical gradient increase, and increased amino acid transport. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "b5e6d458c7217f80": {
+   "verdict": "ok",
+   "note": "KC 1 1.7 § Strategy, m58275"
+  },
   "b5e79fbaafa1d997": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -131020,6 +131311,14 @@
   "b6774bf4155a2e48": {
    "verdict": "ok",
    "note": "unkeyed Critical Thinking fs-id1172101731031, stays a selfcheck: the module never describes purine-purine or pyrimidine-pyrimidine pairing, so the model answer states only the module's purine/pyrimidine ring-size facts (§ DNA Nucleotides) and stops rather than inferring the helix-geometry consequence the module does not print. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "b67d927ee8810f0f": {
+   "verdict": "ok",
+   "note": "KC 1 2.4 § summary, m58280",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "b67dc1464caa02d0": {
    "verdict": "ok",
@@ -133780,6 +134079,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "ba54bdc1ce87f2cc": {
+   "verdict": "ok",
+   "note": "KC 1 1.4 § Example: Using Dimensions to Remember an Equation (Significance), m58272"
   },
   "ba5682ef4b523e72": {
    "verdict": "ok",
@@ -139498,6 +139801,10 @@
     "result": "agrees"
    }
   },
+  "c2528382628816b3": {
+   "verdict": "ok",
+   "note": "KC 1 4.1 § The Independence of Perpendicular Motions, m58289"
+  },
   "c252a2f16342732e": {
    "verdict": "ok",
    "note": "KC 2 7.5 § body, m58817",
@@ -140105,6 +140412,14 @@
     "result": "agrees"
    }
   },
+  "c32e8ddc0249c594": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1167132526027 (confirmed) — provenance backfilled 2026-12-27 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c32ecc13d18e57f9": {
    "verdict": "ok",
    "note": "source exercise fs-idm2030592 part (a) (confirmed) — provenance backfilled 2026-12-04 (ledger-provenance.mjs)",
@@ -140658,6 +140973,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "c3cf5d2605527f3f": {
+   "verdict": "ok",
+   "note": "KC 1 3.2 § Speed, m58283"
   },
   "c3d1c602cd52a873": {
    "verdict": "ok",
@@ -141590,6 +141909,15 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
+   }
+  },
+  "c51c01e4cbfd890e": {
+   "verdict": "ok",
+   "note": "KC 1 4.1 § Example: Brownian Motion, m58289",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The same vector between angle brackets, which the typing line allows; one answer."
    }
   },
   "c51dd5417fec600e": {
@@ -143307,6 +143635,10 @@
     "result": "agrees"
    }
   },
+  "c7fcbcb1109ca48b": {
+   "verdict": "ok",
+   "note": "KC 1 3.3 § Average Acceleration, m58284"
+  },
   "c7ff38799e7761de": {
    "verdict": "ok",
    "note": "KC 1 2.3 § Fluorescence Microscopes, m58787 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -144021,6 +144353,14 @@
     "result": "agrees"
    }
   },
+  "c8f55739d8194b7a": {
+   "verdict": "ok",
+   "note": "KC 1 1.3 § Example: Converting between Metric Units, m58271",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c8f592f244a339c3": {
    "verdict": "ok",
    "note": "Glossary textin: answer 'homeostasis' matches glossary term; meaning ('dynamic equilibrium maintaining appropriate body functions') is the prompt. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -144581,6 +144921,14 @@
   },
   "c9a04ee54fd2602e": {
    "verdict": "ok"
+  },
+  "c9a2cd84d43f09e4": {
+   "verdict": "ok",
+   "note": "KC 1 2.2 § Example: Components of Displacement Vectors, m58278",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "c9a55b8895aba18d": {
    "verdict": "ok",
@@ -147559,6 +147907,10 @@
     "result": "agrees"
    }
   },
+  "cd9864003ea6b25c": {
+   "verdict": "ok",
+   "note": "KC 1 4.4 § Centripetal Acceleration, m58292"
+  },
   "cd996d5619152ea2": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -150461,6 +150813,14 @@
     "result": "agrees"
    }
   },
+  "d214a6801ca17ac7": {
+   "verdict": "ok",
+   "note": "KC 1 2.2 § summary, m58278",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d21642023035f5e0": {
    "verdict": "ok",
    "note": "Review fs-id2030135 key B lesser trochanter; body fs-id1387348 'A single, powerful muscle attaches to the lesser trochanter'",
@@ -153053,6 +153413,15 @@
     "result": "agrees"
    }
   },
+  "d5d4ca409f2edc1e": {
+   "verdict": "ok",
+   "note": "KC 1 4.4 § Centripetal Acceleration, m58292",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "In the item's accept list."
+   }
+  },
   "d5d7e24c6487299e": {
    "verdict": "ok",
    "note": "selfcheck model answer is the Live Attenuated Vaccines disadvantages paragraph, quoted near-verbatim. | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged"
@@ -154585,6 +154954,10 @@
     "note": "the module names the same strand both 'template strand' and 'antisense strand'; grader accepted template strand"
    }
   },
+  "d7ee2381ec127723": {
+   "verdict": "ok",
+   "note": "KC 1 1.6 § Accuracy, Precision, Uncertainty, and Discrepancy, m58274"
+  },
   "d7f06a5b8efa0d24": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -154612,6 +154985,14 @@
   "d7fd569cd66f01d1": {
    "verdict": "ok",
    "note": "KC 8 45.2 § Single versus Multiple Reproductive Events, m66688 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d7fdbdab80d7fdc8": {
+   "verdict": "ok",
+   "note": "KC 1 3.1 § Displacement, m58282",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -155203,14 +155584,6 @@
   "d8d4d0b93532d569": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "d8d5f2dc8d1934bb": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1165038303902 (Problem 29) part (b): second derivative gives (6.0, -42t, -30t^-4); source prints 42.0, figures only",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -159355,6 +159728,14 @@
     "result": "agrees"
    }
   },
+  "df0b8f628f9bab89": {
+   "verdict": "ok",
+   "note": "KC 1 1.2 § SI Units: Base and Derived Units, m58270",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "df1369478bb914a6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -162274,6 +162655,14 @@
     "result": "agrees"
    }
   },
+  "e2e0ceae76b5860f": {
+   "verdict": "ok",
+   "note": "KC 1 4.3 § Range, m58291",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e2e432da45b6ee5a": {
    "verdict": "ok",
    "note": "source exercise fs-idp291800000(b); re-derived against the CNXML; form sig-figs:2 last-digit:0 | Nov 29 2026: stem cut at the part's first question (the compare/discuss/explain sentences are the self-check's); key unchanged; re-solved blind",
@@ -163510,6 +163899,14 @@
   "e4bbd57eb3760b1d": {
    "verdict": "ok",
    "note": "body CYU; selfcheck, list of HEPA uses | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "e4bce3c00cd88537": {
+   "verdict": "ok",
+   "note": "KC 1 3.1 § Example: Delivering Flyers, m58282",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "e4bd45bebbd98c19": {
    "verdict": "ok",
@@ -165949,6 +166346,14 @@
   "e873d21fe62aaab3": {
    "verdict": "ok",
    "note": "Check Your Understanding fs-id1167132502120 (2.5), direction; computed 210.964; source 211°",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e875c4b4504f2be8": {
+   "verdict": "ok",
+   "note": "KC 1 3.4 § Example: Cheetah Catching a Gazelle, m58285",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -168803,14 +169208,6 @@
    "verdict": "ok",
    "note": "Depends on an unincluded table, but cross-checks consistently against the paired exercise b4bd4546df6647f8 (both imply f(2)=15). | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
-  "ec40aae29ea06902": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1165038303902 (Problem 29) part (a): derivative of r(t) gives (6.0t, -21t^2, 10t^-3); source prints 21.0 and 10.0, figures only",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "ec4662e14f34ffae": {
    "verdict": "ok",
    "note": "KC 6 30.6 § glossary abscission (fs-idp62443952), m66601 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -169061,6 +169458,14 @@
   },
   "ec871b427fe7fc6e": {
    "verdict": "ok"
+  },
+  "ec8755e45d714933": {
+   "verdict": "ok",
+   "note": "KC 1 3.3 § Example: Calculating Average Acceleration: A Racehorse Leaves the Gate, m58284",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "ec87d6cbf54dcca0": {
    "verdict": "ok"
@@ -169436,6 +169841,14 @@
   "ece46476a5e2316a": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "ece63d70ef784b4d": {
+   "verdict": "ok",
+   "note": "KC 1 1.6 § Example: Calculating Percent Uncertainty: A Bag of Apples, m58274",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -172243,6 +172656,14 @@
   },
   "f11b047f8d44d3ab": {
    "verdict": "ok"
+  },
+  "f11b7ecedec90cc9": {
+   "verdict": "ok",
+   "note": "KC 1 3.5 § Example: Rocket Booster, m58286",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "f12018ff2e0c60c1": {
    "verdict": "ok",
@@ -175487,6 +175908,14 @@
   "f55bc621c7dfa3e2": {
    "verdict": "ok",
    "note": "Locally-written selfcheck (objective 'Discuss three hypotheses' left thin: 1 source item, no glossary/summary match); model answer is the module's own progressive-hypothesis sentence, no new claim."
+  },
+  "f562935818e7242a": {
+   "verdict": "ok",
+   "note": "KC 1 1.4 § Base Quantities and Their Dimensions (table fs-id1168328152648), m58272",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "f562ca7f907888c3": {
    "verdict": "ok",
@@ -181770,6 +182199,14 @@
   "fda5f9525a276f86": {
    "verdict": "ok",
    "note": "cloze from body sentence fs-idp16395920 \"The Ostwald process is the commercial method for producing nitric acid.\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "fda6e8c11bb58c47": {
+   "verdict": "ok",
+   "note": "KC 1 1.4 § Example: Checking Equations for Dimensional Consistency, m58272",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

@@ -105,6 +105,23 @@ test('vector-typing-line: a numbered Physics section is held to it too, and no o
   assert.deepEqual(run('vector-typing-line', without, 'content/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane.md'), [], 'a Calculus page is not this rule\'s');
 });
 
+test('vector-typing-line: a Physics Knowledge Check carries the line once, under the heading of its first vector item', () => {
+  const CHECK = 'content/physical-sciences/physics-1/knowledge-check-01-04.md';
+  const vector = '{{< fillin question="Find the vector. Enter it." answer="\\langle 1.0,2.0\\rangle" answerForm="sig-figs:2 last-digit:0" >}}';
+  const number = '{{< fillin question="Find the length. Enter it in meters." answer="5.0" answerForm="sig-figs:2 last-digit:0" >}}';
+  const check = (...blocks) => ['---\ntitle: "Knowledge Check: Chapters 1–4"\n---', '## Chapter 2: Vectors', '### 2.1 Scalars and Vectors', number, '### 2.2 Coordinate Systems', ...blocks].join('\n\n');
+  const said = (...blocks) => run('vector-typing-line', check(...blocks), CHECK).join('\n');
+  assert.equal(said(VECTOR_TYPING_LINE, vector, vector), '');
+  assert.equal(said(number), '', 'a check with no vector item carries none');
+  assert.match(said(vector), /no typing line directly above it/);
+  assert.match(said(VECTOR_TYPING_LINE, number), /stands on a page with no vector item/);
+  assert.match(said(VECTOR_TYPING_LINE, number, vector), /directly above/, 'above the item, not only its section');
+  assert.match(said(VECTOR_TYPING_LINE, vector, '### 2.3 Algebra of Vectors', VECTOR_TYPING_LINE, vector), /stands once/);
+  assert.match(run('vector-typing-line', check(VECTOR_TYPING_LINE, '### 2.3 Algebra of Vectors', vector), CHECK).join('\n'), /directly above/, 'a heading between them');
+  assert.ok(lintLeaks(check(vector), CHECK).errors.some((error) => /no typing line/.test(error)), 'through npm run lint');
+  assert.deepEqual(run('vector-typing-line', check(vector), 'content/math/calculus-volume-3/knowledge-check-01-04.md'), []);
+});
+
 test('review-landing-bullet: word for word, and last', () => {
   const landing = (...bullets) => `---\ntitle: Vectors\n---\n\n## Sections\n\n${bullets.join('\n')}\n\n---\n\n<small>x</small>\n`;
   const section = '- **Scalars and Vectors** — what each is.';

@@ -485,8 +485,10 @@ export const BOOK_RULES = Object.freeze({
   // University Physics Volume 1: the practice floor is the `default` profile's,
   // which the pilot (Sections 2.1 and 2.2, December 23, 2026) met with the
   // keyed items and seven fillers (docs/subjects/physics.md, "The practice
-  // floor and fillers"). The Knowledge Check quota is Chemistry's until block
-  // 1 is authored ("Decided", 7).
+  // floor and fillers"). The Knowledge Check quota is the book's own, decided
+  // December 26, 2026 (Derek): two or three items per section, one of them
+  // auto-graded, fill-ins allowed (docs/subjects/physics.md, "Knowledge
+  // Checks").
   'physical-sciences/physics-1': {
     knowledgeCheck: { perSection: { min: 2, max: 3 }, autoGraded: 1, fillins: true },
   },
@@ -4500,6 +4502,14 @@ export function lintHugo(src, filename = '', options = {}) {
         if (/[.?!][”’)]*\s+Say\s/.test(m[1])) {
           err(m.index, 'self-check stem lists what to say ("… Say …") — on a Knowledge Check the stem asks the one question; the rubric holds the outline');
         }
+      }
+    }
+    // A check of these books has no figure (physics.md, "Knowledge Checks":
+    // an example whose data stand in its drawing is not used). Physics' rule,
+    // held on Chemistry too, whose seven checks carry none (December 26, 2026).
+    if (bookProfileOf(filename) !== null) {
+      for (const m of mediaSrc.matchAll(/\{\{<\s*(mediafigure|apfigure)\b|!\[[^\]]*\]\(|<(?:img|svg|figure)\b/g)) {
+        err(m.index, `${m[1] ?? 'an image'} on a Knowledge Check — a check has no figure: an example that needs its drawing is not used`);
       }
     }
     // Every per-book Knowledge Check rule (the quota, the duplicate-stem

@@ -1,0 +1,20 @@
+# Second checker — every replacement and rewrite on the Physics 1 Knowledge Check for Chapters __RANGE__ — report only
+
+You are a fresh second checker. Replacements repeat the tells of the items they replace, so every replaced or rewritten item gets this read. **Report only; edit nothing but your report.** Name helpers `second-*.py`. **Never run a git command, not even a read-only one. Do not spawn sub-agents.** Do not read `$SP/parent-only/` or any earlier report. Run every command from the repository root, `/Users/derek/athenaeum-populi`, under a wall-clock limit: `perl -e 'alarm 300; exec @ARGV' <command>`.
+
+## Read first
+`docs/subjects/physics.md`: "Knowledge Checks", which wins; "Answer shapes" (the rows of the shapes the listed items take); "Stems, closings, and displays"; "The figures of a measured key" with "The value of $g$". `docs/knowledge-check-playbook-chemistry.md` "Content rules", read with "physics" for "chemistry". `docs/subjects/chemistry.md`, in "Exercises": "Stems", "Numeric keys", "Added items". `docs/knowledge-check-playbook-life-sciences.md` "Content rules" from "A stem stands alone" to "No item may print another item's key on the same check".
+
+## The set
+`$SP/kc/replacements.md` lists every item to read: section, kind, the stem's first words, why it was replaced, and the example or subsection the replacement claims. The page is the trial assembly `$SP/kc/trial/content/physical-sciences/physics-1/__FILE__`. CNXML: `sources/openstax/osbooks-university-physics-bundle/modules/<id>/index.cnxml`; the authored pages: `content/physical-sciences/physics-1/<chapter dir>/`, each `chapter-review.md` included.
+
+## Method, per item
+1. Answer it with the key covered — a number, a vector, or a function by running the arithmetic from the stem — then compare.
+2. A worked-example item: the stem is the example's question as the page prints it; the key is the Solution's value as the SECTION PAGE prints it, at the figures printed, which are the figures the data give; `last-digit` is `0`, but where its row says otherwise; the closing is its row's, word for word, with unit, reference, and range; `Use $g$ = 9.80 m/s².` stands where the key needs $g$ and the question prints none, and nowhere else; no figure is needed or named; one key, no Source note. Every test of "A usable example" holds, the echo read across every page of the block and the chain leak across the WHOLE trial page. Grade your answer, the key, the answer with its unit, the opposite sign, and every number the stem prints with `node tools/verify/probe-answer.mjs --page <the trial page> '[["<response>","<key>","<form or empty>","","<accept or empty>",null,"<the item's whole question>"]]'`.
+3. A written item: ONE module sentence fixes the key, and no Source note qualifies it; every option printed in the item's own module, each from a different clause; rubric clauses from the model answer, and the stem asking for what they grade; then grep the section page in order (description, objective headings, Practice stems, options, hints and rubrics, closings, body self-checks, Check Your Understanding items), its chapter's `chapter-review.md`, and every page of the book for the key and its fact.
+4. **Read the item's two neighbours on the page** — an adjacent stem, option, rubric, or display that gives this one away — and the section as it now stands: two or three items, one auto-graded, different objectives, all of them on the section's subject.
+5. Tells: a key in the section title, a key's word or root in the stem, options naming or excluding, mixed categories, a contrast-pair half, an open list's tail, an accept member that restates the stem.
+6. If a listed item is a vector, or stood above the page's first one: the typing line stands once, word for word, directly above the first vector item of the whole page (a lint holds it).
+
+## Report
+Append to `$SP/kc/second-check.md`: per item PASS or FAIL with the evidence line and a one-line fix. Summary: `N read, P pass, F fail`. Final message: ten lines at most.
