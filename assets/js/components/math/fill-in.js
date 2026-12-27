@@ -27,7 +27,7 @@ import { mountHintToggle } from '../../lib/shared/hint-toggle.mjs';
 import { TONE } from '../../lib/shared/colors.mjs';
 import { focusGuard } from '../../lib/shared/focus.mjs';
 import { announceCorrect } from '../../lib/shared/item-events.mjs';
-import { typingHelp, unitVectorLetters } from '../../lib/math/fraction-caret.mjs';
+import { addsToFraction, typingHelp, unitVectorLetters } from '../../lib/math/fraction-caret.mjs';
 import { fieldSettings } from '../../lib/math/field-settings.mjs';
 import { KEYBOARD_LAYOUTS } from '../../lib/math/keyboard-layout.mjs';
 import { caretPlace, mendField } from '../../lib/math/field-mending.mjs';
@@ -192,7 +192,12 @@ class FillInElement extends HTMLElement {
         answer: this.answer, accept: this.dataset.accept, question: this.dataset.question, form: this.answerForm,
       }, this.field.inlineShortcuts);
       this.field.inlineShortcuts = settings.inlineShortcuts;
-      this._unitVectors = unitVectorLetters({ answer: this.answer, form: this.answerForm });
+      // What the line of typing help reads of the item (lib/math/fraction-caret.mjs).
+      this._typing = {
+        unitVectors: unitVectorLetters({ answer: this.answer, form: this.answerForm }),
+        names: settings.names,
+        addsToFraction: addsToFraction({ answer: this.answer, accept: this.dataset.accept }),
+      };
       if (!settings.smartSuperscript) this.field.smartSuperscript = false;
       const setNotation = () => {
         mathlive.MathfieldElement.scientificNotationTemplate = settings.scientificNotationTemplate;
@@ -201,7 +206,7 @@ class FillInElement extends HTMLElement {
       // A parenthesis after a decimal, and the limits of a sum in the order
       // they are read (lib/math/field-mending.mjs). Before the listener below,
       // so the typing help reads the field as mended.
-      mendField(this.field);
+      mendField(this.field, { names: settings.names });
       if (this.contains(document.activeElement)) setNotation();
 
       // Replace the interim label (raw TeX minus delimiters) with spoken
@@ -247,7 +252,7 @@ class FillInElement extends HTMLElement {
 
   /** Show the typing help while the field holds what it describes; empty otherwise. */
   _showTypingHelp() {
-    const text = this.done ? '' : typingHelp(this.field.value ?? '', { caret: caretPlace(this.field), unitVectors: this._unitVectors });
+    const text = this.done ? '' : typingHelp(this.field.value ?? '', { caret: caretPlace(this.field), ...this._typing });
     if (this.help.textContent !== text) this.help.textContent = text;
   }
 

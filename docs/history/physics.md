@@ -1577,3 +1577,184 @@ block 2, Chapters 5 to 8, closes. The consolidation of the Physics documents
 owed since block 1 was not done.
 
 Close-out: `npm test` green (17,547 tests; the first run failed once, on three new browser tests written in a form the locator gate could not read, rewritten); `verify:replay` and `source:verify` pass; the build audit passes at 9,325 of 20,000 files; the browser suite passes 376 with 2 skipped; `verify:typed` grades all 126 keys correct as typed, and the 12 of 159 variants not graded correct are each the verdict the playbook asks for; `type-keys.mjs` types 94 of 94 fill-in keys. After the lessons, two lints were added for Physics (`tools/lint/physics-page-keys.mjs`): a hint that prints another text item's key, and an answer display that shows a later part's key; neither fires on the book. Tried on Chemistry, the first finds six hints, listed in `physics.md`, "Open, for Derek".
+
+## Chapter 6, Applications of Newton’s Laws (December 27, 2026)
+
+Four sections and the Chapter Review: 150 items on the pages, 133 of them
+graded and 17 self-checks. Errata numbers from 6451 are reserved for the
+chapter (logged: 6451–6552, 99 entries, with 6479, 6496, and 6511 withdrawn by the verifier as figures only or a choice of name; 57 source decisions). `DISCLOSED_DEVIATIONS` took eight key lines
+(6451, 6452, two for 6453, 6458, and 6463 to 6465) and four solution lines
+(6454 to 6456 and 6462).
+
+### What was written
+
+- **6.1 Solving Problems with Newton’s Laws** 38 graded items and 2
+  self-checks, **6.2 Friction** 29 and 3, **6.3 Centripetal Force** 18 and 7,
+  **6.4 Drag Force and Terminal Speed** 10 and 3, and the **Chapter 6 Review**
+  38 and 2.
+- **The finished pages the run touched:** Section 4.5’s self-check had the last
+  sentence of its model answer split for the new rubric lint (its record
+  carried); Sections 5.3, 5.5, 5.6, and 5.7 gained links to Sections 6.1 and
+  6.2; and `appendices/_index.md` moved from weight 7 to 8.
+
+### What the readings found
+
+Every checker’s blind answers, from a masked page, agreed with every graded
+key: 38, 29, 18, and 10 on the sections and 38 on the Review. The claim pass,
+split in two readers, had 20 findings on the opener, 6.1, and 6.2 and 31 on 6.3
+and 6.4; the consistency reading 28; the four rendered-page readings 5 wrong,
+17 misleading, and 15 cosmetic; the two fix checks 3 and 4 proposed changes,
+with judgment calls.
+
+**The opener’s caption had the wrong race, track, and year.** It prints the
+Grand National Divisional race at Iowa Speedway in May, 2015. The photograph is
+the Navy’s own, of the Stater Bros. 300 at California Speedway in May, 2004,
+taken before the Iowa track opened. The caption is corrected under a Source
+note.
+
+These faults in the source’s body were held until two or more readers (authors,
+checkers, claim pass, consistency, rendered-page) had found them independently,
+and were then ruled:
+
+- 6.1: the baggage tractor’s coefficient 0.7809, then 0.7805, and 938 N for 937
+  N; a tension vector called the same for both blocks; an acceleration “shown”
+  in a figure that has no arrow for it.
+- 6.2: friction “always opposite” to motion, beside the page’s own crate on a
+  truck; the kinetic coefficient “always less” than the static one, against a
+  row of the table; the crate’s condition for motion without “maximum”; a skier
+  at “constant velocity” where the example says constant acceleration.
+- 6.3: tan 31.0° = 0.6009 substituted as 0.609; high-pressure winds clockwise
+  in the “Southern” Hemisphere; the “normal” component of lift where the
+  vertical one is meant.
+- 6.4: a velocity integral with the lower limit 0 for v₀; a skydiver head first
+  in the text and feet first in the Significance; a squirrel said to reach
+  terminal velocity in a fall too short for it.
+
+### The blind solve
+
+133 items: 109 agreed outright, none disagreed, and 24 flags were adjudicated,
+among them ties, the figure count left after a subtraction, and two figures
+kept where a one-figure table coefficient would leave one. Review 115 (c) is
+the one where the source’s stem places no point: “12.5 cm from the center” of a
+circle of radius 25.0 cm. The key is the source’s answer, the stem says where
+the ball is, and a Source note now says what the 12.5 cm cannot mean. 133
+records were filed.
+
+### What the parent got wrong
+
+- A ruled note was false: the dust on 6.3’s merry-go-round “leaves the rim”,
+  where the box starts halfway out.
+- A ruled note on 6.2’s Problem 47 (a) printed the value of a neighbouring
+  item; the author’s wording was taken. The rule that a note is read against
+  the keys around it already stood.
+- Two decisions of the run facts gave one key two forms (6.1’s Problem 29).
+
+### The gates, lints, grader, and field
+
+- **Gates:** “Repeat the preceding problem” borrows that problem’s parts and
+  lead-in (6.2, Problem 59); a whole stem is also read without the page’s
+  sentence on $g$ (6.4’s first Check Your Understanding); a self-check that
+  asks both parts of a question is confirmed against both answers (6.3,
+  Conceptual Question 13); an empty superscript after “c.” and a stem that
+  prints “(b)” with no “(a)” are read correctly (6.2, Problems 57 and 63); the
+  mass that grades `correct` for the Review’s turn radius, Problem 121, is
+  recorded as a sound coincidence.
+- **Lints:** a vehicle’s model name (“Hummer H2”) and an account name in a
+  photo credit are no longer ASCII chemistry; a value whose unit goes on (m/s²
+  against m/s) does not show another key; a chapter landing may be linked as
+  “shown at the beginning of this chapter”; the angle message names “measured
+  from the horizontal”; new for Physics, the sentence on $g$ is refused in a
+  self-check whose answer finds 9.8 or 9.80 m/s², and a rubric clause cut from
+  its subject (opening on “which”, or ending before what its last word governs)
+  is refused.
+- **Grader:** no change in the two gate rounds; 6.4’s Problem 79 was probed
+  and grades as the rule is written.
+- **Field** (a fresh gate agent, for a coefficient and $g$ typed together,
+  which put the unit kg in a subscript, and other typing faults): `kg` after a
+  subscripted letter is read as the letter and $g$, `mu` typed after a letter is
+  the Greek letter, and a + or − typed inside a fraction that the key has
+  outside it now draws the line “If the + or − comes after the fraction, press
+  the right-arrow key (→) before typing it.” The line can show on 170 items.
+  Owed: `tools/build/keyboard-writings.mjs` must pass `{ names: settings.names }`
+  to `mendField` before it can record a key of this kind.
+
+### Rubric clauses in other books the new lint would refuse
+
+The clause lint runs on Physics only. It would refuse 41 clauses elsewhere (the
+run’s list, kept here; section pages as chapter/section:line).
+
+<details>
+<summary>The 41 clauses</summary>
+
+- **Anatomy and Physiology** (19): 04/06:170 “which could slow the wound
+  healing process”; 05/01:100 “which give the cells their spiny appearance”;
+  06/07:133 “which causes the bone to release more calcium into the blood”;
+  10/02:184 “which pulls on the bone to produce skeletal movement”; 14/01:167
+  “which is located on the basilar membrane”; 14/02:268 “which would be above
+  the injury and thus those fibers would be damaged”; 16/04:204 “which relates
+  to the perception of that localization”; 17/02:244 “which may be in the
+  cytosol or in the cell nucleus”; 17/03:233 “which allows regulating hormones
+  from the hypothalamus to travel to the anterior pituitary”; 22/03:356 “which
+  in turn helps to determine pressure and air movement”; 22/05:256 “which
+  breaks down into bicarbonate and hydrogen ions”; 23/01:264 “which can result
+  in a slowing of digestive activity”; 23/02:216 “which result in the secretion
+  of digestive juices”; 28/02:437 “which occurs in the first few weeks
+  following conception”; Knowledge Check 05-11:1103 “which are responsible for
+  longer contractions and do not produce powerful movements”; Knowledge Check
+  12-17:776 “which pushes the fetus toward the cervix, causing it to stretch”;
+  Knowledge Check 12-17:829 “which triggers secretion of TSH from the anterior
+  pituitary”; Knowledge Check 18-21:801 “which are a significant health problem
+  in the elderly”; Knowledge Check 22-26:54 “which greatly increases the
+  surface area available for gas exchange”.
+- **Biology** (10): 04/04:154 “which is part of the endomembrane system”;
+  17/01:275 “which can be used for further analysis”; 40/04:155 “which
+  increases the hydrostatic pressure against the artery walls”; 40/04:157
+  “which reduces peripheral resistance”; Knowledge Check 11-17:205 “on which
+  the disorder's name is based”; Knowledge Check 11-17:575 “which in turn
+  modifies gene expression”; Knowledge Check 18-20:122 “to which they can
+  compare evolving populations and thereby infer what evolutionary forces might
+  be at play”; Knowledge Check 21-29:125 “which aggregates”; Knowledge Check
+  21-29:416 “which grow into a new organism”; Knowledge Check 21-29:1046 “which
+  have primarily cartilaginous skeletons”.
+- **Microbiology** (1): Knowledge Check 15-20:658 “which allows the detection
+  of agglutinizing antibodies in the donor serum”.
+- **Chemistry** (9): 07/06:172 “whose central atom has five regions of electron
+  density and no lone pairs”; 10/04:149 “which is higher than room
+  temperature”; 12/05:250 “from which Eₐ may be determined”; 14/03:542 “which
+  causes the solution to be basic”; 18/10:127 “which is not the case for
+  oxygen”; 19/01:246 “which is the reducing agent that gives up electrons”;
+  19/02:585 “which differ in the ligand across the platinum from NH₃”;
+  Knowledge Check 09-11:77 “which converts the liquid into gas that may escape
+  through the hole”; Knowledge Check 18-21:259 “which oxidizes colored
+  substances to colorless ones”.
+- **Calculus Volume I** (1): 05/03:501 “which are attained over [a,b] by the
+  extreme value theorem”.
+- **Calculus Volume II** (1): 01/03:501 “which are attained over [a,b] by the
+  extreme value theorem”.
+
+</details>
+
+### What it cost (subagent tokens, thousands)
+
+The facts Clerk and values reading for this chapter are counted in Chapter 5’s
+entry. Landing Clerk 46; section authors 216 (6.1), 243 (6.2), 215 (6.3), and
+365 + 127 (6.4, resumed in a fresh context); the Review’s author 366 + 90;
+checkers 311, 340, 309, and 273, the Review’s 278; the claim pass 204 and 224;
+the consistency reading 236; rendered-page readers 325, 282, and 300, the
+Review’s 213; fix checks 290 and 238; the gate agent 360 and 204 over two
+rounds, and a fresh one for the field 164; the blind solver 196; the
+errata drafter 185, its verifier 282, the pins 78, the lessons 220, and this
+entry 134.
+
+### For Derek
+
+The open questions are in `physics.md`, “Open, for Derek”, each with its
+recommendation.
+
+### The next run
+
+Chapter 7, Work and Kinetic Energy. No Knowledge Check is due until block 2,
+Chapters 5 to 8, closes. The consolidation of the Physics documents owed since
+block 1 is still owed.
+
+Close-out results: the ledger holds a record for every item (150 section results and 133 blind-solve records merged, one stranded record pruned, none unverified); `npm test` 17,566 passing of 17,569 with none failing; `verify:replay` and `source:verify` pass; the build audit passes at 9,338 of 20,000 files, after the sign ≃ of Section 6.4 was named in `data/math-symbols.json`; the browser suite 377 passed and 2 skipped; `verify:typed` 133 items all correct, and with `--variants` one not correct, a unit typed after Problem 125's expression, as the playbook says; `type-keys.mjs` `{"correct":122}`; 44 of 44 external links answer.

@@ -26326,6 +26326,640 @@
       "status": "correct-local-source-defect",
       "errataEntry": 6448,
       "rationale": "The answer assumes a weightless box. The words are added, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/01-solving-problems-with-newtons-laws.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58303",
+      "sourceElementIds": [
+        "fs-id1165036850211"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6451,
+      "rationale": "The source works the ratio from a rounded acceleration. The fill-in keys 244, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58304",
+      "sourceElementIds": [
+        "fs-id1165037233270"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6452,
+      "rationale": "A maximum force of friction takes the static coefficient. The fill-in keys 100, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58304",
+      "sourceElementIds": [
+        "fs-id1165038191800"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6453,
+      "rationale": "The answers are printed in the other order from the questions. The fill-ins key 510 and 270 in the order asked, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58304",
+      "sourceElementIds": [
+        "fs-id1165037027752"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6454,
+      "rationale": "The source answers only one of the two questions. The working is added to the model answer, with a note in it and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58304",
+      "sourceElementIds": [
+        "fs-id1165038010694"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6455,
+      "rationale": "A “show that” answer needs the net force along the incline. Two sentences are added to the model answer, with a note in it and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165039434228"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6456,
+      "rationale": "The source states the result without the units step. A sentence is added to the model answer, with a note in it and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/03-centripetal-force.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58305",
+      "sourceElementIds": [
+        "fs-id1165035711660"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6457,
+      "rationale": "The trail is radial only at its start. A Source note in the model answer says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/03-centripetal-force.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58305",
+      "sourceElementIds": [
+        "fs-id1165039331654"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6458,
+      "rationale": "The source works from the rounded 17.4 N. The fill-in keys 0.0806 and accepts 0.0807, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165035758180"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6459,
+      "rationale": "The label gives a force that points opposite to the arrow. A Source note under the figure says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/_index.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58302",
+      "sourceElementIds": [
+        "CNX_UPhysics_06_00_RaceCars"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6461,
+      "rationale": "The Navy’s record of the photograph gives another race, track, and year. The caption is corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/01-solving-problems-with-newtons-laws.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58303",
+      "sourceElementIds": [
+        "fs-id1165038018562"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6462,
+      "rationale": "The source’s answer has no subject. Opening words and a sentence on figures are added to the model answer, with a note in it and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165039077028"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6463,
+      "rationale": "The source subtracts two rounded values. The fill-in keys 1060, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165035654187"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6464,
+      "rationale": "The coefficient is the tangent, not the sine. The fill-in keys 0.22 and accepts 0.21, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165039416120"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6465,
+      "rationale": "The data give 10.18 s. The fill-in keys 10.2 and accepts 10.1, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/01-solving-problems-with-newtons-laws.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58303",
+      "sourceElementIds": [
+        "fs-id1165036978914",
+        "fs-id1165036760275",
+        "fs-id1165037983544"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6466,
+      "rationale": "The data give 0.7810 and 937 N. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/01-solving-problems-with-newtons-laws.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58303",
+      "sourceElementIds": [
+        "fs-id1165036760275"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6467,
+      "rationale": "A velocity integral takes a velocity as its limit. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/01-solving-problems-with-newtons-laws.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58303",
+      "sourceElementIds": [
+        "fs-id1165037064176"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6468,
+      "rationale": "The truck is the tractor, and the reason given is not the reason. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/01-solving-problems-with-newtons-laws.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58303",
+      "sourceElementIds": [
+        "fs-id1165037998590"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6469,
+      "rationale": "The barge accelerates, so the second law applies. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/01-solving-problems-with-newtons-laws.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58303",
+      "sourceElementIds": [
+        "fs-id1165037231725",
+        "fs-id1165038242669"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6470,
+      "rationale": "The figure has no acceleration arrow. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/01-solving-problems-with-newtons-laws.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58303",
+      "sourceElementIds": [
+        "fs-id1165037179925"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6471,
+      "rationale": "The two tensions differ in direction. “The magnitude of” is supplied, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/01-solving-problems-with-newtons-laws.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58303",
+      "sourceElementIds": [
+        "fs-id1165038339458",
+        "fs-id1165038304750"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6472,
+      "rationale": "The two passages give $a$ different meanings. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/01-solving-problems-with-newtons-laws.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58303",
+      "sourceElementIds": [
+        "fs-id1165036852024"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6473,
+      "rationale": "“Always” fails on an accelerating plane or under an added force. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58304",
+      "sourceElementIds": [
+        "fs-id1165037112519"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6483,
+      "rationale": "The answers are for speeding up down the slope. A sentence in each stem and a Source note say so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58304",
+      "sourceElementIds": [
+        "fs-id1165038273214"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6484,
+      "rationale": "Rolling wheels have static friction, and locking them lowers it. A Source note in the model answer says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58304",
+      "sourceElementIds": [
+        "CNX_UPhysics_06_02_FrictGraph"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6486,
+      "rationale": "The condition is the maximum static friction. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58304",
+      "sourceElementIds": [
+        "fs-id1165036789240"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6487,
+      "rationale": "Equality holds while the crate is at rest. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58304",
+      "sourceElementIds": [
+        "fs-id1165037971508"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6488,
+      "rationale": "The source works from a rounded friction force. Corrected to 3.12, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58304",
+      "sourceElementIds": [
+        "fs-id1165038339466"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6489,
+      "rationale": "The table has an equal pair. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58304",
+      "sourceElementIds": [
+        "fs-id1165038192411"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6490,
+      "rationale": "The table has an equal pair. Corrected to “usually less”, with a note under the list and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58304",
+      "sourceElementIds": [
+        "fs-id1165038192411"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6491,
+      "rationale": "The coefficient fixes only the maximum. A note under the list says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58304",
+      "sourceElementIds": [
+        "fs-id1165038154659"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6492,
+      "rationale": "Friction can point along an object’s motion. Corrected to relative or attempted relative motion, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58304",
+      "sourceElementIds": [
+        "fs-id1165036877111"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6493,
+      "rationale": "The earlier skier accelerates. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/03-centripetal-force.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58305",
+      "sourceElementIds": [
+        "fs-id1165038975313"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6502,
+      "rationale": "The tangent is 0.6009. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/03-centripetal-force.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58305",
+      "sourceElementIds": [
+        "fs-id1165039025810"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6503,
+      "rationale": "The source converts a rounded speed. Corrected to 87.4, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/03-centripetal-force.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58305",
+      "sourceElementIds": [
+        "fs-id1165039046375"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6504,
+      "rationale": "The hemispheres are exchanged. Corrected to “Northern”, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/03-centripetal-force.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58305",
+      "sourceElementIds": [
+        "fs-id1165039046375"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6505,
+      "rationale": "“Tropical storm” names a strength, not a region. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/03-centripetal-force.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58305",
+      "sourceElementIds": [
+        "fs-id1165039290290"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6506,
+      "rationale": "The inward force acts on the rider. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/03-centripetal-force.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58305",
+      "sourceElementIds": [
+        "CNX_UPhysics_06_03_BankAngle"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6507,
+      "rationale": "The vertical component balances the weight. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/03-centripetal-force.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58305",
+      "sourceElementIds": [
+        "CNX_UPhysics_06_03_Hurricane"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6508,
+      "rationale": "The photograph is not of a hurricane. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/03-centripetal-force.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58305",
+      "sourceElementIds": [
+        "CNX_UPhysics_06_03_RightTurn",
+        "fs-id1165038999017"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6509,
+      "rationale": "The driver accelerates with the car. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/03-centripetal-force.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58305",
+      "sourceElementIds": [
+        "CNX_UPhysics_06_03_Centrifuge"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6510,
+      "rationale": "The labeled arrows are not forces on the particle. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165039331888"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6520,
+      "rationale": "The lower limit is $v_0$. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165035662117"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6521,
+      "rationale": "A 5-m fall is too short for the squirrel too. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165035669750"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6522,
+      "rationale": "The skydiver descends head first. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165035669750"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6523,
+      "rationale": "The area lowers drag only at a given speed. The words are added, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165035669750"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6524,
+      "rationale": "The two values differ by some 40 km/h. The Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165039095325"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6525,
+      "rationale": "Viscosity decides, not density. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165035867590"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6526,
+      "rationale": "Slowness, not density, decides. Corrected, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165035784729",
+        "fs-id1165035867590",
+        "fs-id1165039450582"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6527,
+      "rationale": "Drag opposes motion relative to the fluid. Source notes say so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165039496329"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6528,
+      "rationale": "The speed is high for that size. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165039087288"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6529,
+      "rationale": "The essay appeared in March 1926. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165038975746"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6530,
+      "rationale": "The suits are no longer allowed. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165035864268"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6532,
+      "rationale": "The linear law is a simplification for a boat. A Source note says so, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165039416120"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6540,
+      "rationale": "The constant needs its unit. “(in kg/s)” is added, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165039446792"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6541,
+      "rationale": "The distance fixes no point of the circle. A sentence and a Source note give the reading, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58306",
+      "sourceElementIds": [
+        "fs-id1165035761606"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6543,
+      "rationale": "The answer assumes an upward acceleration. The words are added, with a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/03-centripetal-force.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58305",
+      "sourceElementIds": [
+        "fs-id1165035699826"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6552,
+      "rationale": "The string pulls the mass, not the nail. A Source note in the model answer says so, with a footer clause. Decided December 27, 2026."
     }
   ]
 }

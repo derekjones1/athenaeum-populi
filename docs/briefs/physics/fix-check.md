@@ -37,7 +37,10 @@ and Source notes", and "The footer".
 4. **Every `*Source note:*`**: true, says what the source prints, placed
    after its paragraph or figure — and, beside an unanswered item, says only
    THAT the answer differs, so no key can be worked out. Recompute each
-   number and rework each direction it corrects.
+   number and rework each direction it corrects. **Open the image a note
+   describes and test the note on every part of it**: a note true of a
+   drawing's right-hand tube was false of its left-hand one. A note that can be
+   read two ways is a finding.
 5. **Every footer `Changes:` clause against the page as it stands**: true,
    each departure you can see named, no key printed, counts right.
 6. **Any place one page now does what another does differently.**

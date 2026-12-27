@@ -123,7 +123,7 @@ import { nuclearEquations } from '../../assets/js/lib/text/check-nuclear.mjs';
 import { mathSpans, shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
-  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, alignmentsApart, alternativeVectors, askedMeasures, atMoment, closingMeasure, componentAsked, measuredQuantities, namesSymbol, owedMeasures, sameMeasure, exactCoordinate, letterUnits, listedReplies, listedReplyAt, prefixOf, timesAsked, unitOfAsked, symbolName, partBySigns, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, answerDimensions, dimensionOf, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, sharedEnding, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unletteredFirstPart, unlinked,
+  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, alignmentsApart, alternativeVectors, askedMeasures, atMoment, closingMeasure, componentAsked, measuredQuantities, namesSymbol, owedMeasures, sameMeasure, exactCoordinate, letterUnits, listedReplies, listedReplyAt, prefixOf, timesAsked, unitOfAsked, symbolName, partBySigns, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, answerDimensions, dimensionOf, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, sharedEnding, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, firstLettered, unletteredFirstPart, unlinked,
 } from '../lib/keyed-units.mjs';
 import { ASKS_YES_NO, DISCLOSED_DEVIATIONS, JUDGED_VERBS, MATCH_FLOOR, REAGENT_ADDED, answerEquations, judgedVerdict, askedClosing, askedQuestionOf, atOtherFigures, declaredFigures, ionsNamedInWords, keyMembers, keyNumeral, lawsForReaction, questionReplies, sameNumeral, sourceMassActions, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
 
@@ -786,7 +786,12 @@ export function sourceExercises(xml, { scope = 'section' } = {}) {
   // A Physics stem that lost its "(a)" is divided as the keys gate divides it.
   // …and by the words its parts share (`sharedEnding`, `unitsOf`).
   if (measured.size) for (const exercise of found) exercise.physics = true;
-  if (measured.size) for (const exercise of found) if (unletteredFirstPart({ answer: exercise.answer, measured: '' }, exercise.marked ?? exercise.stem)) exercise.marked = `(a) ${exercise.marked ?? exercise.stem}`;
+  // …and the words of a problem that repeats another's, beside the parts and the lead-in it borrows (`unitScore`).
+  for (const exercise of found) {
+    const referring = keyed.find((unit) => (unit.group ?? unit.id) === exercise.id)?.referring;
+    if (referring) exercise.referring = referring;
+  }
+  if (measured.size) for (const exercise of found) if (unletteredFirstPart({ answer: exercise.answer, measured: '' }, exercise.marked ?? exercise.stem)) exercise.marked = firstLettered(exercise.marked ?? exercise.stem);
   return { exercises: found, checkQuestions, answerMedia, ...(measured.size ? { measured } : {}) };
 }
 

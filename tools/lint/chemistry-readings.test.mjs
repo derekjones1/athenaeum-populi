@@ -178,6 +178,10 @@ test('a section page links a chapter reference to the section meant, not the cha
   const landing = '(/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/)';
   assert.deepEqual(chapterLandingLinks(`something like the “Red Arrows” in the [opening picture for the chapter]${landing}, then`, physics), [], 'Physics 1 4.2, the source\'s own word');
   assert.equal(chapterLandingLinks(`as in the [picture for the chapter]${landing}, then`, physics).length, 1, 'a picture that is not the opening one');
+  for (const shown of ['[shown at the beginning of this chapter]', 'shown at the [beginning of this chapter]']) {
+    assert.deepEqual(chapterLandingLinks(`like one of the race cars ${shown}${landing}, must be accelerating`, physics), [], 'Physics 1 6.3, the source\'s own words');
+  }
+  assert.equal(chapterLandingLinks(`as discussed at the [beginning of this chapter]${landing}, a force`, physics).length, 1, 'what is discussed is a section\'s');
   // The lint reads section pages only: a landing's own links are its business.
   assert.ok(lintLeaks(`${incident}.\n`, 'content/physical-sciences/chemistry/10-liquids-and-solids/01-intermolecular-forces.md').errors.some((error) => /goes to a chapter's landing/.test(error)));
   assert.ok(!lintLeaks(`${incident}.\n`, 'content/physical-sciences/chemistry/10-liquids-and-solids/_index.md').errors.some((error) => /goes to a chapter's landing/.test(error)));

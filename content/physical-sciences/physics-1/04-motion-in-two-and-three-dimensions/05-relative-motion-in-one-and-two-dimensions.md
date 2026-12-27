@@ -219,10 +219,10 @@ Earth
 {{< selfcheck question="The coordinate axes of the reference frame $S'$ remain parallel to those of $S$, as $S'$ moves away from $S$ at a constant velocity $\vec{\mathbf{v}}_{S'}^{S} = (4.0\hat{\mathbf{i}} + 3.0\hat{\mathbf{j}} + 5.0\hat{\mathbf{k}})$ m/s (the velocity of $S'$ relative to $S$). At time $t = 0$ the origins coincide. How is particle position for $\vec{\mathbf{r}}(t)$ and $\vec{\mathbf{r}}'(t)$, as measured in $S$ and $S'$, respectively, related?" hint="Start from the equation that relates the position vectors in the two frames, and recall how position, velocity, and acceleration are related." >}}
 $$\begin{aligned} \vec{\mathbf{r}}_{PS} &= \vec{\mathbf{r}}_{PS'} + \vec{\mathbf{r}}_{S'S} \\ \vec{\mathbf{r}}(t) &= \vec{\mathbf{r}}'(t) + (4.0\hat{\mathbf{i}} + 3.0\hat{\mathbf{j}} + 5.0\hat{\mathbf{k}})t\ \text{m} \end{aligned}$$
 
-In words, the position measured in $S$ is the position measured in $S'$ plus the position of the origin of $S'$ in the $S$ frame, which grows in proportion to the time.
+In words, the position measured in $S$ is the position measured in $S'$ plus the position of the origin of $S'$ in the $S$ frame. That last part grows in proportion to the time.
 ===CHECKS===
 the position measured in S is the position measured in S′ plus the position of the origin of S′ in the S frame
-which grows in proportion to the time
+That last part grows in proportion to the time
 {{< /selfcheck >}}
 
 {{< selfcheck question="The coordinate axes of the reference frame $S'$ remain parallel to those of $S$, as $S'$ moves away from $S$ at a constant velocity $\vec{\mathbf{v}}_{S'}^{S} = (4.0\hat{\mathbf{i}} + 3.0\hat{\mathbf{j}} + 5.0\hat{\mathbf{k}})$ m/s (the velocity of $S'$ relative to $S$). What is the relationship between particle velocities $\vec{\mathbf{v}}(t)$ and $\vec{\mathbf{v}}'(t)$?" hint="Start from the equation that relates the position vectors in the two frames, and recall how position, velocity, and acceleration are related." >}}

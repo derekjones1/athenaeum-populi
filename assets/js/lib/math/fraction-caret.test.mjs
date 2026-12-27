@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { exponentHoldsSeparator, fractionHoldsSeparator, subscriptHoldsMore, sumLacksLowerLimit, typingHelp, unitVectorLetters, EXPONENT_CARET_HELP, EXPONENT_UNIT_VECTOR_HELP, FRACTION_UNIT_VECTOR_HELP, FRACTION_CARET_HELP, SUBSCRIPT_CARET_HELP, SUM_LIMIT_HELP } from './fraction-caret.mjs';
+import { addsToFraction, exponentHoldsSeparator, fractionHoldsSeparator, subscriptHoldsMore, sumLacksLowerLimit, typingHelp, unitVectorLetters, EXPONENT_CARET_HELP, EXPONENT_UNIT_VECTOR_HELP, FRACTION_UNIT_VECTOR_HELP, FRACTION_CARET_HELP, FRACTION_SIGN_HELP, SUBSCRIPT_CARET_HELP, SUM_LIMIT_HELP } from './fraction-caret.mjs';
 
 test('a comma, an equals sign, or an inequality sign loose in a denominator is the caret left under the bar', () => {
   // What the field holds after `(2,pi/3,2)`, `y=1/2x=3` and the like typed
@@ -331,4 +331,29 @@ test('a unit vector in a denominator or an exponent is the caret left behind, wh
     assert.equal(typingHelp(latex, { unitVectors: 'ijk' }), '', latex);
   }
   assert.equal(typingHelp(S`\frac{a}{k}i`, { unitVectors: 'ij' }), '');
+});
+
+// Physics 1's Chapter 6 Review, Problem 125 (December 27, 2026): F/4 − μ_k g.
+test('a letter run on after a name the item gives is the caret left in the subscript', () => {
+  const S = String.raw;
+  const names = [S`\mu_k`, 'R_E'];
+  for (const latex of [S`\frac{F}{4}-\mu_{kg}`, S`\frac{F}{4}-\mu_{\operatorname{\mathrm{kg}}}`, S`\mu_{\operatorname{kg}}`, S`4R_{Ex}`]) {
+    assert.equal(typingHelp(latex, { names }), SUBSCRIPT_CARET_HELP, latex);
+    assert.equal(typingHelp(latex), '', `${latex}, a label where the item gives no such name`);
+  }
+  for (const latex of [S`\frac{F}{4}-\mu_{k}g`, S`\mu_k g`, S`\mu_{\text{kg}}`, S`\mu_{sg}`, S`v_{kg}`, S`9.8\operatorname{\mathrm{kg}}`]) assert.equal(typingHelp(latex, { names }), '', latex);
+});
+
+test('a sign after a number alone in a denominator, where the key adds to a fraction over a number', () => {
+  const S = String.raw;
+  for (const answer of [S`\frac{F}{4}-\mu_k g`, S`\frac{x^{3}}{3}+C`, S`\frac{e^{x^{2}}}{2}+C`]) assert.equal(addsToFraction({ answer }), true, answer);
+  for (const answer of [S`\frac{F}{4}`, S`\frac{1}{x}+1`, S`\frac{1}{2}+\frac{1}{x-1}`, 'x-3', '', undefined]) assert.equal(addsToFraction({ answer }), false, answer);
+  assert.equal(addsToFraction({ answer: S`\frac{1}{2}+x`, accept: S`\frac{1}{2-x}` }), false, 'a sum under a bar in an accepted form');
+  for (const latex of [S`\frac{F}{4-\mu_{k}g}`, S`\frac{F}{4-g}\mu_{k}`, S`\frac{F}{4-}`, S`\frac{F}{4+x}`]) {
+    assert.equal(typingHelp(latex, { addsToFraction: true }), FRACTION_SIGN_HELP, latex);
+    assert.equal(typingHelp(latex), '', latex);
+  }
+  for (const latex of [S`\frac{F}{4}-\mu_{k}g`, S`\frac{F}{\left(4-x\right)}`, S`\frac{F}{x-4}`, S`\frac{F-4x}{4}`, S`\frac{1}{-2}`]) assert.equal(typingHelp(latex, { addsToFraction: true }), '', latex);
+  // The caret still lowered comes first.
+  assert.equal(typingHelp(S`\frac{F}{4-\mu_{kg}}`, { addsToFraction: true, names: [S`\mu_k`] }), SUBSCRIPT_CARET_HELP);
 });

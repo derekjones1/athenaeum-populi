@@ -293,3 +293,34 @@ test('a percent typed where the fraction is asked as a decimal is told to write 
   expect((await typedAfresh(page, card, '40')).feedback).toBe('Not quite — try again.');
   expect((await typedAfresh(page, card, '0.40')).feedback).toMatch(/^Correct/);
 });
+
+test('a term typed on after a name with a subscript leaves the subscript, and `mu` is μ after a letter (Physics 1\'s Chapter 6 Review, 125)', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/physics-1/06-applications-of-newtons-laws/chapter-review/');
+  const card = page.locator('fill-in[data-question*="find an expression for the magnitude of the acceleration of either block"]');
+  for (const [keystrokes, value] of [
+    // `kg` was the kilogram in the subscript, `*g` stayed in it, and `gmu` was three letters.
+    ['F/4→-mu_kg', '\\frac{F}{4}-\\mu_{k}g'],
+    ['F/4→-mu_k g', '\\frac{F}{4}-\\mu_{k}g'],
+    ['F/4 - mu_k*g', '\\frac{F}{4}-\\mu_{k}\\cdot g'],
+    ['F/4→-g mu_k', '\\frac{F}{4}-g\\mu_{k}'],
+    ['F/4→-gmu_k', '\\frac{F}{4}-g\\mu_{k}'],
+    ['(F-4mu_kg)/4', '\\frac{\\left(F-4\\mu_{k}g\\right)}{4}'],
+  ]) {
+    const typed = await typedAfresh(page, card, keystrokes);
+    expect(typed.value, keystrokes).toBe(value);
+    expect(typed.help, keystrokes).toBe('');
+    expect(typed.feedback, keystrokes).toMatch(/^Correct/);
+  }
+  // The caret still under the bar: the line says how to leave it.
+  for (const keystrokes of ['F/4-mu_k g', 'F/4-gmu_k']) {
+    expect((await typedAfresh(page, card, keystrokes)).help, keystrokes).toBe('If the + or − comes after the fraction, press the right-arrow key (→) before typing it.');
+  }
+  // After a number, kg is the kilogram; a subscript the item does not give keeps its letters.
+  expect((await typedAfresh(page, card, '9.8kg')).value).toBe('9.8\\operatorname{\\mathrm{kg}}');
+  expect((await typedAfresh(page, card, 'v_avg')).value).toBe('v_{avg}');
+  // Pasted, or from the on-screen keyboard, the letters stay lowered and the line says so.
+  await page.reload();
+  await focusMathField(page, card.locator('math-field'));
+  await paste(card.locator('math-field'), '\\frac{F}{4}-\\mu_{kg}');
+  await expect(card.locator('.ap-fillin-help')).toHaveText('Press the right-arrow key (→) to leave the subscript before typing the rest of the term.');
+});

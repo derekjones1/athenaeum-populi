@@ -53,6 +53,7 @@
 
     {"chars": "≠", "name": "not-equal sign", "read": ["is not equal to"], "tex": {"≠": "\\neq"}, "struck": "="},
     {"chars": "≈", "name": "approximately-equal sign", "read": ["is approximately equal to"], "tex": {"≈": "\\approx"}},
+    {"chars": "≃", "name": "asymptotically-equal sign", "read": ["is approximately equal to"], "tex": {"≃": "\\simeq"}},
     {"chars": "≤", "name": "less-than-or-equal sign", "read": ["is less than or equal to"], "tex": {"≤": "\\leq"}},
     {"chars": "≥", "name": "greater-than-or-equal sign", "read": ["is greater than or equal to"], "tex": {"≥": "\\geq"}},
     {"chars": "≮", "name": "not-less-than sign", "read": ["is not less than"], "tex": {"≮": "\\not<"}, "struck": "<"},

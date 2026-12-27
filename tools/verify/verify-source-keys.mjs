@@ -3828,6 +3828,115 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     sourcePrint: '(18.1 î + 10.9 ĵ) m/s²',
     reason: 'the answer to Additional Problem 107(d) prints the velocity after 5.00 s in m/s², a misprint for m/s: its numbers are the acceleration (3.627, 2.176) m/s² times 5.00 s; the fill-in keys the source\'s own vector and closes with m/s',
   },
+  // Chapter 6 (Physics 1), December 27, 2026: the numbers are reserved, and the parent logs the errata at the close-out.
+  {
+    page: 'content/physical-sciences/physics-1/06-applications-of-newtons-laws/01-solving-problems-with-newtons-laws.md',
+    exercise: 'fs-id1165037223036(c)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6451,
+    key: '244',
+    sourcePrint: '245',
+    reason: 'the answer to Problem 35(c) prints a ratio of 245, worked from an acceleration rounded to 2.40 × 10³ m/s²; unrounded, the average acceleration over the weight’s is v²/(2dg) = 110.0/0.450 = 244.4, so the fill-in keys 244',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md',
+    exercise: 'fs-id1165037233270(b)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6452,
+    key: '100',
+    sourcePrint: '97.0 N',
+    reason: 'the answer to Problem 47(b) prints 97.0 N, which is the coefficient of kinetic friction, 0.015, times 6468 N; the part asks the maximum force of friction, which takes the coefficient of static friction, 0.016: 0.016(10)(66.0)(9.80) = 103.5 N, so the fill-in keys 100 at two significant figures (part (a)’s 10.0 N comes from neither coefficient at its three figures, 10.3 N or 9.70 N; it rounds to the page’s 10)',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md',
+    exercise: 'fs-id1165038191800(a)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6453,
+    key: '510',
+    sourcePrint: '512 N',
+    reason: 'the answer to Problem 61(a) prints “272 N, 512 N” to a question that asks the tension first and the force of the feet second: the first number is the force and the second the tension; with N the weight 52.0(9.80) = 509.6 N, the force is 509.6/(cos 15°/tan 31° + sin 15°) = 273.0 N, which the source prints as 272, and the tension is 512.1 N, so the fill-in for the tension keys 510',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md',
+    exercise: 'fs-id1165038191800(a)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6453,
+    key: '270',
+    sourcePrint: '272 N',
+    reason: 'the answer to Problem 61(a) prints “272 N, 512 N” to a question that asks the tension first and the force of the feet second: the first number is the force and the second the tension; with N the weight 52.0(9.80) = 509.6 N, the force is 509.6/(cos 15°/tan 31° + sin 15°) = 273.0 N, which the source prints as 272, and the tension is 512.1 N, so the fill-in for the force keys 270',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md',
+    exercise: 'fs-id1165037027752(c)',
+    kind: 'solution',
+    erratum: 6454,
+    reason: 'Problem 49(c) asks both problems over for a truck with four-wheel drive, the maximum acceleration and whether the cabinet slips, and the source answers the second alone, “The cabinet will slip.”; the model answer carries that sentence and adds the working before it, 9.8 m/s² for the truck and at most 4.9 m/s² for the cabinet, and a comparison with the truck on two drive wheels after it; a Source note in the answer says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md',
+    exercise: 'fs-id1165038010694',
+    kind: 'solution',
+    erratum: 6455,
+    reason: 'Problem 53 asks to show that a = g(sin θ − μ_k cos θ), and the source prints three lines of equations, the last of them the result, with no step from the net force to it; the model answer carries the three lines and adds two sentences before them, on the axis with no acceleration and on the net force along the other; a Source note in the answer says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/06-applications-of-newtons-laws/03-centripetal-force.md',
+    exercise: 'fs-id1165039087650(c)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6458,
+    key: '0.0806',
+    sourcePrint: '0.0807',
+    reason: 'the answer to Problem 65(c) prints 0.0807 for the second force over the child’s weight, worked from the force rounded to 17.4 N; unrounded, 8.00(3.00 × 2π/60)²/9.80 = 0.08057, so the fill-in keys 0.0806',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md',
+    exercise: 'fs-id1165039434228',
+    kind: 'solution',
+    erratum: 6456,
+    reason: 'Problem 85 asks to verify that the units of viscosity are kg/(m·s), and the source’s answer states the result where the units of F/(6πrv) are to be worked out; the model answer carries that answer whole and adds one sentence, that the newton is kg·m/s² and N/(m·m/s) is therefore kg/(m·s); a Source note in the answer says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/06-applications-of-newtons-laws/01-solving-problems-with-newtons-laws.md',
+    exercise: 'fs-id1165036901084',
+    kind: 'solution',
+    erratum: 6462,
+    reason: 'the answer to Problem 29 opens at “376 N pointing up”, with no subject; the model answer carries the source’s answer whole and adds the words before it, “The total force on the Achilles tendon is”, and a sentence that gives the magnitude at two significant figures, 380 N, as the fill-in beside it keys it; a Source note in the answer says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/06-applications-of-newtons-laws/chapter-review.md',
+    exercise: 'fs-id1165039077028(c)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6463,
+    key: '1060',
+    sourcePrint: '1080 N',
+    reason: 'the answer to Additional Problem 111(c) prints a reduced force of 1080 N, which is the 1200 N of its part (b) less 100.0 kg times 1.2 m/s², both rounded; unrounded, the force that balances the weight’s part along the plane and the kinetic friction is 980 sin 37.0° + 0.80 tan 37.0° (980 cos 37.0°) = 1.80(589.8) = 1061.6 N, so the fill-in keys 1060',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/06-applications-of-newtons-laws/chapter-review.md',
+    exercise: 'fs-id1165035654187',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6464,
+    key: '0.22',
+    sourcePrint: '0.21',
+    reason: 'the answer to Additional Problem 119 prints 0.21, which is 5.0/23.5 = 0.213, the sine of the pan’s angle: the 23.5 cm is the length of the pan itself, from the pivot to the end that is raised, and the coefficient of static friction is the tangent, 5.0/√(23.5² − 5.0²) = 0.218, so the fill-in keys 0.22 and accepts 0.21',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/06-applications-of-newtons-laws/chapter-review.md',
+    exercise: 'fs-id1165039416120(d)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6465,
+    key: '10.2',
+    sourcePrint: '10.1 s',
+    reason: 'the answer to Challenge Problem 133(d) prints 10.1 s; from 98.0 m/s with 1520 − 490 = 1030 m to fall, x(t) = 107.15t − 100.0(1 − e^(−0.09146t)) reaches 1030 m at t = 10.18 s (at 10.1 s the skydiver has fallen 1022 m), so the fill-in keys 10.2 and accepts 10.1',
+  },
   // The outside review of the whole book, December 24, 2026.
   {
     page: 'content/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/04-reaction-yields.md',
@@ -8396,6 +8505,26 @@ function judgeWholeSelfcheck(item, unit, units, options) {
   return { status, exercise, whole: true, ...(swaps.length ? { swaps } : {}) };
 }
 
+/** The share of a part's words a question prints before it is said to ask it ("shown below" is "shown in the figure above" on the page). */
+const JOINT_ASK = 0.75;
+/**
+ * A self-check that asks every part of a lettered Physics exercise in one
+ * stem and answers them in running prose, no letters — 6.3's Conceptual
+ * Question 13, "Which path … will the lunch box take …? … What is the shape of
+ * the dust trail? Explain your answers.", whose "your answers" are both
+ * parts': read as (b) alone, 38 percent of its model answer was (b)'s. It is
+ * read against the parts' answers together, and only to confirm it: every
+ * word of every part's answer stands in it, and nothing it says is not one of
+ * them. Otherwise null, and the item is read as the part it is nearest to.
+ */
+function judgeJointSelfcheck(item, unit, units) {
+  if (unit.measured === undefined || !unit.label) return null;
+  const parts = units.filter((other) => other.group === unit.group && other.cls === unit.cls);
+  if (parts.length < 2 || !parts.every((part) => part.partText && part.answer && phraseCoverage(part.partText, item.question) >= JOINT_ASK && everyWordOf(part.answer, item.model))) return null;
+  const answer = parts.map((part) => part.answer.trim()).join(' ');
+  return phraseCoverage(item.model, answer) >= 0.95 ? { status: 'verbatim', exercise: { id: unit.group, group: unit.group }, whole: true } : null;
+}
+
 /** The symbols a model answer gives a number in a Physics list the source opens "Knowns:", and the source does not list ("v_0 = 0"). */
 function addedKnowns(model, unit) {
   if (unit?.measured === undefined || !/^\s*Knowns\b/i.test(unit.answer ?? '')) return [];
@@ -8476,7 +8605,7 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     if (replies && replies.length === place.of) return judgeListedReply(item, unit, replies[place.at], exercise, file);
   }
   if (item.type === 'selfcheck') {
-    const whole = judgeWholeSelfcheck(item, unit, units, { aliases, elements, abbreviations, file });
+    const whole = judgeWholeSelfcheck(item, unit, units, { aliases, elements, abbreviations, file }) ?? judgeJointSelfcheck(item, unit, units);
     if (whole) return whole;
   }
   if (item.type === 'textin') {

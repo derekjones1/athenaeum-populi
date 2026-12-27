@@ -77,6 +77,16 @@ test('accept members, math, quotations, gene symbols, footers, and non-chemistry
   assert(!hasError('Plants take in CO2.\n', /ASCII chemistry/, MATH), 'math books are out of scope');
 });
 
+test('a vehicle\'s model name and an account name in a photograph\'s credit are no formula (Physics 1, 6.4 and 6.1)', () => {
+  const PHYSICS = 'content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md';
+  const ascii = (text) => errorsOf(`${text}\n`, PHYSICS).filter((e) => /ASCII chemistry/.test(e)).length;
+  assert.equal(ascii('| Object | C |\n| --- | --- |\n| Hummer H2 SUV | 0.64 |'), 0);
+  assert.equal(ascii('(b) A diagram. (credit a: modification of work by OS541/DoD; The appearance of the DoD does not imply endorsement.)'), 0);
+  // Hydrogen in a car, and a formula in a credit or beside a slash, are read as before.
+  for (const hydrogen of ['An H2 SUV fills its tank in minutes.', 'Liquid H2 fuels the rocket.', 'The Hummer burns H2 in its engine.', 'Engineers built a new H2 sedan.',
+    'A flame. (credit: “Burning H2” by NASA)', 'The ratio CO2/O2 is small.', 'A tank. (credit: modification of work by NASA, showing CO2)']) assert.ok(ascii(hydrogen) >= 1, hydrogen);
+});
+
 // ---- the "directly above" leak -------------------------------------------------
 
 test('an ion key is not printed by the neutral formula that holds it (Chemistry 2.6)', () => {

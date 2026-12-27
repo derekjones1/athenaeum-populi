@@ -157,8 +157,33 @@ test('an item whose answer is g takes no sentence: retyping it would pass', () =
   one(asks('What is the acceleration at the top of the path? @ Enter the acceleration in m/s².', '9.80'), /prints this item's key/, 'its key is 9.80');
   one(asks('What is the acceleration at the top of the path? @ Enter the acceleration in m/s².', '-9.8', 'answerForm="sig-figs:2 last-digit:0"'), /prints this item's key/, 'its key is −9.8');
   one(asks('What is the friction force on the 1.0-kg block? @ Enter the force in newtons.', '9.8', 'answerForm="sig-figs:2 last-digit:0"'), /prints this item's key/, 'a force of 9.8 N, as 5.6 keys');
-  one(asks('What is the acceleration of the ball? @ Enter the acceleration as a vector.', '\\\\langle 0,-9.80\\\\rangle'.replaceAll('\\\\', '\\')), /prints this item's key/, 'a component of its key');
+  one(asks('What is the acceleration of the ball? @ Enter the acceleration as a vector.', '\\langle 0,-9.80\\rangle'.replaceAll('\\', '\\')), /prints this item's key/, 'a component of its key');
   assert.deepEqual(asks('A rocket gains 49.0 m/s in one second. @ Enter the acceleration in multiples of $g$.', '5.00'), [], 'multiples of g');
+});
+
+test('a self-check whose model answer finds 9.8 m/s² takes no sentence (6.2, Problem 49(c))', () => {
+  const said = (model, ask = 'What is the maximum acceleration of the truck?', clause = 'one') => hits(`{{< selfcheck question="${ask} ${GRAVITY_SENTENCE}" hint="h" >}}\n${model}\n===CHECKS===\n${clause}\n{{< /selfcheck >}}\n${NAMED}`);
+  for (const found of [
+    'Its maximum acceleration is $\\mu_\\text{s} g = (1.0)(9.80\\ \\text{m/s}^2) = 9.8\\ \\text{m/s}^2$.',
+    'The acceleration is 9.80 m/s², downward.',
+    'It is −9.8 m/s² at every point.',
+    'The ball’s acceleration is $g$ = 9.80 m/s², downward.',
+    'The acceleration of the ball is still $g$ (9.80 m/s²).',
+    'With no drag, $a = g = 9.80\\ \\text{m/s}^2$.',
+    'The truck gains speed (9.8 m/s² at most).',
+  ]) one(said(found), /this self-check's model answer finds/, found);
+  one(said('Knowns: $a$ = −9.8 m/s², $v_0$ = −1.4 m/s.', 'A life preserver is thrown down. List the knowns in this problem.'), /model answer finds/, '3.69(a)');
+  for (const worked of [
+    'The friction is $(0.5)(9.80\\ \\text{m/s}^2) = 4.9\\ \\text{m/s}^2$ for each kilogram.',
+    'With $g$ = 9.80 m/s², the acceleration is 4.9 m/s².',
+    'The acceleration due to gravity is 9.80 m/s², and half of it is 4.9 m/s².',
+    'The acceleration is $9.80\\ \\text{m/s}^2 \\times \\sin 30^\\circ$, or 4.9 m/s².',
+    'The acceleration is $\\frac{19.6\\ \\text{N}}{9.80\\ \\text{m/s}^2}$.',
+    'The acceleration is $12.0 - 9.80\\ \\text{m/s}^2$, or 2.2 m/s².',
+    'The acceleration is less than 9.80 m/s².',
+    'The acceleration is 4.9 m/s².\n\n*Source note:* the source prints 9.8 m/s².',
+  ]) assert.deepEqual(said(worked), [], worked);
+  assert.deepEqual(said('The acceleration is 9.80 m/s², so the speed is 19.6 m/s.', 'Show that the speed after 2.00 s is 19.6 m/s.'), [], 'a step of an item that asks for something else');
 });
 
 test('the sentence stands before the closing, and last where there is none', () => {

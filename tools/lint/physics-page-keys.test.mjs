@@ -53,6 +53,17 @@ const page = (...parts) => `## Practice\n\n${parts.join('\n\n')}\n`;
 const displayHits = (...parts) => errorsOf(page(...parts), PAGE, DISPLAY);
 const SOURCE = '$\\frac{mg}{\\sin\\left(\\arctan(\\frac{1}{2} \\tan\\theta)\\right)}$';
 
+test('a value in another unit is not the later key: 2.0 m/s² shows no 2.0 m/s (6.1, Problem 43)', () => {
+  const BLOCKS = 'Two blocks are connected by a massless rope as shown in the figure above.';
+  const part = (asks, value, unit) => fillin(`${BLOCKS} Find the ${asks}.`, value, `$${value}\\ ${unit}$`);
+  const speed = part('speed with which the hanging mass hits the floor', '2.0', '\\text{m/s}');
+  assert.equal(displayHits(part('acceleration of the system', '2.0', '\\text{m/s}^2'), speed).length, 0);
+  assert.equal(displayHits(part('torque', '5.0', '\\text{N} \\cdot \\text{m}'), part('force', '5.0', '\\text{N}')).length, 0);
+  // The value itself in a longer display is still the key.
+  assert.equal(displayHits(fillin(`${BLOCKS} Find the velocity.`, '2.0', '$2.0\\ \\text{m/s} = 7.2\\ \\text{km/h}$'), speed).length, 1);
+  assert.equal(displayHits(fillin(`${BLOCKS} Find the velocity.`, '2.0', '$2.0\\ \\text{m/s}, \\text{upward}$'), speed).length, 1);
+});
+
 test('an answerDisplay that contains the key of a later part is refused (Chapter 5 Review, 105)', () => {
   const [hit, ...more] = displayHits(T2(SOURCE), T3, PHI());
   assert.equal(more.length, 0);

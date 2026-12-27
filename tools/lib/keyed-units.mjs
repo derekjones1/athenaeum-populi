@@ -350,7 +350,8 @@ const marksIn = (text) => [...text.matchAll(MEDIA_MARK)].map((match) => match[1]
  * such an answer held every part to all of it, and a part keyed with its
  * sibling's value was confirmed. So an ANSWER that opens with "a." is read by
  * that label too, in sequence, a stray "(c)" or "B." among them included —
- * never a stem, where "a." may be prose.
+ * never a stem, where "a." may be prose. (6.2's printed 57 sets an empty
+ * superscript after a label, "c.^{} 2.00 m/s²", and (c) had no answer.)
  */
 const DOTTED_OPENING = /^\s*a\.,?(?:\s|$)/;
 export function sequentialParts(whole, { answer = false } = {}) {
@@ -394,7 +395,7 @@ export function sequentialParts(whole, { answer = false } = {}) {
     from = 0;
     for (let code = 97; code <= 122; code += 1) {
       const label = String.fromCharCode(code);
-      const found = new RegExp(`(?:(?:^|[\\s;,])(?:\\(${label}\\)|${label}\\.)|(?<=[.;]\\s*)${label.toUpperCase()}\\.)(?:,?\\s+|$)`).exec(stem.slice(from));
+      const found = new RegExp(`(?:(?:^|[\\s;,])(?:\\(${label}\\)|${label}\\.(?:\\^\\{\\s*\\})?)|(?<=[.;]\\s*)${label.toUpperCase()}\\.)(?:,?\\s+|$)`).exec(stem.slice(from));
       if (!found) break;
       marks.push({ label, start: from + found.index, end: from + found.index + found[0].length });
       from += found.index + found[0].length;
@@ -1542,7 +1543,8 @@ export function roleFirstParts(answer) {
  * what the page's item must restate for the question to be answerable.
  *
  * The reference is a `<link target-id>` to an exercise of the module, or the
- * words "the previous exercise" / "the previous problem".
+ * words "the previous exercise" / "the preceding problem" (6.2 of Physics 1:
+ * "Repeat the preceding problem for a car with four-wheel drive.").
  */
 /** The exercise of the module an exercise's stem refers to — by `<link target-id>`, or as "the previous exercise" — or null. */
 export function referencedExercise(exercise, document) {
@@ -1551,7 +1553,7 @@ export function referencedExercise(exercise, document) {
   const all = descendants(document, (node) => localName(node) === 'exercise');
   const linked = descendants(problem, (node) => localName(node) === 'link' && node.attributes['target-id'])
     .map((link) => all.find((candidate) => candidate.attributes.id === link.attributes['target-id'])).find(Boolean);
-  const previous = /\bprevious (?:exercise|problem)\b/i.test(stemText(problem)) ? all[all.indexOf(exercise) - 1] : null;
+  const previous = /\b(?:previous|preceding) (?:exercise|problem)\b/i.test(stemText(problem)) ? all[all.indexOf(exercise) - 1] : null;
   const referenced = linked || previous || null;
   return referenced && referenced !== exercise && firstElement(referenced, 'problem') ? referenced : null;
 }
@@ -1566,7 +1568,12 @@ export function splittingStem(exercise, document) {
   const referenced = referencedExercise(exercise, document);
   const theirs = referenced && firstElement(referenced, 'problem') ? sequentialParts(markedStemText(firstElement(referenced, 'problem'))) : null;
   if (!theirs) return own;
-  return `${own} ${theirs.parts.map((part) => `(${part.label}) ${part.text} ${part.media.map((file) => `⟦media:${file}⟧`).join(' ')}`).join(' ')}`;
+  // (A Physics referred-to problem is a stem of given data, not a list of
+  // reactions: 6.2's printed 58 is sixty words on a car on a slope before "(a)
+  // On dry concrete.", and the item that repeats it prints them all. They are
+  // the borrowed parts' lead-in as much as "Repeat the preceding problem …" is.)
+  const given = isMeasuredModule(document) ? ` ${theirs.lead}` : '';
+  return `${own}${given} ${theirs.parts.map((part) => `(${part.label}) ${part.text} ${part.media.map((file) => `⟦media:${file}⟧`).join(' ')}`).join(' ')}`;
 }
 
 /**
@@ -1638,7 +1645,7 @@ export function keyedUnits(xml, { linked = null, scope = null } = {}) {
         keyed: Boolean(solution), answer: solution ? answerText(solution) : '',
         answerMarked: solution ? markedStemText(solution) : '',
         ...(physics ? { measured: solution ? measuredText(solution) : '' } : {}),
-        ...(referenced ? { refersTo: referenced.attributes.id || '', refersStem: stemText(firstElement(referenced, 'problem')) } : {}),
+        ...(referenced ? { refersTo: referenced.attributes.id || '', refersStem: stemText(firstElement(referenced, 'problem')), ...(physics && splittingStem(exercise, document) !== markedProblem(problem) ? { referring: stemText(problem) } : {}) } : {}),
         ...(elsewhere ?? {}),
       });
     }
@@ -1728,18 +1735,36 @@ export function sharedEnding(lettered) {
   return shared ? { ...lettered, parts, ...(closing ? { closing, shared: true } : {}) } : lettered;
 }
 
+/** A sentence that asks: a question, or an order to find something. */
+const ASKS = /\?["”’)]*$|^(?:Calculate|Compute|Determine|Find|Estimate|Show|Verify|Draw|Sketch|Plot|Explain|Describe|Express|Write|Give|State|Name|List|Compare)\b/;
+/**
+ * A stem that letters "(b)" and prints no "(a)", with the "(a)" put back where
+ * its first question starts, or null. What stands before that question is the
+ * lead-in: 6.2 of Physics 1's printed 63, "The contestant now pulls the block
+ * of ice … as shown below. The coefficient of friction of ice can be found in
+ * [the table]. Calculate the minimum force F he must exert to get the block
+ * moving. (b) What is its acceleration …?".
+ */
+export function firstLettered(marked) {
+  const text = String(marked ?? '');
+  const at = text.search(/(?<=[.?!]\)?)\s*\(b\)\s/);
+  if (at < 0 || /(?:^|\s)\(a\)/.test(text.slice(0, at))) return null;
+  const sentences = text.slice(0, at).split(/(?<=[.?!]\)?)\s+(?=[A-Z(])/);
+  const first = sentences.findIndex((sentence) => ASKS.test(sentence.trim()));
+  return first < 0 ? null : [...sentences.slice(0, first), '(a)', ...sentences.slice(first), text.slice(at).trim()].join(' ').trim();
+}
+
 /**
  * A Physics stem whose first part has lost its "(a)" — "What is the difference
  * between a base unit and a derived unit? (b) What … (c) What …" (1.2's printed
- * Conceptual Question 9) — read as `sequentialParts` reads one that keeps it,
- * or null. Only where the source's answer letters exactly those parts from "a",
- * and the text before "(b)" is one question: nothing says where a longer one's
- * lead-in ends.
+ * Conceptual Question 9) — read as `sequentialParts` reads one that keeps it
+ * (`firstLettered`), or null. Only where the source's answer letters exactly
+ * those parts from "a".
  */
 export function unletteredFirstPart({ answer, measured }, marked) {
-  if (measured === undefined || !/^[^.?!]*\?\s*\(b\)\s/.test(String(marked ?? ''))) return null;
-  const read = sequentialParts(`(a) ${marked}`);
-  const answers = sequentialParts(answer, { answer: true });
+  const whole = measured === undefined ? null : firstLettered(marked);
+  const read = whole && sequentialParts(whole);
+  const answers = read && sequentialParts(answer, { answer: true });
   return read && answers && read.parts.length === answers.parts.length && !answers.lead ? read : null;
 }
 
@@ -1987,6 +2012,11 @@ function jointAsk(unit, question) {
 export function unitScore(unit, linkedQuestion, item = {}) {
   const question = jointAsk(unit, unlinked(linkedQuestion));
   const reading = ownScore(unit, question, item);
+  // (A Physics part borrowed with its lead-in, `referring`, is the referring
+  // problem's only where the question prints that problem's own words, "for a
+  // car with four-wheel drive": every other word is the omitted problem's.)
+  const referring = unit.referring && unit.partText !== null && unit.partText !== undefined;
+  if (referring && phraseCoverage(unit.referring, question) < RESTATED_FLOOR) return { score: 0, words: 0 };
   if (!unit.refersTo) return reading;
   // A unit whose stem refers to another exercise. Its item restates that
   // exercise's text beside the unit's own words — the only place the learner
@@ -1995,7 +2025,7 @@ export function unitScore(unit, linkedQuestion, item = {}) {
   // Where the question prints the unit's own words, the unit is read against
   // its stem AND the text it refers to, and the reading says which exercise
   // it quotes (`unitFor` then sets that exercise aside).
-  const own = phraseCoverage(unit.lead || unit.stem, question) >= RESTATED_FLOOR;
+  const own = referring || phraseCoverage(unit.lead || unit.stem, question) >= RESTATED_FLOOR;
   if (!own) return reading;
   if (reading.score > 0) return { ...reading, refers: unit.refersTo };
   if (unit.partText !== null && unit.partText !== undefined) return reading;
@@ -2289,7 +2319,10 @@ function ownScore(unit, question, item = {}) {
   // carbon monoxide molecule:", 7.4) under the floor of its own stem.
   // (A decimal point is no sentence's end: "Enter ΔS_univ for the freezing
   // at −10.00 °C in J/K.", 16.3.)
-  const bare = withoutClosing(question);
+  // (…and, on Physics, without the sentence that gives $g$, `withoutGravity`:
+  // it stands after the parenthesis read below, and hid it.)
+  const closed = withoutClosing(question);
+  const bare = unit.measured !== undefined || unit.physics ? withoutGravity(closed, unit.stem) : closed;
   const unclosed = bare !== question && bare.trim()
     ? Math.max(tokenSimilarity(bare, unit.stem), configured ? tokenSimilarity(plain(bare), plain(unit.stem)) : 0) : 0;
   // …and read from the sentence that opens as the unit's stem opens, where
@@ -2515,6 +2548,18 @@ export function withoutAddedParenthesis(question, sourceStem) {
     }
   }
   return null;
+}
+
+/**
+ * A Physics question (its closing already set aside) without the sentence the
+ * page adds to give $g$ (docs/subjects/physics.md, "The value of $g$") — never
+ * where the source's own stem prints a value for it. 6.4's Check Your
+ * Understanding 6.10 is thirteen words, "Find the terminal velocity of a
+ * 50-kg skydiver falling in spread-eagle fashion.": with a parenthesis of
+ * data and this sentence after it, the item read as no exercise at all.
+ */
+export function withoutGravity(question, sourceStem) {
+  return /9\.80?\b/.test(String(sourceStem ?? '')) ? question : String(question ?? '').replace(/\s+Use [$*]?g[$*]? = 9\.80 m\/s(?:²|\s?\^?\{?2\}?)\.\s*$/, '');
 }
 
 /** A sortbins item's labels: `labels` (verify-source-keys `pageItems`) or `options` (verify-source-coverage `pageTexts`). */
@@ -2886,8 +2931,8 @@ export function measuredText(node) {
     if (['title', 'media', 'figure'].includes(name)) return ' ';
     if (name === 'math') return ` $${normalizeWhitespace(mathTex(candidate))}$ `.replace(/⟪([^⟫]*)⟫/g, '$$ $1 $$').replace(/\$\s*\$/g, ' ');
     const inner = (candidate.children || []).map(visit).join('');
-    if (name === 'sup') return `^{${inner.trim()}}`;
-    if (name === 'sub') return `_{${inner.trim()}}`;
+    // (An empty one is a slip of the source's markup: "c.<sup/> 2.00 m/s²", 6.2's printed 57.)
+    if (['sup', 'sub'].includes(name)) return inner.trim() ? `${name === 'sup' ? '^' : '_'}{${inner.trim()}}` : '';
     return ['para', 'item', 'entry', 'row', 'equation', 'solution'].includes(name) ? ` ${inner} ` : inner;
   };
   return normalizeWhitespace(visit(node));
@@ -3246,6 +3291,9 @@ export function measuredQuantities(measured) {
   let text = ` ${said.replace(/\u241F/g, ' ; ').replace(/×/g, ' \\times ').replace(/(?<=\d)\s*°/g, ' ° ').replace(/\s+/g, ' ')
     // (An exponent set in pieces, "10^{- 8}", "10^{1 0}", is one number.)
     .replace(/(10\s*\^\{)([-\d ]+)(\})/g, (match, open, power, close) => `${open}${power.replace(/ /g, '')}${close}`)} `;
+  // ("0.171 m/s² in the direction of F⃗_tot", 6.2's printed 51(c), is the
+  // number: the vector it points along is no part of an expression.)
+  text = text.replace(/(?<=[\d}] )in the (?:same )?direction of (?:\\vec\s*\{[^{}]*\}|\\overrightarrow\s*\{[^{}]*\})(?:\s*_\s*\{[^{}]*\})?(?=\s*(?:[.;,]|$))/g, '');
   const asides = [];
   text = text.replace(/\((?=\s*[A-Za-z]{3,})([^()]*(?:\([^()]*\)[^()]*)*)\)/g, (match, inner) => { asides.push(inner); return ' '; });
   // The symbol a heading ends with, the prose before it dropped ("the

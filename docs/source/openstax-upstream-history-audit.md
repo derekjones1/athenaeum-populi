@@ -19,10 +19,10 @@
 
 ## Coverage
 
-- Mapped local sections: 1052
-- Sections changed upstream: 157
-- Content-level changes: 96
-- Markup/metadata-only changes: 61
+- Mapped local sections: 1056
+- Sections changed upstream: 159
+- Content-level changes: 97
+- Markup/metadata-only changes: 62
 - Changed Try It records: 10
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
@@ -40,7 +40,7 @@
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
-- physics-1 (`university-physics-bundle`): `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8` — in-progress, 29 sections mapped
+- physics-1 (`university-physics-bundle`): `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8` — in-progress, 33 sections mapped
 
 ## Changed mapped sections
 
@@ -869,6 +869,16 @@ Module `m58297`; content-changed. Changed lanes: tries.
 ### physics-1 5.7 — [content/physical-sciences/physics-1/05-newtons-laws-of-motion/07-drawing-free-body-diagrams.md](../../content/physical-sciences/physics-1/05-newtons-laws-of-motion/07-drawing-free-body-diagrams.md)
 
 Module `m58301`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### physics-1 6.2 — [content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md](../../content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md)
+
+Module `m58304`; content-changed. Changed lanes: instructionalText.
+
+
+### physics-1 6.4 — [content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md](../../content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md)
+
+Module `m58306`; markup-or-metadata-only. Changed lanes: raw XML only.
 
 
 ### physics-1 Chapter 3 Review — [content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md](../../content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md)

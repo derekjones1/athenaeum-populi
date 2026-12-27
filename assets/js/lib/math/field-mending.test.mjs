@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bareAfterDecimal, caretPlace, digitsAfterE, limitMove, emptyLogBase, insideOpenFence, mendDecimalParenthesis, mendLimitKey, mendScriptKey, onlyPrime, scriptLeft } from './field-mending.mjs';
+import { bareAfterDecimal, caretPlace, digitsAfterE, limitMove, emptyLogBase, insideOpenFence, mendDecimalParenthesis, mendLimitKey, mendScriptKey, nameLeft, onlyPrime, scriptLeft } from './field-mending.mjs';
 
 /** `atomAt` over a list of atoms, the first at offset 1. */
 const over = (atoms) => (i) => atoms[i - 1] ?? '';
@@ -273,4 +273,42 @@ test('a power beside a prime, and the way out of it', () => {
   for (const key of ['+', '/', 'y', '=']) assert.equal(scriptLeft(key, two), base, key);
   assert.equal(scriptLeft('3', two), null);
   assert.equal(onlyPrime({ type: 'mord', value: 'x' }), null);
+});
+
+test('a letter or * after a name the item gives goes after its subscript (Physics 1\'s Chapter 6 Review, 125)', () => {
+  const names = ['\\mu_k', 'R_E'];
+  /** The last atom of `letters` lowered on `base`; the subscript on the letter's own atom, or on one beside it. */
+  const lowered = (base, letters, beside = false) => {
+    const letter = { type: 'mord', ...base };
+    const holder = beside ? { type: 'subsup', leftSibling: letter } : letter;
+    holder.subscript = [{ type: 'first' }, ...[...letters].map((value) => ({ type: 'mord', value }))];
+    for (const atom of holder.subscript) Object.assign(atom, { parent: holder, parentBranch: 'subscript' });
+    return { holder, last: holder.subscript.at(-1) };
+  };
+  const mu = { command: '\\mu', value: 'μ' };
+  for (const beside of [false, true]) {
+    const { holder, last } = lowered(mu, 'k', beside);
+    for (const key of ['g', 'F', '*']) assert.equal(nameLeft(key, last, names), holder, key);
+    // A sign may be an index's, and a digit, `_`, `^` or `/` is MathLive's.
+    for (const key of ['+', '-', '2', '_', '^', '/', ' ']) assert.equal(nameLeft(key, last, names), null, key);
+    assert.equal(nameLeft('g', last, []), null);
+    assert.equal(nameLeft('g', last, undefined), null);
+  }
+  const radius = lowered({ value: 'R' }, 'E');
+  assert.equal(nameLeft('c', radius.last, names), radius.holder);
+  assert.equal(nameLeft('g', lowered(mu, 's').last, names), null, 'another subscript');
+  assert.equal(nameLeft('g', lowered({ value: 'v' }, 'k').last, names), null, 'another letter');
+  assert.equal(nameLeft('g', lowered(mu, '').last, names), null, 'nothing typed yet');
+  assert.equal(nameLeft('g', lowered(mu, 'kk').holder.subscript[1], names), null, 'not at the end');
+  assert.equal(nameLeft('g', undefined, names), null);
+
+  // In the field: the caret moves out, and MathLive forgets the k it would read as `kg`.
+  const { holder, last } = lowered(mu, 'k');
+  let flushed = 0;
+  const field = {
+    position: 3, selection: { ranges: [[3, 3]] }, apNames: names,
+    _mathfield: { model: { at: () => last, offsetOf: (atom) => (atom === holder ? 4 : 0) }, flushInlineShortcutBuffer: () => { flushed += 1; } },
+  };
+  assert.equal(mendScriptKey(field, { key: 'g' }), false, 'the key goes on to MathLive');
+  assert.deepEqual([field.position, flushed], [4, 1]);
 });

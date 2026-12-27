@@ -69,9 +69,9 @@ missing part is the defect this pass exists to catch.
   than the stem's data give, every printed digit of a whole-number datum
   counted; a `sig-figs` count that is not the key's; a `last-digit` that
   `chemistry.md`, "Numeric keys", would set the other way (say which numbers
-  are fetched from a table), but a corrected key, whose form is `physics.md`'s
-  ("The figures of a measured key"); a stem that does not name the unit the key is
-  in. A key that differs from the source's print only in its count of
+  are fetched from a table), but a corrected key and a value from the page's own
+  table, whose forms are `physics.md`'s ("The figures of a measured key"); a
+  stem that does not name the unit the key is in. A key that differs from the source's print only in its count of
   figures is not a defect: count them and list them, and check that the
   footer carries the clause that goes with them and no other (`physics.md`,
   "The figures of a measured key"). **Report a rounding edge with both
@@ -148,7 +148,8 @@ missing part is the defect this pass exists to catch.
 - **A `selfcheck`:** the model answer is the source solution; each rubric
   clause is a run of the model answer's words (the lint holds that; read for
   what it cannot — a clause that checks nothing, a clause with no subject,
-  and no clause on the thing the question asks). **Read the model answer, a
+  no clause on the thing the question asks, and a clause on a thing it does not
+  ask). **Read the model answer, a
   "Sample answer:" too, against each clause**, and against every question the
   stem asks. A proof's model answer is
   an argument: follow it step by step. An answer a `fillin` or a
@@ -314,7 +315,8 @@ picture. Caption verbatim with its credit.
   you take yourself — its REASONS too ("the source alt omits…" is a claim
   about the source alt: open it). It prints no item's key: check each added
   item it names and each corrected value it mentions, and ask of each clause
-  whether a key follows from it, and whether it names what a `followup`
+  whether a key follows from it, whether it says what an answer is (its sign)
+  and not only what changed, and whether it names what a `followup`
   hides. The license is CC BY-NC-SA 4.0 and the
   source's own name stands there, not "Physics 1".
 - Every word of the page that differs from the CNXML has its Source note or
@@ -323,7 +325,8 @@ picture. Caption verbatim with its credit.
   rubric on the page: an added choice that re-asks a Check Your
   Understanding is answered by that item's reveal.
 - A Source note beside an unanswered item: could a learner work the key out
-  from it (the source's value, "the opposite direction")? It says THAT the
+  from it (the source's value, "the opposite direction"), or a neighbouring
+  item's (its value, ten times or a tenth of it)? It says THAT the
   source's answer differs, never what the corrected fact is. **A corrected
   key is searched for in the self-check under it and in every model answer
   of the page that repeats the source's value.**

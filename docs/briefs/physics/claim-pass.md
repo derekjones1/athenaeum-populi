@@ -143,7 +143,10 @@ is wrong, say whether the item's key depends on it.
 - **A count or "and so on" in prose is set beside the figure**; a list in
   prose beside the Summary's list of the same things.
 - **A caption is read against its image**, panel by panel, with its credit's
-  file title, and against the body's account of the same thing. For a
+  file title, and against the body's account of the same thing. **Its race,
+  place, year, and kind of storm are claims: open the image's own record**, found
+  by the credit and the subject, and compare the two pictures (a race captioned
+  with the wrong track and year; a "hurricane" that was a low near Iceland). For a
   caption that reuses another section's figure, grep the bundle for the
   image's file name and read the other caption.
 - **A pointer to part of a figure ("part (b) of the figure") is a claim**: open

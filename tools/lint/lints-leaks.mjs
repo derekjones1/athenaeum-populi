@@ -1269,6 +1269,14 @@ export function lintLeaks(src, filename = '') {
       // wrapped in asterisks is an italic gene symbol (*USP14*).
       const around = visible[m.index - 1] + visible[m.index + m[0].length];
       if (/^(?:["“”'‘’]{2}|\*\*|__)$/.test(around ?? '')) continue;
+      // A maker's name for a model, "Hummer H2 SUV" (Physics 1 6.4's drag
+      // table): a capitalised name before it and the kind of vehicle after it.
+      // "An H2 SUV" and "Liquid H2" are still hydrogen.
+      const [ahead, behind] = [visible.slice(Math.max(0, m.index - 200), m.index), visible.slice(m.index + m[0].length, m.index + m[0].length + 40)];
+      if (/(?:^|[^\p{L}])(?!(?:An?|The|This|Each|Every|One|Liquid|Compressed)\s)\p{Lu}\p{Ll}+ $/u.test(ahead) && /^ (?:SUV|sedan|coupe|pickup|minivan|hatchback|motorcycle)\b/i.test(behind)) continue;
+      // A contributor's account name in a photograph's credit, with the agency
+      // after a slash: "(credit a: modification of work by OS541/DoD" (6.1).
+      if (/\(credit\b[^()]*(?:\bby|\band|[:,;]) $/.test(ahead) && /^\/\p{Lu}/u.test(behind)) continue;
       // The one formula a stem prints as it is TYPED: the closing sentence
       // of a hydrate item, "Type the dot as a period, as in CuSO4.5H2O."
       // (the hydrate rule below requires it, so this rule cannot refuse it).

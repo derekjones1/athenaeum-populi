@@ -306,12 +306,12 @@
       "authoringStatus": "in-progress",
       "upstreamChapters": 17,
       "upstreamSections": 99,
-      "localChapters": 5,
-      "mappedSections": 29,
+      "localChapters": 6,
+      "mappedSections": 33,
       "upstreamAppendices": 7,
       "mappedAppendices": 7,
       "upstreamReviews": 17,
-      "mappedReviews": 5,
+      "mappedReviews": 6,
       "units": [
         {
           "index": 1,
@@ -9813,6 +9813,42 @@
       "moduleId": "m58301",
       "sourceTitle": "Drawing Free-Body Diagrams",
       "moduleSha256": "35b4d06073e8249ab04fa419a06c55b8b03cf7861f8d4dc438101c9cba1caf89"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/01-solving-problems-with-newtons-laws.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "6.1",
+      "moduleId": "m58303",
+      "sourceTitle": "Solving Problems with Newton’s Laws",
+      "moduleSha256": "3d39b14c671756458801fd23006c94c2ae2832d4f22230596042fa7d9bd730f8"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/02-friction.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "6.2",
+      "moduleId": "m58304",
+      "sourceTitle": "Friction",
+      "moduleSha256": "4341017558c9b56ddfaa59caa9f1a9296fb82113e558eb1859415f6f56e6dec5"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/03-centripetal-force.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "6.3",
+      "moduleId": "m58305",
+      "sourceTitle": "Centripetal Force",
+      "moduleSha256": "fdc9f939dbb7c82cd9ab39e2ec551831364f0ee6b3f53a6a7b52cc7b5b6832d6"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/04-drag-force-and-terminal-speed.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "6.4",
+      "moduleId": "m58306",
+      "sourceTitle": "Drag Force and Terminal Speed",
+      "moduleSha256": "05577d25e3fe842b55dbd90e6127d1d6c26e68c50dd00630de112bfc64970117"
     }
   ],
   "appendices": [
@@ -10044,6 +10080,15 @@
       "moduleId": "m58301",
       "sourceTitle": "Newton's Laws of Motion",
       "moduleSha256": "35b4d06073e8249ab04fa419a06c55b8b03cf7861f8d4dc438101c9cba1caf89"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/06-applications-of-newtons-laws/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceChapter": "6",
+      "moduleId": "m58306",
+      "sourceTitle": "Applications of Newton's Laws",
+      "moduleSha256": "05577d25e3fe842b55dbd90e6127d1d6c26e68c50dd00630de112bfc64970117"
     }
   ]
 }

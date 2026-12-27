@@ -314,8 +314,9 @@ four problems.
   `a\times10^{n}`, braced. Only the final result is rounded.
   An angle, a magnitude from components, an arctangent, and a vector's
   components are counted by `physics.md`, "The figures of a measured key",
-  (a) to (e), which also gives the form of a one-digit whole-number key and
-  the `accept` of a tie and of a corrected key.
+  (a) to (e), which also gives the form of a one-digit whole-number key, the
+  `accept` of a tie and of a corrected key, and the `last-digit` of a value read
+  from the page's own table.
   **A key that differs from the source's print only in its count of
   figures** is keyed at the data's count, with no Source note; the footer
   carries the one clause that section gives. List every one in your ledger
@@ -389,7 +390,8 @@ four problems.
   and 2–6 lowercase `===CHECKS===` clauses (one where the answer is one
   sentence making one point), each COPIED from the model answer as a run of
   its words (lint), each a whole statement, with its subject, that checks
-  something. **One clause checks the thing the question asks**, and a "Give
+  something. **One clause checks the thing the question asks, and none checks
+  what it does not ask**, and a "Give
   an example of … and identify …" sample is read against each clause, not its
   opening sentence alone: where the source's sample skips half the question,
   complete it, with a Source note inside the model answer. "List the knowns"
@@ -403,7 +405,10 @@ four problems.
 - **Part letters do not reach the page.** A stem or model answer that names
   another part by letter names it by position ("the previous item"); a keyed
   exercise that leans on an omitted one restates that exercise's text
-  verbatim in its own question ("Stems").
+  verbatim in its own question ("Stems"). **A "Repeat the preceding problem
+  for …" stem keeps its own words for the new condition and drops the clause of
+  the restated text that contradicts it** (6.2: "only half the weight" under
+  four-wheel drive).
 - **Fillers** (glossary-recall `textin`, summary or body cloze,
   select-the-term multiple choice) only where an objective group is short of
   the floor, each from ONE module sentence or glossary entry you name in
@@ -452,9 +457,11 @@ four problems.
   Understanding included).
 - **Source notes and the footer never give a key away.** A Source note
   beside an unanswered item says THAT the source's answer differs, never the
-  corrected fact, the source's value, or the direction of the error; the
-  footer names a corrected value without giving it, and names an added item
-  by where its sentence is, never by a sentence that holds the answer.
+  corrected fact, the source's value, or the direction of the error, and prints
+  no neighbouring item's value, nor ten times or a tenth of a key; the
+  footer says what changed, never what an answer is, its sign included: it
+  names a corrected value without giving it, and names an added item by where
+  its sentence is, never by a sentence that holds the answer.
 - **A display equation row fits the column** — about 60 rendered characters.
   A longer row is broken onto its own aligned row. **Measure every display for
   a 390 px screen before you hand the page back**, since you cannot see it in
@@ -488,6 +495,9 @@ four problems.
   misreads physics is exactly what the parent needs to hear. A crash inside
   tool code while the gate agent is editing a lint is no verdict: run it once
   more.
+  Then `npm run verify:replay`: a line it prints for your page — a key that a
+  number of its own stem gives — is fixed or reported, never left for the
+  parent to find (Chapter 6's Review).
   `verify-section` does not run the source gates, so the parent matches your
   items to the source's exercises by their STEMS after you report: keep each
   stem the source's words, and say which items you could not shape as the
@@ -515,11 +525,15 @@ four problems.
   re-deriving the item against the CNXML; the note says where the key comes
   from (`source exercise <id> part (b)`, `Check Your Understanding <id>`,
   `glossary recall: <term>`, `cloze from summary sentence "…"`).
+- **The list of source faults** `$SP/errataN/N.M.txt` (`N.review.txt` for the
+  Chapter Review page), written as you go and through every rulings round: one
+  line for each fault you correct, note, or leave — element id | what is wrong |
+  what the page does. The errata are drafted from it.
 - **Final message, ten lines at most:** counts (figures, and which are
   `apfigure`; items by kind; key terms; keyed exercises carried and unkeyed
   omitted; keyed items per objective group; "Figures only" keys), the
   `verify-section` tail line, suspected source defects and claim errors
-  (count; details in the ledger), what each `PILOT:` line did on your page,
+  (count, and the path of the list of source faults), what each `PILOT:` line did on your page,
   and — most important — **every place a playbook, this brief, the run
   facts, a lint, or the grader was wrong, silent, or awkward for your
   module**, with the exact item; where that runs past ten lines, write it

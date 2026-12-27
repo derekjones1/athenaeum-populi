@@ -12,7 +12,8 @@
  *                      how many titled boxes the page keeps
  *   gravity-sentence   (Physics) `Use $g$ = 9.80 m/s².` is written one way,
  *                      stands where a datum stands, and is on no item that
- *                      prints its own value or asks for g
+ *                      prints its own value, asks for g, or finds 9.8 m/s²
+ *                      (a self-check's model answer is read for it)
  *   gravity-footer     (Physics) the footer names the added sentence where an
  *                      item carries it, and only there
  *
@@ -25,6 +26,7 @@
 import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
 import { hasUnpairedDollar, shortcodes } from '../lib/content.mjs';
 import { sectionOfPage, subjectOf } from '../lib/books.mjs';
+import { readPlain } from '../lib/rubric-run.mjs';
 
 const squash = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 const firstLine = (inner) => inner.split('\n').map((line) => line.trim()).find(Boolean) ?? '';
@@ -187,6 +189,38 @@ function printsKey({ kind, params }) {
   });
 }
 
+/**
+ * Does this self-check's model answer give 9.8 or 9.80 m/s² as a RESULT? It
+ * has no key, so `printsKey` passed it: Section 6.2's Problem 49(c) finds a
+ * truck's greatest acceleration, "(1.0)(9.80 m/s²) = 9.8 m/s²" (December 27,
+ * 2026). Only an item that asks about an acceleration, or for the knowns, is
+ * read: in any other, "the acceleration is 9.80 m/s², so v = …" is a step.
+ * Passed over, since a value of g is there to be worked with: a factor or a
+ * term ("(5.00 kg)(9.80 m/s²)", "9.80 m/s² × sin 30°"), a restated datum
+ * ("with g = 9.80 m/s²", "the acceleration due to gravity is 9.80 m/s²"), and
+ * a comparison ("g is not 9.80 m/s²", "less than 9.8 m/s²"). "The acceleration
+ * is g = 9.80 m/s²" is the answer, and so is "a = g = 9.80 m/s²".
+ */
+const ASKS_ACCELERATION = /\baccelerat|\bknowns\b/i;
+const G_RESULT = /(?<![\d.])9\.80?(?![\d.])\s*(?:m\s*\/\s*s\s*2|N\s*\/\s*kg)(?!\d)/g;
+const G_ANSWERS = new RegExp(String.raw`(?:=\s*g|\baccelerat\w*\b(?! (?:due to|of) (?:Earth[’']s )?gravity)[^.?!]*?\b(?:is|are|equals?|of|with)\s+(?:(?:just|simply|still|also|then|always|the|an?)\s+)*(?:g|` + PHRASE + String.raw`))\s*(?:=|,|\(|:)\s*$`);
+const G_DATUM = new RegExp(String.raw`(?:\bg|` + PHRASE + String.raw`)\s*(?:=|≈|,|\(|:|is|of|to be|as)?\s*$`);
+const G_WORKED_BEFORE = /(?:[×*·\/(]|[\p{L}\p{N})]\s*[+−]\s+|[\p{N})][+−]|\b(?:not|than|by|use|using|with|times|multiples of))\s*[−-]?\s*$/u;
+const G_WORKED_AFTER = /^\s*(?:[×*·\/]|\(\s*[\d−]|[+−]\s*\d|(?:sin|cos|tan|times)\b)/;
+function answersG({ kind, params, inner }, question) {
+  if (kind !== 'selfcheck' || !ASKS_ACCELERATION.test(question)) return null;
+  const answer = String(inner ?? '').split(/^[ \t]*===CHECKS===/m)[0].replace(/^\*Source note:\*.*$/gm, ' ');
+  const read = readPlain(answer).replace(/[^\S\n]+/g, ' ');
+  for (const m of read.matchAll(G_RESULT)) {
+    const before = read.slice(0, m.index).replace(/[−-]$/, (sign, at, all) => (/[\p{N})]$/u.test(all.slice(0, at)) ? sign : ''));
+    const after = read.slice(m.index + m[0].length);
+    if (G_WORKED_AFTER.test(after)) continue;
+    if (!G_ANSWERS.test(before) && (G_DATUM.test(before) || (G_WORKED_BEFORE.test(before) && !(/\(\s*$/.test(before) && !/^\s*\)/.test(after))))) continue;
+    return m[0];
+  }
+  return null;
+}
+
 const label = ({ kind, params }) => `${kind} (${squash(params.question).slice(0, 40)}…)`;
 
 /** The sentence as this kind of item writes it, and where it stands in the question as a sentence of its own (-1: nowhere). */
@@ -223,6 +257,11 @@ export function gravitySentence(text, items) {
     }
     if (printsKey(item)) {
       err(`\`${wanted}\` prints this item's key, ${JSON.stringify(item.params.answer)}, for a learner to retype — the item takes no such sentence`);
+      continue;
+    }
+    const result = answersG(item, stem);
+    if (result) {
+      err(`\`${wanted}\` prints the ${result} this self-check's model answer finds — the item takes no such sentence, and its working may name the value of g`);
       continue;
     }
     const before = question.slice(0, at);

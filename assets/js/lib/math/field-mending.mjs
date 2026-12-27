@@ -1,5 +1,5 @@
 /**
- * Ten things MathLive does with keystrokes that the answer field mends as
+ * Eleven things MathLive does with keystrokes that the answer field mends as
  * they happen (December 23, 2026, typed for Calculus Volume 3 chapter 7).
  * fill-in.js hands each field to `mendField`; tools/build/keyboard-writings.mjs
  * does the same for the field it records. This module imports nothing.
@@ -71,7 +71,15 @@
  * 10. A power of a primed letter. `x'^2` lost its prime. The exponent is put
  *    beside the prime, `x^{\prime2}`, which the grader reads as (x')^2.
  *
- * All from the third on were found when every key of the three Calculus volumes was
+ * 11. The subscript of a name the item gives. The caret stays lowered after
+ *    `mu_k`, so `mu_kg` was μ with the kilogram for its subscript and `mu_k*g`
+ *    was μ with k·g there. Where the item's key writes a name with a one-letter
+ *    subscript (`subscriptNames` in field-settings.mjs), a letter or `*` typed
+ *    after that name goes after it, as if the right arrow had come first. Any
+ *    other subscript is left as it was: `v_avg` is typed as it reads (Physics
+ *    1's Chapter 6 Review, December 27, 2026).
+ *
+ * The third to the tenth were found when every key of the three Calculus volumes was
  * typed in Chrome, and then the four books before them (December 23, 2026).
  *
  * All but the first read MathLive's model (`field._mathfield.model`), which is
@@ -199,6 +207,20 @@ export function scriptLeft(key, atom, based) {
     && /^(?:\d+|[a-zA-Z])$/.test(written(branch)) ? name : null;
 }
 
+/**
+ * The atom to stand after when `key` cannot belong to the subscript at the
+ * caret, or null: `atom` ends the subscript of one of `names` (`\\mu_k`).
+ */
+export function nameLeft(key, atom, names) {
+  if (!names?.length || !/^[a-zA-Z*]$/.test(key) || atom?.parentBranch !== 'subscript') return null;
+  const holder = atom.parent;
+  const branch = holder?.subscript;
+  if (!Array.isArray(branch) || branch[branch.length - 1] !== atom) return null;
+  const base = holder.type === 'subsup' ? holder.leftSibling : holder;
+  const name = base?.command || base?.value;
+  return name && names.includes(`${name}_${written(branch)}`) ? holder : null;
+}
+
 /** The prime that is all of the exponent just before the caret, or null: `x'`. */
 export function onlyPrime(atom) {
   const branch = atom?.superscript;
@@ -248,7 +270,7 @@ function fractionDigits(field, key) {
   return key === '/' && next ? mark.digits : 0;
 }
 
-/** Mends 3 to 10. True when the key was taken; a script it finished is left and the key goes on to MathLive. */
+/** Mends 3 to 11. True when the key was taken; a script it finished is left and the key goes on to MathLive. */
 export function mendScriptKey(field, event) {
   if (event.key === 'Shift') return false;
   if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.key?.length !== 1) {
@@ -298,6 +320,16 @@ export function mendScriptKey(field, event) {
       return Boolean(log);
     }
     if (event.key === ' ') return start === end && atom?.parent?.type === 'leftright';
+    const named = start === end ? nameLeft(event.key, atom, field.apNames) : null;
+    if (named) {
+      const after = model.offsetOf(named);
+      if (after > 0) {
+        field.position = after;
+        // Or the k typed in the subscript and this g are still read as `kg`.
+        field._mathfield.flushInlineShortcutBuffer?.();
+      }
+      return false;
+    }
     const name = scriptLeft(event.key, atom, field.apLogBase);
     const offset = name ? model.offsetOf(name) : 0;
     if (offset > 0) field.position = offset;
@@ -324,9 +356,10 @@ export function caretPlace(field) {
   }
 }
 
-/** Mend one field as it is typed in. Once per field. */
-export function mendField(field) {
+/** Mend one field as it is typed in. Once per field. `names`: the item's own (subscriptNames in field-settings.mjs). */
+export function mendField(field, { names = [] } = {}) {
   if (!field || field.apMended) return;
+  field.apNames = names;
   field.apMended = true;
   // MathLive announces a typed character before it writes it (`beforeinput`)
   // and moves the caret as it writes it (`selection-change`); its `input`

@@ -87,7 +87,7 @@ export function angleClosing(text, items) {
       hits.push({ index: item.index, message: `${label}: the closing asks for an angle in radians and not how to write it — "Enter the angle … in radians, as a decimal, measured …" (or "in terms of $\\pi$")` });
     }
     if (/\bin degrees\b(?! (?:Celsius|Fahrenheit))/.test(closing) && !/\bmeasured\b/.test(closing) && !/\bangles? between\b(?! 0| \$0)/.test(closing)) {
-      hits.push({ index: item.index, message: `${label}: the closing asks for an angle in degrees and not from where it is measured — "Enter the angle in degrees, measured counterclockwise from the positive $x$-axis …" or "…, measured north of east."` });
+      hits.push({ index: item.index, message: `${label}: the closing asks for an angle in degrees and not from where it is measured — "Enter the angle in degrees, measured counterclockwise from the positive $x$-axis …" or "…, measured north of east." or, of a slope or a bank, "…, measured from the horizontal."` });
     }
   }
   return hits;

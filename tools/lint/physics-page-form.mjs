@@ -1,6 +1,7 @@
 /**
- * Seven forms a Physics page is held to, five asked for by the readings of
- * Chapter 3 (December 24, 2026) and two by the checkers of Chapter 4:
+ * Eight forms a Physics page is held to, five asked for by the readings of
+ * Chapter 3 (December 24, 2026), two by the checkers of Chapter 4, and one by
+ * those of Chapter 6:
  *
  *   averageBarHits      the bar of an average is `\overline{v}`; `\bar{v}`
  *                       draws a short macron the book does not use
@@ -20,13 +21,18 @@
  *                       the figure above"): unnamed, the figure is no part of
  *                       the item's ledger identity or its blind-solve packet
  *   rereadSentenceHits  a hint names the subsection, never the one sentence
+ *   cutClauseHits       a rubric clause is a statement: it is not cut off
+ *                       before the object of its last word ("an acceleration
+ *                       of at most"), and it does not open on "which"
  *
- * `physicsPageFormHits(text, items, filename)` runs all seven. Measured
+ * `physicsPageFormHits(text, items, filename)` runs all eight. Measured
  * December 26, 2026 over the library: stemFigureHits 0 of Physics' 14 figures
  * (about 50 on finished pages of other books, most of them pictures the stem
  * does not need); rereadSentenceHits 2 in Physics, one hint of Section 1.5
  * printed twice (the life sciences' rule is another: there a hint may name
- * the sentence). The first five, measured on the
+ * the sentence). cutClauseHits, December 27, 2026: 1 in Physics, 4.5's "which
+ * grows in proportion to the time"; no clause of any book cut off after its
+ * preposition; the other books' 41 clauses that open on "which" are not read. The first five, measured on the
  * whole book the same day: averageBarHits, positiveDirection, and
  * followupValueHits 0; footerCountHits 5, on finished pages (1.3 twice, 2.2,
  * 2.4, Appendix B); answerNoteHits 1 (the Chapter 2 Review page).
@@ -35,6 +41,8 @@ import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
 import { maskCode, shortcodes } from '../lib/content.mjs';
 import { figureLikeBlocks, referencesContext } from '../lib/exercise-context.mjs';
 import { graderOptionsFor } from '../lib/grader-options.mjs';
+import { readPlain, readWords } from '../lib/rubric-run.mjs';
+import { checkpointLines } from './chemistry-ch13b.mjs';
 
 const squash = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 const sentencesOf = (question) => squash(question).split(/(?<=[.?!][)”’"]?)\s+/);
@@ -146,9 +154,61 @@ export function rereadSentenceHits(items) {
   });
 }
 
+/* ---- a rubric clause that is no statement ---------------------------------- */
+
+/**
+ * The words a clause may not be cut off after, beside those `danglingCheckpoint`
+ * (chemistry-ch13b.mjs) refuses wherever they end one ("to", "of", "the",
+ * "than", …). These can end a sound clause — "the block the string pulls on",
+ * "the ball the hand acts on" — so each is refused only where the model answer
+ * goes on, with no stop between, to the words it governs: "where the rock is
+ * thrown from | as the origin" (4.3) governs nothing after it. A word that is
+ * as often an adverb is left out: "the block slides down" stands without "the
+ * incline" (down, up, off, over, through, across, along, around, above, below).
+ */
+const GOVERNS = /(?:^|\s)(at (?:most|least)|at|in|on|by|from|into|onto|upon|between|among|against|towards?|within|without|during|per|as|its|their|his|her|every|whose|which)[\s.,;:]*$/i;
+const GOVERNED = /^[^\S\n]*(?!(?:as|at|in|on|by|for|from|to|with|and|or|but|so|if|because|since|while|when|where|until|unless|that|which|than|not|is|are|was|were|has|have|had|does|do|can|will|would|must|may)\b)[(\p{L}\p{N}+−]/iu;
+/** "which is less than that of the truck", "in which the net force is zero", "whose mass is 2 kg": the thing it speaks of is in the words before it. */
+const RELATIVE = /^(?:(?:at|in|on|of|by|for|from|to|with|through|during) )?(?:which|who|whom|whose)\b/i;
+
+/** Every place `clause` has in `model` as a run of words: the text before it and the text after it, as read. */
+function placesOf(clause, model) {
+  const plain = readPlain(model);
+  const words = [...plain.matchAll(/(?:k\u0302|[\p{L}\p{N}+−])+/gu)];
+  const needle = readWords(clause).join('');
+  const places = [];
+  for (let from = 0; needle && from < words.length; from++) {
+    let run = '';
+    for (let to = from; to < words.length && run.length < needle.length; to++) {
+      run += words[to][0].toLowerCase();
+      if (run === needle) places.push({ before: plain.slice(0, words[from].index), after: plain.slice(words[to].index + words[to][0].length) });
+    }
+  }
+  return places;
+}
+
+export function cutClauseHits(text) {
+  const src = String(text);
+  return checkpointLines(src).flatMap(({ index, line, group }) => {
+    const places = placesOf(line, src.slice(src.lastIndexOf('>}}', group) + 3, group));
+    if (!places.length) return []; // lints.mjs refuses a clause that is no run of the answer
+    const last = GOVERNS.exec(line)?.[1];
+    // A stop, a dash, or a new line ends what the word could govern.
+    if (last && places.every(({ after }) => GOVERNED.test(after))) {
+      return [{ index, message: `checkpoint "${line}" is cut off after "${last}" — the model answer goes on "${squash(places[0].after).slice(0, 40)}": copy the run through the thing "${last}" speaks of` }];
+    }
+    const opens = RELATIVE.exec(line)?.[0];
+    // "Which of the two is heavier does not matter." opens a sentence of its own.
+    if (opens && places.every(({ before }) => before.trim() && !/[.?!:][)”’"]?\s*$|\n\s*$/.test(before))) {
+      return [{ index, message: `checkpoint "${line}" opens on "${opens}" and does not say what it speaks of — start the run at the words before it ("${squash(places[0].before).slice(-40)}"), or give the model answer a sentence of its own there` }];
+    }
+    return [];
+  });
+}
+
 export function physicsPageFormHits(text, items, filename) {
   return [
     ...averageBarHits(text), ...positiveDirection(items), ...footerCountHits(text), ...answerNoteHits(text), ...followupValueHits(text, items, filename),
-    ...stemFigureHits(text, filename), ...rereadSentenceHits(items),
+    ...stemFigureHits(text, filename), ...rereadSentenceHits(items), ...cutClauseHits(text),
   ];
 }

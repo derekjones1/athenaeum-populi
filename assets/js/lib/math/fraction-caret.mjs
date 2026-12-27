@@ -45,6 +45,18 @@
  * exponent (measured that day over all 284), so one there is the caret left
  * behind. A letter the key itself writes, a constant k, is not read.
  *
+ * A letter after a one-letter subscript may be a label (`v_{avg}`) or the rest
+ * of the term (`\mu_{kg}`, for μ_k g), and only the item's own names tell the
+ * two apart (subscriptNames in field-settings.mjs). From a keyboard the field
+ * leaves such a subscript by itself (field-mending.mjs, 11); the line is for
+ * the on-screen keyboard and for what is pasted (Physics 1's Chapter 6 Review,
+ * December 27, 2026).
+ *
+ * A plus or minus sign after a number alone in a denominator, `F/4-…`, is the
+ * caret left behind where the key adds something to a fraction over a number
+ * and has no sum under any bar (addsToFraction). Denominators with a sum are
+ * common on the site, so the line says "if", and gives nothing away.
+ *
  * A sum has a line of its own (sumLacksLowerLimit): the field opens it with
  * the caret in the upper limit, which is not where a sum is read from.
  */
@@ -201,6 +213,19 @@ export function exponentHoldsUnitVector(latex, letters) {
   return Boolean(letters) && exponentsOf(latex).some((exponent) => holdsUnitVector(exponent, letters));
 }
 
+export const FRACTION_SIGN_HELP = 'If the + or − comes after the fraction, press the right-arrow key (→) before typing it.';
+
+/** Does this item's key add to or subtract from a fraction over a number (`\frac{F}{4}-\mu_k g`), with no sum in any denominator of it or of `accept`? */
+export function addsToFraction({ answer, accept } = {}) {
+  return /\\[dt]?frac\s*\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}\s*\{\s*\d+(?:\.\d+)?\s*\}\s*[+-]/.test(String(answer ?? ''))
+    && ![answer, accept].flatMap(denominatorsOf).some((denominator) => /[+-]/.test(denominator));
+}
+
+/** Does any fraction in `latex` hold a number alone and then a plus or minus sign in its denominator? */
+export function fractionHoldsSign(latex) {
+  return denominatorsOf(latex).some((denominator) => /^\s*\d+(?:\.\d+)?\s*[+\-−]/.test(denominator));
+}
+
 export const SUBSCRIPT_CARET_HELP =
   'Press the right-arrow key (→) to leave the subscript before typing the rest of the term.';
 
@@ -284,8 +309,15 @@ function subscriptHoldsTerm(subscript) {
   return false;
 }
 
-/** Does any subscript in `latex` hold the rest of a term (the caret left lowered)? */
-export function subscriptHoldsMore(latex) {
+/** Is this subscript one of the item's `names` with another letter run on (`\mu_{kg}`)? The field writes a typed `kg` as the kilogram. */
+function runsOn(base, subscript, names) {
+  const name = /(?:\\[a-zA-Z]+|[a-zA-Z])$/.exec(base)?.[0];
+  const letters = subscript.replace(/\\operatorname\s*\{\s*(?:\\mathrm\s*\{\s*)?([a-zA-Z]+)\s*\}(?:\s*\})?/g, '$1').replace(/\s+/g, '');
+  return Boolean(name) && /^[a-zA-Z]{2,}$/.test(letters) && names.includes(`${name}_${letters[0]}`);
+}
+
+/** Does any subscript in `latex` hold the rest of a term (the caret left lowered)? `names` are the item's own (subscriptNames in field-settings.mjs). */
+export function subscriptHoldsMore(latex, names = []) {
   const text = String(latex ?? '');
   for (let i = 0; i < text.length; i += 1) {
     if (text[i] === '\\') { i += 1; continue; }
@@ -302,7 +334,7 @@ export function subscriptHoldsMore(latex) {
     // The base of a logarithm is the field's own: a typed `log` opens it
     // (`logx` is `\log_{x}`, `log_2x` is `\log_{_{2x}}`), and the grader reads those.
     if (/\\log(?:_\{)?$/.test(base)) continue;
-    if (subscriptHoldsTerm(subscript)) return true;
+    if (subscriptHoldsTerm(subscript) || runsOn(base, subscript, names)) return true;
   }
   return false;
 }
@@ -336,13 +368,15 @@ export function sumLacksLowerLimit(latex) {
  * first.
  *
  * `unitVectors` is the item's own (unitVectorLetters): '' where its key is no
- * vector, and then an i in a denominator is a letter like any other.
+ * vector, and then an i in a denominator is a letter like any other. `names`
+ * and `addsToFraction` are the item's too (subscriptNames, addsToFraction).
  */
-export function typingHelp(latex, { caret, unitVectors = '' } = {}) {
+export function typingHelp(latex, { caret, unitVectors = '', names = [], addsToFraction: adds = false } = {}) {
   if (caret !== 'elsewhere' && sumLacksLowerLimit(latex)) return SUM_LIMIT_HELP;
-  if (subscriptHoldsMore(latex)) return SUBSCRIPT_CARET_HELP;
+  if (subscriptHoldsMore(latex, names)) return SUBSCRIPT_CARET_HELP;
   if (fractionHoldsSeparator(latex)) return FRACTION_CARET_HELP;
   if (fractionHoldsUnitVector(latex, unitVectors)) return FRACTION_UNIT_VECTOR_HELP;
+  if (adds && fractionHoldsSign(latex)) return FRACTION_SIGN_HELP;
   if (exponentHoldsSeparator(latex)) return EXPONENT_CARET_HELP;
   if (exponentHoldsUnitVector(latex, unitVectors)) return EXPONENT_UNIT_VECTOR_HELP;
   return '';

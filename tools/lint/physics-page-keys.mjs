@@ -78,13 +78,17 @@ const tex = (value) => String(value ?? '')
  */
 const isPlainRun = (form) => /^-?[\da-zA-Z.,{}^_]*$/.test(form);
 
-/** `part` inside `whole` as a term of its own: no digit, letter, or point of a longer one at either end, and not under a sign that makes it another value (−1 km shows no "1 km"). */
+/** What goes on with a unit and makes it another: "2.0 m/s²" is no "2.0 m/s" (6.1's Problem 43, an acceleration and a speed), nor "5.0 N·m" a "5.0 N". */
+const UNIT_GOES_ON = /^(?:\^|\/|\\cdot(?![a-zA-Z]))/;
+
+/** `part` inside `whole` as a term of its own: no digit, letter, or point of a longer one at either end, no unit that goes on, and not under a sign that makes it another value (−1 km shows no "1 km"). */
 function containsTerm(whole, part) {
   for (let at = whole.indexOf(part); at !== -1; at = whole.indexOf(part, at + 1)) {
     const before = whole[at - 1] ?? '';
     const after = whole.slice(at + part.length);
     const longer = (/[\d.]/.test(part[0]) && /[\d.]/.test(before)) || (/[a-zA-Z]/.test(part[0]) && /[a-zA-Z\\]/.test(before))
-      || (/[\d.]/.test(part.at(-1)) && /^(?:\d|\.\d)/.test(after)) || (/[a-zA-Z]/.test(part.at(-1)) && /^[a-zA-Z]/.test(after));
+      || (/[\d.]/.test(part.at(-1)) && /^(?:\d|\.\d)/.test(after)) || (/[a-zA-Z]/.test(part.at(-1)) && /^[a-zA-Z]/.test(after))
+      || (/\d\\text(?:\{[^{}]*\}|[a-zA-Z])$/.test(part) && UNIT_GOES_ON.test(after));
     const negated = before === '-' && /^$|[(,={]/.test(whole[at - 2] ?? '');
     if (!longer && !negated) return true;
   }

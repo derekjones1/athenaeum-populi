@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { fieldSettings, holdsXi } from './field-settings.mjs';
+import { fieldSettings, holdsXi, subscriptNames } from './field-settings.mjs';
 
 const R = String.raw;
 const defaults = { xi: R`\xi`, pi: R`\pi`, int: R`\int` };
@@ -46,4 +46,27 @@ test('`mi` is m times i where a vector\'s components hold m, and the mile elsewh
   const has = (answer) => 'mi' in fieldSettings({ answer }, defaults).inlineShortcuts;
   assert.equal(has(R`\langle \frac{5.00}{m},\frac{3.00}{m}\rangle`), false);
   for (const answer of [R`\langle 3.0,-4.0\rangle`, R`\langle \sum t,\min t\rangle`, '3', 'mg', undefined]) assert.equal(has(answer), true, answer);
+});
+
+// Physics 1's Chapter 6 Review, Problem 125 (December 27, 2026).
+test('the names a letter typed next cannot belong to: one-letter subscripts, where the key writes one', () => {
+  const question = R`…the blocks is $\mu_\text{k}$. If $M$ = 1.0 kg, find $a$ in terms of $F$, $\mu_\text{k}$, and $g$.`;
+  assert.deepEqual(fieldSettings({ answer: R`\frac{F}{4}-\mu_k g`, question }).names, [R`\mu_k`]);
+  for (const writing of [R`\mu_k g`, R`\mu_{k}g`, R`\mu_{\text{k}}g`, R`\mu_\text{k}g`, R`\mu_\mathrm{k}g`]) assert.deepEqual(subscriptNames({ answer: writing }), [R`\mu_k`], writing);
+  // A name of the stem's is left as the key's is, and tells nothing apart.
+  assert.deepEqual(subscriptNames({ answer: R`\mu_k g`, question: R`$\mu_\text{s}$ and $\mu_\text{k}$` }), [R`\mu_k`, R`\mu_s`]);
+  assert.deepEqual(subscriptNames({ answer: '3', question }), [], 'the key writes none');
+  // A longer subscript of the item starts with it: the learner may be going on.
+  assert.deepEqual(subscriptNames({ answer: 'a_n=a_{n-1}+9' }), []);
+  assert.deepEqual(subscriptNames({ answer: 'v_a', question: R`$v_{\text{avg}}$` }), []);
+  // Digits, labels, and what is no name.
+  for (const answer of ['v_0t', R`v_{\text{avg}}`, R`\log_b(4)`, R`\int_a^b x`, R`\lim_{n}`, '', undefined]) assert.deepEqual(subscriptNames({ answer }), [], answer);
+});
+
+test('`mu` is μ after a letter too where the key writes μ', () => {
+  const own = { after: 'nothing+digit', value: R`\mu` };
+  assert.equal(fieldSettings({ answer: R`\frac{F}{4}-\mu_k g` }, { mu: own }).inlineShortcuts.mu, R`\mu`);
+  for (const answer of ['mu', R`\multimap`, undefined]) assert.equal(fieldSettings({ answer }, { mu: own }).inlineShortcuts.mu, own, answer);
+  // The kilogram stays a shortcut there.
+  assert.equal(fieldSettings({ answer: R`\mu_k g` }, { kg: 'kg' }).inlineShortcuts.kg, 'kg');
 });

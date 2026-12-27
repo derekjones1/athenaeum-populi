@@ -36,7 +36,8 @@ and sound.
 ## Chapters
 
 Units and Measurement, Vectors, Motion Along a Straight Line, Motion in Two
-and Three Dimensions, and Newton’s Laws of Motion are published.
+and Three Dimensions, Newton’s Laws of Motion, and Applications of Newton’s
+Laws are published.
 
 ### Unit 1: Mechanics
 
@@ -54,13 +55,13 @@ and Three Dimensions, and Newton’s Laws of Motion are published.
   nonuniform circular motion, and relative motion in one and two dimensions.
 - **Newton’s Laws of Motion** — forces, Newton’s first, second, and third
   laws, mass and weight, common forces, and drawing free-body diagrams.
+- **Applications of Newton’s Laws** — solving problems with Newton’s laws,
+  friction, centripetal force, and drag force and terminal speed.
 
 ## Planned contents
 
 ### Unit 1: Mechanics
 
-- **Applications of Newton’s Laws** — solving problems with Newton’s laws,
-  friction, centripetal force, and drag force and terminal speed.
 - **Work and Kinetic Energy** — work, kinetic energy, the work-energy
   theorem, and power.
 - **Potential Energy and Conservation of Energy** — the potential energy of

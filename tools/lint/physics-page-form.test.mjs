@@ -1,7 +1,7 @@
-/** The seven forms of a Physics page (physics-page-form.mjs), and three rules the Chapter 3 readings narrowed (December 24, 2026). */
+/** The eight forms of a Physics page (physics-page-form.mjs), and three rules the Chapter 3 readings narrowed (December 24, 2026). */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { averageBarHits, answerNoteHits, followupValueHits, footerCountHits, positiveDirection, rereadSentenceHits, stemFigureHits } from './physics-page-form.mjs';
+import { averageBarHits, answerNoteHits, cutClauseHits, followupValueHits, footerCountHits, positiveDirection, rereadSentenceHits, stemFigureHits } from './physics-page-form.mjs';
 import { choiceSelfcheckStems } from './chemistry-readings.mjs';
 import { stemPremiseCheckpoint } from './chemistry-ch13b.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
@@ -147,4 +147,43 @@ test('a hint names a subsection, never the one sentence', () => {
   for (const wrong of ['Reread the sentence that defines a frame.', 'Reread the first sentence of the Strategy in the example above, and ask what it takes.', 'Look at the sentence that opens the subsection.', 'Re-read the last two sentences of the Summary.']) assert.equal(hits(wrong), 1, wrong);
   for (const right of ['Reread the subsection Relative Motion in One Dimension.', 'Reread the Summary. Each sentence names a frame.', 'Ask which frame the sentence speaks of.', 'Reread the subsection the sentence comes from.']) assert.equal(hits(right), 0, right);
   assert.equal(lintLeaks(`${choice('Is it so?', 'Reread the sentence that defines a frame.')}\n`, PAGE).errors.filter((error) => /sends the learner to one sentence/.test(error)).length, 1, 'dispatched');
+});
+
+test('a rubric clause is a statement: not cut off before its object, and not opened on "which" (Chapter 6)', () => {
+  const MODEL = 'Static friction can give the cabinet an acceleration of at most $(0.5)(9.80\\ \\text{m/s}^2) = 4.9\\ \\text{m/s}^2$, which is less than that of the truck. The cabinet will slip.';
+  const hits = (clause, model = MODEL) => cutClauseHits(`${selfcheck('Does it slip?', model, [clause, 'the end'])}\n`);
+  for (const [cut, model] of [
+    ['static friction can give the cabinet an acceleration of at most'],
+    ['the string pulls on', 'The string pulls on the block.'],
+    ['the net force is found from', 'The net force is found from Newton’s second law.'],
+    ['the forces act between', 'The forces act between the two blocks.'],
+    ['the ball keeps its', 'The ball keeps its horizontal velocity.'],
+    ['the tension is at least', 'The tension is at least 25 N.'],
+  ]) {
+    assert.equal(hits(cut, model).length, 1, cut);
+    assert.match(hits(cut, model)[0].message, /is cut off after/, cut);
+  }
+  for (const [opens, model] of [
+    ['which is less than that of the truck'],
+    ['in which the net force is zero', 'It is a frame in which the net force is zero.'],
+    ['whose mass is 2 kg', 'It is the block whose mass is 2 kg.'],
+  ]) {
+    assert.equal(hits(opens, model).length, 1, opens);
+    assert.match(hits(opens, model)[0].message, /does not say what it speaks of/, opens);
+  }
+  for (const [sound, model] of [
+    ['static friction can give the cabinet an acceleration of at most (0.5)(9.80 m/s²) = 4.9 m/s², which is less than that of the truck'],
+    ['the cabinet will slip'],
+    ['choose the top of the cliff where the rock is thrown from', 'Choose the top of the cliff where the rock is thrown from as the origin of the coordinate system.'],
+    ['it is the block the string pulls on', 'It is the block the string pulls on.'],
+    ['the block slides down', 'The block slides down the incline.'],
+    ['a force of 25 N at least', 'It takes a force of 25 N at least.'],
+    ['which of the two is heavier does not matter', 'The rates are equal. Which of the two is heavier does not matter.'],
+    ['when the squares are added, the middle terms cancel', 'So when the squares are added, the middle terms cancel.'],
+    ['that force could be tension', 'Any force can do it, and that force could be tension.'],
+  ]) assert.deepEqual(hits(sound, model), [], sound);
+  const page = `## Practice\n\n${selfcheck('Does it slip?', MODEL, ['which is less than that of the truck', 'the cabinet will slip'])}\n`;
+  const said = (file) => lintLeaks(page, file).errors.filter((error) => /does not say what it speaks of/.test(error)).length;
+  assert.equal(said(PAGE), 1, 'dispatched');
+  assert.equal(said(CHEMISTRY), 0, 'a Physics rule');
 });

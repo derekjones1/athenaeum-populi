@@ -9,7 +9,8 @@ carries no mark is one of those, and Derek may change it. A line that says
 the pages follow it meanwhile. The pilot's five were decided on December 23,
 2026, and the readiness scan's two, the ten of Chapters 2 and 1, and the
 thirteen of Chapter 3 on December 24, 2026, and Chapter 4's three on
-December 26, 2026; the six of the Chapter 5 run are open. A chapter is run from `docs/briefs/physics/run.md`.
+December 26, 2026; the six of the Chapter 5 run and the six of the Chapter 6
+run are open. A chapter is run from `docs/briefs/physics/run.md`.
 
 `docs/authoring-playbook.md` is the shared core. Physics is the second
 physical-sciences book: its page, feature boxes, key terms, exercises, and
@@ -432,8 +433,8 @@ delivery driver's 134 km and 0.1 km on the castaway's 7.3 km.
   the follow-up hides.
 - **A `selfcheck` that repeats the stem of the choice above it closes "Give
   the reason for your answer."**, its last sentence, word for word (lint: no
-  other added sentence passes), and the footer names it: without it the
-  rubric wants a reason the stem never asks for.
+  other added sentence passes), and the footer names it. **A rubric grades only
+  what its stem asks**, and without that sentence the stem asks no reason.
 - **A part that points back ("at these times", "at this same time") keeps the
   source's words and has the values after them**: without the words the item
   pairs with its sibling part at the source gate.
@@ -463,7 +464,16 @@ delivery driver's 134 km and 0.1 km on the castaway's 7.3 km.
   after it**, as a sentence after the source's own: which kilometer took
   which time (Review Problem 91), which passing of the window the 1.30 s ends
   at (Problem 101). A Source note then says what is wrong and that the
-  sentence was added.
+  sentence was added. **A stem that places no point is one of these** ("12.5 cm
+  from the center" of a circle of radius 25.0 cm): the added sentence states the
+  reading the source's answer needs, and the hint says which length to use,
+  without its number.
+- **Data taken from a table or an example of the page stand in parentheses
+  after the source's words**, the place named in words and not linked, since a
+  Markdown table has no `id`. From a table, the row: "(Use the coefficient of
+  static friction for rubber on dry concrete in the table of approximate
+  coefficients above.)" From an example, the datum: "(The man’s mass in the
+  example above is 75.0 kg.)"
 - **An angle's reference is one the section has.** A compass problem says
   "measured north of east"; a section with an $x$-axis, "measured
   counterclockwise from the positive $x$-axis"; Section 2.1, which has no
@@ -586,7 +596,9 @@ this book adds four:
   tie, the vector is one `fillin` per component and only that component takes
   its `last-digit:1` or its `accept`.
 
-`last-digit` is `0` where every datum is in the stem or the figure. **A key that
+`last-digit` is `0` where every datum is in the stem or the figure, **and where
+the stem's parenthesis names the row of the page's own table that holds it**, in
+place of Chemistry's `1`: the row named is the one value to use. **A key that
 corrects the source is `last-digit:0` too, and where the source's print,
 rounded to the key's figures, is ONE unit of the last figure away, that
 rounded print is its `accept`**, so that the source's print is still right,
@@ -634,7 +646,8 @@ around. The erratum holds what is wrong (lint, in
 own wording invites it (decided December 24, 2026, Derek):** 360 for the key
 361 yd, from a learner who reads "about a 100 yd" as one figure, is told to
 round to three significant figures, by Chemistry's rulings of November 24–25,
-2026.
+2026. **The source's shorter print gets no `accept`**: an accepted 0.40 beside
+the key 0.403 is still `form` under `sig-figs:3`, and 0.400 is then `correct`.
 
 **A worked example keeps the source's figures**: its numbers are
 transcription. So an example can show 43.3 m where a like item takes two
@@ -752,7 +765,8 @@ only that the answer is wrong.
   after a `selfcheck` or a `followup` that speaks of its answer). This
   replaces `chemistry.md`'s place for it: outside, it is read before the item
   is answered, or while its `followup` is still hidden. No note tells an
-  unanswered item's answer or its knowns. **`verify:source-keys` reads a model
+  unanswered item's answer or its knowns, a neighbouring item's included, nor
+  prints ten times or a tenth of a key. **`verify:source-keys` reads a model
   answer without the note inside it, and the source's answer must then stand
   whole.** A note that only comments on that answer (what it leaves out, where
   it holds, what its drawing gets wrong) needs its erratum and no line. A note
@@ -869,7 +883,8 @@ and two in 2.2 filled them.
 key, and one phrase per kind of item. A footer that prints a text item's
 answer or a member of its `accept` is a lint error
 (`tools/lint/footer-text-key.mjs`); the fix-check reader still reads for a
-key said in other words. **Counts are words below ten and digits
+key said in other words. **A clause says what the page changed, never what an
+answer is**, its sign included. **Counts are words below ten and digits
 from 10** (lint). The clauses both pilot pages carry, each where the page has the
 thing:
 
@@ -957,8 +972,7 @@ graph, with a footer clause.
 ## The Chapter Review page
 
 The last page of each chapter, `chapter-review.md`, titled "Chapter N Review"
-(decided December 23, 2026, Derek; built December 24, 2026; Chapters 1 to
-3 have theirs). It holds the chapter's Key Equations as one table and every keyed
+(decided December 23, 2026, Derek; built December 24, 2026). It holds the chapter's Key Equations as one table and every keyed
 Additional and Challenge Problem in the source's order, as fill-ins wherever
 the answer can be typed (decided December 24, 2026, Derek).
 
@@ -1137,12 +1151,14 @@ ending, the link register) and the helpers a gate takes them from; Physics
   is the checker's to find. No gate compares a page's boxes with the module's
   notes: that is the checker's too.
 - **`tools/lint/physics-closing-unit.mjs`** refuses a spelled-out quotient unit
-  in a closing, and **`tools/lint/physics-page-form.mjs`** holds seven forms:
+  in a closing, and **`tools/lint/physics-page-form.mjs`** holds eight forms:
   the bar of an average, the positive direction, a footer count from 10 up in
   digits, a Source note inside the model answer it speaks of, a
   `followup`'s value at its fill-in's figures, a stem figure named by the item
-  directly under it, and no hint that sends the learner to one sentence. The
-  last two are on for this book alone.
+  directly under it, no hint that sends the learner to one sentence, and no
+  rubric clause that is cut off before the object of its last word or opens on
+  "which". The last three are on for this book alone; 41 clauses of other books
+  open on "which" and are unlinted ("Open, for Derek").
 - **A "List the knowns" rubric may hold a symbol and its value as a clause**
   ("a = 2.40 m/s²"), one known to a clause. Any clause may hold inline math
   copied exactly from the model answer where Unicode has no letter for its
@@ -1214,7 +1230,10 @@ ending, the link register) and the helpers a gate takes them from; Physics
   final sound intensities"). A part that extends another ("same as a.") is
   held to that part's value. An item that reads more nearly as an unkeyed
   twin is reported as the unkeyed exercise rendered and does not stand for
-  the keyed one (3.5's Problems 66 and 67).
+  the keyed one (3.5's Problems 66 and 67). The sentence that gives $g$ is set
+  aside in pairing. A "Repeat the preceding problem for …" item is read with that
+  problem's lead-in, and is the keyed one only where it prints its own exercise's
+  words for the new condition.
 - **A section item that reads as no exercise but came from one fails**
   (`driftedFrom`, this book only): it stands between two items of one
   exercise, or opens with a matched item's sentence of eight words or more,
@@ -1356,8 +1375,9 @@ pilot had not met were probed on the grader. What a later run needs from it:
 
 ## Open, for Derek
 
-Five questions of the Chapter 5 run are open (December 27, 2026); the pages and
-the grader carry the recommended form until Derek decides.
+Twelve questions are open, six of the Chapter 5 run and six of the Chapter 6 run
+(December 27, 2026); the pages and the grader carry the recommended form until
+Derek decides. Chapter 5's:
 
 - **Section 5.4's Problem 41 carries an added sentence**, "Take the acceleration
   due to gravity on the Moon to be 1.62 m/s²." The stem prints no value and
@@ -1382,6 +1402,37 @@ the grader carry the recommended form until Derek decides.
   299, 313; Section 21.1, line 151), so it runs on Physics only (December 27,
   2026). Recommended: read the six in a re-review run, reword those that give
   a key away, and turn the lint on for Chemistry.
+
+Chapter 6's:
+
+- **The new lint for a rubric clause that is cut off or has no subject** runs on
+  Physics only. 41 clauses of other books open on "which"; the Chapter 6 entry of
+  `docs/history/physics.md` lists them. **Recommended: a re-review run rewords
+  them, and the lint goes on everywhere.**
+- **The Chapter 6 Review's Problem 119 takes the source's printed 0.21 in
+  `accept`** beside the corrected key 0.22, so 0.213, the sine taken for the
+  tangent, is told that its value is right. That is the standing rule for a
+  corrected key whose print is one unit away; it is listed because the wrong
+  method is a likely one. **Recommended: keep the rule.**
+- **Section 6.4's Problem 79**, keyed `110` with `accept="120"` under
+  `sig-figs:2`, tells every other value from 105 to 125 "That value is right" and
+  asks for two figures. The rule works as written: each rounds to the key or to
+  the `accept`. **Recommended: keep it.**
+- **The knee X-ray of Section 6.2 shows a legible patient name** in the source's
+  image; the alt does not repeat it. **Recommended: leave the image as the
+  source's, log the erratum, and decide later whether to blur it.**
+- **A key of five or more digits has two forms in Chapter 6**: Section 6.1 keys
+  `1.87\times10^{4}` as its source prints, and the Review keys `11200` and
+  `28000` plain. Either typing is taken under either key, so no learner is
+  refused; only the revealed display differs. **Recommended: keep the plain rule
+  through four digits, key five or more in powers of ten, and convert the
+  Review's two keys in the next run that edits the page.**
+- **A minus typed straight after a fraction stays in its denominator**: the
+  Chapter 6 Review's Problem 125, typed `F/4-mu_k g` with no arrow key or
+  space, is refused, now with the line "If the + or − comes after the
+  fraction, press the right-arrow key (→) before typing it." Making `-` leave
+  the fraction by itself would change typing in 170 items, 168 of them
+  mathematics. **Recommended: keep the line.**
 
 The three questions of the Chapter 4 run were decided on
 December 26, 2026. The corrected keys that still used `last-digit:1` — both

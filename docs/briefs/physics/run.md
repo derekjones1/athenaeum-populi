@@ -11,7 +11,7 @@ both briefs.
 
 The kit descends from Chemistry's (`docs/briefs/chemistry/`), with two
 readings moved: the VALUES reading comes before the run facts, and the
-checker solves from a masked page the parent hands it. Chapters 1 to 4,
+checker solves from a masked page the parent hands it. Chapters 1 to 6,
 each with its Chapter Review page, have been run from it; a Knowledge Check
 has its own recipe, `kc-run.md`.
 
@@ -76,8 +76,11 @@ here adds or changes:
    written.** Its prompt: the chapter's modules, `$SP/keys-*.txt`, `$SP/pdf/`,
    `physics.md` "Answer shapes" and "The figures of a measured key", and
    `chemistry.md` "Numeric keys"; report `$SP/values-N.M.md`, one per section.
-   For every keyed answer and every number of a worked example it gives, from
-   the stem's data and by a script it keeps: the data with their figure
+   **It lists EVERY number of a worked example, saying of each whether it
+   reproduces from the example's data and from the intermediate values the
+   example prints**, each line evaluated with the numbers printed in it; none is
+   passed over in silence. For every keyed answer and every such number it gives,
+   from the stem's data and by a script it keeps: the data with their figure
    counts, the unrounded value, the key the data give, the source's print,
    and a class — the same, figures only, value, exact, read from a drawing —
    and for each vector its components and its angle from +x. It names each
@@ -86,7 +89,9 @@ here adds or changes:
    drawn angles or lengths leave their labels. It runs every derivation in
    letters once with numbers, converts every quantity a stem or a table prints
    in two units, gives each value to one more figure than its key (a tie, a
-   double rounding), and lists each key that equals a number of its own stem.
+   double rounding), and lists each key that equals a number of its own stem
+   **at the key's figures**, powers of ten included (a mass of 2.50 × 10³ kg
+   beside a key of 2500 m).
    What the rules do not settle it
    writes as a PROPOSAL; the run facts say which stand, and **each proposal
    and each fault it lists gets a line: a decision, or the notes' held list**.
@@ -108,7 +113,9 @@ here adds or changes:
 9. **Run facts** — copy `run-facts-template.md` to `$SP/run-facts.md`. A Clerk
    fills the facts from the inventory and the raw CNXML; the parent writes the
    decisions from the values reading, each with the playbook rule open. The
-   template's list names the decision every chapter needs a line for.
+   template's list names the decision every chapter needs a line for. **No two
+   decisions give one key two forms**: a later decision strikes the earlier line
+   in the same edit, in the first assembly as in an amendment.
    - **Each decision is probed on the grader before the wave**
      (`node tools/verify/probe-answer.mjs --page <a page of the book>
      '[["<response>","<key>","<form>"]]'`): the key, a second ordinary
@@ -265,8 +272,11 @@ form, a stem, or a wording is tried with `npm run ruling:try`; one rule for
 one cause, set against the page's other items; a cause is computed before it
 is stated; a quotation is opened. Here also:
 
-- **A Source note on a sum or a difference of vectors is read against every
-  item on the greatest or smallest resultant** before it is sent.
+- **A note the parent words is read against the stem, the figure, and the keys
+  of the items around it before it is sent**: "leaves the rim" was false of a box
+  that starts halfway out, and ten times a number one note printed was the next
+  item's key. **A Source note on a sum or a difference of vectors is read against
+  every item on the greatest or smallest resultant.**
 - **An example in a typing line, and a replacement item, are read against
   every key of the chapter before they are sent** (Chapter 1): the parent's
   typing line "LT^-2 or L/T^2" was the key of two items; its closing "or as 1"
@@ -364,7 +374,8 @@ Clerk wrote, and an Author-kind verifier recomputes every number of the errata
 draft.
 
 1. **Errata**, after the last block of `docs/openstax-errata.md`, from the
-   numbers reserved in the notes. A corrected KEY has a `DISCLOSED_DEVIATIONS`
+   numbers reserved in the notes. The drafter works from the authors' lists of
+   source faults, `$SP/errataN/N.M.txt`. A corrected KEY has a `DISCLOSED_DEVIATIONS`
    line (`tools/verify/verify-source-keys.mjs`), a decisions entry
    (`data/openstax/reconciliation-decisions.json`, appended by a script that
    keeps the file's last byte), and an erratum; a corrected body claim, a
