@@ -1469,8 +1469,11 @@ the second checker 264; the blind solver 123.
 
 ### For Derek
 
-Nothing is open. The two questions of the Chapter 4 run remain in
-`physics.md`, "Open, for Derek", with their recommendations.
+Nothing is open. The two questions of the Chapter 4 run that remained in
+`physics.md`, "Open, for Derek", were decided later on December 26, 2026,
+each as recommended: the grader stays for a wrong method's answer that rounds
+to the key at fewer figures, and Section 4.5's Problem 69 (b) stays on one
+row. Neither changed a page.
 
 ### The next run
 

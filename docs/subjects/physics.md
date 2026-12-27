@@ -8,8 +8,8 @@ carries no mark is one of those, and Derek may change it. A line that says
 **Recommended** is a proposal waiting for him, listed under "Open, for Derek";
 the pages follow it meanwhile. The pilot's five were decided on December 23,
 2026, and the readiness scan's two, the ten of Chapters 2 and 1, and the
-thirteen of Chapter 3 on December 24, 2026; Chapter 4's three are open. A
-chapter is run from `docs/briefs/physics/run.md`.
+thirteen of Chapter 3 on December 24, 2026, and Chapter 4's three on
+December 26, 2026; none is open. A chapter is run from `docs/briefs/physics/run.md`.
 
 `docs/authoring-playbook.md` is the shared core. Physics is the second
 physical-sciences book: its page, feature boxes, key terms, exercises, and
@@ -504,7 +504,7 @@ delivery driver's 134 km and 0.1 km on the castaway's 7.3 km.
   square, a vector without its last component. A row visibly cut in mid-symbol
   scrolls and stays. **The exception is a model answer's source equation that
   `verify:source-keys` no longer reads as the source's once it is broken**: it
-  stays on one row (4.5's Problem 69 (b); open, for Derek).
+  stays on one row (4.5's Problem 69 (b); decided December 26, 2026).
 - **A hint that sends the learner to the direction-angle rule adds "and give
   the angle in the range the question names"**, since the body teaches a
   negative angle in the fourth quadrant.
@@ -1303,10 +1303,11 @@ pilot had not met were probed on the grader. What a later run needs from it:
 
 ## Open, for Derek
 
-Two questions of the Chapter 4 run are open; the pages carry the recommended
-form. The third, the corrected keys that still used `last-digit:1`, was
-decided on December 26, 2026 — both books, now — and done that day (the
-table below).
+Nothing is open. The three questions of the Chapter 4 run were decided on
+December 26, 2026. The corrected keys that still used `last-digit:1` — both
+books, now — were done that day (the table below). The other two were decided
+as recommended ("if you think we should leave it then let's close it out"),
+and both left the pages and the grader as they stood:
 
 - **A wrong method's answer that rounds to the key at fewer figures** (90
   against 89) is told that it agrees as far as it goes. Of the 1,199 items
@@ -1315,13 +1316,14 @@ table below).
   `form`" can refuse it; and 153 against 150 is told "That value is right —
   now round it", which the grader cannot tell from a right value left
   unrounded. The narrowest change reaches 141 items and reverses a written
-  Chemistry ruling. **Recommended:** leave the grader, and do nothing where an
-  item's neighbour is a known wrong method (90° in the Chapter 4 Review's
-  Problem 85), since a second attempt at two figures is then refused.
+  Chemistry ruling. **Decided December 26, 2026 (Derek): the grader stays, and
+  nothing is done where an item's neighbour is a known wrong method** (90° in
+  the Chapter 4 Review's Problem 85), since a second attempt at two figures is
+  then refused.
 - **Section 4.5's Problem 69 (b)** scrolls on a phone, and its unit is out of
-  view until it does ("Stems, closings, and displays"). **Recommended:** leave
-  it. The alternative is to teach the keys gate to read a broken row, which is
-  owed only if a second case appears.
+  view until it does ("Stems, closings, and displays"). **Decided December 26,
+  2026 (Derek): it stays.** The alternative is to teach the keys gate to read
+  a broken row, which is owed only if a second case appears.
 
 Chapter 3's thirteen questions were decided on December 24,
 2026, each as recommended ("apply your recommendations"); twelve left the
