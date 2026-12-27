@@ -623,6 +623,16 @@ test('build audit: a sign is named where a book first prints it, and a character
     write({ second: ['element sign', 'mu'] });
     assert.match(audit().stderr, failure, 'the micro sign of a unit is not the first use of mu');
 
+    // The same prefix in a formula, `\\mu\\text{m}`; a μ of its own is the letter.
+    const member = '<p>x <span class=mrel>∈</span> S. ';
+    const prefix = `${member}<mi>μ</mi><mtext>m</mtext><span class="mord mathnormal">μ</span><span class="mord text"><span class=mord>m</span></span></p>`;
+    write({ secondText: prefix });
+    assert.equal(audit().status, 0, 'the μ of a unit in a formula is not the first use of mu');
+    write({ second: ['element sign', 'mu'], secondText: prefix });
+    assert.match(audit().stderr, failure, 'and a box that names it there fails');
+    write({ secondText: `${prefix}<p><span class="mord mathnormal">μ</span><span class=mrel>=</span>2</p>` });
+    assert.match(audit().stderr, failure, 'a μ that is a quantity is still the page\'s to name');
+
     // The gate. An attribute is not printed, and the attribution footer
     // quotes the source's own characters: neither is read.
     write({ secondText: '<p>x <span class=mrel>∈</span> S.</p><p><small>Changes: ∆ written as Δ.</small></p>' });

@@ -29,6 +29,9 @@
  * verify-all passes `--skip-lint` so `npm test` runs them once, not twice.
  * An author's per-page run keeps them.
  *
+ * For a page of a mapped book the last line names the two source gates this
+ * command does not run.
+ *
  * Exit 1 on any ✗, else `✓ N section(s) verified.` — every finding fails;
  * there is no non-failing tier.
  */
@@ -323,6 +326,20 @@ export function verifySection(src, f, { skipLint = false } = {}) {
   return { problems, facts: factsPanel(src, interactiveSrc) };
 }
 
+/**
+ * The line that says which source gates this run did not make, for pages of a
+ * book the source map holds, or '' for any other. Physics 1 chapter 4's
+ * authors read "✓ verified" as "done" on pages both gates failed (December
+ * 24, 2026). A page of the book that is not mapped yet gets it too: the gates
+ * do not read it at all.
+ */
+export function sourceGatesNotRun(files, map) {
+  const bookOf = (file) => /(?:^|\/)content\/((?:[^/]+\/){2})/.exec(String(file))?.[1];
+  const mapped = new Set([...(map.sections ?? []), ...(map.reviews ?? [])].map((entry) => bookOf(entry.localPath)));
+  return files.some((file) => mapped.has(bookOf(file)))
+    ? '  not run here: verify:source-keys and verify:source-coverage, which hold the page to its source — run both before calling the page done' : '';
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const usage = (detail) => {
     if (detail) console.error(`verify-section: ${detail}`);
@@ -345,12 +362,16 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     }
     if (facts) console.log(facts);
   }
+  const mapPath = fileURLToPath(new URL('../../data/openstax/source-map.json', import.meta.url));
+  const notRun = existsSync(mapPath) ? sourceGatesNotRun(files, JSON.parse(readFileSync(mapPath, 'utf8'))) : '';
 
   if (fail) {
+    if (notRun) console.log(notRun);
     console.error(`\n✖ ${fail} problem(s).`);
     process.exit(1);
   }
   // A success banner, so a passing run says so in the same shape as its siblings
   // rather than ending in silence a reader has to interpret.
   console.log(`\n✓ ${files.length} section(s) verified.`);
+  if (notRun) console.log(notRun);
 }

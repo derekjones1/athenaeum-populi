@@ -1,7 +1,7 @@
-/** The five forms of a Physics page (physics-page-form.mjs), and three rules the Chapter 3 readings narrowed (December 24, 2026). */
+/** The seven forms of a Physics page (physics-page-form.mjs), and three rules the Chapter 3 readings narrowed (December 24, 2026). */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { averageBarHits, answerNoteHits, followupValueHits, footerCountHits, positiveDirection } from './physics-page-form.mjs';
+import { averageBarHits, answerNoteHits, followupValueHits, footerCountHits, positiveDirection, rereadSentenceHits, stemFigureHits } from './physics-page-form.mjs';
 import { choiceSelfcheckStems } from './chemistry-readings.mjs';
 import { stemPremiseCheckpoint } from './chemistry-ch13b.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
@@ -116,4 +116,35 @@ test('"List the knowns" takes the stem’s data under their symbols (3.4, Proble
   assert.equal(hits('Discuss the motion.', 'a = 2.40 m/s²'), 1, 'another ask');
   assert.equal(hits('List the knowns in this problem.', 'the car accelerates from rest'), 1, 'a clause in words');
   assert.equal(hits('List the knowns in this problem.', 'accelerates at a rate of 2.40 m/s²'), 1);
+});
+
+test('a rubric clause that is half of a sum fails the lint, and the whole statement passes (Physics 1 §4.5, Problem 69)', () => {
+  const page = (clauses) => `## Practice\n\n### Objective\n\n{{< selfcheck question="How do the two positions compare?" hint="Reread the section." >}}\nThe position in the first frame is the position in the second frame plus the position of its origin. Time is the same in both.\n===CHECKS===\n${clauses.join('\n')}\n{{< /selfcheck >}}\n`;
+  const hits = (clauses) => lintHugo(page(clauses), 'content/physical-sciences/physics-1/04-motion/05-relative-motion.md').errors.filter((error) => /half of a sum/.test(error));
+  assert.equal(hits(['the position in the first frame is the position in the second frame', 'plus the position of its origin']).length, 2);
+  assert.deepEqual(hits(['the position in the first frame is the position in the second frame plus the position of its origin', 'time is the same in both']), []);
+});
+
+test('an item directly under a figure names it, in Practice and on a Chapter Review page (Chapter 4)', () => {
+  const FIGURE = '{{< mediafigure src="physics-1/x" kind="diagram" alt="A globe." >}}\n{{< /mediafigure >}}';
+  const REVIEW = 'content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/chapter-review.md';
+  const item = (question) => fillin(question, '7.0', 'sig-figs:2 last-digit:0', '$7.0$ m');
+  const under = (question, { heading = '## Practice\n\n### Objective', between = '\n\n', file = PAGE } = {}) => stemFigureHits(`${heading}\n\n${FIGURE}${between}${item(question)}\n`, file).length;
+  const BARE = 'An elephant is located on Earth’s surface at a latitude λ. Enter its speed in m/s.';
+  assert.equal(under(BARE), 1);
+  assert.equal(under(BARE, { heading: '## Additional problems', file: REVIEW }), 1);
+  assert.equal(under(BARE, { between: '\n\n{{< followup >}}\n' }), 1, 'the first item of a follow-up');
+  assert.equal(under('An elephant is located on Earth’s surface at a latitude λ, shown in the figure above. Enter its speed in m/s.'), 0);
+  assert.equal(under('An elephant stands as shown above. Enter its speed in m/s.'), 0);
+  assert.equal(under(BARE, { between: '\n\nThe next problem is another.\n\n' }), 0, 'text between');
+  assert.equal(under(BARE, { heading: '## Uniform Circular Motion' }), 0, 'a check beside the body’s own figure');
+  assert.equal(lintLeaks(`## Practice\n\n${FIGURE}\n\n${item(BARE)}\n`, PAGE).errors.filter((error) => /does not name — say where/.test(error)).length, 1, 'dispatched');
+  assert.equal(lintLeaks(`## Practice\n\n${FIGURE}\n\n${item(BARE)}\n`, CHEMISTRY).errors.filter((error) => /does not name — say where/.test(error)).length, 0);
+});
+
+test('a hint names a subsection, never the one sentence', () => {
+  const hits = (hint) => rereadSentenceHits([{ kind: 'multiplechoice', index: 0, params: { hint } }]).length;
+  for (const wrong of ['Reread the sentence that defines a frame.', 'Reread the first sentence of the Strategy in the example above, and ask what it takes.', 'Look at the sentence that opens the subsection.', 'Re-read the last two sentences of the Summary.']) assert.equal(hits(wrong), 1, wrong);
+  for (const right of ['Reread the subsection Relative Motion in One Dimension.', 'Reread the Summary. Each sentence names a frame.', 'Ask which frame the sentence speaks of.', 'Reread the subsection the sentence comes from.']) assert.equal(hits(right), 0, right);
+  assert.equal(lintLeaks(`${choice('Is it so?', 'Reread the sentence that defines a frame.')}\n`, PAGE).errors.filter((error) => /sends the learner to one sentence/.test(error)).length, 1, 'dispatched');
 });

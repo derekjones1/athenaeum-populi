@@ -991,6 +991,9 @@ const TRIG_COMMAND_NAME = /^(?:arc)?(?:sin|cos|tan|cot|sec|csc)h?$/;
 const BARE_ARGUMENT_HEAD = /\\(?:(?:arc)?(?:sin|cos|tan|cot|sec|csc)h?|ln|log)(?![a-zA-Z])/g;
 const GREEK_ATOMS = new Set(['pi', 'theta', 'vartheta', 'alpha', 'beta', 'gamma', 'delta', 'varepsilon', 'zeta', 'eta',
   'kappa', 'lambda', 'mu', 'nu', 'xi', 'rho', 'sigma', 'tau', 'phi', 'varphi', 'chi', 'psi', 'omega']);
+// A trigonometric head and the power on its name, as pieces of a pattern.
+const TRIG_HEAD = String.raw`\\(?:arc)?(?:sin|cos|tan|cot|sec|csc)h?(?![a-zA-Z])`;
+const HEAD_POWER = String.raw`(?:\s*\^\s*(?:\{[^{}]*\}|\d))?`;
 // The Greek letters that name an angle or a radius: a bracket after one ends
 // the argument, as after a Latin letter. `\pi` is a number, and `\omega(t-1)`,
 // `\pi(x-1)` are how a phase is written, so the rest keep the engine's reading.
@@ -8907,6 +8910,25 @@ function variableLeftInDenominator(studentRaw, spec, answerRaw) {
 }
 
 /**
+ * `cosλ/T^2` typed key by key: the slash takes the angle into the fraction,
+ * and the field holds, and shows, `\cos\frac{\lambda}{T^2}`. That is the
+ * cosine of a fraction, so it stays `incorrect`; where the fraction of the
+ * cosine is the answer, the line under the field says what was read and how
+ * to type it (Physics 1's Chapter 4 Review, December 24, 2026).
+ */
+export const functionOfFractionFeedback = (name, letter) => `That puts the whole fraction inside ${name}. To divide ${name}(${letter}) itself, type the parentheses around ${letter} before you type the slash.`;
+const FUNCTION_OF_FRACTION = new RegExp(String.raw`(${TRIG_HEAD})(${HEAD_POWER})\s*\\[dt]?frac\{\s*(\\[a-zA-Z]+(?![a-zA-Z])|[a-zA-Z])\s*`);
+function fractionTakenIntoFunction(studentRaw, spec, answerRaw) {
+  const text = String(studentRaw ?? '');
+  const written = FUNCTION_OF_FRACTION.exec(text);
+  if (!written || !keyWritesFunctionOf(written[1], written[3], answerRaw)) return '';
+  const [match, head, power, letter] = written;
+  const divided = `${text.slice(0, written.index)}\\frac{${head}${power}(${letter})${text.slice(written.index + match.length)}`;
+  if (checkAnswer(divided, answerRaw, { form: spec }) !== 'correct') return '';
+  return functionOfFractionFeedback(head.slice(1), GREEK_LETTERS[letter.slice(1)] ?? letter);
+}
+
+/**
  * The feedback for an 'incorrect' verdict on THIS response, or '' when
  * there is nothing to add to "Not quite". A variable typed under a fraction's
  * bar (variableLeftInDenominator), and three cases of a measured
@@ -8925,6 +8947,8 @@ export function describeIncorrectFeedback(studentRaw, spec, answerRaw, { tableEx
   if (charge) return charge.verdict === 'incorrect' ? charge.message : '';
   const slipped = answerRaw === undefined ? '' : variableLeftInDenominator(studentRaw, spec, answerRaw);
   if (slipped) return slipped;
+  const inside = answerRaw === undefined ? '' : fractionTakenIntoFunction(studentRaw, spec, answerRaw);
+  if (inside) return inside;
   if (answerRaw !== undefined && wholeNumberSignFlipped(studentRaw, answerRaw, spec)) return WRONG_SIGN_FEEDBACK;
   const reading = answerRaw === undefined ? null : readingVerdict(studentRaw, answerRaw, { form: spec });
   if (reading !== null) return reading.verdict === 'incorrect' && reading.reason === 'near' ? READING_NEAR_MISS_FEEDBACK : '';
@@ -9025,6 +9049,7 @@ function unfinishedCircle(studentRaw) {
 /** `options` are the item's own (mode, question, variables, accept), as checkAnswer takes them. */
 export function describeFormFeedback(studentRaw, spec, answerRaw, options = {}) {
   if (isDimension(answerRaw) && dimensionInCapitals(studentRaw, options.question) !== null) return DIMENSION_CAPITALS_FEEDBACK;
+  studentRaw = componentNumber(studentRaw, answerRaw, options.question) ?? studentRaw;
   answerRaw = keyOfFormVerdict(studentRaw, answerRaw, spec, options);
   studentRaw = withoutDerivativeLabels(readKeyboard(studentRaw, answerRaw), answerRaw, spec);
   // A unit after a constant is no part of what its form sentence is about.
@@ -13952,7 +13977,9 @@ function vectorUnitHeads(response) {
  * the source writes "(−20 m) î" — `(-20\text{m})i`, `(3 N)i-(4 N)j` — with
  * those units taken out, or null: none there, or two different ones. Each was
  * `incorrect` where the same unit after the vector is `unit` (Physics 1's
- * pilot, December 23, 2026).
+ * pilot, December 23, 2026). The same without the parentheses, the source's
+ * "Δr = −6.4 km î + 9.4 km ĵ", is read by coefficientUnitsBare (Section 4.1,
+ * December 24, 2026).
  */
 const VECTOR_GROUP = /(\\left\s*)?\(([^()]*)\)/g;
 function vectorUnitsInside(response) {
@@ -13970,7 +13997,39 @@ function vectorUnitsInside(response) {
     }
     return group;
   });
-  return units.size === 1 ? bare : null;
+  const read = coefficientUnitsBare(bare, units);
+  return units.size === 1 ? read : null;
+}
+
+/**
+ * The terms of a sum of unit vectors with the unit between a coefficient and
+ * its unit vector taken out, and added to `units`: `-6.4 km i`,
+ * `-6.4\text{ km}\,\hat{i}`, and `-\frac{6.4m}{s}i`, as the field stacks a
+ * typed solidus. A term is read only where all of it between its number and
+ * its last letter is a unit, so `3ti` and `6.4k` stay as typed.
+ */
+const SWEPT_COEFFICIENT = /^(\s*[+-]?\s*)\\[tdc]?frac\s*\{\s*([+-]?\s*(?:\d+(?:\.\d*)?|\.\d+))\s*([^{}\d][^{}]*|\\(?:text|mathrm|operatorname)\s*\{[^{}]*\})\s*\}\s*\{((?:[^{}]|\{[^{}]*\})*)\}/;
+function coefficientUnitsBare(response, units) {
+  if (VECTOR_MARK.test(response)) return response;
+  const text = basisLetters(response);
+  const ends = basisTokens(text, ['i', 'j', 'k']).filter((token) => !token.parenthesized && /^\s*(?:[+-]|$)/.test(text.slice(token.at + 1)));
+  let from = 0;
+  let out = '';
+  for (const end of ends) {
+    const term = text.slice(from, end.at).replace(SWEPT_COEFFICIENT, (match, sign, number, over, under) => `${sign}${number} ${over}/${under}`);
+    let kept = term;
+    for (const digit of term.matchAll(/[\d}]/g)) {
+      const at = digit.index + 1;
+      const unit = term.slice(at).replace(/(?:\s|\\[,;:! ])+$/, '');
+      if (!VECTOR_UNIT_ONLY.test(unit) || !readable(term.slice(0, at))) continue;
+      units.add(unit.replace(/\\(?:text|mathrm|operatorname)(?![a-zA-Z])|\\[,;:! ]|[\s{}]/g, ''));
+      kept = term.slice(0, at);
+      break;
+    }
+    out += `${kept}${end.letter}`;
+    from = end.at + 1;
+  }
+  return out + text.slice(from);
 }
 
 /**
@@ -14450,6 +14509,30 @@ function multipleInAnotherUnit(response, question) {
 }
 export const multipleUnitFeedback = (letter) => `The question asks for a multiple of ${letter}, which is a number with no unit. Find how many times ${letter} the value is, and enter that number alone.`;
 
+/**
+ * One component answered with its unit vector, `12\hat{i}` where the question
+ * closes "Enter the $x$-component of the velocity in m/s.": the number alone,
+ * or null. Under `sig-figs` a bare `12i` was `unit` and the hat `incorrect`,
+ * and under `decimal` both were `incorrect` (Physics 1 Section 4.2, Problem
+ * 29, December 24, 2026). Read only where the closing asks for a component:
+ * against any other number `9i` may be the imaginary number it is.
+ */
+const COMPONENT_CLOSING = /\bEnter\b[^]*?\bcomponent\b[^]*$/;
+function componentNumber(response, answerRaw, question) {
+  if (!COMPONENT_CLOSING.test(String(question ?? '')) || !isNumericScalar(preprocess(answerRaw ?? '').trim())) return null;
+  const text = basisLetters(String(response ?? '')).replace(/(?:\s|\\[,;:! ])+$/, '');
+  const tokens = basisTokens(text, ['i', 'j', 'k']);
+  if (tokens.length !== 1 || tokens[0].parenthesized || tokens[0].at !== text.length - 1) return null;
+  const before = text.slice(0, -1).replace(/\\(?:left|right)(?![a-zA-Z])/g, '').trim();
+  if (/^[+-]?$/.test(before)) return `${before}1`;
+  return /^\([^()]*\)$/.test(before) ? before.slice(1, -1).trim() : before;
+}
+export const COMPONENT_UNIT_FEEDBACK = 'That number is right — the question asks for one component, so enter the number alone, with no unit vector and no unit.';
+/** The sentence of a `unit` verdict where the field's own does not fit, or ''. */
+export function describeUnitFeedback(studentRaw, answerRaw, options = {}) {
+  return componentNumber(readKeyboard(studentRaw, answerRaw), answerRaw, options.question) === null ? '' : COMPONENT_UNIT_FEEDBACK;
+}
+
 export function checkAnswer(studentRaw, answerRaw, options = {}) {
   if (gradingDepth === 0) {
     forgetGradedSymbols();
@@ -14457,6 +14540,11 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
     keyVariableLetters = keyVariables(answerRaw, options.accept);
     keyGreekLetters = keyGreek(answerRaw, options.accept);
     declareKeyFunctions(answerRaw, options.accept);
+    const component = componentNumber(readKeyboard(studentRaw, answerRaw), answerRaw, options.question);
+    if (component !== null) {
+      const alone = checkAnswer(component, answerRaw, options);
+      return alone === 'correct' ? 'unit' : alone;
+    }
   }
   gradingDepth += 1;
   try {
@@ -14497,10 +14585,13 @@ export const acceptedKeys = (accept) => String(accept ?? '').split(';;').map((me
 function gradeWithAccepted(studentRaw, answerRaw, options) {
   if (labelsInverseJacobian(studentRaw, answerRaw, options.question)) return 'incorrect';
   const verdict = gradeAcceptedKeys(studentRaw, answerRaw, options);
-  const product = verdict === 'incorrect' ? numeralArgumentClosed(studentRaw) : null;
-  if (product === null) return verdict;
-  const second = gradeAcceptedKeys(product, answerRaw, options);
-  return second === 'correct' || second === 'form' ? second : verdict;
+  if (verdict !== 'incorrect') return verdict;
+  for (const product of [numeralArgumentClosed(studentRaw), angleArgumentClosed(studentRaw, answerRaw, options.accept)]) {
+    if (product === null) continue;
+    const second = gradeAcceptedKeys(product, answerRaw, options);
+    if (second === 'correct' || second === 'form') return second;
+  }
+  return verdict;
 }
 
 /**
@@ -14518,6 +14609,39 @@ function numeralArgumentClosed(studentRaw) {
   if (!/\\(?:(?:arc)?(?:sin|cos|tan|cot|sec|csc)h?|ln|log)(?![a-zA-Z])/.test(text)) return null;
   const closed = closeTrigArguments(text, true);
   return closed === closeTrigArguments(text) ? null : closed;
+}
+
+/** One spelling of a Greek letter for comparing two writings: MathLive types `\phi`, the page prints `\varphi`. */
+const oneGreekSpelling = (letter) => ({ '\\phi': '\\varphi', '\\epsilon': '\\varepsilon' }[letter] ?? letter);
+const ANGLE_THEN_LETTER = new RegExp(String.raw`(${TRIG_HEAD})(${HEAD_POWER})\s*(\\(?!pi(?![a-zA-Z]))(?:${[...GREEK_ATOMS, 'epsilon'].join('|')})(?![a-zA-Z]))(?=\s*(?:\/\s*)?(?:[a-zA-Z]|\\(?:${[...GREEK_ATOMS, 'epsilon'].join('|')})(?![a-zA-Z])))`, 'g');
+/** Does a key write this function of this letter alone, `\cos\lambda` or `\cos(\lambda)`? */
+function keyWritesFunctionOf(head, letter, answerRaw, accept) {
+  const alone = new RegExp(String.raw`(${TRIG_HEAD})${HEAD_POWER}\s*(?:(?:\\left\s*)?\(\s*(\\?[a-zA-Z]+)\s*(?:\\right\s*)?\)|(\\[a-zA-Z]+|[a-zA-Z])(?!\s*(?:[\w^.([/]|\\(?:left|${[...GREEK_ATOMS].join('|')})(?![a-zA-Z]))))`, 'g');
+  return [answerRaw, ...acceptedKeys(accept)].some((key) => [...preprocess(key).matchAll(alone)]
+    .some((written) => written[1] === head && oneGreekSpelling(written[2] ?? written[3]) === oneGreekSpelling(letter)));
+}
+
+/**
+ * `4\pi^2\cos\lambda R_E` is two writings in one as well: the cosine of λR,
+ * which is how a bare argument is read (`\sin xy`), and (cos λ)·R, which a
+ * learner means who types the angle and then the next factor. The field shows
+ * both alike. The first reading is graded first; only a response that is
+ * `incorrect` so is read as the product, and the product must equal the key
+ * (Physics 1's Chapter 4 Review, December 24, 2026). The second reading is
+ * taken only where
+ *  - the key itself writes that function of that letter alone, so a key
+ *    `\cos(\omega t)` is never met by one;
+ *  - the letter is Greek and not π, the name of an angle: `\sin xy` stays the
+ *    sine of the product (docs/subjects/math.md);
+ *  - what follows is a letter: `\cos\theta2` and `\cos\theta/2` stay with the
+ *    number inside, where 2θ and θ/2 are angles a learner can mean.
+ * Returns the response with each such angle in parentheses, or null.
+ */
+function angleArgumentClosed(studentRaw, answerRaw, accept) {
+  const text = String(studentRaw ?? '');
+  const closed = text.replace(ANGLE_THEN_LETTER, (match, head, power, letter) => (keyWritesFunctionOf(head, letter, answerRaw, accept)
+    ? `${head}${power}(${letter})` : match));
+  return closed === text ? null : closed;
 }
 
 /**
@@ -14552,6 +14676,20 @@ function dimensionSides(studentRaw, question) {
   return sides.length > 1 && sides.every(Boolean) && isDimension(sides[0]) ? sides : null;
 }
 
+/**
+ * The zero vector keyed `\langle 0,0,0\rangle` with `accept="0"`, the way
+ * the source writes it. A response graded against that `0` is no longer read
+ * as one to a number key: a wrong vector `8.0i+6.0k` was told "the answer is
+ * a number", and `0 m/s` was `correct`, its letters multiplied away, where a
+ * unit after any other vector is `unit` (Physics 1 Section 4.1, December 24,
+ * 2026).
+ */
+const isZeroVectorKey = (answerRaw, form) => vectorKeyComponents(answerRaw, form)?.every((component) => ZERO_COMPONENT.test(component)) ?? false;
+function zeroForVector(studentRaw, verdict) {
+  if (verdict === 'form') return 'incorrect';
+  return verdict === 'correct' && readMeasuredWriting(studentRaw).unit === true ? 'unit' : verdict;
+}
+
 /** The key's verdict, or the best an accepted key gives: `correct` from any, else `form`/`unit` over `incorrect`. */
 function gradeAcceptedKeys(studentRaw, answerRaw, options) {
   const { accept, ...rest } = options;
@@ -14563,6 +14701,7 @@ function gradeAcceptedKeys(studentRaw, answerRaw, options) {
   // hands the 1 over: of a dimension that is wrong, nothing is said.
   const gradeMember = (member) => {
     const verdict = gradeAnswer(studentRaw, member, rest);
+    if (member !== answerRaw && ZERO_COMPONENT.test(member) && isZeroVectorKey(answerRaw, options.form)) return zeroForVector(studentRaw, verdict);
     return dimension && verdict === 'form' && letterAgainstNumberKey(studentRaw, member, rest) ? 'incorrect' : verdict;
   };
   const verdict = gradeMember(answerRaw);

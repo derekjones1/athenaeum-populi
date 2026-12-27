@@ -27,6 +27,13 @@
      R it sets double-struck is ℝ, its "∈/" is ∉ and not ∈, the A under a
      ring is Å. utils/symbol-names.html lists them.
 
+     The μ of a unit is not the letter's first use. Prose writes the micro
+     sign µ, which no name covers; a formula writes `\mu\text{m}`, whose
+     character is the letter's, so a μ set directly before an upright unit is
+     taken away before the page is read (Physics 1 Section 4.1 named μ over
+     "9.0 μm", printed since Section 1.1; December 26, 2026). The build audit
+     holds the same pattern (tools/build/audit-build.mjs, MICRO_IN_MATH).
+
      A letter and its variant shape (ε and ϵ, φ and ϕ) are one letter, named
      once, shown in the shape the page prints first; a capital is named
      apart from its lowercase. A sign's shapes (⇒ and ⟹) are one sign.
@@ -54,6 +61,7 @@
          count it either: a ∪ that only a key prints is not the page's
          first use (Calculus Volume 1, Section 1.1, December 14, 2026). */ -}}
     {{- $content = replaceRE `(?s)<template\b.*?</template>` "" $content -}}
+    {{- $content = replaceRE `(?:<mi>μ</mi>\s*<(?:mtext|mi mathvariant="?normal"?)>|<span class="mord mathnormal(?: mtight)?"[^>]*>μ</span><span class="mord (?:text|mathrm)(?: mtight)?"[^>]*>(?:<span class="?mord(?: mtight)?"?[^>]*>)?)\s*(?:m|g|s|L|A|C|F|H|J|K|M|N|T|V|W|Pa|Hz|Sv|Gy|Ci|Wb|mol|rad|eV)\b` " " $content -}}
     {{- range $names.bb -}}
       {{- $content = replace $content (printf `<span class="mord mathbb">%s</span>` .letter) .char -}}
     {{- end -}}
@@ -72,7 +80,7 @@
           {{- else if .bb -}}
             {{- $math = strings.Contains $page.Content (printf `<span class="mord mathbb">%s</span>` .bb) -}}
           {{- else -}}
-            {{- $math = gt (len (findRE (printf `<span class="m(?:ord|op|rel|bin|open|close|punct|inner)[^"]*"[^>]*>%s</span>` $char) $page.Content 1)) 0 -}}
+            {{- $math = gt (len (findRE (printf `<span class="m(?:ord|op|rel|bin|open|close|punct|inner)[^"]*"[^>]*>%s</span>` $char) $content 1)) 0 -}}
           {{- end -}}
           {{- $new = $new | append (merge . (dict "char" $char "math" (and $math (ne .tex "")))) -}}
         {{- end -}}

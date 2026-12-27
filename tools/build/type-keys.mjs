@@ -75,7 +75,9 @@ export function keystrokesFor(latex) {
         if (body === '\\circ') out += 'deg';
         else if (/(?:sum|int)(?:_[^→]*→)?$/.test(out)) out += `${char}${read(body)}→`;
         else if (char === '_') out += `_${read(body)}→`;
-        else out += /^\d$/.test(body) ? `^${body}` : `^${read(body).length > 1 ? `(${read(body)})` : read(body)}→`;
+        // A one-digit exponent closes itself before an operator, not before the
+        // comma or the closing bracket of a vector: `10^4,` leaves the comma raised.
+        else out += /^\d$/.test(body) ? `^${body}${/^\s*(?:,|\\rangle|>)/.test(text.slice(i)) ? '→' : ''}` : `^${read(body).length > 1 ? `(${read(body)})` : read(body)}→`;
         continue;
       }
       if (char !== '\\') { out += char; i += 1; continue; }

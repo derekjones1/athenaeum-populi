@@ -4625,6 +4625,14 @@ test('the page where a book first prints a Greek letter names it; a later page, 
   expect(await lines()).toContain('R | double-struck R | read “the real numbers”');
   await expect(page.locator('.ap-symbol-intro-glyph .mathbb')).toHaveText('R');
 
+  // The μ of µm in a formula is a unit's prefix, not the letter (Physics 1
+  // 4.1); a μ that is a quantity is named (Chemistry 7.6, after 3.4's µg).
+  await gotoBuiltPage(page, '/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/01-displacement-and-velocity-vectors/');
+  expect((await greekGlyphs(page)).filter((glyph) => glyph.char === 'μ').length, '4.1 prints μm in a formula').toBeGreaterThan(0);
+  await expect(page.locator('.ap-symbol-intro')).toHaveCount(0);
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/06-molecular-structure-and-polarity/');
+  expect(await lines()).toContain('μ | mu | say “MYOO” (before a unit, as in μm, read “micro”)');
+
   // A letter a prose book prints in a word is drawn in the body face, not as math.
   await gotoBuiltPage(page, '/life-health-sciences/microbiology/03-the-cell/03-unique-characteristics-of-prokaryotic-cells/');
   await expect(page.locator('.ap-symbol-intro-title')).toHaveText('A Greek letter first used on this page');

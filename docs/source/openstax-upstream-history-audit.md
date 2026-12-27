@@ -19,11 +19,11 @@
 
 ## Coverage
 
-- Mapped local sections: 1040
-- Sections changed upstream: 153
-- Content-level changes: 94
-- Markup/metadata-only changes: 59
-- Changed Try It records: 8
+- Mapped local sections: 1045
+- Sections changed upstream: 155
+- Content-level changes: 95
+- Markup/metadata-only changes: 60
+- Changed Try It records: 9
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
 
@@ -40,7 +40,7 @@
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
-- physics-1 (`university-physics-bundle`): `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8` — in-progress, 17 sections mapped
+- physics-1 (`university-physics-bundle`): `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8` — in-progress, 22 sections mapped
 
 ## Changed mapped sections
 
@@ -845,8 +845,26 @@ Module `m58286`; markup-or-metadata-only. Changed lanes: raw XML only.
 Module `m58287`; markup-or-metadata-only. Changed lanes: raw XML only.
 
 
+### physics-1 4.1 — [content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/01-displacement-and-velocity-vectors.md](../../content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/01-displacement-and-velocity-vectors.md)
+
+Module `m58289`; content-changed. Changed lanes: instructionalText, tries.
+
+- Try It `fs-id1165038192571` (not-retained-or-unresolved)
+  - Before solution: (a) Taking the derivative with respect to time of the position function, we have v→(t)=9.0(t)^(2)i^andv→(3.0s)=81.0i^m/s. (b) Since the velocity function is nonlinear, we suspect the average velocity is not equal to the instantaneous velocity. We check this and find (v→)_(avg)=(r→((t)_(2))−r→((t)_(1)))/((t)_(2)−(t)_(1))=(r→(4.0s)−r→(2.0s))/(4.0s−2.0s)= ([(192–24)i^+(4–4)i^]m)/(2.0s) =84j^m/s, which is different from v→(3.0s)=81.0i^m/s.
+  - Current solution: (a) Taking the derivative with respect to time of the position function, we have v→(t)=9.0(t)^(2)i^andv→(3.0s)=81.0i^m/s. (b) Since the velocity function is nonlinear, we suspect the average velocity is not equal to the instantaneous velocity. We check this and find (v→)_(avg)=(r→((t)_(2))−r→((t)_(1)))/((t)_(2)−(t)_(1))=(r→(4.0s)−r→(2.0s))/(4.0s−2.0s)= ([(192–24)i^+(4–4)j^]m)/(2.0s) =84i^m/s, which is different from v→(3.0s)=81.0i^m/s.
+
+### physics-1 4.5 — [content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/05-relative-motion-in-one-and-two-dimensions.md](../../content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/05-relative-motion-in-one-and-two-dimensions.md)
+
+Module `m58293`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
 ### physics-1 Chapter 3 Review — [content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md](../../content/physical-sciences/physics-1/03-motion-along-a-straight-line/chapter-review.md)
 
 Module `m58287`; content-changed. Changed lanes: chapterLevelMaterial.
+
+
+### physics-1 Chapter 4 Review — [content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/chapter-review.md](../../content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/chapter-review.md)
+
+Module `m58293`; content-changed. Changed lanes: chapterLevelMaterial.
 
 

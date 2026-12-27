@@ -5,6 +5,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sourceGatesNotRun } from './verify-section.mjs';
 
 /**
  * The per-page verifier ran over all 595 files inside `npm test` without a
@@ -65,6 +66,19 @@ test('a bad command line is a usage error, never a silent run', () => {
   const bogus = run(['--bogus', section]);
   assert.equal(bogus.status, 2);
   assert.match(bogus.stderr, /unknown flag --bogus/);
+});
+
+test('a page of a mapped book is told which source gates this run did not make, and any other page is not', () => {
+  const map = { sections: [{ localPath: 'content/physical-sciences/physics-1/01-units-and-measurement/01-a.md' }] };
+  const line = /not run here: verify:source-keys and verify:source-coverage/;
+  assert.match(sourceGatesNotRun(['content/physical-sciences/physics-1/04-motion/02-b.md'], map), line, 'a page of the book not mapped yet, too');
+  assert.match(sourceGatesNotRun(['/tmp/copy/content/physical-sciences/physics-1/01-units-and-measurement/01-a.md'], map), line);
+  assert.equal(sourceGatesNotRun(['content/math/book/01-chapter/note.md', 'README.md'], map), '');
+  const real = run(['content/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors.md']);
+  assert.equal(real.status, 0, real.stdout + real.stderr);
+  assert.match(real.stdout, /✓ 1 section\(s\) verified\.\n {2}not run here: /);
+  writeFileSync(section, clean);
+  assert.doesNotMatch(run([section]).stdout, line);
 });
 
 test.after(() => rmSync(fixture, { recursive: true, force: true }));

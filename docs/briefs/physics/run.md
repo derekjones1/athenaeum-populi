@@ -11,7 +11,7 @@ both briefs.
 
 The kit descends from Chemistry's (`docs/briefs/chemistry/`), with two
 readings moved: the VALUES reading comes before the run facts, and the
-checker solves from a masked page the parent hands it. Chapters 1, 2, and 3,
+checker solves from a masked page the parent hands it. Chapters 1 to 4,
 each with its Chapter Review page, have been run from it; no Knowledge Check
 has.
 
@@ -20,7 +20,8 @@ has.
 **`docs/briefs/anatomy-physiology/run.md` §0 and `docs/briefs/chemistry/run.md`
 §0 bind here** — read each once: which model runs which agent (`AGENTS.md`
 fixes it), prompts as files, helper files named by unit, the rolling window,
-resuming a killed agent by `SendMessage`, two sessions in one tree, a chapter
+resuming a killed agent by `SendMessage` (its first instruction: re-read what
+it had half-written), two sessions in one tree, a chapter
 split over two runs, a small run dropping agents and not care. What a run
 here adds or changes:
 
@@ -89,6 +90,8 @@ here adds or changes:
    What the rules do not settle it
    writes as a PROPOSAL; the run facts say which stand, and **each proposal
    and each fault it lists gets a line: a decision, or the notes' held list**.
+   **Stem data that do not agree always get the decision line**, in the run
+   facts, before the wave.
    **A fault of the body or of a worked example goes in a file of its own**,
    `$SP/values-faults.md`, which the parent moves into `$SP/parent-only/`
    before the wave: the authors read `values-N.M.md`, and one of Chapter 3's
@@ -111,12 +114,17 @@ here adds or changes:
      '[["<response>","<key>","<form>"]]'`): the key, a second ordinary
      writing, the source's print, the neighbours one and two units away, **the
      stem's own numbers at the KEY's figures, and the likely blunder** (a leg
-     left out). An `answerForm` the grader does not know is answered as such.
+     left out). **The far side of every allowance is compared with the answer
+     each likely wrong method gives, and a `zero-vector` key is probed with a
+     wrong nonzero vector.** An `answerForm` the grader does not know is
+     answered as such.
    - **A closing is copied from `author.md` §4 or from its row in
      `physics.md`, word for word**, never written from memory: the parent's
      "meters per second" went onto five pages of Chapter 3 and came off each.
    - **A sentence a decision adds to a stem is tried with `npm run ruling:try`
-     before the wave**: ten added words on a short stem unpaired the item.
+     before the wave**: ten added words on a short stem unpaired the item. **So
+     is every closing a decision dictates**, since a lint can refuse it: three
+     of Chapter 4's were refused after the authors had used them.
    - **An answer measured on a drawing is simulated before it is keyed**, not
      given an allowance by rule of thumb.
    - **A shape no row covers is ruled here, never by an author.** It goes
@@ -146,10 +154,12 @@ here adds or changes:
 One Author per section, launched together, each prompt a few lines: section
 number, module id, output path, PDF page range, "read `$SP/author.md` first".
 
-- **As each page lands the parent runs both source gates on it**:
-  `node tools/source/openstax-source.mjs build-map`, `npm run
-  verify:source-keys`, `npm run verify:source-coverage`. The gates skip a page
-  with no map row, so the map comes first. An author does not run them.
+- **As each page lands, and again after every rulings round, the parent runs
+  the source gates**: `node tools/source/openstax-source.mjs build-map`, `npm
+  run verify:source-keys`, `npm run verify:source-coverage`, `npm run
+  verify:source-tables`. The gates skip a page with no map row, so the map
+  comes first. An author does not run them, and `verify-section`'s "verified"
+  does not speak for them (its last line says so).
   Failures that are wrong keys go to the author; **failures that are a form
   the gate cannot read go into the gate agent's next prompt**.
 - **The gate agent runs in rounds while the pages are read**, each round one
@@ -186,6 +196,8 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
   `node tools/build/screenshot-tiles.mjs --width 390 $SP/render-phone <route>
   …`. Each exits non-zero on a KaTeX or page error; the second prints whether
   a page runs past the phone's right edge, and that output goes to the reader.
+  A `<route>` is a path (`/physical-sciences/physics-1/…/`), never a full
+  address, which fails; the port is `PORT`'s.
 - **Then the readers at once**: the claim pass (one for the chapter, the pages
   and the landing with their module ids, `$SP/claims-chNN.md`); the
   consistency reader (one, with the inventory and the earlier pages to match,
@@ -200,10 +212,14 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
   `$SP/rulings-r2-common.md`. **An author gets rounds, never one reader at a time**, and
   edits only its own page. The held body faults are ruled here, from two or
   more independent readings.
+- **After rulings round 2 every display is measured at 390 px**, by a script
+  that lists each `.katex-display` wider than its box with its TeX, and the
+  parent rules the list (`physics.md`, "Stems, closings, and displays"); it
+  does not wait for a reader to see a cut.
 - **An amendment to a decision is written into the run facts in the same
-  hour**, naming the decision it replaces, which is struck from the list, and
-  the consistency reader reads
-  the amendments against the playbooks: the pilot's rule on follow-ups was
+  hour**, naming the decision it replaces, **which is struck from the list in
+  the same edit**, and the consistency reader reads the amendments against the
+  playbooks: the pilot's rule on follow-ups was
   first written backwards, and only that reader saw it.
 - **An image two pages use** is described once: the second page's author
   copies the first's alt after the first's last round.

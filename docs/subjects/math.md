@@ -1839,7 +1839,15 @@ Each explains a lint error or a grader behavior an author will still meet:
   as the product: `\ln2(2\ln2-1)` is `correct` against
   `2(\ln2)^{2}-\ln2`, and still against `\ln(2(2\ln2-1))`
   (`numeralArgumentClosed`). A key is never read twice: key the product with
-  parentheses, `\ln(2)(…)`.
+  parentheses, `\ln(2)(…)`. **A letter after a lone Greek letter has a second
+  reading too**: where the KEY writes the function of that one Greek letter
+  alone (not $\pi$), a letter that follows it in an `incorrect` response is
+  read once more as a factor, so `\cos\lambda R_E` is `correct` against
+  `\cos(\lambda)R_E`. A Latin letter (`\sin xy`), a numeral after the letter
+  (`\cos\theta2`), and a key such as `\cos(\omega t)` have no second reading.
+  A slash typed after the bare letter still makes the fraction the argument
+  (`\cos\frac{\lambda}{T^2}`, `incorrect`), and the field says to put
+  parentheses round the letter before the slash.
 - **$\varphi$ is a letter.** The engine's `\varphi` is the golden ratio, a
   number; `\phi` and `\varphi` are both handed to it as one letter *(December
   23, 2026)*. A golden-ratio key is `\frac{1+\sqrt{5}}{2}`.

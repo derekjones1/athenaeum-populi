@@ -56,7 +56,7 @@ import {
   KEY_EQUATIONS_CLASS, bundleSourceDirectory, chapterReviewModules, descendants, loadSourceLock, localName, parseCollectionXml, parseXml,
 } from '../lib/openstax-source.mjs';
 import { mediaStem, moduleTables, referenceTables } from '../lib/source-tables.mjs';
-import { TABLE_NOTES } from '../verify/verify-source-tables.mjs';
+import { KEY_EQUATION_NOTES, TABLE_NOTES } from '../verify/verify-source-tables.mjs';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -549,9 +549,11 @@ export function keyEquationName(text) {
  * module's `key-equations` section: `| Name | Equation |`, one page row per
  * source row. A cell that stacks equations stays one cell, a `cases` display
  * where the source sets a brace and an `aligned` one where it sets none. ''
- * for a module with no such section.
+ * for a module with no such section. `notes` is the module's
+ * `KEY_EQUATION_NOTES` entry: its `typeset` corrections are made in the rows
+ * they name, and its `note` is set under the table.
  */
-export function draftKeyEquations(xml, { warn = () => {} } = {}) {
+export function draftKeyEquations(xml, { warn = () => {}, notes = {} } = {}) {
   const [section] = descendants(typeof xml === 'string' ? parseXml(xml) : xml, (node) => localName(node) === 'section' && node.attributes.class === KEY_EQUATIONS_CLASS);
   if (!section) return '';
   const rows = moduleTables(section).flatMap((table) => table.body);
@@ -561,9 +563,13 @@ export function draftKeyEquations(xml, { warn = () => {} } = {}) {
     if (filled.length !== 2) warn(`row ${index + 1}: ${filled.length} filled cell(s), not a name and an equation`);
     const [name = '', ...equations] = filled;
     if (!equations.every((cell) => /^\$[^$]*\$$/.test(cell))) warn(`row ${index + 1}: the equation cell is not one math span: ${JSON.stringify(equations)}`);
-    return `| ${keyEquationName(name)} | ${equations.map((cell) => cell.replace(/\$([^$]*)\$/g, (whole, tex) => `$${displayedWhereSmall(keyEquationTex(tex))}$`)).join(' ')} |`;
+    const corrected = (tex) => (notes.typeset ?? []).filter(([row]) => row === keyEquationName(name)).reduce((written, [, from, to]) => {
+      if (!written.includes(from)) warn(`row ${index + 1}: the correction of ${JSON.stringify(from)} has nothing to correct`);
+      return written.replace(from, () => to);
+    }, tex);
+    return `| ${keyEquationName(name)} | ${equations.map((cell) => cell.replace(/\$([^$]*)\$/g, (whole, tex) => `$${displayedWhereSmall(corrected(keyEquationTex(tex)))}$`)).join(' ')} |`;
   });
-  return ['## Key equations', '', '| Name | Equation |', '|---|---|', ...lines, ''].join('\n');
+  return ['## Key equations', '', '| Name | Equation |', '|---|---|', ...lines, '', ...(notes.note ? [notes.note, ''] : [])].join('\n');
 }
 
 /** `--book <book> --key-equations <chapter>`: the module is found by its class (`chapterReviewModules`). */
@@ -578,7 +584,7 @@ function mainKeyEquations(bookKey, chapterNumber) {
   const moduleId = chapterReviewModules(chapter.moduleIds, moduleXml)?.keyEquationsModuleId;
   if (!moduleId) throw new Error(`${bookKey} chapter ${chapterNumber} has no chapter-level key-equations table`);
   const warnings = [];
-  process.stdout.write(`${draftKeyEquations(moduleXml(moduleId), { warn: (message) => warnings.push(message) })}\n`);
+  process.stdout.write(`${draftKeyEquations(moduleXml(moduleId), { warn: (message) => warnings.push(message), notes: KEY_EQUATION_NOTES[`${book.bundleKey}:${moduleId}`] })}\n`);
   for (const warning of warnings) console.error(`! ${warning}`);
   if (warnings.length) console.error(`${warnings.length} cell(s) need the author's hand`);
 }

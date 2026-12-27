@@ -243,3 +243,12 @@ test('a picture\'s name ends at the clause that says where the picture is', () =
   assert.equal(phrase('Read the graph of velocity versus time above.'), 'the graph of velocity versus time above');
   assert.equal(phrase('Look at the figure of ethanol drawn in zigzag above.'), 'the figure of ethanol drawn in zigzag above', 'a manner of drawing is part of the name');
 });
+
+test('"on the table" is a piece of furniture, not page context; a table of data is still one', () => {
+  const dime = { kind: 'multiplechoice', params: { question: 'A dime is placed at the edge of a table so it hangs over slightly. A quarter is slid horizontally on the table surface perpendicular to the edge and hits the dime head on. Which coin hits the ground first?', hint: 'Ask which motion decides how long it is in the air.' }, inner: '\nthe dime\nthe quarter\n' };
+  assert.equal(referencesContext(dime), null);
+  assert.equal(referencesContext({ kind: 'fillin', params: { question: 'A book rests on the table. Find the normal force.' } }), null);
+  for (const question of ['Find the mass in the table.', 'Read the value on the table above.', 'Find the slope on the same table.', 'Which organelle is on the diagram?']) {
+    assert.equal(referencesContext({ kind: 'fillin', params: { question } })?.direction, 'above', question);
+  }
+});

@@ -522,6 +522,7 @@ export const SECTION_TABLE_BOOKS = Object.freeze(['chemistry', 'physics-1']);
 // nine cell differences in earlier columns, on 3.1, 10.4, 12.4, 14.7, 18.5,
 // and 21.4, each a disclosed correction, and listed here.
 export const SECTION_TABLE_NOTES = Object.freeze({
+  'university-physics-bundle:m58292': { deviations: [['0.233', '0.224', '4.4: erratum 5941, the centripetal acceleration of a satellite in geosynchronous orbit; the orbit\'s radius and period give 0.224 m/s² (Source note)']] },
   'university-physics-bundle:m58283': { deviations: [['56', '55', '3.2: erratum 5542, the rural speed limit in miles per hour; 24.6 m/s is 55.0 mi/h (Source note)']] },
   'chemistry-bundle:m68683': { deviations: [['1 28.349', '1 28.350', '1.6: erratum 6106, one avoirdupois ounce is 28.3495 g, which rounds to 28.350 (Source note)']] },
   'chemistry-bundle:m68761': { deviations: [['238', '239', '10.1: erratum 6184, chlorine boils at 239 K (Source note)']] },
@@ -853,6 +854,8 @@ export function compareKeyEquations(moduleXml, markdown, notes = {}) {
     return finish();
   }
   const [table] = tables;
+  const lines = String(markdown).split('\n');
+  const noted = sourceNoteUnder(lines, table.line + 1 + table.rows.length);
   if (source.length !== table.rows.length) errors.push(`key equations: the source has ${source.length} row(s), the page ${table.rows.length}`);
   source.slice(0, table.rows.length).forEach((want, index) => {
     const where = `key equations row ${index + 1} (page line ${table.line + 2 + index})`;
@@ -871,7 +874,10 @@ export function compareKeyEquations(moduleXml, markdown, notes = {}) {
         errors.push(`${where}: the source reads ${JSON.stringify(from)}, the page ${JSON.stringify(to)} (${JSON.stringify(got[column])})`);
         return;
       }
-      if (listed !== -1) used.add(listed);
+      if (listed !== -1) {
+        used.add(listed);
+        if (!noted) errors.push(`${where}: ${JSON.stringify(deviations[listed][2])} — the page corrects the source, and there is no Source note under the table`);
+      }
       held += 1;
     });
     cells += held;
@@ -886,9 +892,20 @@ export function compareKeyEquations(moduleXml, markdown, notes = {}) {
 /**
  * Corrections a Chapter Review page makes to its key equations, keyed
  * "<bundle>:<moduleId>" by the module that prints the table: `deviations`
- * as in `TABLE_NOTES`, each naming its erratum.
+ * as in `TABLE_NOTES`, each naming its erratum. `typeset` and `note` are for
+ * the draft (tools/source/appendix-draft.mjs): the row's name with the TeX it
+ * replaces, and the Source note under the table, which the gate asks for.
  */
-export const KEY_EQUATION_NOTES = Object.freeze({});
+export const KEY_EQUATION_NOTES = Object.freeze({
+  'university-physics-bundle:m58293': {
+    deviations: [
+      ['a⃗(t)=lim_t_→_0v⃗(t+Δt)-v⃗(t)/Δt=dv⃗(t)/dt', 'a⃗(t)=lim_Δ_t_→_0v⃗(t+Δt)-v⃗(t)/Δt=dv⃗(t)/dt',
+        'erratum 5940: the limit that defines the instantaneous acceleration is taken as Δt → 0, as Section 4.2 prints it; the table prints t → 0'],
+    ],
+    typeset: [['Instantaneous acceleration', '\\lim_{t\\to0}', '\\lim_{\\Delta t\\to0}']],
+    note: '*Source note:* in the row for the instantaneous acceleration, the source prints the limit as $t \\to 0$. It is taken as $\\Delta t \\to 0$, as in Section 4.2.',
+  },
+});
 
 function main(argv) {
   const cli = parseCliArgs(argv, { valueFlags: ['min-cells', 'min-section-cells'] });

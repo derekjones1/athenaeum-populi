@@ -18,7 +18,7 @@ import {
   acceptedKeys, ANSWER_FORM_TOKENS, bracketsAsParentheses, checkAnswer, checkFormAsGraded, describeAnswerForm,
   describeFormFeedback, describeIncorrectFeedback, READING_NEAR_MISS_FEEDBACK, multipleUnitFeedback, READING_UNWORKED_FEEDBACK, readingKeyProblem, NEAR_MISS_FEEDBACK, NEAR_MISS_TABLE_SENTENCE, WRONG_SIGN_FEEDBACK, THOUSAND_FEEDBACK, measuredKeyProblem, parseAnswerForm,
   preprocess, checkForm, VECTOR_FEEDBACK, UNEVALUATED_DERIVATIVE_FEEDBACK, UNEVALUATED_LIMIT_FEEDBACK, UNEVALUATED_SERIES_FEEDBACK, EXACT_VALUE_FEEDBACK,
-  readKeyboard,
+  readKeyboard, describeUnitFeedback, COMPONENT_UNIT_FEEDBACK,
 } from './check-answer.mjs';
 
 const ANSWER = 'x^2 + 5x + 6';
@@ -9382,4 +9382,111 @@ test('a wrong response over a high power is refused on every call, and a right o
     for (const [typed, key] of wrong) assert.equal(checkAnswer(typed, key), 'incorrect', `${typed} against ${key}, call ${i}`);
     for (const [typed, key] of right) assert.notEqual(checkAnswer(typed, key), 'incorrect', `${typed} against ${key}, call ${i}`);
   }
+});
+
+test('the zero vector keyed with accept="0": a wrong vector is incorrect, and a unit after the 0 is a unit (Physics 1 §4.1, §2.4)', () => {
+  const R = String.raw;
+  const zero = R`\langle 0,0,0\rangle`;
+  const options = { accept: '0', question: 'What is the velocity of the particle at 0 s? Enter the velocity as a vector, in m/s.' };
+  gradesAs([
+    ...['8.0i+6.0k', '0i-3.0j+0k', R`\langle 8.0,0,6.0\rangle`, R`8.0\hat{\mathbf{i}}`, 'x', '8.0 m/s'].map((typed) => [typed, zero, options, 'incorrect']),
+    ...['0 m/s', '0m/s', R`\frac{0m}{s}`, R`0\ \text{m/s}`, R`\langle 0,0,0\rangle m/s`].map((typed) => [typed, zero, options, 'unit']),
+    ...['0', '0.0', '0i+0j+0k', R`\vec{0}`, R`0\hat{\mathbf{k}}`, '<0,0,0>'].map((typed) => [typed, zero, options, 'correct']),
+    // One number is still told that the answer is a vector.
+    ['8.0', zero, options, 'form'],
+    // Without the `accept`, and beside a number key, nothing moved.
+    ['0', zero, {}, 'form'], ['x', '0', { accept: '0.0' }, 'form'],
+  ]);
+});
+
+test('a vector typed with its unit between each coefficient and its unit vector is unit (Physics 1 §4.1, "−6.4 km î + 9.4 km ĵ")', () => {
+  const R = String.raw;
+  const key = R`\langle -6.4,9.4\rangle`;
+  const two = { form: 'sig-figs:2 last-digit:0' };
+  gradesAs([
+    ...['-6.4 km i + 9.4 km j', '-6.4kmi+9.4kmj', R`-6.4\text{ km}\,\hat{i}+9.4\text{ km}\,\hat{j}`, R`-6.4km\hat{\mathbf{i}}+9.4km\hat{\mathbf{j}}`,
+      R`-6.4\operatorname{\mathrm{km}}i+9.4\operatorname{\mathrm{km}}j`, R`-\frac{6.4m}{s}i+\frac{9.4m}{s}j`, R`-6.4\frac{m}{s}i+9.4\frac{m}{s}j`,
+      '9.4 km j - 6.4 km i', '-6.4 km i + 9.4j'].map((typed) => [typed, key, two, 'unit']),
+    ...['6.4 km i + 9.4 km j', '-6.4 km i - 9.4 km j', '-6.4 km j + 9.4 km i', '-6.4 km i', '-6.4 km i + 9.4 m j', '-6.4 km i + 9.5 km j',
+      '-6.4xi+9.4xj'].map((typed) => [typed, key, two, 'incorrect']),
+    ['-6.41 km i + 9.40 km j', key, two, 'form'],
+    // The k of km is the unit's, and the k after it the unit vector's.
+    ['3.0 km k', R`\langle 0,0,3.0\rangle`, two, 'unit'],
+    // A letter of the key's own is graded as typed.
+    ['3ti+2tj', R`\langle 3t,2t\rangle`, {}, 'correct'], ['3ti+2tj', R`\langle 3,2\rangle`, {}, 'incorrect'],
+  ]);
+});
+
+test('one component typed with its unit vector gets one verdict, unit, and its own sentence (Physics 1 §4.2, Problem 29)', () => {
+  const R = String.raw;
+  const ask = { question: 'What is the particle’s velocity at $t$ = 2.0 s? Enter the $x$-component of the velocity in m/s.' };
+  const two = { ...ask, form: 'sig-figs:2 last-digit:0' };
+  const decimal = { ...ask, form: 'decimal' };
+  const dressed = (n) => [`${n}i`, R`${n}\hat{i}`, R`${n}\hat{\mathbf{i}}`, R`${n}\mathbf{\hat{i}}`, R`(${n})\hat{i}`, R`${n}\text{ m/s}\,\hat{i}`, R`(${n}\text{ m/s})\hat{i}`];
+  gradesAs([
+    ...dressed(12).map((typed) => [typed, '12', two, 'unit']), ...dressed(9).map((typed) => [typed, '9', decimal, 'unit']),
+    ...dressed(13).map((typed) => [typed, '12', two, 'incorrect']), ...dressed(8).map((typed) => [typed, '9', decimal, 'incorrect']),
+    [R`12.0\hat{i}`, '12', two, 'form'], [R`-\hat{i}`, '-1', decimal, 'unit'],
+    ['12i+0j', '12', two, 'incorrect'], [R`\langle 12,0\rangle`, '12', two, 'incorrect'],
+    ['12', '12', two, 'correct'], ['12 m/s', '12', two, 'unit'],
+    // No component asked: 9i may be the imaginary number.
+    ['9i', '9', { form: 'decimal', question: 'Enter the solution.' }, 'incorrect'], ['9i', '9', { form: 'decimal' }, 'incorrect'],
+    [R`12\hat{i}`, '12', { form: two.form, question: 'Enter the magnitude in m/s.' }, 'incorrect'],
+    ['9i', '9', { form: 'decimal', question: 'Enter the vector with its components in m/s.' }, 'incorrect'],
+  ]);
+  for (const typed of dressed(12)) assert.equal(describeUnitFeedback(typed, '12', two), COMPONENT_UNIT_FEEDBACK, typed);
+  assert.match(COMPONENT_UNIT_FEEDBACK, /enter the number alone/);
+  assert.equal(describeUnitFeedback('12 m/s', '12', two), '', 'the field\'s own sentence');
+  assert.match(describeFormFeedback(R`12.0\hat{i}`, two.form, '12', two), /round it to 2 significant figures/);
+});
+
+test('the field shows the sentence of a unit verdict', async () => {
+  const { readFileSync } = await import('node:fs');
+  const field = readFileSync(new URL('../../components/math/fill-in.js', import.meta.url), 'utf8');
+  assert.match(field, /status === 'unit' && this\._describeUnit \? this\._describeUnit\(latex, this\.answer, options\)/);
+  assert.match(field, /\(status === 'unit' && unitMessage\) \|\| MESSAGES\[status\]/);
+  assert.match(readFileSync(new URL('../../engines/fillin-engine.js', import.meta.url), 'utf8'), /\bdescribeUnitFeedback\b/);
+});
+
+// Physics 1's Chapter 4 Review, the elephant (December 24, 2026). The live
+// field sends `4\pi^2\cos\lambda R_{E}` for cos, lambda, R, and a slash after a
+// bare angle takes the angle into the fraction, `\cos\frac{\lambda}{T^2}`.
+test('a letter typed after a Greek angle is a factor beside the function, where the key writes the function of that angle alone', () => {
+  const key = '\\frac{4\\pi^{2}R_{E}\\cos(\\lambda)}{T^{2}}';
+  for (const [response, answer, verdict] of [
+    ['\\frac{\\left(4\\pi^2\\cos\\lambda R_{E}\\right)}{T^2}', key, 'correct'],
+    ['\\frac{4\\pi^2\\cos\\lambda R_E}{T^2}', key, 'correct'],
+    ['\\left(\\frac{2\\pi}{T}\\right)^2\\cos\\lambda R_{E}', key, 'correct'],
+    ['4\\pi^2R_{E}\\cos\\lambda T^{-2}', key, 'correct'],
+    ['4\\pi^2R_E\\cos\\lambda/T^2', key, 'correct'],
+    ['\\cos\\phi r', 'r\\cos\\varphi', 'correct'],
+    ['v_0\\sin\\theta t-\\frac{1}{2}gt^2', 'v_0t\\sin\\theta-\\frac{1}{2}gt^2', 'correct'],
+    // The other reading still stands first, for a key that is it.
+    ['\\cos\\phi r', '\\cos(r\\varphi)', 'correct'],
+    // Wrong is wrong in either reading.
+    ['\\frac{4\\pi^2\\cos(\\lambda R_E)}{T^2}', key, 'incorrect'],
+    ['\\frac{4\\pi^2\\cos\\lambda R_E}{T}', key, 'incorrect'],
+    ['\\frac{4\\pi^2\\sin\\lambda R_E}{T^2}', key, 'incorrect'],
+    // The key's function has another argument; a number after the angle; a Latin letter; a power on the angle; π.
+    ['\\sin\\omega t', 't\\sin(\\omega t)', 'incorrect'],
+    // A key that never writes the cosine of θ alone is not met by the second reading.
+    ['\\cos\\theta r', '\\frac{r}{\\sec\\theta}', 'incorrect'],
+    ['\\cos\\theta2', '2\\cos\\theta', 'incorrect'],
+    ['\\cos 2\\theta', '2\\cos\\theta', 'incorrect'],
+    ['\\cos\\theta/2', '\\frac{\\cos\\theta}{2}', 'incorrect'],
+    ['\\sin xy', 'y\\sin x', 'incorrect'],
+    ['\\cos\\theta^2r', 'r\\cos\\theta', 'incorrect'],
+    ['\\sin\\pi x', 'x\\sin\\pi', 'incorrect'],
+  ]) assert.equal(checkAnswer(response, answer), verdict, `${response} against ${answer}`);
+});
+
+test('a slash that took a bare angle into its fraction is told so, where the fraction of the function is the answer', async () => {
+  const { describeIncorrectFeedback, functionOfFractionFeedback } = await import('./check-answer.mjs');
+  const key = '\\frac{4\\pi^{2}R_{E}\\cos(\\lambda)}{T^{2}}';
+  for (const response of ['4\\pi^2R_{E}\\cos\\frac{\\lambda}{T^2}', '4\\pi^2\\cos\\frac{\\lambda R_{E}}{T^2}']) {
+    assert.equal(checkAnswer(response, key), 'incorrect', response);
+    assert.equal(describeIncorrectFeedback(response, undefined, key), functionOfFractionFeedback('cos', 'λ'), response);
+  }
+  assert.equal(describeIncorrectFeedback('4\\pi^2R_{E}\\cos\\frac{\\lambda}{T}', undefined, key), '', 'a wrong fraction gets no sentence');
+  assert.equal(describeIncorrectFeedback('\\cos\\frac{x}{2}', undefined, '\\frac{\\cos(3x)}{2}'), '', 'nor does another argument');
 });

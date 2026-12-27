@@ -126,6 +126,7 @@ test('a configuration in a figure description holds its element\'s electrons (6.
 // ---- chapter 10's consistency readings ----------------------------------------
 import { chapterLandingLinks, choiceSelfcheckStems, DATA_FIGURES_NOTE, dataFiguresNoteVariants, hintAppendixUnlinked, sharedStemPair } from './chemistry-readings.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
+import { BOOK_PROFILES } from '../lib/books.mjs';
 
 const CH10 = 'content/physical-sciences/chemistry/10-liquids-and-solids/04-phase-diagrams.md';
 const LAUNDRY = 'If a severe storm results in the loss of electricity, it may be necessary to use a clothesline to dry laundry. If it does not snow, will they dry anyway?';
@@ -173,6 +174,10 @@ test('a section page links a chapter reference to the section meant, not the cha
   assert.deepEqual(chapterLandingLinks('<small>Changes: [Chapter 7](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/)</small>'), [], 'the footer');
   assert.deepEqual(chapterLandingLinks('the C₆₀ molecule (shown in the opening figure of [Chapter 7 Chemical Bonding and Molecular Geometry](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/))'), [], '7.3: the opening figure is on the landing');
   assert.deepEqual(chapterLandingLinks('as in the [photograph of liquid oxygen held between the poles of a magnet](/physical-sciences/chemistry/08-advanced-theories-of-covalent-bonding/) that opens this chapter'), [], '8.4');
+  const physics = BOOK_PROFILES['physical-sciences/physics-1'];
+  const landing = '(/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/)';
+  assert.deepEqual(chapterLandingLinks(`something like the “Red Arrows” in the [opening picture for the chapter]${landing}, then`, physics), [], 'Physics 1 4.2, the source\'s own word');
+  assert.equal(chapterLandingLinks(`as in the [picture for the chapter]${landing}, then`, physics).length, 1, 'a picture that is not the opening one');
   // The lint reads section pages only: a landing's own links are its business.
   assert.ok(lintLeaks(`${incident}.\n`, 'content/physical-sciences/chemistry/10-liquids-and-solids/01-intermolecular-forces.md').errors.some((error) => /goes to a chapter's landing/.test(error)));
   assert.ok(!lintLeaks(`${incident}.\n`, 'content/physical-sciences/chemistry/10-liquids-and-solids/_index.md').errors.some((error) => /goes to a chapter's landing/.test(error)));

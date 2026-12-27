@@ -56,7 +56,11 @@ export const CONTEXT_PHRASE_RE = new RegExp(
   // "Find the concentration of the common ion from the data given (a mass
   // …)", Chemistry 15.1 — bound 20 items to an unrelated table above.)
   + `|(?:using|use|from|refer to|according to|based on) (?:(?:the|this) )?(?:(?:same|following|preceding) )?${CONTEXT_NOUN}s?\\b(?! of| that| in| given)`
-  + `|(?:in|on) (?:the|this) (?:(?:same|following|preceding) )?${PICTURE_NOUN}s?\\b(?! of| that| in)`
+  // ("On the table" is furniture: "A quarter is slid horizontally on the
+  // table surface" (Physics 1 Section 4.3, December 24, 2026) bound the
+  // nearest figure, 77 lines up. No item of the corpus reads its data "on
+  // the table"; they say "in the table", or "the table above".)
+  + `|(?!on (?:the|this) table\\b)(?:in|on) (?:the|this) (?:(?:same|following|preceding) )?${PICTURE_NOUN}s?\\b(?! of| that| in)`
   + `|(?:the|this) same ${CONTEXT_NOUN}s?\\b`
   // A figure named by what it shows and placed AFTER its item: "the figure
   // of the photons a hydrogen atom absorbs and emits, below" (Chemistry

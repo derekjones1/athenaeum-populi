@@ -1,6 +1,6 @@
 /**
- * Five forms a Physics page is held to, asked for by the readings of
- * Chapter 3 (December 24, 2026):
+ * Seven forms a Physics page is held to, five asked for by the readings of
+ * Chapter 3 (December 24, 2026) and two by the checkers of Chapter 4:
  *
  *   averageBarHits      the bar of an average is `\overline{v}`; `\bar{v}`
  *                       draws a short macron the book does not use
@@ -15,14 +15,25 @@
  *                       result as the exercise's own fill-in takes it: "0.12 s"
  *                       above a field that answers 0.12 with "enter it to
  *                       three significant figures" teaches the figures twice
+ *   stemFigureHits      an exercise that stands directly under a figure, in
+ *                       Practice or on a Chapter Review page, names it ("in
+ *                       the figure above"): unnamed, the figure is no part of
+ *                       the item's ledger identity or its blind-solve packet
+ *   rereadSentenceHits  a hint names the subsection, never the one sentence
  *
- * `physicsPageFormHits(text, items, filename)` runs all five. Measured on the
+ * `physicsPageFormHits(text, items, filename)` runs all seven. Measured
+ * December 26, 2026 over the library: stemFigureHits 0 of Physics' 14 figures
+ * (about 50 on finished pages of other books, most of them pictures the stem
+ * does not need); rereadSentenceHits 2 in Physics, one hint of Section 1.5
+ * printed twice (the life sciences' rule is another: there a hint may name
+ * the sentence). The first five, measured on the
  * whole book the same day: averageBarHits, positiveDirection, and
  * followupValueHits 0; footerCountHits 5, on finished pages (1.3 twice, 2.2,
  * 2.4, Appendix B); answerNoteHits 1 (the Chapter 2 Review page).
  */
 import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
-import { shortcodes } from '../lib/content.mjs';
+import { maskCode, shortcodes } from '../lib/content.mjs';
+import { figureLikeBlocks, referencesContext } from '../lib/exercise-context.mjs';
 import { graderOptionsFor } from '../lib/grader-options.mjs';
 
 const squash = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
@@ -110,8 +121,34 @@ export function followupValueHits(text, items, filename) {
   return hits;
 }
 
+/* ---- a stem's figure, and a hint's sentence -------------------------------- */
+
+const EXERCISES = ['multiplechoice', 'fillin', 'textin', 'selfcheck', 'sortbins', 'graphplot'];
+export function stemFigureHits(text, filename) {
+  const src = maskCode(String(text));
+  const exercises = EXERCISES.flatMap((kind) => [...shortcodes(src, kind)].map((sc) => ({ kind, ...sc }))).sort((a, b) => a.index - b.index);
+  const review = /\/chapter-review\.md$/.test(String(filename));
+  return figureLikeBlocks(src, { exerciseSpans: exercises }).filter((block) => block.kind !== 'table').flatMap((block) => {
+    if (!review && [...src.slice(0, block.index).matchAll(/^## (.+)$/gm)].pop()?.[1].trim() !== 'Practice') return [];
+    const item = exercises.find((entry) => entry.index >= block.end);
+    // A follow-up's opening tag is no text between the two.
+    if (!item || src.slice(block.end, item.index).replace(/\{\{<\s*followup\s*>\}\}/, '').trim()) return [];
+    if (referencesContext({ kind: item.kind, params: { question: item.params.question } })) return [];
+    return [{ index: item.index, message: `${item.kind}: it stands directly under a figure its question does not name — say where the figure is ("as in the figure above"), so that the reader looks and the figure goes with the item to the ledger and the blind solve` }];
+  });
+}
+
+const REREAD_SENTENCE = /\b(?:re-?read|look (?:again )?at|go back to)\b(?:(?!\bsubsection (?:the|that|which|whose)\b)[^.?!]){0,60}?\bsentences?\b/i;
+export function rereadSentenceHits(items) {
+  return items.flatMap((item) => {
+    const said = REREAD_SENTENCE.exec(squash(item.params?.hint));
+    return said ? [{ index: item.index, message: `${item.kind}: the hint sends the learner to one sentence ("${said[0]}") — name the subsection, and the question to ask of it` }] : [];
+  });
+}
+
 export function physicsPageFormHits(text, items, filename) {
   return [
     ...averageBarHits(text), ...positiveDirection(items), ...footerCountHits(text), ...answerNoteHits(text), ...followupValueHits(text, items, filename),
+    ...stemFigureHits(text, filename), ...rereadSentenceHits(items),
   ];
 }

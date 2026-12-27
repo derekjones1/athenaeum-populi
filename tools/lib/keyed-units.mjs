@@ -2208,6 +2208,14 @@ function ownScore(unit, question, item = {}) {
       // and carries the words. Only a fill-in is read so, and only where
       // something follows the question (`firstAsk`).
       const head = item.type === 'fillin' && underOwnLead ? firstAsk(unit.partText) : null;
+      // A Physics part that gives two orders — "Find the equation of the path
+      // of the particle. Draw the x- and y- axes and sketch the trajectory of
+      // the particle." (4.2's printed 27(b)), a fill-in and a self-check: each
+      // item prints its own sentence whole, half of the part's words. (Read
+      // whole, both went to an unkeyed exercise's part.)
+      const orders = (unit.measured !== undefined || unit.physics) && underOwnLead ? sentencesOf(unit.partText) : [];
+      const own = orders.length < 2 ? undefined : orders.map(plain).find((sentence) => sentence.split(' ').length >= RESTATED_WORDS && asked.includes(padded(sentence)));
+      if (own) return { score: RESTATED_SCORE, words: own.split(' ').length, near, exact };
       const headShare = head && plain(head).split(' ').length >= RESTATED_WORDS ? phraseCoverage(head, question) : 0;
       if (headShare >= RESTATED_FLOOR) return { score: RESTATED_SCORE * headShare, words: plain(head).split(' ').length, near, exact };
       // A part that is only a datum set inline in the lead-in's sentence —
@@ -3060,7 +3068,7 @@ const matchAt = (pattern) => (text, at) => {
   pattern.lastIndex = at;
   return pattern.exec(text)?.[0].length ?? 0;
 };
-const PIECE_ENDS = matchAt(/;|,(?!\d{3}(?!\d))|\\Rightarrow(?![a-z])|(?<=\s)(?:and|or|so|at|to)(?=[\s,])|(?!(?<=\d)\.\s+(?:\\text\{\s*)?(?:m|s|kg|N|J|W|Pa|rad|cm|km|Hz)(?![A-Za-z]))\.(?=\s+[A-Z(\\])|\.(?=\s*(?:;|$))/y);
+const PIECE_ENDS = matchAt(/;|,(?!\d{3}(?!\d))|\\Rightarrow(?![a-z])|(?<=\s)(?:and|or|so|at|to)(?=[\s,])|(?!(?<=\d)\.\s+(?:\\text\{\s*)?(?:m|s|kg|N|J|W|Pa|rad|cm|km|Hz)(?![A-Za-z]))\.(?=\s+[A-Z(\\])|\.(?=\s*(?:;|$))|(?<=[}\s])\.(?=\s+[a-z](?:_\{[^{}]*\})?\s*=)|(?<=\s)for(?=\s+(?:\\[a-z]+|[a-z])\s*=)/y);
 const EQUALS = matchAt(/=|\\approx(?![a-z])/y);
 
 /**
@@ -3124,6 +3132,52 @@ export function vectorOf(side) {
   return components.size && units.size <= 1 ? { components, unit: [...units][0] ?? null, basis: [...components.keys()], words: trailing?.rest ?? '' } : null;
 }
 
+/**
+ * A combination of unit vectors whose coefficients are expressions, as the
+ * angle brackets a learner types: "\text{-sin} ( 1.0 t ) \hat{i} + \cos ( 1.0
+ * t ) \hat{j} + \hat{k}" → `\langle -\sin( 1.0 t ),…,1\rangle` (Chapter 4's
+ * printed 31), a factor of the whole ("( 4.0 î + 3.0 ĵ + 5.0 k̂ ) t", its
+ * printed 69(a)) multiplied into each — or null. `count` is the number of
+ * components the key has; a `k̂` it leaves out still counts, so a key of two
+ * is never held equal to a vector of three.
+ */
+export function bracketedVector(tex, count = 3) {
+  let text = trigNames(tex).trim();
+  if (!/\\hat/.test(text)) return null;
+  let factor = '';
+  const open = text.slice(0, Math.max(0, text.indexOf('(')));
+  if (text.includes('(') && !/\\hat/.test(open)) {
+    let depth = 0;
+    let end = -1;
+    for (let at = open.length; at < text.length && end === -1; at += 1) {
+      if (text[at] === '(') depth += 1;
+      else if (text[at] === ')' && (depth -= 1) === 0) end = at;
+    }
+    const inner = text.slice(open.length + 1, end);
+    const after = text.slice(end + 1).trim();
+    if (end !== -1 && /\\hat/.test(inner) && !/\\hat|[+-]/.test(after) && /^[+-]?[^+]*$/.test(open.trim())) {
+      factor = `${open.trim()} ${after}`.trim();
+      text = inner.trim();
+    }
+  }
+  // A sign outside every bracket and after a unit vector opens the next term.
+  const parts = splitOutside(text, (all, at) => (/[+-]/.test(all[at]) && /\\hat\s*\{?\s*[ijk]\s*\}?\s*$/.test(all.slice(0, at)) ? 1 : 0));
+  const signs = [''];
+  let from = 0;
+  for (const part of parts.slice(0, -1)) { from += part.length; signs.push(text[from] === '-' ? '-' : ''); from += 1; }
+  const found = new Map();
+  for (const [index, part] of parts.entries()) {
+    const match = /^(.*?)\\hat\s*\{?\s*([ijk])\s*\}?\s*$/.exec(part.trim());
+    if (!match || /\\hat/.test(match[1]) || found.has(match[2])) return null;
+    const own = match[1].trim();
+    const size = own === '' ? '1' : own === '-' ? '-1' : own;
+    found.set(match[2], factor || (signs[index] && size !== '1') ? `${signs[index]}${factor ? `${factor === '-' ? '-1' : factor} ` : ''}\\left(${size}\\right)` : `${signs[index]}${size}`);
+  }
+  return `\\langle ${['i', 'j', 'k'].slice(0, found.has('k') ? 3 : Math.max(2, count)).map((name) => found.get(name) ?? '0').join(',')}\\rangle`;
+}
+/** An expression whose sine or cosine the source set as words, "\text{-sin} ( 1.0 t )", with the function itself. */
+export const trigNames = (tex) => hyphens(tex).replace(/\\text\s*\{\s*(-?)\s*(sin|cos|tan)\s*\}/g, '$1\\$2 ');
+
 /** A symbol without its dress: `\vec{\mathbf{F}}_{\text{net}}` and `F_{net}` are one name. */
 export const symbolName = (text) => hyphens(text).replace(/\\(?:vec|overrightarrow|mathbf|boldsymbol|mathrm|text|textit|mathit|left|right|bar|overline)(?![a-z])/g, '')
   .replace(/\\[,;:! ]/g, '').replace(/[\s{}*$]/g, '').replace(/\.$/, '');
@@ -3155,7 +3209,8 @@ export function measuredQuantities(measured) {
   // (Nor is "145.5 m. Other root …" a part "m.": the letter after a number is
   // its unit. And measures of one unit with nothing between them, "0.9 s 0.5
   // s", the source's own lines, are two: Chapter 3's review, December 24, 2026.)
-  const said = hyphens(measured).replace(/\$ \$(?=\s*(?:[^=+)$-][^$]*)?=)(?!\s*=)/g, '$ \u241F $').split('$').map((run, index) => (index % 2 ? run : run
+  // (A number set as words, "t = \text{0.29} \text{hr}", is the number: Chapter 4's review, December 24, 2026.)
+  const said = hyphens(measured).replace(/\\text\{(\d+(?:\.\d+)?)\}/g, '$1').replace(/\$ \$(?=\s*(?:[^=+)$-][^$]*)?=)(?!\s*=)/g, '$ \u241F $').split('$').map((run, index) => (index % 2 ? run : run
     .replace(/(\d [ms])\.(?=\s|$)/g, '$1 ;').replace(/((?<![\d.])\d+(?:\.\d+)? ([A-Za-z]+)) (?=\d+(?:\.\d+)? \2(?![\w/^·]))/g, '$1 ; ')
     .replace(/(^|[\s;,])(?:[a-z]\.|\([a-z]\))(?=[\s,]|$)/g, '$1 ; ').replace(/\b(?:yes|no)\b/gi, ' '))).join(' ');
   // (Two runs of math side by side, each an equation, are two equations.)
@@ -3290,6 +3345,18 @@ function pieceOfFunction(side) {
   return !more.length && value?.kind === 'number' && value.clean ? { ...value, when: [...match[2].replace(/\\text\{[^{}]*\}/g, ' ').matchAll(/\d+(?:\.\d+)?/g)].map(([digits]) => Number(digits)) } : null;
 }
 
+/** A time printed in two units or three, "7 min 42 s" (4.5's printed 73(b)), as one number of the smallest, or null. */
+const CLOCK_SIZE = { h: 3600, min: 60, s: 1 };
+function clockTime(side) {
+  const words = side.replace(/\\text\s*\{([^{}]*)\}/g, ' $1 ').replace(/\s+/g, ' ').trim();
+  const match = /^(?:(\d+) (?:h|hr) )?(?:(\d+) min)?(?: ?(\d+(?:\.\d+)?) s)?$/.exec(words);
+  const parts = match ? [['h', match[1]], ['min', match[2]], ['s', match[3]]].filter(([, digits]) => digits !== undefined) : [];
+  if (parts.length < 2) return null;
+  const last = parts.at(-1)[0];
+  const numeral = numeralFromNumber(parts.reduce((sum, [name, digits]) => sum + Number(digits) * CLOCK_SIZE[name], 0) / CLOCK_SIZE[last]);
+  return numeral && { kind: 'number', numeral: { ...numeral, printed: words.slice(0, words.lastIndexOf(' ')) }, unit: `${last}1`, direction: null, clean: true };
+}
+
 function sideValues(side) {
   const piece = pieceOfFunction(side);
   if (piece) return [piece];
@@ -3307,12 +3374,15 @@ function sideValues(side) {
   }
   const quotient = printedQuotient(side);
   if (quotient) return [quotient];
+  const clock = clockTime(side);
+  if (clock) return [clock];
   const opening = measureAt.exec(side);
   if (opening) {
     const after = side.slice(opening[0].length);
     const numeral = measureNumeral(opening);
     const unit = leadingUnit(after);
-    const rest = unit ? unit.rest : after.trim();
+    // ("a_C = 0.26% g": a percent of g is asked and keyed as the percent, 4's printed 83.)
+    const rest = unit ? (unit.unit === '%1' && unit.rest === 'g' ? '' : unit.rest) : after.trim();
     if (numeral && !rest) return [{ kind: 'number', numeral, unit: unit?.unit ?? null, direction: null, clean: true }];
     const direction = compassOf(rest);
     // Nothing after it but where it points.
@@ -3370,6 +3440,39 @@ export function timesAsked(entry, closing) {
   return match ? readNumeral(match[1]) : null;
 }
 
+/** A text's displayed equations with their alignment taken out: "a &= b \\\\[6pt] c &= d" is two statements, and a line that opens with "=" goes on with the one above it. */
+export const alignmentsApart = (text) => String(text ?? '').replace(/\\(?:begin|end)\s*\{aligned\}/g, ' ').replace(/&/g, ' ')
+  .replace(/\\\\(?:\s*\[[^\]]*\])?/g, ' ; ').replace(/;\s*(?==)/g, ' ');
+/** The equations a text sets as math, one by one, as `symbolName` writes them (a prime is a prime, raised or not). */
+export const equationsSet = (text) => [...alignmentsApart(text).matchAll(/\$\$?([^$]+)\$\$?/g)]
+  .flatMap((match) => splitOutside(match[1], matchAt(/;|,(?!\d{3}(?!\d))|\\Rightarrow(?![a-z])/y)))
+  .filter((piece) => /=/.test(piece))
+  .map((piece) => symbolName(piece).replace(/\\prime|′/g, "'").replace(/\^'/g, "'").replace(/[.;,]+$/, ''));
+
+/** The drawings a unit's answer adds: not, in Physics, the stem's own figure printed again beside it (4.3's printed 35(b)). */
+export const answerDrawings = (unit) => (unit.measured === undefined ? unit.answerMedia ?? []
+  : (unit.answerMedia ?? []).filter((file) => ![...(unit.media ?? []), ...(unit.stemMedia ?? [])].includes(file)));
+
+/**
+ * What a Physics answer says of the minimum or of the maximum, where it says
+ * both — "minimum at apex of trajectory and maximum at launch and impact"
+ * (4.3's printed 7(b), one multiple choice each) — told by the one the
+ * closing asks, or null.
+ */
+export function extremeClause(unit, closing, item = {}) {
+  if (unit.measured === undefined) return null;
+  const asked = ['minimum', 'maximum'].filter((word) => new RegExp(`\\b${word}\\b`, 'i').test(closing));
+  const pieces = String(unit.answer).split(/[;,]?\s*(?:\band\s+)?(?=\b(?:minimum|maximum)\b)/i).filter(Boolean);
+  if (asked.length !== 1 || pieces.length !== 2 || !pieces.every((piece) => /^(?:minimum|maximum)\s+\S/i.test(piece))) return null;
+  const own = pieces.filter((piece) => piece.toLowerCase().startsWith(asked[0]));
+  if (own.length !== 1) return null;
+  // (Said as the one option that holds its every word: "at launch and impact" is "at launch and at impact".)
+  const words = (text) => plain(text).split(' ').filter((word) => !/^(?:at|of|the|and|a|an|in|on)$/.test(word));
+  const said = words(own[0].replace(/^\S+\s+/, ''));
+  const options = (item.options ?? []).filter((option) => said.every((word) => words(option).includes(word)));
+  return options.length === 1 ? options[0] : own[0].replace(/^\S+\s+/, '').replace(/[\s.]+$/, '');
+}
+
 /**
  * The unit a Physics answer gives each letter of a formula, by letter —
  * "A = m/s², B = m/s^{5/2}" (Physics 1's printed 3.79(a)) — each as
@@ -3386,13 +3489,13 @@ export function unitOfAsked(closing) {
   return match ? symbolName(match[1]) : null;
 }
 
-/** The component an item's closing asks: `x`, `y`, `z`, or null ("the $x$-component", "the horizontal component"). */
+/** The component an item's closing asks: `x`, `y`, `z`, or null ("the $x$-component", "the horizontal component", "the vertical position"). */
 export function componentAsked(closing) {
   const text = String(closing ?? '').replace(/\$/g, '');
   const named = /\b([xyz])\s*-?\s*(?:scalar\s+)?(?:component|coordinate)\b/.exec(text)?.[1];
   if (named) return named;
-  if (/\bhorizontal (?:component|coordinate)\b/i.test(text)) return 'x';
-  return /\bvertical (?:component|coordinate)\b/i.test(text) ? 'y' : null;
+  if (/\bhorizontal (?:component|coordinate|position)\b/i.test(text)) return 'x';
+  return /\bvertical (?:component|coordinate|position)\b/i.test(text) ? 'y' : null;
 }
 
 /** The polar coordinate an item's closing asks, by its place in the pair: 0 radial, 1 angle, or null. */
@@ -3464,6 +3567,34 @@ export function timesNamed(text) {
 }
 
 /**
+ * The entries of `list` that belong to the one time a closing names, where
+ * the source says which do: under a function of it ("v⃗(0) = 0, v⃗(1.0) = 8.0 î
+ * + 6.0 k̂"; "|v⃗(1.0 s)| = 24.0 m/s", 4.1's printed 23(a), 4.2's 29(d)), or
+ * after the time itself ("t = 2.0 s y = 28.4 m x = 36 m t = 4.0 s y = 17.6 m
+ * …", 4.3's 45(e); `quantities` is the whole answer, in its order).
+ * Otherwise the list as it came.
+ */
+export function atMoment(list, quantities, closing) {
+  const [moment, ...more] = timesNamed(closing);
+  if (moment === undefined || more.length) return list;
+  const [size, unit] = moment.split(' ');
+  const same = (digits, own) => Number(digits) === Number(size) && (!own || !unit || own === unit);
+  const under = list.filter((entry) => {
+    const match = /\((\d+(?:\.\d+)?)(ms|s|min|h)?\)\|?$/.exec(entry.label ?? '');
+    return match && same(match[1], match[2]);
+  });
+  if (under.length) return under;
+  const times = quantities.filter((entry) => entry.label === 't' && entry.kind === 'number');
+  if (times.length < 2 || quantities[0] !== times[0]) return list;
+  const timeOf = (entry) => times.filter((time) => quantities.indexOf(time) < quantities.indexOf(entry)).at(-1);
+  const after = list.filter((entry) => {
+    const time = entry.label !== 't' && quantities.includes(entry) ? timeOf(entry) : null;
+    return time && same(String(valueOf(time.numeral)), String(time.unit ?? '').replace(/1$/, ''));
+  });
+  return after.length ? after : list;
+}
+
+/**
  * The one unit answered by a list (`listedReplies`) whose own words an item
  * prints — everything the source says before its first question, and one of
  * its questions — or null. "Suppose you add two vectors A and B. What is the
@@ -3522,7 +3653,9 @@ export function askedMeasures(quantities, question) {
   }
   if (axis) {
     const at = 'xyz'.indexOf(axis);
-    const labelled = all.filter((entry) => new RegExp(`_(?:\\d?${axis}|${axis}\\d?|[A-Za-z]*,${axis})$`).test(entry.label ?? ''));
+    // (A position is the coordinate itself: "t = 2.0 s y = 28.4 m x = 36 m", 4.3's printed 45(e).)
+    const position = /\b(?:horizontal|vertical) position\b/i.test(closing) ? all.filter((entry) => entry.label === axis) : [];
+    const labelled = position.length ? position : all.filter((entry) => new RegExp(`_(?:\\d?${axis}|${axis}\\d?|[A-Za-z]*,${axis})$`).test(entry.label ?? ''));
     const vectors = quantities.filter((entry) => entry.kind === 'vector' && entry.basis.every((name) => AXES.includes(name)))
       .map((entry) => ({ ...entry, kind: 'number', numeral: vectorComponent(entry, at) ?? readNumeral('0'), direction: null }));
     const points = quantities.filter((entry) => entry.kind === 'point' && entry.members[at]?.numeral)

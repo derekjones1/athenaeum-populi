@@ -1941,6 +1941,792 @@
       "transparent": false,
       "alt": "Graph A is a plot of velocity in meters per second as a function of time in seconds. Velocity is five meters per second at the beginning and decreases to zero. Graph B is a plot of position in meters as a function of time in seconds. Position is zero at the beginning, increases reaching maximum between six and seven seconds, and then starts to decrease.",
       "caption": "(a) Velocity of the motorboat as a function of time. The motorboat decreases its velocity to zero in 6.3 s. At times greater than this, velocity becomes negative—meaning, the boat is reversing direction. (b) Position of the motorboat as a function of time. At t = 6.3 s, the velocity is zero and the boat has stopped. At times greater than this, the velocity becomes negative—meaning, if the boat continues to move with the same acceleration, it reverses direction and heads back toward where it originated."
+    },
+    "CNX_UPhysics_04_00_Redarrows": {
+      "source": "media/CNX_UPhysics_04_00_Redarrows.jpg",
+      "sourceSha256": "553fce98ad2237345752e4b7b5e65a2bd7a19af834cc4061a1e830f81f81ed33",
+      "module": "m58288",
+      "kind": "photo",
+      "width": 975,
+      "height": 450,
+      "variants": [
+        {
+          "width": 800,
+          "height": 369,
+          "file": "CNX_UPhysics_04_00_Redarrows-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 450,
+          "file": "CNX_UPhysics_04_00_Redarrows-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of nine jets flying in formation.",
+      "caption": "The Red Arrows is the aerobatics display team of Britain’s Royal Air Force. Based in Lincolnshire, England, they perform precision flying shows at high speeds, which requires accurate measurement of position, velocity, and acceleration in three dimensions. (credit: modification of work by Phil Long)"
+    },
+    "CNX_UPhysics_04_01_Browmot": {
+      "source": "media/CNX_UPhysics_04_01_Browmot.jpg",
+      "sourceSha256": "4917178ef2203e5476a95edd3ca637d4cc13a81d2f5b02ed00d1d06aea346040",
+      "module": "m58289",
+      "kind": "photo",
+      "width": 336,
+      "height": 354,
+      "variants": [
+        {
+          "width": 336,
+          "height": 354,
+          "file": "CNX_UPhysics_04_01_Browmot-336.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An x y z coordinate system with distances measured in micrometers and ranging from -10 to +10 micrometers is shown. The displacements delta r sub 1 equals 2 I hat plus j hat plus 9 k hat, delta r sub 2 equals -1 I hat plus 3 k hat, and delta r sub 3 equals -3 I hat plus j hat plus 2 k hat are shown as blue line segments. Vector r 1 hat starts at the origin. Each subsequent displacement starts where the previous one ends. Vector delta r total is shown as a red line starting at the origin and ending at the end of vector delta r 4. Delta r total equals 2 I hat plus 0 y hat plus 9 k hat.",
+      "caption": "Trajectory of a particle undergoing random displacements of Brownian motion. The total displacement is shown in red."
+    },
+    "CNX_UPhysics_04_01_Coordsys": {
+      "source": "media/CNX_UPhysics_04_01_Coordsys.jpg",
+      "sourceSha256": "13fc35382f040e2e8afcc8e451d0621f6ee4b6dc82bda0c2807f0a40378f6998",
+      "module": "m58289",
+      "kind": "photo",
+      "width": 370,
+      "height": 333,
+      "variants": [
+        {
+          "width": 370,
+          "height": 333,
+          "file": "CNX_UPhysics_04_01_Coordsys-370.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An x y z coordinate system is shown, with positive x out of the page, positive y to the right, and positive z up. A point P, with coordinates x of t, y of t, and z of t is shown. All of P’s coordinates are positive. The vector r of t from the origin to P is also shown as a purple arrow. The coordinates x of t, y of t and z of t are shown as dashed lines. X of t is a segment in the x y plane, parallel to the x axis, y of t is a segment in the x y plane, parallel to the y axis, and z of t is a segment parallel to the z axis.",
+      "caption": "A three-dimensional coordinate system with a particle at position P ( x ( t ), y ( t ), z ( t ))."
+    },
+    "CNX_UPhysics_04_01_Displ": {
+      "source": "media/CNX_UPhysics_04_01_Displ.jpg",
+      "sourceSha256": "180bd736597cd9ee1ec09b1469f40f3736da16d4cd8d795c40d3cc1e6b9c83bc",
+      "module": "m58289",
+      "kind": "photo",
+      "width": 322,
+      "height": 330,
+      "variants": [
+        {
+          "width": 322,
+          "height": 330,
+          "file": "CNX_UPhysics_04_01_Displ-322.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An x y z coordinate system is shown, with positive x out of the page, positive y to the right, and positive z up. Two points, P 1 and P 2 are shown. The vector r of t 1 from the origin to P 1 and the vector r of t 2 from the origin to P 2 are shown as purple arrows. The vector delta r is shown as a purple arrow whose tail is at P 1 and head at P 2.",
+      "caption": "The displacement Δ r → = r → ( t 2 ) − r → ( t 1 ) is the vector from P 1 to P 2 ."
+    },
+    "CNX_UPhysics_04_01_Dispvec": {
+      "source": "media/CNX_UPhysics_04_01_Dispvec.jpg",
+      "sourceSha256": "18fbdda9a3e6ec397728d23f6823781d41ded8df8807576c03f503b818a2e3a4",
+      "module": "m58289",
+      "kind": "photo",
+      "width": 586,
+      "height": 383,
+      "variants": [
+        {
+          "width": 586,
+          "height": 383,
+          "file": "CNX_UPhysics_04_01_Dispvec-586.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An x y coordinate system is shown. Positive x is to the east and positive y to the north. Vector delta r sub x points east and has magnitude 4787 kilometers. Vector delta r sub y points south and has magnitude 11,557 kilometers. Vector delta r points to the southeast, starting at the tail of delta r sub x and ending at the head of delta r sub y and has magnitude 12,509 kilometers.",
+      "caption": "Displacement vector with components, angle, and magnitude."
+    },
+    "CNX_UPhysics_04_01_Motion": {
+      "source": "media/CNX_UPhysics_04_01_Motion.jpg",
+      "sourceSha256": "5d7e679fce59da468bb51bf652907c4ecf67ba8e241572edaeb7675ab6350bb0",
+      "module": "m58289",
+      "kind": "photo",
+      "width": 360,
+      "height": 588,
+      "variants": [
+        {
+          "width": 360,
+          "height": 588,
+          "file": "CNX_UPhysics_04_01_Motion-360.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two identical balls are illustrated at 5 locations at equal time intervals. The balls start at the same vertical position. Green arrows represent the horizontal velocities and purple arrows represent the vertical velocities at each position. The ball on the right has an initial horizontal velocity whereas the ball on the left has no horizontal velocity. The horizontal motion is constant horizontal velocity at all times for both balls. The vertical motion is constant vertical acceleration. Each ball’s vertical velocity is increasing in magnitude and pointing down. At each instant in time, both balls have identical vertical positions and vertical velocities.",
+      "caption": "A diagram of the motions of two identical balls: one falls from rest and the other has an initial horizontal velocity. Each subsequent position is an equal time interval. Arrows represent the horizontal and vertical velocities at each position. The ball on the right has an initial horizontal velocity whereas the ball on the left has no horizontal velocity. Despite the difference in horizontal velocities, the vertical velocities and positions are identical for both balls, which shows the vertical and horizontal motions are independent."
+    },
+    "CNX_UPhysics_04_01_Puck_img": {
+      "source": "media/CNX_UPhysics_04_01_Puck_img.jpg",
+      "sourceSha256": "a4ccfd927258236fd8ce30650b52b71db20c8e95859b7db7a12b2505fde2a2e9",
+      "module": "m58289",
+      "kind": "photo",
+      "width": 409,
+      "height": 354,
+      "variants": [
+        {
+          "width": 409,
+          "height": 354,
+          "file": "CNX_UPhysics_04_01_Puck_img-409.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of the situation described in the problem. The goal and the two ice hockey players are drawn as viewed from above. The goal and Girardi are at the origin of an x y coordinate system. A gray arrow representing 20 meters at 45 degrees from the positive x direction is shown, with Kreider drawn near the tip of the arrow. A blue line, parallel to the x axis, is also drawn at the tip of this arrow. A second gray arrow is shown starting at the Kreider’s location, pointing horizontally to the left, and representing a distance of 10 meters. A dark blue arrow is drawn from the goal at the origin to the tip of the second, 10 meter, gray arrow.",
+      "caption": ""
+    },
+    "CNX_UPhysics_04_01_Satorb": {
+      "source": "media/CNX_UPhysics_04_01_Satorb.jpg",
+      "sourceSha256": "69d27527561834fe027c34b48a1596bb8c2c28694df62c9ba7a9867646655b64",
+      "module": "m58289",
+      "kind": "photo",
+      "width": 577,
+      "height": 558,
+      "variants": [
+        {
+          "width": 577,
+          "height": 558,
+          "file": "CNX_UPhysics_04_01_Satorb-577.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An x y coordinate system, centered on the earth, is shown. Positive x is to the east and positive y to the north. A blue circle larger than and concentric with the earth is shown. Vector r of t 1 is an orange arrow from the origin to the location where the blue circle crosses the y axis (90 degrees counter clockwise from the positive x axis.) Vector r of t 2 is an orange arrow from the origin to the location on the blue circle at minus 45 degrees. Delta r vector is shown as a purple arrow pointing down and to the right, starting at the head of vector r of t 1 and ending at the head of vector r of t 2.",
+      "caption": "Two position vectors are drawn from the center of Earth, which is the origin of the coordinate system, with the y -axis as north and the x -axis as east. The vector between them is the displacement of the satellite."
+    },
+    "CNX_UPhysics_04_01_Velvec": {
+      "source": "media/CNX_UPhysics_04_01_Velvec.jpg",
+      "sourceSha256": "83b2ccddc8196261ef956dfb641e495a9d2f7bb04d6d5b642c8bc5784e72b7a3",
+      "module": "m58289",
+      "kind": "photo",
+      "width": 427,
+      "height": 290,
+      "variants": [
+        {
+          "width": 427,
+          "height": 290,
+          "file": "CNX_UPhysics_04_01_Velvec-427.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vectors r of t and r of t plus delta t are shown as red arrows in x y coordinate system. Both vectors start at the origin. Vector delta r points from the head of vector r of t to the head of vector r of t plus delta t.",
+      "caption": "A particle moves along a path given by the gray line. In the limit as Δ t approaches zero, the velocity vector becomes tangent to the path of the particle."
+    },
+    "CNX_UPhysics_04_02_Ex5_img": {
+      "source": "media/CNX_UPhysics_04_02_Ex5_img.jpg",
+      "sourceSha256": "4234327049397b9c28ef9401e391bef9ce823e8b7bb93a77ba484c9303303d70",
+      "module": "m58290",
+      "kind": "photo",
+      "width": 414,
+      "height": 242,
+      "variants": [
+        {
+          "width": 414,
+          "height": 242,
+          "file": "CNX_UPhysics_04_02_Ex5_img-414.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A graph of the linear function y equals 3 quarters x. The graph is a straight, positive slope line through the origin.",
+      "caption": ""
+    },
+    "CNX_UPhysics_04_02_Skier": {
+      "source": "media/CNX_UPhysics_04_02_Skier.jpg",
+      "sourceSha256": "67ed956d18a35380e2372e83f54d06d4c2350bbf660282e08585ae82bcaee04e",
+      "module": "m58290",
+      "kind": "photo",
+      "width": 898,
+      "height": 522,
+      "variants": [
+        {
+          "width": 800,
+          "height": 465,
+          "file": "CNX_UPhysics_04_02_Skier-800.webp"
+        },
+        {
+          "width": 898,
+          "height": 522,
+          "file": "CNX_UPhysics_04_02_Skier-898.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of a skier in an x y coordinate system is shown. The skier is moving along a line that is 15 degrees below the horizontal x direction and has an acceleration of a = 2.1 meters per second squared also directed in his direction of motion. The acceleration is represented as a purple arrow.",
+      "caption": "A skier has an acceleration of 2.1 m/s 2 down a slope of 15 ° . The origin of the coordinate system is at the ski lodge."
+    },
+    "CNX_UPhysics_04_02_Trajectory": {
+      "source": "media/CNX_UPhysics_04_02_Trajectory.jpg",
+      "sourceSha256": "17f440587807588a0435405cb796fb6f4ec768ae2537295d9f928dfd3310fe3f",
+      "module": "m58290",
+      "kind": "photo",
+      "width": 609,
+      "height": 599,
+      "variants": [
+        {
+          "width": 609,
+          "height": 599,
+          "file": "CNX_UPhysics_04_02_Trajectory-609.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An x y z coordinate system is shown. All the axes show distance in meters and run from -50 to 50 meters. A series of 10 red stars are shown, with the sixth star is labeled as t = 6 s and the tenth as t = 10 s. The red series of stars starts at the origin and curves upward (both y and z increasing with time). Vertical dashed lines connect the red dots to a series of blue dots in the x y plane. The blue dots are all in the first quadrant (positive x and y). The dots are regularly spaced along the y coordinate, while the x coordinate starts at 0, increases, reaches a maximum of x = 25 m at t = 5, and then decreases back to x = 0 at t 10 s.",
+      "caption": "The particle starts at point ( x , y , z ) = (0, 0, 0) with position vector r → = 0 as shown with red stars. The projection of the trajectory onto the xy- plane is shown with blue dots. The values of y and z increase linearly as a function of time, whereas x has a turning point at t = 5 s and 25 m, when it reverses direction. At this point, the x component of the velocity becomes negative. At t = 10 s, the particle is back to 0 m in the x direction."
+    },
+    "CNX_UPhysics_04_03_2DMotion": {
+      "source": "media/CNX_UPhysics_04_03_2DMotion.jpg",
+      "sourceSha256": "a4a4f15d386faa7a64651d217105449f88e2f3144b8bc0bee6fd710ac4e06b2e",
+      "module": "m58291",
+      "kind": "photo",
+      "width": 974,
+      "height": 696,
+      "variants": [
+        {
+          "width": 800,
+          "height": 572,
+          "file": "CNX_UPhysics_04_03_2DMotion-800.webp"
+        },
+        {
+          "width": 974,
+          "height": 696,
+          "file": "CNX_UPhysics_04_03_2DMotion-974.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows the locations and velocities of a projectile on an x y coordinate system at 10 instants in time. When the projectile is at the origin, it has a velocity v sub 0 y which makes an angle theta sub 0 with the horizontal. The velocity is shown as a dark blue arrow, and its x and y components are shown as light blue arrow. The projectile’s position follows a downward-opening parabola, moving up to a maximum height, then back to y = 0, and continuing below the x axis The velocity, V, at each time makes an angle theta which changes in time, and has x component V sub x and y component v sub y. The x component of the velocity V sub x is the same at all times. The y component v sub y points up but gets smaller, until the projectile reaches the maximum height, where the velocity is horizontal and has no y component. After the maximum height, the velocity has a y component pointing down and growing larger. As the projectile reaches the same elevation on the way down as it had on the way up, its velocity is below the horizontal by the same angle theta as it was above the horizontal on the way up. In particular, when it comes back to y = 0 on the way down, the angle between the vector v and the horizontal is minus s=theta sub zero and the y component of the velocity is minus v sub 0 y. The last position shown is below the x axis, and the y component of the velocity is larger than it was initially. The graph clearly shows that the horizontal distances travelled in each of the time intervals are equal, while the vertical distances decrease on the way up and increase on the way down. Figure b shows the horizontal component, constant velocity. The horizontal positions and x components of the velocity of the projectile are shown along a horizontal line. The positions are evenly spaced, and the x components of the velocities are all the same, and point to the right. Figure c shows the vertical component, constant acceleration. The vertical positions and y components of the velocity of the projectile are shown along a vertical line. The positions are get closer together on the way up, then further apart on the way down. The y components of the velocities initially point up, decreasing in magnitude until there is no y component to the velocity at the maximum height. After the maximum height, the y components of the velocities point down and increase in magnitude. Figure d shows that putting the horizontal and vertical components of figures b and c together gives the total velocity at a point. The velocity V has an x component of V sub x, has y component of V sub y, and makes an angle of theta with the horizontal. In the example shown, the velocity has a downward y component.",
+      "caption": "(a) We analyze two-dimensional projectile motion by breaking it into two independent one-dimensional motions along the vertical and horizontal axes. (b) The horizontal motion is simple, because a x = 0 and v x is a constant. (c) The velocity in the vertical direction begins to decrease as the object rises. At its highest point, the vertical velocity is zero. As the object falls toward Earth again, the vertical velocity increases again in magnitude but points in the opposite direction to the initial vertical velocity. (d) The x and y motions are recombined to give the total velocity at any given point on the trajectory."
+    },
+    "CNX_UPhysics_04_03_Ex21_img": {
+      "source": "media/CNX_UPhysics_04_03_Ex21_img.jpg",
+      "sourceSha256": "e1975dda206ac55850e6346416b4f0a74802d52b18b72ba681026e39761edef0",
+      "module": "m58291",
+      "kind": "photo",
+      "width": 464,
+      "height": 443,
+      "variants": [
+        {
+          "width": 464,
+          "height": 443,
+          "file": "CNX_UPhysics_04_03_Ex21_img-464.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A skier is moving with velocity v sub 0 down a slope that is inclined at 30 degrees to the horizontal. The skier is at the edge of a 60 m wide gap. The other side of the gap is 100 m lower.",
+      "caption": ""
+    },
+    "CNX_UPhysics_04_03_Ex22_img": {
+      "source": "media/CNX_UPhysics_04_03_Ex22_img.jpg",
+      "sourceSha256": "aa2bb3f62ec36eb0c2abada50a009cd2ef6af000c5b7dbb05e2c36430d438c05",
+      "module": "m58291",
+      "kind": "photo",
+      "width": 464,
+      "height": 232,
+      "variants": [
+        {
+          "width": 464,
+          "height": 232,
+          "file": "CNX_UPhysics_04_03_Ex22_img-464.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A projectile is shot from the origin at a hill, the base of which is 300 m away. The projectile is shot at 60 degrees above the horizontal with an initial speed of 75 m/s. The hill is sloped away from the origin at 20 degrees to the horizontal. The slope is expressed as the equation y equals (tan of 20 degrees) times x minus 109.",
+      "caption": ""
+    },
+    "CNX_UPhysics_04_03_Ex23_img": {
+      "source": "media/CNX_UPhysics_04_03_Ex23_img.jpg",
+      "sourceSha256": "70bec21f87b6c6df8fb5d962659f597369e5a7dfd5198f1e76bac4a38964d5be",
+      "module": "m58293",
+      "kind": "photo",
+      "width": 464,
+      "height": 349,
+      "variants": [
+        {
+          "width": 464,
+          "height": 349,
+          "file": "CNX_UPhysics_04_03_Ex23_img-464.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The parabolic trajectory of a football is shown. A player kicks it up and to the right at an angle of theta to the horizontal. Another player to his right is jumping up but not quite reaching the trajectory. The trajectory passes through the goalposts to the right of both players.",
+      "caption": ""
+    },
+    "CNX_UPhysics_04_03_Ex6_img": {
+      "source": "media/CNX_UPhysics_04_03_Ex6_img.jpg",
+      "sourceSha256": "1f1d643b4e4a8386bda7d2383a32c22075d8acf204667b31722f8c3b677897f5",
+      "module": "m58291",
+      "kind": "photo",
+      "width": 463,
+      "height": 511,
+      "variants": [
+        {
+          "width": 463,
+          "height": 511,
+          "file": "CNX_UPhysics_04_03_Ex6_img-463.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of a person throwing a dart. The dart is released horizontally a distance of 2.4 meters from the dart board, level with the bulls eye of the dart board, with a speed of 10 meters per second.",
+      "caption": ""
+    },
+    "CNX_UPhysics_04_03_Ex8_img": {
+      "source": "media/CNX_UPhysics_04_03_Ex8_img.jpg",
+      "sourceSha256": "37ea30db5431dddc74dcba7d3982930400b1807b25e19ebffa8bd9258673b337",
+      "module": "m58291",
+      "kind": "photo",
+      "width": 465,
+      "height": 312,
+      "variants": [
+        {
+          "width": 465,
+          "height": 312,
+          "file": "CNX_UPhysics_04_03_Ex8_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An airplane releases a package. The airplane has a horizontal velocity of 500 kilometers per hour. The package’s trajectory is the right half of a downward-opening parabola, initially horizontal at the airplane and curving down until it hits the ground.",
+      "caption": ""
+    },
+    "CNX_UPhysics_04_03_Fireworks": {
+      "source": "media/CNX_UPhysics_04_03_Fireworks.jpg",
+      "sourceSha256": "336aba7d0f3a78349676e623d93e5bc598b85318eab2fb9a9da28cfebeef2b94",
+      "module": "m58291",
+      "kind": "photo",
+      "width": 352,
+      "height": 375,
+      "variants": [
+        {
+          "width": 352,
+          "height": 375,
+          "file": "CNX_UPhysics_04_03_Fireworks-352.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The trajectory of a fireworks shell from its launch to its highest point is shown as the left half of a downward-opening parabola in a graph of y as a function of x. The maximum height is h = 233 meters and its x displacement at that time is x = 125 meters. The initial velocity vector v sub 0 is up and to the right, tangent to the trajectory curve, and makes an angle of theta sub 0 equal to 75 degrees.",
+      "caption": "The trajectory of a fireworks shell. The fuse is set to explode the shell at the highest point in its trajectory, which is found to be at a height of 233 m and 125 m away horizontally."
+    },
+    "CNX_UPhysics_04_03_GolfShot": {
+      "source": "media/CNX_UPhysics_04_03_GolfShot.jpg",
+      "sourceSha256": "3145ebb7df0fea36c3b3e28385f50079e7b720aa787c8d1a0d726acd1878064e",
+      "module": "m58291",
+      "kind": "photo",
+      "width": 572,
+      "height": 506,
+      "variants": [
+        {
+          "width": 572,
+          "height": 506,
+          "file": "CNX_UPhysics_04_03_GolfShot-572.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two parabolic functions are shown. The range for both trajectories is 90 meters. One shot travels much higher than the other. The higher shot has an initial velocity of 37 meters per second and an angle of 70 degrees. The lower shot has an initial velocity of 31.9 meters per second and an angle of 30 degrees.",
+      "caption": "Two trajectories of a golf ball with a range of 90 m. The impact points of both are at the same level as the launch point."
+    },
+    "CNX_UPhysics_04_03_Satellite": {
+      "source": "media/CNX_UPhysics_04_03_Satellite.jpg",
+      "sourceSha256": "13b9f840509a5ddcdb20e69b7b3845f6210154c34878d52c458e5223691617a6",
+      "module": "m58291",
+      "kind": "photo",
+      "width": 444,
+      "height": 478,
+      "variants": [
+        {
+          "width": 444,
+          "height": 478,
+          "file": "CNX_UPhysics_04_03_Satellite-444.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure shows a drawing of the earth with a tall tower at the north pole and a horizontal arrow labeled v 0 pointing to the right. 5 trajectories that start at the top of the tower are shown. The first reaches the earth near the tower. The second reaches the earth farther from the tower, and the third even farther. The fourth trajectory hits the earth at the equator, and is tangent to the surface at the equator. The fifth trajectory is a circle concentric with the earth.",
+      "caption": "Projectile to satellite. In each case shown here, a projectile is launched from a very high tower to avoid air resistance. With increasing initial speed, the range increases and becomes longer than it would be on level ground because Earth curves away beneath its path. With a speed of 8000 m/s, orbit is achieved."
+    },
+    "CNX_UPhysics_04_03_Soccer": {
+      "source": "media/CNX_UPhysics_04_03_Soccer.jpg",
+      "sourceSha256": "639ddfadeccaad99bb85ef90cdf345863d5700116f78553ace71275bfc6acb5b",
+      "module": "m58291",
+      "kind": "photo",
+      "width": 804,
+      "height": 450,
+      "variants": [
+        {
+          "width": 800,
+          "height": 448,
+          "file": "CNX_UPhysics_04_03_Soccer-800.webp"
+        },
+        {
+          "width": 804,
+          "height": 450,
+          "file": "CNX_UPhysics_04_03_Soccer-804.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of a soccer player kicking a ball. The soccer player’s foot is at the origin of an x y coordinate system. The trajectory of the soccer ball and its location at 6 instants in time are shown. The trajectory is a parabola. The vector s is the displacement from the origin to the final position of the soccer ball. Vector s and its x and y components form a right triangle, with s as the hypotenuse and an angle phi between the x axis and s.",
+      "caption": "The total displacement s of a soccer ball at a point along its path. The vector s → has components x → and y → along the horizontal and vertical axes. Its magnitude is s and it makes an angle Φ with the horizontal."
+    },
+    "CNX_UPhysics_04_03_Tenplay": {
+      "source": "media/CNX_UPhysics_04_03_Tenplay.jpg",
+      "sourceSha256": "8a02a4e0f48c5e3d7eaf93e62fe7320b1099c36ef66ee598ae4497be63588051",
+      "module": "m58291",
+      "kind": "photo",
+      "width": 900,
+      "height": 395,
+      "variants": [
+        {
+          "width": 800,
+          "height": 351,
+          "file": "CNX_UPhysics_04_03_Tenplay-800.webp"
+        },
+        {
+          "width": 900,
+          "height": 395,
+          "file": "CNX_UPhysics_04_03_Tenplay-900.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of a tennis ball launched into the stands. The player is to the left of the stands and hits the ball up and to the right at an angle of theta equal to 45 degrees and velocity of v sub 0 equal to 30 meters per second. The ball reaches a spectator who is seated 10 meters above the initial height of the ball.",
+      "caption": "The trajectory of a tennis ball hit into the stands."
+    },
+    "CNX_UPhysics_04_03_Trajproj": {
+      "source": "media/CNX_UPhysics_04_03_Trajproj.jpg",
+      "sourceSha256": "7125f8ee3feaec0b90131a770b1a4639780049b16c2d57527ef46e50fceaf8fe",
+      "module": "m58291",
+      "kind": "photo",
+      "width": 508,
+      "height": 638,
+      "variants": [
+        {
+          "width": 508,
+          "height": 638,
+          "file": "CNX_UPhysics_04_03_Trajproj-508.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows the trajectories of projectiles launched at the same initial 45 degree angle above the horizontal and different initial velocities. The trajectories are shown from launch to landing back at the initial elevation. In orange is the trajectory for 30 meters per second, giving a range R (distance from launch to landing) of 91.8 m. In purple is the trajectory for 40 meters per second, giving a range R of 163 m. In blue is the trajectory for 50 meters per second, giving a range R of 255 m. The maximum height of the projectile increases with initial speed. Figure b shows the trajectories of projectiles launched at the same initial speed of 50 meters per second and different launch angles. The trajectories are shown from launch to landing back at the initial elevation. In orange is the trajectory for an angle of 15 degrees above the horizontal, giving a range R of 128 m. In purple is the trajectory for an angle of 45 degrees above the horizontal, giving a range R of 255 m. In blue is the trajectory for an angle of 75 degrees above the horizontal, giving a range R of 128 m, the same as for the 15 degree trajectory. The maximum height increases with launch angle.",
+      "caption": "Trajectories of projectiles on level ground. (a) The greater the initial speed v 0 , the greater the range for a given initial angle. (b) The effect of initial angle θ 0 on the range of a projectile with a given initial speed. Note that the range is the same for initial angles of 15 ° and 75 ° , although the maximum heights of those paths are different."
+    },
+    "CNX_UPhysics_04_04_Cenacc": {
+      "source": "media/CNX_UPhysics_04_04_Cenacc.jpg",
+      "sourceSha256": "469bdd41677898a1b3f62d099b5ad6a90c95e1b4b33905a2180f86793afed2c5",
+      "module": "m58292",
+      "kind": "photo",
+      "width": 250,
+      "height": 298,
+      "variants": [
+        {
+          "width": 250,
+          "height": 298,
+          "file": "CNX_UPhysics_04_04_Cenacc-250.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A circle is shown with a purple arrow labeled as vector a sub C pointing radially inward and a green arrow tangent to the circle and labeled v. The arrows are shown with their tails at the same point on the circle.",
+      "caption": "The centripetal acceleration vector points toward the center of the circular path of motion and is an acceleration in the radial direction. The velocity vector is also shown and is tangent to the circle."
+    },
+    "CNX_UPhysics_04_04_Circle": {
+      "source": "media/CNX_UPhysics_04_04_Circle.jpg",
+      "sourceSha256": "4577cdeafc83f042dd53247ee26b17fd2953be3a8a5954eb6334ea6966c98899",
+      "module": "m58292",
+      "kind": "photo",
+      "width": 892,
+      "height": 636,
+      "variants": [
+        {
+          "width": 800,
+          "height": 570,
+          "file": "CNX_UPhysics_04_04_Circle-800.webp"
+        },
+        {
+          "width": 892,
+          "height": 636,
+          "file": "CNX_UPhysics_04_04_Circle-892.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a shows a circle with center at point C. We are shown radius r of t and radius r of t, which are an angle Delta theta apart, and the chord length delta r connecting the ends of the two radii. Vectors r of t, r of t plus delta t, and delta r form a triangle. At the tip of vector r of t, the velocity is shown as v of t and points up and to the right, tangent to the circle. . At the tip of vector r of t plus delta t, the velocity is shown as v of t plus delta t and points up and to the left, tangent to the circle. Figure b shows the vectors v of t and v of t plus delta t with their tails together, and the vector delta v from the tip of v of t to the tip of v of t plus delta t. These three vectors form a triangle. The angle between the v of t and v of t plus delta t is theta.",
+      "caption": "(a) A particle is moving in a circle at a constant speed, with position and velocity vectors at times t and t + Δ t . (b) Velocity vectors forming a triangle. The two triangles in the figure are similar. The vector Δ v → points toward the center of the circle in the limit Δ t → 0 ."
+    },
+    "CNX_UPhysics_04_04_Circleacc": {
+      "source": "media/CNX_UPhysics_04_04_Circleacc.jpg",
+      "sourceSha256": "6d84d82e1adfac6658e1862b2c3c1927d68898af7edb65738d61675a6d30438e",
+      "module": "m58292",
+      "kind": "photo",
+      "width": 250,
+      "height": 280,
+      "variants": [
+        {
+          "width": 250,
+          "height": 280,
+          "file": "CNX_UPhysics_04_04_Circleacc-250.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The acceleration of a particle on a circle is shown along with its radial and tangential components. The centripetal acceleration a sub c points radially toward the center of the circle. The tangential acceleration a sub T is tangential to the circle at the particle’s position. The total acceleration is the vector sum of the tangential and centripetal accelerations, which are perpendicular.",
+      "caption": "The centripetal acceleration points toward the center of the circle. The tangential acceleration is tangential to the circle at the particle’s position. The total acceleration is the vector sum of the tangential and centripetal accelerations, which are perpendicular."
+    },
+    "CNX_UPhysics_04_04_Pospart": {
+      "source": "media/CNX_UPhysics_04_04_Pospart.jpg",
+      "sourceSha256": "4cdc67213f5d6588fbf809e5d63d48286b7113a0bff015ddfe9ff747ba9332fd",
+      "module": "m58292",
+      "kind": "photo",
+      "width": 354,
+      "height": 338,
+      "variants": [
+        {
+          "width": 354,
+          "height": 338,
+          "file": "CNX_UPhysics_04_04_Pospart-354.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A circle radius r, centered on the origin of an x y coordinate system is shown. Radius r of t is a vector from the origin to a point on the circle and is at an angle of theta equal to omega t to the horizontal. The x component of vector r is the magnitude of r of t times cosine of omega t. The y component of vector r is the magnitude of r of t times sine of omega t. The circulation is counterclockwise around the circle.",
+      "caption": "The position vector for a particle in circular motion with its components along the x - and y -axes. The particle moves counterclockwise. Angle θ is the angular frequency ω in radians per second multiplied by t ."
+    },
+    "CNX_UPhysics_04_04_Posproton": {
+      "source": "media/CNX_UPhysics_04_04_Posproton.jpg",
+      "sourceSha256": "198cb234dfc6c45246341b8729e919755a9a34263e97b3f0a5002aa2ed59d324",
+      "module": "m58292",
+      "kind": "photo",
+      "width": 452,
+      "height": 462,
+      "variants": [
+        {
+          "width": 452,
+          "height": 462,
+          "file": "CNX_UPhysics_04_04_Posproton-452.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A graph of y position as a function of x position is shown. Both x and y are measured in meters and run from -0.2 to 0.2. A proton is moving in a counterclockwise circle centered on the origin is shown at 11 different times. At t = 0 s the particle is at x = 0.175 m and y = 0. At t = 200 nanoseconds, the particle is at a position given by vector 0.147 I hat minus 0.095 j hat meters.",
+      "caption": "Position vector of the proton at t = 2.0 × 10 −7 s = 200 ns . The trajectory of the proton is shown. The angle through which the proton travels along the circle is 5.712 rad, which a little less than one complete revolution."
+    },
+    "CNX_UPhysics_04_04_Totalacc": {
+      "source": "media/CNX_UPhysics_04_04_Totalacc.jpg",
+      "sourceSha256": "6385e3fdde3da48a9f599d194fb82f596fdd5b63c3a463a893ffa23edf87ca0a",
+      "module": "m58292",
+      "kind": "photo",
+      "width": 440,
+      "height": 316,
+      "variants": [
+        {
+          "width": 440,
+          "height": 316,
+          "file": "CNX_UPhysics_04_04_Totalacc-440.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The acceleration of a particle on a circle is shown along with its radial and tangential components. The centripetal acceleration a sub c points radially toward the center of the circle and has magnitude 3.1 meters per second squared. The tangential acceleration a sub T is tangential to the circle at the particle’s position and has magnitude 1.5 meters per second squared. The angle between the total acceleration a and the tangential acceleration a sub T is 64 degrees.",
+      "caption": "The tangential and centripetal acceleration vectors. The net acceleration a → is the vector sum of the two accelerations."
+    },
+    "CNX_UPhysics_04_04_ex13_img": {
+      "source": "media/CNX_UPhysics_04_04_ex13_img.jpg",
+      "sourceSha256": "8f4ef6d9ac16dda84b8ca792fab61919d4fdfe01567c05dac4cfa69a65f2f78e",
+      "module": "m58293",
+      "kind": "photo",
+      "width": 445,
+      "height": 566,
+      "variants": [
+        {
+          "width": 445,
+          "height": 566,
+          "file": "CNX_UPhysics_04_04_ex13_img-445.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The earth is illustrated rotating about the vertical north south axis. The equator is shown as a horizontal circle at the earth’s surface, centered on the earth’s center. A second circle at the earth’s surface, parallel to the equator but north of it, is shown. This circle is at latitude lambda, meaning that the angle between the radius to this circle and to the equator is lambda.",
+      "caption": ""
+    },
+    "CNX_UPhysics_04_05_Boatriv_img": {
+      "source": "media/CNX_UPhysics_04_05_Boatriv_img.jpg",
+      "sourceSha256": "3393ed817daa3000571da630b0bc41e08da9adbef3468ad0ba2ee233dcd91a30",
+      "module": "m58293",
+      "kind": "photo",
+      "width": 413,
+      "height": 374,
+      "variants": [
+        {
+          "width": 413,
+          "height": 374,
+          "file": "CNX_UPhysics_04_05_Boatriv_img-413.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vectors V sub B W, V sub W E and V sub B E form a right triangle. A boat is shown at the vertex where the tails of V sub B W and V sub B E meet. Vector V sub B W points up. V sub W E points to the right. V sub B E points up and right, at an angle to the vertical. V sub B E is the vector sum of v sub B W and V sub W E.",
+      "caption": ""
+    },
+    "CNX_UPhysics_04_05_Cartrrel_replace": {
+      "source": "media/CNX_UPhysics_04_05_Cartrrel_replace.jpg",
+      "sourceSha256": "1514d0874fa49e1330c1c0a9b3c7ac7263908c59d3400851cf4f52f936acdc2e",
+      "module": "m58293",
+      "kind": "photo",
+      "width": 475,
+      "height": 333,
+      "variants": [
+        {
+          "width": 475,
+          "height": 333,
+          "file": "CNX_UPhysics_04_05_Cartrrel_replace-475.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The right triangle formed by the vectors V sub C E to the right, V sub E T down, and V sub C T up and right is shown V sub C T is the hypotenuse and makes an angle of theta with V sub C E. The vector equation vector v sub C T equals vector C E plus vector E T is given. A compass is shown indicating north is up, east to the right, south down, and west to the left.",
+      "caption": "Vector diagram of the vector equation v → CT = v → CE + v → ET ."
+    },
+    "CNX_UPhysics_04_05_Cartruck": {
+      "source": "media/CNX_UPhysics_04_05_Cartruck.jpg",
+      "sourceSha256": "01b211912bffeba45938255b404b66281ab16ffe19c577316bf13c09d9120892",
+      "module": "m58293",
+      "kind": "photo",
+      "width": 517,
+      "height": 517,
+      "variants": [
+        {
+          "width": 517,
+          "height": 517,
+          "file": "CNX_UPhysics_04_05_Cartruck-517.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A truck is shown traveling south at a speed V sub T E of 70 km/h toward an intersection. A car is traveling east toward the intersection at a speed V sub C E of 80 km/h",
+      "caption": "A car travels east toward an intersection while a truck travels south toward the same intersection."
+    },
+    "CNX_UPhysics_04_05_Ex12c_img": {
+      "source": "media/CNX_UPhysics_04_05_Ex12c_img.jpg",
+      "sourceSha256": "2b82839bf483b05ad57daf838299ee780bb3093a4a9e070f6c733d2c87a110ed",
+      "module": "m58293",
+      "kind": "photo",
+      "width": 160,
+      "height": 321,
+      "variants": [
+        {
+          "width": 160,
+          "height": 321,
+          "file": "CNX_UPhysics_04_05_Ex12c_img-160.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vectors V sub B W, V sub W S and V sub B S form a right triangle, with V sub B W as the hypotenuse. V sub B S points up. V sub W S points to the right. V sub B W points up and left, at an angle of theta to the vertical. V sub B S is the vector sum of v sub B W and V sub W S.",
+      "caption": ""
+    },
+    "CNX_UPhysics_04_05_Ex12e_img": {
+      "source": "media/CNX_UPhysics_04_05_Ex12e_img.jpg",
+      "sourceSha256": "29643e0a4825737eb75572869c1952d70b61994c7decb0be7039c5890f29b0a8",
+      "module": "m58293",
+      "kind": "photo",
+      "width": 175,
+      "height": 302,
+      "variants": [
+        {
+          "width": 175,
+          "height": 302,
+          "file": "CNX_UPhysics_04_05_Ex12e_img-175.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vectors V sub B W, V sub W S and V sub B S form a right triangle, with V sub B S as the hypotenuse. V sub B W points up. V sub W S points to the right. V sub B S points up and right, at an angle of theta to the vertical. V sub B S is the vector sum of v sub B W and V sub W S.",
+      "caption": ""
+    },
+    "CNX_UPhysics_04_05_Ex16_img": {
+      "source": "media/CNX_UPhysics_04_05_Ex16_img.jpg",
+      "sourceSha256": "2ebd2e4e53716c8a22d67ac7ba0f053631a777807b651cc80a84a25b0e6c2daf",
+      "module": "m58293",
+      "kind": "photo",
+      "width": 269,
+      "height": 181,
+      "variants": [
+        {
+          "width": 269,
+          "height": 181,
+          "file": "CNX_UPhysics_04_05_Ex16_img-269.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Vectors V sub A C, V sub C G and V sub A G form a triangle. V sub A C and V sub C G are at right angles. V sub A G is the vector sum of v sub A C and V sub C G.",
+      "caption": ""
+    },
+    "CNX_UPhysics_04_05_Ex4_img": {
+      "source": "media/CNX_UPhysics_04_05_Ex4_img.jpg",
+      "sourceSha256": "d613f063a90eafce36678e8307accace20ca70fa710327081c1e008394181087",
+      "module": "m58293",
+      "kind": "photo",
+      "width": 460,
+      "height": 294,
+      "variants": [
+        {
+          "width": 460,
+          "height": 294,
+          "file": "CNX_UPhysics_04_05_Ex4_img-460.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a: a hat’s trajectory is straight down. Figure b: a hat’s trajectory is parabolic, curving down and to the left.",
+      "caption": ""
+    },
+    "CNX_UPhysics_04_05_Planhead": {
+      "source": "media/CNX_UPhysics_04_05_Planhead.jpg",
+      "sourceSha256": "62cd33901153829630a25a473bf979843f4517a0201fef407ae96badff9212b2",
+      "module": "m58293",
+      "kind": "photo",
+      "width": 444,
+      "height": 629,
+      "variants": [
+        {
+          "width": 444,
+          "height": 629,
+          "file": "CNX_UPhysics_04_05_Planhead-444.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A compass shows north is up, east to the right, south down, and west to the left. Vectors V sub P G, V sub A G and V sub P A form a triangle. An airplane is shown on vector V sub P G, which points up. V sub P A points up and to the right, at an angle of theta to vector V sub P G. V sub A G points down and left, at an angle of 45 degrees below the horizontal. V sub P G is the vector sum of v sub P A and V sub A G.",
+      "caption": "Vector diagram for showing the vectors v → PA , v → AG , and v → PG ."
+    },
+    "CNX_UPhysics_04_05_Posvect": {
+      "source": "media/CNX_UPhysics_04_05_Posvect.jpg",
+      "sourceSha256": "8fa54b9f014a3f804508386807591cfb10e20a4b7715dffcdabb2eab0b0870c2",
+      "module": "m58293",
+      "kind": "photo",
+      "width": 376,
+      "height": 389,
+      "variants": [
+        {
+          "width": 376,
+          "height": 389,
+          "file": "CNX_UPhysics_04_05_Posvect-376.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An x y z coordinate system is shown and labeled as system S. A second coordinate system, S prime with axes x prime, y prime, z prime, is shifted relative to S. The vector r sub S prime S, shown as a purple arrow, extends from the origin of S to the origin of S prime. Vector r sub P S is a vector from the origin of S to a point P. Vector r sub P S prime is a vector from the origin of S prime to the same point P. The vectors r s prime s, r P S prime, and r P S form a triangle, and r P S is the vector sum of r S prime S and r P S prime.",
+      "caption": "The positions of particle P relative to frames S and S ′ are r → P S and r → P S ′ , respectively."
+    },
+    "CNX_UPhysics_04_05_Train_replaced": {
+      "source": "media/CNX_UPhysics_04_05_Train_replaced.jpg",
+      "sourceSha256": "7123fa7a9778bad16cf005e4352c3cfe85480dfcb50958b8ec1b4c8d0d061b45",
+      "module": "m58293",
+      "kind": "photo",
+      "width": 700,
+      "height": 134,
+      "variants": [
+        {
+          "width": 700,
+          "height": 134,
+          "file": "CNX_UPhysics_04_05_Train_replaced-700.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Velocity vectors of the train with respect to Earth, person with respect to the train, and person with respect to Earth. V sub T E is the velocity vector of the train with respect to Earth. It has value 10 meters per second and is represented as a long green arrow pointing to the right. V sub P T is the velocity vector of the person with respect to the train. It has value -2 meters per second and is represented as a short green arrow pointing to the left. V sub P E is the velocity vector of the person with respect to Earth. It has value 8 meters per second and is represented as a medium length green arrow pointing to the right.",
+      "caption": "Velocity vectors of the train with respect to Earth, person with respect to the train, and person with respect to Earth."
+    },
+    "CNX_UPhysics_04_05_Veladd": {
+      "source": "media/CNX_UPhysics_04_05_Veladd.jpg",
+      "sourceSha256": "b6ae9f2a31d29b95585641974af7bf1970f5219ac20f0cfdfa710b05a34f5d2d",
+      "module": "m58293",
+      "kind": "photo",
+      "width": 142,
+      "height": 56,
+      "variants": [
+        {
+          "width": 142,
+          "height": 56,
+          "file": "CNX_UPhysics_04_05_Veladd-142.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The vector equation vector v sub P E equals vector v sub P T plus vector v sub T E is shown. The subscripts P (in v sub P T) and E (in v sub T E) in the sum are linked. The subscripts T (in v sub P T) and T (in v sub T E) in the sum are linked.",
+      "caption": "When constructing the vector equation, the subscripts for the coupling reference frame appear consecutively on the inside. The subscripts on the left-hand side of the equation are the same as the two outside subscripts on the right-hand side of the equation."
     }
   }
 }

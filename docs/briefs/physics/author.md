@@ -100,7 +100,8 @@ playbooks'. What follows is what they do not print or what goes wrong.
    `<term>` at its defining occurrence. **A factual claim you believe wrong
    is transcribed as printed** and listed under "suspected claim errors" in
    your ledger. A one-word source typo is printed correctly with no inline
-   note, and named in the footer and your ledger.
+   note, and named in the footer and your ledger; one in a stem takes a Source
+   note too (`physics.md`, "Stems, closings, and displays").
 4. **Notation** (`physics.md`, "Decided", 2; `chemistry.md`, "Notation"): a
    quantity in a sentence is prose (`6.0 km`, `−5.0 cm`); a symbol given its
    value there — body, solution, model answer, or stem — is the symbol in
@@ -314,7 +315,7 @@ four problems.
   An angle, a magnitude from components, an arctangent, and a vector's
   components are counted by `physics.md`, "The figures of a measured key",
   (a) to (e), which also gives the form of a one-digit whole-number key and
-  the `accept` of a tie.
+  the `accept` of a tie and of a corrected key.
   **A key that differs from the source's print only in its count of
   figures** is keyed at the data's count, with no Source note; the footer
   carries the one clause that section gives. List every one in your ledger
@@ -429,7 +430,9 @@ four problems.
   `chemistry.md`, "Hints", before you write the first one. A hint points
   only at what is on the page and holds what the learner needs; another
   section's table is named with its section, in words, since a hint holds no
-  link. **A hint shared by several items is read, key covered, against EVERY
+  link. A hint to a text-recall item names the subsection, never "the sentence
+  that follows…" or "reread the sentence" (lint, in part). **A hint shared by
+  several items is read, key covered, against EVERY
   one of them**, and a member of a family whose hint differs is a tell: one
   sentence true of all.
   A hint may name vector addition by its graphical method ("place

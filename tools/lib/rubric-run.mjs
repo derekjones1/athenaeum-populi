@@ -97,6 +97,34 @@ export function readPlain(text) {
   return s.normalize('NFKC');
 }
 
+/** A verb that makes the words before it and after it one statement. */
+const STATES = /(?:^|\s)(?:is|are|was|were|equals?|represents?|gives?|makes?|becomes?)(?=\s|$)/;
+
+/**
+ * A clause cut at the sum it states: "the position measured in S is the
+ * position measured in S′" where the model answer goes on "plus the position
+ * of the origin of S′", or the other half, "plus the position of …". Ticked
+ * alone the first is false and the second says nothing (Physics 1 Section 4.5,
+ * Problem 69 (b) and (c), December 24, 2026). Only the words "plus" and
+ * "minus" after a statement: in a list of things drawn ("a row of five carbon
+ * atoms, plus eight O=O molecules", Chemistry 20.1) each half stands alone.
+ * Returns the word it is cut at, or null.
+ */
+export function cutAtSum(clause, model) {
+  const words = (text) => readPlain(text).toLowerCase().replace(/[^\p{L}\p{N}\p{M}+−.!?]+/gu, ' ').trim();
+  const read = ` ${words(model)} `;
+  const own = words(clause).replace(/[.!?]+$/, '');
+  if (!own) return null;
+  for (let at = read.indexOf(` ${own}`); at !== -1; at = read.indexOf(` ${own}`, at + 1)) {
+    const sentence = read.slice(0, at).split(/[.!?] /).pop();
+    const opens = /^(plus|minus) /.exec(`${own} `)?.[1];
+    if (opens && STATES.test(` ${sentence}`)) return opens;
+    const next = /^ (plus|minus) /.exec(read.slice(at + 1 + own.length))?.[1];
+    if (next && STATES.test(own)) return next;
+  }
+  return null;
+}
+
 /** The words of a text as read: letters, digits and signs, lowercase; k̂, which has no character of its own, keeps its hat. */
 export function readWords(text) {
   return readPlain(text).toLowerCase().match(/(?:k\u0302|[\p{L}\p{N}+−])+/gu) ?? [];

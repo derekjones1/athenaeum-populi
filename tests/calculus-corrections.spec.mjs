@@ -6,7 +6,9 @@ import { gotoBuiltPage } from './helpers.mjs';
 const C = '/math/calculus-volume-';
 
 test('a landing page links every title of its list to the page', async ({ page, request }) => {
-  for (const [path, count] of [[`${C}1/`, 8], [`${C}2/`, 9], [`${C}3/`, 9], [`${C}1/02-limits/`, 5]]) {
+  for (const [path, count] of [[`${C}1/`, 8], [`${C}2/`, 9], [`${C}3/`, 9], [`${C}1/02-limits/`, 5],
+    // The last bullet, "Chapter Review", goes to a page titled "Chapter 2 Review".
+    ['/physical-sciences/physics-1/02-vectors/', 5]]) {
     await gotoBuiltPage(page, path);
     const links = page.locator('.content li > a:has(strong), .content li > strong > a');
     await expect(links, path).toHaveCount(count);

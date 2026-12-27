@@ -79,3 +79,15 @@ test('a bare power of ten displayed in another unit than the closing\'s is still
   assert.equal(showsAskedUnit(asked, shownUnit('$10^{9}\\ \\text{m}$')), true);
   assert.equal(showsAskedUnit(asked, shownUnit('$10^{6}\\ \\text{km}$')), false);
 });
+
+test('the unit of the variable is not the unit asked (Physics 1 §4.2, Problem 29)', () => {
+  const S = String.raw;
+  const head = S`What is the velocity as a function of time? Enter the velocity $\vec{\mathbf{v}}(t)$ as a vector, in m/s`;
+  for (const tail of [
+    S`, with $t$ in seconds and its components as expressions in $t$.`, S`, with its components as expressions in $t$, with $t$ in seconds.`,
+    S`, with its components as expressions in $t$ and with $t$ in seconds.`, S`, with its components as expressions in $t$, where $t$ is measured in seconds.`,
+  ]) assert.equal(askedUnit(head + tail), null, tail);
+  assert.equal(askedUnit(S`Enter the velocity in m/s, with $t$ in seconds.`), 'm/s', 'the answer\'s own unit is read');
+  assert.equal(askedUnit(S`Enter the time $t$ in seconds.`), 's');
+  assert.equal(askedUnit(S`Enter the time at which the object with $m$ = 2 kg stops, in seconds.`), 's');
+});

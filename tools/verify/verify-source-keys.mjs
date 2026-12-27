@@ -124,7 +124,7 @@ import { acceptedKeys, checkAnswer } from '../../assets/js/lib/math/check-answer
 import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
 import {
-  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, letterUnits, listedLetters, sortedLetters, timesAsked, unitOfAsked, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, askedMeasures, closingMeasure, exactValues, letteredAnswer, listedReplies, listedReply, leadingUnit, printsEveryQuestion, timesNamed, answerDimensions, dimensionOf, prefixOf, printsExpression, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked, withoutClosing,
+  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, letterUnits, listedLetters, sortedLetters, timesAsked, unitOfAsked, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, answerDrawings, askedMeasures, atMoment, bracketedVector, closingMeasure, equationsSet, exactValues, extremeClause, trigNames, letteredAnswer, listedReplies, listedReply, leadingUnit, printsEveryQuestion, timesNamed, answerDimensions, dimensionOf, prefixOf, printsExpression, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked, withoutClosing,
 } from '../lib/keyed-units.mjs';
 
 /** A page question must share this much of a source problem's vocabulary to
@@ -3569,6 +3569,139 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     key: '33.4',
     sourcePrint: '−33.3',
     reason: 'the answer to Additional Problem 109(c) prints −33.3 m for a distance; the fall from 75.0 m takes 3.912 s, and 75.0 − 4.90(2.912)² = 33.4 m is what is left for its last second, so the fill-in keys 33.4',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md',
+    exercise: 'fs-id1165167599002(d)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5917,
+    key: '46.7',
+    sourcePrint: '46.8',
+    reason: 'the answer to Check Your Understanding 4.3(d) prints 46.8 m/s, worked from the vertical component already rounded to 44.3 m/s; √(15.0² + 2(9.80)(100.0)) = 46.74 m/s, so the fill-in for the magnitude keys 46.7',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md',
+    exercise: 'fs-id1165166622226(a)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5918,
+    key: '5610',
+    sourcePrint: '5619',
+    reason: 'the answer to Problem 37(a) prints 5619 m, worked from 439 m/s and 12.8 s, both rounded; unrounded, 438.89 × 12.778 = 5608 m, which is 5610 at three significant figures, so the fill-in keys 5610',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md',
+    exercise: 'fs-id1165168033133(b)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5919,
+    key: '44',
+    sourcePrint: '43.2',
+    reason: 'the answer to Problem 45(b) prints 43.2 m, worked from 18 m/s and 2.4 s, both rounded; unrounded, 18.054 × 2.4448 = 44.1 m, so the fill-in keys 44',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md',
+    exercise: 'fs-id1165168033133(e)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5920,
+    key: '17',
+    sourcePrint: '17.6',
+    reason: 'the answer to Problem 45(e) prints y = 17.6 m at 4.0 s, worked from a vertical velocity rounded to 24 m/s; unrounded, 23.959(4.0) − 4.90(4.0)² = 17.4 m, so the fill-in for that time keys 17',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md',
+    exercise: 'fs-id1165168033133(e)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5921,
+    key: '-33',
+    sourcePrint: '−32.4',
+    reason: 'the answer to Problem 45(e) prints y = −32.4 m at 6.0 s, worked from a vertical velocity rounded to 24 m/s; unrounded, 23.959(6.0) − 4.90(6.0)² = −32.6 m, so the fill-in for that time keys −33',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md',
+    exercise: 'fs-id1165166779111(a)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5922,
+    key: '0.43',
+    reason: 'the answer to Problem 51(a) prints two speeds, "y = 2.9 m/s" and "y = 3.3 m/s", and no height; (3.333 sin 60°)²/(2 × 9.80) = 0.425 m, so the fill-in keys 0.43',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md',
+    exercise: 'fs-id1165166779111(b)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5923,
+    key: '64',
+    sourcePrint: '65.5',
+    reason: 'the answer to Problem 51(b) prints 65.5°, worked from 12.0 km/h rounded to 3.3 m/s; unrounded, sin θ = √(2(9.80)(0.46))/3.333 = 0.9008 and θ = 64.3°, so the fill-in keys 64',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md',
+    exercise: 'fs-id1165166481497(a)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5924,
+    key: '15',
+    sourcePrint: '15.6',
+    reason: 'the answer to Problem 59(a) prints 15.6°, worked from a time rounded to 1.1 s; the receiver takes 10.0/9.4 = 1.064 s, so sin θ = 9.80(1.064)/(2 × 20.0) = 0.2606 and θ = 15.1°, and the fill-in keys 15',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/04-uniform-and-nonuniform-circular-motion.md',
+    exercise: 'fs-id1165169065802',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5925,
+    key: '1.133\\times10^{-2}',
+    sourcePrint: '1.135 × 10⁻²',
+    reason: 'the answer to Problem 65 prints 1.135 × 10⁻² m/s², worked from a period rounded to 1.94 × 10⁷ s; with 224.7 days = 1.9414 × 10⁷ s, 4π²(1.082 × 10¹¹)/T² = 1.133 × 10⁻² m/s², so the fill-in keys 1.133 × 10⁻²',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/04-uniform-and-nonuniform-circular-motion.md',
+    exercise: 'fs-id1165168934860',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5926,
+    key: '142',
+    sourcePrint: '144.',
+    reason: 'the answer to Problem 67 prints 144. m/s², worked from a speed rounded to 3.8 m/s; at 6 revolutions per second, 0.100(12π)² = 142.1 m/s², so the fill-in keys 142',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/chapter-review.md',
+    exercise: 'fs-id1165039309472',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5927,
+    key: '-2.1',
+    sourcePrint: '−2.24',
+    reason: 'the answer to Additional Problem 87 prints −2.24 m/s for the x-component of the velocity, worked from an angular speed rounded to 0.89 rad/s; unrounded it is −2.07 m/s, so the fill-in for x keys −2.1',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/chapter-review.md',
+    exercise: 'fs-id1165039309472',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 5927,
+    key: '-4.0',
+    sourcePrint: '−3.87',
+    reason: 'the answer to Additional Problem 87 prints −3.87 m/s for the y-component of the velocity, worked from an angular speed rounded to 0.89 rad/s; unrounded it is −3.97 m/s, so the fill-in for y keys −4.0',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md',
+    exercise: 'fs-id1165167599002(c)',
+    kind: 'solution',
+    erratum: 5930,
+    reason: 'the answer to Check Your Understanding 4.3(c) names the equations for the vertical motion by number, and the last number it gives belongs to the pair for horizontal motion; the model answer names the equations that are meant; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/05-relative-motion-in-one-and-two-dimensions.md',
+    exercise: 'fs-id1165039267950',
+    kind: 'solution',
+    erratum: 5939,
+    reason: 'Conceptual Question 13 asks why the player does not need to watch the ball, and the source\'s answer says only which reference frame he watches; the model answer carries the source\'s words and adds one sentence that gives the reason; a Source note on the page says so',
   },
   // The outside review of the whole book, December 24, 2026.
   {
@@ -7876,10 +8009,21 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
     return null;
   };
 
+  /** The whole of numbered parts ("Δr⃗₁ = …, Δr⃗₂ = …, Δr⃗ = …", 4.1's printed 25), where the closing names none of them. */
+  const bareName = (list) => {
+    const bare = list.filter((entry) => entry.label && list.every((other) => other === entry || (String(other.label ?? '').startsWith(`${entry.label}_`) && /^\d+$/.test(other.label.slice(entry.label.length + 1)))));
+    return bare.length === 1 && !list.some((entry) => namesSymbol(closing, entry.label)) ? bare : null;
+  };
+
   const listed = keyMembers(item.answer);
   const members = listed?.members.map((member) => keyNumeral(member));
   if (listed && members.every(Boolean)) {
-    const all = quantities.filter((entry) => (listed.kind === 'vector'
+    // ("v⃗(0) = 0, v⃗(1.0) = 8.0 î + 6.0 k̂": the zero beside a vector of one
+    // name is the zero vector, 4.1's printed 23(a).)
+    const functions = new Set(quantities.filter((entry) => entry.kind === 'vector' && /\(/.test(entry.label ?? '')).map((entry) => entry.label.split('(')[0]));
+    const zeroes = (entry) => (listed.kind === 'vector' && entry.kind === 'number' && !entry.unit && entry.numeral.mantissa === 0n && /\(/.test(entry.label ?? '') && functions.has(entry.label.split('(')[0])
+      ? { ...entry, kind: 'vector', components: new Map(), basis: [] } : entry);
+    const all = quantities.map(zeroes).filter((entry) => (listed.kind === 'vector'
       ? entry.kind === 'vector' && entry.basis.every((name) => ['i', 'j', 'k'].includes(name))
       : entry.kind === 'point' && entry.members.every((member) => member.numeral)));
     const final = all.some((entry) => !entry.step) ? all.filter((entry) => !entry.step) : all;
@@ -7899,7 +8043,8 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
       const moment = timesNamed(closing);
       const byTime = final.length > 1 && times.length === final.length && moment.length === 1 && times.includes(moment[0]) && !final.some((entry) => namesSymbol(item.question, entry.label))
         ? [final[times.indexOf(moment[0])]] : null;
-      const own = byTime ?? byName(final);
+      const atTime = atMoment(final, quantities, closing);
+      const own = byTime ?? byName(atTime) ?? bareName(atTime);
       const parts = (entry) => (entry.kind === 'point' ? entry.members.map((member) => member.numeral)
         : members.map((_, at) => vectorComponent(entry, at)));
       const alike = (printed, member) => sameNumeral(printed, member) || (footer ? atOtherFigures(printed, member, figures) : figures !== null && sameNumeral(roundedTo(printed, figures), member));
@@ -7957,14 +8102,20 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
     // "How many times higher …?", answered "y′ = −6y": the size of the multiple.
     const multiple = key ? timesAsked(quantities.filter((entry) => !entry.step).at(-1) ?? {}, closing) : null;
     if (multiple) return sameNumeral(multiple, key) ? { status: 'confirmed', exercise } : differs(`${keys}, and ${answers}: ${quantities.at(-1).tex}`);
-    const expressions = quantities.filter((entry) => entry.tex && /[A-Za-z\\\d]/.test(entry.tex) && !/(?<![\\A-Za-z{_])[A-Za-z]{3,}/.test(entry.tex));
+    const expressions = quantities.map((entry) => (entry.tex ? { ...entry, tex: trigNames(entry.tex) } : entry)).filter((entry) => entry.tex && /[A-Za-z\\\d]/.test(entry.tex) && !/(?<![\\A-Za-z{_])[A-Za-z]{3,}/.test(entry.tex));
     if (!expressions.length) return uncompared('it prints no expression the gate can read');
     // A closing that names one symbol holds the item to that symbol's equation.
     const named = expressions.filter((entry) => namesSymbol(closing, entry.label));
     const own = named.length ? named : expressions;
     const options = { mode: item.mode, ...graderOptionsFor(file) };
     // (The unit printed after a function, "−6t m/s", is the closing's, not a factor: 3.2.)
-    const readings = own.map((entry) => ({ entry, verdict: gradedAlike(withoutUnit(entry.tex, asked), item.answer, options) }));
+    // (Unit vectors with functions for coefficients are read as the brackets the key is in: `bracketedVector`.)
+    const read = (tex) => {
+      const verdict = gradedAlike(tex, item.answer, options);
+      const brackets = verdict !== 'equal' && listed?.kind === 'vector' ? bracketedVector(tex, listed.members.length) : null;
+      return brackets ? gradedAlike(brackets, item.answer, options) : verdict;
+    };
+    const readings = own.map((entry) => ({ entry, verdict: read(withoutUnit(entry.tex, asked)) }));
     const equal = readings.filter(({ verdict }) => verdict === 'equal');
     if (equal.length) {
       const labels = [...new Set(own.map((entry) => entry.label))];
@@ -7979,7 +8130,7 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
   }
 
   const { left: narrowed, units: printedUnits } = askedMeasures(quantities, item.question);
-  const left = byMoment(narrowed, item.question, closing);
+  const left = byMoment(atMoment(narrowed, quantities, closing), item.question, closing);
   if (printedUnits) {
     return differs(`${keys} under a closing that asks a value in ${unitPrint(asked)}, and ${answers}, with none in it${printedUnits.length ? ` (it prints ${printedUnits.map(unitPrint).join(', ')})` : ''}`);
   }
@@ -8109,9 +8260,14 @@ function addedKnowns(model, unit) {
 
 /** Whether a text prints every word of another, in its order (`foldedPlain`). */
 function everyWordOf(answer, text) {
-  const said = foldedPlain(texAsText(text)).split(' ');
+  // (A differential is one word or two: the source's "d t", the page's "dt", Check Your Understanding 4.2.)
+  const words = (folded) => folded.replace(/(?<= )d ([tvxy])(?= )/g, 'd$1').split(' ').filter(Boolean);
+  // (`texAsText` drops every command: "\\sin(2\\theta)" is the source's "sin ( 2 θ )", 4.3's printed 59(b).)
+  const LETTERS = { theta: 'θ', phi: 'φ', omega: 'ω', alpha: 'α', lambda: 'λ', pi: 'π', Delta: 'Δ' };
+  const named = String(text).replace(/\\(sin|cos|tan|ln|log)(?![A-Za-z])/g, ' $1 ').replace(/\\(theta|phi|omega|alpha|lambda|pi|Delta)(?![A-Za-z])/g, (match, name) => ` ${LETTERS[name]} `);
+  const said = words(foldedPlain(texAsText(named)));
   let at = 0;
-  return foldedPlain(answer).split(' ').filter(Boolean).every((word) => {
+  return words(foldedPlain(answer)).every((word) => {
     const found = said.indexOf(word, at);
     at = found + 1;
     return found !== -1;
@@ -8688,6 +8844,8 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // One species of several — "[H _2 ] increases, [CO] decreases, …"
     // (13.3's [10], [12], one choice per species per part): the words after
     // the species the closing asks the concentration of.
+    const extreme = extremeClause(unit, askedClosing(item.question), item);
+    if (extreme) said = extreme;
     const stressed = stressClause(unit.answer, item.question);
     if (stressed) said = /^\s*no effect\s*$/i.test(stressed) && item.options.some((option) => foldedPlain(option) === 'no shift') ? 'no shift' : stressed;
     const species = speciesClause(unit.answer, askedClosing(item.question));
@@ -9579,7 +9737,7 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
   // own ("B(OH)₃", "B(CH₃)₃", 18.3's printed 29) is the formula's.
   const labelOnly = unit.partText && /:\s*$/.test(unit.answer) && tightMember(unit.answer.replace(/:\s*$/, '')) === tightMember(unit.partText.replace(/\s+\([^)]*\)/g, ''));
   if ((!unit.answer.trim() || labelOnly) && (unit.answerMedia || []).length) {
-    const missing = unit.answerMedia.filter((file) => !(item.figures || []).includes(file));
+    const missing = answerDrawings(unit).filter((file) => !(item.figures || []).includes(file));
     // Words beside the source's image (a describing sentence, or 10.4's
     // second triple point the image does not circle, erratum 3292) are the
     // page's: `added` lets a `solution` deviation for the exercise count as
@@ -9742,8 +9900,8 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
   // no source solution prints, which read as a model answer that diverges.
   // Held to both halves instead: the part's own image shown (never a
   // sibling's), and the source's words carried whole.
-  if ((unit.answerMedia || []).length && item.type === 'selfcheck') {
-    const missing = unit.answerMedia.filter((file) => !(item.figures || []).includes(file));
+  if (answerDrawings(unit).length && item.type === 'selfcheck') {
+    const missing = answerDrawings(unit).filter((file) => !(item.figures || []).includes(file));
     if (missing.length) return { status: 'key-differs', exercise, detail: `source ${unit.id} answers with a drawing (${missing.join(', ')}) that the selfcheck's model answer does not show` };
     // The part's own formula printed as the drawing's label and then words
     // ("NO₂: [structure] Nitrogen is sp² hybridized. …", 18.7's printed 63)
@@ -9755,6 +9913,25 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       const described = addedSentences(item.model, words, item.question);
       return { status: 'reworded', exercise, coverage: judged.coverage, detail: 'source words carried whole beside the source\'s drawing',
         ...(described.length ? { added: true, describing: described } : {}) };
+    }
+  }
+  // …and in Physics, where the equations are in symbols and not of a
+  // reaction: every one carried and no other, then the page's own words
+  // ("In words, the position measured in S is …", 4.5's printed 69(b)). A
+  // self-check that asks for the drawing alone, beside the fill-in that asks
+  // the rest ("Draw the x- and y-axes and sketch the trajectory …", 4.2's
+  // 27(b)), shows the drawing and prints no equation the source does not;
+  // `judgeSectionPage` wants that fill-in on the page (`besideFillin`).
+  if (judged.status === 'diverges' && item.type === 'selfcheck' && unit.measured !== undefined
+    && !/(?<![\\A-Za-z{])[A-Za-z]{3,}/.test(unit.measured.replace(/\$[^$]*\$/g, ' '))) {
+    const theirs = equationsSet(unit.measured);
+    const ours = equationsSet(item.model);
+    const words = String(item.model ?? '').replace(/\{\{<\s*mediafigure\b[\s\S]*?\{\{<\s*\/mediafigure\s*>\}\}/g, ' ').replace(/\{\{<[^>]*>\}\}/g, ' ');
+    const drawn = answerDrawings(unit).length > 0 && unit.partText && !foldedPlain(item.question).includes(foldedPlain(unit.partText)) && /\b(?:draw|sketch|plot)\b/i.test(item.question);
+    if (theirs.length && ours.every((own) => theirs.includes(own)) && (drawn || theirs.every((own) => ours.includes(own)))) {
+      const sentences = addedSentences(words, unit.answer, item.question);
+      return { status: 'reworded', exercise, coverage: judged.coverage, detail: 'the source\'s equations carried whole', ...(drawn ? { besideFillin: true } : {}),
+        ...(sentences.length ? { added: true, [drawn ? 'describing' : 'addedSentences']: sentences } : {}) };
     }
   }
   // An answer that is only equations (15.2's printed 78(b)–(d), beside a
@@ -10153,6 +10330,12 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
     if (knowns.length) keyedVerdict.addedSentences = [...(keyedVerdict.addedSentences ?? []), `Knowns: ${knowns.join(', ')}`];
     if (keyedVerdict?.besideEquation && !equated.has(keyedVerdict.exercise.id)) {
       keyedVerdict = { status: 'diverges', exercise: keyedVerdict.exercise, detail: `the self-check shows the drawing of ${keyedVerdict.exercise.id} without its equation, and no equation text-in on this page keys that part's equation` };
+    }
+    if (keyedVerdict?.besideFillin && !onPage.some((other) => {
+      const own = other.type === 'fillin' ? judgeKeyedUnit(other, units, { aliases, elements, abbreviations, file: section.localPath }) : null;
+      return own?.exercise.id === keyedVerdict.exercise.id && ['confirmed', 'figures'].includes(own.status);
+    })) {
+      keyedVerdict = { status: 'diverges', exercise: keyedVerdict.exercise, detail: `the self-check shows the drawing of ${keyedVerdict.exercise.id} alone, and no fill-in on this page keys the rest of that part's answer` };
     }
     // A sample that leaves out the expression (`omits`) stands only beside
     // the text-in that keys it; with none on the page, it diverges.

@@ -24,6 +24,7 @@ test('the keystrokes of a key are what a learner presses', () => {
     ['\\sqrt{2}+1', 'sqrt2→+1'],
     ['\\sum_{n=0}^{\\infty}x^{n}', 'sum_n=0→^oo→x^n'],
     ['30^\\circ', '30deg'],
+    ['\\langle 1.7\\times10^{4},1.0\\times10^{4}\\rangle', '<1.7*10^4→,1.0*10^4→>'],
   ]) assert.equal(keystrokesFor(latex), keys, latex);
   assert.equal(keystrokesFor('\\sqrt[4]{\\varepsilon}'), null);
 });

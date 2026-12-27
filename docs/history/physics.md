@@ -1189,3 +1189,151 @@ its own.
 Unchanged: Chapter 4, Motion in Two and Three Dimensions, which closes block
 1, then the footer reading of Chapters 1 to 4 and the block's Knowledge
 Check. Nothing is owed before it.
+
+## Chapter 4, Motion in Two and Three Dimensions (December 24 and 26, 2026)
+
+Five sections and the Chapter Review: 128 exercises on the pages, 115 of them
+graded and solved blind with none in disagreement, and errata 5917 to 6005
+(5963 and 5974 withdrawn and unused, 87 entries). The chapter closes block 1.
+It was authored in the tree beside the Chemistry corrections run, whose commit
+(5f7d40b9) was merged under it before the final checks, so every number below
+is of the two together.
+
+### What was written
+
+- **4.1 Displacement and Velocity Vectors** 15 items, **4.2 Acceleration
+  Vector** 19, **4.3 Projectile Motion** 45, **4.4 Uniform and Nonuniform
+  Circular Motion** 10, **4.5 Relative Motion in One and Two Dimensions** 21,
+  and the **Chapter 4 Review**: 22 key equations and 18 fill-ins from the 12
+  keyed Additional and Challenge Problems.
+- **Eleven keys differ in value from the source's print**, each with a Source
+  note, a deviation line, a decisions entry, and an erratum (5917 to 5927):
+  ten on 4.3 and 4.4 worked by the source from a rounded intermediate result,
+  one whose answer the source does not print at all (the robot's height), and
+  the two components of the Review's Problem 87. Problem 65 of 4.4 gained the
+  Venus data its stem lacks.
+- **The source's own false statements, found by the readers and corrected
+  with a Source note**: a particle that "begins to accelerate" at its turning
+  point under a constant acceleration (4.2); two shots with the same range "as
+  long as the angles were less than 90°" (4.3); the tangential acceleration
+  written as the magnitude of the whole acceleration, a total worked from a
+  rounded 3.1, a proton's position from a rounded period, a figure whose last
+  dot is not at the position it prints, and 0.233 m/s² for a geosynchronous
+  satellite, which is 0.224 (4.4); a falling ball drawn with a velocity at the
+  instant of its release (4.1). Thirty Source notes in the body in all.
+
+### What the readings found
+
+Every checker matched every graded key blind from a masked page (15, 17, 40,
+10, 16, and 18). The claim pass had 35 findings on the sections (3 heavy, 11
+medium, 21 light) and none that made a key wrong; the consistency reading 25;
+the rendered-page readings two wrong verdicts of the grader and a dozen rows
+a phone cut so that the part in view read as complete. The fix check proposed
+four changes of text. The blind solve flagged 35 answers, each a second
+writing or a figure count of the same value, and each is adjudicated.
+
+### What the parent got wrong, and what it cost
+
+- **"Report only" for a worked example** (decision 7) contradicted the
+  author's brief. Section 4.4 followed it and was redone in the second round;
+  the other four authors had followed the brief.
+- **`last-digit:1` on a corrected key** (decision 6) also passes the
+  neighbour on the far side, and on Problem 59 (a) that neighbour, 14°, is a
+  wrong method's answer. The form is now `last-digit:0` with the source's
+  rounded print in `accept` (amendment 4), and that is the book's rule.
+- **Three closings the decisions dictated were refused by a lint** after the
+  authors had used them, and a link the parent ruled onto "the opening
+  picture" failed a lint that knew "figure", "photograph", and "image".
+- **Four amendments left the forms they replaced unstruck** in the run facts;
+  the consistency reader found them.
+- **A break the parent ruled into a model answer's equation** (4.5, Problem
+  69 (b)) made the keys gate read the answer as no longer the source's, and a
+  Source note ruled into a sketch's reveal (4.2) did the same; both came out.
+- The landing's alt gave nine jets smoke trails; five have them.
+
+### The gates, lints, and grader
+
+Three rounds, the third by a fresh agent.
+
+- **Grader**: a wrong vector against a zero-vector key is `incorrect`, and
+  `0 m/s` is `unit`; a vector typed with its unit inside it, the source's own
+  writing, is `unit`; a component typed with its unit vector is `unit`, with
+  a sentence that asks for the number alone; a factor that follows a bare
+  Greek letter after a cosine is a factor (`\cos\lambda R_E`). Old against
+  new: 61 verdicts moved of 8,444 responses in the second round and 9 of
+  59,058 in the third, none of a wrong answer to `correct`. A trailing zero
+  component was measured and left: the dimension is part of the answer.
+- **Lints, on**: a rubric clause that is half of "A is B plus C" (every book:
+  one true hit, Microbiology 16.1, joined); an item under a stem figure that
+  does not name it, and a hint that says "Reread the sentence" (Physics: one
+  hit, a hint of Section 1.5 printed twice, reworded and its two ledger
+  records carried); "picture" for an opening figure.
+- **Tools**: `verify-section` names the two source gates it did not run; a
+  Key Equations correction and a section table's corrected cell each have a
+  register that asks for the Source note; the coverage gate takes two
+  corrected components of one vector; `solve:emit` no longer binds an item to
+  the nearest figure because its stem says "on the table surface" (one item
+  of 26,769 re-hashed); `type-keys.mjs` leaves a one-digit exponent before a
+  comma.
+- **Layouts**: the landing's "Chapter Review" bullet links to the page
+  (Chapters 1 to 4); a μ before a unit in a formula is not a first use of the
+  letter (four boxes change: gone from Physics 4.1 and Chemistry 3.4, new on
+  Physics Appendix A and Chemistry 7.6).
+- **Known hole, not closed**: a `key` deviation line is tied to its exercise
+  and key, not to the quantity its closing asks, so the Review's Problem 87
+  with its two keys exchanged would pass the keys gate. The checker and the
+  blind solve are what catch it.
+
+### Verified at close-out
+
+On the combined tree: `npm test` green (17,499 tests, 17,496 pass, none fail,
+3 todo); `verify:replay` ✓; `source:verify` ✓; the source gates ✓ (10,187
+keys confirmed, 6,646 of 6,646 source exercises, the tables' 5,122 cells);
+the ledger ✓ (25,921 exercises, each with a record); the build and
+`check:build` ✓ (9,137 files); the whole browser suite ✓ (371 passed, 2
+skipped); the chapter's keys typed into the real fields, 115 items and none
+not graded correct, the nine variant verdicts each the playbook's, and
+`type-keys.mjs` 95 of 95. All seven pages render with no KaTeX or page error
+and nothing past the edge at 390 px.
+
+### What it cost (subagent tokens, thousands, as each agent last reported)
+
+The run facts' Clerk 111; the values reading 96; authors 362, 348, 362, 305,
+and 328, and the Review's 263, each with its rulings rounds resumed in the
+same agent; checkers 304, 276, 334, 265, 281, and 272; rendered-page readers
+316, 279, and 285; the claim pass 275; the consistency reading 320; the
+Review's reader 245; the fix check 348; gate rounds 345, 322, and 315; the
+blind solver 155; the errata Clerk 319 and its verifier 345; the pins Clerk
+104; the lessons 227. A weekly usage limit stopped three agents at close-out
+on December 24; each resumed from its transcript after the reset on December
+26.
+
+### The rules
+
+In `physics.md`: the corrected-key form; rule (e)'s exception; a worked
+example carries its digits in every section; a drawing that prints a result
+is measured against it; a table of typical values is computed row by row; a
+display on a phone; a Source note inside a reveal; an item whose stem names
+no angle; the `path` row and the rows completed; the two lints. In `run.md`:
+the closings linted and the far side of an allowance probed before the wave,
+an amendment striking what it replaces, the source gates after every rulings
+round, and every display measured at 390 px after the second round. `math.md`
+has the second reading of a bare trig argument, `architecture.md` the unit's
+μ.
+
+### For Derek
+
+Three questions, each in `physics.md`, "Open, for Derek", with its
+recommendation: the corrected keys of other chapters and of Chemistry that
+still use `last-digit:1` (the five Physics keys at the footer reading,
+Chemistry's at its next re-review); a wrong method's answer that rounds to
+the key at fewer figures and is told it agrees as far as it goes (leave the
+grader: 141 items and a written Chemistry ruling); Problem 69 (b) of 4.5,
+whose unit is out of view on a phone until the row is scrolled (leave it).
+
+### The next run
+
+Block 1 is closed. Next, in this order: the footer reading of Chapters 1 to 4
+(`docs/re-review/brief-footer-keys-reader.md`, one reader per chapter, with
+the five keys above), then the block's Knowledge Check, whose kit is not
+written for this book (`physics.md`, "Owed, and when").

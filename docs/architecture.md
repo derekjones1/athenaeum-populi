@@ -111,7 +111,8 @@ the production architecture.
   reaction). `layouts/_partials/utils/symbol-first.html` decides the page
   (the title and the rendered text count; an attribute, and so a key, does
   not, nor does the attribution footer; ε and ϵ are one letter, a capital
-  is its own; the cover introduces nothing) and
+  is its own; a μ standing before an upright unit in a formula is the micro
+  prefix, not a first use of the letter; the cover introduces nothing) and
   `_partials/symbol-intro.html` prints the box, called by the two `docs`
   layouts just above the content — their second change from the theme's
   templates. No page of `content/` is edited and no exercise's hash moves.

@@ -160,7 +160,7 @@ class FillInElement extends HTMLElement {
     // URL is a build-time constant, so esbuild leaves this as a real import().
     try {
       const engine = await import(engineUrl);
-      const { mathlive, checkAnswer, ce, describeAnswerForm, describeFormFeedback, describeIncorrectFeedback } = engine;
+      const { mathlive, checkAnswer, ce, describeAnswerForm, describeFormFeedback, describeIncorrectFeedback, describeUnitFeedback } = engine;
       // The form requirement is phrased next to the predicates that enforce
       // it, so the feedback and the rule can never drift apart.
       if (this.answerForm) this._formMessage = describeAnswerForm(this.answerForm);
@@ -170,6 +170,8 @@ class FillInElement extends HTMLElement {
       // An 'incorrect' verdict the grader can say something about: a measured
       // quantity a unit or two outside its allowance.
       this._describeMiss = describeIncorrectFeedback;
+      // A 'unit' verdict on one component typed with its unit vector.
+      this._describeUnit = describeUnitFeedback;
       // No sound assets are shipped — silence the virtual keyboard.
       mathlive.MathfieldElement.soundsDirectory = null;
       // Field and grader share ONE Compute Engine so they can never disagree
@@ -271,6 +273,7 @@ class FillInElement extends HTMLElement {
         ? this._describeForm(latex, this.answerForm, this.answer, options) || this._formMessage
         : this._formMessage,
       status === 'incorrect' && this._describeMiss ? this._describeMiss(latex, this.answerForm, this.answer, { tableExample: this.dataset.tableExample || '', question: this.dataset.question || '', hint: this.hintHTML || '' }) : '',
+      status === 'unit' && this._describeUnit ? this._describeUnit(latex, this.answer, options) : '',
     );
   }
 
@@ -349,7 +352,7 @@ class FillInElement extends HTMLElement {
     requestAnimationFrame(apply);
   }
 
-  _setStatus(status, formMessage, missMessage = '') {
+  _setStatus(status, formMessage, missMessage = '', unitMessage = '') {
     this.status = status;
     if (status === 'correct') {
       this.done = true;
@@ -365,7 +368,7 @@ class FillInElement extends HTMLElement {
       restoreFocus(this.feedback);
       this.button.disabled = true;
     } else {
-      this.feedback.textContent = (status === 'form' && formMessage) || (status === 'incorrect' && missMessage) || MESSAGES[status] || '';
+      this.feedback.textContent = (status === 'form' && formMessage) || (status === 'incorrect' && missMessage) || (status === 'unit' && unitMessage) || MESSAGES[status] || '';
     }
     this.feedback.style.color = COLOR[status] || 'inherit';
     this._showTypingHelp();

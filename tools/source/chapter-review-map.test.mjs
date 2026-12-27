@@ -17,7 +17,7 @@ import {
 } from '../lib/openstax-source.mjs';
 import { displayedWhereSmall, draftKeyEquations, keyEquationTex } from './appendix-draft.mjs';
 import { italicDescriptiveSubscripts } from '../lint/chemistry-readings.mjs';
-import { compareKeyEquations } from '../verify/verify-source-tables.mjs';
+import { KEY_EQUATION_NOTES, compareKeyEquations } from '../verify/verify-source-tables.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const BUNDLE = 'university-physics-bundle';
@@ -218,4 +218,21 @@ test('a fraction that holds an accent, and a sum on a line of a stack, are draft
   const page = draftKeyEquations(xml);
   assert.equal(compareKeyEquations(xml, page.replace('\\sum_{k=1}', '\\sum_{k=2}')).errors.length, 1);
   assert.match(page, /\$\\displaystyle\\hat\{\\mathbf\{V\}\} = \\frac/);
+});
+
+test('Chapter 4: the limit of the instantaneous acceleration is drafted as Δt → 0 with its Source note, and held to both (erratum 5940)', pinned, () => {
+  const xml = readFileSync(path.join(checkout, 'modules/m58293/index.cnxml'), 'utf8');
+  const notes = KEY_EQUATION_NOTES[`${BUNDLE}:m58293`];
+  const warnings = [];
+  const page = draftKeyEquations(xml, { warn: (message) => warnings.push(message), notes });
+  assert.deepEqual(warnings, []);
+  assert.equal(page.match(/\\lim_\{\\Delta t\\to0\}/g).length, 2, 'the velocity row as the source has it, and the acceleration row');
+  assert.doesNotMatch(page, /\\lim_\{t\\to0\}/);
+  const errorsOf = (text) => compareKeyEquations(xml, text, notes).errors;
+  assert.deepEqual(errorsOf(page), []);
+  assert.match(errorsOf(page.replace(/\*Source note:\*[^\n]*/, '')).join(), /erratum 5940.*no Source note under the table/);
+  assert.match(errorsOf(draftKeyEquations(xml)).join(), /stale deviation/, 'the source\'s own limit leaves the entry unused');
+  assert.equal(compareKeyEquations(xml, page).errors.length, 1, 'without the entry');
+  assert.equal(draftKeyEquations(xml, { warn: (message) => warnings.push(message), notes: { typeset: [['Range', '\\lim', 'x']] } }).includes('Source note'), false);
+  assert.match(warnings.join(), /has nothing to correct/);
 });

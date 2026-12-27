@@ -123,7 +123,7 @@ import { nuclearEquations } from '../../assets/js/lib/text/check-nuclear.mjs';
 import { mathSpans, shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
-  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, alternativeVectors, askedMeasures, closingMeasure, componentAsked, measuredQuantities, namesSymbol, owedMeasures, sameMeasure, exactCoordinate, letterUnits, listedReplies, listedReplyAt, prefixOf, timesAsked, unitOfAsked, symbolName, partBySigns, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, answerDimensions, dimensionOf, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, sharedEnding, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unletteredFirstPart, unlinked,
+  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, alignmentsApart, alternativeVectors, askedMeasures, atMoment, closingMeasure, componentAsked, measuredQuantities, namesSymbol, owedMeasures, sameMeasure, exactCoordinate, letterUnits, listedReplies, listedReplyAt, prefixOf, timesAsked, unitOfAsked, symbolName, partBySigns, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, answerDimensions, dimensionOf, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, sharedEnding, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unletteredFirstPart, unlinked,
 } from '../lib/keyed-units.mjs';
 import { ASKS_YES_NO, DISCLOSED_DEVIATIONS, JUDGED_VERBS, MATCH_FLOOR, REAGENT_ADDED, answerEquations, judgedVerdict, askedClosing, askedQuestionOf, atOtherFigures, declaredFigures, ionsNamedInWords, keyMembers, keyNumeral, lawsForReaction, questionReplies, sameNumeral, sourceMassActions, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
 
@@ -494,7 +494,144 @@ export const WORKING_VALUES = Object.freeze([
     module: 'm58287', exercise: 'fs-id1168055190126', part: 'c', printed: 'x = 1.16 m',
     reason: 'Challenge Problem (c) asks the time at which the position is a maximum; the source compares the positions at its two times to choose one, and part (e) asks for the maximum position',
   },
+  {
+    module: 'm58289', exercise: 'fs-id1165038192575', part: 'b', printed: 'v_avg = ⟨i: 84⟩ m/s',
+    reason: 'Check Your Understanding 4.1(b) asks whether the average velocity equals the instantaneous one; the source works the average out to compare them, and the item asks the comparison',
+  },
+  {
+    module: 'm58289', exercise: 'fs-id1165038192575', part: 'b', printed: 'v(3.0s) = ⟨i: 81.0⟩ m/s',
+    reason: 'Check Your Understanding 4.1(b) prints part (a)’s velocity again to compare with it, and part (a)’s item asks it',
+  },
+  {
+    module: 'm58290', exercise: 'fs-id1165038303902', part: 'd', printed: 'v(1.0s) = ⟨i: 6.0, j: −21.0, k: 10.0⟩ m/s',
+    reason: 'printed 4.29(d) asks the speeds; the source prints the velocity at each time first',
+  },
+  {
+    module: 'm58290', exercise: 'fs-id1165038303902', part: 'd', printed: 'v(3.0s) = ⟨i: 18.0, j: −189.0, k: 0.37⟩ m/s',
+    reason: 'printed 4.29(d) asks the speeds; the source prints the velocity at each time first',
+  },
+  {
+    module: 'm58291', exercise: 'fs-id1165166622226', part: 'a', printed: 't = 12.8 s',
+    reason: 'printed 4.37(a) asks the horizontal distance; the time of flight, printed 4.36’s, is worked out on the way there',
+  },
+  {
+    module: 'm58291', exercise: 'fs-id1165166622226', part: 'b', printed: 'v_y = 125.0 m/s',
+    reason: 'printed 4.37(b) asks the size of the velocity at impact; the source finds its components first',
+  },
+  {
+    module: 'm58291', exercise: 'fs-id1165166622226', part: 'b', printed: 'v_x = 439.0 m/s',
+    reason: 'printed 4.37(b) asks the size of the velocity at impact; the source finds its components first',
+  },
+  {
+    module: 'm58291', exercise: 'fs-id1165166625989', part: null, printed: 't = 4.3 s',
+    reason: 'printed 4.41 asks where the ball lands; the time it falls is worked out on the way there',
+  },
+  {
+    module: 'm58291', exercise: 'fs-id1165166481497', part: 'a', printed: '1.1 s',
+    reason: 'printed 4.59(a) asks the launch angle; the time the receiver takes is worked out on the way there',
+  },
+  {
+    module: 'm58291', exercise: 'fs-id1165166481497', part: 'a', printed: '10 m',
+    reason: 'printed 4.59(a) asks the launch angle; 10 m is what the receiver still has to run, 20.0 m less the 10 m the stem gives',
+  },
+  {
+    module: 'm58292', exercise: 'fs-id1165169065802', part: null, printed: 'T = 1.94 × 10^{7} s',
+    reason: 'printed 4.65 asks the centripetal acceleration; the source turns the period into seconds first',
+  },
+  {
+    module: 'm58292', exercise: 'fs-id1165169065802', part: null, printed: 'v = 3.5 × 10^{4} m/s',
+    reason: 'printed 4.65 asks the centripetal acceleration; the source finds the orbital speed first',
+  },
+  {
+    module: 'm58293', exercise: 'fs-id1165039265574', part: 'b', printed: 'v_SG = −13.0 m/s',
+    reason: 'printed 4.73(b) asks how long the return takes; the source finds the bird’s velocity over the ground first',
+  },
+  {
+    module: 'm58293', exercise: 'fs-id1165039340114', part: 'a', printed: 'v_BS = 11 km/h',
+    reason: 'printed 4.75(a) asks the time; the source finds the boat’s velocity relative to the shore first',
+  },
+  {
+    module: 'm58293', exercise: 'fs-id1165039340114', part: 'b', printed: 'v_BS = −5 km/h',
+    reason: 'printed 4.75(b) asks the time; the source finds the boat’s velocity relative to the shore first',
+  },
+  {
+    module: 'm58293', exercise: 'fs-id1165039340114', part: 'e', printed: 'v_BS = 8.54 km/h',
+    reason: 'printed 4.75(e) asks the time and the distance downstream; the source prints the boat’s speed relative to the shore and does not use it',
+  },
+  {
+    module: 'm58293', exercise: 'fs-id1165039323750', part: null, printed: '25.0 m/s',
+    reason: 'printed 4.81 asks accelerations; the source turns the stem’s three speeds into meters per second first',
+  },
+  {
+    module: 'm58293', exercise: 'fs-id1165039323750', part: null, printed: '2.5 m/s',
+    reason: 'printed 4.81 asks accelerations; the source turns the stem’s three speeds into meters per second first',
+  },
+  {
+    module: 'm58293', exercise: 'fs-id1165039323750', part: null, printed: '16.7 m/s',
+    reason: 'printed 4.81 asks accelerations; the source turns the stem’s three speeds into meters per second first',
+  },
+  {
+    module: 'm58293', exercise: 'fs-id1165039309472', part: null, printed: '\\omega^2\\omega = 0.89 rad/s',
+    reason: 'printed 4.87 asks the velocity; the source finds the angular speed first, and prints it straight after “5.0 m ω²”, so the gate reads the two symbols as one',
+  },
+  {
+    module: 'm58293', exercise: 'fs-id1165039244714', part: null, printed: 'v = 3072.5 m/s',
+    reason: 'printed 4.97 asks the acceleration; the source finds the satellite’s speed first',
+  },
+  {
+    module: 'm58293', exercise: 'fs-id1165039247940', part: 'a', printed: 'v_0x^2 = 30.0 m/s',
+    reason: 'printed 4.99(a) asks the initial speed; the source finds its horizontal component first (its label is the square the working ends on)',
+  },
+  {
+    module: 'm58293', exercise: 'fs-id1165039247940', part: 'a', printed: 'v_0y = 25.2 m/s',
+    reason: 'printed 4.99(a) asks the initial speed; the source finds its vertical component first',
+  },
 ]);
+
+/**
+ * Drawings of a Physics answer that no item shows: a vector diagram the source
+ * sets beside the working of an exercise whose stem asks for no drawing and
+ * whose answer its fill-ins carry (Physics 1, Chapter 4, the parent's decision
+ * 8 of December 24, 2026). The page's footer says once that they are not
+ * shown. Never a place for a drawing the stem asks for ("sketch the
+ * trajectory"): that takes a self-check that shows it.
+ *
+ *   exercise  the CNXML id
+ *   media     the image's file name without its extension, as the source has it
+ *   reason    why no item shows it
+ *
+ * An entry is a reviewed decision and is checked on its page
+ * (`staleDrawings`): it fails when that answer prints no such image, when the
+ * page shows it, and when the page nowhere says "not shown".
+ */
+export const DRAWINGS_NOT_SHOWN = Object.freeze([
+  {
+    module: 'm58293', exercise: 'fs-id1165039273506', media: 'CNX_UPhysics_04_05_Boatriv_img',
+    reason: 'Check Your Understanding 4.6 asks the boat’s velocity with respect to Earth and no drawing; two fill-ins carry its speed and its direction',
+  },
+  {
+    module: 'm58293', exercise: 'fs-id1165039340114', media: 'CNX_UPhysics_04_05_Ex12c_img',
+    reason: 'printed 4.75(c) asks a direction and no drawing; a fill-in carries it',
+  },
+  {
+    module: 'm58293', exercise: 'fs-id1165039340114', media: 'CNX_UPhysics_04_05_Ex12e_img',
+    reason: 'printed 4.75(e) asks a time and a distance and no drawing; two fill-ins carry them',
+  },
+  {
+    module: 'm58293', exercise: 'fs-id1165039333594', media: 'CNX_UPhysics_04_05_Ex16_img',
+    reason: 'printed 4.77 asks the speed and the direction of the wind and no drawing; two fill-ins carry them',
+  },
+]);
+
+/** What is wrong with a module's `DRAWINGS_NOT_SHOWN` entries on its page (`markdown`). */
+export function staleDrawings(section, source, markdown, unshown = DRAWINGS_NOT_SHOWN) {
+  return unshown.filter((entry) => entry.module === section.moduleId && source.exercises.some((exercise) => exercise.id === entry.exercise)).flatMap((entry) => {
+    const printed = [...source.answerMedia].some(([unit, files]) => unit.replace(/\([a-z]\)$/, '') === entry.exercise && files.includes(entry.media));
+    if (!printed) return [`DRAWINGS_NOT_SHOWN files ${entry.media} for ${entry.exercise}, whose answer prints no such image — drop the stale entry`];
+    if (markdown.includes(entry.media)) return [`DRAWINGS_NOT_SHOWN files ${entry.media} as a drawing the page does not show, and the page shows it — drop the entry`];
+    return /\bnot shown\b/.test(markdown) ? [] : [`DRAWINGS_NOT_SHOWN files ${entry.media} for ${entry.exercise}, and the page does not say that the drawing is not shown — name it in the footer`];
+  });
+}
 
 /** The id of the unit a `WORKING_VALUES` entry is of. */
 const workingUnit = ({ exercise, part }) => (part ? `${exercise}(${part})` : exercise);
@@ -944,7 +1081,7 @@ function unitsOf(exercise, orientation = 0) {
  * callout or its selfcheck with the note's own question, so it is judged
  * outside the assignment.
  */
-export function coverage(markdown, source, { listed = [], keyedOnly = false, corrected = [], working = WORKING_VALUES } = {}) {
+export function coverage(markdown, source, { listed = [], keyedOnly = false, corrected = [], working = WORKING_VALUES, unshown = DRAWINGS_NOT_SHOWN } = {}) {
   const { items, callouts } = pageTexts(markdown);
   const units = [];
   for (const exercise of source.exercises) {
@@ -1141,6 +1278,15 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
         const at = spare.findIndex((item) => namesSymbol(askedClosing(item.question), entry.label) && mayCarry(item, entry));
         return at !== -1 && spare.splice(at, 1).length > 0;
       });
+      // (…or by the time it names: "the vertical position at $t$ = 4.0 s", 4.3's printed 45(e), two of whose six are corrected.)
+      for (const entry of owed.filter((other) => other.kind === 'number' && !named.includes(other))) {
+        const at = spare.findIndex((item) => {
+          const all = measuredQuantities(measured);
+          const own = atMoment(askedMeasures(all, item.question).left, all, askedClosing(item.question));
+          return own.length === 1 && measurePrint(own[0]) === measurePrint(entry);
+        });
+        if (at !== -1) { spare.splice(at, 1); named.push(entry); }
+      }
       const rest = owed.filter((entry) => !named.includes(entry));
       const left = rest.length === 1 && spare.some((item) => mayCarry(item, rest[0])) ? [] : rest;
       return left.map((entry) => ({ printed: measurePrint(entry), either: either.length > 0 }));
@@ -1224,7 +1370,8 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
     const fillin = (item) => item.type === 'fillin';
     const yesNo = (item) => item.type === 'multiplechoice' && item.options.length === 2 && item.options.every((option) => ['yes', 'no'].includes(plain(option)));
     const lacking = [];
-    const drawings = source.answerMedia?.get(unit.id) ?? [];
+    // (Not one the page's footer says it does not show: `DRAWINGS_NOT_SHOWN`.)
+    const drawings = (source.answerMedia?.get(unit.id) ?? []).filter((media) => !unshown.some((entry) => entry.exercise === unit.group && entry.media === media));
     // …and a dimension with its unit ("[ v 0 ] = LT −1 and units are meters
     // per second (m/s)", Physics 1's printed 81, the `dimension-and-unit`
     // row): the two items restate one part, and either alone rendered it.
@@ -1536,7 +1683,8 @@ function carriesMeasure(entry, measured, item) {
     // A function or a formula: the fill-in keyed with letters whose closing
     // names it, or names none; a self-check that prints it. Whether the key
     // is right is the keys gate's to say.
-    if (item.type === 'selfcheck') return namesSymbol(item.model, entry.label) || symbolName(item.model).includes(symbolName(entry.tex));
+    // (An equation of a set of aligned ones stands after its line break: 4.5's printed 69(b).)
+    if (item.type === 'selfcheck') return namesSymbol(alignmentsApart(item.model), entry.label) || symbolName(alignmentsApart(item.model)).includes(symbolName(entry.tex));
     if (item.type === 'fillin' && keyNumeral(item.answer) && timesAsked(entry, askedClosing(item.question))) return true;
     if (item.type !== 'fillin' || keyNumeral(item.answer)) return false;
     const closing = askedClosing(item.question);
@@ -1603,7 +1751,7 @@ function carriedMeasures(owed, measured, own, either, filed) {
   const carried = new Set(owed.filter((entry) => own.some((item) => item.type !== 'fillin' && carriesMeasure(entry, measured, item))));
   const held = new Map();
   for (const entry of owed) {
-    const components = componentItems(entry, own, filed);
+    const components = componentItems(entry, own, filed, owed.filter((other) => other.kind === 'vector').length === 1);
     if (!components) continue;
     carried.add(entry);
     for (const item of components) held.set(item, entry);
@@ -1632,13 +1780,13 @@ function acceptsAlternative(entry, either, measured, item) {
     && acceptedKeys(item.accept).some((member) => carriesMeasure(entry, measured, { ...item, answer: member }));
 }
 
-/** The fill-ins that carry a vector one component each, every closing naming the one it asks, or null; a filed correction (`filed`) carries its component whatever its key. */
-function componentItems(entry, items, filed = []) {
+/** The fill-ins that carry a vector one component each, every closing naming the one it asks, or null; a filed correction (`filed`) carries its component whatever its key, where its closing names the vector or the answer gives one vector alone (`lone`; Physics 1's printed Review 87, both components corrected). */
+function componentItems(entry, items, filed = [], lone = false) {
   if (entry.kind !== 'vector') return null;
   const found = [...entry.components].map(([axis, numeral]) => items.find((item) => {
     if (item.type !== 'fillin' || componentAsked(askedClosing(item.question)) !== { i: 'x', j: 'y', k: 'z' }[axis]) return false;
     const key = keyNumeral(item.answer);
-    return Boolean(key) && (keysNumeral(numeral, key, item) || (filed.includes(item) && namesSymbol(askedClosing(item.question), entry.label)));
+    return Boolean(key) && (keysNumeral(numeral, key, item) || (filed.includes(item) && (lone || namesSymbol(askedClosing(item.question), entry.label))));
   }));
   return found.every(Boolean) ? found : null;
 }
@@ -1707,7 +1855,7 @@ export function cancelShortfall(xml, markdown, playbook = 'docs/subjects/chemist
  * Judge one mapped page (`markdown`), a section's or a Chapter Review,
  * against its module (`moduleXml`): the rows and failures `checkCoverage` adds for it.
  */
-export function checkCoveragePage(section, markdown, moduleXml, { deviations = DISCLOSED_DEVIATIONS, working = WORKING_VALUES } = {}) {
+export function checkCoveragePage(section, markdown, moduleXml, { deviations = DISCLOSED_DEVIATIONS, working = WORKING_VALUES, unshown = DRAWINGS_NOT_SHOWN } = {}) {
   const results = [];
   const failures = [];
   const scope = pageScope(section);
@@ -1726,7 +1874,8 @@ export function checkCoveragePage(section, markdown, moduleXml, { deviations = D
   }
   const listed = LISTED_EXERCISES.filter((entry) => entry.page === section.localPath);
   const corrected = profile ? deviations.filter((entry) => entry.page === section.localPath) : [];
-  const verdicts = coverage(markdown, source, { listed, keyedOnly: KEYED_ONLY_BOOKS.includes(section.book), corrected, working });
+  const verdicts = coverage(markdown, source, { listed, keyedOnly: KEYED_ONLY_BOOKS.includes(section.book), corrected, working, unshown });
+  failures.push(...staleDrawings(section, source, markdown, unshown).map((detail) => ({ page: section.localPath, detail })));
   failures.push(...staleWorking(section, source, moduleXml, working).map((detail) => ({ page: section.localPath, detail })));
   for (const verdict of verdicts) {
     const row = { page: section.localPath, section: section.sourceSection, module: section.moduleId, ...verdict };

@@ -25251,6 +25251,494 @@
       "status": "correct-local-source-defect",
       "errataEntry": 5580,
       "rationale": "The display of part (d) of the motorboat example carries leftover letters and the unit m/s^s. The display is set as its working reads, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58291",
+      "sourceElementIds": [
+        "fs-id1165167599002",
+        "fs-id1165167690300"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5917,
+      "rationale": "The speed at impact is 46.7 m/s, printed 46.8 from a rounded component. The fill-in keys 46.7 (accept 46.8), with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58291",
+      "sourceElementIds": [
+        "fs-id1165166622226",
+        "fs-id1165167777766"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5918,
+      "rationale": "The distance is 5610 m, printed 5619 from rounded values. The fill-in keys 5610 (accept 5620), with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58291",
+      "sourceElementIds": [
+        "fs-id1165168033133",
+        "fs-id1165167746380"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5919,
+      "rationale": "The horizontal distance is 44 m, printed 43.2 from rounded values. The fill-in keys 44 (accept 43), with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58291",
+      "sourceElementIds": [
+        "fs-id1165168033133",
+        "fs-id1165167746380"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5920,
+      "rationale": "The height at 4.0 s is 17 m, printed 17.6 from a rounded velocity. The fill-in keys 17 (accept 18), with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58291",
+      "sourceElementIds": [
+        "fs-id1165168033133",
+        "fs-id1165167746380"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5921,
+      "rationale": "The height at 6.0 s is −33 m, printed −32.4 from a rounded velocity. The fill-in keys −33 (accept −32), with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58291",
+      "sourceElementIds": [
+        "fs-id1165166779111",
+        "fs-id1165167842256"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5922,
+      "rationale": "The printed answer gives two speeds and no height; the data give 0.43 m. The fill-in keys 0.43, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58291",
+      "sourceElementIds": [
+        "fs-id1165166779111",
+        "fs-id1165167842256"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5923,
+      "rationale": "The launch angle is 64°, printed 65.5 from a rounded speed. The fill-in keys 64, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58291",
+      "sourceElementIds": [
+        "fs-id1165166481497",
+        "fs-id1165166777491"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5924,
+      "rationale": "The launch angle is 15°, printed 15.6 from a rounded time. The fill-in keys 15 (accept 16), with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/04-uniform-and-nonuniform-circular-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58292",
+      "sourceElementIds": [
+        "fs-id1165169065802",
+        "fs-id1165169065813"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5925,
+      "rationale": "The acceleration of Venus is 1.133 × 10⁻² m/s², printed 1.135 from a rounded period. The fill-in keys 1.133 × 10⁻², with the data added to the stem, a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/04-uniform-and-nonuniform-circular-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58292",
+      "sourceElementIds": [
+        "fs-id1165168934860",
+        "fs-id1165168934873"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5926,
+      "rationale": "The acceleration is 142 m/s², printed 144 from a rounded speed. The fill-in keys 142, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58293",
+      "sourceElementIds": [
+        "fs-id1165039309472",
+        "fs-id1165039309522"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5927,
+      "rationale": "The velocity is (−2.1, −4.0) m/s, printed (−2.24, −3.87) from a rounded angular speed. The fill-ins key −2.1 and −4.0, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/01-displacement-and-velocity-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58289",
+      "sourceElementIds": [
+        "fs-id1165038186987",
+        "fs-id1165038186999"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5928,
+      "rationale": "The reason given is wrong: the velocity is tangent to the trajectory, not to the graph of position. A note inside the model answer says so. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/02-acceleration-vector.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58290",
+      "sourceElementIds": [
+        "fs-id1165038300360",
+        "fs-id1165038330865"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5929,
+      "rationale": "The integral leaves out the initial velocity. A note inside the model answer adds it, with a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58291",
+      "sourceElementIds": [
+        "fs-id1165167599002",
+        "fs-id1165167690300",
+        "fs-id1165166634626"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5930,
+      "rationale": "The last equation cited is the horizontal pair. The model answer names the vertical equations, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58291",
+      "sourceElementIds": [
+        "fs-id1165166481497",
+        "fs-id1165166777491"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5931,
+      "rationale": "The range does not show the receiver cannot catch the ball. A note inside the model answer says where they meet, with a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58291",
+      "sourceElementIds": [
+        "fs-id1165167703012"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5932,
+      "rationale": "The displacement is 265 m, printed 264 from rounded components. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58291",
+      "sourceElementIds": [
+        "fs-id1165168071813"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5933,
+      "rationale": "The coefficient is 0.0305, printed 0.0306 from a rounded speed. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/02-acceleration-vector.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58290",
+      "sourceElementIds": [
+        "fs-id1165038249079",
+        "fs-id1165038340748",
+        "fs-id1165038340834",
+        "fs-id1165038341044",
+        "fs-id1165038298253",
+        "fs-id1165038298334"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5934,
+      "rationale": "Rounded acceleration components move three results; a unit is wrong and 25 m/s is 56 mi/h, not 60. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/05-relative-motion-in-one-and-two-dimensions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58293",
+      "sourceElementIds": [
+        "fs-id1165038962290",
+        "fs-id1165039277310"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5935,
+      "rationale": "The caption cites the position equation for a velocity diagram. It names the velocity equation, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/05-relative-motion-in-one-and-two-dimensions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58293",
+      "sourceElementIds": [
+        "fs-id1165039101375",
+        "fs-id1165039095662"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5936,
+      "rationale": "The inverse sine lacks its argument’s brackets and the cosine reuses a rounded angle. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/01-displacement-and-velocity-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58289",
+      "sourceElementIds": [
+        "fs-id1165038184323",
+        "fs-id1165038184328"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5937,
+      "rationale": "The length of the second shot does not match its components. The stem is kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/05-relative-motion-in-one-and-two-dimensions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58293",
+      "sourceElementIds": [
+        "fs-id1165039267950",
+        "fs-id1165039267963"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5939,
+      "rationale": "The answer gives no reason. A sentence is added to the model answer, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58293",
+      "sourceElementIds": [
+        "fs-id1170904154453"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5940,
+      "rationale": "The limit is Δt → 0, printed t → 0. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/04-uniform-and-nonuniform-circular-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58292",
+      "sourceElementIds": [
+        "fs-id1165168906966"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5941,
+      "rationale": "The geosynchronous value is 0.224 m/s², printed 0.233. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/01-displacement-and-velocity-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58289",
+      "sourceElementIds": [
+        "CNX_UPhysics_04_01_Motion"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5942,
+      "rationale": "The drawing puts a velocity on a ball at release. A Source note under the figure says so, with a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/01-displacement-and-velocity-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58289",
+      "sourceElementIds": [
+        "fs-id1165038218400"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5943,
+      "rationale": "Four Summary points are loose. The words are kept, with one Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/01-displacement-and-velocity-vectors.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58289",
+      "sourceElementIds": [
+        "fs-id1165038192558"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5944,
+      "rationale": "The reason is incomplete: 2.0 s is also the midpoint. A Source note says so, with a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/02-acceleration-vector.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58290",
+      "sourceElementIds": [
+        "fs-id1165038202149"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5945,
+      "rationale": "The particle accelerates that way from the start; what begins is its motion. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/02-acceleration-vector.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58290",
+      "sourceElementIds": [
+        "fs-id1165038298337"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5946,
+      "rationale": "The statement needs a constant or known acceleration. A Source note says so, with a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/02-acceleration-vector.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58290",
+      "sourceElementIds": [
+        "fs-id1165038298393"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5947,
+      "rationale": "Two Summary points are loose. The words are kept, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58291",
+      "sourceElementIds": [
+        "fs-id1165166546828"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5949,
+      "rationale": "Equal ranges need angles adding to 90°. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58291",
+      "sourceElementIds": [
+        "fs-id1165167860599"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5950,
+      "rationale": "The inverse tangent is −36.9°, printed positive. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/04-uniform-and-nonuniform-circular-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58292",
+      "sourceElementIds": [
+        "fs-id1165168985620"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5951,
+      "rationale": "The tangential acceleration is d|v|/dt, printed |dv/dt|. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/04-uniform-and-nonuniform-circular-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58292",
+      "sourceElementIds": [
+        "fs-id1165168872564"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5952,
+      "rationale": "The total is 3.47 m/s², printed 3.44 from a rounded value. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/04-uniform-and-nonuniform-circular-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58292",
+      "sourceElementIds": [
+        "fs-id1168586422667",
+        "fs-id1165168872579"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5953,
+      "rationale": "A rounded period moves ω, the angle, and the y-component. Corrected, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/04-uniform-and-nonuniform-circular-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58292",
+      "sourceElementIds": [
+        "fs-id1165168906966"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5955,
+      "rationale": "The CD value is low for a disc at the standard speed. The table is kept, with a comment in the Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/04-uniform-and-nonuniform-circular-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58292",
+      "sourceElementIds": [
+        "fs-id1165169142804"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5956,
+      "rationale": "Section 4.1 does not treat centripetal acceleration. The reference is to this section, with a Source note and a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/04-uniform-and-nonuniform-circular-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58292",
+      "sourceElementIds": [
+        "fs-id1165168975026"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5957,
+      "rationale": "For slowing down the tangential acceleration is against the motion. A Source note says so, with a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/04-uniform-and-nonuniform-circular-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58292",
+      "sourceElementIds": [
+        "fs-id1165168944642"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5958,
+      "rationale": "Polar coordinates come earlier in the book, not later. A Source note says so, with a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/05-relative-motion-in-one-and-two-dimensions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58293",
+      "sourceElementIds": [
+        "fs-id1165039027142"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5959,
+      "rationale": "The plane’s velocity relative to the air is not fully known. A Source note says so, with a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/05-relative-motion-in-one-and-two-dimensions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58293",
+      "sourceElementIds": [
+        "fs-id1165038988838"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5960,
+      "rationale": "Spinning and orbiting are run together. A Source note says so, with a footer clause. Decided December 24, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58291",
+      "sourceElementIds": [
+        "fs-id1165166798741"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5997,
+      "rationale": "The two speeds in the stem disagree. The key is worked from 23.0 m/s, with a Source note and a footer clause. Decided December 24, 2026."
     }
   ]
 }

@@ -2157,7 +2157,7 @@ export function lintLeaks(src, filename = '') {
 
   // Physics: a closing names a quotient or product unit by its symbol (physics-closing-unit.mjs).
   if (physics) for (const hit of closingUnitHits(items)) err(hit.index, hit.message);
-  // …and five forms the Chapter 3 readings asked for (physics-page-form.mjs).
+  // …and seven forms the Chapter 3 and 4 readings asked for (physics-page-form.mjs).
   if (physics) for (const hit of physicsPageFormHits(text, items, filename)) err(hit.index, hit.message);
 
   // The titled box (every book), and Physics' box counts and value of g (physics-boxes.mjs).

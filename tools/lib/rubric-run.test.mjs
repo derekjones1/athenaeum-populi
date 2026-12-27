@@ -6,7 +6,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isWordRun, readPlain, readWords } from './rubric-run.mjs';
+import { cutAtSum, isWordRun, readPlain, readWords } from './rubric-run.mjs';
 
 test('a clause copied from the model answer is a run, whatever its capitals and punctuation', () => {
   const model = 'This small, whole-number ratio supports the law of multiple proportions. This means that X and Y are different compounds.';
@@ -97,4 +97,19 @@ test('a bracketed complex followed by a state symbol is not a link', () => {
   // A link is still read as its text.
   assert.equal(readPlain('see [Section 17.7](/physical-sciences/chemistry/17-electrochemistry/07-electrolysis/)'), 'see Section 17.7');
   assert.equal(readPlain('see [the table](#t1)'), 'see the table');
+});
+
+test('a clause that is half of "A is B plus C" is cut at the sum (Physics 1 §4.5, Problem 69)', () => {
+  const model = 'The position measured in $S$ is the position measured in $S\'$ plus the position of the origin of $S\'$ in the $S$ frame, which grows in proportion to the time.';
+  assert.equal(cutAtSum('the position measured in S is the position measured in S′', model), 'plus');
+  assert.equal(cutAtSum('plus the position of the origin of S′ in the S frame', model), 'plus');
+  assert.equal(cutAtSum('the position measured in S is the position measured in S′ plus the position of the origin of S′ in the S frame', model), null);
+  assert.equal(cutAtSum('which grows in proportion to the time', model), null);
+  // Microbiology 16.1.
+  const prevalence = 'Prevalence will be higher because it represents the number of new cases over many years minus the number of cases that are no longer active.';
+  assert.equal(cutAtSum('it represents the number of new cases over many years', prevalence), 'minus');
+  assert.equal(cutAtSum('minus the number of cases that are no longer active', prevalence), 'minus');
+  // Chemistry 20.1: a list of what is drawn states no sum, and a sentence before it is not its own.
+  const drawn = 'The chain is saturated. On the left, pentane, a row of five carbon atoms with every hydrogen atom drawn, plus eight O=O molecules.';
+  for (const clause of ['a row of five carbon atoms with every hydrogen atom drawn', 'plus eight O=O molecules', 'the chain is saturated']) assert.equal(cutAtSum(clause, drawn), null, clause);
 });

@@ -267,6 +267,22 @@ test('both readers are on the page: the layouts call the box, the bundle carries
   assert.ok(read('layouts/_partials/utils/symbol-names.html').includes('printf "%c" 57376'));
   const audit = read('tools/build/audit-build.mjs');
   assert.match(audit, /import \{ NOT_STROKE, ZERO_WIDTH, nameSpans, symbolIndex, unnamedTest \} from '\.\.\/\.\.\/assets\/js\/lib\/shared\/symbol-names\.mjs';/);
+  // The μ of `\\mu\\text{m}` is a unit's prefix, by one pattern in both.
+  const [, inHugo] = first.match(/\$content = replaceRE `(\(\?:<mi>μ[^`]*)` " " \$content/);
+  const [, inAudit] = audit.match(/const MICRO_IN_MATH = \/(.*)\/g;/);
+  assert.equal(inAudit.replaceAll('\\/', '/'), inHugo);
+  const micro = new RegExp(inHugo, 'g');
+  const mathml = (after) => `<mi>μ</mi>${after}`;
+  const html = (after) => `<span class="mord mathnormal">μ</span>${after}`;
+  for (const unit of [mathml('<mtext>m</mtext>'), mathml('<mi mathvariant="normal">g</mi>'), mathml('<mtext>m/s</mtext>'),
+    html('<span class="mord text"><span class="mord">m</span></span>'), html('<span class="mord text"><span class=mord>g</span></span>'),
+    html('<span class="mord mathrm">s</span>'), '<span class="mord mathnormal mtight">μ</span><span class="mord text mtight"><span class="mord mtight">m</span></span>']) {
+    assert.ok(!unit.replace(micro, ' ').includes('μ'), unit);
+  }
+  for (const letter of [mathml('<mi>m</mi>'), mathml('<mtext>is the mean</mtext>'), mathml('<mo>=</mo>'), html('<span class="mord mathnormal">m</span>'),
+    html('<span class="mord text"><span class="mord">mean</span></span>'), html('<span class="msupsub"><span class="mord text"><span class="mord">s</span></span></span>'), '<p>μ m</p>']) {
+    assert.ok(letter.replace(micro, ' ').includes('μ'), letter);
+  }
   // The line about pointing is true only with the script: printed hidden.
   assert.match(read('layouts/_partials/symbol-intro.html'), /<p class="ap-symbol-intro-tip hx:print:hidden" hidden>/);
   assert.match(read('assets/js/symbol-names.js'), /querySelectorAll\('\.ap-symbol-intro-tip'\)\) line\.hidden = false/);

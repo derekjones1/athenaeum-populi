@@ -369,10 +369,11 @@ export function choiceSelfcheckStems(text, options = {}) {
  * figure is on the landing and nowhere else (7.3's "the opening figure of
  * [Chapter 7 …]", 8.4's "[photograph of liquid oxygen …] that opens this
  * chapter"), so the landing is the right target; the sentence says so
- * within 60 characters of the link. `book` is the page's profile
+ * within 60 characters of the link. "Picture" is Physics 1 Section 4.2's own
+ * word ("the opening picture for the chapter", December 24, 2026). `book` is the page's profile
  * (tools/lib/books.mjs). Returns `[{ index, written, target }]`.
  */
-const OPENING_FIGURE = /\bopening (?:figure|photograph|image)\b|\bopens (?:this|the|that) chapter\b/i;
+const OPENING_FIGURE = /\bopening (?:figure|photograph|image|picture)\b|\bopens (?:this|the|that) chapter\b/i;
 
 export function chapterLandingLinks(text, book = BOOK_PROFILES['physical-sciences/chemistry']) {
   const visible = String(text).replace(/<small>[\s\S]*?<\/small>/g, blankPreservingOffsets);

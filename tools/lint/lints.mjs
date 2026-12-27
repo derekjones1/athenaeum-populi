@@ -377,7 +377,7 @@ export const EMPHASIS_CLOSED_AFTER_HYPHEN = /(?<![*\w\\])(\*{1,2})([A-Za-z]+)-\1
 import { phraseCoverage } from '../lib/openstax-source.mjs';
 // Chemistry holds a checkpoint to the stricter reading: a run of the model
 // answer's words, read through its TeX and markup.
-import { isWordRun } from '../lib/rubric-run.mjs';
+import { cutAtSum, isWordRun } from '../lib/rubric-run.mjs';
 
 /**
  * A checkpoint and its model answer as the coverage measure reads them: a
@@ -3980,6 +3980,10 @@ export function lintHugo(src, filename = '', options = {}) {
         err(index, `${where}: ${checkpoints.length} checkpoint(s) below ===CHECKS=== — a rubric is 2–6 clauses, or one clause where the model answer is one sentence`);
       }
       for (const checkpoint of checkpoints) {
+        const cut = cutAtSum(checkpoint, modelPart);
+        if (cut) {
+          err(index, `${where}: checkpoint ${JSON.stringify(checkpoint)} is half of a sum — the model answer states it with ${JSON.stringify(cut)} and the rest, so the clause carries the whole statement, "A is B ${cut} C"`);
+        }
         if (UNESCAPED_DOLLAR_RE.test(checkpoint)) {
           err(index, `${where}: checkpoint ${JSON.stringify(checkpoint)} must not contain \`$\` math — checkpoints are checkbox labels`);
         } else if (/<[a-z][a-z0-9]*(\s[^>]*)?>/i.test(checkpoint)) {

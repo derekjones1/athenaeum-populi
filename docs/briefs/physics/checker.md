@@ -69,7 +69,8 @@ missing part is the defect this pass exists to catch.
   than the stem's data give, every printed digit of a whole-number datum
   counted; a `sig-figs` count that is not the key's; a `last-digit` that
   `chemistry.md`, "Numeric keys", would set the other way (say which numbers
-  are fetched from a table); a stem that does not name the unit the key is
+  are fetched from a table), but a corrected key, whose form is `physics.md`'s
+  ("The figures of a measured key"); a stem that does not name the unit the key is
   in. A key that differs from the source's print only in its count of
   figures is not a defect: count them and list them, and check that the
   footer carries the clause that goes with them and no other (`physics.md`,
@@ -130,9 +131,11 @@ missing part is the defect this pass exists to catch.
   likely blunders (sine for cosine, the opposite sign, a leg left out, two
   legs simply added); for a vector, `<a,b>` and `ai+bj` both. Your answer and the key
   must be `correct`; a number retyped from the stem must never be. Where an
-  item's `last-digit:1` is there to keep the source's print right, probe that
-  print. A count declares `whole-number`, never `decimal`; a measured key that
-  is a whole number of one digit declares `decimal`. **For each key compute
+  item's `accept` is there to keep the source's print right, probe that print,
+  and the value one unit from the key on the other side, which must not be
+  `correct`. A count declares `whole-number`, never `decimal`; a measured key
+  whose data give one figure and whose value is a whole number of one digit
+  declares `decimal`. **For each key compute
   the value to one more figure than the key has**: a tie, or a value that
   rounds twice across the boundary, needs the other rounding in `accept`
   under `last-digit:0`, and under `last-digit:1` the value on the far side
@@ -243,7 +246,9 @@ picture. Caption verbatim with its credit.
   remark about this number's digits, the sign or quadrant of the result, the
   observation a judgment turns on — it is a defect. So is a hint that points
   at something that is not on the page or does not hold what the learner
-  needs, and a hint so general it helps nobody where a real pointer exists.
+  needs, and a hint so general it helps nobody where a real pointer exists, and
+  a hint to a text-recall item that points at one sentence ("the sentence that
+  follows…") and not at its subsection.
   **For every hint that names a figure, open the image** and confirm the
   value can be read off it. **A hint shared by several items is read against
   every one of them; a member of a family whose hint differs from the

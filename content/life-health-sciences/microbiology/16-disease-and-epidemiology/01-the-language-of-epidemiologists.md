@@ -233,8 +233,7 @@ mortality rate
 {{< selfcheck question="During an epidemic, why might the prevalence of a disease at a particular time not be equal to the sum of the incidences of the disease?" hint="Reread the third paragraph of Analyzing Disease in a Population, especially its last sentence." >}}
 Incidence is the number or proportion of new cases in a period of time, while prevalence is the number or proportion of individuals with the illness at a point in time. For a chronic disease like HIV infection, prevalence will generally be higher than incidence because it represents the cumulative number of new cases over many years minus the number of cases that are no longer active (for example, because the patient died or was cured). The module states this specifically for a chronic disease such as HIV infection, and does not give a general rule for an epidemic's shorter time course.
 ===CHECKS===
-prevalence will generally be higher than incidence because it represents the cumulative number of new cases over many years
-minus the number of cases that are no longer active
+prevalence will generally be higher than incidence because it represents the cumulative number of new cases over many years minus the number of cases that are no longer active
 because the patient died or was cured
 {{< /selfcheck >}}
 

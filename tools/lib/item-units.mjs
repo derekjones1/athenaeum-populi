@@ -79,6 +79,9 @@ function plainUnit(text) {
     .trim();
 }
 
+/** "with $t$ in seconds", ", where $x$ is measured in meters": the clause that gives a variable its unit. */
+const VARIABLE_UNIT = /,?\s+(?:and\s+)?(?:with|where)\s+\$[^$]*\$\s+(?:is\s+)?(?:measured\s+)?in\s+[^,.$]+?(?=\s+and\b|,|\.?$)/g;
+
 /**
  * The unit the closing sentence asks for, as a display would print it
  * ("kilojoules" → "kJ", "mol/L" → "M", "J/g °C"), or null when the closing
@@ -97,8 +100,12 @@ export function askedUnit(question) {
   // hours.", Chemistry 12.3); the display shows the unit of k. It names no
   // one unit for the display to show.
   if (/\bfor concentrations in\s+\S+\s+and time in\s+[a-z]+\.?$/.test(text.slice(at))) return null;
+  // The unit of the variable is not the answer's: "…in m/s, with its
+  // components as expressions in $t$, with $t$ in seconds." asked s and
+  // showed m/s (Physics 1 Section 4.2, December 24, 2026).
+  const closing = text.slice(at).replace(VARIABLE_UNIT, '');
   // The LAST "in": "Enter the mass of phosphorus in the 122 g of AlPO₄, in grams."
-  const named = /^Enter\b.*\bin\s+(\S.*?)\.?$/.exec(text.slice(at));
+  const named = /^Enter\b.*\bin\s+(\S.*?)\.?$/.exec(closing);
   if (!named) return null;
   // "…in grams, to the nearest tenth of a gram."
   return unitOf(plainUnit(named[1].replace(/,.*$/, '')));

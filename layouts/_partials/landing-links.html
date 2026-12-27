@@ -7,15 +7,19 @@
   the one way on was the pager at the foot of the page (the Calculus review of
   December 24, 2026, #490). The link is made here, from the page tree, so no
   list can name an address that has moved. A bullet whose bold words are not
-  the exact title of a child page is left as it was.
+  the exact title of a child page is left as it was, but for one: a chapter's
+  review page is titled "Chapter 4 Review", and its bullet, by rule, reads
+  "**Chapter Review** — …" (docs/subjects/physics.md), so those two words link
+  to the page that holds a `source_review`. The bullet's words do not change.
 
   Call:  {{ partial "landing-links.html" (dict "page" . "html" $html) }}
   Returns trusted HTML.
 */ -}}
 {{- $html := printf "%s" .html -}}
 {{- range .page.Pages -}}
-  {{- $bold := printf `<strong>%s</strong>` (.Title | htmlEscape) -}}
-  {{- $link := printf `<strong><a href="%s">%s</a></strong>` .RelPermalink (.Title | htmlEscape) -}}
+  {{- $name := cond (isset .Params "source_review") "Chapter Review" (.Title | htmlEscape) -}}
+  {{- $bold := printf `<strong>%s</strong>` $name -}}
+  {{- $link := printf `<strong><a href="%s">%s</a></strong>` .RelPermalink $name -}}
   {{- $html = replace $html (printf `<li>%s` $bold) (printf `<li>%s` $link) -}}
   {{- $html = replace $html (printf "<li>\n<p>%s" $bold) (printf "<li>\n<p>%s" $link) -}}
 {{- end -}}

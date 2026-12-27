@@ -68,7 +68,7 @@ with the briefs beside it, on `main`, and a Knowledge
 Check from `docs/briefs/calculus/kc-run.md`. University Physics Volume 1
 is `in-progress` (two units, 17 chapters, 99 sections, pinned December 23,
 2026, under `content/physical-sciences/physics-1/`; the site calls the
-three volumes Physics 1, 2, and 3); Chapters 1 and 2 (the pilot's chapter)
+three volumes Physics 1, 2, and 3); Chapters 1 to 4 (Chapter 2 the pilot's)
 are authored, its seven appendices are reference pages (Appendix C's constants
 and Appendix F's periodic table are the site's own, shared with Chemistry
 2e), and the Chapter Review page type (`chapter-review.md`, one per

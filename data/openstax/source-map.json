@@ -306,12 +306,12 @@
       "authoringStatus": "in-progress",
       "upstreamChapters": 17,
       "upstreamSections": 99,
-      "localChapters": 3,
-      "mappedSections": 17,
+      "localChapters": 4,
+      "mappedSections": 22,
       "upstreamAppendices": 7,
       "mappedAppendices": 7,
       "upstreamReviews": 17,
-      "mappedReviews": 3,
+      "mappedReviews": 4,
       "units": [
         {
           "index": 1,
@@ -9705,6 +9705,51 @@
       "moduleId": "m58287",
       "sourceTitle": "Finding Velocity and Displacement from Acceleration",
       "moduleSha256": "8527c255479c32030a5804c0524b8d7256050ac28e4ecd6df48ef826f80a6e45"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/01-displacement-and-velocity-vectors.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "4.1",
+      "moduleId": "m58289",
+      "sourceTitle": "Displacement and Velocity Vectors",
+      "moduleSha256": "18adfef563b559c06e177fd20b1b962b77a81ed87fce8a1694945185b1dbf0b7"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/02-acceleration-vector.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "4.2",
+      "moduleId": "m58290",
+      "sourceTitle": "Acceleration Vector",
+      "moduleSha256": "efb0053dcce8d9f939778b949f6637d3544857bf768aee43ec1625cc90b155fe"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/03-projectile-motion.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "4.3",
+      "moduleId": "m58291",
+      "sourceTitle": "Projectile Motion",
+      "moduleSha256": "1604b3b861add4549f21cb8eb150c3c94c4453088968e2e3dbffdecad5514751"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/04-uniform-and-nonuniform-circular-motion.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "4.4",
+      "moduleId": "m58292",
+      "sourceTitle": "Uniform and Nonuniform Circular Motion",
+      "moduleSha256": "8db43155cf6783e6aac811e2c1b157db473bf83466f2ebb8364678b740639c8e"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/05-relative-motion-in-one-and-two-dimensions.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "4.5",
+      "moduleId": "m58293",
+      "sourceTitle": "Relative Motion in One and Two Dimensions",
+      "moduleSha256": "c82458522b0145bc0e7a2547d40af0f4e5bef061aabdf1c5cdb26d3ea05b9259"
     }
   ],
   "appendices": [
@@ -9918,6 +9963,15 @@
       "moduleId": "m58287",
       "sourceTitle": "Motion Along a Straight Line",
       "moduleSha256": "8527c255479c32030a5804c0524b8d7256050ac28e4ecd6df48ef826f80a6e45"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/04-motion-in-two-and-three-dimensions/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceChapter": "4",
+      "moduleId": "m58293",
+      "sourceTitle": "Motion in Two and Three Dimensions",
+      "moduleSha256": "c82458522b0145bc0e7a2547d40af0f4e5bef061aabdf1c5cdb26d3ea05b9259"
     }
   ]
 }

@@ -9,4 +9,4 @@
  * side effect, so simply loading this module makes the field available.
  */
 export * as mathlive from 'mathlive';
-export { checkAnswer, ce, describeAnswerForm, describeFormFeedback, describeIncorrectFeedback } from '../lib/math/check-answer.mjs';
+export { checkAnswer, ce, describeAnswerForm, describeFormFeedback, describeIncorrectFeedback, describeUnitFeedback } from '../lib/math/check-answer.mjs';

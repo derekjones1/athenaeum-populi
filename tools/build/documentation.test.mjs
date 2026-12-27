@@ -1527,6 +1527,9 @@ test('the docs layouts are the theme\'s, with the content passed through glue-ma
     assert.equal(body, theme.replace('{{ .Content }}', `{{ partial "symbol-intro.html" . }}\n          ${content}`),
       `layouts/docs/${name} is the theme's template with its named changes`);
   }
+  // A chapter's review page is titled "Chapter 4 Review" and its bullet reads
+  // "Chapter Review": the link goes by the page's `source_review`.
+  assert.match(read('layouts/_partials/landing-links.html'), /\$name := cond \(isset \.Params "source_review"\) "Chapter Review" \(\.Title \| htmlEscape\)/);
   const hook = read('layouts/_markup/render-passthrough.html');
   const partial = read('layouts/_partials/glue-math.html');
   const mathtext = read('layouts/_partials/mathtext.html');

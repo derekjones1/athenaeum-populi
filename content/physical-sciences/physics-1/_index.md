@@ -35,8 +35,8 @@ and sound.
 
 ## Chapters
 
-Units and Measurement, Vectors, and Motion Along a Straight Line are
-published.
+Units and Measurement, Vectors, Motion Along a Straight Line, and Motion in
+Two and Three Dimensions are published.
 
 ### Unit 1: Mechanics
 
@@ -49,14 +49,14 @@ published.
   velocity, instantaneous velocity and speed, average and instantaneous
   acceleration, motion with constant acceleration, free fall, and finding
   velocity and displacement from acceleration.
+- **Motion in Two and Three Dimensions** — displacement and velocity
+  vectors, the acceleration vector, projectile motion, uniform and
+  nonuniform circular motion, and relative motion in one and two dimensions.
 
 ## Planned contents
 
 ### Unit 1: Mechanics
 
-- **Motion in Two and Three Dimensions** — displacement and velocity
-  vectors, the acceleration vector, projectile motion, uniform and
-  nonuniform circular motion, and relative motion in one and two dimensions.
 - **Newton’s Laws of Motion** — forces, Newton’s first, second, and third
   laws, mass and weight, common forces, and drawing free-body diagrams.
 - **Applications of Newton’s Laws** — solving problems with Newton’s laws,

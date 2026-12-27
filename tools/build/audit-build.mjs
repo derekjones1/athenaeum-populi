@@ -1122,6 +1122,10 @@ if (!existsSync(join(root, 'pagefind', 'pagefind.js'))) problems.push('Pagefind 
   const names = symbolIndex(data('greek-letters').letters, symbols);
   const isUnnamed = unnamedTest(unnamed);
   const MICRO = String.fromCharCode(0xb5);
+  // The μ of `\mu\text{m}`, in KaTeX's MathML and in its HTML: a unit's
+  // prefix, as MICRO is in prose. The partial's own pattern
+  // (tools/build/symbol-names.test.mjs holds the two equal).
+  const MICRO_IN_MATH = /(?:<mi>μ<\/mi>\s*<(?:mtext|mi mathvariant="?normal"?)>|<span class="mord mathnormal(?: mtight)?"[^>]*>μ<\/span><span class="mord (?:text|mathrm)(?: mtight)?"[^>]*>(?:<span class="?mord(?: mtight)?"?[^>]*>)?)\s*(?:m|g|s|L|A|C|F|H|J|K|M|N|T|V|W|Pa|Hz|Sv|Gy|Ci|Wb|mol|rad|eV)\b/g;
   const BOX = /<div class=(?:"ap-symbol-intro"|ap-symbol-intro)[\s>][\s\S]*?<p class=(?:"ap-symbol-intro-tip[\s"]|ap-symbol-intro-tip[\s>])[^>]*>[^<]*<\/p>\s*<\/div>/;
   const BOX_NAME = /<span class=(?:"ap-symbol-intro-name"|ap-symbol-intro-name)>([^<]*)<\/span>/g;
   const NEXT = /<a\b(?=[^>]*\srel=(?:"next"|next)[\s>])[^>]*\shref=(?:"([^"]*)"|([^\s>]+))/;
@@ -1145,7 +1149,7 @@ if (!existsSync(join(root, 'pagefind', 'pagefind.js'))) problems.push('Pagefind 
     const body = main.slice(Math.max(0, start), pager === -1 ? main.length : pager);
     const box = BOX.exec(body);
     const introduced = box ? [...box[0].matchAll(BOX_NAME)].map(([, name]) => name.trim()) : [];
-    const chars = printedChars(body.replace(BOX, '').replace(/<small>[\s\S]*?<\/small>/g, ''));
+    const chars = printedChars(body.replace(BOX, '').replace(/<small>[\s\S]*?<\/small>/g, '').replace(MICRO_IN_MATH, ' '));
     const printed = [];
     for (const { start: at, entry } of nameSpans(chars, names)) {
       // The micro sign of a unit is read as μ under the pointer; it is not

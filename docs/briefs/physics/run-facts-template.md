@@ -127,8 +127,9 @@ line of a brief that this run settles is answered here by name.
 4. **"Explain" with no explanation in the source's answer**: the exercises
    where it is not asked.
 5. **Angles**: per bare angle, the reference and range its closing pins.
-6. **Keys whose VALUE differs from the print**: the key, its `last-digit`
-   and what that lets through, the Source note, the erratum. Ties, and values
+6. **Keys whose VALUE differs from the print**: the key, its `accept`
+   (`physics.md`, "The figures of a measured key") and what its form lets
+   through, the Source note, the erratum. Ties, and values
    that round twice across a boundary: the key and its `accept`. Stems that
    print one quantity in two units that disagree: which one the key uses, and
    the note. Stems that cannot be solved as told: the sentence added. A body or
