@@ -133,7 +133,8 @@ const filesWarnAt = 0.9;
 // done. 900 MiB keeps ~18% headroom over that. This is a regression ratchet
 // and not a provider limit (the free plan caps files, 20,000, and a file's
 // size, 25 MiB: both are checked below and neither is near). The sidebar,
-// repeated on every page of a book, is still the lever.
+// repeated on every page of a book, is still the lever. Derek confirmed 900
+// the same day.
 const maxTotalHtmlBytes = 900 * 1024 * 1024;
 // The per-page budgets, raised December 14, 2026, deliberately and with a
 // measurement, on the Calculus Volume 1 chapter 4 commit (Derek chose the

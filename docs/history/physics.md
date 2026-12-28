@@ -3455,3 +3455,44 @@ whole document"), still owed from block 2: `physics.md`,
 `docs/briefs/physics/kc-run.md`, `run.md`, and the briefs beside it. Then
 Chapter 10, Fixed-Axis Rotation. Block 3 is Chapters 9 to 11, and its
 Knowledge Check follows Chapter 11.
+
+## Chapter 9's four questions decided, and the tie search of Chapters 1 to 8 (December 28, 2026)
+
+Derek decided the four questions of Chapter 9's close-out as recommended.
+
+- **The build audit's ratchet on total HTML stays at 900 MiB.** The comment
+  in `tools/build/audit-build.mjs` records it.
+- **A vector key with no `answerForm` keeps its bare "Not quite"** on a near
+  miss (the Chapter 9 Review's Problem 106): `physics.md`, "The figures of a
+  measured key".
+- **`\pm30` on the Chapter 9 Review's Problem 104 is still told to choose a
+  sign**: `physics.md`, beside the rule on an angle the source answers with ±.
+- **Chapters 1 to 8 and Knowledge Checks 1 and 2 were searched for an exact
+  tie that lacks its other rounding, and none was found.** Every measured
+  fill-in keyed under `last-digit:0` was recomputed: 685 keys on 48 pages
+  (62, 93, 89, 83, 81, 109, 76, and 60 by chapter, and 32 in the two checks).
+  One Opus agent per chapter and one for the checks wrote each key's
+  unrounded value as an expression over the stem's printed data, and a script
+  evaluated it in exact fractions, held it to the key, and tested the figure
+  after the key's last for an exact 5. Every expression rounds to its key or
+  to an `accept` member, but for Section 1.1's count of generations, which is
+  60 and is keyed by its order of magnitude, 10², as the stem asks. **18 exact
+  ties, each with its member already**: two in Chapter 3 (525, −8.225), two
+  in Chapter 4 (1.25, 3.75), three in Chapter 5 (1,257.5, 3,675, 21.15), two
+  in Chapter 6 (3.675, 19.35), three in Chapter 7 (2.45, −2.45, 148.5), and
+  six in Chapter 8 (0.0675 five times, −38.5); none in Chapters 1 and 2 or in
+  the checks. No tie came through a square root or a trigonometric function.
+  The 17 keys under `last-digit:1` or `2` take their neighbour by the form and
+  were not read. No page changed, and no ledger record was re-hashed.
+
+It cost about 760 thousand subagent tokens (nine agents, 59 to 104 thousand
+each) and a minute and a half of their time.
+
+### Verified
+
+`npm test` green on the tree before the search (17,682 tests, 17,680 pass,
+none fail, 2 todo) and after these documents changed.
+
+### The next run
+
+Unchanged: the block's consolidation, then Chapter 10, Fixed-Axis Rotation.

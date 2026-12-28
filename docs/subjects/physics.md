@@ -459,7 +459,9 @@ delivery driver's 134 km and 0.1 km on the castaway's 7.3 km.
   west of north."). **Where the source answers an angle with ±, the closing
   asks for its size**: "Enter the size of the angle between the initial
   direction of the cue ball and the direction in which each of the other two
-  balls moves, in degrees." (Chapter 9 Review's Problem 104).
+  balls moves, in degrees." (Chapter 9 Review's Problem 104). **`\pm30` typed
+  there is told to choose a sign, and that stands** (Derek, December 28,
+  2026): the sentence sends the learner to the closing, which asks one number.
 - **An angle's degree in a question string is math** (`$45.0^\circ$`) (lint, on
   a fill-in and a multiple choice); body prose keeps the plain sign (45.0°),
   and a temperature is prose in both (−5 °C). A compound unit the source prints
@@ -585,7 +587,9 @@ this book adds four:
   one more figure is `incorrect`: 0.495, and the source's own 59.5. Never
   `last-digit:1`: it takes 540 too. **Every exact tie takes the member, also one
   that rounding half up and rounding half to even send the same way**: 1.75 is
-  `1.8` with `accept="1.7"` (9.4's Problem 51). **So is a value beside a
+  `1.8` with `accept="1.7"` (9.4's Problem 51). Chapters 1 to 8 and Knowledge
+  Checks 1 and 2 were searched for one that lacks it (December 28, 2026): 685
+  keys recomputed, 18 exact ties, each with its member already. **So is a value beside a
   rounding edge that a rightly rounded intermediate carries across it**: 21.950 is `22.0` with
   `accept="21.9"`, since 16.7 − 4.88 taken as 11.8 gives 21.90 (7.1's Problem
   39 (b)).
@@ -607,7 +611,12 @@ this book adds four:
   `fillin` per component and only that component takes its `last-digit:1`. **A
   tie in one component leaves the vector one item**: the other rounding is
   written in `accept` as the whole vector, `\langle -1.5,1.8\rangle` with
-  `accept="\langle -1.5,1.7\rangle"` (9.5's Problem 59).
+  `accept="\langle -1.5,1.7\rangle"` (9.5's Problem 59). **A vector key with
+  no `answerForm` gets no sentence on a near miss or a sign slip, and that
+  stands** (Derek, December 28, 2026): the Chapter 9 Review's Problem 106,
+  ball 1, whose components count two figures and one, answers `-1.4i-0.5j`
+  with a bare "Not quite". The cure would be one fill-in per component, which
+  costs the learner more than the sentence gives.
 
 `last-digit` is `0` where every datum is in the stem or the figure, **and where
 the stem's parenthesis names the row of the page's own table that holds it**, in
@@ -1431,7 +1440,7 @@ chapters, so each count is a floor. What a later run needs from it:
 
 ## Open, for Derek
 
-Twelve questions are open; the pages and the grader carry the recommended form
+Eight questions are open; the pages and the grader carry the recommended form
 until Derek decides.
 
 - **Knowledge Check 2 asks Section 8.1's spring example, part (a), though a
@@ -1477,32 +1486,5 @@ until Derek decides.
   form the stem asked them to leave. **Recommended: leave them**; if Derek
   wants the measured ones among them converted (about 15 in the Calculus
   volumes' physical applications), that is a re-review run of those sections.
-- **The build audit's ratchet on total HTML was raised from 600 MiB to 900 MiB
-  at Chapter 9's close-out** (December 28, 2026), when the site reached 602.4
-  MiB (1,366 documents). The earlier raise to 600 was Derek's own word. The
-  measurement and the projection (about 760 MiB when Physics 1 to 3 are done)
-  stand in `tools/build/audit-build.mjs`; it is a regression ratchet, and the
-  provider's limits (20,000 files, 25 MiB a file) are checked separately and
-  are not near. **Recommended: keep 900.** The Calculus volumes' pages are
-  the heaviest of the site (753 to 1,027 KiB mean): if the total is to come
-  down, the sidebar repeated on every page of a book is the lever.
-- **Chapters 1 to 8 were not searched for an exact tie that lacks its other
-  rounding in `accept`.** The blind solve of Chapter 9 found two (1.75 keyed
-  1.8, in Sections 9.4 and 9.5) that the values reading and the checkers had
-  worked out and passed, since rounding half up and half to even agree
-  there; both now accept 1.7, and the rule says so. **Recommended: one
-  re-review pass that recomputes the measured keys of Chapters 1 to 8 to one
-  more figure and adds the member where the next figure is an exact 5**, a
-  script's work with a reader for its hits.
-- **A vector key with no `answerForm` gets no sentence on a near miss or a
-  sign slip** (the Chapter 9 Review's Problem 106, ball 1, whose components
-  count two figures and one: `-1.4i-0.5j` is a bare "Not quite"). Every
-  vector key with a form now gets one. **Recommended: leave it**; the cure
-  would be one fill-in per component, which costs the learner more than the
-  sentence gives.
-- **`\pm30` typed for the Chapter 9 Review's Problem 104**, whose source
-  answer is "±30°", is still told to choose a sign, though the closing now
-  asks for the size of the angle and `30` is the key. **Recommended: keep
-  it**: the sentence sends the learner to the closing, which asks one number.
 
 A run's new questions are listed here, each with its recommendation.
