@@ -146,7 +146,8 @@ function readInverses(json) {
  * So a capital letter that stands bare somewhere — in the same writing, or
  * in the key the writing is graded against (keyVariableLetters) — is a
  * variable, and its `L(` is read as the product `L\cdot(`. Left as they
- * were: a letter that is only ever applied (`P(1+r)^{t}`, `F(x)G(x)`), a
+ * were: a letter that is only ever applied to an argument (`F(x)G(x)`,
+ * lettersMultiplyingSums), a
  * primed, numbered, or powered application (`F'(x)`, `P_0(…)`, `F^{-1}(x)`),
  * a label `P(t)=`, and everything inside `\text{…}` and its kin. The same
  * letters are a product before `\left|` (capitalLetterUses).
@@ -213,13 +214,37 @@ function spellLetterProducts(source, letters) {
 }
 /** The capital letters that stand bare in the key being graded, and in its accepted keys: held for one outermost checkAnswer(). */
 let keyVariableLetters = new Set();
-const keyVariables = (answerRaw, accept) => {
+const keyVariables = (answerRaw, accept, question) => {
   const letters = new Set();
   for (const key of [answerRaw, ...String(accept ?? '').split(';;')]) {
-    if (typeof key === 'string' && /[A-Z]/.test(key)) for (const letter of capitalLetterUses(key).bare) letters.add(letter);
+    if (typeof key !== 'string' || !/[A-Z]/.test(key)) continue;
+    const { bare, calls } = capitalLetterUses(key);
+    for (const letter of [...bare, ...lettersMultiplyingSums(key, calls, question)]) letters.add(letter);
   }
   return letters;
 };
+/**
+ * A letter that stands in the key only before a bracket is a variable too
+ * where every such bracket holds a sum or a fraction of letters:
+ * `\frac{3L(\rho_0+\rho_1)}{4(\rho_1+2\rho_0)}` read L as a function of
+ * ρ₀ + ρ₁, and refused `\frac{3L}{4}\cdot\frac{\rho_0+\rho_1}{…}` (Physics 1
+ * Section 9.6, Problem 69, December 28, 2026). A bracket that holds one letter
+ * or number, a list, or a relation is an argument (`F(x)`, `P(1,2)`,
+ * `P(X<a+1)`), and so is every bracket of a letter the question applies.
+ */
+function lettersMultiplyingSums(key, calls, question) {
+  const math = (String(question ?? '').match(/\$[^$]*\$/g) ?? []).join(' ');
+  const multiplies = ({ open }) => {
+    if (open < 0) return false;
+    const close = groupEnd(key, open, '()');
+    const group = key.slice(open + 1, close).replace(/\\(?:left|right)(?![a-zA-Z])/g, '').trim();
+    return !/^\s*=/.test(key.slice(close + 1)) && !/[,;=<>|]|\\(?:lt|gt|le|leq|ge|geq|mid|cup|cap|in)(?![a-zA-Z])/.test(group)
+      && /[a-zA-Z]/.test(group.replace(/\\[a-zA-Z]+/g, (command) => (GREEK_ATOMS.has(command.slice(1)) ? 'x' : ' ')))
+      && (/[+-]/.test(group.slice(1)) || /\\[tdc]?frac(?![a-zA-Z])/.test(group));
+  };
+  return [...new Set(calls.map(({ letter }) => letter))].filter((letter) => calls.filter((call) => call.letter === letter).every(multiplies)
+    && !new RegExp(`(?<![\\\\a-zA-Z])${letter}\\s*(?:'|\\^\\{-1\\}|_\\{?p)?\\s*(?:\\\\left\\s*)?\\(`).test(math));
+}
 
 /* ---- a capital D that the key writes as a letter --------------------------
  * The engine keeps `D` for the derivative operator, so `D^4`, `D/4` and `D+1`
@@ -248,7 +273,7 @@ function renameD(source, letter) {
 }
 /** `{ student, answer, options }` with the key's letter D renamed, or null where the key writes none. */
 function withDAsLetter(student, answer, options) {
-  if (!/D/.test(`${answer ?? ''}${options.accept ?? ''}`) || !keyVariables(answer, options.accept).has('D')) return null;
+  if (!/D/.test(`${answer ?? ''}${options.accept ?? ''}`) || !keyVariables(answer, options.accept, options.question).has('D')) return null;
   const MATH = /\$[^$]*\$/g;
   const held = [student, answer, options.accept, ...(String(options.question ?? '').match(MATH) ?? [])].join(' ');
   const letter = D_STAND_INS.find((name) => !held.includes(name));
@@ -878,6 +903,23 @@ function closesNumerator(before) {
   return false;
 }
 
+/**
+ * A Greek letter typed right after a Latin one stays letters in the field,
+ * `e^{-\frac{btau}{m}}` for the key `e^{-b\tau/m}`: the name is that letter
+ * where the key has it and every letter that stands before the name is a
+ * variable of the key (Physics 1's Chapter 9 Review, Problem 90, December 28,
+ * 2026). A word (`\text{…}`), a command's name, and a subscript are not read.
+ * The field makes the letter itself now (field-settings.mjs); this is for a
+ * paste, and for a page still open on the older field.
+ */
+function withGreekAfterLetters(text, key) {
+  const names = FIELD_GREEK_NAMES.filter((name) => new RegExp(`\\\\(?:var)?${name}(?![a-zA-Z])`).test(key));
+  if (!names.length) return text;
+  const letters = new Set(key.replace(/\\(?:text[a-z]*|mathrm|operatorname)\s*\{[^{}]*\}|\\[a-zA-Z]+/g, ' ').match(/[a-zA-Z]/g) ?? []);
+  const run = new RegExp(`\\\\(?:text[a-z]*|mathrm|operatorname)\\s*\\{[^{}]*\\}|_\\s*\\{[^{}]*\\}|\\\\[a-zA-Z]+|(?<![a-zA-Z])([a-zA-Z]*?)(${names.join('|')})`, 'g');
+  return text.replace(run, (match, before, name) => (before !== undefined && [...before].every((letter) => letters.has(letter)) ? `${before}\\${name} ` : match));
+}
+
 export function readKeyboard(studentRaw, answerRaw, context = '') {
   if (studentRaw == null) return studentRaw;
   const typed = String(studentRaw);
@@ -901,6 +943,7 @@ export function readKeyboard(studentRaw, answerRaw, context = '') {
   for (const name of FIELD_GREEK_NAMES) {
     if (new RegExp(`\\\\(?:var)?${name}(?![a-zA-Z])`).test(key)) text = text.replace(new RegExp(`(?<![\\\\a-zA-Z{])${name}`, 'g'), `\\${name} `);
   }
+  text = withGreekAfterLetters(text, key);
   if (/\\infty(?![a-zA-Z])/.test(key)) text = text.replace(/(^|[=,([+\-]|\\lbrack|[<>])(\s*)inf(?=\s*(?:$|[,)\]]|\\right|\\rbrack))/g, '$1$2\\infty');
   if (/\\cup(?![a-zA-Z])/.test(key)) text = text.replace(/([)\]]|\\rbrack)\s*U\s*(?=(?:\\left\s*)?(?:[([]|\\lbrack))/g, '$1\\cup');
   return text === typed ? studentRaw : text;
@@ -8819,6 +8862,7 @@ const NAMES_TABLE = /\bAppendix\b|\btables?\s+(?:of|above|below|in\s+\[?(?:Secti
 // allowance changed. Neither names a quantity — the grader does not know the
 // item asks a heat — nor gives the sign or the unit.
 export const WRONG_SIGN_FEEDBACK = 'The size is right, but the sign is not. Check whether the value should be positive or negative.';
+export const VECTOR_SIGN_FEEDBACK = 'The sizes of the components are right, but not every sign is. Check the direction of each component against the positive directions.';
 export const THOUSAND_FEEDBACK = 'The digits are right, but the value is a thousand times off. Check the unit the question asks for.';
 
 // A whole-number key with a sign — an oxidation state or a formal charge
@@ -8988,10 +9032,14 @@ function fractionTakenIntoFunction(studentRaw, spec, answerRaw) {
  * for a looked-up value (nearMissTableSentence).
  */
 export function describeIncorrectFeedback(studentRaw, spec, answerRaw, { tableExample, question, hint } = {}) {
+  const joined = withJoinedSubscripts(studentRaw, answerRaw, { question });
+  if (joined) return describeIncorrectFeedback(joined.student, spec, joined.answer, { tableExample, question: joined.options.question, hint });
   const multiple = multipleInAnotherUnit(readKeyboard(studentRaw, answerRaw), question);
   if (multiple) return multipleUnitFeedback(multiple);
   if (colonRatio(readKeyboard(studentRaw, answerRaw), answerRaw, question) !== null) return RATIO_FEEDBACK;
   if (plusMinusForOneValue(readKeyboard(studentRaw, answerRaw), answerRaw)) return PLUS_MINUS_FEEDBACK;
+  const point = answerRaw === undefined ? '' : wrongPointFeedback(readKeyboard(studentRaw, answerRaw), answerRaw, question);
+  if (point) return point;
   studentRaw = withoutDerivativeLabels(readKeyboard(studentRaw, answerRaw), answerRaw, spec);
   const charge = answerRaw === undefined ? null : chargeVerdict(studentRaw, answerRaw, spec);
   if (charge) return charge.verdict === 'incorrect' ? charge.message : '';
@@ -9002,7 +9050,9 @@ export function describeIncorrectFeedback(studentRaw, spec, answerRaw, { tableEx
   if (answerRaw !== undefined && wholeNumberSignFlipped(studentRaw, answerRaw, spec)) return WRONG_SIGN_FEEDBACK;
   const reading = answerRaw === undefined ? null : readingVerdict(studentRaw, answerRaw, { form: spec });
   if (reading !== null) return reading.verdict === 'incorrect' && reading.reason === 'near' ? READING_NEAR_MISS_FEEDBACK : '';
-  const measured = answerRaw === undefined ? null : measuredVerdict(studentRaw, answerRaw, { form: spec, question });
+  const miss = answerRaw === undefined ? null : vectorMiss(studentRaw, answerRaw, { form: spec });
+  if (miss === 'sign') return VECTOR_SIGN_FEEDBACK;
+  const measured = miss ? { verdict: 'incorrect', reason: miss } : answerRaw === undefined ? null : measuredVerdict(studentRaw, answerRaw, { form: spec, question });
   if (measured === null || measured.verdict !== 'incorrect') return '';
   if (measured.reason === 'sign') return WRONG_SIGN_FEEDBACK;
   // A power of ten that counts something has no unit to check, and no digits
@@ -9101,6 +9151,13 @@ export function describeFormFeedback(studentRaw, spec, answerRaw, options = {}) 
   if (isDimension(answerRaw) && dimensionInCapitals(studentRaw, options.question) !== null) return DIMENSION_CAPITALS_FEEDBACK;
   const unlowered = answerRaw === undefined ? null : subscriptsLeftOff(readKeyboard(studentRaw, answerRaw), answerRaw, { ...options, form: spec });
   if (unlowered) return subscriptFeedback(unlowered);
+  const putIn = answerRaw === undefined ? null : functionsPutIn(readKeyboard(studentRaw, answerRaw), answerRaw, { ...options, form: spec });
+  if (putIn) {
+    const names = putIn.map((name) => printedName(name.replace(/_.*$/, '')) + printedName(name.replace(/^.*(?=_)/, '')));
+    return `That answer is right — now write it with ${names.join(' and ')} in place of ${names.length > 1 ? 'their expressions' : 'its expression'}.`;
+  }
+  const joined = withJoinedSubscripts(studentRaw, answerRaw, options);
+  if (joined) return describeFormFeedback(joined.student, spec, joined.answer, joined.options);
   if (colonRatio(readKeyboard(studentRaw, answerRaw), answerRaw, options.question) !== null) return RATIO_FORM_FEEDBACK;
   studentRaw = componentNumber(studentRaw, answerRaw, options.question) ?? studentRaw;
   answerRaw = keyOfFormVerdict(studentRaw, answerRaw, spec, options);
@@ -9119,7 +9176,7 @@ export function describeFormFeedback(studentRaw, spec, answerRaw, options = {}) 
   }
   // A vector in the wrong writing is told which writing; a component left
   // unfinished gets the sentence of the per-component form it missed.
-  const vector = answerRaw === undefined ? null : vectorVerdict(studentRaw, answerRaw, { form: spec });
+  const vector = answerRaw === undefined ? null : vectorVerdict(studentRaw, answerRaw, { form: spec, question: options.question });
   if (vector !== null) {
     if (vector.verdict !== 'form') return '';
     if (vector.reason !== 'component') return VECTOR_FEEDBACK[vector.reason];
@@ -11358,10 +11415,13 @@ function wholeNumeralVerdict(studentRaw, answerRaw, options = {}) {
  * decimal, as `decimal` asks a key that counts no figures; and `0.40%` is
  * another number, not 0.40 with a label (Physics 1's Chapter 5 Review, 89,
  * whose source prints "0.40 or 40%", December 27, 2026; Chemistry 21.3's
- * half-life fraction is the other item). Everywhere else a percent sign on
- * the key's own number is the label the question names.
+ * half-life fraction is the other item). So it is where the closing asks
+ * "Enter the ratio … as a single number.": `40\%` was a bare "Not quite"
+ * against 0.40, where `2:5` was `form` (Physics 1 Section 9.3, Problem 39,
+ * December 28, 2026). Everywhere else a percent sign on the key's own number
+ * is the label the question names.
  */
-const FRACTION_AS_DECIMAL_ASK = /\bfraction\b[^.?!]*\bas a decimal\b[^.?!]*[.?!]?\s*$/i;
+const FRACTION_AS_DECIMAL_ASK = /\b(?:fraction\b[^.?!]*\bas a decimal|ratio\b[^.?!]*\bas a single number)\b[^.?!]*[.?!]?\s*$/i;
 
 const ORDER_OF_MAGNITUDE_ASK = /\borders? of magnitude\b/i;
 export const ORDER_OF_MAGNITUDE_FEEDBACK = 'Now round that number to its order of magnitude, and enter just the power of ten.';
@@ -11496,14 +11556,16 @@ export function stemNumerals(question) {
  * quite" because the stem prints a 4.00 among its components, while the
  * sibling keys −11.00 and 15.00 were told to give more figures (Physics 1
  * §2.3, December 24, 2026). A stem number that only ROUNDS to the key (37 for
- * 40, 20 for 18) is still refused.
+ * 40, 20 for 18) is still refused. The key's number written as a percent is
+ * the key's own too: `40\%` for 0.40, where the stem prints 40% (Section 9.3).
  */
 function stemEcho(measured, studentRaw, answerRaw, options) {
   if (measured.verdict !== 'form' || measured.reason === 'unworked' || !options.question) return false;
   if (parseAnswerForm(options.form).tokens.includes(STEM_VALUE_TOKEN)) return false;
   const { numeral } = readMeasuredWriting(studentRaw);
   const key = readNumeral(bareLatex(answerRaw ?? ''));
-  if (numeral && key !== null && sameNumber(numeral, key)) return false;
+  const asKeyed = numeral && measured.reason === 'percent-typed' ? { ...numeral, exponent: numeral.exponent - 2 } : numeral;
+  if (numeral && key !== null && sameNumber(asKeyed, key)) return false;
   return Boolean(numeral) && stemNumerals(options.question).some((printed) => sameNumber(printed, numeral));
 }
 
@@ -13308,10 +13370,12 @@ const VECTOR_NAME_LIST_LABEL = new RegExp(String.raw`^[\u27E8<]${VECTOR_NAME}(?:
 export const VECTOR_FEEDBACK = Object.freeze({
   point: 'Those components are right — now write it as a vector, in angle brackets or with i, j, k. Parentheses name a point.',
   'point-key': 'Those coordinates are right — now write it as a point, in parentheses. Angle brackets name a vector.',
+  'point-key-basis': 'Those coordinates are right — now write it as a point, in parentheses. Unit vectors name a vector.',
   'component-form': 'That vector is right — now write it in component form, its components listed between angle brackets.',
   'unit-vector-form': 'That vector is right — now write it in terms of the standard unit vectors i, j, k.',
   combination: 'That vector is right — now finish it: multiply out the parentheses and combine, so each standard unit vector is written once.',
   component: 'Each component has the right value — now finish each one.',
+  scaled: 'That vector is right — now finish it: work the number outside it into each component.',
   grouping: 'Between angle brackets a comma separates two components, so this reads as a vector with too many of them. Type a large number without a comma: 1500, not 1,500.',
   scalar: 'That is a number, and the answer is a vector — write it in component form, between angle brackets, or with i, j, k.',
   'scalar-component-form': 'That is a number, and the answer is a vector — write it in component form, its components listed between angle brackets.',
@@ -14171,10 +14235,104 @@ function vectorVerdict(studentRaw, answerRaw, options = {}) {
   const without = inside === null ? null : unitlessVectorVerdict(inside, answerRaw, options);
   if (without?.verdict === 'correct') return { verdict: 'unit' };
   if (without?.verdict === 'form') return without;
+  // `20 N` for `\langle 0,20\rangle` is one number too, its unit after it,
+  // and gets the sentence a bare `20` gets (Physics 1 Section 9.2, Problem
+  // 31, December 28, 2026). A letter of the key or of the question is no unit.
+  // Read under `sig-figs` alone: `5\text{ N}` for the force `\langle3,-4\rangle`
+  // of a Calculus item, its size, stays `incorrect` as it was ruled.
+  const number = tokens.some((token) => SIG_FIGS_TOKEN.test(token)) ? measuredNumberAlone(studentRaw, answerRaw, options.question) : null;
+  if (number !== null) return unitlessVectorVerdict(number, answerRaw, options);
+  // An unrounded vector with its unit, `(1050i)kg m/s`, stacked by the field as
+  // `\frac{(1050i)kgm}{s}`: rounded it is `unit` by expressionWithUnit, and
+  // unrounded it was `incorrect`, the k of `kg` read as a unit vector or the
+  // stack not read at all (Physics 1's Chapter 9 Review, Problem 86, December
+  // 28, 2026).
+  if (tokens.some((token) => SIG_FIGS_TOKEN.test(token))) {
+    const unrounded = stackedUnitHeads(String(studentRaw ?? '')).map((head) => unitlessVectorVerdict(head, answerRaw, options)).find((read) => read?.verdict === 'form');
+    if (unrounded) return unrounded;
+  }
   if (!verdicts[0]) return graded;
   if (verdicts.some((bare) => bare?.verdict === 'correct')) return { verdict: 'unit' };
   const bare = verdicts[0];
   return bare.verdict === 'form' || vectorWriting(heads[0]).kind === 'bracket' ? bare : graded;
+}
+
+/** The vectors a response may be with a unit after it that is stacked, or that the field swept into a numerator with the vector. */
+function stackedUnitHeads(response) {
+  const swept = sweptUnit(response.trim());
+  const splits = [...unitSplits(response), ...(swept !== null && /^$|=\s*$/.test(swept.prefix) ? unitSplits(swept.numerator) : [])];
+  return splits.map(([expression]) => expression).filter((expression) => /[ijk>)}]\s*$|\\rangle\s*$/.test(expression));
+}
+
+/**
+ * Why a measured vector is `incorrect`, where every component is right but for
+ * one kind of slip: `near`, some a unit or two off and the rest right, or
+ * `sign`, every size right and some sign not; else null. A component's own
+ * item gives these two sentences, and a vector gave none: `0.70i-1.3j` for
+ * `\langle 0.71,-1.3\rangle` was a bare "Not quite" (Physics 1's Chapter 9
+ * Review, Problem 108, December 28, 2026). The sentence does not say which
+ * component. A unit after the vector or in its coefficients is taken out; a
+ * vector with a scalar in front, or in parentheses, is not read.
+ */
+function vectorMiss(studentRaw, answerRaw, { form } = {}) {
+  const { tokens, valid } = parseAnswerForm(form);
+  if (!valid || !tokens.some((token) => SIG_FIGS_TOKEN.test(token))) return null;
+  const key = vectorKey(answerRaw, tokens.filter((token) => VECTOR_FORM_TOKENS.has(token)));
+  if (key === null) return null;
+  const raw = String(studentRaw ?? '');
+  const rest = componentForm(tokens);
+  for (const head of [raw, vectorUnitsInside(raw), ...vectorUnitHeads(raw), ...stackedUnitHeads(raw)]) {
+    if (head === null) continue;
+    const typed = vectorWriting(minusDistributed(coefficientCommasRead(head, key.letters), tokens, key.letters));
+    if (typed.scaled || (typed.kind !== 'bracket' && typed.kind !== 'other')) continue;
+    const basis = typed.kind === 'other' ? basisDecomposition(typed.text, key.letters) : null;
+    if (basis?.hasK && key.components.length !== 3) continue;
+    const members = typed.kind === 'bracket' ? typed.members : basis?.coefficients;
+    if (!members || (typed.kind === 'bracket' && members.length !== key.components.length)) continue;
+    const slips = key.components.map((component, i) => {
+      const member = String(members[i] ?? '0').trim() || '0';
+      if (ZERO_COMPONENT.test(component)) return ZERO_COMPONENT.test(member) ? '' : 'other';
+      const read = measuredVerdict(member, component, { form: rest });
+      if (read === null) return 'other';
+      return read.verdict === 'incorrect' ? read.reason ?? 'other' : '';
+    });
+    for (const slip of ['near', 'sign']) if (slips.includes(slip) && slips.every((one) => one === '' || one === slip)) return slip;
+  }
+  return null;
+}
+
+/** The number of a response that is one number and a unit, `20 N` or `5\text{ m/s}`; null for any other, and where the "unit" is a letter of the item's own. */
+function measuredNumberAlone(studentRaw, answerRaw, question) {
+  const response = String(studentRaw ?? '');
+  const writing = readMeasuredWriting(response);
+  const typed = writing.unit === true ? NUMBER_THEN_UNIT.exec(response) : null;
+  if (typed === null || !(EXPRESSION_UNIT.test(unwrapUpright(typed[2])) || PLAIN_UNIT.test(unwrapUpright(typed[2])))) return null;
+  const known = new Set([...writtenLetters(answerRaw), ...questionLetters(question)]);
+  return typed[2].search(UPRIGHT_WORDS) >= 0 || writtenLetters(typed[2]).some((letter) => !known.has(letter)) ? typed[1] : null;
+}
+
+/**
+ * Is the number in front of (or under) a vector one of the question's own
+ * data, left unmultiplied? `5.0(2.0i+4.0tj)` for the momentum of a 5.0-kg
+ * particle of velocity (2.0i + 4.0tj) m/s was `correct` against
+ * `\langle 10,20t\rangle`, whose components hold a letter and so count no
+ * figures: it is the question typed back (Physics 1 Section 9.2, Problem 31,
+ * December 28, 2026; scaledFormHolds is the rule under `sig-figs`). Only a
+ * numeral the question prints, in front of components it prints, and only one
+ * written with a decimal point or asked for in a unit: `5\langle 2x,3y\rangle`
+ * for a gradient is the vector's own writing, and so is a common factor
+ * taken out, `2(5i+10tj)`.
+ */
+function stemScalarLeft(split, rest, question) {
+  if (!split || rest !== undefined) return false;
+  const stem = String(question ?? '').trim() ? stemNumerals(String(question).replace(/(\d)(?=[A-Za-z])/g, '$1 ')).map(({ mantissa, exponent }) => Number(mantissa) * 10 ** exponent) : null;
+  const printed = (numeral) => stem === null || stem.some((value) => Math.abs(value - Number(numeral)) <= 1e-12 * Math.abs(value));
+  if (!split.inner.every((component) => (String(component).replace(/\^\s*(?:\{[^{}]*\}|\d)/g, '').match(/\d+(?:\.\d*)?|\.\d+/g) ?? []).every((numeral) => Number(numeral) === 0 || printed(numeral)))) return false;
+  return split.scalars.some((scalar) => {
+    const text = scalar.replace(/^\\[tdc]?frac\{1\}\{([^{}]*)\}$/, '$1').trim();
+    if (!/^(?:\d+\.?\d*|\.\d+)$/.test(text) || !printed(text)) return false;
+    return text.includes('.') || (stem !== null && namesAnswerUnit(question));
+  });
 }
 
 /**
@@ -14210,12 +14368,107 @@ function loneBracketedNumber(written) {
   return number && isNumericScalar(number) && readable(number) ? number : null;
 }
 
+/** Does a question ask a point: the word, its coordinates, or a pair, and no interval, in its closing (or, with none, anywhere)? */
+const POINT_ASK = /\b(?:points?|midpoint|coordinates?|ordered (?:pair|triple)|center of mass|centroid)\b/i;
+function asksForPoint(question) {
+  const text = String(question ?? '');
+  const from = text.lastIndexOf('Enter');
+  const closing = from >= 0 ? text.slice(from) : text;
+  return POINT_ASK.test(closing) && !/\bintervals?\b/i.test(closing);
+}
+
+/**
+ * The right coordinates of a point typed with unit vectors,
+ * `\frac{2a}{3}i+\frac{2b}{3}j` for `(\frac{2a}{3},\frac{2b}{3})`: `form`, as
+ * the same coordinates between angle brackets are (Physics 1 Section 9.6,
+ * Problems 71 to 75, December 28, 2026; it was a bare "Not quite"). Only where
+ * i, j and k are no letters of the key, and not for a bare `i` with no
+ * question that asks a point, which is the imaginary unit.
+ */
+function pointInUnitVectors(written, answerRaw, question) {
+  if (!/[ijk\u00EE\u0135]|\\[ij]math/.test(written) || !String(answerRaw).includes(',')) return false;
+  const point = vectorWriting(answerRaw);
+  if (point.kind !== 'point' || point.members.length > 3 || writtenLetters(answerRaw).some((letter) => 'ijk'.includes(letter))) return false;
+  const typed = vectorWriting(written);
+  if (typed.kind !== 'other' || splitTopLevelCommas(typed.text).length !== 1) return false;
+  const letters = basisTokens(basisLetters(typed.text), ['i', 'j', 'k']).map(({ letter }) => letter);
+  const asked = String(question ?? '').trim() ? asksForPoint(question) : letters.some((letter) => letter !== 'i');
+  if (!asked || letters.length === 0) return false;
+  const basis = basisDecomposition(typed.text, ['i', 'j', 'k']);
+  return basis !== null && basis.linear && !(basis.hasK && point.members.length !== 3)
+    && point.members.every((member, i) => readable(member) && sameValue(basis.components[i], member));
+}
+
+/** A member's one decimal coefficient, `0.667a` for `\frac{2a}{3}`: is it the key's, rounded where it stops? */
+function roundedCoefficient(member, component) {
+  const decimals = member.match(/\d*\.\d+/g) ?? [];
+  const names = [...new Set(writtenLetters(component))];
+  if (decimals.length !== 1 || names.length === 0 || /[_^]/.test(component)) return false;
+  const value = (written, shift) => {
+    try {
+      return parseLatex(readFunctionNotation(preprocess(written))).subs(Object.fromEntries(names.map((name, i) => [name, shift + 0.7 * i]))).N().re;
+    } catch { return NaN; }
+  };
+  const [first, second] = [1.3, 2.9].map((shift) => value(component, shift) / value(member, shift));
+  if (!Number.isFinite(first) || !Number.isFinite(second) || Math.abs(first - second) > 1e-9) return false;
+  const typed = Number(decimals[0]);
+  return Math.abs(typed * first - typed) <= 0.5000001 * 10 ** -decimals[0].split('.')[1].length;
+}
+
+/**
+ * What a wrong point is told where its writing is what is wrong: the count of
+ * its coordinates, `(\frac{2a}{3},\frac{2b}{3},0)` for a point of two, and a
+ * coefficient rounded where the closing asks an exact one, `(0.667a,0.667b)`.
+ * Both stay `incorrect` (Physics 1 Section 9.6, December 28, 2026). '' for
+ * any other response.
+ */
+export const EXACT_COEFFICIENT_FEEDBACK = 'Write each coefficient exactly, not as a rounded decimal.';
+function wrongPointFeedback(studentRaw, answerRaw, question) {
+  if (!asksForPoint(question)) return '';
+  const [typed, key] = [vectorWriting(studentRaw), vectorWriting(answerRaw)];
+  if (key.kind !== 'point' || typed.kind !== 'point' || !typed.members.every(readable)) return '';
+  const count = (members) => ['', '', 'two', 'three'][members.length];
+  if (typed.members.length !== key.members.length) {
+    if (!count(key.members) || groupedMembersFit(typed.members, key.members.length)) return '';
+    return `The answer is a point with ${count(key.members)} coordinates, and yours has ${count(typed.members) || typed.members.length}.`;
+  }
+  if (!/\bexact\b/i.test(String(question))) return '';
+  const rounded = typed.members.map((member, i) => !sameValue(member, key.members[i]) && roundedCoefficient(member, key.members[i]));
+  return rounded.some(Boolean) && typed.members.every((member, i) => rounded[i] || sameValue(member, key.members[i])) ? EXACT_COEFFICIENT_FEEDBACK : '';
+}
+
+/**
+ * The names whose functions a right answer puts in their place —
+ * `\frac{4m_1\cos(2t)+2m_2\sin(3t)}{m_1+m_2}` for
+ * `\frac{m_1x_1+m_2x_2}{m_1+m_2}` where the question gives
+ * `$x_1(t) = 4\cos(2t)$` and closes "in terms of … $x_1$, and $x_2$"
+ * (Physics 1 Section 9.6, Problem 67(b), December 28, 2026) — or null. Only a
+ * name with a subscript, defined in a `$…$` of its own, printed by the key and
+ * by the closing, and left out of the response.
+ */
+const DEFINED_FUNCTION = /\$\s*([A-Za-z])_(?:\{\s*(\w+)\s*\}|(\w))\s*\(\s*[a-z]\s*\)\s*=\s*([^$=]+?)\s*\$/g;
+function functionsPutIn(studentRaw, answerRaw, { accept, ...options } = {}) {
+  const question = String(options.question ?? '');
+  const closing = /\bin terms of\b[^]*$/.exec(question.slice(Math.max(0, question.lastIndexOf('Enter'))))?.[0];
+  if (!closing || studentRaw == null || answerRaw == null) return null;
+  const defined = [...question.matchAll(DEFINED_FUNCTION)].map(([, letter, braced, single, body]) => ({
+    name: `${letter}_${braced ?? single}`, body, writing: new RegExp(String.raw`(?<![A-Za-z\\])${letter}_(?:\{\s*${braced ?? single}\s*\}|${braced ?? single}(?!\w))(?!\s*\()`, 'g'),
+  }));
+  const prints = (text, { writing }) => String(text).search(writing) >= 0;
+  const left = defined.filter((one) => prints(answerRaw, one) && prints(closing, one) && !prints(studentRaw, one));
+  if (left.length === 0) return null;
+  const putIn = (text) => defined.reduce((written, { writing, body }) => written.replace(writing, () => `\\left(${body}\\right)`), String(text));
+  return checkAnswer(putIn(studentRaw), putIn(answerRaw), { ...options, question: undefined }) === 'correct' ? left.map(({ name }) => name) : null;
+}
+
 function unitlessVectorVerdict(studentRaw, answerRaw, options) {
   if (answerRaw == null) return null;
   const { tokens, valid } = parseAnswerForm(options.form);
   const declared = valid ? tokens.filter((token) => VECTOR_FORM_TOKENS.has(token)) : [];
   const written = String(studentRaw ?? '');
-  if (declared.length === 0 && !VECTOR_MARK.test(String(answerRaw)) && !VECTOR_MARK.test(written)) return null;
+  if (declared.length === 0 && !VECTOR_MARK.test(String(answerRaw)) && !VECTOR_MARK.test(written)) {
+    return pointInUnitVectors(written, answerRaw, options.question) ? { verdict: 'form', reason: 'point-key-basis' } : null;
+  }
   const key = vectorKey(answerRaw, declared);
   // `<-2.0>` for `\langle -2.0,0\rangle` (Physics 1 Section 3.1, Problem 25
   // (a), December 24, 2026): one number between angle brackets is a number
@@ -14290,7 +14543,8 @@ function unitlessVectorVerdict(studentRaw, answerRaw, options) {
     // A unit on the components, `\langle3\text{ N},-4\text{ N}\rangle`.
     if (unfinished < 0 && verdicts.includes('unit')) return { verdict: 'unit' };
     if (unfinished >= 0) return { verdict: 'form', reason: 'component', member: typed.members[unfinished], component: key.components[unfinished] };
-    return declared.includes('unit-vector-form') ? { verdict: 'form', reason: 'unit-vector-form' } : { verdict: 'correct' };
+    if (declared.includes('unit-vector-form')) return { verdict: 'form', reason: 'unit-vector-form' };
+    return stemScalarLeft(typed.split, rest, options.question) ? { verdict: 'form', reason: 'scaled' } : { verdict: 'correct' };
   }
   const basis = basisDecomposition(typed.text, key.letters);
   if (basis === null) return { verdict: readable(typed.text) ? 'incorrect' : 'invalid' };
@@ -14312,7 +14566,7 @@ function unitlessVectorVerdict(studentRaw, answerRaw, options) {
   if (basis.unfinished) return { verdict: 'form', reason: 'combination' };
   // A component right only by its rounding, whatever scalar stands in front.
   const rounded = measuredAs.some((verdict, i) => verdict === 'form' && !sameValue(basis.components[i], key.components[i]));
-  if (!rounded && basisFormHolds(basis, key, rest)) return { verdict: 'correct' };
+  if (!rounded && basisFormHolds(basis, key, rest)) return stemScalarLeft(basis.split, rest, options.question) ? { verdict: 'form', reason: 'scaled' } : { verdict: 'correct' };
   // The first component not finished, so its own sentence is given, as in the brackets.
   const unfinished = measuredAs.indexOf('form');
   return { verdict: 'form', reason: 'component', ...(unfinished < 0 ? {} : { member: basis.coefficients[unfinished], component: key.components[unfinished] }) };
@@ -14682,9 +14936,17 @@ function plusMinusForOneValue(response, answerRaw) {
 }
 export const PLUS_MINUS_FEEDBACK = 'The sign ± gives two answers, and the question asks for one. Decide which sign the question calls for, and enter that answer alone.';
 export const COMPONENT_UNIT_FEEDBACK = 'That number is right — the question asks for one component, so enter the number alone, with no unit vector and no unit.';
+export const NUMBER_NOT_VECTOR_FEEDBACK = 'That number is right — the answer is a number and not a vector, so enter it alone, with no unit vector and no unit.';
+/** `4500i`: a number and a unit vector, where the key is a number. */
+const NUMBER_TIMES_BASIS = /^[+-]?\s*(?:\d[\d,{}]*(?:\.\d*)?|\.\d+)(?:(?:\\times|\\cdot|×|·|\*)10\^(?:\{[+-]?\d+\}|\d))?[ij]$/;
 /** The sentence of a `unit` verdict where the field's own does not fit, or ''. */
 export function describeUnitFeedback(studentRaw, answerRaw, options = {}) {
-  return componentNumber(readKeyboard(studentRaw, answerRaw), answerRaw, options.question) === null ? '' : COMPONENT_UNIT_FEEDBACK;
+  const response = readKeyboard(studentRaw, answerRaw);
+  if (componentNumber(response, answerRaw, options.question) !== null) return COMPONENT_UNIT_FEEDBACK;
+  // A magnitude answered with a vector was told to leave out "the unit", and
+  // i is none (Physics 1's Chapter 9 Review, Problem 88, December 28, 2026).
+  return isNumericScalar(preprocess(answerRaw ?? '').trim()) 
+    && [response, ...vectorUnitHeads(String(response ?? ''))].some((head) => NUMBER_TIMES_BASIS.test(String(head ?? '').replace(/\\[,;:! ]|\s/g, ''))) ? NUMBER_NOT_VECTOR_FEEDBACK : '';
 }
 
 /**
@@ -14700,13 +14962,63 @@ export function describeUnitFeedback(studentRaw, answerRaw, options = {}) {
 const LETTER_WITH_NUMERAL = /(\\[a-zA-Z]+|[a-zA-Z])\s*(\d+)/g;
 const NUMERAL_SUBSCRIPT = /(\\[a-zA-Z]+|[a-zA-Z])\s*_\s*(?:\{\s*(\d+)\s*\}|(\d))/g;
 const nameHoldsSubscript = (base) => base.length === 1 || Object.hasOwn(GREEK_LETTERS, base.slice(1));
+/**
+ * A subscript in two parts, `v_{1,i}` ("the initial velocity of the first
+ * object"): one name, however its second part is written — `v_{1,i}`,
+ * `v_{1,\text{i}}`, `v_{1i}`, `v_{1\text{i}}` are one symbol where the key
+ * writes such a name. The engine read the comma as a list, so a key that held
+ * one matched its own letters only as the key spaced them:
+ * `\frac{2m_1v_{1,i}}{m_1+m_2}` was `incorrect` against
+ * `\frac{2m_1}{m_1+m_2}v_{1,i}` (Physics 1's Chapter 9 Review, December 28,
+ * 2026). A first part that is a letter has to have its comma: `x_{max}` is one
+ * word.
+ */
+const SPLIT_SUBSCRIPT = /(\\[a-zA-Z]+|[a-zA-Z])\s*_\s*\{\s*(?:(\d+)\s*(,?)|([a-zA-Z])\s*(,))(?:\s|\\[,;:! ])*(?:([a-zA-Z]+)|\\(?:text|textrm|mathrm)\s*\{\s*([a-zA-Z]+)\s*\})\s*\}/g;
+/** Every such name of `text`: `{ base, first, second, comma, joined }`. */
+const splitNames = (text) => [...String(text ?? '').matchAll(SPLIT_SUBSCRIPT)].filter(([, base]) => nameHoldsSubscript(base))
+  .map(([, base, digits, comma, letter, afterLetter, plain, upright]) => ({ base, first: digits ?? letter, second: plain ?? upright, comma: Boolean(comma || afterLetter) }));
+const joinSubscripts = (text) => (typeof text === 'string' ? text.replace(SPLIT_SUBSCRIPT, (match, base, digits, comma, letter, afterLetter, plain, upright) => (nameHoldsSubscript(base)
+  ? `${base}_{${digits ?? letter}${plain ?? upright}}` : match)) : text);
+/** `{ student, answer, options }` with every two-part subscript written one way, or null where the key has none or nothing changes. */
+function withJoinedSubscripts(student, answer, options) {
+  if (![answer, ...acceptedKeys(options.accept)].some((key) => splitNames(key).length)) return null;
+  const read = { student: joinSubscripts(student), answer: joinSubscripts(answer), options: { ...options, accept: joinSubscripts(options.accept), question: joinSubscripts(options.question) } };
+  return read.student === student && read.answer === answer && read.options.accept === options.accept && read.options.question === options.question ? null : read;
+}
+/**
+ * The same name with its subscript left off or cut short, for a key that
+ * writes it with its comma: `v1,i`, `v_1i`, and `v_1` for `v_{1,i}`. `v_1`
+ * stands for it only where the key and the question write no `v_1` of their
+ * own and one such name begins so; and `v_0` for the component `v_{0x}`, which
+ * has no comma, is another quantity.
+ */
+function splitNamesLowered(text, keys, question, names) {
+  const written = keys.flatMap(splitNames);
+  const bare = new Set([...keys, question].flatMap((from) => [...String(from ?? '').matchAll(NUMERAL_SUBSCRIPT)].map(([, base, braced, digit]) => `${base}_${braced ?? digit}`)));
+  let out = text;
+  const seen = new Set();
+  for (const { base, first, second, comma } of written) {
+    if (!comma || !/^\d+$/.test(first) || seen.has(`${base}_${first}${second}`)) continue;
+    seen.add(`${base}_${first}${second}`);
+    const alone = !bare.has(`${base}_${first}`) && !written.some((other) => other.base === base && other.first === first && other.second !== second);
+    const tail = String.raw`(\s*,?\s*${second}(?![a-zA-Z]))${alone ? '?' : ''}`;
+    out = out.replace(new RegExp(String.raw`(?<![\\a-zA-Z])${base.replace('\\', '\\\\')}\s*(?:_\s*(?:\{\s*${first}\s*\}|${first})|${first})(?!\d|\.\d)${tail}`, 'g'), () => {
+      names.add(`${base}_{${first},${second}}`);
+      return `${base}_{${first}${second}}`;
+    });
+  }
+  return out;
+}
 /** The response with each such letter's numeral lowered, and the letters it lowered: `{ text, names }`, or null where it has none. */
-function numeralsLowered(studentRaw, answerRaw, accept) {
+function numeralsLowered(studentRaw, answerRaw, accept, question) {
   const keyed = new Set([answerRaw, ...acceptedKeys(accept)].flatMap((key) => [...String(key ?? '').matchAll(NUMERAL_SUBSCRIPT)]
     .filter(([, base]) => nameHoldsSubscript(base)).map(([, base, braced, bare]) => `${base}_${braced ?? bare}`)));
-  if (keyed.size === 0) return null;
+  const keys = [answerRaw, ...acceptedKeys(accept)];
+  const split = keys.some((key) => splitNames(key).some(({ comma }) => comma));
+  if (keyed.size === 0 && !split) return null;
   const names = new Set();
-  const text = String(studentRaw ?? '').replace(LETTER_WITH_NUMERAL, (match, base, numeral) => {
+  const whole = split ? splitNamesLowered(joinSubscripts(String(studentRaw ?? '')), keys, question, names) : String(studentRaw ?? '');
+  const text = whole.replace(LETTER_WITH_NUMERAL, (match, base, numeral) => {
     if (!keyed.has(`${base}_${numeral}`)) return match;
     names.add(`${base}_${numeral}`);
     return `${base}_{${numeral}}`;
@@ -14716,22 +15028,35 @@ function numeralsLowered(studentRaw, answerRaw, accept) {
 /** The names whose subscript is all that is wrong with a response, or null. A general solution reads its own constants (solutionVerdict) and gives the same sentence. */
 function subscriptsLeftOff(studentRaw, answerRaw, options = {}) {
   if (GENERAL_SOLUTION_FORM.test(String(options.form ?? ''))) return null;
-  const lowered = numeralsLowered(studentRaw, answerRaw, options.accept);
+  const lowered = numeralsLowered(studentRaw, answerRaw, options.accept, options.question);
   return lowered && checkAnswer(lowered.text, answerRaw, options) === 'correct' ? lowered.names : null;
 }
 export function subscriptFeedback(names) {
-  const printed = names.map((name) => printedName(name.replace(/_.*$/, '')) + printedName(name.replace(/^.*(?=_)/, '')));
-  const listed = printed.length > 2 ? `${printed.slice(0, -1).join(', ')}, and ${printed.at(-1)}` : printed.join(' and ');
+  const inWords = (members) => (members.length > 2 ? `${members.slice(0, -1).join(', ')}, and ${members.at(-1)}` : members.join(' and '));
+  const isSplit = (name) => name.includes(',');
+  const printed = names.filter((name) => !isSplit(name)).map((name) => printedName(name.replace(/_.*$/, '')) + printedName(name.replace(/^.*(?=_)/, '')));
+  const listed = inWords(printed);
+  if (names.some(isSplit)) {
+    const whole = inWords(names.filter(isSplit).map((name) => `${printedName(name.replace(/_.*$/, ''))} with the whole subscript ${name.replace(/^.*_\{|\}$/g, '')}`));
+    const plain = printed.length ? `${listed} with ${printed.length > 1 ? 'their subscripts' : 'its subscript'}, and ` : '';
+    return `That answer is right — now write ${plain}${whole}: type an underscore (_) after the letter, then all of its subscript, then press the right-arrow key to leave the subscript.`;
+  }
   return `That answer is right — now write ${listed} with ${names.length > 1 ? 'their subscripts' : 'its subscript'}: type an underscore (_) between the letter and the number, then press the right-arrow key to leave the subscript.`;
 }
 
 export function checkAnswer(studentRaw, answerRaw, options = {}) {
   if (gradingDepth === 0) {
+    const joined = withJoinedSubscripts(studentRaw, answerRaw, options);
+    if (joined) {
+      const verdict = checkAnswer(joined.student, joined.answer, joined.options);
+      // The key as written says which names have a comma, so a name cut short is read here.
+      return verdict === 'incorrect' && subscriptsLeftOff(readKeyboard(joined.student, answerRaw), answerRaw, options) ? 'form' : verdict;
+    }
     const lettered = withDAsLetter(studentRaw, answerRaw, options);
     if (lettered) return checkAnswer(lettered.student, lettered.answer, lettered.options);
     forgetGradedSymbols();
     realVariables = options.variables === 'real';
-    keyVariableLetters = keyVariables(answerRaw, options.accept);
+    keyVariableLetters = keyVariables(answerRaw, options.accept, options.question);
     keyGreekLetters = keyGreek(answerRaw, options.accept);
     declareKeyFunctions(answerRaw, options.accept);
     const component = componentNumber(readKeyboard(studentRaw, answerRaw), answerRaw, options.question);
@@ -14758,7 +15083,7 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
     }
     if (verdict !== 'incorrect' && verdict !== 'invalid') return verdict;
     if (expressionWithUnit(response, answerRaw, options)) return 'unit';
-    return subscriptsLeftOff(response, answerRaw, options) ? 'form' : verdict;
+    return subscriptsLeftOff(response, answerRaw, options) || functionsPutIn(response, answerRaw, options) ? 'form' : verdict;
   } finally {
     gradingDepth -= 1;
     if (gradingDepth === 0) {

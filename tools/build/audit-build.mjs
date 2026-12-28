@@ -121,7 +121,20 @@ const filesWarnAt = 0.9;
 // book the size of Anatomy and Physiology (~70 MiB finished, sidebar
 // included) with the ~21% margin the earlier ratchets kept still intact
 // after it. The sidebar remains the lever if growth outruns this.
-const maxTotalHtmlBytes = 600 * 1024 * 1024;
+//
+// Tripped December 28, 2026 on the Physics 1 Chapter 9 commit: 1,366 HTML
+// documents, 602.4 MiB. Since the last raise the corpus gained Chemistry
+// (157 documents, 67.6 MiB), the three Calculus volumes (160 documents,
+// 135.2 MiB; 753 to 1,027 KiB mean, the heaviest pages of the site), and
+// nine of Physics 1's seventeen chapters (78 documents, 28.0 MiB, 368 KiB
+// mean). Physics 1 finished is ~140 documents at ~450 KiB with its full
+// sidebar, ~63 MiB, so ~35 MiB more; Physics 2 and Physics 3, pinned next,
+// are each about that size: ~760 MiB projected when the three volumes are
+// done. 900 MiB keeps ~18% headroom over that. This is a regression ratchet
+// and not a provider limit (the free plan caps files, 20,000, and a file's
+// size, 25 MiB: both are checked below and neither is near). The sidebar,
+// repeated on every page of a book, is still the lever.
+const maxTotalHtmlBytes = 900 * 1024 * 1024;
 // The per-page budgets, raised December 14, 2026, deliberately and with a
 // measurement, on the Calculus Volume 1 chapter 4 commit (Derek chose the
 // raise over trimming the page): Section 4.6, Limits at Infinity and

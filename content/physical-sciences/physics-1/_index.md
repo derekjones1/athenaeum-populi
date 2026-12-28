@@ -37,8 +37,8 @@ and sound.
 
 Units and Measurement, Vectors, Motion Along a Straight Line, Motion in Two
 and Three Dimensions, Newton’s Laws of Motion, Applications of Newton’s
-Laws, Work and Kinetic Energy, and Potential Energy and Conservation of
-Energy are published.
+Laws, Work and Kinetic Energy, Potential Energy and Conservation of Energy,
+and Linear Momentum and Collisions are published.
 
 ### Unit 1: Mechanics
 
@@ -63,14 +63,14 @@ Energy are published.
 - **Potential Energy and Conservation of Energy** — the potential energy of
   a system, conservative and non-conservative forces, conservation of
   energy, potential energy diagrams and stability, and sources of energy.
+- **Linear Momentum and Collisions** — linear momentum, impulse and
+  collisions, conservation of linear momentum, types of collisions,
+  collisions in multiple dimensions, center of mass, and rocket propulsion.
 
 ## Planned contents
 
 ### Unit 1: Mechanics
 
-- **Linear Momentum and Collisions** — linear momentum, impulse and
-  collisions, conservation of linear momentum, types of collisions,
-  collisions in multiple dimensions, center of mass, and rocket propulsion.
 - **Fixed-Axis Rotation** — rotational variables, rotation with constant
   angular acceleration, relating angular and translational quantities,
   moment of inertia and rotational kinetic energy, calculating moments of

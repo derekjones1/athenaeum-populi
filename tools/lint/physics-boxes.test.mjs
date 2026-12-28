@@ -218,7 +218,7 @@ test('a sound Physics page that gives g reports nothing through the whole lint',
   const given = specimen
     .replace('\n---\n\n<small>', () => `\n${item}---\n\n<small>`)
     .replace('five fill-ins', () => 'six fill-ins')
-    .replace('naming what to enter.</small>', () => `naming what to enter; ${GRAVITY_CLAUSE}.</small>`);
+    .replace('asks for one.</small>', () => `asks for one; ${GRAVITY_CLAUSE}.</small>`);
   assert.ok(given.includes(GRAVITY_CLAUSE) && given.includes(item));
   const before = new Set(all(specimen));
   assert.deepEqual(all(given).filter((e) => !before.has(e)), []);

@@ -27946,6 +27946,1147 @@
       "status": "correct-local-source-defect",
       "errataEntry": 6721,
       "rationale": "The source prints the glider's maximum speed as plus or minus the square root of 2E/m. The page prints it so, with a Source note saying that the signs are the velocity's, and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58320",
+      "sourceElementIds": [
+        "fs-id1167134815718"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6722,
+      "rationale": "The stem gives no speed for the second cart and the answer does not reply on the sign. The speed is added in parentheses, and a last sentence of the model answer gives the sign and its reason, with a Source note and footer clauses. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58320",
+      "sourceElementIds": [
+        "fs-id1167131502254"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6723,
+      "rationale": "The answer does not reply to larger or smaller. A sentence is added, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58320",
+      "sourceElementIds": [
+        "fs-id1167134946131"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6724,
+      "rationale": "The answer does not state the condition. Two sentences are added, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58320",
+      "sourceElementIds": [
+        "fs-id1167134591651"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6725,
+      "rationale": "The definition of impulse is false. Both faults are corrected in the model answer, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "fs-id1167134815837"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6726,
+      "rationale": "The model answer names the wrong puck. They are exchanged, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "fs-id1167131502676"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6727,
+      "rationale": "The answer names the car where the truck slides. It is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/05-collisions-in-multiple-dimensions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58322",
+      "sourceElementIds": [
+        "fs-id1167133324899"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6728,
+      "rationale": "The physical result does change. The sentence is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/05-collisions-in-multiple-dimensions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58322",
+      "sourceElementIds": [
+        "fs-id1167132239513"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6729,
+      "rationale": "The answer misnames quantities, misstates a comparison and does not reply to how the method would change. It is corrected and extended, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/05-collisions-in-multiple-dimensions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58322",
+      "sourceElementIds": [
+        "fs-id1167132302338"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6730,
+      "rationale": "The answer gives no example. One is added, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167134947596"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6731,
+      "rationale": "The last sentence contradicts the display. It is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167133451449"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6732,
+      "rationale": "The word “initial” contradicts the answer, and the two rates are opposite in the example’s equations. Corrected and extended, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167133603524"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6733,
+      "rationale": "The thrust depends on the speed of the gases relative to the rocket. The clause is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167134780700"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6734,
+      "rationale": "The keys assume equal masses and the first is wrong. Both are corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167131507173"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6735,
+      "rationale": "The distance from the origin varies, so the key is no, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167132243654"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6736,
+      "rationale": "The source’s 0.413 m/s takes the velocity of the fluid relative to the squid, which the stem does not say, and its 0.2 J takes the final speed for the whole time. The stems name the water as the reference, and the keys are 0.421 m/s and 0.105 J, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167132616660"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6737,
+      "rationale": "The source takes the 1200 kg without the fuel. The key is 4.7 km/s, with a Source note, two added sentences and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167132463268"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6738,
+      "rationale": "The integral has the wrong sign. The key is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167132273346"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6739,
+      "rationale": "The final velocities do not conserve momentum. The keys are corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167133717950"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6740,
+      "rationale": "The angle lacks π. The key is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167132201915"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6741,
+      "rationale": "The verb is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/01-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58318",
+      "sourceElementIds": [
+        "fs-id1167133570326"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6743,
+      "rationale": "The source's mass of an air molecule is about 12 times that of 29 u. The page prints 4.8 × 10⁻²⁶ kg, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/01-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58318",
+      "sourceElementIds": [
+        "fs-id1167133675405"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6744,
+      "rationale": "The momentum follows the corrected mass: 2.4 × 10⁻²³ kg·m/s, under the same Source note and footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/01-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58318",
+      "sourceElementIds": [
+        "fs-id1167133455528"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6745,
+      "rationale": "The sentence holds only with the corrected momentum. It is kept, and the Source note says so. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "CNX_UPhysics_09_02_Barringer"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6747,
+      "rationale": "The crater is not in Flagstaff, and Barringer did not first suggest its origin. The caption is kept, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167131498995"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6749,
+      "rationale": "The guessed 2 s gives a stopping distance of about 7.4 km for a crater 170 m deep. The datum is kept and the Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167134435398",
+        "fs-id1167134781365"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6753,
+      "rationale": "With τ = t_max/e the exponent is −e²t²/(8 s²). Both displays are corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167134894948"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6755,
+      "rationale": "The driver cannot go 34 m in a car that goes 13.5 m. The data are kept, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167134896553"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6759,
+      "rationale": "Airbags were required from 1997 and 1998, not 1991. The words are kept and the Source note gives the dates, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167134946130"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6760,
+      "rationale": "The theorem holds for the impulse of the net external force. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167131529972"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6765,
+      "rationale": "The phone went on sale in September 2014. The words are kept, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167131181092",
+        "fs-id1167131556951"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6768,
+      "rationale": "The length is that of the iPhone 6. The data are kept and the Source note gives the values with 0.158 m, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167131556951"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6769,
+      "rationale": "The 36 N is the net force, not the floor’s. The Source note after the theorem covers it. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167131583932"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6771,
+      "rationale": "The conclusion needs equal contact times. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167131459120"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6772,
+      "rationale": "The link names the wrong example. The page names the iPhone drop, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167131586342"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6773,
+      "rationale": "Subatomic collisions are about 10⁻²³ s. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167131530018"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6775,
+      "rationale": "The reference names the wrong equation. The page names the right one, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167131582778"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6776,
+      "rationale": "The reference names the impulse integral. The page names F = dp/dt, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167131497961"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6777,
+      "rationale": "The reference names the impulse integral. The page names F = dp/dt, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167131497961",
+        "fs-id1167131507083"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6778,
+      "rationale": "The law does not allow for mass crossing the boundary. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167131507083"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6779,
+      "rationale": "The reference names the impulse integral. The page names F = dp/dt, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58319",
+      "sourceElementIds": [
+        "fs-id1167131428970"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6780,
+      "rationale": "The record and the tournament are wrong. The words are kept, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58320",
+      "sourceElementIds": [
+        "fs-id1167131167400"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6782,
+      "rationale": "The link names the definition of impulse. The page says the boxed equation above, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58320",
+      "sourceElementIds": [
+        "fs-id1167134815925"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6784,
+      "rationale": "The two rates are equal and opposite. The words “in magnitude” are added, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58320",
+      "sourceElementIds": [
+        "fs-id1167131272463"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6787,
+      "rationale": "The first line has one minus sign too many. It is dropped, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58320",
+      "sourceElementIds": [
+        "fs-id1167131212094"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6792,
+      "rationale": "Only one final velocity is asked. The words are corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58320",
+      "sourceElementIds": [
+        "fs-id1167131197258"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6794,
+      "rationale": "The exchange needs a head-on collision with no loss of kinetic energy. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58320",
+      "sourceElementIds": [
+        "fs-id1167131503805"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6796,
+      "rationale": "The listed gravity is about 20 times too large. The datum is kept, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58320",
+      "sourceElementIds": [
+        "fs-id1167131232197"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6798,
+      "rationale": "The words are ten times too small. They are corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58320",
+      "sourceElementIds": [
+        "fs-id1167134507416"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6799,
+      "rationale": "The data need “by” and a fish at rest. Both are supplied, with a Source note and footer clauses. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "fs-id1167134512803"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6802,
+      "rationale": "Momentum is conserved only in a closed system. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "fs-id1167131216493"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6803,
+      "rationale": "Bouncing need not be elastic. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "fs-id1167134661759"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6805,
+      "rationale": "Every collision that loses kinetic energy is inelastic. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "fs-erratalist7127"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6806,
+      "rationale": "The first condition omits zero and the second speaks of both objects losing energy. Both are corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "fs-id1167131137423"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6807,
+      "rationale": "The problems are along a line. The word is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "fs-id1167134951446"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6808,
+      "rationale": "The gamma ray carries momentum that the example leaves out. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "fs-id1167134512445"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6813,
+      "rationale": "More than all the momentum passes to the first puck. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "fs-id1167134925701"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6815,
+      "rationale": "The stem lacks the word solution. It is supplied, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "fs-id1167134925701"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6816,
+      "rationale": "The sign contradicts the example’s positive direction. It is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "para-00003"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6823,
+      "rationale": "The change is negative. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "fs-id1167134644456"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6824,
+      "rationale": "The expression is the truck’s speed. The subscript is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "fs-id1167131143782"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6825,
+      "rationale": "Protons were not yet known and Lewis’s model is a cube of 1916. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "fs-id1167134860436"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6826,
+      "rationale": "Velocities were not measured. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "fs-id1167131256086"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6827,
+      "rationale": "Nagaoka’s atom scatters like Rutherford’s. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58321",
+      "sourceElementIds": [
+        "fs-id1167134633685",
+        "fs-id1167134532348"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6828,
+      "rationale": "Large deflections, not all deflections, were rare. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/05-collisions-in-multiple-dimensions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58322",
+      "sourceElementIds": [
+        "fs-id1167133703767"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6831,
+      "rationale": "The condition is too narrow. The sentence is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/05-collisions-in-multiple-dimensions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58322",
+      "sourceElementIds": [
+        "fs-id1167132267537"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6833,
+      "rationale": "The equations hold only if the objects stick together. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/05-collisions-in-multiple-dimensions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58322",
+      "sourceElementIds": [
+        "fs-id1167133346621"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6835,
+      "rationale": "The step numbers are wrong. They are corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/05-collisions-in-multiple-dimensions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58322",
+      "sourceElementIds": [
+        "fs-id1167133316005",
+        "fs-id1167133553597"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6841,
+      "rationale": "The two angles are exchanged. They are corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/05-collisions-in-multiple-dimensions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58322",
+      "sourceElementIds": [
+        "fs-id1167133334749"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6845,
+      "rationale": "The square is missing. It is supplied, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/05-collisions-in-multiple-dimensions.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58322",
+      "sourceElementIds": [
+        "fs-id1167132499632"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6847,
+      "rationale": "The angle is 180° + φ. It is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167131432551"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6853,
+      "rationale": "The distance is not Appendix D’s. 3.84 × 10⁸ m is used, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167134664145",
+        "fs-id1167131498831"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6854,
+      "rationale": "The result does not follow from the data. It is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167134787056"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6855,
+      "rationale": "The length is that of the free molecule. The datum is kept, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167134787056"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6856,
+      "rationale": "The small cube is not the unit cell. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167134920645"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6860,
+      "rationale": "Two terms of the sum are wrong. They are corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167134920645"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6861,
+      "rationale": "A component is written as a magnitude. It is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167131337638"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6862,
+      "rationale": "The choice of origin does not move the center of mass. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167131460102"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6863,
+      "rationale": "The integral needs continuity, not uniformity. The word is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167134734257"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6864,
+      "rationale": "r is the position of dm. The sentences are corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167134890887"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6865,
+      "rationale": "The force is on the particle. The word is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167134941093"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6866,
+      "rationale": "The internal forces cancel in any explosion. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167134734282",
+        "fs-id1167134734292"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6867,
+      "rationale": "The paths are parabolas only without air resistance. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167134896486"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6869,
+      "rationale": "The stem places no corner. A sentence is added, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58323",
+      "sourceElementIds": [
+        "fs-id1167134895265"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6870,
+      "rationale": "The stem does not say which side the plate lies on. A sentence is added, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167133396746"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6871,
+      "rationale": "Not every booster was recovered. The caption is kept, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167132274414"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6872,
+      "rationale": "The rate of change of momentum is not constant; the thrust is. The point is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167133445045"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6873,
+      "rationale": "Moore published it first. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167133635427"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6874,
+      "rationale": "The step does not give the instantaneous acceleration. It is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167132331629",
+        "fs-id1167133685958"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6875,
+      "rationale": "The letters are used in two senses. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167133344911"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6876,
+      "rationale": "The plus sign is missing. It is supplied, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167133344911"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6877,
+      "rationale": "m here is the initial mass. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167133406211"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6878,
+      "rationale": "The law named is wrong. It is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167133384840"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6879,
+      "rationale": "It is the rocket’s mass that changes. The point is corrected, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167133346136"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6880,
+      "rationale": "The stem leaves three things unsaid. Sentences are added to both items, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167132320522"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6882,
+      "rationale": "The entry disagrees with the body. Both are made to agree, with a Source note and a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167132361231"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6885,
+      "rationale": "The stem does not say which impulse. A sentence is added, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167132586714"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6887,
+      "rationale": "The collision gains kinetic energy. A Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167132227134"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6888,
+      "rationale": "The source prints no derivation. The items ask for the velocities, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167133403318"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6889,
+      "rationale": "The problem has no single answer. A sentence is added, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167132273348"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6890,
+      "rationale": "The point is one radius away, not two. It is kept and the Source note says so, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167132278374"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6894,
+      "rationale": "The stem’s data fit only with each direction treated separately. Sentences are added, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167132416290"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6897,
+      "rationale": "The origin is stated only in the answer. A sentence is added to the stem, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58324",
+      "sourceElementIds": [
+        "fs-id1167132355036"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6898,
+      "rationale": "The answer needs the size of the hands. A sentence is added, with a footer clause. Decided December 28, 2026."
     }
   ]
 }

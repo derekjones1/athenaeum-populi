@@ -52,7 +52,13 @@ stands included: a report that says only "read, sound" cannot be weighed.
 - **"Always", "never", "any", "only", "cannot"** are tested on the special
   cases: a zero vector, equal magnitudes, a scalar of −1, an angle of 0°,
   90°, or 180°, an object at rest. **Search each page for "always positive"**:
-  a magnitude and a speed can be zero.
+  a magnitude and a speed can be zero. **A sentence that says what a kind of
+  event "is"** (a collision, an explosion) is tried on one with a body at rest,
+  and on one whose objects bounce and still lose energy.
+- **A statement that a rate, a momentum, or an energy is constant, conserved, or
+  the same is given its frame and its system before it stands**: 9.7's rocket has
+  a constant force on it, but seen from Earth its momentum does not change at a
+  constant rate.
 - **A converse is a claim of its own.** That the slope is zero at a maximum
   does not make every zero of the slope a maximum: test each "thus the zeros
   of … give …" with $t^3$ and with a constant.
@@ -75,7 +81,11 @@ stands included: a report that says only "read, sound" cannot be weighed.
   component, quadrant, and unit, and reach your own answer before you read
   the printed one. Then run every printed step and every display equation of
   the body: the arithmetic, the unit bookkeeping (every struck unit really
-  cancels, and what remains is the result's unit), and the rounding.
+  cancels, and what remains is the result's unit), and the rounding. **Each term
+  of a printed sum is held against the list or the figure it comes from**, the
+  position beside its own mass: 9.6's sum for a salt crystal gave one ion the
+  coordinate of another. A lint works out the numbers a display prints; it does
+  not know which numbers belong there.
 - **A step that does not reproduce is a finding even when the final answer
   is right**, and so is a later step worked from a value the example has
   already rounded. Give both values. A printed number that is right at the
@@ -90,7 +100,8 @@ stands included: a report that says only "read, sound" cannot be weighed.
 - **The answer must behave as the situation does**: a resultant no longer
   than the sum of the parts, a stopping distance that grows with the speed.
 - **The Significance and any "check" paragraph are claims too**: rework
-  each comparison ("about twice as far", "less than the weight").
+  each comparison ("about twice as far", "less than the weight"). **"N orders of
+  magnitude" is a division**: divide the two numbers printed above it.
 
 ## Numbers of the real world
 
@@ -105,6 +116,10 @@ is wrong, say whether the item's key depends on it.
   table with two unit columns, and each stem that prints a second unit in
   parentheses (24.6 m/s and 56 mi/h; 26.8 m/s and 100 km/h). Say whether a
   key rests on either.
+- **All the data of one product come from that product's own page**: the mass of
+  one model beside the length of another is a finding (9.2's phone).
+- **A property of a substance is checked for the state the text names**: 9.6
+  gives a salt crystal the bond length of a free NaCl molecule.
 - **A value in a table is computed at its order of magnitude** from a line of
   mechanics where one gives it ($v^2/r$ for a proton in a ring), above all in
   a table credited to an encyclopedia.
@@ -178,8 +193,10 @@ is wrong, say whether the item's key depends on it.
 4. **Your own computation is evidence** for a claim of mechanics: give the
    numbers you put in and what came out, so the parent can run it again.
 5. **"Does not follow from the stem's data" is said only after the source's
-   number has been tried from rounded intermediate results.** Where one gives
-   it, the finding says so: "worked from a rounded intermediate result".
+   number has been tried from rounded intermediate results, on every other
+   reading of the stem, and with the section's own formula.** Where one gives
+   it, the finding says so: "worked from a rounded intermediate result", "takes
+   the 1200 kg not to include the fuel".
 6. A claim that is defensible as printed — a rounded constant, a
    simplification the book flags, an ordinary way of speaking — is NOT a
    finding; list it under "Reviewed, stands" with one line and what you

@@ -59,6 +59,16 @@ export function subscriptNames({ answer, accept, question } = {}) {
   return all.filter((name) => oneLetter(name) && !all.some((other) => other !== name && other.startsWith(name)));
 }
 
+/** Is the key a formula with the variables g and t, and no inequality? */
+const holdsGT = (answer) => {
+  const key = String(answer ?? '');
+  const letters = key.replace(/\\(?:text[a-z]*|mathrm|operatorname)\s*\{[^{}]*\}|\\[a-zA-Z]+/g, ' ');
+  return letters.includes('g') && letters.includes('t') && !/[<>≤≥]|\\(?:lt|gt|leq?|geq?|leqslant|geqslant)(?![a-zA-Z])/.test(key);
+};
+
+/** The Greek letters MathLive writes by name (`tau`), as a key writes them; ξ and π have rules of their own. */
+const GREEK_IN_KEY = /\\(?:var)?(alpha|beta|gamma|delta|epsilon|zeta|eta|theta|kappa|lambda|mu|nu|rho|sigma|tau|phi|chi|psi|omega)(?![a-zA-Z])/g;
+
 /**
  * @param {{answer?: string, accept?: string, question?: string, form?: string}} item
  * @param {Record<string, string>} defaults MathLive's own inline shortcuts
@@ -78,7 +88,19 @@ export function fieldSettings({ answer, accept, question, form } = {}, defaults 
   // MathLive reads `mu` as the Greek letter except after a letter: `g mu_k` and
   // `gmu_k` stood as g, m, u. Where the key writes μ it is μ there too
   // (Physics 1's Chapter 6 Review, Problem 125, December 27, 2026).
-  if (/\\mu(?![a-zA-Z])/.test(String(answer ?? ''))) inlineShortcuts.mu = '\\mu';
+  // …and so is every other Greek letter: `e^(-btau/m)`, the order in which the
+  // key of the Chapter 9 Review's Problem 90 writes bτ, stood as b, t, a, u
+  // (December 28, 2026). Only MathLive's condition on what stands before the
+  // name goes: the letter is the one MathLive writes, so `phi` is `\phi` for a
+  // key in `\varphi` too, as before a letter (Calculus Volume 3 §2.7).
+  for (const [, name] of String(answer ?? '').matchAll(GREEK_IN_KEY)) {
+    const own = inlineShortcuts[name];
+    if (own?.value) inlineShortcuts[name] = own.value;
+  }
+  // `gt` is g times t where the key multiplies the two: `m_1gt^2` stood as
+  // `m_1>^2` and was told to fill in its empty boxes (Physics 1 Section 9.6,
+  // December 28, 2026).
+  if (holdsGT(answer)) delete inlineShortcuts.gt;
   // A dimension typed in small letters, `lt^-1`, stood in the field as `<^{-1}`
   // and was told to fill in its empty boxes. No shortcut spelled with the
   // letters of a dimension (`lt`, `gt`, `mm`, …) works in such a field, so the

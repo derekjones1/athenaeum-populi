@@ -99,9 +99,12 @@ playbooks'. What follows is what they do not print or what goes wrong.
    faithfully — no condensing, no improving, no added claim. Bold every
    `<term>` at its defining occurrence. **A factual claim you believe wrong
    is transcribed as printed** and listed under "suspected claim errors" in
-   your ledger. A one-word source typo is printed correctly with no inline
-   note, and named in the footer and your ledger; one in a stem takes a Source
-   note too (`physics.md`, "Stems, closings, and displays").
+   your ledger; **a computed number that is wrong at its own figures, in an
+   example or in the body, is corrected on the page with its Source note**
+   (`physics.md`, "Worked examples and body claims"). A one-word source typo is
+   printed correctly with no inline note, and named in the footer and your
+   ledger; one in a stem or a caption takes a Source note too (`physics.md`,
+   "Stems, closings, and displays" and "Figures").
 4. **Notation** (`physics.md`, "Decided", 2; `chemistry.md`, "Notation"): a
    quantity in a sentence is prose (`6.0 km`, `−5.0 cm`); a symbol given its
    value there — body, solution, model answer, or stem — is the symbol in math
@@ -221,7 +224,10 @@ it. Only this differs:
    title>](https://openstax.org/books/university-physics-volume-1/pages/N-key-equations)
    by …". Its census: how many key equations, set as a table; how many
    Additional and Challenge Problems, as how many items of each kind; how many
-   without a printed answer omitted; then the clauses the page earns.
+   without a printed answer omitted; then the clauses the page earns. **List in
+   your ledger the words of a lead-in or of a closing sentence that each lettered
+   part leaves out**, here and on a section page: the footer names them
+   (`physics.md`, "The footer", "divided exercises"), and no gate finds them.
 
 `tools/fixtures/physics-review-specimen.md` is a sound page in this form, with
 four problems.
@@ -321,7 +327,7 @@ four problems.
   the problem before you read the source's value. **A worked example never
   reuses a value it has rounded**: where a later step needs an earlier
   result, print it there with the digits carried (`chemistry.md`, "Numeric
-  keys"), and report it for its Source note, saying whether the source's print
+  keys"), with its Source note, and report whether the source's print
   is right at its own figures (then it has no erratum). A real-world number
   in an example's stem is a claim; list what does not reproduce. A number
   the example reads from its own drawing is transcribed and listed with what
@@ -350,7 +356,12 @@ four problems.
   letter capitalized and a closing period added and nothing else reworded, and
   2–6 lowercase `===CHECKS===` clauses (one where the answer is one sentence
   making one point), each COPIED from the model answer as a run of its words
-  (lint), each a whole statement, with its subject, that checks something.
+  (lint), each a whole statement, with its subject, that checks something; only
+  a one-value answer is split into the quantity named and its value with its
+  unit (`chemistry.md`, "Selfchecks"; 9.6's CYU 9.11). **Before you write the
+  rubric, read the source's answer against every question of the stem**: one it
+  does not reply to is answered in a sentence you add, with a Source note inside
+  the model answer, and is reported (the three of 9.3's CYU 9.3 to 9.5).
   **Each question the stem asks has its clause, a reason asked for two answers
   has one for each, and none checks what the stem does not ask.** The rubric
   of a "show that … equals X" has a clause that reaches X. **When a note or a
@@ -374,7 +385,9 @@ four problems.
   your ledger, never from an answer you derived. One exception beyond the
   floor: a headed body subsection that no source item touches gets ONE
   filler ("Added items"). Never a numeric `textin`. The four filler rules
-  bind: one answer fits (grade the blank's likely rivals with
+  bind (what a cloze's `accept` may hold is `physics.md`'s rule, "The practice
+  floor and fillers", not `chemistry.md`'s): one answer fits (grade the blank's
+  likely rivals with
   `node -e 'import("./assets/js/lib/text/check-text.mjs").then(m=>console.log(m.checkText("<typed>","<answer>",{accept:"a|b"})))'`);
   never a word its own objective heading prints; never one half of a
   contrast pair; a select-the-term multiple choice, written as a question,

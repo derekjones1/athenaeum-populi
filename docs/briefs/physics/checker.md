@@ -143,7 +143,11 @@ here is right. A missing part is the defect this pass exists to catch.
   figure than the key has**: a tie, or a value that rounds twice across the
   boundary, or that a rounded intermediate carries across it, needs the other
   rounding in `accept` under `last-digit:0`, and under `last-digit:1` the
-  value on the far side grades correct (540 for 525).
+  value on the far side grades correct (540 for 525). **List by itself, in your
+  report, every key and every component of a vector whose unrounded value ends
+  in an exact 5 at the key's last figure, with its `accept`**, also where
+  rounding half up and half to even give one value (`physics.md`, "The figures
+  of a measured key"): 1.75 under the key 1.8 needs `accept="1.7"`.
 - **A multiple choice:** the options are exactly the set the source stem
   names, in its order; the key is the source's. A direction choice's options
   are the directions its stem names. A stem that asks two questions with two
@@ -152,7 +156,8 @@ here is right. A missing part is the defect this pass exists to catch.
 - **A `selfcheck`:** the model answer is the source solution; each rubric
   clause is a run of the model answer's words (the lint holds that; read for
   what it cannot — a clause that checks nothing, a clause that is no whole
-  statement, a clause with no subject, a question of the stem, or a reason it
+  statement or has no subject (but for the two halves of a one-value answer,
+  `chemistry.md`, "Selfchecks"), a question of the stem, or a reason it
   asks for, with no clause, a "show that … equals X" with none that reaches X,
   and a clause on a thing the stem does not ask or that a note inside the
   answer corrects). **Read the model answer, a "Sample answer:" too, against
@@ -277,7 +282,9 @@ picture. Caption verbatim with its credit.
   `accept` lacks: search the module for "also called", "or", and the
   glossary's "(also, …)". The converse is a defect too: an `accept` member
   the module does NOT print and that is no spelling of the key
-  (`chemistry.md`, "Exercises", "An `accept` member is one of two things").
+  (`chemistry.md`, "Exercises", "An `accept` member is one of two things"), but
+  for a cloze's sound everyday synonym (`physics.md`, "The practice floor and
+  fillers").
 - **Every `textin`:** grade the rivals a learner would type — singular and
   plural, a synonym, the term without its head noun — and any name the STEM
   prints (it must not be `correct`).
@@ -332,7 +339,9 @@ picture. Caption verbatim with its credit.
   hides. The license is CC BY-NC-SA 4.0 and the
   source's own name stands there, not "Physics 1".
 - Every word of the page that differs from the CNXML has its Source note or
-  its footer clause.
+  its footer clause. **Read each lettered part's stem beside the exercise's
+  lead-in and closing sentences**: words a part leaves out are named in the
+  footer, and both source gates pass them.
 - An added item's key is read against EVERY `selfcheck` model answer and
   rubric on the page: an added choice that re-asks a Check Your
   Understanding is answered by that item's reveal.

@@ -55,6 +55,8 @@ const DEFECTS = [
   ['a boxed law with no title', '{{< titledbox title="Scalar Product (Dot Product)" >}}', '{{< titledbox >}}', /titledbox: missing non-empty `title`/],
   ['an Interactive box set as a titled box', '{{< titledbox title="Scalar Product (Dot Product)" >}}', '{{< titledbox title="Interactive" >}}', /is no law or definition/],
   ['a boxed law set in an info callout', TITLED_BOX, TITLED_BOX.replace('{{< titledbox title="Scalar Product (Dot Product)" >}}', () => '{{< callout type="info" >}}\n**Scalar Product (Dot Product)**\n').replace('{{< /titledbox >}}', () => '{{< /callout >}}'), /the callout titled "Scalar Product \(Dot Product\)" is a boxed law or definition/],
+  ['a footer that leaves out the typing line', ', and a line on how to type a vector above the first item that asks for one', '', /its footer does not list it/],
+  ['a product that does not come to its result', '{{< equationbox >}}\n', 'So $$d = (3.0\\ \\text{m/s})(2.0\\ \\text{s}) = 5.0\\ \\text{m}$$\n\n{{< equationbox >}}\n', /does not come to/],
   ['a footer that leaves out the titled box', 'its titled box kept as a box with its title; ', '', /the page has 1 `titledbox` and the footer does not say so/],
   ['a footer that miscounts the boxed equations', 'its boxed equation kept in a box;', 'its two boxed equations kept in boxes;', /the page has 1 `equationbox` and the footer does not say so/],
   ['a key term set as a definition list', '- **scalar quantity** — quantity that', '**scalar quantity**\n: quantity that', /Key terms: .* is no entry of the list/],

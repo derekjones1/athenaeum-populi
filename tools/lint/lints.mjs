@@ -1402,6 +1402,13 @@ const groupDigits = (n) => n.replace(/\B(?=(\d{3})+$)/g, '{,}');
  * and Precalculus 4.1 (`1095.6` three times, `1105.17`).
  */
 const DECIMAL_YEAR_BAND_ON = true;
+/**
+ * The subjects whose pages group every number with a decimal part
+ * (`ungroupedDigitRuns`, `decimals`). Measured December 28, 2026: 0 hits in
+ * Physics and Chemistry; the one other book with any is Intermediate Algebra
+ * (`2565.0`, twice, Section 4 on decimals), which is not read.
+ */
+const GROUPED_DECIMALS_ON = ['physics', 'chemistry'];
 
 /**
  * Whether an answerDisplay loses the year exemption unless its item reads the
@@ -1615,8 +1622,12 @@ function maskMathSpans(source, blank) {
  * `yearBand: false` drops the year exemption: a bare four-digit 1000–2099
  * number is read like any other (an answerDisplay whose item reads
  * no year, `DISPLAY_YEAR_BAND_ON`).
+ *
+ * `decimals`: a number of four or more digits before its decimal point is
+ * read above that band too, `6894.8` (Physics 9.5, December 28, 2026); on for
+ * `GROUPED_DECIMALS_ON`'s subjects.
  */
-function ungroupedDigitRuns(source, blank, { decimalBand = DECIMAL_YEAR_BAND_ON, yearBand = true } = {}) {
+function ungroupedDigitRuns(source, blank, { decimalBand = DECIMAL_YEAR_BAND_ON, yearBand = true, decimals = false } = {}) {
   const runs = [];
   const spans = mathSpans(source)
     .map(({ tex, display, index }) => [index + (display ? 2 : 1), tex]);
@@ -1640,6 +1651,12 @@ function ungroupedDigitRuns(source, blank, { decimalBand = DECIMAL_YEAR_BAND_ON,
     }
     if (decimalBand) {
       for (const m of scan.matchAll(/(?<![\d.])(?:1\d{3}|20\d{2})(?=\.\d)/g)) {
+        runs.push({ index: offset + m.index, value: m[0], grouped: groupDigits(m[0]) });
+      }
+    }
+    if (decimals) {
+      for (const m of scan.matchAll(/(?<![\d.])\d{4,}(?=\.\d)/g)) {
+        if (decimalBand && /^(?:1\d{3}|20\d{2})$/.test(m[0])) continue;
         runs.push({ index: offset + m.index, value: m[0], grouped: groupDigits(m[0]) });
       }
     }
@@ -2283,7 +2300,7 @@ export function lintHugo(src, filename = '', options = {}) {
   // Nothing in the source distinguishes a year from a quantity, so four-digit
   // values in the 1000–2099 band are skipped rather than risk flagging a year.
   // A number in that band with a decimal part is no year (`decimalBand`).
-  for (const { index, value, grouped } of ungroupedDigitRuns(mediaSrc, blank, { decimalBand: options.decimalBand ?? DECIMAL_YEAR_BAND_ON })) {
+  for (const { index, value, grouped } of ungroupedDigitRuns(mediaSrc, blank, { decimalBand: options.decimalBand ?? DECIMAL_YEAR_BAND_ON, decimals: GROUPED_DECIMALS_ON.includes(subjectOf(filename)) })) {
     err(index, `ungrouped ${value.length}-digit number ${value} in math — write it as ${grouped} (four-digit years are the exception; a number with a decimal part is no year)`);
   }
   // An answerDisplay is the answer to its item's closing, so a four-digit
@@ -3239,7 +3256,10 @@ export function lintHugo(src, filename = '', options = {}) {
     // "Undefined", "does not exist", "none" and their kin are CATEGORICAL
     // answers, and the rule for those is already the rule above: pick a
     // choice, do not type a word.
-    if (/\\text(?:rm|it|bf|tt|sf)?\s*\{/.test(params.answer ?? '')) {
+    // (Upright letters inside a subscript, `v_{1,\text{i}}`, are a name's: the
+    // field types them as `v_{1,i}`, and the grader reads both as one.)
+    const outsideSubscripts = String(params.answer ?? '').replace(/_\s*\{(?:[^{}]|\{[^{}]*\})*\}/g, '');
+    if (/\\text(?:rm|it|bf|tt|sf)?\s*\{/.test(outsideSubscripts)) {
       err(index, `${where}: the answer is a WORD (${JSON.stringify(params.answer)}), and the fillin's math input cannot produce one — typing "undefined" emits \`def\\in ed\`, so only the literal LaTeX grades correct. Use multiplechoice with the words as its options`);
     }
     // ---- trivially satisfiable re-expression prompt.

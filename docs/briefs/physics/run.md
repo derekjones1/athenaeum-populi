@@ -94,8 +94,11 @@ here adds or changes:
    numbers, each printed line of it, converts every quantity a stem or a table
    prints in two units, gives each value to one more figure than its key (a
    tie, a double rounding, an edge that a rounded intermediate carries it
-   across), and lists each key that equals a number of its own stem **at the
-   key's figures**, powers of ten included (a mass of 2.50 × 10³ kg beside a
+   across), **lists by itself every key, and every component of a vector, whose
+   unrounded value ends in an exact 5 at the key's last figure** (each gets its
+   `accept` in the run facts, also where both rules of rounding agree:
+   `physics.md`, "The figures of a measured key"), and lists each key that
+   equals a number of its own stem **at the key's figures**, powers of ten included (a mass of 2.50 × 10³ kg beside a
    key of 2500 m). What the rules do not settle it writes as a PROPOSAL; the
    run facts say which stand, and **each proposal and each fault it lists gets
    a line: a decision, or the notes' held list**. **Stem data that do not
@@ -170,7 +173,11 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
   verify:source-tables`. The gates skip a page with no map row, so the map
   comes first, **and before the page's checker starts**, who runs them too. An
   author does not run them, and `verify-section`'s "verified" does not speak
-  for them (its last line says so). Failures that are wrong keys go to the
+  for them (its last line says so). **The `npm run` forms read the whole of
+  `content/` and refuse a page's path; one page is read by `node
+  tools/verify/verify-source-keys.mjs <page> --verbose`, and by
+  `verify-source-coverage.mjs` and `verify-replay.mjs` beside it in the same
+  way.** Failures that are wrong keys go to the
   author; **failures that are a form the gate cannot read go into the gate
   agent's next prompt**.
 - **When the wave's last page has landed, every page of the run is verified
@@ -269,13 +276,24 @@ is stated; a quotation is opened. Here also:
   difference of vectors is read against every item on the greatest or smallest
   resultant.**
 - **An example in a typing line, and a replacement item, are read against
-  every key of the chapter before they are sent.** **So is every sentence a
-  ruling adds, against every `textin` key and `accept` of its page.**
+  every key of the chapter before they are sent.** **So is every sentence and
+  every Source note a ruling adds, against every key and `accept` of its page,
+  numbers and expressions included**, by a script; keys that are a bare 0 to 4,
+  "yes", or "no" are read by eye.
+- **A ruling that gives a whole line to put in place of another is compared by
+  script with the line it replaces before it is sent**: what differs is what the
+  ruling says it changes, and nothing else. (9.7's Key term: the block given was a
+  copy of another paragraph.)
+- **Where a datum is replaced, the source's result is worked from the source's own
+  datum as well**, so that the note and the erratum say truly whether it followed
+  from it (9.6's 4.64 × 10⁶ m follows neither from the printed distance nor from
+  Appendix D's).
 - **A ruling's reason that names another page is opened on that page.** A note
   that links an example is read against the whole example.
 - **A Source note that says "does not follow from the stem's data" is tested
-  from rounded intermediate results first**; where one gives the source's
-  number, the note says that instead.
+  from rounded intermediate results, from the other readings of the stem, and
+  with the section's own formula first** (`physics.md`, "The figures of a measured
+  key").
 - **A Source note or a stem that gives a stem's time a new reading names the
   direction of each passing**, and the velocity is computed at both ends of
   the interval: a thrown object passes every height below its top twice.
@@ -352,8 +370,13 @@ errata drafter, the pins, the history narrative. The parent reads back what a
 Clerk wrote, and an Author-kind verifier recomputes every number of the errata
 draft.
 
-1. **Errata**, after the last block of `docs/openstax-errata.md`, from the
-   numbers reserved in the notes. The drafter works from the authors' lists of
+1. **Errata**, after the last block of `docs/openstax-errata.md`. **As soon as
+   the stems are final the parent reserves one number for each exercise that
+   needs a register line**, in `$SP/errata-reserved.md` (number, page, element
+   id, item, the line owed), first in the block and in the order of the pages, so
+   that the `DISCLOSED_DEVIATIONS` lines go in before the block is drafted; the
+   chapter's other faults are numbered after them. The drafter works from that
+   table and from the authors' lists of
    source faults, `$SP/errataN/N.M.txt` (the folder is `errataN` as written,
    the N not replaced). A corrected KEY has a `DISCLOSED_DEVIATIONS` line
    (`tools/verify/verify-source-keys.mjs`), a decisions entry

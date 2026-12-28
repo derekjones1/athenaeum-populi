@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fieldSettings, holdsXi, subscriptNames } from './field-settings.mjs';
 
@@ -69,4 +70,35 @@ test('`mu` is μ after a letter too where the key writes μ', () => {
   for (const answer of ['mu', R`\multimap`, undefined]) assert.equal(fieldSettings({ answer }, { mu: own }).inlineShortcuts.mu, own, answer);
   // The kilogram stays a shortcut there.
   assert.equal(fieldSettings({ answer: R`\mu_k g` }, { kg: 'kg' }).inlineShortcuts.kg, 'kg');
+});
+
+test('every Greek letter of the key is made after a letter too, `btau` as `mu` was', () => {
+  const own = (name) => ({ after: 'nothing+digit', value: `\\${name}` });
+  const defaults = Object.fromEntries(['tau', 'rho', 'phi', 'omega', 'eta'].map((name) => [name, own(name)]));
+  const made = (answer) => fieldSettings({ answer }, defaults).inlineShortcuts;
+  assert.equal(made(R`\frac{m^{2}g}{b}\left(1-e^{-b\tau/m}\right)`).tau, R`\tau`);
+  assert.equal(made(R`\frac{A\rho H^2}{2}`).rho, R`\rho`);
+  assert.equal(made(R`\rho\cos\varphi=6`).phi, R`\phi`, 'the letter MathLive writes, not the key’s');
+  // A letter the key does not hold keeps MathLive's own condition, and so does one inside another's name.
+  for (const [answer, name] of [[R`b\tau`, 'rho'], ['btau', 'tau'], [R`b\beta\theta`, 'eta'], [undefined, 'tau']]) assert.deepEqual(made(answer)[name], own(name), `${name} of ${answer}`);
+});
+
+test('a Greek letter of the key is the macro MathLive itself writes for its name, for every letter', () => {
+  const source = readFileSync(new URL('../../../../node_modules/mathlive/mathlive.mjs', import.meta.url), 'utf8');
+  const table = /\bINLINE_SHORTCUTS = (\{\n[\s\S]*?\n\});/.exec(source)?.[1];
+  assert.ok(table, 'MathLive’s own table of shortcuts');
+  const own = new Function(`return ${table}`)();
+  const names = ['alpha', 'beta', 'gamma', 'delta', 'epsilon', 'zeta', 'eta', 'theta', 'kappa', 'lambda', 'mu', 'nu', 'rho', 'sigma', 'tau', 'phi', 'chi', 'psi', 'omega'];
+  for (const name of names) {
+    const macro = own[name].value ?? own[name];
+    assert.equal(typeof macro, 'string', name);
+    for (const written of [`\\${name}`, `\\var${name}`]) assert.equal(fieldSettings({ answer: `b${written} x` }, own).inlineShortcuts[name], macro, written);
+  }
+  assert.equal(own.phi.value, R`\phi`);
+});
+
+test('`gt` is g times t where the key multiplies them, and the relation everywhere else', () => {
+  const made = (answer) => fieldSettings({ answer }, { gt: '>' }).inlineShortcuts.gt;
+  for (const answer of [R`h-\frac{m_1gt^{2}}{2(m_1+m_2)}`, 'v_0-gt', R`\frac{1}{2}t^2g`]) assert.equal(made(answer), undefined, answer);
+  for (const answer of ['x>3', R`t>g`, R`t\geq g`, R`\sin t`, R`\text{gt}`, '4', undefined]) assert.equal(made(answer), '>', answer);
 });

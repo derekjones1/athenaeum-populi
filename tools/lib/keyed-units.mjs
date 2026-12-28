@@ -1566,6 +1566,28 @@ const REFERS_WHOLE = /^(?:Answer|Repeat|Redo|Rework|Solve|Work|Do) the (?:preced
  * does not print itself. Three words of eight are under the share that tells
  * an item prints a stem's own words, so `unitScore` looks for these alone.
  */
+/** The points a stem prints, "( 2 R , 0 )", and one as its letters and digits alone ("3R2,R2" for (√3R/2, R/2), whose root the stem's reading drops). */
+const pointsOf = (stem) => String(stem ?? '').match(/\([^()]*[\dA-Za-z][^()]*,[^()]*\)/g)?.filter((point) => !/[a-z]{3}/.test(point)) ?? [];
+const pointInk = (point) => String(point).normalize('NFKC').replace(/\\[a-zA-Z]+/g, '').replace(/[^\dA-Za-z,]/g, '');
+/** Every bracketed pair of a question, as `pointInk` writes one. */
+const pointInks = (question) => [...String(question ?? '').replace(/\\(?:left|right)(?![a-z])/g, '').matchAll(/\(([^()]*,[^()]*)\)/g)].map((match) => pointInk(match[1]));
+/** The points a problem repeated with another point prints in the place of the first one's, or []; whether a question prints every one of some points. */
+export const movedPoints = (unit) => pointsOf(unit.ownWords ? unit.stem : '').map(pointInk);
+export const printsPoints = (question, points) => { const said = pointInks(question); return points.length > 0 && points.every((point) => said.includes(point)); };
+/** Whether a question is of the problem `other` where it might be read as `unit`'s: the two are one text but for a point (the Chapter 9 review's 106 and 108). */
+export function ofOtherPoint(unit, units, question) {
+  const own = movedPoints(unit);
+  if (own.length) return !printsPoints(question, own);
+  const theirs = pointsOf(unit.stem).map(pointInk);
+  return theirs.length > 0 && !printsPoints(question, theirs)
+    && units.some((other) => other !== unit && plain(other.refersStem) === plain(unit.stem) && printsPoints(question, movedPoints(other)));
+}
+/** The exercise at the head of a run of "Repeat the preceding problem …": the one whose stem says the whole problem. */
+function headOfRepeats(exercise, document) {
+  let at = exercise;
+  for (let steps = 0; at && steps < 5 && REFERS_WHOLE.test(stemText(firstElement(at, 'problem')).trim()); steps += 1) at = referencedExercise(at, document);
+  return at ?? exercise;
+}
 export function referringWords(stem, refersStem) {
   const ownWords = plain(REFERS_WHOLE.exec(String(stem ?? '').trim())?.[1] ?? '');
   return ownWords.split(' ').length >= 3 && !padded(plain(refersStem)).includes(padded(ownWords)) ? { ownWords } : {};
@@ -1704,7 +1726,7 @@ export function keyedUnits(xml, { linked = null, scope = null } = {}) {
         keyed: Boolean(solution), answer: solution ? answerText(solution) : '',
         answerMarked: solution ? markedStemText(solution) : '',
         ...(physics ? { measured: solution ? measuredText(solution) : '' } : {}),
-        ...(referenced ? { refersTo: referenced.attributes.id || '', refersStem: stemText(firstElement(referenced, 'problem')), ...(physics && splittingStem(exercise, document) !== markedProblem(problem) ? { referring: stemText(problem) } : {}), ...(physics ? referringWords(stemText(problem), stemText(firstElement(referenced, 'problem'))) : {}) } : {}),
+        ...(referenced ? { refersTo: referenced.attributes.id || '', refersStem: stemText(firstElement(physics ? headOfRepeats(referenced, document) : referenced, 'problem')), ...(physics && splittingStem(exercise, document) !== markedProblem(problem) ? { referring: stemText(problem) } : {}), ...(physics ? referringWords(stemText(problem), stemText(firstElement(referenced, 'problem'))) : {}) } : {}),
         ...(elsewhere ?? {}),
         ...(physics && !referenced && questionsOfExample(exercise, document) ? { referring: stemText(problem), fromExample: true, exampleAnswer: repeatedExample(exercise, document) } : {}),
       });
@@ -2186,7 +2208,12 @@ export function unitScore(unit, linkedQuestion, item = {}) {
   // them print, "centered at (0, 2 m)" and "(2 m, 0)", which are one bag of
   // words: every point must stand in the question as it is printed.
   if (unit.ownWords && (unit.partText === null || unit.partText === undefined)) {
-    const points = String(unit.refersStem).match(/\([^()]*\d[^()]*,[^()]*\)/g) ?? [];
+    // A problem repeated with another point ("if … the center of ball 2 is at
+    // the point (√3R/2, R/2)", the Chapter 9 review's 108) prints that one in
+    // the place of the other's, and is told by it.
+    const moved = movedPoints(unit);
+    if (moved.length && !printsPoints(question, moved)) return ownScore(unit, question, item);
+    const points = moved.length ? [] : String(unit.refersStem).match(/\([^()]*\d[^()]*,[^()]*\)/g) ?? [];
     const prints = padded(plain(question)).includes(padded(unit.ownWords)) || (unit.ownWords.split(' ').length >= RESTATED_WORDS && phraseCoverage(unit.ownWords, plain(question)) >= RESTATED_FLOOR);
     // (Read by the share of that problem's words it prints, a hint aside: the
     // example's name and a parenthesis with its force are half of 103's item.)
@@ -2920,7 +2947,10 @@ export function unitFor(linkedQuestion, units, item = {}) {
   // unit's. (The earlier unit's own item asks the earlier question, and is
   // read as itself.)
   const asked = lastAsk(question);
-  if (asked && asked.split(' ').length >= RESTATED_WORDS) {
+  // (…and a problem that repeats the one before it with another point asks that
+  // one's question, so the point it prints is read first: `referringWords`.)
+  const moved = [...groups.values()].some((group) => group.readings.some(({ unit, refers, score }) => refers && unit.ownWords && score > 0));
+  if (!moved && asked && asked.split(' ').length >= RESTATED_WORDS) {
     // A lettered part whose LEAD-IN asks that question asks it too (13.2:
     // "For which of the reactions in [Exercise 10] does K_c … equal K_P …?",
     // one yes/no per borrowed part, beside its unkeyed twin that refers to
@@ -3201,7 +3231,8 @@ const bareUnits = (text) => hyphens(text)
  */
 export function leadingUnit(text) {
   // ("m·s⁻¹", "m/s²": superscripts written as characters are powers.)
-  let rest = bareUnits(text).trimStart().replace(/⁻[⁰¹²³⁴-⁹]+/g, (run) => `^{${run.normalize('NFKC').replace(/−/g, '-')}}`)
+  // ("8.9 \\text{d}": an upright d alone is the day, 9.2's Check Your Understanding 9.1.)
+  let rest = bareUnits(String(text ?? '').replace(/^(\s*)\\(?:text|textrm|mathrm)\s*\{\s*d\s*\}/, '$1 day ')).trimStart().replace(/⁻[⁰¹²³⁴-⁹]+/g, (run) => `^{${run.normalize('NFKC').replace(/−/g, '-')}}`)
     .replace(/^([^()]*?\/\s*)\(([^()]*)\)/, '$1$2');
   const powers = new Map();
   let below = false;
@@ -3479,6 +3510,7 @@ export const compassOf = (text) => COMPASS.exec(String(text ?? ''))?.[0].toLower
  * side as an expression, its units left out, for the grader. A subscript, an
  * exponent, and a number inside a fraction or a root are never quantities.
  */
+const ACCELERATION_OF = /\baccelerations? of (?:about |at most )?[\d.]+\s*g\b/;
 export function measuredQuantities(measured) {
   const out = [];
   const namesY = /(?<![\\A-Za-z_{])y(?:\s*[_^]\s*\{[^{}]*\})?\s*=/.test(String(measured ?? ''));
@@ -3535,7 +3567,8 @@ export function measuredQuantities(measured) {
         const values = own.flatMap((side) => sideQuantities(side));
         values.forEach((value, index) => {
           const twoUnits = values.length === 2 && value.kind === 'number' && values[1].kind === 'number' && value.unit && values[1].unit && value.unit !== values[1].unit;
-          const inG = value.kind === 'number' && value.unit === 'g1' && symbolKind(value.label ?? label) === 'L1 T-2';
+          // ("an acceleration of 10g": the g is gravity's, never a gram, 9.2's Check Your Understanding 9.1.)
+          const inG = value.kind === 'number' && value.unit === 'g1' && (symbolKind(value.label ?? label) === 'L1 T-2' || (!value.clean && ACCELERATION_OF.test(value.tex ?? '')));
           // ("y′ = −6y", the Moon's fall told in the Earth's: a multiple of the y the answer has named, never six years.)
           if (value.kind === 'number' && value.unit === 'y1' && namesY && value.tex) {
             out.push({ kind: 'expression', tex: value.tex, label: value.label ?? label, step: own.length > 1 && index < values.length - 1, aside, clean: true });
@@ -3730,11 +3763,33 @@ const RATIO_IN_WORDS = new RegExp(String.raw`(?:^|[,;.]\s+)(?:(?:so|and|thus|the
  * twice the kinetic energy of the second particle" (7.2's Conceptual Question
  * 9; its reason may follow, "… of the first because kinetic energy is …", 7.3's
  * Conceptual Question 13), `{ reversed: true }` where the closing asks it the other way round, or
- * null. Which way is read from the words that tell the two things apart.
+ * null. Which way is read from the words that tell the two things apart. A bare
+ * "2:5" is read in the order of the stem's own question (`stem`), its value
+ * exact.
  */
-export function ratioStated(measured, closing) {
+const BARE_RATIO = new RegExp(String.raw`^\s*(${NUMBER})\s*(?::|∶|\\colon(?![a-z]))\s*(${NUMBER})\s*\.?\s*$`);
+const RATIO_OF = /\bratio of (?:the )?(.+?) to (?:the |that of )?(.+?)\s*(?:\?|\.(?=\s|$)|\bas a (?:single )?(?:number|decimal|fraction)\b|$)/i;
+export function ratioStated(measured, closing, stem = '') {
   if (!/\bEnter the ratio of\b/i.test(String(closing ?? ''))) return null;
   const text = hyphens(measured).replace(/\$/g, ' ').replace(/\s+/g, ' ');
+  // "2:5" (9.3's printed 39) is its first number over its second, in the order
+  // the stem's own question names the two things ("the ratio of the speed of
+  // the puffer fish forward to the speed of the expelled water backwards").
+  const bare = BARE_RATIO.exec(text);
+  if (bare) {
+    const [over, under] = [bare[1], bare[2]].map((part) => Number(part.replace(/,/g, '')));
+    const theirs = RATIO_OF.exec(String(stem ?? ''));
+    const ours = RATIO_OF.exec(String(closing));
+    if (!theirs || !ours || !over || !under) return null;
+    const words = (name) => plain(name).split(' ').filter(Boolean);
+    const shares = (own, rival, name) => { const mine = words(own).filter((word) => !words(rival).includes(word)); return mine.filter((word) => words(name).includes(word)).length; };
+    const straight = shares(theirs[1], theirs[2], ours[1]) + shares(theirs[2], theirs[1], ours[2]);
+    const turned = shares(theirs[1], theirs[2], ours[2]) + shares(theirs[2], theirs[1], ours[1]);
+    if (straight === turned) return null;
+    if (turned > straight) return { reversed: true };
+    const value = numeralFromNumber(over / under);
+    return value && { label: null, numeral: { ...value, exact: true, printed: `${bare[1].trim()}:${bare[2].trim()}` } };
+  }
   const letters = RATIO_IN_LETTERS.exec(text);
   const said = letters ? null : RATIO_IN_WORDS.exec(text);
   if (!letters && !said) return null;
@@ -3750,6 +3805,63 @@ export function ratioStated(measured, closing) {
   if (first > second) return { reversed: true };
   const digits = TIMES_WORD[times.toLowerCase().split(' ')[0]] ?? times.split(' ')[0];
   return { label: letters ? symbolName(letters[1]) : null, numeral: { ...readNumeral(digits), printed: digits } };
+}
+
+const THING_STOPS = new Set(['the', 'of', 'that', 'those', 'and', 'a', 'an', 'each', 'is', 'are']);
+const oneOfMany = (word) => word.replace(/ies$/, 'y').replace(/(?<=[a-z]{2})(?<!s)s$/, '');
+/** A Physics answer that gives a value to each of several named things, as `[{ name, value }]`, or null (`replyOfThing`). */
+export function repliesOfThings(measured) {
+  const text = String(measured ?? '');
+  const masked = text.replace(/\$[^$]*\$/g, (run) => '\u0001'.repeat(run.length));
+  const heads = [...masked.matchAll(/(?:^\s*|\s*[,;]\s*(?:and\s+)?|\s+and\s+)([A-Za-z][A-Za-z -]*?(?:\s\d)?)\s*(?::|\s(?:is|are|was|were)(?=\s))/g)]
+    .filter((head) => head[1].split(' ').length <= 9);
+  if (heads.length < 2 || heads[0].index !== 0) return null;
+  const parts = heads.map((head, at) => ({
+    name: at && /^(?:that|those) of\b/i.test(head[1]) ? `${heads[at - 1][1].split(/ of /)[0]} ${head[1]}` : head[1],
+    value: text.slice(head.index + head[0].length, heads[at + 1]?.index ?? text.length).trim(),
+  }));
+  return parts.every(({ value }) => /[\d$]/.test(value)) ? parts : null;
+}
+
+/** Those of them that are a vector in unit vectors ("ball 2: (2.2 m/s) î + (2.4 m/s) ĵ"), as `[{ name, value, vector }]`: owed one item each, which `owedMeasures` does not read. */
+export const vectorsOfThings = (measured) => (repliesOfThings(measured) ?? []).map((part) => ({ ...part, vector: vectorOf(part.value.replace(/^\$|\$$/g, '').trim()) })).filter(({ vector }) => vector);
+
+/**
+ * The part of a Physics answer that is about the one thing a closing names,
+ * where the answer gives a value to each of several — "the speed of the leading
+ * bumper car is 6.00 m/s and that of the trailing bumper car is 5.60 m/s"
+ * (9.4's printed 47), "ball 1: −(1.4 m/s) î − …, ball 2: …" (the Chapter 9
+ * review's 106 and 108), "final velocity of cue ball is …, final velocities of
+ * the other two balls are …" (104) — or null. The words no other heading has
+ * tell one from another; the closing prints all of one heading's and none of
+ * any other's. Read as one run, each number was confirmed under either
+ * closing, and a labelled vector was compared with nothing.
+ */
+export function replyOfThing(measured, closing) {
+  const parts = repliesOfThings(measured);
+  if (!parts) return null;
+  const words = (name) => plain(name).split(' ').filter((word) => word && !THING_STOPS.has(word)).map(oneOfMany);
+  const own = parts.map(({ name }, at) => words(name).filter((word) => !parts.some((other, index) => index !== at && words(other.name).includes(word))));
+  const asked = new Set(words(closing));
+  const named = parts.filter((part, at) => own[at].length > 0 && own[at].every((word) => asked.has(word)) && own.every((theirs, index) => index === at || !theirs.some((word) => asked.has(word))));
+  return named.length === 1 ? named[0].value : null;
+}
+
+/**
+ * An expression given piece by piece, "{ h/2 − ¼gt², t < T; h − …, t ≥ T" (9.6's
+ * printed 65), as `[{ tex, when }]`, or null.
+ */
+export function piecesOfExpression(tex) {
+  const inner = /^\s*(?:\\left\s*)?\\?\{\s*(.*?)\s*\\?\}?\s*$/.exec(String(tex ?? ''))?.[1];
+  const pieces = inner ? splitOutside(inner, matchAt(/;/y)).map((piece) => /^(.*\S)\s*,\s*([^,]*(?:[<>]|\\[lg]eq?(?![a-z]))[^,]*)$/.exec(piece.trim())) : [];
+  return pieces.length > 1 && pieces.every(Boolean) ? pieces.map(([, own, when]) => ({ tex: own, when: when.trim() })) : null;
+}
+/** The one of such pieces whose condition the closing prints ("for $0 \\le t < T$" asks that of "t < T"), or null. */
+export function pieceAsked(pieces, closing) {
+  const bare = (text) => String(text).replace(/≤/g, '\\le').replace(/≥/g, '\\ge').replace(/\\([lg])eq(?![a-z])/g, '\\$1e').replace(/[\s{}]/g, '');
+  const said = [...String(closing ?? '').matchAll(/\$([^$]+)\$/g)].map((match) => bare(match[1]));
+  const named = pieces.filter(({ when }) => said.some((math) => math === bare(when) || math.endsWith(bare(when)) || math.startsWith(bare(when))));
+  return named.length === 1 ? named[0] : null;
 }
 
 /**
@@ -4115,7 +4227,7 @@ const BASE_SIZE = { m: 1, g: 1e-3, s: 1, L: 1e-3, N: 1, J: 1, W: 1, Pa: 1, Hz: 1
 const UNIT_SIZE = {
   ...Object.fromEntries(prefixedUnits.map(({ symbol, prefix, base }) => [symbol, PREFIX_SIZE[prefix] * BASE_SIZE[base]])), mmHg: 133.322,
   m: 1, cm: 1e-2, mm: 1e-3, km: 1e3, nm: 1e-9, 'μm': 1e-6, ft: 0.3048, mi: 1609.344, nmi: 1852, yd: 0.9144, kg: 1, g: 1e-3, mg: 1e-6, lb: 0.45359237,
-  s: 1, ms: 1e-3, 'μs': 1e-6, min: 60, h: 3600, y: 3.156e7, rad: 1, '°': Math.PI / 180, rev: 2 * Math.PI, N: 1, kN: 1e3, mN: 1e-3, J: 1, kJ: 1e3, MJ: 1e6, cal: 4.186, kcal: 4186,
+  s: 1, ms: 1e-3, 'μs': 1e-6, min: 60, h: 3600, d: 86400, y: 3.156e7, rad: 1, '°': Math.PI / 180, rev: 2 * Math.PI, N: 1, kN: 1e3, mN: 1e-3, J: 1, kJ: 1e3, MJ: 1e6, cal: 4.186, kcal: 4186,
   W: 1, kW: 1e3, MW: 1e6, hp: 746, Pa: 1, kPa: 1e3, atm: 1.013e5, '%': 0.01, '×g': 9.80,
 };
 const magnitudeOf = ({ numeral, unit }) => {
@@ -4277,7 +4389,10 @@ export function owedMeasures(measured, stem = '') {
   // (A case of a function given piece by piece is what is asked, though the stem's own function prints its number.)
   const isGiven = (entry) => !entry.when && given.some((other) => Math.abs(valueOf(other.numeral)) === Math.abs(valueOf(entry.numeral)) && (!other.unit || !entry.unit || names(other.unit) === names(entry.unit)));
   const read = measuredQuantities(measured).filter((entry) => !entry.aside && !entry.step).flatMap((entry) => {
-    if (entry.kind === 'point') return entry.members.flatMap((member, at) => (member.numeral ? [{ ...entry, kind: 'number', numeral: member.numeral, unit: member.unit, direction: null, coordinate: at }] : []));
+    // (A zero beside a coordinate in letters is no quantity of its own: "(x_CM,
+    // y_CM, z_CM) = (0, 0, h/4)" is one point, carried by the item keyed with
+    // it, 9.6's printed 73 and 75.)
+    if (entry.kind === 'point') return entry.members.flatMap((member, at) => (member.numeral && !(member.numeral.mantissa === 0n && entry.members.some((other) => !other.numeral)) ? [{ ...entry, kind: 'number', numeral: member.numeral, unit: member.unit, direction: null, coordinate: at }] : []));
     if (entry.kind !== 'expression') return [entry];
     const exact = exactCoordinate(String(entry.tex ?? ''));
     if (exact) return [{ ...entry, kind: 'number', ...exact, direction: null }];
@@ -4311,6 +4426,11 @@ export function owedMeasures(measured, stem = '') {
   // What the stem gives is a result only where nothing else of its kind is one.
   if (!knowns) results = results.filter((entry) => !(entry.kind === 'number' && isGiven(entry) && (!named || results.some((other) => other.kind === 'number' && kind(other) === kind(entry) && !isGiven(other)))));
   results = results.filter((entry) => !entry.sentence || !results.some((other) => !other.sentence && kind(other) === kind(entry)));
+  // …nor is it one where the answer only says it again in a sentence on its way
+  // to what is asked ("at an acceleration of 10g, the time required is …",
+  // 9.2's Check Your Understanding 9.1).
+  if (!knowns) results = results.filter((entry) => !(entry.kind === 'number' && !entry.clean && !entry.label && entry.unit === GRAVITY_UNIT && isGiven({ ...entry, unit: null })
+    && results.some((other) => other.kind === 'number' && other.clean && !isGiven(other))));
   // An expression beside a measure is the working of it ("v(t) = 9.0t² î, so v(3.0 s) = 81.0 î m/s").
   // (Not where a function is asked and no measure of its kind is a result: Check
   // Your Understanding 3.8(a), whose list ends at part (c)'s "t = 1 s".)

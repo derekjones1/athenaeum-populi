@@ -185,14 +185,14 @@ If this mass arose from a calculation, we would also want to check to determine 
 {{< textin
   question="Complete the sentence from the subsection on the second, on the standard that replaced the solar day: “________ atoms can be made to vibrate in a very steady way, and these vibrations can be readily observed and counted.”"
   answer="cesium"
-  accept="cesium-133|Cs"
+  accept="cesium-133|Cs|cesium atoms|cesium-133 atoms"
   hint="Reread the subsection on the second, from the point where a new standard is adopted."
 >}}
 
 {{< textin
   question="Complete the sentence from the subsection on the meter, on the definition of 1960: “By 1960, it had become possible to define the meter even more accurately in terms of the wavelength of light, so it was again redefined as 1,650,763.73 wavelengths of orange light emitted by ________ atoms.”"
   answer="krypton"
-  accept="krypton-86|Kr"
+  accept="krypton-86|Kr|krypton atoms|krypton-86 atoms"
   hint="Reread the middle of the subsection on the meter."
 >}}
 

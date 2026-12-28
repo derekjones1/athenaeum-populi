@@ -216,7 +216,9 @@ test('every LISTED_EXERCISES entry names a kind, a reason, and the page question
   for (const entry of LISTED_EXERCISES) {
     assert.ok(kinds.has(entry.kind), `${entry.exercise}: kind ${entry.kind}`);
     assert.ok(entry.reason && entry.reason.length > 20, `${entry.exercise}: reason`);
-    assert.ok(entry.page.startsWith('content/life-health-sciences/'), `${entry.exercise}: page`);
+    // The physical sciences list one thing: a lettered part that the source's own answer passes over.
+    if (entry.page.startsWith('content/physical-sciences/')) assert.ok(entry.kind === 'omitted' && entry.parts?.length > 0, `${entry.exercise}: an omitted part`);
+    else assert.ok(entry.page.startsWith('content/life-health-sciences/'), `${entry.exercise}: page`);
     if (entry.kind !== 'omitted') assert.ok(entry.questions.length > 0, `${entry.exercise}: questions`);
   }
   const keys = LISTED_EXERCISES.map((entry) => `${entry.page}#${entry.exercise}`);

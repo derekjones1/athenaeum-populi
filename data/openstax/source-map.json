@@ -306,12 +306,12 @@
       "authoringStatus": "in-progress",
       "upstreamChapters": 17,
       "upstreamSections": 99,
-      "localChapters": 8,
-      "mappedSections": 42,
+      "localChapters": 9,
+      "mappedSections": 49,
       "upstreamAppendices": 7,
       "mappedAppendices": 7,
       "upstreamReviews": 17,
-      "mappedReviews": 8,
+      "mappedReviews": 9,
       "units": [
         {
           "index": 1,
@@ -9930,6 +9930,69 @@
       "moduleId": "m58661",
       "sourceTitle": "Sources of Energy",
       "moduleSha256": "68efd9d273e788e2be248f74e6048d82368e11b4ca143a8937cf673cb67c3b95"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/01-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "9.1",
+      "moduleId": "m58318",
+      "sourceTitle": "Linear Momentum",
+      "moduleSha256": "d6b2374a712a7269d988551296255df6dd913162ac0f98e1bc49a15734f935ef"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/02-impulse-and-collisions.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "9.2",
+      "moduleId": "m58319",
+      "sourceTitle": "Impulse and Collisions",
+      "moduleSha256": "c9d26b9be4ed41c93e258b4382d23a723193f46034fbd69dc7202ac5ff003f0c"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "9.3",
+      "moduleId": "m58320",
+      "sourceTitle": "Conservation of Linear Momentum",
+      "moduleSha256": "a8b61db8ac228b71e7b42b39e533b1f0f0b3c65d98ced8a3cd0591b1e4bf1005"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "9.4",
+      "moduleId": "m58321",
+      "sourceTitle": "Types of Collisions",
+      "moduleSha256": "f248ca5c33f3c0937cfe3d5f1338862213d40be165fd9bb0d741ad2fc80e8b27"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/05-collisions-in-multiple-dimensions.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "9.5",
+      "moduleId": "m58322",
+      "sourceTitle": "Collisions in Multiple Dimensions",
+      "moduleSha256": "dbaf991c9c4db07249355a79a3b440fb3f11f55dc9e0b64b348e392e4e353c0f"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "9.6",
+      "moduleId": "m58323",
+      "sourceTitle": "Center of Mass",
+      "moduleSha256": "96ec3ee563796029be5258d4b84dfd7c0413947edc426fb662a40093f043e7f4"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceSection": "9.7",
+      "moduleId": "m58324",
+      "sourceTitle": "Rocket Propulsion",
+      "moduleSha256": "c76c57e0fd2410d5efaabca61bccc82a780f96531ef7fce994011f79ce7eda34"
     }
   ],
   "appendices": [
@@ -10188,6 +10251,15 @@
       "moduleId": "m58661",
       "sourceTitle": "Potential Energy and Conservation of Energy",
       "moduleSha256": "68efd9d273e788e2be248f74e6048d82368e11b4ca143a8937cf673cb67c3b95"
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md",
+      "bundle": "university-physics-bundle",
+      "book": "physics-1",
+      "sourceChapter": "9",
+      "moduleId": "m58324",
+      "sourceTitle": "Linear Momentum and Collisions",
+      "moduleSha256": "c76c57e0fd2410d5efaabca61bccc82a780f96531ef7fce994011f79ce7eda34"
     }
   ]
 }

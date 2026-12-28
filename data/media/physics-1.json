@@ -6462,6 +6462,1049 @@
       "alt": "A photograph of a large solar cell array.",
       "caption": "Solar cell arrays found in a sunny area converting the solar energy into stored electrical energy. (credit: modification of work by Sarah Swenty, U.S. Fish and Wildlife Service)"
     },
+    "CNX_UPhysics_09_00_Baseball": {
+      "source": "media/CNX_UPhysics_09_00_Baseball.jpg",
+      "sourceSha256": "8bfe24601ee297b293cff034786bcca6d7962ff71d9c794291d02ad9bc4b58da",
+      "module": "m58317",
+      "kind": "photo",
+      "width": 975,
+      "height": 450,
+      "variants": [
+        {
+          "width": 800,
+          "height": 369,
+          "file": "CNX_UPhysics_09_00_Baseball-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 450,
+          "file": "CNX_UPhysics_09_00_Baseball-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Baseball batter hitting a ball. There is also a catcher and an umpire shown.",
+      "caption": "The concepts of impulse, momentum, and center of mass are crucial for a major-league baseball player to successfully get a hit. If he misjudges these quantities, he might break his bat instead. (credit: modification of work by “Cathy T”/Flickr)"
+    },
+    "CNX_UPhysics_09_01_Earthorbit_img": {
+      "source": "media/CNX_UPhysics_09_01_Earthorbit_img.jpg",
+      "sourceSha256": "e125e6a0c430c9b16e0b4f68e7291a092da27b324b22bc3305219f765d45ad69",
+      "module": "m58318",
+      "kind": "photo",
+      "width": 465,
+      "height": 384,
+      "variants": [
+        {
+          "width": 465,
+          "height": 384,
+          "file": "CNX_UPhysics_09_01_Earthorbit_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of the earth orbiting the sun. The mass of the earth is given as 5.97 times 10 to the 24 kilograms and the radius of the orbit is labeled R earth = 1.5 times 10 to the 11 meters.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_01_Elephant_img": {
+      "source": "media/CNX_UPhysics_09_01_Elephant_img.jpg",
+      "sourceSha256": "3f2d7f8b4223464fd9203474c7350e548c5c4f863be8519acbe65c5eeafca79f",
+      "module": "m58318",
+      "kind": "photo",
+      "width": 462,
+      "height": 246,
+      "variants": [
+        {
+          "width": 462,
+          "height": 246,
+          "file": "CNX_UPhysics_09_01_Elephant_img-462.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A drawing of an elephant, on the left, and hunter, on the right. An x y coordinate system is shown, with positive x to the right and positive y up. The elephant is labeled with m E = 2000.0 k g, and vector v E = 7.50 meters per second times I hat. An arrow above the v E vector points to the right. The hunter is labeled with m hunter = 90.0 k g, and vector v hunter = 7.40 meters per second times I hat. An arrow above the v hunter vector points to the right. Between the hunter and elephant is a dart with a long arrow pointing to the left drawn near it and labeled vector v dart = 600 meters per second times minus I hat, and m dart = 0.0400 k g.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_01_Molecules": {
+      "source": "media/CNX_UPhysics_09_01_Molecules.jpg",
+      "sourceSha256": "81279c6d8fb632125692f5242143b58661bc17d064eb1eec162a14239551a7c1",
+      "module": "m58318",
+      "kind": "photo",
+      "width": 324,
+      "height": 334,
+      "variants": [
+        {
+          "width": 324,
+          "height": 334,
+          "file": "CNX_UPhysics_09_01_Molecules-324.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A drawing of a stoppered flask, labeled “container”, with gas molecules (represented as green dots) moving randomly inside the flask.",
+      "caption": "Gas molecules can have very large velocities, but these velocities change nearly instantaneously when they collide with the container walls or with each other. This is primarily because their masses are so tiny."
+    },
+    "CNX_UPhysics_09_01_Momentum": {
+      "source": "media/CNX_UPhysics_09_01_Momentum.jpg",
+      "sourceSha256": "db51eff3adefc26e9f7cdb1dbf9ce0ee3bb8d8b22f6dcc3283f035001ebf3f46",
+      "module": "m58318",
+      "kind": "photo",
+      "width": 395,
+      "height": 584,
+      "variants": [
+        {
+          "width": 395,
+          "height": 584,
+          "file": "CNX_UPhysics_09_01_Momentum-395.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Photo of a soccer player kicking a ball. Two arrows have been added to the photo at the ball’s position. Both arrows point forward, in the direction the player is kicking. One arrow is labeled velocity, the other arrow is labeled momentum.",
+      "caption": "The velocity and momentum vectors for the ball are in the same direction. (credit: modification of work by Ben Sutherland)"
+    },
+    "CNX_UPhysics_09_01_Supertank": {
+      "source": "media/CNX_UPhysics_09_01_Supertank.jpg",
+      "sourceSha256": "efcbf72a69ce7d0f0640dcf87b8d7f3fae9c9c926af0ed99ed7a95a3d992dc04",
+      "module": "m58318",
+      "kind": "photo",
+      "width": 731,
+      "height": 450,
+      "variants": [
+        {
+          "width": 731,
+          "height": 450,
+          "file": "CNX_UPhysics_09_01_Supertank-731.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photo of a supertanker in the water is shown. There are two much smaller vessels with sails in the distance.",
+      "caption": "This supertanker transports a huge mass of oil; as a consequence, it takes a long time for a force to change its (comparatively small) velocity. (credit: modification of work by “the_tahoe_guy”/Flickr)"
+    },
+    "CNX_UPhysics_09_02_Airbag": {
+      "source": "media/CNX_UPhysics_09_02_Airbag.jpg",
+      "sourceSha256": "ff1919625ec786d4c13d84a6f4f93722948d14cf6ed3a1b5ba7badc74ca7ffd6",
+      "module": "m58319",
+      "kind": "photo",
+      "width": 791,
+      "height": 333,
+      "variants": [
+        {
+          "width": 791,
+          "height": 333,
+          "file": "CNX_UPhysics_09_02_Airbag-791.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Before the collision, a car is traveling at velocity v sub I equals 27 meters per second to the right. After the collision, the car has velocity v sub f = 0 and the passenger feels a force minus F to the left.",
+      "caption": "The motion of a car and its driver at the instant before and the instant after colliding with the wall. The restrained driver experiences a large backward force from the seatbelt and airbag, which causes his velocity to decrease to zero. (The forward force from the seatbelt is much smaller than the backward force, so we neglect it in the solution.)"
+    },
+    "CNX_UPhysics_09_02_Barringer": {
+      "source": "media/CNX_UPhysics_09_02_Barringer.jpg",
+      "sourceSha256": "4b75494a590ebb0b2c86b1a911a7c8fba44ad58b04e07b5a8ae4b1ad44fe879e",
+      "module": "m58319",
+      "kind": "photo",
+      "width": 900,
+      "height": 505,
+      "variants": [
+        {
+          "width": 800,
+          "height": 449,
+          "file": "CNX_UPhysics_09_02_Barringer-800.webp"
+        },
+        {
+          "width": 900,
+          "height": 505,
+          "file": "CNX_UPhysics_09_02_Barringer-900.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photo of the Arizona meteor crater. Buildings near the crater are tiny compared to the crater.",
+      "caption": "The Arizona Meteor Crater in Flagstaff, Arizona (often referred to as the Barringer Crater after the person who first suggested its origin and whose family owns the land). (credit: modification of work by “Shane.torgerson”/Wikimedia Commons)"
+    },
+    "CNX_UPhysics_09_02_Basebal_img": {
+      "source": "media/CNX_UPhysics_09_02_Basebal_img.jpg",
+      "sourceSha256": "44b89f2271b299733a30e365b5f23cf1e5d1fb0c9465375dccf4143e3f18e7ff",
+      "module": "m58319",
+      "kind": "photo",
+      "width": 344,
+      "height": 169,
+      "variants": [
+        {
+          "width": 344,
+          "height": 169,
+          "file": "CNX_UPhysics_09_02_Basebal_img-344.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A baseball has v sub I = 25 meters per second v hat at an angle of 30 degrees above the horizontal.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_02_Bridg_img": {
+      "source": "media/CNX_UPhysics_09_02_Bridg_img.jpg",
+      "sourceSha256": "e3df174cedc6f3ca25693d3a7573c638cefa2efd5e54bc3ad88a671a22f9ddc6",
+      "module": "m58319",
+      "kind": "photo",
+      "width": 465,
+      "height": 210,
+      "variants": [
+        {
+          "width": 465,
+          "height": 210,
+          "file": "CNX_UPhysics_09_02_Bridg_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A drawing of a car on a bridge. The car is labeled as having velocity v sub i equals 20 meters per second i hat to the right.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_02_Cruise_img": {
+      "source": "media/CNX_UPhysics_09_02_Cruise_img.jpg",
+      "sourceSha256": "19ace948e1ed8003aaeef57c8c96ee962c99dd663cc2233d7ba706a1f39d92e6",
+      "module": "m58319",
+      "kind": "photo",
+      "width": 458,
+      "height": 148,
+      "variants": [
+        {
+          "width": 458,
+          "height": 148,
+          "file": "CNX_UPhysics_09_02_Cruise_img-458.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A drawing of a ship hitting a pier. The ship is moving to the right with v sub i equals 0.750 meters per second.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_02_EOCGraph_img": {
+      "source": "media/CNX_UPhysics_09_02_EOCGraph_img.jpg",
+      "sourceSha256": "32e3f51cab507f1a12b36f52a76cd92bf05edfdd5bb32efb018186316034caf3",
+      "module": "m58319",
+      "kind": "photo",
+      "width": 460,
+      "height": 186,
+      "variants": [
+        {
+          "width": 460,
+          "height": 186,
+          "file": "CNX_UPhysics_09_02_EOCGraph_img-460.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A graph of F sub x in Newtons as a function of time in milliseconds. The horizontal axis ranges from 0 to 100 and the vertical axis rages from 0 to 30. The graph starts at 0 and rises to 30 N at time 50 millisecnds. It is then constant at 30 N until t = 100 when it drops to 0.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_02_Enterprise": {
+      "source": "media/CNX_UPhysics_09_02_Enterprise.jpg",
+      "sourceSha256": "e5e47cdda3cc780dc7a43f165f2b54e297bed54ec474d238aabdf402ad43c4b2",
+      "module": "m58319",
+      "kind": "photo",
+      "width": 900,
+      "height": 476,
+      "variants": [
+        {
+          "width": 800,
+          "height": 423,
+          "file": "CNX_UPhysics_09_02_Enterprise-800.webp"
+        },
+        {
+          "width": 900,
+          "height": 476,
+          "file": "CNX_UPhysics_09_02_Enterprise-900.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of the Enterprise from Star Trek with stars in the background.",
+      "caption": "The fictional starship Enterprise from the Star Trek adventures operated on so-called “impulse engines” that combined matter with antimatter to produce energy."
+    },
+    "CNX_UPhysics_09_02_Falling_img": {
+      "source": "media/CNX_UPhysics_09_02_Falling_img.jpg",
+      "sourceSha256": "2156698d2c6eb5c6fd1348e1d21bc8a5d8a441a11a2980aa926f72b4ad1260f6",
+      "module": "m58324",
+      "kind": "photo",
+      "width": 457,
+      "height": 227,
+      "variants": [
+        {
+          "width": 457,
+          "height": 227,
+          "file": "CNX_UPhysics_09_02_Falling_img-457.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A drawing of a person near the ground. His velocity vector is directed down and slightly to the left and is given as 3.0 meters per second i hat minus 9.0 meters per second j hat. The x y directions are shown for reference, with x to the right and y upward.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_02_ImpGraph": {
+      "source": "media/CNX_UPhysics_09_02_ImpGraph.jpg",
+      "sourceSha256": "c810c1f92d846c2a2d5cd76613b739fad6e5e276357603ad46ca4675f35f2004",
+      "module": "m58319",
+      "kind": "photo",
+      "width": 771,
+      "height": 412,
+      "variants": [
+        {
+          "width": 771,
+          "height": 412,
+          "file": "CNX_UPhysics_09_02_ImpGraph-771.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A graph of the force and the average force as a function of time of the meteor impact. The horizontal axis is time in seconds and ranges from 0 to 2 seconds. The vertical axis is Force in Newtons and ranges from 0 to 8 times 10 to the 12. At t=0 the force starts at a little under 8 times 10 to the 12 and decreases to almost 0 at t=2. The average force is constant at about 3.5 times 10 to the 12. The areas under each of the curves are shaded and we are told the areas are equal.",
+      "caption": "A graph of the average force (in red) and the force as a function of time (blue) of the meteor impact. The areas under the curves are equal to each other, and are numerically equal to the applied impulse."
+    },
+    "CNX_UPhysics_09_02_Impmomth": {
+      "source": "media/CNX_UPhysics_09_02_Impmomth.jpg",
+      "sourceSha256": "df97a1922f035d7f40afc74e6618a08570ee70d1cffcbf8e0d22218a3ed292ec",
+      "module": "m58319",
+      "kind": "photo",
+      "width": 705,
+      "height": 463,
+      "variants": [
+        {
+          "width": 705,
+          "height": 463,
+          "file": "CNX_UPhysics_09_02_Impmomth-705.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A ball and three vector arrows are shown. The arrows are: v sub i to the right, p sub i to the right and J pointing down and to the right. This figure is labeled “Ball receives impulse.” The next figure shows the p i vector to the right and the J vector, down and to the right with its tail aligned with the tip of the p i vector. This is labeled p sub i plus J and is equal to the p sub f vector. This figure is labeled impulse is added to initial momentum. The next figure shows the J vector equals the p f vector with a vector that is the opposite of p sub i placed with its tail at the p sub f tip. The p vectors are labeled p sub f minus p sub i. This is equal to a vector identical to the J vector but labeled delta p. This figure is labeled “so change in momentum equals the impulse. The last figure shows the ball and two arrows: the p sub f vector and another vector in the same direction and labeled v sub f. This figure is labeled “after impulse ball has final momentum.”",
+      "caption": "Illustration of impulse-momentum theorem. (a) A ball with initial velocity v → 0 and momentum p → 0 receives an impulse J → . (b) This impulse is added vectorially to the initial momentum. (c) Thus, the impulse equals the change in momentum, J → = Δ p → . (d) After the impulse, the ball moves off with its new momentum p → f ."
+    },
+    "CNX_UPhysics_09_02_Impulse": {
+      "source": "media/CNX_UPhysics_09_02_Impulse.jpg",
+      "sourceSha256": "8182ddcc39faabe543e74d6df8d64f01eb735281e7a7fd3ef5f8026542921239",
+      "module": "m58319",
+      "kind": "photo",
+      "width": 354,
+      "height": 515,
+      "variants": [
+        {
+          "width": 354,
+          "height": 515,
+          "file": "CNX_UPhysics_09_02_Impulse-354.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A drawing of a tennis racket hitting a tennis ball. Two arrows pointing to the right are drawn near the ball. One is labeled vector F d t and th other is labeled d J vector.",
+      "caption": "A force applied by a tennis racquet to a tennis ball over a time interval generates an impulse acting on the ball."
+    },
+    "CNX_UPhysics_09_02_Meteor_img": {
+      "source": "media/CNX_UPhysics_09_02_Meteor_img.jpg",
+      "sourceSha256": "7e523e4a35f73442c359aa9bc740bd9da8e5af1ed5416c1bd8329c08ae4dfc13",
+      "module": "m58319",
+      "kind": "photo",
+      "width": 509,
+      "height": 400,
+      "variants": [
+        {
+          "width": 509,
+          "height": 400,
+          "file": "CNX_UPhysics_09_02_Meteor_img-509.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An x y coordinate system is shown. The region below the x axis is shaded and labeled Earth. A meteor is shown at the origin. An upward arrow at the origin is labeled F vector (t). A downward arrow at the origin is labeled p sub 0 vector equals m times v sub 0 vector.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_02_Puck_img": {
+      "source": "media/CNX_UPhysics_09_02_Puck_img.jpg",
+      "sourceSha256": "f1b7c4f3389a226ddb574ab14e85f9d6e43209653193490640a326f4b3f38e77",
+      "module": "m58319",
+      "kind": "photo",
+      "width": 260,
+      "height": 191,
+      "variants": [
+        {
+          "width": 260,
+          "height": 191,
+          "file": "CNX_UPhysics_09_02_Puck_img-260.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A puck is shown with force F equals 5.0 N north and v sub I = 10 meters per second east.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_02_Soccer": {
+      "source": "media/CNX_UPhysics_09_02_Soccer.jpg",
+      "sourceSha256": "9e9b0cc3360958b81beb832248e24c54bef8a5bd16b58b3d0e71e86f1556e506",
+      "module": "m58319",
+      "kind": "photo",
+      "width": 444,
+      "height": 239,
+      "variants": [
+        {
+          "width": 444,
+          "height": 239,
+          "file": "CNX_UPhysics_09_02_Soccer-444.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two soccer balls are shown. In one figure, a red arrow labeled vector F, t sub 0 points to the right and a blue arrow labeled delta p vector also points to the right. In the second figure, a red arrow of the same length as in the first figure points to the right and is labeled vector F, 2 t sub 0. A blue arrow twice as long as the blue arrow in the first figure points to the right and is labeled 2 delta p vector.",
+      "caption": "The change in momentum of an object is proportional to the length of time during which the force is applied. If a force is exerted on the lower ball for twice as long as on the upper ball, then the change in the momentum of the lower ball is twice that of the upper ball."
+    },
+    "CNX_UPhysics_09_02_Venus": {
+      "source": "media/CNX_UPhysics_09_02_Venus.jpg",
+      "sourceSha256": "d8d444c4915f43f4e28a6db4e747edc2d5fe0898ed41cc0c091bb93526d3c817",
+      "module": "m58319",
+      "kind": "photo",
+      "width": 306,
+      "height": 515,
+      "variants": [
+        {
+          "width": 306,
+          "height": 515,
+          "file": "CNX_UPhysics_09_02_Venus-306.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A tennis ball leaves the racket with velocity v sub f equals 58 meters per second i hat which points horizontally to the right.",
+      "caption": "The final velocity of the tennis ball is v → f = ( 58 m/s ) i ^ ."
+    },
+    "CNX_UPhysics_09_02_iphone": {
+      "source": "media/CNX_UPhysics_09_02_iphone.jpg",
+      "sourceSha256": "5bd495df99a7d70d03456a70ff3f0c3ee3d114eace571cbcf01bc64f8f3339ba",
+      "module": "m58319",
+      "kind": "photo",
+      "width": 575,
+      "height": 514,
+      "variants": [
+        {
+          "width": 575,
+          "height": 514,
+          "file": "CNX_UPhysics_09_02_iphone-575.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A phone is illustrated at three times. The top figure shows the phone well above the floor and with initial velocity v sub i = 0 meters per second. The middle figure shows the phone close to the floor and with large downward velocity v sub 1. We are told that v sub 1 vector equals minus v sub 1 j hat and that this is the velocity just before hitting the floor. The bottom figure shows the phone close to the floor and with small upward velocity v sub 2. We are told that v sub 2 vector equals plus v sub 2 j hat and that this is the velocity just after hitting the floor.",
+      "caption": "(a) The initial velocity of the phone is zero, just after the person drops it. (b) Just before the phone hits the floor, its velocity is v → 1 , which is unknown at the moment, except for its direction, which is downward ( − j ^ ) . (c) After bouncing off the floor, the phone has a velocity v → 2 , which is also unknown, except for its direction, which is upward ( + j ^ ) ."
+    },
+    "CNX_UPhysics_09_03_Balls": {
+      "source": "media/CNX_UPhysics_09_03_Balls.jpg",
+      "sourceSha256": "77f35ba3f22d3e61559e20327d1fe808f6b4394aeba7370f73f09b9962ef5f24",
+      "module": "m58320",
+      "kind": "photo",
+      "width": 547,
+      "height": 412,
+      "variants": [
+        {
+          "width": 547,
+          "height": 412,
+          "file": "CNX_UPhysics_09_03_Balls-547.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Before collision yellow ball1 is moving down and to the right, aiming at the center of blue ball 2. Blue ball 2 is moving to the left and slightly down, and more slowly than ball 1. We are told that p total vector equals p 1 vector plus p 2 vector and we are shown the sum as a vector diagram: p 1 and p 2 are placed with the tail of p 2 at the head of p 1. A vector is drawn from the tail of p 1 to the head of p 2. After the collision, the yellow ball is moving slowly to the right and p 2 is moving more rapidly down and to the left. We are told that p prime total vector equals p prime 1 vector plus p prime 2 vector and we are shown the sum as a vector diagram: p prime 1 and p prime 2 are placed with the tail of p prime 2 at the head of p prime 1. A vector is drawn from the tail of p prime 1 to the head of p prime 2 and is the same length and in the same direction as the sum vector before collision.",
+      "caption": "Before the collision, the two billiard balls travel with momenta p → 1 and p → 2 . The total momentum of the system is the sum of these, as shown by the red vector labeled p → total on the left. After the collision, the two billiard balls travel with different momenta p → ′ 1 and p → ′ 2 . The total momentum, however, has not changed, as shown by the red vector arrow p → ′ total on the right."
+    },
+    "CNX_UPhysics_09_03_EOCFigure_img": {
+      "source": "media/CNX_UPhysics_09_03_EOCFigure_img.jpg",
+      "sourceSha256": "95b653d1e7533947e00d1beb6cf157dce859bac03bd1a774484d5e0bace7979a",
+      "module": "m58320",
+      "kind": "photo",
+      "width": 375,
+      "height": 301,
+      "variants": [
+        {
+          "width": 375,
+          "height": 301,
+          "file": "CNX_UPhysics_09_03_EOCFigure_img-375.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A drawing of a block on a table, and a bullet headed toward it.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_03_HockeyPuck": {
+      "source": "media/CNX_UPhysics_09_03_HockeyPuck.jpg",
+      "sourceSha256": "9b62329aebd3c8a954918dbafb074464d56d7bb97e8bae5c90272d8618fb13a0",
+      "module": "m58320",
+      "kind": "photo",
+      "width": 520,
+      "height": 245,
+      "variants": [
+        {
+          "width": 520,
+          "height": 245,
+          "file": "CNX_UPhysics_09_03_HockeyPuck-520.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two hockey pucks are shown. The top diagram shows the puck on the left with 0 meters per second and the puck on the right moving to the left with 2.5 meters per second. The bottom diagram shows the puck on the left moving to the left at 2.5 meters per second and the puck on the right moving with unknown v.",
+      "caption": "Two identical hockey pucks colliding. The top diagram shows the pucks the instant before the collision, and the bottom diagram show the pucks the instant after the collision. The net external force is zero."
+    },
+    "CNX_UPhysics_09_03_Philae": {
+      "source": "media/CNX_UPhysics_09_03_Philae.jpg",
+      "sourceSha256": "6c5d9fe36713f05a9b41c3ff4e455c3672bd97a06809c6550c2d8b140ac26e5f",
+      "module": "m58320",
+      "kind": "photo",
+      "width": 900,
+      "height": 424,
+      "variants": [
+        {
+          "width": 800,
+          "height": 377,
+          "file": "CNX_UPhysics_09_03_Philae-800.webp"
+        },
+        {
+          "width": 900,
+          "height": 424,
+          "file": "CNX_UPhysics_09_03_Philae-900.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An artist’s rendering of Philae landing on a comet.",
+      "caption": "An artist’s rendering of Philae landing on a comet. (credit: modification of work by “DLR German Aerospace Center”/Flickr)"
+    },
+    "CNX_UPhysics_09_03_Superball": {
+      "source": "media/CNX_UPhysics_09_03_Superball.jpg",
+      "sourceSha256": "4481d23aac4af0f18605d8843c6613f5e23a2f5bbdcb9d33a835d233cb070adf",
+      "module": "m58320",
+      "kind": "photo",
+      "width": 848,
+      "height": 667,
+      "variants": [
+        {
+          "width": 800,
+          "height": 629,
+          "file": "CNX_UPhysics_09_03_Superball-800.webp"
+        },
+        {
+          "width": 848,
+          "height": 667,
+          "file": "CNX_UPhysics_09_03_Superball-848.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A ball is shown at four different times. At t sub 0 the ball is at a distance h above the floor and has p sub 0 equals 0. At t sub 1 the ball is near the floor. A downward arrow at the ball is labeled minus p sub 1. At t sub 2 the ball is near the floor. An upward arrow at the ball is labeled plus p sub 2. The p sub 1 and p sub 2 arrows are the same length. At t sub 3 the ball at height h again and p sub 3 equals zero.",
+      "caption": "A superball is dropped to the floor ( t 0 ), hits the floor ( t 1 ), bounces ( t 2 ), and returns to its initial height ( t 3 )."
+    },
+    "CNX_UPhysics_09_03_ToyCarts": {
+      "source": "media/CNX_UPhysics_09_03_ToyCarts.jpg",
+      "sourceSha256": "e0e38d41e752fb6f43575ca51cb619a4a40e64d9587786f3b928308d83cfee8c",
+      "module": "m58320",
+      "kind": "photo",
+      "width": 803,
+      "height": 147,
+      "variants": [
+        {
+          "width": 800,
+          "height": 146,
+          "file": "CNX_UPhysics_09_03_ToyCarts-800.webp"
+        },
+        {
+          "width": 803,
+          "height": 147,
+          "file": "CNX_UPhysics_09_03_ToyCarts-803.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of two lab carts on a track, stuck together.",
+      "caption": "Two lab carts collide and stick together after the collision."
+    },
+    "CNX_UPhysics_09_03_Train_img": {
+      "source": "media/CNX_UPhysics_09_03_Train_img.jpg",
+      "sourceSha256": "054a994ac2a45df3e1ed00043dd3f6608c897e27bb3a8e64b04f355114092c11",
+      "module": "m58320",
+      "kind": "photo",
+      "width": 463,
+      "height": 107,
+      "variants": [
+        {
+          "width": 463,
+          "height": 107,
+          "file": "CNX_UPhysics_09_03_Train_img-463.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two train cars are shown moving toward each other. The car on the left is moving with v sub i 1 equals 0.30 meters per second i hat to the right, and the car on the right is moving with v sub i 2 equals -0.12 meters per second i hat to the left.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_03_TwoCars": {
+      "source": "media/CNX_UPhysics_09_03_TwoCars.jpg",
+      "sourceSha256": "f7811419da2b5407a8857ddb7f4212da219ffd18e52a5a180381f6e0df0a9fb2",
+      "module": "m58320",
+      "kind": "photo",
+      "width": 731,
+      "height": 491,
+      "variants": [
+        {
+          "width": 731,
+          "height": 491,
+          "file": "CNX_UPhysics_09_03_TwoCars-731.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Illustration of collision of two cars with masses m 1 and m 2. The system of interest is the two cars before and after the collision. Before the collision, car m 2 is in front and moving forward with velocity v 2, and car m 1 is behind it, moving forward with velocity v 1. Net vector F = 0 and vectors p 1 plus p 2 equal p tot. After the collision, car m 2 is in front and moving forward with velocity v 2 prime which is larger than v 2 before the collision, and car m 1 is behind it, moving forward with velocity v 1 prime that is less than v 1 before the collision. Vectors p 1 prime plus p 2 prime equal p tot prime.",
+      "caption": "The two cars together form the system that is to be analyzed. It is important to remember that the contents (the mass) of the system do not change before, during, or after the objects in the system interact."
+    },
+    "CNX_UPhysics_09_03_Two_pucks_img": {
+      "source": "media/CNX_UPhysics_09_03_Two_pucks_img.jpg",
+      "sourceSha256": "a2076871d211d029449e98b28624a5e9f23a390f86b5122e583bea7b9809c3ce",
+      "module": "m58320",
+      "kind": "photo",
+      "width": 434,
+      "height": 242,
+      "variants": [
+        {
+          "width": 434,
+          "height": 242,
+          "file": "CNX_UPhysics_09_03_Two_pucks_img-434.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two sets of red and blue hockey pucks are shown. The first row has a blue hockey puck with an arrow pointing left toward a red hockey puck. The second row shows a similar blue puck with a shorter arrow pointing left toward a red hockey puck at a 30-degree angle from the horizontal.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_04_CProb2_img": {
+      "source": "media/CNX_UPhysics_09_04_CProb2_img.jpg",
+      "sourceSha256": "d38596cd67d546639e6c35ca38dea7e0b6a082b653e774b574b56bd81ebc8a04",
+      "module": "m58324",
+      "kind": "photo",
+      "width": 450,
+      "height": 819,
+      "variants": [
+        {
+          "width": 450,
+          "height": 819,
+          "file": "CNX_UPhysics_09_04_CProb2_img-450.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Before release, the cart, mass m, is at the top of a structure that consists of a horizontal stretch a the bottom and a ramp that rises up and to the right to a height h. The ramp has mass M and is on wheels. After release, the cart mass m is on the horizontal part of the ramp and is moving to the left with velocity v cart. The ramp is moving to the right with velocity v ramp.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_04_CollPuck": {
+      "source": "media/CNX_UPhysics_09_04_CollPuck.jpg",
+      "sourceSha256": "6f244cb72e57fb5936b3ebfe1f2fa98bf17b189aabb0f03c69ee32f82e5bf569",
+      "module": "m58321",
+      "kind": "photo",
+      "width": 658,
+      "height": 284,
+      "variants": [
+        {
+          "width": 658,
+          "height": 284,
+          "file": "CNX_UPhysics_09_04_CollPuck-658.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two hockey pucks are shown. The top diagram shows the puck on the left with 0 meters per second and the puck on the right moving to the left with 2.5 meters per second. The bottom diagram shows the puck on the left moving to the left at unknown v sub 1 f and the puck on the right moving with unknown v sub 2 f.",
+      "caption": "Two different hockey pucks colliding. The top diagram shows the pucks the instant before the collision, and the bottom diagram show the pucks the instant after the collision. The net external force is zero."
+    },
+    "CNX_UPhysics_09_04_Deuteron_img": {
+      "source": "media/CNX_UPhysics_09_04_Deuteron_img.jpg",
+      "sourceSha256": "7207948eccdc94d67078e2e011293c888b886c58cae7120e50d3f2b110c1d670",
+      "module": "m58321",
+      "kind": "photo",
+      "width": 751,
+      "height": 152,
+      "variants": [
+        {
+          "width": 751,
+          "height": 152,
+          "file": "CNX_UPhysics_09_04_Deuteron_img-751.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Before collision, proton on the left is moving with v sub proton to the right of 7.0 times 10 to the 6 meters per second, and neutron on the right is moving with v sub neutron to the left of -4.0 times 10 to the 6 meters per second. After collision, the proton and deuteron are stuck together, and have unknown v sub deuteron.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_04_He_Au_img": {
+      "source": "media/CNX_UPhysics_09_04_He_Au_img.jpg",
+      "sourceSha256": "a2a56e07f5e76990b69dd313c7bbcdec529b00f41b4accdf54f5752b8a5bc274",
+      "module": "m58321",
+      "kind": "photo",
+      "width": 463,
+      "height": 175,
+      "variants": [
+        {
+          "width": 463,
+          "height": 175,
+          "file": "CNX_UPhysics_09_04_He_Au_img-463.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A helium nucleus (2 protons and 2 neutrons) is incident with velocity v 1 on a gold nucleus. The path of the helium nucleus after the collision makes an angle of 120 degrees from its original direction of travel.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_04_TvsR": {
+      "source": "media/CNX_UPhysics_09_04_TvsR.jpg",
+      "sourceSha256": "c618924e0c8275f3a1f07cd603e058096e581937951b0b3bd9c5d9f4f1bbd17d",
+      "module": "m58321",
+      "kind": "photo",
+      "width": 974,
+      "height": 778,
+      "variants": [
+        {
+          "width": 800,
+          "height": 639,
+          "file": "CNX_UPhysics_09_04_TvsR-800.webp"
+        },
+        {
+          "width": 974,
+          "height": 778,
+          "file": "CNX_UPhysics_09_04_TvsR-974.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Illustrations of the Thomson and Rutherford models of the atom and the associated experiments. The Thomson model has electrons, illustrated as small solid balls distributed throughout a large, uniform sphere. Alpha particles pass through undeflected. Several trajectories of alpha particles, incident from the left and travelling horizontally to the right are shown as straight, parallel lines that pass through the atom unchanged. The experiment consists of a collimated source of alpha particles. The beam of particles passes through a gap in a screen that surrounds a gold foil target. The beam passes through the target, spreading a little, but hitting the screen in a small spot on the far side of the screen. The expected result is particles detected in only one spot. The Rutherford model has electrons, illustrated as small solid balls distributed throughout the atom, but the nucleus is a small sphere in the center. Several trajectories of alpha particles, incident from the left and travelling horizontally to the right are shown as straight, parallel lines as they enter the atom. Some pass through unchanged, one is bent slightly away from its original direction, and is bent back at an angle large than 90 degrees. The experiment consists of a collimated source of alpha particles. The beam of particles passes through a gap in a screen that surrounds a gold foil target. The beam passes through the target, most of it passing through but spreading significantly and hitting the screen on the far side over an extended region, and a few of the particles hitting the screen on the same side of foil as the source. The expected result is particles detected in many spots.",
+      "caption": "The Thomson and Rutherford models of the atom. The Thomson model predicted that nearly all of the incident alpha-particles would be scattered and at small angles. Rutherford and Geiger found that nearly none of the alpha particles were scattered, but those few that were deflected did so through very large angles. The results of Rutherford’s experiments were inconsistent with the Thomson model. Rutherford used conservation of momentum and energy to develop a new, and better model of the atom—the nuclear model."
+    },
+    "CNX_UPhysics_09_05_CarTruck": {
+      "source": "media/CNX_UPhysics_09_05_CarTruck.jpg",
+      "sourceSha256": "bc695183f07ae242a65deec132c35b5dd331bcbc1ce1907577ed49d430a8e49a",
+      "module": "m58322",
+      "kind": "photo",
+      "width": 632,
+      "height": 569,
+      "variants": [
+        {
+          "width": 632,
+          "height": 569,
+          "file": "CNX_UPhysics_09_05_CarTruck-632.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An x y coordinate system is shown. A large truck mass m T = 3000 kilograms is moving north toward the origin with velocity v T. A small car mass m c = 1200 kilograms is moving east toward the origin with velocity v c, which is less than v T.",
+      "caption": "A large truck moving north is about to collide with a small car moving east. The final momentum vector has both x - and y -components."
+    },
+    "CNX_UPhysics_09_05_Ex1": {
+      "source": "media/CNX_UPhysics_09_05_Ex1.jpg",
+      "sourceSha256": "cc2d397f796b63e9c96295896bb8dc9dbb08fef9046e4c2339c12252b6ed49dd",
+      "module": "m58322",
+      "kind": "photo",
+      "width": 175,
+      "height": 258,
+      "variants": [
+        {
+          "width": 175,
+          "height": 258,
+          "file": "CNX_UPhysics_09_05_Ex1-175.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Arrow p c points horizontally to the right. Arrow p t points vertically upward. The head of p t meets the tail of p c. P t is longer than p t. A dashed line is shown from the tail of p t to the head of p c. The angle between the dashed line and p t, at the tail of p t, is labeled as theta.",
+      "caption": "Graphical addition of momentum vectors. Notice that, although the car’s velocity is larger than the truck’s, its momentum is smaller."
+    },
+    "CNX_UPhysics_09_05_Ex2_img": {
+      "source": "media/CNX_UPhysics_09_05_Ex2_img.jpg",
+      "sourceSha256": "ff80a76435799e69759e4c60084c35cf092fbe9fa165149ccf4fe53330f8add2",
+      "module": "m58322",
+      "kind": "photo",
+      "width": 765,
+      "height": 449,
+      "variants": [
+        {
+          "width": 765,
+          "height": 449,
+          "file": "CNX_UPhysics_09_05_Ex2_img-765.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The three pieces of the scuba tank are shown on an x y coordinate system. The medium size piece is on the positive x axis and has momentum p 1 in the plus x direction. The smallest piece is at an angle theta above the positive x axis and has momentum p 2. The largest piece is at an angle phi below the negative x axis and has momentum p 3.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_05_Proj_img": {
+      "source": "media/CNX_UPhysics_09_05_Proj_img.jpg",
+      "sourceSha256": "41d1400c0b130a6c959bc6316acc04c787747d6998aeb598790f146c4e388ac7",
+      "module": "m58322",
+      "kind": "photo",
+      "width": 465,
+      "height": 383,
+      "variants": [
+        {
+          "width": 465,
+          "height": 383,
+          "file": "CNX_UPhysics_09_05_Proj_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A bullet at launch has v sub i = 50.0 meters per second directed at 40 degrees above the horizontal. At peak before explosion, the bullet is directed to the right with vector v sub i, x = v sub i x x hat. At leak after explosion, there are three pieces. M 1 = 1.0 k g has v 1 f = minus 10 meters per second j hat, downward. M 2 = 0.7 k g has vector v sub 2, f = v sub 2 f i hat to the right. M 3 = 0.3 k g has vector v sub 3, f = v sub 3 f j hat up..",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_05_Vector_add": {
+      "source": "media/CNX_UPhysics_09_05_Vector_add.jpg",
+      "sourceSha256": "4edc1d861956830e72f9974d7e85f4762093f32652ff3257c7eb123207a82233",
+      "module": "m58322",
+      "kind": "photo",
+      "width": 451,
+      "height": 875,
+      "variants": [
+        {
+          "width": 451,
+          "height": 875,
+          "file": "CNX_UPhysics_09_05_Vector_add-451.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a, titled break initial momentum into x and y components shows vector p 1 i as a solid arrow pointing to the right and down. Its components are shown as dashed arrows: p 1 i y points down from the tail of p 1 i and p 1 i x points to the right from the head of p 1 i y to the head of p 1 i. Vector p 2 i is shown as a solid arrow with its tail at the head of vector p 1 i, and is shorter than p 1 i. Vector p 2 i points to the right and up. Its components are shown as dashed arrows: p 2 i x points to the right from the tail of p 2 i and p 2 i y points up from the head of p 2 i x to the head of p 2 i. Vector p f points from the tail of p 1 i to the head of p 2 i, pointing to the right and slightly down. Figure b titled add x and y components to obtain x and y components of final momentum shows the vector sums of the components. P 1 i y is a downward arrow. P 2 i y is a shorter upward arrow, aligned with its tail at the head of P 1 i y. P f y is a short downward arrow that starts at the tail of P 1 i y and ends at the head of P 2 i y. P 1 i x is a rightward arrow. P 2 i x is a shorter rightward arrow, aligned with its tail at the head of P 1 i x. P f x is a long rightward arrow that starts at the tail of P 1 i x and ends at the head of P 2 i x. Figure c, titled add x and y components of final momentum shows the right triangle formed by sides p f x and p f y and hypotenuse p f. Arrows from figure b indicate that p f x and p f y are the same in figures b and c.",
+      "caption": "(a) For two-dimensional momentum problems, break the initial momentum vectors into their x - and y -components. (b) Add the x - and y -components together separately. This gives you the x - and y -components of the final momentum, which are shown as red dashed vectors. (c) Adding these components together gives the final momentum."
+    },
+    "CNX_UPhysics_09_05_hawk_dove_img": {
+      "source": "media/CNX_UPhysics_09_05_hawk_dove_img.jpg",
+      "sourceSha256": "b1d0807a0b94108af024035e1109a82ac2c975713162589ce73f3159176a32fc",
+      "module": "m58322",
+      "kind": "photo",
+      "width": 465,
+      "height": 301,
+      "variants": [
+        {
+          "width": 465,
+          "height": 301,
+          "file": "CNX_UPhysics_09_05_hawk_dove_img-465.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A hawk is flying toward a dove. The hawk is moving in a direction that is 35 degrees down from the horizontal at v 1 i = 28.0 meters per second v 1 i hat. The dove is moving to the right at 7.00 meters per second i hat.",
+      "caption": "(credit “falcon”: modification of work by “USFWS Mountain-Prairie”/Flickr; credit “pigeon”: modification of work by Jacob Spinks)"
+    },
+    "CNX_UPhysics_09_05_scubatank": {
+      "source": "media/CNX_UPhysics_09_05_scubatank.jpg",
+      "sourceSha256": "220e1672769613f48b08ef20b3c37e3e0194510f4c96c650858bb33fe0248daa",
+      "module": "m58322",
+      "kind": "photo",
+      "width": 422,
+      "height": 198,
+      "variants": [
+        {
+          "width": 422,
+          "height": 198,
+          "file": "CNX_UPhysics_09_05_scubatank-422.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A drawing of a scuba tank exploding, and the resulting three pieces of different sizes.",
+      "caption": "A scuba tank explodes into three pieces."
+    },
+    "CNX_UPhysics_09_06_CProb1_img": {
+      "source": "media/CNX_UPhysics_09_06_CProb1_img.jpg",
+      "sourceSha256": "f7e9ce5acfb6b86c37c1c3b369e66070dae391e5f4cfb7a584c32e64214cc7bf",
+      "module": "m58324",
+      "kind": "photo",
+      "width": 431,
+      "height": 356,
+      "variants": [
+        {
+          "width": 431,
+          "height": 356,
+          "file": "CNX_UPhysics_09_06_CProb1_img-431.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram of several masses arranged to look like a model of a person is shown. At the top is a sphere, radius 8 cm. Centered below it is a rectangle 25 cm wide horizontally and 60 cm tall that looks like the body of the person. On either side of the rectangle are rectangles measuring 60 cm horizontally and 5 cm tall that look like the outstretched arms. The tops or the arms are aligned with the top of the body, and each arm extends out from the sides of the body horizontally. At the end of each arm is a 5 cm wide square. Below the body are the legs. Each leg is 70 cm tall and 8 cm wide. The tops of the legs are aligned with the bottom of the body. The outer sides of the legs are aligned with the sides o the body. Below each leg are the feet, which are 3 cm tall and 15 cm wide. The inner side of each foot is aligned with the inner side of the leg above it.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_06_Cat": {
+      "source": "media/CNX_UPhysics_09_06_Cat.jpg",
+      "sourceSha256": "cd8451ef3889e60a7b939a3d7251558460546586d56e2f6510028949be894be1",
+      "module": "m58323",
+      "kind": "photo",
+      "width": 730,
+      "height": 430,
+      "variants": [
+        {
+          "width": 730,
+          "height": 430,
+          "file": "CNX_UPhysics_09_06_Cat-730.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A multiple exposure photograph of a cat falling. In the first image, the cat is held by its feet, upside down. It is released from this position and falls, but rotates as it turns so that in the last few images, it is right side up.",
+      "caption": "As the cat falls, its body performs complicated motions so it can land on its feet, but one point in the system moves with the simple uniform acceleration of gravity."
+    },
+    "CNX_UPhysics_09_06_Fireworks": {
+      "source": "media/CNX_UPhysics_09_06_Fireworks.jpg",
+      "sourceSha256": "17983dc974ca684662291871e4540004d4eca34ace29d0a2f3c37494711d5027",
+      "module": "m58323",
+      "kind": "photo",
+      "width": 730,
+      "height": 547,
+      "variants": [
+        {
+          "width": 730,
+          "height": 547,
+          "file": "CNX_UPhysics_09_06_Fireworks-730.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Photograph of multi-colored fireworks of varying size exploding in the sky.",
+      "caption": "These exploding fireworks are a vivid example of conservation of momentum and the motion of the center of mass."
+    },
+    "CNX_UPhysics_09_06_NaCI": {
+      "source": "media/CNX_UPhysics_09_06_NaCI.jpg",
+      "sourceSha256": "5b68043334f99f1321a332c58a595df244d2abcfd3d2c6e6faf2b71d0dae2a3f",
+      "module": "m58323",
+      "kind": "photo",
+      "width": 534,
+      "height": 571,
+      "variants": [
+        {
+          "width": 534,
+          "height": 571,
+          "file": "CNX_UPhysics_09_06_NaCI-534.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The sodium chloride crystal structure is a square lattice, with alternating Sodium (represented as larger green spheres) and Chlorine (represented as smaller red spheres) ions at the intersections. A unit cell is identified as one of the cubes making up the lattice.",
+      "caption": "A drawing of a sodium chloride (NaCl) crystal."
+    },
+    "CNX_UPhysics_09_06_ThinHoop": {
+      "source": "media/CNX_UPhysics_09_06_ThinHoop.jpg",
+      "sourceSha256": "c814a4b47d5686f0727df5dca2f54c047ef998c17a346cefa02cc8ba8099285f",
+      "module": "m58323",
+      "kind": "photo",
+      "width": 552,
+      "height": 559,
+      "variants": [
+        {
+          "width": 552,
+          "height": 559,
+          "file": "CNX_UPhysics_09_06_ThinHoop-552.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A hoop of radius r is centered on the origin of an x y coordinate system. A short arc of length ds at an angle theta is highlighted and labeled as mass dm. The radius r from the origin to ds is the hypotenuse of the right triangle with bottom side length x.",
+      "caption": "Finding the center of mass of a uniform hoop. We express the coordinates of a differential piece of the hoop, and then integrate around the hoop."
+    },
+    "CNX_UPhysics_09_06_cm": {
+      "source": "media/CNX_UPhysics_09_06_cm.jpg",
+      "sourceSha256": "5485b09a8a3fe12f77602f736dd534f66ddabf167e315150cc91aa43547f2945",
+      "module": "m58323",
+      "kind": "photo",
+      "width": 732,
+      "height": 783,
+      "variants": [
+        {
+          "width": 732,
+          "height": 783,
+          "file": "CNX_UPhysics_09_06_cm-732.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of finding the center of mass of three particles. Figure a shows the locations of the three particles in he x y plane. m 1 is in the second quadrant. Vector r 1 starts at the origin and extends to the location of m 1. m 2 is in the first quadrant. Vector r 2 starts at the origin and extends to the location of m 2. m 1 is in the fourth quadrant. Vector r 3 starts at the origin and extends to the location of m 3. Vector r 1 is the shortest of the vectors in the diagram, and r 2 is the longest. Figure b shows the vectors m 1 r 1, m 2 r 2 and m 3 r 3. Vector m 1 r 1 points in the same direction as vector r 1 in figure a, but is longer than r 1. Vector m 2 r 2 points in the same direction as vector r 1 in figure a, but is shorter than r 2. . Vector m 3 r 3 points in the same direction as vector r 3 in figure a, but is shorter than r 3. Vector m 1 r 1 is the longest vector in the diagram. Vectors m 2 r 2 and m 3 r 3 appear to be of equal length. Figure c shows the vector sum of m 1 r 1, m2 r 2 and m 3 r 3, which have been drawn in blue and placed head to tail. The red vector m 1 r 1 plus m 2 r 2 plus m 3 r 3 is the vector from the tail of m 1 r 1 to the head of m 3 r 3. Figure d shows the red vector m 1 r 1 plus m 2 r 2 plus m 3 r 3 all divded by the sum m 1 plus m 2 plus m 3. This vector is in the same direction as the vecor m 1 r 1 plus m 2 r 2 plus m 3 r 3 in figure c, but shorter.",
+      "caption": "Finding the center of mass of a system of three different particles. (a) Position vectors are created for each object. (b) The position vectors are multiplied by the mass of the corresponding object. (c) The scaled vectors from part (b) are added together. (d) The final vector is divided by the total mass. This vector points to the center of mass of the system. Note that no mass is actually present at the center of mass of this system."
+    },
+    "CNX_UPhysics_09_06_cm_img": {
+      "source": "media/CNX_UPhysics_09_06_cm_img.jpg",
+      "sourceSha256": "561d699152e30e1bf5797d9746d669922681917471041c5a3c4c669fbf95192d",
+      "module": "m58323",
+      "kind": "photo",
+      "width": 512,
+      "height": 304,
+      "variants": [
+        {
+          "width": 512,
+          "height": 304,
+          "file": "CNX_UPhysics_09_06_cm_img-512.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The earth is drawn entered on the origin of an x y coordinate system. The moon is located to the right of the earth on the x axis. R c m is a horizontal vector from the origin pointing to the right, smaller than the radius of the earth.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_06_prob10_img": {
+      "source": "media/CNX_UPhysics_09_06_prob10_img.jpg",
+      "sourceSha256": "aa914fae613d828b0da9867f874dead1ea5af175112860145e05ae2a354e5e53",
+      "module": "m58323",
+      "kind": "photo",
+      "width": 228,
+      "height": 271,
+      "variants": [
+        {
+          "width": 228,
+          "height": 271,
+          "file": "CNX_UPhysics_09_06_prob10_img-228.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A large cube of side b has a cube of side a cut out of its bottom left front corner.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_06_prob14_img": {
+      "source": "media/CNX_UPhysics_09_06_prob14_img.jpg",
+      "sourceSha256": "7eefe900ca6e0b1b747775458b22a36a3117a53cc1d0fbcc82a40a70c84b28e1",
+      "module": "m58323",
+      "kind": "photo",
+      "width": 386,
+      "height": 350,
+      "variants": [
+        {
+          "width": 386,
+          "height": 350,
+          "file": "CNX_UPhysics_09_06_prob14_img-386.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Figure a has a sphere on top of a vertical cylinder. Figure b has a sphere centered on top of a horizontal cylinder.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_06_prob1_img": {
+      "source": "media/CNX_UPhysics_09_06_prob1_img.jpg",
+      "sourceSha256": "bf5b7ca0b078910bd01ded370990a0cea528119086dd303d10ae7be1144d3d24",
+      "module": "m58323",
+      "kind": "photo",
+      "width": 261,
+      "height": 169,
+      "variants": [
+        {
+          "width": 261,
+          "height": 169,
+          "file": "CNX_UPhysics_09_06_prob1_img-261.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A right triangle with sides length 3 c m and 4 c m has masses of 100 g at the vertex between the hypotenuse and the 4 c m side, 75 g at the vertex between the hypotenuse and the 3 c m side, and 150 g at the vertex between the the 3 c m side and the 4 c m side.",
+      "caption": ""
+    },
+    "CNX_UPhysics_09_06_unitcell": {
+      "source": "media/CNX_UPhysics_09_06_unitcell.jpg",
+      "sourceSha256": "67eef16714ccf788bb08157a359fc2936fd6df90d37ddb572be9f8d9990b02d9",
+      "module": "m58323",
+      "kind": "photo",
+      "width": 310,
+      "height": 317,
+      "variants": [
+        {
+          "width": 310,
+          "height": 317,
+          "file": "CNX_UPhysics_09_06_unitcell-310.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An illustration of a unit cell of an N a C l crystal as a cube with ions at each corner. Four green ions are shown and labeled as m 1 at the origin, m 3 at the corner on the diagonal on the x y plane, m 6 at the corner on the diagonal on the x z plane, and m 8 at the corner on the diagonal on the y z plane. Four red ions are shown and labeled as m 2 on the x axis, m 4 on the y axis, m 5 on the z axis, and m 7 on the remaining corner.",
+      "caption": "A single unit cell of a NaCl crystal."
+    },
+    "CNX_UPhysics_09_07_Shuttle": {
+      "source": "media/CNX_UPhysics_09_07_Shuttle.jpg",
+      "sourceSha256": "e81b936899198155d2f5699f7b609eeb0e17756cf094e4686e110d9ee364e9e7",
+      "module": "m58324",
+      "kind": "photo",
+      "width": 488,
+      "height": 624,
+      "variants": [
+        {
+          "width": 488,
+          "height": 624,
+          "file": "CNX_UPhysics_09_07_Shuttle-488.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of the space shuttle taking off.",
+      "caption": "The space shuttle had a number of reusable parts. Solid fuel boosters on either side were recovered and refueled after each flight, and the entire orbiter returned to Earth for use in subsequent flights. The large liquid fuel tank was expended. The space shuttle was a complex assemblage of technologies, employing both solid and liquid fuel, and pioneering ceramic tiles as reentry heat shields. As a result, it permitted multiple launches as opposed to single-use rockets. (credit: modification of work by NASA)"
+    },
+    "CNX_UPhysics_09_07_rocket": {
+      "source": "media/CNX_UPhysics_09_07_rocket.jpg",
+      "sourceSha256": "b6c41e63262fbe92857772c246f3de3bb492a0592517bfb3136a013429527219",
+      "module": "m58324",
+      "kind": "photo",
+      "width": 510,
+      "height": 332,
+      "variants": [
+        {
+          "width": 510,
+          "height": 332,
+          "file": "CNX_UPhysics_09_07_rocket-510.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An x y coordinate system is shown. A rocket mass m is moving to the right with velocity v. the rocket’s exhaust mass d m sub g is moving to the left with velocity u. The system consists of the rocket and the exhaust.",
+      "caption": "The rocket accelerates to the right due to the expulsion of some of its fuel mass to the left. Conservation of momentum enables us to determine the resulting change of velocity. The mass m is the instantaneous total mass of the rocket (i.e., mass of rocket body plus mass of fuel at that point in time). (credit: modification of work by NASA/Bill Ingalls)"
+    },
     "new-feaa": {
       "source": "media/new-feaa.jpg",
       "sourceSha256": "8bc3e4399b41b78b0f0bf73d5cc77d7c37b84764f53b9fd79f935ff6cfd856de",

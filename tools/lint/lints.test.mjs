@@ -825,6 +825,15 @@ test('a word keyed as a fillin answer is rejected', () => {
   );
 });
 
+// An upright letter in a subscript is part of a name, `v_{1,\\text{i}}`, which
+// the field types as `v_{1,i}` (Physics 1, the Chapter 9 review's Problem 98).
+test('an upright letter inside a subscript is no word', () => {
+  const at = 'content/math/book/01-chapter/01-section.md';
+  const words = (answer) => lintHugo(`{{< fillin question="Find it." answer="${answer}" hint="Solve." >}}`, at).errors.filter((e) => e.includes('the answer is a WORD')).length;
+  for (const answer of ['\\frac{2m_1}{m_1+m_2}v_{1,\\text{i}}', 'v_{\\text{f}}', 'K_{\\mathrm{i}}+U_{\\text{i}}']) assert.equal(words(answer), 0, answer);
+  for (const answer of ['\\text{undefined}', 'v_{1,\\text{i}}\\text{ or none}', '5\\text{ m}', '\\frac{\\text{none}}{2}']) assert.equal(words(answer), 1, answer);
+});
+
 // Mathematics in an exercise string is typeset, never spelled with lookalike
 // characters — the drift the first trigonometry pass introduced in 95 places.
 test('unicode mathematics in an exercise string is rejected', () => {

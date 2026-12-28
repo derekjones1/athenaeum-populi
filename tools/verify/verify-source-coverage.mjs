@@ -123,7 +123,7 @@ import { nuclearEquations } from '../../assets/js/lib/text/check-nuclear.mjs';
 import { mathSpans, shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
-  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, alignmentsApart, alternativeVectors, askedMeasures, atMoment, closingMeasure, componentAsked, measuredQuantities, namesSymbol, owedMeasures, sameMeasure, exactCoordinate, letterUnits, listedReplies, listedReplyAt, prefixOf, timesAsked, ratioStated, partAsked, repeatedQuestions, caseAsked, unitOfAsked, symbolName, partBySigns, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, answerDimensions, dimensionOf, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, sharedEnding, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, firstLettered, unletteredFirstPart, unlinked,
+  CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, alignmentsApart, alternativeVectors, askedMeasures, atMoment, closingMeasure, componentAsked, measuredQuantities, namesSymbol, owedMeasures, sameMeasure, exactCoordinate, letterUnits, listedReplies, listedReplyAt, prefixOf, timesAsked, ofOtherPoint, replyOfThing, vectorsOfThings, ratioStated, partAsked, repeatedQuestions, caseAsked, unitOfAsked, symbolName, partBySigns, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, answerDimensions, dimensionOf, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, sharedEnding, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, firstLettered, unletteredFirstPart, unlinked,
 } from '../lib/keyed-units.mjs';
 import { ASKS_YES_NO, DISCLOSED_DEVIATIONS, JUDGED_VERBS, MATCH_FLOOR, REAGENT_ADDED, answerEquations, judgedVerdict, askedClosing, askedQuestionOf, atOtherFigures, declaredFigures, ionsNamedInWords, keyMembers, keyNumeral, lawsForReaction, questionReplies, sameNumeral, sourceMassActions, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
 
@@ -206,7 +206,11 @@ const PART_CLASSES = new Set([...KEYED_SECTION_CLASSES, ...CHAPTER_LEVEL_CLASSES
  *                 multiplechoice)
  *   'omitted'     the one omission a playbook allows (docs/subjects/
  *                 life-sciences.md: options that differ only in typography),
- *                 its reason in the footer
+ *                 its reason in the footer — or, in a book that renders only
+ *                 what the source keys, the lettered part (`parts`) that a
+ *                 keyed exercise's own answer letters no reply for. Such an
+ *                 entry is refused where that answer does letter the part: a
+ *                 part the page forgot is no omission
  * Every entry must still be needed (the exercise otherwise unrendered) and
  * every question it names must still be on the page, or the run fails.
  */
@@ -452,6 +456,15 @@ export const LISTED_EXERCISES = Object.freeze([
       "Arrange the following terms in order of increasing specialization: oligopotency, pluripotency, unipotency, multipotency.",
     ],
     reason: "Review Question rendered as the same multiplechoice with the source's \"pleuripotency\" corrected to \"pluripotency\" in the stem and every option (erratum 1807; DISCLOSED_DEVIATIONS kind key); footer discloses",
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md',
+    exercise: 'fs-id1167132278372',
+    kind: 'omitted',
+    parts: ['(d)'],
+    questions: [
+    ],
+    reason: 'Challenge Problem 114(d), a comparison of the results of (b) and (c): the source’s answer letters a to c and prints nothing for d; footer names the omission',
   },
 ]);
 
@@ -871,6 +884,8 @@ export function pageTexts(markdown) {
         // (`clausesLacking`), and its further keys, for an answer that is
         // either of two vectors (`acceptsAlternative`).
         ...(name === 'fillin' ? { answer: sc.params.answer ?? '', accept: sc.params.accept ?? '', form: sc.params.answerForm ?? '' } : {}),
+        // A choice's keyed option, for a reply the page corrects (`quantitiesLacking`).
+        ...(name === 'multiplechoice' ? { chosen: String(sc.params.answer ?? '').trim() } : {}),
         // A text-in's form and key, for an answer in pieces (`piecesLacking`).
         ...(name === 'textin' ? { form: sc.params.answerForm ?? '', answer: sc.params.answer ?? '' } : {}),
       });
@@ -1126,6 +1141,8 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
   units.forEach((unit, unitIndex) => {
     if (unit.cls === 'interactive-exercise' || omittable(unit)) return;
     items.forEach((item, itemIndex) => {
+      // (Two problems that are one text but for a point are told by it, as in the keys gate.)
+      if (unit.measured !== undefined && item.question && ofOtherPoint(unit, units, item.question)) return;
       const scored = scoreItem(unit, item);
       if (scored.score >= PASS_FLOOR) candidates.push({ unitIndex, itemIndex, ...scored });
     });
@@ -1317,8 +1334,14 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
       // left. An item that carries a printed quantity as it is carries no other.
       const filed = own.filter((item) => item.type === 'fillin' && corrected.some((entry) => entry.kind === 'key' && entry.key === item.answer && [unit.id, unit.group].includes(entry.exercise)));
       const { carried, held } = carriedMeasures(owes, measured, own, either, filed);
+      // (What is printed as the reason of a "yes" the page corrects to "no" is
+      // corrected with it, and no item can carry it: the radius of 9.6's
+      // printed 67(c), "yes, R = …", of a path that is no circle.)
+      const said = /^\s*(yes|no)\b/i.exec(measured)?.[1].toLowerCase();
+      const refused = said !== undefined && own.some((item) => item.type === 'multiplechoice' && /^(?:yes|no)$/i.test(item.chosen) && item.chosen.toLowerCase() !== said
+        && corrected.some((entry) => entry.kind === 'key' && (entry.key === undefined || entry.key === item.chosen) && [unit.id, unit.group].includes(entry.exercise)));
       // (Results of one kind under a question that asks one of it: any of them is it.)
-      const owed = owes.filter((entry) => !carried.has(entry) && !(entry.oneOf !== undefined && owes.some((other) => other.oneOf === entry.oneOf && carried.has(other))));
+      const owed = owes.filter((entry) => !carried.has(entry) && !(refused && entry.kind === 'expression') && !(entry.oneOf !== undefined && owes.some((other) => other.oneOf === entry.oneOf && carried.has(other))));
       const spare = filed.filter((item) => !held.has(item));
       // (A corrected component is one of its vector's, never the whole of it.)
       const mayCarry = (item, entry) => !(entry.kind === 'vector' && componentAsked(askedClosing(item.question)));
@@ -1346,7 +1369,17 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false, cor
           && symbolName(alignmentsApart(item.model)).includes(symbolName(entry.tex)));
       const rest = owed.filter((entry) => !named.includes(entry) && !beside(entry));
       const left = rest.length === 1 && spare.some((item) => mayCarry(item, rest[0])) ? [] : rest;
-      return left.map((entry) => ({ printed: measurePrint(entry), either: either.length > 0 }));
+      // …and one vector to each of several things, "ball 1: …, ball 2: …" (the
+      // Chapter 9 review's 106 and 108): each is carried by the item whose
+      // closing names its thing, whole or one component an item, or by a
+      // self-check that prints it. A page with ball 1's item alone was covered.
+      const unnamed = vectorsOfThings(measured).filter(({ value, vector }) => {
+        const theirs = own.filter((item) => item.type === 'fillin' && replyOfThing(measured, askedClosing(item.question)) === value);
+        const asked = theirs.map((item) => componentAsked(askedClosing(item.question)));
+        const whole = asked.includes(null) || [...vector.components.keys()].every((name) => asked.includes({ i: 'x', j: 'y', k: 'z' }[name]));
+        return !(theirs.length && whole) && !own.some((item) => item.type === 'selfcheck' && [...vector.components.values()].every((numeral) => printedNumerals(texAsText(item.model)).some((other) => sameNumeral(other, numeral))));
+      });
+      return [...left.map((entry) => ({ printed: measurePrint(entry), either: either.length > 0 })), ...unnamed.map(({ name, value }) => ({ printed: `${name}: ${value.replace(/\$/g, '').trim()}`, either: false }))];
     }
     const segment = segmentOf(unit);
     const entries = labelledQuantities(segment);
@@ -1917,7 +1950,14 @@ export function cancelShortfall(xml, markdown, playbook = 'docs/subjects/chemist
  * Judge one mapped page (`markdown`), a section's or a Chapter Review,
  * against its module (`moduleXml`): the rows and failures `checkCoverage` adds for it.
  */
-export function checkCoveragePage(section, markdown, moduleXml, { deviations = DISCLOSED_DEVIATIONS, working = WORKING_VALUES, unshown = DRAWINGS_NOT_SHOWN } = {}) {
+/** The labels, "(a)", that an exercise's own answer prints; null where it letters none. */
+function answeredParts(source, group, ids) {
+  const answer = source.exercises.find((exercise) => exercise.id === group)?.answer;
+  const labels = ids.map((id) => id.slice(group.length + 1, -1));
+  return (answer && letteredAnswer(answer, labels)?.parts.map((part) => `(${part.label})`)) || null;
+}
+
+export function checkCoveragePage(section, markdown, moduleXml, { deviations = DISCLOSED_DEVIATIONS, working = WORKING_VALUES, unshown = DRAWINGS_NOT_SHOWN, listings = LISTED_EXERCISES } = {}) {
   const results = [];
   const failures = [];
   const scope = pageScope(section);
@@ -1934,7 +1974,7 @@ export function checkCoveragePage(section, markdown, moduleXml, { deviations = D
     const printed = parseModuleXml(moduleXml).objectives.length;
     if (printed) failures.push({ page: section.localPath, detail: `${section.sourceSection} ${section.moduleId}: the page says \`source_objectives: none\`, and the module prints ${printed} objectives — give the page its objectives callout` });
   }
-  const listed = LISTED_EXERCISES.filter((entry) => entry.page === section.localPath);
+  const listed = listings.filter((entry) => entry.page === section.localPath);
   const corrected = profile ? deviations.filter((entry) => entry.page === section.localPath) : [];
   const verdicts = coverage(markdown, source, { listed, keyedOnly: KEYED_ONLY_BOOKS.includes(section.book), corrected, working, unshown });
   failures.push(...staleDrawings(section, source, markdown, unshown).map((detail) => ({ page: section.localPath, detail })));
@@ -1965,6 +2005,13 @@ export function checkCoveragePage(section, markdown, moduleXml, { deviations = D
       failures.push({ page: section.localPath, detail: `LISTED_EXERCISES names ${entry.exercise}, which ${section.moduleId} does not print — drop the stale entry` });
     } else if (!mine.some((candidate) => candidate.status === 'listed')) {
       failures.push({ page: section.localPath, detail: `LISTED_EXERCISES names ${entry.exercise}, but the page now renders it itself — drop the stale entry` });
+    }
+    // A keyed-only book omits a part only where the source prints nothing for it.
+    if (profile && entry.kind === 'omitted') {
+      for (const candidate of mine.filter((one) => (entry.parts ?? []).some((label) => one.id === `${entry.exercise}${label}`))) {
+        const answered = answeredParts(source, entry.exercise, mine.map((one) => one.id));
+        if (!answered || answered.includes(candidate.id.slice(entry.exercise.length))) failures.push({ page: section.localPath, detail: `LISTED_EXERCISES omits ${candidate.id}, ${answered ? 'which the source’s own answer letters' : 'of an answer that letters no parts'} — a keyed part is rendered, not omitted` });
+      }
     }
     for (const question of entry.questions || []) {
       if (!items.some((item) => plain(item.question) === plain(question))) {

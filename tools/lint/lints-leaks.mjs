@@ -129,6 +129,7 @@ import { DISPLAY_SIGN_LINTS, DISPLAY_SIGN_LINTS_ON } from './chemistry-display-s
 import { SOURCE_NOTE_LINTS, SOURCE_NOTE_LINTS_ON } from './chemistry-source-note.mjs';
 import { PAGE_LINTS, PAGE_LINTS_ON } from './chemistry-page.mjs';
 import { closingUnitHits } from './physics-closing-unit.mjs';
+import { physicsCh09Hits } from './physics-ch09.mjs';
 import { cutClauseHits, physicsPageFormHits, purposeClauseHits } from './physics-page-form.mjs';
 import { physicsPageKeyHits, plainLongKey } from './physics-page-keys.mjs';
 import { runsOnPhysics } from './physics-rulings.mjs';
@@ -2211,6 +2212,8 @@ export function lintLeaks(src, filename = '') {
   if (physics) for (const hit of closingUnitHits(items)) err(hit.index, hit.message);
   // …and seven forms the Chapter 3 and 4 readings asked for (physics-page-form.mjs).
   if (physics) for (const hit of physicsPageFormHits(text, items, filename)) err(hit.index, hit.message);
+  // …and the readings of Chapter 9: the printed arithmetic, data taken from an appendix, and ten forms (physics-ch09.mjs).
+  if (physics) for (const hit of physicsCh09Hits(text, items)) err(hit.index, hit.message);
   // Every book: a rubric clause is a statement, not cut off, not opened on "which", and not opened on a purpose (physics-page-form.mjs).
   for (const hit of [...cutClauseHits(text), ...purposeClauseHits(text)]) err(hit.index, hit.message);
   // Physics: a hint against every text key of the page, an answerDisplay against the later parts of its exercise (physics-page-keys.mjs).

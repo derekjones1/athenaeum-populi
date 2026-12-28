@@ -1003,7 +1003,7 @@ finished page; an author still lists only the first two kinds.
     around it.
   - **A blank followed by its head noun** ("an ________ property") lists
     the phrase with the noun in `accept`, since a learner may type both
-    words.
+    words (lint, on Physics).
 - **Beyond the floor: one item for a subsection nothing practises.** A
   group already at the floor takes an added item for one reason only: a
   headed subsection of the body that no source item on the page touches.
@@ -1671,7 +1671,8 @@ one line each, "name, formula", in Unicode.) KaTeX's mhchem is built in:
   `answerDisplay` of `$5{,}371\ \text{°F}$`, `1{,}000\ \text{mL}`), whatever
   the source prints; only a year stays bare. The lint passes 1000–2099
   except before a unit, so a number in that band that is not a year is
-  grouped by hand. The grader reads a
+  grouped by hand. A number with a decimal part is grouped too, `6{,}894.8`
+  (lint, on Physics and Chemistry). The grader reads a
   typed `5,371` as 5371.
 - **Rows of an `aligned` display that each hold a fraction are separated
   by `\\[6pt]`** (lint).

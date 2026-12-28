@@ -124,7 +124,7 @@ import { acceptedKeys, checkAnswer } from '../../assets/js/lib/math/check-answer
 import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
 import {
-  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, letterUnits, listedLetters, sortedLetters, timesAsked, differenceSides, differenceStated, multipleStated, placesNamed, rangeEndAsked, ratioStated, saysNone, caseAsked, unitOfAsked, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, answerDrawings, askedMeasures, COMPONENT_LABEL, WHOLE_SIZE_ASK, atMoment, bracketedVector, closingMeasure, equationsSet, exactValues, extremeClause, trigNames, letteredAnswer, listedReplies, listedReply, leadingUnit, printsEveryQuestion, timesNamed, answerDimensions, dimensionOf, prefixOf, printsExpression, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked, withoutClosing,
+  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, letterUnits, listedLetters, sortedLetters, timesAsked, differenceSides, differenceStated, multipleStated, placesNamed, rangeEndAsked, ratioStated, replyOfThing, piecesOfExpression, pieceAsked, saysNone, caseAsked, unitOfAsked, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, answerDrawings, askedMeasures, COMPONENT_LABEL, WHOLE_SIZE_ASK, atMoment, bracketedVector, closingMeasure, equationsSet, exactValues, extremeClause, trigNames, letteredAnswer, listedReplies, listedReply, leadingUnit, printsEveryQuestion, timesNamed, answerDimensions, dimensionOf, prefixOf, printsExpression, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked, withoutClosing,
 } from '../lib/keyed-units.mjs';
 
 /** A page question must share this much of a source problem's vocabulary to
@@ -4019,6 +4019,208 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'solution',
     erratum: 6562,
     reason: 'the answer to Challenge Problem 107(d), which asks what the results say about air resistance, gives only the mileages of a resistance proportional to speed; the model answer keeps the source’s sentence and adds one that answers the question; a Source note on the page says so',
+  },
+  // Physics 1 Chapter 9 (December 28, 2026).
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md',
+    exercise: 'fs-id1167134815718',
+    kind: 'solution',
+    erratum: 6722,
+    reason: 'the answer to Check Your Understanding 9.3 ends with the final velocity, 0.135 m/s to the left, and gives no reply to the question on its sign; the model answer keeps the source’s answer and adds a sentence that does: the momentum of the smaller cart, to the left, is larger in size than the first cart’s, so the sign is negative; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md',
+    exercise: 'fs-id1167131502254',
+    kind: 'solution',
+    erratum: 6723,
+    reason: 'the answer to Check Your Understanding 9.4 finds the change of momentum of a ball that stops, +(1.4 kg·m/s) ĵ, and gives no reply to the question whether that is larger, smaller, or the same as with the bounce; the model answer adds a sentence that compares it with the one in the example: it is half as large; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md',
+    exercise: 'fs-id1167134946131',
+    kind: 'solution',
+    erratum: 6724,
+    reason: 'the answer to Check Your Understanding 9.5 writes the impulse of friction as the change of momentum and does not state the additional condition that the question asks for; the model answer adds two sentences that do: the impulse of friction during the collision is small enough to neglect, or is known, and only then does the initial momentum give the final momentum; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/03-conservation-of-linear-momentum.md',
+    exercise: 'fs-id1167134591651',
+    kind: 'solution',
+    erratum: 6725,
+    reason: 'the answer to Check Your Understanding 9.6 says that the impulse is the change in momentum multiplied by the time required for the change; the impulse is the average force multiplied by that time, and it equals the change in momentum, so the model answer’s first sentence says so; it also reads “the comet” for the misprint “the comment”; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md',
+    exercise: 'fs-id1167134815837',
+    kind: 'solution',
+    erratum: 6726,
+    reason: 'the answer to Check Your Understanding 9.7 says that the first puck misses the second and continues on at 2.5 m/s to the left; in the example the second puck is the one that moves before the collision, and the solution v₁,f = 0, v₂,f = 2.5 m/s leaves it moving, so the model answer exchanges the two; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/04-types-of-collisions.md',
+    exercise: 'fs-id1167131502676',
+    kind: 'solution',
+    erratum: 6727,
+    reason: 'the answer to Check Your Understanding 9.8 says that with zero friction the car will continue to slide indefinitely; in the example the vehicle that slides, and whose skid gives the speed, is the truck, so the model answer says “the truck”; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/05-collisions-in-multiple-dimensions.md',
+    exercise: 'fs-id1167133324899',
+    kind: 'solution',
+    erratum: 6728,
+    reason: 'the answer to Check Your Understanding 9.9 says that with initial velocities not at right angles the physical result would not change; the final velocity depends on the angle between them, and only the conservation of momentum in each direction stays, so the last sentence of the model answer says that; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/05-collisions-in-multiple-dimensions.md',
+    exercise: 'fs-id1167132239513',
+    kind: 'solution',
+    erratum: 6729,
+    reason: 'the answer to Check Your Understanding 9.10 calls the number of moles the number of gas molecules and writes it N, calls the molar mass of air its molecular mass, prints 7.59 × 10¹ mol where (2500 × 6894.8)(0.011)/(8.31 × 300) is 7.61 × 10¹, and calls the 2.2 kg of air about 10 times less than the mass of the tank and safe to neglect, where it is between 6 and 7 times less, about 15 percent; it also gives no reply to the question how the solution method would change; the model answer corrects the five and adds a sentence on the method; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/05-collisions-in-multiple-dimensions.md',
+    exercise: 'fs-id1167132302338',
+    kind: 'solution',
+    erratum: 6730,
+    reason: 'the answer to Conceptual Question 15 gives the angle, 90°, and no example, which the question asks for; the model answer keeps the source’s sentences and adds one, a projectile in flight without air resistance; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md',
+    exercise: 'fs-id1167134947596',
+    kind: 'solution',
+    erratum: 6731,
+    reason: 'the answer to Check Your Understanding 9.11 computes 455 km and then puts the center of mass of the Sun, Earth, Moon system 4.6 km from the center of the Sun; the model answer’s last sentence prints the 455 km of the calculation; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md',
+    exercise: 'fs-id1167133451449',
+    kind: 'solution',
+    erratum: 6732,
+    reason: 'the answer to Check Your Understanding 9.14 says that m is the mass of the rocket plus the initial mass of the fuel, and then writes m = m_R + m_g(t), which is the fuel remaining at the time t, so the model answer says “remaining”; it also adds a sentence on the example’s own use of dm_g/dt for the rate at which the gas is ejected, a positive number, where the two rates are equal in size and opposite in sign; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md',
+    exercise: 'fs-id1167133603524',
+    kind: 'solution',
+    erratum: 6733,
+    reason: 'the answer to Conceptual Question 17 says that the thrust does not depend on the relative speeds of the gases and rocket; the thrust is the speed of the gases relative to the rocket times the rate at which they are ejected, and what it does not depend on is the speed of the rocket, so the model answer’s clause says that; a Source note on the page says so',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md',
+    exercise: 'fs-id1167134780700',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6734,
+    key: 'h-\\frac{m_1gt^{2}}{2(m_1+m_2)}',
+    sourcePrint: 'h/2 − ¼gt²',
+    reason: 'the answer to Problem 65 prints h/2 − ¼gt² for t < T; both particles start at the height h, and particle 1 alone has fallen, by ½gt², so the center of mass is at h − m₁gt²/(2(m₁ + m₂)); the source starts at h/2 and takes equal masses, which the stem does not say, so the fill-in for that interval keys the expression in the two masses',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md',
+    exercise: 'fs-id1167134780700',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6734,
+    key: 'h-\\frac{g\\left(m_1t^{2}+m_2(t-T)^{2}\\right)}{2(m_1+m_2)}',
+    sourcePrint: 'h − ½gt² − ¼gT² + ½gtT',
+    reason: 'the answer to Problem 65 prints h − ½gt² − ¼gT² + ½gtT for t ≥ T, which is the height of the center of mass of two equal masses; the stem names m₁ and m₂ and does not make them equal, and particle 2 has then fallen by ½g(t − T)², so the fill-in for that interval keys h − g(m₁t² + m₂(t − T)²)/(2(m₁ + m₂))',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/06-center-of-mass.md',
+    exercise: 'fs-id1167131507173(c)',
+    kind: 'key',
+    itemType: 'multiplechoice',
+    erratum: 6735,
+    key: 'no',
+    sourcePrint: 'yes',
+    reason: 'the answer to Problem 67(c) prints “yes, with R = (1/(m₁ + m₂))√(16m₁² + 4m₂²)”, which leaves out the cross term; the two particles turn at 2 and 3 rad/s, so the square of the distance from the origin has the term 16m₁m₂ cos(t − π/2) over (m₁ + m₂)² as well, and changes with time: the center of mass does not move in a circle, and the item keys no',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md',
+    exercise: 'fs-id1167132243654(a)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6736,
+    key: '0.421',
+    sourcePrint: '0.413',
+    reason: 'the answer to Problem 77(a) prints 0.413 m/s, which is 10.0 ln(5.00/4.75) − (5.00/5.00)(0.100), with the velocity of the fluid relative to the squid; the item takes that velocity relative to the water, as its stem says, and (0.250(10.0) − 5.00(0.100))/4.75 = 0.421 m/s, so the fill-in keys 0.421',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md',
+    exercise: 'fs-id1167132243654(b)',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6736,
+    key: '0.105',
+    sourcePrint: 'about 0.2 J',
+    reason: 'the answer to Problem 77(b) prints about 0.2 J, the 5.00 N times the final speed times the 0.100 s; the squid starts from rest, and at a constant acceleration it moves ½(0.421)(0.100) = 0.02105 m, so the friction takes 0.105 J and the fill-in keys that',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/07-rocket-propulsion.md',
+    exercise: 'fs-id1167132616660',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6737,
+    key: '4.7',
+    sourcePrint: '4.9 km/s',
+    reason: 'the answer to Problem 81 prints 4.9 km/s, which is 200/ln(1250/1200), with the 50 kg of fuel not in the 1200 kg; the stem gives 1200 kg as the total rocket mass, and 200/ln(1200/1150) = 4.70 × 10³ m/s, so the fill-in keys 4.7',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md',
+    exercise: 'fs-id1167132463268',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6738,
+    key: '\\frac{m^{2}g}{b}\\left(1-e^{-b\\tau/m}\\right)',
+    sourcePrint: '(m²/b)g⃗(e^(−bτ/m) − 1)',
+    reason: 'the answer to Additional Problem 90 integrates mg⃗e^(−bt/m) from 0 to τ and prints (m²/b)g⃗(e^(−bτ/m) − 1), whose sign is wrong: it points up, and the ball gains momentum downward; the integral is (m²/b)g⃗(1 − e^(−bτ/m)), so the fill-in, with downward as the positive direction, keys that size',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md',
+    exercise: 'fs-id1167132273346',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6739,
+    key: '\\langle 0.71,-1.3\\rangle',
+    sourcePrint: '(1.4 m/s) î − (1.7 m/s) ĵ',
+    reason: 'the answer to Additional Problem 108 prints (1.4 î − 1.7 ĵ) m/s for ball 1 and (−2.8 î + 0.012 ĵ) m/s for ball 2; smooth balls exchange the components of their velocities along the line of centers, here (√3/2, ½), which are 1.7053 and −0.0124 m/s, and keep the others, so ball 1 has (0.712 î − 1.259 ĵ) m/s and its fill-in keys that at two significant figures',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md',
+    exercise: 'fs-id1167132273346',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6739,
+    key: '0.088',
+    sourcePrint: '−2.8',
+    reason: 'the answer to Additional Problem 108 prints (1.4 î − 1.7 ĵ) m/s for ball 1 and (−2.8 î + 0.012 ĵ) m/s for ball 2; smooth balls exchange the components of their velocities along the line of centers, here (√3/2, ½), which are 1.7053 and −0.0124 m/s, and keep the others, so ball 2 has the x-component −1.4 + 1.7177(√3/2) = 0.0876 m/s, and its fill-in keys 0.088',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md',
+    exercise: 'fs-id1167132273346',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6739,
+    key: '3.3',
+    sourcePrint: '0.012',
+    reason: 'the answer to Additional Problem 108 prints (1.4 î − 1.7 ĵ) m/s for ball 1 and (−2.8 î + 0.012 ĵ) m/s for ball 2; smooth balls exchange the components of their velocities along the line of centers, here (√3/2, ½), which are 1.7053 and −0.0124 m/s, and keep the others, so ball 2 has the y-component 2.4 + 1.7177(½) = 3.259 m/s, and its fill-in keys 3.3',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md',
+    exercise: 'fs-id1167133717950',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 6740,
+    key: '\\frac{\\pi}{8}',
+    sourcePrint: '1/8',
+    reason: 'the answer to Additional Problem 110 prints θ_cm = 1/8; one of eight equal slices is π/4 rad wide and its center of mass is on the line that halves it, at π/8 rad from an edge, so the fill-in for the angle keys π/8',
+  },
+  {
+    page: 'content/physical-sciences/physics-1/09-linear-momentum-and-collisions/chapter-review.md',
+    exercise: 'fs-id1167132201915',
+    kind: 'solution',
+    erratum: 6741,
+    reason: 'the answer to Challenge Problem 116 prints “combining this equation with the conditions given above give v₁,ᵢ = v₁,ᵢ”; the model answer prints “gives”; a Source note on the page says so',
   },
   // The outside review of the whole book, December 24, 2026.
   {
@@ -8352,16 +8554,25 @@ function variesAs(tex, answer, options) {
  * closing does not tell apart carries `several`: the gate prints both by
  * name on every run.
  */
-export function judgeMeasuredFillin(item, unit, exercise, file = '') {
-  if (DIMENSION_ASK.test(askedClosing(item.question))) return judgeDimension(item, unit, exercise);
+export function judgeMeasuredFillin(item, whole, exercise, file = '') {
+  if (DIMENSION_ASK.test(askedClosing(item.question))) return judgeDimension(item, whole, exercise);
   const closing = askedClosing(item.question);
+  // One value to each of several things ("ball 1: …, ball 2: …"): the closing's thing has its own (`replyOfThing`).
+  const reply = replyOfThing(whole.measured, closing);
+  const unit = reply ? { ...whole, measured: reply } : whole;
   const answers = `source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}`;
   const keys = `fillin keys ${JSON.stringify(item.answer)}`;
   const differs = (detail) => ({ status: 'key-differs', exercise, detail });
   // A ratio the source states of two things, in letters or in words, is the
   // one number a closing that asks that ratio is held to (`ratioStated`).
-  const ratio = keyNumeral(item.answer) ? ratioStated(unit.measured, closing) : null;
+  const ratio = keyNumeral(item.answer) ? ratioStated(unit.measured, closing, unit.stem) : null;
   if (ratio?.reversed) return differs(`${keys} for a ratio the source states the other way round: ${answers} — name the two things in the order the source compares them`);
+  // ("2:5" is exact: the key is its value at the key's own figures.)
+  if (ratio?.numeral.exact) {
+    const held = declaredFigures(item.form);
+    const key = keyNumeral(item.answer);
+    return sameNumeral(ratio.numeral, key) || (held !== null && sameNumeral(roundedTo(ratio.numeral, held), key)) ? { status: 'confirmed', exercise } : differs(`${keys}, and ${answers}`);
+  }
   const lone = (numeral) => ({ kind: 'number', numeral, unit: null, direction: null, label: null, step: false, aside: false, clean: true });
   // …as is the multiple it states of the thing the closing names, …
   const multiple = keyNumeral(item.answer) ? multipleStated(unit.answer, closing) : null;
@@ -8491,7 +8702,9 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
     const multiple = key ? timesAsked(quantities.filter((entry) => !entry.step).at(-1) ?? {}, closing) : null;
     if (multiple) return sameNumeral(multiple, key) ? { status: 'confirmed', exercise } : differs(`${keys}, and ${answers}: ${quantities.at(-1).tex}`);
     // (The colon of "… in terms of the masses m₁ and m₂, and g:", set inside the math, is no part of it: 6.1.)
-    const expressions = quantities.map((entry) => (entry.tex ? { ...entry, tex: trigNames(entry.tex).replace(/\s*:\s*$/, '') } : entry)).filter((entry) => entry.tex && /[A-Za-z\\\d]/.test(entry.tex) && !/(?<![\\A-Za-z{_])[A-Za-z]{3,}/.test(entry.tex));
+    // (An expression given piece by piece is the piece of the interval the closing names: 9.6's printed 65.)
+    const pieced = (entry) => { const piece = entry.tex && pieceAsked(piecesOfExpression(entry.tex) ?? [], closing); return piece ? { ...entry, tex: piece.tex } : entry; };
+    const expressions = quantities.map(pieced).map((entry) => (entry.tex ? { ...entry, tex: trigNames(entry.tex).replace(/\s*:\s*$/, '') } : entry)).filter((entry) => entry.tex && /[A-Za-z\\\d]/.test(entry.tex) && !/(?<![\\A-Za-z{_])[A-Za-z]{3,}/.test(entry.tex));
     if (!expressions.length) return uncompared('it prints no expression the gate can read');
     // A closing that names one symbol holds the item to that symbol's equation.
     // …and so does one that names the quantity whose letter the source heads an equation with ("Enter the tension …", T = …).
@@ -8499,12 +8712,18 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
     const bySymbol = expressions.filter((entry) => namesSymbol(closing, entry.label));
     const named = bySymbol.length || !letter ? bySymbol : expressions.filter((entry) => entry.label === letter);
     // (An exact magnitude is none of the components printed with it: C_z = 7/3 beside C = √(23/3), 2.3.)
-    const whole = !named.length && WHOLE_SIZE_ASK.test(closing) ? expressions.filter((entry) => !COMPONENT_LABEL.test(entry.label ?? '')) : [];
-    const own = named.length ? named : whole.length ? whole : expressions;
+    const sized = !named.length && WHOLE_SIZE_ASK.test(closing) ? expressions.filter((entry) => !COMPONENT_LABEL.test(entry.label ?? '')) : [];
+    // ("Enter the final velocity of the first object" asks v_1,f of "v_1,f = …, v_2,f = …": the Chapter 9 review's 98.)
+    const nth = ['first', 'second', 'third'].indexOf(/\bof the (first|second|third)\b/i.exec(closing)?.[1].toLowerCase()) + 1;
+    const ofNth = !named.length && nth && expressions.length > 1 && expressions.every((entry) => /^[A-Za-z]_\d(?:,\w+)?$/.test(entry.label ?? '')) && new Set(expressions.map((entry) => entry.label.replace(/_\d/, '_'))).size === 1
+      ? expressions.filter((entry) => entry.label.includes(`_${nth}`)) : [];
+    const own = named.length ? named : ofNth.length ? ofNth : sized.length ? sized : expressions;
     const options = { mode: item.mode, ...graderOptionsFor(file) };
     // (The unit printed after a function, "−6t m/s", is the closing's, not a factor: 3.2.)
     // (Unit vectors with functions for coefficients are read as the brackets the key is in: `bracketedVector`.)
-    const read = (tex) => {
+    // (A subscript set whole as words, `v_{\text{1,i}}`, is the page's `v_{1,i}`.)
+    const read = (printed) => {
+      const tex = printed.replace(/_\s*\{\s*\\text\s*\{\s*(\w)\s*,\s*(\w)\s*\}\s*\}/g, '_{$1,$2}');
       const verdict = gradedAlike(tex, item.answer, options);
       const brackets = verdict !== 'equal' && listed?.kind === 'vector' ? bracketedVector(tex, listed.members.length) : null;
       return brackets ? gradedAlike(brackets, item.answer, options) : verdict;
@@ -8685,7 +8904,8 @@ function addedKnowns(model, unit) {
 /** Whether a text prints every word of another, in its order (`foldedPlain`). */
 function everyWordOf(answer, text) {
   // (A differential is one word or two: the source's "d t", the page's "dt", Check Your Understanding 4.2.)
-  const words = (folded) => folded.replace(/(?<= )d ([tvxy])(?= )/g, 'd$1').split(' ').filter(Boolean);
+  // (…and a number closed up to a letter is the source's two words: "2m" its "2 m", Check Your Understanding 9.2.)
+  const words = (folded) => folded.replace(/(?<= )d ([tvxy])(?= )/g, 'd$1').replace(/(\d)(?=\p{L})/gu, '$1 ').split(' ').filter(Boolean);
   // (`texAsText` drops every command: "\\sin(2\\theta)" is the source's "sin ( 2 θ )", 4.3's printed 59(b).)
   const LETTERS = { theta: 'θ', phi: 'φ', omega: 'ω', alpha: 'α', lambda: 'λ', pi: 'π', Delta: 'Δ' };
   const named = String(text).replace(/\\(sin|cos|tan|ln|log)(?![A-Za-z])/g, ' $1 ').replace(/\\(theta|phi|omega|alpha|lambda|pi|Delta)(?![A-Za-z])/g, (match, name) => ` ${LETTERS[name]} `);

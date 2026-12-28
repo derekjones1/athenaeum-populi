@@ -17,8 +17,8 @@ import {
   ce, foldPrimes,
   acceptedKeys, ANSWER_FORM_TOKENS, bracketsAsParentheses, checkAnswer, checkFormAsGraded, describeAnswerForm,
   describeFormFeedback, describeIncorrectFeedback, READING_NEAR_MISS_FEEDBACK, multipleUnitFeedback, READING_UNWORKED_FEEDBACK, readingKeyProblem, NEAR_MISS_FEEDBACK, NEAR_MISS_TABLE_SENTENCE, WRONG_SIGN_FEEDBACK, THOUSAND_FEEDBACK, measuredKeyProblem, parseAnswerForm,
-  preprocess, checkForm, VECTOR_FEEDBACK, UNEVALUATED_DERIVATIVE_FEEDBACK, UNEVALUATED_LIMIT_FEEDBACK, UNEVALUATED_SERIES_FEEDBACK, EXACT_VALUE_FEEDBACK,
-  readKeyboard, describeUnitFeedback, COMPONENT_UNIT_FEEDBACK, subscriptFeedback, PLUS_MINUS_FEEDBACK, RATIO_FEEDBACK, RATIO_FORM_FEEDBACK,
+  preprocess, checkForm, EXACT_COEFFICIENT_FEEDBACK, VECTOR_FEEDBACK, UNEVALUATED_DERIVATIVE_FEEDBACK, UNEVALUATED_LIMIT_FEEDBACK, UNEVALUATED_SERIES_FEEDBACK, EXACT_VALUE_FEEDBACK,
+  readKeyboard, describeUnitFeedback, COMPONENT_UNIT_FEEDBACK, NUMBER_NOT_VECTOR_FEEDBACK, VECTOR_SIGN_FEEDBACK, subscriptFeedback, PLUS_MINUS_FEEDBACK, RATIO_FEEDBACK, RATIO_FORM_FEEDBACK,
 } from './check-answer.mjs';
 
 const ANSWER = 'x^2 + 5x + 6';
@@ -6753,9 +6753,9 @@ test('a capital letter that is a variable multiplies the bracket after it', asyn
   const rows = [...'PQTKLAR'].flatMap(logistic).concat([
     [R`cL(1-e^{-rt/L})+Ie^{-rt/L}`, R`cL+(I-cL)e^{-rt/L}`, 'correct'], [R`cL+(I-cL)e^{-rt/L}`, R`cL+(I-cL)e^{-rt/L}`, 'correct'],
     [R`cL(1-e^{-rt/L})+Ie^{rt/L}`, R`cL+(I-cL)e^{-rt/L}`, 'incorrect'], [R`cL+(I-cL)e^{-rt/L}`, R`cL(1-e^{-rt/L})+Ie^{-rt/L}`, 'correct'],
-    // as before: a label, a letter that is only ever applied, a primed application, a lowercase letter
+    // a label, a letter that is only ever applied (before a sum it is a variable, as Physics 1 §9.6 ruled), a primed application, a lowercase letter
     [R`P(t)=P_0e^{kt}`, R`P_0e^{kt}`, 'correct'], [R`F(x)=x^2+C`, R`x^2+C`, 'correct'], [R`A(t)=500e^{0.05t}`, R`500e^{0.05t}`, 'correct'],
-    [R`P(1+r)^{t}`, R`P(1+r)^{t}`, 'correct'], [R`P\cdot(1+r)^{t}`, R`P(1+r)^{t}`, 'incorrect'], [R`R(x)-C(x)`, R`R(x)-C(x)`, 'correct'],
+    [R`P(1+r)^{t}`, R`P(1+r)^{t}`, 'correct'], [R`P\cdot(1+r)^{t}`, R`P(1+r)^{t}`, 'correct'], [R`R(x)-C(x)`, R`R(x)-C(x)`, 'correct'],
     [R`F'(x)G(x)+F(x)G'(x)`, R`F'(x)G(x)+F(x)G'(x)`, 'correct'], [R`0.04y(1-\frac{y}{750})`, R`0.04y\cdot(1-\frac{y}{750})`, 'correct'],
     // N is the engine's own function: its readings are untouched
     [R`0.04N(1-\frac{N}{750})`, R`0.04N\cdot(1-\frac{N}{750})`, 'incorrect'],
@@ -9693,4 +9693,188 @@ test('a subscripted letter typed without its subscript is form, with how to type
   for (const typed of ['c1e^{5x}', 'c1e^{5x}+c2e^{5x}', 'c1e^{5x}+c3e^{-2x}']) {
     assert.doesNotMatch(line(typed, twoConstants, { form: 'general-solution' }), /underscore/, typed);
   }
+});
+
+test('a subscript in two parts, v_{1,i}, is one name however it is written; left off or cut short it is form (Physics 1 Chapter 9 Review, Problem 98)', () => {
+  const FIRST = R`\frac{m_1-m_2}{m_1+m_2}v_{1,i}`;
+  const SECOND = R`\frac{2m_1}{m_1+m_2}v_{1,i}`;
+  const question = R`Enter the final velocity of the second object in terms of $m_1$, $m_2$, and $v_{1,\text{i}}$.`;
+  const verdict = (typed, key, options = { question }) => checkAnswer(typed, key, options);
+  for (const name of ['v_{1,i}', R`v_{1,\text{i}}`, 'v_{1i}', R`v_{1\text{i}}`]) {
+    for (const key of [SECOND, SECOND.replace('v_{1,i}', R`v_{1,\text{i}}`), SECOND.replace('v_{1,i}', 'v_{1i}')]) {
+      assert.equal(verdict(R`\frac{2m_1${name}}{m_1+m_2}`, key), 'correct', `${name} against ${key}`);
+      assert.equal(verdict(R`\frac{m_1${name}}{m_1+m_2}`, key), 'incorrect', `${name}, the 2 dropped`);
+      assert.equal(verdict(R`\frac{2m_2${name}}{m_1+m_2}`, key), 'incorrect', `${name}, the masses exchanged`);
+    }
+    assert.equal(verdict(R`\frac{(m_1-m_2)${name}}{m_1+m_2}`, FIRST), 'correct', name);
+    assert.equal(verdict(R`\frac{m_2-m_1}{m_1+m_2}${name}`, FIRST), 'incorrect', name);
+  }
+  for (const other of ['v_{2,i}', 'v_{1,f}', 'v_i', 'v']) assert.equal(verdict(R`\frac{2m_1${other}}{m_1+m_2}`, SECOND), 'incorrect', other);
+  // Cut short, left off, or left early: right, and told how to type it. Wrong: told nothing.
+  const TYPE_IT = 'v with the whole subscript 1,i: type an underscore (_) after the letter, then all of its subscript, then press the right-arrow key to leave the subscript.';
+  for (const cut of ['v_1', 'v_{1}', 'v1', 'v1,i', 'v_1i']) {
+    const typed = R`\frac{2m_1${cut}}{m_1+m_2}`;
+    assert.equal(verdict(typed, SECOND), 'form', cut);
+    assert.equal(describeFormFeedback(typed, '', SECOND, { question }), `That answer is right — now write ${TYPE_IT}`, cut);
+    assert.equal(verdict(R`\frac{2m_2${cut}}{m_1+m_2}`, SECOND), 'incorrect', cut);
+  }
+  assert.equal(describeFormFeedback(R`\frac{2m1v1,i}{m1+m2}`, '', SECOND, { question }), `That answer is right — now write m₁ and m₂ with their subscripts, and ${TYPE_IT}`);
+  // `v_1` where the question gives it another meaning, and `v_0` for the component `v_{0x}`, are other quantities.
+  assert.equal(verdict(R`\frac{2m_1v_1}{m_1+m_2}`, SECOND, { question: `${question} Its final speed is $v_1$.` }), 'incorrect');
+  assert.equal(verdict('v_0t', 'v_{0x}t', {}), 'incorrect');
+  assert.equal(verdict('v_{0,x}t', 'v_{0x}t', {}), 'correct');
+  // A list of two such names is a list still, and a word is no split name.
+  assert.equal(verdict('v_{1i},v_{2i}', 'v_{1,i},v_{2,i}', {}), 'correct');
+  assert.equal(verdict('v_{2,i},v_{1,i}', 'v_{1,i},v_{2,i}', {}), 'incorrect');
+  assert.equal(verdict('x_{max}', 'x_{min}', {}), 'incorrect');
+});
+
+test('a capital letter the key writes only before a bracket that holds a sum is a variable, not a function (Physics 1 Section 9.6, Problem 69)', () => {
+  const KEYS = [R`\frac{3L(\rho_0+\rho_1)}{4(\rho_1+2\rho_0)}`, R`\frac{3}{4}L\left(\frac{\rho_1+\rho_0}{\rho_1+2\rho_0}\right)`, R`\frac{3}{4}L\frac{\rho_1+\rho_0}{\rho_1+2\rho_0}`];
+  for (const key of KEYS) {
+    for (const right of [...KEYS, R`\frac{3L}{4}\cdot\frac{\rho_0+\rho_1}{\rho_1+2\rho_0}`, R`\frac{3(\rho_0+\rho_1)}{4(\rho_1+2\rho_0)}L`, R`\frac{3\rho_0L+3\rho_1L}{4\rho_1+8\rho_0}`]) {
+      assert.equal(checkAnswer(right, key, {}), 'correct', `${right} against ${key}`);
+    }
+    for (const wrong of [R`\frac{3L(\rho_0+\rho_1)}{4(\rho_0+2\rho_1)}`, R`\frac{L}{2}`, R`\frac{3L}{4}`]) assert.equal(checkAnswer(wrong, key, {}), 'incorrect', `${wrong} against ${key}`);
+  }
+  assert.equal(checkAnswer(R`L\frac{a+b}{b+2a}`, R`\frac{L(a+b)}{b+2a}`, {}), 'correct');
+  assert.equal(checkAnswer(R`L\frac{a+b}{a+2b}`, R`\frac{L(a+b)}{b+2a}`, {}), 'incorrect');
+  // A letter the question applies is a function, and so is one the key applies to one letter.
+  const question = 'Let $F(x)$ be an antiderivative of $f(x)$. Write the integral in terms of $F$.';
+  assert.equal(checkAnswer(R`F(x+\frac{1}{2})`, R`\frac{1}{2}F(2x+1)`, { question }), 'incorrect');
+  assert.equal(checkAnswer(R`\frac{1}{2}F(1+2x)`, R`\frac{1}{2}F(2x+1)`, { question }), 'correct');
+  assert.equal(checkAnswer('F(b-a)', 'F(b)-F(a)', {}), 'incorrect');
+});
+
+test('a percent for a ratio asked as a single number, a number with its unit for a vector, and a question’s own data left unmultiplied are form (Physics 1 Chapter 9)', () => {
+  const measured = 'sig-figs:2 last-digit:0';
+  const verdict = (typed, key, form, question) => {
+    const given = checkAnswer(typed, key, { form, question });
+    return given === 'form' ? describeFormFeedback(typed, form, key, { question }) : given;
+  };
+  // Section 9.3, Problem 39.
+  const fish = 'A 4.5 kg puffer fish expands by 40% of its mass by taking in water. Enter the ratio of the speed of the puffer fish to the speed of the expelled water as a single number.';
+  for (const typed of [R`40\%`, R`40.0\%`]) assert.equal(verdict(typed, '0.40', measured, fish), 'That value is right — now write it as a decimal.', typed);
+  for (const typed of [R`67\%`, R`4.0\%`, R`0.40\%`, '40', '0.67']) assert.equal(verdict(typed, '0.40', measured, fish), 'incorrect', typed);
+  assert.equal(checkAnswer(R`0.40\%`, '0.40', { form: measured, question: 'Enter the mass, in kilograms.' }), 'unit', 'any other closing');
+  // Section 9.2, Problem 31, the force and the momentum.
+  const stem = R`What is the momentum of a 5.0-kg particle moving with a velocity $\vec{\mathbf{v}}(t) = (2.0\hat{\mathbf{i}} + 4.0t\hat{\mathbf{j}})$ m/s?`;
+  const force = `${stem} Enter the net force as a vector, in newtons.`;
+  const FORCE = R`\langle 0,20\rangle`;
+  for (const typed of ['20 N', '20', '20.0 N', R`20\ \text{N}`, '19 N']) assert.match(verdict(typed, FORCE, measured, force), /^That is a number, and the answer is a vector/, typed);
+  for (const typed of ['20i', '19j', '20i N', '0 N']) assert.equal(verdict(typed, FORCE, measured, force), 'incorrect', typed);
+  assert.equal(verdict('20j', FORCE, measured, force), 'correct');
+  assert.equal(verdict('(20 N)j', FORCE, measured, force), 'unit');
+  const momentum = `${stem} Enter the momentum as a vector, in kg·m/s, with its components as expressions in $t$, with $t$ in seconds.`;
+  const MOMENTUM = R`\langle 10,20t\rangle`;
+  for (const typed of ['5.0(2.0i+4.0tj)', '5(2i+4tj)', R`5.0\langle 2.0,4.0t\rangle`]) {
+    assert.equal(verdict(typed, MOMENTUM, '', momentum), 'That vector is right — now finish it: work the number outside it into each component.', typed);
+  }
+  assert.equal(checkAnswer('5.0(2.0i+4.0tj)', MOMENTUM, {}), 'form', 'with no question to read');
+  assert.equal(checkAnswer('(2.0i+4.0tj)5.0', MOMENTUM, { question: momentum }), 'form', 'the number behind');
+  assert.equal(checkAnswer(R`5\text{ N}`, R`\langle3,-4\rangle`, { form: 'decimal' }), 'incorrect', 'where no figures are counted, as before');
+  for (const typed of ['10i+20tj', '20tj+10i', '10.0i+20.0tj', MOMENTUM, '10(i+2tj)', '2(5i+10tj)', '-(-10i-20tj)']) assert.equal(verdict(typed, MOMENTUM, '', momentum), 'correct', typed);
+  for (const typed of ['5.0(2.0i+4.0j)', '5.0(2.0i-4.0tj)', '2.0i+4.0tj', '5t']) assert.equal(verdict(typed, MOMENTUM, '', momentum), 'incorrect', typed);
+  assert.equal(verdict(R`5\langle 2x,3y\rangle`, R`\langle 10x,15y\rangle`, '', 'Find the gradient of $f(x,y)=5x^2+7.5y^2$. Enter the gradient as a vector.'), 'correct');
+});
+
+test('a point in letters typed with unit vectors, its coordinates miscounted or rounded, and a function put in for its letter (Physics 1 Section 9.6)', () => {
+  const said = (typed, key, question) => {
+    const given = checkAnswer(typed, key, { question, variables: 'real' });
+    if (given === 'form') return describeFormFeedback(typed, undefined, key, { question, variables: 'real' });
+    return given === 'incorrect' ? describeIncorrectFeedback(typed, undefined, key, { question }) || given : given;
+  };
+  const UNIT_VECTORS = 'Those coordinates are right — now write it as a point, in parentheses. Unit vectors name a vector.';
+  const plane = R`Enter the center of mass as a point $(x_\text{CM}, y_\text{CM})$, in terms of $a$ and $b$, with exact coefficients.`;
+  const space = R`Enter the center of mass as a point $(x_\text{CM}, y_\text{CM}, z_\text{CM})$, in terms of $R$, with exact coefficients.`;
+  const height = R`Enter the center of mass as a point $(x_\text{CM}, y_\text{CM}, z_\text{CM})$, in terms of $h$.`;
+  // Problems 71, 73 and 75.
+  const RECTANGLE = R`\left(\frac{2a}{3},\frac{2b}{3}\right)`;
+  const CONE = R`\left(0,0,\frac{h}{4}\right)`;
+  const PLATE = R`\left(0,\frac{4R}{3\pi},0\right)`;
+  for (const [typed, key, question] of [
+    [R`\frac{2a}{3}i+\frac{2b}{3}j`, RECTANGLE, plane], [R`\frac{2b}{3}\hat{j}+\frac{2a}{3}\hat{i}`, RECTANGLE, plane], [R`\frac{2}{3}(ai+bj)`, RECTANGLE, plane],
+    [R`\frac{h}{4}k`, CONE, height], [R`\frac{4R}{3\pi}\hat{j}`, PLATE, space], [R`\frac{4R}{3\pi}j`, PLATE, space], ['3i-4j', '(3,-4)', undefined],
+  ]) assert.equal(said(typed, key, question), UNIT_VECTORS, `${typed} against ${key}`);
+  // Exchanged, one missing, a wrong sign, or one too many.
+  for (const [typed, key, question] of [
+    [R`\frac{2b}{3}i+\frac{2a}{3}j`, RECTANGLE, plane], [R`\frac{2a}{3}i`, RECTANGLE, plane], [R`\frac{2b}{3}j`, RECTANGLE, plane], [R`\frac{2a}{3}i-\frac{2b}{3}j`, RECTANGLE, plane],
+    [R`\frac{2a}{3}i+\frac{2b}{3}j+k`, RECTANGLE, plane], [R`\frac{h}{4}j`, CONE, height], [R`\frac{h}{3}k`, CONE, height], [R`\frac{h}{4}`, CONE, height],
+    [R`\frac{4R}{3\pi}k`, PLATE, space], [R`\frac{2R}{\pi}j`, PLATE, space], ['0.424Rj', PLATE, space],
+    // `i` is the imaginary unit where no point is asked, and an interval is no point.
+    ['3i', '(3,0)', undefined], ['2+3i', '(2,3)', 'Enter the point as an ordered pair.'], ['3i+4j', '(3,4)', 'Enter the solution as an interval.'], ['2i+3j', '(1,2),(2,3)', 'Enter the points.'],
+  ]) assert.equal(said(typed, key, question), 'incorrect', `${typed} against ${key}`);
+  for (const typed of [R`(\frac{2a}{3},\frac{2b}{3})`, '(2a/3,2b/3)', R`x=\frac{2a}{3},y=\frac{2b}{3}`]) assert.equal(said(typed, RECTANGLE, plane), 'correct', typed);
+  assert.equal(said('(0,0,0.25h)', CONE, height), 'correct');
+  // The count of the coordinates, and a rounded coefficient: `incorrect`, each with its sentence.
+  const graded = (typed, key, question) => [checkAnswer(typed, key, { question }), said(typed, key, question)];
+  assert.deepEqual(graded(R`(\frac{2a}{3},\frac{2b}{3},0)`, RECTANGLE, plane), ['incorrect', 'The answer is a point with two coordinates, and yours has three.']);
+  assert.deepEqual(graded(R`(0,\frac{4R}{3\pi})`, PLATE, space), ['incorrect', 'The answer is a point with three coordinates, and yours has two.']);
+  for (const [typed, key, question] of [['(0.667a,0.667b)', RECTANGLE, plane], ['(0.67a,\\frac{2b}{3})', RECTANGLE, plane], ['(0,0.424R,0)', PLATE, space]]) {
+    assert.deepEqual(graded(typed, key, question), ['incorrect', EXACT_COEFFICIENT_FEEDBACK], typed);
+  }
+  for (const [typed, key, question] of [['(0.6a,0.6b)', RECTANGLE, plane], ['(0.667b,0.667a)', RECTANGLE, plane], ['(0,0.43R,0)', PLATE, space], ['(0.667a,0.667b)', RECTANGLE, plane.replace(', with exact coefficients', '')], ['(1,2,3)', '(1,2)', 'Enter the solution as an interval.']]) {
+    assert.equal(said(typed, key, question), 'incorrect', typed);
+  }
+  // Problem 67(b).
+  const circles = R`The coordinates are given as follows: $x_1(t) = 4\cos(2t)$, $y_1(t) = 4\sin(2t)$, $x_2(t) = 2\cos\left(3t - \frac{\pi}{2}\right)$, $y_2(t) = 2\sin\left(3t - \frac{\pi}{2}\right)$.`;
+  const closing = R` Enter the $x$-coordinate of the center of mass in terms of $m_1$, $m_2$, $x_1$, and $x_2$.`;
+  const LETTERS = R`\frac{m_1x_1+m_2x_2}{m_1+m_2}`;
+  const put = R`\frac{4m_1\cos(2t)+2m_2\sin(3t)}{m_1+m_2}`;
+  assert.equal(said(put, LETTERS, circles + closing), 'That answer is right — now write it with x₁ and x₂ in place of their expressions.');
+  assert.equal(said(R`\frac{4m_1\cos(2t)+m_2x_2}{m_1+m_2}`, LETTERS, circles + closing), 'That answer is right — now write it with x₁ in place of its expression.');
+  for (const typed of [R`\frac{4m_1\cos(2t)+2m_2\cos(3t)}{m_1+m_2}`, R`\frac{4m_1\sin(2t)-2m_2\cos(3t)}{m_1+m_2}`, R`\frac{m_1y_1+m_2y_2}{m_1+m_2}`, R`\frac{m_1x_1}{m_1+m_2}`]) assert.equal(said(typed, LETTERS, circles + closing), 'incorrect', typed);
+  assert.equal(said(LETTERS, LETTERS, circles + closing), 'correct');
+  assert.equal(said(put, LETTERS, circles), 'incorrect', 'a closing that names no letters');
+});
+
+test('a Greek letter typed right after a Latin one is that letter where the key has both (Physics 1, Chapter 9 Review, 90)', () => {
+  const key = R`\frac{m^{2}g}{b}\left(1-e^{-b\tau/m}\right)`;
+  const typed = (exponent) => R`\frac{m^2g}{b}\left(1-e^{-\frac{${exponent}}{m}}\right)`;
+  for (const exponent of ['btau', R`b\tau`, R`\tau b`, 'taub']) assert.equal(checkAnswer(typed(exponent), key), 'correct', exponent);
+  for (const exponent of ['ctau', 'brho', 'mtau', 'b', 'bt']) assert.equal(checkAnswer(typed(exponent), key), 'incorrect', exponent);
+  for (const [response, other] of [[R`\frac{ArhoH^2}{2}`, R`\frac{A\rho H^2}{2}`], ['aomega^{2}', R`a\omega^{2}`]]) assert.equal(checkAnswer(response, other), 'correct', response);
+  // What stays as typed: a key without the letter, a word, a command, a subscript, a letter the key has not.
+  for (const [response, other] of [['btau', 'btau'], [R`\text{btau}`, R`b\tau`], [R`v_{btau}`, R`vb\tau`], ['ctau', R`b\tau`], [R`b\beta`, R`b\beta+\eta`]]) assert.equal(readKeyboard(response, other), response, response);
+});
+
+test('a vector a rounding or a sign away from its key is told so, and no component is named (Physics 1, Chapter 9 Review)', () => {
+  const form = 'sig-figs:2 last-digit:0';
+  const key = R`\langle 0.71,-1.3\rangle`;
+  const said = (typed, against = key, spec = form) => {
+    assert.equal(checkAnswer(typed, against, { form: spec }), 'incorrect', typed);
+    return describeIncorrectFeedback(typed, spec, against);
+  };
+  for (const typed of ['0.70i-1.3j', '0.72i-1.3j', '0.71i-1.2j', '0.70i-1.2j', '<0.70,-1.3>', R`0.70\hat{i}-1.3\hat{j}\text{ m/s}`, R`\frac{(0.70i-1.3j)m}{s}`]) assert.equal(said(typed), NEAR_MISS_FEEDBACK, typed);
+  for (const [typed, against] of [['-2200i', R`\langle -2.1\times10^{3},0\rangle`], ['-0.00092i', R`\langle -0.00093,0\rangle`], ['-7.1i', R`\langle -7.2,0\rangle`]]) assert.equal(said(typed, against), NEAR_MISS_FEEDBACK, typed);
+  for (const typed of ['0.71i+1.3j', '-0.71i+1.3j', '<-0.71,-1.3>']) assert.equal(said(typed), VECTOR_SIGN_FEEDBACK, typed);
+  assert.equal(said('7.2i', R`\langle -7.2,0\rangle`), VECTOR_SIGN_FEEDBACK);
+  // Two kinds of slip, a far component, the components exchanged, one left out, a third one: nothing.
+  for (const typed of ['0.70i+1.3j', '0.71i-2.3j', '-1.3i+0.71j', '0.71i', '0.71i-1.3j+2k', '1.4i-1.7j', '2(0.35i-0.60j)']) assert.equal(said(typed), '', typed);
+  assert.equal(said('7.2i+1j', R`\langle -7.2,0\rangle`), '');
+  // A key that counts no figures has no near miss.
+  for (const typed of ['3i+4j', '3.1i-4j']) assert.equal(said(typed, R`\langle 3,-4\rangle`, ''), '', typed);
+  // One number keeps its own two sentences.
+  assert.equal(describeIncorrectFeedback('0.72', form, '0.71'), NEAR_MISS_FEEDBACK);
+  assert.equal(describeIncorrectFeedback('-0.71', form, '0.71'), WRONG_SIGN_FEEDBACK);
+  assert.doesNotMatch(VECTOR_SIGN_FEEDBACK, /\b[xyzijk]\b|first|second/);
+});
+
+test('an unrounded vector is `form` with its unit after it, as the field stacks the unit too (Physics 1, Chapter 9 Review, 86)', () => {
+  const item = { form: 'sig-figs:2 last-digit:0', accept: R`\langle 1.0\times10^{3},0\rangle`, question: 'Enter the momentum as a vector, in kg·m/s.' };
+  const key = R`\langle 1.1\times10^{3},0\rangle`;
+  const dressed = (n) => [`(${n}i) kg m/s`, `${n}i kg m/s`, R`\left(${n}i\right)kg\frac{m}{s}`, R`\frac{\left(${n}i\right)kgm}{s}`, R`\frac{${n}ikgm}{s}`, R`<${n},0>kg\frac{m}{s}`];
+  for (const [n, verdict] of [[1050, 'form'], [1100, 'unit'], [2000, 'incorrect'], [-1050, 'incorrect']]) for (const typed of dressed(n)) assert.equal(checkAnswer(typed, key, item), verdict, typed);
+  assert.equal(checkAnswer('1050i', key, item), 'form');
+  assert.equal(checkAnswer('-24231iN', R`\langle -2.4\times10^{4},0\rangle`, { form: item.form }), 'form');
+});
+
+test('a vector typed for a magnitude is told the answer is a number (Physics 1, Chapter 9 Review, 88)', () => {
+  const item = { form: 'sig-figs:2 last-digit:0', question: 'What average force is exerted on it? Enter the magnitude of the average force in newtons.' };
+  for (const typed of ['4500i', '4500j', R`4.5\times10^3i`, '4500i N']) {
+    assert.equal(checkAnswer(typed, '4500', item), 'unit', typed);
+    assert.equal(describeUnitFeedback(typed, '4500', item), NUMBER_NOT_VECTOR_FEEDBACK, typed);
+  }
+  for (const typed of ['4500N', '4500 kg', '4500kN', '4500k', '4500']) assert.equal(describeUnitFeedback(typed, '4500', item), '', typed);
+  assert.equal(describeUnitFeedback('12i', '12', { question: 'Enter the $x$-component of the velocity in m/s.' }), COMPONENT_UNIT_FEEDBACK);
 });

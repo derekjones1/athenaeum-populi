@@ -283,11 +283,11 @@ test('formatTriesCoverage reports n/a rather than 0/0 for a book with no note.tr
   assert.equal(formatTriesCoverage(3, 5), '3/5');
 });
 
-test('committed provenance maps all 1065 local sections exactly once', () => {
+test('committed provenance maps all 1072 local sections exactly once', () => {
   const result = verifyCommittedSourceMap(repositoryRoot);
   assert.deepEqual(result.errors, []);
-  assert.equal(result.expectedCount, 1065);
-  assert.equal(result.actualCount, 1065);
+  assert.equal(result.expectedCount, 1072);
+  assert.equal(result.actualCount, 1072);
   const counts = Object.groupBy(result.map.sections, (entry) => entry.book);
   assert.equal(counts.prealgebra.length, 60);
   assert.equal(counts['elementary-algebra'].length, 71);
@@ -419,10 +419,10 @@ test('Calculus Volume 3 is pinned: its first chapter is Volume 2\'s last, mapped
   }
 });
 
-test('Physics 1 is pinned and in progress: two units, seventeen chapters, Chapters 1 to 8\'s forty-two sections mapped', () => {
+test('Physics 1 is pinned and in progress: two units, seventeen chapters, Chapters 1 to 9\'s forty-nine sections mapped', () => {
   // University Physics Volume 1, pinned December 23, 2026. The counts are the
-  // pinned collection's; `localChapters` counts the eight chapter landings and
-  // `mappedSections` the forty-two sections of Chapters 1 to 8.
+  // pinned collection's; `localChapters` counts the nine chapter landings and
+  // `mappedSections` the forty-nine sections of Chapters 1 to 9.
   const lock = loadSourceLock(repositoryRoot);
   assert.equal(lock.books.get('physics-1').authoringStatus, 'in-progress');
   const result = verifyCommittedSourceMap(repositoryRoot);
@@ -433,8 +433,8 @@ test('Physics 1 is pinned and in progress: two units, seventeen chapters, Chapte
   assert.equal(book.authoringStatus, 'in-progress');
   assert.equal(book.upstreamChapters, 17);
   assert.equal(book.upstreamSections, 99);
-  assert.equal(book.localChapters, 8);
-  assert.equal(book.mappedSections, 42);
+  assert.equal(book.localChapters, 9);
+  assert.equal(book.mappedSections, 49);
   assert.equal(book.mappedAppendices, 7, 'the seven appendices are mapped, all or none');
   assert.equal(book.upstreamAppendices, 7);
   assert.deepEqual(result.map.sections.filter((entry) => entry.book === 'physics-1').map((entry) => entry.sourceTitle),
@@ -467,7 +467,9 @@ test('Physics 1 is pinned and in progress: two units, seventeen chapters, Chapte
       'Conservative and Non-Conservative Forces',
       'Conservation of Energy',
       'Potential Energy Diagrams and Stability',
-      'Sources of Energy']);
+      'Sources of Energy',
+      'Linear Momentum', 'Impulse and Collisions', 'Conservation of Linear Momentum', 'Types of Collisions',
+      'Collisions in Multiple Dimensions', 'Center of Mass', 'Rocket Propulsion']);
   assert.deepEqual(book.units.map((unit) => unit.title), ['Mechanics', 'Waves and Acoustics']);
 });
 
