@@ -9681,6 +9681,16 @@ test('a subscripted letter typed without its subscript is form, with how to type
   assert.equal(line('v0.5', '0.5v_0'), 'incorrect', 'a decimal is no subscript');
   // The base of a logarithm is no subscript of a name.
   assert.equal(checkAnswer(R`\log2(x)`, R`\log_2(x)`, {}), 'incorrect');
-  // A general solution's constants keep the sentences of ruling 307.
-  assert.doesNotMatch(line('c1e^{5x}+c2e^{-2x}', 'c_{1}e^{5x}+c_{2}e^{-2x}', { form: 'general-solution' }), /underscore/);
+  // A general solution whose two constants are typed without their subscripts
+  // is told the same sentence, not that it "has one" constant; any other
+  // fault keeps the sentences of ruling 307.
+  const twoConstants = 'c_{1}e^{5x}+c_{2}e^{-2x}';
+  for (const typed of ['c1e^{5x}+c2e^{-2x}', 'y=c2e^{-2x}+c1e^{5x}']) {
+    assert.equal(line(typed, twoConstants, { form: 'general-solution' }), subscriptFeedback(['c_1', 'c_2']), typed);
+    assert.equal(checkAnswer(typed, twoConstants, { form: 'general-solution' }), 'form', typed);
+  }
+  assert.match(subscriptFeedback(['c_1', 'c_2']), /write c₁ and c₂ with their subscripts/);
+  for (const typed of ['c1e^{5x}', 'c1e^{5x}+c2e^{5x}', 'c1e^{5x}+c3e^{-2x}']) {
+    assert.doesNotMatch(line(typed, twoConstants, { form: 'general-solution' }), /underscore/, typed);
+  }
 });

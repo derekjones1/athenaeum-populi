@@ -12927,7 +12927,14 @@ function solutionVerdict(studentRaw, answerRaw, options = {}) {
   const graded = solutionBody(written);
   if (graded === null) return { verdict: 'incorrect' };
   if (INTEGRAL_RE.test(graded)) return { verdict: 'form', reason: 'integral' };
-  if (key.constants.length === 2) return twoConstantVerdict(graded, key);
+  if (key.constants.length === 2) {
+    const read = twoConstantVerdict(graded, key);
+    if (read.verdict === 'correct') return read;
+    // `c1e^{3x}+c2xe^{3x}`: both constants are there, typed without their
+    // subscripts, and "this answer has one" was untrue of it.
+    const lowered = numeralsLowered(graded, answerRaw);
+    return lowered && twoConstantVerdict(lowered.text, key).verdict === 'correct' ? { verdict: 'form', reason: 'subscripts', subscripts: lowered.names } : read;
+  }
   let responseExpr;
   try { responseExpr = parseLatex(readFunctionNotation(graded)); } catch { return { verdict: 'invalid' }; }
   if (!responseExpr.isValid) return { verdict: 'invalid' };
@@ -12964,6 +12971,7 @@ export function twoConstantFeedback(reason, names) {
   return '';
 }
 function solutionFeedback(solution) {
+  if (solution.reason === 'subscripts') return subscriptFeedback(solution.subscripts);
   if (solution.names) return twoConstantFeedback(solution.reason, solution.names);
   if (solution.reason === 'missing') return SOLUTION_MISSING_FEEDBACK;
   if (solution.reason === 'other') return SOLUTION_OTHER_FEEDBACK;
@@ -14705,7 +14713,7 @@ function numeralsLowered(studentRaw, answerRaw, accept) {
   });
   return names.size ? { text, names: [...names].sort() } : null;
 }
-/** The names whose subscript is all that is wrong with a response, or null. A general solution's constants have their own sentences. */
+/** The names whose subscript is all that is wrong with a response, or null. A general solution reads its own constants (solutionVerdict) and gives the same sentence. */
 function subscriptsLeftOff(studentRaw, answerRaw, options = {}) {
   if (GENERAL_SOLUTION_FORM.test(String(options.form ?? ''))) return null;
   const lowered = numeralsLowered(studentRaw, answerRaw, options.accept);

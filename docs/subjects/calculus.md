@@ -3735,7 +3735,9 @@ author writes nothing for it.
        ($c_1\cosh 11x+c_2\sinh 11x$ for 19), a rescaled pair, the
        amplitude–phase writing ($c_1\cos(9x-c_2)$ for 21), a typed `y=`; no
        `accept` is needed for a second basis. `form`: other names ($A,$
-       $B$), `c1` typed without the underscore, one constant or none, a
+       $B$), `c1` typed without the underscore (both constants so typed
+       in an answer otherwise right is told how to type the subscripts, the
+       sentence of every other key, December 28, 2026), one constant or none, a
        proper part ($(c_1+c_2)e^{5x}$), a third constant on a member of the
        family ($c_1+c_2x+c_3$ for 23), and one $x$ left in an answer in
        $t.$ `incorrect`: a wrong family, a third constant on anything else,

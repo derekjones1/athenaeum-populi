@@ -1318,7 +1318,7 @@ chapters, so each count is a floor. What a later run needs from it:
 
 ## Open, for Derek
 
-Nine questions are open; the pages and the grader carry the recommended form
+Eight questions are open; the pages and the grader carry the recommended form
 until Derek decides.
 
 - **Knowledge Check 2 asks Section 8.1's spring example, part (a), though a
@@ -1329,15 +1329,6 @@ until Derek decides.
   by rounding 22.83, so neither answer is read off the other; the sweep read
   it and agreed. **Recommended: keep it**, and read the rule as barring a
   number that a learner could carry from one item to the other.
-- **An answer typed without its subscripts is now told how to type them**
-  (`m2g/(m1+m2)` for a key in $m_1$ and $m_2$), where it was marked wrong with
-  no reason. The verdict is `form`, never `correct`, and it moved on 20
-  fill-ins of five books: Physics 1, Calculus Volumes 1 and 3, Precalculus,
-  and Intermediate Algebra. A general solution typed `c1e^{3x}+c2xe^{3x}`
-  already had a `form` verdict, with a sentence that is untrue of it ("this
-  answer has one" constant). **Recommended: keep the new verdict, and give
-  that Calculus case the same sentence** (one line and one test assertion;
-  not done, since it is Calculus's wording).
 - **Section 5.4's Problem 41 carries an added sentence**, "Take the acceleration
   due to gravity on the Moon to be 1.62 m/s²." The stem prints no value and
   cannot be answered without one; the footer names the sentence, and the keys
