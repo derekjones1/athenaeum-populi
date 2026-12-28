@@ -3496,3 +3496,13 @@ none fail, 2 todo) and after these documents changed.
 ### The next run
 
 Unchanged: the block's consolidation, then Chapter 10, Fixed-Axis Rotation.
+
+## The open list closed (December 28, 2026)
+
+Derek decided the eight questions left under "Open, for Derek", each as
+recommended; they stand under "Decided from the open list" in `physics.md`,
+and no question is open. Seven keep what the pages and the grader already
+did. The eighth was a run: the lint for a hint that prints another text
+item's key went on for Chemistry with the `answerDisplay` lint beside it,
+after its six hints (Sections 6.5, 20.2, and 21.1) were reworded
+(`docs/history/chemistry.md`). `npm test` green.

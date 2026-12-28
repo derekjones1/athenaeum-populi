@@ -119,14 +119,15 @@ test('a count under whole-number stays plain; Chemistry is read, and the mathema
 
 /* ---- where they run -------------------------------------------------------- */
 
-test('they run on a Physics page, and the finished pages are clean', () => {
+test('they run on a Physics page and a Chemistry page, not on another book’s, and the finished pages are clean', () => {
   const both = page(recall('momentum'), 'A cart rolls.', fillin('How fast is it? Enter the speed in m/s.', '2', '$2\\ \\text{m/s}$', { hint: 'Use the momentum.' }), T2(SOURCE), PHI());
   const pattern = /every text key of the page|contains the key of a later part/;
   assert.equal(errorsOf(both, PAGE, pattern).length, 2);
-  assert.equal(errorsOf(both, CHEMISTRY, pattern).length, 0);
-  const root = new URL('../../content/physical-sciences/physics-1/', import.meta.url);
+  assert.equal(errorsOf(both, CHEMISTRY, pattern).length, 2);
+  assert.equal(errorsOf(both, 'content/math/calculus-volume-1/02-limits/01-a-preview-of-calculus.md', pattern).length, 0);
+  const root = new URL('../../content/physical-sciences/', import.meta.url);
   const files = readdirSync(root, { recursive: true }).filter((file) => String(file).endsWith('.md'));
-  assert.ok(files.length > 30);
+  assert.ok(files.filter((file) => String(file).startsWith('chemistry')).length > 100 && files.filter((file) => String(file).startsWith('physics-1')).length > 30);
   let displays = 0;
   let powers = 0;
   for (const file of files) {

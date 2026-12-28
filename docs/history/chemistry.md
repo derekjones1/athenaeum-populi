@@ -20836,3 +20836,33 @@ The 20 records the carry tool would not carry (16 self-checks, 4 fill-ins) were
 re-read by the parent: the self-checks carried with a note, and the four keys
 were compared with their plain values through `solve:compare`, 4 agreeing. The
 ledger holds 26,513 records, as before.
+
+## Six hints that printed another item’s key reworded, and the page-key lints turned on (December 28, 2026)
+
+Derek took the recommendation left open by Physics 1’s Chapter 5 run: the lint
+that reads every hint against every text key of its page (`hintPrintsPageKey`)
+was turned on for Chemistry, with the lint beside it that reads an
+`answerDisplay` against the later parts of its exercise
+(`displayPrintsLaterKey`). The first found six hints on 157 pages and the
+second none.
+
+- **Section 6.5, three hints** (a choice after the ionization-energy example,
+  and Problems on the largest and the ranked first ionization energy) said
+  “Recall how first ionization energy changes down a group and across a
+  period”; a later item of the page asks the name of that energy. They now say
+  “the energy needed to remove an atom’s outermost electron”.
+- **Section 20.2, two hints** (the MTBE exercise’s Lewis structures and its
+  volume of methanol) named methanol, which another item keys as the IUPAC name
+  of methyl alcohol. They now say “each of the two reactants” and “the
+  alcohol”.
+- **Section 21.1, one hint** (the binding energy of fluorine-19) ended “then
+  the mass-energy equivalence equation”, the key of a recall item. It now ends
+  “then the energy equivalent to that mass, by Einstein’s equation”.
+
+In Sections 6.5 and 20.2 the source’s own stems print the same words, so the
+hints added nothing a learner could not already read; they were reworded all
+the same, and the lint is on with no exception. No stem, key, option, or model
+answer changed. The six re-hashed records were carried by `ledger-carry plan`
+(6 carried, none left to re-read), and the ledger holds 26,693 records, as
+before. `npm test` green.
+

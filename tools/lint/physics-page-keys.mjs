@@ -1,5 +1,5 @@
 /**
- * Two leaks a Physics page is read for as a WHOLE, both from the checkers of
+ * Two leaks a Physics or Chemistry page is read for as a WHOLE, both from the checkers of
  * Chapter 5 (December 27, 2026) — every other leak lint reads one item, or an
  * item and the one directly above it — and one form of a key.
  *
@@ -21,8 +21,11 @@
  *                          `1.87\times10^{4}` (docs/subjects/physics.md, "The
  *                          figures of a measured key").
  *
- * `physicsPageKeyHits(text, items)` runs the first two, on Physics;
- * lints-leaks.mjs runs `plainLongKey` itself, on Physics and Chemistry.
+ * `physicsPageKeyHits(text, items)` runs the first two, and lints-leaks.mjs
+ * runs `plainLongKey` itself: all three on Physics and Chemistry. The first
+ * two went on for Chemistry on December 28, 2026, when the six hints the
+ * first found there (Sections 6.5, 20.2, and 21.1) were reworded; the second
+ * found none.
  */
 import { foldedForms, normalizeText } from '../../assets/js/lib/text/check-text.mjs';
 import { exerciseFamilies } from './chemistry-ch20.mjs';

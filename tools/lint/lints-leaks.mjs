@@ -2216,8 +2216,8 @@ export function lintLeaks(src, filename = '') {
   if (physics) for (const hit of physicsCh09Hits(text, items)) err(hit.index, hit.message);
   // Every book: a rubric clause is a statement, not cut off, not opened on "which", and not opened on a purpose (physics-page-form.mjs).
   for (const hit of [...cutClauseHits(text), ...purposeClauseHits(text)]) err(hit.index, hit.message);
-  // Physics: a hint against every text key of the page, an answerDisplay against the later parts of its exercise (physics-page-keys.mjs).
-  if (physics) for (const hit of physicsPageKeyHits(text, items)) err(hit.index, hit.message);
+  // Physics and Chemistry: a hint against every text key of the page, an answerDisplay against the later parts of its exercise (physics-page-keys.mjs).
+  if (physical) for (const hit of physicsPageKeyHits(text, items)) err(hit.index, hit.message);
   // Physics and Chemistry: a long key written plain. The mathematics books are not read: their long keys are exact numbers, and many of their stems ask for the plain form.
   if (physical) for (const hit of plainLongKey(items)) err(hit.index, hit.message);
 

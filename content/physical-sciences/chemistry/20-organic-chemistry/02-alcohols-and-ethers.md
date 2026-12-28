@@ -296,7 +296,7 @@ CH₃OOCH₃ and CH₃CH₂OOH, each a peroxide, with an O–O bond
 
 *Source note:* the source’s answer gives two of this formula’s five isomers; the model answer names the others.
 
-{{< selfcheck question="MTBE, methyl *tert*‑butyl ether, CH₃OC(CH₃)₃, is used as an oxygen source in oxygenated gasolines. MTBE is manufactured by reacting 2‑methylpropene with methanol. Using Lewis structures, write the chemical equation representing the reaction." hint="Draw every bond of 2-methylpropene and of methanol, then compare them with the structure the stem’s formula of MTBE gives." >}}
+{{< selfcheck question="MTBE, methyl *tert*‑butyl ether, CH₃OC(CH₃)₃, is used as an oxygen source in oxygenated gasolines. MTBE is manufactured by reacting 2‑methylpropene with methanol. Using Lewis structures, write the chemical equation representing the reaction." hint="Draw every bond of each of the two reactants, then compare them with the structure the stem’s formula of MTBE gives." >}}
 {{< mediafigure src="chemistry/CNX_Chem_20_02_MTBE_img" kind="diagram" alt="A reaction drawn with structural formulas, no lone pairs shown: a carbon atom bonded to two CH₃ groups and double-bonded to a second carbon atom, which is bonded to two hydrogen atoms; plus H–O–CH₃; then an arrow to a carbon atom bonded to three CH₃ groups and to an oxygen atom, which is bonded to a CH₃ group." >}}
 {{< /mediafigure >}}
 
@@ -315,7 +315,7 @@ in a Lewis structure, each oxygen atom has two lone pairs
   answer="4.592\times10^{2}"
   answerForm="sig-figs:4 last-digit:1"
   answerDisplay="$4.592 \times 10^{2}\ \text{L}$"
-  hint="Kilograms of MTBE to grams, to moles of MTBE, to moles of methanol, to grams of methanol, to milliliters, to liters, with molar masses computed from the formulas."
+  hint="Kilograms of MTBE to grams, to moles of MTBE, to moles of the alcohol, to grams of the alcohol, to milliliters, to liters, with molar masses computed from the formulas."
 >}}
 
 ### Name and draw structures for alcohols and ethers

@@ -1180,7 +1180,8 @@ the helpers a gate takes them from; Physics 2 and 3 are one row each.
   run lint` runs, and nineteen defects planted in it. It is the test that a
   rule stays on and stays quiet on sound physics; a rule found to misread a
   page gains its case there.
-- **`tools/lint/physics-page-keys.mjs`** reads a page whole, on Physics only.
+- **`tools/lint/physics-page-keys.mjs`** reads a page whole, on Physics and
+  Chemistry.
   A hint may not print the key, an `accept` member, or a regular plural of any
   OTHER text item of the page; a closed list of one-word working words (force,
   mass, weight, direction, line, unit…) is exempt, so **a hint that prints a
@@ -1438,10 +1439,9 @@ chapters, so each count is a floor. What a later run needs from it:
   Additional Problem 127 (0.15 for 0.015), and 17 Problem 127 (two last digits).
   Each chapter's values reading confirms its own and the run logs the erratum.
 
-## Open, for Derek
+## Decided from the open list
 
-Eight questions are open; the pages and the grader carry the recommended form
-until Derek decides.
+Derek decided these eight on December 28, 2026, each as it was recommended.
 
 - **Knowledge Check 2 asks Section 8.1's spring example, part (a), though a
   Check Your Understanding of that page keys 23 cm and the stem prints
@@ -1449,31 +1449,31 @@ until Derek decides.
   "keys a number the stem prints". That item starts from other data (22.0 cm
   and 0.0800 J), asks a length where this asks an energy, and reaches 23 only
   by rounding 22.83, so neither answer is read off the other; the sweep read
-  it and agreed. **Recommended: keep it**, and read the rule as barring a
+  it and agreed. **Decided: keep it**, and read the rule as barring a
   number that a learner could carry from one item to the other.
 - **Section 5.4's Problem 41 carries an added sentence**, "Take the acceleration
   due to gravity on the Moon to be 1.62 m/s²." The stem prints no value and
   cannot be answered without one; the footer names the sentence, and the keys
-  are no longer called corrections. **Recommended: keep it.**
+  are no longer called corrections. **Decided: keep it.**
 - **A minus sign in front of one bracketed vector is read as distributed**:
   `-(5.0i+3.0j)` is `correct` against `\langle -5.0,-3.0\rangle`, where a test
-  written in the pilot held it to `form`. **Recommended: keep it**, since the
+  written in the pilot held it to `form`. **Decided: keep it**, since the
   book itself writes a balancing force that way.
 - **The hurricane photograph of Section 5.6 carries, in the source, the credit of
   Section 5.5's photograph of a runner.** The true credit was not established.
-  **Recommended: keep the source's credit line as printed**, with the erratum
+  **Decided: keep the source's credit line as printed**, with the erratum
   logged (6435), until OpenStax answers.
 - **`40%` typed where the closing asks for a fraction as a decimal** is told
   "That value is right — now write it as a decimal." One Chemistry item, Section
-  21.3's with the key 0.97, moves with it. **Recommended: keep it.**
-- **The lint for a hint that prints another text item's key** finds six hints
-  on Chemistry (Section 6.5, lines 139, 200, 212; Section 20.2, lines 299, 313;
-  Section 21.1, line 151), so it runs on Physics only. Recommended: read the
-  six in a re-review run, reword those that give a key away, and turn the lint
-  on for Chemistry, with the `answerDisplay` rule beside it.
+  21.3's with the key 0.97, moves with it. **Decided: keep it.**
+- **The lint for a hint that prints another text item's key runs on Chemistry
+  too.** It found six hints there (Section 6.5, three; Section 20.2, two;
+  Section 21.1, one); each was reworded, and the lint went on for Chemistry
+  with the `answerDisplay` rule beside it, which found none
+  (`docs/history/chemistry.md`).
 - **The knee X-ray of Section 6.2 shows a legible patient name** in the
   source's image; the alt does not repeat it. The image stays the source's,
-  with the erratum logged. **Recommended: leave it until OpenStax answers the
+  with the erratum logged. **Decided: leave it until OpenStax answers the
   erratum; blur the name only if Derek asks.**
 - **The mathematics books' 179 plain keys of five or more digits stay plain,
   and `plainLongKey` does not read those books.** Derek asked for the keys of
@@ -1483,8 +1483,12 @@ until Derek decides.
   (`22332.96`), and 24 whose stem asks for the plain form ("Write the answer
   in decimal form", "Write as a whole number using digits", "Round 391,794 to
   the nearest hundred"), where a key in powers of ten shows the learner the
-  form the stem asked them to leave. **Recommended: leave them**; if Derek
-  wants the measured ones among them converted (about 15 in the Calculus
+  form the stem asked them to leave. **Decided: leave them**; if Derek
+  later wants the measured ones among them converted (about 15 in the Calculus
   volumes' physical applications), that is a re-review run of those sections.
+
+## Open, for Derek
+
+No question is open.
 
 A run's new questions are listed here, each with its recommendation.

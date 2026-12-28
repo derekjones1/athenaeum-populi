@@ -153,7 +153,7 @@ $$
   answer="148.4"
   answerForm="sig-figs:4 last-digit:1"
   answerDisplay="$148.4\ \text{MeV}$"
-  hint="Use the method of the helium-4 example above: the mass defect from the masses of the nuclide’s particles, then the mass-energy equivalence equation."
+  hint="Use the method of the helium-4 example above: the mass defect from the masses of the nuclide’s particles, then the energy equivalent to that mass, by Einstein’s equation."
 >}}
 
 Because the energy changes for breaking and forming bonds are so small compared to the energy changes for breaking or forming nuclei, the changes in mass during all ordinary chemical reactions are virtually undetectable. As described in the chapter on thermochemistry ([Section 5.3 Enthalpy](/physical-sciences/chemistry/05-thermochemistry/03-enthalpy/)), the most energetic chemical reactions exhibit enthalpies on the order of *thousands* of kJ/mol, which is equivalent to mass differences in the nanogram range ($10^{-9}$ g). On the other hand, nuclear binding energies are typically on the order of *billions* of kJ/mol, corresponding to mass differences in the milligram range ($10^{-3}$ g).

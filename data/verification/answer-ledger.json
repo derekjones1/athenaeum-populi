@@ -18498,14 +18498,6 @@
     "result": "agrees"
    }
   },
-  "17c7058447cb4dd1": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm155159840 (printed 69), solution O",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "17c73ce99ce010a3": {
    "verdict": "ok",
    "note": "KC 3 17.5 § body, m46687"
@@ -44146,10 +44138,6 @@
     "result": "agrees"
    }
   },
-  "3a6c9bd865289376": {
-   "verdict": "ok",
-   "note": "self-check re-read after the outside review (December 24, 2026)"
-  },
   "3a71959419217a5f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -66252,6 +66240,14 @@
     "result": "agrees"
    }
   },
+  "583bbed26193f14a": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm18254784 (source 148.4 MeV; computed 148.3608) | carried Dec 28 2026: hint reworded so that it no longer prints another text item's key (hintPrintsPageKey on for Chemistry); stem, key, and options unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "583c499423442287": {
    "verdict": "ok",
    "note": "self-check re-read after the outside review (December 24, 2026)"
@@ -67579,6 +67575,14 @@
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
+    "result": "agrees"
+   }
+  },
+  "59f3b94311d71e2b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp115280 part (b) (data-differs) — provenance backfilled 2026-12-25 (ledger-provenance.mjs) | carried Dec 28 2026: hint reworded so that it no longer prints another text item's key (hintPrintsPageKey on for Chemistry); stem, key, and options unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -69773,14 +69777,6 @@
   "5cc2bb02b7f57146": {
    "verdict": "ok",
    "note": "source exercise fs-idm83972448, part \"basicity: BrO₂⁻, ClO₂⁻, IO₂⁻\"; selfcheck keyed model answer; re-derived against the pinned CNXML"
-  },
-  "5cc79982f948e1bf": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idm18254784 (source 148.4 MeV; computed 148.3608)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "5ccb2965077691cc": {
    "verdict": "ok",
@@ -88272,14 +88268,6 @@
     "result": "agrees"
    }
   },
-  "76ea7c49a04d2fc1": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idm65177120 (answer note fs-idm148104624: Ba)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "76ebf093ba956b7f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -95394,6 +95382,14 @@
   "803050417e4b632c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "80305c98322619e6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm155125392 (printed 71), solution Rb < Li < N < F | carried Dec 28 2026: hint reworded so that it no longer prints another text item's key (hintPrintsPageKey on for Chemistry); stem, key, and options unchanged",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -108401,6 +108397,10 @@
   "91f1f4351287ef60": {
    "verdict": "ok",
    "note": "KC 2 11.6 § Introduction (fs-id2797217) and Muscles of the Thigh, m46482"
+  },
+  "91f26f9799f36f06": {
+   "verdict": "ok",
+   "note": "self-check re-read after the outside review (December 24, 2026) | carried Dec 28 2026: hint reworded so that it no longer prints another text item's key (hintPrintsPageKey on for Chemistry); stem, key, and options unchanged"
   },
   "91f47ffeebd03780": {
    "verdict": "ok",
@@ -126895,14 +126895,6 @@
   "aabae742d1bc041d": {
    "verdict": "ok",
    "note": "source exercise fs-idm105219776 part (c): Lewis acid I2, image label 'Acid'",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "aabe5b06922ea43f": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp115280 part (b) (data-differs) — provenance backfilled 2026-12-25 (ledger-provenance.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -147556,6 +147548,14 @@
    "verdict": "ok",
    "note": "source selfcheck: exercise fs-idp233903200 (Critical Thinking), question and model answer transcribed verbatim from the CNXML solution; checkpoints decompose the model answer's own three clauses (organismal/population similarity, community/ecosystem difficulty, why) with no new claim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "c76df623ff5594ae": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm65177120 (answer note fs-idm148104624: Ba) | carried Dec 28 2026: hint reworded so that it no longer prints another text item's key (hintPrintsPageKey on for Chemistry); stem, key, and options unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c77715a78fbeec9b": {
    "verdict": "ok",
    "note": "x^2/9-y^2/25=1: a^2=9 -> a=3 -> vertices (3,0),(-3,0); matches source Try It 1. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -162194,6 +162194,14 @@
     "result": "agrees"
    }
   },
+  "dba7ff70deaa09e0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm155159840 (printed 69), solution O | carried Dec 28 2026: hint reworded so that it no longer prints another text item's key (hintPrintsPageKey on for Chemistry); stem, key, and options unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "dba9020a21cb4164": {
    "verdict": "ok",
    "note": "glossary recall: inorganic — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -175221,14 +175229,6 @@
   "ed884478a7b9e5e6": {
    "verdict": "ok",
    "note": "Source Review fs-id2068349, key A (fs-id1905850) = anaerobic metabolism in the muscles of the sprinter; options verbatim in source order.",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "ed8c2a46d7e9587b": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm155125392 (printed 71), solution Rb < Li < N < F",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

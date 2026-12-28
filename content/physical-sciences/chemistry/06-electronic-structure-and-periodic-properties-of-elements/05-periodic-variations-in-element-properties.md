@@ -139,7 +139,7 @@ Removing an electron from a cation is more difficult than removing an electron f
 {{< multiplechoice
   question="Which has the lowest value for IE₁: O, Po, Pb, or Ba?"
   answer="Ba"
-  hint="Recall how first ionization energy changes down a group and across a period."
+  hint="Recall how the energy needed to remove an atom’s outermost electron changes down a group and across a period."
 >}}
 O
 Po
@@ -200,7 +200,7 @@ I
 {{< multiplechoice
   question="Based on their positions in the [periodic table](/physical-sciences/chemistry/appendices/a-the-periodic-table/), predict which has the largest first ionization energy: Mg, Ba, B, O, Te."
   answer="O"
-  hint="Recall how first ionization energy changes down a group and across a period, and find each element’s group and period."
+  hint="Recall how the energy needed to remove an atom’s outermost electron changes down a group and across a period, and find each element’s group and period."
 >}}
 Mg
 Ba
@@ -213,7 +213,7 @@ Te
   question="Based on their positions in the [periodic table](/physical-sciences/chemistry/appendices/a-the-periodic-table/), rank the following atoms in order of increasing first ionization energy: F, Li, N, Rb. Type the symbols in the order you rank them, separated by <."
   answer="Rb < Li < N < F"
   answerForm="ordering"
-  hint="Recall how first ionization energy changes down a group and across a period, and find each element’s group and period."
+  hint="Recall how the energy needed to remove an atom’s outermost electron changes down a group and across a period, and find each element’s group and period."
 >}}
 
 {{< fillin

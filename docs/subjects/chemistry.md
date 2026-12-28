@@ -1116,6 +1116,15 @@ digits, never states the shape of the result. The line is drawn by pairs:
   sentence follows; a number field stops at its part's first question
   (gate) and never says "Explain", "Discuss", "Justify", or "Describe", in
   any case (lint), while the self-check after it keeps the stem whole.
+- **A hint prints no key, `accept` member, or regular plural of ANOTHER text
+  item of the page**, in whatever group (lint, `hintPrintsPageKey` in
+  `tools/lint/physics-page-keys.mjs`): name the
+  thing another way, as "the energy needed to remove an atom’s outermost
+  electron" on a page that keys "first ionization energy", or "the alcohol"
+  where another item keys "methanol". A closed list of one-word working words
+  is exempt (`physics.md`, "The gates"), so a one-word key in a hint is the
+  checker's to find. **An `answerDisplay` contains no key of a later part of
+  its exercise** (lint, the same file).
 - Several items may share one hint — and **a shared hint is read, key
   covered, against every item it serves**, the module's own named
   exceptions first ("ask whether a metal is combined with nonmetals" gives
