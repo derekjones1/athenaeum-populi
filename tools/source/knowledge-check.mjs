@@ -73,7 +73,14 @@
  *       wrong key; a `*Source note:*` inside or right after that example is
  *       printed as a "read it" line. Where the Solution works several legs
  *       ("On the first leg, …", 2.2's Trooper) and the stem prints the data
- *       of exactly one, the item is held to that leg. Exit 1 on any other item. A
+ *       of exactly one, the item is held to that leg. A Physics choice that
+ *       re-asks a worked example is held to an inequality its Solution ends
+ *       on, or to what the answers of the lettered parts it offers say, and is
+ *       printed as "NOT compared" where neither reads it. A measured key whose
+ *       Solution prints the arithmetic it comes from (`= \sqrt{…} = 6.91`) is
+ *       worked from that side, and printed as a "read it" line where the value
+ *       rounds twice across a boundary, or stands at a tie, and `accept` lacks
+ *       the other rounding (`roundsTwice`). Exit 1 on any other item. A
  *       directory is walked for `knowledge-check-XX-YY.md`; a check of a
  *       book that is not keyed-only is passed over. An absent source bundle
  *       is skipped, and fails under ATHENAEUM_REQUIRE_SOURCES=1.
@@ -88,7 +95,9 @@ import { bundleSourceDirectory, descendants, elementChildren, firstElement, load
 import { ELEMENT_DATA_BOOKS, askedConfigurations, judgeKeyedUnit, judgeMeasuredFillin, keyMembers, keyNumeral, pageItems, rateChain, sameNumeral, sourceMassActions } from '../verify/verify-source-keys.mjs';
 import { loadElements } from '../lib/elements.mjs';
 import { normalizeStem } from '../lib/practice-index.mjs';
+import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { extractExercises, readLedger } from '../verify/answer-ledger.mjs';
+import { ce, checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
 import { chemCanon } from '../../assets/js/lib/text/check-chem.mjs';
 import { foldedForms, normalizeText } from '../../assets/js/lib/text/check-text.mjs';
 import { equationMemberPrinted } from '../lint/lints-leaks.mjs';
@@ -274,6 +283,27 @@ function printsShaped(text, { pieces }) {
     : formulas.some((formula) => formulaPrints(formula, expression))));
 }
 
+/** An expression's letters, each with its subscript: `\frac{m_2g}{m_1}` is m_2, g, m_1; commands that name no letter are none. */
+const symbolsOf = (tex) => new Set([...String(tex ?? '').replace(/_\s*\\(?:text|mathrm)\s*\{([^{}]*)\}/g, '_{$1}').replace(/\\(?:text|mathrm|operatorname)\s*\{[^{}]*\}/g, ' ')
+  .matchAll(/(\\[A-Za-z]+|[A-Za-z])\s*(?:_\s*(?:\{([^{}]*)\}|([A-Za-z0-9])))?/g)]
+  .filter(([, name]) => !/^\\(?:[tdc]?frac|left|right|displaystyle|sqrt|cdot|times|mathbf|vec|hat)$/.test(name))
+  .map(([, name, braced, bare]) => (braced ?? bare ? `${name}_${(braced ?? bare).replace(/\s/g, '')}` : name)));
+
+/**
+ * Whether a run of print holds an expression in another writing, by the
+ * grader: "$a = \frac{m_2g}{m_1 + m_2}$" gives away `\frac{m_2}{m_1+m_2}g`,
+ * and no match by characters says so (the block 2 probe, December 27, 2026).
+ * Each side of each formula that holds the key's letters and no others is graded.
+ */
+function printsEqual(text, answer, file) {
+  const own = symbolsOf(answer);
+  if (!own.size) return false;
+  return [...String(text ?? '').matchAll(/\$\$?([^$]+)\$\$?/g)]
+    .flatMap((match) => match[1].split(/[=<>;]|\\(?:approx|leq?|geq?|equiv)(?![a-zA-Z])/))
+    .filter((side) => { const theirs = symbolsOf(side); return theirs.size === own.size && [...own].every((symbol) => theirs.has(symbol)); })
+    .some((side) => { try { return checkAnswer(side, answer, graderOptionsFor(file)) === 'correct'; } catch { return false; } });
+}
+
 /** Each item's keys and the text it prints, in page order. */
 export function checkItems(markdown) {
   const items = [];
@@ -290,6 +320,8 @@ export function checkItems(markdown) {
       // same VALUE, however it is written. Three digits or more — a count
       // or a two-figure datum recurs across a page by chance.
       const number = kind === 'fillin' ? keyNumeral(p.answer) : null;
+      // (A two-figure key in powers of ten, 7.2's 1.7 × 10¹⁵ kg, recurs by no chance: read on Physics, `findLeaks`.)
+      const power = number !== null && /\\times\s*10\s*\^/.test(p.answer);
       // Where each printed run sits, so a reader can weigh the hit: a stem
       // that states the tested fact is the leak; an option or a revealed
       // rubric clause rarely is.
@@ -308,7 +340,7 @@ export function checkItems(markdown) {
         // item on the page; it is never the leak this report is for.
         keys: keys.map((key) => normalizeText(key ?? '')).filter((key) => key.length >= 3 && !COUNT_KEY.test(key)),
         shaped: kind === 'fillin' ? shapedKey(p.answer) : null,
-        number: number && String(number.mantissa).length >= 3 ? { numeral: number, written: String(p.answer) } : null,
+        number: number && (power || String(number.mantissa).length >= 3) ? { numeral: number, written: String(p.answer), short: String(number.mantissa).length < 3 } : null,
         numerals: Object.fromEntries(Object.entries(printed).map(([part, text]) => [part, printedNumerals(numeralText(text))])),
         printed: Object.fromEntries(Object.entries(printed).map(([part, text]) => [part, ` ${normalizeText(text)} `])),
         raw: printed,
@@ -328,11 +360,11 @@ export function findLeaks(markdown, { file = '' } = {}) {
     if (physics && owner.shaped) {
       for (const other of items) {
         if (other === owner) continue;
-        const hit = shapedRuns(other, owner.shaped.vector).find(([, text]) => text && printsShaped(text, owner.shaped));
+        const hit = shapedRuns(other, owner.shaped.vector).find(([, text]) => text && (printsShaped(text, owner.shaped) || (!owner.shaped.vector && printsEqual(text, owner.shaped.written, file))));
         if (hit) leaks.push({ key: owner.shaped.written, keyLine: owner.line, printedLine: other.line, part: hit[0], as: owner.shaped.vector ? 'every nonzero component' : 'the expression', distance: Math.abs(other.index - owner.index) });
       }
     }
-    if (owner.number) {
+    if (owner.number && (physics || !owner.number.short)) {
       for (const other of items) {
         if (other === owner) continue;
         for (const [part, numerals] of Object.entries(other.numerals)) {
@@ -994,6 +1026,72 @@ export const pageMeasured = (text) => alignmentsApart(String(text).replace(/\$\$
 /** Two numerals of one value printed to one place: the same figures, not only the same number. */
 const samePrint = (a, b) => sameNumeral(a, b) && a.exponent === b.exponent;
 
+/** The value of one side of a Solution's equation that is arithmetic alone, `\sqrt{(4.50\ \text{N})^2 + (5.25\ \text{N})^2}`, its units set aside; null where a letter, a vector, or anything unread stands in it. */
+export function arithmeticValue(side) {
+  const text = String(side ?? '').replace(/\{,\}/g, '').replace(/\\(?:left|right|displaystyle)(?![a-zA-Z])/g, ' ').replace(/\\[ ,;:!]|~/g, ' ').replace(/\\[td]frac(?![a-zA-Z])/g, '\\frac')
+    .replace(/\\(?:text|mathrm)\s*\{[^{}]*\}(?:\s*\^\s*(?:\{\s*-?\d+\s*\}|\d))?/g, ' ').replace(/\\frac\s*\{\s*\}\s*\{\s*\}/g, ' ')
+    .replace(/(\d+(?:\.\d+)?)\s*(?:\^\s*(?:\{\s*\\circ\s*\}|\\circ(?![a-zA-Z]))|°)/g, '(\\frac{$1\\pi}{180})').trim();
+  if (!/\d/.test(text) || /[a-zA-Z]/.test(text.replace(/\\(?:frac|sqrt|sin|cos|tan|cdot|times|pi)(?![a-zA-Z])/g, ' '))) return null;
+  try {
+    const read = ce.parse(text);
+    const value = read.isValid ? read.N().re : NaN;
+    return Number.isFinite(value) ? value : null;
+  } catch { return null; }
+}
+/** A number at a count of figures, as a learner types it: 6.915, `3.0\times10^{2}`. */
+const readout = (value, figures) => value.toPrecision(figures).replace(/e\+?(-?\d+)$/, '\\times10^{$1}');
+/** A number rounded to a count of figures, a tie away from zero or (`up: false`) toward it. Eleven places are read: 525.0000000001 is the tie 525. */
+function roundedAt(value, figures, up = true) {
+  const [digits, power] = Math.abs(value).toExponential(11).split('e');
+  const drop = 10n ** BigInt(12 - figures);
+  const [kept, rest] = [BigInt(digits.replace('.', '')) / drop, 2n * (BigInt(digits.replace('.', '')) % drop)];
+  return Math.sign(value) * Number(`${kept + (rest > drop || (up && rest === drop) ? 1n : 0n)}e${Number(power) - figures + 1}`);
+}
+
+/**
+ * A measured key whose unrounded value has two roundings, and only one of them
+ * graded: √(4.50² + 5.25²) = 6.914658 is 6.91, and 6.92 from the 6.915 on the
+ * way (6.1's helicopter; docs/subjects/physics.md, "The figures of a measured
+ * key"). The key cannot show it, and the Solution seldom prints the value at
+ * one more figure; what it prints is the arithmetic, `= \sqrt{…} = 6.91`. That
+ * side, where it is numbers alone, is worked, a power of ten between the units
+ * moved, and what a learner may rightly type of its value goes through the
+ * grader with the item's own `accept`: the value rounded once, at one more
+ * figure, and rounded again from there, and at a tie both ways. Returns the
+ * sentence where the grader takes one of them and calls another `incorrect`;
+ * null where it takes them all, or refuses them all (a side misread, or a key
+ * from carried digits). `undefined` where no side could be worked: the checker
+ * holds that key, as it holds every one.
+ */
+export function roundsTwice(item, solution) {
+  const figures = Number(/(?:^|\s)sig-figs:(\d+)/.exec(item.form ?? '')?.[1]);
+  const key = keyNumeral(item.answer);
+  if (!figures || !key) return undefined;
+  const maths = [...String(solution ?? '').matchAll(/\$\$([^$]+)\$\$|\$([^$]+)\$/g)].map(([, display, inline]) => (display ?? inline)
+    .replace(/\\(?:begin|end)\s*\{[^{}]*\}/g, ' ').replace(/\\\\(?:\[[^\]]*\])?|&/g, ' '));
+  let worked;
+  for (const math of maths) {
+    const sides = math.split(/=|\\approx(?![a-zA-Z])/).map((side) => side.trim());
+    for (let at = 1; at < sides.length; at += 1) {
+      const printed = keyNumeral(sides[at].replace(/\\[ ,;:!]/g, ' ').replace(/\\text\s*\{[^{}]*\}(?:\s*\^\s*(?:\{-?\d+\}|\d))?|[.,]\s*$/g, ' ').trim());
+      const own = printed && samePrint(printed, key) ? arithmeticValue(sides[at - 1]) : null;
+      if (!own) continue;
+      // Kilojoules from kilograms and meters per second: a power of ten between the units moves no digit.
+      const shift = Math.round(Math.log10(Math.abs((Number(key.mantissa) * 10 ** key.exponent) / own)));
+      const value = Number.isFinite(shift) && shift ? Number(`${own}e${shift}`.replace(/e([+-]?\d+)e(-?\d+)$/, (match, a, b) => `e${Number(a) + Number(b)}`)) : own;
+      worked = null;
+      const longer = roundedAt(value, figures + 1);
+      const typed = [...new Set([readout(roundedAt(value, figures), figures), readout(roundedAt(value, figures, false), figures), readout(longer, figures + 1), readout(roundedAt(longer, figures), figures)])];
+      const verdicts = typed.map((response) => checkAnswer(response, item.answer, { form: item.form, accept: item.accept, question: item.question }));
+      const missed = typed.filter((response, index) => verdicts[index] === 'incorrect');
+      if (missed.length && missed.length < typed.length) {
+        return `the Solution works this key as ${sides[at - 1].replace(/\s+/g, ' ')} = ${readout(value, figures + 4)}, and typed as ${missed.join(' or ')} it is graded incorrect — a value that rounds twice across a boundary, or a tie, takes the other rounding in \`accept\``;
+      }
+    }
+  }
+  return worked;
+}
+
 /**
  * A Physics fill-in the CNXML confirmed, held to the section page that prints
  * the same worked example. A page may have corrected it, and then the source's
@@ -1001,7 +1099,8 @@ const samePrint = (a, b) => sameNumeral(a, b) && a.exponent === b.exponent;
  * vector must stand in the page's Solution (in the asked part of a lettered
  * one) at the key's figures; an expression goes through the grader, as against
  * the module. Returns `{ failure }`, `{ named }` (what could not be compared),
- * or `{}`, and `notes`, the example's Source notes.
+ * `{ twice }` (roundsTwice's sentence), or `{}`, and `notes`, the example's
+ * Source notes.
  */
 export function heldToPage(item, unit, { title, nth = 0 } = {}, sectionPage, file = '') {
   if (!sectionPage) return { named: 'NOT held to the section page, which is not on disk', notes: [] };
@@ -1013,7 +1112,9 @@ export function heldToPage(item, unit, { title, nth = 0 } = {}, sectionPage, fil
   const key = keyNumeral(item.answer);
   if (key) {
     const printed = [...printedNumerals(numeralText(solution)), ...measuredQuantities(pageMeasured(solution)).filter((entry) => entry.kind === 'number').map((entry) => entry.numeral)];
-    return printed.some((numeral) => samePrint(numeral, key)) ? { notes } : differs;
+    if (!printed.some((numeral) => samePrint(numeral, key))) return differs;
+    const twice = roundsTwice(item, solution);
+    return twice ? { twice, notes } : { notes };
   }
   const listed = keyMembers(item.answer);
   const members = listed?.members.map((member) => keyNumeral(member));
@@ -1028,6 +1129,92 @@ export function heldToPage(item, unit, { title, nth = 0 } = {}, sectionPage, fil
   const verdict = judgeMeasuredFillin(item, { ...unit, answer: solution, measured: pageMeasured(solution) }, { id: unit.id }, file);
   if (verdict.status === 'confirmed') return { notes };
   return verdict.uncompared ? { named: 'NOT compared with the section page: its Solution prints no expression the gate can read against the key', notes } : differs;
+}
+
+/** The words an option opens a bound with, and the sign each is. */
+const BOUND_WORDS = [[/^(?:higher|greater|more|larger|longer|farther|faster|above) (?:than )?/i, '>'], [/^(?:lower|less|smaller|shorter|closer|slower|below) (?:than )?/i, '<'], [/^at least /i, '≥'], [/^at most /i, '≤']];
+const BOUND_SIGNS = [[/^(?:>|\\gt)$/, '>'], [/^(?:<|\\lt)$/, '<'], [/^(?:≥|\\geq?|\\geqslant)$/, '≥'], [/^(?:≤|\\leq?|\\leqslant)$/, '≤']];
+
+/** An option that is one bound in letters or numbers, "higher than $\frac{5R}{2}$", as `{ sign, tex }`; null for any other. */
+export function optionBound(option) {
+  const text = String(option ?? '').trim();
+  const words = BOUND_WORDS.find(([pattern]) => pattern.test(text));
+  const math = words ? /^\$([^$]+)\$\.?$/.exec(text.replace(words[0], '')) : null;
+  return math ? { sign: words[1], tex: math[1] } : null;
+}
+
+/** The last inequality a Solution prints ("… > 0 or y₁ > 5R/2"), as `{ sign, tex }`, or null. */
+export function lastBound(measured) {
+  const found = [...String(measured ?? '').matchAll(/([<>≤≥]|\\(?:geqslant|leqslant|geq?|leq?|gt|lt)(?![a-zA-Z]))\s*([^<>≤≥=;$]+?)\s*[.,]?\s*(?=\$|;|$|\\(?:text|quad)|\bor\b)/g)].at(-1);
+  return found ? { sign: BOUND_SIGNS.find(([pattern]) => pattern.test(found[1]))[1], tex: found[2] } : null;
+}
+
+/** A formula as its letters, digits, and signs in reading order: an option's TeX and a lettered part's flattened text are one string. */
+const inkOf = (text) => String(text ?? '').normalize('NFKC').replace(/−/g, '-')
+  .replace(/\\(?:displaystyle|[tdc]?frac|hat|vec|mathbf|mathrm|text|left|right|cdot)(?![a-zA-Z])/g, ' ').replace(/[^A-Za-z0-9+=-]/g, '');
+
+/**
+ * A choice whose options are the lettered parts of one worked example ("Which
+ * of the following two-dimensional forces is not conservative?", 8.2): the
+ * part each option is and what that part's answer calls it, by its last use of
+ * the word ("so this force is non-conservative", "again conservative").
+ * `{ id, right }`, the options the question asks for, `right: null` where a
+ * part's answer never uses the word; null for a choice that is none.
+ * `answerOf` gives a part's answer: the module's, or the section page's.
+ */
+export function partsOffered(item, units, answerOf = (part) => part.answer) {
+  if (item.type !== 'multiplechoice' || item.options.length < 2) return null;
+  const groups = new Map();
+  for (const unit of units) if (unit.partText && unit.measured !== undefined) groups.set(unit.group, [...(groups.get(unit.group) ?? []), unit]);
+  for (const [id, parts] of groups) {
+    const own = item.options.map((option) => parts.find((part) => inkOf(option).length > 1 && inkOf(part.partText) === inkOf(option)));
+    if (!own.every(Boolean) || new Set(own).size !== own.length) continue;
+    const asked = /\bWhich\b[^?]*\b(?:is|are) (not |non-?)?([a-z]+)\?/.exec(item.question);
+    if (!asked) return { id, right: null };
+    const said = own.map((part) => [...String(answerOf(part)).matchAll(new RegExp(`\\b(not |non-?)?${asked[2]}\\b`, 'gi'))].at(-1));
+    return { id, right: said.every(Boolean) ? item.options.filter((_, at) => Boolean(said[at][1]) === Boolean(asked[1])) : null };
+  }
+  return null;
+}
+
+/**
+ * A Physics choice that re-asks a worked example, held to its Solution where
+ * the judges read none of its options there: an inequality, by its sign and
+ * its bound; the lettered parts of the example, by what each part's answer
+ * says. `{ status: 'confirmed' }`, `{ failure }`, or `{ named }` for what a
+ * reader holds: before the block 2 probe (December 27, 2026) such a choice
+ * printed nothing, and every option passed as its key.
+ */
+function heldChoice(item, own, units, { titles, sectionPage, file }) {
+  const keys = `keys ${JSON.stringify(item.answer.slice(0, 80))}`;
+  const pageSolution = (id) => {
+    const { title, nth } = titles.get(id) ?? {};
+    return (sectionPage ? pageExample(sectionPage, title, nth)?.solution : null) ?? null;
+  };
+  const offered = partsOffered(item, units);
+  if (offered) {
+    if (!offered.right) return { named: `NOT compared: a choice among the parts of worked example ${offered.id} ${keys}, and the parts' answers do not all use the word its question asks by` };
+    if (offered.right.length === 1 && offered.right[0] === item.answer) {
+      const solution = pageSolution(offered.id);
+      const onPage = solution === null ? null : partsOffered(item, units, (part) => partAnswer(solution, part.label)).right;
+      if (!onPage) return { status: 'confirmed', named: `NOT held to the section page: a choice that ${keys}` };
+      if (onPage.length === 1 && onPage[0] === item.answer) return { status: 'confirmed' };
+      return { failure: `${keys}, as the source prints it, and the Solution of worked example ${offered.id} on the section page does not` };
+    }
+    return { failure: `${keys}, and by the Solution of worked example ${offered.id} the question's answer is ${offered.right.map((option) => JSON.stringify(option)).join(' and ') || 'none of its options'}` };
+  }
+  if (own?.measured === undefined) return null;
+  const answers = `the Solution of worked example ${own.id} answers ${JSON.stringify(own.answer.slice(-140))}`;
+  const bounds = item.options.map(optionBound);
+  const printed = bounds.every(Boolean) ? lastBound(own.measured) : null;
+  if (!printed) return { named: `NOT compared: a choice that re-asks a worked example ${keys}; ${answers}` };
+  const key = optionBound(item.answer);
+  const same = (bound) => bound.sign === key.sign && checkAnswer(bound.tex, key.tex, graderOptionsFor(file)) === 'correct';
+  if (!same(printed)) return { failure: `${keys}, and ${answers}` };
+  const solution = pageSolution(own.group ?? own.id);
+  const onPage = solution === null ? null : lastBound(pageMeasured(partAnswer(solution, own.label)));
+  if (onPage && !same(onPage)) return { failure: `${keys}, as the source prints it, and the Solution of worked example ${own.id} on the section page does not` };
+  return onPage ? { status: 'confirmed' } : { status: 'confirmed', named: `NOT held to the section page: a choice that ${keys}` };
 }
 
 /**
@@ -1074,13 +1261,18 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = nul
     // any other multiple choice is a written item, a reader's to check.
     if (item.type === 'multiplechoice') {
       const own = source ? unitFor(unlinked(item.question), source.units, item) : null;
-      if (!own) continue;
-      const verdict = judgeKeyedUnit(item, source.units.map((unit) => (unit === own ? heldUnit(unit, item) : unit)), { aliases: source.aliases, elements, file });
+      if (!own && !(source && partsOffered(item, source.units))) continue;
+      const verdict = own ? judgeKeyedUnit(item, source.units.map((unit) => (unit === own ? heldUnit(unit, item) : unit)), { aliases: source.aliases, elements, file }) : null;
       // A Solution whose prose names several of the options as it reasons
       // gives no one choice to hold the key to: the item is left to readers.
       if (verdict?.status === 'confirmed') confirmed += 1;
       else if (['key-differs', 'wrong-option', 'figures-differ'].includes(verdict?.status) && !verdict.severalNamed) {
         failures.push({ line: item.line, detail: `${what} keys ${JSON.stringify(item.answer.slice(0, 80))}, which is not the answer the Solution of worked example ${verdict.exercise.id} gives (${verdict.status}${verdict.detail ? `: ${verdict.detail.slice(0, 240)}` : ''})` });
+      } else {
+        const held = heldChoice(item, own, source.units, { titles: source.titles, sectionPage: pageOf?.(section), file });
+        if (held?.failure) failures.push({ line: item.line, detail: `${what} ${held.failure}` });
+        if (held?.named) named.push({ line: item.line, detail: held.named });
+        if (held?.status === 'confirmed') confirmed += 1;
       }
       continue;
     }
@@ -1157,7 +1349,7 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = nul
       continue;
     }
     if (verdict.uncompared) { named.push({ line: item.line, detail: `NOT compared: ${verdict.detail}` }); continue; }
-    if (verdict.several) named.push({ line: item.line, detail: `read it: ${verdict.several}` });
+    if (verdict.several) named.push({ line: item.line, detail: `read it: ${verdict.several}${verdict.endsOn ? ` — and the key is NOT the value the Solution ends on, ${verdict.endsOn}` : ''}` });
     if (verdict.status === 'data-differs') {
       const key = keyNumeral(item.answer);
       const sectionPage = pageOf?.(section);
@@ -1204,10 +1396,11 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = nul
     }
     if (held?.measured !== undefined && pageOf) {
       const title = source.titles.get(held.group ?? held.id);
-      const { failure, named: unread, notes } = heldToPage(item, held, title, pageOf(section), file);
+      const { failure, named: unread, twice, notes } = heldToPage(item, held, title, pageOf(section), file);
       for (const note of notes) named.push({ line: item.line, detail: `read it: a Source note stands with this item's worked example on Section ${section}'s page (line ${note.line}): ${JSON.stringify(note.text.slice(0, 200))}` });
       if (failure) { failures.push({ line: item.line, detail: `${what} ${failure}` }); continue; }
       if (unread) named.push({ line: item.line, detail: `${unread}: ${what}` });
+      if (twice) named.push({ line: item.line, detail: `read it: ${twice}` });
     }
     confirmed += 1;
   }

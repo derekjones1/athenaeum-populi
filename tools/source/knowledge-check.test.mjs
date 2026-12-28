@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { assemble, bookSections, chapterBlocks, checkSources, closingCase, exampleTitles, findLeaks, heldToPage, pageExample, plannedWeights, printedOrderings, restatedLeg, proseConfigurations, proseQuantumSets, provenanceResults, sharedOptionSets, solutionPrints, withListedParts } from './knowledge-check.mjs';
+import { arithmeticValue, assemble, bookSections, chapterBlocks, checkSources, closingCase, exampleTitles, findLeaks, heldToPage, lastBound, optionBound, pageExample, plannedWeights, printedOrderings, restatedLeg, proseConfigurations, proseQuantumSets, provenanceResults, roundsTwice, sharedOptionSets, solutionPrints, withListedParts } from './knowledge-check.mjs';
 import { workedExampleUnits, workedExamples } from '../lib/keyed-units.mjs';
 import { loadElements } from '../lib/elements.mjs';
 
@@ -807,4 +807,118 @@ test('a value of another shape or figure count than the closing asks is refused 
   const ALGEBRA = String.raw`Find the magnitude of the vector $\vec{\mathbf{C}}$ that satisfies the equation $2\vec{\mathbf{A}} - 6\vec{\mathbf{B}} + 3\vec{\mathbf{C}} = 2\hat{\mathbf{j}}$, where $\vec{\mathbf{A}} = \hat{\mathbf{i}} - 2\hat{\mathbf{k}}$ and $\vec{\mathbf{B}} = -\hat{\mathbf{j}} + \hat{\mathbf{k}}/2$. Enter the exact magnitude.`;
   assert.equal(physicsVerdict('2.3', ALGEBRA, '\\sqrt{\\frac{23}{3}}', ''), 'confirmed+');
   for (const part of ['\\frac{7}{3}', '-\\frac{4}{3}', '-\\frac{2}{3}']) assert.equal(physicsVerdict('2.3', ALGEBRA, part, ''), 'refused', part);
+});
+
+/* ---- the block 2 probe (Physics 1, chapters 5–8; December 27, 2026) ---- */
+
+test('an expression is held to the quantity its closing names, and a colon set inside the math is no part of one (6.1, m58303)', { skip: noPhysics }, () => {
+  const BLOCKS = 'A block of mass $m_1$ is on a frictionless, horizontal surface. It is pulled by a light string that passes over a frictionless and massless pulley. The other end of the string is connected to a block of mass $m_2$. Find the acceleration of the blocks and the tension in the string in terms of $m_1$, $m_2$, and $g$.';
+  const ask = (quantity, answer) => physicsVerdict('6.1', `${BLOCKS} Enter the ${quantity} in terms of $m_1$, $m_2$, and $g$.`, answer, '');
+  const [A, T] = ['\\frac{m_2}{m_1+m_2}g', '\\frac{m_1m_2}{m_1+m_2}g'];
+  assert.equal(ask('acceleration', A), 'confirmed');
+  assert.equal(ask('magnitude of the acceleration', A), 'confirmed');
+  assert.equal(ask('tension', T), 'confirmed');
+  // Each was "not compared" for the source's "g :", and the other quantity's value was confirmed.
+  for (const wrong of [T, '\\frac{m_1}{m_1+m_2}g', '\\frac{m_2}{m_1-m_2}g', '\\frac{m_2-m_1}{m_1+m_2}g', '-\\frac{m_2}{m_1+m_2}g', 'm_2g', '\\frac{m_2}{m_1+m_2}']) assert.equal(ask('acceleration', wrong), 'refused', wrong);
+  assert.equal(ask('tension', A), 'refused');
+  // A closing that names neither: every expression is read, the one that ends on a colon too.
+  assert.equal(ask('answer', A), 'confirmed+');
+  assert.equal(ask('answer', '\\frac{m_1}{m_1+m_2}g'), 'refused');
+});
+
+test('a key that is one of several values, and not the one the Solution ends on, is said to be (6.2, 8.4)', { skip: noPhysics }, () => {
+  const detail = (section, question, answer, form) => {
+    const { modulePath } = bookSections(path.join(ROOT, 'content/physical-sciences/physics-1')).sections.get(section);
+    return checkSources(`### ${section} T\n\n{{< fillin question="${question}" answer="${answer}" answerForm="${form}" >}}\n`, () => readFileSync(modulePath, 'utf8'), { file: PHYSICS_CHECK }).named?.map((note) => note.detail).join() ?? '';
+  };
+  const TRUCK = 'A 50.0-kg crate rests on the bed of a truck. The coefficients of friction between the surfaces are $\\mu_\\text{k}$ = 0.300 and $\\mu_\\text{s}$ = 0.400. Find the frictional force on the crate when the truck is accelerating forward relative to the ground at 5.00 m/s². Use $g$ = 9.80 m/s². Enter the frictional force in newtons.';
+  const last = /the key is NOT the value the Solution ends on/;
+  assert.match(detail('6.2', TRUCK, '147', 'sig-figs:3 last-digit:0'), /one of several numbers/);
+  assert.doesNotMatch(detail('6.2', TRUCK, '147', 'sig-figs:3 last-digit:0'), last);
+  for (const wrong of ['250', '196']) assert.match(detail('6.2', TRUCK, wrong, 'sig-figs:3 last-digit:0'), last, wrong);
+  const WELL = 'The potential energy for a particle undergoing one-dimensional motion along the $x$-axis is $U(x) = 2(x^4 - x^2)$, where $U$ is in joules and $x$ is in meters. The particle is not subject to any non-conservative forces and its mechanical energy is constant at $E$ = −0.25 J. Is the motion of the particle confined to any regions on the $x$-axis, and if so, what are they? Enter the greatest distance from the origin that the particle reaches, in meters.';
+  assert.doesNotMatch(detail('8.4', WELL, '0.92', 'sig-figs:2 last-digit:0'), last);
+  assert.match(detail('8.4', WELL, '0.38', 'sig-figs:2 last-digit:0'), last);
+});
+
+/** A choice on a scratch Physics check, as `physicsVerdict` gives a fill-in; `edit` changes the section page first. */
+const choiceVerdict = (section, question, answer, options, edit = (page) => page) => {
+  const { modulePath, localPath } = bookSections(path.join(ROOT, 'content/physical-sciences/physics-1')).sections.get(section);
+  const { confirmed, failures, named = [] } = checkSources(`### ${section} T\n\n{{< multiplechoice question="${question}" answer="${answer}" >}}\n${options.join('\n')}\n{{< /multiplechoice >}}\n`,
+    () => readFileSync(modulePath, 'utf8'), { file: PHYSICS_CHECK, pageOf: () => edit(readFileSync(path.join(ROOT, localPath), 'utf8')) });
+  return failures.length ? 'refused' : `${confirmed ? 'confirmed' : named.length ? 'uncompared' : 'silent'}`;
+};
+
+test('a choice that re-asks a worked example is held to the inequality its Solution ends on (7.3, m58309)', { skip: noPhysics }, () => {
+  const LOOP = 'The frictionless track for a toy car includes a loop-the-loop of radius $R$. How high, measured from the bottom of the loop, must the car be placed to start from rest on the approaching section of track and go all the way around the loop?';
+  const [LOW, KEY, HIGH] = ['higher than $2R$', 'higher than $\\frac{5R}{2}$', 'higher than $3R$'];
+  assert.equal(choiceVerdict('7.3', LOOP, KEY, [LOW, KEY, HIGH]), 'confirmed');
+  for (const wrong of [LOW, HIGH]) assert.equal(choiceVerdict('7.3', LOOP, wrong, [LOW, KEY, HIGH]), 'refused', wrong);
+  assert.equal(choiceVerdict('7.3', LOOP, 'lower than $\\frac{5R}{2}$', ['lower than $\\frac{5R}{2}$', KEY]), 'refused', 'the other sign');
+  assert.equal(choiceVerdict('7.3', LOOP, 'at least $\\frac{5R}{2}$', ['at least $\\frac{5R}{2}$', LOW]), 'refused', 'the bound itself is not high enough');
+  assert.equal(choiceVerdict('7.3', LOOP, KEY, [LOW, KEY, HIGH], (page) => page.replace('y_1 &> \\frac{5R}{2}', 'y_1 &> 3R')), 'refused', 'a page that corrected it');
+  // Options no gate reads against the Solution are named, never passed in silence.
+  assert.equal(choiceVerdict('7.3', LOOP, 'two and a half radii', ['two radii', 'two and a half radii']), 'uncompared');
+  assert.deepEqual(optionBound('higher than $\\frac{5R}{2}$'), { sign: '>', tex: '\\frac{5R}{2}' });
+  assert.equal(optionBound('$\\frac{5R}{2}$'), null);
+  assert.deepEqual(lastBound('$N = m g > 0 or y_{1} \\geq 5 R .$'), { sign: '≥', tex: '5 R' });
+  assert.equal(lastBound('$N = m g$'), null);
+});
+
+test('a choice among the lettered parts of one worked example is held to what each part\'s answer says (8.2, m58313)', { skip: noPhysics }, () => {
+  const [A, B, C] = ['$axy^3\\hat{\\mathbf{i}} + ayx^3\\hat{\\mathbf{j}}$', '$a[(y^2/x)\\hat{\\mathbf{i}} + 2y\\ln(x/b)\\hat{\\mathbf{j}}]$', '$\\displaystyle\\frac{ax\\hat{\\mathbf{i}} + ay\\hat{\\mathbf{j}}}{x^2 + y^2}$'];
+  const ask = (question, answer, options = [C, A, B], edit) => choiceVerdict('8.2', `Assume $a$ and $b$ are constants with appropriate units. ${question}`, answer, options, edit);
+  const NOT = 'Which of the following two-dimensional forces is not conservative?';
+  assert.equal(ask(NOT, A), 'confirmed');
+  assert.equal(ask('Which of the following two-dimensional forces is non-conservative?', A), 'confirmed');
+  for (const wrong of [B, C]) assert.equal(ask(NOT, wrong), 'refused', wrong);
+  assert.equal(ask('Which of the following two-dimensional forces is conservative?', B), 'refused', 'two of the three are');
+  assert.equal(ask('Which of the following two-dimensional forces is conservative?', B, [A, B]), 'confirmed');
+  assert.equal(ask('Which of the following two-dimensional forces is central?', C), 'uncompared', 'a word the Solution never uses');
+  assert.equal(ask(NOT, A, [C, A, B], (page) => page.replace('so this force is non-conservative', 'so this force is conservative')), 'refused', 'a page that says otherwise');
+  assert.equal(ask(NOT, A, ['$ax\\hat{\\mathbf{i}}$', A]), 'silent', 'an option of the author\'s own: a written item, a reader\'s');
+});
+
+test('leaks read a two-figure key in powers of ten, and an expression in another writing (Physics)', () => {
+  const pair = (key, text, file = PHYSICS_CHECK) => findLeaks([
+    `{{< fillin question="Find it." answer="${key}" >}}`, `{{< fillin question="${text}" answer="7" answerForm="whole-number" >}}`].join('\n\n'), { file })
+    .filter((leak) => leak.keyLine === 1).map((leak) => leak.part);
+  assert.deepEqual(pair('1.7\\times10^{15}', 'An asteroid of mass $1.7 \\times 10^{15}$ kg falls. How far?'), ['stem']);
+  assert.deepEqual(pair('1.7\\times10^{15}', 'An asteroid of mass $1.7 \\times 10^{14}$ kg falls. How far?'), []);
+  assert.deepEqual(pair('1.7\\times10^{15}', 'An asteroid of mass $1.7 \\times 10^{15}$ kg falls. How far?', 'content/physical-sciences/chemistry/knowledge-check-01-03.md'), [], 'a Physics reading');
+  const BLOCKS = '\\frac{m_2}{m_1+m_2}g';
+  for (const twin of ['a = \\frac{m_2g}{m_1 + m_2}', '\\frac{m_{2}g}{m_{2} + m_{1}}', 'g\\frac{m_2}{m_1 + m_2} = a']) assert.deepEqual(pair(BLOCKS, `The blocks have $${twin}$. How far?`), ['stem'], twin);
+  for (const other of ['T = \\frac{m_1m_2g}{m_1 + m_2}', 'a = \\frac{m_1g}{m_1 + m_2}', 'm_1, m_2', 'w = m_2g']) assert.deepEqual(pair(BLOCKS, `The blocks have $${other}$. How far?`), [], other);
+});
+
+test('a key whose value rounds twice across a boundary is said to be, from the arithmetic its Solution prints (6.1\'s helicopter)', () => {
+  const HELICOPTER = '$$\\begin{aligned} F &= \\sqrt{(4.50\\ \\text{N})^2 + (5.25\\ \\text{N})^2} \\\\ &= 6.91\\ \\text{N} \\end{aligned}$$';
+  const said = (answer, solution, { form = 'sig-figs:3 last-digit:0', accept = '' } = {}) => roundsTwice({ type: 'fillin', question: 'Find it. Enter it in newtons.', answer, form, accept }, solution);
+  // √(4.50² + 5.25²) = 6.914658: 6.91, and 6.92 by way of 6.915.
+  assert.match(said('6.91', HELICOPTER), /= 6\.914658, and typed as 6\.915 or 6\.92 it is graded incorrect/);
+  assert.equal(said('6.91', HELICOPTER, { accept: '6.92' }), null, 'the other rounding accepted');
+  // A tie, a print at one more figure, and kilojoules from joules.
+  assert.match(said('530', '$W = (10.5\\ \\text{N})(50.0\\ \\text{m}) = 530\\ \\text{J}$', { form: 'sig-figs:2 last-digit:0' }), /typed as 5\.2\\times10\^\{2\} it is graded incorrect/);
+  assert.equal(said('530', '$W = (10.5\\ \\text{N})(50.0\\ \\text{m}) = 530\\ \\text{J}$', { form: 'sig-figs:2 last-digit:0', accept: '520' }), null);
+  assert.match(said('6.91', '$F = 6.9147\\ \\text{N} = 6.91\\ \\text{N}$'), /6\.915/);
+  assert.match(said('6.91', '$K = (2.00\\ \\text{kg})(3457.3\\ \\text{J/kg}) = 6.91\\ \\text{kJ}$'), /6\.915/);
+  // One rounding, and nothing is said; nor of a side whose value is not the key's.
+  assert.equal(said('5.00', '$D = \\sqrt{(3.00\\ \\text{km})^2 + (4.00\\ \\text{km})^2} = 5.00\\ \\text{km}$'), null);
+  assert.equal(said('6.91', '$F = (2.00)(3.10) = 6.91\\ \\text{N}$'), null);
+  // No arithmetic alone before the key, or no measured key: unread, not agreed.
+  for (const unread of ['$F = ma = 6.91\\ \\text{N}$', 'It is 6.91 N.', '$F = 6.91\\ \\text{N}$']) assert.equal(said('6.91', unread), undefined, unread);
+  assert.equal(said('6.91', HELICOPTER, { form: 'decimal' }), undefined);
+  assert.equal(arithmeticValue('(200.0\\ \\text{m})\\sin 30^\\circ').toFixed(6), '100.000000');
+  assert.equal(arithmeticValue('\\frac{9.80\\ \\text{m/s}^2}{2}'), 4.9);
+  for (const unread of ['3.00\\hat{\\mathbf{i}}', 'mg', '', '\\ln 2x', '2e^{3}']) assert.equal(arithmeticValue(unread), null, unread);
+});
+
+test('sources print a "read it" line for such a key, and none once `accept` holds the other rounding', () => {
+  const page = (accept) => `### 2.1 Vectors\n\n{{< fillin question="A hiker walks 3.00 km east and then 4.00 km north. Find the length of the displacement. Enter the length in kilometers." answer="5.00" answerForm="sig-figs:3 last-digit:0"${accept} >}}\n`;
+  const sources = (accept, solution) => checkSources(page(accept), () => WALK, { file: PHYSICS_CHECK, pageOf: () => walkPage(solution) });
+  const TWICE = '$$D = (2.00)(2.50235)\\ \\text{km} = 5.00\\ \\text{km}$$';
+  const named = sources('', TWICE);
+  assert.deepEqual([named.confirmed, named.failures.length, named.named.length], [1, 0, 1]);
+  assert.match(named.named[0].detail, /^read it: the Solution works this key as \(2\.00\)\(2\.50235\).*typed as 5\.01 it is graded incorrect/);
+  assert.deepEqual(sources(' accept="5.01"', TWICE), { confirmed: 1, failures: [] });
 });

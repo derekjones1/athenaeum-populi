@@ -18,7 +18,7 @@ import {
   acceptedKeys, ANSWER_FORM_TOKENS, bracketsAsParentheses, checkAnswer, checkFormAsGraded, describeAnswerForm,
   describeFormFeedback, describeIncorrectFeedback, READING_NEAR_MISS_FEEDBACK, multipleUnitFeedback, READING_UNWORKED_FEEDBACK, readingKeyProblem, NEAR_MISS_FEEDBACK, NEAR_MISS_TABLE_SENTENCE, WRONG_SIGN_FEEDBACK, THOUSAND_FEEDBACK, measuredKeyProblem, parseAnswerForm,
   preprocess, checkForm, VECTOR_FEEDBACK, UNEVALUATED_DERIVATIVE_FEEDBACK, UNEVALUATED_LIMIT_FEEDBACK, UNEVALUATED_SERIES_FEEDBACK, EXACT_VALUE_FEEDBACK,
-  readKeyboard, describeUnitFeedback, COMPONENT_UNIT_FEEDBACK, PLUS_MINUS_FEEDBACK, RATIO_FEEDBACK, RATIO_FORM_FEEDBACK,
+  readKeyboard, describeUnitFeedback, COMPONENT_UNIT_FEEDBACK, subscriptFeedback, PLUS_MINUS_FEEDBACK, RATIO_FEEDBACK, RATIO_FORM_FEEDBACK,
 } from './check-answer.mjs';
 
 const ANSWER = 'x^2 + 5x + 6';
@@ -9176,6 +9176,7 @@ test('no sentence the grader writes holds TeX: the field shows it as text (Physi
   }
   for (const variable of ['x', 'theta', R`\theta`, R`\rho`]) sentences.push(['differential', differentialMissingFeedback(variable)], ['differential', differentialMisplacedFeedback(variable)]);
   for (const reason of ['none-of-two', 'one-of-two', 'more-than-two', 'other-two', 'part-of-two', 'unmatched']) sentences.push([reason, twoConstantFeedback(reason, ['c_1', 'C_{12}'])]);
+  sentences.push(['subscript', subscriptFeedback([R`\theta_0`, 'c_12', 'm_1'])]);
   for (const [name, sentence] of sentences) assert.doesNotMatch(sentence, /[$\\{}]|_\d/, `${name}: ${sentence}`);
   assert.equal(describeFormFeedback('-40', undefined, R`\langle 0,0,-40\rangle`),
     'That is a number, and the answer is a vector — write it in component form, between angle brackets, or with i, j, k.');
@@ -9533,6 +9534,27 @@ test('a minus sign in front of one measured vector is distributed over it, and n
   assert.equal(checkForm('-(95.3i+280j)', measured, key), false);
 });
 
+// The block-2 Knowledge Check probe of Physics 1, December 27, 2026: Section
+// 5.3's soccer ball prints 0.400 kg and a = 3.00i + 7.00j, and those two typed
+// side by side graded `correct`.
+test('a measured vector left as a number times a vector is a calculation not finished', () => {
+  const force = '\\langle 1.20,2.80\\rangle';
+  const measured = 'sig-figs:3 last-digit:0';
+  for (const [response, key, form, verdict] of [
+    ...['0.400(3.00i+7.00j)', '0.400\\left(3.00\\hat{i}+7.00\\hat{j}\\right)', '0.400\\langle 3.00,7.00\\rangle', '0.400<3.00,7.00>', '0.400\\cdot(3.00i+7.00j)', '(3.00i+7.00j)0.400', '\\frac{0.600i+1.40j}{0.500}']
+      .map((typed) => [typed, force, measured, 'form']),
+    ['0.400(3.00i-7.00j)', force, measured, 'incorrect'],
+    ['0.400(20.0i)', '\\langle 8.00,0\\rangle', measured, 'form'],
+    ...['1.20i+2.80j', '<1.20,2.80>', '(1.20i+2.80j)'].map((typed) => [typed, force, measured, 'correct']),
+    ['-(1.20i+2.80j)', '\\langle -1.20,-2.80\\rangle', measured, 'correct'],
+    // Where no figures are counted, the scalar in front is the vector's own writing.
+    ['\\frac15(3i-4j)', '\\langle\\frac35,-\\frac45\\rangle', '', 'correct'],
+    ['\\frac{1}{\\sqrt2}(i+j)', '\\langle\\frac{1}{\\sqrt2},\\frac{1}{\\sqrt2}\\rangle', 'exact', 'correct'],
+  ]) assert.equal(checkAnswer(response, key, { form }), verdict, `${response} against ${key} under ${form}`);
+  assert.equal(checkForm('0.400(3.00i+7.00j)', measured, force), false);
+  assert.match(describeFormFeedback('0.400(3.00i+7.00j)', measured, force), /finish the calculation/);
+});
+
 // Physics 1's Chapter 5 Review, 89: the source prints "0.40 or 40%", and the
 // closing asks "Enter the fraction as a decimal." (December 27, 2026).
 test('a percent typed where the fraction is asked as a decimal is the right value in the other writing', async () => {
@@ -9629,4 +9651,36 @@ test('a ± for one value is refused with its reason, and the size is not confirm
   assert.equal(line(R`\pm4`, 'x=3'), '');
   assert.equal(line(VELOCITY.replace('2E', 'E'), VELOCITY), '', 'no ± in the response');
   assert.equal(checkAnswer(R`\pm3`, '3,-3', {}), 'correct');
+});
+
+test('a subscripted letter typed without its subscript is form, with how to type one, and never correct (Physics 1\'s Knowledge Check 2, Section 6.1)', () => {
+  const TENSION = R`\frac{2m_1m_2}{m_1+m_2}g`;
+  const line = (typed, key, options = {}) => {
+    const verdict = checkAnswer(typed, key, options);
+    return verdict === 'form' ? describeFormFeedback(typed, options.form ?? '', key, options) : verdict;
+  };
+  // As the field holds the keystrokes `m2g/(m1+m2)`, `(m2*g)/(m1+m2)`, `m2/(m1+m2)→g`.
+  for (const typed of [R`\frac{m2g}{\left(m1+m2\right)}`, R`\frac{\left(m2\cdot g\right)}{\left(m1+m2\right)}`, R`\frac{m2}{\left(m1+m2\right)}g`, R`\frac{gm2}{m2+m1}`]) {
+    assert.equal(line(typed, R`\frac{m_2}{m_1+m_2}g`), 'That answer is right — now write m₁ and m₂ with their subscripts: type an underscore (_) between the letter and the number, then press the right-arrow key to leave the subscript.', typed);
+  }
+  assert.equal(line(R`\frac{2m1m_2}{m_1+m_2}g`, TENSION), subscriptFeedback(['m_1']), 'only the letter left bare is named');
+  assert.equal(subscriptFeedback(['m_1']), 'That answer is right — now write m₁ with its subscript: type an underscore (_) between the letter and the number, then press the right-arrow key to leave the subscript.');
+  assert.match(subscriptFeedback(['a_1', 'a_2', 'a_3']), /write a₁, a₂, and a₃ with their subscripts/);
+  // A Greek letter, a braced key, a vector, a list's `accept`, and `D`-lettered neighbours.
+  assert.match(line(R`\theta0\cos(\sqrt{\frac{g}{L}}t)`, R`\theta_{0}\cos(\sqrt{\frac{g}{L}}t)`), /write θ₀ with its subscript: type an underscore/);
+  assert.equal(line(R`\langle v0t,-\frac{g}{2}t^2\rangle`, R`\langle v_{0}t,-\frac{g}{2}t^{2}\rangle`), subscriptFeedback(['v_0']));
+  assert.equal(line('v0t', '2x', { accept: 'v_0t' }), subscriptFeedback(['v_0']));
+  // The subscripts typed: correct as before.
+  assert.equal(line(R`\frac{\left(m_2g\right)}{\left(m_1+m_2\right)}`, R`\frac{m_2}{m_1+m_2}g`), 'correct');
+  // A wrong answer is told nothing of its subscripts; another numeral or letter is another symbol.
+  for (const typed of [R`\frac{m1g}{m1+m2}`, R`\frac{m2g}{m1-m2}`, R`\frac{2m2g}{m1+m2}`, R`\frac{m3g}{m1+m3}`, R`\frac{n2g}{n1+n2}`, R`\frac{m12g}{m1+m12}`, R`\frac{mg}{m+m}`]) {
+    assert.equal(line(typed, R`\frac{m_2}{m_1+m_2}g`), 'incorrect', typed);
+  }
+  assert.equal(checkAnswer('x2', '2x', {}), checkAnswer(R`x\cdot2`, '2x', {}), 'a key with no subscript reads no numeral as one');
+  assert.equal(line('v0x2', '2v_0x'), subscriptFeedback(['v_0']), 'a numeral after a letter the key gives no such subscript is a factor');
+  assert.equal(line('v0.5', '0.5v_0'), 'incorrect', 'a decimal is no subscript');
+  // The base of a logarithm is no subscript of a name.
+  assert.equal(checkAnswer(R`\log2(x)`, R`\log_2(x)`, {}), 'incorrect');
+  // A general solution's constants keep the sentences of ruling 307.
+  assert.doesNotMatch(line('c1e^{5x}+c2e^{-2x}', 'c_{1}e^{5x}+c_{2}e^{-2x}', { form: 'general-solution' }), /underscore/);
 });

@@ -9099,6 +9099,8 @@ function unfinishedCircle(studentRaw) {
 /** `options` are the item's own (mode, question, variables, accept), as checkAnswer takes them. */
 export function describeFormFeedback(studentRaw, spec, answerRaw, options = {}) {
   if (isDimension(answerRaw) && dimensionInCapitals(studentRaw, options.question) !== null) return DIMENSION_CAPITALS_FEEDBACK;
+  const unlowered = answerRaw === undefined ? null : subscriptsLeftOff(readKeyboard(studentRaw, answerRaw), answerRaw, { ...options, form: spec });
+  if (unlowered) return subscriptFeedback(unlowered);
   if (colonRatio(readKeyboard(studentRaw, answerRaw), answerRaw, options.question) !== null) return RATIO_FORM_FEEDBACK;
   studentRaw = componentNumber(studentRaw, answerRaw, options.question) ?? studentRaw;
   answerRaw = keyOfFormVerdict(studentRaw, answerRaw, spec, options);
@@ -13457,9 +13459,17 @@ function isLetterScalar(raw, letters, sums = false) {
  *   `\frac12\langle2,4\rangle` hide a common factor (scaledReduces).
  * Arithmetic inside the list (`2\langle1+1,3\rangle`) is refused as it is
  * with no scalar.
+ * Under `sig-figs` it never holds: the scalar is a measured number and the
+ * multiplication is the calculation asked. "A 0.400-kg soccer ball …
+ * undergoes acceleration given by a = (3.00i + 7.00j) m/s². Find the resultant
+ * force" was answered by its own two data, `0.400(3.00i+7.00j)`, each at three
+ * figures (Physics 1's second Knowledge Check, December 27, 2026), where
+ * `0.400(3.00)` for a number is `form`. A bare minus sign is no scalar
+ * (minusDistributed).
  */
 function scaledFormHolds(split, i, held) {
   if (!split || split.scalars.length === 0) return false;
+  if (String(held).split(' ').some((token) => SIG_FIGS_TOKEN.test(token))) return false;
   if (split.scalars.some((scalar) => /^[+-]?\s*\d+$/.test(scalar.trim()))) return false;
   const inner = split.inner[i] ?? '0';
   return split.scalars.every((scalar) => checkFormAsGraded(scalar, held))
@@ -14669,6 +14679,44 @@ export function describeUnitFeedback(studentRaw, answerRaw, options = {}) {
   return componentNumber(readKeyboard(studentRaw, answerRaw), answerRaw, options.question) === null ? '' : COMPONENT_UNIT_FEEDBACK;
 }
 
+/**
+ * A subscripted letter typed without its subscript, `\frac{m2g}{(m1+m2)}` for
+ * the key `\frac{m_2}{m_1+m_2}g`: the field leaves a typed `m2` as m and 2,
+ * and the response was "Not quite" with nothing said of the subscript
+ * (Physics 1's Knowledge Check 2, Section 6.1, December 27, 2026). Calculus
+ * ruled `c1` for `c_1` `form` in a general solution (docs/subjects/calculus.md,
+ * ruling 307), and this is that verdict for every other key: never `correct`,
+ * and only where the key writes that very letter with that very numeral below
+ * it and the response, its subscripts lowered, is `correct`.
+ */
+const LETTER_WITH_NUMERAL = /(\\[a-zA-Z]+|[a-zA-Z])\s*(\d+)/g;
+const NUMERAL_SUBSCRIPT = /(\\[a-zA-Z]+|[a-zA-Z])\s*_\s*(?:\{\s*(\d+)\s*\}|(\d))/g;
+const nameHoldsSubscript = (base) => base.length === 1 || Object.hasOwn(GREEK_LETTERS, base.slice(1));
+/** The response with each such letter's numeral lowered, and the letters it lowered: `{ text, names }`, or null where it has none. */
+function numeralsLowered(studentRaw, answerRaw, accept) {
+  const keyed = new Set([answerRaw, ...acceptedKeys(accept)].flatMap((key) => [...String(key ?? '').matchAll(NUMERAL_SUBSCRIPT)]
+    .filter(([, base]) => nameHoldsSubscript(base)).map(([, base, braced, bare]) => `${base}_${braced ?? bare}`)));
+  if (keyed.size === 0) return null;
+  const names = new Set();
+  const text = String(studentRaw ?? '').replace(LETTER_WITH_NUMERAL, (match, base, numeral) => {
+    if (!keyed.has(`${base}_${numeral}`)) return match;
+    names.add(`${base}_${numeral}`);
+    return `${base}_{${numeral}}`;
+  });
+  return names.size ? { text, names: [...names].sort() } : null;
+}
+/** The names whose subscript is all that is wrong with a response, or null. A general solution's constants have their own sentences. */
+function subscriptsLeftOff(studentRaw, answerRaw, options = {}) {
+  if (GENERAL_SOLUTION_FORM.test(String(options.form ?? ''))) return null;
+  const lowered = numeralsLowered(studentRaw, answerRaw, options.accept);
+  return lowered && checkAnswer(lowered.text, answerRaw, options) === 'correct' ? lowered.names : null;
+}
+export function subscriptFeedback(names) {
+  const printed = names.map((name) => printedName(name.replace(/_.*$/, '')) + printedName(name.replace(/^.*(?=_)/, '')));
+  const listed = printed.length > 2 ? `${printed.slice(0, -1).join(', ')}, and ${printed.at(-1)}` : printed.join(' and ');
+  return `That answer is right — now write ${listed} with ${names.length > 1 ? 'their subscripts' : 'its subscript'}: type an underscore (_) between the letter and the number, then press the right-arrow key to leave the subscript.`;
+}
+
 export function checkAnswer(studentRaw, answerRaw, options = {}) {
   if (gradingDepth === 0) {
     const lettered = withDAsLetter(studentRaw, answerRaw, options);
@@ -14700,7 +14748,9 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
       // `2\ s` against 1: the letter is a unit, not an unfinished formula.
       if (verdict === 'form' && bare === 'incorrect') return bare;
     }
-    return (verdict === 'incorrect' || verdict === 'invalid') && expressionWithUnit(response, answerRaw, options) ? 'unit' : verdict;
+    if (verdict !== 'incorrect' && verdict !== 'invalid') return verdict;
+    if (expressionWithUnit(response, answerRaw, options)) return 'unit';
+    return subscriptsLeftOff(response, answerRaw, options) ? 'form' : verdict;
   } finally {
     gradingDepth -= 1;
     if (gradingDepth === 0) {

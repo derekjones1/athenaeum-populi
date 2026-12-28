@@ -790,6 +790,14 @@
     "result": "agrees"
    }
   },
+  "01187c78d8ba6054": {
+   "verdict": "ok",
+   "note": "KC 2 7.2 § introduction, m58308",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "011a35f10288c876": {
    "verdict": "ok",
    "note": "source exercise fs-idp126933936 part (c), missing species of the source answer: ¹⁷₈O (18=18, 9=9)",
@@ -7492,6 +7500,14 @@
     "result": "agrees"
    }
   },
+  "09b5720ca908d8f6": {
+   "verdict": "ok",
+   "note": "KC 2 5.5 § section body, m58299",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "09b5cfc8e8e2a147": {
    "verdict": "ok",
    "note": "source exercise fs-idp282297472 part (d); key beryllium chloride | carried November 11, 2026: the stem lost only the retired pointer sentence \"Use the periodic table.\" (the table is now a control on every Chemistry page) | carried 2026-11-26 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | lint sweep December 1, 2026: the hint rewritten to print no word of its family's keys (hint-prints-key-word)",
@@ -11807,6 +11823,14 @@
     "result": "agrees"
    }
   },
+  "0f2e4d0a01137d87": {
+   "verdict": "ok",
+   "note": "KC 2 7.2 § Example: Kinetic Energy Relative to Different Frames, m58308",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0f2ec107cef6fdbb": {
    "verdict": "ok"
   },
@@ -12843,6 +12867,14 @@
   "10a0041b540e6198": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "10a2de5004329157": {
+   "verdict": "ok",
+   "note": "KC 2 6.1 § Example: What Force Acts on a Model Helicopter?, m58303",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "10ab6c0d5c9360b6": {
    "verdict": "ok",
@@ -14769,6 +14801,14 @@
    "verdict": "ok",
    "note": "KC 4 17.4 § Pathogen Recognition, m58880 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | Microbiology KC re-review Sep 24 2026 (KC 13-14, 15-20, 21-26): parent re-read of the replacement/reworded self-check; model answer is the module sentences, rubric decomposes it"
   },
+  "1351de5440ba2d69": {
+   "verdict": "ok",
+   "note": "KC 2 7.1 § Work Done by Forces that Vary, m58719",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1352bd5e84a109f5": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -15090,6 +15130,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "13b7d6d4accf3ef7": {
+   "verdict": "ok",
+   "note": "KC 2 5.1 § Development of the Force Concept, m58295"
   },
   "13b9dd26bddcfded": {
    "verdict": "ok",
@@ -16566,6 +16610,14 @@
     "result": "agrees"
    }
   },
+  "158c3e8b9de7e8b6": {
+   "verdict": "ok",
+   "note": "KC 2 8.3 § Systems with a Single Particle or Object, m58314",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "158f88bb873696e2": {
    "verdict": "ok",
    "note": "KC 7 43.3 § body Male Reproductive Anatomy (fs-idp844928), m66673 — parent re-read against the module | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
@@ -16808,6 +16860,10 @@
     "result": "agrees"
    }
   },
+  "15e0f7390dd2ed68": {
+   "verdict": "ok",
+   "note": "KC 2 6.3 § Inertial Forces and Noninertial (Accelerated) Frames: The Coriolis Force, m58305"
+  },
   "15e15d53523747c9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -16847,6 +16903,14 @@
   "15e9a7cf78b5c2bd": {
    "verdict": "ok",
    "note": "source exercise fs-idm160286704 (printed 43) part (a), simulation selfcheck; model = solution fs-idm315474368 part (a)"
+  },
+  "15ea45043b315d4e": {
+   "verdict": "ok",
+   "note": "KC 2 8.2 § opening passage, m58313",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "15ebd0b316242c22": {
    "verdict": "ok",
@@ -27797,6 +27861,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "248798b3c4765e2a": {
+   "verdict": "ok",
+   "note": "KC 2 5.1 § Development of the Force Concept, m58295",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2489144e89ffff7d": {
    "verdict": "ok"
   },
@@ -34363,6 +34435,10 @@
     "result": "agrees"
    }
   },
+  "2d5a51acc9a9d228": {
+   "verdict": "ok",
+   "note": "KC 2 6.4 § Terminal Velocity, m58306"
+  },
   "2d610c556b7f9a4f": {
    "verdict": "ok"
   },
@@ -39767,6 +39843,14 @@
    "verdict": "ok",
    "note": "u = <7-(-1), -5-6> = <8,-11> -> 8i-11j; node -e confirmed (7-(-1),-5-6)=(8,-11). | carried 2026-10-06 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "34dfafa1410e05bc": {
+   "verdict": "ok",
+   "note": "KC 2 5.2 § section opening, m58296",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "34e74182c5b0fc4f": {
    "verdict": "ok",
    "note": "glossary recall: translocation (fs-idm62287216) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -40150,6 +40234,14 @@
   "355958ef8656525e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "35595cf438568910": {
+   "verdict": "ok",
+   "note": "KC 2 6.2 § Example: A Crate on an Accelerating Truck, m58304",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -42975,6 +43067,14 @@
   "393cb2309e1fd911": {
    "verdict": "ok",
    "note": "KC 1 4.2 § Review Exercise 403, m53943",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "39424e2a282697d5": {
+   "verdict": "ok",
+   "note": "KC 2 5.2 § summary, m58296",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -53541,6 +53641,10 @@
     "result": "agrees"
    }
   },
+  "474de949308ddcb8": {
+   "verdict": "ok",
+   "note": "KC 2 8.5 § opening passage, m58661"
+  },
   "47536ecbfb05ccea": {
    "verdict": "ok",
    "note": "source exercise fs-id1172100953578 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -57673,6 +57777,14 @@
     "result": "agrees"
    }
   },
+  "4ccb53bc5db8a3fc": {
+   "verdict": "ok",
+   "note": "KC 2 6.3 § Banked Curves, m58305",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4ccf5107277865bb": {
    "verdict": "ok",
    "note": "parent re-read 2026-09-27: spec system slope -4 through the origin and horizontal y = -4 match y = -4x and y = -4"
@@ -58136,6 +58248,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "4d6d76c16a5d9a5f": {
+   "verdict": "ok",
+   "note": "KC 2 6.2 § Atomic-Scale Explanations of Friction, m58304"
   },
   "4d70a861a8ed84ad": {
    "verdict": "ok",
@@ -60500,6 +60616,10 @@
    "verdict": "ok",
    "note": "Try It 1: plot (2, pi/3). node: 2*cos(pi/3)=1, 2*sin(pi/3)=1.7321 -> option 0 (correct answerIndex=0); distractors vary radius, angle, and reflected quadrant. | Re-read October 6, 2026 after the polar grid was re-authored faint: rings consolidated, spokes faint; every plotted object, the window, and the key compared identical spec by spec."
   },
+  "50ba2cafb3fcfea7": {
+   "verdict": "ok",
+   "note": "KC 2 5.2 § Example: When Does Newton’s First Law Apply to Your Car?, m58296"
+  },
   "50bb063f6f70f9b6": {
    "verdict": "ok",
    "note": "source exercise fs-id1167661368103 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -62010,6 +62130,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "52f53837c200d4f7": {
+   "verdict": "ok",
+   "note": "KC 2 7.3 § introduction, m58309"
   },
   "52f79007b80c0c7d": {
    "verdict": "ok",
@@ -70874,6 +70998,14 @@
     "result": "agrees"
    }
   },
+  "5ee21f48289a3570": {
+   "verdict": "ok",
+   "note": "KC 2 5.7 § Constructing Free-Body Diagrams, m58301",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5ee41a73cff1bdba": {
    "verdict": "ok",
    "note": "CT fs-id2024686, model = solution fs-id2097029 verbatim"
@@ -71465,6 +71597,14 @@
   "5fcf7bc24220d0c5": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "5fd38f9c38877359": {
+   "verdict": "ok",
+   "note": "KC 2 6.1 § Example: What Does the Bathroom Scale Read in an Elevator?, m58303",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -81583,6 +81723,15 @@
     "result": "agrees"
    }
   },
+  "6ed091b0e165a54b": {
+   "verdict": "ok",
+   "note": "KC 2 8.3 § Example: Air Resistance on a Falling Object, m58314",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The value agrees with the key (the solver’s unrounded result is the key’s). The count differs: the solver keeps the one figure its data give, and physics.md, “The figures of a measured key”, (e), keeps two where strict counting leaves one; the key is the section page’s print at two figures, and the one-figure answer typed is graded `form`, not incorrect."
+   }
+  },
   "6ed1d6df0b58e607": {
    "verdict": "ok"
   },
@@ -86101,6 +86250,14 @@
     "result": "agrees"
    }
   },
+  "74c6de1afddedffe": {
+   "verdict": "ok",
+   "note": "KC 2 6.3 § Example: What Coefficient of Friction Do Cars Need on a Flat Curve?, m58305",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "74c818933db7cc87": {
    "verdict": "ok",
    "note": "KC 6 31.2 § glossary rhizosphere (fs-idp14317296), m66604 — parent re-read against the module; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items)",
@@ -86257,6 +86414,14 @@
    "note": "glossary recall: climax community (fs-idp269088992) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "74f2736b6b6dd0d4": {
+   "verdict": "ok",
+   "note": "KC 2 7.4 § introduction, m58310",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -88772,6 +88937,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "786f36342e8832c2": {
+   "verdict": "ok",
+   "note": "KC 2 7.4 § Example: Automotive Power Driving Uphill (Significance), m58310"
   },
   "787141509c190dc2": {
    "verdict": "ok",
@@ -98340,6 +98509,10 @@
     "result": "agrees"
    }
   },
+  "84edaf0479363c90": {
+   "verdict": "ok",
+   "note": "KC 2 7.1 § Work Done by Constant Forces and Contact Forces, m58719"
+  },
   "84f23fb410f281f2": {
    "verdict": "ok",
    "note": "KC 7-12 (fillin, line 534): re-derived by the parent from the printed question with exact/numeric computation, independently re-derived by a checker agent, and matched to the printed Answer Key. | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -106138,6 +106311,10 @@
     "result": "agrees"
    }
   },
+  "8fe4c195a5bc9e07": {
+   "verdict": "ok",
+   "note": "KC 2 5.4 § Weight and Gravitational Force, m58298"
+  },
   "8fe9ea4df43b6c9b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -109236,6 +109413,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "94050eb9071d5f88": {
+   "verdict": "ok",
+   "note": "KC 2 5.6 § Real Forces and Inertial Frames, m58300",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Both words are the module’s (“an accelerating or noninertial frame of reference”, m58300); the key is noninertial and the item accepts accelerating."
    }
   },
   "940748f9dda0c687": {
@@ -113495,6 +113681,14 @@
   "99a47065243bd385": {
    "verdict": "ok",
    "note": "source exercise fs-idp110211104 part (e) (confirmed) — provenance backfilled 2026-12-25 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "99a654c3e64ec0fa": {
+   "verdict": "ok",
+   "note": "KC 2 6.1 § Example: What Force Must a Soccer Player Exert to Reach Top Speed?, m58303",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -121792,6 +121986,15 @@
    "verdict": "ok",
    "note": "Two-digit numbers 10-99 containing digit 0: {10,20,...,90} = 9 numbers (script-enumerated), 2^9=512, matches CNXML key. | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "a4c92505b3fcec2e": {
+   "verdict": "ok",
+   "note": "KC 2 8.1 § Example: Spring Potential Energy, m58312",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The value agrees with the key (the solver’s unrounded result is the key’s). The count differs: the solver keeps the one figure its data give, and physics.md, “The figures of a measured key”, (e), keeps two where strict counting leaves one; the key is the section page’s print at two figures, and the one-figure answer typed is graded `form`, not incorrect."
+   }
+  },
   "a4d16750d0e14288": {
    "verdict": "ok",
    "note": "m66611 exercise fs-idm151811072: solution B = 'bilateral'. Matches page key 'bilateral'. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -122776,6 +122979,10 @@
   "a612c0b54beba6e0": {
    "verdict": "ok",
    "note": "Practice (real-world). Solved 2w*w*(w+2)=192 via node scan over integer w: w=4 gives 192 exactly, so width=4, length=8, height=6. Matches CNXML solution for fs-id1165134043608 ('8 by 4 by 6 inches', length-width-height order stated explicitly in the question). | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "a6133fa7abd5d887": {
+   "verdict": "ok",
+   "note": "KC 2 8.3 § opening passage, m58314"
   },
   "a61384c4ca340fa8": {
    "verdict": "ok",
@@ -124213,6 +124420,14 @@
   "a82aea864efc403b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "a82c5d832ff735a4": {
+   "verdict": "ok",
+   "note": "KC 2 6.4 § Drag Forces, m58306",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -130068,6 +130283,14 @@
   "b0868cac82c68a5f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b08bc7fe68b012ff": {
+   "verdict": "ok",
+   "note": "KC 2 8.2 § Example: Conservative or Not?, m58313",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -147699,6 +147922,10 @@
     "result": "agrees"
    }
   },
+  "c92a0db355e198a6": {
+   "verdict": "ok",
+   "note": "KC 2 8.1 § Potential Energy Basics, m58312"
+  },
   "c92b37174383d7a2": {
    "verdict": "ok",
    "note": "glossary recall fs-id2010118 soleal line; meaning = stem; body fs-id2253056 (4th Tibia paragraph) prints it",
@@ -147814,6 +148041,14 @@
   "c9453fadbe03507b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "c945efceb05d1961": {
+   "verdict": "ok",
+   "note": "KC 2 7.3 § Example: Loop-the-Loop, m58309",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -150469,6 +150704,14 @@
     "note": "Key is “primary cell”; “primary battery” is an accept member (m68825 prints both). Agreement."
    }
   },
+  "ccd5e27fe624d7c3": {
+   "verdict": "ok",
+   "note": "KC 2 5.4 § Weight and Gravitational Force, m58298",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ccd6c90e1d79573b": {
    "verdict": "ok",
    "note": "KC 2 6.9 § Review Exercise 459, m53653",
@@ -152696,6 +152939,14 @@
    "note": "Source MC fs-id1167661743528, KEY D (transformation), source options and order preserved verbatim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "cfd5ec3fee6435fd": {
+   "verdict": "ok",
+   "note": "KC 2 5.7 § Significance of the example Two Blocks in Contact, m58301",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -157058,6 +157309,14 @@
     "result": "agrees"
    }
   },
+  "d63a547515edbcac": {
+   "verdict": "ok",
+   "note": "KC 2 8.4 § glossary, m58315",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d63af50ac6e24dfb": {
    "verdict": "ok",
    "note": "source exercise 73 (b): twice as far, turned by pi; source (2r, pi + phi); twin in accept",
@@ -158855,6 +159114,10 @@
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "d889634ba3d6bdcd": {
+   "verdict": "ok",
+   "note": "KC 2 5.3 § Force and Acceleration, m58297"
+  },
   "d88beae5cc6e8ade": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -159235,6 +159498,14 @@
   "d93085790b367937": {
    "verdict": "ok",
    "note": "Check Your Understanding fs-id1165035926252, summit",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d9349c386edfe2fd": {
+   "verdict": "ok",
+   "note": "KC 2 8.5 § opening passage, m58661",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -163866,6 +164137,14 @@
    "verdict": "ok",
    "note": "CT fs-id1282548 solution fs-id1765552 verbatim"
   },
+  "dfbb72446eeee830": {
+   "verdict": "ok",
+   "note": "KC 2 6.2 § Example: Downhill Skier, m58304",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "dfbccb6bfe6a8c6e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -165114,6 +165393,14 @@
   "e175f5d595d0235f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e17a7bae95333066": {
+   "verdict": "ok",
+   "note": "KC 2 8.2 § opening passage, m58313",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -167178,6 +167465,14 @@
     "result": "agrees"
    }
   },
+  "e425550e12184103": {
+   "verdict": "ok",
+   "note": "KC 2 5.3 § Example: Force on a Soccer Ball, m58297",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e42a75a225327136": {
    "verdict": "ok"
   },
@@ -168299,6 +168594,14 @@
     "result": "agrees"
    }
   },
+  "e5c5593db561fad9": {
+   "verdict": "ok",
+   "note": "KC 2 5.1 § Working Definition of Force, m58295",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e5c595dcc1293f6b": {
    "verdict": "ok",
    "note": "self-check re-read after the outside review (December 24, 2026)"
@@ -168408,6 +168711,14 @@
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
+    "result": "agrees"
+   }
+  },
+  "e5e987fe1c5ad59d": {
+   "verdict": "ok",
+   "note": "KC 2 5.3 § Example: What Acceleration Can a Person Produce When Pushing a Lawn Mower?, m58297",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -171797,6 +172108,14 @@
    "verdict": "ok",
    "note": "VC selfcheck (body, note fs-idm151695328 / exercise fs-idm135591200, identical wording in both copies): model answer matches the CNXML solution fs-idm17120448 verbatim — Patient A hypothyroidism (decreased metabolism), Patient B hyperthyroidism (increased metabolism). | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "eadfe880d00c7805": {
+   "verdict": "ok",
+   "note": "KC 2 5.5 § glossary, m58299",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "eae2751b993b02f0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -172996,6 +173315,14 @@
   "ec69f597dd763a23": {
    "verdict": "ok"
   },
+  "ec6c4e8f09f52f9a": {
+   "verdict": "ok",
+   "note": "KC 2 8.4 § Example: Quartic and Quadratic Potential Energy Diagram, m58315",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ec6c99309fd38ab5": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -173769,6 +174096,10 @@
     "result": "adjudicated",
     "note": "key 'virus core' is the module's glossary term; 'core' added to accept so the natural short form grades correct"
    }
+  },
+  "ed426a6fc0a74e84": {
+   "verdict": "ok",
+   "note": "KC 2 5.6 § Normal force, m58300"
   },
   "ed42d27feaa76e2b": {
    "verdict": "ok",
@@ -176931,6 +177262,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "f1e6a156801800cd": {
+   "verdict": "ok",
+   "note": "KC 2 7.1 § Example: Moving a Couch, m58719",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The value agrees with the key (the solver’s unrounded result is the key’s). The count differs: the solver keeps the one figure its data give, and physics.md, “The figures of a measured key”, (e), keeps two where strict counting leaves one; the key is the section page’s print at two figures, and the one-figure answer typed is graded `form`, not incorrect."
    }
   },
   "f1eb8cb60a4af49f": {
@@ -187826,6 +188166,14 @@
   "ffede0c2bafbc9fd": {
    "verdict": "ok",
    "note": "Practice #45 (CNXML fs-id1165135154304, (x^3+6x^2+5x+9)/(x^2+1)^2, source solution (x+6)/(x^2+1)+(4x+3)/(x^2+1)^2). Independently solved via x^3+6x^2+5x+9=(Ax+B)(x^2+1)+(Cx+D), expand and compare coefficients (A=1,B=6,C=4,D=3); matches source. Cross-checked as exact-rational identity via node (17 sample points, no real poles). Grader: self=correct, retype-of-printed=form. Note: chose this exercise over the group's fs-id1165135333748 ((x^2+5x+5)/(x+2)^2) and fs-id1165135641578 ((2x-9)/(x^2-x)^2), whose printed denominators are repeated LINEAR factors despite being filed under the 'repeated irreducible quadratic' exercise group — both still algebraically correct as printed, but off-objective; dismissed as Practice candidates for that reason, not as defects. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "fff1c84b3bde4253": {
+   "verdict": "ok",
+   "note": "KC 2 7.2 § Example: Kinetic Energy of an Object, m58308",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "fff340ea95536c5a": {
    "verdict": "ok",

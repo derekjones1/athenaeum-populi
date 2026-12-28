@@ -106,6 +106,12 @@ const REPRESENTATIVE_PAGES = [
     path: '/physical-sciences/physics-1/knowledge-check-01-04/',
   },
   {
+    // Worked examples asked as choices, one of them with formulas for its
+    // options, a coefficient with no unit, and a key in powers of ten.
+    name: 'physics block 2 knowledge check (chapters 05–08)',
+    path: '/physical-sciences/physics-1/knowledge-check-05-08/',
+  },
+  {
     // A check with measured fill-ins, typed formulas, and no hints; the
     // periodic-table control sits on its rail as on a section page.
     name: 'chemistry block 1 knowledge check (chapters 01–03)',

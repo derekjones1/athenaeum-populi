@@ -997,7 +997,7 @@ with "physics" for "chemistry" and with what follows; a run follows
 | Block | Chapters | Sections | Items | File |
 |---|---|---|---|---|
 | 1 | 1–4 | 22 | 44–66 (60, authored) | `knowledge-check-01-04.md` |
-| 2 | 5–8 | 20 | 40–60 | `knowledge-check-05-08.md` |
+| 2 | 5–8 | 20 | 40–60 (50, authored) | `knowledge-check-05-08.md` |
 | 3 | 9–11 | 19 | 38–57 | `knowledge-check-09-11.md` |
 | 4 | 12–14 | 18 | 36–54 | `knowledge-check-12-14.md` |
 | 5 | 15–17 | 20 | 40–60 | `knowledge-check-15-17.md` |
@@ -1007,6 +1007,12 @@ with "physics" for "chemistry" and with what follows; a run follows
 - **Its data are in its question's words.** A check has no figure: an example
   that takes a length, an angle, or a direction from a drawing is not used. A
   pointer to a figure that gives the question nothing it lacks is dropped.
+  **So is an arrangement** (Section 6.1's two attached blocks: that the
+  second block hangs is the drawing's, and the blind solver said so), **and
+  the meaning of a datum that only the Strategy or the Solution gives**:
+  Section 7.4's 15% grade, a tangent by the Strategy, where a sine moves the
+  key by a unit; Section 6.4's motorboat, whose 4.0 m/s is the initial speed
+  only in its Solution.
   **An answer the example measures on a drawing** with a ruler and a
   protractor (Section 2.1's construction of the resultant) is not used
   either: its key is a reading, not a result of its data.
@@ -1179,6 +1185,28 @@ the helpers a gate takes them from; Physics 2 and 3 are one row each.
 - A key written at other figures than its `sig-figs` declares (`22.20` under
   `sig-figs:3`) passes `npm run lint` and is refused by `verify-section`.
 
+- **What `kc sources` holds on a check since block 2** (each with a test):
+  a `symbolic` key against the expression the Solution ends on, a wrong
+  letter, sign, or sibling expression refused; a worked example asked as a
+  `multiplechoice`, each wrong option refused; and **a measured key worked
+  from the arithmetic its Solution prints** (`= \sqrt{…} = 6.91`), with a
+  "read it" line where the value rounds twice across a boundary, or stands at
+  a tie, and `accept` lacks the other rounding. It works a step that is
+  numbers alone and stands directly before the key's print, about half the
+  measured keys of a check, and is silent on the rest: the checker still
+  computes every key to one more figure. It still confirms a number the
+  Solution prints beside the key under a closing that does not tell them
+  apart (196 and 250 beside 147), with a "read it" line.
+- **A number times a vector is `form` under `sig-figs`**: `0.400(3.00i+7.00j)`,
+  a stem's own data unmultiplied, was `correct` against
+  `\langle 1.20,2.80\rangle`.
+- **A subscripted letter typed without its subscript is `form`**:
+  `m2g/(m1+m2)` against `\frac{m_2}{m_1+m_2}g`. The field leaves `m2` as
+  typed. The sentence names the letters and says to type an underscore. It is
+  never `correct`, and a wrong answer is told nothing. No typing line and no
+  `accept` member is needed for it. The rule is the grader's, so it holds on
+  every book (20 fill-ins of five books when it was written).
+
 **The Chapter Review page.** Its problems stand in a module that a section
 page also uses, so every source gate reads a page in one of two scopes
 (`pageScope` in `tools/lib/openstax-source.mjs`). A page listed under
@@ -1290,9 +1318,26 @@ chapters, so each count is a floor. What a later run needs from it:
 
 ## Open, for Derek
 
-Seven questions are open; the pages and the grader carry the recommended form
+Nine questions are open; the pages and the grader carry the recommended form
 until Derek decides.
 
+- **Knowledge Check 2 asks Section 8.1's spring example, part (a), though a
+  Check Your Understanding of that page keys 23 cm and the stem prints
+  "23 cm".** "A usable example" bars an example where an item of the block
+  "keys a number the stem prints". That item starts from other data (22.0 cm
+  and 0.0800 J), asks a length where this asks an energy, and reaches 23 only
+  by rounding 22.83, so neither answer is read off the other; the sweep read
+  it and agreed. **Recommended: keep it**, and read the rule as barring a
+  number that a learner could carry from one item to the other.
+- **An answer typed without its subscripts is now told how to type them**
+  (`m2g/(m1+m2)` for a key in $m_1$ and $m_2$), where it was marked wrong with
+  no reason. The verdict is `form`, never `correct`, and it moved on 20
+  fill-ins of five books: Physics 1, Calculus Volumes 1 and 3, Precalculus,
+  and Intermediate Algebra. A general solution typed `c1e^{3x}+c2xe^{3x}`
+  already had a `form` verdict, with a sentence that is untrue of it ("this
+  answer has one" constant). **Recommended: keep the new verdict, and give
+  that Calculus case the same sentence** (one line and one test assertion;
+  not done, since it is Calculus's wording).
 - **Section 5.4's Problem 41 carries an added sentence**, "Take the acceleration
   due to gravity on the Moon to be 1.62 m/s²." The stem prints no value and
   cannot be answered without one; the footer names the sentence, and the keys

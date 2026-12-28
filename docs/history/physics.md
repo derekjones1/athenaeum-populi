@@ -3091,4 +3091,151 @@ records, and `npm test` is green.
 
 ### The next run
 
-Knowledge Check 2, Chapters 5 to 8, as before.
+Knowledge Check 2, Chapters 5 to 8, as before (done December 27, 2026: the entry below).
+
+## The footer reading of Chapters 5 to 8 (December 27, 2026)
+
+Block 2's footers were read whole before its Knowledge Check, one Author-kind
+reader per chapter, on `docs/re-review/brief-footer-keys-reader.md`; no footer
+had been reworded first.
+
+- **Read:** 24 pages, 571 clauses, every stated count counted on the page or
+  against the prep tool's inventory.
+- **Changed, twelve clauses on ten footers:** two wrong counts (8.2's long
+  displays, five and not four; 8.4's note on the square root and the angle,
+  one note and not two); six missing clauses (5.3, the positive direction on
+  the braking car; 6.1, the strategy set as a callout; 6.2, the words that
+  name the simulation; 6.4, the Interactive box set as a callout; 8.4, the
+  sentence added to a model answer); one false place (8.5); and four clauses
+  that said an answer in other words (7.1's note on friction, 7.4's three
+  phrases on "negative power", the Chapter 6 Review's "down the plane").
+- **Found outside a footer, and corrected:** Section 8.4 printed the glider's
+  maximum speed as ±√(2E/m), as the source does. The page keeps the print,
+  with a Source note beside the one on the free-fall speed, a footer clause,
+  a decisions entry, and erratum 6721. No item changed, and no record moved.
+- **A gap in the brief's tool:** `--choices` does not list a yes-or-no key, so
+  "the question on negative power" passed it. The reader's own check 1 holds
+  it; the tool was not changed.
+- **Cost (subagent tokens, thousands):** readers 260, 227, 171, and 220.
+
+## Knowledge Check 2, Chapters 5 to 8 (December 27, 2026)
+
+The book's second check, `knowledge-check-05-08.md`, run from
+`docs/briefs/physics/kc-run.md`.
+
+### What was written
+
+50 items under 20 section headings: 14 fill-ins that re-ask worked examples
+(thirteen measured numbers, one of them a coefficient with no unit and one in
+powers of ten, and one vector), two worked examples asked as choices (7.3's
+loop-the-loop, with options written for the check, and 8.2's three forces),
+one worked example asked as a self-check (5.2), 20 written recall items, and
+13 written self-checks. Ten sections have three items and ten have two (5.4,
+5.5, 5.6, 5.7, 6.4, 7.3, 7.4, 8.1, 8.4, 8.5). The sentence on $g$ stands on
+four items; the vector typing line stands once, in Section 5.3. Seven
+sections carry written items only (5.1, 5.4, 5.5, 5.6, 5.7, 7.4, 8.5), and
+6.4 lost its one example at the solve.
+
+### Before the wave
+
+- **The examples.** One Author-kind drafter proposed a ruling on each of the
+  block's 57 worked examples (21 use, 8 open, 28 not used) and ran a trial
+  stem of each usable one through the gates. The parent ruled 18 usable.
+  Against the drafter's recommendation, 7.4's uphill car was left out: what a
+  15% grade means is said only in its Strategy, and a sine in place of the
+  tangent gives 59 kW against the key's 58. Against the letter of "A usable
+  example", 8.1's spring (a) was kept (see "For Derek").
+- **The gate probe** (16 hand-built items, 108 wrong keys, 312 typed
+  responses): no right key refused. `kc sources` had confirmed every wrong
+  symbolic key and every wrong option of the two worked-example choices; it
+  now refuses 105 of the 108, and names the other three (196 and 250 beside
+  147; 0.38 beside 0.92) in a "read it" line. `kc leaks` reads a key in
+  powers of ten. **The live grader changed**: a number times a vector under
+  `sig-figs`, the soccer ball's own data unmultiplied, was `correct` and is
+  now `form`.
+
+### What the readings found
+
+- **Checkers** (masked pages; 44 key-covered items answered blind): no
+  disagreement with a worked-example key; 5 hard, 14 soft. Hard: two
+  self-checks whose right answer met no clause (7.3, 7.4), a value that
+  rounds twice with no second rounding accepted (6.1's 6.9147 N, which now
+  accepts 6.92), a choice that reversed an item of its section page (8.4),
+  and a choice whose fact a Source note of Section 5.4 prints (5.5).
+- **The parent's read**: 7.4's choice on average and instantaneous power (the
+  stem's "constant" and a "neither" option gave the key); 8.1's choice on the
+  zero of potential energy (a rubric of the page prints the fact); 8.5's
+  choice on the philosophy of energy conservation (no objective); and the
+  twin of 7.3's choice on negative net work with 8.1's football self-check.
+  The first was replaced and the other three cut.
+- **Sweeps**: 3 hard, 22 soft. 5.6's text question on *normal* (a rubric of
+  Section 5.7 prints it) was cut, a rubric clause of 5.2's self-check that is
+  the fact of a Practice choice was cut, and the letter of the rule on 8.1's
+  spring was noted and left. 7.4's replacement, a text question on what a
+  road's grade is, had left the section's subject and was replaced again.
+- **Second checker** (17 replacements and rewrites): 14 pass. Of the three
+  that failed, two were cut (5.5's self-check on the professor's cart, 8.4's
+  choice on the slope) and one was reworded and read again (8.5's geothermal
+  self-check, which passed).
+- **Blind solve**: 36 graded items, none in disagreement; all 15 fill-ins
+  were answered from the stem before a page was opened and match the pages'
+  prints. Three count one figure where rule (e) keeps two (7.1's couch, 8.1's
+  spring, 8.3's panel); the one-figure answer typed is `form`. The solver
+  flagged two stems: 6.1's two attached blocks never says that the second
+  block hangs, which only the drawing shows, and 6.4's motorboat does not say
+  that the 4.0 m/s is the initial speed, which only the Solution does. The
+  first was replaced by the reserve example of 6.1, the soccer player's
+  average force, solved blind by a fresh solver with no disagreement; the
+  second was cut. Both tests went into "A usable example".
+- **The gate agent, round 2**: `kc sources` works a measured key from the
+  arithmetic its Solution prints and names a value that rounds twice or
+  stands at a tie without its second rounding (317 printed values of the
+  book's examples, 117 worked, two named, both real). And an answer typed
+  without its subscripts (`m2g/(m1+m2)`), which the field leaves as typed and
+  the grader marked wrong with no reason, is `form` with a sentence on typing
+  the underscore: 20 fill-ins of five books (see "For Derek").
+
+### Ruled, and standing
+
+- 5.5's two items serve one objective, and so do 8.4's: each third item was a
+  replacement that failed, and a replacement of a replacement is a drop.
+- 5.4's choice on the quantity of matter and 5.7's choice on the sled keep
+  distractors of one kind; no clean replacement was found by the checker or
+  the sweep.
+- The check has no symbolic item: its one candidate needs the drawing.
+- Section 6.2's Solution prints the truck's acceleration once as 5.0 m/s²,
+  as the source does; figures only, and nothing is owed.
+
+### Verified at close-out
+
+`npm test` green (17,628 tests, 17,626 pass, none fail, 2 todo);
+`verify:replay` ✓ (18,367 spans); `source:verify` ✓; the ledger 26,563
+records, every item of the check with its note and its solve; the build and
+`check:build` ✓ (9,436 of 20,000 files; the check's page is 245 kB); the
+whole browser suite ✓ (379 passed, 2 skipped), the check's route on the axe
+list; the keys typed into the real fields, 36 items and none not graded
+correct, the one variant verdict the playbook's (more figures typed on the
+vector, `form`), and `type-keys.mjs` 14 of 14. The page was looked at built:
+after Chapter 8 in the sidebar, the typing line above the vector item, no
+hint control, nothing past the edge at 390 px.
+
+### What it cost (subagent tokens, thousands)
+
+The example rulings 93; gate rounds 296 and 269; authors 290, 246, 237, and
+246; checkers 256, 262, 199, and 236; sweeps 344 and 272; the second checker
+281; the blind solvers 97 and 46.
+
+### For Derek
+
+Two questions, in `physics.md`, "Open, for Derek", each with its
+recommendation: 8.1's spring example is asked though an item of its page keys
+a number its stem prints (keep it); and an answer typed without its
+subscripts is now told how to type them, on five books (keep it, and give
+Calculus's general-solution case the same sentence).
+
+### The next run
+
+The block's consolidation (`docs/briefs/consolidate.md`, "Consolidating a
+whole document") of each document this block's runs changed — `physics.md`,
+`docs/briefs/physics/kc-run.md`, `run.md`, and the briefs beside it — then
+Chapter 9, Linear Momentum and Collisions.

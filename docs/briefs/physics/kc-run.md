@@ -33,6 +33,11 @@ solve", and "Edits after the solve" (the ledger snapshot first).
   every line it marks "NOT compared" and every line it marks "read it" (it
   prints one for a function even where the closing names it). Neither fails
   the run.
+- **A "read it" line that says "the Solution works this key as …" is cleared
+  by an `accept` member**, the other rounding under `last-digit:0`, or by
+  another example. No such line is not a clearance: about half the measured
+  keys cannot be worked by the gate, and the checker's own computation holds
+  them.
 - **Two things no gate holds on a check**, so the checker and the parent's
   read do: an item whose key needs $g$ and that lacks the sentence; and a
   leak whose key is a number of two figures, since `kc leaks` reads a
@@ -279,6 +284,37 @@ All of this is before the blind solve.
   only their verdicts.
 - **A cloze's synonym surfaces at the solve**: "placekeepers" was added to
   `accept` afterward and its record carried.
+
+**Block 2, chapters 5–8 (`docs/history/physics.md`, "Knowledge Check 2").**
+
+- **Drawings and figures decided the examples again, and the solve took two
+  more.** 18 of 57 were ruled usable and 16 stand on the page. The blind
+  solver, working each fill-in from its stem before it opened a page, flagged
+  two stems that every earlier reader had passed: an arrangement only the
+  drawing shows (6.1's hanging block) and a datum only the Solution names
+  (6.4's initial speed). Both tests are now in "A usable example". **The
+  drafter tests each example's stem as a reader with no figure and no
+  Solution would.**
+- **Seven sections of twenty carry written items only**, and ten stand at
+  two items. Every cut after the wave was a written item or a replacement.
+- **A replacement of a replacement is a drop, here too**: two of the three
+  the second checker failed were replacements or rewrites (5.5, 8.4), and
+  7.4's auto-graded item was written three times before one passed.
+- **A cross-chapter twin is found only by a sweep or by the parent's read**:
+  7.3's choice on negative net work and 8.1's football self-check. The
+  chapter checkers saw one block each.
+- **The probe found the gate blind to two whole shapes**: every wrong
+  symbolic key and every wrong option of a worked-example choice was
+  confirmed. It also found the live grader taking a stem's own data,
+  unmultiplied, for a vector key.
+- **A footer written before the wave is read against the items after it**: it
+  named a kind of item the page did not have and left out one it did.
+- **A self-check with one clause needs a one-sentence model answer** (lint):
+  cut the answer, or keep a second clause that the stem asks for.
+- **Costs**: footer readers 171–260 thousand tokens each; the drafter 93;
+  probe and gate rounds 296 and 269; four authors 222–290 with up to two
+  rounds of fixes; four checkers 199–262; sweeps 272 and 344; the second
+  checker 281; the solvers 97 and 46.
 
 `docs/briefs/chemistry/kc-run.md` §5 binds, read once, for what holds on any
 check that re-asks worked examples. Its lessons by their bold opening words:

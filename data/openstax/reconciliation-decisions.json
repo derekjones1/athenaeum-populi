@@ -27935,6 +27935,17 @@
       "status": "correct-local-source-defect",
       "errataEntry": 6719,
       "rationale": "The answer gives only the energy lost. The model answer describes the change, with a Source note and a footer clause. Decided December 27, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/physics-1/08-potential-energy-and-conservation-of-energy/04-potential-energy-diagrams-and-stability.md",
+      "bundle": "university-physics-bundle",
+      "moduleId": "m58315",
+      "sourceElementIds": [
+        "fs-id1165038158559"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 6721,
+      "rationale": "The source prints the glider's maximum speed as plus or minus the square root of 2E/m. The page prints it so, with a Source note saying that the signs are the velocity's, and a footer clause. Decided December 27, 2026."
     }
   ]
 }

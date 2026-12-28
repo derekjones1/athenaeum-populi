@@ -8294,6 +8294,9 @@ function byMoment(list, question, closing) {
   return [results[times.indexOf(moment)]];
 }
 
+/** The letter this book heads the equation of a quantity with, where a closing names the quantity and no symbol. */
+const QUANTITY_LETTERS = { acceleration: 'a', tension: 'T' };
+
 /** What a closing asks that has a size and no sign: "Enter the height in meters." (A position, a displacement, and a velocity have one.) */
 const UNSIGNED_ASK = /\bEnter the (?:(?!and\b)[a-z]+ ){0,3}?(?:height|distance|depth|length|speed|magnitude|duration|time)\b/i;
 
@@ -8487,10 +8490,14 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
     // "How many times higher …?", answered "y′ = −6y": the size of the multiple.
     const multiple = key ? timesAsked(quantities.filter((entry) => !entry.step).at(-1) ?? {}, closing) : null;
     if (multiple) return sameNumeral(multiple, key) ? { status: 'confirmed', exercise } : differs(`${keys}, and ${answers}: ${quantities.at(-1).tex}`);
-    const expressions = quantities.map((entry) => (entry.tex ? { ...entry, tex: trigNames(entry.tex) } : entry)).filter((entry) => entry.tex && /[A-Za-z\\\d]/.test(entry.tex) && !/(?<![\\A-Za-z{_])[A-Za-z]{3,}/.test(entry.tex));
+    // (The colon of "… in terms of the masses m₁ and m₂, and g:", set inside the math, is no part of it: 6.1.)
+    const expressions = quantities.map((entry) => (entry.tex ? { ...entry, tex: trigNames(entry.tex).replace(/\s*:\s*$/, '') } : entry)).filter((entry) => entry.tex && /[A-Za-z\\\d]/.test(entry.tex) && !/(?<![\\A-Za-z{_])[A-Za-z]{3,}/.test(entry.tex));
     if (!expressions.length) return uncompared('it prints no expression the gate can read');
     // A closing that names one symbol holds the item to that symbol's equation.
-    const named = expressions.filter((entry) => namesSymbol(closing, entry.label));
+    // …and so does one that names the quantity whose letter the source heads an equation with ("Enter the tension …", T = …).
+    const letter = QUANTITY_LETTERS[/\bEnter the (?:magnitude of the )?(acceleration|tension)\b/i.exec(closing)?.[1].toLowerCase()];
+    const bySymbol = expressions.filter((entry) => namesSymbol(closing, entry.label));
+    const named = bySymbol.length || !letter ? bySymbol : expressions.filter((entry) => entry.label === letter);
     // (An exact magnitude is none of the components printed with it: C_z = 7/3 beside C = √(23/3), 2.3.)
     const whole = !named.length && WHOLE_SIZE_ASK.test(closing) ? expressions.filter((entry) => !COMPONENT_LABEL.test(entry.label ?? '')) : [];
     const own = named.length ? named : whole.length ? whole : expressions;
@@ -8559,7 +8566,9 @@ export function judgeMeasuredFillin(item, unit, exercise, file = '') {
     return differs(`${answers}, one value per direction; the item's closing sentence must name the direction it keys ("Enter the displacement to the ${same[0].direction}, in kilometers.")`);
   }
   const rivals = left.filter((entry) => !same.includes(entry) && !sameMeasure(entry, same[0]));
-  const several = rivals.length ? { several: `${keys}, one of several numbers source ${unit.id} prints that its closing does not tell apart (${said})` } : {};
+  const several = rivals.length ? { several: `${keys}, one of several numbers source ${unit.id} prints that its closing does not tell apart (${said})`,
+    // (The last of them, where the key is another: a check's gate says so, tools/source/knowledge-check.mjs.)
+    ...(rivals.includes(left.at(-1)) ? { endsOn: `${left.at(-1).numeral.printed}${left.at(-1).unit ? ` ${unitPrint(left.at(-1).unit)}` : ''}` } : {}) } : {};
   if (footer && (!equal.length || (figures !== null && !same.some((entry) => entry.numeral.sigMin <= figures && figures <= entry.numeral.sigMax)))) {
     return { ...otherFigures(same[0].numeral.printed), ...several };
   }
