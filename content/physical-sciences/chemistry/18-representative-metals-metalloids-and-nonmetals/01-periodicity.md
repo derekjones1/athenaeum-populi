@@ -311,8 +311,7 @@ no
 {{< selfcheck question="Does metallic tin react with HCl? Give the reason for your answer." hint="Ask whether tin is more or less easily oxidized than hydrogen, and recall what a metal of each kind does with an acid." >}}
 Yes, tin reacts with hydrochloric acid to produce hydrogen gas. Tin reduces hydrogen ion.
 ===CHECKS===
-tin reacts with hydrochloric acid
-to produce hydrogen gas
+tin reacts with hydrochloric acid to produce hydrogen gas
 tin reduces hydrogen ion
 {{< /selfcheck >}}
 

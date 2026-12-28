@@ -1817,3 +1817,15 @@ One clause on one page, the Knowledge Check for Chapters 15–20 (the minor
 cross-match). The model answer’s sentence is split in two so that the clause has
 its subject, with no claim added, and the clause is a run of it. No key changed,
 and the item’s ledger record was carried.
+
+## Rubric clauses that open on a purpose reworded (December 27, 2026)
+
+Derek took the recommendation of Physics 1’s Chapter 7 run: the lint that
+refuses a rubric clause opening, in mid-sentence, on “to” and a verb
+(`purposeClauseHits`) was turned on for every book, and the clauses it refused
+were reworded.
+
+One clause on one page, Section 8.3 (oxidative and substrate-level
+phosphorylation): the purpose is joined to the clause before it, and “hydrogen
+ions diffuse through ATP synthase” is a clause of its own. The model answer is
+untouched, no key changed, and the item’s ledger record was carried.

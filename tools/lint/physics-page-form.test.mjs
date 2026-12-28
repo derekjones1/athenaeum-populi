@@ -205,5 +205,5 @@ test('a rubric clause that opens on "to" and a verb says what something is for a
   assert.equal(hits('to uncover the mechanisms', 'To uncover the mechanisms.').length, 0, 'the whole answer is the purpose');
   const said = (file) => lintLeaks(`${selfcheck('What is it?', MODEL, ['to uncover the fundamental mechanisms', 'the rate goes up'])}\n`, file).errors.filter((error) => /says only what something is for/.test(error)).length;
   assert.equal(said(PAGE), 1, 'an error on a Physics page');
-  assert.equal(said(CHEMISTRY), 0, 'and on no other book: 30 stand in four finished ones');
+  for (const file of [CHEMISTRY, 'content/life-health-sciences/biology/21-viruses/02-virus-infections-and-hosts.md', 'content/life-health-sciences/anatomy-physiology/knowledge-check-01-04.md']) assert.equal(said(file), 1, `and on every other book: ${file}`);
 });

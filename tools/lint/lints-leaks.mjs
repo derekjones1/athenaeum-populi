@@ -129,8 +129,8 @@ import { DISPLAY_SIGN_LINTS, DISPLAY_SIGN_LINTS_ON } from './chemistry-display-s
 import { SOURCE_NOTE_LINTS, SOURCE_NOTE_LINTS_ON } from './chemistry-source-note.mjs';
 import { PAGE_LINTS, PAGE_LINTS_ON } from './chemistry-page.mjs';
 import { closingUnitHits } from './physics-closing-unit.mjs';
-import { cutClauseHits, physicsPageFormHits } from './physics-page-form.mjs';
-import { physicsPageKeyHits } from './physics-page-keys.mjs';
+import { cutClauseHits, physicsPageFormHits, purposeClauseHits } from './physics-page-form.mjs';
+import { physicsPageKeyHits, plainLongKey } from './physics-page-keys.mjs';
 import { runsOnPhysics } from './physics-rulings.mjs';
 import { physicsBoxHits } from './physics-boxes.mjs';
 import { runsOnReviewPage } from './physics-review-rulings.mjs';
@@ -2211,10 +2211,12 @@ export function lintLeaks(src, filename = '') {
   if (physics) for (const hit of closingUnitHits(items)) err(hit.index, hit.message);
   // …and seven forms the Chapter 3 and 4 readings asked for (physics-page-form.mjs).
   if (physics) for (const hit of physicsPageFormHits(text, items, filename)) err(hit.index, hit.message);
-  // Every book: a rubric clause is a statement, not cut off and not opened on "which" (physics-page-form.mjs).
-  for (const hit of cutClauseHits(text)) err(hit.index, hit.message);
-  // Physics: a hint against every text key of the page, an answerDisplay against the later parts of its exercise, a long key written plain (physics-page-keys.mjs).
+  // Every book: a rubric clause is a statement, not cut off, not opened on "which", and not opened on a purpose (physics-page-form.mjs).
+  for (const hit of [...cutClauseHits(text), ...purposeClauseHits(text)]) err(hit.index, hit.message);
+  // Physics: a hint against every text key of the page, an answerDisplay against the later parts of its exercise (physics-page-keys.mjs).
   if (physics) for (const hit of physicsPageKeyHits(text, items)) err(hit.index, hit.message);
+  // Physics and Chemistry: a long key written plain. The mathematics books are not read: their long keys are exact numbers, and many of their stems ask for the plain form.
+  if (physical) for (const hit of plainLongKey(items)) err(hit.index, hit.message);
 
   // The titled box (every book), and Physics' box counts and value of g (physics-boxes.mjs).
   for (const hit of physicsBoxHits(text, items, filename)) err(hit.index, hit.message);

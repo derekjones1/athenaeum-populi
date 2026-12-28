@@ -225,8 +225,7 @@ Use this drawing for the next two questions.
 {{< selfcheck question="Why is the concept of hybridization required in valence bond theory?" hint="Reread the opening of this section, where valence bond theory is tested against the water molecule." >}}
 Hybridization is introduced to explain the geometry of bonding orbitals in valence bond theory.
 ===CHECKS===
-hybridization is introduced
-to explain the geometry of bonding orbitals in valence bond theory
+hybridization is introduced to explain the geometry of bonding orbitals in valence bond theory
 {{< /selfcheck >}}
 
 {{< selfcheck question="Explain why a carbon atom cannot form five bonds using sp³d hybrid orbitals." hint="Ask which atomic orbitals a set of five hybrid orbitals needs, and which of them a second-period atom has." >}}

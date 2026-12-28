@@ -1117,8 +1117,9 @@ this is called nutritional immunity
 Macrophages can stimulate naïve T cells to become T<sub>H</sub>1 cells. These stimulated T cells secrete specific cytokines that send feedback to the macrophage to stimulate its digestive capabilities and allow it to destroy the colonizing *M. tuberculosis*.
 ===CHECKS===
 macrophages can stimulate naive T cells
-these stimulated T cells secrete specific cytokines that send feedback to the macrophage
-to stimulate its digestive capabilities and allow it to destroy the colonizing M. tuberculosis
+these stimulated T cells secrete specific cytokines
+send feedback to the macrophage to stimulate its digestive capabilities
+allow it to destroy the colonizing M. tuberculosis
 {{< /selfcheck >}}
 
 ### 42.3 Antibodies
@@ -1245,8 +1246,8 @@ Sertoli cells
 An acrosome is found at the top of the head of the sperm. This structure contains lysosomal enzymes that can digest the protective coverings that surround the egg to help the sperm penetrate and fertilize the egg.
 ===CHECKS===
 an acrosome is found at the top of the head of the sperm
-this structure contains lysosomal enzymes that can digest the protective coverings that surround the egg
-to help the sperm penetrate and fertilize the egg
+this structure contains lysosomal enzymes
+digest the protective coverings that surround the egg to help the sperm penetrate and fertilize the egg
 {{< /selfcheck >}}
 
 ### 43.4 Hormonal Control of Human Reproduction

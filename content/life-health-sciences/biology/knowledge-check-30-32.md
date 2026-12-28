@@ -238,8 +238,7 @@ holoparasite
 {{< selfcheck question="Why can plants not take advantage of atmospheric nitrogen (N₂) directly?" >}}
 Plants cannot take advantage of atmospheric nitrogen because they do not have the necessary enzymes to convert it into biologically useful forms.
 ===CHECKS===
-they do not have the necessary enzymes
-to convert it into biologically useful forms
+they do not have the necessary enzymes to convert it into biologically useful forms
 {{< /selfcheck >}}
 
 ## Chapter 32: Plant Reproduction

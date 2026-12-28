@@ -377,7 +377,7 @@ loop of Henle are involved in countercurrent multiplication
 >}}
 In general, blood flows slowly in capillaries to allow time for exchange of nutrients and wastes. In the vasa recta particularly, this rate of flow is important for two additional reasons. The flow must be slow to allow blood cells to lose and regain water without either crenating or bursting. Second, a rapid flow would remove too much Na⁺ and urea, destroying the osmolar gradient that is necessary for the recovery of solutes and water.
 ===CHECKS===
-to allow blood cells to lose and regain water without either crenating or bursting
+The flow must be slow to allow blood cells to lose and regain water without either crenating or bursting
 a rapid flow would remove too much Na⁺ and urea
 destroying the osmolar gradient that is necessary for the recovery of solutes and water
 {{< /selfcheck >}}

@@ -109,9 +109,12 @@ test('a scalar key of five or more digits is keyed in powers of ten', () => {
   for (const key of ['1870', '-9999', '1870.25', '0.01745', '0.00769', '00012', '1.87\\times10^{4}', '10^{5}', '\\langle 17000,10000\\rangle', '12000t', '17000,10000', '120,350']) assert.equal(longHits(key, 'sig-figs:3 last-digit:0').length, 0, key);
 });
 
-test('a count under whole-number stays plain, and other books are not read', () => {
+test('a count under whole-number stays plain; Chemistry is read, and the mathematics books are not', () => {
   assert.equal(longHits('12500', 'whole-number').length, 0);
-  assert.equal(longHits('18700', 'sig-figs:3 last-digit:0', CHEMISTRY).length, 0);
+  assert.equal(longHits('18700', 'sig-figs:3 last-digit:0', CHEMISTRY).length, 1);
+  assert.equal(longHits('12500', 'whole-number', CHEMISTRY).length, 0);
+  // "Write the answer in decimal form" is keyed 400000, and a sum 40375.
+  for (const math of ['content/math/prealgebra/10-polynomials/05-integer-exponents-and-scientific-notation.md', 'content/math/calculus-volume-1/05-integration/01-approximating-areas.md']) assert.equal(longHits('400000', 'decimal', math).length, 0, math);
 });
 
 /* ---- where they run -------------------------------------------------------- */

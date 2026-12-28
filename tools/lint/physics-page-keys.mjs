@@ -21,7 +21,8 @@
  *                          `1.87\times10^{4}` (docs/subjects/physics.md, "The
  *                          figures of a measured key").
  *
- * `physicsPageKeyHits(text, items)` runs all three.
+ * `physicsPageKeyHits(text, items)` runs the first two, on Physics;
+ * lints-leaks.mjs runs `plainLongKey` itself, on Physics and Chemistry.
  */
 import { foldedForms, normalizeText } from '../../assets/js/lib/text/check-text.mjs';
 import { exerciseFamilies } from './chemistry-ch20.mjs';
@@ -149,9 +150,12 @@ export function displayPrintsLaterKey(text, items) {
  * that form refuses powers of ten as `form`. Digits after the point are not
  * counted (`0.01745` is plain), and a bare comma
  * makes a list (`120,350`), which is no scalar. Measured December 27, 2026: 0 in Physics, with
- * or without the `whole-number` exception. It is on for Physics only; the other
- * books' plain keys (Chemistry 4, the mathematics books 179) follow their own
- * books' rules.
+ * or without the `whole-number` exception. It is on for Physics and, since
+ * later that day when its 4 keys were converted, for Chemistry. The
+ * mathematics books are not read: their 179 are exact numbers (a sum, a count
+ * of arrangements, an amount of money), and many of their stems ask for the
+ * plain form ("Write the answer in decimal form", "Write as a whole number
+ * using digits").
  */
 export function plainLongKey(items) {
   return items.flatMap((item) => {
@@ -163,4 +167,4 @@ export function plainLongKey(items) {
   });
 }
 
-export const physicsPageKeyHits = (text, items) => [...hintPrintsPageKey(text, items), ...displayPrintsLaterKey(text, items), ...plainLongKey(items)];
+export const physicsPageKeyHits = (text, items) => [...hintPrintsPageKey(text, items), ...displayPrintsLaterKey(text, items)];

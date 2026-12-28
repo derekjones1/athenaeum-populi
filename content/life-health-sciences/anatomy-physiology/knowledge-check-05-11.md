@@ -1127,8 +1127,7 @@ respond to signals from the autonomic nervous system (ANS) to speed up or slow
 down the heart rate. The pacemaker cells can also respond to various hormones
 that modulate heart rate to control blood pressure.
 ===CHECKS===
-the pacemaker cells respond to signals from the autonomic nervous system (ANS)
-to speed up or slow down the heart rate
+the pacemaker cells respond to signals from the autonomic nervous system (ANS) to speed up or slow down the heart rate
 the pacemaker cells can also respond to various hormones that modulate heart rate to control blood pressure
 {{< /selfcheck >}}
 

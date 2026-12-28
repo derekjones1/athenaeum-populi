@@ -350,8 +350,7 @@ Another much more beneficial way to create fusion reactions is in a **fusion rea
 Two nuclei must collide for fusion to occur. High temperatures are required to give the nuclei enough kinetic energy to overcome the very strong repulsion resulting from their positive charges. Fission is induced by bombardment with neutrons, which carry no charge and so are not repelled by the nucleus.
 ===CHECKS===
 two nuclei must collide for fusion to occur
-enough kinetic energy
-to overcome the very strong repulsion resulting from their positive charges
+give the nuclei enough kinetic energy to overcome the very strong repulsion resulting from their positive charges
 fission is induced by bombardment with neutrons
 {{< /selfcheck >}}
 
@@ -397,7 +396,7 @@ a fissionable isotope must be present in large enough quantities to sustain a co
 a moderator slows neutrons produced by nuclear reactions
 the coolant carries heat from the fission reaction to an external boiler and turbine
 control rods placed between fuel rods to absorb neutrons
-to protect workers from radiation produced by the nuclear reactions
+The function of this component is to protect workers from radiation produced by the nuclear reactions
 {{< /selfcheck >}}
 
 {{< selfcheck question="Describe how the potential energy of uranium is converted into electrical energy in a nuclear power plant." hint="Reread the end of the opening paragraph of the Fission Reactors subsection, on a reactor used for the production of electricity." >}}

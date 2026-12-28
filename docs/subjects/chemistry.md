@@ -877,8 +877,11 @@ finished page; an author still lists only the first two kinds.
   in its last figure between 298 K and 298.15 K states the temperature** in
   the added parenthesis ("Stems": **A datum the source assumes**).
 - **A whole-number key whose trailing zeros hide its count is written
-  plain, and so is its display** (`35200` at `sig-figs:3`,
-  `$35{,}200\ \text{Pa}$`; `10` at `sig-figs:2`); the declared count is
+  plain, and so is its display** (`300` at `sig-figs:2`; `10` at
+  `sig-figs:2`), **up to four digits; a key of five or more digits before its
+  point is in powers of ten, and so is its display** (`3.52\times10^{4}` at
+  `sig-figs:3`, `$3.52 \times 10^{4}\ \text{Pa}$`; either typing is
+  `correct` under either key; lint `plainLongKey`); the declared count is
   the one the stem's data give, each whole-number datum counted to its last
   printed digit (the next rule): 349 bar from a 180-L tank is three, where
   the source prints 350 bar. The source's print never sets the count, the

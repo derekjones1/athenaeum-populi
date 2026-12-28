@@ -113,8 +113,8 @@ food you have eaten through your digestive tract.
 ===CHECKS===
 the motion of individual organs and even individual cells
 coordinating the action of entire muscle groups to move air into and out of your lungs
-to push blood throughout your body
-to propel the food you have eaten through your digestive tract
+push blood throughout your body
+propel the food you have eaten through your digestive tract
 {{< /selfcheck >}}
 
 ### 1.4 Requirements for Human Life
@@ -231,8 +231,7 @@ data that is integrated and analyzed by computers to produce three-dimensional
 images or images that reveal aspects of body functioning.
 ===CHECKS===
 X-rays can depict a two-dimensional image of a body region, and only from a single angle
-more recent medical imaging technologies produce data that is integrated and analyzed by computers
-to produce three-dimensional images or images that reveal aspects of body functioning
+more recent medical imaging technologies produce data that is integrated and analyzed by computers to produce three-dimensional images or images that reveal aspects of body functioning
 {{< /selfcheck >}}
 
 ## Chapter 2: The Chemical Level of Organization

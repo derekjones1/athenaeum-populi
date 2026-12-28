@@ -2539,10 +2539,6 @@
     "result": "agrees"
    }
   },
-  "0345decb76e170b3": {
-   "verdict": "ok",
-   "note": "Critical Thinking fs-id2134312; selfcheck model answer is the source solution verbatim; rubric checkpoints are verbatim clauses of the model answer, no new claims. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
-  },
   "03481ceeab3f290f": {
    "verdict": "ok",
    "note": "m66405 fs-idp166670496 keyed B (olfaction; thalamus); module text: 'Olfactory stimulation is the only sensory information that directly reaches the cerebral cortex, whereas other sensations are relayed through the thalamus.' No departure. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -2927,6 +2923,10 @@
   },
   "03abfd8b16c795c8": {
    "verdict": "ok"
+  },
+  "03b0de04535a38b3": {
+   "verdict": "ok",
+   "note": "KC 1 1.3 § body Movement (fs-id2621560), paragraph fs-id1960688, m45986 | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
   },
   "03b1ff385db88bc6": {
    "verdict": "ok",
@@ -13194,6 +13194,14 @@
     "result": "agrees"
    }
   },
+  "1129f0c18dee691b": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm31201088 part (b): 152.4/760 x 101325 = 20318 Pa -> 2.0e4, source ~20,000; keyed plain 20000 at sig-figs:2 per ruling G2 | carried December 27, 2026: the key 20000 is written in powers of ten, the same value (lint plainLongKey, now on for Chemistry); the stem, the form, and the hint are unchanged, and the plain typing still grades correct",
+   "solved": {
+    "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
   "112c29c1277b758f": {
    "verdict": "ok",
    "note": "body cloze from § Microarray Analysis: \"However, if both samples’ nucleic acids hybridize, then the spot will appear yellow due to the combination of the red and green dyes.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -16557,6 +16565,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "158f88bb873696e2": {
+   "verdict": "ok",
+   "note": "KC 7 43.3 § body Male Reproductive Anatomy (fs-idp844928), m66673 — parent re-read against the module | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
   },
   "15929e623e2923e2": {
    "verdict": "ok",
@@ -29858,10 +29870,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "275611e1b1aa3b77": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm39373072, model answer = solution fs-idm189652432 verbatim; one sentence added on fission (parent ruling), built on body para fs-idm313917616 \"is induced by bombardment with neutrons\", disclosed with Source note and footer"
   },
   "275882f27946bac7": {
    "verdict": "ok",
@@ -44781,10 +44789,6 @@
     "result": "agrees"
    }
   },
-  "3bd8a5b940fde0ae": {
-   "verdict": "ok",
-   "note": "KC 1 1.3 § body Movement (fs-id2621560), paragraph fs-id1960688, m45986"
-  },
   "3bd97bf82b713661": {
    "verdict": "ok",
    "solved": {
@@ -53980,6 +53984,10 @@
     "result": "agrees"
    }
   },
+  "47eb254d805298f4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm39373072, model answer = solution fs-idm189652432 verbatim; one sentence added on fission (parent ruling), built on body para fs-idm313917616 \"is induced by bombardment with neutrons\", disclosed with Source note and footer | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
+  },
   "47ec3ded965a445f": {
    "verdict": "ok",
    "note": "cloze of fs-id2308451 'These co-receptors, which usually bind to chemokines, present another target for anti-HIV drug development' (referent added)",
@@ -54403,6 +54411,10 @@
   "488351ffb22ffe9c": {
    "verdict": "ok",
    "note": "m66427 Critical Thinking exercise fs-id2862427, solution fs-id1967739: 'Basic science: What evolutionary purpose might cancer serve? Applied science: What strategies might be found to prevent cancer from reproducing at the cellular level?' Page model answer and both ===CHECKS=== clauses match verbatim (case-normalized). | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "488569c30b01fd60": {
+   "verdict": "ok",
+   "note": ": model answer verbatim from the source solution or the cited module sentences | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
   },
   "4886e9a70a9d01d5": {
    "verdict": "ok",
@@ -55057,6 +55069,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "494cbb6d430383a3": {
+   "verdict": "ok",
+   "note": "KC 7 18.8 § Phosphorus Halogen Compounds, m68836 | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
   },
   "4950132f0b0e3063": {
    "verdict": "ok",
@@ -62051,21 +62067,9 @@
     "result": "agrees"
    }
   },
-  "53180adb4d031015": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp40552528 part (d); key 28684 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | carried December 1, 2026: the stem gained only a period — at its end, or after the closing parenthesis before its added sentence (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "5318a6f40ddbc91d": {
    "verdict": "ok",
    "note": "self-check re-read after the outside review (December 24, 2026)"
-  },
-  "531a3445e92d4740": {
-   "verdict": "ok",
-   "note": ": model answer verbatim from the source solution or the cited module sentences"
   },
   "531afcc016349b0a": {
    "verdict": "ok",
@@ -65755,10 +65759,6 @@
     "result": "agrees"
    }
   },
-  "582432807921382d": {
-   "verdict": "ok",
-   "note": "KC 7 43.3 § body Male Reproductive Anatomy (fs-idp844928), m66673 — parent re-read against the module"
-  },
   "58243d2a401e98f8": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
@@ -67577,6 +67577,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "5a8d773ae8f5779f": {
+   "verdict": "ok",
+   "note": "Critical Thinking fs-id2134312; selfcheck model answer is the source solution verbatim; rubric checkpoints are verbatim clauses of the model answer, no new claims. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
   },
   "5a92012e8e3f084e": {
    "verdict": "ok",
@@ -81610,14 +81614,6 @@
    "verdict": "ok",
    "note": "4p=-20->p=-5; directrix y=k-p=3-(-5)=8; matches source TI5. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
-  "6ee35b1a5b22e079": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp358584288 part (e); key 27440 from solution fs-idp42820064; recomputed (214776, 4166200, 2.07669, 0.186737, 27439.7393, 42.959) [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "6ee6bbdd3d4ccadc": {
    "verdict": "ok",
    "note": "source exercise fs-id1172098756700 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
@@ -84920,6 +84916,10 @@
     "result": "agrees"
    }
   },
+  "7335194ba99286b1": {
+   "verdict": "ok",
+   "note": "KC 3 16.5 § Ataxia, m46604 | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
+  },
   "733cc84670cd46a4": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs); re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -85069,6 +85069,10 @@
   },
   "737690c6f980a482": {
    "verdict": "ok"
+  },
+  "737700b1c9bf9d5c": {
+   "verdict": "ok",
+   "note": "CT fs-id1725236, model answer = solution fs-id1200448 with Unicode Na+/K+ and 'Action Potential' lower-cased | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
   },
   "7378aa2efd2588ba": {
    "verdict": "ok",
@@ -85641,6 +85645,10 @@
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
     "result": "agrees"
    }
+  },
+  "74549f8f328e52d8": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm213403024, model answer = solution fs-idm212956752 (numbered list kept) | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
   },
   "7456ed735af6c7f2": {
    "verdict": "ok",
@@ -88893,10 +88901,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "7893440a746487ae": {
-   "verdict": "ok",
-   "note": "KC 5 12.4 § module introduction (untitled, before First-Order Reactions), m68791"
   },
   "789fd4008f2f2277": {
    "verdict": "ok",
@@ -93352,10 +93356,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "7e5b6282e228d1fe": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm213403024, model answer = solution fs-idm212956752 (numbered list kept)"
   },
   "7e5ffac108ef0d56": {
    "verdict": "ok",
@@ -100043,10 +100043,6 @@
     "result": "agrees"
    }
   },
-  "87b792bd6de936c8": {
-   "verdict": "ok",
-   "note": "CT fs-id1725236, model answer = solution fs-id1200448 with Unicode Na+/K+ and 'Action Potential' lower-cased"
-  },
   "87baf64e2d171b54": {
    "verdict": "ok",
    "note": "body cloze, fs-id2307969: 'divided between the red nucleus in the midbrain and the thalamus'",
@@ -101832,6 +101828,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "8a1c51c53b59d2eb": {
+   "verdict": "ok",
+   "note": "author selfcheck; model answer is intro sentence 2 verbatim; rubric clauses from it | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
   },
   "8a1e7383cda9be9d": {
    "verdict": "ok",
@@ -136261,10 +136261,6 @@
     "result": "agrees"
    }
   },
-  "b9561080f5c530bf": {
-   "verdict": "ok",
-   "note": "KC 7 18.8 § Phosphorus Halogen Compounds, m68836"
-  },
   "b956141c8005ae97": {
    "verdict": "ok",
    "note": "KC 7 41.2 § Tubular Reabsorption and Secretion, m66658 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | Biology KC re-review Sep 24 2026 (knowledge-check-33-43.md:980): self-check replaced or its model answer/rubric edited by an Opus fixer; model answer re-read by the parent against the module CNXML sentences it quotes, rubric clauses checked against the model answer; second Opus checker over all replacements"
@@ -136276,14 +136272,6 @@
     "by": "orchestrator",
     "result": "agrees"
    }
-  },
-  "b959ca1c3f6301e4": {
-   "verdict": "ok",
-   "note": "author selfcheck, model = fs-id1165447772751 sentences 5-8"
-  },
-  "b95b7cc69beead0b": {
-   "verdict": "ok",
-   "note": "KC 7 42.2 § Helper T Lymphocytes, m66664 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | Biology KC re-review Sep 24 2026 (knowledge-check-33-43.md:1116): self-check replaced or its model answer/rubric edited by an Opus fixer; model answer re-read by the parent against the module CNXML sentences it quotes, rubric clauses checked against the model answer; second Opus checker over all replacements"
   },
   "b95cbda1332d5960": {
    "verdict": "ok",
@@ -137761,10 +137749,6 @@
     "result": "agrees"
    }
   },
-  "bb4615f99dc642e1": {
-   "verdict": "ok",
-   "note": "Unkeyed Short Answer fs-id1167660372808, stays selfcheck: model answer assembled from this module's intro para ('generate ATP by substrate-level phosphorylation') and the ATP synthase para's closing sentence ('a second mechanism for making ATP that harvests the potential energy stored within an electrochemical gradient ... by oxidative phosphorylation'); each ===CHECKS=== clause quotes the model answer's own words. Unchanged both rounds. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
-  },
   "bb47e3e8239ce55e": {
    "verdict": "ok",
    "note": "f(x)=e^x compressed by 1/3 -> (1/3)e^x, reflected x-axis -> -(1/3)e^x, shifted down 2 -> -(1/3)e^x-2; matches CNXML Try It ti_04_02_06 solution exactly. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -137940,6 +137924,14 @@
   "bb8acee9b7843e9d": {
    "verdict": "ok",
    "note": "KC 7 38.2 § body Thickening of Long Bones (fs-idm166160432), m66638 — parent re-read against the module"
+  },
+  "bb8e982c44f236e5": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp40552528 part (d); key 28684 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | carried December 1, 2026: the stem gained only a period — at its end, or after the closing parenthesis before its added sentence (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte | carried December 27, 2026: the key 28684 is written in powers of ten, the same value (lint plainLongKey, now on for Chemistry); the stem, the form, and the hint are unchanged, and the plain typing still grades correct",
+   "solved": {
+    "by": "orchestrator",
+    "result": "agrees"
+   }
   },
   "bb91021dedc7bca8": {
    "verdict": "ok",
@@ -141021,14 +141013,6 @@
   "bfb15f5c8ab93910": {
    "verdict": "ok",
    "note": "selfcheck: How do cancer cells suppress the immune system? — model answer and CHECKS trace to m58896's leukemia/apoptosis-resistance paragraph (immune cells becoming cancerous in leukemia; resistance to apoptosis via membrane proteins shutting off cytotoxic T cells or inducing regulatory T cells); stays selfcheck per run facts (no single fixing sentence). | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "bfb4f990fe483e29": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idm31201088 part (b): 152.4/760 x 101325 = 20318 Pa -> 2.0e4, source ~20,000; keyed plain 20000 at sig-figs:2 per ruling G2",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "bfb7d431d032a72e": {
    "verdict": "ok",
@@ -147784,10 +147768,6 @@
     "result": "agrees"
    }
   },
-  "c938e70e3014f662": {
-   "verdict": "ok",
-   "note": "KC 7 21.1 § Nuclear Stability, m68851"
-  },
   "c93bcae4f6d3d0c1": {
    "verdict": "ok",
    "note": "f(x)=(9-x^2)/(x^2-3x) = -(x-3)(x+3)/[x(x-3)] = -(x+3)/x for x!=3,0. f(3) undefined (0 in denominator). lim_{x->3} = -(3+3)/3 = -2, finite -> removable discontinuity at x=3. Matches source Try It 3 solution. | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -149848,6 +149828,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "cbf1ce6fc7df1d10": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm55768576 part (b): 264/760 x 101325 = 35197 Pa -> 3.52e4, source 35,200; keyed plain 35200 at sig-figs:3 per ruling G2 | carried December 27, 2026: the key 35200 is written in powers of ten, the same value (lint plainLongKey, now on for Chemistry); the stem, the form, and the hint are unchanged, and the plain typing still grades correct",
+   "solved": {
+    "by": "orchestrator",
     "result": "agrees"
    }
   },
@@ -152087,10 +152075,6 @@
     "result": "agrees"
    }
   },
-  "ceeaf08aaa5d7513": {
-   "verdict": "ok",
-   "note": "KC 5 13.3 § Effect of a Catalyst, m68799 — provenance backfilled 2026-12-25 (ledger-provenance.mjs) | self-check re-read after the outside review (December 24, 2026)"
-  },
   "ceebeca7cbe8f43b": {
    "verdict": "ok",
    "note": "glossary recall lateral excursion (fs-id1838348); body fs-id1373917",
@@ -153738,6 +153722,10 @@
     "result": "agrees"
    }
   },
+  "d1789e1331ae1c95": {
+   "verdict": "ok",
+   "note": "Unkeyed Short Answer fs-id1167660372808, stays selfcheck: model answer assembled from this module's intro para ('generate ATP by substrate-level phosphorylation') and the ATP synthase para's closing sentence ('a second mechanism for making ATP that harvests the potential energy stored within an electrochemical gradient ... by oxidative phosphorylation'); each ===CHECKS=== clause quotes the model answer's own words. Unchanged both rounds. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
+  },
   "d17a352259aefd49": {
    "verdict": "ok",
    "note": "EA 4.2 re-review (Sep 27 2026): parent re-derived the horizontal line y=-5 (source exercise replacing a duplicate y=3); on the -12..12 grid."
@@ -154313,6 +154301,10 @@
   },
   "d2631a3864255a2d": {
    "verdict": "ok"
+  },
+  "d263c099815856a5": {
+   "verdict": "ok",
+   "note": "KC 5 12.4 § module introduction (untitled, before First-Order Reactions), m68791 | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
   },
   "d266126b17b5a7c8": {
    "verdict": "ok",
@@ -155570,10 +155562,6 @@
   "d43b600fe55e8be1": {
    "verdict": "ok",
    "note": "KC 2 6.2 § body Sesamoid Bones (fs-id1170424), paragraph fs-id773871, m46282"
-  },
-  "d43bd450c3c1cc10": {
-   "verdict": "ok",
-   "note": "author selfcheck; model answer is intro sentence 2 verbatim; rubric clauses from it"
   },
   "d43dde54d2e3966d": {
    "verdict": "ok",
@@ -158676,6 +158664,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "d84d9afff607a6cb": {
+   "verdict": "ok",
+   "note": "KC 7 21.1 § Nuclear Stability, m68851 | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
   },
   "d84ea3c3ddf560fc": {
    "verdict": "ok",
@@ -162951,6 +162943,10 @@
   "de774819013fa383": {
    "verdict": "ok",
    "note": "horizontal transverse axis, slope=+-b/a=+-9/12=+-3/4 -> y=3/4x,y=-3/4x; matches source Try It 4. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "de7a921dc97944c6": {
+   "verdict": "ok",
+   "note": "KC 5 13.3 § Effect of a Catalyst, m68799 — provenance backfilled 2026-12-25 (ledger-provenance.mjs) | self-check re-read after the outside review (December 24, 2026) | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
   },
   "de807e332bfb6371": {
    "verdict": "ok",
@@ -174639,6 +174635,14 @@
     "note": "Key stands. The pinned CNXML Fill-in-the-Blank key for m58915 is \"aspergillomas\"; the solver wrote the singular, which the text grader folds as a regular plural (plural folding, Sep 6 2026)."
    }
   },
+  "ee7619e46f3b06f9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp358584288 part (e); key 27440 from solution fs-idp42820064; recomputed (214776, 4166200, 2.07669, 0.186737, 27439.7393, 42.959) [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried December 27, 2026: the key 27440 is written in powers of ten, the same value (lint plainLongKey, now on for Chemistry); the stem, the form, and the hint are unchanged, and the plain typing still grades correct",
+   "solved": {
+    "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
   "ee78346c9b6525d6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -175075,14 +175079,6 @@
   "ef30f3fa3cb0659e": {
    "verdict": "ok",
    "note": "cloze from body sentence \"Newton’s third law represents a certain symmetry in nature: Forces always occur in pairs …\"",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "ef3158691dfe5ea7": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm55768576 part (b): 264/760 x 101325 = 35197 Pa -> 3.52e4, source 35,200; keyed plain 35200 at sig-figs:3 per ruling G2",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -178821,10 +178817,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "f442994ff9ae6b44": {
-   "verdict": "ok",
-   "note": "KC 3 16.5 § Ataxia, m46604"
   },
   "f4450179f5c45dd1": {
    "verdict": "ok",
@@ -187362,6 +187354,10 @@
     "result": "agrees"
    }
   },
+  "ff5d0fe07be6dba9": {
+   "verdict": "ok",
+   "note": "author selfcheck, model = fs-id1165447772751 sentences 5-8 | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
+  },
   "ff646a64963f793d": {
    "verdict": "ok",
    "note": "author-built from § Inclusions: \"(d) A transmission electron micrograph of gas vacuoles.\" (low confidence) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -187476,6 +187472,10 @@
   },
   "ff8d6bb848e01e97": {
    "verdict": "ok"
+  },
+  "ff8e0e4630c72959": {
+   "verdict": "ok",
+   "note": "KC 7 42.2 § Helper T Lymphocytes, m66664 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | Biology KC re-review Sep 24 2026 (knowledge-check-33-43.md:1116): self-check replaced or its model answer/rubric edited by an Opus fixer; model answer re-read by the parent against the module CNXML sentences it quotes, rubric clauses checked against the model answer; second Opus checker over all replacements | carried December 27, 2026: a rubric clause that opened on a purpose (\"to …\") was joined to the words before it or begun at its verb (lint purposeClauseHits, now on for every book); the question, the hint, and the model answer are unchanged byte for byte, and each clause was re-read against the model answer"
   },
   "ff8f8a9657a3d762": {
    "verdict": "ok",

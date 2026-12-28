@@ -60,8 +60,7 @@ The influenza reproductive cycle. In influenza virus infection, glycoproteins on
 {{< selfcheck question="Influenza virus is packaged in a viral envelope that fuses with the plasma membrane. This way, the virus can exit the host cell without killing it. What advantage does the virus gain by keeping the host cell alive?" hint="Reread the Egress subsection and the diagram above." >}}
 The host cell can continue to make new virus particles.
 ===CHECKS===
-the host cell can continue
-to make new virus particles
+the host cell can continue to make new virus particles
 {{< /selfcheck >}}
 
 {{< callout type="info" >}}

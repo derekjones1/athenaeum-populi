@@ -197,8 +197,7 @@ would be missing certain chromosomes
 A cyclin is one of the primary classes of cell cycle control molecules, while a cyclin-dependent kinase is one of a group of molecules that work together with cyclins to determine progression past cell checkpoints. By interacting with many additional molecules, these triggers push the cell cycle forward unless prevented from doing so by “stop” signals, if for some reason the cell is not ready.
 ===CHECKS===
 A cyclin is one of the primary classes of cell cycle control molecules
-a cyclin-dependent kinase is one of a group of molecules that work together with cyclins
-to determine progression past cell checkpoints
+a cyclin-dependent kinase is one of a group of molecules that work together with cyclins to determine progression past cell checkpoints
 these triggers push the cell cycle forward unless prevented from doing so by stop signals
 {{< /selfcheck >}}
 

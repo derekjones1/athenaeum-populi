@@ -27,8 +27,9 @@
  *   purposeClauseHits   nor on "to" and a verb, what a thing is for without
  *                       the thing
  *
- * `physicsPageFormHits(text, items, filename)` runs all but `cutClauseHits`;
- * lints-leaks.mjs runs `cutClauseHits` itself, on every book's pages. Measured
+ * `physicsPageFormHits(text, items, filename)` runs all but `cutClauseHits`
+ * and `purposeClauseHits`; lints-leaks.mjs runs those two itself, on every
+ * book's pages. Measured
  * December 26, 2026 over the library: stemFigureHits 0 of Physics' 14 figures
  * (about 50 on finished pages of other books, most of them pictures the stem
  * does not need); rereadSentenceHits 2 in Physics, one hint of Section 1.5
@@ -224,11 +225,12 @@ const INFINITIVE = /^to (?!(?:an?|the|this|that|these|those|its|his|her|their|ou
  * take; both stand.
  *
  * On for Physics since December 27, 2026, when its one clause (1.1) was
- * reworded. It is off elsewhere: 30 stand in four finished books (Anatomy and
- * Physiology 11, Microbiology 1, Biology 6, Chemistry 12).
+ * reworded, and for every book since later that day, when the 30 of four
+ * finished books were (Anatomy and Physiology 11, Microbiology 1, Biology 6,
+ * Chemistry 12).
  * Its twin, a clause that opens on "it" or "they" with no noun before it, was
- * measured the same day and is not written: 24 in Physics and
- * 280 in the other books. Each of Physics' is the source's own sentence, or
+ * measured the same day and is not written, which Derek decided that day: 24
+ * in Physics and 280 in the other books. Each of Physics' is the source's own sentence, or
  * half of one, whose noun the stem or the clause above names ("they are
  * orthogonal").
  */
@@ -245,6 +247,6 @@ export function purposeClauseHits(text) {
 export function physicsPageFormHits(text, items, filename) {
   return [
     ...averageBarHits(text), ...positiveDirection(items), ...footerCountHits(text), ...answerNoteHits(text), ...followupValueHits(text, items, filename),
-    ...stemFigureHits(text, filename), ...rereadSentenceHits(items), ...purposeClauseHits(text),
+    ...stemFigureHits(text, filename), ...rereadSentenceHits(items),
   ];
 }

@@ -166,8 +166,8 @@ Pi
 Glycolysis and the Krebs cycle generate ATP by substrate-level phosphorylation. Most ATP, however, is generated during a separate process called oxidative phosphorylation, which harvests the potential energy stored within an electrochemical gradient — the proton motive force — to regenerate ATP from ADP and inorganic phosphate as hydrogen ions diffuse through ATP synthase.
 ===CHECKS===
 Glycolysis and the Krebs cycle generate ATP by substrate-level phosphorylation
-oxidative phosphorylation, which harvests the potential energy stored within an electrochemical gradient
-to regenerate ATP from ADP and inorganic phosphate as hydrogen ions diffuse through ATP synthase
+oxidative phosphorylation, which harvests the potential energy stored within an electrochemical gradient to regenerate ATP from ADP and inorganic phosphate
+hydrogen ions diffuse through ATP synthase
 {{< /selfcheck >}}
 
 ### Explain the relationship between chemiosmosis and proton motive force

@@ -20808,3 +20808,31 @@ Each clause is now a run of its model answer that says what it speaks of. In
 19.2 the page’s own sentence under the drawing is split in two; the other model
 answers are untouched. No key changed, and the items’ ledger records were
 carried.
+
+## Rubric clauses that open on a purpose reworded, and four long keys put in powers of ten (December 27, 2026)
+
+Derek took the recommendation of Physics 1’s Chapter 7 run: the lint that
+refuses a rubric clause opening, in mid-sentence, on “to” and a verb
+(`purposeClauseHits`) was turned on for every book, and the clauses it refused
+were reworded.
+
+12 clauses on 10 items: Sections 8.2, 12.5, 18.1, 18.7, and 21.4 (two items),
+and the Knowledge Checks for Chapters 12–15 (two items) and 18–21 (two items).
+Each clause is still a run of its model answer: six are joined to the clause
+before them, three start at the words before them (“A catalyst is used to
+accelerate …”), and three start at their verb, where the stem asks what a thing
+is used to do. No model answer, stem, hint, or key changed.
+
+With it, the Physics lint that refuses a plain key of five or more digits
+before its point (`plainLongKey`) was turned on for Chemistry, and its four
+keys were written in powers of ten with their displays: Section 1.5’s `28684`
+and `27440` (`2.8684\times10^{4}`, `2.744\times10^{4}`) and Section 9.1’s
+`20000` and `35200` pascals (`2.0\times10^{4}`, `3.52\times10^{4}`). The
+values, forms, stems, and hints are unchanged, and the plain typing still grades
+`correct` (probed: `20000` and `2.0\times10^{4}` both `correct`, `2\times10^{4}`
+and `35000` `form`). “Numeric keys” now says plain up to four digits.
+
+The 20 records the carry tool would not carry (16 self-checks, 4 fill-ins) were
+re-read by the parent: the self-checks carried with a note, and the four keys
+were compared with their plain values through `solve:compare`, 4 agreeing. The
+ledger holds 26,513 records, as before.

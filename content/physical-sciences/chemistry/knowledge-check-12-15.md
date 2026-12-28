@@ -87,8 +87,8 @@ the presence of a catalyst
 {{< selfcheck question="What can an integrated rate law be used to determine, and what can it be used to estimate?" >}}
 We can use an integrated rate law to determine the amount of reactant or product present after a period of time or to estimate the time required for a reaction to proceed to a certain extent.
 ===CHECKS===
-to determine the amount of reactant or product present after a period of time
-to estimate the time required for a reaction to proceed to a certain extent
+determine the amount of reactant or product present after a period of time
+estimate the time required for a reaction to proceed to a certain extent
 {{< /selfcheck >}}
 
 {{< fillin
@@ -235,7 +235,7 @@ their activation energies
 Although low temperatures favor product formation for this exothermic process, the reaction rate at low temperatures is inefficiently slow. A catalyst is used to accelerate the reaction to reasonable rates at relatively moderate temperatures (400–500 °C).
 ===CHECKS===
 the reaction rate at low temperatures is inefficiently slow
-to accelerate the reaction to reasonable rates at relatively moderate temperatures
+A catalyst is used to accelerate the reaction to reasonable rates at relatively moderate temperatures
 {{< /selfcheck >}}
 
 ### 13.4 Equilibrium Calculations

@@ -697,7 +697,7 @@ but proprioceptive feedback is not as immediate and broader movements of the
 arm will probably be needed, particularly if the cerebellum is affected by
 alcohol.
 ===CHECKS===
-to remove the visual feedback for the movement
+remove the visual feedback for the movement
 force the driver to rely just on proprioceptive information about the movement and position of their fingertip relative to their nose
 with eyes open, the corrections to the movement of the arm might be so small as to be hard to see
 proprioceptive feedback is not as immediate and broader movements of the arm will probably be needed

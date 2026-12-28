@@ -235,3 +235,19 @@ Each clause is now a run of its model answer that says what it speaks of. Two
 model answers, on the Hardy-Weinberg principle (18–20) and on zygomycetes
 (21–29), have one sentence split in two, with no claim added; the others are
 untouched. No key changed, and the items’ ledger records were carried.
+
+## Rubric clauses that open on a purpose reworded (December 27, 2026)
+
+Derek took the recommendation of Physics 1’s Chapter 7 run: the lint that
+refuses a rubric clause opening, in mid-sentence, on “to” and a verb
+(`purposeClauseHits`) was turned on for every book, and the clauses it refused
+were reworded.
+
+6 clauses on 6 items: Sections 16.5 and 21.2, and the Knowledge Checks for
+Chapters 11–17, 30–32, and 33–43 (two items).
+
+Four clauses are joined to the clause before them; 21.2’s and the 30–32 check’s
+one-sentence answers now have one clause each. In the 33–43 check the two
+rubrics are cut again at their verbs so that no clause is long. No model
+answer, stem, hint, or key changed; each clause was re-read against its model
+answer, and the items’ ledger records were carried.

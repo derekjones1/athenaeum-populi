@@ -4322,3 +4322,19 @@ and the five Knowledge Check clauses) a sentence of the model answer is split in
 two and the subject repeated, with no claim added; the footers of 5.1, 10.2, and
 23.2 gained a clause that says so. No key changed, and the items’ ledger records
 were carried.
+
+## Rubric clauses that open on a purpose reworded (December 27, 2026)
+
+Derek took the recommendation of Physics 1’s Chapter 7 run: the lint that
+refuses a rubric clause opening, in mid-sentence, on “to” and a verb
+(`purposeClauseHits`) was turned on for every book, and the clauses it refused
+were reworded.
+
+11 clauses on 10 items: Sections 3.5, 10.2, 17.1, 23.6, 25.6, and 26.3, and the
+Knowledge Checks for Chapters 1–4 (two items), 5–11, and 12–17.
+
+Six clauses are joined to the clause before them, one (25.6) starts at its
+sentence’s subject, and four start at their verb, where the stem asks what a
+thing does (“push blood throughout your body”). No model answer, stem, hint, or
+key changed; each clause was re-read against its model answer, and the items’
+ledger records were carried.

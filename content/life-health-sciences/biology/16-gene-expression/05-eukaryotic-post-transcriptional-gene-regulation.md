@@ -174,9 +174,8 @@ RBP can potentially bind first to the RNA and prevent the binding of the miRNA t
 {{< selfcheck question="How can external stimuli alter post-transcriptional control of gene expression?" hint="Reread the third paragraph of Control of RNA Stability." >}}
 External stimuli can modify RNA-binding proteins (i.e., through phosphorylation of proteins) to alter their activity.
 ===CHECKS===
-external stimuli can modify RNA-binding proteins
+external stimuli can modify RNA-binding proteins to alter their activity
 through phosphorylation of proteins
-to alter their activity
 {{< /selfcheck >}}
 
 ---

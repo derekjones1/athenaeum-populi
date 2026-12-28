@@ -162,7 +162,7 @@ The gallbladder stores and concentrates bile, and releases it into the two-way c
 >}}
 The digestive role of the liver is to produce bile and export it to the duodenum.
 ===CHECKS===
-to produce bile
+produce bile
 export it to the duodenum
 {{< /selfcheck >}}
 

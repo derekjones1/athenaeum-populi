@@ -201,7 +201,7 @@ phosphorus(V) oxide, P₄O₁₀
 The pentahalides of phosphorus are Lewis acids because of the empty valence d orbitals of phosphorus. These compounds readily react with halide ions (Lewis bases) to give the anion PX₆⁻.
 ===CHECKS===
 because of the empty valence d orbitals of phosphorus
-to give the anion PX₆⁻
+These compounds readily react with halide ions (Lewis bases) to give the anion PX₆⁻
 {{< /selfcheck >}}
 
 ### 18.9 Occurrence, Preparation, and Compounds of Oxygen
@@ -475,9 +475,8 @@ nuclear binding energy
 Larger nuclei have more proton-proton repulsions, and require larger numbers of neutrons to provide compensating strong forces to overcome these electrostatic repulsions and hold the nucleus together.
 ===CHECKS===
 larger nuclei have more proton-proton repulsions
-require larger numbers of neutrons
-to provide compensating strong forces
-to overcome these electrostatic repulsions and hold the nucleus together
+require larger numbers of neutrons to provide compensating strong forces
+overcome these electrostatic repulsions and hold the nucleus together
 {{< /selfcheck >}}
 
 ### 21.2 Nuclear Equations

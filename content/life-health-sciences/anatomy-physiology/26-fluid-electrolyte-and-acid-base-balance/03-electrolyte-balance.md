@@ -303,8 +303,7 @@ bicarbonate
 Very little of the carbon dioxide in the blood is carried dissolved in the plasma. It is transformed into carbonic acid and then into bicarbonate in order to mix in plasma for transportation to the lungs, where it reverts back to its gaseous form.
 ===CHECKS===
 Very little of the carbon dioxide in the blood is carried dissolved in the plasma
-It is transformed into carbonic acid and then into bicarbonate
-to mix in plasma for transportation to the lungs
+It is transformed into carbonic acid and then into bicarbonate in order to mix in plasma for transportation to the lungs
 where it reverts back to its gaseous form
 {{< /selfcheck >}}
 

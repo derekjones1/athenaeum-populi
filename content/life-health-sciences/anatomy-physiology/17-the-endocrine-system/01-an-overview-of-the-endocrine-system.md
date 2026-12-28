@@ -137,8 +137,7 @@ nearly instantaneous, of very brief duration, and is highly specific
 True. Neurotransmitters can be classified as paracrines because, upon their release from a neuron’s axon terminals, they travel across a microscopically small cleft to exert their effect on a nearby neuron or muscle cell.
 ===CHECKS===
 Neurotransmitters can be classified as paracrines
-they travel across a microscopically small cleft
-to exert their effect on a nearby neuron or muscle cell
+they travel across a microscopically small cleft to exert their effect on a nearby neuron or muscle cell
 {{< /selfcheck >}}
 
 ### Identify the major organs and tissues of the endocrine system and their location in the body

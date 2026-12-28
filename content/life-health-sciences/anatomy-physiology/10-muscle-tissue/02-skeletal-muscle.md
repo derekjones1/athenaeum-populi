@@ -261,8 +261,7 @@ The opening of voltage-gated sodium channels, followed by the influx of Na⁺, t
 ===CHECKS===
 The opening of voltage-gated sodium channels, followed by the influx of Na⁺, transmits an action potential
 after the membrane has sufficiently depolarized
-The delayed opening of potassium channels allows K⁺ to exit the cell
-to repolarize the membrane
+The delayed opening of potassium channels allows K⁺ to exit the cell, to repolarize the membrane
 {{< /selfcheck >}}
 
 ---

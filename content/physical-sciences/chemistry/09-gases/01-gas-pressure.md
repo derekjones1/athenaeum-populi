@@ -181,9 +181,9 @@ $$\begin{aligned} &\text{(a)}\quad 26.4\ \cancel{\text{cm Hg}} \times \frac{10\ 
 
 {{< fillin
   question="The pressure of a sample of gas is measured with a closed-end manometer. The liquid in the manometer is mercury. Determine the pressure of the gas in: Pa. The manometer is shown in the figure above."
-  answer="20000"
+  answer="2.0\times10^{4}"
   answerForm="sig-figs:2 last-digit:0"
-  answerDisplay="$20{,}000\ \text{Pa}$"
+  answerDisplay="$2.0 \times 10^{4}\ \text{Pa}$"
   hint="Use the closed-end relation in the figure of three manometers, then inches to millimeters of mercury to torr to atmospheres to pascals."
 >}}
 
@@ -415,9 +415,9 @@ with an open-ended manometer, a higher pressure reading of the gas would be obta
 
 {{< fillin
   question="The pressure of a sample of gas is measured at sea level with a closed-end manometer. The liquid in the manometer is mercury. Determine the pressure of the gas in: Pa. The manometer is shown in the figure above."
-  answer="35200"
+  answer="3.52\times10^{4}"
   answerForm="sig-figs:3 last-digit:0"
-  answerDisplay="$35{,}200\ \text{Pa}$"
+  answerDisplay="$3.52 \times 10^{4}\ \text{Pa}$"
   hint="Use the closed-end relation in the figure of three manometers, then centimeters to millimeters of mercury to torr to atmospheres to pascals."
 >}}
 

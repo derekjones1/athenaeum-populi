@@ -410,8 +410,7 @@ a nontemplate strand
 The base pairing between DNA and RNA is not stable enough to maintain the stability of the mRNA synthesis components. Instead, the RNA polymerase acts as a stable linker between the DNA template and the nascent RNA strands to ensure that elongation is not interrupted prematurely.
 ===CHECKS===
 the base pairing between DNA and RNA is not stable enough to maintain the stability of the mRNA synthesis components
-the RNA polymerase acts as a stable linker between the DNA template and the nascent RNA strands
-to ensure that elongation is not interrupted prematurely
+the RNA polymerase acts as a stable linker between the DNA template and the nascent RNA strands to ensure that elongation is not interrupted prematurely
 {{< /selfcheck >}}
 
 ### 15.3 Eukaryotic Transcription

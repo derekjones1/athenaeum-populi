@@ -559,7 +559,7 @@ this book adds four:
 - **A scalar key of five or more digits is keyed in powers of ten**,
   `1.87\times10^{4}` with the display `$1.87 \times 10^{4}\ \text{N}$`; a
   key of four digits or fewer is plain. Either typing is `correct` under
-  either key (lint).
+  either key (lint, on Physics and Chemistry).
 - **A printed negative angle is keyed negative.** Where the source prints a
   direction as a negative angle (−63.5°), the key is that angle and the
   closing gives its range ("measured counterclockwise from the positive
@@ -1093,7 +1093,10 @@ the helpers a gate takes them from; Physics 2 and 3 are one row each.
   module's notes: that is the checker's too.
 - **No rubric clause opens, in mid-sentence, on "to" and a verb** ("to uncover
   the fundamental mechanisms …"): it says what a thing is for and not what
-  does it (lint: `purposeClauseHits`, off on the other books). A clause cut
+  does it (lint: `purposeClauseHits`, on every book). **No lint reads a clause
+  whose subject is a bare "it" or "they"** (Derek, December 27, 2026: 24 in
+  Physics and 280 elsewhere, most of them clear from the model answer beside
+  them): the checker reads each rubric. A clause cut
   short or opened on "which" is `docs/authoring-playbook.md`'s, "Self-check".
 - **A "List the knowns" rubric may hold a symbol and its value as a clause**
   ("a = 2.40 m/s²"), one known to a clause.
@@ -1287,7 +1290,7 @@ chapters, so each count is a floor. What a later run needs from it:
 
 ## Open, for Derek
 
-Nine questions are open; the pages and the grader carry the recommended form
+Seven questions are open; the pages and the grader carry the recommended form
 until Derek decides.
 
 - **Section 5.4's Problem 41 carries an added sentence**, "Take the acceleration
@@ -1314,18 +1317,16 @@ until Derek decides.
   source's image; the alt does not repeat it. The image stays the source's,
   with the erratum logged. **Recommended: leave it until OpenStax answers the
   erratum; blur the name only if Derek asks.**
-- **A scalar key of five or more digits is in powers of ten on Physics only.**
-  The lint (`plainLongKey`) finds 183 plain keys of that length in the other
-  books. **Recommended: convert them in a re-review run, a book at a time, and
-  turn the lint on for each book as its keys are converted.**
-- **A rubric clause that opens on a purpose ("to …", "so that …") is an error
-  on Physics only** (`purposeClauseHits`); the other books have 30.
-  **Recommended: reword the 30 in the same re-review run and turn the lint on
-  everywhere.**
-- **A lint for a rubric clause whose subject is a bare "it" or "they"** was
-  measured and not written: 24 hits on Physics and 280 on the other books,
-  most of them clear from the model answer beside them. **Recommended: leave
-  it off;** the checker reads each rubric, and the cost of rewording 304
-  clauses buys little.
+- **The mathematics books' 179 plain keys of five or more digits stay plain,
+  and `plainLongKey` does not read those books.** Derek asked for the keys of
+  the other books to be converted (December 27, 2026); Chemistry's 4 were, and
+  the lint is on there. The 179 were read first and are not measured values:
+  a sum (`40375`), a count of arrangements (`1816214400`), an amount of money
+  (`22332.96`), and 24 whose stem asks for the plain form ("Write the answer
+  in decimal form", "Write as a whole number using digits", "Round 391,794 to
+  the nearest hundred"), where a key in powers of ten shows the learner the
+  form the stem asked them to leave. **Recommended: leave them**; if Derek
+  wants the measured ones among them converted (about 15 in the Calculus
+  volumes' physical applications), that is a re-review run of those sections.
 
 A run's new questions are listed here, each with its recommendation.

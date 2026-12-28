@@ -3063,3 +3063,32 @@ of Chapter 7, corrected 5, and withdrew 8 (6566, 6570, 6589, 6612, 6614, 6615,
 names a recoiling wedge in place of an elevator, and Section 8.4’s note on the
 Summary’s second point is removed with its footer clause. Both chapters are
 in one commit.
+
+## Chapter 7’s three questions on the lints, decided (December 27, 2026)
+
+Derek took the three recommendations as written, and they were applied the same
+day, outside a chapter run.
+
+- **A rubric clause that opens on a purpose** is an error on every book
+  (`purposeClauseHits`, now run beside `cutClauseHits`): the 30 clauses of four
+  finished books were reworded (Anatomy and Physiology 11, Biology 6,
+  Microbiology 1, Chemistry 12; each book’s history has its entry), and the
+  rule is in `docs/authoring-playbook.md`, “Self-check”.
+- **A plain key of five or more digits** is an error on Chemistry as well
+  (`plainLongKey`, now run on both physical-sciences books): Chemistry’s 4 keys
+  were converted. **The mathematics books’ 179 were read and left**, and the
+  lint does not read those books: they are exact numbers (sums, counts of
+  arrangements, amounts of money), and 24 of their stems ask for the plain form
+  (“Write the answer in decimal form”). This narrows what was recommended, so
+  it stands as a question under “Open, for Derek”, with the recommendation to
+  leave them.
+- **No lint for a bare “it” or “they”:** decided, and stated beside the purpose
+  rule in `physics.md`.
+
+“Open, for Derek” holds seven questions. Results: the 20 re-hashed items’
+records were carried or compared (Chemistry’s history), the ledger holds 26,513
+records, and `npm test` is green.
+
+### The next run
+
+Knowledge Check 2, Chapters 5 to 8, as before.

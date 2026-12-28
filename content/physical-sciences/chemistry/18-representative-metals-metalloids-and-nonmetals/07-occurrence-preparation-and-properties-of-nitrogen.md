@@ -267,8 +267,7 @@ the structure is in square brackets with a charge of 1+ outside
 {{< selfcheck question="Although PF₅ and AsF₅ are stable, nitrogen does not form NF₅ molecules. Explain this difference among members of the same group." hint="Compare the valence shells of nitrogen and phosphorus." >}}
 Nitrogen cannot form a NF₅ molecule because it does not have d orbitals to bond with the additional two fluorine atoms.
 ===CHECKS===
-it does not have d orbitals
-to bond with the additional two fluorine atoms
+it does not have d orbitals to bond with the additional two fluorine atoms
 {{< /selfcheck >}}
 
 ---

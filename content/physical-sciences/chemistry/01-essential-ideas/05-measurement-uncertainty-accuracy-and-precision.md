@@ -124,9 +124,9 @@ Let’s work through these rules with a few examples.
 
 {{< fillin
   question="Round the following to the indicated number of significant figures: 28,683.5 (to five significant figures)."
-  answer="28684"
+  answer="2.8684\times10^{4}"
   answerForm="sig-figs:5 last-digit:0 stem-value"
-  answerDisplay="$28{,}684$"
+  answerDisplay="$2.8684 \times 10^{4}$"
   hint="Find the first digit to be dropped, then apply the rounding rules."
 >}}
 
@@ -589,9 +589,9 @@ uncertain
 
 {{< fillin
   question="Perform the following calculation and report the answer with the correct number of significant figures. $14.98 + 27{,}340 + 84.7593$"
-  answer="27440"
+  answer="2.744\times10^{4}"
   answerForm="sig-figs:4 last-digit:0"
-  answerDisplay="$27{,}440$"
+  answerDisplay="$2.744 \times 10^{4}$"
   hint="Test each zero against the rules for leading, captive, and trailing zeros, then apply the rounding rule for addition and subtraction."
 >}}
 

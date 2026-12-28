@@ -192,8 +192,7 @@ This approach yields the same result as the more rigorous graphical approach use
 {{< selfcheck question="Chemical reactions occur when reactants collide. What are two factors that may prevent a collision from producing a chemical reaction?" hint="Reread the postulates of collision theory at the start of the section." >}}
 The reactants either may be moving too slowly to have enough kinetic energy to exceed the activation energy for the reaction, or the orientation of the molecules when they collide may prevent the reaction from occurring.
 ===CHECKS===
-the reactants either may be moving too slowly
-to have enough kinetic energy to exceed the activation energy for the reaction
+the reactants either may be moving too slowly to have enough kinetic energy to exceed the activation energy for the reaction
 the orientation of the molecules when they collide may prevent the reaction from occurring
 {{< /selfcheck >}}
 
