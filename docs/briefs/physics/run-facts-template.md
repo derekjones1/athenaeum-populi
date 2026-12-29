@@ -51,9 +51,6 @@ Delete a heading that does not apply.
   the footer: name the ITEMS by stem, and the author reads only those;
   `content/physical-sciences/chemistry/01-essential-ideas/06-mathematical-treatment-of-measurement-results.md`
   for a numeric page: the first 40 lines, then from `## Summary` to the end.
-- Practice floor: at least 2 exercises per objective group and 5 per
-  section, each group with at least one auto-graded item (`physics.md`, "The
-  practice floor and fillers").
 - The values reading: `$SP/values-N.M.md`, every number worked from the data
   beside the source's print. It was made before the decisions below, which
   win where they differ. Compute your own numbers first, then read it.
@@ -122,8 +119,7 @@ line of a brief that this run settles is answered here by name.
 3. **Stems that ask several things**: per exercise, divided or repeated
    whole, the item and shape of each reply, and any question that goes in a
    `followup`. **A closing written here is `author.md` §4's or the row's in
-   `physics.md`, word for word**, the unit included ("in m/s"); a sentence
-   added to a stem has been through `npm run ruling:try`.
+   `physics.md`, word for word**, the unit included ("in m/s").
 4. **"Explain" with no explanation in the source's answer**: the exercises
    where it is not asked.
 5. **Angles**: per bare angle, the reference and range its closing pins.

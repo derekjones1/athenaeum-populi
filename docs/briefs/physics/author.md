@@ -216,8 +216,8 @@ it. Only this differs:
    answer is not a number, a vector, or an expression.
 7. **A problem that says "the preceding problem"** restates that problem's
    data in its own stem, never its answer, whether or not the preceding one is
-   on the page — every given its key needs, a condition included (the skier's
-   slope without friction, Chapter 8). The footer says so.
+   on the page — every given its key needs, a condition included
+   ("without friction"). The footer says so.
 8. **A reference to a section** is a link, since the page is in no section.
 9. **The footer** opens "This chapter review is adapted from [University
    Physics Volume 1, Chapter N: <chapter
@@ -275,8 +275,7 @@ four problems.
   every length off by up to 0.5 mm at a scale that fits a page and every
   angle by up to 0.5°, the final reading included — and put in your ledger
   the exact value, the range, and the share of drawings the item would
-  refuse. More than about 1 percent refused is reported to the parent, who
-  widens `last-digit` or the place.
+  refuse.
 - **Numeric keys** (`chemistry.md`, "Numeric keys", "Measured quantities").
   The key is a bare number, to the figures the stem's data give — a
   whole-number datum counts every printed digit, trailing zeros included.
@@ -295,10 +294,8 @@ four problems.
   carries the one clause that section gives. List every one in your ledger
   under "Figures only" (item, stem's data, your key, source's print) and give
   the count in your report.
-- **A key that needs $g$** (`physics.md`, "The value of $g$"): where the
-  stem, its figure, and what the item repeats print no value, add `Use $g$ =
-  9.80 m/s².` before "Enter …" and compute with 9.80, three figures. List
-  every item that carries the sentence, with the value the source's working
+- **A key that needs $g$** follows `physics.md`, "The value of $g$". List every
+  item that carries the sentence giving $g$, with the value the source's working
   used.
 - **Run the arithmetic yourself** (`python3 -c`), from the stem's numbers and
   the page's own constants, before you look at the source key; record both in
@@ -358,10 +355,10 @@ four problems.
   making one point), each COPIED from the model answer as a run of its words
   (lint), each a whole statement, with its subject, that checks something; only
   a one-value answer is split into the quantity named and its value with its
-  unit (`chemistry.md`, "Selfchecks"; 9.6's CYU 9.11). **Before you write the
+  unit (`chemistry.md`, "Selfchecks"). **Before you write the
   rubric, read the source's answer against every question of the stem**: one it
   does not reply to is answered in a sentence you add, with a Source note inside
-  the model answer, and is reported (the three of 9.3's CYU 9.3 to 9.5).
+  the model answer, and is reported.
   **Each question the stem asks has its clause, a reason asked for two answers
   has one for each, and none checks what the stem does not ask.** The rubric
   of a "show that … equals X" has a clause that reaches X. **When a note or a

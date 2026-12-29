@@ -44,10 +44,8 @@ and Source notes", and "The footer".
    one. Recompute each number and rework each direction it corrects. **Open
    the image a note describes and test the note on every part of it. Read a note
    that speaks of an example, one inside a model answer too, beside every part of
-   that example**: 9.7's note on CYU 9.14 said what a symbol stands for "in the
-   equations of this example", which held in part (a) and not in part (b). A note
-   that can be read two ways is a finding. **After a corrected number, read the
-   sentences that use it**, to the end of the example.
+   that example**. A note that can be read two ways is a finding. **After a
+   corrected number, read the sentences that use it**, to the end of the example.
 5. **Every footer `Changes:` clause against the page as it stands**: true, each
    departure you can see named, no key printed, counts right. A lint refuses
    the key or an `accept` member of a `textin` with no `answerForm` in a footer

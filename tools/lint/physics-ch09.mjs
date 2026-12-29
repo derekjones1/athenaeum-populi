@@ -20,7 +20,8 @@
  *                        or in the note under the figure; the image is not read
  *   typingLineFooterHits the vector typing line, and a footer without it
  *   rubricUnderscoreHits a literal underscore in a rubric clause
- *   twoLetterEnergyHits  `KE_\text{i}`
+ *   twoLetterEnergyHits  `KE_\text{i}`, `\text{KE}_\text{i}`, `\mathrm{PE}`; not
+ *                        one in a subscript, nor a bare one in brackets
  *   bareNumberHits       "(1{,}200)(27.57^2) = … J"
  *   pointClosingHits     a point in letters, and a closing with no tuple
  *   clozeNounHits        a blank before a noun, and `accept` without the noun
@@ -163,8 +164,27 @@ export function rubricUnderscoreHits(text) {
   });
 }
 
+/** `_{…}` and `_\text{…}` blanked, a brace inside a brace counted: what is left stands outside every subscript. */
+function withoutSubscripts(tex) {
+  let out = tex;
+  for (const { 0: opener, index } of tex.matchAll(/_\s*(?:\\[A-Za-z]+\s*)?\{/g)) {
+    let end = index + opener.length;
+    for (let depth = 1; end < tex.length && depth > 0; end += 1) {
+      if (tex[end - 1] === '\\') continue;
+      if (tex[end] === '{') depth += 1;
+      if (tex[end] === '}') depth -= 1;
+    }
+    out = out.slice(0, index) + blank(tex.slice(index, end)) + out.slice(end);
+  }
+  return out;
+}
+
+/** Not read: a bare one that a closing bracket follows, `(KE)`, and any in a subscript (`E_\text{KE}`, `v_\text{PE}`). */
 export function twoLetterEnergyHits(text) {
-  return mathSpans(String(text), { maskCode: true }).flatMap(({ tex, index }) => [...tex.matchAll(/(?<![A-Za-z\\{])[KP]E(?=[_^\s=]|$)/g)].map((m) => ({ index: index + m.index, message: `$${m[0]}$ is two letters multiplied — the book writes a kinetic energy $K$ and a potential energy $U$` })));
+  return mathSpans(String(text), { maskCode: true }).flatMap(({ tex, index }) => [
+    ...[...tex.matchAll(/(?<![A-Za-z\\{])[KP]E(?=[_^\s=]|$)/g)].map((m) => ({ index: index + m.index, message: `$${m[0]}$ is two letters multiplied — the book writes a kinetic energy $K$ and a potential energy $U$` })),
+    ...[...withoutSubscripts(tex).matchAll(/\\(?:text|mathrm)\s*\{\s*[KP]E\s*\}/g)].map((m) => ({ index: index + m.index, message: `$${m[0]}$ — the book writes a kinetic energy $K$ and a potential energy $U$, also where the source prints KE or PE` })),
+  ]);
 }
 
 /** `\frac{1}{2}(1{,}200)(27.57^2) = 4.6 \times 10^{5}\ \text{J}`: a member of bare numbers against a result with a unit. */

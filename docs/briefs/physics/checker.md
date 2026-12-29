@@ -325,9 +325,8 @@ picture. Caption verbatim with its credit.
   display with the angle in it, a vector's display above an item on its
   component, an expression that holds a later part's key, a stem that restates
   an earlier part's answer. Read every stem against every OTHER item's key and
-  against the body's displays: the source's own exercises overlap (Sections 2.1
-  and 2.2 both send a trapper to the lake), and both pages' footers disclose an
-  overlap, printing no value.
+  against the body's displays: the source's own exercises overlap, and both
+  pages' footers disclose an overlap, printing no value.
 - **The vector typing line** (lint: its words and its place): its example is
   no item's key.
 - Every count and claim in the footer's `Changes:` clause against a tally
@@ -336,8 +335,7 @@ picture. Caption verbatim with its credit.
   item it names and each corrected value it mentions, and ask of each clause
   whether a key follows from it, whether it says what an answer is (its sign)
   and not only what changed, and whether it names what a `followup`
-  hides. The license is CC BY-NC-SA 4.0 and the
-  source's own name stands there, not "Physics 1".
+  hides. The source's own name stands in the attribution, not "Physics 1".
 - Every word of the page that differs from the CNXML has its Source note or
   its footer clause. **Read each lettered part's stem beside the exercise's
   lead-in and closing sentences**: words a part leaves out are named in the

@@ -35,9 +35,9 @@ Search the repository, never the scratchpad.
   finding. **An angle's reference** and sense are worded alike for like
   cases.
 - **The figures rule**: like data give like figure counts and `last-digit`
-  choices. There are two footer clauses (`physics.md`, "The figures of a
-  measured key"), each in the same words on every page with its keys and on
-  no page without one.
+  choices. The two footer clauses (`physics.md`, "The figures of a measured
+  key") are the gate's (`verify:source-keys`: their words, and the pages
+  each is on, but for a key it prints as "not compared").
 - **The typing line** (lint: its words, its place, and the pages it is on).
 - **An exercise the source repeats in two sections** is disclosed in both
   footers, no value printed; the shared quantities' keys agree, or the method

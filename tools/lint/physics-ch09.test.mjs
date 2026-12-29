@@ -123,6 +123,18 @@ test('a kinetic energy is K, and a number has its unit (9.4)', () => {
   assert.equal(twoLetterEnergyHits(raw`$\Delta K = E$`).length, 0);
 });
 
+test('an energy in two upright letters is refused outside a subscript (9.4)', () => {
+  for (const wrong of [raw`$$\begin{aligned} \text{KE}_\text{i} &= 4.6 \times 10^{5}\ \text{J} \end{aligned}$$`, raw`$\text{PE} = mgh$`, raw`$E = \mathrm{KE} + U$`, raw`$E_\text{i} = K + \mathrm{PE}_{\text{f}}$`]) {
+    const hits = twoLetterEnergyHits(wrong);
+    assert.equal(hits.length, 1, wrong);
+    assert.match(hits[0].message, /^\$\\(?:text|mathrm)\{[KP]E\}\$/);
+  }
+  for (const right of [raw`$E_\text{KE}$`, raw`$E_{\text{KE}}$`, raw`$v_{x,\mathrm{PE}} = 2$`, raw`$\vec{\mathbf{v}}_\text{PE} = \vec{\mathbf{v}}_\text{PT} + \vec{\mathbf{v}}_\text{TE}$`, raw`$K_\text{i}$ where the source prints KE`]) {
+    assert.equal(twoLetterEnergyHits(right).length, 0, right);
+  }
+  assert.equal(physicsCh09Hits(raw`$$\text{KE}_\text{i} = 4.6 \times 10^{5}\ \text{J}$$`, []).length, 1, 'the page lint runs it');
+});
+
 test('a number with a decimal part is grouped above the band of years too (9.5)', () => {
   const errors = (tex, file = PAGE) => lintHugo(`---\ntitle: "x"\n---\n\nIt is $${tex}$ here.\n`, file).errors.filter((error) => /ungrouped/.test(error)).length;
   assert.equal(errors(raw`6894.8\ \text{Pa}`), 1);

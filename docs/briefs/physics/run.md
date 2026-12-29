@@ -9,10 +9,7 @@ restates no rule. The author and checker briefs repeat the hint and leak
 rules on purpose, so a change to one of those is made in the playbook AND in
 both briefs.
 
-The kit descends from Chemistry's (`docs/briefs/chemistry/`), with two
-readings moved: the VALUES reading comes before the run facts, and the
-checker solves from a masked page the parent hands it. A Knowledge Check
-has its own recipe, `kc-run.md`.
+A Knowledge Check has its own recipe, `kc-run.md`.
 
 ## 0. Shape, and why
 
@@ -63,8 +60,8 @@ here adds or changes:
    `python3 tools/source/physics-prep.py inventory N > $SP/chN-inventory.txt`,
    and per module `python3 tools/source/physics-prep.py keys <moduleId> >
    $SP/keys-N.M.txt`. Both print the PRINTED exercise numbers. **The tool, not
-   the parity of the number, says what is keyed**: 3.23, 12.21, and 12.67
-   break the odd pattern, and Chapter 9's keys turn even from printed 83.
+   the parity of the number, says what is keyed**: 12.21 and 12.67
+   break the odd pattern.
 6. **Landing page** `content/physical-sciences/physics-1/NN-<slug>/_index.md`
    from the introduction module, in final form, with Chapter 2's as the
    exemplar. The parent views the splash image and writes its alt. Sections
@@ -95,9 +92,8 @@ here adds or changes:
    prints in two units, gives each value to one more figure than its key (a
    tie, a double rounding, an edge that a rounded intermediate carries it
    across), **lists by itself every key, and every component of a vector, whose
-   unrounded value ends in an exact 5 at the key's last figure** (each gets its
-   `accept` in the run facts, also where both rules of rounding agree:
-   `physics.md`, "The figures of a measured key"), and lists each key that
+   unrounded value ends in an exact 5 at the key's last figure**
+   (`physics.md`, "The figures of a measured key"), and lists each key that
    equals a number of its own stem **at the key's figures**, powers of ten included (a mass of 2.50 × 10³ kg beside a
    key of 2500 m). What the rules do not settle it writes as a PROPOSAL; the
    run facts say which stand, and **each proposal and each fault it lists gets
@@ -207,8 +203,8 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
   not come out.** The parent notes them, tells the author to leave the
   passages as they are, and lets the claim pass find them on its own. The
   copy of the claim-pass brief it is given names no fault of the chapter it is
-  reading (its two examples are Section 2.1's: cut them from the scratchpad
-  copy if a run reads that section again).
+  reading (an example of the brief's that is from that chapter is cut from the
+  scratchpad copy).
 - **Before the readers**: `npm run build && npm run serve:public &`, then
   `node tools/build/screenshot-tiles.mjs $SP/render <route> …` and
   `node tools/build/screenshot-tiles.mjs --width 390 $SP/render-phone <route>
@@ -241,9 +237,8 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
 - **The parent opens every `apfigure` of the run on the built page**, beside the
   source's drawing, before the solve.
 - **An amendment to a decision is written into the run facts in the same
-  hour**, naming the decision it replaces, **which is struck from the list in
-  the same edit**, and the consistency reader reads the amendments against the
-  playbooks.
+  hour**, naming the decision it replaces, and the consistency reader reads the
+  amendments against the playbooks.
 - **An image two pages use** is described once: the second page's author
   copies the first's alt after the first's last round.
 - **Rewritten hints, stems, Source notes, and footers are read once more** by
@@ -254,8 +249,7 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
   lints).
 - **A fix-check's proposals come as OLD and NEW text, each OLD found once**, so
   the parent applies them by script and re-verifies; two readers' clauses for
-  one footer are read together afterward (two footers took the same clause
-  twice).
+  one footer are read together afterward.
 - **A page that fails `verify-section` on a form no other book has is not
   reworded to pass**: the author names the tool and the line, and the gate
   agent rules it.
@@ -282,18 +276,14 @@ is stated; a quotation is opened. Here also:
   "yes", or "no" are read by eye.
 - **A ruling that gives a whole line to put in place of another is compared by
   script with the line it replaces before it is sent**: what differs is what the
-  ruling says it changes, and nothing else. (9.7's Key term: the block given was a
-  copy of another paragraph.)
+  ruling says it changes, and nothing else.
 - **Where a datum is replaced, the source's result is worked from the source's own
   datum as well**, so that the note and the erratum say truly whether it followed
-  from it (9.6's 4.64 × 10⁶ m follows neither from the printed distance nor from
-  Appendix D's).
+  from it.
 - **A ruling's reason that names another page is opened on that page.** A note
   that links an example is read against the whole example.
 - **A Source note that says "does not follow from the stem's data" is tested
-  from rounded intermediate results, from the other readings of the stem, and
-  with the section's own formula first** (`physics.md`, "The figures of a measured
-  key").
+  first** (`physics.md`, "The figures of a measured key").
 - **A Source note or a stem that gives a stem's time a new reading names the
   direction of each passing**, and the velocity is computed at both ends of
   the interval: a thrown object passes every height below its top twice.
@@ -318,9 +308,8 @@ the chapter's blind solve.
 - **The author** gets `author.md` with §3a, the checker `checker.md` with §5a.
 - **The landing** gains its last bullet of `## Sections` in the same change as
   the page, word for word: `- **Chapter Review** — the chapter’s key equations
-  and its Additional and Challenge Problems.` Chapter 8, which has no Challenge
-  Problems, ends "and its Additional Problems." (lint), and its page has no such
-  heading. `npm run validate` refuses the page without the bullet and the bullet
+  and its Additional and Challenge Problems.`, naming only the sets the
+  chapter keys (lint). `npm run validate` refuses the page without the bullet and the bullet
   without the page.
 - **The map** gains the page's row under `reviews`, not `sections`.
 - **On the built site**, look at the page once: last in the chapter's sidebar
@@ -402,7 +391,7 @@ draft.
 4. **Links.** `node tools/build/check-external-links.mjs
    content/physical-sciences/physics-1 --register
    data/verification/external-links-physics-1.json` writes the book's own
-   register (the first run creates it).
+   register.
 5. `npm run source:history -- --output
    docs/source/openstax-upstream-history-audit.md`.
 6. **Ledger.** `docs/briefs/anatomy-physiology/run.md` §4 step 5, with
@@ -438,7 +427,3 @@ draft.
     Author-kind reader per chapter on
     `docs/re-review/brief-footer-keys-reader.md`, told that no footer was
     reworded first and that every stated count is counted on the page.
-
-## What a run cost
-
-The runs are recorded in `docs/history/physics.md`.

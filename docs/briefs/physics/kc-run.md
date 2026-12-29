@@ -5,10 +5,9 @@ X–Y of Physics 1". Rules live in `docs/subjects/physics.md`, "Knowledge
 Checks", which wins, and in `docs/knowledge-check-playbook-chemistry.md`
 (placement, "Content rules", "Source and answer audit", Verify), read with
 "physics" for "chemistry"; this file says who reads what and in what order,
-and restates no rule. It descends from `docs/briefs/chemistry/kc-run.md`.
-`docs/briefs/anatomy-physiology/kc-run.md` §0 — what nineteen life-sciences
-check runs measured — binds here for every WRITTEN item (recall items and
-selfchecks): read it once. `docs/briefs/physics/run.md` binds too: its §0
+and restates no rule. `docs/briefs/anatomy-physiology/kc-run.md` §0 binds
+here for every WRITTEN item (recall items and selfchecks): read it once.
+`docs/briefs/physics/run.md` binds too: its §0
 (the parent's notes in `$SP/parent-only/`, no git from an agent, a
 suspected fault told to no reader), "Before a ruling is sent" (a ruling
 tried with `npm run ruling:try`, a closing copied word for word), "The blind
@@ -38,16 +37,16 @@ solve", and "Edits after the solve" (the ledger snapshot first).
   another example. No such line is not a clearance: about half the measured
   keys cannot be worked by the gate, and the checker's own computation holds
   them.
-- **Two things no gate holds on a check**, so the checker and the parent's
-  read do: an item whose key needs $g$ and that lacks the sentence; and a
-  leak whose key is a number of two figures, since `kc leaks` reads a
+- **Three things no gate holds on a check**, so the checker and the parent's
+  read do: an item whose key needs $g$ and that lacks the sentence; the key of
+  a multiple choice that re-asks a worked example, unless it is a choice of
+  inequalities or among the lettered parts of the example (on another, a yes or
+  no among them, `kc sources` can print nothing), and an invented option on any;
+  and a leak whose key is a number of two figures, since `kc leaks` reads a
   fill-in's key as a number of three digits or more, a vector by its
   components, and a function whole. The typing line, a figure set on the
   page, and a key the section page's Solution does not print are lints or
   gate refusals.
-- **The Chapter Review pages are pages of the block.** They have no group on
-  the check, and they are grepped for echoes, read by the sweep, and masked
-  for the solver like any section.
 - **The solve is blind only if the solver computes first.** The masked
   section pages print each worked example solved. `kc-prompts/solver.md` has
   the solver work every fill-in from its stem before it opens a page.
@@ -253,7 +252,7 @@ All of this is before the blind solve.
    `docs/briefs/consolidate.md` "At every close-out" says — a lint or test,
    one rule in `physics.md`, "Knowledge Checks", a measured lesson in §5
    below, or history only. A rule that binds both books goes in the
-   playbook edition. No memory file for the run.
+   playbook edition.
 8. **Commit** the run's own files at a green close-out, the check and the
    weight changes together.
 9. **The next session is the block's consolidation**
@@ -263,58 +262,27 @@ All of this is before the blind solve.
 
 ## 5. What the runs measured
 
-**Block 1, chapters 1–4 (`docs/history/physics.md`, "Knowledge Check 1").**
+The figures, and what each run cost, are in `docs/history/physics.md`,
+"Knowledge Check 1" and "Knowledge Check 2".
 
-- **The figures decided the examples.** 34 of 57 were usable: eleven print an
-  answer at other figures than their data give, eight were corrected by their
-  page in the part asked, and the rest fall to a drawing, a factor, an echo,
-  or a shape no row takes. The drafter ran every trial stem through `kc
-  sources` itself, which is where both parser limits of the block first
-  showed.
-- **No reader disagreed with a key.** Every hard finding was a written item
-  whose fact a page already prints outside its body: an objective heading, a
-  description, a hint of a SIBLING section, two Practice stems of another
-  chapter. The sweeps found all four; no checker did.
-- **A replacement of a replacement is a drop.** Both items the second checker
-  failed were replacements: one kept its tell, one doubled an objective. Each
-  of those two sections stands at two items.
-- **A closing the parent rules is linted before the wave** (`run.md` says
-  so).
+- (Knowledge Check 1.) The drafter ran every trial stem through `kc sources`
+  itself, which is where both parser limits of the block first showed.
+- **The drafter tests each example's stem as a reader with no figure and no
+  Solution would.**
 - **A stem bent to a gate is found late.** Rule the trial stems' wording, not
   only their verdicts.
-- **A cloze's synonym surfaces at the solve**: "placekeepers" was added to
-  `accept` afterward and its record carried.
-
-**Block 2, chapters 5–8 (`docs/history/physics.md`, "Knowledge Check 2").**
-
-- **Drawings and figures decided the examples again, and the solve took two
-  more.** 18 of 57 were ruled usable and 16 stand on the page. The blind
-  solver, working each fill-in from its stem before it opened a page, flagged
-  two stems that every earlier reader had passed: an arrangement only the
-  drawing shows (6.1's hanging block) and a datum only the Solution names
-  (6.4's initial speed). Both tests are now in "A usable example". **The
-  drafter tests each example's stem as a reader with no figure and no
-  Solution would.**
-- **Seven sections of twenty carry written items only**, and ten stand at
-  two items. Every cut after the wave was a written item or a replacement.
-- **A replacement of a replacement is a drop, here too**: two of the three
-  the second checker failed were replacements or rewrites (5.5, 8.4), and
-  7.4's auto-graded item was written three times before one passed.
-- **A cross-chapter twin is found only by a sweep or by the parent's read**:
-  7.3's choice on negative net work and 8.1's football self-check. The
-  chapter checkers saw one block each.
-- **The probe found the gate blind to two whole shapes**: every wrong
-  symbolic key and every wrong option of a worked-example choice was
-  confirmed. It also found the live grader taking a stem's own data,
-  unmultiplied, for a vector key.
-- **A footer written before the wave is read against the items after it**: it
-  named a kind of item the page did not have and left out one it did.
+- **A closing the parent rules is linted before the wave** (`run.md` §1 step
+  9).
+- **A written item's fact is looked for outside a page's body too**: in an
+  objective heading, a description, a hint of a SIBLING section, a Practice
+  stem of another chapter. The sweeps find these; the chapter checkers do not.
+- **A replacement of a replacement is a drop.**
+- **A cross-chapter twin is found only by a sweep or by the parent's read.**
+- **A footer written before the wave is read against the items after it**:
+  each kind of item it names is on the page, and each kind on the page is
+  named.
 - **A self-check with one clause needs a one-sentence model answer** (lint):
   cut the answer, or keep a second clause that the stem asks for.
-- **Costs**: footer readers 171–260 thousand tokens each; the drafter 93;
-  probe and gate rounds 296 and 269; four authors 222–290 with up to two
-  rounds of fixes; four checkers 199–262; sweeps 272 and 344; the second
-  checker 281; the solvers 97 and 46.
 
 `docs/briefs/chemistry/kc-run.md` §5 binds, read once, for what holds on any
 check that re-asks worked examples. Its lessons by their bold opening words:

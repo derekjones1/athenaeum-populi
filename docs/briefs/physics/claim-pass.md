@@ -56,9 +56,7 @@ stands included: a report that says only "read, sound" cannot be weighed.
   event "is"** (a collision, an explosion) is tried on one with a body at rest,
   and on one whose objects bounce and still lose energy.
 - **A statement that a rate, a momentum, or an energy is constant, conserved, or
-  the same is given its frame and its system before it stands**: 9.7's rocket has
-  a constant force on it, but seen from Earth its momentum does not change at a
-  constant rate.
+  the same is given its frame and its system before it stands**.
 - **A converse is a claim of its own.** That the slope is zero at a maximum
   does not make every zero of the slope a maximum: test each "thus the zeros
   of … give …" with $t^3$ and with a constant.
@@ -83,9 +81,8 @@ stands included: a report that says only "read, sound" cannot be weighed.
   the body: the arithmetic, the unit bookkeeping (every struck unit really
   cancels, and what remains is the result's unit), and the rounding. **Each term
   of a printed sum is held against the list or the figure it comes from**, the
-  position beside its own mass: 9.6's sum for a salt crystal gave one ion the
-  coordinate of another. A lint works out the numbers a display prints; it does
-  not know which numbers belong there.
+  position beside its own mass. A lint works out the numbers a display prints; it
+  does not know which numbers belong there.
 - **A step that does not reproduce is a finding even when the final answer
   is right**, and so is a later step worked from a value the example has
   already rounded. Give both values. A printed number that is right at the
@@ -117,7 +114,7 @@ is wrong, say whether the item's key depends on it.
   parentheses (24.6 m/s and 56 mi/h; 26.8 m/s and 100 km/h). Say whether a
   key rests on either.
 - **All the data of one product come from that product's own page**: the mass of
-  one model beside the length of another is a finding (9.2's phone).
+  one model beside the length of another is a finding.
 - **A property of a substance is checked for the state the text names**: 9.6
   gives a salt crystal the bond length of a free NaCl molecule.
 - **A value in a table is computed at its order of magnitude** from a line of

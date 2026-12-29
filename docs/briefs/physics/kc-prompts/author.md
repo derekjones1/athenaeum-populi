@@ -7,7 +7,7 @@ You are one of the authors writing the cumulative Knowledge Check for Chapters _
 2. `docs/knowledge-check-playbook-chemistry.md` — **"Content rules"** (all of it) and **"Source and answer audit"**, read with "physics" for "chemistry". Pass over what is about atomic masses, the periodic table, formulas, and equations: this book has none of it. "Placement" and "Verify" are the parent's.
 3. `docs/subjects/chemistry.md` — in "Exercises": **"Stems"**, **"Numeric keys"**, **"Added items"**, **"Selfchecks"**, and under "Shape rows" the rows the run facts list; then "Notation". Not "Hints": a check has none.
 4. `docs/knowledge-check-playbook-life-sciences.md` — in "Content rules", from the bullet **"A stem stands alone"** to **"No item may print another item's key on the same check"**. These bind every item you WRITE (a recall item, a selfcheck). Its quota, its "Exactly three items", and its "Author-written from the module" bullets are that shelf's, not yours.
-5. `$SP/kc/run-facts.md` — the parent's facts and rulings for this block: your sections' objectives; the usable examples, each with its shape row, its closing, and the part to ask; the examples NOT used and why; the errata and Source notes that touch your modules; whether you write the vector typing line.
+5. `$SP/kc/run-facts.md` — the parent's facts and rulings for this block: your sections' objectives; the usable examples, each with its shape row, its closing, and the part to ask; the examples NOT used and why; the errata and Source notes that touch your modules; the vector typing line.
 6. `$SP/kc/examples.txt` — every worked example of the block: title, CNXML id, question, the end of its Solution.
 
 ## Sources
@@ -33,7 +33,7 @@ __SECTIONS__
 - **A pointer to a figure that gives the question nothing it lacks is dropped**; "the example above" and any other referent is dropped with its datum restated inline.
 - **`Use $g$ = 9.80 m/s².`** stands, word for word, after the stem's last source sentence and before "Enter …", on an item whose key needs $g$ and whose question prints no value; on no other item, and never on one whose key is $g$ itself.
 - **A measured number** is `sig-figs:<n> last-digit:0`, n the printed count; a count is `whole-number`; the exceptions are in "The figures of a measured key" and in the `polar-coordinates` and `graphical-method` rows. One key, no second value but the `accept` that section gives, and no Source note on the check.
-- **A vector** is ONE `fillin` keyed in angle brackets with a bare `0` for a zero component, under the `vector` row's form; components with different figure counts are one item each, so ask for one of them. **The typing line** — `physics.md`, "Answer shapes", has its words — is copied word for word and stands once on the whole check, directly above its first vector item: the run facts say which chapter writes it, and a lint holds it on a scratch page: once, directly above the page's first vector item.
+- **A vector** is ONE `fillin` keyed in angle brackets with a bare `0` for a zero component, under the `vector` row's form; components with different figure counts are one item each, so ask for one of them. **The typing line** — `physics.md`, "Answer shapes", has its words — is copied word for word and stands once on your scratch page, directly above its first vector item, whichever chapter is yours; a block with no vector item has none (lint). The parent keeps only the first one when the check is assembled.
 - **An angle** closes with the one reference and sense the section gives, and its range where the key is past 180° or negative. An angle between two vectors closes with what it is between ("Enter the angle between the two forces in degrees.").
 - **A function** takes no `answerForm`, and its closing names the function, the unit, and the variable ("Enter the velocity $v(t)$ in m/s, as an expression in $t$."). **A symbolic answer** takes none either, and its closing names the letters.
 - **A choice** offers the things the question itself names, in its order, never an invented distractor; the example's question that names none is not a choice.
@@ -63,7 +63,7 @@ __SECTIONS__
 ## Verify
 From the repository root, until all three are clean:
 - `npm run verify-section -- __SCRATCH__ > $SP/kc/ch__CH2__/verify.log 2>&1; tail -30 $SP/kc/ch__CH2__/verify.log`
-- `node tools/source/knowledge-check.mjs sources __SCRATCH__` — every fill-in confirmed against its worked example. Read each line marked "read it" or "NOT compared": it is no failure and no confirmation. The gate reads the CNXML, so it does not know what the section page corrected.
+- `node tools/source/knowledge-check.mjs sources __SCRATCH__` — every fill-in confirmed against its worked example. Read each line marked "read it" or "NOT compared": it is no failure and no confirmation. It holds the key to the Solution on the section page and never reads the question's data there: a datum the page corrected is yours to see.
 - `node tools/source/knowledge-check.mjs leaks __SCRATCH__` — read each candidate.
 
 **A gate that refuses a sound item is reported, never written around**: a stem changed to satisfy a tool is a tool defect. Then re-read your whole block once as a reader with the keys hidden.
