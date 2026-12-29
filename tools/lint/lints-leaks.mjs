@@ -130,6 +130,8 @@ import { SOURCE_NOTE_LINTS, SOURCE_NOTE_LINTS_ON } from './chemistry-source-note
 import { PAGE_LINTS, PAGE_LINTS_ON } from './chemistry-page.mjs';
 import { closingUnitHits } from './physics-closing-unit.mjs';
 import { physicsCh09Hits } from './physics-ch09.mjs';
+import { physicsFormsBHits } from './physics-forms-b.mjs';
+import { physicsFormHits } from './physics-forms.mjs';
 import { cutClauseHits, physicsPageFormHits, purposeClauseHits } from './physics-page-form.mjs';
 import { physicsPageKeyHits, plainLongKey } from './physics-page-keys.mjs';
 import { runsOnPhysics } from './physics-rulings.mjs';
@@ -2214,6 +2216,10 @@ export function lintLeaks(src, filename = '') {
   if (physics) for (const hit of physicsPageFormHits(text, items, filename)) err(hit.index, hit.message);
   // …and the readings of Chapter 9: the printed arithmetic, data taken from an appendix, and ten forms (physics-ch09.mjs).
   if (physics) for (const hit of physicsCh09Hits(text, items)) err(hit.index, hit.message);
+  // …and eleven forms proposed at the end of block 1: keys and closings of a shape, a stem's math, an alt, a Knowledge Check (physics-forms.mjs).
+  if (physics) for (const hit of physicsFormHits(text, items, filename)) err(hit.index, hit.message);
+  // …and five forms proposed at the end of block 2: friction's subscript, a law's article, a function's value, a person in a picture, the source's name (physics-forms-b.mjs).
+  if (physics) for (const hit of physicsFormsBHits(text, items)) err(hit.index, hit.message);
   // Every book: a rubric clause is a statement, not cut off, not opened on "which", and not opened on a purpose (physics-page-form.mjs).
   for (const hit of [...cutClauseHits(text), ...purposeClauseHits(text)]) err(hit.index, hit.message);
   // Physics and Chemistry: a hint against every text key of the page, an answerDisplay against the later parts of its exercise (physics-page-keys.mjs).

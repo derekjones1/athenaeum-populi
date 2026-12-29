@@ -97,6 +97,12 @@
  * `--min-confirmed N` fails the run when the confirmed count is not EXACTLY N
  * (the verify-answers ratchet: below is shrinking coverage, above is an
  * unrecorded gain; `npm run baseline:update` records either deliberately).
+ *
+ * On a Physics page a run also counts, and under `--verbose` names, what a
+ * reader clears and the gate does not judge (source-readings.mjs): an item
+ * whose solution works with g and whose stem gives none, an `accept` member
+ * the module does not print, and a key at a tie. None is a failure. The
+ * `accept` of a key that corrects the source is one: `correctedAcceptFault`.
  */
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -107,7 +113,7 @@ import {
   loadSourceLock, bundleSourceDirectory, itemPages, linkedModule, pageScope, scopedModuleXml,
 } from '../lib/openstax-source.mjs';
 import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
-import { bookProfileOf } from '../lib/books.mjs';
+import { bookProfileOf, subjectOf } from '../lib/books.mjs';
 import { shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import { parseSortbinsConfig } from '../../assets/js/lib/text/check-sortbins.mjs';
@@ -123,6 +129,8 @@ import { loadElements } from '../lib/elements.mjs';
 import { acceptedKeys, checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
 import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
+// (A cycle: source-readings.mjs works a solution's arithmetic with knowledge-check.mjs, which imports this file. Each uses the other inside functions only.)
+import { itemReadings, readingLines } from './source-readings.mjs';
 import {
   KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, letterUnits, listedLetters, sortedLetters, timesAsked, differenceSides, differenceStated, multipleStated, placesNamed, rangeEndAsked, ratioStated, replyOfThing, piecesOfExpression, pieceAsked, saysNone, caseAsked, unitOfAsked, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, answerDrawings, askedMeasures, COMPONENT_LABEL, WHOLE_SIZE_ASK, atMoment, bracketedVector, closingMeasure, equationsSet, exactValues, extremeClause, trigNames, letteredAnswer, listedReplies, listedReply, leadingUnit, printsEveryQuestion, timesNamed, answerDimensions, dimensionOf, prefixOf, printsExpression, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked, withoutClosing,
 } from '../lib/keyed-units.mjs';
@@ -5728,6 +5736,65 @@ export function atOtherFigures(printed, key, figures = null) {
   return printed.sigMin < printed.sigMax && spare > 0 && place < printed.exponent + spare && stands(printed.exponent + spare);
 }
 
+/**
+ * What is wrong with the `accept` of a Physics key that corrects the source
+ * (docs/subjects/physics.md, "The figures of a measured key"), or null. The
+ * source's print, rounded to the key's figures, is still right where it stands
+ * ONE unit of the key's last figure away, so it is a member of `accept`; two
+ * units away or more it is a wrong answer, and no member. Before this the
+ * checker computed each by hand.
+ *
+ * `prints` are the source's numbers for what the closing asks, each a list of
+ * components (one, for a number). Where the source prints several and one of
+ * them stands one unit away, that one is the print. A vector is measured by
+ * its component farthest away, and its member is the whole vector. Not read:
+ * a key with no `sig-figs:<n>`; a key with a `last-digit` allowance, for what
+ * it lacks; and a print of the other sign, except under a closing that asks a
+ * size (`unsigned`), where the size printed is what is compared.
+ */
+export function correctedAcceptFault(item, prints, { unsigned = false } = {}) {
+  const figures = declaredFigures(item.form);
+  const members = (answer) => keyMembers(answer)?.members.map(keyNumeral) ?? [keyNumeral(answer)];
+  const key = members(item.answer);
+  if (!figures || !prints?.length || !key.every(Boolean)) return null;
+  const place = (numeral) => numeral.exponent + numeral.mantissa.toString().length - figures;
+  const exact = (numeral, exponent) => (numeral.negative ? -1n : 1n) * numeral.mantissa * 10n ** BigInt(numeral.exponent - exponent);
+  /** How far a print stands from the key's component, in thousandths of a unit of its last figure; null where the signs differ. */
+  const apart = (printed, own) => {
+    if (own.mantissa === 0n || printed.mantissa === 0n) return own.mantissa === printed.mantissa ? 0n : null;
+    if (own.negative !== printed.negative) return null;
+    const low = Math.min(own.exponent, printed.exponent, place(own));
+    const gap = exact(printed, low) - exact(own, low);
+    return (1000n * (gap < 0n ? -gap : gap)) / 10n ** BigInt(place(own) - low);
+  };
+  const measured = prints.filter((print) => print.length === key.length && print.every(Boolean)).map((print) => {
+    const sized = unsigned && key.length === 1 && !key[0].negative ? [{ ...print[0], negative: false }] : print;
+    const rounded = sized.map((numeral) => roundedTo(numeral, figures));
+    const gaps = rounded.map((numeral, at) => apart(numeral, key[at]));
+    return gaps.some((gap) => gap === null) ? null : { rounded, gap: gaps.reduce((a, b) => (a > b ? a : b)) };
+  }).filter(Boolean);
+  if (!measured.length) return null;
+  const accepted = String(item.accept ?? '').split(';;').map((member) => member.trim()).filter(Boolean).map((written) => ({ written, numerals: members(written) }))
+    .filter(({ numerals }) => numerals.length === key.length && numerals.every(Boolean));
+  const holds = (numerals) => accepted.find((member) => member.numerals.every((numeral, at) => sameNumeral(numeral, numerals[at])));
+  const said = (numerals) => (numerals.length === 1 ? numeralTex(numerals[0], figures) : `\\langle ${numerals.map((numeral) => numeralTex(numeral, figures)).join(',')}\\rangle`);
+  const beside = measured.find(({ gap }) => gap === 1000n);
+  if (beside) {
+    if (holds(beside.rounded) || /(?:^|\s)last-digit:[1-9]/.test(String(item.form))) return null;
+    return `the key ${JSON.stringify(item.answer)} corrects the source, whose print rounded to ${figures} significant figure(s) is one unit of the last figure away, and its \`accept\` lacks that print, so the source's own answer is marked wrong — add \`accept="${said(beside.rounded)}"\` under \`last-digit:0\``;
+  }
+  const far = measured.filter(({ gap }) => gap > 1000n).map(({ rounded }) => holds(rounded)).find(Boolean);
+  return far ? `the key ${JSON.stringify(item.answer)} corrects the source, and its \`accept\` holds the source's print, ${JSON.stringify(far.written)}, which stands two units of the last figure away or more: that is a wrong answer — take it out of \`accept\`` : null;
+}
+
+/** A numeral as a key writes it at a count of figures: 0.0807, `-7800`, `7.8\times10^{-8}`. */
+function numeralTex(numeral, figures) {
+  const value = Number(`${numeral.negative ? '-' : ''}${numeral.mantissa}e${numeral.exponent}`);
+  const size = Math.abs(value);
+  if (size !== 0 && (size < 1e-3 || size >= 1e4)) return value.toExponential(figures - 1).replace(/e\+?(-?\d+)$/, '\\times10^{$1}');
+  return value.toFixed(Math.max(0, figures - 1 - (size === 0 ? 0 : Math.floor(Math.log10(size)))));
+}
+
 /** A label in words set after a formula: " (empirical formula)". A state symbol ("(aq)", "(s)") is no label. */
 const LABEL_AFTER = /\s*\(([A-Za-z][a-z]{2,}(?:\s+[a-z]{2,})*)\)\s*$/;
 /** An answer's pieces: between its commas and semicolons, and its sentences ("… is BH _3 . The …"). */
@@ -8562,7 +8629,8 @@ export function judgeMeasuredFillin(item, whole, exercise, file = '') {
   const unit = reply ? { ...whole, measured: reply } : whole;
   const answers = `source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}`;
   const keys = `fillin keys ${JSON.stringify(item.answer)}`;
-  const differs = (detail) => ({ status: 'key-differs', exercise, detail });
+  // (`prints`: the source's own numbers for what the closing asks, a vector's as its components, for `correctedAcceptFault`.)
+  const differs = (detail, prints = null) => ({ status: 'key-differs', exercise, detail, ...(prints ? { prints } : {}) });
   // A ratio the source states of two things, in letters or in words, is the
   // one number a closing that asks that ratio is held to (`ratioStated`).
   const ratio = keyNumeral(item.answer) ? ratioStated(unit.measured, closing, unit.stem) : null;
@@ -8669,7 +8737,7 @@ export function judgeMeasuredFillin(item, whole, exercise, file = '') {
         return null;
       };
       const right = own.filter((entry) => !mismatch(entry));
-      if (!right.length) return differs(`${keys}, and source ${unit.id} prints ${mismatch(own[0])}${own[0].label ? ` in ${own[0].label}` : ''} (${JSON.stringify(unit.answer.slice(0, 140))})`);
+      if (!right.length) return differs(`${keys}, and source ${unit.id} prints ${mismatch(own[0])}${own[0].label ? ` in ${own[0].label}` : ''} (${JSON.stringify(unit.answer.slice(0, 140))})`, own.map(parts));
       const unitOf = (entry) => (entry.kind === 'point' ? entry.members.find((member) => member.unit)?.unit : entry.unit) ?? null;
       if (asked && right.every((entry) => unitOf(entry) && unitOf(entry) !== asked)) {
         return differs(`${keys} under a closing that asks ${unitPrint(asked)}, and source ${unit.id} prints that ${listed.kind} in ${unitPrint(unitOf(right[0]))}`);
@@ -8694,7 +8762,7 @@ export function judgeMeasuredFillin(item, whole, exercise, file = '') {
   if (exact.length === 1) {
     const [{ numeral, unit: theirs }] = exact;
     if (asked && theirs && theirs !== asked) return differs(`${keys} under a closing that asks ${unitPrint(asked)}, and ${answers}, in ${unitPrint(theirs)}`);
-    if (!atOtherFigures(numeral, key, figures)) return differs(`${keys}, and ${answers}, which is ${Number(`${numeral.negative ? '-' : ''}${numeral.mantissa}e${numeral.exponent}`).toPrecision(figures + 2)}`);
+    if (!atOtherFigures(numeral, key, figures)) return differs(`${keys}, and ${answers}, which is ${Number(`${numeral.negative ? '-' : ''}${numeral.mantissa}e${numeral.exponent}`).toPrecision(figures + 2)}`, [[numeral]]);
     return footer ? otherFigures(numeral.printed) : { status: 'confirmed', exercise };
   }
   if (!key || (!quantities.some((entry) => ['number', 'vector', 'point'].includes(entry.kind)) && quantities.length)) {
@@ -8773,7 +8841,7 @@ export function judgeMeasuredFillin(item, whole, exercise, file = '') {
   if (!same.length) {
     const rounded = left.find((entry) => sameToFewerFigures(entry.numeral, key, figures));
     if (rounded) return { status: 'figures-differ', exercise, detail: `${keys} (sig-figs:${figures}), and source ${unit.id} prints ${JSON.stringify(rounded.numeral.printed)} — the same number to other figures, a figure-count correction` };
-    return differs(`${keys} for what its closing asks, which source ${unit.id} gives as ${said} (${JSON.stringify(unit.answer.slice(0, 140))})`);
+    return differs(`${keys} for what its closing asks, which source ${unit.id} gives as ${said} (${JSON.stringify(unit.answer.slice(0, 140))})`, left.map((entry) => [entry.numeral]));
   }
   // "35.2 m/s = 126.7 km/h", "30.8 m, 35.7°": the closing must name the unit.
   const others = left.filter((entry) => entry.unit && same[0].unit && entry.unit !== same[0].unit);
@@ -10877,6 +10945,8 @@ export function gateState(repositoryRoot, deviations = DISCLOSED_DEVIATIONS) {
   // (`judgeMeasuredFillin`): what the gate could not compare, and what it
   // confirmed against one of several numbers.
   const uncompared = [];
+  // …and the lists of a Physics page (source-readings.mjs): `{ page, line, kind, detail }`.
+  const readings = [];
   // The entry of the KIND the item needs: one exercise may carry a `key`
   // entry for its fill-in and a `solution` entry for the self-check under it
   // (10.6's nickel Check Your Learning, both erratum 3304), and each is in
@@ -10893,7 +10963,7 @@ export function gateState(repositoryRoot, deviations = DISCLOSED_DEVIATIONS) {
       && (entry.key === undefined || itemAnswer === null || entry.key === itemAnswer),
   );
   return {
-    counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, uncompared, deviationFor,
+    counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, uncompared, readings, deviationFor,
     elements: () => (elementData ??= loadElements(repositoryRoot)),
   };
 }
@@ -10964,7 +11034,7 @@ export function driftedFrom(row, rows, sources) {
 }
 
 export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
-  const { counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, uncompared, deviationFor } = state;
+  const { counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, uncompared, readings, deviationFor } = state;
   // A section page is read against its module's own classes, a Chapter
   // Review page against the chapter-level ones, neither against the other's.
   const scope = pageScope(section);
@@ -10996,6 +11066,7 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
   // no part of it. One they tie to a worked example is that example's.)
   const readAs = ({ exercise, status }) => (exercise && (!['prose-key', 'unkeyed', 'figure', 'symbolic'].includes(status) || !units?.some((unit) => (unit.group ?? unit.id) === exercise.id)) ? exercise.id : null);
   const onPage = pageItems(pageMarkdown);
+  const physics = subjectOf(section.localPath) === 'physics';
   const listing = (units ?? []).filter((unit) => listedReplies(unit));
   /** An item's place among the page's multiple choices that print every question of one stem answered by a list, `{ at, of }`, or null. */
   const placeOf = (item) => {
@@ -11038,6 +11109,12 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
         const { swaps, edits, ...rest } = keyedVerdict;
         keyedVerdict = rest;
       }
+    }
+    // The lists a reader clears, never a failure (source-readings.mjs).
+    if (physics) {
+      const own = keyedVerdict ? units.find((unit) => unit.id === keyedVerdict.exercise.id) : null;
+      const exercise = own ? units.filter((unit) => (unit.group ?? unit.id) === (own.group ?? own.id)) : [];
+      for (const reading of itemReadings(item, own, exercise, source.text)) readings.push({ page: section.localPath, line: item.line, ...reading });
     }
     if (keyedVerdict) {
       row.exercise = keyedVerdict.exercise.group ?? keyedVerdict.exercise.id;
@@ -11124,6 +11201,8 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
           if (item.type === 'textin') counts.textinDisclosed = (counts.textinDisclosed ?? 0) + 1;
           else counts[item.type].disclosed += 1;
           notes.push(`${where} keys against the source on purpose (erratum ${deviation.erratum})`);
+          const fault = physics && item.type === 'fillin' ? correctedAcceptFault(item, keyedVerdict.prints, { unsigned: UNSIGNED_ASK.test(askedClosing(item.question)) }) : null;
+          if (fault) failures.push({ page: section.localPath, line: item.line, detail: `${keyedVerdict.exercise.id}: ${fault}` });
         } else {
           failures.push({
             page: section.localPath,
@@ -11475,6 +11554,7 @@ export function checkCorpus(repositoryRoot, { contentRoot = 'content', verbose =
     undisclosed,
     addedCount,
     uncompared: state.uncompared,
+    readings: state.readings,
     pagesRead: checked.map((section) => section.localPath),
     sections: checked.length,
     // How many of them are Chapter Review pages.
@@ -11576,6 +11656,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url
     console.log(`  · ${result.addedCount.added} added sentence(s) in self-check model answers, ${result.addedCount.describing} drawing describing sentence(s)${verbose ? '' : ' (--verbose lists them)'}`);
   }
   for (const line of uncomparedLines(result.uncompared)) console.log(line);
+  for (const line of readingLines(result.readings, { verbose })) console.log(line);
   if (result.differences.length) {
     console.log(`  · ${result.differences.length} fill-in key(s) stand a unit or two from the source’s print by the atomic masses behind them (${DATA_REGISTER})`);
   }

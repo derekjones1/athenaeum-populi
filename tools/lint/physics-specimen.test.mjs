@@ -56,10 +56,14 @@ const DEFECTS = [
   ['an Interactive box set as a titled box', '{{< titledbox title="Scalar Product (Dot Product)" >}}', '{{< titledbox title="Interactive" >}}', /is no law or definition/],
   ['a boxed law set in an info callout', TITLED_BOX, TITLED_BOX.replace('{{< titledbox title="Scalar Product (Dot Product)" >}}', () => '{{< callout type="info" >}}\n**Scalar Product (Dot Product)**\n').replace('{{< /titledbox >}}', () => '{{< /callout >}}'), /the callout titled "Scalar Product \(Dot Product\)" is a boxed law or definition/],
   ['a footer that leaves out the typing line', ', and a line on how to type a vector above the first item that asks for one', '', /its footer does not list it/],
+  ['a law named in a hint without its article', 'hint="Ask whether a temperature points anywhere."', 'hint="Write conservation of energy for it."', /names a conservation law without its article/],
+  ['a footer that calls the source by the library\'s name', '[University Physics Volume 1, Section 2.1', '[Physics 1, Section 2.1', /the attribution calls the source "Physics 1"/],
   ['a product that does not come to its result', '{{< equationbox >}}\n', 'So $$d = (3.0\\ \\text{m/s})(2.0\\ \\text{s}) = 5.0\\ \\text{m}$$\n\n{{< equationbox >}}\n', /does not come to/],
   ['a footer that leaves out the titled box', 'its titled box kept as a box with its title; ', '', /the page has 1 `titledbox` and the footer does not say so/],
   ['a footer that miscounts the boxed equations', 'its boxed equation kept in a box;', 'its two boxed equations kept in boxes;', /the page has 1 `equationbox` and the footer does not say so/],
-  ['a key term set as a definition list', '- **scalar quantity** — quantity that', '**scalar quantity**\n: quantity that', /Key terms: .* is no entry of the list/],
+  ['a vector key with an allowance', 'answer="\\langle -5.0,-3.0\\rangle"\n  answerForm="sig-figs:2 last-digit:0"', 'answer="\\langle -5.0,-3.0\\rangle"\n  answerForm="sig-figs:2 last-digit:1"', /"last-digit:1" on a vector loosens every component/],
+  ['a bracketed product with no braces', 'Find the displacement. Enter', 'It is also $(\\vec{\\mathbf{A}} \\times \\vec{\\mathbf{B}}) \\cdot \\vec{\\mathbf{C}}$. Find the displacement. Enter', /can break at the end of a line/],
+  ['a key term set as a definition list','- **scalar quantity** — quantity that', '**scalar quantity**\n: quantity that', /Key terms: .* is no entry of the list/],
 ];
 
 for (const [name, sound, defect, message] of DEFECTS) {

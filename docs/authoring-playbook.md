@@ -965,8 +965,10 @@ grandfather. The working rules:
   ordinary authoring; only a drop means a gate went quiet). A deliberate
   drop — a replaced duplicate, a disclosed deviation, a mirror-rule
   conversion — is traced to its item and named in the commit.
-- **A lesson is placed at every close-out, and a document is consolidated
-  at a block's end** (`docs/briefs/consolidate.md`). A lesson becomes a
+- **A lesson is placed at every close-out, and at a block's end the text
+  added to each changed document is read for drift**
+  (`docs/briefs/consolidate.md`); a document is consolidated whole only
+  when Derek asks. A lesson becomes a
   gate, one rule merged into its place, or history only.
   `npm run corpus:words`, part of `npm test`, prints the words of every
   document and reader beside those at its last consolidation; no count is

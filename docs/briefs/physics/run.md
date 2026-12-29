@@ -114,7 +114,12 @@ here adds or changes:
 9. **Run facts** — copy `run-facts-template.md` to `$SP/run-facts.md`. A Clerk
    fills the facts from the inventory and the raw CNXML; the parent writes the
    decisions from the values reading, each with the playbook rule open. The
-   template's list names the decision every chapter needs a line for. **They
+   template's list names the decision every chapter needs a line for. **The
+   reading list is the output of `node tools/source/physics-reading.mjs
+   <chapter>`, pasted whole**: the sections of `physics.md` each page opens
+   on demand. A section the tool does not name and a page needs (a
+   construction in a figure's caption, a drawing only the body asks for) is
+   added to that page's line by hand. **They
    name no file outside the folder the agents are given as `$SP`**: a stem
    that was tried is copied into it or not named, since a reader opens what
    the facts cite. **No two decisions give one key two forms**: a later
@@ -230,8 +235,8 @@ number, module id, output path, PDF page range, "read `$SP/author.md` first".
   edits only its own page. The held body faults are ruled here, from two or
   more independent readings.
 - **After rulings round 2, and after a later round that changes a display, every
-  display is measured at 390 px on the built page**, by a script
-  that lists each `.katex-display` wider than its box with its TeX, and the
+  display is measured at 390 px on the built page**, with `node
+  tools/build/wide-displays.mjs <route> …`, and the
   parent rules the list (`physics.md`, "Stems, closings, and displays"); it
   does not wait for a reader to see a cut.
 - **The parent opens every `apfigure` of the run on the built page**, beside the
@@ -272,10 +277,10 @@ is stated; a quotation is opened. Here also:
 - **An example in a typing line, and a replacement item, are read against
   every key of the chapter before they are sent.** **So is every sentence and
   every Source note a ruling adds, against every key and `accept` of its page,
-  numbers and expressions included**, by a script; keys that are a bare 0 to 4,
+  numbers and expressions included**; `npm run ruling:try` lists them; keys that are a bare 0 to 4,
   "yes", or "no" are read by eye.
 - **A ruling that gives a whole line to put in place of another is compared by
-  script with the line it replaces before it is sent**: what differs is what the
+  `npm run ruling:try -- … --replace` with the line it replaces before it is sent**: what differs is what the
   ruling says it changes, and nothing else.
 - **Where a datum is replaced, the source's result is worked from the source's own
   datum as well**, so that the note and the erratum say truly whether it followed
@@ -309,8 +314,8 @@ the chapter's blind solve.
 - **The landing** gains its last bullet of `## Sections` in the same change as
   the page, word for word: `- **Chapter Review** — the chapter’s key equations
   and its Additional and Challenge Problems.`, naming only the sets the
-  chapter keys (lint). `npm run validate` refuses the page without the bullet and the bullet
-  without the page.
+  chapter keys (lint `review-landing-bullet`). `npm run validate` refuses the
+  page without the bullet and the bullet without the page.
 - **The map** gains the page's row under `reviews`, not `sections`.
 - **On the built site**, look at the page once: last in the chapter's sidebar
   list, "next" going to the next chapter or the Knowledge Check, and the

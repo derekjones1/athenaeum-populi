@@ -5,7 +5,7 @@ source_chapter: "7"
 weight: 8
 ---
 
-{{< mediafigure src="physics-1/CNX_UPhysics_07_00_CO" kind="photo" alt="Six sprinters approach the finish line of a red running track, seen from above and to the side. Two runners near the middle are ahead, one in a gray top and, partly hidden behind her and leaning farther toward the line, one in blue and white; the others are spread across the lanes behind them. Large white numerals 1 to 6 are painted in the lanes just before the line, and advertising boards stand along the grass at the top." eager="true" >}}
+{{< mediafigure src="physics-1/CNX_UPhysics_07_00_CO" kind="photo" alt="Six sprinters approach the finish line of a red running track, seen from above and to the side. Two runners near the middle are ahead, one in a gray top and, partly hidden behind that runner and leaning farther toward the line, one in blue and white; the others are spread across the lanes behind them. Large white numerals 1 to 6 are painted in the lanes just before the line, and advertising boards stand along the grass at the top." eager="true" >}}
 A sprinter exerts her maximum power with the greatest force in the short time her foot is in contact with the ground. This adds to her kinetic energy, preventing her from slowing down during the race. Pushing back hard on the track generates a reaction force that propels the sprinter forward to win at the finish. (credit: modification of work by Marie-Lan Nguyen)
 {{< /mediafigure >}}
 

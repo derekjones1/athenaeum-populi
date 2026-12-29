@@ -57,7 +57,10 @@ Delete a heading that does not apply.
 
 ## Keys
 
-- **Reading list** — for each section, the rows its author and checker open:
+- **Reading list** — for each page, the sections of `physics.md` its author
+  and checker open on demand: the lines `node tools/source/physics-reading.mjs
+  <chapter>` prints, pasted whole, with any section the parent adds for a form
+  the tool does not see. And for each section, the rows both open:
   <`chemistry.md` "Shape rows" by name; `physics.md` "Answer shapes" by
   name; "Graph readings" if used>.
 - **The shape row of every keyed unit**, the parent's first reading:

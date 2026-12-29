@@ -5,7 +5,7 @@ source_chapter: "9"
 weight: 11
 ---
 
-{{< mediafigure src="physics-1/CNX_UPhysics_09_00_Baseball" kind="photo" alt="A baseball game at home plate: a batter in a red jersey and white pants has swung, and the ball is in the air just beyond the end of the wooden bat. Behind him a catcher in gray crouches with his mitt held out, and an umpire in black bends forward behind the catcher." eager="true" >}}
+{{< mediafigure src="physics-1/CNX_UPhysics_09_00_Baseball" kind="photo" alt="A baseball game at home plate: a batter in a red jersey and white pants has swung, and the ball is in the air just beyond the end of the wooden bat. Behind the batter a catcher in gray crouches with a mitt held out, and an umpire in black bends forward behind the catcher." eager="true" >}}
 The concepts of impulse, momentum, and center of mass are crucial for a major-league baseball player to successfully get a hit. If he misjudges these quantities, he might break his bat instead. (credit: modification of work by “Cathy T”/Flickr)
 {{< /mediafigure >}}
 

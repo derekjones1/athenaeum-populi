@@ -15,7 +15,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { relative, sep } from 'node:path';
 import { ANSWER_FORM_TOKENS, parseAnswerForm } from '../../assets/js/lib/math/check-answer.mjs';
@@ -1819,6 +1819,22 @@ test('the chemistry playbook\'s hybridization table is what the grader does (cha
 
 // ---- rules, not their history ----------------------------------------------
 
+const MONTH = '(?:January|February|March|April|May|June|July|August|September|October|November|December)';
+/** The marks of a rule's history (docs/briefs/consolidate.md, "How a rule is written", rule 4). */
+const PROVENANCE_MARKS = [
+  [new RegExp(`\\b${MONTH}\\s+\\d{1,2}(?:[–-]\\d{1,2})?(?:,\\s+20\\d\\d)?`, 'g'), 'a date'],
+  [/\*\((?:chapters?\s+\d|pilot|blocks?\s+\d)[^)]*\)\*/g, 'a "(chapter N)" tag'],
+  // "(Derek, …)" says who ruled; "a decision for Derek" is a rule about who decides.
+  [/\(Derek\b|\bDerek,\s/g, 'the name of who ruled'],
+];
+/** Each mark found in a text, with the opening of its line. */
+function provenanceFound(text) {
+  return PROVENANCE_MARKS.flatMap(([pattern, what]) => [...text.matchAll(pattern)].map((match) => {
+    const line = text.slice(0, match.index).split('\n').length;
+    return { what, found: `${match[0]} (near "${text.split('\n')[line - 1].trim().slice(0, 60)}")` };
+  }));
+}
+
 test('the Chemistry playbook, its page of inherited rules, and the run recipe carry rules, not their history', async () => {
   // docs/briefs/consolidate.md, "How a rule is written", rule 4: an operative
   // document holds no date, no "(chapter N)" tag, and no name of who ruled —
@@ -1830,13 +1846,6 @@ test('the Chemistry playbook, its page of inherited rules, and the run recipe ca
   // author acts on, so the playbook's introduction and "Source and
   // authority" are not read here.
   const { sectionNamed } = await import('./corpus-words.mjs');
-  const MONTH = '(?:January|February|March|April|May|June|July|August|September|October|November|December)';
-  const MARKS = [
-    [new RegExp(`\\b${MONTH}\\s+\\d{1,2}(?:[–-]\\d{1,2})?(?:,\\s+20\\d\\d)?`, 'g'), 'a date'],
-    [/\*\((?:chapters?\s+\d|pilot|blocks?\s+\d)[^)]*\)\*/g, 'a "(chapter N)" tag'],
-    // "(Derek, …)" says who ruled; "a decision for Derek" is a rule about who decides.
-    [/\(Derek\b|\bDerek,\s/g, 'the name of who ruled'],
-  ];
   const playbook = read('docs/subjects/chemistry.md');
   const firstHeading = playbook.indexOf('\n## ');
   const source = sectionNamed(playbook, 'Source and authority', 'docs/subjects/chemistry.md').text;
@@ -1859,14 +1868,91 @@ test('the Chemistry playbook, its page of inherited rules, and the run recipe ca
   for (const [name, text, history = 'docs/history/chemistry.md'] of [['docs/subjects/chemistry.md', rules], ['docs/briefs/chemistry/run.md', read('docs/briefs/chemistry/run.md')],
     ['docs/subjects/chemistry-inherited.md', read('docs/subjects/chemistry-inherited.md')], ...briefs,
     ['docs/knowledge-check-playbook-chemistry.md', read('docs/knowledge-check-playbook-chemistry.md')], ...otherKits]) {
-    for (const [pattern, what] of MARKS) {
-      const found = [...text.matchAll(pattern)].map((match) => {
-        const line = text.slice(0, match.index).split('\n').length;
-        return `${match[0]} (near "${text.split('\n')[line - 1].trim().slice(0, 60)}")`;
-      });
-      assert.deepEqual(found, [], `${name} holds ${what}: state the rule, and move the story to ${history}`);
+    for (const [, what] of PROVENANCE_MARKS) {
+      assert.deepEqual(provenanceFound(text).filter((mark) => mark.what === what).map((mark) => mark.found), [], `${name} holds ${what}: state the rule, and move the story to ${history}`);
     }
   }
+});
+
+test('the Physics playbook, its run recipe, and every Physics brief carry rules, not their history', async () => {
+  // The Knowledge Check kit is held by the test above. This one holds the
+  // playbook, the recipe, and the eight briefs a chapter run hands out: the
+  // two whole-set consolidations of the Physics documents (December 27 and
+  // 28, 2026) each found provenance by reading, and a test finds it sooner.
+  // As for Chemistry, the playbook's introduction and "Source and authority"
+  // hold the source's own dates and are not read.
+  const { sectionNamed } = await import('./corpus-words.mjs');
+  const playbook = read('docs/subjects/physics.md');
+  const source = sectionNamed(playbook, 'Source and authority', 'docs/subjects/physics.md').text;
+  const rules = playbook.slice(playbook.indexOf('\n## ')).replace(source, '');
+  assert.ok(rules.includes('## Decided') && !rules.includes(source.slice(0, 200)), 'the rules are read, without the source facts');
+  const briefs = ['run.md', 'author.md', 'checker.md', 'claim-pass.md', 'consistency.md', 'fix-check.md', 'render-reader.md', 'run-facts-template.md', 'solve.md'];
+  const onDisk = readdirSync(new URL('docs/briefs/physics/', repositoryRoot)).filter((name) => name.endsWith('.md') && name !== 'kc-run.md');
+  assert.deepEqual([...onDisk].sort(), [...briefs].sort(), 'every brief of docs/briefs/physics is read here, or (kc-run.md and kc-prompts/) by the test above');
+  for (const [name, text] of [['docs/subjects/physics.md', rules], ...briefs.map((brief) => [`docs/briefs/physics/${brief}`, read(`docs/briefs/physics/${brief}`)])]) {
+    assert.deepEqual(provenanceFound(text).map((mark) => `${mark.what}: ${mark.found}`), [], `${name}: state the rule, and move the story to docs/history/physics.md`);
+  }
+  assert.equal(provenanceFound('- **A zero is exact** *(chapter 2)*, ruled December 27, 2026 (Derek).').length, 3, 'a date, a chapter tag, and a name are each found');
+});
+
+// ---- a tag names a check that exists ------------------------------------------
+
+/** The Physics documents: the playbook, and every brief and prompt of its kit. */
+function physicsDocuments() {
+  const kit = new URL('docs/briefs/physics/', repositoryRoot);
+  const briefs = readdirSync(kit).filter((name) => name.endsWith('.md')).map((name) => `docs/briefs/physics/${name}`);
+  const prompts = readdirSync(new URL('kc-prompts/', kit)).filter((name) => name.endsWith('.md')).map((name) => `docs/briefs/physics/kc-prompts/${name}`);
+  return ['docs/subjects/physics.md', ...briefs, ...prompts];
+}
+
+const TAG_KINDS = 'browser tests?|lints?|gates?|tests?';
+/** Every parenthesis of a document that opens as a gate tag does: "(lint", "(gate", "(test", "(browser test", then a space, a colon, a comma, or the closing parenthesis. One level of parentheses inside it is read. */
+function gateTags(text) {
+  const flat = text.replace(/\s+/g, ' ');
+  return [...flat.matchAll(new RegExp(`\\((?:${TAG_KINDS})(?=[ :,)])(?:[^()]|\\([^()]*\\))*\\)`, 'g'))].map((match) => match[0]);
+}
+/** The check a tag names: the backticked word directly after its kind. */
+const tagName = (tag) => new RegExp(`^\\((?:${TAG_KINDS})[:,]? \`([^\`]+)\``).exec(tag)?.[1] ?? null;
+
+test('in the Physics documents every "(lint …)", "(gate …)", and "(test …)" tag names a check, and the check exists', () => {
+  // docs/briefs/consolidate.md, "How a rule is written", rule 3. The second
+  // readers of the two Physics consolidations found 19 tags that claimed a
+  // check that was not there or held less than the tag said. A tag that
+  // names its check can be looked up: a function or a rule's id in the code,
+  // an `npm run` script, or a file. What the check HOLDS is still read by
+  // the drift reader at a block's end; that it exists is held here.
+  const scripts = Object.keys(JSON.parse(read('package.json')).scripts);
+  const code = [];
+  const walk = (directory) => {
+    for (const entry of readdirSync(new URL(directory, repositoryRoot), { withFileTypes: true })) {
+      if (entry.isDirectory()) walk(`${directory}${entry.name}/`);
+      else if (/\.(?:mjs|js|py|html|json)$/.test(entry.name)) code.push(read(`${directory}${entry.name}`));
+    }
+  };
+  for (const directory of ['tools/', 'tests/', 'layouts/', 'assets/js/']) walk(directory);
+  const source = code.join('\n');
+  const exists = (name) => scripts.includes(name)
+    || (/^[\w./-]+\.\w+$/.test(name) && existsSync(new URL(name, repositoryRoot)))
+    || new RegExp(`(?<![\\w-])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`).test(source);
+  let tags = 0;
+  for (const file of physicsDocuments()) {
+    for (const tag of gateTags(read(file))) {
+      tags += 1;
+      const name = tagName(tag);
+      assert.ok(name, `${file}: the tag ${tag} names no check — write it as (lint \`name\`) or (lint \`name\`: the part it holds), the name a function, a rule's id, an npm script, or a file`);
+      assert.ok(exists(name), `${file}: the tag ${tag} names \`${name}\`, which is no npm script, no file, and nowhere in tools/, tests/, layouts/, or assets/js/ — a check that was renamed or never written`);
+    }
+  }
+  assert.ok(tags >= 40, `the Physics documents' tags are read (${tags})`);
+  // The reader itself: a tag over two lines, a part after the name, and the two faults.
+  assert.deepEqual(gateTags('a rule (lint\n`vector-typing-line`: its words (and its place)) and (gate) and (the lint says) and (tests of a rule: none)'),
+    ['(lint `vector-typing-line`: its words (and its place))', '(gate)', '(tests of a rule: none)']);
+  assert.equal(tagName('(lint `vector-typing-line`: its words)'), 'vector-typing-line');
+  assert.equal(tagName('(gate: `verify:source-keys`)'), 'verify:source-keys');
+  assert.equal(tagName('(browser test `tests/sidebar.spec.mjs`)'), 'tests/sidebar.spec.mjs');
+  assert.equal(tagName('(lint)'), null);
+  assert.equal(tagName('(lint: `\\bar`)'), '\\bar', 'a tag that opens with the refused text names it as its check, and the lookup refuses it');
+  assert.ok(exists('verify:source-keys') && exists('tools/build/documentation.test.mjs') && !exists('noSuchCheckAnywhere'.split('').reverse().join('')));
 });
 
 // ---- what Chemistry inherits -------------------------------------------------

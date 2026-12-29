@@ -251,11 +251,15 @@ const CORRECTED = [
   ['m58292', 5926, 'A fan is rotating at a constant 360.0 rev/min. What is the magnitude of the acceleration of a point on one of its blades 10.0 cm from the axis of rotation? Enter the acceleration in m/s².', '142', F3, '152'],
 ];
 
+/** The source's print, one unit from the key, that each corrected item accepts (`correctedAcceptFault`): the item as its page writes it. */
+const PRINTS = { 46.7: '46.8', 15: '16', 5610: '5620', 44: '43', 17: '18', '-33': '-32' };
+const accepting = (item) => item.replace(/answer="([^"]*)"/, (answer, key) => (PRINTS[key] ? `${answer} accept="${PRINTS[key]}"` : answer));
+
 test('errata 5917 to 5926: each corrected key passes by its own deviation entry, and no other key does', pinned, () => {
   for (const [id, erratum, question, key, form, wrong] of CORRECTED) {
     const entry = DISCLOSED_DEVIATIONS.find((own) => own.erratum === erratum);
     assert.equal(entry.key.replaceAll('\\\\', '\\'), key);
-    assert.deepEqual(failures(id, fillin(question, key, form), { deviations: DISCLOSED_DEVIATIONS }), [], `${erratum}`);
+    assert.deepEqual(failures(id, accepting(fillin(question, key, form)), { deviations: DISCLOSED_DEVIATIONS }), [], `${erratum}`);
     refused(failures(id, fillin(question, key, form)), /for what its closing asks|prints/);
     refused(failures(id, fillin(question, wrong, form), { deviations: DISCLOSED_DEVIATIONS }), /for what its closing asks|prints/);
     // (4.3's (d) prints an angle beside its magnitude.)
@@ -288,7 +292,9 @@ const POSITIONS = [['horizontal', '2.0', '36'], ['vertical', '2.0', '28'], ['hor
 test('4.45(e): six positions told apart by their time and their axis, two of them corrected (5920, 5921)', pinned, () => {
   const corrected = DISCLOSED_DEVIATIONS.filter(({ erratum }) => [5920, 5921].includes(erratum));
   const page = (cut) => POSITIONS.filter((row, index) => index !== cut).map((row) => rock(...row)).join('');
-  assert.deepEqual(failures('m58291', page(), { deviations: DISCLOSED_DEVIATIONS }), []);
+  const accepted = POSITIONS.map((row) => accepting(rock(...row))).join('');
+  assert.deepEqual(failures('m58291', accepted, { deviations: DISCLOSED_DEVIATIONS }), []);
+  assert.equal(failures('m58291', page(), { deviations: DISCLOSED_DEVIATIONS }).filter((detail) => /`accept` lacks that print/.test(detail)).length, 2, 'without the source’s print in `accept`');
   assert.equal(failures('m58291', page()).length, 2, 'without the two entries');
   assert.equal(covered('m58291', 'fs-id1165168033133(e)', page(), { corrected }), 'rendered');
   for (const cut of POSITIONS.keys()) assert.equal(covered('m58291', 'fs-id1165168033133(e)', page(cut), { corrected }), 'missing', `${POSITIONS[cut]} cut`);

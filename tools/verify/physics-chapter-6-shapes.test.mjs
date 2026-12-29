@@ -129,12 +129,16 @@ const CORRECTED = [
   ['m58304', 'fs-id1165038191800(a)', 6453, `${CLIMBER} ${G} Enter the magnitude of the force that she must exert with her feet in newtons.`, '270', F2, '290', false],
   ['m58305', 'fs-id1165039087650(c)', 6458, `${CHILD} ${G} Enter the ratio of the second force to his weight.`, '0.0806', F3, '0.0805', true],
 ];
+/** The source's print, one unit from the key, that each corrected item accepts (`correctedAcceptFault`): the item as its page writes it. */
+const PRINTS = { 244: '245', 0.0806: '0.0807', 0.22: '0.21', 10.2: '10.1' };
+const accepting = (item) => item.replace(/answer="([^"]*)"/, (answer, key) => (PRINTS[key] ? `${answer} accept="${PRINTS[key]}"` : answer));
+
 test('the corrected keys of Chapter 6 pass with their entry and no other key, and the entry is in use', pinned, () => {
   for (const [id, exercise, erratum, stem, key, form, wrong, fails] of CORRECTED) {
     const entries = DISCLOSED_DEVIATIONS.filter((entry) => entry.page === fileOf(id) && entry.exercise === exercise && entry.key === key);
     assert.deepEqual(entries.map((entry) => [entry.erratum, entry.kind]), [[erratum, 'key']], exercise);
     assert.equal(judged(id, fillin(stem, key, form)).failures.length, fails ? 1 : 0, `${exercise} ${key}, no entry`);
-    const filed = judged(id, fillin(stem, key, form), entries);
+    const filed = judged(id, accepting(fillin(stem, key, form)), entries);
     assert.deepEqual([filed.failures, staleDeviations(entries, filed.used, [fileOf(id)])], [[], []], `${exercise} ${key}`);
     const other = judged(id, fillin(stem, wrong, form), entries);
     assert.equal(other.failures.length, 1, `${exercise} keyed ${wrong}`);
@@ -178,7 +182,7 @@ test('the Chapter Review’s three corrected keys fail with no entry, pass with 
     const entries = DISCLOSED_DEVIATIONS.filter((entry) => entry.page === REVIEW && entry.exercise === exercise);
     assert.deepEqual(entries.map((entry) => [entry.erratum, entry.kind, entry.key]), [[erratum, 'key', key]], exercise);
     assert.equal(reviewed(fillin(stem, key, form)).failures.length, 1, `${exercise}, no entry`);
-    const filed = reviewed(fillin(stem, key, form), entries);
+    const filed = reviewed(accepting(fillin(stem, key, form)), entries);
     assert.deepEqual([filed.failures, filed.used.size], [[], 1], exercise);
     assert.equal(reviewed(fillin(stem, wrong, form), entries).failures.length, 1, `${exercise} keyed ${wrong}`);
   }

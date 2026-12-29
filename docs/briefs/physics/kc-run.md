@@ -41,9 +41,11 @@ solve", and "Edits after the solve" (the ledger snapshot first).
   read do: an item whose key needs $g$ and that lacks the sentence; the key of
   a multiple choice that re-asks a worked example, unless it is a choice of
   inequalities or among the lettered parts of the example (on another, a yes or
-  no among them, `kc sources` can print nothing), and an invented option on any;
-  and a leak whose key is a number of two figures, since `kc leaks` reads a
-  fill-in's key as a number of three digits or more, a vector by its
+  no among them, `kc sources` prints a "NOT compared" line and holds nothing),
+  and an invented option on any;
+  and a leak whose key is a number of two figures, since `kc leaks` lists such a
+  key as a candidate only; it reads a fill-in's key as a number of three digits
+  or more, a vector by its
   components, and a function whole. The typing line, a figure set on the
   page, and a key the section page's Solution does not print are lints or
   gate refusals.
@@ -255,10 +257,11 @@ All of this is before the blind solve.
    playbook edition.
 8. **Commit** the run's own files at a green close-out, the check and the
    weight changes together.
-9. **The next session is the block's consolidation**
-   (`docs/briefs/consolidate.md`, "Consolidating a whole document"), of each
-   document the block's runs changed: name it under the history entry's
-   "Next", before the next chapter.
+9. **The next session is the block's end**
+   (`docs/briefs/consolidate.md`, "At a block's end"): the checks the
+   block's runs proposed, written, and the drift reading of each document
+   they changed. Name it under the history entry's "Next", before the next
+   chapter.
 
 ## 5. What the runs measured
 
@@ -281,7 +284,8 @@ The figures, and what each run cost, are in `docs/history/physics.md`,
 - **A footer written before the wave is read against the items after it**:
   each kind of item it names is on the page, and each kind on the page is
   named.
-- **A self-check with one clause needs a one-sentence model answer** (lint):
+- **A self-check with one clause needs a one-sentence model answer** (lint
+  `isOneSentence`):
   cut the answer, or keep a second clause that the stem asks for.
 
 `docs/briefs/chemistry/kc-run.md` §5 binds, read once, for what holds on any

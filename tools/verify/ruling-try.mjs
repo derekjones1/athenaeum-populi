@@ -18,7 +18,13 @@
  * fragment item's keys verdict and the source exercise it was paired with,
  * the other items whose verdict moved, the units whose coverage moved, and
  * the page's other items of the fragment item's shortcode and answerForm
- * (its siblings) by their closing sentence.
+ * (its siblings) by their closing sentence. Two more lists are printed to be
+ * read, and never fail: with --replace, a word diff of the replaced span and
+ * the fragment, so that what differs is what the ruling says it changes
+ * (`wordDiff`); and each key and `accept` member of the page that a sentence
+ * the fragment adds prints, a stem, a hint, a display, a caption, or a Source
+ * note (`keysPrinted`). A key that is a bare 0 to 4, "yes", or "no" is left
+ * out of it and stays the reader's.
  *
  * Before the page exists (--module), the fragment is verified as a page of
  * the book would be (findings outside the fragment's own lines — the page
@@ -35,13 +41,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CHAPTER_REVIEW_FILE } from '../lib/books.mjs';
 import { shortcodes } from '../lib/content.mjs';
-import { KEYED_ONLY_BOOKS, keyedUnits, moduleAliases, printedAbbreviations } from '../lib/keyed-units.mjs';
+import { KEYED_ONLY_BOOKS, keyedUnits, moduleAliases, printedAbbreviations, printedNumerals } from '../lib/keyed-units.mjs';
 import { bundleSourceDirectory, itemPages, loadSourceLock, pageScope } from '../lib/openstax-source.mjs';
 import { verifySection } from './verify-section.mjs';
 import {
   DISCLOSED_DEVIATIONS, ELEMENT_DATA_BOOKS, gateState, judgeKeyedSortbins, judgeKeyedUnit, judgeSectionPage,
-  linkedModule, pageItems, registerFailures, staleDeviations,
+  keyNumeral, linkedModule, pageItems, registerFailures, sameNumeral, staleDeviations,
 } from './verify-source-keys.mjs';
+import { numeralText, printsEqual, printsShaped, shapedKey } from '../source/knowledge-check.mjs';
+import { foldedForms, normalizeText } from '../../assets/js/lib/text/check-text.mjs';
 import { checkCoveragePage, coverage, sourceExercises } from './verify-source-coverage.mjs';
 import { loadElements } from '../lib/elements.mjs';
 
@@ -167,7 +175,115 @@ export function buildTrial(pageText, fragmentText, { replace = [], after = null 
   });
   if (at >= pageLines.length) insert();
   const replaced = spans.filter((span) => removed.some((r) => span.start >= r.start && span.start <= r.end));
-  return { text: lines.join('\n'), origin: from, replaced };
+  return { text: lines.join('\n'), origin: from, replaced, removed: removed.map((span) => pageLines.slice(span.start - 1, span.end).join('\n')).join('\n') };
+}
+
+/* ---- what the fragment says ------------------------------------------------ */
+
+/** Prose as its sentences, a link read by its words. */
+const unaddressed = (text) => String(text ?? '').replace(/\]\([^)]*\)/g, ']');
+const sentencesOf = (text) => unaddressed(text).split(/(?<=[.?!][)\]”’"*]*)\s+/).map((sentence) => sentence.replace(/\s+/g, ' ').trim()).filter(Boolean);
+
+/**
+ * Every run of words a fragment shows a reader: `{ line, part, sentence, own }`,
+ * `own` true for what stands on an item of its own (a key in ITS display or
+ * among ITS options is no giveaway; one in its stem or its hint is).
+ */
+export function fragmentSentences(fragmentText) {
+  const said = [];
+  const say = (line, part, text, own = false) => sentencesOf(text).forEach((sentence) => said.push({ line, part, sentence, own }));
+  let prose = fragmentText;
+  for (const kind of [...ITEM_KINDS, 'graphplot', 'mediafigure', 'apfigure']) {
+    for (const sc of shortcodes(fragmentText, kind)) {
+      const line = lineAt(fragmentText, sc.index);
+      const p = sc.params;
+      for (const [name, part] of [['question', 'stem'], ['hint', 'hint'], ['caption', 'caption'], ['alt', 'alt'], ['longdesc', 'longdesc']]) say(line, part, p[name]);
+      say(line, 'display', p.answerDisplay, true);
+      if (kind === 'multiplechoice') for (const option of (sc.inner ?? '').split('\n')) say(line, 'option', option, true);
+      if (kind === 'selfcheck') for (const paragraph of (sc.inner ?? '').split(/===CHECKS===|\n[ \t]*\n/)) say(line, 'model answer', paragraph, true);
+      if (kind === 'sortbins') for (const [, label] of (sc.inner ?? '').matchAll(/"((?:[^"\\]|\\.)*)"(?!\s*:)/g)) say(line, 'label', label, true);
+      prose = prose.slice(0, sc.index) + prose.slice(sc.index, sc.end).replace(/[^\n]/g, ' ') + prose.slice(sc.end);
+    }
+  }
+  prose = prose.replace(/\{\{<[\s\S]*?>\}\}/g, (tag) => tag.replace(/[^\n]/g, ' '));
+  for (const { 0: paragraph, index } of prose.matchAll(/\S(?:[^\n]|\n(?![ \t]*\n))*/g)) {
+    say(lineAt(prose, index), /^\*Source note:\*/.test(paragraph) ? 'Source note' : 'text', paragraph);
+  }
+  return said.sort((a, b) => a.line - b.line);
+}
+
+/** A key read by eye and never looked for: it stands in every other sentence. */
+const BY_EYE = /^(?:[0-4]|yes|no)$/i;
+
+/** Whether a sentence prints a key: a number by its value with its sign aside, a vector or an expression whole, a word or a phrase by itself. */
+function printsKey(said, key, type, file) {
+  // (A section's or a figure's number is no value.)
+  const sentence = said.replace(/\b(Sections?|Figures?|Chapters?|Appendix)\s+\d+(?:\.\d+)?/g, '$1');
+  const numeral = keyNumeral(key);
+  if (numeral) return printedNumerals(numeralText(sentence)).some((printed) => sameNumeral({ ...printed, negative: false }, { ...numeral, negative: false }));
+  const shaped = type === 'fillin' ? shapedKey(key) : null;
+  if (shaped) return printsShaped(sentence, shaped) || (!shaped.vector && printsEqual(sentence, key, file));
+  const word = normalizeText(key);
+  const text = ` ${normalizeText(sentence)} `;
+  return word.length > 0 && [word, ...foldedForms(word)].some((form) => text.includes(` ${form} `));
+}
+
+/**
+ * The keys and `accept` members of the trial page that a sentence the fragment
+ * ADDS prints (one the page as it stands, `pageText`, does not hold):
+ * `{ key, type, place, line, part, sentence }`, a Source note's first. A list
+ * to read, never a verdict: an ordinary word or a datum recurs by chance.
+ */
+export function keysPrinted({ text, origin }, pageText, fragmentText, file = '') {
+  const flat = unaddressed(pageText).replace(/\s+/g, ' ');
+  const added = fragmentSentences(fragmentText).filter(({ sentence }) => !flat.includes(sentence));
+  const hits = [];
+  if (!added.length) return hits;
+  for (const item of pageItems(text)) {
+    if (!['fillin', 'textin', 'multiplechoice'].includes(item.type)) continue;
+    const place = origin[item.line - 1] ?? { from: 'page', line: item.line };
+    const keys = [...new Set([item.answer, ...String(item.accept ?? '').split(item.type === 'fillin' ? ';;' : '|')].map((key) => key.trim()).filter((key) => key && !BY_EYE.test(key)))];
+    for (const { line, part, sentence, own } of added) {
+      const itself = place.from === 'fragment' && place.line === line;
+      // (A choice's stem may name the things it offers.)
+      if (itself && (own || (part === 'stem' && item.type === 'multiplechoice'))) continue;
+      for (const key of keys) if (printsKey(sentence, key, item.type, file)) hits.push({ key, type: item.type, place, line, part, sentence });
+    }
+  }
+  return hits.sort((a, b) => (b.part === 'Source note') - (a.part === 'Source note') || a.line - b.line);
+}
+
+/**
+ * The words that differ between two texts, white space aside: each run as
+ * "… before [-gone-] {+new+} after …", three words of the common text on each
+ * side; [] where no word differs, and null where more than half the replaced
+ * words are gone: that fragment is another item, and a diff of it says nothing.
+ */
+export function wordDiff(before, after) {
+  const a = before.split(/\s+/).filter(Boolean);
+  const b = after.split(/\s+/).filter(Boolean);
+  const common = Array.from({ length: a.length + 1 }, () => new Uint32Array(b.length + 1));
+  for (let i = a.length - 1; i >= 0; i -= 1) for (let j = b.length - 1; j >= 0; j -= 1) common[i][j] = a[i] === b[j] ? common[i + 1][j + 1] + 1 : Math.max(common[i + 1][j], common[i][j + 1]);
+  if (a.length && common[0][0] < a.length / 2) return null;
+  const runs = [];
+  let [i, j] = [0, 0];
+  while (i < a.length || j < b.length) {
+    if (i < a.length && j < b.length && a[i] === b[j]) { i += 1; j += 1; continue; }
+    const [fromA, fromB] = [i, j];
+    while ((i < a.length || j < b.length) && !(i < a.length && j < b.length && a[i] === b[j])) {
+      if (j >= b.length || (i < a.length && common[i + 1][j] >= common[i][j + 1])) i += 1; else j += 1;
+    }
+    const [gone, come] = [a.slice(fromA, i).join(' '), b.slice(fromB, j).join(' ')];
+    runs.push([`${fromA > 3 ? '… ' : ''}${a.slice(Math.max(0, fromA - 3), fromA).join(' ')}`.trim(), gone && `[-${gone}-]`, come && `{+${come}+}`, `${a.slice(i, i + 3).join(' ')}${i + 3 < a.length ? ' …' : ''}`.trim()].filter(Boolean).join(' '));
+  }
+  return runs;
+}
+
+/** The keys a fragment's added words print, as the report lists them: one line a key, with the first place and how many more. */
+function reportKeys(report, all) {
+  const hits = [...Map.groupBy(all, ({ key, type, place }) => `${label(place)} ${type} ${key}`).values()].map(([first, ...more]) => ({ ...first, more: more.length }));
+  report.say(`keys the added words print: ${hits.length} (a list to read, never a failure; a key that is a bare 0 to 4, "yes", or "no" is not looked for)`);
+  report.list(hits.map(({ key, type, place, line, part, sentence, more }) => `${label(place)} ${type} ${JSON.stringify(short(key, 60))} — in the ${part} at fragment L${line}: ${JSON.stringify(short(sentence, 160))}${more ? `, and in ${more} more sentence(s)` : ''}`), 20);
 }
 
 /** `L12` on the page, `fragment L3` in the fragment. */
@@ -270,6 +386,12 @@ function tryOnPage(repo, options, report) {
     ? `replacing ${trial.replaced.map((span) => `${span.type} L${span.start}`).join(', ')}`
     : options.after ? `after L${options.after}` : 'appended to the last Practice group';
   report.say(`ruling:try ${localPath} — fragment ${path.basename(options.fragment)} ${placed}`);
+  if (options.replace.length) {
+    const runs = wordDiff(trial.removed, fragmentText);
+    report.say(`word diff, the replaced text against the fragment: ${!runs ? 'not printed — fewer than half the replaced words are kept' : runs.length ? `${runs.length} change(s), each to be one the ruling names` : 'no word differs'}`);
+    report.list(runs ?? [], 60);
+  }
+  reportKeys(report, keysPrinted(trial, pageText, fragmentText, localPath));
 
   // 1. verify-section
   const strip = (message) => message.replace(`${localPath}: `, '');
@@ -405,6 +527,7 @@ function tryBeforePage(repo, options, report) {
   report.newFailures += mine.length;
   report.say(`verify-section: ${mine.length} failure(s) in the fragment (${shape} finding(s) of the page shape around it left out)`);
   report.list(mine.map((message) => `+ ${short(message, 300)}`), 8);
+  reportKeys(report, keysPrinted({ text: page, origin }, '', fragmentText, section.localPath));
 
   const module = moduleFile(repo, section);
   if (module.skip) {

@@ -141,14 +141,21 @@ campaign, the figure-alt passes, and their kit — are archived under
   figure label readability, the documents' word count; stays offline and never fetches upstream — in
   CI, the source gates (`verify:source-keys`, `verify:fillin-residual`) run
   strict against the fetched checkouts instead of skipping
+- `npm run claims:signs -- <page or directory>` — list each sentence of a
+  Physics page that says a quantity is "always positive" or "never negative",
+  for the claim pass to read; a list, not a gate
+- `node tools/build/wide-displays.mjs [--width <px>] <page.md | /route/> …` —
+  list each display wider than its box at 390 px: a `.md` page needs no build,
+  a route is read from the running server; a list, not a gate
 - `npm run corpus:words` — the words of every document an agent reads,
   and of what one agent of each kind reads before it writes, beside the
   words each had at its last consolidation (`data/corpus-words.json`;
   part of `npm test`). A meter, not a gate: no count is a limit, and it
   fails only on a document with no entry or a reader's section that is
-  gone. A document is consolidated at a block's end, in its own session,
-  by the cuts that cannot lose a rule, and `-- --record <document>` then
-  records its words: `docs/briefs/consolidate.md`
+  gone. At a block's end each changed document's added text is read for
+  drift, and `-- --record <document>` then records its words; a document
+  is consolidated whole only when Derek asks, by the cuts that cannot lose
+  a rule: `docs/briefs/consolidate.md`
 - `npm run check:figures` — build every spec-first figure and fail on any
   label printed across other ink (part of `npm test`)
 - `npm run figures:status -- <dir>` — the figure-engine conversion check:
@@ -295,8 +302,9 @@ campaign, the figure-alt passes, and their kit — are archived under
   memory, through `verify-section` and both source gates, printing what
   the ruling adds or breaks and the page's items of the same form
   (`docs/briefs/chemistry/run.md`, "Before a ruling is sent"); writes
-  nothing. For a Chapter Review page that does not exist yet, `--review`
-  with `--module`
+  nothing. It also lists each key and `accept` of the page that the added
+  words print, and with `--replace` a word diff of the replaced lines. For a
+  Chapter Review page that does not exist yet, `--review` with `--module`
 - `npm run build` — clean production build plus global Pagefind
 - `npm run check:build` — route, link, search, SEO (composed titles,
   breadcrumb/entity JSON-LD), and file-count gates

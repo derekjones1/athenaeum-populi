@@ -29,6 +29,7 @@
     "figures:snapshot": "node tools/figures/figure-regression.mjs snapshot",
     "figures:compare": "node tools/figures/figure-regression.mjs compare",
     "lint": "node tools/lint/lint-all.mjs content",
+    "claims:signs": "node tools/lint/physics-sign-claims.mjs",
     "validate": "node tools/lint/validate-content.mjs content",
     "verify:content": "node tools/verify/verify-all.mjs content",
     "verify:answers": "node tools/verify/verify-answers.mjs content --min-verified 3218",

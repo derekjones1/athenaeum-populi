@@ -796,8 +796,8 @@ is the surest way.
    run from `kc-run.md` beside this file,
    with the prompts in `kc-prompts/`, under
    `docs/knowledge-check-playbook-chemistry.md`. After the check comes the
-   block's consolidation, in its own session (`consolidate.md`,
-   "Consolidating a whole document"), and then the next chapter.
+   block's end, in its own session (`consolidate.md`, "At a block's end"),
+   and then the next chapter.
 
 ## What a chapter cost
 

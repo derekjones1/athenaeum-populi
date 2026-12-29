@@ -4254,3 +4254,187 @@ with the two open questions.
 
 Chapter 10, Fixed-Axis Rotation. Block 3 is Chapters 9 to 11, and its
 Knowledge Check follows Chapter 11.
+
+## The consolidation replaced: reading lists, the proposed checks written, two tests, and the drift reading (December 28, 2026)
+
+Derek took the recommendation of the entry above ("For Derek: what replaces
+it") and both open questions as recommended, the same day. Six Opus agents,
+one Sonnet agent, and two Fable solvers worked under the parent.
+
+### Decided
+
+- **The Chapter 6 Review's table** prints $f_\text{k} = \mu_\text{k}N$ and
+  $F_\text{D}$, upright, with a footer clause; `verify:source-tables` passes
+  it. `physics.md`, "The Chapter Review page", says it in one sentence: the
+  face of a subscript in a row is the page's.
+- **A block no longer ends with a consolidation of the whole set.**
+  `docs/briefs/consolidate.md` has a new section, "At a block's end", with the
+  four steps, and "Consolidating a whole document" now opens "only when Derek
+  asks". The Physics and Chemistry recipes, `AGENTS.md`, the core playbook,
+  and the word count's notes point to it.
+
+### 1. Reading lists
+
+`tools/source/physics-reading.mjs` names who reads each section of
+`physics.md`. With no argument it prints every section, its words, and its
+reader; with a chapter it prints, per page, the sections that page opens on
+demand, for the run facts. Five tests hold the map, the two new readers in
+`data/corpus-words.json`, and the briefs together, and refuse a renamed
+heading.
+
+| | Sections | Words |
+|---|---|---|
+| Read whole | every other section | 14,861 |
+| On demand | "Answers measured on a drawing", "Answers that are a drawing", "The Chapter Review page", "The Chapter Review page's gates" | 1,676 |
+| Another reader's | "What the scan found", "Knowledge Checks", "Tools", "Owed, and when", "What the readiness scan found" | 1,747 |
+
+- **The saving is 3,423 words for a section with neither form, about 7
+  thousand tokens, not the 11 thousand estimated.** "Lints" and "Source gates"
+  (1,826 words) were in the estimate and stay in every author's reading: they
+  hold rulings an author writes against (a number times a vector, a
+  subscripted letter typed without its subscript, the rubric clauses).
+- The five bold labels of "The gates" became `###` headings so that a reader
+  list can name them; the review's is "The Chapter Review page's gates". No
+  sentence was cut or moved.
+- The triggers read the keyed stems and answers and the worked examples of the
+  pinned CNXML. On the finished chapters: 2.1 opens the construction section,
+  3.3 and 4.5 the drawing section, 2.4 and 9.1 neither.
+- **What the count showed**: a section author reads 45,725 words before the
+  run facts, and 22,421 of them are the sections of `chemistry.md` the brief
+  names. That is now the first open question.
+
+### 2. The proposed checks, written
+
+All 31 of the two lists above ("Lints proposed, not written") are written,
+each with a test and each sabotaged once where it fails.
+
+- **Eleven page lints of block 1** (`tools/lint/physics-forms.mjs`), errors on
+  Physics. Ten had no hit. One had one: the Chapter 2 Review's self-check on
+  the parallelepiped, whose bracket now stands in its own braces. The lint on
+  a unit beside a unit vector is narrower than proposed: as worded it refused
+  three sound stems with `(5 N/m)y î`. `last-digit:1` on a vector contradicts
+  nothing: the playbook's table shows what the grader would do, and its rule
+  says the allowance is never set.
+- **Seven of block 2** (`tools/lint/physics-forms-b.mjs`; `(KE)` in
+  `twoLetterEnergyHits`; the list `npm run claims:signs -- <page>`). Only the
+  pronoun lint had hits: 21 alts and long descriptions of 18 figures on 11
+  pages. The agent reworded them without opening the images, so a second Opus
+  agent opened all 18: every replacement is true of its picture and names one
+  person. The friction lint reads inline math too, and `$x$(0)` is refused
+  without a unit.
+- **Seven source gates** (`tools/verify/source-boxes.mjs`,
+  `source-readings.mjs`, `correctedAcceptFault`). Three are errors with no hit:
+  a corrected key's `accept`, an example's part titles (134 examples), and the
+  titled boxes (33). Four are lists under `--verbose`: $g$ unsaid (1 row,
+  right as it stands), `accept` members the module does not print (26 items),
+  ties (1 row, the Chapter 3 Review's 103.7, left), and lead-in sentences no
+  lettered item prints (13 rows).
+- **Six tool checks**: `tools/build/wide-displays.mjs` (92 of 915 displays
+  wider than their box at 390 px, from the Markdown page or a built route);
+  `kc leaks` lists a two-figure key found in another item (12 candidates on
+  Knowledge Check 1, none on 2); `verify-section` and `ruling:try` fail where
+  the replay check fails; `ruling:try` lists the keys its added words print
+  and, with `--replace`, a word diff; `kc sources` prints a "NOT compared"
+  line for a choice matched loosely (4 lines, 3 of them Chemistry's).
+- **For Chemistry**: the corrected-key rule is its playbook's too, and 8 of
+  196 corrected keys lack the source's print in `accept`: `03-molarity.md`,
+  line 489 (0.4999, printed 0.5000); the lattice-structures page, lines 197
+  (145, 144) and 329 (1.32, 1.33); the measurement-results page, line 344 (69,
+  68); `03-reaction-stoichiometry.md`, line 420 (1.2, printed 1.25, a tie);
+  the ideal gas law page, line 291 (349, 350); `04-equilibrium-calculations.md`,
+  line 312 (0.07, 0.06); the relative-strengths page, line 1292 (0.050,
+  0.049). Counted by the agent's script, not by the gate. Open, for Derek.
+
+### 3. Two tests
+
+- **Provenance.** The test that refuses a date, a chapter tag, and the name of
+  who ruled now reads `physics.md` below its first heading and less "Source
+  and authority", `run.md`, and the eight other chapter briefs
+  (`tools/build/documentation.test.mjs`). None had a hit; a tag planted in
+  `solve.md` failed it.
+- **A tag names a check that exists.** `consolidate.md`, rule 3, now says that
+  in the Physics documents a tag opens with its check's name in backticks, and
+  the test refuses a tag with no name and a name that is nowhere in the code.
+  Of the 71 tags, 9 opened with a backticked word. An agent read the code
+  behind each: 24 hold their whole sentence and 47 now name the part they
+  hold; none was removed. **Fourteen had claimed more than their check**, the
+  kind of finding the consolidations' second readers made. Among them: "no
+  other added sentence passes" after "Give the reason for your answer." (any
+  closing demand passes; the test called the function without the setting
+  Physics runs with); an italic `f` or `i` (the lint reads `f` only);
+  `direction-options` (no compass pair, no toward and away); the sentence on
+  $g$, tagged bare four times (an item that lacks it passes). Three had
+  claimed less and are corrected too.
+- **Found by that reading, and open**: "Decided", 2 calls `$mg = 98\
+  \text{N}$` all math, and `symbolValueUnit` and `stemValueUnit` refuse it. No
+  page writes it.
+- Four tags name a whole dispatcher (`lintHugo` three times, `lintLeaks`
+  once): those rules are inline and have no function of their own.
+
+### 4. The drift reading
+
+Written into `consolidate.md` as the block's last session: one fresh agent per
+changed document reads only the text added since the last block's end,
+against the gates' code. Its first run is at the end of block 3, after
+Knowledge Check 3. The commit to diff from is this entry's.
+
+### The ledger
+
+Nine records were re-read. The self-check of the Chapter 2 Review changed by
+its braces alone and was re-read by the parent. Eight fill-ins (seven of 6.2,
+one of 7.1) depend on a figure whose alt lost a pronoun: two Fable solvers
+solved them blind on masked pages, seven agreeing and one flagged as before
+(6.2's 0.17, two figures by rule (e), the earlier ruling kept). Each record
+carries its source note forward. 26,693 exercises, as before.
+
+### What it cost
+
+| Agent | Model | Cache read / written / output |
+|---|---|---|
+| Eleven page lints | Opus | 3.40 M / 0.23 M / 0.037 M |
+| Seven block-2 checks | Opus | 2.25 M / 0.19 M / 0.035 M |
+| Seven source gates | Opus | 9.70 M / 0.36 M / 0.069 M |
+| Six tool checks | Opus | 9.23 M / 0.30 M / 0.066 M |
+| The 71 tags | Opus | 5.60 M / 0.33 M / 0.043 M |
+
+About 30 M read from cache by those five, more than either consolidation,
+once: it bought 31 checks and 71 named tags, where the consolidations bought
+1,265 and 4,919 words. The agent that placed the new tags (Sonnet), the one
+that opened the images (Opus), and the two solvers were small beside them and
+were not summed.
+
+### Documents
+
+Words before and after: `physics.md` 18,381 to 19,006; `author.md` 5,297 to
+5,404; `checker.md` 4,400 to 4,585; `run.md` 4,072 to 4,124;
+`consolidate.md` 1,182 to 1,673. Nothing was cut for room. The readers
+"Physics section author" and "Physics section checker" are new in
+`data/corpus-words.json`.
+
+### For Derek
+
+The five questions are in `physics.md`, "Open, for Derek", each with its
+recommendation: the `$mg = 98\ \text{N}$` example; a page of what Physics
+takes from Chemistry; one reader for each of the four unruled lists; the
+eight Chemistry keys; and Chemistry's tags.
+
+Two wordings an image reader noticed and nobody changed, neither from this
+run: 6.1's long description of the scale figure has the arrowheads "meet at
+the waist" where they meet a little below the belt, and the Chapter 9
+landing's alt has the ball "just beyond the end of the wooden bat" where it is
+just above it. A solver noticed that 7.1's stem "An 85.0-kg man who pushes a
+crate …" has no main verb.
+
+### Verified
+
+`npm test` green at the end (17,738 tests, 17,736 pass, none fail, 2 todo;
+the ledger at 26,693 records, the lint with no error); `verify-section`
+passes on the Chapter 6 Review and on each page an agent edited. The browser
+suite and the build were not run: no layout, script, or style changed.
+
+### The next run
+
+Chapter 10, Fixed-Axis Rotation, with the reading list from
+`node tools/source/physics-reading.mjs 10`. Block 3 is Chapters 9 to 11; its
+Knowledge Check follows Chapter 11, and the block's end follows that
+(`consolidate.md`, "At a block's end").

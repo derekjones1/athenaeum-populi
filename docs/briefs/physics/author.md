@@ -36,8 +36,17 @@ Do what it says, and report what it did to your page.
 ## 1. Read, in this order — and only this
 
 1. `$SP/run-facts.md`.
-2. `docs/subjects/physics.md`, whole: this book's decisions, answer shapes,
-   and gates. It wins over the two files below.
+2. `docs/subjects/physics.md`: this book's decisions, answer shapes, and
+   gates. It wins over the two files below. **Read it whole but for nine
+   sections.** "Answers measured on a drawing", "Answers that are a drawing", "The Chapter
+   Review page", and "The Chapter Review page’s gates" are opened on demand:
+   read the ones the run facts name for your page ("Reading list"). "What
+   the scan found", "Knowledge Checks", and, under "The gates", "Tools",
+   "Owed, and when", and "What the readiness scan found" are another
+   reader’s: pass over them. Where your page
+   meets a construction, a drawing, or a rule that cites one of the nine and
+   the list does not name it, read that section then, and say so in your
+   report.
 3. `docs/subjects/chemistry.md`, for what Physics takes from it by name:
    "The section page, in order", "Exercises" with all its subsections, and
    "Notation"; under "Shape rows", the rows the run facts list for your
@@ -120,9 +129,10 @@ playbooks'. What follows is what they do not print or what goes wrong.
    simulations" of `physics.md`: the link on the noun phrase that names the
    destination, never an embedded frame), `**Problem-Solving Strategy**` with
    its title in italics. A titled law or definition is a `titledbox`, never an
-   info callout (lint); a boxed equation (`equation-callout`) is an
-   `equationbox`, never an info callout or a bare display (lint: the callout
-   only) (`physics.md`, "Worked examples and body claims").
+   info callout (lint `titledCallout`); a boxed equation (`equation-callout`)
+   is an `equationbox`, never an info callout or a bare display (lint
+   `onlyDisplays`: the callout only) (`physics.md`, "Worked examples and body
+   claims").
 6. **Questions are in line** (`physics.md`, "Decided", 1). A worked example
    is `**Example.** *Its title.*` and the problem, then `**Strategy.**`,
    `**Solution.**`, and `**Significance.**`, each a bold run-in opening its
@@ -177,7 +187,8 @@ playbooks'. What follows is what they do not print or what goes wrong.
    true of the page (`physics.md`, "The footer", lists the clauses; its two
    figures clauses are copied word for word, each only where the page has
    such a key). The license is CC BY-NC-SA 4.0, and the source is named
-   "University Physics Volume 1", never "Physics 1". There is no `## Key
+   "University Physics Volume 1", never "Physics 1" (lint
+   `footerSourceNameHits`). There is no `## Key
    equations`: Key Equations, Additional Problems, and Challenge Problems
    wait for the Chapter Review page (`physics.md`, "Decided", 4). If your
    module holds them, leave them out and count them in your report.
@@ -244,7 +255,8 @@ four problems.
   closing sentence names, in this order, the quantity, the unit, the place or
   form, an angle's reference, and its range, and prints no number but a
   range's: "Enter the magnitude in meters." One named unit is spelled out, a
-  quotient or product unit is its symbol ("m/s", "N·m") (lint).
+  quotient or product unit is its symbol ("m/s", "N·m") (lint
+  `closingUnitHits`: a quotient or product unit spelled out).
   `chemistry.md`, "Stems", has each rule once.
 - **Every sentence you add** — to a stem, a note, a model answer, the
   footer — is read against every `textin` key and `accept` list of the page
@@ -255,8 +267,8 @@ four problems.
   One value printed in two units under a stem that asks it once is ONE item
   (`chemistry.md`, the `two-units` row).
 - **Vectors** (`physics.md`, "Answer shapes", the `vector` row). The line on
-  how a vector is typed is copied from that section (lint: its words and its
-  place).
+  how a vector is typed is copied from that section (lint `vector-typing-line`:
+  its words and its place).
 - **Angles** (the `magnitude-and-direction` row; `physics.md`, "Stems,
   closings, and displays").
 - A function of time or of a place is the `function-of-time` row; a
@@ -266,7 +278,9 @@ four problems.
   the noun and unit the item's. Report each item where one is false,
   awkward, or silent, with the sentence you would write.
 - **A direction choice** offers the directions the stem names, in the stem's
-  order, "neither" or "no change" only last (lint `direction-options`).
+  order, "neither" or "no change" only last (lint `direction-options`: left,
+  right, up, down, clockwise, forward, and their opposites; a compass direction
+  is not read).
   Where the source's stem names no directions, close it with a question that
   does ("Are the two vectors parallel or antiparallel?").
 - **A "use a graphical method" exercise** whose answer is a number is the
@@ -353,9 +367,9 @@ four problems.
   letter capitalized and a closing period added and nothing else reworded, and
   2–6 lowercase `===CHECKS===` clauses (one where the answer is one sentence
   making one point), each COPIED from the model answer as a run of its words
-  (lint), each a whole statement, with its subject, that checks something; only
-  a one-value answer is split into the quantity named and its value with its
-  unit (`chemistry.md`, "Selfchecks"). **Before you write the
+  (lint `isWordRun`), each a whole statement, with its subject, that checks
+  something; only a one-value answer is split into the quantity named and its
+  value with its unit (`chemistry.md`, "Selfchecks"). **Before you write the
   rubric, read the source's answer against every question of the stem**: one it
   does not reply to is answered in a sentence you add, with a Source note inside
   the model answer, and is reported.
@@ -395,11 +409,11 @@ four problems.
   nothing directly above a `textin` prints its key; a hint says where to look
   and never states the key or the fact that decides the item, **and no hint
   prints the key or an `accept` member of any `textin` on the page, in its own
-  group or another** (lint, but for a one-word working word such as "mass" in
-  another item's hint). A magnitude's `answerDisplay` never prints the angle
-  the next item asks; a vector item's display never answers a component item
-  below it. Before you finish, read every hint, alt, display, and note against
-  every key of the page.
+  group or another** (lint `hintPrintsPageKey`: all but a one-word working word
+  such as "mass" in another item's hint). A magnitude's `answerDisplay` never
+  prints the angle the next item asks; a vector item's display never answers a
+  component item below it. Before you finish, read every hint, alt, display,
+  and note against every key of the page.
 - **Hints**: every item has one. It names the tool — the equation by its
   name, the table, the definition to recall, the right triangle to draw —
   never the arithmetic on the item's own numbers, a remark about this
@@ -409,7 +423,8 @@ four problems.
   only at what is on the page and holds what the learner needs; another
   section's table is named with its section, in words, since a hint holds no
   link. A hint to a text-recall item names the subsection, never "the sentence
-  that follows…" or "reread the sentence" (lint, in part). **A hint shared by
+  that follows…" or "reread the sentence" (lint `rereadSentenceHits`: "reread
+  the sentence"; "the sentence that follows…" is not refused). **A hint shared by
   several items is read, key covered, against EVERY
   one of them**, and a member of a family whose hint differs is a tell: one
   sentence true of all.
@@ -437,9 +452,8 @@ four problems.
 - **A display equation row fits the column** — about 60 rendered characters.
   A longer row is broken onto its own aligned row. **Measure every display for
   a 390 px screen before you hand the page back**, since you cannot see it in
-  the Markdown: a script of yours under `$SP/` renders each one with the
-  repository's KaTeX in the installed Chrome (`channel: 'chrome'`) and lists
-  those wider than 342 px at 16 px type, or 308 px in an equation box.
+  the Markdown: `node tools/build/wide-displays.mjs <your page.md>` lists each
+  one wider than its box, with its line.
 - **An item bound to a figure** says "the figure above" and stands under
   that figure, the source's own words for the picture kept beside it ("the
   velocity-versus-time graph in the figure above"): fewer of them, and the
@@ -461,9 +475,8 @@ four problems.
   for Chemistry, and one that misreads physics is exactly what the parent needs to hear. A crash inside
   tool code while the gate agent is editing a lint is no verdict: run it once
   more.
-  Then `npm run verify:replay`: a line it prints for your page — a key that a
-  number of its own stem gives — is fixed or reported, never left for the
-  parent to find.
+  A key that a number of its own stem gives is fixed or reported, never left
+  for the parent to find (gate `verify-section`).
   `verify-section` does not run the source gates, so the parent matches your
   items to the source's exercises by their STEMS after you report: keep each
   stem the source's words, and say which items you could not shape as the

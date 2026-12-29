@@ -19,15 +19,17 @@
  *   8. {{< selfcheck >}}: the inner model answer is present
  *   9. {{< mediafigure >}}: src resolves to a vendored manifest entry, alt
  *      is present
+ *  10. the replay check (tools/verify/verify-replay.mjs), on this page: no
+ *      number or formula an item's stem prints is accepted as its answer
  *
  * After the checks, a section page (one with a `## Practice` heading) prints
  * an informational `facts:` panel — figure/selfcheck/practice-item/key-term/
  * cross-link counts — never a failure; compare it against the footer's
  * `Changes:` counts before reporting a discrepancy.
  *
- * Steps 1–2 are the pass `npm run lint` makes over the whole corpus;
- * verify-all passes `--skip-lint` so `npm test` runs them once, not twice.
- * An author's per-page run keeps them.
+ * Steps 1–2 are the pass `npm run lint` makes over the whole corpus, and step
+ * 10 the one `npm run verify:replay` makes; verify-all passes `--skip-lint` so
+ * neither runs twice. An author's per-page run keeps all three.
  *
  * For a page of a mapped book the last line names the two source gates this
  * command does not run.
@@ -36,7 +38,7 @@
  * there is no non-failing tier.
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { join, normalize, resolve } from 'node:path';
+import { join, normalize, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ce, checkAnswer, keyAsTyped, preprocess } from '../../assets/js/lib/math/check-answer.mjs';
 import { parseGraphPlotConfig } from '../../assets/js/lib/math/graph-plot-config.mjs';
@@ -49,6 +51,7 @@ import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { renderMath } from '../lib/katex.mjs';
 import { hasUnpairedDollar, maskCode, mathSpans, shortcodes } from '../lib/content.mjs';
 import { loadPracticeIndexForBook } from '../lib/practice-index.mjs';
+import { replayPage } from './verify-replay.mjs';
 
 // Failures go to stderr, like every other verifier in tools/: a caller that
 // pipes stdout somewhere (or discards it) must still see why the run failed.
@@ -319,6 +322,19 @@ export function verifySection(src, f, { skipLint = false } = {}) {
       }
     }
     if (!(p.alt || '').trim()) bad(`${where}: alt is empty`);
+  }
+
+  // 10. the replay check, on this page alone, so an author sees the line here
+  // and not in the parent's `verify:replay`. Its counts and its floor stay there.
+  if (!skipLint) {
+    // (The engine says on the console what it could not compute of a stem's vector or sum: no finding of the page's.)
+    const { warn, error } = console;
+    let failures;
+    console.warn = console.error = () => {};
+    try { ({ failures } = replayPage(src, relative('.', f).split('\\').join('/'))); } finally { Object.assign(console, { warn, error }); }
+    for (const failure of failures) {
+      bad(`${failure.replace(/^.*?:(\d+) /, 'L$1: ')} — the item can be passed by copying its own prompt: declare an answerForm the copied text fails, or say in your report that the match is a sound coincidence (SOUND_COINCIDENCES, tools/verify/verify-replay.mjs)`);
+    }
   }
 
   // Informational facts panel — never a failure, and only for section pages

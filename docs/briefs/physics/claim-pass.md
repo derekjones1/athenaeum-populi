@@ -51,8 +51,8 @@ stands included: a report that says only "read, sound" cannot be weighed.
   Say which case each one describes; one can be right where another is not.
 - **"Always", "never", "any", "only", "cannot"** are tested on the special
   cases: a zero vector, equal magnitudes, a scalar of −1, an angle of 0°,
-  90°, or 180°, an object at rest. **Search each page for "always positive"**:
-  a magnitude and a speed can be zero. **A sentence that says what a kind of
+  90°, or 180°, an object at rest. **Read each sentence that `npm run
+  claims:signs -- <page>` lists**: a magnitude and a speed can be zero. **A sentence that says what a kind of
   event "is"** (a collision, an explosion) is tried on one with a body at rest,
   and on one whose objects bounce and still lose energy.
 - **A statement that a rate, a momentum, or an energy is constant, conserved, or

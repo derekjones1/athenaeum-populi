@@ -20,8 +20,8 @@
  *                        or in the note under the figure; the image is not read
  *   typingLineFooterHits the vector typing line, and a footer without it
  *   rubricUnderscoreHits a literal underscore in a rubric clause
- *   twoLetterEnergyHits  `KE_\text{i}`, `\text{KE}_\text{i}`, `\mathrm{PE}`; not
- *                        one in a subscript, nor a bare one in brackets
+ *   twoLetterEnergyHits  `KE_\text{i}`, `(KE)`, `\text{KE}_\text{i}`,
+ *                        `\mathrm{PE}`; not one in a subscript
  *   bareNumberHits       "(1{,}200)(27.57^2) = … J"
  *   pointClosingHits     a point in letters, and a closing with no tuple
  *   clozeNounHits        a blank before a noun, and `accept` without the noun
@@ -179,10 +179,10 @@ function withoutSubscripts(tex) {
   return out;
 }
 
-/** Not read: a bare one that a closing bracket follows, `(KE)`, and any in a subscript (`E_\text{KE}`, `v_\text{PE}`). */
+/** Not read: one in a subscript (`E_\text{KE}`, `v_\text{PE}`), and one in the braces of another command (`\overline{PE}`, a segment). */
 export function twoLetterEnergyHits(text) {
   return mathSpans(String(text), { maskCode: true }).flatMap(({ tex, index }) => [
-    ...[...tex.matchAll(/(?<![A-Za-z\\{])[KP]E(?=[_^\s=]|$)/g)].map((m) => ({ index: index + m.index, message: `$${m[0]}$ is two letters multiplied — the book writes a kinetic energy $K$ and a potential energy $U$` })),
+    ...[...withoutSubscripts(tex).matchAll(/(?<![A-Za-z\\{])[KP]E(?![A-Za-z}])/g)].map((m) => ({ index: index + m.index, message: `$${m[0]}$ is two letters multiplied — the book writes a kinetic energy $K$ and a potential energy $U$` })),
     ...[...withoutSubscripts(tex).matchAll(/\\(?:text|mathrm)\s*\{\s*[KP]E\s*\}/g)].map((m) => ({ index: index + m.index, message: `$${m[0]}$ — the book writes a kinetic energy $K$ and a potential energy $U$, also where the source prints KE or PE` })),
   ]);
 }

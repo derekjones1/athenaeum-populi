@@ -34,8 +34,8 @@ and Source notes", and "The footer".
    it?
 3. **Every rubric that was rewritten, or whose model answer was**: each question
    the stem asks has its clause; each clause a whole statement that checks
-   something, a run of the model answer's words (lint); can the model answer
-   meet every clause; for a "Sample answer:", the criteria sentence's
+   something, a run of the model answer's words (lint `isWordRun`); can the
+   model answer meet every clause; for a "Sample answer:", the criteria sentence's
    clauses, not the sample's details.
 4. **Every `*Source note:*`**: true, says what the source prints, placed after
    its paragraph or figure — and, beside an unanswered item, says only THAT

@@ -448,7 +448,7 @@ this is less than the acceleration of the truck
 the cabinet will slip
 {{< /selfcheck >}}
 
-{{< mediafigure src="physics-1/CNX_UPhysics_06_02_P10_img" kind="diagram" alt="(a) Three ice skaters seen from above. The one at the left pushes on the shoulder of the one in the middle; an arrow along her arm, labeled vector F₁, points right. The one below pushes on the middle skater’s back; an arrow along her arm, labeled vector F₂, points up. Beside them the arrows form a right triangle: vector F₁ points right, vector F₂ points up from its head, and vector F sub tot runs from the tail of vector F₁ to the head of vector F₂. (b) A free-body diagram: from a dot, vector F₁ points right and vector F₂, drawn longer, points up." >}}
+{{< mediafigure src="physics-1/CNX_UPhysics_06_02_P10_img" kind="diagram" alt="(a) Three ice skaters seen from above. The one at the left pushes on the shoulder of the one in the middle; an arrow along the pushing arm, labeled vector F₁, points right. The one below pushes on the middle skater’s back; an arrow along the pushing arm, labeled vector F₂, points up. Beside them the arrows form a right triangle: vector F₁ points right, vector F₂ points up from its head, and vector F sub tot runs from the tail of vector F₁ to the head of vector F₂. (b) A free-body diagram: from a dot, vector F₁ points right and vector F₂, drawn longer, points up." >}}
 {{< /mediafigure >}}
 
 *Source note:* the arrows in the drawing are not drawn to the magnitudes the exercise gives; use the magnitudes in the question.
@@ -571,7 +571,7 @@ the mass cancels
 
 #### Forces at an angle to the surface
 
-{{< mediafigure src="physics-1/CNX_UPhysics_06_02_P20_img" kind="diagram" alt="A climber in a helmet and a harness leans back from a vertical rock face at the left, with her feet against it and her legs straight. A rope runs from her harness up and to the left to the top of the rock face, where the angle between the rope and the face is labeled 31°. A red arrow labeled vector T points from the harness up along the rope. A red arrow labeled vector F sub legs starts at her feet and points along her legs, away from the rock and slightly up; the angle between it and a dashed horizontal line is labeled 15°." >}}
+{{< mediafigure src="physics-1/CNX_UPhysics_06_02_P20_img" kind="diagram" alt="A climber in a helmet and a harness leans back from a vertical rock face at the left, with feet against it and legs straight. A rope runs from the harness up and to the left to the top of the rock face, where the angle between the rope and the face is labeled 31°. A red arrow labeled vector T points from the harness up along the rope. A red arrow labeled vector F sub legs starts at the climber’s feet and points along the legs, away from the rock and slightly up; the angle between it and a dashed horizontal line is labeled 15°." >}}
 {{< /mediafigure >}}
 
 {{< fillin

@@ -625,14 +625,6 @@
     "result": "agrees"
    }
   },
-  "00ec30bb6bd4cdc1": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1165038313967 (P 51 a), magnitude",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "00ecceab9a68123a": {
    "verdict": "ok",
    "note": "sin(2x)=sin(x+x)=sinx cosx+cosx sinx=2 sinx cosx by the sum formula for sine; confirmed by numeric sampling of x -- functions are the Same, matching the CNXML-printed solution."
@@ -8599,15 +8591,6 @@
     "result": "agrees"
    }
   },
-  "0b103937b70134fa": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1165038313967 (P 51 c)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "adjudicated",
-    "note": "Key stands at two figures: physics.md, 'The figures of a measured key', rule (e), two figures at least where a one-figure datum (the table's coefficient) would leave one. The solver's value agrees; its strict one-figure answer is the form verdict."
-   }
-  },
   "0b13e8f4bb901ff6": {
    "verdict": "ok",
    "note": "author-built from § Macronutrients: \"They are the components of organic compounds in cells, including water.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -11874,14 +11857,6 @@
   },
   "0f2ec107cef6fdbb": {
    "verdict": "ok"
-  },
-  "0f303c2e0dc6b747": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1165038191800 (P 61 b)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "0f31836f3340bb6a": {
    "verdict": "ok",
@@ -41563,14 +41538,6 @@
     "result": "agrees"
    }
   },
-  "36f48d305daab31b": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1165038191800 (P 61 a), force",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "36f4c8f9ee1e2019": {
    "verdict": "ok",
    "note": "glossary recall: molality (fs-idp91340976) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -54450,6 +54417,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "482338bb871783b8": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038313967 (P 51 c) | re-solved Dec 28 2026: a pronoun reworded in the alt of the figure the item depends on; the item itself unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key stands at two figures, as ruled at the chapter's solve: physics.md, 'The figures of a measured key', rule (e), two figures at least where a one-figure datum (the table's coefficient) would leave one. The solver's 0.2 is 0.17 at one figure; the item is unchanged, and was re-solved on December 28, 2026 only because a pronoun in the alt of its figure was reworded."
    }
   },
   "48248c757755b00a": {
@@ -68236,14 +68212,6 @@
     "result": "agrees"
    }
   },
-  "5ad22ccffc477945": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1165038313967 (P 51 a), direction",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "5ad57cd672159595": {
    "verdict": "ok",
    "note": "glossary recall: G-protein (fs-idp52786928) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -75540,6 +75508,14 @@
   "6578d770bd209f79": {
    "verdict": "ok",
    "note": "body cloze from § Plant Viruses: \"Movement from cell to cell within a plant can be facilitated by viral modification of plasmodesmata (cytoplasmic threads that pass from one…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "6578ee3ff64812e1": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038191800 (P 61 b) | re-solved Dec 28 2026: a pronoun reworded in the alt of the figure the item depends on; the item itself unchanged",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -83161,6 +83137,10 @@
     "result": "agrees"
    }
   },
+  "703834175b5988f8": {
+   "verdict": "ok",
+   "note": "source exercise 87, fs-id1167131140153: source \"proof\"; |(B x C).A| = base area x height; sign negative as drawn (A5) | carried Dec 24 2026 (Physics 1 Chapter 3 close-out): the Source note moved from after the self-check to inside its model answer; question, source words of the answer, and CHECKS unchanged | re-read Dec 28 2026: the bracket of the question set in its own braces, ${(B x C)} . A$, for the new lint bracketedProductHits; no word of the question or of the model answer changed"
+  },
   "703bfd1f485c0b90": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -83921,6 +83901,14 @@
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
+    "result": "agrees"
+   }
+  },
+  "71464719930cb6fd": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038313967 (P 51 a), magnitude | re-solved Dec 28 2026: a pronoun reworded in the alt of the figure the item depends on; the item itself unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -85777,14 +85765,6 @@
   "73add52aaeec8ddc": {
    "verdict": "ok",
    "note": "balanced in atoms and charge; key unchanged; closing revised per checker; graded correct through gradeText",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "73af4a08fb854bb9": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1165038313967 (P 51 b)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -115495,6 +115475,14 @@
     "result": "agrees"
    }
   },
+  "9b349b2a41ee6a2a": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038313967 (P 51 a), direction | re-solved Dec 28 2026: a pronoun reworded in the alt of the figure the item depends on; the item itself unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9b3526fa6cc3c04a": {
    "verdict": "ok",
    "note": "KC 1 4.3 § Cytophaga, Fusobacterium, and Bacteroides (fs-id1172100577416), m58797",
@@ -116451,14 +116439,6 @@
   },
   "9c82b131937402b9": {
    "verdict": "ok"
-  },
-  "9c84dabd1423a1db": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1165038191800 (P 61 a), tension",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "9c8895a169d6fd29": {
    "verdict": "ok",
@@ -146292,6 +146272,14 @@
    "verdict": "ok",
    "note": "(2sinxcosx)/(2cos²x-1)=sin(2x)/cos(2x)=tan(2x); confirmed as an identity numerically at x=0.4123. Retype of the printed subject fails single-trig-function (2 applications vs. 1), confirmed against the real grader. | carried 2026-10-06 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "c56d1e1953a8118e": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038191800 (P 61 a), force | re-solved Dec 28 2026: a pronoun reworded in the alt of the figure the item depends on; the item itself unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c56d3aabb0d95ee4": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -149770,6 +149758,14 @@
     "result": "agrees"
    }
   },
+  "ca6d44ae5c187474": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165035726285; source print: 3.14 kJ; re-derived: 3.1396 (2.000 + 1.1396); reading sentence added, Source note | re-solved Dec 28 2026: a pronoun reworded in the alt of the figure the item depends on; the item itself unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ca6d4fb0770abcd6": {
    "verdict": "ok",
    "note": "Check Your Understanding fs-id1165039413211: Fx = 2xy^2, Fy = 2x^2y (zero on the axes), |F|(1,1) = 2 sqrt 2 = 2.83; keyed 2.8 at two figures (rule (e)); figures only against the print 2.83",
@@ -150524,14 +150520,6 @@
   "cb5fc334e4ddf3b8": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp1242128; key AgBr | carried December 1, 2026: the completing check of 15.1 — a hint clause dropped, or a link moved onto the source's own words",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "cb622ba1311baa96": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1165035726285; source print: 3.14 kJ; re-derived: 3.1396 (2.000 + 1.1396); reading sentence added, Source note",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -172899,6 +172887,14 @@
     "result": "agrees"
    }
   },
+  "eaa9e07bd6874c64": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038313967 (P 51 b) | re-solved Dec 28 2026: a pronoun reworded in the alt of the figure the item depends on; the item itself unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "eaae26b18c657946": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -179578,6 +179574,14 @@
     "result": "agrees"
    }
   },
+  "f390682a6e1e645c": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165038191800 (P 61 a), tension | re-solved Dec 28 2026: a pronoun reworded in the alt of the figure the item depends on; the item itself unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f397946a9cbb27d8": {
    "verdict": "ok",
    "note": "KC 7 41.1 § Transport of Electrolytes across Cell Membranes, m66656 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -184999,10 +185003,6 @@
     "by": "orchestrator",
     "result": "agrees"
    }
-  },
-  "fa706a12065a30b1": {
-   "verdict": "ok",
-   "note": "source exercise 87, fs-id1167131140153: source \"proof\"; |(B x C).A| = base area x height; sign negative as drawn (A5) | carried Dec 24 2026 (Physics 1 Chapter 3 close-out): the Source note moved from after the self-check to inside its model answer; question, source words of the answer, and CHECKS unchanged"
   },
   "fa713c6b773c09e4": {
    "verdict": "ok",

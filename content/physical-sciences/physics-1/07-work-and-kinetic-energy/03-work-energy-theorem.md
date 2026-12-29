@@ -34,7 +34,7 @@ The net work done on a particle equals the change in the particle’s kinetic en
 $$W_\text{net} = K_B - K_A$$
 {{< /titledbox >}}
 
-{{< mediafigure src="physics-1/CNX_UPhysics_07_03_HorsePull" kind="photo" eager="true" alt="Two brown horses in black harness, side by side, strain to the left along a dirt track, with dust rising around their hooves. Bars and chains behind them lead to a load of large concrete blocks. A man in a brown shirt and jeans walks beside the load holding the long reins, and two other men stand beyond him. Spectators crowd behind a metal fence, in front of a tent with blue and white stripes." >}}
+{{< mediafigure src="physics-1/CNX_UPhysics_07_03_HorsePull" kind="photo" eager="true" alt="Two brown horses in black harness, side by side, strain to the left along a dirt track, with dust rising around their hooves. Bars and chains behind them lead to a load of large concrete blocks. A man in a brown shirt and jeans walks beside the load holding the long reins, and two other men stand beyond the first. Spectators crowd behind a metal fence, in front of a tent with blue and white stripes." >}}
 Horse pulls are common events at state fairs. The work done by the horses pulling on the load results in a change in kinetic energy of the load, ultimately going faster. (credit: modification of work by “Jassen”/Flickr)
 {{< /mediafigure >}}
 

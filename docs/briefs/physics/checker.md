@@ -34,7 +34,8 @@ $SP/checker-N.M/packets --pages-out $SP/checker-N.M/pages`. A key you saw
 before you solved its item is named at the top of your report.
 
 Then read: `$SP/run-facts.md` (a page that follows a parent decision is not
-defective for it); `docs/subjects/physics.md`, whole; in
+defective for it); `docs/subjects/physics.md`, whole but for nine sections
+(the next paragraph); in
 `docs/subjects/chemistry.md`, "The section page, in order", "Exercises" with
 its subsections, "Notation", "Measured quantities", "Graph readings" where
 the page has one, "Figures", and the rows under "Shape rows" that the run
@@ -44,6 +45,16 @@ facts list, plus the row of any other shape the page builds;
 Where the page has an `apfigure`, also `docs/subjects/math.md`, "Static
 figures: graph-core rules". Read a long file in consecutive ranges from its
 first line; the parent measures what you opened.
+
+**The nine sections of `physics.md`.** "Answers measured on a drawing", "Answers that are a drawing", "The Chapter
+Review page", and "The Chapter Review page’s gates" are opened on demand:
+read the ones the run facts name for the page ("Reading list"). "What
+the scan found", "Knowledge Checks", and, under "The gates", "Tools",
+"Owed, and when", and "What the readiness scan found" are another
+reader’s: pass over them. Where
+the page builds a construction or a drawing, or a rule you check cites one of
+the nine, and the list does not name it, read that section then, and name it
+in LESSONS.
 
 A form `docs/briefs/physics/author.md` still marks `PILOT:` is a proposal
 (grep that word there; read no more of it). A page that follows one is not
@@ -189,7 +200,12 @@ The module is
   numbers its closing does not tell apart: **both of those lists are yours
   to clear, item by item.** A gate that crashes inside tool code while
   another session is editing the tools is re-run once before it is reported.
-  Then run `node tools/verify/verify-source-coverage.mjs <page>`:
+  **Read every row of the lists under `--verbose`** (an `accept` member the
+  module does not print, a tie its `accept` does not take, a stem with no $g$
+  where the source's solution prints it, and from the coverage gate a sentence
+  of a lead-in or closing that no lettered part's stem prints) and report each
+  one that is a defect.
+  Then run `node tools/verify/verify-source-coverage.mjs <page> --verbose`:
   `verify-section`'s "verified" does not speak for it. Both skip a page the
   source map does not hold; there, judge the page's items with `npm run
   ruling:try -- --module <id> --book physical-sciences/physics-1 --fragment
@@ -284,7 +300,8 @@ picture. Caption verbatim with its credit.
   the module does NOT print and that is no spelling of the key
   (`chemistry.md`, "Exercises", "An `accept` member is one of two things"), but
   for a cloze's sound everyday synonym (`physics.md`, "The practice floor and
-  fillers").
+  fillers") (gate `acceptUnprinted`: a list of the members the module does not
+  print).
 - **Every `textin`:** grade the rivals a learner would type — singular and
   plural, a synonym, the term without its head noun — and any name the STEM
   prints (it must not be `correct`).
@@ -327,7 +344,8 @@ picture. Caption verbatim with its credit.
   an earlier part's answer. Read every stem against every OTHER item's key and
   against the body's displays: the source's own exercises overlap, and both
   pages' footers disclose an overlap, printing no value.
-- **The vector typing line** (lint: its words and its place): its example is
+- **The vector typing line** (lint `vector-typing-line`: its words and its
+  place): its example is
   no item's key.
 - Every count and claim in the footer's `Changes:` clause against a tally
   you take yourself — its REASONS too ("the source alt omits…" is a claim
@@ -335,7 +353,8 @@ picture. Caption verbatim with its credit.
   item it names and each corrected value it mentions, and ask of each clause
   whether a key follows from it, whether it says what an answer is (its sign)
   and not only what changed, and whether it names what a `followup`
-  hides. The source's own name stands in the attribution, not "Physics 1".
+  hides. The source's own name stands in the attribution, not "Physics 1" (lint
+  `footerSourceNameHits`).
 - Every word of the page that differs from the CNXML has its Source note or
   its footer clause. **Read each lettered part's stem beside the exercise's
   lead-in and closing sentences**: words a part leaves out are named in the

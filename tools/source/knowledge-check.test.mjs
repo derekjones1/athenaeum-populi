@@ -646,7 +646,8 @@ test('leaks read a Physics function or symbolic key: another stem that prints it
   assert.deepEqual(pair('1.5t^2', 'A car has $x(t) = 11.5t^2$. How far?'), [], 'the end of a longer number');
   assert.deepEqual(pair('1.5t', 'A car has $x(t) = 1.5t^2$. How far?'), [], 'a power left out');
   assert.deepEqual(pair('v_0', 'The speed is $v_0$. How far?'), [], 'one symbol is in every stem');
-  assert.deepEqual(pair('25', 'It takes 25 s. How far?'), [], 'a plain number of two figures stays the reader\'s');
+  assert.deepEqual(pair('25', 'It takes 25 s. How far?'), ['stem'], 'a plain number of two figures is a candidate (December 28, 2026: below)');
+  assert.deepEqual(pair('5', 'It takes 5 s. How far?'), [], 'one of one figure stays the reader\'s');
   assert.deepEqual(pair('3.0+1.5t^2', 'A car has $v(t) = 3.0 + 1.5t^2$. How fast?', 'content/math/calculus-volume-1/knowledge-check-01-03.md'), [], 'a Physics reading');
 });
 
@@ -876,7 +877,53 @@ test('a choice among the lettered parts of one worked example is held to what ea
   assert.equal(ask('Which of the following two-dimensional forces is conservative?', B, [A, B]), 'confirmed');
   assert.equal(ask('Which of the following two-dimensional forces is central?', C), 'uncompared', 'a word the Solution never uses');
   assert.equal(ask(NOT, A, [C, A, B], (page) => page.replace('so this force is non-conservative', 'so this force is conservative')), 'refused', 'a page that says otherwise');
-  assert.equal(ask(NOT, A, ['$ax\\hat{\\mathbf{i}}$', A]), 'silent', 'an option of the author\'s own: a written item, a reader\'s');
+  assert.equal(ask(NOT, A, ['$ax\\hat{\\mathbf{i}}$', A]), 'uncompared', 'an option of the author\'s own: no gate reads it, and a line says so');
+  assert.equal(ask('Which quantity does a conservative force leave unchanged over a closed path?', 'mechanical energy', ['mechanical energy', 'momentum']), 'silent', 'a written item is no worked example, and has no line');
+});
+
+test('sources name a choice that shares most of its words with a worked example, and the part it asks (1.4, m58270)', { skip: noPhysics }, () => {
+  const { modulePath } = bookSections(path.join(ROOT, 'content/physical-sciences/physics-1')).sections.get('1.4');
+  const lines = (question, options = ['yes', 'no']) => checkSources(`### 1.4 T\n\n{{< multiplechoice question="${question}" answer="no" >}}\n${options.join('\n')}\n{{< /multiplechoice >}}\n`,
+    () => readFileSync(modulePath, 'utf8'), { file: PHYSICS_CHECK });
+  const LEAD = 'Consider the physical quantities $s$, $v$, $a$, and $t$ with dimensions ${[s] = \\text{L}}$, ${[v] = \\text{LT}^{-1}}$, ${[a] = \\text{LT}^{-2}}$, and ${[t] = \\text{T}}$.';
+  const { confirmed, failures, named } = lines(`${LEAD} Is the equation $v = \\sin(at^2/s)$ dimensionally consistent?`);
+  assert.deepEqual([confirmed, failures], [0, []], 'a line to read, never a failure');
+  assert.equal(named.length, 1);
+  assert.match(named[0].detail, /^NOT compared: a choice that keys "no" and whose question prints \d of its \d telling words from worked example fs-id1168327962248\(c\), .*the Solution answers ".*not dimensionally consistent/);
+  // An equation the example does not print: the example is named, and no part's answer is offered as the item's.
+  assert.match(lines(`${LEAD} Is the equation $v^2 = 2as$ dimensionally consistent?`).named[0].detail, /worked example fs-id1168327962248, none of its lettered parts' text, .*read it against the part it asks$/);
+  assert.equal(lines('Which of these is not a base dimension of the SI?', ['no', 'length']).named, undefined, 'a recall item');
+});
+
+const BOILING = path.join(ROOT, 'sources/openstax/osbooks-chemistry-bundle/modules/m68761/index.cnxml');
+test('sources name a choice whose Solution names both options as it reasons (Chemistry 10.1, m68761)', { skip: !existsSync(BOILING) }, () => {
+  const { confirmed, failures, named = [] } = checkSources('### 10.1 T\n\n{{< multiplechoice question="Predict which will have the higher boiling point: N₂ or CO." answer="CO" >}}\nN₂\nCO\n{{< /multiplechoice >}}\n',
+    () => readFileSync(BOILING, 'utf8'));
+  assert.deepEqual([confirmed, failures], [0, []]);
+  assert.match(named[0]?.detail ?? '(silent)', /^NOT compared: a choice that re-asks worked example fs-idm116129040 keys "CO"; the Solution answers ".*so CO is expected/);
+});
+
+test('leaks list a two-figure key another item prints, last and marked, on a Physics check alone (December 28, 2026)', () => {
+  const page = [
+    '{{< fillin question="How far does it go?" answer="6.2" answerForm="sig-figs:2 last-digit:0" answerDisplay="$6.2\\ \\text{km}$" >}}',
+    '{{< fillin question="A pull of 6.2 N acts for 125 s. How large is it?" answer="-12" answerForm="whole-number" >}}',
+    '{{< multiplechoice question="Which is it?" answer="near" >}}\nnear\n6.20 km\n{{< /multiplechoice >}}',
+    '{{< selfcheck question="Why?" >}}\nIt is 6.2 km away.\n===CHECKS===\nit is 6.2 km away\n{{< /selfcheck >}}',
+    '{{< fillin question="How long?" answer="125" answerForm="whole-number" answerDisplay="$\\sqrt{(6.2)^2} = 125\\ \\text{s}$" >}}',
+    '{{< fillin question="What is the speed after 12 s, from 16.2 m to 6.25 m?" answer="4" answerForm="whole-number" >}}',
+  ].join('\n\n');
+  const read = (file) => findLeaks(page, { file }).map((leak) => [leak.key, leak.part, leak.printedLine, Boolean(leak.pair)]);
+  assert.deepEqual(read(PHYSICS_CHECK), [
+    ['125', 'stem', 3, false],
+    ['6.2', 'stem', 3, true], ['6.2', 'option', 5, true], ['6.2', 'rubric', 10, true], ['6.2', 'display', 16, true],
+  ], 'every part a learner reads; neither the end nor the start of a longer number, nor 12 for −12');
+  assert.deepEqual(read('content/physical-sciences/chemistry/knowledge-check-01-03.md'), [['125', 'stem', 3, false]]);
+  const file = path.join(mkdtempSync(path.join(tmpdir(), 'kc-leaks-')), 'content/physical-sciences/physics-1/knowledge-check-01-04.md');
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, page);
+  const run = spawnSync(process.execPath, [SCRIPT, 'leaks', file], { encoding: 'utf8' });
+  assert.equal(run.status, 0, 'a list, never a failure');
+  assert.match(run.stdout, /key "6\.2" \(line 1\) printed as "6\.2" in the display at line 16 \(two figures\)\n5 candidate leak\(s\) — read each; this is not a verdict \(4 of them a two-figure key/);
 });
 
 test('leaks read a two-figure key in powers of ten, and an expression in another writing (Physics)', () => {

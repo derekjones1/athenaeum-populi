@@ -84,6 +84,9 @@
  *               to answer it with", "duplicates the Art Connection") does not
  *               excuse it: that is precisely the drop this gate exists for.
  *
+ * On a Physics section page the worked examples' part titles and the titled
+ * boxes are held to the module's too (source-boxes.mjs).
+ *
  * Every LISTED_EXERCISES entry is a reviewed decision and is itself checked:
  * the exercise must still be unrendered by any item of its own, and every
  * page question the entry names must still be on the page.
@@ -96,7 +99,9 @@
  *   --verbose      list every exercise that passed by anything weaker than a
  *                  ≥ 0.9 verbatim run (similar, options, folded, listed, a
  *                  Matching entry), and the Interactive Link tally, for a
- *                  hand audit
+ *                  hand audit; and, on a Physics page, each sentence of a
+ *                  lettered exercise's lead-in or closing that an item of
+ *                  one of its parts does not print, to read
  *   --json         print the full result as JSON (for measurements)
  *
  * A bundle whose pinned checkout is absent (`/sources/` is gitignored) is
@@ -126,6 +131,9 @@ import {
   CHAPTER_LEVEL_CLASSES, CHECK_UNDERSTANDING_CLASS, KEYED_ONLY_BOOKS, KEYED_SECTION_CLASSES, alignmentsApart, alternativeVectors, askedMeasures, atMoment, closingMeasure, componentAsked, measuredQuantities, namesSymbol, owedMeasures, sameMeasure, exactCoordinate, letterUnits, listedReplies, listedReplyAt, prefixOf, timesAsked, ofOtherPoint, replyOfThing, vectorsOfThings, ratioStated, partAsked, repeatedQuestions, caseAsked, unitOfAsked, symbolName, partBySigns, twoMeasures, unitPrint, vectorComponent, answerText, askedChange, answerDimensions, dimensionOf, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, sharedEnding, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, firstLettered, unletteredFirstPart, unlinked,
 } from '../lib/keyed-units.mjs';
 import { ASKS_YES_NO, DISCLOSED_DEVIATIONS, JUDGED_VERBS, MATCH_FLOOR, REAGENT_ADDED, answerEquations, judgedVerdict, askedClosing, askedQuestionOf, atOtherFigures, declaredFigures, ionsNamedInWords, keyMembers, keyNumeral, lawsForReaction, questionReplies, sameNumeral, sourceMassActions, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
+
+import { structureFailures } from './source-boxes.mjs';
+import { unprintedLead } from './source-readings.mjs';
 
 export { KEYED_ONLY_BOOKS, plain, sequentialParts };
 
@@ -2051,7 +2059,7 @@ export function awaitingReview(repositoryRoot, lock, sections, prefix, reviews =
 /** The line `awaitingReview` prints for one book. */
 export const awaitingLine = ({ book, keyed, mapped }) => `  · ${book}: ${keyed} keyed Additional and Challenge Problem(s) awaiting the Chapter Review page (${mapped} of them in modules whose section page is written) — a count, not a failure`;
 
-export function checkCoverage(repositoryRoot, { contentRoot = 'content' } = {}) {
+export function checkCoverage(repositoryRoot, { contentRoot = 'content', lists = false } = {}) {
   const lock = loadSourceLock(repositoryRoot);
   const map = JSON.parse(readFileSync(path.join(repositoryRoot, 'data/openstax/source-map.json'), 'utf8'));
   // A directory, or one page by its path ("…/05-free-fall.md").
@@ -2062,6 +2070,7 @@ export function checkCoverage(repositoryRoot, { contentRoot = 'content' } = {}) 
   const skipped = {};
   const results = [];
   const failures = [];
+  const unprinted = [];
   for (const section of sections) {
     const directory = bundleSourceDirectory(repositoryRoot, lock, section.bundle);
     if (!existsSync(directory)) { skipped[section.bundle] = (skipped[section.bundle] || 0) + 1; continue; }
@@ -2074,6 +2083,12 @@ export function checkCoverage(repositoryRoot, { contentRoot = 'content' } = {}) 
     const page = checkCoveragePage(section, markdown, moduleXml);
     results.push(...page.results);
     failures.push(...page.failures);
+    // A Physics page's worked examples and titled boxes are the module's (source-boxes.mjs).
+    failures.push(...structureFailures(section, markdown, moduleXml).map((detail) => ({ page: section.localPath, detail: `${section.sourceSection} ${section.moduleId}: ${detail}` })));
+    // …and, for a reader, what its lettered items leave out of the lead-in and the closing (source-readings.mjs).
+    if (lists && bookProfileOf(section.localPath)?.subject === 'physics') {
+      unprinted.push(...unprintedLead(pageTexts(markdown).items, sourceExercises(moduleXml, { scope: pageScope(section) }).exercises, moduleXml, section, runCoverage).map((row) => ({ page: section.localPath, ...row })));
+    }
   }
   const tally = {};
   for (const row of results) tally[row.status] = (tally[row.status] || 0) + 1;
@@ -2081,7 +2096,14 @@ export function checkCoverage(repositoryRoot, { contentRoot = 'content' } = {}) 
   // tallied, and left out of both sides of "covered of total".
   const owed = results.filter((row) => row.status !== 'omitted');
   const covered = owed.filter((row) => row.status !== 'missing' && row.status !== 'unkeyed-rendered').length;
-  return { results, failures, tally, covered, total: owed.length, skipped, awaiting: awaitingReview(repositoryRoot, lock, sections.filter((section) => pageScope(section) === 'section'), prefix, map.reviews) };
+  return { results, failures, tally, covered, total: owed.length, skipped, ...(lists ? { unprinted } : {}), awaiting: awaitingReview(repositoryRoot, lock, sections.filter((section) => pageScope(section) === 'section'), prefix, map.reviews) };
+}
+
+/** The lines `--verbose` prints of the sentences a divided exercise's items leave out (`unprintedLead`), one per sentence. */
+export function unprintedLines(unprinted = []) {
+  if (!unprinted.length) return [];
+  return [`  · to read: ${unprinted.length} sentence(s) of a lettered exercise's lead-in or closing that an item of it does not print — the footer names the words a part leaves out:`,
+    ...unprinted.map((row) => `      ${row.page}:${row.items.map((item) => item.line).join(', ')} ${row.exercise} ${[...new Set(row.items.map((item) => item.part))].join(' ')}: ${JSON.stringify(row.sentence.slice(0, 220))}`)];
 }
 
 /** The per-page Interactive Link tally a footer must state: N in source, M
@@ -2131,7 +2153,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url
     process.exit(2);
   }
   const repositoryRoot = process.cwd();
-  const result = checkCoverage(repositoryRoot, { contentRoot });
+  const result = checkCoverage(repositoryRoot, { contentRoot, lists: verbose });
   // A run that matched nothing has checked nothing: it is no pass, and prints no tick.
   if (!Object.keys(result.skipped).length && !result.results.length && !result.failures.length) {
     console.error(`✖ source-exercise coverage: ${contentRoot} holds no mapped page this gate reads, so nothing was checked — give a content directory or a mapped page's path`);
@@ -2151,6 +2173,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url
       for (const entry of interactiveTally(result.results)) {
         console.log(`    · ${entry.section} Interactive Link Questions: ${entry.source} in source, ${entry.graded} graded, ${entry.prompts} prompt(s)`);
       }
+      for (const line of unprintedLines(result.unprinted)) console.log(line);
     }
     for (const [bundle, count] of Object.entries(result.skipped)) {
       console.error(`⊘ ${count} mapped section(s) skipped: bundle ${bundle} is not checked out (run npm run source:fetch -- --bundle ${bundle})`);

@@ -11,7 +11,7 @@ import { sourceGatesNotRun } from './verify-section.mjs';
  * The per-page verifier ran over all 595 files inside `npm test` without a
  * single test of its own — the only untested module on that path. These
  * pin the two contracts that matter to its callers: an author's run lints
- * (steps 1–2), verify-all's `--skip-lint` run does not, and every finding
+ * (steps 1–2) and replays (step 10), verify-all's `--skip-lint` run does not, and every finding
  * fails — there is no non-failing tier.
  */
 const verifier = fileURLToPath(new URL('./verify-section.mjs', import.meta.url));
@@ -45,7 +45,7 @@ test('an author run lints and grades; every finding fails the run', () => {
   assert.match(result.stderr, /✖ \d+ problem\(s\)\./);
 });
 
-test('--skip-lint drops steps 1–2 only, so verify-all can leave the lint pass to lint-all', () => {
+test('--skip-lint drops the lints and the replay only, so verify-all can leave the lint pass to lint-all', () => {
   writeFileSync(section, dirty);
   const result = run(['--skip-lint', section]);
   assert.equal(result.status, 1, result.stdout + result.stderr);
@@ -59,6 +59,20 @@ test('a clean page reports success in the shared banner shape', () => {
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.match(result.stdout, /✓ 1 section\(s\) verified\./);
   assert.equal(result.stderr, '');
+});
+
+test('the replay check runs on the page: an item its own stem answers fails, with its line and what to do (Physics 1, December 28, 2026)', () => {
+  const copied = '{{< fillin question="Find the value of $3 + 4$." answer="7" hint="h" >}}';
+  writeFileSync(section, page(copied));
+  const result = run([section]);
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /✗ .*note\.md: L6: accepts its own printed "3 \+ 4".* — the item can be passed by copying its own prompt: declare an answerForm/);
+  // The sound form: a whole number is asked, and the sum is not one.
+  writeFileSync(section, page(copied.replace('answer="7"', 'answer="7" answerForm="whole-number"')));
+  assert.equal(run([section]).stderr, '');
+  // verify-all's run leaves it to `verify:replay`, which reads every page.
+  writeFileSync(section, page(copied));
+  assert.doesNotMatch(run(['--skip-lint', section]).stderr, /accepts its own printed/);
 });
 
 test('a bad command line is a usage error, never a silent run', () => {

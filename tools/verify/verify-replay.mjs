@@ -436,13 +436,12 @@ export const SKIP_CLASSES = [
 ];
 export const SKIP_KEYS = SKIP_CLASSES.map(({ key }) => key);
 
-function replayFile(file) {
+/** One page's text `src`, replayed as the page at `rel` (its path from the repository's root): the counts, and each failure as `<rel>:<line> …`. */
+export function replayPage(src, rel) {
   const failures = [];
   let replayed = 0;
   let restated = 0;
   const skipped = Object.fromEntries(SKIP_KEYS.map((c) => [c, 0]));
-  const rel = relative('.', file).split('\\').join('/');
-  const src = readFileSync(file, 'utf8');
   for (const sc of shortcodes(src, 'fillin')) {
     const q = withoutOutcomeLegend(sc.params.question);
     const answer = sc.params.answer || '';
@@ -560,6 +559,8 @@ function replayFile(file) {
   }
   return { replayed, restated, failures, skipped };
 }
+
+const replayFile = (file) => replayPage(readFileSync(file, 'utf8'), relative('.', file).split('\\').join('/'));
 
 /**
  * The command line, parsed rather than positionally assumed.

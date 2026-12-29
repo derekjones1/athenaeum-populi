@@ -2,7 +2,8 @@
 
 Every run teaches rules, and a rule only added is one the next agent reads
 later and obeys less. This file says how a rule is written, where a lesson
-goes, and when and how a playbook, recipe, or brief is consolidated.
+goes, what is done at a block's end, and how a playbook, recipe, or brief is
+consolidated whole when Derek asks for it.
 
 ## How a rule is written
 
@@ -19,7 +20,12 @@ goes, and when and how a playbook, recipe, or brief is consolidated.
    where it holds only part, name the part — "(lint: a bare `f` or `i`
    subscript; any other is read)". A table a test reads row by row against
    the grader stays whole: it is the specification an author writes keys
-   against.
+   against. **In the Physics documents the tag names its check**, first and
+   in backticks, with the part after a colon: ``(lint `vector-typing-line`)``,
+   ``(gate `verify:source-keys`)``, ``(lint `italicDescriptiveSubscripts`:
+   an italic `f` only)``. The name is a function, a rule's id, an `npm run`
+   script, or a test file, and a test refuses a tag with no name and a name
+   that is nowhere in the code (`tools/build/documentation.test.mjs`).
 4. **No provenance.** No date, no "*(chapter N)*", no name of who ruled or
    who found it, no account of what the rule replaced, how it was first
    wrong, or which pages were swept for it. That is the run's narrative and
@@ -78,13 +84,54 @@ exception.
    the record; a memory holds only a standing preference of Derek's or a
    fact about the environment.
 
+## At a block's end
+
+**The documents are not consolidated whole at a block's end.** Two
+consolidations of the Physics set cost about 20 M tokens each, the second
+saved 1.4% of what a section author reads, and what both found was drift
+(`docs/history/physics.md`, "What the two consolidations cost and saved").
+Four things stand in its place. The first three hold between blocks; the
+fourth is the block's last session, after its Knowledge Check in a book that
+has them and after a chapter group in one that does not, and the history's
+"Next" names it.
+
+1. **Each reader reads what is its own.** A section, a form, or a row that
+   only one kind of page or one reader meets is read on demand, by a tool
+   that lists it for every page that has the form and a test that holds the
+   tool, the reader lists of `data/corpus-words.json`, and the briefs
+   together (`tools/source/physics-reading.mjs`,
+   `tools/source/chemistry-shapes.mjs`). A new section of a playbook is read
+   whole until that tool says who reads it. No sentence is cut or moved for
+   it.
+2. **Every check a run proposed is written before the next block starts**,
+   in the block's last session or one of its own, or is struck in history
+   with its reason. A proposal is a rule that still costs its words and
+   holds nothing.
+3. **Tests read the documents for what readers found most often**: a tag
+   that names no check (rule 3 above), and provenance (rule 4;
+   `tools/build/documentation.test.mjs`).
+4. **The drift reading.** For each document the block's runs changed, the
+   parent writes the text added since the last block's end to a file (`git
+   diff <the commit of the last block's end> -- <document>`, the commit named
+   in history), and ONE fresh agent per document reads only that text, with
+   the document open beside it and the gates' code under `tools/`. It reads
+   for: a tag that claims more than its check does; a sentence the code has
+   overtaken; an added rule that contradicts one already there, in this
+   document or another; a rule stated a second time, or in the file of a
+   reader who does not act on it (rule 6); a second instance (rule 2); a
+   ruling on one item written as a rule (rule 7); and a new section the
+   reading-list tool does not name. It edits nothing and reports each
+   finding with its line and the code or rule it read against. The parent
+   applies the findings by the rules of "How a rule is written", records one
+   line in history (the documents read, the added words, the findings and
+   what each became), and runs `npm run corpus:words -- --record` on each
+   document read.
+
 ## Consolidating a whole document
 
-**A document is consolidated at a block's end, in its own session**: after
-the block's Knowledge Check in a book that has them, after a chapter group
-in one that does not, or when Derek asks. It is never a run's close-out
-step and never done to reach a number of words; the history's "Next" names
-it, and it covers each document the block's runs changed.
+**A document is consolidated whole only when Derek asks, in its own
+session.** It is never a run's close-out step, never a block's, and never
+done to reach a number of words.
 
 **A consolidation takes only the cuts that cannot lose a rule**, in this
 order:

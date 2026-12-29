@@ -43,9 +43,13 @@
  *       recurs across unrelated sections. A fill-in is read too: its stem as
  *       printed text, and its key as a NUMBER of three digits or more that
  *       another item's stem or options print (a worked example whose answer
- *       is the next example's given datum). A plain number of two figures is
- *       NOT read: it recurs by chance and would drown the page, so it stays
- *       the reader's. On a Physics check two more keys are read: a VECTOR
+ *       is the next example's given datum). A plain number of two figures
+ *       recurs by chance, so it is read on a Physics check alone, and only as
+ *       a candidate: found in another item's stem, option, rubric, label, or
+ *       `answerDisplay`, it is printed after the rest, marked "two figures",
+ *       and counted apart. A key of one figure is NOT read, and a print of
+ *       the other sign (15 for −15) is not the key.
+ *       On a Physics check two more keys are read: a VECTOR
  *       (`\langle a,b\rangle`) where another item's stem, or one of its
  *       options, prints every nonzero component, signs aside and whatever the
  *       figures; and a FUNCTION or an expression where another item's stem
@@ -76,7 +80,11 @@
  *       of exactly one, the item is held to that leg. A Physics choice that
  *       re-asks a worked example is held to an inequality its Solution ends
  *       on, or to what the answers of the lettered parts it offers say, and is
- *       printed as "NOT compared" where neither reads it. A measured key whose
+ *       printed as "NOT compared" where neither reads it. So is a choice of
+ *       any keyed-only book whose question only shares most of its words with
+ *       a worked example of its section (`looselyAsked`), or whose Solution
+ *       gave no answer to hold the key to: such an item was passed over in
+ *       silence. A measured key whose
  *       Solution prints the arithmetic it comes from (`= \sqrt{…} = 6.91`) is
  *       worked from that side, and printed as a "read it" line where the value
  *       rounds twice across a boundary, or stands at a tie, and `accept` lacks
@@ -90,7 +98,7 @@ import path from 'node:path';
 import { parseCliArgs } from '../lib/cli.mjs';
 import { bookKeyOf, parseFrontmatter, shortcodes } from '../lib/content.mjs';
 import { subjectOf } from '../lib/books.mjs';
-import { KEYED_ONLY_BOOKS, alignmentsApart, isMeasuredModule, measuredQuantities, moduleAliases, namesSymbol, printedNumerals, sequentialParts, solutionStart, unitFor, unlinked, vectorComponent, workedExampleUnits, workedExamples } from '../lib/keyed-units.mjs';
+import { KEYED_ONLY_BOOKS, alignmentsApart, isMeasuredModule, measuredQuantities, moduleAliases, namesSymbol, plain, printedNumerals, sequentialParts, solutionStart, unitFor, unlinked, vectorComponent, workedExampleUnits, workedExamples } from '../lib/keyed-units.mjs';
 import { bundleSourceDirectory, descendants, elementChildren, firstElement, loadSourceLock, localName, parseXml, textContent } from '../lib/openstax-source.mjs';
 import { ELEMENT_DATA_BOOKS, askedConfigurations, judgeKeyedUnit, judgeMeasuredFillin, keyMembers, keyNumeral, pageItems, rateChain, sameNumeral, sourceMassActions } from '../verify/verify-source-keys.mjs';
 import { loadElements } from '../lib/elements.mjs';
@@ -227,7 +235,7 @@ export function provenanceResults(exercises, provenance, entries = {}) {
 /* ---- leaks ----------------------------------------------------------------- */
 
 /** A stem's numbers as `printedNumerals` reads them: TeX's `\times10^{n}` and `{,}` grouping written as print. */
-const numeralText = (text) => String(text ?? '').replace(/\\times\s*/g, ' × ').replace(/\{,\}/g, '').replace(/\$/g, ' ').replace(/10\^(-?\d)/g, '10^{$1}');
+export const numeralText = (text) => String(text ?? '').replace(/\\times\s*/g, ' × ').replace(/\{,\}/g, '').replace(/\$/g, ' ').replace(/10\^(-?\d)/g, '10^{$1}');
 
 const COUNT_KEY = /^(?:\d[\d ,.]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|hundred)$/;
 
@@ -260,7 +268,7 @@ const isExpression = (bare) => bare.length >= 2 && !/^-?\\?[a-zA-Z]+(?:_\w+)?$/.
  * print: `{ written, pieces }`, each piece a `numeral` or an `expression`, all
  * of which one print must hold; null for a plain number or a lone symbol.
  */
-function shapedKey(answer) {
+export function shapedKey(answer) {
   const listed = keyMembers(answer);
   if (listed?.kind === 'vector') {
     const pieces = listed.members.map((member) => ({ numeral: keyNumeral(member), expression: bareTex(member) }))
@@ -275,7 +283,7 @@ function shapedKey(answer) {
 const shapedRuns = (item, vector) => [['stem', item.raw.stem], ...(vector ? String(item.raw.option).split('\n').map((line) => ['option', line]) : [])];
 
 /** Whether one run of print holds every piece of a shaped key, a number by its value with its sign aside. */
-function printsShaped(text, { pieces }) {
+export function printsShaped(text, { pieces }) {
   const numerals = printedNumerals(numeralText(text));
   const formulas = printedFormulas(text);
   return pieces.every(({ numeral, expression }) => (numeral
@@ -295,7 +303,7 @@ const symbolsOf = (tex) => new Set([...String(tex ?? '').replace(/_\s*\\(?:text|
  * and no match by characters says so (the block 2 probe, December 27, 2026).
  * Each side of each formula that holds the key's letters and no others is graded.
  */
-function printsEqual(text, answer, file) {
+export function printsEqual(text, answer, file) {
   const own = symbolsOf(answer);
   if (!own.size) return false;
   return [...String(text ?? '').matchAll(/\$\$?([^$]+)\$\$?/g)]
@@ -320,7 +328,9 @@ export function checkItems(markdown) {
       // same VALUE, however it is written. Three digits or more — a count
       // or a two-figure datum recurs across a page by chance.
       const number = kind === 'fillin' ? keyNumeral(p.answer) : null;
-      // (A two-figure key in powers of ten, 7.2's 1.7 × 10¹⁵ kg, recurs by no chance: read on Physics, `findLeaks`.)
+      // (A two-figure key in powers of ten, 7.2's 1.7 × 10¹⁵ kg, recurs by no
+      // chance, and a plain one is a candidate marked as such: both are read
+      // on Physics alone, `findLeaks`.)
       const power = number !== null && /\\times\s*10\s*\^/.test(p.answer);
       // Where each printed run sits, so a reader can weigh the hit: a stem
       // that states the tested fact is the leak; an option or a revealed
@@ -340,10 +350,12 @@ export function checkItems(markdown) {
         // item on the page; it is never the leak this report is for.
         keys: keys.map((key) => normalizeText(key ?? '')).filter((key) => key.length >= 3 && !COUNT_KEY.test(key)),
         shaped: kind === 'fillin' ? shapedKey(p.answer) : null,
-        number: number && (power || String(number.mantissa).length >= 3) ? { numeral: number, written: String(p.answer), short: String(number.mantissa).length < 3 } : null,
+        number: number && (power || String(number.mantissa).length >= 2) ? { numeral: number, written: String(p.answer), short: String(number.mantissa).length < 3, pair: !power && String(number.mantissa).length === 2 } : null,
         numerals: Object.fromEntries(Object.entries(printed).map(([part, text]) => [part, printedNumerals(numeralText(text))])),
         printed: Object.fromEntries(Object.entries(printed).map(([part, text]) => [part, ` ${normalizeText(text)} `])),
         raw: printed,
+        // What the item shows once it is answered: a two-figure key alone is looked for in it.
+        display: printedNumerals(numeralText(p.answerDisplay)),
         equationParams: equationField && p.accept ? p : null,
       });
     }
@@ -351,7 +363,7 @@ export function checkItems(markdown) {
   return items.sort((a, b) => a.index - b.index);
 }
 
-/** `file` is the page's path: a vector and an expression are read on a Physics check alone. */
+/** `file` is the page's path: a vector, an expression, and a two-figure number (`pair`, listed last) are read on a Physics check alone. */
 export function findLeaks(markdown, { file = '' } = {}) {
   const items = checkItems(markdown);
   const physics = subjectOf(file) === 'physics';
@@ -367,9 +379,9 @@ export function findLeaks(markdown, { file = '' } = {}) {
     if (owner.number && (physics || !owner.number.short)) {
       for (const other of items) {
         if (other === owner) continue;
-        for (const [part, numerals] of Object.entries(other.numerals)) {
+        for (const [part, numerals] of [...Object.entries(other.numerals), ...(owner.number.pair ? [['display', other.display]] : [])]) {
           const same = numerals.find((numeral) => sameNumeral(numeral, owner.number.numeral));
-          if (same) leaks.push({ key: owner.number.written, keyLine: owner.line, printedLine: other.line, part, as: same.printed, distance: Math.abs(other.index - owner.index) });
+          if (same) leaks.push({ key: owner.number.written, keyLine: owner.line, printedLine: other.line, part, as: same.printed, distance: Math.abs(other.index - owner.index), ...(owner.number.pair ? { pair: true } : {}) });
         }
       }
     }
@@ -396,7 +408,7 @@ export function findLeaks(markdown, { file = '' } = {}) {
       }
     }
   }
-  return leaks.sort((a, b) => a.distance - b.distance);
+  return leaks.sort((a, b) => Boolean(a.pair) - Boolean(b.pair) || a.distance - b.distance);
 }
 
 /** A multiple choice's options as a set: their print without its dress (case, spaces, braces, and Markdown aside, every sign kept). */
@@ -1217,6 +1229,32 @@ function heldChoice(item, own, units, { titles, sectionPage, file }) {
   return onPage ? { status: 'confirmed' } : { status: 'confirmed', named: `NOT held to the section page: a choice that ${keys}` };
 }
 
+/** The words that tell one question from another: of four letters or more, and numbers of two figures or more, question words aside. */
+const tellingWords = (text) => new Set((plain(text).toLowerCase().match(/(?<![\p{L}\d.])(?:\p{L}{4,}|\d[\d.]*\d)(?![\p{L}\d])/gu) ?? [])
+  .filter((word) => !/^(?:which|what|this|that|these|those|with|from|have|does|will|when|where|following|each)$/.test(word)));
+
+/**
+ * The worked example whose question a choice shares most of its words with,
+ * where `unitFor`, which asks for the question as printed, finds none:
+ * `{ unit, shared, of }`, or null. Seven words in ten, and five at least: on the
+ * committed checks (December 28, 2026) that is the one such choice, 1.4's
+ * dimensions, and no recall item (the nearest share five of eight). Of the
+ * parts of a lettered example, whose lead-in is one, the part whose own text
+ * the question prints is taken; `several` where it prints none's.
+ */
+export function looselyAsked(question, units) {
+  const words = tellingWords(unlinked(question));
+  const ink = inkOf(question);
+  const printsPart = (unit) => inkOf(unit.partText).length > 1 && ink.includes(inkOf(unit.partText));
+  let best = null;
+  for (const unit of units) {
+    const theirs = tellingWords(`${unit.lead ?? ''} ${unit.stem} ${unit.partText ?? ''}`);
+    const shared = [...words].filter((word) => theirs.has(word)).length;
+    if (shared > (best?.shared ?? 0) || (best && shared === best.shared && printsPart(unit) && !printsPart(best.unit))) best = { unit, shared, of: words.size, several: Boolean(unit.partText) && !printsPart(unit) };
+  }
+  return best && best.shared >= 5 && best.shared >= 0.7 * best.of ? best : null;
+}
+
 /**
  * `sources` for one page. `moduleOf(section)` returns the module's CNXML for
  * a section number, or null.
@@ -1261,7 +1299,11 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = nul
     // any other multiple choice is a written item, a reader's to check.
     if (item.type === 'multiplechoice') {
       const own = source ? unitFor(unlinked(item.question), source.units, item) : null;
-      if (!own && !(source && partsOffered(item, source.units))) continue;
+      if (!own && !(source && partsOffered(item, source.units))) {
+        const like = source ? looselyAsked(item.question, source.units) : null;
+        if (like) named.push({ line: item.line, detail: `NOT compared: a choice that keys ${JSON.stringify(item.answer.slice(0, 80))} and whose question prints ${like.shared} of its ${like.of} telling words from worked example ${like.several ? `${like.unit.group}, none of its lettered parts' text` : like.unit.id}, but not the example's question; ${like.several ? 'read it against the part it asks' : `if it re-asks that example, the Solution answers ${JSON.stringify(like.unit.answer.slice(-140))}`}` });
+        continue;
+      }
       const verdict = own ? judgeKeyedUnit(item, source.units.map((unit) => (unit === own ? heldUnit(unit, item) : unit)), { aliases: source.aliases, elements, file }) : null;
       // A Solution whose prose names several of the options as it reasons
       // gives no one choice to hold the key to: the item is left to readers.
@@ -1273,6 +1315,7 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = nul
         if (held?.failure) failures.push({ line: item.line, detail: `${what} ${held.failure}` });
         if (held?.named) named.push({ line: item.line, detail: held.named });
         if (held?.status === 'confirmed') confirmed += 1;
+        if (!held) named.push({ line: item.line, detail: `NOT compared: a choice that re-asks worked example ${own.id} keys ${JSON.stringify(item.answer.slice(0, 80))}; the Solution answers ${JSON.stringify(own.answer.slice(-140))}` });
       }
       continue;
     }
@@ -1474,14 +1517,15 @@ function main() {
   }
   if (command === 'leaks') {
     const leaks = findLeaks(readFileSync(positional[0], 'utf8'), { file: positional[0] });
-    for (const leak of leaks) console.log(`  key "${leak.key}" (line ${leak.keyLine}) printed as "${leak.as}" in the ${leak.part} at line ${leak.printedLine}`);
+    for (const leak of leaks) console.log(`  key "${leak.key}" (line ${leak.keyLine}) printed as "${leak.as}" in the ${leak.part} at line ${leak.printedLine}${leak.pair ? ' (two figures)' : ''}`);
     const sets = sharedOptionSets(readFileSync(positional[0], 'utf8'), bookPages(positional[0]));
     for (const { line, asked } of sets) {
       const [first] = asked;
       const places = [...Map.groupBy(asked, (item) => item.file)].map(([file, items]) => `${file}:${items.map((item) => item.line).join(',')}`);
       console.log(`  options at line ${line} are ${first.same ? 'the whole set' : `${first.shared} of the ${first.of}`} of ${asked.length} multiple choice item(s) the book already asks: ${places.join('; ')}`);
     }
-    console.log(`${leaks.length} candidate leak(s) — read each; this is not a verdict`);
+    const pairs = leaks.filter((leak) => leak.pair).length;
+    console.log(`${leaks.length} candidate leak(s) — read each; this is not a verdict${pairs ? ` (${pairs} of them a two-figure key, which another item can print by chance)` : ''}`);
     if (sets.length) console.log(`${sets.length} item(s) with the option set of a section or Chapter Review item — read each beside the page's`);
   }
   if (command === 'examples') {

@@ -40,7 +40,7 @@ The work-energy theorem relates how work can be transformed into kinetic energy.
 
 **Example.** *Pull-Up Power.* An 80-kg army trainee does pull-ups on a horizontal bar (shown in the figure below). It takes the trainee 0.8 seconds to raise the body from a lower position to where the chin is above the bar. How much power do the trainee’s muscles supply moving his body from the lower position to where the chin is above the bar? (*Hint:* Make reasonable estimates for any quantities needed.)
 
-{{< mediafigure src="physics-1/CNX_UPhysics_07_04_Pullup" kind="diagram" eager="true" alt="A man doing a pull-up, drawn twice from behind on one horizontal bar. At the left he hangs from the bar with his arms stretched up and his head below it. At the right his arms are bent and his head is above the bar. A short horizontal line is drawn from about the same height on his torso in each position, and the vertical distance between the two lines is labeled Δy. From each line a red arrow points straight down, labeled m times vector g; the two arrows are equally long." >}}
+{{< mediafigure src="physics-1/CNX_UPhysics_07_04_Pullup" kind="diagram" eager="true" alt="A man doing a pull-up, drawn twice from behind on one horizontal bar. At the left the man hangs from the bar with arms stretched up and the head below it. At the right the arms are bent and the head is above the bar. A short horizontal line is drawn from about the same height on the torso in each position, and the vertical distance between the two lines is labeled Δy. From each line a red arrow points straight down, labeled m times vector g; the two arrows are equally long." >}}
 What is the power expended in doing ten pull-ups in ten seconds?
 {{< /mediafigure >}}
 

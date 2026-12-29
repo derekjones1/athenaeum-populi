@@ -16,10 +16,11 @@
  * rule.
  *
  * So no number here is a limit. This tool counts, and prints each count
- * beside the words the document had when it was last consolidated; a
- * consolidation is its own session at a block's end
- * (docs/briefs/consolidate.md, "Consolidating a whole document") and takes
- * only the cuts that cannot lose a rule.
+ * beside the words the document had when it was last recorded. Since
+ * December 28, 2026 a block ends with a reading of the added text for drift
+ * and not with a consolidation (docs/briefs/consolidate.md, "At a block's
+ * end"); a whole document is consolidated only when Derek asks
+ * ("Consolidating a whole document"), by the cuts that cannot lose a rule.
  *
  * Two tables, both from `data/corpus-words.json`:
  *
@@ -277,7 +278,7 @@ function main() {
     process.exit(1);
   }
   if (!cli.bool('json')) {
-    console.log('\ncorpus:words — every document is counted and every reader\'s list resolves. No count is a limit: a document is consolidated at a block\'s end (docs/briefs/consolidate.md).');
+    console.log('\ncorpus:words — every document is counted and every reader\'s list resolves. No count is a limit: at a block\'s end the added text is read for drift (docs/briefs/consolidate.md).');
   }
 }
 

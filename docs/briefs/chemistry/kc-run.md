@@ -158,10 +158,10 @@ All of this is before the blind solve.
    for the run.
 5. **Commit** the run's own files at a green close-out, the check and the
    weight changes together.
-6. **The next session is the block's consolidation**
-   (`docs/briefs/consolidate.md`, "Consolidating a whole document"), of
-   each document the block's runs changed: name it under the history
-   entry's "Next", before the next chapter.
+6. **The next session is the block's end**
+   (`docs/briefs/consolidate.md`, "At a block's end"), for each document
+   the block's runs changed: name it under the history entry's "Next",
+   before the next chapter.
 
 ## 5. What the runs measured
 
