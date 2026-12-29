@@ -55,9 +55,10 @@ compare, and you say in the report that you did.
    negative values of the variable and one that differs only past a point
    (`+\left|x-7\right|-(7-x)`; with the kink at 1 or 2 where the key grows
    fast — a high power, an exponential — or is real only near zero: past 7
-   such a key has outgrown the tolerance and the case says nothing). Report
-   any case with two verdicts, any right answer refused, any wrong answer
-   taken.
+   such a key has outgrown the tolerance and the case says nothing). An
+   `accept` list for a both-branch key is probed with the writings a learner
+   solves to, not only the ones the author thought of. Report any case with
+   two verdicts, any right answer refused, any wrong answer taken.
 4. **Source rule.** Every item is a keyed review exercise (or the
    substitution `kc-prompts/author.md` rule 3 allows, which the run facts
    name; verify its point lies on the curve, the printed answer it rests

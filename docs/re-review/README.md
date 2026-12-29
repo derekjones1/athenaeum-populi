@@ -7,7 +7,7 @@ was authored). Any later change to a finished
 page — a reported defect, a grader or engine change that re-opens keys, a
 figure or hint sweep — follows this document: the standard says what the
 page must satisfy afterwards, and the loop says who reads what. One request
-per chapter (or chapter group); a request too big for the budget is split
+per chapter (or chapter group); a request too big for one session is split
 by section and the next request resumes where the last stopped. Record the
 run under the subject's history file, not in a tracker.
 
@@ -59,7 +59,7 @@ its border rules: `AGENTS.md` "Which model runs which agent".
 
 | Agent | Reads |
 |---|---|
-| Math fixer | `brief-math.md` (parent extracts the module images first, as its header says) |
+| Math fixer | `brief-math.md` (parent extracts the module images first, step 0) |
 | Math figure checker | `brief-figure-check-math.md`, after the page's fixer |
 | Math knowledge-check fixer | `brief-math.md` + `brief-knowledge-check-math.md` |
 | Math blind solver (fresh Fable) | `solve-math.md` |
@@ -69,25 +69,82 @@ its border rules: `AGENTS.md` "Which model runs which agent".
 | Life-sciences fixer | `brief-life-sciences.md` |
 | Life-sciences knowledge-check fixer | `brief-life-sciences.md` + `brief-knowledge-check.md` |
 | Life-sciences blind solver (fresh Fable) | `docs/briefs/anatomy-physiology/solve.md` |
-| Footer rewording (a footer that prints a text item's answer) | `brief-footer-keys.md`, with `tools/lint/footer-text-key-report.mjs` for each item's place |
-| Footer second reader, after the rewording agent | `brief-footer-keys-reader.md` |
+| Anyone who words a footer clause | `brief-footer-keys.md` |
+| Footer reader: the footers of a block read whole before its Knowledge Check (`docs/briefs/physics/run.md` §5, step 11), or footers another agent has reworded | `brief-footer-keys-reader.md` |
 | Chemistry fixer | `docs/briefs/chemistry/author.md` and `checker.md` for the rules, with a task brief the parent writes (a fix pass has no standing fixer brief; the model is `docs/history/chemistry.md`, "Seven decisions and a consistency pass (November 14, 2026)") |
 | Chemistry consistency reader (read-only, Opus) | `docs/briefs/chemistry/pass-reader.md` |
 | Chemistry blind solver (fresh Fable) | `docs/briefs/chemistry/solve.md` |
 | Physics fixer | `docs/briefs/physics/author.md` and `checker.md` for the rules, with a task brief the parent writes, as for Chemistry |
 | Physics blind solver (fresh Fable) | `docs/briefs/physics/solve.md` |
 
-Every brief forbids every git command, read-only ones included (one shared
-worktree), and has its agent append its report as it goes. The figure
-checker's brief and both knowledge-check briefs end in "Parent duties",
-which the parent reads before it launches their agents.
+Every brief but `brief-footer-keys.md`, which is rules only, forbids every
+git command, read-only ones included (one shared worktree), and has its
+agent append its report as it goes.
 
-## The loop, per request
+### For the parent: running the Chemistry consistency pass
+
+1. **Snapshot HEAD** so the readers are not reading pages in flight:
+   `git archive HEAD content/physical-sciences docs AGENTS.md CLAUDE.md package.json | tar -x -C $SP/headtree`,
+   then copy the git-ignored `docs/openstax-errata.md` in beside the docs.
+2. **One scope file per reader** (`scope-<name>.md`, twenty lines), and a
+   three-line launch prompt naming the brief
+   (`docs/briefs/chemistry/pass-reader.md`) and the scope. Readers are
+   Author-kind agents, read-only, with no git command.
+   - *one per chapter*: its pages, every lens, and the one thing that
+     chapter is most likely to have wrong (the pilot never swept; a chapter
+     authored in three runs has seams; a chapter recomputed from the
+     periodic table retraces every example from its PRINTED numbers);
+   - *across the book*: the same thing compared across chapters, mostly by
+     script — closing sentences, `answerForm` tokens by kind of ask, hints
+     shared by a family, cross-reference titles, one datum printed two
+     ways, Key terms defined twice, Source-note and footer wordings, the
+     cover and landings against the pages;
+   - *the kit*: documents against each other and against the code — a rule
+     stated two ways, a command or count the code contradicts, a "(lint)"
+     nothing holds, a retired mechanism still described, the history's
+     open items against the playbook's "What is still open".
+3. **Triage against the reports, not the hand-backs.** A finding that is a
+   plain defect against a rule already written (a stale footer clause, a
+   token the rule gives otherwise, a note the playbook requires) is fixed;
+   a finding that is a choice (a new grader message, a hint family
+   rewritten, a corrected appendix cell) is put to Derek with a
+   recommendation. Verify each against the page before acting: the
+   arithmetic by a run, a "ruled" claim against the errata log.
+4. A stem edit re-solves, a hint or token edit carries ("The loop, for a
+   chapter or a whole book", step 5, below); the parent takes the ledger
+   snapshot BEFORE the first edit of the session.
+
+## One page or one defect
+
+For a correction to named items, figures, or sentences of a few pages. The
+parent edits; no page is re-read whole. Steps are those of "The loop, for a
+chapter or a whole book".
+
+1. `npm test` green, HEAD noted, the ledger snapshot taken (step 1). On a
+   Calculus page, whether it is derived (step 0).
+2. Read the book's rule for the thing you change, the item and its
+   neighbours, and the raw CNXML. Correct it in place.
+3. A changed key, stem, option, or figure gets one fresh Author-kind second
+   reader, who is given the page and the source and not your reasoning. A
+   changed hint, accept list, or footer clause you read again yourself,
+   against the items above and below it.
+4. The ledger (step 5): carry, then a blind solve of the resolve list only.
+   An empty resolve list needs no solver.
+5. If the source was wrong: the erratum, the footer clause, and the
+   `DISCLOSED_DEVIATIONS` entry (step 4), written by the parent.
+6. The gates (step 6), a line in `docs/history/<subject>.md`, and the commit
+   (step 7).
+
+## The loop, for a chapter or a whole book
 
 0. **Prepare.** `npm test` green on the clean tree; note HEAD and the last
-   erratum number in `$SP/PARENT-NOTES.md`. Math: extract each module's
-   source images to `$SP/media/<mid>/` as the brief's header says (in
-   parallel, NUL-separated, paths quoted; gate the fixers on the log).
+   erratum number in `$SP/parent-only/PARENT-NOTES.md`. Math: extract each
+   module's source images to `$SP/media/<mid>/` (the checkout is sparse and
+   fixers run no git): for every `media/` path the module's CNXML references,
+   `git -C sources/openstax/<checkout> show <commit>:media/<file>`, driven
+   by `xargs -P 8 -0` over a NUL-separated list with every path quoted
+   (names carry spaces), output and errors to `$SP/extract.log`; fixers
+   launch only after the log shows every module done.
    **Probe the grader** on the chapter's typical key shapes before writing
    prompts — the key against itself, the retyped prompt, the unreduced or
    half-worked line — so a gap is known before ten fixers each find it.
@@ -128,19 +185,35 @@ which the parent reads before it launches their agents.
      `SendMessage` to its raw id ("resume; re-read your regions before
      editing"); respawn only on "No transcript found". A new session cannot
      resume the old session's ids: relaunch with "a prior run died; treat
-     the page as it stands", pointing at PARENT-NOTES and the appended
-     reports.
+     the page as it stands", point the agent at its predecessor's appended
+     report, and copy into its prompt whatever it needs from the parent's
+     notes: no agent opens `$SP/parent-only/`.
    - **Math, the grader.** Math rows run **one standing grader agent** for
      the whole run: it alone edits `assets/js/lib/math/check-answer.mjs`,
      takes the parent's probes and every fixer's relayed gap, and the parent
      broadcasts each closure to the live fixers (who then strip the pins and
      conversions the gap had forced).
    - **Math, the figures.** Math rows then launch an Opus figure checker per
-     15–25 figures as the pages' fixers finish (checkers edit only spec and
-     `aria` lines, so the parent reads item diffs meanwhile); a fixer
-     resumed after its checker is told which lines the checker touched.
-3. **Parent read.** Open every key, claim, and figure change against the
-   CNXML or the image before accepting it; reverse what does not hold.
+     15–25 figures (a page with 22 figures is one checker) as the pages'
+     fixers finish (checkers edit only spec and `aria` lines, so the parent
+     reads item diffs meanwhile); a fixer resumed after its checker is told
+     which lines the checker touched, so its Edit does not restore the old
+     spec.
+   - **A Knowledge Check.** Split a large check by `## Chapter` blocks, one
+     fixer per block (math: split each check, one fixer per one or two
+     chapters, about 25–35 items). A leak whose fix lies in another fixer's
+     chapters is relayed by the parent (SendMessage) to the fixer that owns
+     them. Replacement items get one fresh Opus **second checker** over the
+     whole set (the fixers' reports list them) before the blind solve. It
+     looks for accept gaps and for a stem that prints a neighbour's key
+     ("uniporters, symporters, and antiporters" in the stem above an MC
+     keyed "antiporter"). Life sciences: the blind solver reads a check
+     item's source from its section page (the masked check carries no
+     prose), never the live check page. Math: the blind solver reads masked
+     check pages; a check item needs no prose.
+3. **Parent read.** Open every key, claim, and figure change a fixer
+   reports against the CNXML or the image before accepting it; reverse what
+   does not hold.
    Read every changed `question=` line and replaced option in the diff —
    the gates do not read prose, and fixers have shipped garbled stems and
    stems that print a neighbour's key above or below — and give the
@@ -148,7 +221,11 @@ which the parent reads before it launches their agents.
    ("the second figure") is not in its item's hash: after a reorder or a
    prose or figure edit, re-read the page's positional hints. Verify a
    relayed finding ("the label is wrong") against the image before passing
-   it on; some are wrong.
+   it on; some are wrong. Of a figure checker's geometry changes, spot-check
+   some image-first (the s–t points moved from 55 to 54; the step graph; a
+   refit cubic) before accepting them, as for a fixer's key change. Apply the
+   "needs parent" prose: footer `Changes:` clauses for a figure now drawn
+   from the text, erratum amendments, a stale sampling sentence.
 4. **Errata.** One Opus errata compiler-verifier per run: it reads every
    fixer and checker report, drafts each confirmed source defect in the
    format of the latest entries, and verifies each against the CNXML and
@@ -215,16 +292,3 @@ which the parent reads before it launches their agents.
    ruling in its "Rulings on item shapes" — for Chemistry, in the verdict
    tables, the "Exercises" table, and "Shape rows" of `docs/subjects/chemistry.md`. Each
    is written and placed as `docs/briefs/consolidate.md` says.
-
-## Budget (Opus tokens unless noted, measured on the campaign)
-
-| Agent | Per unit |
-|---|---|
-| Math fixer | 130–300k a section (Precalculus 175–414k); about 25 fixes a section |
-| Life-sciences fixer | 60–80k a section |
-| Math figure checker | 110–230k per 15–25 figures |
-| Standing grader agent | 150–600k a run |
-| Errata compiler-verifier | 95–180k a run |
-| Knowledge-check fixer | 120–290k per chapter block; second checker 140–180k |
-| Blind solve (Fable) | 1–1.7k an item; 50–150k a batch of rows |
-| A two-chapter math row, all in | 2–6M |

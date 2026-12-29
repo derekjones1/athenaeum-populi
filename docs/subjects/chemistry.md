@@ -129,9 +129,8 @@ differences:
      `[Section 5.1 Energy Basics](/physical-sciences/chemistry/05-thermochemistry/01-energy-basics/)`,
      in the body, in an example, in a Source note, and in an exercise stem
      alike, with what is meant there named in words beside it ("the table of
-     specific heats of common substances in [Section 5.1 Energy Basics](…)").
-     A section whose page is not written yet is named the same way in plain
-     text, and the run that writes that page links it (lint
+     specific heats of common substances in [Section 5.1 Energy Basics](…)")
+     (lint
      `section-reference-unlinked`: a plain "Section N.M" in a body, a Source
      note, a caption, or a stem, where that section's page is on disk; the
      footer's changes-list and a hint are not read). The footer says "each
@@ -443,7 +442,10 @@ finished page; an author still lists only the first two kinds.
   nail") restates that part's GIVEN data inline, in its own sentence, never
   its answer: "If a cube with an edge length of 0.843 cm is copper and has a
   mass of 5.34 g, …". No parenthetical sentence and no pointer back: a stem
-  that prints the answer of the item above has answered it. "The value you
+  that prints the answer of the item above has answered it (lint
+  `stem-prints-sibling-key`: an earlier part's keyed name or formula of four
+  or more characters, but not a choice's key where the stem prints another of
+  its options; any other key is read). "The value you
   measured in the previous item" is only for data the learner measured in a
   simulation. A part that only refers back, with no datum to carry ("This
   lumber can be used as vertical studs…"), keeps the source's words
@@ -764,14 +766,9 @@ finished page; an author still lists only the first two kinds.
     proves nothing: every mass-dependent number on the page is recomputed
     by someone who has not read the author's notes (`checker.md`,
     `solve.md`).
-  - **An allowance is widened for rounding at each step only where the
-    page's own worked method lands there**: a learner who rounds as this
-    page's examples do and ends one unit off is right, so the item takes
-    `last-digit:1` (`2` where that path ends two off, a fifth power say) —
-    unless that would grade as right a number the stem prints, the answer of
-    a wrong method, or a neighbouring value. Any other response that rounds
-    each step and lands a unit away is graded by the same `last-digit` as any
-    other — `0` when every number is in the stem. **A step-rounder is told,
+  - **No allowance is widened for rounding at each step**: a response that
+    rounds each step and lands a unit away is graded by the item's own
+    `last-digit`. **A step-rounder is told,
     not accepted** (grader): no key or token
     changes for it, and no hint needs a sentence about rounding.
   - **A key the source's own rounded stem misses is a corrected key.**
@@ -1341,7 +1338,8 @@ digits, never states the shape of the result. The line is drawn by pairs:
   the item, and the decisions entry, the `DISCLOSED_DEVIATIONS` line, and
   the erratum follow (core §0 rule 4).
 - **A source key with more figures than the book's own rules give** is the
-  same defect. 1.6's Check Your Learning keys 80.92 °C as 177.66 °F; the
+  same defect. Its figure count is the data's from the first draft, never
+  the source's. 1.6's Check Your Learning keys 80.92 °C as 177.66 °F; the
   rules of 1.5 give 177.7, and every sibling temperature key in the module
   follows them. Check the siblings before ruling: one outlier among keys
   that follow the rule is a defect, a module that rounds the same way
@@ -1442,8 +1440,8 @@ digits, never states the shape of the result. The line is drawn by pairs:
   - An appendix's own Source note or footer that prints the key counts, and
     the appendix reference is then left unlinked with a footer clause (16.4's
     printed 35(b)).
-  - Where the item's own page itself prints the key and discloses it, the link
-    "The section page, in order", 9, requires stands and the footer names the linked
+  - A link to a section that "The section page, in order", 9, requires
+    stands, and the footer names the linked
     section as printing the key (18.2's lithium chloride anode item and
     Section 17.7) (lint `stem-link-prints-key`: a number with its unit, a
     name, a formula, or an equation key against the linked page or the section
@@ -1500,6 +1498,21 @@ digits, never states the shape of the result. The line is drawn by pairs:
   description transcribes the figure as printed (6.5's electron-affinity
   and ionization-energy figures; a data table printed as an image is one too,
   6.4's configuration table).
+- **A section page's table keeps every source row and every number in
+  it**: a number the page changes on purpose, a corrected defect or a mass
+  taken from this book's periodic table, is listed in the tool's
+  `SECTION_TABLE_NOTES` with its erratum or reason and has a Source note
+  directly under its table, after the table's own footnote lines only
+  (gate: `verify:source-tables`).
+- A label on a table's cell, and a value printed for another reaction or
+  electrode, are read as "Appendices" says.
+- **Every reaction the body displays balances**, atoms and charge, with a
+  Source note where the source's print does not; a step of the
+  half-reaction method before its charge step balances what its step
+  names, and the last row of each sequence and the summed equation balance
+  whole (lint `body-equation-balances`: not a chemical equation split into
+  two math spans, one printed across several `\ce{…}` groups, or one with a
+  species it cannot read, which are balanced by hand).
 
 ### The footer
 
@@ -2445,7 +2458,8 @@ words need none.
 `fillin` with `answerForm="whole-number charge"`, keyed as a signed number
 (`4`, `-3`), `answerDisplay` as the book prints a charge (`$4+$`, `$3-$`),
 the stem closing word for word "Enter the charge with its number first and
-then its sign, as 1+ or 1−." (lint)
+then its sign, as 1+ or 1−.", or another pair, one positive and one negative,
+where 1+ or 1− is a key of the page (lint)
 
 - The token and the closing each require the other, and the sign-first
   closing ("…as a signed number, the sign first, …") is refused under it
@@ -3945,6 +3959,11 @@ by its element, say how each is bonded — "single-bonded", "double-bonded",
 "triple-bonded to" — and count the lone pairs each atom HAS ("the oxygen
 atom has two lone pairs"), central atom first.**
 
+**Every Lewis structure's electrons are counted** against the species'
+valence electrons. A drawing that falls short ships as the source's
+image with an alt that says what is drawn and "as
+the source draws it", and a Source note above the structures naming it.
+
 A drawing answer is never converted to a multiple choice: the source keys
 one structure and prints no wrong ones to offer.
 
@@ -4022,23 +4041,6 @@ else except what a rule below adds.
 - **Every equation in a data table is balanced by a run**, atoms and
   charge, before the page ships: a source cell that does not balance is a
   source defect.
-- **A section page's table keeps every source row and every number in
-  it**: a number the page changes on purpose, a corrected defect or a mass
-  taken from this book's periodic table, is listed in the tool's
-  `SECTION_TABLE_NOTES` with its erratum or reason and has a Source note
-  directly under its table, after the table's own footnote lines only
-  (gate: `verify:source-tables`).
-- **Every reaction the body displays balances**, atoms and charge, with a
-  Source note where the source's print does not; a step of the
-  half-reaction method before its charge step balances what its step
-  names, and the last row of each sequence and the summed equation balance
-  whole (lint `body-equation-balances`: not a chemical equation split into
-  two math spans, one printed across several `\ce{…}` groups, or one with a
-  species it cannot read, which are balanced by hand).
-- **Every Lewis structure's electrons are counted** against the species'
-  valence electrons. A drawing that falls short ships as the source's
-  image with an alt that says what is drawn and "as
-  the source draws it", and a Source note above the structures naming it.
 - **A corrected cell** is printed corrected, with a Source note directly
   under the table that names every correction (a reference table has no
   key to protect), a `TABLE_NOTES` deviation, a decisions entry, and the
@@ -4129,9 +4131,7 @@ does not answer is a row of the register.
 - No gate reads a number that one section item's stem prints against another
   fill-in's key: 5.3's Exercise 29 and a Check Your Learning each print part
   of the other's key (the 66.4 kJ of N₂ + 2O₂ ⟶ 2NO₂); the run facts rule
-  where the two items sit. Nor does one read a name or formula keyed in an
-  earlier part against a later part's stem (`stem-prints-sibling-key` is
-  written and is off for this book: 15.1's reagent exercise).
+  where the two items sit.
 - A number field answers a flipped exponent sign or a metric-prefix slip
   (nm typed for m) with a bare "incorrect".
 - An uncaptioned inline diagram cannot be set at text scale (the manifest's
@@ -4173,3 +4173,23 @@ does not answer is a row of the register.
 - No lint reads an added question that presumes a yes/no choice's answer
   (19.3 printed 45's "Which isomers does it have?"): a page cannot tell an
   added sentence from the source's without the CNXML.
+- **What `kc sources` does not hold on a Knowledge Check**:
+  - the gate confirms any number a
+    Solution prints, an intermediate included (11.3's Henry's-law constant
+    under the solubility stem), so the final value is the checker's to hold;
+    and it cannot split a question whose letters sit inside one sentence
+    ("What are the (a) mole fraction and (b) molality of …", 11.4), so that
+    example's part (a) is refused — the author took another example;
+  - 15.1's "effect on" choice is not
+    judged (the Solution names its ions in words); an intermediate under a
+    closing that names no symbol ("Enter [PCl₃] in mol/L.") is confirmed;
+    and an example that leans on an earlier one ("the reaction described in
+    …", 12.4's half-life) cannot be held when its data are restated — that
+    example was not used;
+  - four more limits met by the probe on examples the parent ruled out (the
+    ice example's choice and fill-ins, 16.4's corrected 9.7 kJ/mol, 17.7's
+    numbers split by the source's MathML) are in
+    `docs/history/chemistry.md`, "Knowledge Check 6";
+  - a Solution that prints two counts of one particle before one name ("11
+    electrons. The cation has 10 electrons.") has both confirmed. No module
+    of this book or of University Physics Volume 1 has the wording.

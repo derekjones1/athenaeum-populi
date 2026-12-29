@@ -25,8 +25,9 @@ You check figures only. Working rules:
    or `git`; do not spawn sub-agents.
 
 Read: `docs/re-review/brief-math.md` step 4 ("Every figure, image-first by
-inventory") and its "Figures and display math" paragraph; the figure
-section of `docs/subjects/math.md`. The module's source images are in
+inventory") and its "Figures and display math" paragraph;
+`docs/subjects/math.md`, "Static figures: graph-core rules" and, for a
+`space` figure, "Figures in three dimensions". The module's source images are in
 `SP/media/<mid>/`; the raw CNXML
 (`sources/openstax/osbooks-college-algebra-bundle/modules/<mid>/index.cnxml`,
 or the book's own checkout) says which figure is which and what its
@@ -84,16 +85,3 @@ panel mark), `aria`, `legibility`; then "needs parent" with replacement
 text for anything outside your scope. Reply in ten lines: pages, figures
 read (L and A counts), fixes by class, needs-parent count, files edited,
 gates clean.
-
-## Parent duties
-
-- Group pages by figure count, about 15–25 figures a checker (a page with
-  22 figures is one checker); launch each group when its pages' fixers
-  have reported.
-- Spot-check the checkers' geometry changes image-first (the s–t points
-  moved from 55 to 54; the step graph; a refit cubic) before accepting
-  them, as for a fixer's key change.
-- Apply the "needs parent" prose: footer `Changes:` clauses for a figure
-  now drawn from the text, erratum amendments, a stale sampling sentence.
-- A fixer resumed after its checker is told which spec lines the checker
-  touched, so its Edit does not restore the old spec.

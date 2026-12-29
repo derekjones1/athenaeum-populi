@@ -42,9 +42,9 @@ behind a plausible footer sentence. A Review or
 Critical Thinking Question missing is a defect, whatever the footer says.
 An Interactive Link Question stands either as a graded `selfcheck` after
 its callout (only when the module text fixes the answer — quote the
-sentence yourself and judge it) or as a prompt inside the callout with the
-footer counting it; absent from both is a defect, and graded without a
-fixing sentence is a defect.
+sentence, caption, or table yourself and judge it) or as a prompt inside the
+callout with the footer counting it; absent from both is a defect, and
+graded without one is a defect.
 
 ## 2. Answer every graded item yourself, key covered
 
@@ -72,11 +72,14 @@ fixing sentence is a defect.
   module never prints.
 - **A converted item** (a graded Interactive Link Question or a graded
   feature-box question): find the ONE module sentence, table, or figure
-  that fixes it. Two sentences, an inference, a word the module never
+  that fixes it — for an Interactive Link Question, the one sentence,
+  caption, or table of anatomy-physiology rule 1, never a figure label
+  alone. Two sentences, an inference, a word the module never
   prints, the linked video, or outside knowledge → dishonest → defect
   (revert to a prompt, or name the fixing sentence the author missed). Also
   hunt the reverse: an Interactive Link Question left as a prompt that ONE
-  sentence fixes. Stem = source question verbatim plus at most a referent.
+  sentence, caption, or table fixes. Stem = source question verbatim plus at
+  most a referent.
   **Composite keys** are the classic dishonest form: quote the ONE sentence
   and diff the key against it word by word — any word the key carries from
   a second sentence fails.

@@ -275,6 +275,8 @@ crow
 camel
 {{< /multiplechoice >}}
 
+*Source note:* The source keys the question above to "horse," an option this page does not print, since this section's own description of the group's stomach excludes that animal; the page keys a different option, and the footer gives the reasoning. The other options and the order are as printed.
+
 {{< multiplechoice
   question="Which of the following statements is untrue?"
   answer="Birds eat large quantities at one time so that they can fly long distances."

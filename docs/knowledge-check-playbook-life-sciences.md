@@ -16,8 +16,9 @@ here, and so do the life-sciences playbook's component rules
 This edition governs every life-sciences book; the mathematics edition is
 `docs/knowledge-check-playbook-math.md`, and Chemistry 2e has its own,
 `docs/knowledge-check-playbook-chemistry.md`, which takes this edition's
-rules for a written item and adds worked-example items (Physics 1 works from
-it as `docs/subjects/physics.md`, "Knowledge Checks", amends it). All are
+rules for a written item and adds worked-example items (Physics 1 states what
+binds it from both in `docs/subjects/physics.md`, "Knowledge Checks": a rule for
+a written item changed here is changed there too). All are
 cumulative, grouped by the chapter and section each item comes from,
 hint-free, and ledgered and independently solved. They differ where the
 source differs: a life-sciences book has no chapter Practice Test, Review
@@ -129,10 +130,9 @@ What is specific to a unit-level check:
 - **A Knowledge Check stem may not duplicate a section Practice item.**
   Re-asking a section item verbatim tests recall of the page, not the
   biology. A fact may be asked again with a different stem and, for a
-  multiple choice, a different keyed emphasis or option set; a glossary
-  term already recalled on the section page may be recalled here from a
-  differently worded meaning. Check the section's `## Practice` block
-  before writing. The lint enforces this as an error — the
+  multiple choice, a different keyed emphasis or option set; a
+  term a section item already keys is not a recall key here. Check the
+  section's `## Practice` block before writing. The lint enforces this as an error — the
   `knowledgeCheck` profile's **duplicate-stem rule**, with the section side
   indexed by `tools/lib/practice-index.mjs` — and the rule is exact, not a
   similarity score: a check item is a duplicate when its normalized stem
@@ -208,7 +208,10 @@ What is specific to a unit-level check:
   nor, where no page item uses the sentence (case 2), with a different keyed
   emphasis. Each replacement is built from a
   different sentence of the module, keeps its item's type (a `textin` is
-  replaced by a `textin`), is checked by a second checker against the CNXML
+  replaced by a `textin`) unless the parent authorizes a change (no clean
+  key of that type is left on the section page, or the page's footer
+  declined the `sortbins`; the section keeps an auto-graded item either
+  way), is checked by a second checker against the CNXML
   and the section page (body self-checks included), and is blind-solved
   before it is ledgered like any other item. A section-page edit re-opens
   the reverse-recall read for that section's check items, and a section-page

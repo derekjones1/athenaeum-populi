@@ -458,3 +458,63 @@ the first unit of a new task, the parent opens the image for one of its
    Sonnet image-first pass, Opus still fixed 282 of 1,027 alt-only figures
    in Biology 2e and Microbiology (September 24–26, 2026), photographs as
    often as diagrams — body sites, counts, colours, and scale claims.
+
+## Budget (Opus tokens unless noted, measured on the campaign)
+
+| Agent | Per unit |
+|---|---|
+| Math fixer | 130–300k a section (Precalculus 175–414k); about 25 fixes a section |
+| Life-sciences fixer | 60–80k a section |
+| Math figure checker | 110–230k per 15–25 figures |
+| Standing grader agent | 150–600k a run |
+| Errata compiler-verifier | 95–180k a run |
+| Knowledge-check fixer | 120–290k per chapter block; second checker 140–180k |
+| Blind solve (Fable) | 1–1.7k an item; 50–150k a batch of rows |
+| A two-chapter math row, all in | 2–6M |
+
+## Footer-rewording brief: its opening, hard rules, loop, and report
+
+*(Cut from `docs/re-review/brief-footer-keys.md`; item 1 of the loop and its closing paragraph stand there under "How to reword".)*
+
+You are an **Author** agent (`AGENTS.md`, "Which model runs which agent").
+Your pages are finished and verified. Their footers print the answers of
+their own text items, and a learner can read a footer first. You reword the
+`Changes:` clause of each footer so that it prints none, and you change
+nothing else on any page.
+
+The parent's prompt gives you `SP` (the scratchpad), `UNIT` (your name), and
+your pages or directories.
+
+## Hard rules
+
+1. Edit only the text after `Changes:` inside the last `<small>…</small>` of
+   each of your pages. Not the head of the footer, not an item, a hint, a
+   figure, a note, or the frontmatter.
+2. Run no git command, read-only ones included: other agents share this
+   worktree. Do not spawn sub-agents. Do not run `npm test`, `ledger:*`, or
+   `baseline:update`.
+3. Read `docs/authoring-playbook.md`, "Neither the note nor the footer
+   prints a key of the page", and `docs/subjects/life-sciences.md`, item 9 of
+   "The section page, in order" (the attribution footer). Read no other
+   playbook.
+
+## The loop, per page
+
+2. Read the whole footer, then reword each clause that holds a hit (below).
+3. Run the report again until it lists nothing for the page, then
+   `node tools/lint/footer-text-key-report.mjs --against $SP/headtree <page>`
+   (it fails a page that differs anywhere but its `Changes:` clause), then
+   `npm run verify-section -- <page>`. When the unit is done, `npm run lint`
+   and read only the lines that name your pages.
+
+## Report
+
+Append to `$SP/reports/$UNIT.md` with Bash (`cat >> … <<'EOF' … EOF`), page
+by page as you finish each, so that a killed agent keeps its work:
+
+- per page: path, places before, places after (0), and one line on anything
+  unusual;
+- at the end: totals, "needs parent" with file and the words, and the last
+  lines of the `--against` run over your pages.
+
+Your final message is ten lines at most.

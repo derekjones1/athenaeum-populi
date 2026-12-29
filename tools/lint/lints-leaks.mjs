@@ -240,16 +240,27 @@ export const EXAMPLE_PAIR = /, the sign first, as \+([1-9]\d*) or −([1-9]\d*)\
  * The sentence a CHARGE fill-in closes with (Derek, November 16, 2026: a
  * charge is written as Section 4.2 says, number first, then sign), with its
  * `answerForm="whole-number charge"`. Its example pair, read by
- * CHARGE_PAIR, is no key of the page either.
+ * CHARGE_PAIR, is no key of the page either. It is "1+ or 1−", and only on a
+ * page that keys 1+ or 1− another, one positive and one negative (Derek,
+ * December 29, 2026; docs/subjects/chemistry.md, the `charge` row): there the
+ * fixed pair was required and then refused. `chargeClosing` gives the closing
+ * a question ends with, whatever its pair, or null; the rule that reads the
+ * page's keys says which pair it may be.
  */
 export const CHARGE_CLOSING = 'Enter the charge with its number first and then its sign, as 1+ or 1−.';
 export const CHARGE_PAIR = /, as ([1-9]\d*)\+ or ([1-9]\d*)−\.$/;
-/** The closing a charge item had until November 16, 2026 (sign first): refused. */
+export function chargeClosing(question) {
+  const text = String(question ?? '').trim();
+  const pair = CHARGE_PAIR.exec(text);
+  const words = CHARGE_CLOSING.replace(CHARGE_PAIR, '');
+  return pair && new RegExp(`(?:^|\\s)${words}$`).test(text.slice(0, pair.index)) ? `${words}${pair[0]}` : null;
+}
 /**
  * A geometry name's two forms — the adjective and the solid's noun — and
  * seesaw's open form: each key takes the other as an `accept` member
  * (docs/subjects/chemistry.md, "A geometry name's `accept` members").
  */
+/** The closing a charge item had until November 16, 2026 (sign first): refused. */
 const OLD_CHARGE_CLOSING = /Enter the charge as a signed number, the sign first/;
 
 /**
@@ -261,6 +272,22 @@ const OLD_CHARGE_CLOSING = /Enter the charge as a signed number, the sign first/
 export function ownHeadingCalledSection(src) {
   const headings = new Set([...String(src).matchAll(/^##+ (.+)$/gm)].map((match) => match[1].trim().toLowerCase()));
   return [...String(src).matchAll(/\bthe ([A-Z][^.;:,()[\]]{2,60}?) section\b/g)].filter((match) => headings.has(match[1].toLowerCase())).map((match) => match[0]);
+}
+
+/**
+ * A stem without the closings its form prescribes word for word (the typing
+ * guide of an ordering, a charge, a cell …): what is left ends with the
+ * sentence that asks. One reading for the rules that tell the parts of one
+ * exercise (lints.mjs, chemistry-ch20.mjs). `text` is single-spaced.
+ */
+export function withoutFormClosing(text) {
+  const fixed = [CELL_CLOSING_LONG, CELL_CLOSING, CONFIGURATION_CLOSING, HYBRID_CLOSING, ORDERING_CLOSING, QUANTUM_CLOSING];
+  let rest = String(text ?? '');
+  for (let closing = true; closing;) {
+    closing = [...fixed, chargeClosing(rest)].find((one) => one && rest.endsWith(` ${one}`));
+    if (closing) rest = rest.slice(0, -closing.length - 1);
+  }
+  return rest;
 }
 
 /** The elements a formal-charge stem may name in words: [name, the root of its -ide name]. */
@@ -996,7 +1023,10 @@ export function footerExpressionKeyHits(text, items) {
  * is written as mathematics and `footerExpressionKey` admits it (Precalculus
  * 12.2, December 20, 2026: a keyed difference quotient printed whole).
  *
- * An option in words is not read. Measured the same day over every book, the
+ * An option in words is not read here. (A clause that STATES the key of a
+ * multiple choice, "re-keyed from … to …" or "keyed “False,”", is refused on
+ * every book: footer-choice-key.mjs, December 29, 2026.) Measured
+ * December 20, 2026 over every book, the
  * keyed option of two or more words printed in the footer came to 468 hits,
  * of two kinds and neither a leak the page does not already carry: an answer
  * every item of its kind offers ("no solution", "does not exist", "no
@@ -2052,10 +2082,10 @@ export function lintLeaks(src, filename = '') {
       if (chemistry && item.kind === 'fillin') {
         const form = String(item.params.answerForm ?? '');
         const isCharge = /(?:^|\s)charge(?:\s|$)/.test(form);
-        const closes = question.trim().endsWith(CHARGE_CLOSING);
+        const closes = chargeClosing(question) !== null;
         if (OLD_CHARGE_CLOSING.test(question)) err(item.index, `${where}: "Enter the charge as a signed number, the sign first …" asks a charge sign first — a charge is written number first, then sign (Section 4.2): close "${CHARGE_CLOSING}" and declare answerForm="whole-number charge"`);
         if (isCharge && !wholeNumber) err(item.index, `${where}: \`charge\` is declared only beside \`whole-number\` (answerForm="whole-number charge")`);
-        if (isCharge && !closes) err(item.index, `${where}: a charge closes word for word "${CHARGE_CLOSING}"`);
+        if (isCharge && !closes) err(item.index, `${where}: a charge closes word for word "${CHARGE_CLOSING}" (on a page that keys 1+ or 1− the example pair is another, one positive and one negative, neither a key of the page)`);
         if (closes && !isCharge) err(item.index, `${where}: the charge closing asks for the number first — declare answerForm="whole-number charge", or the field answers \`2+\` as a sign typed last`);
       }
       const chargePair = CHARGE_PAIR.exec(question);
@@ -2064,7 +2094,12 @@ export function lintLeaks(src, filename = '') {
         const keys = new Set(items.filter((other) => other.kind === 'fillin' && /(?:^|\s)whole-number(?:\s|$)/.test(String(other.params.answerForm ?? '')))
           .map((other) => Number(String(other.params.answer ?? '').replace(/[−–]/g, '-').replace(/^\+/, ''))));
         const printed = [Number(pair[1]), -Number(pair[2])].filter((value) => keys.has(value));
-        if (printed.length) err(item.index, `${where}: its closing's example pair ("as +${pair[1]} or −${pair[2]}.") prints ${printed.map((value) => (value > 0 ? `+${value}` : `−${-value}`)).join(' and ')}, a key of a whole-number fill-in on this page — choose a pair neither number of which is a key here`);
+        const signed = (value) => (chargePair ? `${Math.abs(value)}${value > 0 ? '+' : '−'}` : `${value > 0 ? '+' : '−'}${Math.abs(value)}`);
+        if (printed.length) err(item.index, `${where}: its closing's example pair ("as ${signed(Number(pair[1]))} or ${signed(-Number(pair[2]))}.") prints ${printed.map(signed).join(' and ')}, a key of a whole-number fill-in on this page — choose a pair neither number of which is a key here`);
+        // A charge's pair is the fixed one until the page keys one of its two numbers.
+        if (chargePair && !(Number(pair[1]) === 1 && Number(pair[2]) === 1) && !keys.has(1) && !keys.has(-1)) {
+          err(item.index, `${where}: its closing's example pair is "${pair[1]}+ or ${pair[2]}−", and no whole-number fill-in of this page keys 1+ or 1− — close "${CHARGE_CLOSING}" (docs/subjects/chemistry.md, the \`charge\` row)`);
+        }
       }
       // A display equation set inline in a stem and run into the next
       // sentence: "…$d = \frac{m}{V}$ Considering that…" (1.3).
@@ -2216,7 +2251,7 @@ export function lintLeaks(src, filename = '') {
   if (physics) for (const hit of physicsPageFormHits(text, items, filename)) err(hit.index, hit.message);
   // …and the readings of Chapter 9: the printed arithmetic, data taken from an appendix, and ten forms (physics-ch09.mjs).
   if (physics) for (const hit of physicsCh09Hits(text, items)) err(hit.index, hit.message);
-  // …and eleven forms proposed at the end of block 1: keys and closings of a shape, a stem's math, an alt, a Knowledge Check (physics-forms.mjs).
+  // …and twelve forms, eleven of them proposed at the end of block 1: keys and closings of a shape, a stem's math, an alt, a Knowledge Check (physics-forms.mjs).
   if (physics) for (const hit of physicsFormHits(text, items, filename)) err(hit.index, hit.message);
   // …and six more: friction's subscript, a law's article, a function's value, a person in a picture, the source's name, a self-check's Greek letter (physics-forms-b.mjs).
   if (physics) for (const hit of physicsFormsBHits(text, items)) err(hit.index, hit.message);

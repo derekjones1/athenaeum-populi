@@ -153,8 +153,7 @@ goes wrong.
    chapter's): the section by number and title, what is meant named in
    words beside it — "the table of specific heats of common substances in
    [Section 5.1 Energy Basics](/physical-sciences/chemistry/05-thermochemistry/01-energy-basics/)".
-   A section not written yet is plain text, and the footer says the
-   references are linked.
+   The footer says the references are linked.
 8. `## Summary`, `## Key equations` (only if the module has that section),
    `## Key terms` (the module's `<glossary>`, source order), `## Practice`,
    then `---` and the `<small>` footer whose `Changes:` clause names every

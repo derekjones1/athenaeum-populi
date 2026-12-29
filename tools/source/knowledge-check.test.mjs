@@ -1032,3 +1032,41 @@ test('sources print a "read it" line for such a key, and none once `accept` hold
   assert.match(named.named[0].detail, /^read it: the Solution works this key as \(2\.00\)\(2\.50235\).*typed as 5\.01 it is graded incorrect/);
   assert.deepEqual(sources(' accept="5.01"', TWICE), { confirmed: 1, failures: [] });
 });
+
+{
+  // 2.3's "Composition of an Atom": "a neutral iodine atom contains 53 protons
+  // … and 53 electrons … the number of electrons is 54". The gate confirmed the
+  // atom's 53 for the anion and refused its 54 (the Chemistry check of chapters
+  // 1 to 3; docs/briefs/chemistry/kc-run.md §5).
+  const count = (lead, name, answer) => `{{< fillin question="${lead} Enter the number of ${name}." answer="${answer}" answerForm="whole-number" >}}`;
+  const gate = (item, xml) => checkSources(`## Chapter 2: T\n\n### 2.3 T\n\n${item}\n`, () => xml);
+  const holds = (xml, lead, name, right, wrongs) => {
+    assert.deepEqual(gate(count(lead, name, right), xml), { confirmed: 1, failures: [] }, `${right} ${name}`);
+    for (const wrong of wrongs) assert.match(gate(count(lead, name, wrong), xml).failures[0]?.detail ?? '(confirmed)', /does not print \(key-differs\)/, `${wrong} ${name}`);
+  };
+
+  const MODULE = path.join(ROOT, 'sources/openstax/osbooks-chemistry-bundle/modules/m68692/index.cnxml');
+  test('sources hold an ion\'s electrons to the count the Solution states for the ion (Chemistry 2.3\'s iodine)', { skip: !existsSync(MODULE) }, () => {
+    const IODINE = 'Iodine is an essential trace element in our diet; it is needed to produce thyroid hormone. Insufficient iodine in the diet can lead to the development of a goiter, an enlargement of the thyroid gland. The addition of small amounts of iodine to table salt (iodized salt) has essentially eliminated this health concern in the United States, but as much as 40% of the world’s population is still at risk of iodine deficiency. The iodine atoms are added as anions, and each has a 1− charge and a mass number of 127. Determine the numbers of protons, neutrons, and electrons in one of these iodine anions.';
+    const xml = readFileSync(MODULE, 'utf8');
+    holds(xml, IODINE, 'electrons', '54', ['53', '74']);
+    holds(xml, IODINE, 'protons', '53', ['54', '74']);
+    holds(xml, IODINE, 'neutrons', '74', ['53', '54']);
+  });
+
+  test('sources read a count said after its name before a number in front of it, for a cation and an anion', () => {
+    const solved = (stem, solution) => cnxml(worked('e1', 'Composition', stem, solution));
+    const SODIUM = 'Sodium atoms in table salt are cations, and each has a 1+ charge and a mass number of 23. Determine the numbers of protons, neutrons, and electrons in one of these sodium cations.';
+    const sodium = solved(SODIUM, 'A neutral sodium atom contains 11 protons in its nucleus and 11 electrons outside its nucleus. The number of neutrons is 12 (23 − 11 = 12). Since the sodium is a 1+ cation, the number of electrons is 10 [11 – (1+) = 10].');
+    holds(sodium, SODIUM, 'electrons', '10', ['11', '12']);
+    holds(sodium, SODIUM, 'neutrons', '12', ['11', '10']);
+    holds(sodium, SODIUM, 'protons', '11', ['10']);
+    const OXYGEN = 'Oxygen atoms in lime are anions, and each has a 2− charge and a mass number of 16. Determine the numbers of protons, neutrons, and electrons in one of these oxide anions.';
+    const oxygen = solved(OXYGEN, 'A neutral oxygen atom contains 8 protons and 8 electrons. Since the oxygen is a 2− anion, the number of electrons is 10.');
+    holds(oxygen, OXYGEN, 'electrons', '10', ['8']);
+    // A comparison is no count, nor is the count of a narrower thing: the number in front of the name is read, as before.
+    for (const said of ['The number of electrons is 2 more than the number of protons, so the ion has 10 electrons and 8 protons.', 'The number of valence electrons is 8, and the ion has 10 electrons and 8 protons.']) {
+      holds(solved(OXYGEN, said), OXYGEN, 'electrons', '10', ['2', '8']);
+    }
+  });
+}

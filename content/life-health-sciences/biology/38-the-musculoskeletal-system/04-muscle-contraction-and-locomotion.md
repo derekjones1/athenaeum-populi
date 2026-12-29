@@ -238,6 +238,8 @@ actin attachments to the Z line
 none of the above
 {{< /multiplechoice >}}
 
+*Source note:* The source keys the fourth option for the question above, which this section's own text on how much tension a muscle fiber can produce contradicts; the page keys a different option, and the footer gives the reasoning. The options and their order are as printed.
+
 {{< multiplechoice
   question="Botulinum toxin causes flaccid paralysis of the muscles, and is used for cosmetic purposes under the name Botox. Which of the following is the most likely mechanism of action of Botox?"
   answer="Botox decreases the release of acetylcholine from motor neurons."

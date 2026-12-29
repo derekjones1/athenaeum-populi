@@ -186,7 +186,9 @@ playbooks. Apply them literally; these are the recurring failures:
 - **The one-sentence test is literal** for anything you grade that the
   source does not key by letter (an Interactive Link Question, a box
   question): a conversion that needs two sentences, an inference, or a word
-  the module never prints is not graded. The source stem stays verbatim (a
+  the module never prints is not graded. For an Interactive Link Question
+  the test is anatomy-physiology rule 1's, which also admits one caption or
+  one table. The source stem stays verbatim (a
   referent may be added, never a clause). Distractors are the module's own
   sibling terms — never invented.
 - **Never edit a source option, stem, or key to dodge a leak, and never
@@ -276,11 +278,11 @@ playbooks. Apply them literally; these are the recurring failures:
   content is REPORTED, not worked around.
 - **Source ledger** `$SP/ledger-N.M.md`: per interactive item, the CNXML
   exercise/solution id or its provenance (`author-written from § …`,
-  `graded from § …: "<the fixing sentence>"`, `figure-keyed: <what the image
+  `graded from § …: "<the fixing sentence, caption, or table>"`, `figure-keyed: <what the image
   shows>`, `cloze from … sentence: "…"`, `glossary recall: <term>`), the
   component, any adaptation; per figure, stem, `kind`, whether the alt was
   rewritten and why, whether a `longdesc` exists; every Interactive Link
-  Question with "graded — fixing sentence: …" or "prompt only"; every
+  Question with "graded — fixed by: …" or "prompt only"; every
   suspected source defect (module id, element id, text, why, correction)
   and, separately, every suspected claim error. End it with a **tally**:
   source items by kind, Interactive Link graded/prompt, author-written

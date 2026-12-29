@@ -80,7 +80,8 @@ Do what it says, and report what it did to your page.
    - where you have a graph reading, `docs/subjects/chemistry.md`, "Graph
      readings"; where your section keys a vector, `docs/subjects/math.md`, "Vectors";
      where a figure of yours is an `apfigure`, the same file's "Static
-     figures: graph-core rules", and `docs/subjects/calculus.md`, "Figures";
+     figures: graph-core rules" (for a `kind="space"` figure also its "Figures
+     in three dimensions"), and `docs/subjects/calculus.md`, "Figures";
      where a keyed answer is a proof, `docs/subjects/calculus.md`, "Rulings on
      item shapes", 13.
 

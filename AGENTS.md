@@ -143,7 +143,7 @@ commit the rewrite together with the content.
 - `npm run figures:snapshot -- <out.json>` / `npm run figures:compare --
   <before.json>` — the figure regression check for an engine change: every
   figure renders byte for byte or is listed (`--exclude <path>` skips a page
-  being edited; `docs/subjects/math.md`, "Static figures")
+  being edited; `docs/architecture.md`, "Change boundaries")
 
 ### Answer and source gates
 
@@ -446,9 +446,11 @@ method changes.
 
 ## Which model runs which agent
 
-The parent (orchestrator) session runs on Fable. Every subagent it launches
-is one of three kinds, and the kind fixes the model — the `model` argument
-of the Agent tool, never left to default.
+Derek opens the parent (orchestrator) session on Fable. A parent on another
+model goes on, and still launches every subagent, the blind solver on Fable
+included, by this table. Every subagent it launches is one of three kinds,
+and the kind fixes the model — the `model` argument of the Agent tool, never
+left to default.
 Every run recipe and brief names the kind, not a model, so a change is made
 here once.
 

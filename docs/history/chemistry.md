@@ -21039,3 +21039,262 @@ The label "Chapter 2:" cut from:
 > — block 1's checkers passed six of these and the sweep found them
 
 </details>
+
+## The corpus review: the decisions applied (December 29, 2026)
+
+Derek decided every question of the entry above as recommended ("Continue,
+and apply your reccomendations for the decisions for me"). The whole account,
+the decisions that wait, and the new list for Derek are in
+`docs/history/authoring-playbook.md`, "The corpus review: the decisions
+applied (December 29, 2026)". This entry is what changed for Chemistry.
+
+### The documents
+
+One fixer (AC) took the decisions that reach `chemistry.md` and the kit; its
+ledger is below. A second reader read the old text against the new: one
+finding, applied (the tag of `stem-prints-sibling-key` claimed more than the
+lint holds, here and in its copy on `physics-inherited.md`: it now says that
+a choice's key is passed where the stem prints another of its options).
+
+- **No allowance is widened for rounding at each step** (C1a-C1/2). The rule
+  that widened `last-digit` for a learner who rounds as they go is cut; "A
+  step-rounder is told, not accepted" stays. **This reverses the ruling of
+  December 27, 2026, which left Sections 4.5 and 21.2 as they were.**
+- **The `charge` row** (C1a-C2/2): the closing's example pair is "1+ or 1−",
+  or another pair, one positive and one negative, where 1+ or 1− is a key of
+  the page.
+- **A link to a section that the page's order requires stands, and the
+  footer names it** (C1a-C2/6).
+- **Three rules moved out of "Appendices"** to where their readers read
+  (C1b-C3/2): two to the end of "Source defects and Source notes", one to
+  "Figures". No word differs.
+- **`stem-prints-sibling-key` is on for this book** (C1b-C3/6), with Section
+  15.1's part (b) ruled, and "What is still open" lost the sentence that said
+  it was off.
+- **A corrected value's figure count is the data's from the first draft**
+  (C2-C4-4).
+- **The exemption for a section not yet written is cut** from the playbook
+  and the author's and checker's briefs (C2-C4-30): all 114 section pages
+  are on disk, and `section-reference-unlinked` is on.
+- **"For the parent: running the pass" left `pass-reader.md`** for
+  `docs/re-review/README.md` (C2-C4-18).
+- **The Knowledge Check kit**: the solver's pass one also covers formula and
+  equation fields (C3-1); the head of each recipe says the next book's
+  checker gets a masked page (C3-2); three lessons of the blocks went into
+  the author's and both checkers' prompts (C3-3); the second checker reads
+  "Selfchecks" and "Graded items" first and the run facts after its cold
+  answer (C3-4); an agent drafts the rulings and the parent rules (C3-5);
+  the notes of blocks 4, 5 and 6 that are still limits stand in "What is
+  still open", and the rest is below (C3-7); the referent-lint bullet is the
+  rule (C3-8).
+- **Each recipe opens with the book's status** (C3-6): the book is finished,
+  an edit follows `docs/re-review/README.md`, and the kit is the model for
+  the next physical-sciences book. `CLAUDE.md`'s two Chemistry rows say the
+  same.
+
+Recorded and not edited: the check of printed arithmetic stays off for this
+book until the next physical-sciences book (C1b-C3/7); the watch on the
+`\dfrac` ban stays until Physics is finished (C2-C4-33); the author brief's
+seven repeated rules and the claim-pass list wait for the kit to be copied
+(C2-C4-24, C2-C4-22); a standing fixer brief is written with the next pass
+over several pages (C2-C4-31); the tables of grader verdicts stay
+(C1b-C3/16).
+
+The words of each document, before and after this phase:
+`chemistry/author.md` 4,918 to 4,909; `chemistry/checker.md` 4,299 to 4,292; `chemistry/kc-prompts/author.md` 1,888 to 1,908; `chemistry/kc-prompts/checker.md` 1,234 to 1,282; `chemistry/kc-prompts/second-checker.md` 464 to 488; `chemistry/kc-prompts/solver.md` 276 to 287; `chemistry/kc-run.md` 4,212 to 3,905; `chemistry/pass-reader.md` 1,441 to 1,127; `chemistry/run.md` 8,242 to 8,314; `knowledge-check-playbook-chemistry.md` 3,480 to 3,514; `chemistry.md` 47,790 to 47,945. Together 78,244 to 77,971 words.
+
+### The pages
+
+- **Section 4.5** (`answer="35.0"`) and **Section 21.2** (`answer="148.4"`):
+  `last-digit:1` is `last-digit:0`. Under it 35.0 and 148.4 are `correct`,
+  34.9 and 148.3 `incorrect`, and 34.99 `form`. The ledger carried both
+  records as form changes.
+- **Section 4.3**, the compact car: the stem lost "(Take the 500 miles as
+  three significant figures.)", which the source does not print, and the
+  footer its clause (C1b-C3/3). The stem is now the source's word for word
+  but for its closing. The item's hash changed, so it was second-checked
+  (its own result 127,749 g, 1.28 × 10⁵; `last-digit:1` is right there
+  because the learner fetches the atomic masses: 1.27 and 1.29 are correct,
+  1.26 and 1.30 are not) and blind-solved by a fresh solver: 1.28 × 10⁵,
+  agreeing. The old record's note is carried on the new one.
+
+`verify-section` passes on the three pages.
+
+### The gates
+
+- **`stem-prints-sibling-key` is on** (`CH20_LINTS_ON`,
+  `tools/lint/chemistry-ch20.mjs`). It fired once, on Section 15.1's part
+  (b), which is ruled: the ion is given as one of two to be separated, the
+  source's own datum, which does not say it is the earlier part's answer
+  (`SIBLING_KEY_RULED`, matched on the page, the earlier key, and the end of
+  the item's own stem). In round 4 the reading was mended to take an option
+  as a whole chemical token: it had passed part (e), whose stem prints part
+  (b)'s key, by reading the K of $K_\text{sp}$ as the option K⁺. Part (e)
+  then fired, line 1599, and is ruled as part (b) is. No other hit, on this
+  book or on Physics 1. Part (f) of the same exercise prints part (d)'s key,
+  OH⁻, as one of its two ions; the lint reads a key of four characters or
+  more, so it does not read that one.
+- **The charge closing** (`chargeClosing`, `tools/lint/lints-leaks.mjs`):
+  the pair is "1+ or 1−" unless the page keys 1 or −1 in a whole-number
+  fill-in, a count included, and then another pair that is no key. Three
+  items declare `charge` (2.3, 7.1, 8.4); 0 hits.
+- **An ion's electrons** (`tools/verify/verify-source-keys.mjs`, the judge
+  `kc sources` calls): a count the Solution prints after the name ("the
+  number of electrons is 54") is read. On 2.3's iodine, 54 is confirmed and
+  53 refused, where it was the other way. No verdict changed: 110
+  worked-example items confirmed on 9 checks.
+- **The limit left**: a Solution that prints two counts of one particle
+  before one name ("11 electrons. The cation has 10 electrons.") has both
+  confirmed. Every example and exercise of Chemistry 2e (149 modules, 2,037)
+  and of University Physics Volume 1 (124 modules, 2,218) was searched: none
+  has the wording. "What is still open" says so.
+- **The footer check and the two note checks** written for the life-sciences
+  pages are on for this book: 697 multiple choices, 0 hits.
+
+### What each decision changed: the fixer's ledger
+
+#### AC — ledger
+
+Paths are under `docs/`; `CH` = `docs/briefs/chemistry/`. Lines are after the edits.
+
+| decision | where | what changed | the check I ran, and what it printed |
+|---|---|---|---|
+| C1a C1/2, A | `subjects/chemistry.md:768` | The widened-allowance rule is cut to "No allowance is widened for rounding at each step"; "A step-rounder is told, not accepted" stays. | `checkAnswer` under `last-digit:0`: 35.0 and 148.4 `correct`; 34.9 and 148.3 `incorrect`; 34.99 `form`; 148.8 `incorrect`. Both items still carry `last-digit:1` (4.5 line 262, 21.2 line 156): the parent's. |
+| C1a C2/2, A | `subjects/chemistry.md:2459` | `charge` row: the closing's pair may be another, one positive and one negative, where 1+ or 1− is a key of the page. | grep of the closing: 3 items (2.3, 7.1, 8.4). `lints-leaks.mjs` still compares the closing whole when I read it: the text is true once the other agent's change lands. |
+| C1a C2/6, A | `subjects/chemistry.md:1442` | Third sub-bullet: a link to a section that "The section page, in order", 9, requires stands, and the footer names it. | Footers of 9.5 and 16.4 (unlinked), 18.2 and 18.11 (kept, disclosed) read as the question says. Request 1. |
+| C1b C3/2, A | `subjects/chemistry.md:1500`, `:1508` (end of "Source defects and Source notes"); `:3961` ("Figures") | Three rules moved from "Appendices"; the added pointer sentence is at `:1506`. | Whitespace-folded comparison: each of the three occurs once, **no word differs**; rule 3 lost only its list dash (its neighbours are paragraphs). Readers: see the note below. |
+| C1b C3/6, A | `subjects/chemistry.md:4133`, `:445` | "What is still open": the sentence that says the lint is off is cut. "Stems": the rule it holds now names it. | `CH20_LINTS_ON` did not hold the lint yet when I read it: the tag is true once the other agent's change lands. Request 3. |
+| C1b C3/7, A | none | Nothing edited: recorded. | "What is still open" already says no gate evaluates a display chain on this book. |
+| C2 C4-4, C | `subjects/chemistry.md:1340` | Added: "Its figure count is the data's from the first draft, never the source's." | `CH author.md` already makes the split ("a print that differs only in its count of figures is not transcribed"). `physics-inherited.md` does not carry the sentence. |
+| C2 C4-30, A | `subjects/chemistry.md:132`; `CH author.md:156`; `CH checker.md:150` | The unwritten-section exemption is cut in all three; the lint's parenthesis stands on the sentence before. | 114 section pages on disk; `section-reference-unlinked` is in `CH21B_LINTS_ON`. Request 2. |
+| C2 C4-18, A | `CH pass-reader.md:3`, end of file | "For the parent: running the pass" is cut; the head comment points to `re-review/README.md`. | Only `re-review/README.md` cites the file. Request 4 holds the whole text and **must land**. |
+| C2 C4-33, C4-24, C4-22, C4-31 | none | Nothing edited: recorded. | — |
+| C3 1, A | `CH kc-prompts/solver.md:3`; `knowledge-check-playbook-chemistry.md:324`; `CH kc-run.md:46` | Pass one also covers formula and equation text-ins. | `solve-check.mjs:132` puts `answerForm` in a text-in's packet; the landed checks hold 4 formula and 8 equation fields. The playbook keeps "works each fill-in from the stem and Appendix A first", which a test pins. |
+| C3 2, A | `CH run.md:7`; `CH kc-run.md:6` | One line at each head: the next book's checker gets a masked page. | `physics/run.md` and `physics/kc-run.md` have the hand-off in §2. |
+| C3 3, A | `CH kc-prompts/author.md:42`, `checker.md:31`, `:32`, `second-checker.md:14` | The three lessons added in the option's words. | grep: none of the three was there. |
+| C3 4, A | `CH kc-prompts/second-checker.md:7`, `:12` | "Selfchecks" and "Graded items" are read first; the run facts after the cold answer. | — |
+| C3 5, A | `CH kc-run.md:65` | Step 4: an agent drafts the rulings, the parent rules and writes the run facts. "written by the parent" is dropped as said twice. | No file cites the step's old opening. |
+| C3 8, A | `CH kc-run.md:395` | The referent-lint bullet is replaced by the rule. | Physics does not cite its opening. |
+| C3 6, A | `CH run.md:3`; `CH kc-run.md:3` | Status paragraph under each title. | `source-lock.json`: `complete`; no "Planned contents" on the cover. Requests 5 and 6. |
+| C3 7, C | `subjects/chemistry.md:4175`; `CH kc-run.md` §5 | Notes of blocks 4 and 5, and the second sentence of block 6's, moved. The ion note is cut to history. | `kc sources` on scratch pages: 11.3's intermediate confirmed, 11.4's 0.244 refused, 2.3's 54 refused and 53 not. The limits of block 5 and the "four more" were not re-run. |
+
+##### What the C3 7 move changed
+
+- Words dropped from the moved notes: the labels ("Three gate limits left
+  standing" and the like) and "Teach it when a block needs such an example."
+- "are in the history entry" is now "are in `docs/history/chemistry.md`,
+  "Knowledge Check 6"".
+- **Block 6's first sentence was not moved: it is no longer true.** It says no
+  lint asks for "omitting spectator ions". `spectator-ions-closing` does: run on
+  the 17.2 item with the closing removed, it reports 1 hit. "Formulas and
+  equations" states the rule. The sentence is in `AC-to-history.md`.
+
+##### Who reads the moved rules (C3/2)
+
+- The section author ("from the top through "Notation", and "Figures"") and the
+  section checker (the same) read both target sections and not "Appendices":
+  their briefs and `data/corpus-words.json` agree. The move is right.
+- The fix-check reader reads "Source defects and Source notes", so rules 1 and 2.
+- The question says the Knowledge Check author gets rules 1 and 2 too. It does
+  not: its prompt lists "Stems", "Numeric keys", "Added items", "Selfchecks".
+- Physics agents do not read these sections of `chemistry.md`, and
+  `physics-inherited.md` holds none of the three rules. The question leaves
+  that page unchanged, so I wrote no request.
+
+##### Edits no decision named
+
+| where | what | why |
+|---|---|---|
+| `CH kc-run.md:349` | "the solver's pass one is empty — the launch note then has it balance each equation …" cut to history | C3 1 makes it false: those equations are now pass one. |
+
+### Text moved from the operative documents
+
+#### AC — text cut, verbatim
+
+##### docs/subjects/chemistry.md, "Numeric keys" (C1/2)
+
+  - **An allowance is widened for rounding at each step only where the
+    page's own worked method lands there**: a learner who rounds as this
+    page's examples do and ends one unit off is right, so the item takes
+    `last-digit:1` (`2` where that path ends two off, a fifth power say) —
+    unless that would grade as right a number the stem prints, the answer of
+    a wrong method, or a neighbouring value. Any other response that rounds
+    each step and lands a unit away is graded by the same `last-digit` as any
+    other — `0` when every number is in the stem. **A step-rounder is told,
+    not accepted** (grader): no key or token
+    changes for it, and no hint needs a sentence about rounding.
+
+##### docs/subjects/chemistry.md, "The section page, in order", 9 (C4-30)
+
+     A section whose page is not written yet is named the same way in plain
+     text, and the run that writes that page links it
+
+##### docs/briefs/chemistry/author.md, §3, item 7 (C4-30)
+
+   A section not written yet is plain text, and the footer says the
+   references are linked.
+
+##### docs/briefs/chemistry/checker.md, §3, rule 9 bullet (C4-30)
+
+(plain text only in a hint, or while that page is not
+  written)
+
+##### docs/subjects/chemistry.md, "What is still open" (C3/6; the lint is on)
+
+Nor does one read a name or formula keyed in an
+  earlier part against a later part's stem (`stem-prints-sibling-key` is
+  written and is off for this book: 15.1's reagent exercise).
+
+##### docs/briefs/chemistry/kc-run.md, §5, block 6, first bullet (C3 1; pass one now covers equations)
+
+its head and
+  footer say so, and the solver's pass one is empty — the launch note
+  then has it balance each equation before it opens a page.
+
+##### docs/briefs/chemistry/kc-run.md, §5, block 7 (C3 8)
+
+- **The check's referent lint refuses a worked example's own lead-in.**
+  19.1's configuration example opens "covered in the chapter on …"; the
+  lint read "the chapter" as a referent with nothing to point at. The
+  stem was not bent and the lint not changed in the run: the item was
+  left out. On Derek's decision the lint now passes "the chapter on
+  <topic>" followed by a link to the section meant, and nothing else
+  (test); the item went in afterwards with a one-packet blind solve, and
+  a written item came out to hold the section's quota of three.
+
+##### docs/briefs/chemistry/kc-run.md, §5, block 1 (C3 7; fixed in tools/source/knowledge-check.mjs)
+
+- **A gate limit**: `kc sources` refuses a count the Solution writes as "the
+  number of electrons is 54" when an earlier sentence prints "53 electrons"
+  (the judge reads a number before its name). It refuses the ion's right
+  count, 54, and confirms the neutral atom's, 53, so a count item on an ion is
+  the checker's to hold; the author keyed another count. Teach the judge the
+  reversed order when a block needs it.
+
+##### docs/briefs/chemistry/kc-run.md, §5, block 5 (C3 7; moved to chemistry.md "What is still open" less its label and last sentence)
+
+- **Three gate limits left standing**: 15.1's "effect on" choice is not
+  judged (the Solution names its ions in words); an intermediate under a
+  closing that names no symbol ("Enter [PCl₃] in mol/L.") is confirmed;
+  and an example that leans on an earlier one ("the reaction described in
+  …", 12.4's half-life) cannot be held when its data are restated — that
+  example was not used. Teach it when a block needs such an example.
+
+##### docs/briefs/chemistry/kc-run.md, §5, block 4 (C3 7; moved likewise)
+
+- **Two gate limits left standing**: the gate confirms any number a
+  Solution prints, an intermediate included (11.3's Henry's-law constant
+  under the solubility stem), so the final value is the checker's to hold;
+  and it cannot split a question whose letters sit inside one sentence
+  ("What are the (a) mole fraction and (b) molality of …", 11.4), so that
+  example's part (a) is refused — the author took another example. Teach
+  it when a block needs such an example.
+
+##### docs/briefs/chemistry/kc-run.md, §5, block 6 (C3 7; second sentence moved, first cut: lint `spectator-ions-closing` and "Formulas and equations" hold it)
+
+- **A gate limit left standing**: the 17.2 stem names the chloride salts,
+  the grader marks a salt-form equation wrong with no message, and no lint
+  asks for the closing "omitting spectator ions" that the item carries.
+  Four more limits met by the probe on examples the parent ruled out (the
+  ice example's choice and fill-ins, 16.4's corrected 9.7 kJ/mol, 17.7's
+  numbers split by the source's MathML) are in the history entry.

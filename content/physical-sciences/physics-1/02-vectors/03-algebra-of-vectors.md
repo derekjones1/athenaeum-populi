@@ -296,6 +296,7 @@ $$\begin{aligned} \hat{\mathbf{v}} &= \frac{\vec{\mathbf{v}}}{v} = \frac{(4.000\
 {{< fillin
   question="For vectors $\vec{\mathbf{B}} = -\hat{\mathbf{i}} - 4\hat{\mathbf{j}}$ and $\vec{\mathbf{A}} = -3\hat{\mathbf{i}} - 2\hat{\mathbf{j}}$, calculate $\vec{\mathbf{A}} + \vec{\mathbf{B}}$ and its magnitude and direction angle. Enter the vector $\vec{\mathbf{A}} + \vec{\mathbf{B}}$ in component form."
   answer="\langle -4,-6\rangle"
+  answerForm="decimal"
   answerDisplay="$-4\hat{\mathbf{i}} - 6\hat{\mathbf{j}}$"
   hint="Work component by component, as in the example on the analytical computation of a resultant."
 >}}
@@ -319,6 +320,7 @@ $$\begin{aligned} \hat{\mathbf{v}} &= \frac{\vec{\mathbf{v}}}{v} = \frac{(4.000\
 {{< fillin
   question="For vectors $\vec{\mathbf{B}} = -\hat{\mathbf{i}} - 4\hat{\mathbf{j}}$ and $\vec{\mathbf{A}} = -3\hat{\mathbf{i}} - 2\hat{\mathbf{j}}$, calculate $\vec{\mathbf{A}} - \vec{\mathbf{B}}$ and its magnitude and direction angle. Enter the vector $\vec{\mathbf{A}} - \vec{\mathbf{B}}$ in component form."
   answer="\langle -2,2\rangle"
+  answerForm="decimal"
   answerDisplay="$-2\hat{\mathbf{i}} + 2\hat{\mathbf{j}}$"
   hint="Work component by component, as in the example on the analytical computation of a resultant."
 >}}
@@ -419,6 +421,7 @@ $$\begin{aligned} \hat{\mathbf{v}} &= \frac{\vec{\mathbf{v}}}{v} = \frac{(4.000\
 {{< fillin
   question="Given the displacement vector $\vec{\mathbf{D}} = (3\hat{\mathbf{i}} - 4\hat{\mathbf{j}})$ m, find the displacement vector $\vec{\mathbf{R}}$ so that $\vec{\mathbf{D}} + \vec{\mathbf{R}} = -4D\hat{\mathbf{j}}$. Enter the displacement $\vec{\mathbf{R}}$ as a vector, in meters."
   answer="\langle -3,-16\rangle"
+  answerForm="decimal"
   answerDisplay="$(-3\hat{\mathbf{i}} - 16\hat{\mathbf{j}})\ \text{m}$"
   hint="Recall what the symbol $D$ stands for when it is written without an arrow, then solve the vector equation for the unknown vector."
 >}}

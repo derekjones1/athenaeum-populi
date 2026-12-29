@@ -38,23 +38,11 @@ format all apply, with these differences:
     checks.
   - before calling a stem claim unsourced, read the whole paragraph: a
     claim can sit in the next sentence under a pronoun.
-- **Replacements** keep the item type, three items per section, at least one
-  auto-graded; built from a different module sentence with no new claim;
+- **Replacements** keep the item type unless the parent has recorded a
+  change, three items per section, at least one auto-graded; built from a different module sentence with no new claim;
   then grep the whole check for the new key and the new stem's content
   words against every other key.
 - Footer: the check's `Changes:` clause stays true.
 - Check with `npm run verify-section -- <check page path>` and `npm run lint`
   (errors from chapters outside yours may be another agent's in-flight
   edit — re-run once, and report rather than fix them).
-
-## Parent duties on a knowledge-check row
-
-- Split a large check by `## Chapter` blocks, one fixer per block. A leak
-  whose fix lies in another fixer's chapters is relayed by the parent
-  (SendMessage) to the fixer that owns them.
-- Replacement items get one fresh Opus **second checker** over the whole
-  set (the fixers' reports list them) before the blind solve. It looks for
-  accept gaps and for a stem that prints a neighbour's key ("uniporters,
-  symporters, and antiporters" in the stem above an MC keyed "antiporter").
-- The blind solver reads a check item's source from its section page (the
-  masked check carries no prose), never the live check page.

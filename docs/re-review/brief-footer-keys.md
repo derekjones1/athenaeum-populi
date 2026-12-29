@@ -1,45 +1,19 @@
 # Brief: reword a footer that prints a text item's answer
 
-You are an **Author** agent (`AGENTS.md`, "Which model runs which agent").
-Your pages are finished and verified. Their footers print the answers of
-their own text items, and a learner can read a footer first. You reword the
-`Changes:` clause of each footer so that it prints none, and you change
-nothing else on any page.
-
-The parent's prompt gives you `SP` (the scratchpad), `UNIT` (your name), and
-your pages or directories.
-
-## Hard rules
-
-1. Edit only the text after `Changes:` inside the last `<small>…</small>` of
-   each of your pages. Not the head of the footer, not an item, a hint, a
-   figure, a note, or the frontmatter.
-2. Run no git command, read-only ones included: other agents share this
-   worktree. Do not spawn sub-agents. Do not run `npm test`, `ledger:*`, or
-   `baseline:update`.
-3. Read `docs/authoring-playbook.md`, "Neither the note nor the footer
-   prints a key of the page", and `docs/subjects/life-sciences.md`, item 9 of
-   "The section page, in order" (the attribution footer). Read no other
-   playbook.
-
-## The loop, per page
-
-1. `node tools/lint/footer-text-key-report.mjs <page>` lists every item the
-   footer prints: its line, **its place, counted by the tool**, its question,
-   its key and accept members, and each run of the footer the grader takes
-   for it, with the words around it. Take every place from this listing.
-   Never count items or headings yourself.
-2. Read the whole footer, then reword each clause that holds a hit (below).
-3. Run the report again until it lists nothing for the page, then
-   `node tools/lint/footer-text-key-report.mjs --against $SP/headtree <page>`
-   (it fails a page that differs anywhere but its `Changes:` clause), then
-   `npm run verify-section -- <page>`. When the unit is done, `npm run lint`
-   and read only the lines that name your pages.
-
-A rewording can make a new hit: a heading's title you quote, or a word you
-chose, may be another item's key. The second run of the report is the check.
+How a `Changes:` clause that names an item is worded, on every book. An
+author, a fixer, or a checker reads this before writing or changing one.
 
 ## How to reword
+
+`node tools/lint/footer-text-key-report.mjs <page>` lists every item the
+footer prints: its line, **its place, counted by the tool**, its question,
+its key and accept members, and each run of the footer the grader takes
+for it, with the words around it. Take every place from this listing.
+Never count items or headings yourself.
+
+Run the report again after you reword, until it lists nothing for the page:
+a rewording can make a new hit, since a heading's title you quote, or a word
+you chose, may be another item's key.
 
 The clause must still be true, must still disclose everything it disclosed
 that is not a key, and must not give the key in other words.
@@ -131,7 +105,11 @@ that is not a key, and must not give the key in other words.
   give the kind of thing corrected, its place (the paragraph, the item by
   place), and the reason. A re-keyed Review Question gets its place as well
   as its stem's subject; a source key that is another item's answer is "the
-  one the second item under the fourth heading asks for".
+  one the second item under the fourth heading asks for". **Where a Source
+  note under the item names the source's key by its position, that wording
+  goes**: the note and the clause together would print the other item's
+  key, so the clause gives the position too ("the source's, which is the
+  first") and describes that option in no other way.
 - **A reason that needs the word** is rewritten around it, or kept without
   the word if it is still a reason.
 - **What the tool cannot find**:
@@ -178,15 +156,3 @@ Leave the hit, and list it under "needs parent", when:
   wrong and the page settles — "the opening sentence" for what is the
   paragraph's second — you correct as you reword, and report under "needs
   parent" as done.
-
-## Report
-
-Append to `$SP/reports/$UNIT.md` with Bash (`cat >> … <<'EOF' … EOF`), page
-by page as you finish each, so that a killed agent keeps its work:
-
-- per page: path, places before, places after (0), and one line on anything
-  unusual;
-- at the end: totals, "needs parent" with file and the words, and the last
-  lines of the `--against` run over your pages.
-
-Your final message is ten lines at most.

@@ -75,7 +75,9 @@
  * number. Every entry must still be exercised — a listed deviation the corpus
  * no longer carries is a stale allowlist and fails the run — and every
  * deviation the corpus carries must be listed, so a re-keyed item can never
- * ship without an errata entry behind it.
+ * ship without an errata entry behind it. On a life-sciences page the entry's
+ * item also has its Source note and its decisions entry, or is a proved
+ * one-word typo (corrected-key-notes.mjs).
  *
  * The comparison needs the pinned CNXML, and `/sources/` is gitignored: it
  * exists on an authoring machine after `npm run source:fetch` and never in
@@ -132,6 +134,7 @@ import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
 // (A cycle: source-readings.mjs works a solution's arithmetic with knowledge-check.mjs, which imports this file. Each uses the other inside functions only.)
 import { itemReadings, readingLines } from './source-readings.mjs';
+import { DECISIONS, correctedKeyFaults, correctedKeyLine, lineUnder } from './corrected-key-notes.mjs';
 import {
   KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, letterUnits, listedLetters, sortedLetters, timesAsked, differenceSides, differenceStated, multipleStated, placesNamed, rangeEndAsked, ratioStated, replyOfThing, piecesOfExpression, pieceAsked, saysNone, caseAsked, unitOfAsked, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, answerDrawings, askedMeasures, COMPONENT_LABEL, WHOLE_SIZE_ASK, atMoment, bracketedVector, closingMeasure, equationsSet, exactValues, extremeClause, trigNames, letteredAnswer, listedReplies, listedReply, leadingUnit, printsEveryQuestion, timesNamed, answerDimensions, dimensionOf, prefixOf, printsExpression, measuredQuantities, namesSymbol, sameMeasure, symbolName, unitPrint, vectorComponent, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked, withoutClosing,
 } from '../lib/keyed-units.mjs';
@@ -177,6 +180,9 @@ const shortSolutionWords = (solution) => normalizeWhitespace(solution).split(/\s
  * entries without it are listed with their reasons in
  * verify-source-keys.source-print.test.mjs. The content lint
  * `corrected-key-source-value` (tools/lint/chemistry-ch18.mjs) reads it.
+ * `typo: true` on a life-sciences `key` entry says the page keys the source's
+ * own option with one misspelled word corrected, which takes no Source note
+ * and no decisions entry; the gate proves it (corrected-key-notes.mjs).
  */
 export const DISCLOSED_DEVIATIONS = Object.freeze([
   {
@@ -313,6 +319,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-id2766993',
     kind: 'key',
     erratum: 2285,
+    typo: true,
     reason: 'the source option "intermural ganglion" misspells the module\'s own term "intramural ganglia" (fs-id2754854); the page prints the option as "intramural ganglion" (key A unchanged)',
   },
   {
@@ -684,6 +691,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-id1167662480378',
     kind: 'key',
     erratum: 754,
+    typo: true,
     reason: 'source keys option C "Cyclospora cayetanesis" (missing "n") — a one-word source misspelling the module itself spells "cayetanensis" four times; the page corrects the option in place and keys "Cyclospora cayetanensis"',
   },
   {
@@ -691,6 +699,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-id1167660271315',
     kind: 'key',
     erratum: 744,
+    typo: true,
     reason: 'source keys option B "Vibrio cholera" (missing the final "e"), one of six sites where the module drops the "e" after spelling "Vibrio cholerae" correctly at first mention; the page corrects the option in place and keys "Vibrio cholerae"',
   },
   {
@@ -712,6 +721,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-id1167660333416',
     kind: 'key',
     erratum: 797,
+    typo: true,
     reason: 'the source KEY (option C) "Trypanosoma brucei rhodanese" misspells the subspecies the module body prints as "rhodesiense"; the page keys "Trypanosoma brucei rhodesiense" (one-word typo rule); option order and letter unchanged.',
   },
   {
@@ -921,6 +931,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-id1183443',
     kind: 'key',
     erratum: 1807,
+    typo: true,
     reason: 'the source misspells "pluripotency" as "pleuripotency" in the stem and in every option of the ordering item (the module body spells it pluripotency); the page prints the corrected spelling in the stem, the options, and the key — the keyed option (D) and its order are unchanged',
   },
   {
@@ -7095,7 +7106,8 @@ export function readingInAskedUnit(answer, question) {
  */
 const FUNCTION_WORDS = new Set('a an the of and or to in on at by for with as is are was were be been it its this that these those which so also then than there their'.split(' '));
 
-function editDistance(a, b) {
+/** How many letters it takes to turn `a` into `b`. */
+export function editDistance(a, b) {
   let row = Array.from({ length: b.length + 1 }, (_, at) => at);
   for (let i = 1; i <= a.length; i += 1) {
     const next = [i];
@@ -7419,6 +7431,19 @@ export function wordLabelledValues(answer) {
     printed: text.slice(mark.index + mark[0].length, marks[index + 1]?.index ?? text.length).replace(/[;,.\s]+$/, '').trim(),
   }));
   return new Set(entries.map((entry) => entry.label)).size === entries.length && entries.every((entry) => entry.printed) ? entries : [];
+}
+
+/**
+ * The counts an answer states after their names — "the number of neutrons is
+ * 74 (127 − 53 = 74)", "the number of electrons is 54" (2.3) — as
+ * `[{ numeral, name }]`, the name in the singular. A comparison ("the number of
+ * electrons is 2 less than …") is no count, and a name with a word before it
+ * ("the number of valence electrons is 8") is another count.
+ */
+export function countsAfterName(answer) {
+  return [...String(answer ?? '').matchAll(/\bnumber of ([a-z]{4,}) (?:is|are|was|equals|=) (\d[\d.,]*)(?![\d.,]*\s*(?:%|(?:less|fewer|more|greater|times)\b))/gi)]
+    .map((match) => ({ numeral: printedNumerals(match[2].replace(/[.,]+$/, ''))[0], name: match[1].toLowerCase().replace(/s$/, '') }))
+    .filter((entry) => entry.numeral);
 }
 
 /** The name a closing sentence asks — "Enter the IUPAC name." → 'iupac', "Enter the common name." → 'common' — or null. */
@@ -10239,9 +10264,16 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // them is printed in the segment. The item whose closing sentence asks
     // for one by name ("Enter the number of neutrons.") is keyed with THAT
     // number: a swapped pair is a wrong key the printed-number test passes.
+    // A count said after its name is the answer's own statement of it, and is
+    // read before a number that only stands in front of the name: 2.3's iodine
+    // anion, "a neutral iodine atom contains … 53 electrons … the number of
+    // electrons is 54", confirmed the atom's 53 and refused the ion's 54
+    // (`countsAfterName`; Derek, December 29, 2026).
+    const after = countsAfterName(said);
     const named = [...said.matchAll(/([−–-]?\d[\d.,]*)\s+([a-z]{4,})/gi)]
       .map((match) => ({ numeral: printedNumerals(match[1])[0], name: match[2].toLowerCase().replace(/s$/, '') }))
-      .filter((entry) => entry.numeral);
+      .filter((entry) => entry.numeral && !after.some(({ name }) => name === entry.name))
+      .concat(after);
     const names = [...new Set(named.map((entry) => entry.name))];
     // …and ONE named count beside another quantity — "3.34 tanks (2.34 × 10⁴
     // L)" (9.3) — under a closing that asks for "the number of" it: the
@@ -10970,6 +11002,8 @@ export function gateState(repositoryRoot, deviations = DISCLOSED_DEVIATIONS) {
   const uncompared = [];
   // …and the lists of a Physics page (source-readings.mjs): `{ page, line, kind, detail }`.
   const readings = [];
+  // The life-sciences items keyed against the source under a `key` entry (corrected-key-notes.mjs).
+  const corrected = [];
   // The entry of the KIND the item needs: one exercise may carry a `key`
   // entry for its fill-in and a `solution` entry for the self-check under it
   // (10.6's nickel Check Your Learning, both erratum 3304), and each is in
@@ -10986,7 +11020,7 @@ export function gateState(repositoryRoot, deviations = DISCLOSED_DEVIATIONS) {
       && (entry.key === undefined || itemAnswer === null || entry.key === itemAnswer),
   );
   return {
-    counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, uncompared, readings, deviationFor,
+    counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, uncompared, readings, corrected, deviationFor,
     elements: () => (elementData ??= loadElements(repositoryRoot)),
   };
 }
@@ -11057,7 +11091,7 @@ export function driftedFrom(row, rows, sources) {
 }
 
 export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
-  const { counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, uncompared, readings, deviationFor } = state;
+  const { counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, uncompared, readings, corrected, deviationFor } = state;
   // A section page is read against its module's own classes, a Chapter
   // Review page against the chapter-level ones, neither against the other's.
   const scope = pageScope(section);
@@ -11089,6 +11123,9 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
   // no part of it. One they tie to a worked example is that example's.)
   const readAs = ({ exercise, status }) => (exercise && (!['prose-key', 'unkeyed', 'figure', 'symbolic'].includes(status) || !units?.some((unit) => (unit.group ?? unit.id) === exercise.id)) ? exercise.id : null);
   const onPage = pageItems(pageMarkdown);
+  const disclosedKey = (deviation, item, exercise) => {
+    if (isLifeSciencesPage(section.localPath)) corrected.push({ deviation, item, exercise, under: lineUnder(pageMarkdown, item) });
+  };
   const physics = subjectOf(section.localPath) === 'physics';
   // The subjects whose corrected key accepts the source's rounded print (`correctedAcceptFault`).
   const acceptsPrint = ['chemistry', 'physics'].includes(subjectOf(section.localPath));
@@ -11277,6 +11314,7 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
         const deviation = deviationFor(section.localPath, verdict.exercise.id, wanted);
         if (deviation && deviation.kind === wanted) {
           used.add(deviation);
+          if (wanted === 'key') disclosedKey(deviation, item, verdict.exercise);
           // A text-in's tally is summed whole into the confirmed count, so
           // its disclosed corrections are counted beside it, not in it.
           if (item.type === 'textin') counts.textinDisclosed = (counts.textinDisclosed ?? 0) + 1;
@@ -11301,6 +11339,7 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
         const deviation = deviationFor(section.localPath, verdict.exercise.id, 'key');
         if (deviation && deviation.kind === 'key') {
           used.add(deviation);
+          disclosedKey(deviation, item, verdict.exercise);
           counts.fillin.disclosed += 1;
           notes.push(`${where} keys against the source solution on purpose (erratum ${deviation.erratum})`);
         } else {
@@ -11559,6 +11598,10 @@ export function checkCorpus(repositoryRoot, { contentRoot = 'content', verbose =
   if (register === 'check') failures.push(...registerFailures(repositoryRoot, differences, pagesRead));
   failures.push(...staleDeviations(deviations, used, pagesRead));
   failures.push(...keylessDeviations(state.excused));
+  // A life-sciences corrected key has its note and its decision (corrected-key-notes.mjs).
+  const correctedKeys = correctedKeyFaults(state.corrected, state.corrected.length
+    ? JSON.parse(readFileSync(path.join(repositoryRoot, DECISIONS), 'utf8')).sourceDefectDecisions : []);
+  failures.push(...correctedKeys.failures);
 
   const confirmed = counts.multiplechoice.confirmed
     + Object.values(counts.textin).reduce((a, b) => a + b, 0)
@@ -11580,6 +11623,7 @@ export function checkCorpus(repositoryRoot, { contentRoot = 'content', verbose =
     addedCount,
     uncompared: state.uncompared,
     readings: state.readings,
+    correctedKeys,
     pagesRead: checked.map((section) => section.localPath),
     sections: checked.length,
     // How many of them are Chapter Review pages.
@@ -11680,6 +11724,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url
   if (result.addedCount.added || result.addedCount.describing) {
     console.log(`  · ${result.addedCount.added} added sentence(s) in self-check model answers, ${result.addedCount.describing} drawing describing sentence(s)${verbose ? '' : ' (--verbose lists them)'}`);
   }
+  if (correctedKeyLine(result.correctedKeys)) console.log(correctedKeyLine(result.correctedKeys));
   for (const line of uncomparedLines(result.uncompared)) console.log(line);
   for (const line of readingLines(result.readings, { verbose })) console.log(line);
   if (result.differences.length) {

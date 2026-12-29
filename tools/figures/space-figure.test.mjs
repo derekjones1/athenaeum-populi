@@ -819,7 +819,7 @@ test('the gates read a space spec: the lint builds it, the regression snapshot r
   // every example printed in the `space` paragraphs of the docs builds
   const docs = readFileSync(resolve(REPO, 'docs/subjects/math.md'), 'utf8');
   const from = docs.indexOf('**A figure in three dimensions is a `kind="space"` figure');
-  const to = docs.indexOf('**Curves with no primitive are sampled');
+  const to = docs.indexOf('\n## Vectors\n', from);
   assert.ok(from > 0 && to > from, 'the space paragraphs are where the test looks');
   const examples = docs.slice(from, to).split('\n').filter((line) => line.startsWith('{"ariaLabel"'));
   assert.ok(examples.length >= 3, `three or more complete examples, found ${examples.length}`);

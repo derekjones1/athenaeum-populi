@@ -23,6 +23,8 @@ these differences:
   Practice Test, which live in the chapter's LAST section module
   (`<section class="review-exercises">`, grouped by section, and
   `<section class="practice-test">`); the parent gives you that module id.
+  The footer names the exception, a keyed end-of-section exercise under a
+  section those sets do not reach.
   Find each item in the raw CNXML by its numbers and compare the stem, the
   numbers, and the key with the `<solution>`. An item whose exercise has no
   `<solution>` (usually an even number) has no official key — the
@@ -64,27 +66,12 @@ these differences:
     `brief-math.md` step 4 against the source image in `SP/media/<mid>/`.
 - **Replacements** keep the item type and the section's coverage; take a
   different keyed exercise from the same section's Review Exercises or
-  Practice Test (never an end-of-section exercise — those belong to the
-  section page); grep the whole check and the section page for its numbers.
+  Practice Test (an end-of-section exercise only for a section those sets
+  do not reach, one its page does not ask, named in the footer as the
+  exception — the rest belong to the section page); grep the whole check
+  and the section page for its numbers.
 - **Footer:** the check's `Changes:` clause stays true (odd/even key parity,
-  Review-Exercise substitution, conversions). A check page without a
-  `<small>` provenance footer at all (both Precalculus checks, October 12,
-  2026) gets one at close, written by the parent: every fixer ends its
-  report with a `## Footer facts` list (each conversion, substitution,
-  split or merge, corrected key, or graph-read key, one line with the source
-  exercise id), a Sonnet agent drafts the two footers from those lists in
-  the style of the other books' checks, and the parent edits and appends
-  them after the second checker and the figure checker have finished (the
-  footer must stay the page's last block).
+  Review-Exercise substitution, conversions).
 - Check with `npm run verify-section -- <check page path>` and `npm run
   lint` (errors from chapters outside yours may be another agent's
   in-flight edit — re-run once, and report rather than fix them).
-
-## Parent duties on a math knowledge-check row
-
-- Split each check by `## Chapter` blocks, one fixer per one or two
-  chapters (about 25–35 items). Cross-chapter leaks are relayed by the
-  parent (SendMessage) to the fixer that owns them.
-- Replacement items get one fresh Opus **second checker** before the blind
-  solve.
-- The blind solver reads masked check pages; a check item needs no prose.

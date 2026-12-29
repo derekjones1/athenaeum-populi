@@ -11,11 +11,7 @@ It is distilled from the thirteen life-sciences check runs — Biology's
 eight unit checks and Microbiology's five block checks
 (`docs/history/biology.md`, `docs/history/microbiology.md`, "Knowledge
 Check N") — and first ran on this book for Unit 1 (`docs/history/anatomy-physiology.md` "Knowledge Check 1"): every step
-below ran as written. What that run measured, on all-Opus authors:
-checkers 13 findings on 72 items, sweeps 2 (both already among the
-checker's), parent read 0 beyond them, second checker 2 of 5
-replacements rejected — so with Opus authors the checker and the second
-checker carry the yield, and a second replacement round is normal, not a
+below ran as written. A second replacement round is normal, not a
 failure. Two tells the briefs did not name: a page's **objective heading
 or description** printing the key with its fact is a reverse recall (the
 "eleven organ systems" count), and a re-aimed cloze must blank what the
@@ -75,10 +71,6 @@ stem also fit "ciliated epithelium" until the blank moved).
   checker-clean and before the second checker: it costs a minute and shows
   the whole-page leak candidates and the key-position spread while fixes
   are still cheap.
-- **The sweeps earned their wave on Unit 2** where on Unit 1 they found
-  nothing new: 4 hard flags on 129 items (a page sortbins bin naming the
-  key's root, a page description, a Practice sortbins label plus rubric, a
-  sibling section's item re-asked), all missed by the per-chapter checkers.
 - **Checkers and sweeps converge; the sweeps' margin is page-side**. The hypovolemia leak was found four times, and
   17.5 and 17.10 by both the ch17 checker and sweep C, so the sweeps' marginal
   yield was the sortbins bin and objective heading/description cases (15.4
@@ -99,11 +91,6 @@ stem also fit "ciliated epithelium" until the blank moved).
 - **A key reused for a second fact is a double key, not a twin**: eosinophils keyed in 18.4 and 21.5 for different facts;
   `kc leaks` reports it as the option of each printing the other's key, and
   the page keys the term once after the fix.
-- **The sweeps carried the hard yield** (Unit 4): the four
-  chapter checkers found 0 hard on 72 items; both hard findings (an
-  18.1↔20.5 cross-block twin, a 21.7 rubric printed by the page's cloze) and
-  four of the seven replacements came from the two sweeps, each reading every
-  item beside its section page and the other blocks.
 - **An accept member that is an ordinary word grades a guess correct**: "NO" for nitric oxide in 21.5 would have marked a
   typed "no" right; drop such members.
 - **A replacement built on the sentence a page item already uses, with the
@@ -142,11 +129,6 @@ stem also fit "ciliated epithelium" until the blank moved).
   and "about 50-60 percent" was the only option between them; the
   mixed-format fix (single numbers against a range key) would have been a
   second tell, so the item changed sentence.
-- **The sweeps out-yielded the checkers four to one on the margin**: checkers 8 hard on 108 items, sweeps 17 hard (about half
-  overlapping the checkers and each other); the sweeps' own margin was page
-  objective headings and hints (22.4, 22.7), sibling-page rubrics (25.1,
-  26.3), page hints naming a rubric clause (25.2), and the elimination cases
-  above.
 
 - **Cross-unit twins exist and the unit-scoped sweep cannot see them**: two of 21 ch28 items re-asked a fact an earlier unit's page
   already keyed or accepted (28.2 Wharton's jelly and 4.3; 28.2 apoptosis and
@@ -189,8 +171,8 @@ stem also fit "ciliated epithelium" until the blank moved).
 ## 2. The wave
 
 The prompt files below live in `kc-prompts/` beside this file (author,
-checker, sweep, second checker, solver, and the Unit 5 run's two clerk briefs
-as worked examples; its README names the placeholders) — copy them to
+checker, sweep, second checker, and solver; its README names the
+placeholders) — copy them to
 `$SP/kc/prompt-*.md` and substitute with `str.replace`, since every earlier
 run's scratchpad had been cleaned away by the next.
 
@@ -281,7 +263,10 @@ before the solve.
    and `node tools/verify/answer-ledger.mjs prune content`.
 2. Errata and claim findings as in `run.md` §4 (grep the errata file for
    the module id first: a section page's disclosed defect may carry a
-   decision the check must follow).
+   decision the check must follow). The errata Clerk's prompt gives the
+   finding with its module and element ids, the entry number, and the entry
+   it follows; a print page the Clerk cannot verify is left out of the
+   entry, never guessed.
 3. Add the check's route to `REPRESENTATIVE_PAGES` in
    `tests/accessibility.spec.mjs` (playbook Verify step 6). Then
    `npm run baseline:update` (it moves `--min-exercises`, `--min-verified`,
@@ -293,6 +278,12 @@ before the solve.
 4. The playbook's "Knowledge checks" section records the landed unit; the
    narrative goes to `docs/history/anatomy-physiology.md`; any new rule to
    the KC playbook or this file, placed as `docs/briefs/consolidate.md`
-   "At every close-out" says.
+   "At every close-out" says. The history Clerk writes from
+   `$SP/kc/RUN-FACTS.md`, the parent's record of the run, under the headings
+   of the last check's history section (the page's counts and key slots, run
+   shape, each reader's yield, every replacement with its reason, leaks,
+   spread exceptions, solve, errata, lessons, costs); it leaves out what the
+   record does not hold and invents no number. The parent places the
+   lessons.
 5. Commit the run's own files at a green close-out (`AGENTS.md`
    "Commits"), the check and the weight shift together.

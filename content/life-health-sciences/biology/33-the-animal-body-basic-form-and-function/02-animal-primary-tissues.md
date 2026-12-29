@@ -238,6 +238,8 @@ columnar
 transitional
 {{< /multiplechoice >}}
 
+*Source note:* The source keys the third option for the question above, which this section's own text on diffusion in the lungs and at blood capillaries contradicts; the page keys a different option, and the footer gives the reasoning. The options and their order are as printed.
+
 {{< multiplechoice
   question="Which type of epithelial cell is found in glands?"
   answer="cuboidal"

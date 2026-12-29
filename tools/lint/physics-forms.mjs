@@ -1,7 +1,7 @@
 /**
- * Eleven forms a Physics page is held to, proposed at the end of block 1
+ * Twelve forms a Physics page is held to: eleven proposed at the end of block 1
  * (docs/history/physics.md, "Lints proposed, not written") and written on
- * December 28, 2026. Each holds a rule of docs/subjects/physics.md:
+ * December 28, 2026, and `vectorFormHits` a day later. Each holds a rule of docs/subjects/physics.md:
  *
  *   orderOfMagnitudeHits   a key `10^{n}`: its form, its closing, and, where
  *                          the stem asks for an estimate, the words "order of
@@ -21,6 +21,9 @@
  *                          (lints-leaks.mjs), and a coefficient's own unit,
  *                          `(5\ \text{N/m})y\hat{\mathbf{i}}`, stays
  *   vectorLastDigitHits    `last-digit:1` or more on a key in angle brackets
+ *   vectorFormHits         a key in angle brackets, every component a plain
+ *                          number, with no form: a sum left undone is graded
+ *                          correct. A zero vector and a unit vector carry none
  *   altGlyphHits           an arrowed or a hatted letter in a `mediafigure`'s
  *                          alt or longdesc; a word's own accent (hôtel) passes
  *   bracketedProductHits   a product in brackets, unbraced, in a stem's inline
@@ -30,7 +33,8 @@
  *                          figures, or a link to an appendix on the page
  *
  * Measured the same day on Physics 1: bracketedProductHits 1, the Chapter 2
- * Review's volume of a parallelepiped, now braced; the other ten 0. They read
+ * Review's volume of a parallelepiped, now braced; the other ten 0. On December
+ * 29, 2026 vectorFormHits had 6, each now under `decimal`. They read
  * Physics alone: the rules are its playbook's.
  */
 import { mathSpans, shortcodes } from '../lib/content.mjs';
@@ -118,8 +122,36 @@ export function exactZeroHits(items) {
     .map((item) => ({ index: item.index, message: `${nameOf(item)}: the key ${keyOf(item)} is an exact zero, which is a count — write \`answer="0"\` and \`answerForm="whole-number"\`` }));
 }
 
+/** Is the key a vector, written in angle brackets? */
+const isVectorKey = (item) => /^(?:\\left\s*)?\\langle\b/.test(keyOf(item));
+const PLAIN_COMPONENT = /^([+\-−]?(?:\d+(?:\.\d+)?|\.\d+))(?:\s*\\times\s*10\^(?:\{([+\-−]?\d+)\}|(\d)))?$/;
+/** The components of a vector key as numbers; null where one of them is no plain number (a letter, a fraction, a radical). */
+export function plainComponents(key) {
+  const inside = /^(?:\\left\s*)?\\langle\b\s*(.*?)\s*(?:\\right\s*)?\\rangle$/.exec(squash(key))?.[1];
+  if (inside === undefined) return null;
+  const read = inside.replace(/\{,\}/g, '').split(',').map((one) => PLAIN_COMPONENT.exec(one.trim()));
+  return read.every(Boolean) ? read.map(([, number, power, digit]) => Number(`${number}e${power ?? digit ?? 0}`.replace(/−/g, '-'))) : null;
+}
+
+/**
+ * A vector of plain numbers carries a form. With none,
+ * `\langle -3-1,-2-4\rangle` is graded correct against `\langle -4,-6\rangle`
+ * (2.3, December 29, 2026). A zero vector and a unit vector carry none
+ * (physics.md, the `zero-vector` and `unit-vector` rows). A unit vector is known
+ * by its magnitude, 1, or, where its components are rounded, by the closing
+ * "Enter the unit vector …".
+ */
+export function vectorFormHits(items) {
+  return items.filter((item) => isVectorKey(item) && !formOf(item)).flatMap((item) => {
+    const components = plainComponents(keyOf(item));
+    if (!components || components.every((one) => one === 0)) return [];
+    if (Math.abs(Math.hypot(...components) - 1) < 1e-9 || /^Enter the unit vector\b/.test(closingOf(item))) return [];
+    return [{ index: item.index, message: `${nameOf(item)}: the key ${keyOf(item)} is a vector of plain numbers with no \`answerForm\`, so a sum left undone in a component is graded correct — write \`answerForm="decimal"\` where the stem's own numbers give the components exactly, or \`answerForm="sig-figs:N last-digit:0"\` where they are measured, N the figures of the key (docs/subjects/physics.md, "Answer shapes", the \`vector\` row)` }];
+  });
+}
+
 export function vectorLastDigitHits(items) {
-  return items.filter((item) => /^(?:\\left\s*)?\\langle\b/.test(keyOf(item)) && /(?:^| )last-digit:[1-9]/.test(formOf(item)))
+  return items.filter((item) => isVectorKey(item) && /(?:^| )last-digit:[1-9]/.test(formOf(item)))
     .map((item) => ({ index: item.index, message: `${nameOf(item)}: "${/last-digit:\d+/.exec(formOf(item))[0]}" on a vector loosens every component — write \`last-digit:0\`, with the other rounding of a tie in \`accept\` as the whole vector, or one fillin per component where one of them needs the allowance` }));
 }
 
@@ -190,6 +222,6 @@ export function checkPageHits(text, filename = '') {
 export function physicsFormHits(text, items, filename = '') {
   return [
     ...orderOfMagnitudeHits(items), ...dimensionClosingHits(items), ...dimensionLineHits(text, items), ...oneFigureHits(items), ...drawnLengthHits(items), ...exactZeroHits(items),
-    ...vectorUnitHits(items), ...vectorLastDigitHits(items), ...altGlyphHits(text), ...bracketedProductHits(items), ...checkPageHits(text, filename),
+    ...vectorUnitHits(items), ...vectorLastDigitHits(items), ...vectorFormHits(items), ...altGlyphHits(text), ...bracketedProductHits(items), ...checkPageHits(text, filename),
   ];
 }

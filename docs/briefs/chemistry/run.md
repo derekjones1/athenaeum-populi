@@ -1,5 +1,13 @@
 # Running a Chemistry chapter — the parent's recipe
 
+**Chemistry 2e is finished.** This file is read for §0, "Before a ruling is
+sent", and "Edits after the solve", which the Physics recipe binds, and as
+the model for the next book. An edit to a finished page follows
+`docs/re-review/README.md`. **The next book hands its
+checker a masked page and an "open after solving" file**
+(`docs/briefs/physics/run.md` §2, `docs/briefs/physics/kc-run.md` §2); this
+kit's hand-off, with the run facts read first, is not copied.
+
 This is the orchestrator's checklist for "author chapter N of Chemistry".
 The parent reads it with the parts of `docs/briefs/anatomy-physiology/run.md`
 it names (§0, the remaps of §3, §4 step 5), the run-facts template,
@@ -748,10 +756,11 @@ is the surest way.
    **A landing whose Sections list grows has its front-matter
    `description` read for the same list**.
    - **A run that lands a section re-reads the earlier pages' words for it**,
-     across the whole book: the placeholders (`grep -rn "not yet on this
-     site\|later section of this chapter" content/physical-sciences/chemistry`)
-     and the chapter's topic (`grep -rn -i "chapter on <topic>"
-     content/physical-sciences/chemistry`). The parent corrects those.
+     across the whole book: the placeholders
+     (`grep -rn "not yet on this site\|later section of this chapter" content/physical-sciences/chemistry`)
+     and the chapter's topic
+     (`grep -rn -i "chapter on <topic>" content/physical-sciences/chemistry`).
+     The parent corrects those.
 4. `npm run source:history -- --output docs/source/openstax-upstream-history-audit.md`.
 5. **Ledger.** Merge the authors' results and the solve results, prune,
    then provenance (`docs/briefs/anatomy-physiology/run.md` §4 step 5, with

@@ -1235,6 +1235,161 @@ polar grid with one petal shaded:
 {"ariaLabel":"…","xMin":-4,"xMax":4,"yMin":-4,"yMax":4,"unit":40,"grid":false,"circles":[{"at":[0,0],"r":1,"faint":true},{"at":[0,0],"r":2,"faint":true},{"at":[0,0],"r":3,"faint":true}],"lines":[{"slope":1,"faint":true},{"slope":-1,"faint":true}],"parametric":[{"r":"3sin(2theta)","from":0,"to":"2pi","orientation":["pi/8"]}],"areas":[{"parametric":{"r":"3sin(2theta)","from":0,"to":"pi/2"}}]}
 ```
 
+**Curves with no primitive are sampled from their exact equation into
+`polylines`, and `polylines` are NOT clipped to the grid.** That is now for a
+curve with neither form above: a $y=f(x)$ is a `functions` entry, and a
+parametric or polar curve — a polar conic, a rose — is a `parametric` entry, as
+a rotated conic may be too (its rotated $x(t),$ $y(t)$). Finished pages whose
+rotated conics, polar conics, damped waves, and roses are sampled `polylines`
+stand; the sampling is analytic, not a spline. Drop every sample outside the
+window (splitting a branch into separate runs where it leaves) or the curve
+runs off the figure. In `figure` mode, which has no ellipse primitive, sample
+≥120 points for a closed ellipse, as a `polygons` entry (a `figure` takes no
+`polylines`) — a 24-point polygon shows its corners at zoom. Double-cone
+conic-section schematics (a cone cut by a plane, hidden portions dashed) come
+from `node tools/figures/cone-schematic.mjs` — an exact construction under the
+§9.2 oblique projection — never from an hourglass wireframe; keep such a
+composite to two panels, because a `figure` wider than ~340 px scales its label
+font up until adjacent titles collide. A `figure`-mode dimension diagram draws
+the object it dimensions (a cooling tower's sides are sampled from its own
+hyperbola, not left as bare dimension lines). Regenerate a cone schematic from
+the tool and never hand-edit its segments; a large panel passes `rimSamples` /
+`traceSamples` (10.3 uses 60/40).
+
+**A polar grid is `faint`**. Draw the rings as `circles`
+and the spokes as `lines` — or as `segments` from the pole to the rim, for a
+half grid whose spokes must stop at the axis — each with `faint: true`: the gridline style
+(hairline, 20% opacity, flush with the grid edge), never dashed, no
+arrowheads, no label (each throws), and no placement obstacle — a label may
+sit on a ring as it sits on a gridline. A ring is never dashed and never
+split into arcs to dodge a label; the tick-digit knockout handles whatever
+passes under a digit. Name a ring or spoke with a `texts` entry. The
+readability gate skips faint strokes.
+
+When a graph's window never reaches the origin — a year axis, a dollar axis —
+`tickLabels` still labels both axes along the drawn edges. Turn digit
+grouping off per axis with `xTickGrouping: false` so a year reads 1975 rather
+than 1,975. Where the source numbers only one axis, `tickLabels` also takes
+`'x'` or `'y'` to label that axis alone. The tick options `xTickOffset` /
+`yTickOffset`, `tickKnockout`, `xTickFormat` / `yTickFormat`, the
+lettered marks `xMarks` / `yMarks`, `xBareTicks` / `yBareTicks`,
+`xAxis` / `yAxis`, and `xAxisDashed` / `yAxisDashed` are described under the graph-core rules
+above.
+Every arrowhead the engine draws — axis, line, curve, `figure` arrow mark,
+number-line annotation — is one shape, 10 px long and 7 wide (apex 39°; a
+10 × 10 head read as a ▼ glyph on a line at 26.57°). Write absolute value in a
+label with the ASCII `|`, which the engine draws as a paren-height bar (Helvetica's `|` glyph reads as `l`); never substitute `∣`
+or `｜`.
+
+Gridlines sit on multiples of the grid step, as tick labels sit on multiples
+of the tick step — never at `xMin`, `xMin + step`, …. So
+a window edge may be whatever the curve needs (`xMin: -3.5`, `yMin: -30`
+under a step of 50) without moving the lattice off its ticks. Where a step is
+too dense to draw, the engine thins it to a spacing that divides the tick
+step, so every tick still has a gridline. What the engine cannot supply is a
+step that suits the window: a zoomed window (`xMin: 2.4, xMax: 3.1`, ticks
+every 0.2) under the default `gridStep` of 1 draws one vertical gridline, at
+3, or none at all — set `xGridStep`/`yGridStep` to the tick step when the
+grid is meant to show.
+
+`buildNumberLine` draws a single boundary with `marker` + `shade`, and any
+compound set — $(-\infty,2)\cup(2,\infty)$, $[1,3]\cup(5,\infty)$ — with
+`intervals`: one entry per heavy stretch, each `{ from?, to?, fromType?,
+toType? }`. Omit `from` or `to` to run that end to the arrow, and mark
+excluded endpoints `'open'` so they render hollow (a hollow circle, like
+an open point of a graph — `"open": true` — is knocked out of every stroke
+under it: no baseline, axis, gridline, curve, or shading shows through the
+hole, and no spec fills it or stops a curve short of it by hand). `fromType`/`toType` also
+take `'paren'` or `'bracket'`, which draw the interval-notation glyph on
+the axis instead of a circle — `(` or `[` at a `from`, `)` or `]` at a
+`to` — with the stretch running from the glyph and, under a paren, no tick. The layout checker exempts a lone `(` `)` `[` `]`
+glyph crossed by the solid axis, its tick, or the shaded ray, as the inline
+pass always did. Two more props: `step` — tick spacing
+(default 1); with it, `min` and `max` may be any finite numbers so long as
+(max − min) / step is a whole number, and labels print with as many
+decimals as the longest of min, max, and step carries — 0..1 by 0.1 reads
+0.0 … 1.0, −1..0 by 0.01 reads −1.00 … 0.00, an integer step on integer
+ends prints plain; and `labelEvery` — label every k-th tick counting from
+min (default 1, a positive integer); the unlabelled ticks between are minor
+ticks, drawn shorter (±4 px against ±6 px).
+
+Four more props: `width` — px length of the line (default 264; the hand drawings
+run 528, and eleven two-decimal labels or hundredth ticks collide at 264,
+so a tenths-or-finer line takes 528); `labelDecimals` — the decimals every
+tick label prints, refused unless every labelled value is exact at that
+precision (step 0.01 labelled every 10 may print 0.0 … 1.0); on `points`,
+`labelSide: 'below'`, `labelNudge: [dx, dy]` px, and `leader: true` (a
+hairline from the dot to a nudged label — 3/4 beside 6/5 part this way);
+and `annotations` — `[{ kind, side?, label?, from?, to?, at?, arrows? }]`
+with kinds `arrow` (from → to, head at `to`, or `arrows: 'start' | 'both'`),
+`arc` (from < to, label at the apex: a distance "3", a jump "0.2"),
+`pointer` (a short arrow at `at`, label beyond it: "zero"), and `text` (a
+caption centred at `at`: "Negative numbers", "← smaller"). Positions are
+values on the line, never px; `side` is `'above'` (default, which drops
+the line 34 px to make room) or `'below'`. One colour: a source's red and
+blue arrow pair becomes an above/below pair told apart by its labels. The
+lint reads three numeric `text` annotations sitting on their own values as
+a hand tick row, like three `texts` on a graph.
+
+A sign chart is a number line
+with `rows` — `[{ side?, label?, signs: [{ at, text }] }]`, each row a line
+of `+` / `−` signs centred on the VALUES `at` (one per interval), 20 px per
+row above (default) or `side: 'below'` the line, listed in reading order top
+to bottom, with `label` ("x − 1", "(x − 1)/(x + 3)" — flat, no fraction bar)
+right-aligned left of the left chevron — and `dividers` —
+`[{ at, dashed? }]`, dashed verticals at the zero partition numbers spanning
+the rows and skipping the tick-digit band. The solution set is the usual
+`intervals` with `paren` / `bracket` ends. A side carries rows or
+annotations, never both; the lint reads a numeric row sign like a numeric
+caption.
+
+A particle's path along a coordinate axis is a number line with `path` —
+`{ stops: [{ at, label? }, …], beyond? }`, the start and every turning
+position in order of travel. The engine draws a dot at the first stop, each
+leg in its own lane higher than the last (16 px over the line, then 18 px
+apart; the line drops to fit), and joins consecutive legs with a turn-around
+— two exact quarter-circle corners and a short vertical whose outer edge
+sits on the stop's value, with a dot at its middle. Every leg but the last
+carries an arrowhead mid-leg in its direction of travel; the last carries
+one at its tip only — `beyond: true` sends it on past the axis's end, and
+without it the path ends in its head on the last stop. A stop's `label` sits above the
+start dot (beside it if a higher leg would strike it), beside a turn on the
+side it bulges toward, and past a closed path's tip. Every interior stop
+must reverse the direction, and the above side then carries no
+annotations, rows, or point labels (put them `side: 'below'`).
+Example 3.36's path, $s(0)=4,$ $s(2)=24,$ $s(4)=20,$ then right:
+
+```
+{"ariaLabel":"…","min":-8,"max":24,"step":4,"path":{"stops":[{"at":4,"label":"t = 0"},{"at":24,"label":"t = 2"},{"at":20,"label":"t = 4"}],"beyond":true}}
+```
+
+**A "generic" source curve is still a function: fit a formula, then render the
+formula.** When the source shows a freeform-looking curve (a wavy
+vertical-line-test graph, a smooth curve through labeled points), fit a cubic
+through the labeled points and stated extrema, or use a `sine` curve for a
+wave, and record the fitted formula in the source ledger. Do not trace it with
+`smoothCurves`: its spline pins a zero tangent at every extremum and is only
+$C^1$ at the knots, rendering flat plateaus and curvature kinks. `smoothCurves`
+is a last resort for source art that truly has no formula; it requires
+`freeform: true` in each entry, and the lint refuses an entry without it and a
+pasted spline path (a `<path>` with cubic Bézier commands) that no such entry
+drew. `tools/figures/graph-core.test.mjs` guards this geometry.
+
+Every `apfigure` body has a non-empty `ariaLabel` (lint).
+
+Do not paste or download textbook equation images into content. Write equations
+as KaTeX, recreate tabular relationships as Markdown tables, and use `apfigure`
+for diagrams and graphs. File-backed Markdown/HTML images, raster formats
+(`.png`, `.jpg`, `.webp`, and similar), and inaccessible inline SVGs are
+rejected by the content lint. On a science page the source's own image is a
+`mediafigure`, the one file-backed image the lint permits.
+
+Recreated graphs and diagrams still require visual comparison with the PDF.
+Check geometry, labels, axes, endpoints, direction, and dark-mode contrast; a
+valid accessible SVG can still be mathematically wrong.
+
+## Figures in three dimensions
+
 **A figure in three dimensions is a `kind="space"` figure, never sampled
 edges** (`assets/js/lib/math/space-figure.mjs`, `buildSpace`). The author
 places objects in $(x,y,z)$ and states the projection the source art uses; the
@@ -1392,8 +1547,8 @@ this decides what is in front.
   `parametric` entry. `segments`, `polylines`, and `circles` take
   `orientation` too. A head on a stretch that `"hidden":"omit"` drops is
   dropped with it. A vector shorter than its head gets a smaller head.
-- `vectorField` — one object, the field's arrows ("A vector field is
-  `vectorField`" above).
+- `vectorField` — one object, the field's arrows ("Static figures", "A
+  vector field is `vectorField`").
 - `circles` — `{ at, r, plane }` (`"xy"`, `"yz"`, `"xz"`), or
   `{ at, r, normal }`, or the ellipse `{ at, u, v }` = at + u cos t + v sin t
   (a trace $\frac{x^2}{4}+\frac{y^2}{9}=1$ at $z=2$ is
@@ -1423,7 +1578,7 @@ character (`"ρ"`), a subscript as a Unicode digit (`"x₀"`) or the mark
 `\frac{…}{…}`, and a bold run inside an upright or italic label
 `\mathbf{…}` — $\mathbf v=\langle 2,4,1\rangle$ is
 `"\\mathbf{v} = ⟨2, 4, 1⟩"` on a label with `"bold": false`
-("Subscripts, superscripts, and bold in a label" above).
+("Static figures", "Subscripts, superscripts, and bold in a label").
 
 *Hidden lines — one rule.* A stroke is hidden exactly where an opaque face lies
 between it and the viewer, and a face is opaque when it is filled (a polygon, a
@@ -1506,172 +1661,7 @@ tints are background), the regression snapshot renders it, and
 graph's own axes), and a mesh or tint is never an obstacle. Tests:
 `tools/figures/space-figure.test.mjs`.
 
-**Curves with no primitive are sampled from their exact equation into
-`polylines`, and `polylines` are NOT clipped to the grid.** That is now for a
-curve with neither form above: a $y=f(x)$ is a `functions` entry, and a
-parametric or polar curve — a polar conic, a rose — is a `parametric` entry, as
-a rotated conic may be too (its rotated $x(t),$ $y(t)$). Finished pages whose
-rotated conics, polar conics, damped waves, and roses are sampled `polylines`
-stand; the sampling is analytic, not a spline. Drop every sample outside the
-window (splitting a branch into separate runs where it leaves) or the curve
-runs off the figure. In `figure` mode, which has no ellipse primitive, sample
-≥120 points for a closed ellipse, as a `polygons` entry (a `figure` takes no
-`polylines`) — a 24-point polygon shows its corners at zoom. Double-cone
-conic-section schematics (a cone cut by a plane, hidden portions dashed) come
-from `node tools/figures/cone-schematic.mjs` — an exact construction under the
-§9.2 oblique projection — never from an hourglass wireframe; keep such a
-composite to two panels, because a `figure` wider than ~340 px scales its label
-font up until adjacent titles collide. A `figure`-mode dimension diagram draws
-the object it dimensions (a cooling tower's sides are sampled from its own
-hyperbola, not left as bare dimension lines). Regenerate a cone schematic from
-the tool and never hand-edit its segments; a large panel passes `rimSamples` /
-`traceSamples` (10.3 uses 60/40).
-
-**A polar grid is `faint`**. Draw the rings as `circles`
-and the spokes as `lines` — or as `segments` from the pole to the rim, for a
-half grid whose spokes must stop at the axis — each with `faint: true`: the gridline style
-(hairline, 20% opacity, flush with the grid edge), never dashed, no
-arrowheads, no label (each throws), and no placement obstacle — a label may
-sit on a ring as it sits on a gridline. A ring is never dashed and never
-split into arcs to dodge a label; the tick-digit knockout handles whatever
-passes under a digit. Name a ring or spoke with a `texts` entry. The
-readability gate skips faint strokes.
-
-When a graph's window never reaches the origin — a year axis, a dollar axis —
-`tickLabels` still labels both axes along the drawn edges. Turn digit
-grouping off per axis with `xTickGrouping: false` so a year reads 1975 rather
-than 1,975. Where the source numbers only one axis, `tickLabels` also takes
-`'x'` or `'y'` to label that axis alone. The tick options `xTickOffset` /
-`yTickOffset`, `tickKnockout`, `xTickFormat` / `yTickFormat`, the
-lettered marks `xMarks` / `yMarks`, `xBareTicks` / `yBareTicks`,
-`xAxis` / `yAxis`, and `xAxisDashed` / `yAxisDashed` are described under the graph-core rules
-above.
-Every arrowhead the engine draws — axis, line, curve, `figure` arrow mark,
-number-line annotation — is one shape, 10 px long and 7 wide (apex 39°; a
-10 × 10 head read as a ▼ glyph on a line at 26.57°). Write absolute value in a
-label with the ASCII `|`, which the engine draws as a paren-height bar (Helvetica's `|` glyph reads as `l`); never substitute `∣`
-or `｜`.
-
-Gridlines sit on multiples of the grid step, as tick labels sit on multiples
-of the tick step — never at `xMin`, `xMin + step`, …. So
-a window edge may be whatever the curve needs (`xMin: -3.5`, `yMin: -30`
-under a step of 50) without moving the lattice off its ticks. Where a step is
-too dense to draw, the engine thins it to a spacing that divides the tick
-step, so every tick still has a gridline. What the engine cannot supply is a
-step that suits the window: a zoomed window (`xMin: 2.4, xMax: 3.1`, ticks
-every 0.2) under the default `gridStep` of 1 draws one vertical gridline, at
-3, or none at all — set `xGridStep`/`yGridStep` to the tick step when the
-grid is meant to show.
-
-`buildNumberLine` draws a single boundary with `marker` + `shade`, and any
-compound set — $(-\infty,2)\cup(2,\infty)$, $[1,3]\cup(5,\infty)$ — with
-`intervals`: one entry per heavy stretch, each `{ from?, to?, fromType?,
-toType? }`. Omit `from` or `to` to run that end to the arrow, and mark
-excluded endpoints `'open'` so they render hollow (a hollow circle, like
-an open point of a graph — `"open": true` — is knocked out of every stroke
-under it: no baseline, axis, gridline, curve, or shading shows through the
-hole, and no spec fills it or stops a curve short of it by hand). `fromType`/`toType` also
-take `'paren'` or `'bracket'`, which draw the interval-notation glyph on
-the axis instead of a circle — `(` or `[` at a `from`, `)` or `]` at a
-`to` — with the stretch running from the glyph and, under a paren, no tick. The layout checker exempts a lone `(` `)` `[` `]`
-glyph crossed by the solid axis, its tick, or the shaded ray, as the inline
-pass always did. Two more props: `step` — tick spacing
-(default 1); with it, `min` and `max` may be any finite numbers so long as
-(max − min) / step is a whole number, and labels print with as many
-decimals as the longest of min, max, and step carries — 0..1 by 0.1 reads
-0.0 … 1.0, −1..0 by 0.01 reads −1.00 … 0.00, an integer step on integer
-ends prints plain; and `labelEvery` — label every k-th tick counting from
-min (default 1, a positive integer); the unlabelled ticks between are minor
-ticks, drawn shorter (±4 px against ±6 px).
-
-Four more props: `width` — px length of the line (default 264; the hand drawings
-run 528, and eleven two-decimal labels or hundredth ticks collide at 264,
-so a tenths-or-finer line takes 528); `labelDecimals` — the decimals every
-tick label prints, refused unless every labelled value is exact at that
-precision (step 0.01 labelled every 10 may print 0.0 … 1.0); on `points`,
-`labelSide: 'below'`, `labelNudge: [dx, dy]` px, and `leader: true` (a
-hairline from the dot to a nudged label — 3/4 beside 6/5 part this way);
-and `annotations` — `[{ kind, side?, label?, from?, to?, at?, arrows? }]`
-with kinds `arrow` (from → to, head at `to`, or `arrows: 'start' | 'both'`),
-`arc` (from < to, label at the apex: a distance "3", a jump "0.2"),
-`pointer` (a short arrow at `at`, label beyond it: "zero"), and `text` (a
-caption centred at `at`: "Negative numbers", "← smaller"). Positions are
-values on the line, never px; `side` is `'above'` (default, which drops
-the line 34 px to make room) or `'below'`. One colour: a source's red and
-blue arrow pair becomes an above/below pair told apart by its labels. The
-lint reads three numeric `text` annotations sitting on their own values as
-a hand tick row, like three `texts` on a graph.
-
-A sign chart is a number line
-with `rows` — `[{ side?, label?, signs: [{ at, text }] }]`, each row a line
-of `+` / `−` signs centred on the VALUES `at` (one per interval), 20 px per
-row above (default) or `side: 'below'` the line, listed in reading order top
-to bottom, with `label` ("x − 1", "(x − 1)/(x + 3)" — flat, no fraction bar)
-right-aligned left of the left chevron — and `dividers` —
-`[{ at, dashed? }]`, dashed verticals at the zero partition numbers spanning
-the rows and skipping the tick-digit band. The solution set is the usual
-`intervals` with `paren` / `bracket` ends. A side carries rows or
-annotations, never both; the lint reads a numeric row sign like a numeric
-caption.
-
-A particle's path along a coordinate axis is a number line with `path` —
-`{ stops: [{ at, label? }, …], beyond? }`, the start and every turning
-position in order of travel. The engine draws a dot at the first stop, each
-leg in its own lane higher than the last (16 px over the line, then 18 px
-apart; the line drops to fit), and joins consecutive legs with a turn-around
-— two exact quarter-circle corners and a short vertical whose outer edge
-sits on the stop's value, with a dot at its middle. Every leg but the last
-carries an arrowhead mid-leg in its direction of travel; the last carries
-one at its tip only — `beyond: true` sends it on past the axis's end, and
-without it the path ends in its head on the last stop. A stop's `label` sits above the
-start dot (beside it if a higher leg would strike it), beside a turn on the
-side it bulges toward, and past a closed path's tip. Every interior stop
-must reverse the direction, and the above side then carries no
-annotations, rows, or point labels (put them `side: 'below'`).
-Example 3.36's path, $s(0)=4,$ $s(2)=24,$ $s(4)=20,$ then right:
-
-```
-{"ariaLabel":"…","min":-8,"max":24,"step":4,"path":{"stops":[{"at":4,"label":"t = 0"},{"at":24,"label":"t = 2"},{"at":20,"label":"t = 4"}],"beyond":true}}
-```
-
-**A "generic" source curve is still a function: fit a formula, then render the
-formula.** When the source shows a freeform-looking curve (a wavy
-vertical-line-test graph, a smooth curve through labeled points), fit a cubic
-through the labeled points and stated extrema, or use a `sine` curve for a
-wave, and record the fitted formula in the source ledger. Do not trace it with
-`smoothCurves`: its spline pins a zero tangent at every extremum and is only
-$C^1$ at the knots, rendering flat plateaus and curvature kinks. `smoothCurves`
-is a last resort for source art that truly has no formula; it requires
-`freeform: true` in each entry, and the lint refuses an entry without it and a
-pasted spline path (a `<path>` with cubic Bézier commands) that no such entry
-drew. `tools/figures/graph-core.test.mjs` guards this geometry.
-
-**An engine change is checked by a snapshot before and a compare after; every
-existing figure must render byte for byte.** Before touching
-`assets/js/lib/math/graph-core.mjs`, run
-`npm run figures:snapshot -- <before.json>` (every `apfigure` body,
-`mode="graph"` option, and legacy `data-spec` under `content/`, serialized
-through `toSvgString`); after it, `npm run figures:compare -- <before.json>`
-lists every figure whose SVG changed and exits 1 on any. Pass
-`--exclude <path>` to both for a page being edited during the change. A
-difference is a regression unless the change was meant to move that figure, and
-each intended one is named in the run's report
-(`tools/figures/figure-regression.mjs`).
-
-Every `apfigure` body has a non-empty `ariaLabel` (lint).
-
-Do not paste or download textbook equation images into content. Write equations
-as KaTeX, recreate tabular relationships as Markdown tables, and use `apfigure`
-for diagrams and graphs. File-backed Markdown/HTML images, raster formats
-(`.png`, `.jpg`, `.webp`, and similar), and inaccessible inline SVGs are
-rejected by the content lint. On a science page the source's own image is a
-`mediafigure`, the one file-backed image the lint permits.
-
-Recreated graphs and diagrams still require visual comparison with the PDF.
-Check geometry, labels, axes, endpoints, direction, and dark-mode contrast; a
-valid accessible SVG can still be mathematically wrong.
-
-### Vectors
+## Vectors
 
 A vector is graded per component, before any other reading (`vectorVerdict` in
 `check-answer.mjs`).
@@ -1849,7 +1839,7 @@ A vector is graded per component, before any other reading (`vectorVerdict` in
   typed straight through is `<\frac{1}{2,3>}`, invalid) — as it does inside
   a point's parentheses.
 
-### A point typed with its letter
+## A point typed with its letter
 
 Against a key that is a point — one parenthesized pair or triple — ONE capital
 letter, optionally subscripted, directly before the tuple or before `=` and the
@@ -1860,7 +1850,7 @@ lettered or all: `A(5,0,0),B(0,4,0),C(0,0,2)`. Two letters (`PQ(0,2)`), a
 lower-case `f(2)`, and every key that is not a point or a list of points are
 not read so.
 
-### A line in space written as equations
+## A line in space written as equations
 
 A key that is a chain or a list of equations, every side linear in $x$, $y$,
 $z$ with $z$ among them, whose links have rank 2 — a line's symmetric
@@ -1879,7 +1869,7 @@ of a line). It applies with no `answerForm` and no `answerMode` only
 and every other key — a parametric key, one plane, a system's solution — is not
 read as a line.
 
-### Notation the grader cannot take yet
+## Notation the grader cannot take yet
 
 The Compute Engine's LaTeX reader sets these limits; each was confirmed through
 the real grader. The first table is what the grader refuses, or does not hold
@@ -2013,119 +2003,12 @@ Each explains a lint error or a grader behavior an author will still meet:
   notation, so `u>10` behind "write the solution in interval notation" tells
   the learner who types `(10,\infty)` to write it as an inequality. The lint requires an interval-shaped answer (every `\cup`-joined
   part opens with `[` or `(`) behind any interval-notation ask.
-- **Leaving a fraction is the field's line, not a page's.** MathLive keeps the
-  caret under the bar after `/`, so `(2,pi/3,2)` typed straight through puts
-  `,2)` in the denominator, and `pi/2<=theta<=pi` the whole inequality.
-  - While a denominator holds a loose comma, equals sign, or inequality sign
-    the fill-in shows "Press the right-arrow key (→) to leave the fraction
-    before typing a comma, =, or an inequality sign." under the field, before
-    any Check (`assets/js/lib/math/fraction-caret.mjs`; typed in
-    `tests/vectors-in-space.spec.mjs`). A + or − typed there has a line of its
-    own where the key adds to or subtracts from a fraction over a number: "If
-    the + or − comes after the fraction, press the right-arrow key (→) before
-    typing it." No stem or typing line says it.
-  - An exponent is the same trap and has the same line, "… to leave the
-    exponent before typing …": after `e^y` the caret stays raised, so `e^y<=x`
-    is `e^{y\le x}` and `e^x=1` is `e^{x=1}` (a one-digit exponent, `x^2=4`,
-    leaves by itself). The upper limit of an integral or a sum is no exponent.
-    A fraction's line comes first when both hold.
-  - A subscript is the third trap and has the third line: after `c_1` the caret
-    stays lowered, so `c_1e^5x+c_2e^-2x` typed straight through is
-    `c_{1e^5x+c_{2e^{-2x}}}` and `c_1+c_2x` is `c_{1+c_{2x}}`; the right-arrow
-    key or a space leaves it (`c_1→e^(5x)→+c_2→e^(-2x)`, the parentheses
-    because an exponent takes one digit). While a subscript holds more than an
-    index the fill-in shows "Press the right-arrow key (→) to leave the
-    subscript before typing the rest of the term."
-  - What an index cannot hold: an exponent or a subscript of its own; an equals
-    sign or an inequality sign; a function with anything beside it, a fraction,
-    or a root; a digit with a letter, a Greek letter, or a parenthesis after it
-    (`1e`, `2x`), unless the letter is i, j, k, m, or n; a parenthesis that
-    closes one opened outside; a sign of arithmetic after a number alone (`1+`,
-    `0+h`) or among anything but digits and those five letters (`p+c`). So
-    `a_{n+1}`, `a_{n-1}`, `a_{2n}`, `a_{1,2}`, `f_{xy}`, `r_{\min}`,
-    `m_{\tan}`, and `K_{\text{sp}}` bring up nothing, the base of a logarithm
-    is not read (the field opens it itself: `logx` is `\log_{x}`), and the
-    limits of an integral, a sum, or a limit and the value under an evaluation
-    bar are no subscripts. No fill-in key, accepted form, or displayed answer
-    brings the line up. It comes before the other two: everything typed after
-    the slip is in the subscript, so the retyping starts there.
-  - A letter typed after a letter index cannot be told from a label (`y_px` is
-    `y_{px}`), and a key with arithmetic on another index letter (`a_{p+1}`)
-    needs that letter added to `subscriptHoldsTerm` first.
-- **The on-screen keyboard has a subscript key.** A touch device has no `_`,
-  and MathLive's own first layout keeps the subscript behind Shift on the
-  exponent key and in the long press of x. The site's first layout
-  (`assets/js/lib/math/keyboard-layout.mjs`, set once in `fill-in.js`) has the
-  key under the exponent key, where MathLive has ∀ (∃ behind Shift; no answer
-  on the site holds either), named "subscript" for a screen reader and in its
-  tooltip. It lowers a box after what stands before the caret and puts the
-  caret in it; the keyboard's right-arrow key leaves the subscript, and the
-  line above comes up there as it does for a hardware keyboard. Tapped: c, the
-  key, 1, the arrow is `c_1`. The e key of that layout writes the letter `e`,
-  not MathLive's `\exponentialE`, on which the exponent key raised nothing (e,
-  exponent, x came out `\exponentialE x^{}`). The box the exponent key opens
-  keeps every key until the arrow, unlike a typed `^`: e, exponent, 5, x, the
-  arrow is `e^{5x}`. The rest of the layout is MathLive's, copied because
-  MathLive does not export it; `keyboard-layout.test.mjs` reads the installed
-  MathLive's own and fails when the two differ in anything but those two keys,
-  so copy the new one after an upgrade. The other three layouts are MathLive's.
-  Entered on the keyboard alone, at 390 pixels wide, in
-  `tests/on-screen-keyboard.spec.mjs`.
-- **A sum is typed in the order it is read, and has a line of its own.** `sum`
-  opens `\sum_{▢}^{▢}` with the caret in the UPPER limit (`int` and `prod` the
-  same), and the right-arrow key or Tab goes upper, lower, out: `suminfty→n=0→`
-  then the term. While a sum's lower limit is empty and the caret is in its
-  upper limit the fill-in shows "Type the sum’s upper limit, then press the
-  right-arrow key (→) to move to the lower limit." — the fourth line of
-  `typingHelp`, and the first in precedence. The order a sum is read in works
-  too, because the field sends three keys where they are meant
-  (`assets/js/lib/math/field-mending.mjs`): `_` in the empty upper limit goes
-  to the lower limit; `^` in the lower limit, or just after the sign, goes to
-  the upper limit while that is empty; and the right arrow at the end of the
-  upper limit leaves the sign when the lower one is already filled. So
-  `sum_n=0→^infty→`, `sum_n=0^infty→`, and `int_0→^2pi→` are what they say. The
-  line for a subscript does not read a subscript on nothing (first in the field
-  or in a group) or under a capital sigma typed for the sign. The three keys
-  read MathLive's model, which is not public; each read is guarded, and
-  `tests/field-typing.spec.mjs` types them in Chrome. On the on-screen keyboard
-  the sum with its limits is the long press of `+`, and the keyboard's arrow
-  fills them, upper first; Shift and `+` is a bare `\sum` that takes no limits.
-- **A parenthesis after a decimal is the field's to mend.** MathLive keeps `(`
-  a bare character where digits and a decimal point stand before it (its
-  repeating decimal, `0.1(3)`) and looks one place too far left, so `0.5cos(`,
-  `0.5x(` and `2.5(` got the bare character; and it will not pair a `)` with a
-  bare `(` when digits and one more thing stand between them. Together:
-  `(0.5cos(8t)+1)` was `\left(0.5\cos\left(8t)+1\right)\right)`, `invalid`. No
-  answer on the site is a repeating decimal in parentheses, so
-  `field-mending.mjs` takes the bare `(` back as it is written and puts the
-  pair there, the caret inside, as after an integer. The recorder mends its
-  field the same way (`FillInElement.mendField`), so `keyboard-writings.json`
-  records what a learner's field holds.
-- **Eight more keys are the field's to mend** (`mendScriptKey` in
-  `field-mending.mjs`). A letter, sign or parenthesis after a whole number in a
-  function's exponent goes after the function: `sin^2x`, `csc^2(3x)`,
-  `sin^-1(x/3)`; MathLive leaves a function's out of its one-digit exponents,
-  and `\sin^{2x}` was `invalid`. The `_` of `log_4(…)` is dropped, `log` having
-  opened the base, and the base is closed by the letter or parenthesis after
-  it. A space straight inside parentheses does nothing (it left them:
-  `(x sin x)`). A `)` or `]` typed in a fraction, a root or an exponent that
-  ends its parenthesis is typed after it: `(cos(x/2)+1)` was `cos(x/2+1)`, and
-  `e^(5x/2)→` did not leave the exponent. A slash after `10e-49` takes `49`
-  alone, not scientific notation. `(` in the base that `log` opens is the
-  argument's, a common logarithm (`2log(x)+3log(y)`; a base in parentheses is
-  `log_(1/3)→`), and a space leaves the base (`4-log y`). A mixed number is
-  typed with a space, `1 2/3`. A power goes beside a prime (`x'^2`). An arrow
-  where none is needed does no harm: `sin^2→x` and `log4→x` give what they give
-  without it. A multi-character exponent with a letter still takes its
-  parentheses, on a function too (`sin^(2n)→`).
-- **What the field writes round an answer is not part of it.** `[0,6]` comes as
-  `\left\lbrack0,6\right\rbrack`, and the parentheses that hold an exponent or
-  a numerator together while it is typed stay (`(ln3)/2`, `750e^(0.04t)`,
-  `sin^(-1)`). `readKeyboard()` reads the brackets plain and drops parentheses
-  round a WHOLE exponent, numerator or denominator. An order of
-  differentiation, `f^{(4)}(x)`, keeps its own. Gate:
-  `tools/verify/typed-intervals.test.mjs` grades every interval key as typed,
-  and with the other bracket.
+- **No stem says how to leave a fraction, an exponent, or a subscript**: the
+  field shows its own line. `-\cos(n\pi)` for `(-1)^{n+1}` is `incorrect`, so
+  no hint suggests it. A wrong exponent is probed many times on a key with a
+  fifth power or higher below the bar. A stem that prints the unsimplified
+  factorial quotient is a multiple choice. How the field and the grader's
+  engine work is in `docs/architecture.md`, "The answer field and the grader".
 - **A function restated is a label.** `\cot A=\frac{13}{84}` for "Find
   $\cot A$" is read as its value, as `y=` and `f(3)=` are, where the key is one
   value with no `=` and the question names that function of that argument
@@ -2248,38 +2131,6 @@ Each explains a lint error or a grader behavior an author will still meet:
   label is stripped against a value key (`(f+g)(x)=`, `(f-g)(-2)=`,
   `(f\cdot g)(2)=`, `(fg)(x)=`, `\left(\frac{f}{g}\right)(x)=`,
   `(f/g)(-5)=`).
-- **The re-expression lint checks the declared form BEFORE grading a
-  candidate span through the engine**, because grading is value-then-form and
-  the engine's `simplify()` effectively never returns on a conjugate radical
-  quotient.
-- **The engine can hang, and the grader routes around it.**
-  Measured against the pinned 0.58.0 the engine has two distinct hang sites,
-  and `ce.timeLimit` interrupts neither: `isEqual()` never returns once either
-  operand keeps a radical-denominator quotient
-  ($\tfrac{\sqrt{2}}{\sqrt{x}-\sqrt{3}}$ — against *any* comparand), and
-  `simplify()` never returns on some differences of variable-radical
-  expressions. `equivalent()` in `assets/js/lib/math/check-answer.mjs` routes both classes
-  to bounded numeric sampling (see the guard banner there). A third
-  `isEqual()` hang: a negative power over a symbol times a rational with no
-  terminating decimal — `(6u)^{-3}`, `(3u)^{-2}`, `\tfrac13u^{-1}`, against
-  any comparand; every negative power over a symbol is sampled too.
-- **The engine's `isEqual()` guesses on a variable exponent too.**
-  `\frac{9^n-8^n}{9^n}` against `1-(\frac{8}{9})^n` gave `correct` and
-  `incorrect` from call to call. A pair in which BOTH sides hold a variable in
-  an exponent is decided by sampling — unless a base is a negative constant
-  (`(-1)^{n+1}`), which is real only at integers and keeps the engine's
-  comparison: sampled, it refused `(-1)^{n-1}` for `(-1)^{n+1}`. `-\cos(n\pi)`
-  for `(-1)^{n+1}` is `incorrect`; a hint never suggests it.
-- **The sampler's own limits**. An expression with a variable in an exponent is
-  evaluated unchopped (`.N()` turned a factor under 1e-10 into 0, and
-  `6e^{-3x}(2e^x+9)` was `incorrect` against its own expansion); a sample point
-  where an exponential is under 1e-10, or where a power passes $e^{\pm5000}$,
-  is skipped (`4^{t^4}` never came back). A numeral tower or a long factorial
-  (`9^{9^9}`) is read as no number.
-- **An unnamed function in a key** (`3x^{2}f(x)+x^{3}f'(x)`). `isEqual()`
-  called `f'(x)` equal to it. Each application, `f(…)` or `f'(…)`, is one
-  unknown number, equal arguments the same one, and the pair is compared as any
-  other: any arrangement is `correct`, any changed term `incorrect`.
 - **A sum left standing.** An infinite series typed against a key that
   holds no `\sum` is `form` ("That still asks for the sum of the series…")
   under every form and none, before the engine tries to evaluate it; a
@@ -2288,15 +2139,6 @@ Each explains a lint error or a grader behavior an author will still meet:
   `fraction` refuse. A key written in `f(1)`, `f(2)` is read as products
   (`f(2)-f(3)` graded `correct` against `f(1)-f(2)`): such a key is a
   multiple choice.
-- **The engine's `isEqual()` is wrong on a factorial over a letter.** It called
-  `\frac{n}{n!}` equal to `n` and `\frac{(-1)^kx^k}{k!}` equal to `(-1)^kx^k`,
-  and it floors a fraction under a factorial, so the usual sample points cannot
-  read one either. A pair that writes `!` (or a binomial coefficient) over a
-  letter is compared at whole-number values of those letters, every other
-  letter at the usual points (`agreesAtWholeNumbers`). A key with `n!` needs no
-  multiple choice for that reason. A stem that prints the unsimplified
-  factorial quotient is still a multiple choice ("The engine evaluates
-  factorials and finite sigma sums", below).
 - **The engine's `isEqual()` guesses on hyperbolic functions.** It samples at
   random points, large ones included, and gave a true identity
   ($\tfrac{e^x-e^{-x}}{2}=\sinh x$) either verdict from call to call, so one
@@ -2314,23 +2156,6 @@ Each explains a lint error or a grader behavior an author will still meet:
   floating point can put them apart is passed over (`withinRoundoff`):
   $\cosh^2\frac1u-\sinh^2\frac1u$ is $1,$ but near $u=0$ it is a difference of
   two numbers near $10^{11}.$
-- **It guesses on sines and cosines of a large phase too.** It compares at 41
-  random points in ±1000 to a tolerance of $10^{-10}$. A phase $kx$ then
-  reaches $10^6$, where roundoff is that large, so a true identity in several
-  letters came back equal on some calls and unequal on others
-  (`\cos(kx-t)+\cos(kx-t+y)` against $2\cos\frac{y}{2}\cos(kx-t+\frac{y}{2})$).
-  A pair that holds a sine, cosine, or tangent over a variable is decided at
-  the grader's fixed points.
-- **Its "equal" is refuted at a fixed point.** That tolerance is absolute, and
-  a quotient over a high power is under it at every random point, so a wrong
-  response was `correct` on some calls: `-\frac{9}{a^4b^2}` against
-  `-\frac{9}{a^5b}`, and that key with `\text{m/s}` typed after it. At the
-  grader's last step an "equal" is not taken where both sides have a finite,
-  nonzero value at two fixed points and stand apart there
-  (`apartAtFixedPoint()`); it decides nothing else. A side the engine gives as
-  0 says nothing: it drops a factor under $10^{-10}$, so $b^{17}$ is 0 at
-  $b=0.23$ where $b^9\cdot b^8$ is not. A wrong exponent is probed many times
-  on any key with a fifth power or higher below the bar.
 - **A bar written on one side only is read past its kink and below zero.** The
   sampler stops at its first three agreeing points (four under
   `plus-constant`), all below 9, so `\frac{1}{2\sqrt{x+4}}+|x-9|-(9-x)` graded
@@ -2397,10 +2222,6 @@ Each explains a lint error or a grader behavior an author will still meet:
   `\frac{\varepsilon}{3}` grades every spelling on its value. Write
   `\varepsilon` in keys and on the page (`docs/subjects/calculus.md`,
   ruling 15).
-- **Do not "fix" deliberate conversions back.** An item authored as a
-  `multiplechoice` because no token's feedback names its ask (the
-  standard-form class, a quotient-to-a-power among fraction forms) is sound
-  content converted deliberately.
 - **The engine evaluates factorials and finite sigma sums, and it cannot read a
   `!` inside a form predicate**. Retyping `5!`, `\frac{12!}{6!6!}`, or
   `\sum_{k=1}^{5}k^2` grades `correct` against the keyed integer, so every
@@ -2489,13 +2310,6 @@ again (the row that made each is in `docs/history/math.md`):
 - **A Try It that is a scalar multiple of the worked example above it, or
   a printed expansion with its letters renamed,** prints its key: swap it
   for a keyed exercise of the same objective, as for an exact repeat.
-- **A multiple choice that exists only because the grader once could not
-  take the answer** (interval notation, a union, a domain or range, a
-  number, a function formula) is a fill-in again with the form on every
-  endpoint; categorical multiple choice (yes/no, which graph, describe the
-  transformation, a graph-read estimate, a pair that cannot be one entry)
-  stays. An MC whose correct option prints the next item's key becomes a
-  fill-in under the shape's token.
 - **A "graph the inequality" exercise split into a fill-in and a
   recognition MC** must not ask a feature the MC's graphs draw: pose the
   fill-in on a sibling exercise whose boundary is not drawn.
@@ -2519,10 +2333,6 @@ again (the row that made each is in `docs/history/math.md`):
   otherwise; square brackets typed as grouping grade
   like parentheses; a right value typed as the unworked calculation is told to
   finish it. Report a case; never widen a matcher or checker to pass a page.
-- **A page whose footer says it omitted the source's figures** restores
-  each worked example's graph and the concept figures the prose explains
-  as `apfigure`s on the source window — never a Try It's or exercise's
-  answer graph.
 
 The corpus-wide replay audit (`npm run verify:replay` and its manual bare-RHS
 companion) is documented in `docs/history/math.md`.

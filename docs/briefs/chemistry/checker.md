@@ -147,8 +147,7 @@ catch.
 - **The small conventions of rule 9** (playbook "The section page, in
   order"), ticked one by one: a numbered figure or table in running
   text is a describing phrase; a reference to another section is a
-  link to its page (plain text only in a hint, or while that page is not
-  written), and the footer says so.
+  link to its page (plain text only in a hint), and the footer says so.
 - **A part takes its period before an added question too** ("…adding
   heat. In which direction …?"): the lint reads only the stem's end and an
   added "Enter", "Type", or "Sort" sentence (playbook "Stems", "Every stem

@@ -91,7 +91,15 @@ Before writing:
        fill-in's key or a multiple-choice key written as mathematics, on
        every book. It refuses a footer that
        prints a text item's answer on every book too
-       (`tools/lint/footer-text-key.mjs`). A clause names an
+       (`tools/lint/footer-text-key.mjs`). Under a multiple choice it
+       refuses, on every book, a note that names the place of the item's
+       own key ("option b" under an item keyed at b) and, where the item
+       has two options, a note that names either place as a key
+       (`tools/lint/choice-note.mjs`); and it refuses a footer clause that
+       states a multiple choice's key as its key, in the option's words or
+       by its letter ("is re-keyed … to "osteogenic cells"", "keyed **B**":
+       `tools/lint/footer-choice-key.mjs`). A key given in other words is
+       a reader's to find. A clause names an
        added item by count, kind, and place, the place counted by
        `tools/lint/footer-text-key-report.mjs`; the rules a rewording
        follows are `docs/re-review/brief-footer-keys.md`.

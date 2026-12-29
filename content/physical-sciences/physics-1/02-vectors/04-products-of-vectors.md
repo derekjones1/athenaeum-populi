@@ -363,6 +363,7 @@ the magnetic force vector $\vec{\mathbf{F}}$ is perpendicular to the magnetic fi
 {{< fillin
   question="Given two vectors $\vec{\mathbf{A}} = -\hat{\mathbf{i}} + \hat{\mathbf{j}}$ and $\vec{\mathbf{B}} = 3\hat{\mathbf{i}} - \hat{\mathbf{j}}$, find $\vec{\mathbf{A}} \times \vec{\mathbf{B}}$. Enter the vector product as a vector."
   answer="\langle 0,0,-2\rangle"
+  answerForm="decimal"
   answerDisplay="$-2\hat{\mathbf{k}}$"
   hint="Use the expression for the cross product in terms of scalar components, or the cross products of the unit vectors."
 >}}

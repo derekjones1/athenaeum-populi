@@ -24,7 +24,10 @@
  * Not held to it, and why:
  * - A `textin` with an `answerForm`. A formula, an equation, or an ordering
  *   is no word: `footerKeySpellings` (lints-leaks.mjs) reads those.
- * - A `multiplechoice` whose option is words, as `footerOptionKey` ruled.
+ * - A `multiplechoice` whose option is words: an option's word stands in a
+ *   footer for many another reason (`footerOptionKey`, lints-leaks.mjs). What
+ *   is read of it is a clause that states the option as the item's key, on
+ *   every book (footer-choice-key.mjs).
  *   (A cloze is a `textin`, and is read: "torque" was one.)
  * - No common word is exempt. Of the 5,610 answers and members the books'
  *   word items take, none is "yes", "no", or a number in words, and of the

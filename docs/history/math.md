@@ -5941,3 +5941,841 @@ After the last fix round, `node tools/verify/verify-replay.mjs --file <page>` on
 If you did not read a part named here, say which lines at the top of your report (Volume 3's 4.7 checker did: `math.md` 561–1003 and 1226 to the end), so the parent knows which rules nobody read the page against.
 
 </details>
+
+## The corpus review: the decisions applied (December 29, 2026)
+
+Derek decided every question of the entry above as recommended ("Continue,
+and apply your reccomendations for the decisions for me"). The whole account,
+the decisions that wait, and the new list for Derek are in
+`docs/history/authoring-playbook.md`, "The corpus review: the decisions
+applied (December 29, 2026)". This entry is what changed for mathematics.
+No item of a mathematics book changed; two footers did.
+
+### The documents
+
+Two fixers: AM1 took `math.md`, `calculus.md`, and `docs/architecture.md`;
+AM2 took the Calculus kit and the mathematics Knowledge Check playbook.
+Three second readers read the old text against the new: three findings, all
+applied.
+
+**`calculus.md`** (AM1):
+
+- **Ruling 57, for an item written or edited now** (M1a-1): a multiple of π
+  takes ruling 90's form; π beside a number or a radical, `evaluated-trig
+  radians exact`; π in a denominator, `no-like-terms`, or `exact` where the
+  source prints the quotient unreduced. Probed on Volume 3, Section 5.2, 30
+  cases: `\frac{1}{6}(8+3\pi)` against itself is `form` under ruling 90's
+  form and `correct` under ruling 252's.
+- **Ruling 116** (M1a-2): a region boundary the stem does not name is ruling
+  73's, a method it does not state is ruling 80's; both stay unasked.
+- **Ruling 2** (M1a-3): the tag "(lint)" covers both halves of the sentence,
+  and the body item keyed a number. The lint refuses the legend on every
+  fill-in of a Practice group with no infinite key and on a body fill-in
+  whose own key is finite: 38 items in 12 sets carry it, all in Volume 1,
+  and all 12 hold an infinite key.
+- **Ruling 308** is headed "Typing sentences go by class" (M1b-1), and
+  **ruling 319's row** takes `exact` only where the source prints the
+  quotient unreduced (M1b-2): `\frac{14}{2\pi}` for `\frac{7}{\pi}` is `form`
+  under `no-like-terms` and `correct` under `exact`.
+
+**`math.md` and `docs/architecture.md`** (AM1):
+
+- **The fourteen notes on the answer field and the grader moved** to
+  `docs/architecture.md`, "The answer field and the grader" (M2b-1): 1,956
+  words, one difference ("below)" is "in docs/subjects/math.md)"). One bullet
+  of author's orders stands where the first of them stood.
+- **"Figures in three dimensions" is a section of its own** after "Static
+  figures" (M2b-2), four `###` headings are `##`, and the paragraph on the
+  figure engine's snapshot is in `docs/architecture.md`, "Change boundaries".
+- **Three bullets of "Standing notes from the closures" are cut** (M2b-3):
+  below.
+
+**The Calculus kit** (AM2):
+
+- **The two logs went whole to this file** (M3-D1): "What the pilot cost" of
+  `run.md` (2,583 words) and §5 "What the runs measured" of `kc-run.md`
+  (1,718 words), below. Twenty instructions that stood only in the logs now
+  stand in their steps; the ledger names each and the step.
+- **The stories of single chapters left §1 to §5 of `run.md`** (M3-D4): 31
+  passages, below. Every imperative stayed, with the writings that failed
+  (`(1-2,1)`, `in^2/min`, `e^5x`, `[a,b]`).
+- **Each of four files opens with a status line**, and `[Calculus]` stands
+  before each part that only a Calculus volume needs (M3-D2).
+- **The `space` caption sentence** is in the author's "Figures" (M3-D5).
+- **A section the sets do not reach takes a keyed end-of-section exercise
+  its page does not ask**, in every mathematics book (M3-D6,
+  `docs/knowledge-check-playbook-math.md`).
+
+The second readers' three findings, as applied:
+
+1. Ruling 57's new clause was flat ("whatever rulings 48, 69, 75, and 90
+   give") and set aside two exceptions that stand. It now reads "π in a
+   denominator is `no-like-terms` (ruling 252), or `exact` where the source
+   prints the quotient unreduced (ruling 319). Ruling 48's key that every
+   token refuses in some right writing still carries none".
+2. **The re-wrap of `run.md` split three commands across lines**, and one
+   then counted wrong without an error: `grep -c '{{< *fillin\|{{<
+   *multiplechoice' <page>`, broken inside its quoted pattern, counts every
+   shortcode line (56 for 26 on Volume 3, Section 6.7). The three are on one
+   line again. A documentation test now refuses a command in a code span
+   that breaks its line inside a quoted argument ("no command in a code span
+   breaks its line inside a quoted argument"); it was red on one live
+   command of `docs/briefs/chemistry/run.md` before that was mended too.
+3. Three `[Calculus]` marks stood over rules every mathematics book needs
+   (the raw CNXML as the transcription authority; "every ruling that a
+   ruling you apply cites"; the CNXML solution as the key's authority). Each
+   mark now stands before the book's own part only.
+
+Recorded and not edited: the rulings keep their order and the 168
+one-exercise rulings stay until the next mathematics book (M1a-4, M1b-3,
+M1b-4); the two derived-page rules stay in "Source" (M1a-5); "Notation the
+grader cannot take yet" keeps its title (M2b-4); the table of the recipe's
+agents and a brief for its re-checker are written when the kit is next used
+(M3-D3); two Calculus items that ask for a smallest whole number keep
+`decimal`; a multiple-choice option wider than a phone's window is ruled when
+a page next meets it.
+
+Two tests changed with the moves: the test of the pinned compute-engine
+version reads `docs/architecture.md`, and "the gates read a space spec"
+reads the paragraphs where they now stand.
+
+The words of each document, before and after this phase:
+`architecture.md` 3,936 to 6,029; `calculus/author.md` 3,429 to 3,532; `calculus/checker.md` 2,723 to 2,796; `calculus/kc-prompts/author.md` 1,491 to 1,571; `calculus/kc-prompts/checker.md` 896 to 920; `calculus/kc-run.md` 3,327 to 1,805; `calculus/run-facts-template.md` 443 to 472; `calculus/run.md` 7,110 to 4,002; `knowledge-check-playbook-math.md` 966 to 991; `calculus.md` 44,432 to 44,563; `math.md` 33,062 to 30,945. Together 101,815 to 97,626 words.
+
+### The pages
+
+The footer check written for the corrected items of the life-sciences books
+was run over every multiple choice of every book. It found one footer of
+this shelf that gave an answer, and the gate agent found one more by hand.
+Both are reworded, in the footer only, and the check is on for every book:
+
+- **Calculus Volume 1, Section 4.5**: "(the exercise asking whether a
+  concave-down function has to cross $y=0,$ keyed “False,” is asked yes or
+  no)" told the answer of the yes-or-no item. It reads "whose printed answer
+  is a true-or-false verdict".
+- **Precalculus, Section 7.2**: "their keyed alternative is the source's own
+  printed solution ("True" / "They are the same")" gave the keys of the two
+  items it speaks of. The parenthesis is gone. The lint does not read this
+  wording (the keys stand in a parenthesis after "solution").
+
+**The replay floor.** The first night wrote the dollar amounts of
+Precalculus 4.1, 4.6 and 11.4 without the braces that printed
+(`\$100{,}000` to `\$100,000`) and did not replay the pages. The replay had
+read each such amount in a stem as two numbers, so it reads 8 spans fewer on
+the three pages (five, one, two), and it had read of `\$100,000` only the
+100. It now reads the number whole as well (`GROUPED_NUMBER`,
+`tools/verify/verify-replay.mjs`): 360 more spans over every book, none
+accepted as its own item's answer. The account is in
+`docs/history/authoring-playbook.md`, "The replay floor, found at the
+close-out".
+
+`verify-section` passes on both pages.
+
+### The reader's load
+
+`data/corpus-words.json` recorded 17,712 words for a Calculus section author
+who reads 79,040 (question 22). The record is brought up to date
+with this commit; the reading files for the next mathematics book are built
+before it starts.
+
+### What each decision changed: the fixers' ledgers
+
+#### AM1 — ledger
+
+`W` = `/Users/derek/athenaeum-corpus-review`. Line numbers are after the last edit.
+
+| decision | where (file:line after the edit) | what changed, in 25 words | the check you ran, and what it printed |
+|---|---|---|---|
+| 1. `M1a` 1, B, corrected | `docs/subjects/calculus.md:634-639` (ruling 57) | A new or edited item: multiple of π, ruling 90's form; π beside a number or radical, `evaluated-trig radians exact`; π in a denominator, `no-like-terms`. | `probe-answer.mjs --page` (V3 5.2) `--runs 3`, 30 cases, one verdict each: `\frac{1}{6}(8+3\pi)` against itself `form` under 90's form, `correct` under 252's; `2\tan\frac{\pi}{4}-\frac{\pi}{2}` `correct` under `no-like-terms`, `form` under 252's; `\pi\cdot8` `form` under both multiple-of-π forms |
+| 2. `M1a` 2, B | `docs/subjects/calculus.md:1241-1243` (ruling 116) | After the first sentence: an unnamed region boundary is ruling 73, an unstated method ruling 80's 421; both stay unasked. | read rulings 73, 80, 116: 73 and 80 say what the new sentence says |
+| 3. `M1a` 3, A | `docs/subjects/calculus.md:116-117` (ruling 2) | "(lint)" moved to the end of the sentence, so it covers both halves. | `grep -n legend tools/lint/lints.mjs`: the reverse check is in the file (`legendWithoutInfinity`), for a Practice group and for the body |
+| 4. `M1a` 4, A | — | nothing edited: the rulings keep their order; regrouping waits for the next mathematics book. | — |
+| 4. `M1a` 5, B | — | nothing edited: the two derived-page rules stay in "Source". | — |
+| 4. `M1b` 3, A | — | nothing edited: the one-item rulings stay. | — |
+| 4. `M1b` 4 | — | nothing edited: goes with `M1a` 4, A. | — |
+| 4. `M2b` 4, B | — | nothing edited: the title "Notation the grader cannot take yet" keeps its words. | — |
+| 5. `M1b` 1 | `docs/subjects/calculus.md:3771` (ruling 308) | "Typing sentences of chapter 7 go by class" is "Typing sentences go by class". Ruling 289 already done: its last sentence names 308's pair. | `grep -rnE "Typing sentences of chapter"` over docs, tools, data, the agent files: only the heading itself |
+| 6. `M1b` 2, A | `docs/subjects/calculus.md:3959` (ruling 319's table) | `exact` only where the source prints the quotient unreduced; otherwise ruling 252's `no-like-terms`. | probe: `\frac{14}{2\pi}` for `\frac{7}{\pi}` `form` under `no-like-terms`, `correct` under `exact`. Raw CNXML of m54044: 14/(2π) for CP 7.15; 87, 89, 91 printed reduced |
+| 7. `M2b` 1, A | `docs/architecture.md:334` ("The answer field and the grader"); `docs/subjects/math.md:2006` | The 14 notes moved, in order; one bullet of author orders stands where the first of them stood. | word diff of the moved text (1,956 words): one difference, `below)` is `in docs/subjects/math.md)`, because the bullet it points to stays |
+| 8. `M2b` 2, A | `docs/subjects/math.md:1391` ("Figures in three dimensions"), 1664, 1842, 1853, 1872; `docs/architecture.md:581`; `docs/subjects/calculus.md:4218` | Space text in its own section after "Static figures"; four `###` headings are `##`; the snapshot paragraph is in architecture, "Change boundaries". | word diff of 2,886 and 99 words: two differences, both `above`, now `"Static figures", "…"`. Every line of the old `math.md` is in `math.md` or `architecture.md` but those, the headings' marks, and item 9's bullets |
+| 9. `M2b` 3, A | `docs/subjects/math.md` ("Standing notes from the closures") | Three bullets cut; verbatim in `AM1-to-history.md`. | `docs/re-review/brief-math.md` already states two of the three in full; the request adds only the first (`AM1-elsewhere.md`, 14 and 15) |
+
+##### Edits no decision named
+
+| where | what and why |
+|---|---|
+| `docs/subjects/calculus.md:3784` (ruling 308) | "all 92 fill-in keys of the chapter" is "of Chapter 7": the heading no longer says which chapter. |
+| `docs/subjects/calculus.md:3959` (ruling 319) | "(87, 89, and 91, printed reduced, stand as finished items)": without it the row would say the source prints them unreduced. |
+| `docs/subjects/calculus.md:4229-4230` ("Figures") | "the list closing those paragraphs" is "that section's "It cannot draw"": the pointer before it now names a section. |
+| `docs/architecture.md:336-338` | A two-sentence head for the new section: who it is for, and where the author's half is. |
+| `docs/subjects/math.md:2006-2011` | The last sentence of the kept bullet points to the new section. |
+
+The snapshot paragraph went to "Change boundaries" and not into "The answer
+field and the grader": it is about the figure engine, and that section already
+says how a pinned part is changed.
+
+##### Checks before finishing
+
+- `node --test tools/build/documentation.test.mjs`: 67 pass, 1 fails — "the
+  pinned compute-engine version is stated identically everywhere", which looks
+  for the moved sentence in `math.md` (request 1).
+- `node --test tools/figures/space-figure.test.mjs
+  tools/source/physics-reading.test.mjs`: 41 pass, 1 fails — "the gates read a
+  space spec", which looks for the moved paragraphs in their old order
+  (request 2). Run by hand as request 2 has it: every example builds.
+- `node tools/build/corpus-words.mjs`: every document counted, every reader's
+  list resolves.
+
+#### AM2 — ledger
+
+Paths are under `W/docs/`. `C/` = `briefs/calculus/`. Line numbers are of the files after the edit.
+
+| decision | where (file:line after the edit) | what changed, in 25 words | the check you ran, and what it printed |
+|---|---|---|---|
+| D1, B (logs out, twenty instructions moved) | `C/run.md` 391–394; `C/kc-run.md` §5 (last section); the twenty places below | Both logs went whole to history; the instructions stand in their steps. Each heading stays with one line that points at `history/math.md`, which cites both. | Script, `<n>k` figures of each log paragraph against `history/math.md`: 9, 8, 4, 7, 2 absent there, none absent for `kc-run.md`. Log words: 2,583 and 1,718. Evidence holds. |
+| D4, B (stories out of §1–§5) | `C/run.md`, the opening section and §1 (steps 3a–3c, 3e, 3f, 4, 8) to §5 (step 2) | 31 passages of single chapters cut to history; every imperative and the failing writings (`(1-2,1)`, `in^2/min`, `e^5x`, `[a,b]`) kept. | Script: every old sentence of the eight files searched in new files plus history; each miss is a sentence split at a cut or a change named below. |
+| D2, B | status line at lines 3–5 of `C/run.md`, `kc-run.md`, `author.md`, `checker.md`; marks listed below | Four status lines; `[Calculus]` before each part only a Calculus volume needs. Nothing cut. | `grep "volumes are \*\*closed" history/math.md`: line 5269. Two table rows marked otherwise, see below. |
+| D3 | none | Recorded only: the agents table and `recheck.md` are written when the kit is next used. | — |
+| D5, B | `C/author.md`:241–242; gone from `C/run.md` §2 | The `space` caption sentence moved from the parent's recipe to the author's "Figures", after its first sentence. No word differs. | `render-figure.mjs space '{"caption":"hi",…}'`: `unknown key "caption"`. `grep caption author.md` before: nothing. |
+| D6, B | `knowledge-check-playbook-math.md`:33–42 | A section the sets do not reach takes a keyed end-of-section exercise its page does not ask, in every math book. | Items by section on the six Calculus checks: lowest 1, none 0. Request 1 for the re-review brief that forbids it. |
+
+##### D1: each instruction and the step it now stands in
+
+"Word for word" compares with the log, or with the question's table where the log tells it in the past tense.
+
+| instruction | now in | words |
+|---|---|---|
+| Primitive before the wave | `run.md` §1 step 3e (117) | word for word (log's first clause) |
+| The drafter's probe file carries the verdict expected | §1 step 3e (112) | the table's sentence |
+| A label the engine cannot draw; grep the footers after | §2 (199) | word for word; only the bold is new |
+| A checker goes out when its author reports | §3 (220) | "that round" added: the sentence before it says the check follows the author's fix round, and "the moment its author reports" alone would contradict it |
+| The parent recomputes a "corrected key" and a "grader gap" | §3 (224) | word for word |
+| A sweep compares self-check identities | §3 (227) | word for word |
+| A stem read for a missing given | §4, the paragraph on the order of two steps | word for word |
+| A many-figure page against the page budget | §4 (294), before "Count the packets" | word for word |
+| Footer-only edit or label round: emit and compare hashes | §4, last paragraph (343) | the table's sentence (it joins two log sentences) |
+| Errata Clerk beside the blind solver | §5 step 2 (365) | "Once that list is given" added: the step also has the Clerk run beside the re-checker, because its list goes into the third fix round, before the solve |
+| The parent computes every keyed answer, names a suspect without its value | `kc-run.md` §1 step 2 (77) | the table's sentence |
+| The prep before the tree is ready; probe repeated | `kc-run.md` §1, opening (63) | word for word |
+| Probe's keys as the rulings key them | `kc-run.md` §1 step 3 (89) | word for word |
+| An exercise that fits two sections | `kc-run.md` §1 step 4 (107) | the table's sentence |
+| Two checks as one wave | `kc-run.md` §2 (130) | "can run"; "one pool reading, one probe file, two run-facts files" kept from the log |
+| Stem's object does not exist: left out | `kc-prompts/author.md` rule 5, second departure (81) | joined to the bullet by "So is" |
+| "none" only when it is the key is a tell | same, rule 5 (69) | word for word; stands before "Three departures", being none of the three |
+| Four-digit number in an exponent, no comma | same, rule 5 (71) | word for word, with ruling 125 |
+| No neighbour's whole key in an option list | same, rule 6 (93) | the table's sentence, with the log's one instance |
+| Both-branch `accept` probed with a learner's writings | `kc-prompts/checker.md` item 3 (59) | word for word |
+
+`kc-run.md` §4 step 4 ended "or to §5 below"; it now ends at the prompt file.
+
+##### D4: the words that changed around a cut
+
+| place in `run.md` | change |
+|---|---|
+| step 3a | "under `interval`, no such token, `(1-2,1)` was taken" for the chapter's story |
+| step 3b | "so typed differentials and a typed `in^2/min` failed behind 1,300 clean probes"; "`e^5x` is … , and the caret stays in a subscript" |
+| step 8 | "Derek may" is kept (who may waive the split); his leave for one chapter went |
+| §2, engine fix | "the count" → "the count of finished figures that moved": its antecedent was in the cut sentence |
+| §3, corrected example | the story's order became the rule: "The re-checker derives the example from the raw CNXML before it opens the page, the run facts, or the check." |
+| §4, first paragraph | "(every `[a,b]` was refused as typed, after three volumes of keys graded in LaTeX)" |
+| §4, "Count the packets" | "to bind" → "so that each binds its graph": the graphs were named in the cut sentence |
+
+The rule "Two sessions in one worktree" and the kit-change paragraph after it lost their chapters and dates.
+
+##### D2: the marks
+
+- `run.md`: the opening (7), the shared chapters (17), §1 steps 2, 4, 7, 8, §5 step 4. `kc-run.md`: the halves (17), the derived chapters (21). `author.md`: "Read first" 4 and 6. `checker.md`: the ruling list (49). `run-facts-template.md`: Book, Source bundle, PDF index, Footer, and `calculus-shared.mjs write` in the second-session section.
+- **Not marked, though the question's table lists them**: `run.md`, "Two sessions in one worktree" and the paragraph after it, and the second-session section of the template as a whole. The table says of them "the same rules … (general)"; with their chapters cut they are general, and a mark would tell the next book to replace rules it needs.
+- In step 4 the paragraph "Check each gate's scope when a book starts" is general too; the mark stands on the step's first bold opening only.
+
+##### Edits no decision named
+
+| where | what | why |
+|---|---|---|
+| `knowledge-check-playbook-math.md`:40–42 | The Calculus parenthesis now points at rule 3 only for a section whose page asks every keyed exercise | its old text gave the general rule as Calculus's alone |
+| paragraphs around each cut | re-wrapped at the file's width; checked by script that no word moved | — |
+
+### Text moved from the operative documents
+
+#### AM1 — text cut
+
+From `docs/subjects/math.md`, "Standing notes from the closures":
+
+- **Do not "fix" deliberate conversions back.** An item authored as a
+  `multiplechoice` because no token's feedback names its ask (the
+  standard-form class, a quotient-to-a-power among fraction forms) is sound
+  content converted deliberately.
+
+From `docs/subjects/math.md`, "Standing notes from the closures", "Rulings on item shapes":
+
+- **A multiple choice that exists only because the grader once could not
+  take the answer** (interval notation, a union, a domain or range, a
+  number, a function formula) is a fill-in again with the form on every
+  endpoint; categorical multiple choice (yes/no, which graph, describe the
+  transformation, a graph-read estimate, a pair that cannot be one entry)
+  stays. An MC whose correct option prints the next item's key becomes a
+  fill-in under the shape's token.
+
+From `docs/subjects/math.md`, "Standing notes from the closures", "Rulings on item shapes":
+
+- **A page whose footer says it omitted the source's figures** restores
+  each worked example's graph and the concept figures the prose explains
+  as `apfigure`s on the source window — never a Try It's or exercise's
+  answer graph.
+
+#### AM2 — text cut from the Calculus kit, verbatim
+
+Suggested place: `docs/history/math.md`, one entry. The two logs stand first,
+whole; the stories of single chapters follow in the order of the recipe.
+
+##### From `docs/briefs/calculus/run.md`, "What the pilot cost" (the whole section)
+
+Sections 2.1 and 2.2 (December 13, 2026), subagent tokens: authors 350k and
+208k across three rounds each, checkers 183k and 330k, blind solver 143k,
+errata Clerk 67k — about 1.3 million for two sections, before the parent.
+Sections 2.3 to 2.5 the same day: authors about 430k, 319k, and 345k across
+three rounds each, checkers 280k, 233k, 205k, the re-checker 216k, solvers
+321k, errata Clerk 82k — about 2.4 million for three sections, before the
+parent and the kit (the prep tool 174k, the axis-marks primitive 188k). A
+section costs about 800k; a chapter of nine sections, about 7 million.
+Chapter 3, nine sections (December 14, 2026), each agent's last reported
+figure: authors about 350k, 120k, 315k, 325k, 300k, 305k, 310k, 290k, and
+300k across two to four rounds; checkers 200k, 205k, 185k, 195k, 165k,
+140k, 180k, 160k, and 165k; two re-checkers 230k and 125k; four solvers
+180k, 135k, 110k, and 50k; the errata Clerk 185k — about 5.2 million,
+before the parent and the kit (the grader agent 285k, the number-line path
+primitive 115k).
+
+Chapter 4, ten sections (December 14, 2026): about 6 million by Chapter 3's
+rates; the figures the parent still held at close-out are in
+`docs/history/math.md`.
+
+Chapter 5, seven sections in two waves (December 20, 2026), each agent's
+figure as written to `PARENT-NOTES.md` (an author's last round is missing
+where it was not shown): authors about 505k, 200k, 160k, 315k, 315k,
+325k, and 295k across two to four rounds; checkers 230k, 275k, 235k,
+205k, 180k, 160k, and 195k; two re-checkers 260k and 125k; four blind
+solvers 160k, 95k, 115k, and 55k (the fourth on five items changed after
+the solve); the errata Clerk 115k and the prep Clerk 50k — about 4.6
+million, before the parent and the kit (the engine agent 130k, the tools
+agent more than 185k across its grader and lint rounds), about 4.9
+million with it. A fifth solver, on 5.5's exercises 307 and 309 after
+their options changed, cost 58k; the self-check record Clerk 60k; the
+close-out documentation agent 190k.
+
+Chapter 6, first wave, Sections 6.1 and 6.2 (December 20, 2026): authors
+124k and 331k across three and four rounds (6.2 has 39 figures); checkers
+241k and 337k; the re-checker 218k; the blind solver 134k (75 items); the
+errata Clerk 70k — about 1.46 million, and 363k more for the kit (two
+grader agents, the engine agent, two lint and tool agents).
+
+Chapter 6, second wave, Section 6.3 alone (December 20, 2026): the author
+229k across four rounds (30 figures); the checker 316k; the re-checker
+188k; the blind solver 97k (30 items) and a second on one item 79k; the
+errata Clerk 70k — about 980k. The parent made the kit's changes itself
+(a lint narrowed, the engine's full-turn arc, the preview's bare media).
+
+Chapter 6, third wave, Sections 6.4 and 6.5 (December 21, 2026): authors
+158k and 227k across three rounds each (15 and 19 figures); checkers 262k
+and 231k; the re-checker 171k; the blind solver 126k (53 items) and a
+second on one reworded item 89k; the errata Clerk 66k — about 1.33
+million. The parent made the kit's changes itself (two readings of the
+source-key gate, three sound coincidences).
+
+Chapter 6, fourth wave, Sections 6.6 to 6.8 (December 21, 2026): authors
+158k, 308k, and 280k across three, two, and two rounds (15, 5, and 2
+figures; 6.6's figure is its last shown, after a summary); checkers 271k,
+227k, and 210k; the re-checker 134k; the blind solver 136k (90 items, none
+solved twice); the errata Clerk 87k — about 1.81 million. No kit change
+was needed: 26 rulings before the wave, every shape on the grader as it
+stood.
+
+Chapter 6, fifth wave, Section 6.9 alone (December 21, 2026; the Author
+kind on Opus 5.6): the author 335k across three rounds (13 figures); the
+checker 248k; the re-checker 105k; the blind solver 110k (29 items, none
+solved twice); the errata Clerk 77k — about 875k. The parent made the
+kit's change itself (the grader's reading of `\operatorname{csch}` and
+`\coth^{-1}`).
+
+Volume 2's pilot, Sections 3.1 and 3.2 (December 21, 2026): authors 294k
+and 289k across four rounds each (2 figures and none); checkers 237k and
+222k; the re-checker 114k; the blind solver 87k (72 items, none solved
+twice); the errata Clerk 117k — about 1.36 million. Sections 1.1 and 1.2,
+derived from Volume 1's 5.1 and 5.2, cost no agent. The parent made the
+kit's changes itself (the shared-section tool, the map's per-book rule, two
+heading lints, the prep tool's "Rule" title).
+
+Volume 2, Chapter 3's second wave, Sections 3.3 to 3.7 (December 21–22,
+2026): authors about 360k (and about 140k more after a summary), 343k,
+272k, 339k, and 341k (and about 80k more) across four to six rounds (8, 1,
+1, 6, and 9 figures); checkers 235k, 270k, 186k, 290k, and 196k; the
+re-checker 228k; two blind solvers 126k and 110k (174 items, none solved
+twice); the errata Clerk 139k — about 3.6 million. The fourteen derived
+sections of Chapters 1 and 2 cost no agent. The parent made the kit's
+changes itself (the shared-section tool's links, the replay's origin
+lookup, the grader's unbraced function power).
+
+Volume 2, Chapter 4, five sections in one wave (December 21–22, 2026),
+each agent's figure as written to `PARENT-NOTES.md`:
+authors 348k, 360k, 338k, 343k, and 359k across three to four rounds (4,
+22, 3, 5, and 3 figures); checkers 217k, 242k, 225k, 261k, and 273k; the
+re-checker 215k; the blind solver 186k (168 items) and a second on three
+reworded items 91k; the errata Clerk 198k — about 3.65 million, and 564k
+more for the kit (the grader agent 281k, the engine agent 283k), about 4.2
+million with it. The parent made two small gate changes itself (the
+source-key span reading, one sound coincidence). The close-out
+documentation agent cost 214k.
+
+Volume 2, Chapter 5, six sections in two waves of three (December 21,
+2026): the prep Clerk 63k; authors 321k, 372k (and 214k more after
+summaries), 340k, 307k, 316k, and 322k across two to three rounds (9, 3,
+6, 2, 2, and 0 figures); checkers 313k, 295k, 203k, 218k, 219k, and 239k;
+two re-checkers 167k each; two blind solvers 141k (143 items) and 115k
+(131 items, two of them reworded); the errata Clerk 218k — about 4.55
+million. The parent made the six grader changes and wrote the close-out
+documentation itself. `probe-answer.mjs --file <cases>` needs `--runs <n>`
+beside it.
+
+Volume 2, Chapter 6, four sections in one wave (December 22, 2026), each
+agent's figure as written to `PARENT-NOTES.md`: the prep Clerk 65k; authors
+189k, 425k, 159k, and 225k across two to three rounds (4, 0, 5, and 3
+figures); checkers 270k, 244k, 261k, and 310k; the re-checker 198k; the
+blind solver 182k (171 items, none solved twice); the errata Clerk 191k —
+about 2.7 million. The parent made the kit's changes itself (eight grader
+changes found by the authors and checkers, three to the replay, the probe
+tool's unknown-form answer) and wrote the close-out documentation. The
+errata Clerk ran beside the blind solver, on other files.
+
+Volume 2, Chapter 7, five sections in one wave (December 22, 2026), each
+agent's figure as written to `PARENT-NOTES.md`: the prep Clerk 69k; authors
+169k, 365k, 338k, 313k, and 206k across three to four rounds (19, 11, 21,
+4, and 23 figures, and 16 graph options on each of 7.1, 7.3, and 7.5);
+checkers 251k, 245k, 323k, 256k, and 146k; the re-checker 201k; the blind
+solver 234k (185 items) and a second on two reworded items 59k; the errata
+Clerk 160k — about 3.3 million, and 199k more for the kit (the engine
+agent's `parametric` primitive 130k, the cone figures regenerated 69k).
+The parent made the grader's change and two tool fixes itself and wrote
+the close-out documentation. A chapter whose curves no primitive draws
+gets its primitive BEFORE the wave: the engine agent ran beside the
+rulings, and the authors drew every curve with it from their first draft.
+
+Volume 3, Chapter 2, seven sections in one wave (December 22, 2026), each
+agent's figure as written to `PARENT-NOTES.md`: the prep Clerk 50k and the
+docs Clerk 73k; authors 193k, 265k, 219k, 239k, 308k, 187k, and 217k
+(2.7's last round not shown); checkers 326k, 261k, 256k, 278k, 324k, 279k,
+and 260k; the re-checker 328k; three blind solvers 139k, 149k, and 169k
+(351 items); the errata Clerk 255k — about 4.65 million, and 862k more for
+the rest (the rulings drafter 335k, the grader agent 305k across four
+rounds, the engine agent's `space` primitive 99k as last shown, the two
+Clerks above), about 5.5 million with them.
+
+Volume 3, Chapter 3, four sections in one wave (December 22, 2026), each
+agent's figure as written to `PARENT-NOTES.md`: the prep Clerk 80k; authors
+164k, 149k, 298k, and about 470k (3.4, across two summaries; 3, 3, 10, and
+16 figures) in two to six rounds; checkers 342k, 352k, 320k, and 160k; the
+re-checker 345k; three blind solvers 107k, 86k, and 98k (148 items, none
+solved twice); the errata Clerk 171k — about 3.06 million, and about 815k
+more for the kit (the grader agent 230k across four rounds, the engine
+agent more than 205k across three, the rulings drafter more than 96k, the
+docs Clerk 99k, the browser agent 105k), about 3.9 million with it. What
+kept it short: the drafter's probe file carried the verdict expected of
+each case, so every grader round was re-proved by one command; a checker
+went out the moment its author reported, not when the wave did; each page
+went to its own solver as its last figure round closed; the errata Clerk
+ran beside the re-checker. A label the engine cannot draw (a letter
+subscript, bold, italic) is an engine change with a lint, asked for the
+moment an author reports the workaround — and after it lands, grep the
+chapter's footers for a clause that excuses the old limit. After a label
+round that follows the solve, emit the page again and compare hashes
+before the merge (3.4: unchanged).
+
+Volume 3, Chapter 4, eight sections in two waves of four (December 22, 2026),
+each agent's figure as written to `PARENT-NOTES.md`: authors 300k, 204k,
+153k, 246k, 190k, 255k, 201k, and 153k across two to four rounds (16, 8, 7,
+8, 6, 7, 14, and 3 figures); checkers 93k, 361k, 143k, 287k, 151k, 111k,
+107k, and 365k; two re-checkers 300k and 262k; eight blind solvers, one a
+page, 81k, 76k, 89k, 82k, 87k, 89k, 89k, and 75k (319 items), and a second on
+one reworded item 68k; the errata Clerk 212k — about 4.83 million. The kit:
+the rulings drafter 300k, the engine agent 358k across five rounds, the
+grader agent about 457k across five, the lint agent 102k, a second tools
+agent 159k, the browser agent 186k, the prep Clerk 89k — about 1.65 million.
+With the close-out Clerk 72k and the documents agent 292k, about 6.85
+million. What the run adds to the recipe: the drafter's probe file grew with
+every grader round (1,135 cases to 1,609) and re-proved each one; a new
+shape is typed as well as probed (§1 step 3); the parent recomputes a
+"corrected key" and a "grader gap" itself before it passes either on (393's
+3366 and 357's unworked value were both wrong, and both came back from
+checkers); and a word problem's stem is read for a missing given before the
+solve (4.4's 197, the one item solved twice).
+
+Volume 3, Chapter 5, seven sections in two waves (December 23, 2026), each
+agent's last figure as written to `PARENT-NOTES.md`: authors 358k, 341k,
+342k, 324k, 325k, 214k, and 366k across four to seven rounds (14, 29, 22, 16,
+21, 13, and 30 figures); checkers 269k, 367k, 344k, 253k, 146k, 169k, and
+308k; two re-checkers 206k and 188k; seven blind solvers, one a page, 101k,
+98k, 100k, 98k, 118k, 88k, and 101k (289 items); two errata Clerks 188k and
+265k — about 5.68 million. The kit: the prep Clerk 84k, the rulings drafter
+259k, the engine agent 358k across seven rounds, the grader agent 344k and
+150k across two, the lint agent 103k, the browser agent 147k — about 1.45
+million. With the close-out Clerk 97k and the documents agent 356k, about 7.6
+million. What the run adds to the recipe: a figure-heavy chapter spends its
+fix rounds on figures (145 figures, three rounds a page); the second wave's
+authors were launched when the first wave's pages were final, and its three
+first checks found nothing wrong and nothing unfaithful beyond two
+undisclosed rewordings.
+
+Volume 3, Chapter 6, eight sections in two waves of four (December 23, 2026),
+each agent's figure as written to `PARENT-NOTES.md`: authors 267k, 570k, 421k,
+274k, 290k, 314k, 242k, and 547k across three to four rounds (15, 14, 13, 21,
+9, 37, 13, and 10 figures; 6.6's last trim not shown); checkers 158k, 225k,
+132k, 152k, 184k, 216k, 169k, and 229k; two re-checkers 186k and 287k; eight
+blind solvers, one a page, 86k, 100k, 102k, 101k, 82k, 132k, 104k, and 91k
+(289 items), and a ninth on one reworded item 83k; two errata Clerks 261k and
+310k — about 6.32 million. The kit: the prep Clerk 84k, the rulings drafter
+281k, the engine agent 643k across five rounds, the grader agent 332k across
+three, the lint agent 130k across two, the Source-note sweep 95k, the browser
+agent 190k — about 1.76 million. With the close-out Clerk 130k and the
+documents agent 179k, about 8.38 million. What the run adds to the recipe: a
+sweep of finished pages compares self-check identities as well as graded ones,
+because `solve:emit` does not emit self-checks and only `baseline:update`
+refuses the difference; and a page with many figures is measured against the
+build's page budget before its solve (6.6, 37 figures, was over it at
+close-out).
+
+Volume 3, Chapter 7, four sections in one wave (December 23, 2026), each
+agent's last figure as written to `PARENT-NOTES.md`: authors 155k, 133k,
+306k, and 184k across four to five rounds (2, 0, 13, and 1 figures); checkers
+319k, 280k, 107k, and 287k; two re-checkers 141k and 178k; four blind
+solvers, one a page, 77k, 76k, 85k, and 57k (111 items, none solved twice);
+the errata Clerk 209k — about 2.59 million. The kit: the prep Clerk 94k, the
+rulings drafter 219k, the grader agent 271k across two rounds, the field
+agent 260k across three, the browser agent 236k across two — about 1.08
+million; with the documents agent 239k, about 3.91 million. No close-out
+Clerk ran. The parent narrowed two lints itself
+(`solutionPin`, the end-matter lint). What kept it short: 21 rulings and
+325 probe cases before the wave, a chapter of 16 figures, each page sent
+to its own solver as its last fix landed, and the errata Clerk and the
+browser agent beside the second re-checker (the browser agent too late, as
+§4 now says). What the run adds to the
+recipe: the typing sentences ruled once and by class (§1 step 3), a draft
+ruling read against the standing ones (§2), a kit agent's lint read against
+the draft's pins (§1 step 3), and a second derivation for a corrected
+worked example (§3). A footer-only edit that lands during a page's solve is
+still followed by an emit and a comparison of hashes before the merge
+(7.1). And the keys are typed by their hints before the solve (§4): typed
+beside it, they cost 80 re-keyed items and a third round for the field and
+the grader agents.
+
+##### From `docs/briefs/calculus/kc-run.md`, §5 "What the runs measured" (the whole section)
+
+**Volume 1, chapters 1–3 (December 21, 2026; the pilot, run from the math
+playbook with Chemistry's recipe as its shape).**
+
+- **The keys were right; the findings were placement and disclosure.**
+  Three checkers and the blind solver agreed with all 46 keys. What the
+  checkers changed: two domain-and-range items on $\ln(x-5)$ moved from
+  1.1 to 1.5 and the tangent line to $x+e^x-1/x$ from 3.1 to 3.9 (rule 2
+  now says how to place such an item); the head's "every question comes
+  from the review exercises", untrue once 3.8 took its exception; a table
+  printed without its title.
+- **Three keyed pools of 13, 12, and 13 gave 18, 12, and 16 items** over
+  19 sections; one keyed exercise was left out (answers that are calendar
+  dates). Every section but 3.8 had a keyed review exercise.
+- **3.8 broke three rules at once**: no keyed review exercise, every keyed
+  section exercise already on the page, and a lint against repeats. The
+  item is the printed $\tfrac{dy}{dx}$ of a keyed section exercise at a
+  point of its curve.
+- **All six keyed true/false statements of the three chapters are false.**
+  Kept as keyed.
+- **The grader, probed before the wave, took three kinds of wrong answer**
+  and was changed (`check-answer.mjs`, `agreesBeyondABar`, with tests): an
+  answer equal to the key only up to $x=9$ against a key with a radical or
+  under `plus-constant` (the sampler stopped at its first three or four
+  points, all below 9); `|x|\sec^2x` for `x\sec^2x`; and `|x|` for `x`
+  beside a radical and a trigonometric or inverse trigonometric function.
+  The one limit that stood then — `|x|` for `x` against a purely algebraic
+  key with a radical, by the algebra books' nonnegative convention — was
+  closed the same day: the book is listed in `data/grader.json`
+  (`realVariables`), and a probe given `--page` grades by that rule.
+- **`calculus-prep.py pages` did not render the review set** and the first
+  run facts named the wrong pages for all three chapters; it now writes
+  `r-NNN.png` and the key's overflow page.
+- **Costs**: three authors 191k, 215k, and 218k tokens in one round each;
+  three checkers 144k, 140k, and 187k; the blind solver 62k (46 items) —
+  about 1.16 million, before the parent, about 25 minutes of agent wall
+  time.
+
+**Volume 1, chapters 4–6 (December 21, 2026; the first run by this recipe).**
+
+- **The recipe held; three lines of it were wrong and are corrected**: a
+  table's title and source line are printed only where the source prints
+  them; the checker brief named sympy, which is not installed; and the
+  close-out said the cover lists the check, which no book's cover does.
+- **A printed key was wrong**: the 1980 cost of RAM omits the \$12 the
+  exercise gives. Author, checker, and solver each reached 6,328,125 from
+  the stem.
+- **A pool of one skill overfills its section.** Chapter 4's two interval
+  exercises have four keyed parts each and the author asked all eight under
+  4.5; the parent kept two of each. A multipart key is selected for
+  coverage, and the run facts say how many parts before the wave.
+- **An option list can print a neighbour's whole key**: the zeros choice
+  for $1/(x(x+1)^2)$ offered $x=-1$ and $x=0$ above the fill-in keyed
+  `x=-1,x=0`. And where "none" is offered only when it is the key, it is a
+  tell: one item gets it as a distractor.
+- **An exact key can need an antiderivative the volume never teaches**
+  (6.4's arc length and surface area). With no hint to carry it, the stem
+  gives it as a fact.
+- **The solver's one flag was a stem the source words ambiguously** (walls
+  that "move toward each other at 0.25 m/sec"). The printed key settles the
+  reading; the stem states it; a second fresh solver takes the reworded
+  item.
+- **Section 6.7 had no keyed review exercise**, as 3.8 had none: one
+  exception a page is the pattern, not the accident.
+- **Costs**: three authors 256k, 181k, and 203k tokens in one round each;
+  three checkers 166k, 137k, and 182k; the blind solver 69k (61 items) and
+  a second on one item 42k; the errata Clerk for both checks 103k — about
+  1.34 million, before the parent.
+
+**Volume 2, chapters 1–4 (December 22, 2026; the first check with derived
+chapters).**
+
+- **Two of four chapters were derived**, not authored: 39 of 68 items came
+  from Volume 1's check by `check-block`, at no agent cost.
+- **Six of 25 printed answers were wrong** (one in Chapter 3, five in
+  Chapter 4). The parent's own computation of every keyed answer while it
+  read the pool flagged all six before the wave; the run facts named them
+  as suspected, without the parent's values, and each author recomputed.
+- **A true/false the blind solver answers the other way is withdrawn**
+  when its verdict turns on how strictly the statement is read (Chapter
+  4's 265). The checker's "true, in the section's sense" was the earlier
+  sign; a checker now reports such a verdict as a finding.
+- **A "differs only past a point" probe needs its kink inside the key's
+  real domain and before the key outgrows the tolerance**: at 1 or 2, not
+  at 9, for a logarithm keyed without bars or a key in $e^{3x}.$
+- **A stem that groups a four-digit number** the learner types inside an
+  exponent says to type it without a comma (ruling 125); the author's
+  probe had no comma case.
+- **Costs**: two authors 224k and 258k tokens; two checkers 149k and 163k;
+  the blind solver 54k (30 items); the errata Clerk 121k — about 970k,
+  before the parent.
+
+**Volume 2, chapters 5–7 (December 22, 2026; three authored chapters).**
+
+- **The prep can be done before the tree is ready.** The pool, the page
+  renders, the probe, the run facts, and the filled prompts touch only the
+  scratchpad; the probe is repeated once the grader it read is committed.
+- **Every section had a keyed review exercise**, the first check with no
+  exception under rule 3. One keyed exercise fits two sections (a series
+  that telescopes and also yields to limit comparison): the run facts
+  place it where a section would otherwise be empty, and say so.
+- **Six source defects, all seen by the parent's own computation on the
+  first reading** and confirmed by author and checker: two sequences
+  keyed in two senses of "monotone", a sequence that is not real, a
+  factorial without its parentheses, an area for a region the stem never
+  names, and an orbit whose printed numbers do not follow from its stem.
+- **A form the parent prints in a ruling can give an answer away**: a
+  coefficient list that stops at the polynomial's degree, a parabola pin
+  that names one orientation. An author's "Decisions for the parent" is
+  where both were caught.
+- **A probe of an equation key includes a bar on one variable**
+  (`|y|` for `y`): the grader compared two equations at positive points
+  only and took it; changed, with a test.
+- **An `accept` list for a both-branch key is probed with the writings a
+  learner solves to**, not only the ones the author thought of: the
+  checker found six right writings refused.
+- **Costs**: three authors 236k, 196k, and 253k tokens, one round each;
+  three checkers 191k, 153k, and 224k; the blind solver 58k (47 items);
+  the errata Clerk 77k — about 1.39 million, before the parent.
+
+**Volume 3, chapters 1–4 and 5–7 (December 23, 2026; both checks in one
+session, six authors launched together).**
+
+- **Two checks run as one wave.** One pool reading, one probe file, two
+  run-facts files, six authors at once, each checker launched as its
+  author reported; Chapter 1's block was derived. The parent ruled each
+  report into the run facts before that chapter's checker started.
+- **The keys were right: 104 of 104 at the blind solve** (59 and 45), no
+  item solved twice, after six checkers agreed with every key. Checkers
+  changed four things: an `accept` for a region typed with its lower bound,
+  "exact coordinates" on two points, and two Source-note wordings.
+- **Three sections had no usable keyed review exercise** (4.1, 5.1, 7.4):
+  one took unasked section exercises, two the evaluated form of rule 3 (a
+  formula at one $n$; one coefficient of a printed series).
+- **Eleven printed answers or stems were unsound, every one seen by the
+  parent's own computation on the first reading** and withheld from the
+  run facts as a value. Two exercises were left out because the stem's
+  object does not exist (a cone and a plane that do not meet; a "solid"
+  whose planes cross inside it).
+- **A probe case written against a ruling is the probe's fault.** The
+  parent's pre-wave file keyed three vectors in i, j, k with no token,
+  which ruling 178 forbids, and spent an hour on the `|y|` such a key
+  takes. Write the probe's keys as the rulings key them.
+- **Two grader gaps were real**, both found on the pendulum's key by its
+  author and its checker: `\theta(t)=\theta_0\cos(…)` refused (the label's
+  letter was counted in $\theta_0$), and `|\theta_0|` taken for
+  $\theta_0$ (a fourth variable was never sampled below zero). Each is
+  closed with tests, the probe files run again, and the tree replayed.
+- **A footer can decide an option by naming the exercise it splits.** The
+  first draft said which equation has a characteristic equation and which
+  field has a potential; a footer names the kind of exercise, not the one.
+- **A check carries one typing line under its head** (ruling 308's pair):
+  with no hints, nothing else on the page says how to leave an exponent.
+- **The exact-value pin on a point** was missing on two items and the lint
+  skipped any key with a comma; it now reads a point or bracket vector by
+  its members, and one finished item (3.2) took the pin and a fresh solve.
+- **Costs**: six authors 366k, 223k, 351k, 348k, 366k, and 358k tokens, one
+  round each; six checkers 170k, 167k, 177k, 138k, 184k, and 187k; two
+  blind solvers 68k and 65k and a third on one item 63k; the status Clerk
+  78k; the errata Clerk as the history entry records — about 3.3 million
+  before the parent and the errata.
+
+##### From `docs/briefs/calculus/run.md`, the stories inside the steps
+
+###### opening section
+
+> **Two sessions in one worktree** (Volume 2's Chapters 3 and 4, December
+> 21–22, 2026).
+
+> From Chapter 4's side of that run:
+
+###### §1 Prep, step 3a
+
+> Volume 2's Chapter 6 ruled intervals under `interval`, no such
+> token, and 6.1's author found `(1-2,1)` taken.
+
+> in Volume 3's Chapter 5 a "grader gap" on
+> exchanged names was the probe's own, run without the question.
+
+###### §1 Prep, step 3b
+
+> so in Volume 3's Chapter 4
+> typed differentials and a typed `in^2/min` failed behind 1,300 clean
+> probes, on finished books too.
+
+> for Volume
+> 3's Chapter 7 a field agent typed the chapter's shapes before the wave
+> and found that `e^5x` is $e^5x$ (an exponent takes one digit) and that
+> the caret stays in a subscript, and then that a touch device had no
+> subscript key at all and an `e` key on which the exponent key raised
+> nothing.
+
+###### §1 Prep, step 3c
+
+> In
+> Chapter 7 they were ruled in pieces — by key, then by class, then with
+> letter exponents, then with roots — and that cost three rounds of hint
+> edits on four pages.
+
+###### §1 Prep, step 3e
+
+> In Volume 2's Chapter 5 the parent's patch for a variable exponent
+> refused `(-1)^{n-1}` for `(-1)^{n+1}` — a shape its own first probe file
+> held — and its comparison of infinite series took a finite sum of the
+> same twelve terms; a checker and a re-checker found them.
+
+###### §1 Prep, step 3f
+
+> Chapter 7's
+> `solutionPin` asked every `general-solution` stem to open "Enter the
+> general solution", and the draft's own rulings 312, 324, and 325 pinned
+> "Enter the solutions", "… in closed form", and "Enter every power series
+> solution"; the parent narrowed it, with tests, to the two clauses the
+> grader holds a response to.
+
+###### §1 Prep, step 4
+
+> the exact-pin lint covered Volume
+> 1 only until Volume 3's Chapter 6, where 6.2 had three stems without
+> "Enter the exact value." that a checker found by eye.
+
+###### §1 Prep, step 8
+
+> Chapter 4 ran ten authors in one wave and met the usage limit twice
+> mid-run;
+
+> (Volume 3's Chapter 5: 5.5 to 5.7
+> went out while 5.1 to 5.3 were being solved)
+
+> Derek
+> may: for Volume
+> 3's Chapter 2, seven sections (December 22, 2026), he said "Don't split
+> in waves either and you can use more agents at one time". That was his
+> instruction for that run, not a change of this rule.
+
+###### §2 The wave
+
+> Chapter 4's cost could not be totalled, because the
+> figures lived only in the parent's context and a summary dropped them.
+
+> In Volume 2's Chapter 4 three of the
+> parent's own rulings contradicted the book's: two set ruling 7 aside
+> (unkeyed exercises keyed to fill 4.4, and 4.5's 212 for a second verdict)
+> and one ruling 52 (the "never" exercise of 4.1's time set given its own
+> component). Checkers found the 4.1 and 4.4 ones after the pages were built
+> on them.
+
+> Chapter 7's draft gave 111's series choice three one-feature
+> distractors and cited ruling 135; ruling 145, the 2 by 2 for a series
+> choice, was not cited, the parent ruled "keep the draft's distractors",
+> and 7.4's checker found the key given away twice over.
+
+> In Volume 3's Chapter 5 seven rounds changed 36 finished
+> figures of about 3,200 (tick digits set clear of their ticks, a hidden edge
+> shared by two faces drawn once), all accepted from the sheets.
+
+> in Chapter 6
+> two rounds of one label rule re-set finished figures, 115 and then 198 of
+> 3,260, and the parent viewed before/after sheets of both.
+
+###### §3 The independent check
+
+> and two checkers of Volume 3's Chapter 6 read them first.
+
+> In Chapter 6 the form of a Source note became a lint,
+> and 526 notes on finished pages stood in other forms.
+
+> (Volume 3's
+> Chapter 5: "Static figures" and the cited rulings, whole)
+
+> Chapter 6's first wave held the solve, the re-checker sent back
+> eight figure findings (one on a figure above a graded item), and no item
+> was solved twice.
+
+> In
+> Chapter 7 the checker of 7.3 found the sign of $x'(0)$ wrong in the
+> motorcycle example; the parent recomputed it and corrected the page, and
+> the re-checker was told to derive the example from the raw CNXML before it
+> opened the page, the run facts, or the check. It agreed.
+
+> (Chapter 5: five items of 5.1 and 5.2)
+
+###### §4 The blind solve
+
+> (the completion audit found every
+> `[a,b]` refused as typed, after three volumes of keys graded in LaTeX)
+
+> In
+> Volume 3's Chapter 7 the browser agent ran beside the solve; it typed all 92
+> fill-in keys as the hints said and a dozen failed (a fraction in a
+> parenthesized exponent, a one-digit exponent in a denominator), so the typing
+> sentences changed after the solve, and a fill-in's hint is in its identity: 80
+> of 111 items were re-keyed and their answers carried by hand.
+
+> in Volume 3's Chapter 5, 5.3 emitted 41 of 42 because two
+> stems over two graphs were the same and neither bound its graph.
+
+> (Volume 3's
+> Chapter 2: three, divided by pages)
+
+> (Volume 3's Chapter 4: 4.5 and 4.6 went before 4.7 and 4.8)
+
+> 6.3's prompt gave `\frac{15\pi}{2}` as its example, which was
+> Checkpoint 6.12's key, and that item went to a second fresh solver.
+
+###### §5 Close-out, step 2
+
+> In Volume 3's Chapter 5 it
+> dismissed one that an author had claimed and a checker confirmed: the bar
+> in 5.2's description of $D_3$ is in the CNXML as
+> `<menclose notation="left">`, and only the preview drops it; the page's
+> footer clause came out.

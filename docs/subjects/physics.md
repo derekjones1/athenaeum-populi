@@ -216,7 +216,7 @@ word. The rows below are this book's own. Each was probed on the real grader
 | `vector-product` | a vector product of vectors in the $xy$-plane ("−40.1 k̂", "20,000 k̂") | ONE `fillin` keyed `\langle 0,0,z\rangle` at the data's figures, under the `vector` row's form; closing "Enter the vector product as a vector."; the display is the book's writing (`$-40\hat{\mathbf{k}}$`). The grader takes `-40k`, `<0,0,-40>`, and `-4.0\times10^{1}k` alike, and a grouping comma in a unit-vector component (`20,000k`); a comma inside angle brackets is `form`, with a sentence that says so. The stem carries no "without a comma" sentence |
 | `zero-vector` | "0" for a vector (a vector crossed with itself or with a parallel vector) | a `fillin` keyed `\langle 0,0,0\rangle` with `accept="0"` and no `answerForm`: `0`, `0k`, and `<0,0,0>` are each correct. The closing is the `vector-product` row's, and for a velocity the `vector` row's, with the item's noun and unit ("Enter the velocity at $t$ = 0 s as a vector, in m/s.") |
 | `unit-vector` | a unit vector ("0.8 î + 0.6 ĵ") | a `fillin` keyed in angle brackets with no `answerForm`, so 0.8, 0.80, and 4/5 all grade correct; closing "Enter the unit vector in component form." Where the stem speaks of a zero third component, the three-component twin is in `accept` |
-| `whole-number-vector` | a vector whose data are whole numbers with no unit of measure, or exact by the stem ("−4 î − 6 ĵ") | a `fillin` keyed in angle brackets with NO `answerForm`. Its magnitude, where irrational, is keyed under `simplified-radical` with the closing "Enter the exact magnitude." where the source prints the radical, or at four figures with "…, to four significant figures." where the source prints a decimal; its angle "to the nearest degree" or "to the nearest tenth of a degree", as the source prints it |
+| `whole-number-vector` | a vector whose data are whole numbers with no unit of measure, or whose components the stem's own numbers give exactly but at no one count of two figures or more (data of one figure, or components whose counts differ, in place of (d)'s one `fillin` per component), with a unit of measure or none ("−4 î − 6 ĵ"; the Chapter 9 Review's −1.4 î − 0.4 ĵ). Components that all count the same two figures or more are the `vector` row's | a `fillin` keyed in angle brackets under `decimal`, which refuses a sum left undone, a fraction, and a product left undone but for a decimal number in front of the whole vector (below the tables), and takes `-4` and `-4.0` alike (lint `vectorFormHits`: a `fillin` keyed as a vector of plain numbers, other than a zero vector, a vector of magnitude 1, and an item that closes "Enter the unit vector …", with no `answerForm`). Its magnitude, where irrational, is keyed under `simplified-radical` with the closing "Enter the exact magnitude." where the source prints the radical, or at four figures with "…, to four significant figures." where the source prints a decimal; its angle "to the nearest degree" or "to the nearest tenth of a degree", as the source prints it |
 | `unevaluated-arctangent` | an angle left as an inverse tangent ("−tan⁻¹(2)") | a `fillin` keyed `-\arctan(2)` with no form; closing "Enter the direction angle as an exact expression with an inverse tangent, measured from the positive $x$-axis, between $-90^\circ$ and $90^\circ$." `\tan^{-1}(-2)` and `-\tan^{-1}(2)` are correct; a decimal of three or more figures is `form` |
 | `polar-pair-in-letters` | polar coordinates in the stem's letters ("(r, π − φ)") | ONE `fillin` per part keyed as the source's pair, no form, with the whole-turn twin in `accept` (`(2r,\varphi-\pi)` beside `(2r,\varphi+\pi)`); closing "Enter the polar coordinates as a pair, the radial coordinate first." `180^\circ-\varphi` is taken for `\pi-\varphi` |
 | `either-of-two-vectors` | two vectors joined by "or" | a `fillin` keyed with the first under the `vector` row's form, the second in `accept`; closing "Enter one such vector in component form."; the display names both. A response in parentheses is told that parentheses name a point |
@@ -263,10 +263,13 @@ directly above its first vector item**, in this book's writing (lint
 - **A number times a vector is `form` under `sig-figs`**: `0.400(3.00i+7.00j)`,
   a stem's own data unmultiplied, against `\langle 1.20,2.80\rangle`. With no
   form it is `form` too where the question prints the number and every number
-  inside (`5.0(2.0i+4.0tj)`), but `2.0(5.0)i+4.0(5.0)tj` is `correct`.
+  inside (`5.0(2.0i+4.0tj)`), but `2.0(5.0)i+4.0(5.0)tj` is `correct`. Under
+  `decimal` a number times a vector is `form` where the number is whole, and
+  `correct` where it is a decimal (`0.5(-14i+4j)` against
+  `\langle -7,2\rangle`).
 - **A minus sign in front of one bracketed vector is read as distributed**:
   `-(5.0i+3.0j)` is `correct` against `\langle -5.0,-3.0\rangle`, since the
-  book itself writes a balancing force that way.
+  book itself writes a balancing force that way. Under `decimal` it is `form`.
 - **A subscripted letter typed without its subscript is `form`**: `m2g/(m1+m2)`
   against `\frac{m_2}{m_1+m_2}g`. The field leaves `m2` as typed. The sentence
   names the letters and says to type an underscore. It is never `correct`, and
@@ -584,7 +587,9 @@ this book adds five, (a) to (e), and the rules after them:
   components give 131.9°; two-figure components give 64°, 151°, 77°.
 - **(d) A vector's components are each counted from their own data.** Where
   the counts agree the vector is one item; where they differ it is one
-  `fillin` per component, since `sig-figs:<n>` takes one n. Where one component
+  `fillin` per component, since `sig-figs:<n>` takes one n (components the
+  stem's own numbers give exactly stay one item, under `decimal`: the
+  `whole-number-vector` row). Where one component
   needs an allowance, the vector is one `fillin` per component and only that
   component takes its `last-digit:1`.
 - **(e) Two figures at least.** Where strict counting — of a subtraction that
@@ -635,18 +640,19 @@ this book adds five, (a) to (e), and the rules after them:
   component, and a response wrong in one component by a unit in the last
   place would pass ((d) says what is done instead). **A tie in one component leaves the vector one item**: the other rounding is
   written in `accept` as the whole vector, `\langle -1.5,1.8\rangle` with
-  `accept="\langle -1.5,1.7\rangle"` (9.5's Problem 59). **A vector key with
-  no `answerForm` gets no sentence on a near miss or a sign slip, and that
-  stands**.
+  `accept="\langle -1.5,1.7\rangle"` (9.5's Problem 59). **A vector key
+  under `decimal`, or with no `answerForm` (a zero vector, a unit vector, a
+  vector whose components are expressions in a letter), gets no sentence on a
+  near miss or a sign slip, and that stands**.
 
 **`last-digit` and `accept` are set by where the number comes from:**
 
 | The number | `last-digit` | `accept` |
 |---|---|---|
 | every datum is in the stem or the figure | `0` | — |
-| the stem's parenthesis names the table that holds a datum — a row of the page's own table, another section's table, or an appendix | `0`, in place of Chemistry's `1`: the value named is the one value to use (**Recommended** for another section's table and an appendix, as the finished pages key them: 1.3, 7.4, 9.1) | — |
+| the stem's parenthesis names the table that holds a datum — a row of the page's own table, another section's table, or an appendix | `0`, in place of Chemistry's `1`: the value named is the one value to use | — |
 | the learner fetches a measured value and the stem names no table for it (1.3: 100 km/h in miles per hour) | `1`, only here, since another table prints one more or one fewer digit | — |
-| two routes end one unit apart | `0` | the other route's value, as for a tie (**Recommended**) |
+| two routes end one unit apart | `0` | the other route's value, as for a tie |
 | the key corrects the source, and the source's print, rounded to the key's figures, is ONE unit of the last figure away | `0` | that rounded print, so that the source's print is still right, once it is seen to grade so (gate `verify:source-keys`: a measured key whose print has the key's sign and unit) |
 | the key corrects the source, and the print is two or more units away | `0` | not the print (gate `verify:source-keys`: a measured key whose print has the key's sign and unit) |
 
@@ -919,9 +925,9 @@ met with keyed items and fillers under `physics-inherited.md`, "Added items".
   floor.
 - **A numeric filler asks for a number the page prints nowhere**: a filler on
   the data of a worked example hands over its key (the floor's area in
-  Section 1.6). It stands only where a rule the module states settles it, and no
-  keyed exercise and no sentence serves the objective. New data are the
-  author's, and the footer says so.
+  Section 1.6). It stands only where a rule the module states settles it, and the
+  objective is still short of the floor after its keyed exercises and its
+  sentences. New data are the author's, and the footer says so.
 - An author's own item is given givens of its own; one that reuses an exercise's
   givens fails (gate `driftedFrom`: an item that reads as a source exercise).
   It fails too where it stands between two items of one exercise, opens with a
@@ -1155,22 +1161,38 @@ the answer can be typed.
 
 ## Knowledge Checks
 
-The checks are Chemistry's. `docs/knowledge-check-playbook-chemistry.md`
-binds — placement, "Content rules", "Source and answer audit", Verify — read
-with "physics" for "chemistry" and with what follows; a run follows
+**A check's calculation items re-ask the block's worked examples, and the rest
+are written from the module text.** This section and the sections it names hold
+the rules an item, its page, and its audit follow, those the Chemistry and the
+life-sciences checks share with this book among them; an instance from another
+subject is from those checks. The parent also reads
+`docs/knowledge-check-playbook-chemistry.md`, "Placement" and "Verify", with
+"physics" for "chemistry" and with what follows; a run follows
 `docs/briefs/physics/kc-run.md`.
 
-- **The items.** A calculation item re-asks a worked example's own question
-  and keys what its Solution prints on the section page; every other item is
-  written from the module text. **The Additional and Challenge Problems do
-  not feed a check**: each is an item of its Chapter Review page, and the
-  duplicate-stem lint refuses it.
-- **The quota** is two or three items per section, one of them auto-graded,
-  fill-ins allowed (`BOOK_RULES`); a thin section stands at two.
+- **The items.** A calculation item re-asks a worked example's own question and
+  keys what its Solution prints on the section page; every other item is
+  written from the module text. **The Additional and Challenge Problems do not
+  feed a check**: each is an item of its Chapter Review page, and the
+  duplicate-stem lint refuses it. **Every `fillin` is a worked-example item**
+  (gate `verify:kc-sources`: any other, a key the example's Solution does not
+  print, a `sig-figs` count the printed answer does not show, and a key the
+  example's own question gives).
+- **Never a source**: an unkeyed exercise; a keyed exercise or a Check Your
+  Understanding (spent: the duplicate-stem lint refuses the stem of any item of
+  any section page, body items included); a worked example with its numbers
+  changed (an author-derived key).
+- **The quota** is two or three items per section, at least one of them
+  auto-graded — `fillin`, `multiplechoice`, `textin`, or `sortbins` — fill-ins
+  allowed (`BOOK_RULES`); a thin section stands at two. Three where the
+  section's content supports three; two is not a shortfall. No item stands
+  above the first `### N.M` heading, and no `graphplot` is on the page (lint
+  `lintHugo`: the range, the auto-graded item, and these two).
 - **The pages.** `knowledge-check-XX-YY.md` beside the chapter folders, titled
   `Knowledge Check: Chapters 1–4`, one `## Chapter N: Title` per chapter and
-  one `### N.M Title` per section. **A Chapter Review page has no group**; it
-  is read for echoes like any page of the block.
+  one `### N.M Title` per section, titles verbatim from the pages; no section
+  is omitted. **A Chapter Review page has no group**; it is read for echoes
+  like any page of the block.
 
 | Block | Chapters | Sections | Content | Items | File |
 |---|---|---|---|---|---|
@@ -1180,55 +1202,267 @@ with "physics" for "chemistry" and with what follows; a run follows
 | 4 | 12–14 | 18 | static equilibrium, gravitation, and fluids | 36–54 | `knowledge-check-12-14.md` |
 | 5 | 15–17 | 20 | oscillations, waves, and sound | 40–60 | `knowledge-check-15-17.md` |
 
-**A usable example**, where this book differs from Chemistry's test:
+**A worked-example item:**
+
+- **The stem** is the example's question as the section page prints it, its
+  title dropped, then the closing of its row of "Answer shapes". A lettered
+  example gives one part, its lead-in restated for the one, and an example that
+  answers with several quantities gives one of them, the stem closing with the
+  sentence that says which, or its asks restated for the one (the ledger
+  records the choice): two of a section's items are never two answers of one
+  example. A pointer to a figure is dropped as "A usable example" says, and so
+  is a parenthetical pointer to a table that gives the question nothing it
+  lacks; nothing else of the question changes, and never a number, but for
+  the sentence on $g$.
+- **The key** is the Solution's final value as the section page prints it. The
+  component and the `answerForm` follow the row, exactly as for a keyed
+  exercise: `last-digit` by where the numbers come from, one key and no second
+  value but the `accept` that "The figures of a measured key" gives. **Compute
+  it yourself first**, from the stem, carrying every digit. A value the
+  arithmetic does not reach is a suspected defect, reported to the parent — and
+  it is a defect of the section page too, which prints the same example.
+- **A worked example whose answer is a choice or a name** is a `multiplechoice`
+  or a plain `textin` under the same rows, and its ledger note names the
+  example. The checker reads its key against the Solution, since a gate holds
+  only some choices (`docs/briefs/physics/kc-run.md` §0, "What no gate holds on
+  a check").
+- **The worked example is on the section page, solution and all, by design**:
+  that is not a reverse recall. The item tests whether the learner can now work
+  it unaided, and the callout says so.
+
+**A usable example** passes every test of this list, in the part the item asks:
 
 - **Its data are in its question's words.** A check has no figure: an example
   that takes a length, an angle, or a direction from a drawing is not used, and
-  neither is one that takes a number from another example: Chemistry's
-  "restated inline" does not bind here. A
-  pointer to a figure that gives the question nothing it lacks is dropped.
-  **So is an arrangement** (Section 6.1's two attached blocks: that the
-  second block hangs is the drawing's), **and
-  the meaning of a datum that only the Strategy or the Solution gives**:
-  Section 7.4's 15% grade, a tangent by the Strategy, where a sine moves the
-  key by a unit.
-  **An answer the example measures on a drawing** with a ruler and a
-  protractor (Section 2.1's construction of the resultant) is not used
-  either: its key is a reading, not a result of its data.
+  neither is one that takes a number from another example, which is not
+  restated in the stem. A pointer to a figure that gives the question nothing
+  it lacks is dropped. **So is an arrangement** (Section 6.1's two attached
+  blocks: that the second block hangs is the drawing's), **and the meaning of a
+  datum that only the Strategy or the Solution gives**: Section 7.4's 15%
+  grade, a tangent by the Strategy, where a sine moves the key by a unit. **An
+  answer the example measures on a drawing** with a ruler and a protractor
+  (Section 2.1's construction of the resultant) is not used either: its key is
+  a reading, not a result of its data.
 - **It needs no table and no constant its question does not print**: a factor
   of Appendix B, a constant of Appendix C, a datum of Appendix D, a value the
-  section's own table gives. A metric prefix and the definitions of the minute
-  and the hour are known. No stem gains a number, **but for $g$**: an example
-  whose answer needs $g$ and whose question prints no value takes `Use $g$ =
-  9.80 m/s².` ("The value of $g$") and is used only where 9.80 gives the
-  answer the section page prints.
+  section's own text or table gives. A metric prefix, the definitions of the
+  minute and the hour, and the kelvin offset ($T_\text{K} = T_{°\text{C}} +
+  273.15$) are known. A set of RULES the section teaches (the rules for
+  significant figures) is not such a table: the learner is asked to know them.
+  No stem gains a number, **but for $g$**: an example whose answer needs $g$
+  and whose question prints no value takes `Use $g$ = 9.80 m/s².` ("The value
+  of $g$") and is used only where 9.80 gives the answer the section page
+  prints.
 - **Its printed answer has the figures its data give** ("The figures of a
-  measured key", (a) to (e)), and the item keys it as printed under that
-  count. An answer printed at other figures is not re-keyed on a check: the
-  example is not used.
+  measured key", (a) to (e)), and the item keys it as printed under that count.
+  An answer printed at other figures is not re-keyed on a check: the example is
+  not used.
 - **Its answer is one of the rows of "Answer shapes"**, with that row's
-  closing, and a lettered example gives one part. An estimate whose inputs are
-  the solver's own choices (Section 1.5's) is not a calculation item.
-- **The page corrected nothing in the part asked**, and no item of the block
-  — a Check Your Understanding, a Practice item, a Chapter Review problem —
-  asks the same data for the same answer, or keys a number the stem prints
-  that a learner could carry from one item to the other. (Section 8.1's spring
-  example, part (a), is used: its stem prints 23 cm, and the Check Your
-  Understanding keyed 23 cm starts from other data, asks a length where this
-  asks an energy, and reaches 23 only by rounding 22.83, so neither answer is
-  read off the other.)
-- **A written item** follows `physics-inherited.md`, "Added items", and "The practice
-  floor and fillers" above; a `selfcheck` carries its rubric.
+  closing, and a lettered example gives one part. The answer is printed in the
+  Solution's text, not only in an image. An estimate whose inputs are the
+  solver's own choices (Section 1.5's) is not a calculation item.
+- **The page corrected nothing in the part asked** — that part's question, its
+  data, the working that leads to its answer, or the answer — and no Source
+  note is about it: the page is searched for `Source note`, and its footer is
+  read. A correction to another part of the example excludes nothing, and four
+  things are not such a correction:
+  - a misspelling the page fixed;
+  - a Source note about wording only;
+  - a Source note saying that the example's working carries unrounded digits,
+    where the answer the item keys is the value the section page prints;
+  - the note that a section's examples convert to kelvin with 273.15 where the
+    source adds 273, where the answer the item keys did not move.
+- **No item of the block** — a Check Your Understanding, a Practice item, a
+  Chapter Review problem, on any page of it — asks the same data for the same
+  answer (not merely by the same method; each datum is searched for on every
+  page of the block), asks the reverse process with the same data, keys the
+  same answer in another form, or keys a number the stem prints that a learner
+  could carry from one item to the other. (Section 8.1's spring example, part
+  (a), is used: its stem prints 23 cm, and the Check Your Understanding keyed
+  23 cm starts from other data, asks a length where this asks an energy, and
+  reaches 23 only by rounding 22.83, so neither answer is read off the other.)
+- **It does not answer with a number its own question gives.**
+- **It does not give, or take, another check item's answer**, on any chapter's
+  block of the check: its key is not a datum of another item's stem, and no
+  datum of its stem is another item's key. A datum that only equals the answer
+  of an item with other data passes (the spring, above).
 
-**The page.** The head's callout says which chapters the check covers, that
-its calculation questions re-ask worked examples of those chapters, that the
-others are written from the chapters' text, and that there are no hints. The
-line on how to type a vector stands once, directly above the first vector
-item (lint `vector-typing-line`), and the page has no figure (lint `lintHugo`).
-The footer is the section page's form and prints no key; it carries neither
-clause on figures, since every key is the print. No check item needs an
-appendix, so the page links none (lint `checkPageHits`: both clauses and the
-link).
+**A written item** — a recall `textin`, a select-the-term `multiplechoice`, a
+`sortbins`, a `selfcheck` — follows `physics-inherited.md`, "Added items", and
+"The practice floor and fillers" above, and these:
+
+- **It is written from the module**: a glossary definition, a summary sentence,
+  a body sentence, or a clean categorical table. **A general statement in the
+  Solution of an example that is not usable is a body sentence like any
+  other**: what is ruled out is the example's numbers.
+- **A Source note is never the source of a written item, and a module sentence
+  a Source note corrects or qualifies is not used at all** — as key, as
+  distractor, or as a rubric clause. **A sentence an erratum is about is judged
+  the same way, note or no note, and by the part the erratum names**: a
+  one-word repair or a defect in a parenthesis beside the fact excludes
+  nothing, while a sentence whose fact the erratum disputes is not used, even
+  where the page keeps it as printed with no Source note.
+- **A stem stands alone.** On a cumulative page the only referent a stem has is
+  its `### N.M` heading, so "according to this section" points at nothing the
+  learner can see. Write the fact into the stem instead (lint `lintHugo`:
+  `this/the/that section|chapter|module|page` in a question; "the table" and
+  "the figure", which point at nothing either, are read).
+- **A cloze blanks a term, not a phrase.** The blank in a summary or body cloze
+  is a word or name the module bolds, defines, or uses as a name, never a verb
+  phrase, a list tail, or a plain adjective: "scientists must ________ that
+  allows them…" keyed `collect accurate information` marks a correct learner
+  wrong for `gather accurate data`. A cloze whose blank is the only word that
+  can complete it tests nothing and is replaced too. Neither does a list left
+  open at the tail, since any other member of the module's list also completes
+  the sentence; blank a named term, not the last item of an open list.
+- **The stem may not repeat the key's own word.** Cover the key and ask whether
+  the stem names it — or an accept member, or a clause that paraphrases one
+  ("lower supplies of sperm" beside an accepted `sperm-depleted`): **each
+  `accept` member is read against the stem as if it were the key, and one that
+  restates the stem is a defect.** Nor may a stem name, list, or rule out its
+  own options, or carry an etymology or a "despite its name" clause that spells
+  out the key. (Lint `lintHugo`: a `textin`'s key or `accept` member, whole, in
+  its stem; a root, a paraphrase, and every multiple choice are read.)
+- **A `textin` key is never a word of its section's title**: on a check the
+  heading above an item is `### N.M Title` (lint `lintLeaks`).
+- **An `accept` member may be a name another section of the same block prints
+  for the same thing.**
+- **Each option of a multiple choice comes from a different module clause**:
+  two distractors the module names in one breath ("such as density and color")
+  leave the key as the odd one out; and option names must not answer the stem
+  by their own prefixes (protium, deuterium, tritium under "hydrogen-2").
+- **A distractor is the module's answer to a different question.** "Every
+  option printed in the module" is easy to satisfy with a fact that is ALSO a
+  correct completion of the stem. Take each distractor from a sentence that
+  answers a neighbouring question and check it against the stem as if it were
+  the key. An option naming the category the key belongs to, or a subset of
+  another option, is a second key.
+- **Format tells.** The key must sit in the distractors' case, length band, and
+  grammatical form: not the only capitalised option, not the only one without a
+  parenthetical, not the only option missing an article. Options must all
+  belong to the stem's category, and be of one kind (a region does not sit
+  among countries). Also a tell: options whose printed numbers answer the stem
+  by inspection ("the lowest expenditure" over four values), and a key that is
+  the only one of its kind. Three options are allowed, so drop an odd option
+  rather than keep it.
+- **Multiple-choice options are three or four**, two only where
+  `physics-inherited.md`, "Added items", allows it, parallel in grammar and
+  length band, and numeric options ascend. The answer-position gate measures
+  the book across all its pages: spread keyed positions as you write, and if
+  the gate fails, reorder with a deterministic seeded shuffle and say so in
+  `Changes:` — never hand-pick.
+- **A `selfcheck`** asks for an explanation the module gives. Its model answer
+  is made of the module's own sentences and its `===CHECKS===` rubric lists two
+  to six clauses of that answer, or one for a one-point answer (lint
+  `lintHugo`: a rubric that is missing or has another number of clauses). A
+  worked example whose answer is an explanation may be one, with the Solution's
+  own sentences as the model answer.
+
+**Which items a section gets:**
+
+- **Spread by objective.** Each of a section's items serves a different
+  learning objective of the section; a section with fewer objectives than items
+  draws on different body subsections instead. An objective with a usable
+  worked example takes a worked-example item, so a calculation section may
+  carry worked-example items only; a section with no worked example is recall
+  items and at most one `selfcheck`.
+- **A check item may not duplicate a section item, in either direction** (lint
+  `lintHugo`: an equal stem, or a cloze of the same sentence with the blank
+  moved; two multiple choices with different option sets pass, and a paraphrase
+  is read). Before settling a recall item, grep the section page —
+  `description`, objective headings and the objectives callout, Practice stems
+  (self-check stems included), options, hints and rubrics, body self-checks —
+  and then every page of the book, for the key, its defining fact, and every
+  distractor. **A term a section item already keys is not a recall key here**,
+  however the meaning is worded.
+- **Reverse recall is the same item, and a hint counts.** The four cases: (1)
+  the fact backwards — a section page that asks "Frogs belong to which order?"
+  → `Anura` has already tested the fact; a check textin "A tail-less amphibian
+  of the clade Anura is called a ________" → `frog` is the same fact backwards;
+  (2) the sentence a page item already uses, with the blank moved; (3) a check
+  item whose key and defining fact a section item's `hint=`, distractor, rubric
+  clause, or body self-check already prints; (4) a synonym key for the same
+  fact asked in the same direction. Not a case: a `selfcheck`'s hidden model
+  answer that prints a key, unless its rubric or hint prints it too; a term
+  merely appearing on the page; a fact re-asked from a different sentence; and,
+  where no page item uses the sentence (case 2), a fact re-asked with a
+  different keyed emphasis. In a thin module that has run out of unasked
+  sentences for its two items, accept the overlap and record it in the ledger
+  note.
+- **A section stands at two items rather than take a third that leaks.** When a
+  module's unspent sentences run out, the section keeps two; where both then
+  serve one objective because the other has nothing unspent, the parent rules
+  so and the history records it.
+- **A written item's replacement is built from a different sentence of the
+  module and keeps its item's type** (a `textin` is replaced by a `textin`)
+  unless the parent authorizes a change — no clean key of that type is left on
+  the section page, or the page's footer declined the `sortbins` — and the
+  section keeps an auto-graded item either way. A worked-example item is
+  replaced by another usable example of the section where there is one
+  (`kc-run.md` §2). Every replacement is checked by a second checker against
+  the CNXML and the section page (body self-checks included), and is
+  blind-solved before it is ledgered like any other item.
+- **A section-page edit re-opens the reverse-recall read for that section's
+  check items**, and a section-page claim correction re-opens them for the
+  corrected value too: a check item built on the old sentence is now wrong.
+
+**No item may print another item's key on the same check.** A cumulative page
+puts dozens of sections' facts on one page, so a stem, an option, or a rubric
+can hand over a sibling item's answer even when the two sections are unrelated.
+This is a read, not a lint, but for the item directly above:
+
+- **A `textin`'s key is not printed by the item directly above it** (lint
+  `lintLeaks`), and a cloze does not blank the abbreviation of a name its stem
+  prints: ask for the full name instead, or blank a different fact (lint
+  `lintLeaks`: the name spelled out directly before the blank).
+- **Grep the whole assembled page for every key and accept after every
+  replacement round**, not just the one section's page and not just once — by
+  root and by the grader's plural fold, not whole words only; `npm run kc --
+  leaks <page>` lists the candidates by key and plural fold, and where each
+  sits. A candidate is a leak when the other item's text states the fact the
+  item tests or singles out its key. A term the other item uses in another
+  context, a distractor, or a hidden rubric clause that does not state the fact
+  is shared vocabulary, not a leak.
+- **Avoid keying a `textin` to a name every chapter's stems print** (`force`,
+  `friction`).
+
+**The page.** The head's callout says which chapters the check covers, that its
+calculation questions re-ask worked examples of those chapters, that the others
+are written from the chapters' text, and that there are no hints. **A block
+with no usable calculation says what it has**: its callout names the kinds of
+question it carries, and its footer says why no question is a calculation. The
+line on how to type a vector stands once, directly above the first vector item
+(lint `vector-typing-line`), and the page has no figure (lint `lintHugo`). The
+footer is the section page's form and prints no key; it carries neither clause
+on figures, since every key is the print. Its `Changes:` clause says that the
+calculation questions re-ask the chapters' worked examples with the answers the
+section pages print, that the others are locally written from the named
+chapters' modules, that no question carries a hint, and that every self-check
+carries a rubric. No check item needs an appendix, so the page links none (lint
+`checkPageHits`: both clauses and the link).
+
+**The source audit.** Build a **source ledger** before authoring; it is the
+handoff artefact, not a committed file. Before writing, grep
+`docs/openstax-errata.md` for the module id: a defect a section page already
+disclosed may carry a decision the check must follow. The pinned CNXML module
+is the semantic source. For every item record:
+
+- the module id of the section it sits under, and what it is built from — for a
+  worked-example item the example's CNXML id and title; for a written item the
+  `<section>` id and title, or `summary`, `glossary` (with the `<definition>`
+  id), or the table id;
+- for a worked-example item: the question as the CNXML prints it and as the
+  item prints it, with every added sentence; the Solution's final value quoted;
+  **your own computation, run and unrounded**; the `last-digit` with its
+  reason; and why the example is usable (each test of "A usable example");
+- for a written item: the exact sentence, definition, or cells, the
+  independently derived answer, and for a multiple choice where the module
+  prints each distractor and why none is also correct.
+
+That tie is the provenance: the item's answer-ledger `note` opens `KC <block>
+<N.M> § Example: <title>, m<module>` for a worked-example item and `KC <block>
+<N.M> § <subsection>, m<module>` for a written one, and `npm run kc -- notes`
+writes the notes from the authors' provenance files.
 
 ## The gates
 
@@ -1478,7 +1712,7 @@ the Calculus volumes derive their shared sections.
 | Appendices A to G for Physics 2 and Physics 3, derived from Physics 1's | when each volume is pinned |
 | Teaching `verify:source-keys` to pass a print worked with 9.81 that differs from its key at the key's own figures; Chemistry's `data-differs` register reads only a key under `last-digit:1` or `2`, and this book's is `0` | when the first case appears |
 | The form and the figure count of a sound level in decibels | at Chapter 17's values reading |
-| A statement, in "Knowledge Checks", of what binds from the Chemistry edition's check rules, so that the four check prompts drop that edition from their reading and their restated tests of "A usable example" with it | before Knowledge Check 3 |
+| One list, on `physics-inherited.md`, of the Chemistry shape rows a keyed answer of this book takes, in place of the thirteen names above the table of its "Exercises" and of the rows of that table no keyed answer takes | at the book's end, when every chapter is authored |
 
 ### What the readiness scan found
 
@@ -1522,15 +1756,4 @@ chapters, so each count is a floor. What a later run needs from it:
 
 ## Open, for Derek
 
-- **A value fetched from a table the stem names is `last-digit:0`, whichever
-  table it is.** `chemistry.md` gives `1` to a conversion factor or a constant
-  "whether or not the stem names the table"; this book's six finished keys
-  whose stems name Appendix B, C, or D are `0`. **Recommended: `0` wherever
-  the stem names the table, as "The figures of a measured key" now says.**
-- **Two routes one unit apart.** `chemistry.md` keys them `last-digit:1`;
-  this book keys every other one-unit case (a tie, a double rounding, the
-  source's print) `last-digit:0` with the other value in `accept`, and had no
-  sentence for two routes. **Recommended: `last-digit:0` with the other
-  route's value in `accept`, as "The figures of a measured key" now says.**
-
-A run's new questions are listed here, each with its recommendation.
+None. A run's new questions are listed here, each with its recommendation.

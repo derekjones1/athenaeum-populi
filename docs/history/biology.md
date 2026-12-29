@@ -420,3 +420,111 @@ decisions entry the core rule asks for) and L1-9 (which filler comes first).
   > filler item with the sentence it was built from
 
 </details>
+
+## The corpus review: the decisions applied (December 29, 2026)
+
+The whole account is in `docs/history/authoring-playbook.md`, "The corpus
+review: the decisions applied (December 29, 2026)", and the documents' half
+in `docs/history/anatomy-physiology.md` under the same heading. This entry
+is what changed on Biology's pages: 23 section pages, in a Source note or
+the footer only, and one item of a Knowledge Check.
+
+### Every corrected key has its Source note and its decisions entry
+
+Decision L1-8 counted 12 pages. Read against the raw CNXML, the list of
+`kind: 'key'` deviations has 24 entries on 23 of this book's section pages:
+23 re-keys and one edited keyed option, none a typo. Before this phase 23
+of the 24 items had no Source note directly under them and 23 had no entry
+in `data/openstax/reconciliation-decisions.json` (Section 45.4's, erratum
+948, had both). Two fixers wrote the notes (11 and 12) and drafted the
+entries (12 and 11); each entry was checked by script against the page, the
+CNXML's element id, the erratum, and every quotation, and one figure label
+("Frontal plane", erratum 1008) was read on the image. The entries are
+errata 115, 120, 121, 154, 166, 172, 185, 194, 205, 207, 223, 239, 244, 250,
+256, 267, 268, 276, 290, 298, 393, 995, and 1008 (with 1931 and 1932 of
+Anatomy and Physiology, 25 in all). `verify:source-keys` now holds the note
+and the entry for every such line.
+
+| Erratum | Page | Item line | Class | Note under item | Entry | Footer |
+|---|---|---|---|---|---|---|
+| 393 | `08-photosynthesis/02-the-light-dependent-reactions-of-photosynthesis` | 225 | re-key | written, second fixer | written, second fixer | clean |
+| 267 | `40-the-circulatory-system/03-mammalian-heart-and-blood-vessels` | 27 | re-key | written, first fixer | written, first fixer | clean |
+| 268 | `41-osmotic-regulation-and-excretion/05-hormonal-control-of-osmoregulatory-functions` | 129 | re-key | written, first fixer | written, first fixer | clean |
+| 256 | `38-the-musculoskeletal-system/04-muscle-contraction-and-locomotion` | 230 | re-key | written, first fixer | written, first fixer | clean |
+| 250 | `36-sensory-systems/02-somatosensation` | 175 | re-key | written, second fixer | written, second fixer | clean |
+| 239 | `33-the-animal-body-basic-form-and-function/02-animal-primary-tissues` | 230 | re-key | written, first fixer | written, first fixer | clean |
+| 244 | `34-animal-nutrition-and-the-digestive-system/01-digestive-systems` | 267 | edited keyed option | written, second fixer | written, second fixer | clean |
+| 205 | `26-seed-plants/01-evolution-of-seed-plants` | 123 | re-key | written, second fixer | written, second fixer | the option's words stand in another clause; left |
+| 207 | `27-introduction-to-animal-diversity/01-features-of-the-animal-kingdom` | 182 | re-key | written, second fixer | written, second fixer | clean |
+| 194 | `25-seedless-plants/04-seedless-vascular-plants` | 338 | re-key | written, first fixer | written, first fixer | clean |
+| 185 | `21-viruses/02-virus-infections-and-hosts` | 254 | re-key | written, second fixer | written, second fixer | clean |
+| 172 | `17-biotechnology-and-genomics/01-biotechnology` | 312 | re-key | written, second fixer | written, second fixer | stated the key; reworded |
+| 166 | `17-biotechnology-and-genomics/04-applying-genomics` | 98 | re-key | written, first fixer | written, first fixer | stated the key; reworded |
+| 154 | `16-gene-expression/06-eukaryotic-translational-and-post-translational-gene-regulation` | 119 | re-key | written, second fixer | written, second fixer | stated the key; reworded |
+| 115 | `08-photosynthesis/02-the-light-dependent-reactions-of-photosynthesis` | 238 | re-key | written, second fixer | written, second fixer | clean |
+| 120 | `10-cell-reproduction/01-cell-division` | 94 | re-key | written, first fixer | written, first fixer | clean |
+| 121 | `10-cell-reproduction/05-prokaryotic-cell-division` | 88 | re-key | written, first fixer | written, first fixer | clean |
+| 223 | `30-plant-form-and-physiology/02-stems` | 51 | re-key | written, first fixer | written, first fixer | stated the key; reworded |
+| 276 | `43-animal-reproduction-and-development/03-human-reproductive-anatomy-and-gametogenesis` | 199 | re-key | written, second fixer | written, second fixer | clean |
+| 290 | `45-population-and-community-ecology/05-human-population-growth` | 150 | re-key | written, first fixer | written, first fixer | stated the key; reworded |
+| 298 | `46-ecosystems/02-energy-flow-through-ecosystems` | 142 | re-key | written, first fixer | written, first fixer | stated the key; reworded |
+| 948 | `45-population-and-community-ecology/04-population-dynamics-and-regulation` | 119 | re-key | had one | had one | stated the key; reworded |
+| 995 | `29-vertebrates/01-chordates` | 183 | re-key | written, second fixer | written, first fixer | clean |
+| 1008 | `33-the-animal-body-basic-form-and-function/01-animal-form-and-function` | 190 | re-key | written, second fixer | written, second fixer | clean |
+
+### Footers that stated the key
+
+On Sections 16.6, 17.1, 17.4, 30.2, 45.4, 45.5, and 46.2 the footer said
+what the corrected item is keyed to ("is keyed **B**, "a beaver damming a
+river upstream,"", "so this page keys **A, autotrophs**"). Each clause now
+names the source's key, says that the page keys a different option, and
+gives the reason without the option's words or letter. The content lint
+refuses such a clause on every book.
+
+### The independent reader
+
+A reader who had seen none of the work read the 34 changed pages of the
+shelf against the items: no line changed outside a Source note or a footer.
+Of its 18 findings 9 are on this book, all applied:
+
+- **16.6** (note and footer) and **41.5** (note): the source's key is
+  incomplete, not wrong, and the note said that the text "does not support"
+  it. It says that the text bears out the option the page keys.
+- **17.1** (note): the reason named a topic that struck a second option.
+- **26.1** and **27.1** (footers): an old clause named the source's key as
+  what another item of the page asks for; with the new note, which gives
+  that key's position, the pair printed a text item's key. Each clause gives
+  the position now. On 27.1 one more clause was reworded, which described
+  the source's option by what a text item asks.
+- **45.4** (note and footer): the reason answered the item above ("winter").
+- **46.2** (footer): the clause still led to the key.
+
+Read and passed, each needing several steps or the figure: 30.2's footer
+("names three tissues"), 8.2's ("that count leaves out some of the light"),
+and 33.1's ("a label that the section gives as another name").
+
+### Knowledge Check, Chapters 11 to 17
+
+The item on Section 17.2 keyed `genetic marker`, which a `textin` of the
+section page keys (L2-6). It now asks for the name scientists give the
+pattern of bands of an individual's DNA, keyed `fingerprint` (accept `DNA
+fingerprint`, `finger print`, `DNA profile`, `profile`), from paragraph
+`fs-id1446134` of m66512. Candidates refused: `linkage analysis`, `genetic
+recombination`, `single nucleotide polymorphism`, `polymorphism`, VNTR.
+Second-checked (cold answer "fingerprint"; no reverse recall, duplicate, or
+leak) and blind-solved by a fresh solver: "fingerprint", agreeing. The old
+record was pruned from the ledger.
+
+### The blind solver's notes beside its item
+
+- **17.3**, "Under Web Blast,” click": a closing quotation mark with no
+  opening one, in the source (m66513, paragraph `fs-id2473912`). Kept as
+  printed, as the unclosed parenthesis of 17.4 is (erratum 167); logged as
+  erratum 6907.
+- **17.3**, "In pairwise-end sequencing, scientists analyze each fragment's
+  end for overlap": the source's sentence word for word; loose, not false.
+  Listed under "Reviewed and *not* errata".
+- **17.3**'s "*Caenorhabditis. elegans*" and **17.4**'s unclosed
+  parenthesis were logged already and their footers disclose them.
+
+`verify-section` passes on the 24 pages.

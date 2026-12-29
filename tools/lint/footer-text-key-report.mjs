@@ -19,8 +19,16 @@
  *
  *   node tools/lint/footer-text-key-report.mjs --choices <page or directory>…
  *
- * `--choices` lists the multiple-choice keys in words a footer prints, which
- * no lint refuses; a reader rewords the ones stated as the key.
+ * `--choices` lists the multiple-choice keys in words a footer prints. A
+ * lint refuses only the ones a clause states as the item's key
+ * (footer-choice-key.mjs); a reader rewords one that gives the key in other
+ * words.
+ *
+ *   node tools/lint/footer-text-key-report.mjs --stated <page or directory>…
+ *
+ * `--stated` lists every clause that lint's reading takes for a statement of
+ * a multiple choice's key, with a note under the item or not: what the lint
+ * refuses, with each item's line and its key.
  *
  * `--against` is the check after a rewording: the page must differ from the
  * same path under `<tree before>` (a copy of `content/` taken before the
@@ -31,18 +39,15 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { shortcodes, walkFiles } from '../lib/content.mjs';
+import { changesClauses, footerOf, statedChoiceKeys } from './footer-choice-key.mjs';
 import { footerTextKeyHits } from './footer-text-key.mjs';
+
+export { footerOf };
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
 const ordinal = (n) => ORDINALS[n - 1] ?? `${n}th`;
 const ITEM = /\{\{<\s*(textin|multiplechoice|selfcheck|sortbins|fillin|matching|ordering|graphplot|numeric)\b/g;
-
-/** The page's last `<small>` footer: `{ start, end, body }`, or null. */
-export function footerOf(text) {
-  const footer = [...String(text).matchAll(/<small>([\s\S]*?)<\/small>/g)].at(-1);
-  return footer ? { start: footer.index, end: footer.index + footer[0].length, body: footer[1] } : null;
-}
 
 /**
  * Where the item that opens at `index` stands: `{ line, section, group,
@@ -91,10 +96,12 @@ export function report(text) {
 
 /**
  * The multiple-choice keys in words that the page's footer prints: `[{ line,
- * answer, context }]`. No lint refuses these (lints-leaks.mjs,
- * `footerOptionKey`: the option stands in the page's body); the second reader
- * rewords one the footer states as the key ("which the third Review Question
- * keys", "keyed …"), and this is the list to read for them.
+ * answer, context }]`. An option's words alone are no fault (lints-leaks.mjs,
+ * `footerOptionKey`: the option stands in the page's body). A clause that
+ * states them as the key is refused for a life-sciences item with a Source
+ * note under it (footer-choice-key.mjs); for every other item the second
+ * reader rewords one the footer states as the key ("which the third Review
+ * Question keys", "keyed …"), and this is the list to read for them.
  */
 export function choiceKeysPrinted(text) {
   const footer = footerOf(text);
@@ -129,11 +136,8 @@ export function rewordingFaults(before, after) {
   return faults;
 }
 
-/** A `Changes:` clause cut at its semicolons and sentence ends, one clause a line. */
-const clauses = (text) => {
-  const body = footerOf(text)?.body ?? '';
-  return body.slice(body.indexOf('Changes:') + 'Changes:'.length).trim().split(/(?<=;)\s+|(?<=[a-z)”"*`]\.)\s+(?=[A-Z*“"])/);
-};
+/** The `Changes:` text cut at its semicolons and sentence ends, one clause a line. */
+const clauses = (text) => changesClauses(text).map((clause) => clause.text);
 
 /** Both clauses of every page under `targets` whose footer differs from the one under `tree`. */
 function read(tree, targets) {
@@ -166,10 +170,22 @@ function main(argv) {
     console.log(`\n${count} multiple-choice key(s) printed in a footer`);
     return 0;
   }
+  if (argv[0] === '--stated') {
+    let count = 0;
+    for (const file of argv.slice(1).flatMap((target) => walkFiles(target, { filter: (name) => name.endsWith('.md') }))) {
+      const text = readFileSync(file, 'utf8');
+      for (const { item, clause, stated } of statedChoiceKeys(text, { noted: false })) {
+        count += 1;
+        console.log(`${file}:${text.slice(0, item.index).split('\n').length} keyed ${JSON.stringify(item.params.answer)}, stated in ${stated === 'words' ? 'words' : JSON.stringify(stated)}: ${clause}`);
+      }
+    }
+    console.log(`\n${count} clause(s) that state a multiple choice's key`);
+    return 0;
+  }
   const against = argv[0] === '--against' ? argv[1] : null;
   const targets = against ? argv.slice(2) : argv;
   if (!targets.length) {
-    console.error('usage: footer-text-key-report.mjs [--against <tree before>] <page or directory>…');
+    console.error('usage: footer-text-key-report.mjs [--against <tree before> | --read <tree before> | --choices | --stated] <page or directory>…');
     return 2;
   }
   let failed = 0;

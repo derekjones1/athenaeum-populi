@@ -1,10 +1,10 @@
-/** The eleven forms proposed at the end of Physics block 1 (physics-forms.mjs): each planted, and what must stay silent. */
+/** The twelve forms of physics-forms.mjs, eleven of them proposed at the end of Physics block 1: each planted, and what must stay silent. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   altGlyphHits, bracketedProductHits, checkPageHits, dimensionClosingHits, dimensionLineHits, DIMENSION_TYPING_LINE, drawnLengthHits, exactZeroHits, oneFigureHits, ORDER_OF_MAGNITUDE_ASK, orderOfMagnitudeHits,
-  physicsFormHits, unbracedProducts, vectorLastDigitHits, vectorUnitHits,
+  physicsFormHits, plainComponents, unbracedProducts, vectorFormHits, vectorLastDigitHits, vectorUnitHits,
 } from './physics-forms.mjs';
 import { DRAWN_CLAUSE, FIGURES_CLAUSE } from '../verify/verify-source-keys.mjs';
 import { shortcodes } from '../lib/content.mjs';
@@ -108,6 +108,30 @@ test('last-digit:1 is never set on a vector', () => {
   assert.equal(count(vectorLastDigitHits, 'Enter it.', raw`\langle -5.0,-3.0\rangle`, 'sig-figs:2 last-digit:0'), 0);
   for (const place of [1, 2]) assert.match(vectorLastDigitHits([item('Enter it.', raw`\langle -5.0,-3.0\rangle`, `sig-figs:2 last-digit:${place}`)])[0].message, /write `last-digit:0`/);
   assert.equal(count(vectorLastDigitHits, 'Enter it.', '5.0', 'sig-figs:2 last-digit:1'), 0, 'a number');
+});
+
+test('a vector of plain numbers carries a form (2.3, 2.4, 6.1, and the Chapter 9 Review)', () => {
+  const ASK = 'Enter the vector as a vector, in meters.';
+  // The six keys that had none, as they stood on December 29, 2026.
+  const KEYS = [raw`\langle -4,-6\rangle`, raw`\langle -2,2\rangle`, raw`\langle -3,-16\rangle`, raw`\langle 0,0,-2\rangle`, raw`\langle -7,2\rangle`, raw`\langle -1.4,-0.4\rangle`];
+  for (const key of [...KEYS, raw`\left\langle 1,1\right\rangle`, raw`\langle 2.0\times10^{3},0\rangle`, raw`\langle 20{,}000,0\rangle`]) {
+    assert.match(vectorFormHits([item(ASK, key)])[0]?.message ?? '(silent)', /a sum left undone in a component is graded correct — write `answerForm="decimal"` .*`answerForm="sig-figs:N last-digit:0"`/, key);
+    for (const form of ['decimal', 'sig-figs:2 last-digit:0']) assert.equal(count(vectorFormHits, ASK, key, form), 0, `${key} ${form}`);
+  }
+  // A zero vector, a unit vector (exact, along an axis, rounded), a letter, a number alone.
+  for (const key of [raw`\langle 0,0,0\rangle`, raw`\langle 0.0,0\rangle`, raw`\langle 0.8,0.6\rangle`, raw`\langle 0,-1,0\rangle`, raw`\langle 6.0t,-21t^{2},10t^{-3}\rangle`, raw`\langle 10,20t\rangle`, raw`\langle \frac{5.00}{m},\frac{3.00}{m}\rangle`, '5.0']) assert.equal(count(vectorFormHits, ASK, key), 0, key);
+  assert.equal(count(vectorFormHits, 'What is its direction? Enter the unit vector in component form.', raw`\langle 0.55,0.83\rangle`), 0, 'a rounded unit vector');
+  assert.equal(count(vectorFormHits, ASK, raw`\langle 0.55,0.83\rangle`), 1, 'the same numbers, no unit vector asked');
+  assert.deepEqual(plainComponents(raw`\langle -1.5\times10^{-2},20{,}000,0\rangle`), [-0.015, 20000, 0]);
+  // What the form is for: the grader takes the sum undone without it, and asks for the sum with it.
+  const graded = (response, form) => checkAnswer(response, KEYS[0], { form, question: ASK });
+  assert.equal(graded(raw`\langle -3-1,-2-4\rangle`, ''), 'correct');
+  assert.equal(graded(raw`\langle -3-1,-2-4\rangle`, 'decimal'), 'form');
+  for (const right of [raw`-4i-6j`, raw`\langle -4.0,-6.0\rangle`]) assert.equal(graded(right, 'decimal'), 'correct', right);
+  // It runs on a Physics page, and on no page of another book.
+  const src = `Text.\n\n{{< fillin\n  question="Find it. ${ASK}"\n  answer="${KEYS[0]}"\n  hint="Look."\n>}}\n`;
+  const run = (file) => lintLeaks(src, file).errors.filter((error) => /a sum left undone in a component/.test(error)).length;
+  assert.deepEqual([run(PAGE), run(CHECK), run(CHEMISTRY)], [1, 1, 0]);
 });
 
 test('the unit of a vector stands outside a stem’s math', () => {

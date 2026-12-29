@@ -3,12 +3,7 @@
 The full-scope fixer brief for a page of a finished OpenStax math book. The
 parent's prompt gives you `SP` (its scratchpad), `<unit>`, and the page list
 with each page's module id; before launch the parent extracts each module's
-source images to `SP/media/<mid>/` (the checkout is sparse and fixers run no
-git): for every `media/` path the module's CNXML references, `git -C
-sources/openstax/<checkout> show <commit>:media/<file>`, driven by `xargs -P
-8 -0` over a NUL-separated list with every path quoted (names carry spaces),
-output and errors to `SP/extract.log`; fixers launch only after the log
-shows every module done.
+source images to `SP/media/<mid>/`.
 
 You are an Opus reviewer AND fixer: find every defect on your pages and fix
 it. The gates prove keys mechanically; nothing mechanical reads the figures
@@ -197,6 +192,10 @@ hand with `node tools/figures/render-figure.mjs <graph|numberline|figure>
      errors a learner makes, not throwaways; no option is true under a
      reading the stem allows; every option is a `$…$` span (raw TeX in an
      option is a lint error).
+   - **Do not "fix" deliberate conversions back.** An item authored as a
+     `multiplechoice` because no token's feedback names its ask (the
+     standard-form class, a quotient-to-a-power among fraction forms) is sound
+     content converted deliberately.
    - **stem:** unambiguous, no dangling referent ("the figure above" when
      none is), source stem numbers verbatim for a source item. A pin is
      added AFTER the source wording, never in place of it, and prints no
@@ -235,9 +234,10 @@ hand with `node tools/figures/render-figure.mjs <graph|numberline|figure>
    `apfigure`s on the source window — never a Try It's or exercise's
    answer graph. The parent then runs an Opus figure checker over every
    figure on the page, fixer-drawn or not
-   (`docs/re-review/brief-figure-check-math.md`); apply new forms only
-   after your page's checker has finished, and if you are resumed after
-   it, the parent tells you which spec lines it touched.
+   (`docs/re-review/brief-figure-check-math.md`); a figure-spec
+   feature added to the engine during the run is applied only after your
+   page's checker has finished, and if you are resumed after it, the parent
+   tells you which spec lines it touched: re-read them before you edit.
 5. The footer `Changes:` clause: counts from a tally of the page, claims
    true; never where a correction is logged or who it was reported to.
 6. After your edits, re-check every edited item's neighbours for new

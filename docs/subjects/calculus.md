@@ -113,10 +113,11 @@ Volume 2's, 178 to the last Volume 3's.
    with the legend, exactly: `Enter a number, $\infty$, or $-\infty$.` The
    legend marks a set and never an answer, and the set a learner sees is the
    Practice group: in a group that holds an infinite key, every fill-in that
-   asks a limit carries the legend (lint), and a group with no infinite key
-   carries none. A table-cell item ("Enter entry b, the value at …") does
-   not; a checkpoint in the body carries it only when its own key is
-   infinite. `verify:replay` and the retype lint exempt this one sentence
+   asks a limit carries the legend, and a group with no infinite key
+   carries none (lint). A table-cell item ("Enter entry b, the value at …")
+   does not; a checkpoint in the body carries it only when its own key is
+   infinite (lint: the legend on a body item keyed a number). `verify:replay`
+   and the retype lint exempt this one sentence
    and no other (`OUTCOME_LEGEND`).
 3. **A set whose source instruction offers non-existence** ("…if possible",
    "…or state that it does not exist"), **or whose keys mix numbers,
@@ -631,7 +632,14 @@ Volume 2's, 178 to the last Volume 3's.
       `evaluated-trig radians no-like-terms` (5.2's exercise 115;
       `verify-section` requires `radians` beside `evaluated-trig`);
     - another key holding $\pi$: ruling 48 (`single-term` for a multiple of
-      $\pi,$ `no-like-terms` for a sum or quotient);
+      $\pi,$ `no-like-terms` for a sum or quotient); an item written or
+      edited now takes, whatever rulings 48, 69, 75, and 90 give,
+      `evaluated-trig radians single-term` for a multiple of $\pi$ (ruling
+      90) and `evaluated-trig radians exact` for $\pi$ beside a number
+      (ruling 252) or a radical (ruling 171); $\pi$ in a denominator is
+      `no-like-terms` (ruling 252), or `exact` where the source prints the
+      quotient unreduced (ruling 319). Ruling 48's key that every token
+      refuses in some right writing still carries none;
     - a radical: `simplified-radical`, except a key the source leaves
       unrationalized ($1-\tfrac{2}{\sqrt5}$), which takes `exact`.
 
@@ -1233,9 +1241,11 @@ Volume 2's, 178 to the last Volume 3's.
     supplied in the stem, with a visible Source note that prints no key and
     a footer clause: $g$ and the radius's unit (4.3's 155), the room's
     temperature (161), bare ground at time 0 (167), $y>0$ where the key
-    holds only those solutions (145). An assumption that only keeps a
-    formula defined ($k\ne1$ in 4.5's 261) takes the footer clause alone. A
-    printed answer that gives the amount where the question asks the
+    holds only those solutions (145). A region whose boundary the stem
+    does not name is ruling 73, and a key that also rests on an unstated
+    method is ruling 80's 421: both stay unasked. An assumption that only
+    keeps a formula defined ($k\ne1$ in 4.5's 261) takes the footer clause
+    alone. A printed answer that gives the amount where the question asks the
     concentration (Checkpoint 4.12, 151) is two `fillin`s: the amount, the
     source's key, then the concentration, a corrected key. One letter used
     for two things in a stem (149's $d$) is reworded, with its footer
@@ -3761,7 +3771,7 @@ Volume 2's, 178 to the last Volume 3's.
        solutions of its equation, and the exercise asks the constants.
      - "What is the general solution" where the stem gives $y_1$ and $y_2$
        (CP 7.5) is the same item; $y_1$ retyped is `form`.
-308. **Typing sentences of chapter 7 go by class, never by key.** ONE pair
+308. **Typing sentences go by class, never by key.** ONE pair
      ends the hint of every `fillin` of a page that is keyed an expression,
      an equation, or a series in the variable — general solutions,
      initial-value and boundary-value solutions, particular solutions,
@@ -3774,7 +3784,7 @@ Volume 2's, 178 to the last Volume 3's.
      subscripted constant too; no item carries a separate subscript
      sentence.
      - The pair says what to watch, never how many keys to press. Typed in
-       Chrome on all 92 fill-in keys of the chapter
+       Chrome on all 92 fill-in keys of Chapter 7
        (`tests/second-order-equations.spec.mjs`), a sentence that counted
        ("after typing any exponent, press the right-arrow key") failed on a
        dozen: a fraction inside a parenthesized exponent needed two arrows
@@ -3949,7 +3959,7 @@ Volume 2's, 178 to the last Volume 3's.
      | Key | Form | Items |
      |---|---|---|
      | a single multiple of $\pi$ | `evaluated-trig radians single-term` | the periods of 87 `\frac{\pi}{2}` and 91 `\pi`, 91's time `\frac{\pi}{2}` |
-     | $\pi$ in the denominator | `exact` | the frequencies: CP 7.15 and 89 `\frac{7}{\pi}`, 87 `\frac{2}{\pi}`, 91 `\frac{1}{\pi}` |
+     | $\pi$ in the denominator, where the source prints the quotient unreduced ($\tfrac{14}{2\pi}$); otherwise ruling 252's `no-like-terms` | `exact` | the frequencies: CP 7.15 and 89 `\frac{7}{\pi}`, 87 `\frac{2}{\pi}`, 91 `\frac{1}{\pi}` (87, 89, and 91, printed reduced, stand as finished items) |
      | an exponential of $\pi$ | `evaluated-trig radians exact` | 97's distance `\frac{7e^{-\pi/4}}{6}` |
 
      - The pins: "Enter the period in seconds, as an exact value."; "Enter
@@ -4208,7 +4218,7 @@ V1, V2, or V3 before a section number, here and in "Gates", names the volume.
 - A figure in space — axes in three dimensions, a point with its drops, a
   vector, a box, a plane, a line, a sphere, a cylinder, a quadric surface, a
   cylindrical or spherical coordinate diagram — is a `kind="space"` figure
-  (`math.md`, "Static figures", the `space` paragraphs), never edges sampled
+  (`math.md`, "Figures in three dimensions"), never edges sampled
   by script into a `kind="figure"` drawing (finished pages drawn that way
   stand as they are). Its `projection` is fitted to the art — each axis's
   screen direction and unit length measured from the image's origin and
@@ -4219,8 +4229,8 @@ V1, V2, or V3 before a section number, here and in "Gates", names the volume.
   object only where the art differs. Silhouette, which strokes are solid,
   dashed or absent, tick digits, and every label must agree with the art,
   set side by side, before it is accepted; the art's colour gradients and
-  perspective are not reproduced. What the primitive cannot draw (the list
-  closing those paragraphs) is reported, not improvised from `polylines`.
+  perspective are not reproduced. What the primitive cannot draw (that
+  section's "It cannot draw") is reported, not improvised from `polylines`.
 - A hyperbolic or inverse hyperbolic curve (V1 6.9; V1 1.5) is a
   `functions` entry: `sinh(x)`, `cosh(x)`, `tanh(x)`, the other three as
   quotients of these, an inverse by its logarithm. The sampled `polylines`

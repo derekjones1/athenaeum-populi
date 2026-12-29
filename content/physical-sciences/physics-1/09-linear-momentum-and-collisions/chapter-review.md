@@ -185,6 +185,7 @@ gives the reason
 {{< fillin
   question="Two identical billiard balls collide. The first one is initially traveling at $(2.2\hat{\mathbf{i}} - 0.4\hat{\mathbf{j}})$ m/s and the second one at $(-1.4\hat{\mathbf{i}} + 2.4\hat{\mathbf{j}})$ m/s. Suppose they collide when the center of ball 1 is at the origin and the center of ball 2 is at the point $(2R, 0)$ where $R$ is the radius of the balls. What is the final velocity of each ball? Assume that the collision is elastic and that the balls are smooth, so that they push on each other only along the line that joins their centers. Enter the final velocity of ball 1 as a vector, in m/s."
   answer="\langle -1.4,-0.4\rangle"
+  answerForm="decimal"
   answerDisplay="$(-1.4\hat{\mathbf{i}} - 0.4\hat{\mathbf{j}})\ \text{m/s}$"
   hint="Find the components of each velocity along the line that joins the centers and perpendicular to it, and ask what the collision does to each component."
 >}}

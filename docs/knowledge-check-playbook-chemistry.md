@@ -22,6 +22,9 @@ formulas, and names: **a check's calculation items re-ask the chapters'
 worked examples, and the rest are written from the module text.**
 
 A check run follows `docs/briefs/chemistry/kc-run.md`, the parent's recipe.
+Physics 1 states what binds it from "Content rules" and "Source and answer
+audit" in `docs/subjects/physics.md`, "Knowledge Checks": a rule changed here
+is changed there too.
 
 ## Placement
 
@@ -322,7 +325,8 @@ every ruling comes before the blind solve.
 5. Blind solve: `npm run solve:emit` on the check, the masked section pages
    as the solver's source. A masked page prints every worked example with
    its solution, so **the solver works each fill-in from the stem and
-   Appendix A first, by running the arithmetic, and only then reads the
+   Appendix A first, by running the arithmetic, and each formula and
+   equation from its stem, and only then reads the
    page**, and says in the item's `note` whether the section page's printed
    value agrees. `npm run solve:compare`; settle every disagreement against
    the module, read every `≈` row against the table, and read every `note`.

@@ -191,6 +191,8 @@ arthropods
 urochordates
 {{< /multiplechoice >}}
 
+*Source note:* The source keys the first option for the question above, which the Source note in the body of this section, on what current molecular analyses show, corrects; the page keys a different option, and the footer gives the reasoning. The options and their order are as printed.
+
 {{< textin
   question="A bony, cartilaginous, or fibrous structure that surrounds the brain, jaw, and facial bones is called a ________."
   answer="cranium"

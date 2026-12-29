@@ -436,6 +436,14 @@ export const SKIP_CLASSES = [
 ];
 export const SKIP_KEYS = SKIP_CLASSES.map(({ key }) => key);
 
+/**
+ * A number a stem's prose prints with thousands separators: groups of three
+ * digits after the first, each behind a comma with no space, and a decimal
+ * part if there is one. "1,2-dichloroethane" and "in 2020, 300 people" are
+ * not such numbers.
+ */
+export const GROUPED_NUMBER = /(?<![\w.,−-])[−-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\.?\d|\w)/g;
+
 /** One page's text `src`, replayed as the page at `rel` (its path from the repository's root): the counts, and each failure as `<rel>:<line> …`. */
 export function replayPage(src, rel) {
   const failures = [];
@@ -458,6 +466,12 @@ export function replayPage(src, rel) {
       prose = prose.slice(0, s.index) + ' '.repeat(s.length) + prose.slice(s.index + s.length);
     }
     for (const m of prose.matchAll(/(?<![\w.,−-])[−-]?\d+(?:\.\d+)?(?!\.?\d|\w)/g)) spans.push(m[0]);
+    // A number printed with thousands separators ("\$100,000") is one number,
+    // and a learner retypes it without them. The line above reads only its
+    // leading group ("100") and stops at the comma, so the number itself was
+    // never replayed. This reading adds the whole number and takes nothing
+    // away: the leading group stays a span.
+    for (const m of prose.matchAll(GROUPED_NUMBER)) spans.push(m[0].replace(/,/g, ''));
     // A charge (`whole-number charge`) is typed number first, so its closing's
     // "as 1+ or 1−" prints two answers a learner could copy as written.
     if (/(?:^|\s)charge(?:\s|$)/.test(sc.params.answerForm || '')) {

@@ -169,7 +169,9 @@ redirect can rot.
 **The rule:** the callout keeps the question as a prompt (source content, it
 stays), and the item becomes a graded `selfcheck` **only when the module
 text also fixes the answer** — placed after the callout, the source solution
-as the model answer. An item whose answer is only in the linked media is not
+as the model answer. The answer is fixed by one sentence, one caption, or
+one table of the module; never by a figure label alone, by two sentences,
+or by an inference. An item whose answer is only in the linked media is not
 graded, and the footer counts it as a prompt, not as graded — a learner without the video would be graded on
 something the page never taught.
 

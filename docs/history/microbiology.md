@@ -2086,3 +2086,74 @@ fetus") do not. That is item 19 of the core's entry, "For Derek".
   > root). The Glossary appendix
 
 </details>
+
+## The corpus review: the decisions applied (December 29, 2026)
+
+The whole account is in `docs/history/authoring-playbook.md`, "The corpus
+review: the decisions applied (December 29, 2026)", and the documents' half
+in `docs/history/anatomy-physiology.md` under the same heading. This entry
+is what changed for Microbiology.
+
+### The playbook
+
+`microbiology.md`'s list of where a recall item comes from is in the one
+order `life-sciences.md` now gives: summary item, glossary `textin`, body
+sentence (L1-9). The two moved items each occur once, with no word changed.
+
+### The pages
+
+- **Sections 21.3 and 22.3**: each footer now says which cells of the
+  Disease Profile table are printed as the image has them where the source's
+  alt attribute differs (question 19 of the entry above). The images were
+  read from the pinned source. The independent reader found two more such
+  cells on 22.3 (the Vaccine cells of the first and eighth rows: the image
+  has "Varicella (chickenpox) vaccine" and "Herpes zoster (shingles)
+  vaccine", the alt attribute shorter names), and the clause names them.
+- **Knowledge Check, Chapters 7 to 12**: the item on Section 8.3 keyed
+  `redox potential`, which a `textin` of the section page keys (L2-6). It
+  now asks for the soil bacteria that use NO₃⁻ and NO₂⁻ as final electron
+  acceptors, keyed `denitrifiers` (accept `denitrifying bacteria`,
+  `denitrifying bacterium`), from paragraph `fs-id1167662461124` of m58821.
+  The stem gives the ions and the gas by the module's formulas, because
+  their names would echo the key's root. Candidates refused: `chemiosmosis`,
+  `periplasmic space`, `intermembrane space`, `oxidase test`. Second-checked
+  and blind-solved by a fresh solver: "denitrifiers", agreeing.
+- **Sections 8.2 and 8.4**, three source misspellings the blind solver
+  noted on the pages beside its item, each corrected in place under the
+  core's one-word-typo rule, with a footer clause and an erratum:
+  - 8.2, Key terms, glycolysis: the book's glossary (m58950) prints
+    "Embden-Meyerhoff-Parnas"; the page prints the name as the module's text
+    spells it (erratum 6904);
+  - 8.2, a figure's caption: "Embden Meyerhof-Parnas" gains its hyphen
+    (erratum 6905);
+  - 8.4: "*S. thermophiles*" is "*S. thermophilus*" (erratum 6906).
+- **Three corrected keys of this book are one-word typos** (errata 754, 744,
+  and 797, on Sections 24.5, 24.3, and 26.4): the page keys the source's own
+  option with one word respelled. Their lines in `DISCLOSED_DEVIATIONS`
+  carry `typo: true`, which `verify:source-keys` proves against the pinned
+  CNXML, and they take no Source note and no decisions entry.
+
+| Erratum | Page | Item line | Class | Note under item | Entry | Footer |
+|---|---|---|---|---|---|---|
+| 754 | `24-digestive-system-infections/05-protozoan-infections-of-the-gastrointestinal-tract` | 129 | edited keyed option (one-word typo) | none: a typo | none: a typo | clean |
+| 744 | `24-digestive-system-infections/03-bacterial-infections-of-the-gastrointestinal-tract` | 411 | edited keyed option (one-word typo) | none: a typo | none: a typo | clean |
+| 797 | `26-nervous-system-infections/04-fungal-and-parasitic-diseases-of-the-nervous-system` | 324 | edited keyed option (one-word typo) | none: a typo | none: a typo | clean |
+
+### The blind solver's other notes, and what was done with each
+
+- 8.4, the Common Fermentation Pathways table sets "*Cutibacterium,
+  Bifidobacterium*" beside "Swiss cheese". The organism of Swiss-type cheese
+  is *Propionibacterium freudenreichii* (LPSN), and *Cutibacterium* holds
+  the cutaneous species taken out of that genus in 2016; no module of the
+  book prints "Propionibacterium". But the table does not pair its two
+  columns (its mixed acid row sets "*Escherichia, Shigella*" beside
+  "Vinegar, cosmetics, pharmaceuticals"), so the row is loose and defensible
+  on the module's own terms. As printed; listed under "Reviewed and *not*
+  errata" with the evidence.
+- 8.4's API 20NE caption was logged already (erratum 1061).
+- No defect: 8.5's `β-oxidation` takes `beta-oxidation`, `beta oxidation`,
+  and `β oxidation`; 8.4's lactic acid choice has one best answer (the
+  section gives Swiss cheese to propionic acid fermentation); 8.6's pigments
+  item.
+
+`verify-section` passes on the five pages.

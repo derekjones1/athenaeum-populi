@@ -4972,3 +4972,260 @@ Section 2.1 draws an arrow at about 42° and labels it 35°, and an example that
 > and every datum it leans on restated inline
 
 </details>
+
+## The corpus review: the decisions applied (December 29, 2026)
+
+Derek decided every question of the entry above as recommended ("Continue,
+and apply your reccomendations for the decisions for me"). The whole account,
+the decisions that wait, and the new list for Derek are in
+`docs/history/authoring-playbook.md`, "The corpus review: the decisions
+applied (December 29, 2026)". This entry is what changed for Physics.
+
+### The documents
+
+One fixer (AP) took the eight decisions that reach `physics.md`, the recipes
+and the check prompts; its ledger is below. Two second readers read the old
+text against the new: seven findings, all applied.
+
+- **"Knowledge Checks" of `physics.md` now holds its own rules** (P4-7): the
+  "Content rules" and "Source and answer audit" of the Chemistry edition and
+  the range rule of the life-sciences edition are written in, in Physics's
+  terms, and the four check prompts lost their restatements of them (P4-6)
+  and the two playbooks from their reading lists. `CLAUDE.md`'s Physics
+  Knowledge Check row and `kc-run.md` send a run to that section; the
+  Chemistry edition stays the parent's for "Placement" and "Verify". What was
+  written in word for word, what was reconciled, and what was left out as
+  not binding on this book is in the ledger.
+- **One reader for claims and consistency on the Review and the landing**
+  (P4-1), after the Review's checker.
+- **"Open, for Derek" is empty** (P1b-8), and the two **Recommended** marks
+  are gone from the table of measured keys.
+- **A check item may not duplicate a section item's term, and a replacement
+  is built on the parent's authorization** (L2-6, L2-7), stated as decided.
+- **The second checker reads "Selfchecks" and opens the run facts only after
+  it has answered** (C3-4); the author and the checker take three lessons of
+  the Chemistry blocks (C3-3, L3-14).
+- **A row `whole-number-vector`** (M2a-1): a vector whose components the
+  stem's own numbers give exactly, at no one count of two figures or more,
+  is one fill-in under `answerForm="decimal"`.
+
+The second readers' seven findings, as applied:
+
+1. The ban on a `textin` keyed to a name every chapter's stems print was a
+   flat "never" that a landed item broke; it is "Avoid keying …" again.
+2. "No lint reads this." was false for a `textin`: the sentence now names
+   what `lintHugo` reads (a `textin`'s key or `accept` member, whole, in its
+   stem) and what it does not (a root, a paraphrase, every multiple choice).
+3. The replacement rule had come to cover worked-example items; it opens "A
+   written item's replacement", and a worked-example item is replaced by
+   another usable example of the section where there is one.
+4. The `whole-number-vector` row also covered keys the `vector` row rules:
+   it is limited to data of one figure, or components whose counts differ;
+   components that all count the same two figures or more are the `vector`
+   row's, and rule (d) says so from its side.
+5. "`decimal` refuses a sum or a product left undone and a fraction" was not
+   true of every product: the row says "but for a decimal number in front of
+   the whole vector".
+6. "the twelve names in "Answer shapes"" pointed at nothing; the row of
+   "Owed, and when" names the thirteen names above the table of the book's
+   "Exercises" and the rows of that table no keyed answer takes.
+7. The tag of `vectorFormHits` claimed more than the lint holds: it now
+   names what the lint passes over (a zero vector, a vector of magnitude 1,
+   an item that closes "Enter the unit vector …").
+
+The words of each document, before and after this phase:
+`physics/author.md` 5,774 to 5,784; `physics/checker.md` 5,050 to 5,060; `physics/kc-prompts/author.md` 2,514 to 2,344; `physics/kc-prompts/checker.md` 1,838 to 1,717; `physics/kc-prompts/second-checker.md` 645 to 634; `physics/kc-prompts/sweep.md` 868 to 737; `physics/kc-run.md` 3,237 to 3,244; `physics/run.md` 4,653 to 4,705; `physics-inherited.md` 16,809 to 16,842; `physics.md` 19,687 to 22,424. Together 61,075 to 63,491 words.
+
+### The pages
+
+Six vector fill-ins take `answerForm="decimal"`: Section 2.3 (three),
+Section 2.4, Section 6.1, and the Chapter 9 Review. With no form, a sum left
+undone was graded correct. Probed on Section 6.1's third force, key
+$\langle -7,2\rangle$, under `decimal`: `-7i+2j` and `0.5(-14i+4j)` are
+`correct`; `-(7i-2j)`, `2(-3.5i+1j)`, `(-3-4)i+(-5+7)j`, and
+`-(3i+5j)-(4i-7j)` are `form`. The ledger carried the six records and two
+Chemistry ones as form changes (8 carried), with no item on the resolve
+list from this book. `verify-section` passes on the four pages.
+
+The replay gate reads 18 spans fewer on those four pages (Section 2.3 nine,
+2.4 two, 6.1 two, the Chapter 9 Review five): a printed span that the new
+form refuses is counted as refused by a form, not as replayed. The floor
+moved with the rest of the review's count (`docs/history/authoring-playbook.md`,
+"The replay floor, found at the close-out").
+
+### The gates
+
+- **`vectorFormHits`** (`tools/lint/physics-forms.mjs`): a vector of plain
+  numbers with no form is an error, but for a zero vector, a vector of
+  magnitude 1, and an item that closes "Enter the unit vector …". On `main`
+  it finds the six items above (2.3 lines 296, 319, 419; 2.4 line 363; 6.1
+  line 598; the Chapter 9 Review, line 185); on the branch, none. Sabotaged
+  four ways.
+- **`stem-prints-sibling-key` was ruled on for this book and did not run**:
+  Physics runs only what `CH20_LINTS_ON` lists, and the lint was not in it.
+  It runs now (a planted page: 0 hits with the old tools, 1 with the new);
+  the book's 78 pages have 0 hits. It reads an option as a whole chemical
+  token (the K of $K_\text{sp}$ is not K⁺, and a K after a number is the
+  kelvin).
+- **The footer check and the two note checks** written for the life-sciences
+  pages are on for this book (`tools/lint/footer-choice-key.mjs`,
+  `tools/lint/choice-note.mjs`): 162 multiple choices, 0 hits.
+- **The search for a Solution that prints two counts of one particle before
+  one name** covered University Physics Volume 1 (124 modules, 2,218
+  examples and exercises): none has the wording.
+
+### For Derek
+
+The grader under `decimal` answers `form` to a negated bracket,
+`-(7i-2j)`, which is `correct` with no form and under `sig-figs`, and
+`correct` to a decimal number times the whole vector, `0.5(-14i+4j)`,
+though a whole number in front, `2(-3.5i+1j)`, is `form`. `physics.md`
+states both as they are. **Recommended:** leave the grader; a learner who
+enters a negated bracket is told the form and enters it again, and the
+second is a decimal a learner will seldom type. (Item 4 of the
+new list in `docs/history/authoring-playbook.md`.)
+
+### What each decision changed: the fixer's ledger
+
+#### AP — ledger
+
+PH = `docs/subjects/physics.md`; RUN, KC = `docs/briefs/physics/run.md`, `kc-run.md`; KP = `docs/briefs/physics/kc-prompts/`.
+
+| decision | where (after the edit) | what changed | the check I ran, and what it printed |
+|---|---|---|---|
+| 1. P4 1 B | RUN:357-364 (§3) | One reader for claims and consistency on the Review and the landing, after the Review's checker; the sentence on the chapter's three readings now says they have run before the Review is written | Read. `claim-pass.md` and `consistency.md` are among the briefs §1 step 11 copies to `$SP` |
+| 2. P1b 8 B | PH:1753; PH:650, 653 | Two bullets under "Open, for Derek" cut; "None." put before the section's own closing sentence; both **Recommended** marks gone from the table | `grep -n "Recommended" PH`: only the introduction's definition is left |
+| 3. the numeric filler | PH:926-928 | The clause, as given | Section 3.3, line 235: the cart stands second in its group, under a cloze. Holds |
+| 4. P4 7 A | PH:1160-1470, "Knowledge Checks" | The Chemistry edition's "Content rules" and "Source and answer audit" and the life-sciences range written in, in Physics's terms; no heading added (bold openings), so no reading-list request | documentation test and `corpus:words` name nothing for it. The map of rules is below |
+| 4. P4 6 A | KP `author.md` 25, `checker.md` 29, `second-checker.md` 13, `sweep.md` 18 | Each restatement cut to the option's sentence; two playbooks out of all four "Read first" lists; the row of "Owed, and when" taken out | Each compared with "A usable example" first; what the section lacked is listed below |
+| 4. L2 6 A, 7 A | PH, "A check item may not duplicate …", "A replacement is built …" | Both stated as decided | Read against `L2-derek.md` |
+| 5. C3 4 A | KP `second-checker.md` 6 and 12 | "Selfchecks" added ("Added items", the text-recall rules, was there); `$SP/kc/run-facts.md` opened after every listed item is answered | `grep "^#" physics-inherited.md`: both headings stand. The ban on `$SP/parent-only/` and earlier reports is untouched |
+| 6. C3 3 A, L3 14 B | KP `author.md` 45, 51, 52; `checker.md` 34, 36, 37 | `accept` read against the stem, and no option from a corrected sentence: both in PH, so the prompts point there. The two-option and list-what-to-say tells: author had both, checker's method 4 gains them. Author gains the stem-repeating rubric clause | Read |
+| 7. the row | PH:1709 | Added as given | Read |
+| 8. M2a 1 A | PH:219 (row), 641-644, 266-269, 272 | Row under `decimal` with its tag; the near-miss ruling covers `decimal`; two grader verdicts gained what `decimal` does | Probed on 2.3: key, `-4i-6j`, `-4.0,-6.0` correct; undone sum and fraction `form`; near miss, sign slip `incorrect`. The six pages hold `answerForm="decimal"`. `vectorFormHits` is in `tools/lint/physics-forms.mjs` |
+
+##### Edits no decision named
+
+| where | what | why |
+|---|---|---|
+| KC:4-7; KC §1 step 4; KC §4 step 7 | The Chemistry edition is the parent's alone ("Placement", "Verify"); the drafter is no longer sent to it; a rule for both books goes in both places | Consequence of decision 4: the recipe sent readers to the text the prompts dropped |
+| KP `sweep.md` 6 | The sweep opens each section a test of "A usable example" names | It read "Knowledge Checks" alone, and is now told to run every test |
+| KP `author.md` 18, 27; `checker.md` list numbers; `sweep.md` method 5 is now 3 | Pointers and numbers | The lists lost items; nothing cites the old numbers |
+
+##### Decision 4: where each rule went
+
+**Added to "A usable example" before the prompts' restatements were cut:** the example's own question gives the answer; gives or takes another item's answer, on any chapter's block, with the exception for a datum that only equals another item's answer (`checker.md` 6); the page searched for `Source note` and its footer read; each datum searched for on every page; a correction to another part excludes nothing (`sweep.md` 3); not merely the same method (`sweep.md` 4). From the Chemistry edition: a constant in the section's text; rules are not a table; the kelvin offset; the answer in the Solution's text; the things that are no correction; the reverse process; another form.
+
+**Word for word, but for the changes named:** the stem ("whatever "Stems" adds …" became "the closing of its row"; the pointer clause sends to "A usable example"); the key (Appendix A and the molar-mass tool out, the `accept` of "The figures of a measured key" in); a choice or a name (names the gate's part); a general statement in a Solution; Source notes and errata ("recall item" became "written item", instances out); title words; option clauses; `accept` from another section; `selfcheck`; "Never a source"; "Spread by objective"; "may not duplicate" ("every section page" became "every page"); two items; the example is on the page by design; the audit (molar-mass clause out). From life sciences: a stem stands alone; a cloze blanks a term; the key's own word; the four cases; format tells; distractors; no item prints another's key. Their second instances are cut, and the statistics and the account of how the sweep is run (`kc-run.md` §2 has it).
+
+**Reconciled, not copied:** "three or four" options beside `physics-inherited.md`'s two-option rule; "accept the overlap" in a thin module is held to the section's two items, since a third that leaks is not taken; "one of them auto-graded" is now "at least one of them".
+
+**Left out, as not binding:** atomic masses, the periodic table, formula and equation keys, typing sentences for nuclides and hydrates, `data-differs`; the life-sciences count of three, `mediafigure`, and notation.
+
+##### For the parent to know
+
+Under `decimal` the grader answers `form` to `-(7i-2j)` against `\langle -7,2\rangle` (6.1's third force), which was `correct` with no form and is `correct` under `sig-figs`; and it answers `correct` to `0.5(-14i+4j)`, a product left undone, though `2(-3.5i+1j)` is `form`. PH:266-272 states both. If either is not wanted it is the grader's to change.
+
+### Text moved from the operative documents
+
+#### AP — text cut, verbatim
+
+##### `docs/subjects/physics.md`, "Open, for Derek"
+
+- **A value fetched from a table the stem names is `last-digit:0`, whichever
+  table it is.** `chemistry.md` gives `1` to a conversion factor or a constant
+  "whether or not the stem names the table"; this book's six finished keys
+  whose stems name Appendix B, C, or D are `0`. **Recommended: `0` wherever
+  the stem names the table, as "The figures of a measured key" now says.**
+- **Two routes one unit apart.** `chemistry.md` keys them `last-digit:1`;
+  this book keys every other one-unit case (a tie, a double rounding, the
+  source's print) `last-digit:0` with the other value in `accept`, and had no
+  sentence for two routes. **Recommended: `last-digit:0` with the other
+  route's value in `accept`, as "The figures of a measured key" now says.**
+
+
+##### `docs/subjects/physics.md`, "The figures of a measured key", the table
+
+(**Recommended** for another section's table and an appendix, as the finished pages key them: 1.3, 7.4, 9.1)
+
+(**Recommended**)
+
+##### `docs/subjects/physics.md`, "Owed, and when"
+
+| A statement, in "Knowledge Checks", of what binds from the Chemistry edition's check rules, so that the four check prompts drop that edition from their reading and their restated tests of "A usable example" with it | before Knowledge Check 3 |
+
+##### `docs/subjects/physics.md`, "Knowledge Checks" (the introduction and the opening of "A usable example")
+
+The checks are Chemistry's. `docs/knowledge-check-playbook-chemistry.md`
+binds — placement, "Content rules", "Source and answer audit", Verify — read
+with "physics" for "chemistry" and with what follows; a run follows
+`docs/briefs/physics/kc-run.md`.
+
+**A usable example**, where this book differs from Chemistry's test:
+
+: Chemistry's
+  "restated inline" does not bind here
+
+##### `docs/briefs/physics/kc-prompts/author.md` — each line changed, as it stood
+
+2. `docs/knowledge-check-playbook-chemistry.md` — **"Content rules"** (all of it) and **"Source and answer audit"**, read with "physics" for "chemistry". Pass over what is about atomic masses, the periodic table, formulas, and equations: this book has none of it. "Placement" and "Verify" are the parent's.
+
+3. `docs/subjects/physics-inherited.md` — in "Exercises": **"Stems"**, **"Numeric keys"**, **"Added items"**, **"Selfchecks"**; then "Notation". Not "Hints": a check has none. In `docs/subjects/chemistry.md` only the rows under "Shape rows" that the run facts list.
+
+4. `docs/knowledge-check-playbook-life-sciences.md` — in "Content rules", from the bullet **"A stem stands alone"** to **"No item may print another item's key on the same check"**. These bind every item you WRITE (a recall item, a selfcheck). Its quota, its "Exactly three items", and its "Author-written from the module" bullets are that shelf's, not yours; so are two bullets inside the range, on notation (yours is `physics-inherited.md`, "Notation") and on `mediafigure` (a check has no figure).
+
+5. `$SP/kc/run-facts.md` — the parent's facts and rulings for this block: your sections' objectives; the usable examples, each with its shape row, its closing, and the part to ask; the examples NOT used and why; the errata and Source notes that touch your modules; the vector typing line.
+
+6. `$SP/kc/examples.txt` — every worked example of the block: title, CNXML id, question, the end of its Solution.
+
+2. `$SP/kc/ch__CH2__/ledger.md` — the source audit, per item, exactly as "Source and answer audit" lists it. For a worked-example item that includes your own computation, run with `python3 -c` and shown unrounded; each datum with its figure count and the count they give the answer; the shape row; and each test of `physics.md`, "A usable example".
+
+- **Test each example against "A usable example" yourself**, though the run facts have ruled on it. In particular: every datum is in the question's WORDS, none in a drawing or a table; no constant or factor is needed that the question does not print; the figures its data give are the figures printed; the page corrected nothing in the part you ask and no `*Source note:*` is about it; the answer is not a number its own question prints; no Check Your Understanding, Practice item, or Chapter Review problem of ANY page of the block asks the same data for the same answer (grep the data); and it neither gives nor takes another item's answer, yours or another chapter's. One that fails is reported, not used.
+
+- **A written item** (a recall `textin`, a select-the-term `multiplechoice`, a `sortbins`, a rubric'd `selfcheck`) is built on ONE module sentence, definition, or table, under `physics-inherited.md`, "Added items", and the life-sciences rules you read. A `textin` takes no math: a symbol there is italic.
+
+- **A sentence a Source note corrects or qualifies is not used at all** — as key, distractor, or rubric clause; one an erratum disputes is not either.
+
+- **Rubric clauses are copied from the model answer**, which is the module's own sentences; the stem asks for every clause the rubric grades and nothing else. **A self-check's stem asks the one question and never lists what to say**: a listing prints the rubric's outline.
+
+- **Accept lists:** only another name or form the block's modules print for the same thing, or the key's own words spelled a way the grader does not fold. Never a regular plural, never an ordinary word, never a word the stem prints.
+
+##### `docs/briefs/physics/kc-prompts/checker.md` — each line changed, as it stood
+
+2. `docs/knowledge-check-playbook-chemistry.md` — "Content rules" and "Source and answer audit", read with "physics" for "chemistry", what is about atomic masses, formulas, and equations passed over.
+
+3. `docs/subjects/physics-inherited.md` — in "Exercises": "Stems", "Numeric keys", "Added items", "Selfchecks"; "Notation". In `docs/subjects/chemistry.md` only the "Shape rows" the items take.
+
+4. `docs/knowledge-check-playbook-life-sciences.md` — "Content rules" from "A stem stands alone" to "No item may print another item's key on the same check" (the bar for every WRITTEN item), without its bullets on notation (`physics-inherited.md`, "Notation", is the bar) and on `mediafigure` (a check has no figure).
+
+5. The run facts — the parent's rulings on the examples, the errata and Source notes of your modules. An item that follows a ruling is not defective for it; a ruling you find false is a finding.
+
+6. **"A usable example"**, each test in `physics.md` and in the playbook, for the part asked: every datum in the question's words; no table, constant, or factor it does not print; the part not corrected and not Source-noted (grep the page for `Source note`, and read its footer); **no Check Your Understanding, Practice item, or Chapter Review problem of any page of the block with the same data and the same answer** (grep the data); the key not a number the question prints; the answer not another item's datum, and no datum another item's answer, on this block or a sibling's (a datum that only equals the answer of an item with other data passes: `physics.md`, "A usable example", the spring).
+
+2. Against the raw CNXML: ONE module sentence, definition, or table fixes the key, and no Source note or erratum qualifies it; every option is a term the item's OWN module prints; no second correct option; rubric clauses copied from the model answer, the model answer from the module's sentences; the stem asks everything the rubric grades and nothing else, and does not list what to say.
+
+4. Tells: two distractors from one module clause; option names whose prefixes answer the stem; a key that is a word of its section title or a working word of the book's stems; a stem printing a word or root of its key; a stem naming or excluding its own options; mixed categories or formats; a cloze blanking a contrast-pair half, an open list's tail, or a word with a common synonym (run the rivals through `check-text.mjs` `checkText`, `accept` passed as the `|`-separated string); the item re-asking or paraphrasing a section item; an adjacent item on the block that gives this one away.
+
+5. Accept lists: every member printed by a module of the block for the same thing, or a spelling the grader does not fold; no regular plural, no ordinary word, no word the stem prints.
+
+##### `docs/briefs/physics/kc-prompts/second-checker.md` — each line changed, as it stood
+
+`docs/subjects/physics.md`: "Knowledge Checks", which wins; "Answer shapes" (the rows of the shapes the listed items take); "Stems, closings, and displays"; "The figures of a measured key" with "The value of $g$". `docs/knowledge-check-playbook-chemistry.md` "Content rules", read with "physics" for "chemistry". `docs/subjects/physics-inherited.md`, in "Exercises": "Stems", "Numeric keys", "Added items". `docs/knowledge-check-playbook-life-sciences.md` "Content rules" from "A stem stands alone" to "No item may print another item's key on the same check", without its bullets on notation and on `mediafigure` (a check has no figure).
+
+1. Answer it with the key covered — a number, a vector, or a function by running the arithmetic from the stem — then compare.
+
+2. A worked-example item: the stem is the example's question as the page prints it; the key is the Solution's value as the SECTION PAGE prints it, at the figures printed, which are the figures the data give; `last-digit` is `0`, but where its row says otherwise; the closing is its row's, word for word, with unit, reference, and range; `Use $g$ = 9.80 m/s².` stands where the key needs $g$ and the question prints none, and nowhere else; no figure is needed or named; one key, no second value but the `accept` that "The figures of a measured key" gives, and no Source note. Every test of "A usable example" holds, the echo read across every page of the block and the chain leak across the WHOLE trial page. Grade your answer, the key, the answer with its unit, the opposite sign, and every number the stem prints with `node tools/verify/probe-answer.mjs --page <the trial page> '[["<response>","<key>","<form or empty>","","<accept or empty>",null,"<the item's whole question>"]]'`.
+
+##### `docs/briefs/physics/kc-prompts/sweep.md` — each line changed, as it stood
+
+`docs/subjects/physics.md`, "Knowledge Checks"; `docs/knowledge-check-playbook-chemistry.md` "Content rules", read with "physics" for "chemistry"; and `docs/knowledge-check-playbook-life-sciences.md` "Content rules" from "The stem may not repeat the key's own word" to "No item may print another item's key on the same check", without its bullets on notation and on `mediafigure` (a check has no figure) — the four reverse-recall cases are your bar for a written item.
+
+1. Find its example on the section page (`**Example.** *Its title.*`). The stem is that question with only a closing added, and `Use $g$ = 9.80 m/s².` where the key needs it. A changed number, a dropped datum, a datum only the example's figure gives, or a surviving referent ("the previous example", "the figure above") is hard.
+
+2. **The chain leak**, across every block of the check: the item's key printed as a datum in another item's stem, or a datum of this stem that is another item's key. `node tools/source/knowledge-check.mjs leaks <block>` lists candidates within one block: a number of three digits or more, a vector by its components, a function whole, and a choice whose option set is a section item's; a two-figure number and every case across blocks are yours to read.
+
+3. **A page correction**, judged for the PART the item asks: the section page corrected that part's question, its data, the working that leads to its answer, or the answer, or a `*Source note:*` is about it. Hard. A correction to another part of the example is not.
+
+4. **An echo**: a Check Your Understanding, a Practice item, or a Chapter Review problem, on ANY page of the block, with the same data as this item and the same answer (not merely the same method). Grep each datum. Hard — that is the duplicate the lint reads only word for word.
+
+5. The same example asked twice on the check, two of a section's items that are two answers of one example, or an example item and a written item asking one fact. Hard.

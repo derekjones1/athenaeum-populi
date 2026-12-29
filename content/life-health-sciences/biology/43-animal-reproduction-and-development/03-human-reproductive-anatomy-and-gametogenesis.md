@@ -207,6 +207,8 @@ seminiferous tubules
 prostate gland
 {{< /multiplechoice >}}
 
+*Source note:* The source keys the third option for the question above, which this section's own text on what makes up semen contradicts; the page keys a different option, and the footer gives the reasoning. The options and their order are as printed.
+
 {{< multiplechoice
   question="Which organ has the same embryonic origin as the penis?"
   answer="clitoris"

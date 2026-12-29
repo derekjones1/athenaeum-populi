@@ -8,8 +8,8 @@
  * every pixel (Calculus Volume 3, Chapter 2, December 22, 2026). Nothing is
  * a perspective drawing: parallel lines stay parallel, and a circle in a
  * plane is drawn as the exact ellipse it projects to (an SVG arc, never a
- * polygon). The docs are docs/subjects/math.md, "Static figures", the
- * `space` paragraphs; the tests are tools/figures/space-figure.test.mjs.
+ * polygon). The docs are docs/subjects/math.md, "Figures in three
+ * dimensions"; the tests are tools/figures/space-figure.test.mjs.
  *
  * buildSpace(props) → { viewBox, width, height, box, maxWidth, ariaLabel,
  *                       els, knockout, shading, project, depth, toViewer }

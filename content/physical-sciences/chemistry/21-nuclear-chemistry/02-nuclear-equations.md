@@ -153,7 +153,7 @@ the number of protons in the nucleus
 {{< fillin
   question="The mass of the atom $\ce{^{19}_{9}F}$ is 18.99840 amu. Calculate its binding energy per atom in millions of electron volts. (Use 1.0073 amu for the mass of a proton, 1.0087 amu for a neutron, and 0.00055 amu for an electron, 1 amu = $1.6605 \times 10^{-27}$ kg, $c$ = $2.998 \times 10^{8}$ m/s, and 1 MeV = $1.602 \times 10^{-13}$ J.)"
   answer="148.4"
-  answerForm="sig-figs:4 last-digit:1"
+  answerForm="sig-figs:4 last-digit:0"
   answerDisplay="$148.4\ \text{MeV}$"
   hint="Use the mass defect and the mass-energy equivalence equation, $E = mc^2$, as Section 21.1 Nuclear Structure and Stability defines them, and count the nucleons for the energy per nucleon."
 >}}

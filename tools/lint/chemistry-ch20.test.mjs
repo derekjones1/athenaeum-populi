@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CH20_LINTS, CH20_LINTS_ON, ceGreekBeforePlus, exerciseFamilies, hybridWord, ionDrawingWithoutBracketClause, lowercasedSymbols, recallHintWithoutSection, rubricLowercasedSymbol, stemPrintsSiblingKey } from './chemistry-ch20.mjs';
+import { CH20_LINTS, CH20_LINTS_ON, ceGreekBeforePlus, exerciseFamilies, hybridWord, ionDrawingWithoutBracketClause, lowercasedSymbols, printsOption, recallHintWithoutSection, rubricLowercasedSymbol, stemPrintsSiblingKey } from './chemistry-ch20.mjs';
 import { shortcodes } from '../lib/content.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
 
@@ -150,12 +150,14 @@ test('an ion\'s drawing carries a clause for its brackets and charge (20.4)', ()
   assert.deepEqual(ionDrawingWithoutBracketClause(formal, itemsOf(formal)), [], 'a formal charge is not the ion\'s charge (8.2)');
 });
 
-test('the lints are registered; the rubric lint is on, the others measured and off', () => {
+test('the lints are registered, and every one is on', () => {
   assert.deepEqual(Object.keys(CH20_LINTS), ['rubric-lowercased-symbol', 'stem-prints-sibling-key', 'recall-hint-without-section', 'ion-drawing-without-bracket-clause', 'ce-greek-before-plus']);
-  assert.deepEqual([...CH20_LINTS_ON], ['rubric-lowercased-symbol', 'recall-hint-without-section', 'ion-drawing-without-bracket-clause', 'ce-greek-before-plus']);
+  assert.deepEqual([...CH20_LINTS_ON], ['rubric-lowercased-symbol', 'stem-prints-sibling-key', 'recall-hint-without-section', 'ion-drawing-without-bracket-clause', 'ce-greek-before-plus']);
   const page = `---\ntitle: X\n---\n\n${methyl('a ch₃ group and one hydrogen atom on the third carbon atom')}`;
   const { errors } = lintLeaks(page, 'content/physical-sciences/chemistry/20-organic-chemistry/01-hydrocarbons.md');
   assert.ok(errors.some((e) => /keeps its case/.test(e)), 'on: lints-leaks.mjs runs it');
+  const sibling = lintLeaks(`---\ntitle: X\n---\n\n${isooctane('Isooctane, 2,2,4-trimethylpentane,')}`, 'content/physical-sciences/chemistry/20-organic-chemistry/01-hydrocarbons.md').errors;
+  assert.equal(sibling.filter((e) => /the key of an earlier part of the same exercise/.test(e)).length, 1, 'on since December 29, 2026');
 });
 
 test('the finished book: what each lint finds', () => {
@@ -172,8 +174,13 @@ test('the finished book: what each lint finds', () => {
     }
   }
   assert.deepEqual(found['rubric-lowercased-symbol'], []);
-  // Off: the one hit awaits the parent's ruling (15.1's reagent exercise, part (b)).
-  assert.ok(found['stem-prints-sibling-key'].every((hit) => hit.startsWith('15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md:')), found['stem-prints-sibling-key'].join(', '));
+  assert.deepEqual(found['stem-prints-sibling-key'], []);
+  // The two ruled items still need their rulings: read without its path, 15.1 has those hits and no other.
+  const ruled = readFileSync(path.join(book, '15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md'), 'utf8');
+  const hits = stemPrintsSiblingKey(ruled, itemsOf(ruled));
+  assert.equal(hits.length, 2, hits.map((hit) => hit.message).join('\n'));
+  assert.match(ruled.slice(hits[0].index, hits[0].index + 700), /SO₄²⁻ and Cl⁻\. Which of these ions/);
+  assert.match(ruled.slice(hits[1].index, hits[1].index + 700), /Ba²⁺ and Mg²⁺\. Which of these ions/);
   assert.deepEqual(found['recall-hint-without-section'], []);
   assert.deepEqual(found['ion-drawing-without-bracket-clause'], []);
   // Only the chapter in progress (21.2's annihilation display, its author's to fix); no finished page.
@@ -188,6 +195,40 @@ test('ce-greek-before-plus: a Greek macro then " +" inside \\ce{} is drawn as a 
     assert.deepEqual(ceGreekBeforePlus(fine), [], fine);
   }
   assert.equal(ceGreekBeforePlus('$\\ce{\\alpha  + X}$').length, 1, 'any run of spaces');
+});
+
+test('stem-prints-sibling-key: a one-letter option is found as a whole symbol, not inside another (15.1 (e))', () => {
+  for (const [stem, option, printed] of [
+    ['Consider the $K_\\text{sp}$ values.', 'K⁺', false], ['Cl₂ and K⁺.', 'K⁺', true], ['$\\ce{K+}$ and water', 'K⁺', true],
+    ['The metals K and Na.', 'K', true], ['Water at 298 K.', 'K', false], ['The $K_\\text{sp}$ of it.', 'K', false],
+    ['SO₄²⁻ and Cl⁻.', 'Cl⁻', true], ['Cl₂ gas', 'Cl⁻', false], ['Hg₂²⁺ and Cu²⁺', 'Hg²⁺', false], ['CO₂ gas', 'CO', false],
+    ['(a) high pressure, small volume; (b) low pressure', 'high pressure, small volume', true],
+  ]) assert.equal(printsOption(stem, option), printed, `${option} in ${stem}`);
+  const LEAD = 'What reagent might be used to separate the ions in the following mixture? (Hint: Consider the $K_\\text{sp}$ values given in Appendix J.)';
+  const reagent = (mixture, key, others) => `{{< multiplechoice question="${LEAD} ${mixture}. Which of these ions might be used to separate them?" answer="${key}" hint="h" >}}\n${[key, ...others].join('\n')}\n{{< /multiplechoice >}}\n`;
+  const PAGE = 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md';
+  const count = (file, ...items) => stemPrintsSiblingKey(items.join('\n'), itemsOf(items.join('\n')), file).length;
+  const second = reagent('SO₄²⁻ and Cl⁻', 'Ba²⁺', ['Na⁺', 'K⁺', 'NH₄⁺']);
+  const fifth = reagent('Ba²⁺ and Mg²⁺', 'SO₄²⁻', ['Cl⁻', 'NO₃⁻']);
+  assert.equal(count('another.md', second, fifth), 1, 'the K of the solubility product is no K⁺');
+  assert.equal(count('another.md', second, reagent('Ba²⁺ and K⁺', 'SO₄²⁻', ['Cl⁻', 'NO₃⁻'])), 0, 'the key beside another option is not singled out');
+  assert.equal(count(PAGE, second, fifth), 0, 'part (e) is ruled as part (b) is');
+  assert.equal(count(PAGE, second, reagent('Ba²⁺ and Ca²⁺', 'SO₄²⁻', ['Cl⁻', 'NO₃⁻'])), 1, 'another stem of the page');
+  assert.equal(count(PAGE.replace('/01-precipitation-and-dissolution', '/02-lewis-acids-and-bases'), second, fifth), 1, 'another page');
+});
+
+test('stem-prints-sibling-key: 15.1\'s reagent item is exempt by its page, its key, and its stem, and nothing else is', () => {
+  const LEAD = 'What reagent might be used to separate the ions in the following mixture, which is 0.1 *M* with respect to each ion?';
+  const reagent = (mixture, key) => `{{< multiplechoice question="${LEAD} ${mixture}. Which of these ions might be used to separate them?" answer="${key}" hint="h" >}}\nNO₃⁻\n${key}\nClO₃⁻\n{{< /multiplechoice >}}\n`;
+  const PAGE = 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md';
+  const count = (file, ...items) => stemPrintsSiblingKey(items.join('\n'), itemsOf(items.join('\n')), file).length;
+  const first = reagent('Hg₂²⁺ and Cu²⁺', 'SO₄²⁻');
+  const ruled = reagent('SO₄²⁻ and Cl⁻', 'Ba²⁺');
+  assert.equal(count(PAGE, first, ruled), 0);
+  assert.equal(count(`/a/tree/${PAGE}`, first, ruled), 0, 'an absolute path');
+  assert.equal(count(PAGE.replace('/01-precipitation-and-dissolution', '/02-lewis-acids-and-bases'), first, ruled), 1, 'another page');
+  assert.equal(count(PAGE, first, reagent('SO₄²⁻ and Br⁻', 'Ba²⁺')), 1, 'another stem of the page');
+  assert.equal(count(PAGE, reagent('Hg₂²⁺ and Cu²⁺', 'SO₄²⁻ and Cl⁻'), ruled), 1, 'another key the ruled stem prints');
 });
 
 test('stem-prints-sibling-key: a particle key printed in a later part\'s equation is no tell (21.2)', () => {

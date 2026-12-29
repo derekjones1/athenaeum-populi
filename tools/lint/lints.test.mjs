@@ -4730,6 +4730,26 @@ test('the infinity legend stands on every limit fill-in of a Practice group that
   assert.equal(lone(`${infinite}\n\n${bare}\n\n${page([bare])}`).length, 0);
 });
 
+test('the infinity legend stands in no Practice group without an infinite key, and on no body item keyed a number', () => {
+  const legend = 'Enter a number, $\\infty$, or $-\\infty$.';
+  const stray = (source) => lintHugo(source, 'content/test.md').errors.filter((error) => error.includes('take the legend out'));
+  const blank = (question, answer) => `{{< fillin question="${question}" answer="${answer}" hint="Substitute, then look at the signs." >}}`;
+  const infinite = blank(`Evaluate $\\lim_{x\\to1^-}\\tfrac{x+2}{x-1}.$ ${legend}`, '-\\infty');
+  const marked = blank(`Evaluate $\\lim_{x\\to7}x^2.$ ${legend}`, '49');
+  const bare = blank('Evaluate $\\lim_{x\\to7}x^2.$', '49');
+  const page = (...groups) => `## Practice\n\n${groups.map((items, n) => `### Objective ${n + 1}\n\n${items.join('\n\n')}`).join('\n\n')}\n`;
+  assert.deepEqual(stray(page([infinite, marked], [bare])), []);
+  assert.match(stray(page([marked, bare])).join('\n'), /no key of its Practice group is infinite/);
+  assert.equal(stray(page([marked, marked])).length, 2, 'every item that carries it');
+  assert.equal(stray(page([infinite], [marked])).length, 1, 'another group\'s infinite key is no reason');
+  // The body: the item's own key alone (calculus.md, ruling 2).
+  assert.deepEqual(stray(`${infinite}\n\n${page([bare])}`), []);
+  assert.match(stray(`${infinite}\n\n${marked}\n\n${page([bare])}`).join('\n'), /its key is 49/);
+  assert.equal(stray(marked).length, 1, 'a page with no Practice block');
+  // The radius legend is another sentence, on every radius item whatever its key.
+  assert.deepEqual(stray(page([blank('Find the radius of convergence. Enter a number or $\\infty$.', '3')])), []);
+});
+
 
 test('a differential or a general antiderivative declares its token alone, on a key of its shape (Calculus Volume 1 4.2, 4.10)', () => {
   const lint = (source) => lintHugo(source, 'content/math/calculus-volume-1/04-applications-of-derivatives/02-linear-approximations-and-differentials.md').errors;

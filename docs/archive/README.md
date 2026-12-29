@@ -7,7 +7,8 @@ closed programmes did.
 
 - `re-review.md` — the re-review campaign (September 22 – October 13,
   2026): how it was run, the tracker at close, the retired figure
-  conversion brief, and the alt-only figure pass.
+  conversion brief, the alt-only figure pass, the budget table, and the
+  footer-rewording brief's loop.
 - `reverification-biology.md`, `reverification-microbiology.md` — the
   figure-alt passes, practice sweeps and long-description passes,
   re-review rows, whole-page leak reads, and alt-only figure passes that

@@ -1,6 +1,7 @@
 <!-- The brief every reader of a consistency pass receives, whole, with a
 scope file beside it. The parent fills the angle-bracket places and writes
-the scopes (below, after the brief). -->
+the scopes (`docs/re-review/README.md`, "For the parent: running the
+Chemistry consistency pass"). -->
 
 # Consistency reader — a pass over finished Chemistry pages (read-only)
 
@@ -131,37 +132,3 @@ check** (what you lacked).
 When done, reply in at most fifteen lines: the path of your report, the
 count of findings by severity, and the three you think matter most. Do not
 paste the report.
-
----
-
-# For the parent: running the pass
-
-1. **Snapshot HEAD** so the readers are not reading pages in flight:
-   `git archive HEAD content/physical-sciences docs AGENTS.md CLAUDE.md package.json | tar -x -C $SP/headtree`,
-   then copy the git-ignored `docs/openstax-errata.md` in beside the docs.
-2. **One scope file per reader** (`scope-<name>.md`, twenty lines), and a
-   three-line launch prompt naming the brief and the scope. Readers are
-   Author-kind agents (Opus), read-only, with no git command.
-   - *one per chapter*: its pages, every lens, and the one thing that
-     chapter is most likely to have wrong (the pilot never swept; a chapter
-     authored in three runs has seams; a chapter recomputed from the
-     periodic table retraces every example from its PRINTED numbers);
-   - *across the book*: the same thing compared across chapters, mostly by
-     script — closing sentences, `answerForm` tokens by kind of ask, hints
-     shared by a family, cross-reference titles, one datum printed two
-     ways, Key terms defined twice, Source-note and footer wordings, the
-     cover and landings against the pages;
-   - *the kit*: documents against each other and against the code — a rule
-     stated two ways, a command or count the code contradicts, a "(lint)"
-     nothing holds, a retired mechanism still described, the history's
-     open items against the playbook's "What is still open".
-3. **Triage against the reports, not the hand-backs.** A finding that is a
-   plain defect against a rule already written (a stale footer clause, a
-   token the rule gives otherwise, a note the playbook requires) is fixed;
-   a finding that is a choice (a new grader message, a hint family
-   rewritten, a corrected appendix cell) is put to Derek with a
-   recommendation. Verify each against the page before acting: the
-   arithmetic by a run, a "ruled" claim against the errata log.
-4. A stem edit re-solves, a hint or token edit carries (`README.md` of
-   `docs/re-review/`); the parent takes the ledger snapshot BEFORE the
-   first edit of the session.

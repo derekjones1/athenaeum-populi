@@ -8,6 +8,11 @@ the `__CH__`, `__TITLE__`, `__DIR__`, `__SCRATCH__`, `__SECTIONS__`,
 `__NAME__`, `__CHAPTERS__`, `__BLOCKS__` placeholders, with `str.replace`
 (never `.format` or an unquoted heredoc — `run.md` §0), one file per agent.
 
+These files were written for Unit 5: every "Unit 5", "22–26", `ch22` to
+`ch26`, `KC 5`, count, model page, and headline name in them is changed by
+hand. A new book starts from `docs/briefs/chemistry/kc-prompts/`, whose files
+take each of these from a placeholder or do not name it.
+
 - `author.md` — one Opus author per chapter (`kc-run.md` §2 "Authors").
 - `checker.md` — one Opus checker per chapter, report only.
 - `sweep.md` — one Opus reverse-recall sweep per two or three chapters.
@@ -17,8 +22,3 @@ the `__CH__`, `__TITLE__`, `__DIR__`, `__SCRATCH__`, `__SECTIONS__`,
   assembly.
 - `solver.md` — the three-line launch note for the fresh Fable solver, which
   reads `solve.md` beside this directory.
-- `errata-clerk.md`, `closeout-clerk.md` — the Unit 5 run's Sonnet clerk
-  briefs, worked examples rather than templates: the errata one names its
-  finding and entry number, the close-out one the three files and the
-  `$SP/kc/RUN-FACTS.md` record it writes from (`run-facts-template.md` is the
-  chapter run's shape; the KC record's headings are in `closeout-clerk.md`).

@@ -35,7 +35,7 @@ import { spawnSync } from 'node:child_process';
 import { walkMarkdown, mathSpans, shortcodes } from '../lib/content.mjs';
 import { plainStateSymbols } from '../lib/keyed-units.mjs';
 import {
-  OUTCOME_LEGEND, SKIP_CLASSES, SOUND_COINCIDENCES, VARIABLE_PINS, chemSpans, mathliveSpelling, parseReplayArgs, withoutOutcomeLegend,
+  GROUPED_NUMBER, OUTCOME_LEGEND, SKIP_CLASSES, SOUND_COINCIDENCES, VARIABLE_PINS, chemSpans, mathliveSpelling, parseReplayArgs, replayPage, withoutOutcomeLegend,
 } from './verify-replay.mjs';
 
 const REPLAY_TOOL = new URL('./verify-replay.mjs', import.meta.url).pathname;
@@ -380,4 +380,39 @@ test('beside a value measured on a drawing a stem number is written to the key\'
   assert.deepEqual(typed('walks 13.0 km at $60.4^\\circ$, 40 km', '65', drawn), ['13.0 → 13', '60.4 → 60']);
   assert.deepEqual(typed('drives 40 km', '134', 'sig-figs:3 last-digit:2 drawn'), [], 'the place is the key\'s, not its count');
   assert.deepEqual(typed('drives 40 km', '134', 'sig-figs:3 last-digit:2'), ['40 → 40.0'], 'and the count without the token');
+});
+
+test('a number a stem prints with thousands separators is replayed whole (the corpus review)', () => {
+  // The corpus review: the prose reading stopped at the comma, so
+  // "\\$100,000" was replayed as 100 and an item keyed 100000 passed. Measured
+  // over the corpus: 360 such numbers in fill-in stems, none of them its own
+  // item's key.
+  const REL = 'content/math/precalculus/04-exponential-and-logarithmic-functions/01-exponential-functions.md';
+  const page = (question, answer) => `---\ntitle: Sample\n---\n\n{{< fillin\n  question="${question}"\n  answer="${answer}"\n>}}\n`;
+  const grouped = (text) => [...text.matchAll(GROUPED_NUMBER)].map((m) => m[0]);
+
+  assert.deepEqual(grouped('An investment of \\$100,000 grows to \\$3,644,675.88, from −1,500.'), ['100,000', '3,644,675.88', '−1,500']);
+  // not groups of three: a locant pair, a year before a count, a group of four
+  assert.deepEqual(grouped('In 1,2-dichloroethane; in 2020, 300 people; and 1,2345.'), []);
+
+  // the stem's own number is the key: retyping it passes, so the page fails
+  const leaky = replayPage(page('An account opens with \\$100,000. How many dollars does it open with?', '100000'), REL);
+  assert.equal(leaky.failures.length, 1, JSON.stringify(leaky.failures));
+  assert.match(leaky.failures[0], /accepts its own printed "100000"/);
+  const cents = replayPage(page('The account is worth \\$13,373.53 after 10 years. What is it worth, in dollars?', '13373.53'), REL);
+  assert.equal(cents.failures.length, 1, JSON.stringify(cents.failures));
+  assert.match(cents.failures[0], /accepts its own printed "13373\.53"/);
+
+  // the whole number is one more span, and the leading group is still read
+  const sound = replayPage(page('An investment of \\$100,000 earns interest for 30 years. What is it worth then?', '3644675.88'), REL);
+  assert.deepEqual(sound.failures, []);
+  assert.equal(sound.replayed, 3, 'the leading group 100, the number 100000, and 30');
+  const head = replayPage(page('An investment of \\$100,000 earns interest. How many dollars are in its leading group?', '100'), REL);
+  assert.equal(head.failures.length, 1, 'the leading group is still a span');
+
+  // a pair of small numbers is not read as one number
+  const pair = replayPage(page('How many carbon atoms are in 1,2-dimethylcyclohexane, counting 12 at most?', '8'), REL);
+  assert.deepEqual(pair.failures, []);
+  assert.equal(pair.replayed, 2, '1 and 12; the pair "1,2" adds no span');
+  assert.deepEqual(replayPage(page('In 2020, 300 people came. How many came in all the years?', '2020300'), REL).failures, []);
 });

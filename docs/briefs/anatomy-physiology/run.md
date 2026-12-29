@@ -90,6 +90,9 @@ checker fixes and twice pushed back correctly on a parent ruling. Hence:
 
 ## 1. Before the wave
 
+**Sections 1 and 2 are rewritten as rules before this kit is used for
+another book.**
+
 `SP` is this session's scratchpad. Never a git command from an agent — say
 "not even a read-only one like `git diff`" in every prompt; the parent runs
 them.
@@ -114,7 +117,14 @@ them.
 4. **Extraction, per module** (`tools/source/anatomy-physiology-prep.py`):
    `keys <moduleId> > $SP/keys-N.M.txt` and `terms <moduleId> >
    $SP/terms-N.M.md`. The parent does NOT read the keys files whole; a
-   Clerk reads them for step 6. Authors key from the raw CNXML.
+   Clerk reads them for step 6. Authors key from the raw CNXML. Then
+   `grep -n -E 'Anatomy|^### [0-9]+\. m4[56]' docs/openstax-errata.md >
+   $SP/ap-errata.txt` (the book's block headings, every entry headline — the
+   book's module ids all begin `m45`/`m46` — and the "Reviewed and *not*
+   errata" lines): step 6's Clerk and the claim pass both read it. A bare
+   `grep 'Anatomy'` catches only the headings, and the chapter 16 Part B
+   drafter had to re-grep the whole file to find the three entries that quote
+   chapter 16 sentences.
 5. **Landing page** `content/…/NN-<slug>/_index.md` from the intro module,
    in final form (bullets naming the sections; the chapter-objectives note
    as a list; no `authoring_status`). **Delegated:** one Clerk (Sonnet),
@@ -150,8 +160,8 @@ them.
    `$SP/run-facts.md`, and writes PART B, "DECISIONS NEEDED", to a
    SEPARATE file, `$SP/run-facts-B.md` — authors and checkers never read
    it. Part B is a numbered list of every Interactive Link Question (with
-   the ONE module sentence that could fix its answer, quoted, or "no single
-   sentence"; and whether the pooled exercise repeats the note's question
+   the ONE module sentence, caption, or table that could fix its answer,
+   quoted, or "none"; and whether the pooled exercise repeats the note's question
    verbatim, differs, or has a key that answers a different question),
    every feature box that ends in a question, every comparison table, every
    table with images or spanning cells, any notation (with its first corpus
@@ -180,9 +190,9 @@ them.
    re-test (the ch13 block asked for 15.3's pupillary-reflex sentence), and
    Part C rules on it before the authors write, not after the claim pass
    finds it again.
-   An Interactive Link answer is fixed by module TEXT (a sentence, a
-   paragraph, a caption): a figure LABEL alone does not fix it — 16.4's
-   dermatome figure prints "T10" beside the navel, but the key is
+   An Interactive Link answer is fixed by module TEXT (playbook rule 1: one
+   sentence, one caption, or one table): a figure LABEL alone does not fix
+   it — 16.4's dermatome figure prints "T10" beside the navel, but the key is
    "T9–T11, approximately", and the item stood as a prompt.
    A source Review Question whose STEM misnames a structure (16.4's
    jaw-jerk reflex "for the vestibulocochlear nerve"; "somatic and visceral
@@ -296,8 +306,11 @@ prompt three lines: section number, module id, output path, PDF page
 range, "read `$SP/author.md` first". Names cannot contain a dot
 (`author-1-1`).
 
-As each author reports: launch its checker (one Author-kind agent per
-section, `model: "opus"`, prompt = page path + "read `$SP/checker.md`").
+As each author reports: run `node tools/source/openstax-source.mjs
+build-map`, then launch its checker (one Author-kind agent per
+section, `model: "opus"`, prompt = page path + "read `$SP/checker.md`" +
+"a plain-text reference to a sibling section not yet on disk is not a
+defect").
 The prompt never names the author's report file — `checker.md` forbids
 reading it, and a prompt that names it invites the read.
 **A prompt line naming one item for "specific attention" narrows a checker
@@ -306,13 +319,8 @@ bare pointer. When a chapter's last page is on disk: launch its claim-pass
 checker (one Opus agent per chapter, prompt = the page paths with module ids,
 PLUS the landing page path with its intro module id — the landing page is
 Clerk-written and this is its only reading — + "read
-`$SP/claim-pass.md`", report path `$SP/claims-chNN.md`). Before launching
-it, `grep -n -E 'Anatomy|^### [0-9]+\. m4[56]' docs/openstax-errata.md >
-$SP/ap-errata.txt` (the book's block headings, every entry headline — the
-book's module ids all begin `m45`/`m46` — and the "Reviewed and *not*
-errata" lines) and name that file in the prompt. A bare `grep 'Anatomy'`
-catches only the headings, and the chapter 16 Part B drafter had to re-grep
-the whole file to find the three entries that quote chapter 16 sentences. A finding that would DROP a table row the page's own
+`$SP/claim-pass.md`", report path `$SP/claims-chNN.md`). Name
+`$SP/ap-errata.txt` (§1 step 4) in the prompt. A finding that would DROP a table row the page's own
 counted correction relies on keeps the row as printed with a Source note
 instead: 26.5's isopropanol row (erratum 2802) stayed because the "nine
 causes" Source note (2784) counts it, and the member left only the
@@ -322,11 +330,11 @@ until the claim pass has read the module: chapter 16's parent ruled 16.5's
 module's own sentence attributing visual processing to the cerebrocerebellum,
 so the keyed option was changed (kind `key`, erratum 2316). The same holds for the blind solve: 22.1's bronchial-tree key stood on Part C and was overturned by the solver's reading of the glossary. The solver's `alsoDefensible` flag can also anticipate a claim correction: 23.6's "valve-like hepatopancreatic ampulla" cloze was flagged for the sphincter before the claim pass's F15 reached the parent — read the flags against the claim report before adjudicating.
 
-After the last author reports, run `node tools/source/openstax-source.mjs
-build-map` at once: `verify:source-coverage` and `verify:source-keys`
-silently skip a chapter with no `source-map.json` rows, and every chapter
-9 checker had to hand-count its page's coverage because the map was built
-only at close-out. Then grep every page of the wave for plain-text
+The map is built page by page because `verify:source-coverage` and
+`verify:source-keys` silently skip a chapter with no `source-map.json`
+rows, and every chapter 9 checker had to hand-count its page's coverage
+because the map was built only at close-out. After the last author
+reports, grep every page of the wave for plain-text
 cross-references to sibling sections that are now on disk — authors
 launched together cannot link pages that did not exist yet — and have the
 authors convert them to real links before the checkers repeat the finding
@@ -494,8 +502,15 @@ the session.
 
 ## 4. Close-out, in this order
 
-0. **Delegate the mechanical close-out to Clerks (Sonnet), launched
-   together once the pages are stable**. Agents are addressed by their raw
+0. `npm run check:external-links` BEFORE the errata drafter (step 0b), so
+   dead-link errata land in the run's block (a 403 is a bot wall and stays
+   linked; a 404 through the `openstax.org/l/` redirect is un-linked and
+   filed). The checker can report a 404 against the wrong URL on a page
+   that carries two cdc.gov links: the page's author confirms each with
+   its own full GET before un-linking.
+   **Delegate the mechanical close-out once the pages are stable: (a) and
+   (c) launched together, (b) when (a) has reported**. Agents are
+   addressed by their raw
    agent id for `SendMessage`, never by their description string — record
    each author's id when it is launched. (a) an alt-errata verifier, **on
    Opus** (Author kind: it reads images; see §1; kept although the checkers read every
@@ -518,7 +533,8 @@ the session.
    pins agent — step 3 below, with the old→new values in its report; it
    leaves the claim-pass-ledger errata column to the parent, who fills it
    from `$SP/errata-block.md` (claim errata only) once numbered; (d)
-   any tool bug a checker found. The parent inserts, appends, and applies
+   a tool bug a checker found is the parent's to fix, with a test. The
+   parent inserts, appends, and applies
    the footer one-liners.
 1. Errata block inserted after the previous block (before the plain
    `## Confirmed`); decisions entries carry every element id of a page.
@@ -571,12 +587,7 @@ the session.
    `$SP/ledger-results` too, or the record keeps the provenance
    placeholder instead of the author's note; a fresh `solve:emit`
    hash-diffed against the first emit lists exactly which items moved.
-6. `npm run check:external-links` BEFORE the errata drafter (step 0b), so
-   dead-link errata land in the run's block (a 403 is a bot wall and stays
-   linked; a 404 through the `openstax.org/l/` redirect is un-linked and
-   filed). The checker can report a 404 against the wrong URL on a page
-   that carries two cdc.gov links: the page's author confirms each with
-   its own full GET before un-linking. Then `npm run baseline:update` (since chapter 10 it moves the
+6. `npm run baseline:update` (since chapter 10 it moves the
    `--min-covered` coverage floor too; before that the floor was edited by
    hand); `npm test > $SP/test-final.log
    2>&1`; read the tail. `npm run source:verify`. Then `npm run build >

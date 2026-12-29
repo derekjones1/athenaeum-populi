@@ -197,8 +197,9 @@ six
 >}}
 
 {{< textin
-  question="For a protein or chemical in the electron transport system to accept electrons, it must have a more positive ________ than the electron donor."
-  answer="redox potential"
+  question="Soil bacteria that use NO₃⁻ and NO₂⁻ as final electron acceptors, producing N₂, are called ________."
+  answer="denitrifiers"
+  accept="denitrifying bacteria|denitrifying bacterium"
 >}}
 
 {{< multiplechoice

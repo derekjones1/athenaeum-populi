@@ -331,6 +331,184 @@ whether a page has a heading list at all — a landing page with
 and tablet widths, checks the hand-back to the inline rail past xl, and
 axe-scans the open panel in both themes.
 
+## The answer field and the grader
+
+What the fill-in's field and the grader's engine do, for whoever changes
+`fill-in.js`, `field-mending.mjs`, or `check-answer.mjs`. What an author does
+about it is in `docs/subjects/math.md`, "Standing notes from the closures".
+
+- **Leaving a fraction is the field's line, not a page's.** MathLive keeps the
+  caret under the bar after `/`, so `(2,pi/3,2)` typed straight through puts
+  `,2)` in the denominator, and `pi/2<=theta<=pi` the whole inequality.
+  - While a denominator holds a loose comma, equals sign, or inequality sign
+    the fill-in shows "Press the right-arrow key (→) to leave the fraction
+    before typing a comma, =, or an inequality sign." under the field, before
+    any Check (`assets/js/lib/math/fraction-caret.mjs`; typed in
+    `tests/vectors-in-space.spec.mjs`). A + or − typed there has a line of its
+    own where the key adds to or subtracts from a fraction over a number: "If
+    the + or − comes after the fraction, press the right-arrow key (→) before
+    typing it." No stem or typing line says it.
+  - An exponent is the same trap and has the same line, "… to leave the
+    exponent before typing …": after `e^y` the caret stays raised, so `e^y<=x`
+    is `e^{y\le x}` and `e^x=1` is `e^{x=1}` (a one-digit exponent, `x^2=4`,
+    leaves by itself). The upper limit of an integral or a sum is no exponent.
+    A fraction's line comes first when both hold.
+  - A subscript is the third trap and has the third line: after `c_1` the caret
+    stays lowered, so `c_1e^5x+c_2e^-2x` typed straight through is
+    `c_{1e^5x+c_{2e^{-2x}}}` and `c_1+c_2x` is `c_{1+c_{2x}}`; the right-arrow
+    key or a space leaves it (`c_1→e^(5x)→+c_2→e^(-2x)`, the parentheses
+    because an exponent takes one digit). While a subscript holds more than an
+    index the fill-in shows "Press the right-arrow key (→) to leave the
+    subscript before typing the rest of the term."
+  - What an index cannot hold: an exponent or a subscript of its own; an equals
+    sign or an inequality sign; a function with anything beside it, a fraction,
+    or a root; a digit with a letter, a Greek letter, or a parenthesis after it
+    (`1e`, `2x`), unless the letter is i, j, k, m, or n; a parenthesis that
+    closes one opened outside; a sign of arithmetic after a number alone (`1+`,
+    `0+h`) or among anything but digits and those five letters (`p+c`). So
+    `a_{n+1}`, `a_{n-1}`, `a_{2n}`, `a_{1,2}`, `f_{xy}`, `r_{\min}`,
+    `m_{\tan}`, and `K_{\text{sp}}` bring up nothing, the base of a logarithm
+    is not read (the field opens it itself: `logx` is `\log_{x}`), and the
+    limits of an integral, a sum, or a limit and the value under an evaluation
+    bar are no subscripts. No fill-in key, accepted form, or displayed answer
+    brings the line up. It comes before the other two: everything typed after
+    the slip is in the subscript, so the retyping starts there.
+  - A letter typed after a letter index cannot be told from a label (`y_px` is
+    `y_{px}`), and a key with arithmetic on another index letter (`a_{p+1}`)
+    needs that letter added to `subscriptHoldsTerm` first.
+- **The on-screen keyboard has a subscript key.** A touch device has no `_`,
+  and MathLive's own first layout keeps the subscript behind Shift on the
+  exponent key and in the long press of x. The site's first layout
+  (`assets/js/lib/math/keyboard-layout.mjs`, set once in `fill-in.js`) has the
+  key under the exponent key, where MathLive has ∀ (∃ behind Shift; no answer
+  on the site holds either), named "subscript" for a screen reader and in its
+  tooltip. It lowers a box after what stands before the caret and puts the
+  caret in it; the keyboard's right-arrow key leaves the subscript, and the
+  line above comes up there as it does for a hardware keyboard. Tapped: c, the
+  key, 1, the arrow is `c_1`. The e key of that layout writes the letter `e`,
+  not MathLive's `\exponentialE`, on which the exponent key raised nothing (e,
+  exponent, x came out `\exponentialE x^{}`). The box the exponent key opens
+  keeps every key until the arrow, unlike a typed `^`: e, exponent, 5, x, the
+  arrow is `e^{5x}`. The rest of the layout is MathLive's, copied because
+  MathLive does not export it; `keyboard-layout.test.mjs` reads the installed
+  MathLive's own and fails when the two differ in anything but those two keys,
+  so copy the new one after an upgrade. The other three layouts are MathLive's.
+  Entered on the keyboard alone, at 390 pixels wide, in
+  `tests/on-screen-keyboard.spec.mjs`.
+- **A sum is typed in the order it is read, and has a line of its own.** `sum`
+  opens `\sum_{▢}^{▢}` with the caret in the UPPER limit (`int` and `prod` the
+  same), and the right-arrow key or Tab goes upper, lower, out: `suminfty→n=0→`
+  then the term. While a sum's lower limit is empty and the caret is in its
+  upper limit the fill-in shows "Type the sum’s upper limit, then press the
+  right-arrow key (→) to move to the lower limit." — the fourth line of
+  `typingHelp`, and the first in precedence. The order a sum is read in works
+  too, because the field sends three keys where they are meant
+  (`assets/js/lib/math/field-mending.mjs`): `_` in the empty upper limit goes
+  to the lower limit; `^` in the lower limit, or just after the sign, goes to
+  the upper limit while that is empty; and the right arrow at the end of the
+  upper limit leaves the sign when the lower one is already filled. So
+  `sum_n=0→^infty→`, `sum_n=0^infty→`, and `int_0→^2pi→` are what they say. The
+  line for a subscript does not read a subscript on nothing (first in the field
+  or in a group) or under a capital sigma typed for the sign. The three keys
+  read MathLive's model, which is not public; each read is guarded, and
+  `tests/field-typing.spec.mjs` types them in Chrome. On the on-screen keyboard
+  the sum with its limits is the long press of `+`, and the keyboard's arrow
+  fills them, upper first; Shift and `+` is a bare `\sum` that takes no limits.
+- **A parenthesis after a decimal is the field's to mend.** MathLive keeps `(`
+  a bare character where digits and a decimal point stand before it (its
+  repeating decimal, `0.1(3)`) and looks one place too far left, so `0.5cos(`,
+  `0.5x(` and `2.5(` got the bare character; and it will not pair a `)` with a
+  bare `(` when digits and one more thing stand between them. Together:
+  `(0.5cos(8t)+1)` was `\left(0.5\cos\left(8t)+1\right)\right)`, `invalid`. No
+  answer on the site is a repeating decimal in parentheses, so
+  `field-mending.mjs` takes the bare `(` back as it is written and puts the
+  pair there, the caret inside, as after an integer. The recorder mends its
+  field the same way (`FillInElement.mendField`), so `keyboard-writings.json`
+  records what a learner's field holds.
+- **Eight more keys are the field's to mend** (`mendScriptKey` in
+  `field-mending.mjs`). A letter, sign or parenthesis after a whole number in a
+  function's exponent goes after the function: `sin^2x`, `csc^2(3x)`,
+  `sin^-1(x/3)`; MathLive leaves a function's out of its one-digit exponents,
+  and `\sin^{2x}` was `invalid`. The `_` of `log_4(…)` is dropped, `log` having
+  opened the base, and the base is closed by the letter or parenthesis after
+  it. A space straight inside parentheses does nothing (it left them:
+  `(x sin x)`). A `)` or `]` typed in a fraction, a root or an exponent that
+  ends its parenthesis is typed after it: `(cos(x/2)+1)` was `cos(x/2+1)`, and
+  `e^(5x/2)→` did not leave the exponent. A slash after `10e-49` takes `49`
+  alone, not scientific notation. `(` in the base that `log` opens is the
+  argument's, a common logarithm (`2log(x)+3log(y)`; a base in parentheses is
+  `log_(1/3)→`), and a space leaves the base (`4-log y`). A mixed number is
+  typed with a space, `1 2/3`. A power goes beside a prime (`x'^2`). An arrow
+  where none is needed does no harm: `sin^2→x` and `log4→x` give what they give
+  without it. A multi-character exponent with a letter still takes its
+  parentheses, on a function too (`sin^(2n)→`).
+- **What the field writes round an answer is not part of it.** `[0,6]` comes as
+  `\left\lbrack0,6\right\rbrack`, and the parentheses that hold an exponent or
+  a numerator together while it is typed stay (`(ln3)/2`, `750e^(0.04t)`,
+  `sin^(-1)`). `readKeyboard()` reads the brackets plain and drops parentheses
+  round a WHOLE exponent, numerator or denominator. An order of
+  differentiation, `f^{(4)}(x)`, keeps its own. Gate:
+  `tools/verify/typed-intervals.test.mjs` grades every interval key as typed,
+  and with the other bracket.
+- **The re-expression lint checks the declared form BEFORE grading a
+  candidate span through the engine**, because grading is value-then-form and
+  the engine's `simplify()` effectively never returns on a conjugate radical
+  quotient.
+- **The engine can hang, and the grader routes around it.**
+  Measured against the pinned 0.58.0 the engine has two distinct hang sites,
+  and `ce.timeLimit` interrupts neither: `isEqual()` never returns once either
+  operand keeps a radical-denominator quotient
+  ($\tfrac{\sqrt{2}}{\sqrt{x}-\sqrt{3}}$ — against *any* comparand), and
+  `simplify()` never returns on some differences of variable-radical
+  expressions. `equivalent()` in `assets/js/lib/math/check-answer.mjs` routes both classes
+  to bounded numeric sampling (see the guard banner there). A third
+  `isEqual()` hang: a negative power over a symbol times a rational with no
+  terminating decimal — `(6u)^{-3}`, `(3u)^{-2}`, `\tfrac13u^{-1}`, against
+  any comparand; every negative power over a symbol is sampled too.
+- **The engine's `isEqual()` guesses on a variable exponent too.**
+  `\frac{9^n-8^n}{9^n}` against `1-(\frac{8}{9})^n` gave `correct` and
+  `incorrect` from call to call. A pair in which BOTH sides hold a variable in
+  an exponent is decided by sampling — unless a base is a negative constant
+  (`(-1)^{n+1}`), which is real only at integers and keeps the engine's
+  comparison: sampled, it refused `(-1)^{n-1}` for `(-1)^{n+1}`. `-\cos(n\pi)`
+  for `(-1)^{n+1}` is `incorrect`; a hint never suggests it.
+- **The sampler's own limits**. An expression with a variable in an exponent is
+  evaluated unchopped (`.N()` turned a factor under 1e-10 into 0, and
+  `6e^{-3x}(2e^x+9)` was `incorrect` against its own expansion); a sample point
+  where an exponential is under 1e-10, or where a power passes $e^{\pm5000}$,
+  is skipped (`4^{t^4}` never came back). A numeral tower or a long factorial
+  (`9^{9^9}`) is read as no number.
+- **An unnamed function in a key** (`3x^{2}f(x)+x^{3}f'(x)`). `isEqual()`
+  called `f'(x)` equal to it. Each application, `f(…)` or `f'(…)`, is one
+  unknown number, equal arguments the same one, and the pair is compared as any
+  other: any arrangement is `correct`, any changed term `incorrect`.
+- **The engine's `isEqual()` is wrong on a factorial over a letter.** It called
+  `\frac{n}{n!}` equal to `n` and `\frac{(-1)^kx^k}{k!}` equal to `(-1)^kx^k`,
+  and it floors a fraction under a factorial, so the usual sample points cannot
+  read one either. A pair that writes `!` (or a binomial coefficient) over a
+  letter is compared at whole-number values of those letters, every other
+  letter at the usual points (`agreesAtWholeNumbers`). A key with `n!` needs no
+  multiple choice for that reason. A stem that prints the unsimplified
+  factorial quotient is still a multiple choice ("The engine evaluates
+  factorials and finite sigma sums", in `docs/subjects/math.md`).
+- **It guesses on sines and cosines of a large phase too.** It compares at 41
+  random points in ±1000 to a tolerance of $10^{-10}$. A phase $kx$ then
+  reaches $10^6$, where roundoff is that large, so a true identity in several
+  letters came back equal on some calls and unequal on others
+  (`\cos(kx-t)+\cos(kx-t+y)` against $2\cos\frac{y}{2}\cos(kx-t+\frac{y}{2})$).
+  A pair that holds a sine, cosine, or tangent over a variable is decided at
+  the grader's fixed points.
+- **Its "equal" is refuted at a fixed point.** That tolerance is absolute, and
+  a quotient over a high power is under it at every random point, so a wrong
+  response was `correct` on some calls: `-\frac{9}{a^4b^2}` against
+  `-\frac{9}{a^5b}`, and that key with `\text{m/s}` typed after it. At the
+  grader's last step an "equal" is not taken where both sides have a finite,
+  nonzero value at two fixed points and stand apart there
+  (`apartAtFixedPoint()`); it decides nothing else. A side the engine gives as
+  0 says nothing: it drops a factor under $10^{-10}$, so $b^{17}$ is 0 at
+  $b=0.23$ where $b^9\cdot b^8$ is not. A wrong exponent is probed many times
+  on any key with a fifth power or higher below the bar.
+
 ## Search
 
 Pagefind 1.5.2 builds one global index from the completed `public/` tree.
@@ -399,3 +577,15 @@ versions are part of the tested architecture. Upgrade them deliberately and
 as a coordinated change. Preserve stable published URLs, accessibility,
 open-license attribution, global search behavior, and production-only
 deployment safeguards.
+
+**An engine change is checked by a snapshot before and a compare after; every
+existing figure must render byte for byte.** Before touching
+`assets/js/lib/math/graph-core.mjs`, run
+`npm run figures:snapshot -- <before.json>` (every `apfigure` body,
+`mode="graph"` option, and legacy `data-spec` under `content/`, serialized
+through `toSvgString`); after it, `npm run figures:compare -- <before.json>`
+lists every figure whose SVG changed and exits 1 on any. Pass
+`--exclude <path>` to both for a page being edited during the change. A
+difference is a regression unless the change was meant to move that figure, and
+each intended one is named in the run's report
+(`tools/figures/figure-regression.mjs`).

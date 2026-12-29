@@ -985,3 +985,575 @@ A date (finding 23).
 > (Microbiology's readers, December 24, 2026)
 
 </details>
+
+## The corpus review: the decisions applied (December 29, 2026)
+
+Derek's answer to the 85 questions of the entry above was one instruction:
+"Continue, and apply your reccomendations for the decisions for me". Every
+question was decided as recommended. Where the recommendation asked for a
+change now, the change is on the branch `corpus-review`; where it said to
+leave a thing, or to do it at the next book, the decision is recorded in the
+table below and the work waits. `main` was not touched, and nothing was
+pushed.
+
+### How it was done
+
+- **Six fixers** (Author-kind), one per cluster of documents, each with its
+  decisions written out as a task, a ledger of what it changed and the check
+  it ran, a file of the text it cut, and a file of requests for documents
+  outside its cluster, which the parent applied by exact-once scripts: AP
+  (Physics), AC (Chemistry), AL (life sciences), AM1 (`math.md`,
+  `calculus.md`, `docs/architecture.md`), AM2 (the Calculus kit), AK
+  (`AGENTS.md` and the re-review kit). Each ledger stands, verbatim, in its
+  subject's history file under this date.
+- **Eight second readers** (Author-kind), each given a cluster's diff and
+  the old text and not the fixer's reasoning; the Physics and the Calculus
+  clusters had two each. 18 findings: 2 lost, 4 changed, 4 weakened, 5
+  contradiction, 3 broken. All 18 are applied. Every moved passage was found
+  word for word, and every cut passage in a history file or still live.
+- **Three page fixers** (Author-kind) for the decisions that reach finished
+  pages, then **a second checker** of the three changed items, **an
+  independent reader** of every changed Source note and footer, and **two
+  fresh blind solvers** (Fable) for the three items the ledger put on the
+  resolve list.
+- **The gate agent** (Author-kind), rounds 3 and 4: each correction of a
+  class became a check, and each check was seen to fail once in a scratch
+  copy of `tools/`. The parent made rounds 5 and 6 the same way.
+
+The words of `AGENTS.md`, `CLAUDE.md`, the core playbook, and the re-review
+kit, before and after this phase: `AGENTS.md` 5,390 to 5,412; `CLAUDE.md` 610 to 636; `authoring-playbook.md` 8,642 to 8,730; `re-review/README.md` 2,278 to 2,951; `re-review/brief-figure-check-math.md` 853 to 754; `re-review/brief-footer-keys-reader.md` 628 to 769; `re-review/brief-footer-keys.md` 1,904 to 1,675; `re-review/brief-knowledge-check-math.md` 853 to 729; `re-review/brief-knowledge-check.md` 583 to 477; `re-review/brief-math.md` 2,814 to 2,807. Together 24,555 to 24,940 words. The other clusters' counts are
+in their subjects' files.
+
+### The core's cluster
+
+The fixer AK took the decisions on `AGENTS.md` and the re-review kit; its
+ledger is at the end of this entry. What changed: a parent session that is
+not on Fable goes on and launches every subagent by the table, the solver
+on Fable included (K1-16); `docs/re-review/README.md` opens with "One page
+or one defect" (K2-1), lost its budget table to the archive (K2-3), and
+took the extraction text, the figure duties, and one statement of the
+Knowledge Check duties from three briefs (K2-7); `brief-footer-keys.md` is
+rules only (K2-4); `brief-math.md` says which new forms it means (K2-5); and
+the missing-footer procedure left `brief-knowledge-check-math.md` (K2-6).
+
+The second reader's five findings, as applied:
+
+1. The footer reader of a Physics page was sent to the life-sciences rule
+   on the footer alone. It is sent to its own book's (`physics.md`, "The
+   footer", with what that names in `physics-inherited.md`).
+2. Step 3 of `README.md` had the parent open every figure change and, three
+   sentences on, spot-check a figure checker's geometry changes. The two are
+   scoped apart, with neither bar moved: every change a fixer reports; some
+   of a figure checker's geometry changes. Whether "some" should be "every"
+   is on the list for Derek.
+3. The errata compiler-verifier had been given the parent's notes. "No
+   agent opens `$SP/parent-only/`."
+4. The table's row for the footer reader named an agent no kit has. It
+   names the reader of a block's footers before its Knowledge Check
+   (`docs/briefs/physics/run.md` §5, step 11) and of footers another agent
+   has reworded.
+5. Nobody was told to run the footer report a second time.
+   `brief-footer-keys.md` says to run it again after a rewording, until it
+   lists nothing for the page.
+
+### The decisions that are recorded and wait
+
+Numbers are those of the list above.
+
+| | Question | Decided | Done when |
+|---|---|---|---|
+| 7 | Rules on `physics-inherited.md` that no Physics 1 page can meet (P2-1) | left | Physics 2 is pinned |
+| 8 | One list of the Chemistry shape rows Physics uses (P2-2) | owed; the row is written in `physics.md`, "Owed, and when" | the book's end |
+| 10 | Section 1.3's speed of light under `sig-figs:1`, and 1.2's 8 exagrams (P1a-5) | both stand as exceptions on their pages | — |
+| 14, 48 | A standing fixer brief for Chemistry and Physics (K2-2, C2-C4-31) | written with the next pass over several of their pages | that pass |
+| 15 | The core playbook's §5 moves to `AGENTS.md` (K1-18) | with the next kit that sends its author to §5 | that kit's use |
+| 17 | One table for the pinned books (K2-8) | made then | the next book's pinning |
+| 20 | Two Calculus items that ask for a smallest whole number declare `decimal` | left | — |
+| 21 | A multiple-choice option wider than a phone's window | ruled when a page next meets it | — |
+| 26 | The check that recomputes printed arithmetic, for Chemistry (C1b-C3/7) | off | the next physical-sciences book |
+| 34 | The watch on the `\dfrac` ban (C2-C4-33) | kept | Physics is finished |
+| 41, 66, 67 | The Anatomy and Physiology playbook's shelf rules, the book's own facts, and the rules its briefs repeat (L2-19, L2-18, L3-18, L2-22) | one pass | the next life-sciences book is pinned |
+| 57 | A table of the Calculus recipe's agents, and a brief for its re-checker (M3-D3) | written then | the kit is next used |
+| 60 | The tables of grader verdicts stay in `chemistry.md` (C1b-C3/16) | stay | — |
+| 62, 63 | Seven rules the Chemistry author brief repeats; the claim-pass list (C2-C4-24, C2-C4-22) | left | the kit is copied |
+| 71, 72 | The chapter stories of the Anatomy and Physiology recipe, and the drafter's raw list (L3-15 to 17, L3-20) | one warning line now | the rewrite at the next life-sciences book |
+| 73, 75 | The order of the Calculus rulings, and its 168 one-exercise rulings (M1a-4, M1b-4, M1b-3) | stay | the next mathematics book |
+| 74, 79 | The two derived-page rules stay in `calculus.md`; "Notation the grader cannot take yet" keeps its title (M1a-5, M2b-4) | stay | — |
+
+Every other question changed a document, a tool, or a page: the ledgers say
+where.
+
+### Pages of finished books
+
+No page changed but for a decision, a tightened check, or a defect found on
+the way while applying one. 48 pages changed. Eleven items changed:
+eight took a form or a tolerance, two Knowledge Check items were replaced,
+and Chemistry 4.3's stem lost a sentence. No key of an item that stayed was
+changed.
+
+- **Physics 1, six vector fill-ins** take `answerForm="decimal"` (M2a-1):
+  Section 2.3 (three), Section 2.4, Section 6.1, and the Chapter 9 Review.
+  With no form, a sum left undone was graded correct.
+- **Chemistry 4.5 and 21.2**: `last-digit:1` is `last-digit:0` on the two
+  items that used the widened allowance (C1a-C1/2). **This reverses the
+  ruling of December 27, 2026, which left both.** Under `last-digit:0`, 35.0
+  and 148.4 are correct, 34.9 and 148.3 are incorrect, and 34.99 is `form`.
+- **Chemistry 4.3**: the stem loses "(Take the 500 miles as three
+  significant figures.)", which the source does not print, and the footer
+  its clause (C1b-C3/3). Second-checked, and blind-solved again: 1.28 × 10⁵.
+- **Microbiology 21.3 and 22.3**: each footer now says which cells of the
+  Disease Profile table are printed as the image has them where the source's
+  alt attribute differs (question 19). The independent reader found two more
+  such cells on 22.3, and the clause names them.
+- **Two Knowledge Check items replaced** (L2-6): Biology's check on Chapters
+  11 to 17, Section 17.2, asked for `genetic marker`, and Microbiology's
+  check on Chapters 7 to 12, Section 8.3, for `redox potential`; each term
+  is keyed by a `textin` of its own section page. They now ask for
+  `fingerprint` and `denitrifiers`. Second-checked and blind-solved; both
+  agree.
+- **Every corrected key of the life-sciences shelf has a Source note under
+  its item and a decisions entry** (L1-8). The question counted 12 Biology
+  pages. The list of `kind: 'key'` deviations has 41 entries on 39 section
+  pages, and reading all 41 against the raw CNXML found 36 corrections and 5
+  one-word misspellings, which the core exempts. 23 notes were written (11
+  by the first fixer, 12 by the second), and 25 entries were added to
+  `data/openstax/reconciliation-decisions.json` (2,458 to 2,483), each
+  checked by script against the page, the CNXML's element id, the erratum,
+  and every quotation.
+- **Footers that stated what a corrected item is keyed to** were reworded on
+  15 pages: the note under the item now sends the learner to the footer for
+  the reasoning, and the footer said "is re-keyed … to "osteogenic cells""
+  or "is keyed **B**".
+- **The independent reader's 18 findings on 13 of those pages** (9 notes or
+  clauses that still told the key, 4 that told a neighbouring item's key, 4
+  untrue, 1 incomplete): 17 applied as written and one more strictly
+  (22.4's note no longer says that the replaced option was the source's
+  key); on Biology 27.1 one more clause was reworded, which described the
+  source's option by what a text item of the page asks. Two of the 18 were
+  in text older than this run, and two were old footer clauses that the new
+  notes turned into tells.
+- **Three source misspellings corrected** on Microbiology 8.2 (the
+  glossary's doubled letter in the glycolysis pathway's name, and a hyphen a
+  caption drops) and 8.4 (a species name), each with a footer clause and an
+  erratum: the blind solver noted them on the pages beside its item.
+- **Anatomy and Physiology 25.5**, a true-or-false item: the note said that
+  the source keys the second option, which gives the page's key. It names
+  neither option now. The page fixer and the independent reader had both
+  called this unavoidable under two options; it is not, and the rule and a
+  lint now say so.
+- **Three footers of finished books that gave an answer**, found when the
+  new footer check was run over every multiple choice of every book
+  (6,211): Anatomy and Physiology 1.7 (a self-check's key, which is also a
+  choice's), Calculus Volume 1, Section 4.5 ("keyed “False,”" of an item the
+  page asks yes or no), and, by the gate agent's hand, Precalculus 7.2
+  (both keys in a parenthesis). Each lost the words that told.
+
+### What the page work taught, and where it went
+
+- **The note and the footer are read as one text.** A note that names the
+  source's option by position made two old footer clauses print a text
+  item's key ("the stage the fourth item under the second heading asks
+  for"). A reason that names a topic struck a second option, or answered the
+  item above. A source key that is incomplete, not wrong, was said to be
+  "not supported". A replaced key was named by its position. Each is now a
+  rule of `docs/subjects/life-sciences.md`, "Exercises", "Multiple choice.",
+  with a sentence in `docs/re-review/brief-footer-keys.md` and in the
+  reader's brief, and with a fifth for an item of two options (25.5);
+  three checks hold what a tool can read of it ("The gates", below).
+- **The grader under `decimal`**: a decimal number in front of a whole vector
+  is `correct` (`0.5(-14i+4j)` for ⟨−7, 2⟩), a whole number in front is
+  `form`, and a negated bracket, `-(7i-2j)`, is `form`, though it is
+  `correct` under `sig-figs` and with no form. `physics.md` states all three
+  as they are.
+- **A re-wrapped paragraph can break a command**: a `grep` whose quoted
+  argument was split across two lines counts wrong without an error. A
+  documentation test now refuses a command in a code span that breaks its
+  line inside a quoted argument; it was red on one live command of the
+  Chemistry recipe before that was mended.
+
+### The gates
+
+Round 3 (five items), round 4 (five items and one measurement), both by the
+gate agent; a fifth round of two changes by the parent; and a sixth, one
+change to the replay gate, at the close-out. Each check has a test, and each
+was seen to fail in a scratch copy of `tools/`, never in the tree: 16
+sabotages in round 3, 25 in round 4, 5 in round 5, 4 in round 6.
+
+| What is held | Where | On for | On the tree |
+|---|---|---|---|
+| A vector of plain numbers carries a form (`vectorFormHits`) | `tools/lint/physics-forms.mjs` | Physics | 6 hits on `main`, 0 on the branch |
+| The example pair of a charge closing is "1+ or 1−" unless the page keys 1 or −1 (`chargeClosing`) | `tools/lint/lints-leaks.mjs` | an item that declares `charge` | 3 items, 0 hits |
+| `stem-prints-sibling-key`, an option read as a whole chemical token | `tools/lint/chemistry-ch20.mjs` | Chemistry, Physics | 15.1's parts (b) and (e), both ruled; 0 hits |
+| An ion's electron count printed after its name is read | `tools/verify/verify-source-keys.mjs` | the Knowledge Check source gate and the section pages' key gate | 110 worked-example items confirmed, as before |
+| The infinity legend stands only where a key is infinite | `tools/lint/lints.mjs` | mathematics | 12 sets, 0 hits |
+| A corrected key has its Source note and its decisions entry; a one-word typo is flagged and proved | `tools/verify/corrected-key-notes.mjs`, in `verify:source-keys` | life sciences | 41 = 36 + 5; before, 23 with no note and 25 with no entry |
+| A note under a multiple choice does not name the place of the item's own key | `tools/lint/choice-note.mjs` | every book | 109 notes, 47 name a place, 0 hits; 1 before (9.1) |
+| Under an item of two options, a note that speaks of a key names no place | `tools/lint/choice-note.mjs` | every book | 21 notes under such items, 0 hits; 1 before (25.5) |
+| A footer clause does not state a multiple choice's key as its key | `tools/lint/footer-choice-key.mjs` | every book | 6,211 items, 0 hits; before, 15 clauses under corrected items and 2 elsewhere |
+| A command in a code span does not break its line inside a quoted argument | `tools/build/documentation.test.mjs` | every operative document | 0; 1 before (Chemistry's recipe) |
+| A number a stem prints with thousands separators is replayed whole (`GROUPED_NUMBER`) | `tools/verify/verify-replay.mjs` | every book | 360 more spans read, none accepted |
+
+**The footer check is on for every book, which is wider than the gate agent
+advised.** It was written for the corrected items of the life-sciences
+books, where the fifteen clauses were. Run over every multiple choice of
+every book it found two more footers that gave an answer and nothing else,
+and the agent found a third by hand; its advice was to reword the three and
+leave the lint narrow ("2 hits in 6,211 items do not call for a wider
+rule"). The rule is the core's for every book, the reading costs nothing at
+no hits, and it found what three readers of those pages had not, so the
+three footers were reworded and the lint was turned on for every book. To
+narrow it again, `footerChoiceKey` reads `{ noted: false }`: without that
+argument it reads only the items with a Source note under them.
+
+What no check reads, as measured: a key given in other words (three of the
+18 reworded clauses; the Precalculus parenthesis); which of two items a bare
+letter in a footer belongs to; a misspelling that is itself another term,
+under `typo: true` ("ileum" for "ilium"); and a Solution that prints two
+counts of one particle before one name, a wording no module of Chemistry 2e
+(149 modules, 2,037 examples and exercises) or University Physics Volume 1
+(124 modules, 2,218) has.
+
+### The replay floor, found at the close-out
+
+`npm run ci` was run at this close-out, and `verify:replay` stopped: 18,569
+spans replayed against a floor of 18,595. The first night's commit
+(`52965004`) changed five pages and ran `npm test`, which does not replay;
+`AGENTS.md`, "Commits", asks for `npm run ci` where a change reaches the
+build, and a page does. That was the parent's miss, and it is closed here.
+Traced as `docs/re-review/README.md`, step 6, prescribes (each changed page
+replayed on `main`'s tree and on the branch's), the 26 spans are on seven
+pages, and `main` stands exactly on its floor:
+
+- **8 on Precalculus 4.1 (5), 4.6 (1) and 11.4 (2)**, from the first night.
+  A dollar amount in a stem's prose was written `\$100{,}000`, where the
+  braces print, and the replay read it as two numbers, 100 and 000. Written
+  `\$100,000` it is read as one.
+- **18 on Physics 1's Section 2.3 (9), 2.4 (2), 6.1 (2) and the Chapter 9
+  Review (5)**: the six vector fill-ins that took `answerForm="decimal"`. A
+  printed span the form refuses is counted as refused by a form, not as
+  replayed, which is what the form is for.
+
+No item became passable by retyping. But the trace showed what the gate had
+been reading: of `\$100,000` only the leading group, 100, so an item keyed
+100000 whose stem printed the number would have passed. Measured in a
+scratch copy of `tools/` over every page, 360 more spans are read when such
+a number is taken whole: 281 are replayed, 79 are refused by a form, and
+none is accepted as its own item's answer. The gate now reads a number with
+thousands separators whole and without its commas, besides what it read
+before, so nothing it read is lost. `npm run baseline:update` moved
+`--min-replayed` from 18,595 to 18,850; no decrease had to be allowed.
+
+### The errata log, which Git does not carry
+
+`docs/openstax-errata.md` is ignored by Git, so the branch cannot carry a
+change to it. The copy in the branch's worktree
+(`/Users/derek/athenaeum-corpus-review/docs/openstax-errata.md`) differs
+from the copy in the main tree in two things, and **the main tree's copy
+takes both at the merge**. Copy the file across if the main tree's copy has
+not changed since (7,395,567 bytes, last written December 29, 2026, 00:12);
+otherwise make the two edits by hand.
+
+1. The opening sentence (question 18 of the entry above) ends: "…block per
+   authoring pass, the newest directly above the plain `## Confirmed`; the
+   dismissed suspicions sit in the `## Reviewed and *not* errata` sections."
+2. Directly above the plain `## Confirmed`, the block below: four errata
+   (6904 to 6907) and one section of reviewed suspicions.
+
+````markdown
+## Confirmed — Microbiology, Chapter 8, and Biology 2e, Section 17.3 (December 29, 2026)
+
+Found by the blind solver of the December 29, 2026 review of the documents, in its notes on the pages beside its own two Knowledge Check items. The pinned CNXML is `openstax/osbooks-microbiology` at `63385025` and `openstax/osbooks-biology-bundle` at `63f8b6f8`; “Current text” below is quoted from it, and each was read in the raw CNXML.
+
+### 6904. m58950 (Microbiology, Glossary) — glycolysis: “the Embden-Meyerhoff-Parnas pathway”
+
+- **Current text.** “glycolysis first step in the breakdown of glucose, the most common example of which is the Embden-Meyerhoff-Parnas pathway, producing two pyruvates, two NADH molecules, and two (net yield) ATP per starting glucose molecule”.
+- **Why it is wrong.** The second name is Meyerhof, with one f, as Section 8.2 (m58820) prints it throughout its text (“Embden-Meyerhof-Parnas (EMP) pathway”).
+- **Suggested correction.** “the Embden-Meyerhof-Parnas pathway”.
+- **Local handling.** Section 8.2’s Key terms entry prints the name as the module’s text spells it; a footer clause. No inline note and no decisions entry (a one-word typo). Found by the blind solver of the December 29, 2026 review of the documents, in its notes on the pages beside its own items; confirmed against the raw CNXML.
+- **OpenStax check.** Not yet checked against the live edition or the public errata list.
+
+### 6905. m58820 (§8.2 Catabolism of Carbohydrates) — a figure’s caption: “Embden Meyerhof-Parnas glycolysis” (figure `OSC_Microbio_08_02_SubPhos`)
+
+- **Current text.** “One of the two enzymatic reactions in the energy payoff phase of Embden Meyerhof-Parnas glycolysis that produce ATP in this way is shown here.”
+- **Why it is wrong.** The hyphen after “Embden” is missing; the module prints it the five other times it names the pathway (“Embden-Meyerhof-Parnas” twice, “Embden-Meyerhof” three times).
+- **Suggested correction.** “Embden-Meyerhof-Parnas glycolysis”.
+- **Local handling.** The caption prints the hyphen; a footer clause. No inline note and no decisions entry (a one-word typo). Found by the blind solver of the December 29, 2026 review of the documents, in its notes on the pages beside its own items; confirmed against the raw CNXML.
+- **OpenStax check.** Not yet checked against the live edition or the public errata list.
+
+### 6906. m58822 (§8.4 Fermentation) — “*S. thermophiles*” for a yogurt bacterium (paragraph `fs-id1167657963130`)
+
+- **Current text.** “such is the case for *Lactobacillus delbrueckii* and *S. thermophiles* used in yogurt production.”
+- **Why it is wrong.** The species is *Streptococcus thermophilus*; “thermophiles” is the common noun for heat-loving organisms, set here in italics as a species name.
+- **Suggested correction.** “*S. thermophilus*”.
+- **Local handling.** The page prints “*S. thermophilus*”; a footer clause. No inline note and no decisions entry (a one-word typo). Found by the blind solver of the December 29, 2026 review of the documents, in its notes on the pages beside its own items; confirmed against the raw CNXML.
+- **OpenStax check.** Not yet checked against the live edition or the public errata list.
+
+### 6907. m66513 (Biology 2e §17.3 Whole-Genome Sequencing) — “Under Web Blast,” click”: a closing quotation mark with no opening one (paragraph `fs-id2473912`)
+
+- **Current text.** “Under Web Blast,” click “Nucleotide Blast.””
+- **Why it is wrong.** The first quotation closes without having opened.
+- **Suggested correction.** “Under “Web Blast,” click “Nucleotide Blast.””
+- **Local handling.** Kept as printed; nothing shown. Found by the blind solver of the December 29, 2026 review of the documents, in its notes on the pages beside its own items; confirmed against the raw CNXML.
+- **OpenStax check.** Not yet checked against the live edition or the public errata list.
+
+## Reviewed and *not* errata (Microbiology chapter 8 and Biology 2e Section 17.3, December 29, 2026)
+
+- **m66513 (Biology 2e §17.3), “In pairwise-end sequencing, scientists analyze each fragment’s end for overlap.”** The blind solver asked whether the sentence had lost “both ends”. The page prints the source’s sentence word for word; it is loose (the method reads both ends of each fragment) but not false. Transcribed as printed (December 29, 2026).
+
+- **m58822 (§8.4), the Common Fermentation Pathways table, the propionic acid row: “*Cutibacterium, Bifidobacterium*” beside “Swiss cheese”.** The blind solver asked whether the organism belongs beside the cheese. It does not make it: the organism of Swiss-type cheese is *Propionibacterium freudenreichii*, which LPSN lists under that name as the correct one, and *Cutibacterium* (Scholz and Kilian, *Int. J. Syst. Evol. Microbiol.* 66, 4422 [2016]) holds the cutaneous species taken out of *Propionibacterium*; no module of the book prints “Propionibacterium”. But the table does not pair its two columns: its mixed acid row sets “*Escherichia, Shigella*” beside “Vinegar, cosmetics, pharmaceuticals”. The row says of *Cutibacterium* only that it carries out the pathway, and of Swiss cheese only that it is a product of the pathway, so it is loose but defensible on the module's own terms. Transcribed as printed (December 29, 2026).
+````
+
+The two errata of the first night (6902 and 6903, Precalculus 4.6) are in
+both copies.
+
+### `CLAUDE.md`
+
+Three rows of `CLAUDE.md`'s table and two of its sentences changed on the
+branch, each because a decision names the edit: the two Chemistry rows now
+say that the book is finished,
+that an edit follows `docs/re-review/README.md`, and that the kit is the
+model for the next physical-sciences book (C3-6); the Physics Knowledge
+Check row and the sentence on cumulative assessments send a Physics run to
+`physics.md`, "Knowledge Checks" (P4-7); and the sentence on which chapter
+closes a block names Physics 1 and Calculus apart. The Calculus and Anatomy
+and Physiology rows still read as open work: see "For Derek".
+
+### Measures
+
+- **Agents**: six fixers, eight second readers, three page fixers, one
+  second checker, one independent reader, two blind solvers, and the gate
+  agent twice; all Author-kind on Opus but the two solvers, on Fable.
+- **Documents**: the 56 operative documents this phase changed came to 310,190 words before it and 308,170 after (−0.7%), two deleted prompts included; 20 are shorter and 35 longer.
+- **Pages**: 48 pages changed (Anatomy and Physiology 10, Biology 24,
+  Microbiology 5, Calculus Volume 1 one, Precalculus one, Chemistry 3,
+  Physics 1 four). Eleven items changed: eight in their form or tolerance
+  only, two replaced, and one in its stem; no key of an item that stayed was
+  changed. `verify-section` passes on all 48.
+- **The answer ledger**: 8 records carried as form changes, 3 items on the
+  resolve list, all 3 blind-solved and agreeing; 11 stranded records
+  pruned; "26693 unique exercises, every one carries a verification record
+  (26693 independently re-derived, 0 unverifiable from the exercise text
+  alone)".
+- **Decisions entries**: 2,458 to 2,483.
+- **Baselines**: `--min-replayed` 18,595 to 18,850 (26 spans fewer on seven
+  pages, 281 more from the reading of grouped numbers); no other baseline
+  moved.
+- **Errata**: 6904 to 6907, in the worktree's copy of the log.
+- **Tests**: every stage of `npm run ci`, on the system's Chrome. `npm test`:
+  17,797 unit tests (17,795 pass, 0 fail, 2 todo; 17,773 at the first
+  night's commit) and every gate after them green, among them 10,740 keyed
+  answers confirmed against the pinned CNXML, 7,160 of 7,160 source
+  exercises rendered, 110 worked-example items confirmed on 9 checks,
+  26,693 exercises in the ledger with none unverifiable, and the content
+  lint at 1,361 files with 0 errors. `verify:replay`: 18,850 spans replayed,
+  none accepted. `npm run build`: 1,364 pages. `npm run check:build`: 213 of
+  213 legacy routes, the internal links of 1,366 HTML files, Pagefind's
+  1,362 pages, 1,365 pages of SEO, and the build audit at 9,517 of 20,000
+  files and 905.1 MiB. The browser suites: 381 passed and 2 skipped (the
+  legacy-figure test, once in each colour scheme), in 26.1 minutes. The
+  build, its checks, and the browser suites ran before this entry was
+  appended, and nothing they read changed after; `npm test` was run again
+  on the tree with this entry in it.
+
+### For Derek
+
+Each item is new since the list above and carries its recommendation. None
+blocks Chapter 10.
+
+1. **`CLAUDE.md` was edited on the branch**, and it is Derek's file: three
+   rows of its table and two sentences, each because a decision names the
+   edit (C3-6, P4-7). The rows for Calculus and for Anatomy and Physiology
+   still send "author chapter N of …" to the book's recipe, though both
+   books are finished.
+   **Recommended:** give those two rows the Chemistry wording in the same
+   merge (the book is finished, an edit follows `docs/re-review/README.md`,
+   the kit is the model for the next book of its shelf). Not applied: no
+   decision named them.
+2. **The footer check is on for every book**, wider than the gate agent
+   advised ("The gates", above), and three footers of finished books were
+   reworded for it (Anatomy and Physiology 1.7, Calculus Volume 1, 4.5,
+   Precalculus 7.2). **Recommended:** keep it; to narrow it, one argument.
+3. **A figure checker's geometry changes in a re-review: every one, or a
+   sample?** `docs/re-review/README.md`, step 3, has the parent open "every
+   key, claim, and figure change a fixer reports" and "spot-check some" of a
+   figure checker's geometry changes. Both rules are old and stood in two
+   files until this review set them side by side; the second reader called
+   them a contradiction, and they are now scoped apart with neither bar
+   moved. **Recommended:** every one, as for a fixer's key change. Not
+   applied: it raises a bar no decision named.
+4. **The grader under `decimal`** answers `form` to a negated bracket,
+   `-(7i-2j)`, which is `correct` with no form and under `sig-figs`; and
+   `correct` to a decimal number times the whole vector, `0.5(-14i+4j)`,
+   though `2(-3.5i+1j)` is `form`. `physics.md` states both.
+   **Recommended:** leave the grader.
+5. **Chemistry 15.1's part (e) is ruled as part (b) was** (the ion is given
+   as one of two to be separated, the source's datum), once the lint was
+   mended and fired on it. Part (f) prints part (d)'s key, OH⁻, in the same
+   way, and the lint does not read a key under four characters, as
+   `chemistry.md` says. The ions are the source's data, so no part can be
+   restated without them; the other way is to ask the six parts in another
+   order, or to drop one. **Recommended:** leave all six as the source has
+   them.
+6. **The errata log** is ignored by Git. The worktree's copy holds this
+   phase's changes ("The errata log, which Git does not carry", above); the
+   main tree's copy takes them at the merge. The "Local handling" lines of
+   the 23 errata whose keys got a note and an entry today still name only
+   the footer and the deviations list. **Recommended:** leave them: they are
+   true, and the decisions file is the record.
+7. **Microbiology 8.4's table sets "*Cutibacterium*" beside "Swiss cheese"**,
+   and the cheese's organism is *Propionibacterium freudenreichii* (LPSN).
+   By the claim rule the row is loose and defensible on the module's own
+   terms, since the table does not pair those two columns, so the page is as
+   printed and the suspicion is listed as reviewed with its evidence.
+   **Recommended:** leave the page; send it to OpenStax with the next batch
+   if you want it looked at.
+8. **`data/corpus-words.json` is recorded for every document**, the Calculus
+   reader's load with it (question 22): this review read every operative
+   document whole, so the next reading for drift at a block's end starts
+   from this commit.
+9. **The first night's commit left `verify:replay` 8 spans under its
+   floor**, because it changed five pages and was closed with `npm test`
+   and not `npm run ci` ("The replay floor, found at the close-out", above).
+   This commit is closed with every stage of `npm run ci`, and the floor is
+   exact again. **Recommended:** nothing more; the rule is in `AGENTS.md`
+   and was not followed.
+
+### What each decision changed: the fixer's ledger
+
+#### AK — ledger
+
+`RR` = `docs/re-review/README.md`.
+
+| decision | where (file:line after the edit) | what changed, in 25 words | the check you ran, and what it printed |
+|---|---|---|---|
+| K1-16, A | `AGENTS.md:449` | The "runs on Fable" sentence replaced by A's two sentences; the paragraph's next lines refilled, no other word changed. | `grep` found the sentence once; the documentation tests pass, 68 of 68 |
+| K1-18 | none | Recorded only: core §5 moves to `AGENTS.md` when a kit that sends its author to §5 is next used. | `grep '§5'`: `docs/briefs/anatomy-physiology/author.md:59` still sends its author there |
+| K2-1, A | `RR:84` | Section "One page or one defect" inserted before the loop, as written; the loop it cites is named by its new heading (K2-3). | Steps 0 to 7 it cites each hold what it says |
+| K2-2 | none | Recorded only: `brief-physical-sciences.md` is written when the next pass over several Chemistry or Physics pages is asked for. | `ls docs/re-review`: no such file; both fixer rows still name a task brief |
+| K2-3, A | `RR:10`, `RR:105`; `docs/archive/re-review.md:462` | Budget table moved to the archive; loop heading reworded; "too big for the budget" is "too big for one session". | Script: the archive opens with its old text and holds the table word for word |
+| K2-4, A | `docs/re-review/brief-footer-keys.md:3`; `brief-footer-keys-reader.md:12`; `RR:72`; archive `:475` | New opening; item 1 and the closing paragraph moved under "How to reword"; the rest archived; the reader's three rules written out. | `footer-text-key-report.mjs content`: "0 place(s) on 0 page(s)". Script: moved, kept, and archived text match the original; only item 1's "1." and indent went |
+| K2-5, A | `docs/re-review/brief-math.md:233` | "new forms" is now "a figure-spec feature added to the engine during the run"; the re-read clause added. | `grep`: the old clause stood once |
+| K2-6, A | `docs/re-review/brief-knowledge-check-math.md:69` | The missing-footer procedure cut; the first sentence of the bullet stays. | The question's `find … grep -L '<small>'` printed nothing; the lint message is at `tools/lint/lints.mjs:4562` |
+| K2-7, A | `RR:108` (step 0), `:164`, `:170` (step 2), `:191` (step 3); three briefs | Extraction text, figure duties, and Knowledge Check duties moved to `RR`; three "Parent duties" sections and the `RR` sentence pointing at them cut. | Script: the extraction text and figure duties 2 and 3 match word for word, but for `SP/extract.log`, now `$SP/extract.log` as `RR` writes it |
+| K2-8 | none | Recorded only: the table of pinned books is made at the next book's pinning. | not run; nothing edited |
+| Leftover (task item 7) | `RR:108`, `RR:158` | A relaunched agent gets its predecessor's report and what it needs from the notes, copied into its prompt; the notes' path is now `$SP/parent-only/`. | Compared with `docs/briefs/anatomy-physiology/run.md` §0. "errata drafter" there is "errata compiler-verifier" here, `RR`'s name for that agent |
+
+##### K2-7: how the two sets of Knowledge Check duties were merged
+
+Stated once, in the life-sciences wording: the split, the relayed leak, and
+the second checker. Math's own numbers stand in a parenthesis ("split each
+check, one fixer per one or two chapters, about 25–35 items"). "over the
+whole set" and "It looks for accept gaps …" stood in the life-sciences brief
+only and now read for math too. The two blind-solver sentences differ, so
+both stand, each with its subject named.
+
+##### For the parent to look at
+
+`RR` step 3 says "Open every key, claim, and figure change" and now also,
+as K2-7 asked, "Spot-check the checkers' geometry changes". Both rules
+existed before, in two files. Side by side, the second reads as the weaker
+one. Suggested: "Read the checkers' geometry changes image-first …". Not
+applied: it changes a rule no decision named.
+
+##### Edits no decision named
+
+| edit | where | why |
+|---|---|---|
+| "as its header says" is now "step 0" in the Math fixer row | `RR:62` | the header lost the procedure (K2-7) |
+| "Every brief forbids" is now "Every brief but `brief-footer-keys.md`, which is rules only, forbids" | `RR:80` | that brief lost its hard rules and report (K2-4) |
+| A heading and a source line above the archived footer-brief text | `docs/archive/re-review.md:475` | the cut parts have no heading of their own there |
+
+### Text moved from the operative documents
+
+#### AK — text cut, verbatim
+
+The text cut under `K2-derek.md` 3 (the budget table) and 4 (the footer-rewording loop) is in `docs/archive/re-review.md`, at its end, as those edits say.
+
+##### From `AGENTS.md`, under "Which model runs which agent"
+
+The parent (orchestrator) session runs on Fable.
+
+##### From `docs/re-review/brief-math.md`, under "Per page, step 4"
+
+apply new forms only
+   after your page's checker has finished, and if you are resumed after
+   it, the parent tells you which spec lines it touched.
+
+##### From `docs/re-review/brief-knowledge-check-math.md`, under "Footer"
+
+A check page without a
+  `<small>` provenance footer at all (both Precalculus checks, October 12,
+  2026) gets one at close, written by the parent: every fixer ends its
+  report with a `## Footer facts` list (each conversion, substitution,
+  split or merge, corrected key, or graph-read key, one line with the source
+  exercise id), a Sonnet agent drafts the two footers from those lists in
+  the style of the other books' checks, and the parent edits and appends
+  them after the second checker and the figure checker have finished (the
+  footer must stay the page's last block).
+
+##### From `docs/re-review/brief-knowledge-check-math.md`, under "(section cut; its rules are in README.md step 2)"
+
+##### Parent duties on a math knowledge-check row
+
+- Split each check by `## Chapter` blocks, one fixer per one or two
+  chapters (about 25–35 items). Cross-chapter leaks are relayed by the
+  parent (SendMessage) to the fixer that owns them.
+- Replacement items get one fresh Opus **second checker** before the blind
+  solve.
+- The blind solver reads masked check pages; a check item needs no prose.
+
+##### From `docs/re-review/brief-knowledge-check.md`, under "(section cut; its rules are in README.md step 2)"
+
+##### Parent duties on a knowledge-check row
+
+- Split a large check by `## Chapter` blocks, one fixer per block. A leak
+  whose fix lies in another fixer's chapters is relayed by the parent
+  (SendMessage) to the fixer that owns them.
+- Replacement items get one fresh Opus **second checker** over the whole
+  set (the fixers' reports list them) before the blind solve. It looks for
+  accept gaps and for a stem that prints a neighbour's key ("uniporters,
+  symporters, and antiporters" in the stem above an MC keyed "antiporter").
+- The blind solver reads a check item's source from its section page (the
+  masked check carries no prose), never the live check page.
+
+##### From `docs/re-review/brief-figure-check-math.md`, under "(section cut; its rules are in README.md steps 2 and 3)"
+
+##### Parent duties
+
+- Group pages by figure count, about 15–25 figures a checker (a page with
+  22 figures is one checker); launch each group when its pages' fixers
+  have reported.
+- Spot-check the checkers' geometry changes image-first (the s–t points
+  moved from 55 to 54; the step graph; a refit cubic) before accepting
+  them, as for a fixer's key change.
+- Apply the "needs parent" prose: footer `Changes:` clauses for a figure
+  now drawn from the text, erratum amendments, a stale sampling sentence.
+- A fixer resumed after its checker is told which spec lines the checker
+  touched, so its Edit does not restore the old spec.
+
+##### From `docs/re-review/brief-footer-keys-reader.md`, under "Hard rules"
+
+The same three as the rewording brief: edit only the text after `Changes:`
+in the last `<small>` of a page; no git command and no sub-agent; no
+`npm test`, `ledger:*`, or `baseline:update`.
+
+##### From `docs/re-review/README.md`, under "The briefs"
+
+| Footer rewording (a footer that prints a text item's answer) | `brief-footer-keys.md`, with `tools/lint/footer-text-key-report.mjs` for each item's place |
+
+##### From `docs/re-review/README.md`, under "The briefs"
+
+ The figure
+checker's brief and both knowledge-check briefs end in "Parent duties",
+which the parent reads before it launches their agents.
+
+##### From `docs/re-review/README.md`, under "The loop, step 0"
+
+as the brief's header says (in
+   parallel, NUL-separated, paths quoted; gate the fixers on the log).
+
+##### From `docs/re-review/README.md`, under "The loop, step 2, "After a session limit (429)""
+
+relaunch with "a prior run died; treat
+     the page as it stands", pointing at PARENT-NOTES and the appended
+     reports.

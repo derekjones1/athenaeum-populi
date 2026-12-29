@@ -46,9 +46,9 @@ authors and checkers never read; this section is Part C.
   Routes are page-level: `mediafigure` emits no `id`, so a cross-page
   figure reference links the page.
 - **Interactive Link Questions, per item** (rule 1): item id → "graded
-  `selfcheck`: fixing sentence: '…'" or "prompt only (answer is in the
-  linked media)". Part B quotes the ONE candidate sentence or "no single
-  sentence"; Part C decides.
+  `selfcheck`: fixed by: '…'" or "prompt only (answer is in the
+  linked media)". Part B quotes the ONE candidate sentence, caption, or
+  table, or "none"; Part C decides.
 - Feature-box closing questions: per box, "prompt" or "selfcheck, fixed by:
   '…'".
 - Comparison tables: bins for each `sortbins`; a table with image cells or

@@ -102,6 +102,8 @@ twice
 four times
 {{< /multiplechoice >}}
 
+*Source note:* The source keys the second option for the question above, which this section's own text on the chromosome counts of human body cells and gametes contradicts; the page keys a different option, and the footer gives the reasoning. The options and their order are as printed.
+
 {{< selfcheck question="Compare and contrast a human somatic cell to a human gamete." hint="Reread the second paragraph of Genomic DNA and the section summary." >}}
 Human somatic cells have 46 chromosomes: 22 pairs and 2 sex chromosomes that may or may not form a pair. This is the 2*n* or diploid condition. Human gametes have 23 chromosomes, one each of 23 unique chromosomes, one of which is a sex chromosome. This is the *n* or haploid condition.
 ===CHECKS===

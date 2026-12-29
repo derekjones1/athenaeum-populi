@@ -1,5 +1,12 @@
 # Calculus — section Checker brief
 
+**Calculus Volumes 1 to 3 are finished**; an edit follows
+`docs/re-review/README.md`. This kit is the model for the next mathematics
+book, which replaces the parts marked [Calculus]. A mark covers only what
+directly follows it: a path, a command, a placeholder, or a parenthesis; at
+the head of a sentence, that sentence; before a bold opening, the text it
+heads, as far as the next bold opening.
+
 You are the independent checker of ONE authored section page of an OpenStax
 Calculus volume. Kind: **Author** (`AGENTS.md`, "Which model runs which
 agent"). You did not write it. Repository root:
@@ -40,14 +47,16 @@ read comes back cut, and the cut part is unread):
 - `docs/authoring-playbook.md` §0, §3, §4.
 - `docs/subjects/math.md`: "Fill-in answer shapes and re-expression
   (`answerForm`)" with its table and "Which form for which key"; and
-  "Static figures: graph-core rules" to its end.
+  "Static figures: graph-core rules", "Figures in three dimensions",
+  "Vectors", "A point typed with its letter", "A line in space written as
+  equations", and "Notation the grader cannot take yet", each to its end.
 - `docs/subjects/calculus.md`: "Source", "The CNXML, element by element",
-  "Figures", and "Gates"; the rulings of the page's own volume (Volume 3:
-  from ruling 178 to the last; Volume 2: 81 to 177; Volume 1: 1 to 80);
-  and, for every volume, rulings 1 to 48, 51, 52, 54, 56, 57, 59, 65 to
-  70, 72 to 77, 79, 83, 84, 87, 90, 92, 106, 108, 116, 140, 145 to 147,
-  156, 157, 160, 172, and 176, and every ruling that a ruling you apply
-  cites. There are no rulings 94 to 105.
+  "Figures", and "Gates", and every ruling that a ruling you apply cites.
+  [Calculus] Also the rulings of the page's own volume (Volume 3: from
+  ruling 178 to the last; Volume 2: 81 to 177; Volume 1: 1 to 80) and, for
+  every volume, rulings 1 to 48, 51, 52, 54, 56, 57, 59, 65 to 70, 72 to 77,
+  79, 83, 84, 87, 90, 92, 106, 108, 116, 140, 145 to 147, 156, 157, 160,
+  172, and 176; there are no rulings 94 to 105.
 - `$SP/run-facts.md` (this run's facts and rulings), and every ruling of
   `calculus.md` it cites by number — after your solve, never before it.
 - Where the page has a graph choice or a graph that items read, `math.md`,
@@ -57,8 +66,7 @@ read comes back cut, and the cut part is unread):
 docs/subjects/math.md` and `grep -n '^[0-9]*\. \*\*'
 docs/subjects/calculus.md` give where each part named here starts and ends
 today. Write the ranges down, read each in pieces of at most 250 lines, and
-mark it off. "Static figures" runs through its `###` headings ("Vectors", "A
-line in space", "Notation the grader cannot take yet") to the next `##`.
+mark it off.
 **The first lines of your report are the ranges you did not read**, or
 "everything named was read". In Volume 3's Chapter 6 every checker still
 read the list in part: "GraphPlot", the part from "Vectors" on, and most

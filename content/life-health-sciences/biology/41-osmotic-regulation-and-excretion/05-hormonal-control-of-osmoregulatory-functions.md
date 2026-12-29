@@ -137,6 +137,8 @@ the nephrons
 all of the above
 {{< /multiplechoice >}}
 
+*Source note:* The source keys the first option for the question above; the page keys a different option, which this section's own table and text on that hormone bear out, and the footer gives the reasoning. The options and their order are as printed.
+
 {{< multiplechoice
   question="Patients with Addison's disease ________."
   answer="lose salts and water"

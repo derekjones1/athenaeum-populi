@@ -262,6 +262,8 @@ Viral replication does not affect host cell function.
 Newly released virions can infect adjacent cells.
 {{< /multiplechoice >}}
 
+*Source note:* The source keys the fourth option for the question above, a statement this section's own text on the release of new virions bears out; the page keys a different option and replaces the first, and the footer gives the reasoning. The other options and the order are as printed.
+
 {{< multiplechoice
   question="A bacteriophage can infect ________."
   answer="bacteria"

@@ -183,6 +183,8 @@ hair receptors; hairy
 Krause end bulbs; hairy
 {{< /multiplechoice >}}
 
+*Source note:* The source keys the second option for the question above, which this section's own text on where that receptor is found contradicts; the page keys a different option, and the footer gives the reasoning. The options and their order are as printed.
+
 {{< selfcheck question="What can be inferred about the relative sizes of the areas of cortex that process signals from skin not densely innervated with sensory receptors and skin that is densely innervated with sensory receptors?" hint="See the Density of Mechanoreceptors subsection." >}}
 The cortical areas serving skin that is densely innervated likely are larger than those serving skin that is less densely innervated.
 ===CHECKS===

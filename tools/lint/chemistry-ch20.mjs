@@ -13,14 +13,13 @@
  * `hedgedDrawingWithoutSample`).
  */
 import { readPlain } from '../lib/rubric-run.mjs';
+import { cePrinted } from '../lib/keyed-units.mjs';
 import { shapeOf } from '../lib/shape-names.mjs';
 import { blankPreservingOffsets, shortcodes } from '../lib/content.mjs';
 import { normalizeText } from '../../assets/js/lib/text/check-text.mjs';
+import { chemCanon } from '../../assets/js/lib/text/check-chem.mjs';
 import { isParticleKey } from '../../assets/js/lib/text/check-nuclear.mjs';
-import {
-  CELL_CLOSING, CELL_CLOSING_LONG, CHARGE_CLOSING, CONFIGURATION_CLOSING, HYBRID_CLOSING, ORDERING_CLOSING, QUANTUM_CLOSING,
-  directlyAboveLeak, numericKey,
-} from './lints-leaks.mjs';
+import { directlyAboveLeak, numericKey, withoutFormClosing } from './lints-leaks.mjs';
 
 /* ---------------------------------------------------------------------------
  * 1. A rubric checkpoint that lowercases a chemical symbol. A `===CHECKS===`
@@ -100,23 +99,12 @@ export function rubricLowercasedSymbol(text, items) {
  * printed 17, "… the isomer of C₈H₁₈ used as the standard of 100 for the
  * gasoline octane rating …" in both parts).
  */
-const FORM_CLOSINGS = () => [CELL_CLOSING_LONG, CELL_CLOSING, CHARGE_CLOSING, CONFIGURATION_CLOSING, HYBRID_CLOSING, ORDERING_CLOSING, QUANTUM_CLOSING];
 const squeezed = (text) => String(text ?? '').split(/\s+/).filter(Boolean).join(' ');
 const leadInOf = (question) => {
   const text = String(question ?? '');
   const colon = text.indexOf(':');
   const lead = colon === -1 ? '' : squeezed(text.slice(0, colon));
   return lead.split(' ').length >= 4 ? lead : '';
-};
-const withoutFormClosing = (text) => {
-  let rest = text;
-  for (let found = true; found;) {
-    found = false;
-    for (const closing of FORM_CLOSINGS()) {
-      if (rest.endsWith(` ${closing}`)) { rest = rest.slice(0, -closing.length - 1); found = true; }
-    }
-  }
-  return rest;
 };
 const sharedStemOf = (question) => {
   const text = withoutFormClosing(squeezed(question));
@@ -182,8 +170,35 @@ export function exerciseFamilies(text, items) {
  * stem, hint, and options against the key BELOW; this reads the other way.
  * A key the sibling's own stem already prints is no tell. Read with the leak
  * lint's own normalisation (`directlyAboveLeak`, the grader's spellings).
+ *
+ * Two items are exempt, each by its page, the earlier part's key, and the words
+ * of its own stem (Derek, December 29, 2026): parts (b) and (e) of 15.1's
+ * reagent exercise, whose mixtures "SO₄²⁻ and Cl⁻" and "Ba²⁺ and Mg²⁺" are the
+ * source's datum. The ion is one of two to be separated, and the stem does not
+ * say it is the reagent of part (a), or of part (b).
  */
-export function stemPrintsSiblingKey(text, items) {
+export const SIBLING_KEY_RULED = Object.freeze([
+  { page: 'physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md', key: 'SO₄²⁻', stem: 'SO₄²⁻ and Cl⁻. Which of these ions might be used to separate them?' },
+  { page: 'physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md', key: 'Ba²⁺', stem: 'Ba²⁺ and Mg²⁺. Which of these ions might be used to separate them?' },
+]);
+/** A character of a chemical token. */
+const TOKEN = '[\\p{L}\\p{N}₀-₉⁰¹²³⁴-⁹⁺⁻]';
+/**
+ * Whether a stem prints `option`. A formula or an ion is a whole chemical
+ * token, its charge included: the leak lint's words drop a charge and a
+ * capital, so K⁺ was found in the K of $K_\text{sp}$ and 15.1's part (e) was
+ * passed as listing part (b)'s options (December 29, 2026). A K after a
+ * number is the kelvin. An option in words is read as the leak lint reads it.
+ */
+export function printsOption(question, option) {
+  if (/[A-Z]/.test(option) && !/\s/.test(option) && chemCanon(option, 'formula')) {
+    const token = option.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`(?<!${TOKEN}|\\\\)${option === 'K' ? '(?<!\\d\\s*)' : ''}${token}(?!${TOKEN}|[_^{])`, 'u').test(cePrinted(question ?? ''));
+  }
+  return Boolean(directlyAboveLeak({ kind: 'textin', params: { question } }, { kind: 'textin', params: { answer: option } }));
+}
+export function stemPrintsSiblingKey(text, items, filename = '') {
+  const ruled = SIBLING_KEY_RULED.filter(({ page }) => String(filename).replace(/\\/g, '/').endsWith(page));
   const hits = [];
   const seen = new Set();
   for (const family of exerciseFamilies(text, items)) {
@@ -198,6 +213,7 @@ export function stemPrintsSiblingKey(text, items) {
         // equation (21.2's missing species, keyed ⁴₂He, before two stems
         // whose equations print it).
         if (isParticleKey(key)) continue;
+        if (ruled.some((entry) => entry.key === key && squeezed(item.params.question).endsWith(` ${entry.stem}`))) continue;
         const keyed = sibling.kind === 'textin' ? sibling : { kind: 'textin', params: { answer: key } };
         if (directlyAboveLeak({ kind: 'textin', params: { question: sibling.params.question } }, keyed)) continue;
         const leak = directlyAboveLeak({ kind: 'textin', params: { question: item.params.question } }, keyed);
@@ -207,7 +223,7 @@ export function stemPrintsSiblingKey(text, items) {
         // choice above offers.
         if (sibling.kind === 'multiplechoice') {
           const others = String(sibling.inner ?? '').split('\n').map((option) => option.trim()).filter((option) => option && option !== key);
-          if (others.some((option) => directlyAboveLeak({ kind: 'textin', params: { question: item.params.question } }, { kind: 'textin', params: { answer: option } }))) continue;
+          if (others.some((option) => printsOption(item.params.question, option))) continue;
         }
         const id = `${item.index} ${leak.member ?? key}`;
         if (seen.has(id)) continue;
@@ -365,10 +381,11 @@ export const CH20_LINTS = Object.freeze({
  *     of its first draft, were fixed by its author first). On.
  *   stem-prints-sibling-key — 1 hit, 15.1's reagent exercise ("What
  *     reagent might be used to separate the ions …"), whose part (b)
- *     mixture "SO₄²⁻ and Cl⁻" is the source's own and follows (a) keyed
- *     SO₄²⁻: a
- *     reorder or a ruling, the parent's to decide. Off until it is settled
- *     (20.1's printed 17(b), the case that asked for it, was fixed in round 1).
+ *     mixture "SO₄²⁻ and Cl⁻" follows (a) keyed SO₄²⁻. Ruled the source's own
+ *     datum on December 29, 2026 (`SIBLING_KEY_RULED`), and the lint is on.
+ *     Part (e), "Ba²⁺ and Mg²⁺" after (b) keyed Ba²⁺, was a second hit once
+ *     an option was read as a whole token (`printsOption`), and is ruled too.
+ *     (20.1's printed 17(b), the case that asked for it, was fixed in round 1.)
  * Measured December 11, 2026 on every Chemistry page:
  *   recall-hint-without-section — 6 hits, all in 8.3 Multiple Bonds (sp³
  *     and sp³d fields whose hints named no section); the hints of those
@@ -380,4 +397,4 @@ export const CH20_LINTS = Object.freeze({
  *     author's to fix); no finished page. On.
  * A lint goes on by adding its name to this list.
  */
-export const CH20_LINTS_ON = Object.freeze(['rubric-lowercased-symbol', 'recall-hint-without-section', 'ion-drawing-without-bracket-clause', 'ce-greek-before-plus']);
+export const CH20_LINTS_ON = Object.freeze(['rubric-lowercased-symbol', 'stem-prints-sibling-key', 'recall-hint-without-section', 'ion-drawing-without-bracket-clause', 'ce-greek-before-plus']);

@@ -346,6 +346,8 @@ Mosses die and return nitrogen to the soil.
 Mosses decompose rocks and release nitrogen.
 {{< /multiplechoice >}}
 
+*Source note:* The source keys the fourth option for the question above, a claim this section's own text on mosses never makes; the page keys a different option, and the footer gives the reasoning. The options and their order are as printed.
+
 {{< selfcheck question="Ferns are simultaneously involved in promoting rock weathering, while preventing soil erosion. Explain how a single plant can perform both these functions, and how these functions are beneficial to its ecosystem." hint="Reread the third paragraph of The Importance of Seedless Plants subsection." >}}
 A fern roots into the soil through its rhizome system. As the roots work through the top layer of earth, they might encounter rocks and slowly grow through them. This will break the rock down into smaller pieces (weathering), contributing to the ongoing process of the rock cycle. However, the roots will also now form a network that holds the earth in place, preventing erosion. Many other living plants and animals will benefit from the added habitat (ex. dunes on a shoreline).
 ===CHECKS===

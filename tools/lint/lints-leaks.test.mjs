@@ -988,6 +988,37 @@ test('Chemistry: a charge closes number first and declares `charge`, each only w
   assert.equal(rule(fillin(`${ASK} ${CHARGE_CLOSING}`, 'whole-number charge', '1')).length, 1, 'the example pair prints the key 1+');
 });
 
+test('Chemistry: a charge closing prints "1+ or 1−", and another pair only where the page keys one of the two (Derek, December 29, 2026)', async () => {
+  const { chargeClosing, withoutFormClosing } = await import('./lints-leaks.mjs');
+  const fillin = (question, answer, form = 'whole-number charge') => `{{< fillin\n  question="${question}"\n  answer="${answer}"\n  answerForm="${form}"\n  hint="Use the definition of charge."\n>}}\n`;
+  const close = (pair) => `Enter the charge with its number first and then its sign, as ${pair}.`;
+  const ASK = 'A chlorine atom gains one electron. What is the charge of the ion?';
+  const rule = (...items) => errorsOf(`Body.\n\n${items.join('\n')}`, CHEM).filter((e) => /a charge closes|charge closing|`charge` is declared|asks a charge sign first|example pair/.test(e));
+  // A page that keys 1−: the fixed pair prints it, another does not.
+  assert.match(rule(fillin(`${ASK} ${close('1+ or 1−')}`, '-1'))[0], /example pair \("as 1\+ or 1−\."\) prints 1−, a key/);
+  assert.deepEqual(rule(fillin(`${ASK} ${close('2+ or 2−')}`, '-1')), []);
+  assert.deepEqual(rule(fillin(`${ASK} ${close('3+ or 2−')}`, '-1')), [], 'two sizes');
+  // The other pair is held to the page's keys too, a second item's included.
+  assert.match(rule(fillin(`${ASK} ${close('2+ or 2−')}`, '2'))[0], /prints 2\+, a key/);
+  assert.equal(rule(fillin(`${ASK} ${close('2+ or 2−')}`, '-1'), fillin('How many protons does it hold? Enter the number of protons.', '2', 'whole-number')).length, 1, 'a count of the page');
+  // …and it is the fixed pair wherever the page keys neither of its numbers.
+  const FIXED = /example pair is "\d\+ or \d−", and no whole-number fill-in of this page keys 1\+ or 1−/;
+  assert.match(rule(fillin(`${ASK} ${close('2+ or 2−')}`, '-3')).join(), FIXED, 'another pair where 1+ or 1− is no key');
+  assert.equal(rule(fillin(`${ASK} ${close('1+ or 2−')}`, '-3')).filter((e) => FIXED.test(e)).length, 1, 'half of another pair');
+  assert.deepEqual(rule(fillin(`${ASK} ${close('1+ or 1−')}`, '-3')), []);
+  assert.deepEqual(rule(fillin(`${ASK} ${close('2+ or 2−')}`, '1')), [], 'a key of 1+ frees the pair too');
+  assert.deepEqual(rule(fillin(`${ASK} ${close('2+ or 2−')}`, '-3'), fillin(`${ASK} ${close('2+ or 2−')}`, '-1')), [], 'one page, one pair: the item keyed 1− frees its neighbor\'s');
+  // The words around the pair stay word for word, and the pair is one of each sign, number first.
+  for (const wrong of [close('+2 or −2'), close('2+ or 3+'), close('2− or 2+'), close('0+ or 1−'), close('2+'), 'Enter the charge, as 2+ or 2−.', `${close('2+ or 2−')} Show your work.`]) assert.equal(rule(fillin(`${ASK} ${wrong}`, '-1')).filter((e) => /a charge closes word for word/.test(e)).length, 1, wrong);
+  // The closing without its token is still asked for it, whatever its pair.
+  assert.equal(rule(fillin(`${ASK} ${close('2+ or 2−')}`, '-1', 'whole-number')).length, 1);
+  assert.equal(chargeClosing(`${ASK} ${close('2+ or 2−')}`), close('2+ or 2−'));
+  assert.equal(chargeClosing(ASK), null);
+  // The rules that tell one exercise's parts set the closing aside, whatever its pair.
+  for (const pair of ['1+ or 1−', '2+ or 2−']) assert.equal(withoutFormClosing(`${ASK} ${close(pair)}`), ASK, pair);
+  assert.equal(withoutFormClosing(`${ASK} Type any superscript as an ordinary number.`), ASK);
+});
+
 test('Chemistry 12.3: a rate law declares its form; declared, it needs no closing sentence and is linted as a key', async () => {
   const page = (item) => `Body text.\n\n${item}\n`;
   const item = (answer, form = '', accept = '') => `{{< textin\n  question="Nitrosyl chloride, NOCl, decomposes to NO and Cl₂: 2NOCl(g) ⟶ 2NO(g) + Cl₂(g). Determine the rate law, the rate constant, and the overall order for this reaction from the following data, shown in the table above."\n  answer="${answer}"${form ? `\n  answerForm="${form}"` : ''}${accept ? `\n  accept="${accept}"` : ''}\n  hint="Ask by what factor the rate changes when the concentration doubles."\n>}}`;

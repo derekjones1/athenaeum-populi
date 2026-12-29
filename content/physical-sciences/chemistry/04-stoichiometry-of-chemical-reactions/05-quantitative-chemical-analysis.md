@@ -259,7 +259,7 @@ and the empirical formula for polyethylene is CH₂.
 {{< fillin
   question="How many milliliters of a 0.1500-*M* solution of KOH will be required to titrate 40.00 mL of a 0.0656-*M* solution of H₃PO₄? $\ce{H3PO4(aq) + 2KOH(aq) -> K2HPO4(aq) + 2H2O(l)}$."
   answer="35.0"
-  answerForm="sig-figs:3 last-digit:1"
+  answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$35.0\ \text{mL}$"
   hint="Volume of acid to moles of acid to moles of base, with the mole ratio from the equation, then back to a volume of base with the definition of molarity."
 >}}

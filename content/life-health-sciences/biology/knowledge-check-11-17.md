@@ -708,8 +708,9 @@ if the egg is not fertilized, it remains a haploid egg and develops into a male
 ### 17.2 Mapping Genomes
 
 {{< textin
-  question="A gene or sequence on a chromosome with a known location that is associated with a specific trait is called a ________."
-  answer="genetic marker"
+  question="Cutting an individual's DNA with a particular set of restriction endonucleases gives rise to a unique pattern of bands, which scientists sometimes refer to as that individual's DNA ________."
+  answer="fingerprint"
+  accept="DNA fingerprint|finger print|DNA profile|profile"
 >}}
 
 {{< multiplechoice

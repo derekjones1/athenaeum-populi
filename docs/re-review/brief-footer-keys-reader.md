@@ -11,9 +11,18 @@ The parent's prompt gives you `SP`, `UNIT`, and your pages or directories.
 
 ## Hard rules
 
-The same three as the rewording brief: edit only the text after `Changes:`
-in the last `<small>` of a page; no git command and no sub-agent; no
-`npm test`, `ledger:*`, or `baseline:update`.
+1. Edit only the text after `Changes:` inside the last `<small>…</small>` of
+   each of your pages. Not the head of the footer, not an item, a hint, a
+   figure, a note, or the frontmatter.
+2. Run no git command, read-only ones included: other agents share this
+   worktree. Do not spawn sub-agents. Do not run `npm test`, `ledger:*`, or
+   `baseline:update`.
+3. Read `docs/authoring-playbook.md`, "Neither the note nor the footer
+   prints a key of the page", and your book's rule on the footer: a
+   life-sciences page, `docs/subjects/life-sciences.md`, item 9 of "The
+   section page, in order" (the attribution footer); a Physics 1 page,
+   `docs/subjects/physics.md`, "The footer", with what it names in
+   `physics-inherited.md`. Read no other playbook.
 
 ## What you read
 
@@ -32,7 +41,8 @@ changed clause, with the page open at the items it names:
    an equation item asked for.
    **A multiple-choice key the footer states as the key** ("an author-written
    multiple choice, keyed chest"; "whose answer is …") is reworded the same
-   way, though the lint does not read it:
+   way. The lint reads only a clause that gives the option's words or its
+   letter as the key (`tools/lint/footer-choice-key.mjs`); the rest is yours:
    `node tools/lint/footer-text-key-report.mjs --choices <page>` lists every
    multiple-choice key in words the footer prints, and you read each in its
    clause. Reworded: the key stated as the key, the key given as the item's
@@ -41,6 +51,10 @@ changed clause, with the page open at the items it names:
    which is also a multiple-choice option, in a clause about something
    else (a figure, a term list, a correction to the body). Never put a
    key's opposite or its sibling term beside that item's place.
+   **A corrected item's Source note and its clause are read as one text**:
+   a note that names the source's option by position turns a clause that
+   describes that option ("the stage the fourth item asks for", "described
+   only as forming …") into another item's key.
 2. **Each place is true.** Open the page: "the second item under the first
    Practice heading" must be that item, of the kind the clause says (a
    key-term recall item, a cloze), and the count of items the clause gives

@@ -233,6 +233,8 @@ primary electron acceptor
 8
 {{< /multiplechoice >}}
 
+*Source note:* The source keys the second option for the question above, a count this book's own account of the NAD⁺ and NADH pair, in Section 7.1, does not support; the page keys a different option, and the footer gives the reasoning. The options and their order are as printed.
+
 {{< multiplechoice
   question="Which complex is not involved in the establishment of conditions for ATP synthesis?"
   answer="photosystem I"
@@ -243,6 +245,8 @@ ATP synthase
 photosystem II
 cytochrome complex
 {{< /multiplechoice >}}
+
+*Source note:* The source keys the third option for the question above, which this section's own text on what builds the proton gradient contradicts; the page keys a different option, and the footer gives the reasoning. The options and their order are as printed.
 
 {{< multiplechoice
   question="From which component of the light-dependent reactions does NADPH form most directly?"

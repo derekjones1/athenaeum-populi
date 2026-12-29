@@ -371,9 +371,9 @@ Item sources, in preference order when a group runs thin: the section's
 Multiple Choice, Fill in the Blank, True/False, and Matching items; its
 Short Answer and Critical Thinking questions (under 2); a summary item
 (biology's cloze or select-the-term forms, from the module's
-`<section class="summary">`); a cloze or select-the-term item built
-strictly from a BODY sentence of the same module; a term recall `textin`
-from `## Key terms`. A group that lost its Short Answer to a Check Your
+`<section class="summary">`); a term recall `textin` from `## Key terms`; a
+cloze or select-the-term item built strictly from a BODY sentence of the
+same module. A group that lost its Short Answer to a Check Your
 Understanding duplicate is refilled from this list rather than left at
 three clozes wherever another source item can carry it.
 

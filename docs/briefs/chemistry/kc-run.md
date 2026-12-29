@@ -1,5 +1,13 @@
 # Running a Chemistry Knowledge Check — the parent's recipe
 
+**Chemistry 2e is finished, its seven Knowledge Checks with it.** This file
+is read for §5, which the Physics recipe binds, and as the model for the
+next book. An edit to a finished check follows
+`docs/re-review/README.md`. **The next book hands its
+checker a masked page and an "open after solving" file**
+(`docs/briefs/physics/run.md` §2, `docs/briefs/physics/kc-run.md` §2); this
+kit's hand-off, with the run facts read first, is not copied.
+
 The orchestrator's checklist for "author the Knowledge Check for chapters
 X–Y of Chemistry". Rules live in `docs/knowledge-check-playbook-chemistry.md`
 (placement, "Content rules", "Source and answer audit", Verify) and in
@@ -35,8 +43,8 @@ the solve" (the ledger snapshot first), and no git from an agent.
   assembly and the landed page.
 - **The solve is blind only if the solver computes first.** The masked
   section pages print each worked example solved. `kc-prompts/solver.md`
-  has the solver work every fill-in from the stem and Appendix A before it
-  opens a page.
+  has the solver work every fill-in, formula, and equation from the stem and
+  Appendix A before it opens a page.
 - **A defect found in a worked example is a defect of a section page.**
   The check does not key around it: the parent rules, the section page is
   corrected under `docs/re-review/README.md`, and the check uses another
@@ -54,7 +62,9 @@ the solve" (the ledger snapshot first), and no git from an agent.
    section).
 3. **Example inventory.** `npm run kc -- examples
    content/physical-sciences/chemistry X-Y > $SP/kc/examples.txt`.
-4. **Run facts**, `$SP/kc/run-facts.md`, written by the parent: per section
+4. One Author-kind agent drafts a proposed ruling for each worked example,
+   with each echo's file and line; the parent rules on them in one pass and
+   writes the **run facts**, `$SP/kc/run-facts.md`: per section
    its module id, objectives, and worked examples; the examples ruled
    unusable, each with its reason; the block's rows of
    `data/verification/source-print-differences.json` (each a section key
@@ -204,12 +214,6 @@ All of this is before the blind solve.
   and flagged 1.6's body-temperature item, whose kelvin line the page
   rewrote and whose Fahrenheit part is untouched. The playbook now says
   which.
-- **A gate limit**: `kc sources` refuses a count the Solution writes as "the
-  number of electrons is 54" when an earlier sentence prints "53 electrons"
-  (the judge reads a number before its name). It refuses the ion's right
-  count, 54, and confirms the neutral atom's, 53, so a count item on an ion is
-  the checker's to hold; the author keyed another count. Teach the judge the
-  reversed order when a block needs it.
 - **Costs**: three authors about 240–300 thousand tokens each over three
   rounds of fixes, three checkers 140–170, the sweep 195 (22 minutes — the
   slowest single agent), the second checker 150.
@@ -219,12 +223,6 @@ All of this is before the blind solve.
 - **No data table on a check.** 12.3's initial-rates examples read a table
   of nine and fifteen values and are not used; 13.4's change-in-x row is
   asked in words with no table, which the gates accept.
-- **Three gate limits left standing**: 15.1's "effect on" choice is not
-  judged (the Solution names its ions in words); an intermediate under a
-  closing that names no symbol ("Enter [PCl₃] in mol/L.") is confirmed;
-  and an example that leans on an earlier one ("the reaction described in
-  …", 12.4's half-life) cannot be held when its data are restated — that
-  example was not used. Teach it when a block needs such an example.
 - **A coin flip becomes a three-way comparison.** Three two-option choices
   (13.1, 14.6, 14.7) passed their checkers; the parent's count per chapter
   found them, and each took a third option the module's sentence makes
@@ -322,13 +320,6 @@ All of this is before the blind solve.
   fraction to its formula where one subscript has no digit ("X NaCl").
   Both fixed before the wave, with a test. A mole-fraction item closes
   with the FORMULA it asks ("…of the solvent, H₂O.").
-- **Two gate limits left standing**: the gate confirms any number a
-  Solution prints, an intermediate included (11.3's Henry's-law constant
-  under the solubility stem), so the final value is the checker's to hold;
-  and it cannot split a question whose letters sit inside one sentence
-  ("What are the (a) mole fraction and (b) molality of …", 11.4), so that
-  example's part (a) is refused — the author took another example. Teach
-  it when a block needs such an example.
 - **Two-option multiple choices pile up on a written-items chapter.** The
   chapter 11 author wrote four among eight multiple choices; each was
   defensible alone ("the module's sentence prints exactly two"). The
@@ -355,8 +346,7 @@ All of this is before the blind solve.
   examples were usable, none of them numeric: nine need Appendix G or L or
   the section's own table, seven a constant no question prints (R, F,
   0.0592 V, Boltzmann's k). The check carries no fill-in; its head and
-  footer say so, and the solver's pass one is empty — the launch note
-  then has it balance each equation before it opens a page.
+  footer say so.
 - **The probe found the gate confirming every equation a Solution
   prints**: step 8's first line, step 7's acid line, and each
   half-reaction under an overall-reaction closing. `kc sources` now
@@ -382,12 +372,6 @@ All of this is before the blind solve.
 - **An accept member can restate the stem**: 17.5's `single-use battery`
   under "a nonrechargeable battery". Read each accept member against the
   stem as if it were the key.
-- **A gate limit left standing**: the 17.2 stem names the chloride salts,
-  the grader marks a salt-form equation wrong with no message, and no lint
-  asks for the closing "omitting spectator ions" that the item carries.
-  Four more limits met by the probe on examples the parent ruled out (the
-  ice example's choice and fill-ins, 16.4's corrected 9.7 kJ/mol, 17.7's
-  numbers split by the source's MathML) are in the history entry.
 - **Costs**: run-facts drafter 280 thousand tokens (6 minutes), probe and
   gate fix 189 (8 minutes), two authors 235 and 326 each with one round of
   fixes, two checkers 181 and 209, the sweep 191, the second checker 143,
@@ -408,14 +392,8 @@ All of this is before the blind solve.
   oxidation numbers. Both fixed before the wave, with tests. An item on
   one member of such a series carries the sentence that names it ("Answer
   for the aldehyde, CH₂O."), which is what the gate binds.
-- **The check's referent lint refuses a worked example's own lead-in.**
-  19.1's configuration example opens "covered in the chapter on …"; the
-  lint read "the chapter" as a referent with nothing to point at. The
-  stem was not bent and the lint not changed in the run: the item was
-  left out. On Derek's decision the lint now passes "the chapter on
-  <topic>" followed by a link to the section meant, and nothing else
-  (test); the item went in afterwards with a one-packet blind solve, and
-  a written item came out to hold the section's quota of three.
+- **A stem's "the chapter on <topic>" followed by a link to the section
+  meant is kept** (lint).
 - **Self-check stems that list what to say came from three authors**
   (20.1, 20.2, 21.3, and 19.2, which the second checker found after the
   parent had trimmed the other three). `kc-prompts/author.md` now says so.

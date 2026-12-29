@@ -79,7 +79,8 @@ name it in LESSONS:
   the page builds that is not among the rows in your files;
 - where the page has a graph reading, `docs/subjects/chemistry.md`, "Graph
   readings"; where it keys a vector, `docs/subjects/math.md`, "Vectors"; where it
-  has an `apfigure`, the same file's "Static figures: graph-core rules", and
+  has an `apfigure`, the same file's "Static figures: graph-core rules" (for a
+  `kind="space"` figure also its "Figures in three dimensions"), and
   `docs/subjects/calculus.md`, "Figures"; where a keyed answer is a proof,
   `docs/subjects/calculus.md`, "Rulings on item shapes", 13.
 

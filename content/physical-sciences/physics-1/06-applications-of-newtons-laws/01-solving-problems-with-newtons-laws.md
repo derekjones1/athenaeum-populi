@@ -598,6 +598,7 @@ the force is used to raise the heel of the foot
 {{< fillin
   question="Three forces act on an object, considered to be a particle, which moves with constant velocity $\vec{\mathbf{v}} = (3\hat{\mathbf{i}} - 2\hat{\mathbf{j}})$ m/s. Two of the forces are $\vec{\mathbf{F}}_1 = (3\hat{\mathbf{i}} + 5\hat{\mathbf{j}})$ N and $\vec{\mathbf{F}}_2 = (4\hat{\mathbf{i}} - 7\hat{\mathbf{j}})$ N. Find the third force. Enter the third force as a vector, in newtons."
   answer="\langle -7,2\rangle"
+  answerForm="decimal"
   answerDisplay="$(-7\hat{\mathbf{i}} + 2\hat{\mathbf{j}})\ \text{N}$"
   hint="Ask what Newton’s laws say about the net force on a particle whose velocity is constant."
 >}}

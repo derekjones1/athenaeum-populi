@@ -472,7 +472,34 @@ prints the key: it names the source's option by position ("the source keys
 the first option"), says the page keys or prints a different option, and
 leaves the reasoning to the footer, which names the item by where it is and
 never states the key ("The section page, in order", item 9); the lint rejects
-a note under a multiple choice that prints the item's key.
+a note under a multiple choice that prints the item's key or names its
+place, and a footer clause that states the key as the key, in the option's
+words or by its letter.
+**The note and the footer's clause on the same item are read as one text**,
+against every option of the item and against the items above and below it:
+- The note's reason is a topic and no more ("which this section's own text
+  on <topic> contradicts"), worded so that it fits no option and answers no
+  neighbouring item: "on how the tomato fared in the market" struck a second
+  option, and "on winter carrying capacity" answered the item above.
+- Where the source's key is incomplete and not wrong (the page keys "all of
+  the above"), the note says that the section's text bears out the option
+  the page keys, never that it contradicts or fails to support the source's.
+  Where the item asks for the false statement, the source's option is one
+  the text bears out, and the note says that.
+- Where the page replaces an option, the key's own included, the note says
+  that the page prints a different option in place of one of the source's,
+  and never which place it stands in; the footer gives the source's wording.
+  Naming the place of a replaced key, or quoting the source's wording of it
+  beside a replacement that resembles it, gives the key.
+- Under an item of two options the note names neither option, by its place
+  or in its words: it says that the source's key is one the section's text
+  on <topic> contradicts, and that the page keys the other option. Naming the
+  source's option there gives the page's (lint).
+- A footer that names the source's key as what another item asks for ("the
+  one the second item under the fourth heading asks for") is rewritten to
+  the option's position once a note gives that position, and no clause then
+  describes that option by what the other item asks: the pair would print
+  that item's key.
 Write a hint that says where to look (regular sections only; the hint rules
 under **Text recall** below hold for every item type). The text-mode distractor
 rules are the core's (`docs/authoring-playbook.md` §3). The corpus-wide
@@ -487,7 +514,10 @@ positions.
   option IS the keyed one, `options` when it is a distractor (`solution`
   for a corrected model answer, `assignment` for a `sortbins` item keyed
   against its table); `baseline:update` refuses an entry filed under the
-  wrong kind.
+  wrong kind. A one-word typo in the keyed option (the core's "A one-word
+  typo") is kind `key` with `typo: true`: the keys gate proves the flag
+  against the pinned CNXML (the same place, one word respelled) and then
+  asks for no Source note and no decisions entry.
 - **A distractor that is also true is replaced by one the module prints**,
   never by an invented one that merely fills the slot; disclose and log
   it. The commonest hidden second keys: an option naming the category the
@@ -705,8 +735,7 @@ sentence with **no new claim**:
 `verify-source-keys` reports a summary-sourced textin answer with the
 `summary` provenance; a summary-built multiple choice counts as `unmatched`
 (author-written) and rests on the ledger reading and the blind solve, so
-the footer discloses it like any locally written item. When an objective
-group runs thin, reach for a summary item before inventing anything else.
+the footer discloses it like any locally written item.
 
 **Sort into bins** (`sortbins`). Built from a source comparison table whose
 data columns or rows name categories (prokaryote/eukaryote, plant/animal…;
@@ -974,9 +1003,8 @@ summary, or the key terms, every regular-section item hinted — at the
 life-sciences floor, published per book in `BOOK_RULES`
 (`tools/lint/lints.mjs`): **the practice floor is 3 exercises per objective group and 8 per section** (the core default elsewhere is two/five) — plus the life-sciences rule that **each group holds
 at least one auto-graded item** (`multiplechoice`, `textin`, or `sortbins`). Place a
-source multiple choice under the objective it tests, a Critical Thinking
-item under the objective it argues, and fill thin groups with key-term
-recall.
+source multiple choice under the objective it tests, and a Critical Thinking
+item under the objective it argues.
 Record every item in the source ledger with its exercise or definition id.
 The floors are floors, not targets: a module with a deep exercise set uses
 all of it, since every source exercise is rendered.
@@ -986,8 +1014,9 @@ item** — an objective no source item tests, or a group short of the
 book's floor after its source items and summary items are placed: a
 multiple choice built strictly from the page's own table or sentence, or a
 self-check whose model answer paraphrases one paragraph, with no new
-claim — disclosed in the ledger and the footer. Prefer a glossary `textin`
-when a term fits the objective.
+claim — disclosed in the ledger and the footer. A thin group takes a
+summary item first, then a glossary `textin` when a term fits the
+objective, then an item from a body sentence.
 
 **Each thing once.** Every item on a life-sciences page — body self-checks
 and the Practice block alike — is distinct under the practice-index signature
@@ -1048,11 +1077,14 @@ duplicate-stem lint catches an exact collision, not a reworded one).
   verify:source-keys` (in `npm test`) separately proves the page keys what
   the source keys, listing every deliberate departure by erratum number.
 - **A source key that the module's own text contradicts is corrected on the
-  page and logged.** The page keys the answer the section supports, the
-  footer names the change, the errata entry quotes the passage, a
+  page and logged.** The page keys the answer the section supports, a
+  Source note under the item says the page keys a different option, a
+  `reconciliation-decisions.json` entry records it, the footer names the
+  change, the errata entry quotes the passage, a
   `DISCLOSED_DEVIATIONS` line names it, and the ledger verdict is `ok`
   with the erratum number — never a shipped `defect`, which fails
-  `verify:ledger`.
+  `verify:ledger`. `verify:source-keys` holds the note and the entry for
+  every `key` line of a section page.
 - **Independent checker.** One per section, briefed by the book's kit
   (the live kit, `docs/briefs/anatomy-physiology/checker.md`, is the template for the next book): re-read every Practice item against
   the raw CNXML exercise and solution (not the page), every figure against
@@ -1106,8 +1138,9 @@ duplicate-stem lint catches an exact collision, not a reworded one).
     chapter lands (Biology's record is its errata headings, and
     Microbiology's rows are in `docs/history/microbiology.md`).
   - **Who.** One checker per chapter, briefed by the book's kit
-    (the live kit, `docs/briefs/anatomy-physiology/claim-pass.md`, is the template for the next book), after the section checkers and
-    before the orchestrator's solve; it also reads the chapter landing
+    (the live kit, `docs/briefs/anatomy-physiology/claim-pass.md`, is the template for the next book), once the chapter's last page is on
+    disk, beside the section checkers, and before the orchestrator's solve;
+    it also reads the chapter landing
     page, which no other reader sees. Claim-pass checkers over-report by
     about half (textbook simplifications, priority disputes), so the
     parent verifies every flagged claim against the cited evidence before

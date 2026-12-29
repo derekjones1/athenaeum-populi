@@ -1,5 +1,12 @@
 # Calculus — section Author brief
 
+**Calculus Volumes 1 to 3 are finished**; an edit follows
+`docs/re-review/README.md`. This kit is the model for the next mathematics
+book, which replaces the parts marked [Calculus]. A mark covers only what
+directly follows it: a path, a command, a placeholder, or a parenthesis; at
+the head of a sentence, that sentence; before a bold opening, the text it
+heads, as far as the next bold opening.
+
 You author ONE numbered section of an OpenStax Calculus volume as a page of
 the Athenaeum Populi Hugo site. Repository root: `/Users/derek/athenaeum-populi`.
 Your section number, module id, output path, PDF page files and weight are in
@@ -34,12 +41,12 @@ model runs which agent").
    list what `\lim`, one-sided limits, and primes do in the grader.
 3. `docs/subjects/calculus.md` — all of it: the source-to-page table and
    the rulings on item shapes are this book's rules.
-4. The exemplar page, for page skeleton, callouts, worked-example layout,
-   table layout, figure specs, footer:
+4. [Calculus] The exemplar page, for page skeleton, callouts, worked-example
+   layout, table layout, figure specs, footer:
    `content/math/calculus-volume-1/02-limits/02-the-limit-of-a-function.md`
 5. `$SP/run-facts.md`.
 6. Your module: `$SP/src/<module>.preview.txt` is a reading aid; the raw
-   `sources/openstax/osbooks-calculus-bundle/modules/<module>/index.cnxml`
+   [Calculus] `sources/openstax/osbooks-calculus-bundle/modules/<module>/index.cnxml`
    is the transcription authority (the preview drops spaces between TeX
    tokens and flattens subscripts — check any oddity against the raw file).
    The PDF page images `$SP/pdf/chNN/p-NNN.png` are the visual authority for
@@ -47,7 +54,7 @@ model runs which agent").
    they differ the CNXML wins and you report the difference. The answer
    key's PDF pages are `$SP/pdf/chNN/ak-NNN.png`; a section's key can run
    onto the page after the one the run facts list, the next section's
-   first key page (5.5's onto ak-743, 5.7's onto ak-747): open it before
+   first key page [Calculus] (5.5's onto ak-743, 5.7's onto ak-747): open it before
    you report a key missing. The PDF prints a module's Key Equations in
    the chapter review at the chapter's end, not after the section; the
    CNXML's table is the one you transcribe.
@@ -231,10 +238,13 @@ element the table does not cover; do not improvise one.
 ## Figures
 
 Analytic primitives only (`math.md` "Static figures"; `calculus.md`
-"Figures" for shaded areas; a drawing in space is `kind="space"`): a piecewise graph is
+"Figures" for shaded areas; a drawing in space is `kind="space"`, `math.md`
+"Figures in three dimensions"): a piecewise graph is
 separate trimmed primitives with open and closed endpoints as the source
 draws them; a "generic" curve is fitted to a formula recorded in your
-ledger; never `smoothCurves`. A letter or expression the source sets at a
+ledger; never `smoothCurves`. A `space` figure has no `caption` key (its
+words go in `texts`), and an option of a graph choice may be `kind: "space"`.
+A letter or expression the source sets at a
 tick on an axis ($a,$ $L,$ $L+\varepsilon$) is an `xMarks`/`yMarks` entry,
 never a `texts` entry beside a bare axis; a label the source prints with no
 tick stays text. A `texts` entry is anchored at its start, not its centre:
@@ -276,7 +286,8 @@ clause, and a corrected one a Source note and an entry for the Clerk; art
 that exists only in a solution is not drawn (`calculus.md`, "Figures").
 
 Before you call a drawing impossible, or accept one over 200 KB, look up the
-engine's options in `docs/subjects/math.md`, "Static figures": `light` and
+engine's options in `docs/subjects/math.md`, "Static figures" and "Figures in
+three dimensions": `light` and
 `faint` on a `parametric` curve, `knockout` on a `texts` entry, `samples` on
 a quadric, `"opaque":"glass"` for a solid seen through another,
 `"hidden":"show"` for an axis or its ticks behind a face, `turn` for part of

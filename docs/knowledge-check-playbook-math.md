@@ -30,13 +30,15 @@ of the book, or whatever split the chapter count makes even.
 - **Cumulative, grouped by section** (the core's rule): one `## Chapter N`
   heading per chapter and one `### N.M` heading per authored section; do
   not silently omit a section.
-- Every question comes from the source textbook's chapter Practice Tests (or
-  Review Exercises), graded against the book's official Answer Key. Use only an
-  item whose answer is visibly present in the key. OpenStax often prints only
-  odd-numbered answers, but parity can change by chapter—inspect the actual key
-  pages rather than assuming. (In a Calculus check, a section these sets do
-  not reach takes a keyed end-of-section exercise:
-  `docs/briefs/calculus/kc-prompts/author.md`, rule 3.)
+- Every question comes from the chapter's Practice Test or Review Exercises,
+  or, for a section they do not reach, from a keyed end-of-section exercise
+  its page does not ask, named in the footer as the exception. It is graded
+  against the book's official Answer Key. Use only an item whose answer is
+  visibly present in the key. OpenStax often prints only odd-numbered answers,
+  but parity can change by chapter—inspect the actual key pages rather than
+  assuming. (In a Calculus check,
+  `docs/briefs/calculus/kc-prompts/author.md`, rule 3, also says what stands
+  where the page asks every one of them.)
 - Same shortcodes as sections (`{{</* fillin */>}}`,
   `{{</* multiplechoice */>}}`, `{{</* graphplot */>}}`), just without hints —
   the no-hint lint reads the whole file, so it covers `graphplot`'s `hint=`

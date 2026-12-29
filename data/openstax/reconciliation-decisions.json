@@ -29087,6 +29087,281 @@
       "status": "correct-local-source-defect",
       "errataEntry": 6898,
       "rationale": "The answer needs the size of the hands. A sentence is added, with a footer clause. Decided December 28, 2026."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/10-cell-reproduction/01-cell-division.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66477",
+      "sourceElementIds": [
+        "fs-id1414909"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 120,
+      "rationale": "Review Question fs-id1414909 (\"A diploid cell has_______ the number of chromosomes as a haploid cell.\") is keyed B, \"half\". The module's own text says \"Human body (somatic) cells have 46 chromosomes, while human gametes (sperm or eggs) have 23 chromosomes each\", and that a diploid cell has two sets of chromosomes and a haploid cell one, which makes the answer C, \"twice\". The page keys C, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/10-cell-reproduction/05-prokaryotic-cell-division.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66481",
+      "sourceElementIds": [
+        "fs-id1466552"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 121,
+      "rationale": "Review Question fs-id1466552 (\"FtsZ proteins direct the formation of a _______ that will eventually form the new cell walls of the daughter cells.\") is keyed B, \"cell plate\", a term the module prints nowhere outside this exercise. Its Summary says \"Bacterial cytokinesis is directed by a ring composed of a protein called FtsZ\" and that the ingrowth of membrane and cell wall material \"results in the formation of a septum that eventually constructs the separate cell walls of the daughter cells\", which is D, \"septum\". The page keys D, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/17-biotechnology-and-genomics/04-applying-genomics.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66514",
+      "sourceElementIds": [
+        "fs-id1685167"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 166,
+      "rationale": "Review Question fs-id1685167 (\"Genomics can be used on a personal level to:\") is keyed A, \"decrease transplant rejection\"; the word \"transplant\" appears nowhere in the module outside this exercise. The Predicting Disease Risk at the Individual Level subsection (para fs-id2025320) says \"Predicting disease risk involves screening currently healthy individuals by genome analysis at the individual level\" and that one such analysis \"predicted his propensity to acquire various diseases\", which supports B, \"predict genetic diseases that a person may have inherited\". The page keys B, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/25-seedless-plants/04-seedless-vascular-plants.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66570",
+      "sourceElementIds": [
+        "fs-idm28125280"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 194,
+      "rationale": "Review Question fs-idm28125280 (\"How do mosses contribute to returning nitrogen to the soil?\") is keyed D, \"Mosses decompose rocks and release nitrogen\", which nothing in the module says; it gives the weathering of rock to ferns. Its Importance of Seedless Plants subsection says \"Because they establish symbiotic relationships with nitrogen-fixing cyanobacteria, mosses replenish the soil with nitrogen\", which is B, \"Mosses harbor cyanobacteria that fix nitrogen.\" The page keys B, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/30-plant-form-and-physiology/02-stems.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66597",
+      "sourceElementIds": [
+        "fs-idm51419472"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 223,
+      "rationale": "Visual Connection fs-idm51419472 (\"Which layers of the stem are made of parenchyma cells?\") prints the solution \"A and B. The cortex, pith, and epidermis are made of parenchyma cells.\" Option A is \"cortex and pith\" and option B is \"phloem\", and no option offers the epidermis; the module says the pith and cortex \"are composed of parenchyma cells\" but that phloem \"is composed of sieve-tube cells, companion cells, phloem parenchyma, and phloem fibers\" (para fs-idp103949104). The page keys A alone, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/33-the-animal-body-basic-form-and-function/02-animal-primary-tissues.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66612",
+      "sourceElementIds": [
+        "fs-idp135609056"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 239,
+      "rationale": "Review Question fs-idp135609056 (\"Which type of epithelial cell is best adapted to aid diffusion?\") is keyed C, \"columnar\". The module's own text says of simple squamous epithelia that \"they facilitate diffusion in tissues, such as the areas of gas exchange in the lungs and the exchange of nutrients and waste at blood capillaries\", and its glossary (fs-idp183153136) defines squamous epithelia as \"specialized in aiding diffusion or preventing abrasion\", which is A, \"squamous\". The page keys A, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/38-the-musculoskeletal-system/04-muscle-contraction-and-locomotion.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66643",
+      "sourceElementIds": [
+        "fs-idm30541680"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 256,
+      "rationale": "Review Question fs-idm30541680 (\"The ability of a muscle to generate tension immediately after stimulation is dependent on:\") is keyed D, \"none of the above\". The module's own text says \"The number of cross-bridges formed between actin and myosin determine the amount of tension that a muscle fiber can produce\" (para fs-idm160082032) and that maximal tension \"occurs when thick and thin filaments overlap to the greatest degree\" (para fs-idm61158752), which makes B, \"overlap of myosin and actin\", true. The page keys B, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/40-the-circulatory-system/03-mammalian-heart-and-blood-vessels.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66653",
+      "sourceElementIds": [
+        "fs-idm133142336"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 267,
+      "rationale": "Visual Connection fs-idm133142336 (\"Which of the following statements about the circulatory system is false?\") is keyed C, \"Blood in the pulmonary artery is deoxygenated.\" The module's own text says the right ventricle pumps the blood \"to the pulmonary arteries and on to the lungs for re-oxygenation\", so C is true, and that \"The left atrium then receives the oxygen-rich blood from the lungs via the pulmonary veins\", so A, \"Blood in the pulmonary vein is deoxygenated\", is the false statement. The page keys A, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/41-osmotic-regulation-and-excretion/05-hormonal-control-of-osmoregulatory-functions.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66661",
+      "sourceElementIds": [
+        "fs-idm77856336"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 268,
+      "rationale": "Review Question fs-idm77856336 (\"Renin is made by ________.\") is keyed A, \"granular cells of the juxtaglomerular apparatus\". The module's own table gives renin's production site as \"Kidney nephrons\" and its prose says renin \"is produced by the granular cells of the afferent and efferent arterioles\" (para fs-idm10304784), so B, \"the kidneys\", and C, \"the nephrons\", are true as well and D, \"all of the above\", is the consistent key. The page keys D, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/45-population-and-community-ecology/05-human-population-growth.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66696",
+      "sourceElementIds": [
+        "fs-idm142904224"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 290,
+      "rationale": "Review Question fs-idm142904224 (\"A country with zero population growth is likely to be ________.\") is keyed D, \"economically underdeveloped\". The module's own text says \"Other developed countries, such as Italy, have zero population growth\" and that the highest growth rates tend \"to be in the less economically developed countries of Africa and Asia\", which makes the answer C, \"economically developed\". The page keys C, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/46-ecosystems/02-energy-flow-through-ecosystems.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66702",
+      "sourceElementIds": [
+        "fs-idm130633648"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 298,
+      "rationale": "Review Question fs-idm130633648 (\"Choose the term that encompasses all organisms that can make their own food using inorganic molecules:\") is keyed D, \"chemoautotrophs\". The module's own text (para fs-idp7243392) says \"Photosynthetic and chemosynthetic organisms are both grouped into a category known as autotrophs: organisms capable of synthesizing their own food\" and makes chemoautotrophs the subset that \"use inorganic molecules as an energy source\", which leaves out the photoautotrophs; the term that encompasses both is A, \"autotrophs\". The page keys A, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/29-vertebrates/01-chordates.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66588",
+      "sourceElementIds": [
+        "fs-idm154235264"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 995,
+      "rationale": "Review Question fs-idm154235264 (\"Which group of invertebrates is most closely related to vertebrates?\") is keyed A, \"cephalochordates\", and the body says \"Traditional phylogenies place the cephalochordates as a sister clade to the vertebrates, a view that has been supported by most current molecular analyses.\" The module's own phylogeny (Figure_B29_01_01) draws Urochordata as the sister of Vertebrata, its text says the question \"continues to be debated\", and phylogenomic analyses since 2006 place the urochordates there. The page keys D, \"urochordates\", with a visible Source note after the body sentence and another below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/08-photosynthesis/02-the-light-dependent-reactions-of-photosynthesis.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66474",
+      "sourceElementIds": [
+        "fs-idm133225312"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 393,
+      "rationale": "Review Question fs-idm133225312 (\"How many photons does it take to fully reduce one molecule of NADP⁺ to NADPH?\") is keyed B, \"2\", which follows a single electron through the two photosystems. The book's own account of the couple (m66465, para fs-id1405882) says NADH has \"accepted two electrons and a proton\", and NADP⁺ takes up two electrons in the same way, each needing one photon at each photosystem, which makes the answer C, \"4\". The page keys C, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/08-photosynthesis/02-the-light-dependent-reactions-of-photosynthesis.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66474",
+      "sourceElementIds": [
+        "fs-idm144749168"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 115,
+      "rationale": "Review Question fs-idm144749168 (\"Which complex is not involved in the establishment of conditions for ATP synthesis?\") is keyed C, \"photosystem II\". The module's own text (para fs-idm16256512) says \"PSII captures the energy to create proton gradients to make ATP, and PSI captures the energy to reduce NADP+ into NADPH\", which makes the complex not involved A, \"photosystem I\". The page keys A, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/36-sensory-systems/02-somatosensation.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66404",
+      "sourceElementIds": [
+        "fs-idm75363216"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 250,
+      "rationale": "Review Question fs-idm75363216 (\"_____ are found only in _____ skin, and detect skin deflection.\") is keyed B, \"Merkel’s disks; glabrous\". The module's own text (para fs-idm10056800) places Merkel’s disks \"both in skin that has hair and on glabrous skin\", and its Summary (para fs-idm112115296) says hair receptors are \"wrapped around the base of hair follicles that detect hair movement and skin deflection\", which is C, \"hair receptors; hairy\". The page keys C, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/34-animal-nutrition-and-the-digestive-system/01-digestive-systems.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66615",
+      "sourceElementIds": [
+        "fs-idp230293872"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 244,
+      "rationale": "Review Question fs-idp230293872 (\"Which of the following is a pseudo-ruminant?\") is keyed D, \"horse\", an animal the module never names outside this exercise. The module says \"Some animals, such as camels and alpacas, are pseudo-ruminants\" and that they \"have a three-chamber stomach\" (para fs-idp126755792), which a single-stomached horse does not. The page replaces option D with \"camel\" and keys it, the three distractors and the order unchanged, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/26-seed-plants/01-evolution-of-seed-plants.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66572",
+      "sourceElementIds": [
+        "fs-idp35796256"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 205,
+      "rationale": "Review Question fs-idp35796256 (\"Besides the seed, what other major structure diminishes a plant’s reliance on water for reproduction?\") is keyed A, \"flower\". The module's own text says \"Both seeds and pollen distinguish seed plants from seedless vascular plants\" and that these structures reduced or removed the dependence on water for fertilization (para fs-idp39544208), and its Summary says \"Two major innovations were seeds and pollen\" (para fs-idm3786208), which makes the answer C, \"pollen\". The page keys C, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/27-introduction-to-animal-diversity/01-features-of-the-animal-kingdom.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66577",
+      "sourceElementIds": [
+        "fs-idm67872016"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 207,
+      "rationale": "Review Question fs-idm67872016 (\"During embryonic development, unique cell layers develop into specific groups of tissues or organs during a stage called ________.\") is keyed C, \"the gastrula stage\". The module's own text (para fs-idp147211138) says \"These germ layers are programmed to develop into certain tissue types, organs, and organ systems during a process called organogenesis\", and its glossary (fs-idm84135568) characterizes the gastrula stage \"by the formation of the digestive cavity\", which makes the answer D, \"the organogenesis stage\". The page keys D, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/21-viruses/02-virus-infections-and-hosts.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66535",
+      "sourceElementIds": [
+        "fs-idm138486528"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 185,
+      "rationale": "Review Question fs-idm138486528 (\"Which statement is not true of viral replication?\") is keyed D, \"Newly released virions can infect adjacent cells.\", which the module says is true: the new virions \"are able to infect adjacent cells and repeat the replication cycle\" (para fs-idm132883760). The untrue statement is C, \"Viral replication does not affect host cell function.\", since cytopathic effects \"can change cell functions or even destroy the cell\" (para fs-idm96953392); option A, \"A lysogenic cycle kills the host cell.\", is also untrue by the module's account of lysogeny. The page keys C and replaces A with the module's own sentence that in the lysogenic cycle phage DNA is incorporated into the host genome, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/17-biotechnology-and-genomics/01-biotechnology.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66511",
+      "sourceElementIds": [
+        "fs-id1768985"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 172,
+      "rationale": "Review Question fs-id1768985 (\"The Flavr Savr Tomato:\") is keyed D, \"all of the above\". The module's own text (para fs-id1453957) says the tomato \"did not successfully stay in the market\", which contradicts option A, and that the technology was used \"to slow the softening and rotting process\", which option C overstates; it teaches B, \"was created to have better flavor and shelf-life\", directly (\"increased shelf life\", \"improved the tomato's flavor\"). The page keys B, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/16-gene-expression/06-eukaryotic-translational-and-post-translational-gene-regulation.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66508",
+      "sourceElementIds": [
+        "fs-id1404412"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 154,
+      "rationale": "Review Question fs-id1404412 (\"Post-translational modifications of proteins can affect which of the following?\") is keyed A, \"protein function\". The module's own Critical Thinking solution (para fs-id2638006) says phosphorylation of a protein \"can alter accessibility to the chromosome, can alter translation (by altering the transcription factor binding or function)\", so B, \"transcriptional regulation\", and C, \"chromatin modification\", are true as well and D, \"all of the above\", is the consistent key. The page keys D, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/43-animal-reproduction-and-development/03-human-reproductive-anatomy-and-gametogenesis.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66673",
+      "sourceElementIds": [
+        "fs-idm37463664"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 276,
+      "rationale": "Review Question fs-idm37463664 (\"Most of the semen is made by the ________ in the reproductive system.\") is keyed C, \"seminiferous tubules\". The module's own text says \"The seminal vesicle glands account for 60 percent of the bulk of semen\" (para fs-idm41947264), \"Prostate gland secretions account for about 30 percent of the bulk of semen\" (para fs-idm44810000), and that sperm and spermatic duct secretions are \"about 10 percent of the total\" (para fs-idp844928), which makes the answer B, \"seminal vesicles\". The page keys B, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/biology/33-the-animal-body-basic-form-and-function/01-animal-form-and-function.md",
+      "bundle": "biology-bundle",
+      "moduleId": "m66611",
+      "sourceElementIds": [
+        "fs-idm126918432"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 1008,
+      "rationale": "Review Question fs-idm126918432 (\"A plane that divides an animal into dorsal and ventral portions is ________.\") is keyed D, \"transverse\". The module's own body-planes figure (Figure_33_01_04) labels the plane that separates the goat's back from its belly \"Frontal plane\" and draws the transverse plane as a vertical plane across the torso, and the module says a frontal plane is \"also called a coronal plane\" (para fs-idm129981648), which makes the answer C, \"coronal\". The page keys C, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/anatomy-physiology/06-bone-tissue-and-the-skeletal-system/03-bone-structure.md",
+      "bundle": "anatomy-physiology",
+      "moduleId": "m46281",
+      "sourceElementIds": [
+        "fs-id320806"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 1931,
+      "rationale": "Review Question fs-id320806 (\"Which of the following cells are capable of undergoing mitosis?\") is keyed C, \"osteocytes\". The module's own text says \"Like osteoblasts, osteocytes lack mitotic activity\" (para fs-id723536) and that osteogenic cells \"are the only bone cells that divide\" (para fs-id1468489), which makes the answer D, \"osteogenic cells\". The page keys D, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
+    },
+    {
+      "localPath": "content/life-health-sciences/anatomy-physiology/06-bone-tissue-and-the-skeletal-system/03-bone-structure.md",
+      "bundle": "anatomy-physiology",
+      "moduleId": "m46281",
+      "sourceElementIds": [
+        "fs-id1107187"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 1932,
+      "rationale": "Review Question fs-id1107187 (\"Which cells do not originate from osteogenic cells?\") is keyed D, \"osteoprogenitor cells\", a term the module never uses outside this exercise. The module's own text (para fs-id1270226) says osteoclasts \"originate from monocytes and macrophages, two types of white blood cells, not from osteogenic cells\", which makes the answer B, \"osteoclasts\". The page keys B, with a visible Source note below the item, and the footer names the correction. Entry added December 29, 2026, when the corrected keys of the life-sciences shelf were given their note and entry."
     }
   ]
 }

@@ -2,9 +2,9 @@
 
 The orchestrator's checklist for "author the Knowledge Check for chapters
 X–Y of Physics 1". Rules live in `docs/subjects/physics.md`, "Knowledge
-Checks", which wins, and in `docs/knowledge-check-playbook-chemistry.md`
-(placement, "Content rules", "Source and answer audit", Verify), read with
-"physics" for "chemistry"; this file says who reads what and in what order,
+Checks", which wins, and, for the parent alone, in
+`docs/knowledge-check-playbook-chemistry.md` ("Placement" and "Verify"), read
+with "physics" for "chemistry"; this file says who reads what and in what order,
 and restates no rule. `docs/briefs/anatomy-physiology/kc-run.md` §0 binds
 here for every WRITTEN item (recall items and selfchecks): read it once.
 `docs/briefs/physics/run.md` binds too: its §0
@@ -91,8 +91,7 @@ the merges before it are the `kc notes` file and the solve results of §4 step
    neither a need for $g$ nor a page correction.
 4. **The rulings on the examples.** ONE Author-kind agent, the run-facts
    drafter, reads `physics.md`, "Knowledge Checks", "Answer shapes", and
-   "The figures of a measured key" with "The value of $g$"; the playbook's
-   "A usable example"; `examples.txt`; the raw CNXML; and the block's pages.
+   "The figures of a measured key" with "The value of $g$"; `examples.txt`; the raw CNXML; and the block's pages.
    It writes `$SP/kc/example-rulings.md`: a proposal for every worked example
    of the block, and for each lettered part of one, "use" or "not used" with
    the test that decides it. Per example it gives:
@@ -291,7 +290,8 @@ All of this is before the blind solve.
    `docs/briefs/consolidate.md` "At every close-out" says — a lint or test,
    one rule in `physics.md`, "Knowledge Checks", a measured lesson in §5
    below, or history only. A rule that binds both books goes in the
-   playbook edition.
+   playbook edition and in `physics.md`, "Knowledge Checks", which this kit's
+   agents read in its place.
 8. **Commit** the run's own files at a green close-out, the check and the
    weight changes together.
 9. **The next session is the block's end**

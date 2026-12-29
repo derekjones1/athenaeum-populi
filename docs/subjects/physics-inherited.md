@@ -92,7 +92,8 @@ differences:
      The footer says "each reference to another section of this book linked to
      that section's page".
    - A section whose page is not written yet is named the same way in plain
-     text, and the run that writes that page links it (lint
+     text, and the run that writes that page links it (a rule of Physics 1's
+     own, with no original in `chemistry.md`; lint
      `section-reference-unlinked`: a plain "Section N.M" in a body, a Source
      note, a caption, or a stem, where that section's page is on disk; the
      footer's changes-list and a hint are not read).
@@ -324,7 +325,10 @@ a hyphen, a regular plural, sulph- — is never a member.
   its answer, nor a datum that answers an earlier part ("Source defects and
   Source notes"): "If a cube with an edge length of 0.843 cm is copper and has
   a mass of 5.34 g, …". No parenthetical sentence and no pointer back: a stem
-  that prints the answer of the item above has answered it. A part that points
+  that prints the answer of the item above has answered it (lint
+  `stem-prints-sibling-key`: an earlier part's keyed name or formula of four
+  or more characters, but not a choice's key where the stem prints another of
+  its options; any other key is read). A part that points
   back in the source's own words ("at these times") is `physics.md`'s, "Several
   questions in one stem". "The value you measured in the previous item" is only
   for data the learner measured in a simulation. A part that only refers back,
@@ -1034,9 +1038,8 @@ never states the shape of the result. The line is drawn by pairs:
   appendix's own Source note or footer that prints the key counts, and the
   appendix reference is then left unlinked with a footer clause (16.4's
   printed 35(b)).
-  - The link stands where the item's own page itself prints the key and
-    discloses it, and "The section page, in order", 9, requires the link: the
-    footer names the linked section as printing the key (18.2's lithium
+  - A link to a section that "The section page, in order", 9, requires
+    stands, and the footer names the linked section as printing the key (18.2's lithium
     chloride anode item and Section 17.7) (lint `stem-link-prints-key`: a
     number with its unit, a name, a formula, or an equation key against the
     linked page or the section an anchor names; an appendix table's cell is

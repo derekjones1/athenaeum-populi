@@ -198,6 +198,8 @@ coronal
 transverse
 {{< /multiplechoice >}}
 
+*Source note:* The source keys the fourth option for the question above, which this section's own body-planes figure contradicts; the page keys a different option, and the footer gives the reasoning. The options and their order are as printed.
+
 {{< multiplechoice
   question="The pleural cavity is a part of which cavity?"
   answer="thoracic cavity"

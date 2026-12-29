@@ -66,7 +66,10 @@ another chapter's scratch directory.
 4. **No hints anywhere**: no `hint=` on any component.
 5. **Item shapes are `calculus.md`'s rulings**, exactly as on a section
    page; the pin a ruling puts in a stem ("Enter the equation in the
-   form…") is kept, the hint it mentions is not written. Three departures a
+   form…") is kept, the hint it mentions is not written. Where "none" is
+   offered only when it is the key, it is a tell: one item gets it as a
+   distractor. A stem with a four-digit number the learner types inside an
+   exponent says to type it without a comma (ruling 125). Three departures a
    check makes:
    - True/false statements are kept as the source keys them even where
      every keyed one is false (one whose verdict turns on how strictly
@@ -75,7 +78,8 @@ another chapter's scratch directory.
      check, and nothing on the page says so.
    - An exercise whose printed answer is a set of dates, a sketch, or a
      paragraph no ruling gives a graded shape for is left out, with the
-     reason in the ledger and a footer clause.
+     reason in the ledger and a footer clause. So is an exercise whose
+     stem's object does not exist (a cone and a plane that do not meet).
    - A graph the source asks the learner to draw, keyed with a printed graph,
      is not a `graphplot` here (this stands in place of ruling 25's and of the
      playbook's "Graphing coverage follows the source"): the given graph
@@ -86,7 +90,8 @@ another chapter's scratch directory.
    the section page asks, or a worked example or checkpoint it solves,
    with the same function and numbers: grep the section page for the
    item's function and key. A review exercise that duplicates one is
-   reported.
+   reported. An option list does not print a neighbour's whole key ($x=-1$
+   and $x=0$ offered above a fill-in keyed `x=-1,x=0`).
 7. **A table an item needs** is printed above it, with the source's title
    and source line in italics under it where the source prints them, as
    the section pages print one.

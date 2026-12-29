@@ -895,6 +895,70 @@ test('every npm command named in the docs exists in package.json', () => {
   }
 });
 
+/**
+ * The commands a document prints in a code span whose line breaks inside a
+ * quoted argument. Pasted as printed, such a command is another command:
+ * the Calculus recipe's `grep -c '{{< *fillin\|{{< *multiplechoice' <page>`,
+ * re-wrapped after `'{{<` (December 29, 2026), counted every shortcode line
+ * of a page, 56 for 26, in the check that no graded item is dropped before a
+ * solve. A break between two arguments is read as a space and is not held.
+ *
+ * Read: every code span outside a fenced block, whose first word is a
+ * command's. A quote opens only after a space, `=`, or `(`, so an apostrophe
+ * in a placeholder ("<the session's folder>") opens nothing.
+ */
+const COMMAND_WORD = /^(?:node|npm|npx|grep|python3|git|sed|awk|tar|hugo|PLAYWRIGHT_SKIP_BUILD=1)\s/;
+function commandsBrokenInAQuote(text) {
+  const lines = [];
+  let fence = null;
+  for (const line of text.split('\n')) {
+    const mark = line.match(/^\s*(`{3,}|~{3,})/);
+    if (fence === null && mark) { fence = mark[1][0]; lines.push(''); continue; }
+    if (fence !== null) { if (mark && mark[1][0] === fence) fence = null; lines.push(''); continue; }
+    lines.push(line);
+  }
+  const hits = [];
+  let lineOfParagraph = 1;
+  for (const paragraph of lines.join('\n').split(/(\n[ \t]*\n)/)) {
+    const ticks = [...paragraph.matchAll(/`+/g)];
+    for (let i = 0; i + 1 < ticks.length;) {
+      let j = i + 1;
+      while (j < ticks.length && ticks[j][0].length !== ticks[i][0].length) j += 1;
+      if (j >= ticks.length) break;
+      const span = paragraph.slice(ticks[i].index + ticks[i][0].length, ticks[j].index);
+      if (span.includes('\n') && COMMAND_WORD.test(`${span.replace(/\s+/g, ' ').trim()} `)) {
+        let quote = null;
+        for (let at = 0; at < span.length; at += 1) {
+          const ch = span[at];
+          if (quote === null && (ch === "'" || ch === '"') && (at === 0 || /[\s=(]/.test(span[at - 1]))) quote = ch;
+          else if (quote !== null && ch === quote) quote = null;
+          else if (ch === '\n' && quote !== null) {
+            hits.push({ line: lineOfParagraph + paragraph.slice(0, ticks[i].index).split('\n').length - 1, command: span.replace(/\s+/g, ' ').trim() });
+            break;
+          }
+        }
+      }
+      i = j + 1;
+    }
+    lineOfParagraph += paragraph.split('\n').length - 1;
+  }
+  return hits;
+}
+
+test('no command in a code span breaks its line inside a quoted argument', () => {
+  const broken = "the page, which `grep -c '{{<\n*fillin\\|{{< *multiplechoice' <page>` counts";
+  assert.equal(commandsBrokenInAQuote(broken).length, 1, 'the Calculus recipe\'s re-wrapped grep is read as broken');
+  assert.deepEqual(commandsBrokenInAQuote(broken.replace('\n', ' ')), [], 'and its one-line form is not');
+  assert.deepEqual(commandsBrokenInAQuote("run `npm run reader:measure -- <the session's folder>\n--reading $SP/reading` then"), [], 'an apostrophe in a placeholder opens no quote');
+  assert.deepEqual(commandsBrokenInAQuote("```sh\ngrep -c 'a\nb' file\n```\n"), [], 'a fenced block is not a re-wrapped paragraph');
+  for (const path of PROSE_DOCS) {
+    if (path.startsWith('docs/history/') || path.startsWith('docs/archive/')) continue;
+    for (const hit of commandsBrokenInAQuote(read(path))) {
+      assert.fail(`${path}:${hit.line} prints \`${hit.command}\` with a line break inside a quoted argument: pasted as printed it is another command; put the command on one line`);
+    }
+  }
+});
+
 test('every npm script is documented or allowlisted as internal', () => {
   const documented = new Set();
   for (const path of PROSE_DOCS) {
@@ -963,7 +1027,7 @@ const VERSION_CLAIMS = [
     ['package.json', /"@cortex-js\/compute-engine": "(\d+(?:\.\d+)*)"/],
     ['package.json', /compute-engine (\d+(?:\.\d+)*) are pinned/],
     ['docs/architecture.md', /compute-engine` (\d+(?:\.\d+)*) are excluded/],
-    ['docs/subjects/math.md', /Measured against the pinned\s+(\d+(?:\.\d+)*) the engine/],
+    ['docs/architecture.md', /Measured against the pinned\s+(\d+(?:\.\d+)*) the engine/],
     ['README.md', /compute-engine (\d+(?:\.\d+)*)\./],
   ]],
   ['Pagefind', [

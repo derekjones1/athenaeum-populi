@@ -4841,3 +4841,314 @@ Stale: the list has six section pages of this book, and pages of every shelf. Cu
 ````
 
 </details>
+
+## The corpus review: the decisions applied (December 29, 2026)
+
+Derek decided every question of the entry above as recommended ("Continue,
+and apply your reccomendations for the decisions for me"). The whole account,
+the decisions that wait, and the new list for Derek are in
+`docs/history/authoring-playbook.md`, "The corpus review: the decisions
+applied (December 29, 2026)". This entry is what changed for the
+life-sciences documents, which this book's kit carries, and for this book's
+pages; Biology's and Microbiology's pages are in their own files.
+
+### The documents
+
+One fixer (AL) took the decisions that reach `life-sciences.md`, the
+life-sciences Knowledge Check playbook, and this book's playbook and kit; its
+ledger is below. A second reader read the old text against the new: two
+findings, both applied (`$SP/kc/RUN-FACTS.md` was named with nothing that
+said what it is, and the test for an Interactive Link Question was stated in
+four places and denied in three; it is stated once, in rule 1 of
+`anatomy-physiology.md`, and cited).
+
+- **A corrected key** also takes a Source note under its item and an entry
+  in `data/openstax/reconciliation-decisions.json` (L1-8), and
+  `verify:source-keys` now holds both.
+- **One order for a section's recall items**: summary item, glossary
+  `textin`, body sentence (L1-9), here and in `microbiology.md`.
+- **A term a section item already keys is not a recall key on a check**
+  (L2-6). 505 `textin` keys of the checks were counted against their own
+  section pages: two hits, both replaced (Biology 17.2, Microbiology 8.3).
+- **The two exceptions to "a replacement is built by the author"** are in
+  the playbook, on the parent's authorization (L2-7, L3-9), and the second
+  checker is told an authorized change is no defect.
+- **The recipe** (`run.md`): the `grep` that writes `$SP/ap-errata.txt` runs
+  in §1 step 4 (L3-1); `build-map` runs as each author reports (L3-2); the
+  link check opens step 0 of the close-out (L3-3); (a) and (c) of that step
+  start together and a tool bug is the parent's to fix, with a test (L3-4);
+  the claim pass runs once the last page is on disk (L3-6); one warning line
+  opens §1 (L3-15 to 17).
+- **The check recipe** (`kc-run.md`): three bullets of yields and the head's
+  tally are below (L3-5); the README of the prompts says the files are Unit
+  5's and that a new book starts from the Chemistry prompts (L3-10); the
+  author's "Rubric clauses" takes the rule on a clause that restates its
+  stem (L3-14).
+- **Two clerk prompts are deleted** (L3-11, L3-12): `errata-clerk.md` and
+  `closeout-clerk.md` of `kc-prompts/` were Unit 5's own, and their two
+  lasting sentences stand in §4 steps 2 and 4 of `kc-run.md`. Both files are
+  below, whole.
+
+**Rules the page work added** to `life-sciences.md`, "Exercises", "Multiple
+choice.", with a sentence in `docs/re-review/brief-footer-keys.md` and in
+the reader's brief. The note under a corrected item and the footer's clause
+on it are read as one text, against every option of the item and against the
+items above and below it:
+
+- the note's reason is a topic and no more, worded so that it fits no option
+  and answers no neighbouring item;
+- where the source's key is incomplete and not wrong, the note says that the
+  text bears out the option the page keys;
+- where the page replaces an option, the key's own included, the note says
+  so and never which place it stands in;
+- a footer that names the source's key as what another item asks for is
+  rewritten to the option's position once a note gives that position;
+- under an item of two options the note names neither option, by its place
+  or in its words.
+
+Recorded and not edited: this playbook's shelf rules, the book's own facts,
+and the rules its briefs repeat move in one pass when the next life-sciences
+book is pinned (L2-18, L2-19, L2-22, L3-18); Part B's path waits for the
+recipe's rewrite (L3-20).
+
+The words of each document, before and after this phase:
+`anatomy-physiology/author.md` 2,974 to 2,996; `anatomy-physiology/checker.md` 2,369 to 2,394; `anatomy-physiology/kc-prompts/README.md` 210 to 207; `anatomy-physiology/kc-prompts/author.md` 1,261 to 1,277; `anatomy-physiology/kc-prompts/closeout-clerk.md` 321, deleted; `anatomy-physiology/kc-prompts/errata-clerk.md` 538, deleted; `anatomy-physiology/kc-prompts/second-checker.md` 332 to 345; `anatomy-physiology/kc-run.md` 2,875 to 2,751; `anatomy-physiology/run-facts-template.md` 644 to 645; `anatomy-physiology/run.md` 6,420 to 6,484; `knowledge-check-playbook-life-sciences.md` 3,810 to 3,851; `anatomy-physiology.md` 5,847 to 5,875; `life-sciences.md` 12,270 to 12,687; `microbiology.md` 4,630 to 4,630. Together 44,501 to 44,142 words.
+
+### The pages
+
+No item of this book changed. Ten pages changed, in a Source note or the
+footer only:
+
+- **Sections 6.3, 16.5, 19.2, 22.1, 22.4, 22.5, and 25.5**: each footer
+  stated what a corrected item is keyed to ("is re-keyed from the source's
+  "osteocytes" to "osteogenic cells""), under a note that sends the learner
+  to the footer for the reasoning. Each clause now names the source's key,
+  says that the page keys a different option, and gives the reason without
+  the option's words. Section 6.3's two corrections (errata 1931 and 1932)
+  also got their decisions entries.
+- **Section 15.1** (erratum 2285, a one-word typo in the keyed option): the
+  footer clause reworded; the entry carries `typo: true`, as Section 3.6's
+  does (erratum 1807).
+- **Section 9.1**: the note named "option b" under an item keyed at b. It
+  names no place now.
+- **Section 25.5**, a true-or-false item: the note said that the source keys
+  the second option, which gives the page's. It says that the source's key
+  is one the section contradicts and that the page keys the other option.
+- **The independent reader's findings on this book** (8 of its 18), all
+  applied: 9.1's note; 16.5's note, which quoted the source's wording of a
+  replaced key beside a replacement that resembles it; 19.2's footer, twice;
+  22.4's footer, twice, and its note; 22.5's footer. On 22.4 the note is
+  stricter than the reader asked: it no longer says that a replaced option
+  was the source's key.
+- **Section 1.7**: the footer gave a self-check's key, "X-rays", which is
+  also the key of the first multiple choice; the two words are gone. Found
+  when the footer check was run over every book.
+
+The corrected keys of this book, as the page fixer found each (14 of the
+shelf's 41: eight re-keys, three edited keyed options, and three one-word
+typos, two of which carry `typo: true`; erratum 2528's has an entry and a
+note of its own and needs no flag):
+
+| Erratum | Page | Item line | Class | Note under item | Entry | Footer |
+|---|---|---|---|---|---|---|
+| 2528 | `21-the-lymphatic-and-immune-system/02-barrier-defenses-and-the-innate-immune-response` | 219 | edited keyed option (one-word typo) | none: a typo (the note there is on option 3) | had one | the option's words stand in another clause; left |
+| 2579 | `22-the-respiratory-system/02-the-lungs` | 120 | re-key | had one | had one | the option's words stand in another clause; left |
+| 2580 | `22-the-respiratory-system/05-transport-of-gases` | 222 | re-key | had one | had one | stated the key; reworded |
+| 2584 | `22-the-respiratory-system/01-organs-and-structures-of-the-respiratory-system` | 295 | re-key | had one | had one | stated the key; reworded |
+| 2582 | `22-the-respiratory-system/04-gas-exchange` | 194 | edited keyed option | had one | had one | stated the key; reworded |
+| 2426 | `19-the-cardiovascular-system-the-heart/02-cardiac-muscle-and-electrical-activity` | 222 | re-key | had one | had one | stated the key; reworded |
+| 2424 | `19-the-cardiovascular-system-the-heart/05-development-of-the-heart` | 79 | re-key | had one | had one | clean |
+| 2316 | `16-the-neurological-exam/05-the-coordination-and-gait-exams` | 124 | edited keyed option | had one | had one | stated the key; reworded |
+| 2285 | `15-the-autonomic-nervous-system/01-divisions-of-the-autonomic-nervous-system` | 254 | edited keyed option (one-word typo) | none: a typo | none: a typo | stated the key; reworded |
+| 1807 | `03-the-cellular-level-of-organization/06-cellular-differentiation` | 117 | edited keyed option (one-word typo) | none: a typo | none: a typo | clean |
+| 1931 | `06-bone-tissue-and-the-skeletal-system/03-bone-structure` | 330 | re-key | had one | written, second fixer | stated the key; reworded |
+| 1932 | `06-bone-tissue-and-the-skeletal-system/03-bone-structure` | 343 | re-key | had one | written, second fixer | stated the key; reworded |
+| 2017 | `09-joints/01-classification-of-joints` | 131 | edited keyed option | had one | had one | clean |
+| 2730 | `25-the-urinary-system/05-physiology-of-urine-formation` | 162 | re-key | had one | had one | stated the key; reworded |
+
+`verify-section` passes on the ten pages.
+
+### The gates
+
+- **`tools/verify/corrected-key-notes.mjs`**, inside `verify:source-keys`:
+  every `kind: 'key'` line of a life-sciences section page has a Source note
+  directly under its item and a decisions entry, unless the line carries
+  `typo: true`, and that flag is proved against the pinned CNXML (the page's
+  keyed option stands where the source's does and differs in one word,
+  respelled). "41 corrected key(s) on life-sciences section pages: 36 held
+  to a Source note under the item and a decisions entry, 5 one-word
+  typo(s)". On the pages as they stood: 23 items with no note, 25 with no
+  entry. What the proof cannot see: a misspelling that is itself another
+  term ("ileum" for "ilium").
+- **`tools/lint/choice-note.mjs`**, every book: a note under a multiple
+  choice does not name the place of the item's own key (109 notes, 47 name a
+  place, 0 hits; 9.1's old note is the one it refuses), and under an item of
+  two options a note that speaks of a key names no place (25.5's old note).
+- **`tools/lint/footer-choice-key.mjs`**, every book: a footer clause does
+  not state a multiple choice's key as its key, in the option's words or by
+  its letter. On the old pages: 15 clauses on 13 pages of the shelf (this
+  book's 6.3 twice, 16.5, 19.2, 22.1, 22.4, 22.5, 25.5). Not read: a key
+  given in other words (three of the 18 reworded clauses), and which of two
+  items a bare letter belongs to.
+
+Each was seen to fail in a scratch copy of `tools/`: 20 sabotages for the
+three checks, 5 more for the two-option rule and for turning the footer
+check on for every book.
+
+### What each decision changed: the fixer's ledger
+
+#### AL — ledger
+
+Paths are under `W/docs/`. `LS` = `subjects/life-sciences.md`, `KC` = `knowledge-check-playbook-life-sciences.md`, `AP/` = `briefs/anatomy-physiology/`.
+
+| decision | where (file:line after the edit) | what changed, in 25 words | the check you ran, and what it printed |
+|---|---|---|---|
+| L1 finding 8, A | LS:1049–1056 | The corrected-key bullet also asks for the Source note under the item and the `reconciliation-decisions.json` entry. | Read `DISCLOSED_DEVIATIONS` (`kind: key`) against pages and decisions file: 39 pages; no note and no entry on the same 11 Biology pages plus 3 Microbiology misspellings; 29.1 has a note, no entry. Evidence holds. The 12 pages are the parent's. |
+| L1 finding 9, A | LS:708, 976–977, 987–989; `subjects/microbiology.md`:374–376 | One order: summary item, glossary `textin`, body sentence. The two other statements of it are cut; Microbiology's list is reordered. | `grep` found the four passages as quoted. Microbiology: the two moved items each occur once before and once after, no word changed. |
+| L2 finding 6, A | KC:132–134 | A term a section item already keys is not a recall key on a check. | Counted `textin` keys on every check against their own section page: 505, with 2 hits (Biology 17.2 `genetic marker`, Microbiology 8.3 `redox potential`). The two items are the parent's. |
+| L2 finding 7 and L3 finding 9, A | KC:209–213; `AP/kc-prompts/second-checker.md`:9 | The playbook takes the two exceptions, on the parent's authorization; the second checker is told an authorized change is no defect. | History lines 2837 and 3200 record 11.5 and 27.3. L2's wording used, set in parentheses so the sentence still parses. **Other readers:** the Chemistry and Physics Knowledge Check authors, checkers, and sweeps are sent to this bullet; `kc-run.md` §0, which binds their parents, already had both exceptions. Request 1. |
+| L2 finding 8, A | `subjects/anatomy-physiology.md`:172–174; `AP/author.md`:189–191; `AP/checker.md`:74–82; `AP/run.md`:193–195 | Rule 1 states the one test; the author and checker briefs and the recipe cite it; the recipe loses "a paragraph". | The four tests stood as the question's table quotes them. The checker's "figure" stays for feature-box questions, whose rule (LS, "Unkeyed source questions") admits a figure. |
+| L2 finding 18 | none | Recorded only: done when the next life-sciences book is pinned. | — |
+| L2 finding 19 | none | Recorded only: the 30 shelf rules move when the next book is pinned. | — |
+| L2 finding 22 | none | Recorded only: the briefs' restated rules are cut in the same pass as finding 18. | — |
+| L3 finding 1, A | `AP/run.md`:119–127, 322–323 | The `grep` that writes `$SP/ap-errata.txt` moved from §2 to the end of §1 step 4; §2 names the file. | It was the only command writing the file. The command with its parenthesis, and "A bare `grep 'Anatomy'` … sentences.", are word for word (string compare). The second was not in the question's edit: it explains the command, so it moved with it. |
+| L3 finding 2, A | `AP/run.md`:309–313, 333–338 | `build-map` runs as each author reports, before that checker starts; the checker's prompt says an unlinked sibling is not a defect. | "silently skip a chapter with no `source-map.json` rows" and the hand-count sentence kept word for word. Left as it stood: "before the checkers repeat the finding page by page". |
+| L3 finding 3, A | `AP/run.md`:505–510, 590 | The link check opens step 0 of the close-out; step 6 starts at `npm run baseline:update`. | String compare: the moved text differs in no word. "Then" before `npm run baseline:update` dropped. "(step 0b)" still names (b). |
+| L3 finding 4, A | `AP/run.md`:511–513, 535–536 | (a) and (c) start together, (b) after (a); a tool bug is the parent's to fix, with a test. | `grep -rnF "Delegate the mechanical"` over docs, tools, data: only this line. The Clerk's model for (b) and (c) still stands in §0. |
+| L3 finding 6, A | LS:1110–1112 | The claim pass runs once the last page is on disk, beside the section checkers, before the solve. | `AP/run.md` §2 launches it "When a chapter's last page is on disk". |
+| L3 finding 5, A | `AP/kc-run.md`:14–15 and §0 | Three yield bullets and the head's tally left for history; "A second replacement round is normal, not a failure." stays. | History has the counts (lines 2848, 2993, 3107, and "Knowledge Check 1"). No live document cites the bullets. **Other readers:** the Chemistry and Physics Knowledge Check parents read §0; its first bullet still orders all four readings. |
+| L3 finding 10, A | `AP/kc-prompts/README.md`:11–14 | The README says the files are Unit 5's, changed by hand, and a new book starts from the Chemistry prompts. | `grep -c` printed 1 to 5 for every prompt file. The option's "has a placeholder for each" became "take each of these from a placeholder or do not name it": the Chemistry prompts name no model page and no headline name. |
+| L3 findings 11 and 12, A | `AP/kc-run.md`:174–175, 266–268, 280–282; `AP/kc-prompts/README.md` (last bullet gone) | The two lasting sentences are in §4 steps 2 and 4; the README and §2 no longer name the clerk files. | Erratum 2827 is filed and "Knowledge Check 5" is in history (line 3001). No test or tool names either file. Requests 2, 3, 4. |
+| L3 finding 14, B | `AP/kc-prompts/author.md`:25 | The "Rubric clauses" bullet gains the rule on a clause that restates its stem. | The file had no such sentence; `kc-run.md` §0 has it for the parent. |
+| L3 findings 15, 16, 17, A | `AP/run.md`:93–94 | One warning line at the top of §1. | — |
+| L3 finding 18 | none | Recorded only: the table of this book's own values comes with the rewrite. | — |
+| L3 finding 20, second half | none | Recorded only: Part B's path waits for the rewrite. The first half is not in this task; `run.md` §0 already reads as it asks (lines 65–69). | — |
+
+Edits no decision named: none, beyond line breaks beside the edits.
+
+Checks at the end: `documentation.test.mjs` 68 pass, 0 fail; `corpus-words.mjs` "every document is counted and every reader's list resolves".
+
+### Text moved from the operative documents
+
+#### AL — text cut, verbatim
+
+##### docs/subjects/life-sciences.md — "Exercises", "Summary items" (L1 finding 9)
+
+When an objective
+group runs thin, reach for a summary item before inventing anything else.
+
+##### docs/subjects/life-sciences.md — "The Practice block" (L1 finding 9)
+
+, and fill thin groups with key-term
+recall.
+
+##### docs/subjects/life-sciences.md — "The Practice block", "An objective group left thin by the source may get an author-written item" (L1 finding 9)
+
+Prefer a glossary `textin`
+when a term fits the objective.
+
+##### docs/subjects/life-sciences.md — "Verification", "Prose claim pass", "Who." (L3 finding 6)
+
+after the section checkers and
+    before the orchestrator's solve
+
+##### docs/knowledge-check-playbook-life-sciences.md — "Content rules", "A Knowledge Check stem may not duplicate a section Practice item." (L2 finding 6)
+
+a glossary
+  term already recalled on the section page may be recalled here from a
+  differently worded meaning.
+
+##### docs/briefs/anatomy-physiology/run.md — §1 step 6 (L2 finding 8)
+
+An Interactive Link answer is fixed by module TEXT (a sentence, a
+   paragraph, a caption)
+
+##### docs/briefs/anatomy-physiology/run.md — §2 (L3 finding 2)
+
+After the last author reports, run `node tools/source/openstax-source.mjs
+build-map` at once:
+
+##### docs/briefs/anatomy-physiology/run.md — §4 step 0 (L3 finding 4)
+
+**Delegate the mechanical close-out to Clerks (Sonnet), launched
+   together once the pages are stable**.
+
+##### docs/briefs/anatomy-physiology/run.md — §4 step 0 (d) (L3 finding 4)
+
+(d)
+   any tool bug a checker found.
+
+##### docs/briefs/anatomy-physiology/kc-run.md — the head, before §0 (L3 finding 5)
+
+What that run measured, on all-Opus authors:
+checkers 13 findings on 72 items, sweeps 2 (both already among the
+checker's), parent read 0 beyond them, second checker 2 of 5
+replacements rejected — so with Opus authors the checker and the second
+checker carry the yield, and a second replacement round is normal, not a
+failure.
+
+##### docs/briefs/anatomy-physiology/kc-run.md — §0 "What the runs measured" (L3 finding 5)
+
+- **The sweeps earned their wave on Unit 2** where on Unit 1 they found
+  nothing new: 4 hard flags on 129 items (a page sortbins bin naming the
+  key's root, a page description, a Practice sortbins label plus rubric, a
+  sibling section's item re-asked), all missed by the per-chapter checkers.
+
+##### docs/briefs/anatomy-physiology/kc-run.md — §0 "What the runs measured" (L3 finding 5)
+
+- **The sweeps carried the hard yield** (Unit 4): the four
+  chapter checkers found 0 hard on 72 items; both hard findings (an
+  18.1↔20.5 cross-block twin, a 21.7 rubric printed by the page's cloze) and
+  four of the seven replacements came from the two sweeps, each reading every
+  item beside its section page and the other blocks.
+
+##### docs/briefs/anatomy-physiology/kc-run.md — §0 "What the runs measured" (L3 finding 5)
+
+- **The sweeps out-yielded the checkers four to one on the margin**: checkers 8 hard on 108 items, sweeps 17 hard (about half
+  overlapping the checkers and each other); the sweeps' own margin was page
+  objective headings and hints (22.4, 22.7), sibling-page rubrics (25.1,
+  26.3), page hints naming a rubric clause (25.2), and the elimination cases
+  above.
+
+##### docs/briefs/anatomy-physiology/kc-run.md — §2 "The wave" (L3 findings 11 and 12)
+
+and the Unit 5 run's two clerk briefs
+as worked examples
+
+##### docs/briefs/anatomy-physiology/kc-prompts/README.md — the file list, last bullet (L3 findings 11 and 12)
+
+- `errata-clerk.md`, `closeout-clerk.md` — the Unit 5 run's Sonnet clerk
+  briefs, worked examples rather than templates: the errata one names its
+  finding and entry number, the close-out one the three files and the
+  `$SP/kc/RUN-FACTS.md` record it writes from (`run-facts-template.md` is the
+  chapter run's shape; the KC record's headings are in `closeout-clerk.md`).
+
+#### `docs/briefs/anatomy-physiology/kc-prompts/errata-clerk.md`, deleted, whole
+
+#### Errata drafter — Anatomy and Physiology Unit 5 Knowledge Check (Sonnet clerk)
+
+You draft one erratum entry in `docs/openstax-errata.md` for the Unit 5 Knowledge Check run of OpenStax Anatomy and Physiology 2e. Edit that file with the Edit tool only (insert; never rewrite the file; never touch any other file). Never run a git command. Repository root: /Users/derek/athenaeum-populi.
+
+##### The finding (parent-confirmed from both CNXML modules)
+- Module m46414 (§26.3 Electrolyte Balance), body paragraph under the "Angiotensin II" heading (find its `fs-id` in `sources/openstax/osbooks-anatomy-physiology/modules/m46414/index.cnxml`): "Angiotensin II causes vasoconstriction and an increase in systemic blood pressure. This action increases the glomerular filtration rate, resulting in more material filtered out of the glomerular capillaries and into Bowman's capsule."
+- Module m46424 (§25.8 Endocrine Regulation of Kidney Function), the Angiotensin II paragraph (find its `fs-id`): "It acts systemically to cause vasoconstriction as well as constriction of both the afferent and efferent arterioles of the glomerulus. In instances of blood loss or dehydration, it reduces both GFR and renal blood flow, thereby limiting fluid loss and preserving blood volume." Also check the module's hormone summary table row for angiotensin II and quote its GFR column if it has one.
+- The two modules contradict each other on angiotensin II's effect on GFR; the 25.8 account (constriction of both arterioles reduces GFR and renal blood flow) is the physiologically standard one, and 26.3's "this action increases the glomerular filtration rate" does not follow from systemic vasoconstriction in the book's own account.
+- Local handling: the 26.3 section page (`content/life-health-sciences/anatomy-physiology/26-fluid-electrolyte-and-acid-base-balance/03-electrolyte-balance.md`, line 125) transcribes the sentence as printed. Confirm whether the page footer or `data/openstax/reconciliation-decisions.json` already mentions it (grep "glomerular filtration" in both); the parent found no errata entry for it (grep the errata file for "increases the glomerular filtration rate" yourself to confirm before writing). No Knowledge Check item and — check — no 26.3 or 25.8 Practice item rests on the sentence; name the greps you ran. Decision: kept as printed, no page edit, no reconciliation entry (the same handling as erratum 2577; read that entry for the shape).
+- Found by the Chapter 26 Knowledge Check author, confirmed by the parent against both modules, November 1, 2026.
+
+##### What to write
+Entry number **2827** (the last entry is 2826; confirm with `grep -n '^### 282' docs/openstax-errata.md`), inserted directly after the 2826 entry and before the "## Reviewed and *not* errata (Anatomy and Physiology chapter 26, November 1, 2026)" block that follows it — read 30 lines around that boundary first so the insertion lands between the 2826 "Local handling" bullet and that heading. Follow the file's entry shape exactly (heading `### 2827. m46414 (§26.3 Electrolyte Balance) — <short title>`, then the four bold bullets Current text / Why it is wrong / Suggested correction / Local handling), quoting the CNXML with its `fs-id` and the print page from the PDF if other 26.3 entries cite one (copy their convention; if you cannot verify a PDF page, omit it rather than guess). Use the file's typographic quotes and dashes as its neighbours do.
+
+Final message, five lines: the entry number, the fs-ids quoted, the line it was inserted at, the greps you ran and their results, and anything you could not verify.
+
+#### `docs/briefs/anatomy-physiology/kc-prompts/closeout-clerk.md`, deleted, whole
+
+#### Close-out clerk — Anatomy and Physiology Unit 5 Knowledge Check (Sonnet)
+
+You record the landed Unit 5 Knowledge Check in the project's documentation. Edit with the Edit tool only (never rewrite a file whole), never run a git command, touch only the three files named. Repository root: /Users/derek/athenaeum-populi. Facts come from `$SP/kc/RUN-FACTS.md` (the parent's record) and `$SP/PARENT-NOTES.md`; do not invent numbers — anything not in those files is omitted or marked "not recorded".
+
+1. `docs/subjects/anatomy-physiology.md`, section "Knowledge checks": after the "Unit 4 landed October 27, 2026 …" paragraph, add a "Unit 5 landed November 1, 2026: …" paragraph in the same shape (file, item count over section count, weight 31, which chapters shifted — none, chapter 27 is not yet authored — and the pointer to the history file).
+2. `docs/history/anatomy-physiology.md`: add a section `## Knowledge Check 5 — Unit 5, chapters 22–26 (November 1, 2026)` immediately after the "Knowledge Check 4" section (before "## Examples moved from the playbook"), in the same shape as the Knowledge Check 4 section (read it whole first): opening paragraph (file, title, weight, section counts per chapter, item counts by type, MC key slots), run shape, then the bullets Checker yield, Sweep yield, Second checker, Replacements (one sub-bullet per replaced item with section, old → new, reason, who found it), parent one-line fixes, cross-block leaks, spread exceptions, blind solve, errata, lessons, costs — each only as far as RUN-FACTS supplies it.
+3. `docs/briefs/anatomy-physiology/kc-run.md`: under "## 0. What the runs measured", append the lesson bullets RUN-FACTS lists under "Lessons", each as one bullet in the existing style ("**Bold claim**: evidence."), with no date and no run tag (test); the run's counts (sections, items, checker and sweep totals, replacements, second checker result, solve result, errata count, wall time) go to the history section of step 2 only.
+
+Final message, five lines: the three files, the line ranges you inserted at, and anything RUN-FACTS did not supply.

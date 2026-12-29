@@ -126,7 +126,8 @@ here adds or changes:
    The first names the rows of "Shape rows" the page's answers fit (every row
    they cite is taken with them); the second a section, whole (`chemistry.md`,
    "Graph readings", for a graph reading; for a vector `math.md`, "Vectors";
-   for an `apfigure` the same file's "Static figures: graph-core rules", and
+   for an `apfigure` the same file's "Static figures: graph-core rules", with
+   its "Figures in three dimensions" for a `kind="space"` figure, and
    `calculus.md`, "Figures"); the third the numbered items of a section that is
    one numbered list (item 13, for a proof). The sections of `physics.md` a
    page opens on demand need no bullet: `node tools/source/physics-reading.mjs
@@ -355,8 +356,12 @@ The last page of a chapter: `chapter-review.md`, titled "Chapter N Review"
 second rulings round, since its problems lean on every section, and goes
 through the same steps as a section: its values reading (made with the
 chapter's, step 7), one author, a checker with a masked page, a rendered-page
-reader, and the chapter's blind solve. The claim pass, the consistency reader,
-and the fix check do not read it.
+reader, one reader for claims and consistency, and the chapter's blind solve.
+The chapter's claim pass, consistency reader, and fix check have run before the
+Review is written and do not read it. **Once the Review's checker has reported,
+one Author-kind agent does the first two of those readings on the Review and the
+landing page together** (`$SP/claim-pass.md` and `$SP/consistency.md`, report
+`$SP/claims-chNN-review.md`).
 
 - **The run facts** take the output of `python3 tools/source/physics-prep.py
   review <chapter>`, in the page's block (`# PAGE Chapter N Review

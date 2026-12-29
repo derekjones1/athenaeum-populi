@@ -2,17 +2,19 @@
 
 Copy this file to `$SP/run-facts.md` and fill every `<…>`. It holds what
 is true of THIS run only; the book's standing rules are
-`docs/subjects/calculus.md`.
+`docs/subjects/calculus.md`. A [Calculus] mark stands before what the next
+mathematics book replaces (`run.md` says how far a mark reaches); delete the
+marks from the copy.
 
-- Book: `content/math/calculus-volume-<V>/`, chapter folder `<NN-slug>/`.
-- Source bundle: `sources/openstax/osbooks-calculus-bundle`, pinned
+- [Calculus] Book: `content/math/calculus-volume-<V>/`, chapter folder `<NN-slug>/`.
+- [Calculus] Source bundle: `sources/openstax/osbooks-calculus-bundle`, pinned
   `<commit, date>`. The PDF was built <date>, so expect the CNXML to carry
   later corrections.
-- PDF index = printed folio + <offset; 8 for Volume 1 — re-check>. Page
+- PDF index = printed folio + [Calculus] <offset; 8 for Volume 1 — re-check>. Page
   images: `$SP/pdf/ch<NN>/p-NNN.png` (NNN = PDF index). Answer key for the
   chapter: `$SP/pdf/ch<NN>/ak-NNN.png` (odd exercises only; the CNXML
   `<solution>` is the same key and is the authority).
-- Footer, exactly this shape (fill the section and slug):
+- [Calculus] Footer, exactly this shape (fill the section and slug):
   `<small>This section is adapted from [Calculus Volume <V>, Section N.M: Title](https://openstax.org/books/calculus-volume-<V>/pages/N-M-slug) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-<V>). Changes: ….</small>`
 - Frontmatter: `title`, `description`, `source_section: "N.M"`, `weight: M`.
 
@@ -31,9 +33,9 @@ holds uncommitted files under `<folders>`. Every agent of this run writes
 only its own page and files under `$SP`; reports a needed change to any
 other file to the parent instead of making it; runs no git command that
 changes state and no whole-tree regenerating command (`baseline:update`,
-`ledger:merge`, `build-map`, `calculus-shared.mjs write`, the upstream
-audit); and reports a gate that fails on a path outside its chapter folder
-in one line without fixing it. Errata numbers for this run start at
+`ledger:merge`, `build-map`, [Calculus] `calculus-shared.mjs write`, the
+upstream audit); and reports a gate that fails on a path outside its chapter
+folder in one line without fixing it. Errata numbers for this run start at
 `<number>`, ruling numbers at `<number>`.
 
 ## What this chapter holds that the rulings may not cover

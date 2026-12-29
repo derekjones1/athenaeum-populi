@@ -23,6 +23,8 @@ import { buildFigure, buildGraph, buildNumberLine, buildSpace } from '../../asse
 import { measureTextWidth } from '../../assets/js/lib/math/text-metrics.mjs';
 import { footerLicense } from './footer-license.mjs';
 import { footerTextKey } from './footer-text-key.mjs';
+import { keyPlaceNamed, noteUnder, sourceKeyPlaceOfTwo } from './choice-note.mjs';
+import { footerChoiceKey } from './footer-choice-key.mjs';
 import { REASON_CLOSING } from './chemistry-readings.mjs';
 
 const APFIGURE_BUILDERS = Object.freeze({
@@ -363,7 +365,7 @@ import { checkText, closedForm, foldedForms, isOlderName, isPrefixName, normaliz
 // A textin whose answer is a chemical formula or equation is validated by the
 // grader that reads it, not by the word rules.
 import { chemKeyProblem } from '../../assets/js/lib/text/check-chem.mjs';
-import { CELL_CLOSING, CELL_CLOSING_LONG, CHARGE_CLOSING, CONFIGURATION_CLOSING, HYBRID_CLOSING, ORDERING_CLOSING, QUANTUM_CLOSING, equationMemberPrinted, keyComparable, printsKey } from './lints-leaks.mjs';
+import { equationMemberPrinted, keyComparable, printsKey, withoutFormClosing } from './lints-leaks.mjs';
 // The sentence an item asks in, read by the year exemption of digit grouping.
 import { closingOf } from './chemistry-display-sign.mjs';
 import { systematicName } from '../../assets/js/lib/text/older-names.mjs';
@@ -3098,18 +3100,7 @@ export function lintHugo(src, filename = '', options = {}) {
   // ordinary number.") is no part of the asking: it is set aside first, so
   // the sentence that names the part (20.1: "Enter the hybridization of
   // carbon 3.") is the one cut, and the parts read as parts (December 10,
-  // 2026).
-  const FORM_CLOSINGS = [CELL_CLOSING_LONG, CELL_CLOSING, CHARGE_CLOSING, CONFIGURATION_CLOSING, HYBRID_CLOSING, ORDERING_CLOSING, QUANTUM_CLOSING];
-  const withoutFormClosing = (text) => {
-    let rest = text;
-    for (let found = true; found;) {
-      found = false;
-      for (const closing of FORM_CLOSINGS) {
-        if (rest.endsWith(` ${closing}`)) { rest = rest.slice(0, -closing.length - 1); found = true; }
-      }
-    }
-    return rest;
-  };
+  // 2026; `withoutFormClosing`, lints-leaks.mjs).
   const sharedStemOf = (question) => {
     const text = withoutFormClosing(String(question ?? '').split(/\s+/).filter(Boolean).join(' '));
     // A sentence can end inside math, the period before the closing dollar
@@ -3617,6 +3608,18 @@ export function lintHugo(src, filename = '', options = {}) {
         err(index, `multiplechoice (${q.slice(0, 40)}…): ${name} contains a print-source “Try It” label — keep the source number in working notes`);
       }
     }
+    // …nor gives it by its place (choice-note.mjs; December 29, 2026: 9.1 of
+    // Anatomy and Physiology named "option b" under an item keyed at b).
+    const keyPlaceInNote = (at, count) => {
+      const under = noteUnder(mediaSrc, end);
+      const named = under && at >= 0 ? keyPlaceNamed(under.text, at, count) : null;
+      if (named) err(under.index, `multiplechoice (${q.slice(0, 40)}…): the Source note under the item says ${JSON.stringify(named)}, and that is the place of the option the item keys — a note names only the SOURCE's keyed option by its place; where the page replaced that option in its own place, quote the source's option and say the page does not print it`);
+      // …nor, of two options, the place of the other one as a key (25.5 of
+      // Anatomy and Physiology, the same day: "The source keys the second
+      // option" under a true-or-false item keyed "true").
+      const ofTwo = under && !named ? sourceKeyPlaceOfTwo(under.text, count) : null;
+      if (ofTwo) err(under.index, `multiplechoice (${q.slice(0, 40)}…): the Source note under the item says ${JSON.stringify(ofTwo)}, and the item has two options — the place of the source's key there gives the page's; say that the source's key is one the section's text contradicts and that the page keys the other option, and name neither`);
+    };
     if (params.mode === 'graph') {
       if (params.answerIndex == null || params.answerIndex === '') {
         err(index, 'multiplechoice(graph): missing answerIndex');
@@ -3627,6 +3630,7 @@ export function lintHugo(src, filename = '', options = {}) {
         if (opts.length < 2) err(index, 'multiplechoice(graph): at least two options are required');
         if (Number(params.answerIndex) >= opts.length) err(index, `multiplechoice(graph): answerIndex ${params.answerIndex} but only ${opts.length} option(s)`);
         graphAnswerIndexes.push({ index, n: Number(params.answerIndex) });
+        keyPlaceInNote(Number(params.answerIndex), opts.length);
         // Every option is a spec JSON object, validated exactly like an
         // apfigure body; its kind rides inside the JSON. The prerendered
         // <svg> form was retired when the last twelve were converted.
@@ -3661,10 +3665,11 @@ export function lintHugo(src, filename = '', options = {}) {
       // 2026: 19.2, 19.5, 22.1, and 22.2 had printed the house key under
       // the item, and 22.1's note named a neighbour's key).
       const key = normalizeText(params.answer || '');
-      const note = /^[ \t]*\r?\n[ \t]*\r?\n?[ \t]*(?:\*Source note:\*([^\n]*)|\*\(Source note:([\s\S]*?)\)\*)/.exec(mediaSrc.slice(end, end + 2000));
-      if (key && note && ` ${normalizeText(note[1] ?? note[2])} `.includes(` ${key} `)) {
-        err(end + note.index, `multiplechoice (${q.slice(0, 40)}…): the Source note under the item prints its key ${JSON.stringify(params.answer.slice(0, 40))} — a note under a re-keyed item names the source's option by position only and says the page keys a different option; the naming clause and the reasoning go in the footer`);
+      const note = noteUnder(mediaSrc, end);
+      if (key && note && ` ${normalizeText(note.text)} `.includes(` ${key} `)) {
+        err(note.index, `multiplechoice (${q.slice(0, 40)}…): the Source note under the item prints its key ${JSON.stringify(params.answer.slice(0, 40))} — a note under a re-keyed item names the source's option by position only and says the page keys a different option; the naming clause and the reasoning go in the footer`);
       }
+      keyPlaceInNote(opts.indexOf(params.answer), opts.length);
       // An option renders as Markdown text with `$…$` math, so TeX outside a
       // math span prints raw (`\cos^3\theta-…` on Precalculus 7.2–7.4 until
       // October 5, 2026; no gate read the built options).
@@ -3684,14 +3689,18 @@ export function lintHugo(src, filename = '', options = {}) {
   // Practice group, so in a group holding any infinite-keyed fill-in, every
   // fill-in that asks a limit carries the legend. A table-cell item ("Enter
   // entry b, the value at …") names a limit and asks a functional value, so
-  // it owes none (`docs/subjects/calculus.md`, rulings 2 and 5).
+  // it owes none (`docs/subjects/calculus.md`, rulings 2 and 5). The other
+  // half of ruling 2 (Derek, December 29, 2026): a group with no infinite key
+  // carries no legend, and in the body only an infinite key carries it.
+  const isInfiniteKey = (sc) => /^[+-]?\\infty$/.test((sc.params.answer || '').replace(/\s+/g, ''));
+  const legendWithoutInfinity = (q, why) => `fillin (${q.slice(0, 40)}…): the stem ends with the legend "${OUTCOME_LEGEND}", and ${why} — take the legend out: it offers an infinite answer where none is asked for (docs/subjects/calculus.md, ruling 2)`;
   const practiceAt = gradedBlock(mediaSrc)?.[0] ?? -1;
   if (practiceAt >= 0) {
     const groupStarts = gradedGroupStarts(mediaSrc);
     const groupOf = (index) => groupStarts.filter((start) => start <= index).length;
     const inPractice = fillins.filter((sc) => sc.closed !== false && sc.index > practiceAt && groupOf(sc.index) > 0);
     const infiniteGroups = new Set(inPractice
-      .filter((sc) => /^[+-]?\\infty$/.test((sc.params.answer || '').replace(/\s+/g, '')))
+      .filter(isInfiniteKey)
       .map((sc) => groupOf(sc.index)));
     for (const sc of inPractice) {
       const q = sc.params.question || '';
@@ -3699,6 +3708,14 @@ export function lintHugo(src, filename = '', options = {}) {
         err(sc.index, `fillin (${q.slice(0, 40)}…): a limit fill-in in a Practice group that holds an infinite key ends with the legend "${OUTCOME_LEGEND}" — on the infinite items alone the legend gives their answers away`);
       }
     }
+    for (const sc of inPractice) {
+      const q = sc.params.question || '';
+      if (q.includes(OUTCOME_LEGEND) && !infiniteGroups.has(groupOf(sc.index))) err(sc.index, legendWithoutInfinity(q, 'no key of its Practice group is infinite'));
+    }
+  }
+  for (const sc of fillins) {
+    const q = sc.params.question || '';
+    if (sc.closed !== false && (practiceAt < 0 || sc.index < practiceAt) && q.includes(OUTCOME_LEGEND) && !isInfiniteKey(sc)) err(sc.index, legendWithoutInfinity(q, `its key is ${sc.params.answer}`));
   }
   // Options are shown in the order written — nothing shuffles them — so a
   // page whose every free-order multiple choice lists its key first is
@@ -3995,6 +4012,8 @@ export function lintHugo(src, filename = '', options = {}) {
   // Nor does the attribution footer print one: it stands on the page the
   // item is answered on (footer-text-key.mjs, December 24, 2026).
   for (const hit of footerTextKey(mediaSrc, filename)) err(hit.index, hit.message);
+  // …nor states the key of a multiple choice, corrected or not (footer-choice-key.mjs, December 29, 2026).
+  for (const hit of footerChoiceKey(mediaSrc)) err(hit.index, hit.message);
 
   // ---- selfcheck shortcode rules ---------------------------------------------
   // No key at all — the model answer is the paired inner content — so the

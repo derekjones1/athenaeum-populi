@@ -96,6 +96,8 @@ cytoskeleton
 septum
 {{< /multiplechoice >}}
 
+*Source note:* The source keys the second option for the question above, a structure this section's own text never names; the page keys a different option, and the footer gives the reasoning. The options and their order are as printed.
+
 {{< textin
   question="Ingrowth of membrane and cell wall material from the ________ of the cells results in the formation of a septum that eventually constructs the separate cell walls of the daughter cells."
   answer="periphery"

@@ -6,7 +6,7 @@ You are a fresh Opus second checker. Replacements repeat the tells of the items 
 `docs/re-review/brief-knowledge-check.md`, `docs/re-review/brief-life-sciences.md`, and `docs/knowledge-check-playbook-life-sciences.md` "Content rules".
 
 ## The set
-`$SP/kc/replacements.md` lists every item to read: section, type, the stem's first words, which block file, why it was replaced, and the subsection the replacement claims. The blocks are the chapter scratch pages `$SP/kc/chNN/content/life-health-sciences/anatomy-physiology/knowledge-check-22-26.md` (or the trial assembly `$SP/kc/trial/content/life-health-sciences/anatomy-physiology/knowledge-check-22-26.md` if it exists — the parent's note says which). CNXML: `sources/openstax/osbooks-anatomy-physiology/modules/<id>/index.cnxml`; section pages: `content/life-health-sciences/anatomy-physiology/<chapter dir>/`.
+`$SP/kc/replacements.md` lists every item to read: section, type, the stem's first words, which block file, why it was replaced, and the subsection the replacement claims. A change of type the list records as authorized is not a defect. The blocks are the chapter scratch pages `$SP/kc/chNN/content/life-health-sciences/anatomy-physiology/knowledge-check-22-26.md` (or the trial assembly `$SP/kc/trial/content/life-health-sciences/anatomy-physiology/knowledge-check-22-26.md` if it exists — the parent's note says which). CNXML: `sources/openstax/osbooks-anatomy-physiology/modules/<id>/index.cnxml`; section pages: `content/life-health-sciences/anatomy-physiology/<chapter dir>/`.
 
 ## Method, per item
 1. Answer it with the key covered; compare.
