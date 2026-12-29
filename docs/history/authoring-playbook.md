@@ -1608,9 +1608,10 @@ of the entry above stand.
 
 Nothing is owed before the chapter is authored. No question of this review
 is open. Of the 24 decisions that wait ("The decisions that are recorded and
-wait", in the entry above), none falls due before the end of Physics 1:
-each is left as it is or waits for the book's end, another book's pinning,
-or a kit's next use.
+wait", in the entry above), none is due before Chapter 10: each is left as
+it is or waits for the event its row names, which is the book's end, another
+book's pinning, a kit's next use, the next pass over several pages of a
+book, or the first page that meets the case.
 
 **Four items of the list of December 28, 2026 were not carried into this
 review's questions and have no ruling** (`docs/history/physics.md`, "The
