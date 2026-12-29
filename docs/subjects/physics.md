@@ -1713,6 +1713,7 @@ the Calculus volumes derive their shared sections.
 | Teaching `verify:source-keys` to pass a print worked with 9.81 that differs from its key at the key's own figures; Chemistry's `data-differs` register reads only a key under `last-digit:1` or `2`, and this book's is `0` | when the first case appears |
 | The form and the figure count of a sound level in decibels | at Chapter 17's values reading |
 | One list, on `physics-inherited.md`, of the Chemistry shape rows a keyed answer of this book takes, in place of the thirteen names above the table of its "Exercises" and of the rows of that table no keyed answer takes | at the book's end, when every chapter is authored |
+| Section 2.3's keys 10.2 and −1.3 carry `last-digit:1` though the stem or the figure prints their data: the parent reads both against "The figures of a measured key" | at Chapter 10's close-out |
 
 ### What the readiness scan found
 

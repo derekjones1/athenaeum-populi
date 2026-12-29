@@ -19,14 +19,13 @@ what else to read.
 | "author the Knowledge Check for chapters X–Y of Physics 1" | `docs/briefs/physics/kc-run.md` | the prompts in `kc-prompts/` beside it, under `docs/subjects/physics.md`, "Knowledge Checks" |
 | "author chapter N of Chemistry" | Chemistry is finished: an edit to one of its pages follows `docs/re-review/README.md` | its kit, `docs/briefs/chemistry/run.md`, is the model for the next physical-sciences book |
 | "author the Knowledge Check for chapters X–Y of Chemistry" | Chemistry is finished: an edit to one of its checks follows `docs/re-review/README.md` | its kit, `docs/briefs/chemistry/kc-run.md`, is the model for the next physical-sciences book |
-| "author chapter N of Calculus Volume V" | `docs/briefs/calculus/run.md` | the book's rules in `docs/subjects/calculus.md` on top of `math.md`, every new answer shape ruled on the grader (`tools/verify/probe-answer.mjs`) before the wave, an independent checker per section, and the blind solve of every graded item |
-| "author the Knowledge Check for chapters X–Y of Calculus Volume V" | `docs/briefs/calculus/kc-run.md` | the prompts in `kc-prompts/` beside it |
-| "author chapter N of Anatomy and Physiology" | `docs/briefs/anatomy-physiology/run.md` | the prep tool `tools/source/anatomy-physiology-prep.py`; that kit is also the template for the next life-sciences book |
+| "author chapter N of Calculus Volume V" | Calculus is finished: an edit to one of its pages follows `docs/re-review/README.md` | its kit, `docs/briefs/calculus/run.md`, is the model for the next mathematics book |
+| "author the Knowledge Check for chapters X–Y of Calculus Volume V" | Calculus is finished: an edit to one of its checks follows `docs/re-review/README.md` | its kit, `docs/briefs/calculus/kc-run.md`, is the model for the next mathematics book |
+| "author chapter N of Anatomy and Physiology" | Anatomy and Physiology is finished: an edit to one of its pages follows `docs/re-review/README.md` | its kit, `docs/briefs/anatomy-physiology/run.md`, is the template for the next life-sciences book |
 | edit or re-review a page already on the site, whether or not its book is finished | `docs/re-review/README.md` | record the run in the subject's `docs/history/` file |
 
 In Physics 1, a chapter that closes a block is followed by that block's
-Knowledge Check. In Calculus, a volume's Knowledge Checks follow the last
-chapter of each half of the book.
+Knowledge Check.
 
 ## How the parent runs a chapter, in every book
 

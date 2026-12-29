@@ -221,9 +221,9 @@ chapter or a whole book".
    ("the second figure") is not in its item's hash: after a reorder or a
    prose or figure edit, re-read the page's positional hints. Verify a
    relayed finding ("the label is wrong") against the image before passing
-   it on; some are wrong. Of a figure checker's geometry changes, spot-check
-   some image-first (the s–t points moved from 55 to 54; the step graph; a
-   refit cubic) before accepting them, as for a fixer's key change. Apply the
+   it on; some are wrong. Open every geometry change a figure checker
+   reports image-first (the s–t points moved from 55 to 54; the step graph;
+   a refit cubic) before accepting it, as for a fixer's key change. Apply the
    "needs parent" prose: footer `Changes:` clauses for a figure now drawn
    from the text, erratum amendments, a stale sampling sentence.
 4. **Errata.** One Opus errata compiler-verifier per run: it reads every

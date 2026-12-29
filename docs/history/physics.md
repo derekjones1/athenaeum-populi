@@ -5229,3 +5229,26 @@ with "physics" for "chemistry" and with what follows; a run follows
 4. **An echo**: a Check Your Understanding, a Practice item, or a Chapter Review problem, on ANY page of the block, with the same data as this item and the same answer (not merely the same method). Grep each datum. Hard — that is the duplicate the lint reads only word for word.
 
 5. The same example asked twice on the check, two of a section's items that are two answers of one example, or an example item and a written item asking one fact. Hard.
+
+## The corpus review: merged, and the next run (December 29, 2026)
+
+The review's two commits and this one are merged into `main` and pushed at
+Derek's instruction; the account is in `docs/history/authoring-playbook.md`,
+"The corpus review: the two open items decided, and the merge (December 29,
+2026)". For this book one thing changed in this commit: `physics.md`, "Owed,
+and when", gained the row that carries the reading of Section 2.3's two
+keys, which until now stood only in the "For Derek" list of December 28,
+2026.
+
+### The next run
+
+Chapter 10, Fixed-Axis Rotation, by `docs/briefs/physics/run.md`, which has
+the parent write the reading of each author and checker as files
+(`tools/source/physics-reading.mjs`). Block 3 is Chapters 9 to 11. Its
+Knowledge Check follows Chapter 11, and the drift reading follows that
+(`docs/briefs/consolidate.md`, "At a block's end"), diffing from `655e49a9`,
+the commit of the entry above, where `data/corpus-words.json` was recorded
+for every document. `physics.md` keeps the count of that commit, so the row
+added here shows as words added and is inside that reading. At Chapter 10's
+close-out the parent reads Section 2.3's keys 10.2 and −1.3 against "The
+figures of a measured key".

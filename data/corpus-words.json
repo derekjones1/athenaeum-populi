@@ -2,7 +2,7 @@
   "//": "The words of the documents agents read (tools/build/corpus-words.mjs; docs/briefs/consolidate.md). A meter, not a gate: no number here is a limit, and nothing fails when a document grows past one. Each number under `documents`, and each reader's `words`, is the count RECORDED at the document's last record; `npm run corpus:words` prints the words now in use beside it. At a block's end the text added to each changed document is read for drift (docs/briefs/consolidate.md, \"At a block's end\"), and `npm run corpus:words -- --record <document>` then records its words and those of every reader of it; a document is consolidated whole only when Derek asks, by the cuts that cannot lose a rule. A new document is added to `documents` at the words it lands with, or to `uncounted` with the reason no agent reads it before working. Built December 1, 2026, when Derek asked that consolidation not be so restrictive that things are missed for its sake; it replaces the word budget of November 26 and its 3% headroom.",
   "documents": {
     "AGENTS.md": 5412,
-    "CLAUDE.md": 636,
+    "CLAUDE.md": 633,
     "docs/architecture.md": 6029,
     "docs/authoring-playbook.md": 8730,
     "docs/briefs/anatomy-physiology/author.md": 2996,

@@ -5152,3 +5152,13 @@ You record the landed Unit 5 Knowledge Check in the project's documentation. Edi
 3. `docs/briefs/anatomy-physiology/kc-run.md`: under "## 0. What the runs measured", append the lesson bullets RUN-FACTS lists under "Lessons", each as one bullet in the existing style ("**Bold claim**: evidence."), with no date and no run tag (test); the run's counts (sections, items, checker and sweep totals, replacements, second checker result, solve result, errata count, wall time) go to the history section of step 2 only.
 
 Final message, five lines: the three files, the line ranges you inserted at, and anything RUN-FACTS did not supply.
+
+## The corpus review: the Anatomy and Physiology row of `CLAUDE.md` (December 29, 2026)
+
+Derek decided the last open item that reaches this book: its row of
+`CLAUDE.md` says that Anatomy and Physiology is finished, that an edit to
+one of its pages follows `docs/re-review/README.md`, and that the kit is the
+template for the next life-sciences book. The recipes' own openings wait for
+the rewrite at the next life-sciences book. The account is in
+`docs/history/authoring-playbook.md`, "The corpus review: the two open items
+decided, and the merge (December 29, 2026)".

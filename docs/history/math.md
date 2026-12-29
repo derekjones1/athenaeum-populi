@@ -6779,3 +6779,13 @@ session, six authors launched together).**
 > in 5.2's description of $D_3$ is in the CNXML as
 > `<menclose notation="left">`, and only the preview drops it; the page's
 > footer clause came out.
+
+## The corpus review: the Calculus rows of `CLAUDE.md` (December 29, 2026)
+
+Derek decided the last open item that reaches this shelf: the two Calculus
+rows of `CLAUDE.md` say that Calculus is finished, that an edit to one of
+its pages or checks follows `docs/re-review/README.md`, and that the kit is
+the model for the next mathematics book, as `docs/briefs/calculus/run.md`
+and `kc-run.md` already open. The account is in
+`docs/history/authoring-playbook.md`, "The corpus review: the two open items
+decided, and the merge (December 29, 2026)".

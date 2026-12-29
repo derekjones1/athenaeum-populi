@@ -1557,3 +1557,83 @@ as the brief's header says (in
 relaunch with "a prior run died; treat
      the page as it stands", pointing at PARENT-NOTES and the appended
      reports.
+
+## The corpus review: the two open items decided, and the merge (December 29, 2026)
+
+Derek read the nine items of the entry above and answered: "Yes, apply those
+reccomendations as well, then merge everything to main and push." The two
+recommendations that no decision had named are applied on the branch, and
+the branch is merged into `main` and pushed after this commit.
+
+- **`CLAUDE.md`** (item 1). The two Calculus rows and the Anatomy and
+  Physiology row take the wording of the Chemistry rows: the book is
+  finished, an edit to one of its pages or checks follows
+  `docs/re-review/README.md`, and its kit is the model for the next
+  mathematics book (Calculus) or the template for the next life-sciences
+  book (Anatomy and Physiology). The sentence under the table lost "In
+  Calculus, a volume's Knowledge Checks follow the last chapter of each half
+  of the book", as it lost Chemistry when the Chemistry rows changed;
+  `docs/briefs/calculus/kc-run.md` states that placement. What the three
+  rows no longer list, each recipe states itself: the Calculus rules, the
+  ruling of a new answer shape on `tools/verify/probe-answer.mjs`, the
+  checker's brief and the blind solve in `docs/briefs/calculus/run.md`, and
+  the prep tool in `docs/briefs/anatomy-physiology/run.md`. `CLAUDE.md` is
+  636 words to 633. The Anatomy and Physiology recipes do not yet open with
+  the book's status as the Chemistry and the Calculus recipes do; that waits
+  with the recipe's rewrite at the next life-sciences book (questions 71 and
+  72).
+- **`docs/re-review/README.md`, step 3** (item 3). The parent opens every
+  geometry change a figure checker reports, image-first, before accepting
+  it, as it opens every change a fixer reports. "Spot-check some" is gone.
+  This raises the bar for the next re-review that runs a figure checker; no
+  finished run is read again for it.
+- **The errata log** (item 6). The instruction covers it: once the branch is
+  merged, the worktree's copy is copied over the main tree's, which has not
+  changed since the review began (7,395,567 bytes, last written December 29,
+  2026, 00:12). The "Local handling" lines of the 23 errata stay as they
+  are, as recommended.
+- **The other six items** stand as recommended: the footer check stays on
+  for every book (2); the grader is left as it is under `decimal` (4); the
+  six parts of Chemistry 15.1's exercise stay as the source has them (5);
+  Microbiology 8.4's row stays as printed (7); items 8 and 9 asked for
+  nothing.
+
+Tests: the documentation tests (69 of 69), the word counts, and `npm test`
+on the tree with these edits and this entry in it, with the result the entry
+above reports (17,797 unit tests, 0 failures, every gate green). No page, no
+tool, and no key changed, so the build, its checks, and the browser suites
+of the entry above stand.
+
+### Before Chapter 10 of Physics 1
+
+Nothing is owed before the chapter is authored. No question of this review
+is open. Of the 24 decisions that wait ("The decisions that are recorded and
+wait", in the entry above), none falls due before the end of Physics 1:
+each is left as it is or waits for the book's end, another book's pinning,
+or a kit's next use.
+
+**Four items of the list of December 28, 2026 were not carried into this
+review's questions and have no ruling** (`docs/history/physics.md`, "The
+five open questions closed", "For Derek"; its first two items were decided
+as question 9). Each recommends no change now:
+
+1. "**4.3 of Chemistry** accepts 1.3 beside the key 1.2 (print 1.25).
+   Recommended: keep, it is the tie rule as written."
+2. "**Biology's Knowledge Check 4–10:** the stem at line 671 says cellular
+   respiration releases CO₂ "as a byproduct", near the choice at line 290;
+   listed and passed when the check was authored. Recommended: leave."
+3. "**2.3's keys 10.2 and −1.3** carry `last-digit:1` though their data are
+   printed (the writer of the page noticed; not re-read). Recommended: read
+   both at Chapter 10's close-out against the rule Derek decides in the
+   first item." That rule is decided ("The figures of a measured key"). So
+   that the run cannot miss the reading, it is now a row of `physics.md`,
+   "Owed, and when", which the parent reads at the start of every chapter
+   (`docs/briefs/physics/run.md`, "Before the wave", step 7): one row, and
+   no rule changed. `physics.md` keeps the count recorded at `655e49a9`, so
+   the row shows as words added and falls inside the drift reading at the
+   block's end, which diffs from that commit (item 8 of the entry above).
+4. "**Two rules of the inherited page are held by no check on Physics.**
+   Recommended: a source gate for a restated datum when a third case
+   appears." The two rules: an omitted exercise's text is restated verbatim
+   in the item that repeats it, and every given datum of a linked example is
+   restated.
