@@ -9,7 +9,8 @@ three-reading answer discipline — and applies unchanged unless a rule below
 says otherwise. `docs/subjects/biology.md` and
 `docs/subjects/microbiology.md` are not required reading; this book is
 Biology-shaped and the Biology mappings that apply are repeated below. Read
-all three before authoring a section (chapter-run authors: the sections
+the core, life-sciences, and this file before authoring a section
+(chapter-run authors: the sections
 `docs/briefs/anatomy-physiology/author.md` names).
 
 Written from the **September 22, 2026 scan** of the pinned source; chapter
@@ -20,8 +21,7 @@ completion audit (November 2, 2026; its record is in
 was waived the same day for a book authored under the triple check,
 life-sciences "Completion audit") — so these rules govern edits and
 re-runs.
-A rule tagged *(pilot)* or *(chapter N)* came from authoring that chapter;
-the per-chapter record is `docs/history/anatomy-physiology.md`. A
+The per-chapter record is `docs/history/anatomy-physiology.md`. A
 correction that is not folded back into a rule will be made again.
 
 ## Source and authority
@@ -40,16 +40,16 @@ correction that is not folded back into a rule will be made again.
   modules. The lock's `authoredBaselineCommit` is the last commit before
   the PDF, `716383a4` (June 12, 2026), confidence
   `inferred-from-local-pdf-date`. The PDF still prints these wrong; the
-  table below is the whole set — no agent diffs the checkout. **Author from
-  the CNXML.**
+  table below holds every one of the 16 — no agent diffs the checkout.
+  **Author from the CNXML.**
 
 **The September 8, 2026 set: 16 modules (12 text or file-name changes, 4
-images replaced in place), plus one PDF/CNXML difference the chapter 23 run
-found that no upstream erratum explains (23.1, m46506) — the table is not
-exhaustive, and a module outside it whose pinned CNXML disagrees with the
-PDF gets a row here and a disclosed correction on the page, not silence.** Section numbers are the collection's; a CNXML
-figure id (`fig-ch23_01_08`) carries an older edition's chapter number, not
-the section.
+images replaced in place), plus two PDF/CNXML differences that no upstream
+erratum explains (21.1, m46563, and 23.1, m46506). A module outside the
+table whose pinned CNXML disagrees with the PDF gets a row here and a
+disclosed correction on the page, not silence.** Section numbers are the
+collection's; a CNXML figure id (`fig-ch23_01_08`) carries an older
+edition's chapter number, not the section.
 
 | Section | Module | Change (the PDF prints the old form) |
 |---|---|---|
@@ -160,55 +160,61 @@ chapter 25 landing page renders it as the same callout). Most notes end in a que
 end with a `section.interactive-exercise` set of *Interactive Link
 Questions* (142 keyed items), which usually repeat the note's question — but
 a pair is checked, never assumed: in 1.3 the note asks two questions and
-the exercise set a third *(pilot)*. When they differ, the callout carries
+the exercise set a third. When they differ, the callout carries
 the note verbatim and then the exercise's question as one more plain
 sentence, so nothing keyed is dropped. The answer usually depends on the
 linked video or slide, not the module text, and the `openstax.org/l/…`
 redirect can rot.
 
-**The rule (decided September 22, 2026):** the callout keeps the question
-as a prompt (source content, it stays), and the item becomes a graded
-`selfcheck` **only when the module text also fixes the answer** — placed
-after the callout, the source solution as the model answer. It is counted
-in the footer's Interactive Link disclosure but NOT toward the Practice
-floor: the floor and per-objective lints count only items inside
-`## Practice`, so the Practice block must meet the floor on its own
-*(chapter 2)*. An item whose answer is only in the linked media is not
-graded and not counted — a learner without the video would be graded on
-something the page never taught. The `interactive-exercise` items are
-never silently dropped: the footer names how many the section has, how
-many became `selfcheck`s, and that the rest stand as prompts in their
-callouts. The checker reads each converted item's model answer against the
-module text, as for any unkeyed-to-keyed conversion in the baseline. An
-Interactive Link Question whose printed key answers a different question
-stays a prompt, with a Source note and an erratum; no key is written for
-it *(chapter 2)*. A graded one whose source solution is a single word or
-phrase ("Cortisol.") has a model answer of one sentence that carries the
-key and restates the question — the selfcheck rubric needs two
-checkpoints, which one word cannot give — and the footer says so; the
-keys gate accepts a solution of four words or fewer carried whole in the
-model answer *(chapter 17)*. A pooled Interactive Link Question whose module prints
-NO `anatomy interactive` note (12.2's two) gets an **Interactive Link**
-callout built from the pooled item's own text, placed where the source's
-`interactive-exercise` set sits (after the last body subsection, before
-`## Summary`), its URL kept when it has one; the footer says the source
-prints no in-module note *(ruled October 20, 2026, chapter 12)*. An
-Interactive Link Question whose printed solution is the non-answer "Answers
-may vary." (every one in chapter 23, the only chapter so printed) is the
-same case as a key that answers a different question: it stands as a prompt
-even when the module text would fix the answer, with a one-line Source note
-under its callout, a footer clause, and one erratum per module *(ruled
-October 28, 2026, chapter 23; errata 2625–2630)*. A chapter whose modules print NO
-`interactive-exercise` set at all (chapter 24, the first): a note that ends
-in no question is still an **Interactive Link** callout, its footer says what
-4.3's does (no note ends in a question and the section has no Interactive
-Link Questions, so 0 are graded and 0 stand as prompts), and a module with
-no note says so in its footer too *(chapter 24)*. An `anatomy interactive`
-note that ends in a question but has NO pooled exercise and no key (28.2's
-embryogenesis note, the first in the book) is an **Interactive Link**
-callout that keeps its question as a prompt; it is not an Interactive Link
-Question, is not counted as one, and the footer says the note's question
-is one the source never keys *(chapter 28)*.
+**The rule:** the callout keeps the question as a prompt (source content, it
+stays), and the item becomes a graded `selfcheck` **only when the module
+text also fixes the answer** — placed after the callout, the source solution
+as the model answer. An item whose answer is only in the linked media is not
+graded, and the footer counts it as a prompt, not as graded — a learner without the video would be graded on
+something the page never taught.
+
+- **The Practice floor.** A graded item is counted in the footer's
+  Interactive Link disclosure but NOT toward the Practice floor: the floor
+  and per-objective lints count only items inside `## Practice`, so the
+  Practice block must meet the floor on its own.
+- **The footer.** The `interactive-exercise` items are never silently
+  dropped: the footer names how many the section has, how many became
+  `selfcheck`s, and that the rest stand as prompts in their callouts.
+- **The checker** reads each converted item's model answer against the
+  module text, as for any unkeyed-to-keyed conversion in the baseline.
+- **A key that answers a different question.** An Interactive Link Question
+  whose printed key answers a different question stays a prompt, with a
+  Source note and an erratum; no key is written for it.
+- **"Answers may vary."** An Interactive Link Question whose printed
+  solution is the non-answer "Answers may vary." (every one in chapter 23,
+  the only chapter so printed) is the same case as a key that answers a
+  different question: it stands as a prompt even when the module text would
+  fix the answer, with a one-line Source note under its callout, a footer
+  clause, and one erratum per module.
+- **A one-word key.** A graded Interactive Link Question whose source
+  solution is a single word or phrase ("Cortisol.") has a model answer of
+  one sentence that carries the key and restates the question — the
+  selfcheck rubric needs two checkpoints, which one word cannot give — and
+  the footer says so; the keys gate accepts a solution of four words or
+  fewer carried whole in the model answer.
+- **A pooled question with no note.** A pooled Interactive Link Question
+  whose module prints NO `anatomy interactive` note (12.2's two) gets an
+  **Interactive Link** callout built from the pooled item's own text, placed
+  where the source's `interactive-exercise` set sits (after the last body
+  subsection, before `## Summary`), its URL kept when it has one; the footer
+  says the source prints no in-module note.
+- **No exercise set.** A chapter whose modules print NO
+  `interactive-exercise` set at all (chapter 24): a note that ends in no
+  question is still an **Interactive Link** callout, its footer says what
+  4.3's does (no note ends in a question and the section has no Interactive
+  Link Questions, so 0 are graded and 0 stand as prompts), and a module with
+  no note says so in its footer too.
+- **A note's question with no pooled item.** An `anatomy interactive` note
+  that ends in a question but has NO pooled exercise and no key (28.2's
+  embryogenesis note) is an **Interactive Link** callout that keeps its
+  question as a prompt; it is not an Interactive Link Question, is not
+  counted as one, and the footer says the note's question is one the source
+  never keys.
 
 ### 2. Feature boxes
 
@@ -248,15 +254,15 @@ Almost every image is a JPEG (722 of 727), including the illustrations, so
 author sets `kind` on every figure from the image, never from the
 manifest's default. Source alts are short (median 172 characters) and often
 say what the figure *labels* rather than what it shows ("The major parts
-including the larynx, trachea, bronchi, and lungs are labeled"); a
-label-diagram chapter's alts run long (chapter 1's are 400–2,000
-characters *(pilot)*). When a Practice item depends on a labeled structure,
-the alt or a `longdesc` names the structures, per the baseline's
+including the larynx, trachea, bronchi, and lungs are labeled"); the
+source's alts for a label-diagram chapter run long (chapter 1's are
+400–2,000 characters): the page's alt stays within the 600-character cap
+and the rest goes in a `longdesc`. When a Practice item depends on a labeled
+structure, the alt or a `longdesc` names the structures, per the baseline's
 image-accessibility policy, written image-first and checked by inventory
 from the first section (life-sciences "Media: vendored figures" and
-"Completion audit"). The 1,600-pixel cap
-absorbs the large source files; the ~220 source `media/` files no module
-references are never vendored.
+"Completion audit"). The 1,600-pixel cap absorbs the large source files; the
+~220 source `media/` files no module references are never vendored.
 
 **A table the source prints as an image** (4.1's germ-layer table, 4.2's
 epithelium summary) follows the baseline form (life-sciences "Tables"):
@@ -265,7 +271,7 @@ the image under it, then the `mediafigure` (`kind="diagram"`, a `longdesc`
 that transcribes the rows as printed, no caption line when the CNXML
 caption is empty or missing). `mediafigure` has no title parameter — a
 run-facts decision never names a shortcode parameter it has not checked
-against `SHORTCODE_PARAMS` *(chapter 4)*. When the claim pass corrects a
+against `SHORTCODE_PARAMS`. When the claim pass corrects a
 value in such a table, the Markdown table carries the correction with a
 Source note, and the `longdesc` keeps the image's text marked "as printed".
 A table image's full-width group rows (compartments, layers, regions)
@@ -273,7 +279,7 @@ become a LEADING Markdown column headed with the grouping word, its value
 repeated on each row — the source's own grouped CALS tables (11.5's
 "Position in the thorax", "Muscle") use that shape — and the footer says
 so; when the image prints no heading for the column, the author names it
-from the body's word and discloses the choice *(chapter 11)*.
+from the body's word and discloses the choice.
 
 ### 5. External links
 
@@ -298,16 +304,14 @@ fails, reorder with a deterministic seeded shuffle and say so in
 Lessons — baseline rules this book's vocabulary makes easy to break:
 
 - **The "directly above" leak** and **hints that print the key or its root**
-  are the life-sciences rules, linted since September 22, 2026 (since
-  October 13, 2026 the lint also reads across a `###` group heading: the last
-  item of one group is "directly above" the first of the next); order a group
-  so every recall item comes before the items that print its key, and word
-  hints by role, not by term (e.g. X-rays/X-ray, prone/supine; *pronation*
-  for prone).
+  are the life-sciences rules, linted (the lint also reads across a `###`
+  group heading: the last item of one group is "directly above" the first of
+  the next); order a group so every recall item comes before the items that
+  print its key, and word hints by role, not by term (e.g. X-rays/X-ray,
+  prone/supine; *pronation* for prone).
 - **The `terms` extractor's scaffold comment is not page content.** Its
   `<!-- glossary term never bolded… -->` flag on a Key-terms bullet is a
-  prompt to the author; one shipped on 7.2 and only the checker saw it, so
-  the lint rejects it (October 16, 2026).
+  prompt to the author; the lint rejects it.
 - **Headline glossary terms are not recall items.** A term that sibling
   items necessarily print (1.1's *anatomy* and *physiology*; 1.5's
   *negative*/*positive feedback*) stays a Key-terms bullet only; the footer
@@ -324,230 +328,181 @@ Lessons — baseline rules this book's vocabulary makes easy to break:
 - **A grouped muscle table is a `sortbins` only when its group labels share
   no root with its member names.** "Gluteal group" over three gluteus
   muscles, "Iliopsoas group" over iliacus and psoas major, and "Pronation"
-  over two pronators are giveaways item by item; the checkers removed two
-  such sortbins Part C had decided, and the bin-word lint matches equal
-  words only, not roots. Check every bin label against every member name
-  before deciding, and transcribe such a table only *(chapter 11)*.
-- **A sortbins member must not print its own bin's label, however short,
-  nor falsify a sibling item's distractor.** Bins named A / B / AB / O
-  (18.6's ABO chart) cannot carry "antigens: A only"; the bin-word lint
-  reads a one-token bin label whole since October 25, 2026 (its
-  three-character filter is for stopwords inside multi-word labels). A
-  member stating a fact a sibling Review Question offers as a distractor
-  ("lifespan of approximately 120 days" beside "survive for an average of
-  4 days") eliminates that option and is removed *(chapter 18)*.
-- **A claim correction that would falsify a source item's only true
-  option is NOT applied to the page.** 19.2's Review Question "unique to
-  cardiac muscle" had its printed key ("only cardiac muscle has gap
-  junctions") contradicted by 10.8, so the parent re-keyed it to the
-  module's own "Neither smooth nor skeletal muscle can do this" (kind
-  `key`, erratum 2426) — and the claim pass then showed 10.8's pacesetter
-  cells contradict THAT sentence too. Correcting it would have left the
-  item with no true option, so the sentence stands as printed with a
-  footer clause and an internal-inconsistency erratum (the 18.1 viscosity
-  shape), and the claim pass's finding is logged, not applied. Part C
-  greps the SIBLING chapter a Part B note names before ruling a key
-  "stands" *(chapter 19)*.
-- **A Source note under a re-keyed multiple choice never prints the
-  key**: it names the source's option by position ("the source keys the
-  first option"), says the page keys a different option, and leaves the
-  naming clause and the reasoning to the footer; the lint rejects a note
-  under a multiple choice that prints the item's key. Decided October 27,
-  2026, after 16.5, 19.2, 19.5, 22.1, and 22.2 had printed the house key
-  beneath the item, where the blind solver and the learner read it; the
-  seven such notes were rewritten that day *(chapters 19 and 22, solver
-  notes)*.
+  over two pronators are giveaways item by item, and the bin-word lint
+  matches equal words only, not roots. Check every bin label against every
+  member name before deciding, and transcribe such a table only.
+- **A sortbins member must not print its own bin's label, however short, nor
+  falsify a sibling item's distractor.** Bins named A / B / AB / O (18.6's
+  ABO chart) cannot carry "antigens: A only"; the bin-word lint reads a
+  one-token bin label whole (its three-character filter is for stopwords
+  inside multi-word labels). A member stating a fact a sibling Review
+  Question offers as a distractor ("lifespan of approximately 120 days"
+  beside "survive for an average of 4 days") eliminates that option and is
+  removed.
+- **A claim correction that would falsify a source item's only true option
+  is NOT applied to the page.** The sentence stands as printed with a footer
+  clause and an internal-inconsistency erratum, and the claim pass's finding
+  is logged, not applied (19.2's "Neither smooth nor skeletal muscle can do
+  this", which 10.8's pacesetter cells contradict and which its Review
+  Question is keyed to). Part C greps the SIBLING chapter a Part B note
+  names before ruling a key "stands".
 - **A double-keyed or misspelled source Review option is an `options`
   deviation whose erratum number the parent assigns IN the ruling** — and
   when the misspelled option is the KEYED one, the kind is `key`, not
   `options`: `verify-source-keys` compares the keyed text first and rejects
-  an `options` entry for it as stale (15.1's "intermural" → "intramural",
-  *chapter 15*). The
-  `DISCLOSED_DEVIATIONS` entry cites it and the keys test fails on a
-  placeholder, so an author left `0` and another guessed the next number;
-  chapter 11 had four such items (a true distractor on 11.1, 11.2, and
-  11.3, misspelled muscle names on 11.4) and a fifth from the claim pass
-  *(chapter 11)*.
-- **A one-word typo is footer + ledger only**; a claim-level correction gets
-  a Source note (core §0 rule 4).
-- **The ASCII-ion lint reads `alt` and `longdesc` too.** Chapter 12's run
-  facts allowed "Na+" inside an attribute; the lint rejected it, and the
-  authors spelled the ions out in alts ("sodium ions") and used Unicode
-  `Na⁺` in `longdesc` labels, both of which pass. A bare Greek letter in
-  an option string still fails the unicode-math lint; the ASCII-chemistry
-  lint's not-a-formula list carries `IPSP1`–`IPSP3` (I, P, S are all
-  element symbols) since October 20, 2026 *(chapter 12)*.
+  an `options` entry for it as stale (15.1's "intermural" → "intramural").
+  The `DISCLOSED_DEVIATIONS` entry cites it and the keys test fails on a
+  placeholder.
+- **The ASCII-ion lint reads `alt` and `longdesc` too.** Spell the ions out
+  in alts ("sodium ions") and use Unicode `Na⁺` in `longdesc` labels; both
+  pass. A bare Greek letter in a `multiplechoice`'s stem, hint, or key still
+  fails the unicode-math lint (life-sciences "Notation"); the
+  ASCII-chemistry lint's not-a-formula list carries
+  `IPSP1`–`IPSP3` (I, P, S are all element symbols).
 - **The footer describes a source glyph it may not print.** The Greek-mu
   lint reads the whole page, footer included, so a `Changes:` clause that
   quotes the source's "μm" fails; write "the italic Greek letter mu of the
-  source's micrometre unit is set as the upright micro sign (µm)" *(chapter
-  10, two authors)*. The ASCII-ion rule does exempt the footer; this one
-  does not, on purpose (Pagefind indexes the glyphs separately).
-- **A module whose every glossary meaning prints its own term (or a root
-  or translation of it) yields no glossary recall item**: 13.3's 34 terms
+  source's micrometre unit is set as the upright micro sign (µm)". The
+  ASCII-ion rule does exempt the footer; this one does not, on purpose
+  (Pagefind indexes the glyphs separately).
+- **A module whose every glossary meaning prints its own term (or a root or
+  translation of it) yields no glossary recall item**: 13.3's 34 terms
   ("foramen magnum — large opening…", "arachnoid granulations…") all leaked,
   so its recall items are body and summary clozes of sentences that print
-  the term, and the footer names the mechanism for every excluded term.
-  That is the rule, not a floor defect *(chapter 13)*.
+  the term, and the footer names the mechanism for every excluded term. That
+  is the rule, not a floor defect.
 - **An author-written distractor is grepped against the chapter's sibling
   modules, not only its own.** 13.3's "memory loss … which lobe" MC offered
-  "frontal", and 13.2 gives the prefrontal lobe short-term memory; the
-  checker caught it and the item became a cloze of the module's own
-  sentence *(chapter 13)*.
+  "frontal", and 13.2 gives the prefrontal lobe short-term memory.
 - **A source Review stem that misnames a structure is corrected in place,
-  not transcribed.** 16.4 asked which reflex the jaw-jerk reflex is "for
-  the vestibulocochlear nerve" (16.3: trigeminal) and what "somatic and
-  visceral senses" share, keyed to the ventral root (the module: sensory
-  function is dorsal; the options describe reflex arcs). The page prints
-  the corrected stem with a Source note and a footer clause; options and
-  key are unchanged, so the keys gate needs no `DISCLOSED_DEVIATIONS` entry
-  (it has no stem kind); the ruling reserves the erratum and the drafter
-  writes the decisions entry *(chapter 16, errata 2314–2315)*.
+  not transcribed.** 16.4 asked which reflex the jaw-jerk reflex is "for the
+  vestibulocochlear nerve" (16.3: trigeminal). The page prints the corrected
+  stem with a Source note and a footer clause; options and key are
+  unchanged, so the keys gate needs no `DISCLOSED_DEVIATIONS` entry (it has
+  no stem kind); the ruling reserves the erratum and the drafter writes the
+  decisions entry.
 - **A sentence the module equates with the key is an accept member.** "In
-  fact, procedural memory is motor memory" makes "motor" a right answer to
-  a cloze keyed `procedural`; the author brief's variant list names
-  abbreviations and Latin pairs, not "X is Y" equations, and the checker
-  found it *(chapter 16)*.
+  fact, procedural memory is motor memory" makes "motor" a right answer to a
+  cloze keyed `procedural`.
 - **A hint that counts sentences ("the second sentence of the paragraph
-  that…") is checked by counting them**: no lint resolves an ordinal, and
-  16.5's pointed at the sentence before the one that prints the key. Prefer
-  naming the paragraph or subsection *(chapter 16)*.
+  that…") is checked by counting them**: no lint resolves an ordinal. Prefer
+  naming the paragraph or subsection.
 - **A cloze on an EXAMPLE ("Damage, such as a ________, …") is
   under-determined** — tumor, trauma, and lesion were all true for 16.3's
-  "stroke" blank; blank the sentence on its determined phrase instead
-  *(chapter 16)*.
+  "stroke" blank; blank the sentence on its determined phrase instead.
 - **An empty in-module `<link>` ("(see also )") is a CNXML rendering gap,
   not a source defect**: the PDF prints the figure number. It is reworded
-  like any other figure reference and disclosed; the verifier rejects it
-  as an erratum *(chapter 13)*.
+  like any other figure reference and disclosed; the verifier rejects it as
+  an erratum.
 - **Source section titles vary** ("Review Chapter", "Critical Thinking
   Question" in 1.6) — they are the same `multiple-choice` /
   `free-response` classes.
 - **A source file name with parentheses** (`102_Organ_Systems_of_Body(Page1).jpg`)
   is folded to `…-Page1` by `vendor-media`, because Hugo percent-encodes the
   parentheses and the build audit then cannot match the variant file.
-- **A Source note is read like a stem** (20.4): the note under the
-  corrected 70/45 Critical Thinking item said the module "gives aldosterone
-  only the reabsorption of sodium" — the key of the Review Question directly
-  above it — and the checker caught it. A Source note's words are grepped
+- **A Source note is read like a stem**: a Source note's words are grepped
   against the keys above and below it exactly as a replacement stem's are
-  *(chapter 20)*.
+  (20.4's note said the module "gives aldosterone only the reabsorption of
+  sodium", the key of the Review Question directly above it).
 - **A source figure reference that points at the wrong figure is redirected
   and disclosed, never silently reworded** (20.5's two Aortic Arch Branches
   links to the pulmonary-circuit figure): the page points at the figure that
-  shows the structure, the footer says the source's reference was redirected,
-  the ledger lists it for the verifier, and it is filed as an erratum (the
-  19.4 `fs-id1611279` shape, no decisions entry) *(chapter 20)*.
+  shows the structure, the footer says the source's reference was
+  redirected, the ledger lists it for the verifier, and it is filed as an
+  erratum (no decisions entry).
 - **A pair of comparison tables with the same category columns is one
   two-way classification and yields ONE sortbins** (20.1's Arteries | Veins
-  tunic and property tables), as 19.4's heart-rate pair did *(chapter 20)*.
+  tunic and property tables).
 - **A vessel-catalogue module's glossary mirrors its tables** (20.5: 130 of
   136 definitions restate a table row, 63 word for word): no glossary recall
   item is built from a definition that a transcribed table on the page
   prints beside its term; the floor is met from body sentences that do not
-  print the key, and the Key terms block still lists every definition
-  *(chapter 20)*.
+  print the key, and the Key terms block still lists every definition.
 - **A keyed option's misspelling is corrected, and then the item is read
   again for a SECOND true answer** (21.2's "microphages" → "macrophages",
-  kind `key`; the checker then showed "complement" is also "not important
-  in the antiviral innate response" by the book's own 21.5, kind
-  `options`): one exercise can carry two rulings, and the keys gate reads
-  ONE `DISCLOSED_DEVIATIONS` entry per exercise, so the entry names both
-  erratum numbers in its reason *(chapter 21)*.
-- **A claim correction that rewrites a sentence a cloze quotes re-builds
-  the cloze** (21.3's double-positives cloze after the positive-selection
-  correction): the stem must quote the page's corrected text, the key
-  stays, the item re-hashes, and it is re-solved or remapped *(chapter
-  21)*.
-- **Powers of ten are `$10^{14}$` math, never Unicode superscripts**
-  (life-sciences "Numeric exponents are math"): a Part B precedent found in
-  an alt is not a prose precedent, and the lint rejects `10¹⁴` in prose;
-  Part C sent an author the wrong form *(chapter 21)*.
+  kind `key`; the checker then showed "complement" is also "not important in
+  the antiviral innate response" by the book's own 21.5, kind `options`):
+  one exercise can carry two rulings, and the keys gate reads ONE
+  `DISCLOSED_DEVIATIONS` entry per exercise, so the entry names both erratum
+  numbers in its reason.
+- **A claim correction that rewrites a sentence a cloze quotes re-builds the
+  cloze** (21.3's double-positives cloze after the positive-selection
+  correction): the stem must quote the page's corrected text, the key stays,
+  the item re-hashes, and it is re-solved or remapped.
 - **A subject–verb slip, a wrong preposition, or a transposed pair ("lay"
-  for "lie", "appears" for "appear", "opening up them") is a one-word
-  fix** — footer + ledger, no Source note — ruled once per run, not per
-  author (three authors asked on chapter 21) *(chapter 21)*.
+  for "lie", "appears" for "appear", "opening up them") is a one-word fix**
+  — footer + ledger, no Source note — ruled once per run, not per author.
 - **A table image's CNXML caption is read before Part C calls it empty**
   (2228's was not), and a table image that prints no row labels gets
   author-supplied ones disclosed in the footer ("Name / Mechanism /
-  Examples") *(chapter 21)*.
-- **A mirrored cloze pair is one item too many** (21.4's T cell-dependent
-  / T cell-independent clozes, each the other's answer with a dangling "on
-  the other hand"): keep one, build the other on a different sentence; a
-  pair whose stems each define their own blank (21.3's double-/single-
-  positives) stands, and the blind solve confirms it *(chapter 21)*.
+  Examples").
+- **A mirrored cloze pair is one item too many** (21.4's T cell-dependent /
+  T cell-independent clozes, each the other's answer with a dangling "on the
+  other hand"): keep one, build the other on a different sentence; a pair
+  whose stems each define their own blank (21.3's double-/single- positives)
+  stands, and the blind solve confirms it.
 - **A source key the module never teaches stands on the standard account
   only when the claim pass does not dispute it** (21.7's "immunity to
   environmental bacteria"): the hint points at the nearest module sentence,
-  the solver may flag it "not answerable from the page", and the errata
-  file carries a Reviewed-not-errata line saying so *(chapter 21)*.
+  the solver may flag it "not answerable from the page", and the errata file
+  carries a Reviewed-not-errata line saying so.
 - **A Source note on a corrected `selfcheck` sits AFTER the closing tag**,
-  never inside the model answer: the keys gate reads the model answer's
-  words against the source solution, and a note inside it scored 22.4's
-  answer "49% from the source" and failed the gate *(chapter 22)*.
-- **A re-key Source note names the source's option by position** ("the
-  source keys the first option"), never by its text: the note sits under
-  the item, and 22.1's printed "alveoli", the key of the item two below
-  it; see the re-key note rule above *(chapter 22)*.
+  never inside the model answer (core §0 rule 4 allows that place; this book
+  does not use it): the keys gate reads the model answer's words against the
+  source solution, and a note inside it scored 22.4's answer "49% from the
+  source" and failed the gate.
 - **The blind solve can overturn a parent key ruling as the claim pass
-  can**: 22.1's "most distal component of the bronchial tree" stood on
-  Part C and fell to the solver's reading of the module's own glossary
-  (erratum 2584) *(chapter 22)*.
-- **An equation inside `alt` or `longdesc` takes Unicode subscripts**
-  (`P₁V₁ = P₂V₂`): the ASCII-formula lint rejects "P1V1" there, and math
-  is never in an attribute *(chapter 22)*. A selfcheck rubric checkpoint
-  takes no tag either (the lint rejects a raw HTML tag there; its Markdown
-  italics do render), so a partial
-  pressure in a checkpoint is the attribute form `PCO₂`, never
-  `P<sub>CO₂</sub>` *(chapter 26)*.
+  can**: 22.1's "most distal component of the bronchial tree" stood on Part
+  C and fell to the solver's reading of the module's own glossary.
+- **An equation inside `alt` or `longdesc` takes Unicode subscripts** (`P₁V₁
+  = P₂V₂`): the ASCII-formula lint rejects "P1V1" there, and math is never
+  in an attribute. A selfcheck rubric checkpoint takes no tag either (the
+  lint rejects a raw HTML tag there; its Markdown italics do render), so a
+  partial pressure in a checkpoint is the attribute form `PCO₂`, never
+  `P<sub>CO₂</sub>`.
 - **A compound's hyphen or en dash follows its own module.** Chapter 26's
-  modules print "acid-base" with a hyphen and chapter 25's "acid–base"
-  with an en dash; each page keeps its source's glyph, and a Knowledge
-  Check item quotes the glyph of the page it tests — never harmonise
-  across modules *(chapter 26)*.
+  modules print "acid-base" with a hyphen and chapter 25's "acid–base" with
+  an en dash; each page keeps its source's glyph, and a Knowledge Check item
+  quotes the glyph of the page it tests — never harmonise across modules.
 - **The distractor-falsifying rule binds every author stem, not only
   sortbins members**: 23.6's first objective had no source item, and any
   author stem stating the liver's role would have made Review Question 1's
   "synthesized in the gallbladder" plainly false, so the author used a
-  `selfcheck` there *(chapter 23)*.
+  `selfcheck` there.
 - **A recall or cloze stem that prints the key's own root hands the key
   over** ("colon" and "liver" in a stem keyed *right colic flexure* with
   "hepatic" accepted; "lipid digestion … the enzyme ___" keyed *pancreatic
   lipase*): the checker reads each stem against its key's roots, and the
-  item is re-blanked or replaced — no lint catches a root yet *(chapter
-  23)*.
+  item is re-blanked or replaced — no lint catches a root yet.
 - **A sortbins member that shares a root with a DIFFERENT bin's label is a
   decoy, not a giveaway, and stands** (23.4's Somatostatin member "Restricts
-  all gastric secretions" beside the Gastrin bin) *(chapter 23)*.
+  all gastric secretions" beside the Gastrin bin).
 - **Part C's sortbins candidates are read against the sibling Critical
-  Thinking STEMS as well as the Review keys**: 23.2's first Critical Thinking
-  stem placed segmentation and slow propulsion in the small intestine, and
-  the author dropped those members *(chapter 23)*.
+  Thinking STEMS as well as the Review keys**: 23.2's first Critical
+  Thinking stem placed segmentation and slow propulsion in the small
+  intestine, and the author dropped those members.
 - **A corrected source STEM is re-read against its own options before it
   lands**: 24.6's fever stem, corrected to "chills (shivering) help raise it
   … What other mechanisms…", made option a ("shivering") and the key ("all
-  of the above") clash with the stem; the fresh re-solver caught it and the
-  parent dropped the parenthetical and the "other" *(chapter 24)*.
+  of the above") clash with the stem; the stem gave way (the parenthetical
+  and the "other" were dropped), not the options.
 - **A source Review Question whose stem paraphrases a module paragraph's
   premise is screened against that paragraph before the wave**: 24.1's
   "anabolic reactions exceed catabolic" is keyed "weight gain" while the
   module's net-energy paragraph supports "weight loss" for the same case;
   the key stood on anabolism-as-building, but the hint had pointed at the
-  distractor's paragraph *(chapter 24)*.
+  distractor's paragraph.
 - **A true distractor confirmed by both the claim pass and the solver is an
-  `options` deviation, two on one chapter (24.4 "supply energy for the
-  cell", 24.7 "improper bone development" — the module's own table makes
-  it true)** *(chapter 24)*.
+  `options` deviation** (24.7's "improper bone development": the module's
+  own table makes it true).
 - **A claim pass's "parent's call" direction on an internal contradiction is
-  settled by the standard account plus the module's glossary and the
-  printed edition together**: 23.1's submucosa "loose" (pinned body) vs
-  "dense" (glossary, PDF, histology texts) went to "dense"; its adventitia
-  "dense sheath" (23.1) vs "loose connective tissue" (23.3, histology texts)
-  went to "loose" *(chapter 23)*.
+  settled by the standard account plus the module's glossary and the printed
+  edition together**: 23.1's submucosa "loose" (pinned body) vs "dense"
+  (glossary, PDF, histology texts) went to "dense".
 - **A module with three nesting levels of `<section>` takes `####` for the
   third** (23.5's Circular folds / Villi / Microvilli under Histology), as
   the Biology and Microbiology pages already do; it builds and renders as
-  `h4` *(chapter 23)*.
+  `h4`.
 
 The three readings and the blind solve run as
 `docs/briefs/anatomy-physiology/run.md` describes.
@@ -605,8 +560,9 @@ weights 32 and 33). The run is recorded in `docs/history/anatomy-physiology.md`.
 This is the book's last check, so every unit now has one.
 
 A chapter authored before the previous unit's check exists takes the next
-sequential weight (`npm run validate` requires strictly sequential weights
-at the book root) and shifts +1 when that check lands.
+sequential weight and shifts +1 when that check lands (`npm run validate`
+requires sequential weights at the root of a finished book; while the cover
+carries `authoring_status` it requires only strictly increasing ones).
 
 ## Done checklist (in addition to the core and life-sciences checklists)
 
@@ -618,15 +574,6 @@ at the book root) and shifts +1 when that check lands.
 
 ## Build budgets
 
-The build-size caps live in `tools/build/audit-build.mjs`. Measured at the
-September 22, 2026 scan, the site was ~306 MB against the 350 MiB total-HTML
-cap and this book projects ~60 MB more, so **the cap will trip mid-book** —
-raise it deliberately with a measurement when it does, never in advance. It tripped on the chapter 24 commit (October 31, 2026: 940 documents,
-353.5 MiB; this book 51 MiB over 173 pages) and the cap went to 450 MiB,
-~21% over the ~372 MiB projected at corpus completion — the measurement is
-in the audit file's comment. Raised again to 600 MiB on the chapter 27
-commit (November 2, 2026: 962 documents, 364.6 MiB of HTML, this book 60.9
-MiB over 195 documents) at Derek's request, to leave room for one more book
-of this size with the same margin after it. The
-20,000-file Cloudflare ceiling is not at risk (~1,700 files for this book on
-top of ~4,800, measured at the same scan).
+The build-size caps live in `tools/build/audit-build.mjs`, with the
+measurements each was set by. A cap that trips is raised
+deliberately with a measurement, never in advance.

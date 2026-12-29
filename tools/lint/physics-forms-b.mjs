@@ -1,9 +1,10 @@
 /**
- * Five forms a Physics page is held to, proposed at the end of block 2 and
+ * Six forms a Physics page is held to. Five were proposed at the end of block 2 and
  * written December 28, 2026 (docs/history/physics.md, "Lints proposed, not
  * written"). The sixth of that list, a bare `(KE)`, is `twoLetterEnergyHits`
  * in physics-ch09.mjs; the seventh, which lists and refuses nothing, is
- * physics-sign-claims.mjs. The other proposals are physics-forms.mjs.
+ * physics-sign-claims.mjs. The other proposals are physics-forms.mjs. The
+ * last below was written December 29, 2026.
  *
  *   frictionSubscriptHits  an italic k or s, or a capital, as the subscript of
  *                          μ or of a friction force f, in any math the page
@@ -22,11 +23,21 @@
  *   footerSourceNameHits   "Physics 1" in the attribution's words, where the
  *                          source has its own name. A link's address is not
  *                          read, nor anything after `Changes:`
+ *   selfcheckGreekHits     a Greek letter outside math in a self-check's
+ *                          question or model answer (physics-inherited.md,
+ *                          "Notation"). What is no letter of math is
+ *                          `greekLettersOutsideMath`'s to say, as in a choice
+ *                          or a fill-in: "γ-ray", "5 Ω", "μm". Not read: a
+ *                          rubric clause, which takes the letter itself, the
+ *                          hint, and the tag of a shortcode inside the model
+ *                          answer (a figure's alt and longdesc)
  *
  * Measured the same day on Physics 1's 78 pages: picturePronounHits 21, all
- * true, in 18 figures; the other four 0. They read Physics alone.
+ * true, in 18 figures; the other four 0. selfcheckGreekHits, December 29: 0.
+ * They read Physics alone.
  */
-import { mathSpans, shortcodes } from '../lib/content.mjs';
+import { mathSpans, SHORTCODE_PARAMS, shortcodeParamSpans, shortcodes } from '../lib/content.mjs';
+import { greekLettersOutsideMath } from './chemistry-notation.mjs';
 
 const squash = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 const blank = (value) => value.replace(/[^\n]/g, ' ');
@@ -100,6 +111,25 @@ export function footerSourceNameHits(text) {
   });
 }
 
+/* ---- a Greek letter in a self-check ------------------------------------------------------ */
+
+export function selfcheckGreekHits(text) {
+  const src = String(text).replace(/<!--[\s\S]*?-->|```[\s\S]*?```|`[^`\n]*`/g, blank);
+  // The model answer is read with the tags of the shortcodes it holds blanked.
+  let untagged = src;
+  for (const name of Object.keys(SHORTCODE_PARAMS)) {
+    for (const { open, openIndex } of shortcodes(src, name)) untagged = untagged.slice(0, openIndex) + blank(open) + untagged.slice(openIndex + open.length);
+  }
+  return [...shortcodes(src, 'selfcheck')].flatMap(({ open, openIndex, end }) => {
+    const { question, hint } = shortcodeParamSpans(open);
+    const from = openIndex + open.length;
+    const model = untagged.slice(from, end ?? from).split(/^[ \t]*===CHECKS===/m)[0];
+    return [['question', question?.raw ?? '', openIndex + (question?.index ?? 0)], ['hint', hint?.raw ?? '', openIndex + (hint?.index ?? 0)], ['model answer', model, from]]
+      .flatMap(([part, said, at]) => greekLettersOutsideMath(said, { physics: true })
+        .map((hit) => ({ index: at + hit.index, message: `selfcheck: "${hit.written}": the Greek letter ${hit.letter} stands outside math in the ${part} — set it as math, \`${hit.tex}\`; only a rubric clause under ===CHECKS===, an alt, and a longdesc take the letter itself` })));
+  });
+}
+
 export function physicsFormsBHits(text, items) {
-  return [...frictionSubscriptHits(text), ...lawArticleHits(items), ...functionValueHits(text), ...picturePronounHits(text), ...footerSourceNameHits(text)];
+  return [...frictionSubscriptHits(text), ...lawArticleHits(items), ...functionValueHits(text), ...picturePronounHits(text), ...footerSourceNameHits(text), ...selfcheckGreekHits(text)];
 }

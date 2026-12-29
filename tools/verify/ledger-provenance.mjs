@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Give every life-sciences answer-ledger record a provenance note.
+ * Give every answer-ledger record of the life-sciences shelf (the default
+ * root) or the physical-sciences shelf a provenance note.
  *
  * A record's note says where its item came from — the source exercise, the
  * glossary term, the summary or body sentence, or, on a Knowledge Check,

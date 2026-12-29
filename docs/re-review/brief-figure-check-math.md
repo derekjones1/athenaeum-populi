@@ -1,15 +1,13 @@
 # Figure checker brief — math
 
 The second, independent read of every figure on a math page, run on Opus
-after the page's fixer (`brief-math.md`) has finished. Written from the
-Precalculus chapters 11–12 run (October 12, 2026), where five checkers over
-eleven pages made 48 fixes the fixers had not: three geometry refits (a
-Practice cubic peaking past its open circle, an asymptote branch that did
-not start where the source's does, a parking-garage step graph copied from
-a source figure that contradicts its own text), nine mis-set panel labels,
-and the rest legibility (digits under curves, arrowheads on axis arrows,
-labels on ink, under-sampled oscillations). The parent fills `SP` (its
-scratchpad) and the page list.
+after the page's fixer (`brief-math.md`) has finished. What fixers miss is
+geometry (a cubic peaking past its open circle, an asymptote branch that
+does not start where the source's does, a step graph copied from a source
+figure that contradicts its own text), mis-set panel labels, and above all
+legibility (digits under curves, arrowheads on axis arrows, labels on ink,
+under-sampled oscillations). The parent's prompt gives you `SP` (its
+scratchpad), `<unit>`, and the page list with each page's module id.
 
 You check figures only. Working rules:
 
@@ -91,7 +89,7 @@ gates clean.
 
 - Group pages by figure count, about 15–25 figures a checker (a page with
   22 figures is one checker); launch each group when its pages' fixers
-  have reported. Chapters 11–12 cost about 110–230k Opus tokens a checker.
+  have reported.
 - Spot-check the checkers' geometry changes image-first (the s–t points
   moved from 55 to 54; the step graph; a refit cubic) before accepting
   them, as for a fixer's key change.

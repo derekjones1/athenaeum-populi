@@ -36,16 +36,17 @@ once).
 ## 1. Read, in this order — and only this
 
 1. `$SP/run-facts.md`.
-2. `docs/subjects/anatomy-physiology.md` — all of it except "Where the
-   files go" after the tree, "Knowledge checks", and "Build budgets". It
-   wins wherever it differs from the baseline. "What is the same as
-   Biology 2e" is the mapping you build from; rules 1–5 are this book's
-   own; the lessons at the end of "Exercises" are the defects the last runs
-   shipped.
-3. `docs/subjects/life-sciences.md` — skip "Where the files go",
-   "Knowledge checks", "Completion audit", and "Done checklist". The
-   baseline: the page skeleton
-   ("The section page, in order"), media and alt policy, `textin`/
+2. `docs/subjects/anatomy-physiology.md` — all of it except "Where the files
+   go" (your output path is in your prompt), "Knowledge checks", and "Build
+   budgets". It wins wherever it differs from the baseline. "What is the
+   same as Biology 2e" is the mapping you build from; rules 1–5 are this
+   book's own; the lessons at the end of "Exercises" are the defects the
+   last runs shipped.
+3. `docs/subjects/life-sciences.md` — skip "Where the files go", "Knowledge
+   checks", "Completion audit" (but read its paragraph **"Image-first is not
+   enough for a `longdesc`: read it by inventory."**, the method every
+   `longdesc` is written by), and "Done checklist". The baseline: the page
+   skeleton ("The section page, in order"), media and alt policy, `textin`/
    `selfcheck`/`sortbins` rules, **"Unkeyed source questions: graded when
    the module fixes the answer"** (the honest graded forms — you apply them
    to feature-box questions and to Interactive Link Questions), the table →
@@ -115,16 +116,7 @@ do not print or what authors most often get wrong.
    correctly WITHOUT an inline note (never a Source note, whatever the run
    facts seem to say) but named in the footer AND in your ledger. Every
    figure cross-reference you reword ("see the figure below, panel a" for a
-   `<link>` + "a") is named in the footer — none dropped, none silent; a
-   Practice HINT never says "the figure below" (`verify-section` rejects it
-   there — the figure is above the Practice block): name the figure by its
-   subject ("the blood calcium homeostasis figure") *(chapter 17)*; a cloze
-   whose blank is one member of a printed list ("estradiol, estriol, and
-   ________") is an example-blank cloze and is not written — any list
-   member fits the slot and the stem prints the key's root *(chapters 16
-   and 17)*; a hint that points "by position" at the subsection whose
-   title is the key is the named-subsection leak by another route — point
-   at a table column or a different paragraph instead *(chapter 17)*;
+   `<link>` + "a") is named in the footer — none dropped, none silent;
    **a factual claim you believe wrong is transcribed as printed**
    and listed under "suspected claim errors" — the claim pass and the
    parent adjudicate it.
@@ -155,25 +147,30 @@ do not print or what authors most often get wrong.
 6. Tables with a `summary`: Markdown from the CELLS, checked against the
    PDF; each comparison table gets ONE `sortbins` (decision in the run
    facts). A spanning header row is the caption line, not a data row.
-7. `## Summary` verbatim as bullets (this book's summary is paragraphs —
-   one bullet per paragraph); `## References` next, only when the module
-   has a `section.references` (rule 3: one bullet per source paragraph,
-   citation text as printed, URLs kept as links); `## Key terms` from the
-   scaffold in glossary order (a module with no glossary has no heading —
-   say so in the footer); `## Practice` last; then `---` and the `<small>`
-   footer whose `Changes:` clause names EVERY adaptation and is true of the
-   page — counts of graded items and `selfcheck`s, the Interactive Link
-   Questions graded vs standing as prompts (the reason per prompt comes
-   from the run facts — "the answer is only in the linked media" and "no
-   single module sentence fixes it" are different reasons, and one blanket
-   clause for all of a page's prompts was false on 9.6), every filler item and its
-   sentence, every one-word correction, every reordered item, every
-   author-written caption, every reworded figure reference. Every number
-   comes from your ledger's tally (§5), written after the last
-   `verify-section`; the floor, if the footer cites it, is 3 per objective
-   and 8 per section — never 12 or 15. The parent logs errata at close-out; the footer
-   names a correction as a correction and says nothing about where it is
-   logged — neither "logged as an erratum" nor "reported to the parent".
+7. `## Summary` verbatim as bullets (this book's summary is paragraphs — one
+   bullet per paragraph); `## References` next, only when the module has a
+   `section.references` (rule 3: one bullet per source paragraph, citation
+   text as printed, URLs kept as links); `## Key terms` from the scaffold in
+   glossary order (a module with no glossary has no heading — say so in the
+   footer); `## Practice` last; then `---` and the `<small>` footer whose
+   `Changes:` clause names EVERY adaptation and is true of the page — counts
+   of graded items and `selfcheck`s, the Interactive Link Questions graded
+   vs standing as prompts (the reason per prompt comes from the run facts —
+   "the answer is only in the linked media" and "no single module sentence
+   fixes it" are different reasons, and one blanket clause for all of a
+   page's prompts was false on 9.6), every filler item, every one-word
+   correction, every reordered item, every author-written caption, every
+   reworded figure reference. **It names an added item by count, kind, and
+   place, never by its answer** (lint: a text item's answer), and by kind
+   and place a one-word correction whose word is a key; the sentence a
+   filler is built from is named by where it stands and quoted only where
+   the quotation holds no key (life-sciences "The section page, in order",
+   item 9). Every number comes from your ledger's tally (§5), written after
+   the last `verify-section`; the floor, if the footer cites it, is 3 per
+   objective and 8 per section — never 12 or 15. The parent logs errata at
+   close-out; the footer names a correction as a correction and says nothing
+   about where it is logged — neither "logged as an erratum" nor "reported
+   to the parent".
 
 ## 4. The exercises — what bites
 
@@ -203,8 +200,7 @@ playbooks. Apply them literally; these are the recurring failures:
   forwards and backwards — a stem BELOW an item may not print that item's
   key either; the recall-first ordering decides only what sits directly
   above a `textin`, it does not license a later stem to print an earlier
-  key (chapter 14's interneuron cloze printed the foot-reflex key below
-  it and was rebuilt). (3) A figure whose alt or `longdesc` names the
+  key. (3) A figure whose alt or `longdesc` names the
   answer sends that item back to `selfcheck` or gets a rewritten alt —
   anatomy figures label everything, so this bites every labelling item.
   (4) A glossary term that sibling items necessarily print, or that a
@@ -225,12 +221,16 @@ playbooks. Apply them literally; these are the recurring failures:
   answer the accept list takes. Read each hint against its own key and
   options, then against the stem, options, and hint of the item above;
   then cover the options — if the stem and hint alone answer it, cut the
-  hint to the location.
+  hint to the location. A hint at a subsection whose title is the key names
+  it by its position ("the last of the Heavy Metals subsections"), never by
+  its title. A Practice HINT never says "the figure below" (`verify-section`
+  rejects it there — the figure is above the Practice block): name the
+  figure by its subject ("the blood calcium homeostasis figure").
   "The item above" crosses `###` group headings (the lint reads across
   them): a recall item placed first in its group still has the previous
   group's last item above it, so a footer may not claim "nothing sits
   directly above it" — say what is true, that no item above prints the
-  key, its root, or its plural *(chapter 5)*. A cloze whose stem defines
+  key, its root, or its plural. A cloze whose stem defines
   the blank in apposition ("fat-storing cells called ________") or prints
   the key's root ("Adipose … adipocytes") self-answers; pick another
   sentence.
@@ -239,17 +239,16 @@ playbooks. Apply them literally; these are the recurring failures:
   fact the module never states, and other paraphrases are yours to catch.
 - **`textin`:** unpaired tag; answer 1–4 words; no `$`; the answer in
   neither question nor hint; `accept` is `|`-separated and lists only what
-  the grader would otherwise miss (an irregular plural or singular, a
-  module abbreviation, a Latin/English pair the module prints, a British
-  spelling, and a synonym the module itself
-  equates with the key — "procedural memory is motor memory" makes
-  `motor` right for a cloze keyed `procedural`, *chapter 16*). The grader
-  folds a regular plural BOTH ways — a plural
-  key accepts its singular and a singular key its plural — so never list
-  either; a member that normalizes to the answer is rejected. Run every
-  member, and every natural variant a correct learner types (the full name
-  with and without its head noun, the module's synonyms and
-  abbreviations), through the real grader:
+  the grader would otherwise miss (an irregular plural or singular, a module
+  abbreviation, a Latin/English pair the module prints, a British spelling,
+  and a synonym the module itself equates with the key — "procedural memory
+  is motor memory" makes `motor` right for a cloze keyed `procedural`). The
+  grader folds a regular plural BOTH ways — a plural key accepts its
+  singular and a singular key its plural — so never list either; a member
+  that normalizes to the answer is rejected. Run every member, and every
+  natural variant a correct learner types (the full name with and without
+  its head noun, the module's synonyms and abbreviations), through the real
+  grader:
   `node -e 'import("./assets/js/lib/text/check-text.mjs").then(m=>console.log(m.checkText("<variant>","<answer>",{accept:"<accept>"})))'`
 - **Key-term recall `textin`s** come from the glossary: the meaning is the
   question, the term the answer; a term whose meaning the glossary states
@@ -262,7 +261,9 @@ playbooks. Apply them literally; these are the recurring failures:
   source order.
 - **Fillers** (summary/body cloze, select-the-term, term recall) name their
   sentence in the ledger and leak into each other as readily as source
-  items.
+  items. A cloze whose blank is one member of a printed list ("estradiol,
+  estriol, and ________") is an example-blank cloze and is not written —
+  any list member fits the slot and the stem prints the key's root.
 - Every regular-section item needs a concise `hint` (above).
 - **Never a numeric `textin`** — not a digit, not a number word (`three`),
   not a measurement: a summary cloze that would blank a count blanks a

@@ -251,3 +251,172 @@ one-sentence answers now have one clause each. In the 33–43 check the two
 rubrics are cut again at their verbs so that no clause is long. No model
 answer, stem, hint, or key changed; each clause was re-read against its model
 answer, and the items’ ledger records were carried.
+
+## The corpus review (December 29, 2026)
+
+Done on the branch `corpus-review`, at Derek's request for a review of
+every playbook, lint, and authoring document before authoring goes on. The
+method, the measurements, the gates, and the whole list for Derek are in
+`docs/history/authoring-playbook.md`, "The corpus review (December 29,
+2026)". This entry is what changed here.
+
+One fixer took `life-sciences.md`, `biology.md`, and `microbiology.md`
+together, with a ledger of one row per finding, and a second reader read the
+old text against the new: 21 findings applied across the three, 5 more from
+the second reader, and 2 questions left for Derek. No Biology page was
+touched. The words, before and after: `life-sciences.md` 12,450 to 12,270;
+`biology.md` 1,245 to 1,194. The text moved from both is below; what was
+moved from `microbiology.md` is in `docs/history/microbiology.md`.
+
+**For Derek**: among the fixers' questions in the core's entry, L1-8 (twelve
+Biology pages correct a source answer without the visible note or the
+decisions entry the core rule asks for) and L1-9 (which filler comes first).
+
+### Text moved from the operative documents
+
+<details>
+<summary>Every passage, verbatim, by the document it stood in (headings set lower)</summary>
+
+#### Text cut from the life-sciences playbooks, verbatim (cluster L1)
+
+**`docs/subjects/life-sciences.md`, under "# Life sciences — subject playbook"**
+
+- From the text beginning "A marker such as *(unit 2)* or *(Sep 6":
+
+  > A marker such as *(unit 2)* or *(Sep 6 2026)* names where a rule came
+  > from. Fold every correction back into a rule here, or the next book
+  > repeats it.
+
+
+**`docs/subjects/life-sciences.md`, under "## Notation"**
+
+- From the text beginning "Three cases Biology 2e's chemistry chapters settled (unit 1):":
+
+  > Three cases Biology 2e's chemistry chapters settled (unit 1):
+
+- From the text beginning "and a label is never carried from one module's":
+
+  >   and a label is never carried from one module's equation into another's
+  >   *(Microbiology ch. 7)*.
+
+- From the text beginning "- **Partial pressures (unit 7, ch. 39).** In prose,":
+
+  > - **Partial pressures (unit 7, ch. 39).** In prose,
+
+- From the text beginning "in prose is `$4^3$`, even inside a Source note":
+
+  >   in prose is `$4^3$`, even inside a Source note *(Microbiology ch.
+  >   10–11)*.
+
+
+**`docs/subjects/life-sciences.md`, under "## Exercises"**
+
+- From the text beginning "shared. A figure question is always a `mediafigure` followed":
+
+  > shared. A figure question is always a `mediafigure` followed by its item:
+  > a figure-bound choice component was built and reverted (the sticky figure
+  > hid the options), and no replacement is planned (October 27, 2026).
+
+- From the text beginning "the first option"), says the page keys or prints":
+
+  > the first option"), says the page keys or prints a different option, and
+  > leaves the naming clause and the reasoning to the footer; the lint rejects
+  > a note under a multiple choice that prints the item's key (October 27,
+  > 2026).
+
+- From the text beginning "a hyphen as a space AND as nothing (since":
+
+  >   a hyphen as a space AND as nothing (since October 27, 2026; before that
+  >   day the closed respelling had to be listed, and 127 such members were
+  >   stripped when the fold landed), and `verify-section` rejects either
+
+- From the text beginning "(Anatomy and Physiology 9.1's structural versus functional joint classes;":
+
+  > (Anatomy and Physiology 9.1's structural versus functional joint classes;
+  > earlier pages from 3.1 to 7.3 use the same form). It counts as an
+  > author-written item: the footer names the sentences it is built from, and
+  > it adds no claim the module does not make *(ruled October 17, 2026)*. One
+  > is the cap, not a floor: a second prose-built sortbins on the same page was
+  > removed (Anatomy and Physiology 14.2, whose second also hid a root
+  > giveaway) *(chapter 14)*.
+
+- From the text beginning "the source item cannot move, and the row would":
+
+  > the source item cannot move, and the row would ask the same fact twice
+  > *(Anatomy and Physiology 8.3, October 16, 2026)*. An older
+
+- From the text beginning "**No source exercise is ever dropped, and "duplicate" is":
+
+  > **No source exercise is ever dropped, and "duplicate" is a claim to prove**
+  > *(chapters 13–14)*. The choice
+
+
+**`docs/subjects/life-sciences.md`, under "## Verification"**
+
+- From the text beginning "- **Where the retroactive sweep stands.** `docs/source/claim-pass-ledger.md` lists every":
+
+  >   - **Where the retroactive sweep stands.** `docs/source/claim-pass-ledger.md`
+  >     lists every Microbiology and Anatomy and Physiology chapter with its
+  >     pass status (Biology's record is its errata headings),
+  >     date, and errata; update it when a chapter lands.
+
+- From the text beginning "linked *(Anatomy and Physiology chapter 5)*. A confirmed":
+
+  >   linked *(Anatomy and Physiology chapter 5)*. A confirmed
+
+- From the text beginning "names the target, the failure, and the date, and":
+
+  >   names the target, the failure, and the date, and the erratum records the
+  >   same *(Anatomy and Physiology 8.2 and 8.4, October 16, 2026)*.
+
+
+**`docs/subjects/life-sciences.md`, under "## Completion audit"**
+
+- From the text beginning "**Image-first alt pass (archived; not run for a triple-checked":
+
+  > **Image-first alt pass (archived; not run for a triple-checked book).**
+  > Biology 2e and Microbiology were authored before the three-reading
+  > discipline and the per-section Opus figure inventory, so at completion
+  > each got a book-wide image-first re-read of every `mediafigure` (packets
+  > of 30–45 figures; the image inventoried BEFORE the alt, caption,
+  > `longdesc`, or source alt is read, because an alt read first anchors the
+  > reader to its plausible count, colour, or label). Those passes found about
+  > one alt defect in ten figures; their records and kit are archived under
+  > `docs/archive/` (`reverification-biology.md`,
+  > `reverification-microbiology.md`, `alt-pass/`). **A book authored under
+  > the triple check does not run the pass** (Derek, November 2, 2026):
+  > Anatomy and Physiology's section checkers read every figure by inventory
+  > as the chapters were written, and its completion audit's cold figure
+  > sample found one `longdesc` detail defect in 32 figures and no alt
+  > defect, so the completion audit's figure sample is the completion measure
+  > for such a book. The pass can be re-run from the archived kit
+  > (`tools/source/alt-pass-packets.py <book> <out-dir>` still builds its
+  > packets) if a later measurement calls for it. The inventory method below
+  > remains the rule for writing and checking every figure.
+
+
+**`docs/subjects/biology.md`, under "# Biology 2e — subject playbook"**
+
+- From the text beginning "completion-audit method, and the shared Done checklist). Read all":
+
+  > completion-audit method, and the shared Done checklist). Read all three
+  > before authoring a biology section. This file records only what is
+  > Biology 2e's own: the pinned source, the unit structure, the feature-box
+  > and exercise-set mappings, the Knowledge Check record, and the build
+  > budgets. The baseline's unit markers (*unit 1*, *unit 2*, *unit 7*) name
+  > the Biology chapters that settled each rule.
+
+
+**`docs/subjects/life-sciences.md`, under "## The section page, in order", item 9**
+
+- From the sentence "It names an added item by count, kind, and place, never by its answer":
+
+  > (December 24, 2026, when the three finished books' footers were
+  > reworded: 5,286 places on 492 pages)
+
+- Superseded wording of the clause list's last item:
+
+  > every
+  > filler item with the sentence it was built from
+
+</details>

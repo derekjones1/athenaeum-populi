@@ -82,7 +82,9 @@ Search the repository, never the scratchpad.
   anything on screen a give-away: a Source note, the footer, a hint, the
   item above? Can a value a hint sends the learner to be read off the figure
   as rendered?
-- **The widgets' own words**, placeholder and guide, against every key.
+- **The widgets' own words**: read the placeholder and the typing guide the
+  site prints at each answer field against every key of the page. Neither
+  prints or suggests one.
 - **The grader's own words, for each answer shape the task calls new.** For
   one item of the shape, call the grader on a near miss (one unit outside the
   allowance), on **a wrong value ending in zero** (40 for 36, 130 for 134),
@@ -90,10 +92,9 @@ Search the repository, never the scratchpad.
   tie under `last-digit:1` takes a wrong one), on the book's own writing (`-16\hat{u}`, `3\pi/4`),
   and on the answer with its unit, and read each message beside the stem as a
   learner would: does it name something the item does not have, or call a
-  wrong answer right? The verdicts: `node tools/verify/probe-answer.mjs
-  --page <page> '[["<response>","<key>","<form or empty>","","<accept or
-  empty>",null,"<the item's question>"]]'`. The near-miss
-  sentence is `describeIncorrectFeedback` in
+  wrong answer right? The verdicts: `node tools/verify/probe-answer.mjs --page
+  <page> --item <line of the fill-in> '["<response>",…]'` (JSON, each backslash
+  doubled). The near-miss sentence is `describeIncorrectFeedback` in
   `assets/js/lib/math/check-answer.mjs`; the learner sees it only after an
   answer, so no tile shows it.
 - Visual defects: clipping, overlap, an empty box, a control with no label.

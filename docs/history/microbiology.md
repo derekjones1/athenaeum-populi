@@ -1829,3 +1829,260 @@ One clause on one page, Section 8.3 (oxidative and substrate-level
 phosphorylation): the purpose is joined to the clause before it, and “hydrogen
 ions diffuse through ATP synthase” is a clause of its own. The model answer is
 untouched, no key changed, and the item’s ledger record was carried.
+
+## The corpus review (December 29, 2026)
+
+Done on the branch `corpus-review`, at Derek's request for a review of
+every playbook, lint, and authoring document before authoring goes on. The
+method, the measurements, the gates, and the whole list for Derek are in
+`docs/history/authoring-playbook.md`, "The corpus review (December 29,
+2026)". This entry is what changed here.
+
+`microbiology.md` was read with `life-sciences.md` and `biology.md` by one
+fixer and one second reader; the counts are in `docs/history/biology.md`, in
+its entry of this date. The words, before and after: `microbiology.md`
+4,613 to 4,630. No page was touched.
+
+The second reader compared every cell of every Disease Profile table on the
+22 pages that carry one with the pinned alts, by script. Nearly all the
+differences are corrected misspellings. Three pages follow the image where
+its wording differs from the alt: 21.4 discloses it (erratum 693), and 21.3
+(roseola, "a macular or papular rash") and 22.3 (rubella, "from mother to
+fetus") do not. That is item 19 of the core's entry, "For Derek".
+
+### Text moved from the operative documents
+
+<details>
+<summary>Every passage, verbatim, by the document it stood in (headings set lower)</summary>
+
+#### Text cut from the life-sciences playbooks, verbatim (cluster L1)
+
+**`docs/subjects/microbiology.md`, under "# Microbiology — subject playbook"**
+
+- From the text beginning "section. A rule tagged *(pilot)* or *(chapter N)* was":
+
+  > section. A rule tagged *(pilot)* or *(chapter N)* was learned authoring
+  > that chapter; the per-chapter record is in `docs/history/microbiology.md`.
+
+
+**`docs/subjects/microbiology.md`, under "### 1. Terms and the `## Key terms` block"**
+
+- From the text beginning "**The parent derives this block before the wave, not":
+
+  > **The parent derives this block before the wave, not each author**
+  > *(pilot)*: a script over the module and `m58950` emits the ordered bullets
+  > with definitions looked up and provenance marked, and authors edit rather
+  > than re-derive. The lookup traps it must handle:
+
+- From the text beginning "- **The appendix's ONLY entry may define a different":
+
+  > - **The appendix's ONLY entry may define a different sense** *(chapter
+  >   3)*: §3.3's
+
+- From the text beginning "its defining occurrence opens a sentence *(chapter 3)*.":
+
+  >   its defining occurrence opens a sentence *(chapter 3)*.
+
+
+**`docs/subjects/microbiology.md`, under "### 2. The answer-key policy: what the source keys and what it does not"**
+
+- From the text beginning "keyed by the source letter resolved to the term":
+
+  > keyed by the source letter resolved to the term *(chapter 7)* |
+
+- From the text beginning "says what the module gives and stops. **It is":
+
+  >   says what the module gives and stops. **It is not omitted** *(chapters
+  >   13–14)*: every
+
+- From the text beginning "`<exercise>`); both are correct, neither is a defect *(pilot)*.":
+
+  >   `<exercise>`); both are correct, neither is a defect *(pilot)*. The
+
+- From the text beginning "folded into that body item** *(chapter 3)* — only":
+
+  > folded into that body item** *(chapter 3)* — only
+
+- From the text beginning "point** *(pilot)*. "Haeckel":
+
+  >   point** *(pilot)*. "Haeckel
+
+- From the text beginning "- **A source item the page does not use":
+
+  > - **A source item the page does not use is named in the footer**, with the
+  >   reason, and in the ledger. The only such item is one the module also
+  >   asks in a Check Your Understanding box, which the page asks there,
+  >   graded or as a `selfcheck` (14.6's Kirby-Bauer Short Answer folds into a
+  >   self-check); footer and ledger quote BOTH stems, which must be the same
+  >   question, not the same topic *(chapters 13–14; the fold into a self-check
+  >   decided September 26, 2026)*.
+
+
+**`docs/subjects/microbiology.md`, under "### 3. Check Your Understanding and the Clinical Focus questions"**
+
+- From the text beginning "enclosing subsection** *(pilot)*: §1.1's first bullet asks about fermented":
+
+  >   enclosing subsection** *(pilot)*: §1.1's first bullet asks about
+  >   fermented foods from the end of the disease-containment subsection. The
+  >   boundary is the MODULE: never another chapter, an appendix, or general
+  >   knowledge.
+
+- From the text beginning "name its own referent** *(pilot)*: §1.3":
+
+  > name its own referent** *(pilot)*: §1.3
+
+- From the text beginning "box too** *(chapter 2)*: render":
+
+  >   box too** *(chapter 2)*: render
+
+- From the text beginning "item may not re-ask one. Where a Short Answer":
+
+  >   item may not re-ask one. Where a Short Answer repeats a Check Your
+  >   Understanding question, keep the body one and fill the Short Answer slot
+  >   with a different source item, a summary item, or a term recall. The
+  >   mirror case — a body bullet repeating a KEYED source Practice item — and
+  >   a source stem that contradicts its own key are life-sciences conversion
+  >   rules *(chapter 23)*.
+
+- From the text beginning "- A Case in Point box that ends in":
+
+  > - A Case in Point box that ends in bulleted questions gets the same
+  >   treatment *(chapters 17–18)*.
+
+- From the text beginning "bulleted) gets the same treatment** *(21.2, 24.3, 25.3)*.":
+
+  >   bulleted) gets the same treatment** *(21.2, 24.3, 25.3)*.
+
+
+**`docs/subjects/microbiology.md`, under "### 4. Feature boxes"**
+
+- From the text beginning "**The media pull vendors it anyway** *(chapters 21–22)*: it":
+
+  > **The media pull vendors it anyway** *(chapters 21–22)*: it
+
+- From the text beginning "**Where the CNXML alt and the printed image diverge**":
+
+  > **Where the CNXML alt and the printed image diverge** *(chapters 21–22:
+  > 21.2's "a pregnant person" in the alt against "mother" in the image)*, the
+
+- From the text beginning "**A Disease Profile table with row-group header rows** *(chapter":
+
+  > **A Disease Profile table with row-group header rows** *(chapter 25:
+  > 25.4's "Protozoa"/"Helminths")*, whose
+
+- From the text beginning "and every correction disclosed** *(chapter 26)*;":
+
+  > and every correction disclosed** *(chapter 26)*;
+
+- From the text beginning "**Summary tables printed as images** *(chapter 2)* — §2.3's":
+
+  > **Summary tables printed as images** *(chapter 2)* — §2.3's
+
+- From the text beginning "**An Art Connection may be a Short Answer, and":
+
+  > **An Art Connection may be a Short Answer, and may carry a `<figure>`**
+  > *(chapter 3)*. Render it
+
+- From the text beginning "name-every-letter form *(chapter 22)*, and the source alt that":
+
+  > name-every-letter form *(chapter 22)*, and the source alt that describes a
+  > different drawing *(chapter 26)* are
+
+- From the text beginning "**Art Connection, in detail** *(pilot)*. An":
+
+  > **Art Connection, in detail** *(pilot)*. An
+
+
+**`docs/subjects/microbiology.md`, under "## Media"**
+
+- From the text beginning "the ledger *(pilot)*.":
+
+  >   the ledger *(pilot)*.
+
+
+**`docs/subjects/microbiology.md`, under "## Exercises: the `## Practice` block"**
+
+- From the text beginning "floors, not targets** *(pilot)*: a module with a deep":
+
+  > floors, not targets** *(pilot)*: a module with a deep exercise set uses
+  > most of it.
+
+- From the text beginning "of Nonspecific Innate Immune Defenses", *chapters 17–18*).":
+
+  > of Nonspecific Innate Immune Defenses", *chapters 17–18*).
+
+
+**`docs/subjects/microbiology.md`, under "### Conversions and forms"**
+
+- From the text beginning "as given text, disclosed *(chapters 7, 9)*; an":
+
+  > as given text, disclosed *(chapters
+  >   7, 9)*; an
+
+- From the text beginning ""and" in `accept` *(chapter 9)*.":
+
+  >   "and" in `accept` *(chapter 9)*.
+
+- From the text beginning "things sit, never what class they are *(chapter 9)*.":
+
+  >   things sit, never what class they are *(chapter 9)*.
+
+- From the text beginning "so *(chapters 10–11)*. - A Clinical":
+
+  >   so *(chapters 10–11)*.
+  > - A Clinical
+
+- From the text beginning "at its position inside the callout *(chapter 8)*.":
+
+  >   at its position inside the callout *(chapter 8)*.
+
+- From the text beginning "and lives there only — a copy in `##":
+
+  >   and lives there only — a copy in `## Practice` trips `distinctItems`
+  >   *(chapters 17–18, 24)*.
+
+
+**`docs/subjects/microbiology.md`, under "### Key terms"**
+
+- From the text beginning "re-set in Unicode *(chapter 8)*.":
+
+  >   re-set in Unicode *(chapter 8)*.
+
+- From the text beginning "plural, the hyphen/space variant, and the abbreviation *(chapters 7,":
+
+  >   plural, the hyphen/space variant, and the abbreviation *(chapters 7,
+  >   10–11)*, and
+
+- From the text beginning "script can still miss a headword *(chapters 21–22)*. Run":
+
+  >   script can still miss a headword *(chapters 21–22)*. Run
+
+- From the text beginning "before calling it absent *(chapter 25)*.":
+
+  > before calling it absent
+  >   *(chapter 25)*.
+
+- From the text beginning "fillers are summary/body clozes *(chapters 10–11)*.":
+
+  >   fillers are summary/body clozes *(chapters 10–11)*.
+
+- From the text beginning "after those lookups *(chapters 10–11)*.":
+
+  >   after those lookups *(chapters 10–11)*.
+
+
+**`docs/subjects/microbiology.md`, under "## Knowledge checks"**
+
+- From the text beginning "no unit label. The blocks follow the book's sequence":
+
+  > no unit label. The blocks follow the book's sequence of subjects;
+  > per-chapter pages were rejected as too thin to be cumulative. Everything
+  > else
+
+- From the text beginning "A block's check lands with the +1 shift of":
+
+  > A block's check lands with the +1 shift of every later chapter in the same
+  > commit (`npm run validate` requires strictly sequential weights at the book
+  > root). The Glossary appendix
+
+</details>

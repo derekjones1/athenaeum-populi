@@ -8,8 +8,8 @@
 // PNG per component per theme, named by component kind and index.
 //
 // Usage:
-//   npm run build && npm run serve:public &   (port 1315; set PORT or
-//                                               SHOT_BASE to override)
+//   npm run build
+//   npm run serve:public &   (port 1315; set PORT or SHOT_BASE to override)
 //   node tools/build/screenshot-components.mjs </built/page/route/> [outDir] [--only kind,kind]
 //
 // serve:public rather than `npm run serve`: the Hugo dev server injects a

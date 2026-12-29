@@ -1,10 +1,8 @@
 # Re-review brief — life sciences
 
-The full-scope fixer brief of the September 22, 2026 sweep, which set the
-standard of Anatomy and Physiology chapters 1–2; updated for later rules.
-It ran every Biology 2e and Microbiology row (complete September 24,
-2026) and is the shape `brief-math.md` copies. The parent fills `SP` (its
-scratchpad), `<unit>`, and the page list.
+The full-scope fixer brief for a page of a finished life-sciences book. The
+parent's prompt gives you `SP` (its scratchpad), `<unit>`, and the page list
+with each page's module id.
 
 You are an Opus reviewer AND fixer: find every defect on your pages and fix
 it. Keys matched the source everywhere the sweep looked; hints that hand
@@ -28,7 +26,11 @@ over the answer were two-thirds of what it found.
    finding (ordering, rounding, notation) is a hypothesis: check sibling
    pages and the corpus before editing.
 6. Every reader-visible departure from the source is disclosed in the
-   page's footer `Changes:` clause, in the page's existing style.
+   page's footer `Changes:` clause, in the page's existing style. The
+   clause names an item by count, kind, and place, never by its answer
+   (`docs/authoring-playbook.md`, "Neither the note nor the footer prints a
+   key of the page"; lint: a text item's, a fill-in's, or a mathematical
+   multiple-choice key; one in words is yours to read).
 
 ## Read (only these)
 
@@ -40,7 +42,7 @@ over the answer were two-thirds of what it found.
   `docs/subjects/biology.md` "Exercises". Anatomy and Physiology pages:
   `docs/subjects/anatomy-physiology.md` rule 1 and "Exercises".
 - Per page: the page, and its module's raw CNXML (module id:
-  `grep -n '<page path relative to content/>' data/openstax/source-map.json`;
+  `grep -A6 '<page path relative to content/>' data/openstax/source-map.json`;
   CNXML at `sources/openstax/<checkout>/modules/<mid>/index.cnxml`).
 
 Grader: `node -e "import('./assets/js/lib/text/check-text.mjs').then(m=>console.log(m.checkText('<typed>','<key>',{accept:'<a|b>'})))"`
@@ -74,8 +76,8 @@ when both halves do; do not list either in `accept`).
    - **nearby leaks**: the stem, options, hint, rubric, or figure alt of
      the items and figures around a `textin`/MC — especially the item
      directly above — never print its key. A key printed by the item's own
-     `###` objective heading or the page title is a preference only
-     (September 23, 2026): do not flag or change it.
+     `###` objective heading or the page title is a preference only: do not
+     flag or change it.
    - **accept gaps**: run the grader on natural variants (with or without
      "system/cell/group", the module's synonyms and abbreviations,
      irregular plurals, hyphen/space); accept members stay within seven
@@ -105,8 +107,8 @@ when both halves do; do not list either in `accept`).
 - **Keep item types.** Never convert a `textin` to multiple choice to
   escape a leak. Fix in this order: reorder within the group (textins
   first), reword the author item that prints the key, reword the leaking
-  textin's own stem from the glossary definition. Convert or drop only
-  when none works, and list it under "needs parent".
+  textin's own stem from the glossary definition. When none works, leave
+  the item and list it under "needs parent".
 - Hints, author-written items, accept lists, item order within a group,
   and footers: yes.
 - A SOURCE item's stem or options: never reworded. If one leaks or is

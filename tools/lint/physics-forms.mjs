@@ -3,7 +3,10 @@
  * (docs/history/physics.md, "Lints proposed, not written") and written on
  * December 28, 2026. Each holds a rule of docs/subjects/physics.md:
  *
- *   orderOfMagnitudeHits   a key `10^{n}`: its form, and its closing
+ *   orderOfMagnitudeHits   a key `10^{n}`: its form, its closing, and, where
+ *                          the stem asks for an estimate, the words "order of
+ *                          magnitude", without which the grader cannot ask
+ *                          for the rounding (December 29, 2026)
  *   dimensionClosingHits   a key in powers of L, M, T: its closing. An item
  *                          is known by its question, which says "dimension"
  *                          outside "in terms of"; a length L is not read
@@ -43,11 +46,30 @@ const stemMath = (item) => mathSpans(String(item.params?.question ?? ''), { allo
 
 /* ---- an order of magnitude ------------------------------------------------- */
 
+/**
+ * The grader's own pattern (`ORDER_OF_MAGNITUDE_ASK`, check-answer.mjs): only
+ * where the question matches it is a right estimate left unrounded told to
+ * round. It is not exported there, so this is a copy, and a test holds the two
+ * equal.
+ */
+export const ORDER_OF_MAGNITUDE_ASK = /\borders? of magnitude\b/i;
+/**
+ * Does the stem ask for an estimate? Settled on Physics 1's 18 keys of a bare
+ * power: "Estimate the diameter", "…, estimate its distance", "Approximately
+ * how many", "Roughly how many", "Calculate the approximate number". An
+ * estimate that is a datum ("an estimate of the maximum number", "there are
+ * roughly $10^{24}$ molecules", "is about $10^{18}$ kg/m³") asks for none: 1.3's
+ * density of nuclear matter is an exact conversion.
+ */
+const ASKS_ESTIMATE = /(?:^|[.?!:;,)]\s+|\b(?:and|then|to|you|or)\s+)estimate\b|\b(?:approximately|roughly|about)\s+(?:how|what)\b|\b(?:calculate|compute|find|determine|give|what (?:is|are|was|were))\s+(?:the|an?)\s+(?:approximate|rough)\b/i;
+
 export function orderOfMagnitudeHits(items) {
   return items.filter((item) => /^10\^(?:\{[+\-−]?\d+\}|\d)$/.test(keyOf(item))).flatMap((item) => {
     const hits = [];
     if (formOf(item) !== 'sig-figs:1 last-digit:0') hits.push({ index: item.index, message: `${nameOf(item)}: the key ${keyOf(item)} is a power of ten alone, and its form is "${formOf(item)}" — write \`answerForm="sig-figs:1 last-digit:0"\`` });
     if (!/\bas a power of ten\.$/.test(closingOf(item))) hits.push({ index: item.index, message: `${nameOf(item)}: the key ${keyOf(item)} is a power of ten alone, and the closing does not end "as a power of ten." — "…, and enter the number as a power of ten.", or "Enter the distance in meters, as a power of ten."` });
+    const question = squash(item.params.question);
+    if (ASKS_ESTIMATE.test(question) && !ORDER_OF_MAGNITUDE_ASK.test(question)) hits.push({ index: item.index, message: `${nameOf(item)}: the stem asks for an estimate, the key ${keyOf(item)} is its order of magnitude, and the question never says "order of magnitude", so a right estimate left unrounded is told only that it is wrong — close "Enter the order of magnitude of the diameter in meters, as a power of ten.", or, for a pure number, "Round each quantity to its order of magnitude first, then enter the number as a power of ten."` });
     return hits;
   });
 }

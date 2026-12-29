@@ -1,8 +1,8 @@
 # Rendered-page reading — reader brief (Chemistry 2e)
 
 A section of OpenStax Chemistry 2e was authored as a web page from the
-book's CNXML. Its author, checker, claim pass, and blind solve all read the
-Markdown source. You read the page **as a learner sees it**, beside the
+book's CNXML. Its author, checker, and claim pass all read the Markdown
+source. You read the page **as a learner sees it**, beside the
 printed book, and report where a learner is misled or badly served.
 
 Repository root: `/Users/derek/athenaeum-populi`. `SP` is the

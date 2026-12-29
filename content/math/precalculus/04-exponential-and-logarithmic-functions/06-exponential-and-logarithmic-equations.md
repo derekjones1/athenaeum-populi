@@ -819,10 +819,10 @@ $x=-2-\sqrt5$
 ### Solve applied problems involving exponential and logarithmic equations
 
 {{< fillin
-  question="An account with an initial deposit of \$6{,}500 earns $7.25\%$ annual interest, compounded continuously. How much will the account be worth after 20 years? Round to the nearest cent."
+  question="An account with an initial deposit of \$6,500 earns $7.25\%$ annual interest, compounded continuously. How much will the account be worth after 20 years? Round to the nearest cent."
   answer="27710.24"
   answerForm="decimal"
-  answerDisplay="\$27{,}710.24"
+  answerDisplay="\$27,710.24"
   hint="Use the continuous-compounding formula $A=Pe^{rt}$, writing the rate as a decimal."
 >}}
 

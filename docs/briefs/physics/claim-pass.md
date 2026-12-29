@@ -5,8 +5,7 @@ in your task as a working physicist would, and find claims the source module
 states as fact that are WRONG, and worked arithmetic that does not come out
 as printed. Keys and transcription fidelity are checked by other passes — do
 not redo them. **The symbols of a body formula and the unrounded digits of a
-worked example are yours**: the reading of values made before the pages covers
-the keys, not these. `SP` is the scratchpad directory named in your task.
+worked example are yours.** `SP` is the scratchpad directory named in your task.
 
 Repository root: `/Users/derek/athenaeum-populi`. **Do not edit any file**
 except your report (path in your task, named by its unit, as
@@ -43,10 +42,10 @@ stands included: a report that says only "read, sound" cannot be weighed.
 - **Every statement about a vector is worked with numbers**: its direction,
   its sign, its magnitude, or which of two cases holds. Give the vectors
   components that fit the sentence, compute (`python3 -c`), and compare;
-  then exchange the larger and the smaller and compute again. Section 2.1
-  gives the difference of two antiparallel vectors the magnitude |A − B|,
-  which is true of their sum: with +3 and −2 the difference is 5. The
-  sentence reads well, and only the numbers show it.
+  then exchange the larger and the smaller and compute again. A sentence that
+  gives the difference of two antiparallel vectors the magnitude |A − B|, which
+  is true of their sum (with +3 and −2 the difference is 5), reads well, and
+  only the numbers show it.
 - **The sentence, the panel it cites, and the caption are three claims.**
   Say which case each one describes; one can be right where another is not.
 - **"Always", "never", "any", "only", "cannot"** are tested on the special
@@ -90,9 +89,9 @@ stands included: a report that says only "read, sound" cannot be weighed.
   data support, is not a finding: list it.
 - **Measure the example's figures against their own labels**, on the opened
   image: each arrow's angle from the axis its label names, and the arrows'
-  lengths against each other. Section 2.1 draws an arrow at about 42° and
-  labels it 35°, and an example that reads its answer off that drawing then
-  misses the answer its data give. Say what you measured, what the label
+  lengths against each other. Where an arrow is drawn at about 42° and labeled
+  35°, an example that reads its answer off that drawing misses the answer its
+  data give. Say what you measured, what the label
   says, and whether anything on the page depends on the difference.
 - **The answer must behave as the situation does**: a resultant no longer
   than the sum of the parts, a stopping distance that grows with the speed.
@@ -115,8 +114,8 @@ is wrong, say whether the item's key depends on it.
   key rests on either.
 - **All the data of one product come from that product's own page**: the mass of
   one model beside the length of another is a finding.
-- **A property of a substance is checked for the state the text names**: 9.6
-  gives a salt crystal the bond length of a free NaCl molecule.
+- **A property of a substance is checked for the state the text names**: a
+  salt crystal given the bond length of a free NaCl molecule is a finding.
 - **A value in a table is computed at its order of magnitude** from a line of
   mechanics where one gives it ($v^2/r$ for a proton in a ring), above all in
   a table credited to an encyclopedia.

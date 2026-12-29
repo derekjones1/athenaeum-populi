@@ -18,7 +18,8 @@ of your report.
 
 Read first: `docs/briefs/physics/checker.md` (its hint, leak, and
 Source-note checks — do NOT redo the whole pass), the rulings,
-`$SP/run-facts.md`, `docs/subjects/physics.md` "Answer shapes", then in
+`$SP/run-facts.md`, `docs/subjects/physics.md` "Answer shapes", "The figures of
+a measured key", "Worked examples and body claims", and "The footer", then in
 `docs/subjects/physics-inherited.md` "Stems", "Hints", "Selfchecks", "Source defects
 and Source notes", and "The footer".
 
@@ -38,9 +39,10 @@ and Source notes", and "The footer".
    model answer meet every clause; for a "Sample answer:", the criteria sentence's
    clauses, not the sample's details.
 4. **Every `*Source note:*`**: true, says what the source prints, placed after
-   its paragraph or figure — and, beside an unanswered item, says only THAT
-   the answer differs, so no key can be worked out. **Read it against every
-   item near it too, a yes-or-no question included**: a note may not settle
+   its paragraph, figure, or item, or inside the model answer it speaks of —
+   and, beside an unanswered item, says only THAT the answer differs, so no key
+   can be worked out. **Read it against every item near it too, a yes-or-no
+   question included**: a note may not settle
    one. Recompute each number and rework each direction it corrects. **Open
    the image a note describes and test the note on every part of it. Read a note
    that speaks of an example, one inside a model answer too, beside every part of
@@ -49,9 +51,17 @@ and Source notes", and "The footer".
 5. **Every footer `Changes:` clause against the page as it stands**: true, each
    departure you can see named, no key printed, counts right. A lint refuses
    the key or an `accept` member of a `textin` with no `answerForm` in a footer
-   (`tools/lint/footer-text-key.mjs`), and the reader still reads a footer for
-   a multiple choice's key and for a key said in other words.
+   (`tools/lint/footer-text-key.mjs`), and another a multiple choice's key of
+   three words or more, or with a word of six letters or more, written with no
+   comma, period, slash, or math, that its own
+   question does not print, in a quotation or in a clause that names one
+   multiple-choice item (`footer-prints-choice-key`). The reader still reads a
+   footer for any other multiple choice's key ("Yes", "up", "zero") and for a
+   key said in other words.
 6. **Any place one page now does what another does differently.**
+7. **Every amendment at the end of the run facts**, against the playbook rule it
+   names: a decision that breaks its rule, or gives one key two forms, is a
+   finding.
 
 ## Output
 

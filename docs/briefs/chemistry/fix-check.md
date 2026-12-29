@@ -36,10 +36,16 @@ footer".
    the page's own model answer meet every clause; for a "Sample answer:"
    model answer, the rubric is the criteria sentence's, not the sample's
    details.
-4. **Every `*Source note:*`**: true, says what the source prints, cites its
-   authority, sits after the paragraph — or the figure that paragraph
-   introduces — and, beside an unanswered item, lets no key be worked out.
-   Recompute any number it corrects from the page's own tables.
+4. **Every `*Source note:*`**: true. One on body text, a figure, a table, or
+   a self-check's model answer says what the source prints, cites its
+   authority where it rests on one, and sits after the paragraph — or the
+   figure that paragraph introduces — or after the self-check's block. One
+   beside an unanswered item prints no source value and lets no key be worked
+   out: it says THAT the source's answer differs, and may name the part that
+   differs or one of the playbook's fixed causes; one on a stem datum that is
+   off cites its source and closes "The answer graded here follows the stem
+   as printed." (playbook "Source defects and Source notes"). Recompute any number it corrects from the page's own
+   tables.
 5. **Every footer's `Changes:` clause against the page as it stands**: each
    clause true, each departure you can see named, no key printed, counts
    right.

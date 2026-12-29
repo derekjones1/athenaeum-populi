@@ -17,43 +17,74 @@ author's ledger, results, or report** (`$SP/ledger-*`, `$SP/report-*`). You
 may read `$SP/keys-N.M.txt` only AFTER forming your own answer to an item.
 **Never read or grep `$SP/parent-only/`** — the parent's notes are there, and
 a reader who has seen what the parent suspects is no longer an independent
-reading. Search the repository, never the scratchpad. **In `$SP` you open
+reading. Search the repository, never the scratchpad, and **until your
+defects are written open neither `docs/openstax-errata.md` nor
+`data/openstax/reconciliation-decisions.json`**: where a page was authored
+before, they hold the parent's rulings on its faults. **In `$SP` you open
 only** this brief, your packets and masked page, your own folder, `pdf/`, and,
-after solving, the "open after solving" file, `run-facts.md`, `keys-N.M.txt`,
-and `values-N.M.md`; a path the run facts cite outside `$SP` is the parent's.
+after solving, the "open after solving" file, your reading files
+(`reading/<N.M>/checker-*.md`), `keys-N.M.txt`,
+and `values-N.M.md`. A path the run facts cite in another scratch folder is the
+parent's: do not open it; one they cite in the repository you may open then.
 A file you opened beyond these is named at the top of your report.
 
 **Solve first.** Your task names a folder with the item packets and the
 MASKED page, which the parent emitted, and a file named "open after solving"
 that holds the live page's path. Read the masked page and the packets, answer
 every graded item, and **write all your answers to
-`$SP/checker-N.M/my-answers.md` before you open that file**, the run facts,
-or any key. If your task gives no masked page, say so and emit it yourself
+`$SP/checker-N.M/my-answers.md` before you open that file**, your reading
+files (they open with the run facts, which print the keys the parent
+decided), or any key. If your task gives no masked page, say so and emit it yourself
 before you open the live page: `npm run solve:emit -- <page> --out
 $SP/checker-N.M/packets --pages-out $SP/checker-N.M/pages`. A key you saw
 before you solved its item is named at the top of your report.
 
-Then read: `$SP/run-facts.md` (a page that follows a parent decision is not
-defective for it); `docs/subjects/physics.md`, whole but for nine sections
-(the next paragraph); `docs/subjects/physics-inherited.md`, whole, in place of
-the sections of `docs/subjects/chemistry.md` it carries; in `chemistry.md`
-itself only "Graph readings" where the page has one, and the rows under "Shape
-rows" that the run facts list, plus the row of any other shape the page
-builds; `docs/subjects/chemistry-inherited.md`, whole; and in
-`docs/subjects/life-sciences.md` only "Defect classes the checkers find".
-Where the page has an `apfigure`, also `docs/subjects/math.md`, "Static
-figures: graph-core rules". Read a long file in consecutive ranges from its
-first line; the parent measures what you opened.
+Then read **your reading files**: `$SP/reading/<N.M>/checker-1.md`,
+`checker-2.md`, and so on to the last (`ls $SP/reading/<N.M>/`; the Chapter
+Review page's folder is `$SP/reading/<N>-review/`). Read every file of the
+set, whole and in order, each with ONE call of the Read tool and no `offset`
+or `limit`. **Never read them through the shell** (`cat`, `sed`, `head`): it
+returns a long file as a short preview and drops the rest without saying
+what. The parent measures, from your transcript, whether every line reached
+you. The files hold, word for word, each part under the name of the file it
+is copied from:
 
-**The nine sections of `physics.md`.** "Answers measured on a drawing", "Answers that are a drawing", "The Chapter
-Review page", and "The Chapter Review page’s gates" are opened on demand:
-read the ones the run facts name for the page ("Reading list"). "What
-the scan found", "Knowledge Checks", and, under "The gates", "Tools",
-"Owed, and when", and "What the readiness scan found" are another
-reader’s: pass over them. Where
-the page builds a construction or a drawing, or a rule you check cites one of
-the nine, and the list does not name it, read that section then, and name it
-in LESSONS.
+- the run facts that are every page's, and the page's own block of them (a
+  page that follows a parent decision is not defective for it);
+- `docs/subjects/physics.md`, which wins over every playbook named after it:
+  whole but for the sections that are another form's or another reader's,
+  with the ones the parent's reading of the module opens;
+- `docs/subjects/physics-inherited.md`, whole, in place of the sections of
+  `docs/subjects/chemistry.md` it carries;
+- `docs/subjects/chemistry-inherited.md`, whole;
+- what the page's block of the run facts lists under "Reading list": the rows
+  of `chemistry.md`, "Shape rows", and each section of another playbook that
+  a form of the page calls for;
+- `docs/subjects/life-sciences.md`, "Defect classes the checkers find", and
+  no other part of that file.
+
+Do not open those documents themselves, or `$SP/run-facts.md`: what you are
+to read of them is in the files.
+
+**What the files may lack.** The parent's list is a first reading of the
+module. Where the page builds one of these, or a rule you check cites one, and
+your files do not hold it, read that section then, in the repository, and
+name it in LESSONS:
+
+- of `docs/subjects/physics.md`: "Answers measured on a drawing" (a
+  construction), "Answers that are a drawing", on the Chapter Review page
+  "The Chapter Review page" and "The Chapter Review page’s gates", and any
+  other section of it that a rule you check cites;
+- of `docs/subjects/chemistry.md`: under "Shape rows", the row of any shape
+  the page builds that is not among the rows in your files;
+- where the page has a graph reading, `docs/subjects/chemistry.md`, "Graph
+  readings"; where it keys a vector, `docs/subjects/math.md`, "Vectors"; where it
+  has an `apfigure`, the same file's "Static figures: graph-core rules", and
+  `docs/subjects/calculus.md`, "Figures"; where a keyed answer is a proof,
+  `docs/subjects/calculus.md`, "Rulings on item shapes", 13.
+
+Such a section is read with the Read tool too: `grep -n` finds its heading's
+line, and `offset` and `limit` take it from there to the next heading.
 
 A form `docs/briefs/physics/author.md` still marks `PILOT:` is a proposal
 (grep that word there; read no more of it). A page that follows one is not
@@ -83,8 +114,8 @@ here is right. A missing part is the defect this pass exists to catch.
   than the stem's data give, every printed digit of a whole-number datum
   counted; a `sig-figs` count that is not the key's; a `last-digit` that
   `physics-inherited.md`, "Numeric keys", would set the other way (say which numbers
-  are fetched from a table), but a corrected key and a value from the page's own
-  table, whose forms are `physics.md`'s ("The figures of a measured key"); a
+  are fetched from a table), but a corrected key and a value from any table the stem
+  names, whose forms are `physics.md`'s ("The figures of a measured key"); a
   stem that does not name the unit the key is in. A key that differs from the source's print only in its count of
   figures is not a defect: count them and list them, and check that the
   footer carries the clause that goes with them and no other (`physics.md`,
@@ -134,12 +165,11 @@ here is right. A missing part is the defect this pass exists to catch.
   of the key. Report a figure too coarse or too small to be read that
   closely.
 - **Grade each fill-in through the real grader**: `node
-  tools/verify/probe-answer.mjs --page <page> '[["<response>","<key>","<form
-  or empty>","","<accept or empty>",null,"<the item's question>"]]'` (JSON,
-  each backslash doubled), always with `--page`. **The seventh member is the
-  item's whole question**: without it a right answer typed with its unit (`-6t
-  m/s`, `1s`) prints `incorrect` where the page says `unit`. The fifth is its
-  `accept`, members separated by `;;`. Try your own answer, the source's own
+  tools/verify/probe-answer.mjs --page <page> --item <line of the fill-in>
+  '["<response>",…]'` (JSON, each backslash doubled), which takes the key, the
+  form, the `accept`, and the question from the page (a `fillin`'s `accept`
+  separates its members by `;;`). Try your own answer, the
+  source's own
   writing, the unrounded readout, the answer with its unit, every number the
   stem prints **and the same number rounded to the key's figures**, and the
   likely blunders (sine for cosine, the opposite sign, a leg left out, two
@@ -208,28 +238,28 @@ The module is
   `verify-section`'s "verified" does not speak for it. Both skip a page the
   source map does not hold; there, judge the page's items with `npm run
   ruling:try -- --module <id> --book physical-sciences/physics-1 --fragment
-  <file>`, the file a copy of them in your folder, and say so.
+  <file>`, one exercise's items to a file in your folder, never the whole page
+  (its failures on shape would be false), with `--review` for a Chapter Review
+  page, and say so.
 - **Every display equation and every inline math span against its MathML**:
   each number, exponent, unit, subscript, arrow, hat, sign, and
   struck-through unit. A magnitude set as a vector, a vector set as its
   magnitude, a dropped hat, or a unit moved across a fraction bar is a
   defect.
 - **Notation, on the rendered rule** (`physics.md`, "Decided", 2;
-  `physics-inherited.md`, "Notation"): a quantity in a sentence is prose; a symbol
-  given its value is math, its value and unit prose, a condition included
-  (`$x$ < 1`); an equation, a bare zero, two symbols, or a range with two ends
-  is all math; punctuation is outside the math span and a display ends with
-  none; a symbol in a text-in stem is italic. Report every departure, and
-  every place the rule itself gave an awkward result.
+  `physics-inherited.md`, "Notation"). Report every departure, and every place
+  the rule itself gave an awkward result.
 - Objectives, section titles, feature boxes (name, title, link), boxed
   equations and laws, worked examples (title, problem, Strategy, every
   solution step, Significance), tables cell by cell against the PDF,
   summary, key terms against the `<glossary>` one for one.
 - **Interactive boxes**: the link covers the noun phrase that names the
   destination and keeps the source's address; nothing is embedded.
-- **Titled boxes** (no gate reads this): every `<note>` of the module with no
-  class and a `<title>` is a `titledbox` at its source position, its title the
-  source's word for word and its body the note's, and the page has no other.
+- **Titled boxes**: every `<note>` of the module with no class and a `<title>`
+  is a `titledbox` at its source position, its title the source's word for word
+  and its body the note's, and the page has no other (gate
+  `verify:source-coverage`: the titles, their order, and their number; the
+  place of a box and the words in it are yours).
 - **The small conventions** of `physics-inherited.md`, "The section page, in order",
   9, ticked one by one: a numbered figure or table in running text is a
   describing phrase; a reference to another section is a link to its page
@@ -258,7 +288,9 @@ picture. Caption verbatim with its credit.
   stem shows an item keyed to its neighbour's figure.
 - **Read every caption against its image, and every label that states a
   physical value** against the page's own text and tables. A caption stays
-  verbatim: report each mismatch as a suspected source defect; the alt says
+  verbatim but for a misprint corrected with its Source note (`physics.md`,
+  "Figures"): report each other mismatch as a suspected source defect; the alt
+  says
   what is drawn. A drawn vector whose length or angle contradicts its label
   is one too.
 - **An `apfigure`**: `node tools/figures/render-page-figures.mjs <page>
@@ -280,12 +312,19 @@ picture. Caption verbatim with its credit.
   at something that is not on the page or does not hold what the learner
   needs, and a hint so general it helps nobody where a real pointer exists, and
   a hint to a text-recall item that points at one sentence ("the sentence that
-  follows…") and not at its subsection.
+  follows…") or at the one bold term that is the key ("look for the term set in
+  bold") and not at its subsection.
   **For every hint that names a figure, open the image** and confirm the
   value can be read off it. **A hint shared by several items is read against
   every one of them; a member of a family whose hint differs from the
-  others' is a tell**; on a two-option item a hint that says what one option
-  is not decides it. A hint that needs another section's table names the
+  others' is a tell**. **On a two-option item** a hint names the question to
+  ask of the case, never one category's definition as the place to look, and
+  never says what one option is not, was replaced by, used before, or is
+  "instead". A hint that sends the learner to a rule of the body is checked
+  against the key the rule gives there: one that sends the learner to the
+  direction-angle rule adds "and give the angle in the range the question
+  names", since the body teaches a negative angle in the fourth quadrant. A
+  hint that needs another section's table names the
   table and the section in words (a hint holds no link). A role or "if so"
   question standing in the open after a yes/no item answers it: it goes in a
   `followup`, worded to presume nothing of the choice's answer
@@ -374,10 +413,20 @@ picture. Caption verbatim with its credit.
 - A phrase in the stems, or a sentence in the hints, that appears only on
   items with one kind of key ("with its sign" on the negative answers alone)
   is a leak by contrast: read the stems of like items side by side.
-- Items that stand under only some parts of one exercise leak by being
-  there. They belong in a `followup` after the part's first item.
-- A display row longer than about 60 rendered characters is cut off on the
-  page: report it.
+- Further items that only some parts of one exercise have, where every part
+  is asked the same multiple choice, leak by being there: in the open they
+  stand under the parts answered one way. Each part's belong in a `followup`
+  directly after its multiple choice (gate: `verify:source-keys`). Several
+  quantities that one part asks for, with no such choice, stand in the open.
+- A display row longer than about 60 rendered characters does not fit the
+  column at desktop width: report it. Then run `node
+  tools/build/wide-displays.mjs <page.md>` and report each display it lists at
+  390 px that `physics.md`, "Stems, closings, and displays" ("A display that a
+  phone"), has broken, by the first of its four cases that fits: one whose part in
+  view reads as complete, and with it the other displays of the same example
+  whose result is out of sight. Any other row visibly cut scrolls and stays,
+  and so does a model answer's equation that the source gate no longer reads
+  once it is broken.
 - An inline fraction that is hard to read as set — the `\dfrac` ban is on
   watch (`physics-inherited.md`, "Notation"): report the line, the fraction, and
   what a learner loses, as a CONCERN headed `\dfrac`.

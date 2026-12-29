@@ -24,6 +24,10 @@ stem also fit "ciliated epithelium" until the blank moved).
 
 ## 0. What the runs measured
 
+- **All four readings run on every check**: the chapter checker, the
+  parent's read, the reverse-recall sweep, and the second checker over
+  every replacement (playbook "Content rules" and "Verify"). A yield
+  below is one run's count, never a reason to drop another reading.
 - **The parent's own read out-yields the checkers** (Microbiology block
   3: 12 vs 8; block 5: about 25 vs 16). Checkers read item by item
   against the CNXML; the parent, reading a chapter block whole, catches
@@ -205,7 +209,9 @@ into the answer-ledger notes). Tell each author, in the prompt:
 - before settling an item, grep its section page — Practice block, body
   self-checks, every hint, rubric, and distractor — for the key and its
   defining fact (the four reverse-recall cases);
-- rubric clauses are copied from the model answer, not restated;
+- rubric clauses are copied from the model answer, not restated; one that
+  compresses a single answer sentence (a dropped connector, a joined
+  clause) and adds no claim is acceptable;
 - vary key positions; keep options in one category and one format;
 - avoid keying the unit's headline names that other chapters print;
 - write fixes requested later to `$SP/kc/chNN/fixes.md`, never over a
@@ -229,7 +235,8 @@ launched on the finished chapter scratch blocks (not the assembled page —
 waiting for assembly cost most of an hour with no gain), reading every
 item beside its section page. Its bar is the playbook's four cases.
 
-**Replacements** keep the item's type, come from a different module
+**Replacements** keep the item's type (§0 has the two exceptions, each
+authorized by the parent), come from a different module
 sentence, and go to one fresh Opus second checker over the whole set
 (against the CNXML and the section page, body self-checks included)
 before the solve.
@@ -275,10 +282,14 @@ before the solve.
 2. Errata and claim findings as in `run.md` §4 (grep the errata file for
    the module id first: a section page's disclosed defect may carry a
    decision the check must follow).
-3. `npm run baseline:update` (it moves `--min-exercises`, `--min-verified`,
+3. Add the check's route to `REPRESENTATIVE_PAGES` in
+   `tests/accessibility.spec.mjs` (playbook Verify step 6). Then
+   `npm run baseline:update` (it moves `--min-exercises`, `--min-verified`,
    `--min-replayed`; never `--min-confirmed`, which check items do not
    touch), `npm test`, `npm run build && npm run check:build` (report the
-   page's size; do not thin the quota).
+   page's size; do not thin the quota), and
+   `PLAYWRIGHT_SKIP_BUILD=1 npm run test:browser`, which is what reads the
+   new route.
 4. The playbook's "Knowledge checks" section records the landed unit; the
    narrative goes to `docs/history/anatomy-physiology.md`; any new rule to
    the KC playbook or this file, placed as `docs/briefs/consolidate.md`

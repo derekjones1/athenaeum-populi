@@ -6,11 +6,14 @@ module states as fact that are WRONG, and worked arithmetic that does not
 come out as printed. Keys and transcription fidelity are checked by other
 passes — do not redo them.
 
-Repository root: `/Users/derek/athenaeum-populi`. **Do not
-edit any file** except your report (path in your task), which you append to
-as you go. **Never run a git command. Do not spawn sub-agents.** No `npm
-test`, `npm run build`, `npm run ci`, `source:*`, `ledger:*`, `baseline:*`.
-**Never read or grep `$SP/parent-only/`** — the parent's notes are there, and a reader who has seen what the parent suspects is no longer an independent reading. Search the repository, never the scratchpad.
+Repository root: `/Users/derek/athenaeum-populi`. **Do not edit any file**
+except your report (path in your task), which you append to as you go. `SP`
+is the scratchpad directory named in your task. **Never run a git command. Do
+not spawn sub-agents.** No `npm test`, `npm run build`, `npm run ci`,
+`source:*`, `ledger:*`, `baseline:*`. **Never read or grep
+`$SP/parent-only/`** — the parent's notes are there, and a reader who has
+seen what the parent suspects is no longer an independent reading. Search the
+repository, never the scratchpad.
 
 ## What to read
 
@@ -31,7 +34,7 @@ them, round-half-to-even included). A step that does not reproduce is a
 finding even when the final answer is right.
 
 
-**Six kinds of claim chapter 2's reading found, each easy to pass over:**
+**Six kinds of claim, each easy to pass over:**
 a number inside a `selfcheck` MODEL ANSWER (recompute it from the page's
 own table — the source averaged a neon mixture from mass numbers); a
 present-tense line of biography in a Portrait of a Chemist box (check the
@@ -117,7 +120,8 @@ serious in one line each.
   (18.4: "rarely form pi bonds to nonmetals that are the first member of a
   group", then sulfur–oxygen pi bonds).
 - **A ΔH°, ΔG°, or K printed beside a body equation is recomputed from
-  Appendix G or read against Appendix H**, as an exercise's answer is
+  Appendix G or read against Appendix H** (a pair of ionization constants
+  in prose row by row), as an exercise's answer is
   (18.3: 253.7 for 253.8 kJ, −191.2 for −182.8 kJ, a Kₐ the appendix
   lists otherwise).
 - **"Discovered", "first isolated", and "characterized" name different
@@ -172,10 +176,6 @@ serious in one line each.
   off-white solid").
 - **"Studies show" over a list is tested member by member** (18.8: a
   phosphorus pentaiodide whose synthesis a later paper disputes).
-- **A ΔH° beside a body equation is recomputed from Appendix G, and a
-  pair of ionization constants in prose is read against Appendix H row by
-  row** (18.9: ozone's 287 kJ; sulfurous acid's pair, copied from the
-  rows beside it).
 - **An ion's name is read against its formula and the acid it comes
   from** (18.9: HPO₃²⁻ called "hydrogen phosphate").
 - **A class-wide product name is tested on each member of the page's own

@@ -11,9 +11,10 @@
  *   box-footer         (Physics) the footer says how many boxed equations and
  *                      how many titled boxes the page keeps
  *   gravity-sentence   (Physics) `Use $g$ = 9.80 m/s².` is written one way,
- *                      stands where a datum stands, and is on no item that
- *                      prints its own value, asks for g, or finds 9.8 m/s²
- *                      (a self-check's model answer is read for it)
+ *                      stands where a datum stands, before the ask, and is
+ *                      on no item that prints its own value, asks for g, or
+ *                      finds 9.8 m/s² (a self-check's model answer is read
+ *                      for it)
  *   gravity-footer     (Physics) the footer names the added sentence where an
  *                      item carries it, and only there
  *
@@ -27,6 +28,7 @@ import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
 import { hasUnpairedDollar, shortcodes } from '../lib/content.mjs';
 import { sectionOfPage, subjectOf } from '../lib/books.mjs';
 import { readPlain } from '../lib/rubric-run.mjs';
+import { REASON_CLOSING } from './chemistry-readings.mjs';
 
 const squash = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 const firstLine = (inner) => inner.split('\n').map((line) => line.trim()).find(Boolean) ?? '';
@@ -230,6 +232,33 @@ function sentenceIn({ kind, params }) {
   return { wanted, at: padded.indexOf(` ${wanted} `) };
 }
 
+/**
+ * The closings the page adds to a stem, which are asks, so the value of g
+ * stands before them: a self-check's demand for the reason, and the one
+ * question a choice's buttons answer. Every other kind has none but a
+ * fill-in's "Enter …", read below.
+ */
+const MAY_FOLLOW = {
+  selfcheck: { says: `but for the one sentence "${REASON_CLOSING}"`, passes: (after) => after === REASON_CLOSING },
+  multiplechoice: { says: 'but for the one question the choice closes with', passes: (after) => sentencesOf(after).length === 1 && after.endsWith('?') },
+};
+
+const ASKS = /\?$|^(?:\([a-z]\)\s*)?(?:Find|Calculate|Determine|Compute|Estimate|What|Which|How)\b/;
+/**
+ * Does the value of g stand after such a closing? The demand for the reason is
+ * known by its words. A choice's closing is known only where the stem asked
+ * before it: a last question that prints every option, after another ask. One
+ * question alone is the source's own, and the value stands after it.
+ */
+function closedBefore({ kind, params, inner }, before) {
+  const sentences = sentencesOf(before);
+  const last = sentences.at(-1) ?? '';
+  if (kind === 'selfcheck') return sentences.includes(REASON_CLOSING) ? REASON_CLOSING : null;
+  if (kind !== 'multiplechoice' || params.mode === 'graph' || !last.endsWith('?')) return null;
+  const options = String(inner ?? '').split('\n').map(squash).filter(Boolean);
+  return options.length > 1 && options.every((option) => last.includes(option)) && sentences.slice(0, -1).some((sentence) => ASKS.test(sentence)) ? last : null;
+}
+
 export function gravitySentence(text, items) {
   const hits = [];
   for (const item of items) {
@@ -270,8 +299,14 @@ export function gravitySentence(text, items) {
       if (/(?:^|[.?!]\s+)Enter\b/.test(before) || !/\benter\b/i.test(after)) {
         err(`\`${wanted}\` stands after the stem's last sentence and before the closing "Enter …": a datum comes before the ask`);
       }
-    } else if (after) {
-      err(`\`${wanted}\` stands last in the stem of a ${item.kind}, and ${JSON.stringify(after.slice(0, 60))} follows it`);
+      continue;
+    }
+    const may = MAY_FOLLOW[item.kind];
+    const closed = closedBefore(item, before);
+    if (closed) {
+      err(`\`${wanted}\` stands after ${JSON.stringify(closed.slice(0, 60))}, which closes the item: a datum comes before the ask`);
+    } else if (after && !may?.passes(after)) {
+      err(`\`${wanted}\` stands last in the stem of a ${item.kind}${may ? `, ${may.says}` : ''}, and ${JSON.stringify(after.slice(0, 60))} follows it`);
     }
   }
   return hits;

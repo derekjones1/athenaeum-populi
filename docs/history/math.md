@@ -5487,3 +5487,457 @@ refused were reworded.
 One clause on each of two pages: Calculus Volume I, Section 5.3, and Volume II,
 Section 1.3. In each, two clauses became one, a run of the model answer, which is
 untouched. No key changed, and the ledger records were carried.
+
+## The corpus review (December 29, 2026)
+
+Done on the branch `corpus-review`, at Derek's request for a review of
+every playbook, lint, and authoring document before authoring goes on. The
+method, the measurements, the gates, and the whole list for Derek are in
+`docs/history/authoring-playbook.md`, "The corpus review (December 29,
+2026)". This entry is what changed here.
+
+Five fixers took `calculus.md` and `math.md`, each in two halves, and the
+Calculus kit with the math Knowledge Check playbook, each with a ledger of
+one row per finding; four second readers read the old text against the new:
+99 findings applied, 7 more from the second readers, and 24 questions left
+for Derek. 3,456 words of provenance and superseded text came here (below).
+
+The words, before and after: `math.md` 32,854 to 33,062; `calculus.md`
+44,550 to 44,432; the Calculus `run.md` 6,994 to 7,110; `author.md`
+3,343 to 3,429; `checker.md` 2,653 to 2,723; `kc-run.md`
+3,255 to 3,327; `run-facts-template.md` 391 to 443;
+`kc-prompts/author.md` 1,434 to 1,491; `kc-prompts/checker.md`
+879 to 896; the Knowledge Check playbook 928 to 966.
+
+**A new lint, on for every book: `{,}` set outside math prints its braces**
+(`digitGroupsOutsideMath`; it reads a figure spec's labels too, which are
+plain text even between dollar signs). On `main` it finds 44 places, all in
+Precalculus: Sections 4.1, 4.4, 4.6, and 11.4. Each number was set as math.
+Nine graded items changed their text and no key; their ledger entries were
+carried, a fresh Fable solver solved the nine again, and all agreed. The
+solver met two faults of the source on Section 4.6, logged as errata 6902
+("the logarithmic equation $2^x=1000$") and 6903 (the Key Equations'
+"positive real numbers $b$ and $c$"); the page prints both as the source
+has them.
+
+`math.md` gained a row for `whole-number` (a count the learner works out)
+and the sentence on `{,}` in a figure spec's label.
+
+**For Derek**: the core's entry, "For Derek", items 12 and 20 to 22, and the
+fixers' questions marked for math and Calculus (19).
+
+### Text moved from the operative documents
+
+<details>
+<summary>Every passage, verbatim, by the document it stood in (headings set lower)</summary>
+
+#### M1a — text cut to history, verbatim
+
+From `docs/subjects/calculus.md`. Destination: `docs/history/math.md`.
+
+##### `docs/subjects/calculus.md`, the introduction
+
+The book file for **Calculus Volume 1** (and Volumes
+2 and 3). `docs/authoring-playbook.md` is the core and
+[`math.md`](math.md) is the subject playbook: its notation, `answerForm`
+vocabulary, `graphplot` and graph-core rules all hold here. This file
+records the book's source, how its CNXML maps to a page, and the rulings
+Chapters 2, 1, 3, 4, 5, and 6 of Volume 1 and Chapters 3, 4, and 5 of
+Volume 2 made (December 13, 14, 20, and 21, 2026; the
+narrative is in `docs/history/math.md`). Volume 1 is complete (December
+21, 2026: six chapters, 45 sections, two Knowledge Checks), so these rules
+govern edits and re-reviews of its pages (`docs/re-review/README.md`) and
+are the template for Volumes 2 and 3. Volume 3 is complete (December 23,
+2026: seven chapters, 43 sections, two Knowledge Checks). The three were
+audited together and closed the same day (`docs/history/math.md`, "Calculus
+Volumes 1 to 3: completion audit").
+
+##### `docs/subjects/calculus.md`, Source
+
+- Volume 2 (`content/math/calculus-volume-2/`, pinned December 21, 2026,
+  seven chapters, 43 sections, two Knowledge Checks) is `complete`
+  (December 22, 2026), so its pages are edited and re-reviewed under
+  `docs/re-review/README.md`; its PDF index is the printed folio plus 8.
+- Volume 3 (`content/math/calculus-volume-3/`, pinned December 22, 2026,
+  seven chapters, 43 sections, two Knowledge Checks) is `complete`
+  (December 23, 2026), so its pages are edited and re-reviewed under
+  `docs/re-review/README.md`; its PDF index is the printed folio plus 8.
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 48
+
+an error on this book since December 20, 2026
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 48
+
+since December 23, 2026, when a centre of mass
+keyed $(\tfrac{8}{15},\tfrac{8}{15})$ passed without the word
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 58
+
+ruled before the form took a coefficient holding $e,$
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 66
+
+since December 20, 2026, when the other books'
+59 hits were reworded
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 68
+
+December 20, 2026
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 68
+
+a typed integral with
+symbolic limits took about 90 seconds before
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 68
+
+(it was never evaluated before)
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 69
+
+since December 20, 2026
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 71
+
+51's first draft varied miles against miles per hour
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 71
+
+(the blind solver's catch)
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 76
+
+241's first stem
+dropped 240's "winding up", and the blind solver could then read "lift
+the cable 50 ft" as raising the whole cable.
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 78
+
+and the first draft keyed one of the two.
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 80
+
+since December 21, 2026 (before, `\operatorname{csch}x` was a
+product, a bare argument ran on through a following
+`\operatorname{sech}x`, and `\coth^{-1}` never evaluated)
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 109
+
+The run first gave the choice to 47 alone,
+which marked the empty case by its component.
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 117
+
+three unkeyed exercises (168, 172, 176) added to reach 25 were
+taken out again.
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 136
+
+an unknown form is no form, and
+`(1-2,1)` was taken under it.
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 168
+
+new for this chapter, December 22, 2026;
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 176
+
+(the tool's sign error, fixed this run,
+had put it outside on two finished Precalculus pages)
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 177
+
+The grader read two equations at positive points only, so an
+ellipse with `|y|` for `y` was `correct`; an equation with a bar on
+one side is now read below zero and at the shifts
+(`proportionalSides`, with its test).
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 188
+
+Before that
+change a chain $A=B=C$ was compared as written:
+`\frac{x-1}{2}=3-y=\frac{z}{4}` is taken, but
+`\frac{x+3}{7}=-\frac{y-5}{12}=\ldots`, `\frac{5-y}{12}`, the links in
+another order, the direction scaled or negated, and another point of
+the same line are all `incorrect` — right answers no pin can exclude.
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 221(e)
+
+(grader change, this run). Rulings 187
+and 208's "no `answerMode`" holds for symmetric and $x,y,z$ keys only.
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 220
+
+(numbers from 4934)
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 220
+
+`verify:source-keys` will need a `DISCLOSED_DEVIATIONS` line for
+the two corrected keys, and perhaps for 135 and 3.4's 171.
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 218
+
+a `SOUND_COINCIDENCES`
+entry for the parent, as 4.2's exercise 55.
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 216
+
+The parent's script (`$SP/rulings-check.py`) reproduces
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 240
+
+authored before the grader read one,
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 197
+
+so ruling 178's "a hint never suggests typing … a scalar
+in front of a bracket" now reads "a sum of vectors".
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 197
+
+the grader before this change included
+
+##### `docs/subjects/calculus.md`, Rulings on item shapes, ruling 139
+
+(check 161's $x$ and $S_{10},$
+163, 189, 191)
+
+#### M1b — text cut from `docs/subjects/calculus.md`, verbatim
+
+##### `docs/subjects/calculus.md`, "Rulings on item shapes", ruling 251, "Dimensions"
+
+were written before that change and stay, harmless.
+
+##### `docs/subjects/calculus.md`, ruling 255, "A variable bound is never left without a form"
+
+(it was, before this chapter's checks)
+
+##### `docs/subjects/calculus.md`, ruling 268
+
+- **A named list is probed with its question**, the seventh member of a `probe-answer.mjs` case. Without it the tool printed `correct` for exchanged names that the page refuses, and that was reported as a grader gap (`math.md`, "A list typed with its names").
+
+##### `docs/subjects/calculus.md`, ruling 304, "Zeros"
+
+The first ruling kept 375, whose reason is 335's.
+
+##### `docs/subjects/calculus.md`, ruling 307
+
+, December 28, 2026
+
+##### `docs/subjects/calculus.md`, ruling 319
+
+The first ruling put all of these under `exact`, where `\frac{2\pi}{4}` and 97's equation of motion with $\pi$ put in and nothing evaluated were `correct`; a checker found it.
+
+##### `docs/subjects/calculus.md`, "Figures"
+
+- A hyperbolic or inverse hyperbolic curve (6.9; 1.5) has no engine kind: it is a `polylines` entry sampled by script from the exact formula at a step of 0.025 or finer, and along $y$ from the inverse relation where the curve is steep (a vertical tangent, an asymptote), every sample outside the window dropped; the script is in the ledger.
+
+- (mapping diagram) a rounded corner or an oval is a closed polyline sampled from its equation (120 points or more)
+
+- (art with two bare axis lines) a graph panel cannot leave out an axis that lies inside its window, and would add arrowheads and digits the art lacks.
+
+- A closed outline in a `kind="figure"` drawing is a `polygons` entry: a `polylines` key there is ignored without a message.
+
+- (a variable in a label) since December 23, 2026 only the letters of such a label slant … an error on the three volumes since December 23, 2026
+
+##### `docs/subjects/calculus.md`, "Gates"
+
+- (one ledger identity) ; December 23, 2026
+- (`general-solution` stem) , December 23, 2026
+
+#### Cut from docs/subjects/math.md, first half (cluster M2a), verbatim
+
+The words in square brackets say which rule the text stood in.
+
+##### docs/subjects/math.md — "Fill-in answer shapes and re-expression (`answerForm`)"
+
+- *(December 22, 2026; `checkUnordered`. Before, a bare member matched any key member)*
+- (it answered `incorrect` to the key itself until December 14, 2026)
+- Left as they were:
+- *(December 14, 2026)*  [A letter against a number key is `form`]
+
+##### docs/subjects/math.md — "Fill-in answer shapes and re-expression (`answerForm`), the token table"
+
+- (Calculus Volume 2 §5.2, December 21, 2026; §6.2, December 22, 2026)  [`summation`]
+- it read "That value is right — now write it…" over `x^2=4`  [`summation`]
+- *(December 23, 2026, Calculus Volume 3 §7.4)*  [`summation`]
+- *(November 16, 2026)*  [`decimal-or-fraction`]
+- *(November 16, 2026, Derek)*  [`charge`]
+- since December 23, 2026  [`single-term`, the sign between letters]
+- *(December 24, 2026)*  [`single-term`, a root and π either side of the bar]
+- *(December 23, 2026; …)*  [`no-like-terms`, a bound read by itself]
+- (Precalculus §10.4's `2^2`, `3^2` against `4`, `9` was `form` until this date)  [`conic-standard-form`]
+- *(December 22, 2026)*  [`conic-standard-form`]
+- *(December 22, 2026)*  [`circle-standard-form`, the sphere]
+- engine limit: `\sin t\cdot\frac{1}{\cos t}` parses as $\sin(t\sec t)$ and grades `incorrect`, not `form`  [`single-trig-function`; superseded: it grades `form`]
+- *(December 22, 2026)*  [`differential`, a total differential]
+- *(December 14, 2026)*  [`differential`]
+- *(December 14, 2026)*  [`plus-constant`]
+- *(December 21, 2026)*  [`general-solution`]
+- *(December 23, 2026, for Calculus Volume 3 chapter 7)*  [`general-solution`]
+- *(December 22, 2026)*  [`component-form`]
+- *(December 22, 2026)*  [`unit-vector-form`]
+- *(December 22, 2026)*  [`solved:<variable>`]
+
+##### docs/subjects/math.md — "Fill-in answer shapes and re-expression (`answerForm`)"
+
+- (December 22, 2026)  [An equation written with a secant …]
+- ; each was `incorrect` before (Calculus Volume 2, Section 7.3)  [An equation written with a secant …]
+- `|x-c|<a` and `|c-x|<a` about a centre (Calculus Volume 2 §6.1; against an INEQUALITY key written without bars such a response is `form`, the stem of "solve $|x+2|\le6$" retyped), `|x|<a` and `|x|\le a`
+  (either order: `a>|x|`) are read as the interval, `|x|>a` as its two rays,
+  and `|x|<\infty` as every real (one letter between the bars, a positive
+  number on the other side; December 21, 2026). An inequality typed against an inequality key
+  is decided by its set (and its variable letter): the engine drops the variable
+  from a chain's first link, so `-2\le x<4` would otherwise grade `correct`
+  against `-1\le x<4`. Two-variable inequalities (`y\ge-2x+3`), numeric statements
+  (`6<\sqrt{38}<7`) are not read this way and grade as before; `\mathbb{R}` against
+  `(-\infty,\infty)` is `form`, and so is an interval typed for a chain whose
+  ends hold $\pi$ or letters (`[0,9-r^2]` for `0\le z\le9-r^{2}`), its ends open
+  or closed as the key's are;
+  a key `(a,b)` with $a<b$ reads as an interval here, so `2<x<5` against `(2,5)`
+  is `form`.
+  [the whole old text of these sentences of "A solution set is read in both notations", as spliced]
+
+##### docs/subjects/math.md — "Which form for which key"
+
+- The sweep's map,
+- ; the percent band `tolerance:<p>%` and the second value `worked:<value>` are retired and do not build
+- *(December 21, 2026)*  [the general solution of a differential equation]
+- *(December 23, 2026)*  [the general solution of a second-order equation]
+- a polar-form key | no form (the token grades the key `form` against itself)  [superseded: polar-form keys take `simplified-radical no-like-terms`]
+
+##### docs/subjects/math.md — "GraphPlot: answer shapes and graph recognition"
+
+- `snapToGrid`, `reachableValues`, and the validator share that one model — do not reintroduce a second one.
+- every graph ask those forms cover is already a graphplot, so only a new answer form reopens the question — then re-read the sections whose graph asks it covers.
+
+##### docs/subjects/math.md — "Static figures: graph-core rules"
+
+- (December 23, 2026)  [A key the kind does not know is an error]
+- A `figure` or `numberline` spec is not checked this way yet.  [superseded: both are checked]
+- December 23, 2026  [`xTickSides` / `yTickSides`]
+
+#### M2b — text cut from `docs/subjects/math.md`, second half, verbatim
+
+Each line: the opening of the paragraph, bullet, or row it stood in, then the text cut.
+
+##### `docs/subjects/math.md`, "Static figures: graph-core rules"
+
+- **Subscripts, superscripts, and bold in a label** … — cut: *(December 22, 2026, Calculus Volume 3, Chapter 3)*
+- `_{…}` is a subscript … — cut: (3.4's first draft)
+- `^{…}` is a superscript … — cut: (since December 22, 2026)
+- `_{…}^{…}` … — cut: (since December 23, 2026; Chapter 5's sample points)
+- `_{…}^{…}` … — cut: — Calculus Volume 3's 5.6 and 5.7 first drew the whole label slanted
+- `\mathit{…}` is an italic run … — cut: (since December 23, 2026)
+- A script is a `<tspan>` … — cut: , since December 23, 2026
+- **`"bold": true` on a `texts` entry** … — cut: Until December 22, 2026 a graph or `figure` ignored the key (3.3's Frenet frames printed their vectors upright).
+- **`"italic": true` on a `texts` entry** … — cut: , where the key was ignored until then (3.4's cliff)
+- **`"italic": true` on a `texts` entry** … — cut: An unknown key is an error in every kind of figure (since December 23, 2026).
+- **`"italic": true` on a `texts` entry** … — cut: , from December 22, 2026,
+- builds every spec-first figure … — cut: What the machines cannot check is FIDELITY, so the visual comparison against the PDF remains part of authoring (below).
+- Every math page is spec-first … — cut: The conversion campaign's procedure and the decision of October 7, 2026 are in
+- **A direction field is `slopeField` … — cut: (December 21, 2026)
+- **A vector field is `vectorField` … — cut: December 23, 2026; Volume 3, Chapter 6;
+- **A curve $y=f(x)$ that no family draws … — cut: (December 21, 2026)
+- **A parametric or polar curve is … — cut: (December 22, 2026)
+- **A figure in three dimensions is … — cut: December 22, 2026;
+- `surfaces` … — cut: since December 22, 2026
+- *Glass — a solid seen through another* … — cut: (December 23, 2026; Volume 3, Chapter 5)
+- **An engine change is checked by a snapshot … — cut: ; 2,062 figures, December 20, 2026
+
+##### `docs/subjects/math.md`, "Vectors"
+
+- A vector is graded per component … — cut: *(December 22, 2026, for Calculus Volume 3; `vectorVerdict` in `check-answer.mjs`)*
+- **The zero vector by its name.** … — cut: *(December 22, 2026)*
+- **A number where a vector is asked.** … — cut: It was a bare "Not quite".
+- **A number where a vector is asked.** … — cut: A number with a unit or a letter, a list, and a typed `0` (the entry above) are read as before *(December 23, 2026)*.
+- **No vector arithmetic but one … — cut: *(December 23, 2026)*
+- **Scalars times or over ONE vector … — cut: *(letters in the scalar: December 22, 2026, for Chapter 3's unit tangent and normal vectors; `scaledParts`)*
+- **Scalars times or over ONE vector … — cut: , *December 23, 2026*
+- **A list typed with its names** … — cut: *(December 23, 2026; `namedMemberReadings`)*
+- **One curve solved with an odd root** … — cut: *(December 22, 2026; `oddRootGraph`)*
+- **A vector and a scalar are two … — cut: *(December 23, 2026)*
+- **A unit after a right vector … — cut: *(December 23, 2026)*
+- **A unit after a right vector … — cut: (`namesAnswerUnit()`, December 24, 2026)
+- **A unit after a right vector … — cut: One bare letter is no unit (`<3,-4>N`), as after a number.
+
+##### `docs/subjects/math.md`, "A point typed with its letter"
+
+- Against a key that is a point … — cut: *(December 22, 2026; `letteredPoint`)*
+- Against a key that is a point … — cut: Before, `Q(0,2)` was `incorrect` and `D(6,1)` was `form` with the derivative's sentence, wrong coordinates included.
+- Against a key that is a point … — cut: *(December 23, 2026)*
+
+##### `docs/subjects/math.md`, "A line in space written as equations"
+
+- A key that is a chain or a list of equations … — cut: *(December 22, 2026; `lineVerdict`)*
+
+##### `docs/subjects/math.md`, "Standing notes from the closures"
+
+- **A bare trig or log argument … — cut: *(December 23, 2026)*
+- **$\varphi$ is a letter.** … — cut: *(December 23, 2026)*
+- **An inequality is compared bound … — cut: *(December 23, 2026)*
+- **Leaving a fraction is the field's … — cut: ; inequality signs since December 23, 2026
+- **Leaving a fraction is the field's … — cut: when both hold (December 23, 2026).
+- **Leaving a fraction is the field's … — cut: (measured over 34,705)
+- **Leaving a fraction is the field's … — cut: `subscriptHoldsTerm` first (December 23, 2026).
+- **The on-screen keyboard has … — cut: (December 23, 2026)
+- **A sum is typed in the order … — cut: (December 23, 2026)
+- **A sum is typed in the order … — cut: (it lowered a subscript inside the upper one: `sum_n=0` was `\sum_{▢}^{_{n=0}}`)
+- **A parenthesis after a decimal … — cut: (December 23, 2026)
+- **Eight more keys are … — cut: , each found when every key of the seven math books was typed in Chrome (December 23, 2026)
+- **Eight more keys are … — cut: ; it was $\frac{12}{3}$
+- **Eight more keys are … — cut: , which it used to replace
+- **Eight more keys are … — cut: where none is needed any more does no harm: `sin^2→x` and `log4→x` are typed as before.
+- **What the field writes round … — cut: ; before December 23, 2026 the first was `form` on 123 of the 124 intervals of the shelf and the second `form` or `incorrect` under a dozen tokens
+- **A function restated is … — cut: (December 23, 2026)
+- **The field does not emit … — cut: *(December 23, 2026: `(cosx-xsinx)dx` was `invalid` against its own key)*
+- **The field does not emit … — cut: *(December 23, 2026)*
+- **Money and units on a bare … — cut: *(December 23, 2026; `namedTuple`)*
+- **Money and units on a bare … — cut: *(December 22, 2026)*
+- **A list typed inside one pair … — cut: *(December 22, 2026)*
+- **A list typed inside one pair … — cut: *(December 23, 2026; `asksForPair`)*
+- **The engine's `isEqual()` guesses on a variable … — cut: (Calculus Volume 2 §5.2, December 21, 2026)
+- **The sampler's own limits** … — cut: *(December 24, 2026)*
+- **The engine's `isEqual()` is wrong on … — cut: (`agreesAtWholeNumbers`; Calculus Volume 2 §6.3, December 22, 2026)
+- **The engine's `isEqual()` guesses on hyper … — cut: (`withinRoundoff`, December 23, 2026)
+- **It guesses on sines and cosines … — cut: ; Physics 1, December 24, 2026)
+- **Its "equal" is refuted … — cut: (three Elementary Algebra items and one of Intermediate Algebra; December 24, 2026)
+- **A bar written on one side only … — cut: (Calculus Volume 1 Knowledge Checks, December 21, 2026)
+- **A variable under a radical is non … — cut: set the list (December 21, 2026) is in
+- **Phi is one letter … — cut: *(Calculus Volume 3 Section 2.7, December 22, 2026)*
+
+##### `docs/subjects/math.md`, "Notation the grader cannot take yet"
+
+- | `\langle a,b\rangle` | vector componen … — cut:  *(December 22, 2026)*
+- | `\sin\frac{x}{3}e^y` (a fraction, then … — cut:  *(December 22, 2026)*
+- the partial-derivative row … — cut: *(December 22, 2026)*
+- the partial-derivative row … — cut: *(December 23, 2026; chapter 6)*
+- the partial-derivative row … — cut: December 23, 2026; `labelsInverseJacobian`
+
+##### Cut as a duplicate, not as provenance (the ledger names where each stands)
+
+- "Standing notes from the closures": **$\varphi$ is a letter.** The engine's `\varphi` is the golden ratio, a number; `\phi` and `\varphi` are both handed to it as one letter *(December 23, 2026)*. A golden-ratio key is `\frac{1+\sqrt{5}}{2}`. (Merged into "Phi is one letter in every spelling".)
+- "Rulings on item shapes": **A "most you can spend" key rounds down** (above); say "without going over", never "to the nearest cent".
+- "Static figures: graph-core rules", the gate paragraph: and the visual comparison of each figure against the PDF, which no gate replaces.
+- The same section, before "Do not paste": The lint validates every `apfigure` body (JSON that parses, a non-empty `ariaLabel`, a spec the engine accepts; any `smoothCurves` entry must carry `freeform: true`).
+
+#### M3 — text cut from the Calculus kit, verbatim
+
+##### docs/briefs/calculus/run.md, "What the pilot cost" (Volume 2, Chapter 5) — superseded by `calculus-prep.py pages`, which renders the page after the key
+
+The printed answer key of a chapter runs onto the next chapter's first key page: render one page more.
+
+##### docs/briefs/calculus/run.md, "4. The blind solve" — superseded: `verify-section` now replays the page (its check 10)
+
+After the last fix round, `node tools/verify/verify-replay.mjs --file <page>` on each page (it runs in `baseline:update`, not in `verify-section`: a key the stem prints is found at close-out otherwise).
+
+##### docs/briefs/calculus/author.md, "Exercises" — superseded by ruling 308's pair
+
+("After typing a square root, press the right-arrow key before typing what follows it."; ruling 289)
+
+##### docs/briefs/calculus/checker.md, "Read first" — a duplicate of "The first lines of your report are the ranges you did not read", with its provenance
+
+If you did not read a part named here, say which lines at the top of your report (Volume 3's 4.7 checker did: `math.md` 561–1003 and 1226 to the end), so the parent knows which rules nobody read the page against.
+
+</details>

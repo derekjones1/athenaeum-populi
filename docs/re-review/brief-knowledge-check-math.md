@@ -1,8 +1,7 @@
 # Re-review brief — knowledge-check addendum (math)
 
 Hand a math knowledge-check fixer BOTH `brief-math.md` and this file; this
-file wins where they differ. First used on the Prealgebra 2e checks
-`knowledge-check-01-06` and `knowledge-check-07-11` (September 27, 2026).
+file wins where they differ.
 The life-sciences edition is `brief-knowledge-check.md`.
 
 You review part of a math Knowledge Check (a cumulative page covering half
@@ -19,9 +18,7 @@ these differences:
   region immediately before every Edit, keep old_string inside your
   chapters, and never rewrite the file wholesale. On a check, edit with the
   Edit tool only: `brief-math.md`'s exact-text Python splice for a whole SVG
-  reads and rewrites the entire shared file, and three of the eight fixers
-  on the Intermediate Algebra checks (October 4, 2026) used one for MC
-  option specs while five others were editing — nothing was lost, by luck.
+  reads and rewrites the entire shared file.
 - **Source.** A check item comes from its chapter's Review Exercises or
   Practice Test, which live in the chapter's LAST section module
   (`<section class="review-exercises">`, grouped by section, and

@@ -1,19 +1,13 @@
 # OpenStax Calculus — book playbook
 
-The book file for **Calculus Volume 1** (and Volumes
-2 and 3). `docs/authoring-playbook.md` is the core and
+The book file for **Calculus Volumes 1, 2, and 3**, all three complete.
+`docs/authoring-playbook.md` is the core and
 [`math.md`](math.md) is the subject playbook: its notation, `answerForm`
 vocabulary, `graphplot` and graph-core rules all hold here. This file
-records the book's source, how its CNXML maps to a page, and the rulings
-Chapters 2, 1, 3, 4, 5, and 6 of Volume 1 and Chapters 3, 4, and 5 of
-Volume 2 made (December 13, 14, 20, and 21, 2026; the
-narrative is in `docs/history/math.md`). Volume 1 is complete (December
-21, 2026: six chapters, 45 sections, two Knowledge Checks), so these rules
-govern edits and re-reviews of its pages (`docs/re-review/README.md`) and
-are the template for Volumes 2 and 3. Volume 3 is complete (December 23,
-2026: seven chapters, 43 sections, two Knowledge Checks). The three were
-audited together and closed the same day (`docs/history/math.md`, "Calculus
-Volumes 1 to 3: completion audit"). Where this file and
+records the books' source, how their CNXML maps to a page, and the rulings
+their chapters made (the narrative is in `docs/history/math.md`). These
+rules govern edits and re-reviews of the finished pages
+(`docs/re-review/README.md`). Where this file and
 `math.md` differ, this file wins. A chapter is run from `docs/briefs/calculus/run.md`, and a
 volume's Knowledge Checks from `docs/briefs/calculus/kc-run.md`, whose
 `kc-prompts/author.md` holds the rules a calculus check adds to these.
@@ -70,14 +64,10 @@ volume's Knowledge Checks from `docs/briefs/calculus/kc-run.md`, whose
   volume's section numbers, each clause of the origin's footer that
   concerns the block. A block edited at the origin is derived and
   assembled again.
-- Volume 2 (`content/math/calculus-volume-2/`, pinned December 21, 2026,
-  seven chapters, 43 sections, two Knowledge Checks) is `complete`
-  (December 22, 2026), so its pages are edited and re-reviewed under
-  `docs/re-review/README.md`; its PDF index is the printed folio plus 8.
-- Volume 3 (`content/math/calculus-volume-3/`, pinned December 22, 2026,
-  seven chapters, 43 sections, two Knowledge Checks) is `complete`
-  (December 23, 2026), so its pages are edited and re-reviewed under
-  `docs/re-review/README.md`; its PDF index is the printed folio plus 8.
+- Volume 2 (`content/math/calculus-volume-2/`) and Volume 3
+  (`content/math/calculus-volume-3/`) have seven chapters, 43 sections, and
+  two Knowledge Checks each. The PDF index of each is the printed folio
+  plus 8.
 
 ## The CNXML, element by element
 
@@ -100,7 +90,7 @@ volume's Knowledge Checks from `docs/briefs/calculus/kc-run.md`, whose
 | `<figure>` | an `apfigure` from analytic primitives on the source window; its caption an italic line under it; a photograph is omitted and the footer says so |
 | the `[T]` technology marker | dropped; the footer says so |
 | `section class="section-exercises"` | the source for `## Practice`: only exercises that carry a `<solution>` |
-| `section class="review-exercises"` (chapter review) | not used |
+| `section class="review-exercises"` (chapter review) | not used on a section page: it is the pool of the volume's Knowledge Check (`docs/briefs/calculus/kc-run.md`) |
 
 The page's end matter is `## Key concepts`, `## Key equations` where the
 module has it, and `## Key terms` from the module's `<glossary>`.
@@ -111,6 +101,10 @@ author writes nothing for it.
 
 ## Rulings on item shapes
 
+A section, checkpoint, or exercise number in a ruling is of that ruling's own
+volume unless another is named: rulings 1 to 80 are Volume 1's, 81 to 177
+Volume 2's, 178 to the last Volume 3's.
+
 1. **A limit that is a number** is a `fillin` with the value form `math.md`
    gives. The engine evaluates `\lim` and differentiates `\frac{d}{dx}`, so
    the form must refuse the retyped stem (`math.md`, "Standing notes").
@@ -119,8 +113,8 @@ author writes nothing for it.
    with the legend, exactly: `Enter a number, $\infty$, or $-\infty$.` The
    legend marks a set and never an answer, and the set a learner sees is the
    Practice group: in a group that holds an infinite key, every fill-in that
-   asks a limit carries the legend, and a group with no infinite key carries
-   none (lint). A table-cell item ("Enter entry b, the value at …") does
+   asks a limit carries the legend (lint), and a group with no infinite key
+   carries none. A table-cell item ("Enter entry b, the value at …") does
    not; a checkpoint in the body carries it only when its own key is
    infinite. `verify:replay` and the retype lint exempt this one sentence
    and no other (`OUTCOME_LEGEND`).
@@ -197,20 +191,26 @@ author writes nothing for it.
     `Enter the largest $\delta$ that works, in terms of $\varepsilon$.`
     (`$M$` for an infinite limit); a limit at infinity's $N$ is pinned
     `Enter the smallest $N$ that works, in terms of $\varepsilon$.` (or
-    `$M$`). `verify:replay` exempts these four exact sentences,
-    `VARIABLE_PINS`, since the pin names the variable on every item and
-    one key is the bare $\varepsilon$. A count of subintervals that makes an
+    `$M$`). `verify:replay` exempts the four of these sentences that end
+    "in terms of …" (`VARIABLE_PINS`: $\delta$ and $N$, each in
+    $\varepsilon$ and in $M$), since the pin names the variable on every
+    item and one key is the bare $\varepsilon$.
+
+    A count of subintervals that makes an
     error small enough (5.6's exercise 377, "the smallest $N$" whose Riemann
     sum is within the tolerance) is pinned `Enter the smallest whole number
     $N$ that works.` and computed by script at every $N$ up to the key.
+
     Before keying, the author and the checker
     each confirm by calculation that the keyed bound IS the largest (the
     smallest $N$); where
     the source's bound is not (2.5's exercise 181, a graph estimate), the
     exercise is left unasked under ruling 11. A tolerance that must not be
     exceeded rounds down, and the pin says so (`math.md`, "A most you can
-    spend key rounds down"). A $\delta$ keyed a minimum of two expressions
-    is ONE `multiplechoice`: the source's minimum, the same pair under a
+    spend key rounds down").
+
+    A $\delta$ keyed a minimum of two expressions is ONE `multiplechoice`: the
+    source's minimum, the same pair under a
     maximum, and a bound that never works — never the smaller member alone
     (it IS the minimum) nor the larger alone (it IS the maximum).
 15. **Epsilon** is written `\varepsilon` on the page and in every key (the
@@ -233,7 +233,8 @@ author writes nothing for it.
     one lettered part, is not asked; the footer says so.
 18. **A multiple choice whose options have no natural order** varies the
     position of its key across the page (options are shown in the order
-    written; lint). A closed class asked in one order, numbers ascending,
+    written; lint: only a page where four or more such choices all key the
+    same position). A closed class asked in one order, numbers ascending,
     and a theorem's own list keep their order. An option list in a ruling
     or a brief names the options, not their order.
 19. **A multiple choice never prints a neighbouring fill-in's key in its
@@ -310,7 +311,9 @@ author writes nothing for it.
 28. **A general solution with $n$** is an unordered `fillin` list keyed as
     the source prints it under `no-like-terms`, the stem pinning "Enter
     every solution in the form $\theta=a+2n\pi$ with $0\le a<2\pi,$
-    separated by commas."
+    separated by commas." That pin is for a key whose every family the
+    source writes as $a+2n\pi$; for any other family the pin is ruling
+    43's.
 29. **Change of base, "in exact form and in approximate form"**: the exact
     form with the pin `Enter the exact form as a quotient of natural
     logarithms.` under `natural-log single-fraction exact` (`exact-log`
@@ -324,7 +327,8 @@ author writes nothing for it.
 31. **Practice size.** A section's Practice holds roughly 25 to 45 graded
     components, and that total governs: there is no per-group cap, and a
     group may hold twenty where a section has few objectives (3.7 has one
-    of 21). Where a set is long and repetitive, a group takes each distinct
+    of 21). Ruling 117 says when a shorter total stands. Where a set is long
+    and repetitive, a group takes each distinct
     kind once or twice and never drops a distinct kind for size; multipart
     exercises stay whole. Ruling 10's author items are two, or three where
     the objective needs both verdicts of a yes/no and an application.
@@ -416,8 +420,8 @@ author writes nothing for it.
     by a second route.
 43. **A general solution with $n$** is pinned "Enter the solutions in the
     form $x=a+nb$ with $b>0$ and $0\le a<b,$ where $n$ is an integer." —
-    ruling 28's pin for a family the source does not write as
-    $a+2n\pi,$ and never a pin that prints the period. A finite list is an
+    the pin for a family the source does not write as $a+2n\pi$ (ruling
+    28 has that one), and it never prints the period. A finite list is an
     unordered `fillin`, and stays a list where its members are equal (the
     slopes $-2,-2$ at two intercepts), so the stem does not say they are.
 44. **An exercise that needs regression or curve-fitting software** is not
@@ -473,13 +477,12 @@ author writes nothing for it.
     grades `incorrect`). The footer has one
     clause for the added rounding instructions. Every key with no
     terminating decimal has "Enter the exact value." in its stem (ruling
-    51 for a list) (gate: the exact-pin lint, `tools/lint/exact-pin.mjs`,
-    an error on this book since December 20, 2026: a
+    51 for a list) (gate: the exact-pin lint, `tools/lint/exact-pin.mjs`: a
     `decimal-or-fraction` fill-in keyed with such a fraction and no
     "exact" in its stem; a stem that asks for an expression is exempt,
     3.1's average velocity keyed $\tfrac13$; a point or a bracket vector
-    is read by its members since December 23, 2026, when a centre of mass
-    keyed $(\tfrac{8}{15},\tfrac{8}{15})$ passed without the word); an exact key holding $\pi$ takes `no-like-terms` (with
+    is read by its members); an exact key holding $\pi$ takes `no-like-terms`
+    (with
     no form a half-worked line grades `correct`) where it is a sum or a
     quotient ($10-2\pi,$ $\tfrac{2}{3\pi}$), and `single-term` where it is
     a multiple of $\pi$ ($2\pi,$ $12\pi R^2$), since `no-like-terms` takes
@@ -638,16 +641,16 @@ author writes nothing for it.
     (ruling 59).
 58. **A sum.** A sum to compute ("use the rules for sums of powers", a
     sigma to evaluate) is a `fillin` under `decimal`, which refuses the
-    retyped `\sum_{i=1}^{10}i` and the unworked `385-30` (`integer` and no
-    form take both); a grouped response (`40,375`) is `correct`, and the
+    retyped `\sum_{i=1}^{10}i` and the unworked `385-30` (with no form
+    both grade `correct`); a grouped response (`40,375`) is `correct`, and the
     key is written without the comma. "Express the endpoint sum in sigma
     notation but do not evaluate" (5.1's 24 to 27) is a `fillin` under
     `summation`, the stem ending "Enter the sum in sigma notation." — a
     re-indexed sum and another index letter are `correct`, the other
     endpoint `incorrect`; the coefficient may be any nonzero constant
     (`0.4\sum…`, `\frac{e-1}{100}\sum…`; `math.md`, the `answerForm`
-    table). 5.1's exercise 27, ruled before the form took a coefficient
-    holding $e,$ stands as ONE `multiplechoice` among complete sums that
+    table). 5.1's exercise 27 stands as ONE `multiplechoice` among complete
+    sums that
     differ in the endpoint or the width. A sum whose general form is a
     "show that" (exercise 135, $\tfrac{N(N+1)(2N+1)}{6}$) is not a fill-in.
 59. **"Express the limit as an integral"** — a limit of $L_n$ or $R_n$ as a
@@ -715,20 +718,21 @@ author writes nothing for it.
     (`tools/lint/lints-leaks.mjs`) reads both: a Source note that prints
     the adjacent item's key, and a footer that prints a fill-in's key or a
     multiple-choice key written as mathematics, are
-    errors on every book since December 20, 2026, when the other books'
-    59 hits were reworded (Chemistry keeps its own footer rule in place
-    of this one).
+    errors on every book (Chemistry keeps its own footer rule in place
+    of this one). Of a footer it reads only a key that is an expression or
+    a decimal or fraction of three or more digits; a short key (`e^2`,
+    `8.5`, `\frac{3}{4}`) and a multiple of one constant or radical
+    (`2\pi`, `\sqrt3`) are the reader's to catch.
 67. **An unasked part of an asked exercise** keeps the source's sentence in
     the stem, and the footer names the parts not asked, by exercise. A
     keyed exercise of a kind the section has nowhere else is not dropped
     (ruling 31; 5.1's exercises 41 and 57); one left unasked for a reason
     (a key that does not reproduce, ruling 11) has its reason in the
     ledger.
-68. **What the grader does with an integration answer** (December 20,
-    2026; probe before relying on any of it):
+68. **What the grader does with an integration answer** (probe before
+    relying on any of it):
     - A response holding an unevaluated `\int` against a key holding none
-      is `form`, before anything is evaluated (a typed integral with
-      symbolic limits took about 90 seconds before; 5.4's 219 and 221).
+      is `form`, before anything is evaluated (5.4's 219 and 221).
     - A response defined on less than the key's domain is `incorrect`:
       `\ln x+C` against `\ln|x|+C`, `-e^{\ln(1-t)}+C` against `t+C`. Where
       the integrand's own domain is the smaller one, `accept` carries the
@@ -737,8 +741,8 @@ author writes nothing for it.
       constant, so a writing right only for $x>a$ ($\sec^{-1}\tfrac x3$
       against $\sec^{-1}\tfrac{|x|}{3}$) is `incorrect` in both directions.
       Nested bars (`\ln\left|\ln\left|x\right|\right|`) are read.
-    - Inverse cotangent is evaluated on $(0,\pi)$ (it was never evaluated
-      before) and inverse cosecant is read, on the book's ranges:
+    - Inverse cotangent is evaluated on $(0,\pi)$ and inverse cosecant is
+      read, on the book's ranges:
       $-\tfrac1{10}\cot^{-1}\tfrac{2x}{5}+C$ against
       $\tfrac1{10}\tan^{-1}\tfrac{2x}{5}+C$ is `correct`; so is
       $-\tfrac13\csc^{-1}\tfrac x3$ beside $\tfrac13\sec^{-1}\tfrac x3,$
@@ -747,13 +751,14 @@ author writes nothing for it.
       `form` (5.7's exercise 437).
     - A Greek-letter key ($\theta$ terms under `plus-constant`) passes the
       constant-key check.
-    - Not read (`invalid`): a key in $N$ followed by a bracket
-      (`\frac{N(N+1)(2N+1)}{6}`) and `e^u|_0^4`; a hint never
-      suggests them. A logarithm to a positive whole power is read as the
+    - Not read (`invalid`): an expression in $N$ (`2N+1`,
+      `\frac{N(N+1)(2N+1)}{6}`; rename the letter, ruling 118),
+      `e^u|_0^4`, and `\ln^{-1}`; a hint never suggests them. A key of `N`
+      alone is reserved (5.4's exercise 215 went unasked).
+    - Read: a logarithm to a positive whole power, as the
       power of the logarithm, in a response, a key, and an `accept` member:
       `\ln^5(2)`, `\ln^5 2`, `\ln^2x`, `\ln^2|x|`, `\log^2x`, `\log_3^2x`
-      are $(\ln 2)^5$, $(\ln x)^2$, …; `\ln^{-1}` stays `invalid`. A key of `N` alone is reserved (5.4's exercise 215
-      went unasked).
+      are $(\ln 2)^5$, $(\ln x)^2$, ….
 69. **An area between curves or a volume that is a number** (6.1, 6.2)
     is ruling 57's `fillin`; the source's "units²" and "units³" are
     neither typed nor pinned. A volume that is a multiple of $\pi$
@@ -766,8 +771,8 @@ author writes nothing for it.
     `no-like-terms`: it is keyed `2\pi-2\sqrt2` under
     `simplified-radical`, the source's writing in `answerDisplay`. A power
     of a logarithm in a key is typed `(\ln2)^5`, the source's
-    $\ln^5(2)$ in `answerDisplay` (the grader reads both since December
-    20, 2026). A four-digit number in a key is typed without its group
+    $\ln^5(2)$ in `answerDisplay` (the grader reads both, ruling 68). A
+    four-digit number in a key is typed without its group
     comma and shown grouped through `answerDisplay`.
 70. **"Find the exact area … if possible; if you are unable to determine
     the intersection points analytically, use a calculator"** (6.1's 38 to
@@ -780,13 +785,13 @@ author writes nothing for it.
     its own `fillin` first, its unit in the pin; the meaning is ruling
     40's ONE `multiplechoice`, a 2×2 in which EVERY option carries the
     unit the fill-in's pin names (a unit feature is settled by the pin
-    above it: 51's first draft varied miles against miles per hour) and no
+    above it) and no
     option prints the number or a limit of integration the fill-in needs.
     Where naming the meaning names the method (Volume 2, 3.3's exercise
     165: "evaluate without using calculus", keyed $\tfrac{9\pi}{2}$ and
     "area of a semicircle with radius 3"), the choice stands in a
     `followup` directly after the fill-in, hidden until the number is
-    right (the blind solver's catch).
+    right.
 72. **A volume in letters** (6.2's 67, 103 to 113): the stem names the
     letters in the source's words and ends "Enter the volume in terms of
     $r$ and $h.$"; a one-term key is `single-term` (ruling 65), a factored
@@ -854,9 +859,9 @@ author writes nothing for it.
     any reading (245: $9.71\times10^8$ printed) is a corrected key under
     `sig-figs:3 last-digit:0 scientific-notation`, with its Source note,
     footer clause, reconciliation entry, and errata line. A folded stem
-    (ruling 7) keeps the verb of the unkeyed exercise: 241's first stem
-    dropped 240's "winding up", and the blind solver could then read "lift
-    the cable 50 ft" as raising the whole cable.
+    (ruling 7) keeps the verb of the unkeyed exercise (240's "winding up" in
+    241):
+    without it "lift the cable 50 ft" reads as raising the whole cable.
 77. **Centers of mass and the theorem of Pappus** (6.6). A center of mass
     or centroid that is a point is ONE `fillin` keyed the ordered pair as
     the source prints it, the value form applied per coordinate:
@@ -891,7 +896,7 @@ author writes nothing for it.
     with logarithms are ruling 57's `exact`. An author item that asks for
     a limit of integration $b$ from an area under $y=1/t$ pins the side
     ("the number $b>1$"): the area is the same at $b$ and at its
-    reciprocal image, and the first draft keyed one of the two.
+    reciprocal image.
 79. **Growth and decay** (6.8). A number with a unit is rulings 35 and 48;
     a two-question checkpoint is two fill-ins that each carry the whole
     stem and say which question to answer. A time the source prints in
@@ -913,9 +918,7 @@ author writes nothing for it.
     TeX commands; `sech` and `csch` are `\operatorname{sech}`,
     `\operatorname{csch}` on the page and in every key, an inverse
     `\sinh^{-1}x`, `\operatorname{sech}^{-1}x`. The grader reads all of
-    them since December 21, 2026 (before, `\operatorname{csch}x` was a
-    product, a bare argument ran on through a following
-    `\operatorname{sech}x`, and `\coth^{-1}` never evaluated). Derivatives
+    them. Derivatives
     are ruling 32 and integrals ruling 56; an exponential or logarithm
     writing of a right answer grades `correct`, an inverse on the wrong
     domain ($\tanh^{-1}$ for $\coth^{-1}$) `incorrect`. **An
@@ -1040,7 +1043,7 @@ author writes nothing for it.
     radians single-term` (it answers `form` to `\sin^{-1}(1)` and
     `\arctan(\infty)`, which `exact` takes); a multiple of $\pi$ beside a
     number takes `evaluated-trig radians no-like-terms` (`no-like-terms`
-    alone takes the half-worked `2\tan(\frac{\pi}{4})-\frac{\pi}{2}`); a
+    alone takes the half-worked `2\tan\frac{\pi}{4}-\frac{\pi}{2}`); a
     sum with a logarithm or a radical takes `exact`. A decimal the source
     prints for an exact number ("6.0", "1.5") is keyed the number, no
     rounding pin.
@@ -1086,6 +1089,9 @@ author writes nothing for it.
 93. **A source hint that names no method or prints the answer's
     coefficients** ("Answers may vary."; a finished division) is replaced
     by one that names the route (ruling 46); the footer says so.
+
+    There are no rulings 94 to 105: the next is 106.
+
 106. **A particular solution** (Volume 2, chapter 4: the answer to an
     initial-value problem) is a `fillin` on ruling 32's terms: keyed the
     source's right-hand side, no `answerForm`, the stem ending "Enter the
@@ -1111,8 +1117,8 @@ author writes nothing for it.
       $c_1$ and $c_2$ — this answer has none" (or one, or more), "this gives
       only some of the solutions" for a proper part, and, for a writing it
       can neither match nor refute, "Write it as a sum in which $c_1$ and
-      $c_2$ each multiply one solution" (`math.md`, the `general-solution`
-      row). ONE constant is still `C`: a key with a single numbered
+      $c_2$ each multiply one solution" (`math.md`, "The `general-solution`
+      token"). ONE constant is still `C`: a key with a single numbered
       constant is refused by the lint (ruling 312).
     - **The lint holds the stem to the key** (`solutionPin`, an error;
       December 23, 2026). It reads two clauses and no more: "as an
@@ -1149,8 +1155,8 @@ author writes nothing for it.
     "never": on EVERY exercise of the set the solution (ruling 106), then
     the same `multiplechoice` — `reaches 100`, `drops to 1`, `reaches
     neither`, one hint for all — and, where there is a time, a `followup`
-    holding its `fillin`, exact. The run first gave the choice to 47 alone,
-    which marked the empty case by its component.
+    holding its `fillin`, exact. The choice never stands on 47 alone,
+    which would mark the empty case by its component.
 110. **Direction fields** (4.2, 4.4). Drawing a field or sketching a
     solution on it is ruling 25, and is not asked. What is asked is what the
     printed answer states beside its picture: the equilibrium solutions and
@@ -1241,8 +1247,7 @@ author writes nothing for it.
     objective is an author item (rulings 8 and 10); a short total stands
     where the section's remaining keyed exercises are answered by a picture
     alone, need software, or are defective. 4.4 has 22 graded items for that
-    reason; three unkeyed exercises (168, 172, 176) added to reach 25 were
-    taken out again.
+    reason.
 
 118. **A formula for the general term** (Volume 2, chapter 5: "find an
     explicit formula for $a_n$", "find a function $f(n)$", the general term
@@ -1408,7 +1413,8 @@ author writes nothing for it.
     key as ruling 123 says. A key that is a SUM OF TWO sigmas is `form`
     against itself: combine it into one sigma where the two have the same
     powers (6.2's Checkpoint 6.5), ask two fill-ins where the source
-    gives two series (63), otherwise ONE `multiplechoice` (ruling 33).
+    gives two series (6.2's exercise 63), otherwise ONE `multiplechoice`
+    (ruling 33).
 135. **A series with a binomial coefficient or an open product**
     ($\binom{1/2}{n},$ $1\cdot3\cdot5\cdots(2n-1)$: 6.4's 175 to 185, 213,
     Checkpoint 6.18) is ONE `multiplechoice` among four series in the same
@@ -1428,8 +1434,8 @@ author writes nothing for it.
     notation under the VALUE FORM of its endpoints (`math.md`, "Which form
     for which key": `decimal`, `decimal-or-fraction` for $\pm\tfrac12,$
     `exact` for $\pm\tfrac1\pi$), and `(-\infty,\infty)` with NO
-    `answerForm` for all reals. There is no `interval` form: an unknown form is no form, and
-    `(1-2,1)` was taken under it. Endpoints are the source's; the
+    `answerForm` for all reals. There is no `interval` form (lint). Endpoints
+    are the source's; the
     author's ledger shows each endpoint's test, and the checker repeats it.
     A typed `|x|<\frac12`, `|x-1|<1`, or `|1-x|<1` is `form`. Where the exercise asks only the
     radius, only the radius. "Find the power series … and its interval of
@@ -1463,8 +1469,10 @@ author writes nothing for it.
     no neighbouring partial sum rounds to the key, and "the smallest $n$"
     (133, 135) is a `whole-number` whose stem states the inequality that
     defines it, asked only where the script reproduces the source's $n.$ A
-    value the script does not reproduce (check 161's $x$ and $S_{10},$
-    163, 189, 191) is not asked and goes to the errata list.
+    value the script does not reproduce is not asked and goes to the errata
+    list. The values of 189 and 191 reproduce and are asked; 161 and 163
+    print the sum where $x$ is asked, so the page states $x$ and asks
+    $S_{10}.$
 140. **Verdict sets of 6.1.** 1 to 6 are the book's true/false ruling.
     5's lettered points ("must it converge at …") are ONE `multiplechoice`
     per point only if the source's instruction asks that; otherwise as the
@@ -1500,8 +1508,9 @@ author writes nothing for it.
     general term with a factorial is a safe `fillin`. A subscripted label
     with its argument (`p_3(x)=`, `p_4(\frac{\pi}{12})=`, `S_{10}(2\pi)=`)
     is read. A finite sigma whose upper bound is a letter (6.3's
-    Checkpoint 6.11, $p_n$) is NOT compared by terms and is ONE
-    `multiplechoice`. `C+\sum…` is refused under `plus-constant` and under
+    Checkpoint 6.11, $p_n$) refuses an equal sum with a shifted index
+    (`incorrect`) and is ONE `multiplechoice`. `C+\sum…` is refused under
+    `plus-constant` and under
     no form: an indefinite integral as a series is asked with the constant
     taken as $0$ (6.2's Checkpoint 6.9) or without it (6.4's 6.21).
     `\ln^n(2)` is `invalid`; the key writes `(\ln 2)^n`. A series whose
@@ -1542,10 +1551,13 @@ author writes nothing for it.
      `multiplechoice` of exactly two options, the source's direction and
      its opposite (`left to right`, `right to left`, or `bottom to top`,
      `top to bottom`, in that order) — a line runs both left to right and
-     bottom to top, so four options hold two right ones; the eliminated equation (5) under
-     146; asymptotes (15) as an unordered `fillin` list under `solved:y`
+     bottom to top, so four options hold two right ones; the eliminated
+     equation (exercise 5) under
+     ruling 146; asymptotes (exercise 15) as an unordered `fillin` list under
+     `solved:y`
      ("Enter the equations of the asymptotes."; `y=\pm x` is taken); a
-     symmetry under 159; a curve's name (51) as ONE `multiplechoice` among
+     symmetry under ruling 159; a curve's name (exercise 51) as ONE
+     `multiplechoice` among
      names of curves the section itself names. An exercise's own answer
      graph is never drawn beside its item. "[T]" is dropped where the item
      asks nothing a calculator is needed for. 187 ("answers vary") is
@@ -1647,8 +1659,9 @@ author writes nothing for it.
      $r=…$ with whole-number coefficients." (the uncleared
      $\frac{4/5}{1+\frac15\cos\theta}$ is answered `form`). An orbit (319,
      321) is `solved:r` alone, pinned "Enter the equation in the form
-     $r=\frac{p}{1+e\cos\theta},$ with $p$ rounded to three decimal
-     places.", keyed once your script reproduces $p=a(1-e^2)$ (ruling 48):
+     $r=\frac{k}{1+e\cos\theta},$ with the number $k$ rounded to three
+     decimal places." after a stem that puts the Sun at the origin (ruling
+     175), keyed once your script reproduces $k=a(1-e^2)$ (ruling 48):
      the parent's arithmetic gives 2.623 for 319 where the print has 2.616 —
      if yours agrees, 319 takes the corrected key with a `*Source note:*`
      (ruling 66) and is reported as an erratum; 321's 5.192 reproduces.
@@ -1663,7 +1676,8 @@ author writes nothing for it.
      area is reported, not keyed.
 162. **Areas and lengths in polar coordinates** (7.4) are rulings 57, 75,
      and 90: $\pi$ beside a radical (207, 209, 211, Checkpoint 7.16) under
-     `exact`; a multiple of $\pi$ `evaluated-trig radians single-term`;
+     `evaluated-trig radians exact` (ruling 171); a multiple of $\pi$
+     `evaluated-trig radians single-term`;
      $2\pi-4$ `evaluated-trig radians no-like-terms`; 219 `exact`; 221
      `decimal`. "Use the integration capabilities of a calculator" (223–227)
      is ruling 70, pinned to the key's own places once the script
@@ -1690,11 +1704,13 @@ author writes nothing for it.
      for the horizontal tangents only (the print keys no vertical ones;
      report whether the curve has them). 254 is ruling 13.
 165. **The equation of a conic** (7.5's 255–278, Checkpoints 7.18 to 7.20).
-     A parabola: `parabola-standard-form no-like-terms`; an ellipse or a
-     hyperbola: `conic-standard-form`; each stem ends "Enter the equation
-     in standard form." Checkpoint 7.18, which the source keys
-     $x=2(y+3)^2-2,$ takes `vertex-form` (the general form retyped is
-     `form`). Asymptotes (Checkpoint 7.20) are ruling 147's list. An
+     A parabola: `parabola-standard-form no-like-terms`, the stem spelling
+     out both forms and not saying "standard form" (rulings 175 and 177);
+     an ellipse or a hyperbola: `conic-standard-form`, the stem ending
+     "Enter the equation in standard form." Checkpoint 7.18, which the
+     source keys $x=2(y+3)^2-2,$ takes `vertex-form` (the general form
+     retyped is `form`) and the same ending. Asymptotes (Checkpoint 7.20) are
+     ruling 147's list. An
      eccentricity is a `fillin`: `simplified-radical` for a radical,
      `decimal-or-fraction` otherwise, "Enter the exact value." where
      ruling 48 asks it.
@@ -1707,7 +1723,7 @@ author writes nothing for it.
      a rounded key pinned to the print's places once reproduced (317's
      height), 317 two `fillin`s.
 168. **Every parametric or polar curve is the engine's `parametric`
-     primitive** (new for this chapter, December 22, 2026; `math.md`,
+     primitive** (`math.md`,
      "A parametric or polar curve is a `parametric` entry, never a sampled
      polyline" — read that paragraph): `{x,y,from,to}` in `t`, or
      `{r,from,to}` in `theta`, the formulas the text states, the range the
@@ -1730,7 +1746,8 @@ author writes nothing for it.
      gives, drawn from that mistake's own formula.
 170. Render every figure you write
      (`node tools/figures/render-page-figures.mjs`, as the brief says),
-     open the render beside the art in `$SP/art/`, and compare: intercepts,
+     open the render beside the art (`$SP/art/` in a chapter run,
+     `SP/media/<mid>/` in a re-review), and compare: intercepts,
      cusps, petal count and direction, where the curve starts and ends,
      the arrow directions. If the primitive refuses a spec or draws
      something wrong, report it in one line under "Rule conflicts" and go
@@ -1748,11 +1765,13 @@ author writes nothing for it.
      symmetry") has the range added to the stem ("for $\theta\ge0$") with a
      `*Source note:*`. The plot exercises give way where the checkpoints'
      graph choices spend ruling 147's four.
-173. (7.2) Ruling 152 amended: the tangent-line keys of 66–70 take
+173. (7.2) Ruling 152 amended, as it now reads: the tangent-line keys of 66–70
+     take
      `solved:y decimal` (`y=8`) and `solved:x decimal` (`x=2`), stems
      unchanged — with no form `y=8+1-1` passes. 103, whose curve alone
      encloses no region, is ruling 73: unasked, an erratum.
-174. (7.1) Ruling 147 amended: an orientation item offers exactly two
+174. (7.1) Ruling 147 amended, as it now reads: an orientation item offers
+     exactly two
      options, the source's direction and its opposite, in the order `left
      to right`, `right to left` or `bottom to top`, `top to bottom` — a
      line can run both left to right and bottom to top.
@@ -1769,7 +1788,9 @@ author writes nothing for it.
      writings a learner types: the `\pm` form and the two roots as a pair
      in BOTH orders (`;;` between), and for a polar key
      `r=\pm\frac{4}{\sqrt{\cos(2\theta)}}` and its secant writings; one
-     root alone stays `incorrect`. A key the source solves for $y$ takes
+     $y=$ or $x=$ root alone stays `incorrect`, and a polar root that
+     traces the whole curve is in `accept` (ruling 177). A key the source
+     solves for $y$ takes
      the equation solved for $x$ where the parameter's interval makes it
      the same curve (`x=2\sqrt{y-1}`). Ruling 67 holds in a checkpoint's
      stem too: "and graph the resulting ellipse" stays before the pin. An
@@ -1778,8 +1799,7 @@ author writes nothing for it.
      equations is not settled by $t=0$ alone: every option passes through
      the starting point. A footer never says how many items of a set key
      `undefined`. The cone schematic's ellipse is checked in the render to
-     lie inside the cone's outline (the tool's sign error, fixed this run,
-     had put it outside on two finished Precalculus pages).
+     lie inside the cone's outline.
 177. **What the check for chapters 5–7 taught** (December 22, 2026).
      Ruling 176's "one root alone stays `incorrect`" is a `y=` or `x=`
      root's rule: a POLAR root that traces the whole curve over a full
@@ -1799,10 +1819,8 @@ author writes nothing for it.
      denominators are squared decimals ($19.63^2$), even against itself:
      such an equation is ONE `multiplechoice`. "Is the sequence monotone"
      where the source keys two exercises in two senses of the word is not
-     asked. The grader read two equations at positive points only, so an
-     ellipse with `|y|` for `y` was `correct`; an equation with a bar on
-     one side is now read below zero and at the shifts
-     (`proportionalSides`, with its test).
+     asked. An equation with a bar on one side is read below zero too, so a
+     shifted ellipse with `|y|` for `y` is `incorrect` (`proportionalSides`).
 178. **A vector as an answer** (Volume 3, chapter 2; December 22, 2026) is
      a `fillin` keyed ONE vector, ALWAYS written in angle brackets —
      `\langle a,b,c\rangle`, also where the source's answer uses
@@ -1810,35 +1828,38 @@ author writes nothing for it.
      writing and a typed `<a,b,c>` for it. The one exception is an item
      graded `unit-vector-form` (ruling 179's second item), keyed in i, j,
      k; an i, j, k key with neither vector token is not read as a vector at
-     all. A written label (`\mathbf{v}=`) is stripped; parentheses are a
-     point and are answered `form`. No writing token stands on it except
-     under ruling 179 (and `component-form` where the stem prints the key
-     in the other writing, as 2.3 does for one
-     $(\mathbf{a}\cdot\mathbf{b})\mathbf{c}$). The value form is the
-     components' own, applied per component as on a tuple: whole numbers
-     `decimal` (which refuses `\langle-1-5,-2+6,4-7\rangle`), fractions
-     `decimal-or-fraction`, a component the stem asks rounded `decimal`
-     with "Round each component to two decimal places." (ruling 48: the
-     script reproduces it; an exact component such as `35` stays `35`),
-     components in a letter ($t,$ $e^t,$ $\cos1,$ $w_3$) NO form. **A
-     radical component takes `exact`** on every vector of the chapter, with
-     "Enter exact components.": the book does not rationalize
-     ($\tfrac{1}{\sqrt2},$ $\tfrac{70}{\sqrt{59}}$) except in one key
-     (2.1's 27), so `simplified-radical` would answer `form` to the book's
-     own writing; `exact` takes both. A vector from a magnitude and an
-     angle (CP 2.7, 2.9, 29–33) takes `evaluated-trig exact`, which refuses
-     the retyped $\langle2\cos30^\circ,2\sin30^\circ\rangle$. The grader
-     reads no vector arithmetic, so a hint never suggests typing a sum of
-     vectors or a scalar in front of a bracket, and a stem that gives
-     vectors to combine is safe from its own retyping. How a vector is
-     typed is said once on a page, directly above its first graded item
-     with a vector key, and again as the first line under `## Practice` if
-     that item was in the body:
-     `*To enter a vector, type its components between < and >, as in <3,-4>, or use the standard unit vectors, as in 3i-4j.*`;
-     a page that needs a Greek letter typed says so once, above the first
-     item that needs one:
-     `*To enter $\rho,$ $\theta,$ or $\varphi,$ type rho, theta, or phi.*`
-     The footer says the line was added.
+     all.
+     - A written label (`\mathbf{v}=`) is stripped; parentheses are a point
+       and are answered `form`. No writing token stands on it except under
+       ruling 179 (and `component-form` where the stem prints the key in the
+       other writing, as 2.3 does for one
+       $(\mathbf{a}\cdot\mathbf{b})\mathbf{c}$).
+     - The value form is the components' own, applied per component as on a
+       tuple: whole numbers `decimal` (which refuses
+       `\langle-1-5,-2+6,4-7\rangle`), fractions `decimal-or-fraction`, a
+       component the stem asks rounded `decimal` with "Round each component to
+       two decimal places." (ruling 48: the script reproduces it; an exact
+       component such as `35` stays `35`), components in a letter ($t,$ $e^t,$
+       $\cos1,$ $w_3$) NO form.
+     - **A radical component takes `exact`** on every vector of the chapter,
+       with "Enter exact components.": the book does not rationalize
+       ($\tfrac{1}{\sqrt2},$ $\tfrac{70}{\sqrt{59}}$) except in one key (2.1's
+       27), so `simplified-radical` would answer `form` to the book's own
+       writing; `exact` takes both.
+     - A vector from a magnitude and an angle (CP 2.7, 2.9, 29–33) takes
+       `evaluated-trig exact`, which refuses the retyped
+       $\langle2\cos30^\circ,2\sin30^\circ\rangle$.
+     - The grader reads no vector arithmetic but one scalar times or over one
+       vector, so a hint never suggests typing a sum of vectors, and a stem
+       that gives vectors to combine is safe from its own retyping.
+     - How a vector is typed is said once on a page, directly above its first
+       graded item with a vector key, and again as the first line under
+       `## Practice` if that item was in the body:
+       `*To enter a vector, type its components between < and >, as in <3,-4>, or use the standard unit vectors, as in 3i-4j.*`;
+       a page that needs a Greek letter typed says so once, above the first
+       item that needs one:
+       `*To enter $\rho,$ $\theta,$ or $\varphi,$ type rho, theta, or phi.*`
+       The footer says the line was added.
 179. **"In component form and by using standard unit vectors"** (2.1's 1–9,
      15, CP 2.9; 2.2's 77, 79, CP 2.18) is TWO fill-ins on one stem, the
      first ending "Enter the vector in component form." under
@@ -1976,13 +1997,10 @@ author writes nothing for it.
      stating $0\le t\le1$; in 243 and 245, where it repeats part b's key,
      it is not asked.
 188. **Symmetric equations of a line** are compared as the line (`math.md`,
-     "A line in space written as equations"; `isLineKey`). Before that
-     change a chain $A=B=C$ was compared as written:
-     `\frac{x-1}{2}=3-y=\frac{z}{4}` is taken, but
-     `\frac{x+3}{7}=-\frac{y-5}{12}=\ldots`, `\frac{5-y}{12}`, the links in
+     "A line in space written as equations"; `isLineKey`): the links in
      another order, the direction scaled or negated, and another point of
-     the same line are all `incorrect` — right answers no pin can exclude.
-     So it is ONE `fillin` keyed as the source prints
+     the same line are all `correct`. So it is ONE `fillin` keyed as the
+     source prints
      (`\frac{x+3}{7}=\frac{y-5}{-12}=\frac{z-9}{-7}`; a degenerate one
      `\frac{x+1}{5}=\frac{z-5}{-2},y=0`), no pin, "Enter symmetric
      equations of the line." A line in space keyed as symmetric
@@ -2044,7 +2062,7 @@ author writes nothing for it.
        description the printed answer gives): ONE `multiplechoice` over
        `the $x$-axis`, `the $y$-axis`, `the $z$-axis`. The name never
        stands directly under a standard form that settles it: it is asked
-       first.
+       first or, after a square is completed, last with the center between.
      - **Match** (313–317) is ruling 26, the six equations once in the
        source's order, a choice over their letters; 337b the same over its
        three equations.
@@ -2056,9 +2074,10 @@ author writes nothing for it.
        or `solved:x`, "Enter the equation in the form $y=\ldots$" —
        `5y=x^2-z^2` is `form`. A cone's standard form is not unique (any
        multiple is one): 327 and 343 ask the name, and 343 the center.
-     - **Completing the square** (339–343, CP 2.54): the standard form as
+     - **Completing the square** (339, 341, CP 2.54): the standard form as
        above, then "Enter the center of the surface." as a triple (for 339,
-       "the point $(x,z)$ the cylinder is centered on"), then the name.
+       "the point $(x,z)$ the cylinder is centered on"), then the name. 343,
+       a cone, asks the center, then the name.
      - **A trace** (331–335, 361b; 349 asks the surface's name only, 331's
        stem printing its equation): the equation as a `fillin` with no
        form, "Enter an equation of the trace." (ruling 146; the surface's
@@ -2140,44 +2159,44 @@ author writes nothing for it.
      key ONE vector in angle brackets with its components in the
      parameter — `\langle 3t^2,6t,\frac{1}{2}t^2\rangle`, also where the
      source prints $\mathbf{i},\mathbf{j},\mathbf{k}$ — the stem printing
-     $\mathbf{r}(t)=\ldots$ as the source does. It is ruling 32 per
-     component: any equivalent writing of a component is right
-     (`\langle -e^{2t}\cos t-2e^{2t}\sin t-\cos^2t+\sin^2t,\ldots\rangle`
-     for CP 3.6's second key), the function retyped is `incorrect` by
-     value, and a `\frac{d}{dt}` left standing is `form`. Both writings, a
-     typed `<…>`, and a label (`\mathbf{v}(t)=`, `\mathbf{T}(t)=`,
-     `\mathbf{r}(s)=`, `T(0)=`) are taken; a two-component response to a
-     three-component key is `incorrect`, and a missing unit vector reads as
-     a zero component (`-\cos ti-\sin tj` for
-     `\langle -\cos t,-\sin t,0\rangle`). The key's dimension is the
-     stem's: 3.4's 159 ($\mathbf{r}=2\cos t\,\mathbf{j}+3\sin t\,\mathbf{k}$)
-     is keyed with three components. A constant vector — the derivative of
-     $\mathbf{i}+\mathbf{j}+\mathbf{k}$ (3.2's 45), an acceleration
-     $2\mathbf{i}$ (CP 3.14) — carries `decimal` (ruling 32's constant key);
-     a bare `0` typed for `\langle 0,0,0\rangle` is `form`, and
-     `\mathbf{0}` or `\vec{0}` is `correct` (ruling 221). **One
-     scalar in front of, or under, ONE vector is now read** — with a
-     letter in it too: `\frac{1}{\sqrt{4t^2+5}}\langle 2t,2,1\rangle`,
-     `\frac{\langle 2t,2,1\rangle}{\sqrt{(2t)^2+2^2+1^2}}`,
-     `\frac{1}{\sqrt{100t^2+13}}(3i+10tj+2k)`,
-     `b\omega\langle -\sin(\omega t),\cos(\omega t)\rangle`,
-     `e^{-5t}\langle 24\sin t-10\cos t,24\cos t+10\sin t,100\rangle` are
-     `correct` — so ruling 178's "a hint never suggests typing … a scalar
-     in front of a bracket" now reads "a sum of vectors". **Keys stay
-     written with the scalar distributed inside the brackets**, the
-     source's factored writing in `answerDisplay` where the source factors
-     (3.2's 55, 99; 3.3's 119, 121, 123): a distributed key is read by
-     every reader the tree has, the grader before this change included.
-     One scalar times or over one vector is read as that vector in
-     key and response (a letter scalar against a number component compares
-     by value), 3.2's 55 included. Governs: 3.2's CP 3.4,
-     CP 3.5, CP 3.6 (second answer), 41–49, 59, 69, 83, 85, 87, 95; 3.4's
-     155, 157, 159, 161, 165, 169, 171, CP 3.14. Where one exercise asks
-     several things, each stem ends by naming its own: "Enter the velocity
-     $\mathbf{v}(t).$", "Enter the acceleration $\mathbf{a}(t).$", "Enter
-     the speed as an expression in $t.$" (ruling 215). The typing line of
-     ruling 178 stands above the first vector item of each page and again
-     under `## Practice`.
+     $\mathbf{r}(t)=\ldots$ as the source does.
+     - It is ruling 32 per component: any equivalent writing of a component is
+       right
+       (`\langle -e^{2t}\cos t-2e^{2t}\sin t-\cos^2t+\sin^2t,\ldots\rangle`
+       for CP 3.6's second key), the function retyped is `incorrect` by value,
+       and a `\frac{d}{dt}` left standing is `form`.
+     - Both writings, a typed `<…>`, and a label (`\mathbf{v}(t)=`,
+       `\mathbf{T}(t)=`, `\mathbf{r}(s)=`, `T(0)=`) are taken; a two-component
+       response to a three-component key is `incorrect`, and a missing unit
+       vector reads as a zero component (`-\cos ti-\sin tj` for
+       `\langle -\cos t,-\sin t,0\rangle`). The key's dimension is the stem's:
+       3.4's 159 ($\mathbf{r}=2\cos t\,\mathbf{j}+3\sin t\,\mathbf{k}$) is
+       keyed with three components.
+     - A constant vector — the derivative of
+       $\mathbf{i}+\mathbf{j}+\mathbf{k}$ (3.2's 45), an acceleration
+       $2\mathbf{i}$ (CP 3.14) — carries `decimal` (ruling 32's constant key);
+       a zero vector's typed writings are ruling 221's.
+     - **One scalar in front of, or under, ONE vector is read** — with a
+       letter in it too: `\frac{1}{\sqrt{4t^2+5}}\langle 2t,2,1\rangle`,
+       `\frac{\langle 2t,2,1\rangle}{\sqrt{(2t)^2+2^2+1^2}}`,
+       `\frac{1}{\sqrt{100t^2+13}}(3i+10tj+2k)`,
+       `b\omega\langle -\sin(\omega t),\cos(\omega t)\rangle`,
+       `e^{-5t}\langle 24\sin t-10\cos t,24\cos t+10\sin t,100\rangle` are
+       `correct`.
+     - **Keys stay written with the scalar distributed inside the brackets**,
+       the source's factored writing in `answerDisplay` where the source
+       factors (3.2's 55, 99; 3.3's 119, 121, 123): a distributed key is read
+       by every reader the tree has. One scalar times or over one vector is
+       read as that vector in key and response (a letter scalar against a
+       number component compares by value), 3.2's 55 included.
+     - Governs: 3.2's CP 3.4, CP 3.5, CP 3.6 (second answer), 41–49, 59, 69,
+       83, 85, 87, 95; 3.4's 155, 157, 159, 161, 165, 169, 171, CP 3.14.
+     - Where one exercise asks several things, each stem ends by naming its
+       own: "Enter the velocity $\mathbf{v}(t).$", "Enter the acceleration
+       $\mathbf{a}(t).$", "Enter the speed as an expression in $t.$" (ruling
+       215).
+     - The typing line of ruling 178 stands above the first vector item of
+       each page and again under `## Practice`.
 198. **A vector at a value** — $\mathbf{r}(a),$ a limit that exists, a
      tangent vector, a velocity or an acceleration at a time, an integral
      of a vector function over an interval — is ruling 178 with the value
@@ -2193,8 +2212,10 @@ author writes nothing for it.
      - fractions `decimal-or-fraction` (3.2's 53,
        `\langle 6,-\frac{3}{4},32\rangle`; `\langle 3e^{\ln2},\ldots\rangle`
        is `form`);
-     - a trigonometric value `evaluated-trig exact`, "Enter exact
-       components." (3.1's 5a, 5b `\langle\frac{1}{2},\frac{\sqrt{3}}{2}\rangle`;
+     - a trigonometric value `evaluated-trig exact`, with `radians` added
+       wherever the key holds $\pi$ (7a, 7b, 9; `verify-section`), "Enter
+       exact components." (3.1's 5a, 5b
+       `\langle\frac{1}{2},\frac{\sqrt{3}}{2}\rangle`;
        7a, 7b and 9, whose keys hold $e^{\pi/4},$ $\ln\frac{\pi}{4}$ beside
        the sine's value; 3.2's 89
        `\langle -\frac{\sqrt{2}}{2},-\sqrt{2},0\rangle`): under `exact`
@@ -2353,8 +2374,7 @@ author writes nothing for it.
        ending "Use the point of tangency as the point at $t=0$ and
        $\mathbf{r}'(0)$ as the direction vector. Enter the three
        equations, separated by commas." `x=1+t,y=1-t,z=0` is `correct`;
-       members typed with `x=`, `y=`, `z=` match in any order, members typed
-       bare are read in the key's order; another parameterization of the
+       another parameterization of the
        same line (`x=2t+1,…`) and the curve's own equations are
        `incorrect`: the pin is why.
      - 79, "locate the highest point on the curve and give the value of
@@ -2485,7 +2505,7 @@ author writes nothing for it.
      <the key's own places>." once the author's script reproduces the
      print from $g=9.8\ \text{m/sec}^2,$ which the stem states where the
      source does not (ruling 116, footer clause alone: the section's own
-     value). The parent's script (`$SP/rulings-check.py`) reproduces
+     value). A script reproduces
      44.185 (173, three places), 88.37 (175 and 177: ONE of the two is
      asked — they key the same number), 886.29 (179), 42.16 (181), and
      967.15 (CP 3.16). An exact writing that rounds to the key is `form`.
@@ -2535,8 +2555,8 @@ author writes nothing for it.
      script gives 0.4286 and 2.4630); the source's "m/sec²" has no unit in
      the stem behind it and is neither typed nor pinned (footer). 185's
      tangential key `0` beside the stem's "$t=0$" is passable by retyping
-     the stem (`t=0` grades `correct` against `0`): a `SOUND_COINCIDENCES`
-     entry for the parent, as 4.2's exercise 55.
+     the stem (`t=0` grades `correct` against `0`); `verify:replay` passes
+     it with no entry.
 219. **What a hint and a stem of this chapter never do.** No hint names
      the formula that is the answer's whole work where the item asks only
      that formula's value ("use $\kappa=\ldots$" is the source's and is
@@ -2549,7 +2569,7 @@ author writes nothing for it.
 220. **Corrected keys and source prints to confirm** — each is the
      author's to re-derive and the checker's to repeat before it is keyed,
      then a `*Source note:*`, a footer clause, a reconciliation entry, and
-     an errata line (numbers from 4934):
+     an errata line:
      - **3.3's CP 3.12** prints
        $\mathbf{N}(2)=\frac{\sqrt2}{2}(\mathbf{i}-\mathbf{j})$ for
        $\mathbf{r}(t)=(t^2-3t)\mathbf{i}+(4t+1)\mathbf{j}.$
@@ -2568,8 +2588,6 @@ author writes nothing for it.
        printed answer the page does not show — errata lines only.
      - **3.3's 135**: ruling 213 (an exact key beside the source's
        decimal; no erratum).
-     - `verify:source-keys` will need a `DISCLOSED_DEVIATIONS` line for
-       the two corrected keys, and perhaps for 135 and 3.4's 171.
 221. **What chapter 3's wave ruled** (December 22, 2026).
      - (a) **W1 (3.1's account).** A vector key under `evaluated-trig exact` that
        holds $\ln$ of a multiple of $\pi$ (3.1's 7, 9) declares
@@ -2587,10 +2605,8 @@ author writes nothing for it.
        and an erratum.
      - (e) **W5 (3.2's check).** A line keyed as parametric equations in $t$ carries
        `answerMode="unordered"` (the lint asks for it; the key is pinned to its
-       one parameterization by the stem). Members typed with `x=`, `y=`, `z=`
-       match in any order; members typed bare are read in the key's order, so a
-       swapped bare list is `incorrect` (grader change, this run). Rulings 187
-       and 208's "no `answerMode`" holds for symmetric and $x,y,z$ keys only.
+       one parameterization by the stem). How its members match is in ruling
+       187: a swapped bare list is `incorrect`.
      - A bare `0` against a vector key whose components are all zero is
        `form`, and `\mathbf{0}` or `\vec{0}` is `correct`.
      - A figure label writes a subscript `_{…}`, a superscript `^{…}`, and
@@ -2811,8 +2827,8 @@ author writes nothing for it.
      differentials takes $dx$ and $dy$ as independent letters, so `3xydx`
      is `incorrect` against `2xydx+x^{2}dy`. Key the SUM, never a factored
      writing (`math.md`, the `differential` row). No keyed exercise of the
-     section prints one to type, and CP 4.22, authored before the grader
-     read one, asks its two numbers only; where a page wants one
+     section prints one to type, and CP 4.22 asks its two numbers only; where
+     a page wants one
      coefficient it asks "Enter the coefficient of $dx$", no form.
      - Numbers: CP 4.22 `0.18` and `0.180682`; 195 `1.185422` and `1.108`;
        199 `0.6449` and `0.65` — two fill-ins each, `decimal`, "Enter
@@ -2989,8 +3005,7 @@ author writes nothing for it.
        list, in the key's order unless `unordered` (against a key of two it
        is `form`, with a message). So no `accept` is needed; the tuples
        351 and 381 carry, `(18,18,36)` and
-       `(1,2,2);;(2,1,2);;(2,2,1)`, were written before that change and
-       stay, harmless. 355 is keyed `(3,6)`,
+       `(1,2,2);;(2,1,2);;(2,2,1)`, do no harm. 355 is keyed `(3,6)`,
        "Enter the values as a point $(x,y).$": it takes `(3,6)`, `3,6`, and
        `x=3,y=6`, where the bare key `3,6` refuses the point.
      - **Rounded and exact**: 357 is `\frac{64000}{\pi}` under
@@ -3106,7 +3121,7 @@ author writes nothing for it.
        would show the order that is the question.
 254. **Order reversal with a value** (5.2's 97 `\frac{1}{3}`, 99 `0`, 101
      `\frac{464}{4095}`; 5.4's 185, 187, 211 `90`) asks the value alone, in
-     the form of 252. The stem keeps the order of integration in the
+     the form of ruling 252. The stem keeps the order of integration in the
      source's words, and the new limits are the hint's subject; ruling
      253's checkpoints ask the limits themselves. 101's region is read from
      its figure, and its two boundary equations also stand in the stem
@@ -3130,10 +3145,10 @@ author writes nothing for it.
      `0\le r\le\tan\theta\sec\theta`). `<` for `\le` and an uncombined pair
      (`r\ge4,r\le5`) are `incorrect`, which is why the form of the answer
      is pinned.
-     - **A variable bound is never left without a form** (it was, before
-       this chapter's checks): with none, `\frac{4x}{2}` and `e^{y+1-1}`
-       were `correct`. `no-like-terms` reads each bound by itself and
-       answers `form`. Probe an unsimplified bound on every such key.
+     - **A variable bound is never left without a form**: with none,
+       `\frac{4x}{2}` and `e^{y+1-1}` were `correct`. `no-like-terms` reads
+       each bound by itself and answers `form`. Probe an unsimplified bound on
+       every such key.
      - 5.2's CP 5.9 carries `decimal no-like-terms` on
        `1\le x\le e^{y}` and `\ln(y)\le x\le2`, written before the grader
        read an integer bound under `no-like-terms`. It stays there and is
@@ -3150,8 +3165,8 @@ author writes nothing for it.
        which the body prints (ruling 30).
      - **An exercise that asks a region and then its integral keeps one of
        the two where the options print the bounds.** 5.5's 249 asks the
-       integral (253) and not the region; 251 asks the region, $\theta$ and
-       $z,$ and not the integral, and its $r$ bound is the stem's own
+       integral (ruling 253) and not the region; 251 asks the region, $\theta$
+       and $z,$ and not the integral, and its $r$ bound is the stem's own
        cylinder. 253a asks $z,$ 277a $\theta,$ 279a $\rho$ and $\varphi$;
        the footer says that only some of the bounds are asked.
      - **255's third coordinate is $x$**: the source writes $z=r\sin\theta$
@@ -3201,8 +3216,8 @@ author writes nothing for it.
      CP 5.2a is `26`.
 261. **Type I or Type II** (5.2's 71) is ONE `multiplechoice` over ruling
      23's class, `Type I only`, `Type II only`, `both Type I and Type II`,
-     `neither`; 71 keys the third. 63 and 73 being unasked (252), an author
-     item gives the class another verdict (rulings 8, 10): the region
+     `neither`; 71 keys the third. 63 and 73 being unasked (ruling 252), an
+     author item gives the class another verdict (rulings 8, 10): the region
      between $y=0$ and $y=2+\cos x$ for $0\le x\le2\pi$ is Type I only,
      since a horizontal line at $y=2.5$ meets it in two pieces.
 262. **Parts resting on a shown decomposition** (5.2's 87, 89; 5.4's 225).
@@ -3244,11 +3259,11 @@ author writes nothing for it.
 267. **A key in letters** (5.5's 293, 295): `\frac{64\pi P_{0}}{3}` ("in
      watts, in terms of $P_0$") and `k\pi r^{4}` ("in microcoulombs, in
      terms of $k$ and $r$"), `single-term`.
-268. **Masses, moments, and moments of inertia** (5.6). A mass is 252's
+268. **Masses, moments, and moments of inertia** (5.6). A mass is ruling 252's
      number. The moments of one lamina are ONE ordered list, "Enter $M_x$
      and $M_y,$ in that order, separated by a comma." ("Enter $I_x,$
      $I_y,$ and $I_0,$ in that order, separated by commas."), its form that
-     of 252: 309a `\frac{81}{5},\frac{162}{5}`; 311a
+     of ruling 252: 309a `\frac{81}{5},\frac{162}{5}`; 311a
      `\frac{216\sqrt{2}}{5},\frac{432\sqrt{2}}{5}` (`exact`); 315a
      `16\pi,8\pi`; 321a `\frac{243}{10},\frac{486}{5},\frac{243}{2}`; 325a
      `88,1560,1648`; 327a and 329a (`evaluated-trig radians single-term`);
@@ -3258,11 +3273,9 @@ author writes nothing for it.
      - **The pin names the quantities after "Enter", in the KEY'S order.**
        The grader reads the order of the names there: a list typed with its
        names is `correct` in any order, and the right numbers under
-       exchanged names, or bare in another order, are `incorrect`.
-     - **A named list is probed with its question**, the seventh member of
-       a `probe-answer.mjs` case. Without it the tool printed `correct` for
-       exchanged names that the page refuses, and that was reported as a
-       grader gap (`math.md`, "A list typed with its names").
+       exchanged names, or bare in another order, are `incorrect`. Such a
+       list is probed with its question (`math.md`, "A list typed with its
+       names").
 269. **Radii of gyration** (5.6) are an ordered list under `exact`, never
      `simplified-radical`, "Enter the exact values of $R_x,$ $R_y,$ and
      $R_0,$ in that order, separated by commas.": 321b
@@ -3285,7 +3298,7 @@ author writes nothing for it.
        `(\frac{3}{5},\frac{1}{2})`.
      - **339's stem states that the center lies in the $xy$-plane** — the
        source asks to show it — and asks the other two coordinates as
-       268's list, `\frac{3\sqrt{2}}{2\pi},\frac{3(2-\sqrt{2})}{2\pi}`
+       ruling 268's list, `\frac{3\sqrt{2}}{2\pi},\frac{3(2-\sqrt{2})}{2\pi}`
        under `exact`. This replaced a triple whose last coordinate, $0,$
        answered the "show". The stem also says "in cylindrical
        coordinates", which the source leaves out.
@@ -3408,8 +3421,8 @@ author writes nothing for it.
 280. **"Is the field conservative? If so, find a potential function"** is
      rulings 92 and 199's pair: ONE `multiplechoice` over `conservative` and
      `not conservative`, and for a conservative field a `followup` with
-     279's fill-in. In 6.3, 109, 111, 119, 121, and 123 are conservative;
-     107, 117, and 125 are not. CP 6.31 and 6.5's 257, both
+     ruling 279's fill-in. In 6.3, 109, 111, 119, 121, and 123 are
+     conservative; 107, 117, and 125 are not. CP 6.31 and 6.5's 257, both
      `conservative`, are the choice alone.
      - **One hint wording serves the class**: "Compare $P_y$ with $Q_x.$"
        in two variables, and the three pairs of partial derivatives in
@@ -3483,16 +3496,16 @@ author writes nothing for it.
 285. **The stem never asks for a labelled integral** ("$\int_C\ldots=$") to
      be typed. An integral typed alone is `form`.
 286. **Fields to draw** (6.1). An answer that is only a graph is ONE
-     `multiplechoice mode="graph"` (147), at most four on the page and two
-     in space: CP 6.2, CP 6.6 (in space), CP 6.8, and 11,
+     `multiplechoice mode="graph"` (ruling 147), at most four on the page and
+     two in space: CP 6.2, CP 6.6 (in space), CP 6.8, and 11,
      $\langle y,\sin x\rangle.$ 5, 7, 9, and 13 are unasked.
      - **A graph choice's field, curve, or surface appears in no other
        figure on its page.** 7 was asked first; its field is the figure of
        33, and 11 replaced it.
      - The wrong graphs are real mistakes: for 11, the components
        exchanged, the second sign changed, and the first sign changed.
-     - An `ariaLabel` describes arrows, never the formula (110). CP 6.2's
-       source alt says that the arrows stretch away from the origin; they
+     - An `ariaLabel` describes arrows, never the formula (ruling 110). CP
+       6.2's source alt says that the arrows stretch away from the origin; they
        point toward it.
      - Every option in space has one projection, chosen so that every drawn
        direction of every option stands at least 15° from each axis: CP
@@ -3502,7 +3515,7 @@ author writes nothing for it.
      "does the graph above show?" The keys are `$\mathbf{H}$`,
      `$-\mathbf{F}+\mathbf{G}$`, and `$\mathbf{F}+\mathbf{G}$`; the stem
      prints $\mathbf{F},$ $\mathbf{G},$ and $\mathbf{H}.$ They do not count
-     against 286's four.
+     against ruling 286's four.
 288. **Forces and speeds** (6.1). CP 6.7's units are $10^8$ meters, not
      kilometers (Source note); key
      `\langle-1.49063\times10^{-18},4.96876\times10^{-19},-9.93753\times10^{-19}\rangle`
@@ -3527,10 +3540,10 @@ author writes nothing for it.
      | letters | `single-term` | 93 `4\pi\rho\sqrt{5}`, 97 `\frac{k}{2}` |
 
      - A fraction key with no terminating decimal ends its stem "Enter the
-       exact value." (ruling 48; 59, 61, 87).
+       exact value." (ruling 48; exercises 59, 61, and 87).
      - CP 6.15 is one item for its two parameterizations. 71c follows from
-       a and b and is unasked. 83 and 85 follow 48: the source prints only
-       decimals, and `-\frac{17}{15}` is `form`.
+       a and b and is unasked. 83 and 85 follow ruling 48: the source prints
+       only decimals, and `-\frac{17}{15}` is `form`.
      - **A key with a root followed by a factor or a quotient carries a
        typing sentence**, the last of its hint: "After typing a square root,
        press the right-arrow key before typing what follows it." (CP 6.14,
@@ -3538,7 +3551,8 @@ author writes nothing for it.
        exponent, press the right-arrow key before typing what follows it."
        (6.8's 425). The sentence tells how to type, never what, and the
        footer discloses it once. No stem tells a learner to type an
-       asterisk.
+       asterisk. A new page carries ruling 308's pair, by class, in place of
+       these two sentences; a finished page of Chapter 6 keeps them.
 290. **6.2's 81 keeps the stem's $ds$**: `-1.538`, a corrected key with its
      Source note. The printed $-1.379$ is the integral in $dx.$
 291. **Connected, simply connected, simple, closed** (6.3). CP 6.25 is two
@@ -3605,7 +3619,7 @@ author writes nothing for it.
      harmonic?"; each carries its own ask. 255, the unknown constant, is
      `3` (`decimal`). 223's hint says to put an exponent such as $3x$ in
      parentheses, because a typed `e^2z` closes the exponent after the 2.
-296. **A curl** (6.5) is 277's vector, always with THREE components, and
+296. **A curl** (6.5) is ruling 277's vector, always with THREE components, and
      every curl stem ends "Enter $\operatorname{curl}\mathbf{F}$ as a
      vector."
 
@@ -3618,8 +3632,8 @@ author writes nothing for it.
      `incorrect`.
 297. **A zero curl** (6.5's CP 6.44, 221, 239) is `\langle0,0,0\rangle`
      under `decimal`; `\mathbf{0}` is right and a bare `0` is `form`. The
-     stem carries 296's instruction as every curl does; CP 6.44's adds "with
-     three components". 241 is unasked: the body's gravitational example
+     stem carries ruling 296's instruction as every curl does; CP 6.44's adds
+     "with three components". 241 is unasked: the body's gravitational example
      works it out.
 298. **A line keyed as an equation with its value** (6.5's CP 6.42) is `y=1`
      under `solved:y decimal`, "Enter the equation of the line on which
@@ -3631,9 +3645,9 @@ author writes nothing for it.
      $\boldsymbol\omega=\langle a,b,c\rangle$ (Source note).
 300. **Surfaces and parameterizations** (6.6).
      - CP 6.47 and CP 6.48 are ONE `multiplechoice` each over complete
-       descriptions, name with equation (27): `cylinder $x^2+y^2=4$` and
+       descriptions, name with equation (ruling 27): `cylinder $x^2+y^2=4$` and
        `cone $x^2+y^2=z^2$`.
-     - **A parameterization to find is pinned to one** (149), "Enter
+     - **A parameterization to find is pinned to one** (ruling 149), "Enter
        $\mathbf{r}(u,v)$ as a vector.": 273 `\langle u,v,2-3u+2v\rangle` and
        275 `\langle u,v,\frac{16-2u+4v}{3}\rangle` with $x=u$ and $y=v;$
        CP 6.49 `\langle u\cos(v),u\sin(v),u\rangle` with $u$ the distance
@@ -3673,7 +3687,7 @@ author writes nothing for it.
        A wrong power of ten in an example is corrected the same way.
      - "Piecewise smooth" is written without the source's comma ("piecewise,
        smooth"), with a footer clause.
-303. **6.6's 307 and 309, an integral to set up** (253), are ONE
+303. **6.6's 307 and 309, an integral to set up** (ruling 253), are ONE
      `multiplechoice` each, a 2×2 with every option evaluated.
 
      | | First feature | Second feature | Values, key first |
@@ -3698,7 +3712,7 @@ author writes nothing for it.
        373 (the curl's $\mathbf{k}$-component is zero on $z=3$). A
        checkpoint may stand beside ONE Practice zero that rests on the same
        reason; every other zero kept has its own. 333, 351, 355, 365, and
-       375 are unasked. The first ruling kept 375, whose reason is 335's.
+       375 (whose reason is 335's) are unasked.
      - **Every integral stem on the page carries a form instruction**
        ("Enter the exact value.", a rounding, or the letters), the zeros and
        353 included, so that a zero is not marked by its stem.
@@ -3713,8 +3727,8 @@ author writes nothing for it.
      | `single-term`, letters named | 383 `\frac{9\pi a^{4}}{2}`, 407 `4\pi a^{4}`, 419 `\pi a^{4}b^{2}` |
 
      Where the source prints an exact value and a decimal, the exact one is
-     the key (48). 391 is two fill-ins, the net flux first. A stem states
-     "oriented outward" where the source leaves it to the theorem.
+     the key (ruling 48). 391 is two fill-ins, the net flux first. A stem
+     states "oriented outward" where the source leaves it to the theorem.
 306. **6.8's CP 6.68** gives the four charges, $0.002$ coulomb each, and
      $\varepsilon_0=8.854\times10^{-12};$ key `6.777\times10^{8}` under
      `sig-figs:4 last-digit:0 scientific-notation`, "in volt-meters", "in
@@ -3737,7 +3751,7 @@ author writes nothing for it.
        `accept` is needed for a second basis. `form`: other names ($A,$
        $B$), `c1` typed without the underscore (both constants so typed
        in an answer otherwise right is told how to type the subscripts, the
-       sentence of every other key, December 28, 2026), one constant or none, a
+       sentence of every other key), one constant or none, a
        proper part ($(c_1+c_2)e^{5x}$), a third constant on a member of the
        family ($c_1+c_2x+c_3$ for 23), and one $x$ left in an answer in
        $t.$ `incorrect`: a wrong family, a third constant on anything else,
@@ -3942,9 +3956,9 @@ author writes nothing for it.
        the frequency in hertz, as an exact value."; "Enter the exact
        distance from the equilibrium position, in feet." The source's
        unreduced $\tfrac{14}{2\pi}$ is `correct` and its decimal
-       `incorrect`. The first ruling put all of these under `exact`, where
-       `\frac{2\pi}{4}` and 97's equation of motion with $\pi$ put in and
-       nothing evaluated were `correct`; a checker found it.
+       `incorrect`. `exact` alone takes `\frac{2\pi}{4}` for a
+       period, and 97's equation of motion with $\pi$ put in and nothing
+       evaluated.
      - 87 and 91 ask both, period first. 89 asks the frequency alone, as
        its stem does.
      - 91(c), "sketch a graph", is unasked. 91(d)'s block is released AT
@@ -4120,6 +4134,8 @@ author writes nothing for it.
 
 ## Figures
 
+V1, V2, or V3 before a section number, here and in "Gates", names the volume.
+
 - A shaded area — under a curve, a Riemann rectangle, between two curves —
   is the engine's `areas` primitive (`math.md`, "Static figures"), with the
   bounding curve and verticals stroked by the author. Shade exactly what the
@@ -4128,8 +4144,8 @@ author writes nothing for it.
 - A shaded area's edge is never a fitted curve. `areas` takes a `circle`
   (with `arc`), a vertical `hyperbola` (with `branch`), and a `polyline`
   (the same `through` as the stroked entry) beside the function families
-  (`math.md`, "Static figures", the `areas` paragraph; 5.2's Figures 5.16
-  and 5.24(b), 5.3's Figure 5.29).
+  (`math.md`, "Static figures", the `areas` paragraph; V1 5.2's Figures 5.16
+  and 5.24(b), V1 5.3's Figure 5.29).
 - A direction field (Volume 2, chapter 4) is the engine's `slopeField`
   primitive (`math.md`, "Static figures", the `slopeField` paragraphs), its
   `f` the right-hand side the text states, its lattice and stroke length
@@ -4155,7 +4171,7 @@ author writes nothing for it.
   `space` figure (`math.md`, "Subscripts, superscripts, and bold in a
   label"; Volume 3, 3.3 and 3.4).
 - Axes and ticks as the art has them: `"xAxis":false` / `"yAxis":false`
-  leaves out an axis whose zero line is outside the window (5.2's Figures
+  leaves out an axis whose zero line is outside the window (V1 5.2's Figures
   5.23(b) and 5.24(b)), and `"xBareTicks"` / `"yBareTicks"` draw a regular
   tick without its digit (`math.md`, graph-core tick rules 6 and 7). An
   axis the art dashes inside a solid is `"xAxisDashed"` / `"yAxisDashed"`,
@@ -4164,26 +4180,26 @@ author writes nothing for it.
   unnumbered is drawn unnumbered. The engine does not print the origin's
   "0" where an axis would strike it: a `yMarks` "0" the axis runs through
   is left out, or the window starts at the axis as the art's does.
-- Schematic art that contradicts the function the text states (5.1's
+- Schematic art that contradicts the function the text states (V1 5.1's
   Figures 5.8 to 5.13, rectangles not drawn to $f(x)=(x-1)^3+4$) is drawn
   from the stated function where no key reads the figure, and the footer
   says so — unlike a graph an item reads, which is drawn from the art
   (below).
 - A `texts` entry is anchored at its start, not its centre: its `at` is
-  where the label begins.
+  where the label begins, unless the entry sets `"anchor": "middle"`.
 - A named position on an axis — $a,$ $L,$ $f(a),$ $L+\varepsilon$ — is an
   `xMarks`/`yMarks` entry (`math.md`, "Static figures", tick rule 5): the
   engine draws the tick and sets the letter in the digit row, so the letter is
   never a `texts` entry beside a bare axis. Where the source also numbers that
   axis, a mark may not stand on a numbered digit.
-- A solid of revolution that the source sets on numbered axes (6.2) may be
+- A solid of revolution that the source sets on numbered axes (V1 6.2) may be
   a `kind="graph"` panel — the reflected curves, ellipse ends (`circles`
   with `rx`, `ry`, the back half dashed), `areas` bounded by ellipse
   halves — so the art's ticks are the engine's own; each end ellipse is
   fitted to the art's width and each dashed axis span is measured from the
   art to the ellipse it meets. A solid without axes is `kind="figure"`.
   Each end is fitted separately — the art draws a base fatter than a top
-  rim (6.3: a base's front depth about half its radius, a top rim's a
+  rim (V1 6.3: a base's front depth about half its radius, a top rim's a
   quarter or less) — and an axis seen through an open top is solid down
   to the FRONT edge of the rim and dashed only below it. A curve drawn in
   an opening starts clear of the inner front rim and ends where the art
@@ -4205,23 +4221,22 @@ author writes nothing for it.
   set side by side, before it is accepted; the art's colour gradients and
   perspective are not reproduced. What the primitive cannot draw (the list
   closing those paragraphs) is reported, not improvised from `polylines`.
-- A hyperbolic or inverse hyperbolic curve (6.9; 1.5) has no engine kind:
-  it is a `polylines` entry sampled by script from the exact formula at
-  a step of 0.025 or finer, and along $y$ from the inverse relation where
-  the curve is steep (a vertical tangent, an asymptote), every sample
-  outside the window dropped; the script is in the ledger. A tick digit
+- A hyperbolic or inverse hyperbolic curve (V1 6.9; V1 1.5) is a
+  `functions` entry: `sinh(x)`, `cosh(x)`, `tanh(x)`, the other three as
+  quotients of these, an inverse by its logarithm. The sampled `polylines`
+  of the finished pages stand. A tick digit
   the art prints on such a curve is moved clear with `yTickOffset`.
 - A "generic" curve is fitted to a formula (`math.md`); a fitted piece may
   not show a plateau, kink, or crossing the source art lacks, at its tips
   included — check the slope at both ends of the drawn interval.
 - An angle arc is a solid circular arc of the radius the source draws; two
   marked intervals the source draws unequal are drawn unequal, unless one
-  letter names both (2.5's $\varepsilon$ and $\delta$ bands): then they are
+  letter names both (V1 2.5's $\varepsilon$ and $\delta$ bands): then they are
   drawn equal.
 - A mapping diagram (sets as boxes or rounded boxes, arrows between
   elements) is a `kind="figure"` drawing with the source's shapes: a
-  rounded corner or an oval is a closed polyline sampled from its equation
-  (120 points or more), a curved arrow a sampled circular arc.
+  rounded box or an oval is a `polygons` entry whose `points` are sampled
+  from its equation (120 or more), a curved arrow a sampled circular arc.
 - A source axis title is kept (flat text beside the axis where the engine
   cannot rotate it), and the source's unnumbered tick marks are bare
   `xMarks`/`yMarks`, or `xBareTicks`/`yBareTicks` where they fall on the
@@ -4241,92 +4256,94 @@ author writes nothing for it.
   label or an `ariaLabel` is grouped as in prose, and every number in an
   `ariaLabel` (zeros, extrema, intercepts) is read back against its own
   spec.
-- Art with two bare axis lines and no numbers (6.6's Skywalk) is a
+- Art with two bare axis lines and no numbers (V1 6.6's Skywalk) is a
   `kind="figure"` drawing, its axes plain segments with arrowheads only
   where the art has them and broken where the art sets a label on them: a
-  graph panel cannot leave out an axis that lies inside its window, and
-  would add arrowheads and digits the art lacks. A panel on numbered axes
-  draws arrowheads at both ends of each axis; that is the engine's, and
-  is left.
+  graph panel's own axes would add arrowheads and digits the art lacks.
+  Where such art also holds a curve it may be a graph with `"axes": false`,
+  which draws no axis of its own (`math.md`, "Static figures"). A panel on
+  numbered axes draws arrowheads at both ends of each axis; that is the
+  engine's, and is left.
 - A diagram of people, vehicles, or scenery is drawn as dots and segments
   with word labels ("man", "airplane"), the scenery dropped, and the
   footer says so. A solid with stated dimensions is drawn to scale.
-- A graph whose key the source art contradicts (2.3's exercise 123: the key
+- A graph whose key the source art contradicts (V1 2.3's exercise 123: the key
   and the alt text read $g(1)=-5,$ the curve passes through $-6$) is drawn
   from the art, and the exercise — or only the part the art contradicts
-  (4.3's exercise 103) — is left unasked under ruling 11: never keyed
+  (V1 4.3's exercise 103) — is left unasked under ruling 11: never keyed
   from the drawing, never redrawn to fit the key.
 - Where two readings of a source graph disagree (an author's and a
   checker's), or an author calls the art wrong, the author measures the
   art's pixels against its own ticks and records the measurement in the
-  ledger before anything is drawn or changed (4.6's Figure 4.42).
+  ledger before anything is drawn or changed (V1 4.6's Figure 4.42).
 - **Source art whose axes are wrong is redrawn right.** Art with the letters
   $x$ and $y$ interchanged, or on left-handed axes, is drawn on
   right-handed axes from the function the text states, with a Source note
-  and an erratum (Volume 3's 4.6, `CNX_Calc_Figure_14_06_006`, relettered
-  after its box corners were measured; 4.1's $\sin x\cos y$ and
+  and an erratum (V3 4.6, `CNX_Calc_Figure_14_06_006`, relettered
+  after its box corners were measured; V3 4.1's $\sin x\cos y$ and
   $x^2\sin y$, which have the footer clause and the erratum). Which of the two it is, is settled by measuring the art, not by
-  eye: 4.1's first check took interchanged letters for a left-handed frame.
+  eye: V3 4.1's first check took interchanged letters for a left-handed frame.
 - **A surface is drawn from the function the text states, never fitted to
   art that contradicts it**, and a tangent plane carries its honest formula.
   A surface the source gives no formula for is fitted to the art's pixels,
   the measurements in the ledger, and the footer says so. A figure an item
-  reads is fitted first and most carefully (4.4's 189: a segment ratio of
+  reads is fitted first and most carefully (V3 4.4's 189: a segment ratio of
   0.38 against the art's 1.76 came back from the check). A picture fault is
   reported to the engine, never drawn around: no dip in a plane, no
   polygon edge drawn again as segments, no surface lowered to meet the art.
 - **What a `surfaces` figure weighs.** It stays under about 200 KB of SVG:
   lower `samples` and `mesh` until the picture just holds beside the art
-  (4.1: 593 KB to 159 KB; the final figure, reparametrized to lose its
+  (V3 4.1: 593 KB to 159 KB; the final figure, reparametrized to lose its
   stray strokes, is 272 KB). A function undefined at a point takes odd
-  `samples` and `mesh`, so that no grid line meets the point (4.2).
+  `samples` and `mesh`, so that no grid line meets the point (V3 4.2).
 - The unnumbered minor ticks the art draws on a box frame are drawn bare, or
   the footer says they are left out. An exponent after an italic letter in a
   label is `^{2}` or `²`; both clear the letter. `space` ticks of 1,000 or
   more are grouped by the engine.
-- A closed outline in a `kind="figure"` drawing is a `polygons` entry: a
-  `polylines` key there is ignored without a message. In a `surfaces`
-  formula a product directly after an exponent needs `*` (`u^2*cos(2v)`).
+- A closed outline in a `kind="figure"` drawing is a `polygons` entry; the
+  kind has no `polylines` key (the engine refuses an unknown key). In a
+  `surfaces` formula a product directly after an exponent needs `*`
+  (`u^2*cos(2v)`).
 - **A contour map needs no primitive of its own where every level curve is a
-  conic, a `functions` entry, or a `parametric`** (all of chapter 4's):
+  conic, a `functions` entry, or a `parametric`** (all of V3 chapter 4's):
   circles and ellipses, `hyperbolas` for $x^2-y^2=c,$ a tilted ellipse as a
   `parametric` after completing squares, a Cobb-Douglas curve as
   `(c/x^0.4)^(1/0.6)`. Never sampled, never fitted by eye. A gradient or
   tangent vector on one is a `segments` entry with `"arrows":"end"`, its
   components computed.
 - **A map that an item reads and no formula gives is fitted to the art's
-  ink** (5.1's CP 5.6), each curve a `parametric` of its own, the greatest
+  ink** (V3 5.1's CP 5.6), each curve a `parametric` of its own, the greatest
   deviation in the ledger (0.05 unit there), and the key is read again off
   the page's own figure. Its curves take `"light": true` (330 KB to 15 KB),
   and a level's number that the art prints on its curve is a `texts` entry
   with `"knockout": true` (`math.md`, "Static figures").
 - **A fit keeps its coefficients at full precision and is measured against
-  the art along its whole length**, corners included. 5.2's first Type II
+  the art along its whole length**, corners included. V3 5.2's first Type II
   panel had its coefficients cut to four decimals, and one corner stood
   0.43 unit from the art; refitted, the greatest error is 0.028. A fit of
   high degree is read for a turn the art lacks near each end.
 - **A figure drawn differently from its art says so.** A corrected drawing
   has a footer clause and an erratum, and a Source note under it where its
-  mathematics or a label changed (5.7's Figures 002, 005, 009, 012, and 013;
-  5.3's Figure 008, whose curve of intersection has the footer clause).
+  mathematics or a label changed (V3 5.7's Figures 002, 005, 009, 012, and 013;
+  V3 5.3's Figure 008, whose curve of intersection has the footer clause).
 - **Solution art is not page art**: a drawing that exists only in an
-  exercise's solution is not put on the page (5.4's 213).
+  exercise's solution is not put on the page (V3 5.4's 213).
 - **Axes and ticks of a `space` figure follow the art.** An axis the art
   draws solid through a solid takes `"hidden":"show"`, and so do ticks
-  behind a face, which are dropped otherwise (5.5's Figure 011). No tick
+  behind a face, which are dropped otherwise (V3 5.5's Figure 011). No tick
   stands beside an arrowhead, and the art's bare tick on a negative stub is
-  kept. An art that is an open wireframe is not tinted (5.3's cone).
+  kept. An art that is an open wireframe is not tinted (V3 5.3's cone).
 - **A variable in a label is italic and its parentheses are upright**, as
   the text sets them, Greek included. `"italic": true` on the entry does
-  this for the whole of `(x, y)`: since December 23, 2026 only the letters
+  this for the whole of `(x, y)`: only the letters
   of such a label slant. A label that mixes words and variables stays
   upright, with `\mathit` on each variable and no digit or bracket inside
   the mark (`math.md`, "Static figures"). So does a label whose entry takes no
   `italic` key: a graph's point, line, or segment, an edge label, a caption. A
   vector's name is bold (gate: the `figure-upright-variable` lint, an error
-  on the three volumes since December 23, 2026).
+  on the three volumes).
 - **A figure differs from its art only where a rule or the engine requires
-  it, and the footer names the reason** (chapter 6; the most frequent
+  it, and the footer names the reason** (V3 chapter 6; the most frequent
   finding of both its waves). Not dropped: an origin dot, axis numbers,
   ticks, a drawn label, a pointer from a label. Not added: dots or
   arrowheads the art lacks. Not changed: the viewpoint and the number of
@@ -4339,17 +4356,17 @@ author writes nothing for it.
   axis.
 - **A tick's number moved clear of a curve still reads at its own tick.**
   `yTickSides` sets a number below or above its tick, and where the ticks
-  are close it then stands nearer the next one: on 7.1's first graph (Volume
-  3) "−0.2" stood beside the −0.4 tick. Render it and measure; a taller
+  are close it then stands nearer the next one: on V3 7.1's first graph
+  "−0.2" stood beside the −0.4 tick. Render it and measure; a taller
   `yUnit`, or `yMarks` with `"side"`, keeps each number level with its
   tick, and the footer says which numbers moved. A figure redrawn from a
-  corrected equation keeps the art's tick steps on both axes (7.3's
+  corrected equation keeps the art's tick steps on both axes (V3 7.3's
   motorcycle graph).
 
 ## Gates
 
 - Two graded items of one page with one ledger identity are an error on
-  every shelf (gate: the `sameIdentityItems` lint; December 23, 2026): the
+  every shelf (gate: the `sameIdentityItems` lint): the
   blind solve and the ledger would see one of them. The stems differ, or
   each binds its own figure (ruling 255).
 - `verify:source-keys` pairs few of this book's items with a source
@@ -4363,7 +4380,7 @@ author writes nothing for it.
   a positive key against a printed negative still differs).
 - A root asked "to four decimal places" is a rounding ask, as "round" is
   (gate: `verify:answers`, any "to <n> decimal places").
-- A stem number that equals the key by the source's own arithmetic (4.2's
+- A stem number that equals the key by the source's own arithmetic (V1 4.2's
   exercise 55: $a=0$ and $L(x)=0$) is the parent's `SOUND_COINCIDENCES`
   entry in `tools/verify/verify-replay.mjs`, with its reason; any other
   key the stem prints is a page fix (gate: `verify:replay`).
@@ -4374,19 +4391,19 @@ author writes nothing for it.
 - A Source note or a footer that prints a key is an error on every book
   (ruling 66; gate: the key-print lint, which reads a note in any form).
 - A Source note is written `*Source note:* The …`, never whole in italics
-  (6.3 had eight; gate: `tools/lint/source-note-form.mjs`, on for every page
+  (V3 6.3 had eight; gate: `tools/lint/source-note-form.mjs`, on for every page
   of every book).
 - An `answerDisplay` that prints a later fill-in's key in the same run is an
   error on every shelf (gate: `displayLaterKey`; `authoring-playbook.md`
   §3). A key of one or two characters is not read: check those by eye.
 - The consecutive-questions lint reads a shared stem that ends inside math
-  ("on the domain defined by $0\le x\le2$ and $-1\le y\le3.$", 4.7's
+  ("on the domain defined by $0\le x\le2$ and $-1\le y\le3.$", V3 4.7's
   Checkpoint 4.36), so the source's words are not cut to satisfy it.
 - A `general-solution` stem that does not name its key's variable and
   constants is an error (gate: `solutionPin`, in `lints.mjs` from the
-  grader's reading of the key; ruling 107, December 23, 2026). The opening
+  grader's reading of the key; ruling 107). The opening
   words are not read.
 - The end-matter lint, which refuses a bold `**Key …**` paragraph in place
   of a `## Key …` heading, lets by a bold line that is a whole paragraph
-  with a table directly under it: a table's own title (7.2's "Key Forms for
+  with a table directly under it: a table's own title (V3 7.2's "Key Forms for
   the Method of Undetermined Coefficients"; December 23, 2026).

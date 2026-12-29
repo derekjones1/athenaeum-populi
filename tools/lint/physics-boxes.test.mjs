@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { shortcodes, walkMarkdown, maskCode, maskKeys } from '../lib/content.mjs';
 import { lintHugo } from './lints.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
+import { choiceSelfcheckStems, REASON_CLOSING } from './chemistry-readings.mjs';
 import { GRAVITY_CLAUSE, GRAVITY_SENTENCE, physicsBoxHits } from './physics-boxes.mjs';
 
 const SECTION = 'content/physical-sciences/physics-1/05-newtons-laws-of-motion/03-newtons-second-law.md';
@@ -189,6 +190,36 @@ test('a self-check whose model answer finds 9.8 m/s² takes no sentence (6.2, Pr
 test('the sentence stands before the closing, and last where there is none', () => {
   one(hits(fillin(`${WEIGH} ${ENTER} ${GRAVITY_SENTENCE}`) + NAMED), /before the closing "Enter …"/, 'after the closing');
   one(hits(`{{< selfcheck question="${GRAVITY_SENTENCE} Sketch the weight of the block." >}}\nAn arrow.\n===CHECKS===\nan arrow\n{{< /selfcheck >}}\n${NAMED}`), /stands last in the stem of a selfcheck/, 'not last');
+});
+
+test('one closing may follow the sentence: the demand for the reason on a self-check, one question on a choice (December 29, 2026)', () => {
+  const TENSION = 'A 5.00-kg block hangs at rest from a rope. What is the tension in the rope?';
+  const OR = 'Is the tension 49 N or 98 N?';
+  const choice = (question) => `{{< multiplechoice question="${question}" answer="49 N" hint="Draw the forces." >}}\n49 N\n98 N\n{{< /multiplechoice >}}\n`;
+  const selfcheck = (question) => `{{< selfcheck question="${question}" hint="Draw the forces." >}}\nThe net force is zero.\n===CHECKS===\nthe net force is zero\n{{< /selfcheck >}}\n`;
+  const said = (item) => hits(item + NAMED);
+  // The datum, then the ask.
+  assert.deepEqual(said(choice(`${TENSION} ${GRAVITY_SENTENCE} ${OR}`)), []);
+  assert.deepEqual(said(selfcheck(`${TENSION} ${GRAVITY_SENTENCE} ${REASON_CLOSING}`)), []);
+  // The two as a pair, through the lint that reads pairs and through the whole of it.
+  const pair = `${choice(`${TENSION} ${GRAVITY_SENTENCE} ${OR}`)}\n${selfcheck(`${TENSION} ${GRAVITY_SENTENCE} ${REASON_CLOSING}`)}`;
+  assert.deepEqual(choiceSelfcheckStems(pair, { ownDemand: true }), []);
+  assert.deepEqual(lintLeaks(pair + NAMED, SECTION).errors.filter((error) => /asks the same stem|value of g|\$g\$ = 9\.80/.test(error)), []);
+  // The ask, then the datum: this lint refuses both; the pair's lint sees the self-check's, and only beside its choice.
+  one(said(choice(`${TENSION} ${OR} ${GRAVITY_SENTENCE}`)), /stands after "Is the tension 49 N or 98 N\?", which closes the item: a datum comes before the ask/, 'a choice, reversed');
+  one(said(selfcheck(`${TENSION} ${REASON_CLOSING} ${GRAVITY_SENTENCE}`)), /stands after "Give the reason for your answer\.", which closes the item/, 'a self-check, reversed');
+  assert.deepEqual(choiceSelfcheckStems(`${choice(`${TENSION} ${GRAVITY_SENTENCE} ${OR}`)}\n${selfcheck(`${TENSION} ${REASON_CLOSING} ${GRAVITY_SENTENCE}`)}`, { ownDemand: true }).flatMap((hit) => hit.dropped), [REASON_CLOSING]);
+  // One question alone is the stem's own, and the sentence is its last.
+  assert.deepEqual(said(choice(`A 5.00-kg block hangs at rest from a rope. ${OR} ${GRAVITY_SENTENCE}`)), []);
+  // Nothing else follows it, on any kind.
+  for (const after of ['Explain your answer.', 'Give the reason for your choice.', OR, `${REASON_CLOSING} The rope is light.`, `The rope is light. ${REASON_CLOSING}`]) {
+    one(said(selfcheck(`${TENSION} ${GRAVITY_SENTENCE} ${after}`)), /stands last in the stem of a selfcheck, but for the one sentence "Give the reason for your answer\.", and "/, after);
+  }
+  for (const after of ['The rope is light.', REASON_CLOSING, `${OR} The rope is light.`, `The rope is light. ${OR}`, `Is the rope light? ${OR}`]) {
+    one(said(choice(`${TENSION} ${GRAVITY_SENTENCE} ${after}`)), /stands last in the stem of a multiplechoice, but for the one question the choice closes with, and "/, after);
+  }
+  for (const after of [REASON_CLOSING, OR]) one(said(fillin(`${TENSION} ${GRAVITY_SENTENCE} ${after}`)), /before the closing "Enter …"/, `a fill-in: ${after}`);
+  one(said(`{{< textin question="Which unit has the tension? Use *g* = 9.80 m/s². ${OR}" answer="newton" >}}\n`), /stands last in the stem of a textin, and "Is the tension/, 'a text-in');
 });
 
 test('the footer names the added sentence where an item carries it, and only there', () => {

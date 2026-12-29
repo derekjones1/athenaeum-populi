@@ -5,10 +5,10 @@ the scopes (below, after the brief). -->
 # Consistency reader — a pass over finished Chemistry pages (read-only)
 
 You are one of several readers looking for **inconsistencies** in the finished
-pages of a web textbook before more of it is written. A learner — a first-year student who
+pages of a web textbook. A learner — a first-year student who
 has only this site — must be able to read a page, answer its items, and go
 on. You find where the book disagrees with itself; the parent session
-decides and fixes. Your scope is the last section of this file's sibling,
+decides and fixes. Your scope is the file beside this one,
 `scope-<your name>.md`.
 
 ## Hard rules

@@ -75,8 +75,12 @@ exception.
    at its last consolidation. **No count is a limit**: a rule a reader
    needs is written whatever the count, and no close-out cuts for room.
    The tool fails only on a document it has no entry for or a reader's
-   section that is gone. A new form section or shape row is read on
-   demand and goes in each reader's `except` list (test).
+   section that is gone. A new section is read whole until the reading-list
+   tool names it ("At a block's end", 1); one that only a form or a shape
+   meets is read on demand once the same change puts it in that tool's map, in
+   each reader's `except` list, and, for Physics, in the author and checker
+   briefs (test). A new row under Chemistry's "Shape rows" is read on demand
+   already: the section is in each `except` list.
 4. **Record one line in the run's history entry**: the words of each
    document the run changed, before and after, and how many lessons became
    gates, rules, or history only.
@@ -86,9 +90,7 @@ exception.
 
 ## At a block's end
 
-**The documents are not consolidated whole at a block's end.** Two
-consolidations of the Physics set cost about 20 M tokens each, the second
-saved 1.4% of what a section author reads, and what both found was drift
+**The documents are not consolidated whole at a block's end**
 (`docs/history/physics.md`, "What the two consolidations cost and saved").
 Four things stand in its place. The first three hold between blocks; the
 fourth is the block's last session, after its Knowledge Check in a book that

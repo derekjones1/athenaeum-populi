@@ -11,7 +11,9 @@ here for every WRITTEN item (recall items and selfchecks): read it once.
 (the parent's notes in `$SP/parent-only/`, no git from an agent, a
 suspected fault told to no reader), "Before a ruling is sent" (a ruling
 tried with `npm run ruling:try`, a closing copied word for word), "The blind
-solve", and "Edits after the solve" (the ledger snapshot first).
+solve", and "Edits after the solve" (the ledger snapshot first; on a check
+the merges before it are the `kc notes` file and the solve results of §4 step
+2, with no rebuild).
 
 ## 0. What is different on this book
 
@@ -32,23 +34,37 @@ solve", and "Edits after the solve" (the ledger snapshot first).
   every line it marks "NOT compared" and every line it marks "read it" (it
   prints one for a function even where the closing names it). Neither fails
   the run.
+- **What `kc sources` holds on a check** (each with a test):
+  a `symbolic` key against the expression the Solution ends on, a wrong
+  letter, sign, or sibling expression refused; a worked example asked as a
+  `multiplechoice`, each wrong option refused (which choices it reads: "What no
+  gate holds on a check", below); and **a measured key worked
+  from the arithmetic its Solution prints** (`= \sqrt{…} = 6.91`), with a
+  "read it" line where the value rounds twice across a boundary, or stands at
+  a tie, and `accept` lacks the other rounding. It works a step that is
+  numbers alone and stands directly before the key's print, about half the
+  measured keys of a check, and is silent on the rest: the checker still
+  computes every key to one more figure. It still confirms a number the
+  Solution prints beside the key under a closing that does not tell them
+  apart (196 and 250 beside 147), with a "read it" line.
 - **A "read it" line that says "the Solution works this key as …" is cleared
   by an `accept` member**, the other rounding under `last-digit:0`, or by
   another example. No such line is not a clearance: about half the measured
   keys cannot be worked by the gate, and the checker's own computation holds
   them.
-- **Three things no gate holds on a check**, so the checker and the parent's
-  read do: an item whose key needs $g$ and that lacks the sentence; the key of
-  a multiple choice that re-asks a worked example, unless it is a choice of
-  inequalities or among the lettered parts of the example (on another, a yes or
-  no among them, `kc sources` prints a "NOT compared" line and holds nothing),
-  and an invented option on any;
-  and a leak whose key is a number of two figures, since `kc leaks` lists such a
-  key as a candidate only; it reads a fill-in's key as a number of three digits
-  or more, a vector by its
-  components, and a function whole. The typing line, a figure set on the
-  page, and a key the section page's Solution does not print are lints or
-  gate refusals.
+- **What no gate holds on a check**, so the checker and the parent's read do:
+  - an item whose key needs $g$ and that lacks the sentence;
+  - the key of a multiple choice that re-asks a worked example, unless it is a
+    choice of inequalities or among the lettered parts of the example. On any
+    other, a yes or no among them, `kc sources` prints a "NOT compared" line and
+    holds nothing;
+  - an invented option, on any multiple choice;
+  - a leak whose key is a number of one or two figures. `kc leaks` lists a
+    two-figure key as a candidate only; it reads a fill-in's key as a number of
+    three digits or more, a vector by its components, and a function whole.
+
+  The typing line, a figure set on the page, and a key the section page's
+  Solution does not print are lints or gate refusals.
 - **The solve is blind only if the solver computes first.** The masked
   section pages print each worked example solved. `kc-prompts/solver.md` has
   the solver work every fill-in from its stem before it opens a page.
@@ -100,17 +116,19 @@ solve", and "Edits after the solve" (the ledger snapshot first).
    - **the chains**: an example whose answer another example's question
      prints.
 
-   A test it cannot settle is a line headed `OPEN:`. The parent rules the
-   whole list in one pass, with the rule open.
+   **The drafter tests each example's stem as a reader with no figure and no
+   Solution would.** A test it cannot settle is a line headed `OPEN:`. The
+   parent rules the whole list in one pass, with the rule open.
 5. **Run facts**, `$SP/kc/run-facts.md`, written by the parent from those
    rulings: per section its module id, objectives, and usable examples, each
    with its row, its closing word for word, and the part to ask; the
    examples not used, each with its reason; the errata and Source notes that
    touch the block's modules, with any decision an item must follow; the
    items that carry the sentence on $g$; **the vector typing line** (each chapter with a vector item writes it
-   above its own first one, so that its scratch page passes the lint; the
-   parent keeps the page's first at assembly); the shape rows each author reads. A fault the parent
-   suspects in a page goes in the notes, not here.
+   above its own first one, so that its scratch page passes the lint; `kc
+   assemble` keeps the page's first and drops the rest); the shape rows each author reads. **A
+   closing the parent rules is linted before the wave** (`run.md` §1 step 9). A
+   fault the parent suspects in a page goes in the notes, not here.
 6. **Scratch layout**, one directory per chapter:
    `$SP/kc/chNN/content/physical-sciences/physics-1/knowledge-check-XX-YY.md`
    — the mirrored path gives `verify-section` the book's quota and
@@ -120,9 +138,12 @@ solve", and "Edits after the solve" (the ledger snapshot first).
    `source_chapters`, and the callout) and `$SP/kc/foot.md` (the footer), in
    the wording of `physics.md`, "Knowledge Checks", "The page", and the
    section page's form ("The footer" of `physics.md` and of
-   `physics-inherited.md`). Two clauses are held by a lint, each
-   on a page that has the thing: the closing added to each fill-in, and the
-   sentence giving $g$, which is refused where no item carries it. So the
+   `physics-inherited.md`). Three clauses are held by a lint, each
+   on a page that has the thing: the closing added to each fill-in; the line on
+   how to type a vector (`typingLineFooterHits`); and the
+   sentence giving $g$, which is refused where no item carries it. Both files
+   below carry the clause on the typing line where the block has a vector item:
+   no lint refuses it on the scratch page of a chapter without one. So the
    footer is written twice, `foot.md` without the clause on $g$ and
    `foot-g.md` with it: a chapter's scratch page takes the one its block
    calls for, and the assembled page takes one of the two.
@@ -153,7 +174,8 @@ solve", and "Edits after the solve" (the ledger snapshot first).
 The prompt files live in `kc-prompts/` beside this file (its README names
 the placeholders): copy them to `$SP/kc/prompt-*.md` and substitute with
 `str.replace`. Every launch note says: no git, no sub-agent, and each
-command under a wall-clock limit (`perl -e 'alarm 300; exec @ARGV' …`).
+command under a wall-clock limit (`perl -e 'alarm 300; exec @ARGV' …`). The
+steps below are in the order they are done.
 
 - **Authors:** one Author-kind agent per chapter, launched together. Each
   writes its `## Chapter N: Title` block on its scratch page, plus
@@ -181,16 +203,24 @@ command under a wall-clock limit (`perl -e 'alarm 300; exec @ARGV' …`).
   Review page, and the block's other pages; every worked-example item for the
   chain leak, an echo, and a page correction.
 - **Replacements** keep the item's kind of source (a worked-example item is
-  replaced by another usable example of the section where there is one), and
-  every replacement and rewrite goes to one fresh second checker before the
-  solve.
-- **Trial-assemble in the scratchpad** once the blocks are checker-clean and
-  before the second checker: `kc assemble` to
-  `$SP/kc/trial/content/physical-sciences/physics-1/knowledge-check-XX-YY.md`,
-  then `verify-section`, `kc sources`, `kc leaks`, and `node
+  replaced by another usable example of the section where there is one). The
+  parent lists each replacement and each in-place rewrite in
+  `$SP/kc/replacements.md` as it is made: section, kind, the stem's first words,
+  why, and the example or subsection it claims.
+- **Trial-assemble in the scratchpad** once the sweep's fixes and the
+  replacements are on the chapters' scratch pages, and before the second
+  checker, who reads the trial page: `kc assemble` to
+  `$SP/kc/trial/content/physical-sciences/physics-1/knowledge-check-XX-YY.md`
+  (it keeps the first typing line and drops the later ones); then
+  `verify-section`, `kc
+  sources`, `kc leaks`, and `node
   tools/verify/verify-replay.mjs $SP/kc/trial/content`. On the trial page the
-  parent deletes every typing line but the first and looks for what no gate
-  holds (§0): each two-figure key against every other stem and option.
+  parent looks for what no gate
+  holds (§0): each key of one or two figures against every other stem and option. **A fix
+  is made on the chapter's scratch page**, not on the trial page alone: §3
+  assembles from the scratch pages.
+- **Second checker:** every replacement and rewrite goes to one fresh second
+  checker before the solve.
 
 All of this is before the blind solve.
 
@@ -199,9 +229,13 @@ All of this is before the blind solve.
 1. `npm run kc -- assemble
    content/physical-sciences/physics-1/knowledge-check-XX-YY.md --head
    $SP/kc/head.md --foot $SP/kc/foot.md $SP/kc/ch*/content/…/knowledge-check-XX-YY.md`
-   (`foot-g.md` where an item carries the sentence on $g$), then `npm run kc
+   (`foot-g.md` where an item carries the sentence on $g$); of the vector
+   typing lines the chapters' scratch pages brought, it keeps the first;
+   then `npm run kc
    -- weights content/physical-sciences/physics-1 --write` (the appendices
-   move with it; a Chapter Review page does not).
+   move with it; a Chapter Review page does not). **A footer written before the
+   wave is read against the items after it**: each kind of item it names is on
+   the page, and each kind on the page is named.
 2. `npm run verify-section -- <the page>`, `npm run kc -- sources <the
    page>`, `npm run kc -- leaks <the page>` until clean; every leak
    candidate, and every "read it" and "NOT compared" line, is the parent's
@@ -220,13 +254,15 @@ All of this is before the blind solve.
 
 ## 4. Close-out, in this order
 
-1. **Ledger**: `npm run kc -- notes <the page> $SP/kc/ch*/provenance.json
+1. **Errata** and claim findings as in `run.md` §5 step 1; a section page the
+   run corrected has its records carried.
+2. **Ledger**: `npm run kc -- notes <the page> $SP/kc/ch*/provenance.json
    --out $SP/kc/notes`; merge it and the solve results with `npm run
    ledger:merge`; `npm run ledger:provenance --
    content/physical-sciences/physics-1 --out $SP/kc/prov` and merge that;
-   `node tools/verify/answer-ledger.mjs prune content`.
-2. **Errata** and claim findings as in `run.md` §5 step 1; a section page the
-   run corrected has its records carried.
+   `node tools/verify/answer-ledger.mjs prune content`. An item
+   edited after this step is carried from a snapshot taken after the merge
+   (`run.md` §4, "Edits after the solve").
 3. **The axe list**: the check's route in `REPRESENTATIVE_PAGES`,
    `tests/accessibility.spec.mjs`, with a comment on what is new on it. It
    does not join by itself, as a Chapter Review page does.
@@ -271,20 +307,13 @@ The figures, and what each run cost, are in `docs/history/physics.md`,
 
 - (Knowledge Check 1.) The drafter ran every trial stem through `kc sources`
   itself, which is where both parser limits of the block first showed.
-- **The drafter tests each example's stem as a reader with no figure and no
-  Solution would.**
 - **A stem bent to a gate is found late.** Rule the trial stems' wording, not
   only their verdicts.
-- **A closing the parent rules is linted before the wave** (`run.md` §1 step
-  9).
 - **A written item's fact is looked for outside a page's body too**: in an
   objective heading, a description, a hint of a SIBLING section, a Practice
   stem of another chapter. The sweeps find these; the chapter checkers do not.
 - **A replacement of a replacement is a drop.**
 - **A cross-chapter twin is found only by a sweep or by the parent's read.**
-- **A footer written before the wave is read against the items after it**:
-  each kind of item it names is on the page, and each kind on the page is
-  named.
 - **A self-check with one clause needs a one-sentence model answer** (lint
   `isOneSentence`):
   cut the answer, or keep a second clause that the stem asks for.

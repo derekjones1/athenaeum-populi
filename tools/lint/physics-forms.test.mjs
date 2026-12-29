@@ -1,12 +1,14 @@
 /** The eleven forms proposed at the end of Physics block 1 (physics-forms.mjs): each planted, and what must stay silent. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
-  altGlyphHits, bracketedProductHits, checkPageHits, dimensionClosingHits, dimensionLineHits, DIMENSION_TYPING_LINE, drawnLengthHits, exactZeroHits, oneFigureHits, orderOfMagnitudeHits,
+  altGlyphHits, bracketedProductHits, checkPageHits, dimensionClosingHits, dimensionLineHits, DIMENSION_TYPING_LINE, drawnLengthHits, exactZeroHits, oneFigureHits, ORDER_OF_MAGNITUDE_ASK, orderOfMagnitudeHits,
   physicsFormHits, unbracedProducts, vectorLastDigitHits, vectorUnitHits,
 } from './physics-forms.mjs';
 import { DRAWN_CLAUSE, FIGURES_CLAUSE } from '../verify/verify-source-keys.mjs';
 import { shortcodes } from '../lib/content.mjs';
+import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
 
 const raw = String.raw;
@@ -24,6 +26,34 @@ test('order-of-magnitude: a bare power of ten has one form and one closing', () 
   assert.match(orderOfMagnitudeHits([item('How far? Enter the distance in meters.', '10^{9}', FORM)])[0].message, /does not end "as a power of ten\."/);
   assert.equal(count(orderOfMagnitudeHits, 'How many? Enter the number.', '10^2', ''), 2, 'both');
   assert.equal(count(orderOfMagnitudeHits, 'How far? Enter the distance in meters.', raw`3\times10^{4}`, FORM), 0, 'a measured number');
+});
+
+test('order-of-magnitude: an estimate says "order of magnitude", so that the grader can ask for the rounding (1.5)', () => {
+  const FORM = 'sig-figs:1 last-digit:0';
+  const said = (question, key = '10^{9}') => orderOfMagnitudeHits([item(question, key, FORM)]).map(({ message }) => message);
+  // Section 1.5's two items, as they were and as they are.
+  const SUN = 'The average density of the Sun is about $10^{3}$ kg/m³. Estimate the diameter of the Sun. (The mass of the Sun is about $10^{30}$ kg.)';
+  const silent = said(`${SUN} Enter the diameter in meters, as a power of ten.`);
+  assert.equal(silent.length, 1);
+  assert.match(silent[0], /asks for an estimate.* — close "Enter the order of magnitude of the diameter in meters, as a power of ten\."/);
+  assert.deepEqual(said(`${SUN} Enter the order of magnitude of the diameter in meters, as a power of ten.`), []);
+  const END = 'Enter the number as a power of ten.';
+  for (const ask of ['Given that it subtends half a degree, estimate its distance.', 'Approximately how many generations have passed?', 'Roughly how many tiles cover it?', 'Calculate the approximate number of atoms in it.', 'What is the approximate number of atoms in it?', 'Use the table to estimate the number.']) {
+    assert.equal(said(`${ask} ${END}`).length, 1, ask);
+    assert.deepEqual(said(`${ask} Round each quantity to its order of magnitude first, then enter the number as a power of ten.`), [], ask);
+    assert.deepEqual(said(`${ask} Take the mass from the table of orders of magnitude, and enter the number as a power of ten.`), [], ask);
+  }
+  // Section 1.3's exact conversion, and an estimate that is a datum.
+  assert.deepEqual(said('The density of nuclear matter is about $10^{18}$ kg/m³. Given that 1 mL is equal in volume to 1 cm³, what is the density of nuclear matter in megagrams per microliter (that is, Mg/µL)? Enter the density in Mg/µL, as a power of ten.', '10^{6}'), []);
+  for (const datum of ['How long do they take? (Take $10^{9}$ operations, an estimate of the maximum number.)', 'There are roughly $10^{24}$ molecules in a mole. How many are in 100 moles?', 'Scientists estimate that a galaxy holds $10^{11}$ stars. How many do ten hold?']) assert.deepEqual(said(`${datum} ${END}`), [], datum);
+});
+
+test('order-of-magnitude: the pattern is the grader’s own, and is what turns "incorrect" into a request to round', () => {
+  const grader = readFileSync(new URL('../../assets/js/lib/math/check-answer.mjs', import.meta.url), 'utf8');
+  assert.equal(/^(?:export )?const ORDER_OF_MAGNITUDE_ASK = (.+?);?$/m.exec(grader)?.[1], String(ORDER_OF_MAGNITUDE_ASK));
+  const graded = (question) => checkAnswer(raw`1.3\times10^{9}`, '10^{9}', { form: 'sig-figs:1 last-digit:0', question });
+  assert.equal(graded('Enter the order of magnitude of the diameter in meters, as a power of ten.'), 'form');
+  assert.equal(graded('Enter the diameter in meters, as a power of ten.'), 'incorrect');
 });
 
 const DIMENSION = 'What is the dimension of $v$? Enter the dimension of $v$ as a product of powers of L, M, and T.';

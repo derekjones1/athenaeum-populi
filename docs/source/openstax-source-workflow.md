@@ -123,8 +123,9 @@ npm run source:check -- --bundle prealgebra-bundle
 `--source-dir` overrides a checkout location and therefore needs exactly one
 `--bundle`.
 
-`source:check` currently audits regular numbered sections only. It inventories
-their interactions but does not certify Knowledge Check prompts or answers.
+`source:check` audits the numbered sections, and of a Chapter Review page only
+whether its module changed. It inventories the sections' interactions but does
+not certify Knowledge Check prompts or answers.
 
 The CNXML parser knows both module shapes OpenStax uses: objectives in the
 metadata `<md:abstract>` (the math bundles, Biology 2e) or, when that element
@@ -196,12 +197,17 @@ not a publishing instruction.
   deliberate. Use `covers: []` with a `covers_note` saying so — there is no
   audit flag for it to adjudicate.
 
-  **Only mapped pages may be named** — a numbered section or an appendix
+  **Only mapped pages may be named** in `metadataDecisions` and
+  `upstreamDriftDecisions` — a numbered section or an appendix
   page. `openstax-source.test.mjs` asserts
-  every decision's `localPath` is in `source-map.json`, and Knowledge
-  Check pages are not mapped — a decisions entry naming one fails `npm test`
-  at `assert.ok(mapped)`. A cumulative-assessment change that would need a
-  decision needs a different home, or the item revalued in a mapped section.
+  the `localPath` of every decision in those two lists is in the map's
+  `sections` or `appendices`. A Knowledge Check page is not mapped, and a
+  Chapter Review page is in the map's `reviews` alone — an entry in those
+  lists naming either fails `npm test` at `assert.ok(mapped)`. The third
+  list, `sourceDefectDecisions`, records a source defect the page corrects,
+  with its `errataEntry`, and takes any page. A cumulative-assessment change
+  that would need a decision in one of the first two lists needs a different
+  home, or the item revalued in a mapped section.
 
 The OpenStax checkouts themselves remain under ignored `sources/`; the large
 source repositories are not copied into this Git repository.
@@ -213,7 +219,10 @@ the [existing-math audit](openstax-existing-math-audit.md) (the two math
 bundles), the [existing-biology audit](openstax-existing-biology-audit.md)
 (the biology bundle), and the [upstream-history audit](openstax-upstream-history-audit.md).
 After a reviewed lock or decision change — and after authoring adds mapped
-sections — regenerate them exactly with:
+sections — regenerate them exactly with the commands below. The two
+`source:check` reports cover only the bundles their commands name, and no
+other bundle has one, so a change in another book needs the third command
+alone:
 
 ```sh
 npm run source:check -- --bundle prealgebra-bundle --bundle college-algebra-bundle --output docs/source/openstax-existing-math-audit.md
@@ -279,10 +288,8 @@ which the audit reads as it reads the algebra books' `note.try`. Its three appen
 OpenStax University Physics Volume 1 was pinned on December 23, 2026 at
 `12ebc76dc68a2026b8f6a7b876234d438568836d` (the upstream head of that day,
 December 8, 2026) in the `university-physics-bundle`, and is `in-progress`:
-its cover, `content/physical-sciences/physics-1/_index.md`, lists the four
-finished chapters, twenty-two sections, under Chapters (Chapter 2 was the first
-finished, its Sections 2.1 and 2.2 authored by the pilot on December 23, 2026;
-Chapter 1 followed, then Chapters 3 and 4) and the other 13 under Planned contents, and
+its cover, `content/physical-sciences/physics-1/_index.md`, lists the
+finished chapters under Chapters and the others under Planned contents, and
 `verify-map` prints
 its partial count on the `physics-1` line. Its
 `authoredBaselineCommit` is `4e253dc3d18266eadcb17d7db2fa6bdebdf3d5c8`
@@ -351,7 +358,7 @@ list with its reason, so it is not re-investigated later.
 When section work is split across subagents, each worker is scoped to its own
 content file and cannot write here; the parent collects the defects from every
 worker's report and logs them. This does not replace recording the *local*
-handling here or in `data/openstax/reconciliation-decisions.json`.
+handling on the page or in `data/openstax/reconciliation-decisions.json`.
 
 ## Biology 2e
 
@@ -385,7 +392,7 @@ reports that lane as `n/a` rather than `0/0`. The audit's local-interaction
 scan recognizes `textin`, `selfcheck`, and `sortbins` alongside
 `multiplechoice`.
 
-## Vendoring media (every life-sciences book)
+## Vendoring media (every book with raster figures)
 
 Once a chapter's modules are ready to vendor, `npm run source:media` renders
 the raster figures a chapter references into `static/media/<book>/` as WebP at
@@ -455,7 +462,7 @@ actual OpenStax commit diff, independently verify changed mathematics and
 answers, update any affected local pages, run the complete project checks, and
 only then update the lock and map. Do not point production at upstream `main`.
 
-The maintainer-only map refresh is:
+The map refresh is:
 
 ```sh
 node tools/source/openstax-source.mjs build-map

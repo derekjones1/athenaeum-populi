@@ -85,7 +85,8 @@
     "docs/briefs/physics/render-reader.md": 1190,
     "docs/briefs/physics/run-facts-template.md": 1301,
     "docs/briefs/physics/run.md": 4139,
-    "docs/briefs/physics/solve.md": 1323
+    "docs/briefs/physics/solve.md": 1323,
+    "docs/briefs/physics/values.md": 736
   },
   "uncounted": {
     "docs/history/": "the dated narrative of each run; no agent reads it before working, and text cut from an operative document lands here",
@@ -225,7 +226,7 @@
       ]
     },
     "Physics section author": {
-      "note": "What every Physics section author reads before writing (docs/briefs/physics/author.md §1): the brief, the playbook less the sections another reader or another form owns, the page of what Physics takes from five sections of the Chemistry playbook, and the page of what that book inherits. The sections listed under \"except\" are opened on demand or are another reader's: `node tools/source/physics-reading.mjs` says which, and `node tools/source/physics-reading.mjs <chapter>` names the ones each page of a chapter opens. The run facts, the rows of Chemistry's \"Shape rows\" they list, and its \"Graph readings\" where a page has one are not counted here.",
+      "note": "What every Physics section author reads before writing (docs/briefs/physics/author.md §1): the brief, and the reading files of its page, which `node tools/source/physics-reading.mjs <chapter> --write` copies from the documents listed here — the playbook less the sections another reader or another form owns, the page of what Physics takes from five sections of the Chemistry playbook, and the page of what that book inherits. The sections listed under \"except\" are opened on demand or are another reader's: `node tools/source/physics-reading.mjs` says which. The page's own part of the run facts, the rows of Chemistry's \"Shape rows\" and the other sections its block lists, the shortcode contracts, and the specimen page are in the files and are not counted here.",
       "words": 39864,
       "reads": [
         {
@@ -239,10 +240,14 @@
             "Answers that are a drawing",
             "The Chapter Review page",
             "Knowledge Checks",
+            "Source gates",
             "The Chapter Review page’s gates",
+            "Appendices",
             "Tools",
             "Owed, and when",
-            "What the readiness scan found"
+            "What the readiness scan found",
+            "Decided from the open list",
+            "Open, for Derek"
           ]
         },
         {
@@ -254,7 +259,7 @@
       ]
     },
     "Physics section checker": {
-      "note": "docs/briefs/physics/checker.md, \"Then read\". The same sections of the playbook as the author, on demand by the same list.",
+      "note": "docs/briefs/physics/checker.md, \"Then read\": the reading files of its page. The same sections of the playbook as the author, and \"Source gates\" besides, which is the checker's and not the author's (tools/source/physics-reading.mjs, OTHER_READERS).",
       "words": 39908,
       "reads": [
         {
@@ -269,9 +274,12 @@
             "The Chapter Review page",
             "Knowledge Checks",
             "The Chapter Review page’s gates",
+            "Appendices",
             "Tools",
             "Owed, and when",
-            "What the readiness scan found"
+            "What the readiness scan found",
+            "Decided from the open list",
+            "Open, for Derek"
           ]
         },
         {

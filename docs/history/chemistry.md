@@ -20887,3 +20887,155 @@ blind and agreed with their keys.
 line 80, that reveal gave away the key "microstate": "This system may be
 described by a single microstate" now reads "This system may be arranged in
 only one way". The key, stem, and rubric are unchanged.
+
+## The corpus review (December 29, 2026)
+
+Done on the branch `corpus-review`, at Derek's request for a review of
+every playbook, lint, and authoring document before authoring goes on. The
+method, the measurements, the gates, and the whole list for Derek are in
+`docs/history/authoring-playbook.md`, "The corpus review (December 29,
+2026)". This entry is what changed here.
+
+Four fixers took `chemistry.md` in two halves, the briefs, and the Knowledge
+Check kit, each with a ledger of one row per finding, and three second
+readers read the old text against the new: 89 findings applied, 8 more from
+the second readers, and 17 questions left for Derek. Most were a pointer to
+a heading that had moved, a rule stated in a brief and not in the playbook
+or the other way about, and a tag that claimed more than its gate holds; 601
+words of provenance and superseded text came here (below). No page was
+touched and no key changed.
+
+The words, before and after: `chemistry.md` 47,095 to 47,790; `run.md`
+8,209 to 8,242; `author.md` 4,786 to 4,918; `checker.md`
+4,106 to 4,299; `claim-pass.md` 2,537 to 2,511; `fix-check.md`
+511 to 589; `pass-reader.md` 1,449 to 1,441; `render-reader.md`
+862 to 860; `solve.md` 1,541 to 1,613; `kc-run.md`
+4,089 to 4,212; `kc-prompts/author.md` 1,891 to 1,888;
+`kc-prompts/checker.md` 1,235 to 1,234; `kc-prompts/sweep.md`
+669 to 681; the Knowledge Check playbook 3,548 to 3,480.
+
+Three changes came from the Physics questions decided in scope: on a
+Knowledge Check the errata come first and the ledger second (`kc-run.md` §4
+and the playbook's Verify step 6); two sessions in one tree each verify and
+commit from a clean worktree (`run.md` §0, as `AGENTS.md` now says); and the
+third kind of `accept` member stands in `docs/re-review/README.md`, "Accept
+lists". Passages the Physics fixers cut from the Knowledge Check playbook
+are in `docs/history/physics.md`, in its entry of this date.
+
+The new lint on `{,}` set outside math is on for this book and finds
+nothing. The lint on a Greek letter in a self-check is Physics's alone: this
+book's rule is the letter itself in a `textin`, a `selfcheck`, and a
+`sortbins` label, and its 90 such letters follow it.
+
+**For Derek**: the core's entry, "For Derek", items 5, 6, and 14, and the
+fixers' questions marked Chemistry (24, of which the completion audit for
+Physics is applied).
+
+### Text moved from the operative documents
+
+<details>
+<summary>Every passage, verbatim, by the document it stood in (headings set lower)</summary>
+
+From `docs/subjects/chemistry.md`, "Numeric keys":
+
+17.3's table printed
+  +0.558 where Appendix L had been corrected to +0.595
+
+From `docs/subjects/chemistry.md`, "Numeric keys":
+
+17.6's
+  rusting display printed −0.44 V beside stems that use −0.447 V
+
+From `docs/subjects/chemistry.md`, "Formulas and equations":
+
+(it was told the line was no equation, and sent to the arrow)
+
+From `docs/subjects/chemistry.md`, "Formulas and equations":
+
+19.1's
+    FeCl₃ + NaOH item graded `3NaCl(aq)` incorrect with no message until
+    its closing said "each dissolved product as its separate ions", and
+    its Mn₂O₃ + HCl item keyed MnCl₃(s) under a closing that asked for a
+    complete ionic equation until the closing named the salt "written
+    whole, as a solid".
+
+From `docs/subjects/chemistry.md`, "Measured quantities" (superseded by "Numeric keys", "No stem is reworded for it"):
+
+, and say it when zeros hide it
+
+From `docs/subjects/chemistry.md`, "Shape rows", `graph-reading` (a specimen no page shows):
+
+(`$\text{about }17\text{–}18\ \text{mL}$`)
+
+#### C2 — text cut from the Chemistry briefs, verbatim
+
+For `docs/history/chemistry.md`.
+
+##### `docs/briefs/chemistry/author.md`, "3. What you produce" (C4-28)
+
+The label "chapter 2:" cut from:
+
+> neighbourhood (chapter 2: "dark-crusted" for a golden-brown pudding;
+
+##### `docs/briefs/chemistry/author.md`, "4. The exercises — what bites" (C4-5, superseded)
+
+> a Check Your Learning
+>   with more parts than that is split by a sentence of the source's own text
+>   or reported to the parent.
+
+##### `docs/briefs/chemistry/author.md`, "4. The exercises — what bites" (C4-25, a duplicate of `docs/subjects/chemistry.md`, "Numeric keys")
+
+> each molar mass it prints is the tool's sum, every number downstream
+>   follows, the result keeps the source's count of figures, and data the
+>   example GIVES never changes. Directly after the first calculation that
+>   changed, one paragraph — where a result moved: "*Source note:* the
+>   source works this section’s examples with atomic masses rounded to four
+>   figures. Here they are worked with the masses this book’s periodic table
+>   prints (Appendix A), so some results differ from the source’s in their
+>   last digits."; where only the printed molar masses moved: "*Source
+>   note:* the molar masses in this section’s examples are computed from
+>   this book’s periodic table (Appendix A), so they differ in their last
+>   digits from the ones the source prints; the examples’ results are the
+>   same." The footer says so in one clause.
+
+##### `docs/briefs/chemistry/checker.md`, "5. Leaks, hints, footer" (C4-28)
+
+The label "Chapter 2:" cut from:
+
+> (Chapter 2: a "Sample answer" that failed two
+>   of its three clauses because the rubric dropped "if it was not".)
+
+##### `docs/briefs/chemistry/claim-pass.md`, "What to read" (C4-28)
+
+> **Six kinds of claim chapter 2's reading found, each easy to pass over:**
+
+##### `docs/briefs/chemistry/claim-pass.md`, "Claims that hide in figures, summaries, and captions" (C4-21, a duplicate; its instance is kept only here)
+
+> - **A ΔH° beside a body equation is recomputed from Appendix G, and a
+>   pair of ionization constants in prose is read against Appendix H row by
+>   row** (18.9: ozone's 287 kJ; sulfurous acid's pair, copied from the
+>   rows beside it).
+
+##### `docs/briefs/chemistry/pass-reader.md`, opening (C4-32, superseded)
+
+"before more of it is written" cut from:
+
+> pages of a web textbook before more of it is written.
+
+#### C3 — text cut as provenance, verbatim
+
+##### docs/briefs/chemistry/kc-prompts/author.md, "Choosing a section's items" ("Test each example against "A usable example"")
+
+> block 1: 
+
+(from "(block 1: 2.3's iodine anion, 2.4's glucose)"; the two examples stay)
+
+##### docs/briefs/chemistry/kc-prompts/author.md, "The rules the runs keep tripping on" ("Grep the section page first, in this order:")
+
+> Block 1's six hard sweep findings were all here:
+
+##### docs/briefs/chemistry/kc-prompts/checker.md, "Method — a written item", 3
+
+> — block 1's checkers passed six of these and the sweep found them
+
+</details>

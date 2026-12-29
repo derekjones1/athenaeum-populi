@@ -4,8 +4,8 @@
 // high zoom so recreated geometry can be compared against the source PDF.
 //
 // Usage:
-//   npm run build && npm run serve:public &   (port 1315; set PORT or
-//                                               SHOT_BASE to override)
+//   npm run build
+//   npm run serve:public &   (port 1315; set PORT or SHOT_BASE to override)
 //   node tools/build/screenshot-page.mjs /math/precalculus/01-functions/01-....../ [outDir]
 //
 // serve:public rather than `npm run serve`: the Hugo dev server injects a

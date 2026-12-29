@@ -5,7 +5,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sourceGatesNotRun } from './verify-section.mjs';
+import { emitPackets } from './solve-check.mjs';
+import { sourceGatesNotRun, verifySection } from './verify-section.mjs';
 
 /**
  * The per-page verifier ran over all 595 files inside `npm test` without a
@@ -73,6 +74,23 @@ test('the replay check runs on the page: an item its own stem answers fails, wit
   // verify-all's run leaves it to `verify:replay`, which reads every page.
   writeFileSync(section, page(copied));
   assert.doesNotMatch(run(['--skip-lint', section]).stderr, /accepts its own printed/);
+});
+
+test('the facts panel counts the graded items solve:emit writes, body and Practice together, and the graphplots beside them', () => {
+  const fill = (n) => `{{< fillin question="Find $${n}+1$." answer="${n + 1}" hint="h" >}}`;
+  const items = [
+    fill(1), '{{< selfcheck question="Why?" hint="h" >}}\nSo.\n{{< /selfcheck >}}', '## Practice',
+    fill(2), fill(2), // one item twice is one packet
+    '{{< textin question="Name it." answer="mass" hint="h" >}}',
+    '{{< multiplechoice question="Which?" answer="a" hint="h" >}}\na\nb\n{{< /multiplechoice >}}',
+    '{{< sortbins question="Sort." hint="h" >}}\n{"bins":["A","B"],"items":[{"label":"x","bin":0},{"label":"y","bin":1},{"label":"z","bin":0},{"label":"w","bin":1}]}\n{{< /sortbins >}}',
+  ];
+  const facts = (body) => verifySection(page(body.join('\n\n')), section, { skipLint: true }).facts;
+  assert.match(facts(items), /, graded items 5 \(what solve:emit writes\), key terms /, 'two fill-ins, a text-in, a choice, a sort; no self-check');
+  const plotted = [...items, '{{< graphplot question="Plot." hint="h" ariaLabel="A grid." >}}\n{}\n{{< /graphplot >}}'];
+  assert.match(facts(plotted), /graded items 5 \(what solve:emit writes\), graphplots 1, /, 'a graphplot is graded and never emitted');
+  writeFileSync(section, page(plotted.join('\n\n')));
+  assert.equal([...emitPackets(section).values()].flat().length, 5, 'and it is what the tool itself emits');
 });
 
 test('a bad command line is a usage error, never a silent run', () => {

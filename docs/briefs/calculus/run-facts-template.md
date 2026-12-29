@@ -43,6 +43,15 @@ in this chapter's modules that `calculus.md` has no ruling for, each with
 the parent's ruling for this run, tried on the grader with
 `tools/verify/probe-answer.mjs` before the wave.>
 
+## Typing sentences
+
+<The sentences, word for word, and the class of items that carries them
+(`run.md` §1 step 3c); "none" where no key of the chapter needs one.>
+
+## Lessons of the first wave (they bind the second wave)
+
+<Delete for a chapter run in one wave (`run.md` §1 step 8).>
+
 ## Parent's rulings for this run
 
 <Numbered. A ruling made here that survives the run moves to

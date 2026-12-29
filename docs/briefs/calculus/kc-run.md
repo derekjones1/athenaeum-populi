@@ -68,27 +68,33 @@ this volume's section numbers, and the head counts its exception.
    $SP/pdf/ch<NN>` renders the chapter review as `r-NNN.png` and the
    answer key with the page after it as `ak-NNN.png`. (The section ranges
    it prints do not hold the review set.)
-3. **Rule every answer shape on the grader**, before any author starts:
-   a cases file of `[response, key, form, mode, accept, expected verdict]`
-   rows for every keyed answer of the pool that is not a plain number, run
+3. **Rule every answer shape on the grader**, before any author starts: a
+   cases file of
+   `[response, key, form, mode, accept, expected verdict, question]` rows (the
+   question for a list whose pin names its members: without it exchanged names
+   print `correct`) for every keyed answer of the pool that is not a plain
+   number, run
    `node tools/verify/probe-answer.mjs --page <the check's page> --runs 25 --file <cases.json>`
    (`--page` makes the probe grade by the book's rule, a variable under a
    radical any real; without it `|x|` for `x` beside a radical passes). One
    verdict a case over the runs is required (`math.md`, "The engine's
-   `isEqual()` guesses on hyperbolic functions"). For each key in a
-   variable include: a second ordinary writing; the stem retyped; a sign
-   error; **an answer wrong only for negative values**
-   (`\left|x\right|` for one `x`; in an equation key, for each variable
-   in turn); and **one that differs only past a
-   point** (`+\left|x-9\right|-(9-x)`, and for a `plus-constant` key the
-   same before `+C`). A wrong answer taken or a right one refused is a
-   grader change with its test, or a ruling, made here.
+   `isEqual()` guesses on hyperbolic functions"). For each key in a variable
+   include: a second ordinary writing; the stem retyped; a sign error; **an
+   answer wrong only for negative values** (`\left|x\right|` for one `x`; in
+   an equation key, for each variable in turn); and **one that differs only
+   past a point** (`+\left|x-9\right|-(9-x)`, and for a `plus-constant` key
+   the same before `+C`; with the kink at 1 or 2, not at 9, where the key
+   grows fast or is real only near zero, because past 9 such a key has
+   outgrown the tolerance and the case says nothing). A wrong answer taken or
+   a right one refused is a grader change with its test, or a ruling, made
+   here.
 4. **Run facts**, `$SP/$KC/run-facts.md`, the parent's: the pool table
    (chapter, module, preview line, printed numbers, keyed count, `r-` and
    `ak-` page files); the sections with module ids and page files; the
    first reading of the pool by section; each section with no keyed
    review exercise and what stands there; the probed forms, one line a
-   shape; what is not asked and why; suspected source defects for the
+   shape; how many parts are asked of each multipart exercise whose parts
+   are one skill; what is not asked and why; suspected source defects for the
    authors to settle. Standing rules are NOT repeated there.
 5. **Scratch layout**, one directory per chapter:
    `$SP/$KC/chNN/content/math/calculus-volume-<V>/knowledge-check-XX-YY.md`
@@ -101,9 +107,9 @@ this volume's section numbers, and the head counts its exception.
    Key"; where rule 3 put an end-of-section exercise on the page it adds
    "the one exception, in Section N.M, is described at the foot of the
    page".
-   Under the callout stands ONE typing line, ruling 308's pair in
-   italics ("*Typing an answer: type an exponent of more than one
-   character in parentheses. When the cursor is still inside …*"), where
+   Under the callout stands ONE typing line in italics, word for word as
+   `calculus.md`, ruling 328, prints it (the ruling also says where a
+   vector's line and a subscripted or Greek letter's line stand), where
    any fill-in of the page is keyed an expression with an exponent, a
    root, a fraction, or a subscript: a check has no hint to carry it.
 
@@ -137,17 +143,16 @@ Fill the prompt files (`kc-prompts/README.md` names the placeholders).
   characteristic equation, which field has a potential).
 - **Trial-assemble in the scratchpad**:
   `node tools/source/knowledge-check.mjs assemble <mirrored scratch page> --head … --foot … $SP/$KC/ch*/content/…/knowledge-check-XX-YY.md`,
-  then `verify-section`, `kc leaks` (filtered), and
-  `node tools/verify/verify-replay.mjs --file <page>`. A key the stem
-  prints by the mathematics is the parent's entry in `SOUND_COINCIDENCES`
-  with its reason.
+  then `verify-section`, which replays the page too, and `kc leaks`
+  (filtered). A key the stem prints by the mathematics is the parent's entry
+  in `SOUND_COINCIDENCES` with its reason.
 
 ## 3. Assemble and solve
 
 1. `assemble` to `content/math/calculus-volume-<V>/knowledge-check-XX-YY.md`,
    then `node tools/source/knowledge-check.mjs weights content/math/calculus-volume-<V> --write`
    (the later chapters' landings move with it).
-2. `verify-section` and `verify-replay --file` on the landed page;
+2. `verify-section`, which replays the page too, on the landed page;
    `grep -c 'hint=' <page>` is 0.
 3. `npm run solve:emit -- <page> --out $SP/$KC/solve/packets --pages-out $SP/$KC/solve/pages`;
    confirm the masked page prints no key (the footer is masked whole). ONE

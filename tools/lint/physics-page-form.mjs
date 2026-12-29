@@ -173,8 +173,14 @@ export function rereadSentenceHits(items) {
  */
 const GOVERNS = /(?:^|\s)(at (?:most|least)|at|in|on|by|from|into|onto|upon|between|among|against|towards?|within|without|during|per|as|its|their|his|her|every|whose|which)[\s.,;:]*$/i;
 const GOVERNED = /^[^\S\n]*(?!(?:as|at|in|on|by|for|from|to|with|and|or|but|so|if|because|since|while|when|where|until|unless|that|which|than|not|is|are|was|were|has|have|had|does|do|can|will|would|must|may)\b)[(\p{L}\p{N}+−]/iu;
-/** "which is less than that of the truck", "in which the net force is zero", "whose mass is 2 kg": the thing it speaks of is in the words before it. */
-const RELATIVE = /^(?:(?:at|in|on|of|by|for|from|to|with|through|during) )?(?:which|who|whom|whose)\b/i;
+/**
+ * "which is less than that of the truck", "in which the net force is zero",
+ * "whose mass is 2 kg": the thing it speaks of is in the words before it.
+ * Any preposition may stand first ("the axis about which it turns", "the
+ * path along which the force acts"): eleven were listed until December 28,
+ * 2026, and a clause that opened on another passed.
+ */
+const RELATIVE = /^(?:(?:about|above|across|after|against|along|among|around|at|before|behind|below|beneath|beside|between|beyond|by|during|for|from|in|inside|into|near|of|off|on|onto|outside|over|past|per|through|throughout|to|towards?|under|until|upon|via|with|within|without) )?(?:which|who|whom|whose)\b/i;
 
 /** Every place `clause` has in `model` as a run of words: the text before it and the text after it, as read. */
 function placesOf(clause, model) {

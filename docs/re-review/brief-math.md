@@ -1,13 +1,14 @@
 # Re-review brief — math
 
-The full-scope fixer brief for a page of the four OpenStax math books. The
-parent fills `SP` (its scratchpad), `<unit>`, and the page list, and before
-launch extracts each module's source images to `SP/media/<mid>/` (the
-checkout is sparse and fixers run no git): for every `media/` path the
-module's CNXML references, `git -C sources/openstax/<checkout> show
-<commit>:media/<file>`, driven by `xargs -P 8 -0` over a NUL-separated list
-with every path quoted (names carry spaces), output and errors to
-`SP/extract.log`; fixers launch only after the log shows every module done.
+The full-scope fixer brief for a page of a finished OpenStax math book. The
+parent's prompt gives you `SP` (its scratchpad), `<unit>`, and the page list
+with each page's module id; before launch the parent extracts each module's
+source images to `SP/media/<mid>/` (the checkout is sparse and fixers run no
+git): for every `media/` path the module's CNXML references, `git -C
+sources/openstax/<checkout> show <commit>:media/<file>`, driven by `xargs -P
+8 -0` over a NUL-separated list with every path quoted (names carry spaces),
+output and errors to `SP/extract.log`; fixers launch only after the log
+shows every module done.
 
 You are an Opus reviewer AND fixer: find every defect on your pages and fix
 it. The gates prove keys mechanically; nothing mechanical reads the figures
@@ -37,7 +38,11 @@ hints against the "method, never the value" rule. That is your job.
    rounding, notation, digit grouping, answer shape) is a hypothesis: check
    the worked example, sibling pages, and the CNXML before editing.
 6. Every reader-visible departure from the source is disclosed in the
-   page's footer `Changes:` clause, in the page's existing style.
+   page's footer `Changes:` clause, in the page's existing style. The
+   clause names an item by count, kind, and place, never by its answer
+   (`docs/authoring-playbook.md`, "Neither the note nor the footer prints a
+   key of the page"; lint: a text item's, a fill-in's, or a mathematical
+   multiple-choice key; one in words is yours to read).
 7. Prompts and reports are files: your task names `SP/prompt-<unit>.md`;
    you append `SP/reports/<unit>.md` as you go (a fixer killed by a session
    limit keeps what it appended and is resumed, never restarted).
@@ -46,14 +51,17 @@ hints against the "method, never the value" rule. That is your job.
 
 - `docs/subjects/math.md` "Writing patterns", "Fill-in answer shapes and
   re-expression (`answerForm`)" — its token table is the authority for what
-  each token refuses, and "Which form for which key" is the sweep's map —
+  each token refuses, and "Which form for which key" names the form for each key shape —
   "Notation the grader cannot take yet", and "Standing notes from the
   closures" with its "Rulings on item shapes".
+- A Calculus page: also `docs/subjects/calculus.md`, which wins over
+  `math.md` where they differ — the sections and rulings that
+  `docs/briefs/calculus/checker.md`, "Read first", lists.
 - `docs/authoring-playbook.md` §3 up to the `sortbins` block (hints, the
   categorical-answer rule) and "The section-final `## Practice` block"
   (math selects end-of-section exercises; every objective keeps its group).
 - Per page: the page, and its module's raw CNXML (module id:
-  `grep -n '<page path relative to content/>' data/openstax/source-map.json`;
+  `grep -A6 '<page path relative to content/>' data/openstax/source-map.json`;
   CNXML at `sources/openstax/<checkout>/modules/<mid>/index.cnxml`), and
   the module's images in `SP/media/<mid>/`. `python3
   tools/source/cnxml-preview.py <cnxml>` prints the module readably for

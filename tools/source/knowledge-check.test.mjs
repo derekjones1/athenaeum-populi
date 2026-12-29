@@ -9,6 +9,7 @@ import { keyNumeral } from '../verify/verify-source-keys.mjs';
 import { arithmeticValue, assemble, bookSections, chapterBlocks, checkSources, closingCase, exampleTitles, findLeaks, heldToPage, lastBound, optionBound, pageExample, plannedWeights, printedOrderings, restatedLeg, proseConfigurations, proseQuantumSets, provenanceResults, roundsTwice, sharedOptionSets, solutionPrints, unitsApart, withListedParts } from './knowledge-check.mjs';
 import { workedExampleUnits, workedExamples } from '../lib/keyed-units.mjs';
 import { loadElements } from '../lib/elements.mjs';
+import { VECTOR_TYPING_LINE } from '../lint/physics-review.mjs';
 
 // knowledge-check.mjs is the parent's kit for a Knowledge Check run
 // (docs/briefs/anatomy-physiology/kc-run.md). Earlier runs rebuilt these
@@ -87,6 +88,21 @@ test('assemble joins the head, the chapter blocks in order, and one footer last'
   assert.throws(() => assemble(HEAD, [scratch(2), scratch(1)], FOOT), /out of order/);
   assert.throws(() => assemble(HEAD, [scratch(1)], FOOT), /source_chapters "1-2" does not match/);
   assert.throws(() => assemble(HEAD, [scratch(1), scratch(2).replace('### 2.1', '### 3.1')], FOOT), /sits under Chapter 2/);
+});
+
+test('assemble keeps the first vector typing line and drops the later ones', () => {
+  const vector = (n) => scratch(n).replace('{{< textin', `${VECTOR_TYPING_LINE}\n\n{{< fillin question="V${n}?" answer="\\langle ${n},0\\rangle" >}}\n\n{{< textin`);
+  const without = (page) => page.replace(`${VECTOR_TYPING_LINE}\n\n`, '');
+  const both = assemble(HEAD, [vector(1), vector(2)], FOOT);
+  assert.equal(both.split(VECTOR_TYPING_LINE).length - 1, 1, 'once on the page');
+  assert.ok(both.indexOf(VECTOR_TYPING_LINE) < both.indexOf('question="V1?"'), 'in the first block');
+  assert.equal(both, assemble(HEAD, [vector(1), without(vector(2))], FOOT), 'the later line goes with its blank line, and nothing else moves');
+  // A first block with no vector item is unchanged, and the line stays in the block that has it.
+  const second = assemble(HEAD, [scratch(1), vector(2)], FOOT);
+  assert.equal(second.split(VECTOR_TYPING_LINE).length - 1, 1);
+  assert.ok(second.includes(chapterBlocks(scratch(1))) && second.includes(chapterBlocks(vector(2))), 'both blocks stand as written');
+  // A check with no such line is the blocks as they were joined before.
+  assert.equal(assemble(HEAD, [scratch(1), scratch(2)], FOOT), `${HEAD.trimEnd()}\n\n${chapterBlocks(scratch(1))}\n\n${chapterBlocks(scratch(2))}\n\n${FOOT.trim()}\n`);
 });
 
 test('notes match provenance by stem, keep the ledger\'s verdict and solve, and list gaps', () => {

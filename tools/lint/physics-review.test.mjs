@@ -61,6 +61,8 @@ test('review-key-equations: one table and a Source note, one formula to a cell',
   assert.match(swapRow('| Commutative law | $a$ and $b$ |')[0], /not one inline formula/);
   assert.match(swapRow('| Commutative law | $$a$$ |')[0], /not one inline formula/);
   assert.match(swapRow('|  | $a$ |')[0], /has no name/);
+  assert.match(swapRow('|  | $a$ |')[0], /stay one cell, never rows of their own: `\$\\begin\{cases\} … \\end\{cases\}\$` where it draws a brace, `\$\\begin\{aligned\}/, 'the message says the rule (physics.md, "The Chapter Review page"), not a split');
+  assert.deepEqual(swapRow('| Commutative law | $\\begin{cases} a = b \\\\ c = d \\end{cases}$ |'), [], 'a stacked cell set as one is sound');
   assert.match(swapRow(`${row}\n\nA sentence.`).join('\n'), /one table and nothing else/);
   assert.deepEqual(swapRow('| Commutative law | $a = b \\quad \\text{(constant } a\\text{)}$ |'), []);
   assert.deepEqual(run('review-key-equations', swap('\n## Additional problems', '\n*Source note:* the source prints the limit of the acceleration wrongly.\n\n## Additional problems')), []);

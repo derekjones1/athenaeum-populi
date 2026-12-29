@@ -26,6 +26,8 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 export const REVIEW_HEADINGS = Object.freeze(['Key equations', 'Additional problems', 'Challenge problems']);
 export const KEY_EQUATIONS_HEADER = '| Name | Equation |';
 export const VECTOR_TYPING_LINE = '*To enter a vector, type it with the unit vectors, as in 3i-4j, or list its components between < and >, as in <3,-4>. No hats are needed.*';
+/** Any writing of that line, a wrong one too: the lint below and `assemble` (tools/source/knowledge-check.mjs) find it with this one pattern. */
+export const VECTOR_TYPING_LINE_PATTERN = /^\*To enter a vector\b[^\n]*$/gm;
 const SET_NAMES = Object.freeze({ 'review-additional-problems': 'Additional', 'review-challenge': 'Challenge' });
 /** The landing's bullet for a chapter with the given sets of keyed problems: Chapter 8 of Volume 1 has no Challenge Problems. */
 export const landingBullet = (sets) => `- **Chapter Review** — the chapter’s key equations and its ${CHAPTER_LEVEL_CLASSES.filter((name) => sets.includes(name)).map((name) => SET_NAMES[name]).join(' and ')} Problems.`;
@@ -168,7 +170,7 @@ export function reviewKeyEquations(text, items, filename = '') {
     } else if (cells.length !== 2) {
       hits.push({ index, message: `the Key equations row ${JSON.stringify(short(line, 50))} has ${cells.length} cells, not 2 — a bar inside math ends a table cell: write \`\\vert\`` });
     } else {
-      if (!cells[0]) hits.push({ index, message: `the Key equations row ${JSON.stringify(short(line, 50))} has no name — an equation of a stacked cell repeats the name` });
+      if (!cells[0]) hits.push({ index, message: `the Key equations row ${JSON.stringify(short(line, 50))} has no name — one source row is one page row, and equations the source stacks in one cell stay one cell, never rows of their own: \`$\\begin{cases} … \\end{cases}$\` where it draws a brace, \`$\\begin{aligned} … \\end{aligned}$\` where it does not` });
       if (!/^\$(?!\$)(?:[^$\\]|\\[\s\S])+\$$/.test(cells[1])) hits.push({ index, message: `the Key equations row ${JSON.stringify(short(cells[0], 50))}: its equation cell is not one inline formula, \`$…$\` — here ${JSON.stringify(short(cells[1], 50))}` });
     }
     index += line.length + 1;
@@ -231,7 +233,7 @@ export function vectorTypingLine(text, items, filename = '') {
   if (!pageOf(text, filename) && !(subjectOf(filename) === 'physics' && (sectionOfPage(filename) !== null || isKnowledgeCheckPage(filename)))) return [];
   const src = String(text);
   const first = items.find((item) => item.kind === 'fillin' && /\\langle\b/.test(String(item.params?.answer ?? '')));
-  const lines = [...src.matchAll(/^\*To enter a vector\b[^\n]*$/gm)];
+  const lines = [...src.matchAll(VECTOR_TYPING_LINE_PATTERN)];
   if (!first) return lines.map((line) => ({ index: line.index, message: 'the line on how a vector is typed stands on a page with no vector item' }));
   const above = src.slice(0, first.index).trimEnd();
   const hits = lines.filter((line) => line[0].trim() !== VECTOR_TYPING_LINE)

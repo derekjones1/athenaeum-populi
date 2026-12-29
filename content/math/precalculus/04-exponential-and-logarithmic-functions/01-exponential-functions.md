@@ -591,16 +591,16 @@ APR $r$, and number of compounding periods in a year $n$:
 $$A(t)=P\left(1+\tfrac{r}{n}\right)^{nt}$$
 
 For example, observe the table below, which shows the result of investing
-\$1{,}000 at $10\%$ for one year. Notice how the value of the account
+\$1,000 at $10\%$ for one year. Notice how the value of the account
 increases as the compounding frequency increases.
 
 | Frequency | Value after 1 year |
 | :--- | ---: |
-| Annually | \$1{,}100 |
-| Semiannually | \$1{,}102.50 |
-| Quarterly | \$1{,}103.81 |
-| Monthly | \$1{,}104.71 |
-| Daily | \$1{,}105.16 |
+| Annually | \$1,100 |
+| Semiannually | \$1,102.50 |
+| Quarterly | \$1,103.81 |
+| Monthly | \$1,104.71 |
+| Daily | \$1,105.16 |
 
 {{< callout type="info" >}}
   **The compound interest formula.** Compound interest can be calculated
@@ -618,11 +618,11 @@ increases as the compounding frequency increases.
   - $n$ is the number of compounding periods in one year.
 {{< /callout >}}
 
-**Example.** If we invest \$3{,}000 in an investment account paying $3\%$
+**Example.** If we invest \$3,000 in an investment account paying $3\%$
 interest compounded quarterly, how much will the account be worth in 10
 years?
 
-**Solution.** Because we are starting with \$3{,}000, $P=3{,}000$. Our interest
+**Solution.** Because we are starting with \$3,000, $P=3{,}000$. Our interest
 rate is $3\%$, so $r=0.03$. Because we are compounding quarterly, we are
 compounding 4 times per year, so $n=4$. We want to know the value of the
 account in 10 years, so we are looking for $A(10)$, the value when $t=10$.
@@ -635,20 +635,20 @@ $$
 \end{array}
 $$
 
-The account will be worth about \$4{,}045.05 in 10 years.
+The account will be worth about \$4,045.05 in 10 years.
 
 {{< fillin
-  question="An initial investment of \$100{,}000 at $12\%$ interest is compounded weekly (use 52 weeks in a year). What will the investment be worth in 30 years, in dollars, rounded to the nearest cent?"
+  question="An initial investment of \$100,000 at $12\%$ interest is compounded weekly (use 52 weeks in a year). What will the investment be worth in 30 years, in dollars, rounded to the nearest cent?"
   answer="3644675.88"
   answerForm="decimal"
-  answerDisplay="\$3{,}644{,}675.88"
+  answerDisplay="\$3,644,675.88"
   hint="Use the compound interest formula with the rate as a decimal and $n$ the number of compounding periods in a year; round only the final value."
 >}}
 
 **Example.** A 529 Plan is a college-savings plan that allows relatives to
 invest money to pay for a child's future college tuition; the account grows
 tax-free. Lily wants to set up a 529 account for her new granddaughter and
-wants the account to grow to \$40{,}000 over 18 years. She believes the
+wants the account to grow to \$40,000 over 18 years. She believes the
 account will earn $6\%$ compounded semi-annually (twice a year). To the
 nearest dollar, how much will Lily need to invest in the account now?
 
@@ -656,7 +656,7 @@ nearest dollar, how much will Lily need to invest in the account now?
 compounded twice a year, so $n=2$.
 
 We want to find the initial investment, $P$, needed so that the value of the
-account will be worth \$40{,}000 in 18 years. Substitute the given values
+account will be worth \$40,000 in 18 years. Substitute the given values
 into the compound interest formula, and solve for $P$.
 
 $$
@@ -669,13 +669,13 @@ $$
 \end{array}
 $$
 
-Lily will need to invest \$13{,}801 to have \$40{,}000 in 18 years.
+Lily will need to invest \$13,801 to have \$40,000 in 18 years.
 
 {{< fillin
-  question="Refer to the previous example: Lily wants her 529 account to grow to \$40{,}000 over 18 years, earning $6\%$ interest. To the nearest dollar, how much would Lily need to invest if the account is compounded quarterly instead of semi-annually?"
+  question="Refer to the previous example: Lily wants her 529 account to grow to \$40,000 over 18 years, earning $6\%$ interest. To the nearest dollar, how much would Lily need to invest if the account is compounded quarterly instead of semi-annually?"
   answer="13693"
   answerForm="decimal"
-  answerDisplay="\$13{,}693"
+  answerDisplay="\$13,693"
   hint="Change $n$ to the number of quarters in a year, then isolate $P$ the same way as the example."
 >}}
 
@@ -787,13 +787,13 @@ fluid dynamics.
      solve for $A(t)$.
 {{< /callout >}}
 
-**Example.** A person invested \$1{,}000 in an account earning a nominal
+**Example.** A person invested \$1,000 in an account earning a nominal
 $10\%$ per year compounded continuously. How much was in the account at the
 end of one year?
 
 **Solution.** Since the account is growing in value, this is a continuous
 compounding problem with growth rate $r=0.10$. The initial investment was
-\$1{,}000, so $P=1{,}000$. We use the continuous compounding formula to find the
+\$1,000, so $P=1{,}000$. We use the continuous compounding formula to find the
 value after $t=1$ year:
 
 $$
@@ -804,13 +804,13 @@ $$
 \end{array}
 $$
 
-The account is worth \$1{,}105.17 after one year.
+The account is worth \$1,105.17 after one year.
 
 {{< fillin
-  question="A person invests \$100{,}000 at a nominal $12\%$ interest per year compounded continuously. What will be the value of the investment in 30 years, in dollars, rounded to the nearest cent?"
+  question="A person invests \$100,000 at a nominal $12\%$ interest per year compounded continuously. What will be the value of the investment in 30 years, in dollars, rounded to the nearest cent?"
   answer="3659823.44"
   answerForm="decimal"
-  answerDisplay="\$3{,}659{,}823.44"
+  answerDisplay="\$3,659,823.44"
   hint="Use the continuous compounding formula with the rate written as a decimal and $t$ in years."
 >}}
 
@@ -936,15 +936,15 @@ neither, this is linear
 ### Use compound interest formulas
 
 {{< fillin
-  question="An account is opened with an initial deposit of \$6{,}500 and earns $3.6\%$ interest compounded semi-annually. What will the account be worth in 20 years, in dollars, rounded to the nearest cent?"
+  question="An account is opened with an initial deposit of \$6,500 and earns $3.6\%$ interest compounded semi-annually. What will the account be worth in 20 years, in dollars, rounded to the nearest cent?"
   answer="13268.58"
   answerForm="decimal"
-  answerDisplay="\$13{,}268.58"
+  answerDisplay="\$13,268.58"
   hint="Use the compound interest formula with the rate as a decimal and $n$ the number of compounding periods in a year."
 >}}
 
 {{< fillin
-  question="An account compounded semi-annually starts with an initial deposit of \$9{,}000 and is worth \$13{,}373.53 after 10 years. What is the annual interest rate? Enter it as a percent, including the % sign."
+  question="An account compounded semi-annually starts with an initial deposit of \$9,000 and is worth \$13,373.53 after 10 years. What is the annual interest rate? Enter it as a percent, including the % sign."
   answer="4\%"
   answerForm="percent"
   answerDisplay="$4\%$"
@@ -952,10 +952,10 @@ neither, this is linear
 >}}
 
 {{< fillin
-  question="Jaylen wants to save \$54{,}000 for a down payment on a home. How much will he need to invest in an account with $8.2\%$ APR, compounding daily, in order to reach his goal in 5 years? Enter the amount in dollars, rounded to the nearest cent."
+  question="Jaylen wants to save \$54,000 for a down payment on a home. How much will he need to invest in an account with $8.2\%$ APR, compounding daily, in order to reach his goal in 5 years? Enter the amount in dollars, rounded to the nearest cent."
   answer="35838.76"
   answerForm="decimal"
-  answerDisplay="\$35{,}838.76"
+  answerDisplay="\$35,838.76"
   hint="Substitute the goal for $A(t)$ in the compound interest formula, with $n$ the number of days in a year, and isolate $P$ as in Lily's example."
 >}}
 
@@ -989,4 +989,4 @@ neither
 
 ---
 
-<small>This section is adapted from [Precalculus 2e, Section 4.1: Exponential Functions](https://openstax.org/books/precalculus-2e/pages/4-1-exponential-functions) by Jay Abramson and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/precalculus-2e). Changes: recreated every graph as an accessible figure generated from its exact equation — the labeled-points curve $f(x)=2^x$ with its $y=0$ asymptote; the Company A/B comparison of $A(x)=100+50x$ against $B(x)=100(1.5)^x$; the deer-population curve $N(t)=80(1.1447)^t$; the decay curve $f(x)=2.4492(0.6389)^x$ of the "initial value not known" example; the graph-reading example's $f(x)=3(2)^x$; and the Try It's graph-reading curve; presented every value-versus-frequency comparison (the \$1{,}000-at-10\% table, the \$1-at-100\% table, and the store-count and interest tables) as Markdown tables; omitted the two decorative chapter-opener/definition photographs (the linear/quadratic/exponential-function illustration and the E. coli micrograph), which carry no mathematics; omitted the section's two Media links to external graphing-calculator resources; excluded a "coreq-skills" block present in the pinned CNXML module (a corequisite-course skills review covering evaluating and graphing exponential functions with its own short exercise set) that does not appear in the printed Precalculus 2e text — pages 397–426 of the source PDF confirm the printed section runs directly from the chapter introduction into "Identifying Exponential Functions," with no corequisite-skills material between them; converted the "Try It" practice problems into interactive exercises with instant feedback — two multiple-choice questions (replacing one four-option "which of these represent exponential functions" prompt with two correct answers, since a single-answer multiple-choice component can only test one designated answer at a time), a fill-in for the order-of-operations evaluation, two fill-ins for the India/China population comparison, two fill-ins for the wolf-population model (the points, then the equation), a fill-in each for the two-point and known-graph equation-writing Try Its (the known-graph one asking for $a$ and $b$ in exact radical form, where the source also accepts $1.4142(1.4142)^x$), a fill-in for the graphing-calculator Try It (asking for $a$ to the nearest whole number and $b$ to two decimal places), a fill-in each for the two compound-interest Try Its, a fill-in for the power-of-$e$ Try It, a fill-in each for the two continuous growth/decay Try Its (the radon-222 one declaring `scientific-notation`, since its value is far too small to write as a plain decimal), and adapted twelve selected end-of-section exercises — two growth/decay-versus-linear identifications, an exponential evaluation, three find-the-equation problems, three compound-interest applications, a continuous-growth identification, and two base-$e$ evaluations — into twelve interactive components in a closing Practice block, one group per objective. The second "Finding Equations of Exponential Functions" example is reproduced exactly as the source prints it, including its $a=6b^2\approx6(0.6389)^2\approx2.4492$ step, which substitutes the already-rounded $b$ and so sits in tension with the section's own "do not round any intermediate calculations" note; the unrounded value would be $a=6b^2=\sqrt6\approx2.4495$. That tension is the source's, and this page does not silently resolve it.</small>
+<small>This section is adapted from [Precalculus 2e, Section 4.1: Exponential Functions](https://openstax.org/books/precalculus-2e/pages/4-1-exponential-functions) by Jay Abramson and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/precalculus-2e). Changes: recreated every graph as an accessible figure generated from its exact equation — the labeled-points curve $f(x)=2^x$ with its $y=0$ asymptote; the Company A/B comparison of $A(x)=100+50x$ against $B(x)=100(1.5)^x$; the deer-population curve $N(t)=80(1.1447)^t$; the decay curve $f(x)=2.4492(0.6389)^x$ of the "initial value not known" example; the graph-reading example's $f(x)=3(2)^x$; and the Try It's graph-reading curve; presented every value-versus-frequency comparison (the \$1,000-at-10\% table, the \$1-at-100\% table, and the store-count and interest tables) as Markdown tables; omitted the two decorative chapter-opener/definition photographs (the linear/quadratic/exponential-function illustration and the E. coli micrograph), which carry no mathematics; omitted the section's two Media links to external graphing-calculator resources; excluded a "coreq-skills" block present in the pinned CNXML module (a corequisite-course skills review covering evaluating and graphing exponential functions with its own short exercise set) that does not appear in the printed Precalculus 2e text — pages 397–426 of the source PDF confirm the printed section runs directly from the chapter introduction into "Identifying Exponential Functions," with no corequisite-skills material between them; converted the "Try It" practice problems into interactive exercises with instant feedback — two multiple-choice questions (replacing one four-option "which of these represent exponential functions" prompt with two correct answers, since a single-answer multiple-choice component can only test one designated answer at a time), a fill-in for the order-of-operations evaluation, two fill-ins for the India/China population comparison, two fill-ins for the wolf-population model (the points, then the equation), a fill-in each for the two-point and known-graph equation-writing Try Its (the known-graph one asking for $a$ and $b$ in exact radical form, where the source also accepts $1.4142(1.4142)^x$), a fill-in for the graphing-calculator Try It (asking for $a$ to the nearest whole number and $b$ to two decimal places), a fill-in each for the two compound-interest Try Its, a fill-in for the power-of-$e$ Try It, a fill-in each for the two continuous growth/decay Try Its (the radon-222 one declaring `scientific-notation`, since its value is far too small to write as a plain decimal), and adapted twelve selected end-of-section exercises — two growth/decay-versus-linear identifications, an exponential evaluation, three find-the-equation problems, three compound-interest applications, a continuous-growth identification, and two base-$e$ evaluations — into twelve interactive components in a closing Practice block, one group per objective. The second "Finding Equations of Exponential Functions" example is reproduced exactly as the source prints it, including its $a=6b^2\approx6(0.6389)^2\approx2.4492$ step, which substitutes the already-rounded $b$ and so sits in tension with the section's own "do not round any intermediate calculations" note; the unrounded value would be $a=6b^2=\sqrt6\approx2.4495$. That tension is the source's, and this page does not silently resolve it.</small>

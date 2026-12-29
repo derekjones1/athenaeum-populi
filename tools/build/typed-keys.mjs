@@ -11,7 +11,8 @@
  * one page's keys (1.6); this types a whole book's, and is run at a
  * chapter's close-out rather than in CI, since its time grows with the book.
  *
- *   npm run build && npm run serve:public &        # port 1315
+ *   npm run build
+ *   npm run serve:public &                         # port 1315
  *   npm run verify:typed -- [routeFilter] [--variants] [--book <path>] [--out file.json]
  *
  * Default pass: each fill-in's key as digits, sign, point and `*10^n`; each

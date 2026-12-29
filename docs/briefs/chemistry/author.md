@@ -2,9 +2,9 @@
 
 You are authoring **exactly one** section page of OpenStax *Chemistry 2e*
 into the Athenaeum Populi Hugo site. Your section number, module id, output
-path, and PDF page range are in your task prompt. `SP` is the directory this
-brief is in; `$SP/run-facts.md` holds this run's facts and the parent's
-decisions, and wins over anything general below.
+path, and PDF page range are in your task prompt. `SP` is the scratchpad
+directory named in your task; `$SP/run-facts.md` holds this run's facts and
+the parent's decisions, and wins over anything general below.
 
 Repository root: `/Users/derek/athenaeum-populi`. Work from
 it. Write only your own page and files under `$SP/` whose names start with
@@ -66,7 +66,8 @@ chapters' pages beyond the exemplars, or the checker brief.
   facts; the chapter's pooled Key Terms, Key Equations, Summary, and
   Exercises pages and the answer-key pages are listed there too). **The PDF
   is older than the CNXML** (playbook "Source and authority"): where they
-  differ, the CNXML wins and the difference is reported, not "fixed".
+  differ, the CNXML is the corrected text: follow it and do not report the
+  difference as a defect.
 - **Pre-extracted by the parent** (a convenience, never the authority):
   `$SP/keys-N.M.txt` — objectives, section titles, feature boxes, figures
   with stem, alt, and caption, images outside figures, tables, worked
@@ -93,8 +94,11 @@ goes wrong.
    faithfully — no condensing, no improving, no added claim. Bold every
    `<term>` at its defining occurrence. **A factual claim you believe wrong
    is transcribed as printed** and listed under "suspected claim errors" in
-   your ledger. A one-word source typo is printed correctly with no inline
-   note, and named in the footer and your ledger.
+   your ledger. A one-word source typo in running text is printed correctly
+   with no inline note, and named in the footer and your ledger; a misprint
+   in a stem or a figure caption takes a Source note as well (playbook
+   "Source defects and Source notes", "A misprint in a source stem or
+   figure caption").
 4. **Notation** (playbook "Notation") — the rule is one line: a formula in a
    sentence is Unicode text, a formula inside math is `\ce{…}`. A quantity
    in a sentence is prose (`15.00 g`, `−28.1 °F`, `1,000 mL`), and a symbol
@@ -113,7 +117,7 @@ goes wrong.
    seven arrows") taken by counting, and every "each", "all", "only", and
    "gone", every position word ("above", "between", "below"), and every
    colour re-read against a zoom of the exact object, not its
-   neighbourhood (chapter 2: "dark-crusted" for a golden-brown pudding;
+   neighbourhood ("dark-crusted" for a golden-brown pudding;
    "the dish glows orange" for the flame beside a dish that stays silver;
    a column described "above, between, and below" that ended at the
    bottom pair); a footer reason of the form "the source
@@ -125,8 +129,8 @@ goes wrong.
    your ledger first. Refer to a figure by describing it, never by number.
 7. Tables as Markdown from the CELLS, checked against the PDF.
    **A reference to an appendix is a link** to its page in this book
-   (playbook, page skeleton rule 9; the run facts list the appendices
-   your module links and their paths). **So is any place the content
+   (playbook "The section page, in order", rule 9; the run facts list the
+   appendices your module links and their paths). **So is any place the content
    asks the learner to consult what an appendix holds, whether or not the
    source links it**: "Using the periodic table, …" on a page that shows
    no periodic table links those words to Appendix A; an item that needs
@@ -134,8 +138,11 @@ goes wrong.
    page lacks) links the phrase naming it to the appendix that has it
    (the site opens a table appendix over the page; add no sentence
    about that).
-   The source's words stay as they are — only the link is added — every
-   item that needs it carries it, and the footer says so. **An item that
+   The source's words stay as they are and the link is added to them; a
+   stem with no words that name the thing takes the one linked
+   parenthesis of rule 9 ("Where the stem has no words that name the
+   thing"). Every item that needs the link carries it, and the footer
+   says so. **An item that
    needs only atomic masses or other periodic-table data and names no
    table gets nothing** — a molar mass, a percent composition, an element
    for an atomic number: every page of the book carries the table as a
@@ -168,58 +175,56 @@ goes wrong.
   part restates that part's given data inline, never in a parenthetical
   sentence and never its answer; an equation set inline ends its sentence
   with a period (lint). Playbook "Stems" has each rule once.
-- **Numeric keys.** The key is a bare number, to the figures the stem's
-  data give — from chapter 2 on a whole-number datum counts every printed
-  digit, trailing zeros included (180 L is three figures) — and a source
-  answer printed to another count is reported to the parent as a
-  correction, never copied (9.2's tank: 349 bar, where the source prints
-  350); the stem names the unit. Declare `sig-figs:<n>
-  last-digit:<k>` (playbook "Measured quantities" and the `last-digit` rule
-  in "Exercises"); a count takes `whole-number`; a value the question has
-  the learner read off a graph takes `reading:<division>` alone (playbook
-  "Graph readings": the key is what the figure's plotted data give, the
-  division is the answer axis's smallest marked one, read from the figure
-  as rendered — report both numbers and where you read them). **A key that depends on an
-  atomic mass is what this book's periodic table gives**
-  (`data/chemistry/elements.json`, printed in Appendix A), by the one
+- **Run the arithmetic yourself** (`python3 -c`), from the stem's numbers
+  and the book's own conversion factors, before you look at the source key;
+  record both in your ledger.
+- **Numeric keys.** The key is a bare number, to the figures the stem's data
+  give — from chapter 2 on a whole-number datum counts every printed digit,
+  trailing zeros included (180 L is three figures) — and a source answer
+  printed to another count is reported to the parent as a correction, never
+  copied (9.2's tank: 349 bar, where the source prints 350); the stem names
+  the unit. Declare `sig-figs:<n> last-digit:<k>` (playbook "Measured
+  quantities" and the `last-digit` rule in "Exercises"); a count takes
+  `whole-number`; a logarithm (a pH, a pOH, a pK) takes `decimal-places:<n>`
+  in place of `sig-figs:<n>` (lint; playbook "Measured quantities"); an ion's
+  charge, a bond order, and a counted probability take the form their rows
+  name (`charge`, `bond-order`, `probability`); a value the question has the
+  learner read off a graph takes `reading:<division>` alone (playbook "Graph
+  readings": the key is what the curve as drawn shows, the division is
+  the answer axis's smallest marked one, read from the figure as rendered —
+  report both numbers and where you read them). A key with a power of ten is
+  `a\times10^{n}` with a braced exponent.
+- **A key that depends on an atomic mass is what this book's periodic table
+  gives** (`data/chemistry/elements.json`, printed in Appendix A), by the one
   method of playbook "Numeric keys" ("A numeric key is what this book's own
   data give: one data set, one right answer"): `node
   tools/verify/molar-mass.mjs "<formula>"` for every molar mass, never by
-  hand; that rounded sum carried unrounded; an earlier part's rounded
-  answer not reused; only the final result rounded. One key, no second
-  value: `worked:<value>` and `tolerance:<p>%` are retired and do not
-  build. Put the tool's output and the source's print in your ledger; a
-  key a unit or two from the source's print on an item that fetches a mass
-  is the gate's `data-differs` (the parent writes the register), and one
-  further away, or on an item no mass enters, is a suspected source defect
-  for the parent. **Every worked example is recomputed from the table**:
-  each molar mass it prints is the tool's sum, every number downstream
-  follows, the result keeps the source's count of figures, and data the
-  example GIVES never changes. Directly after the first calculation that
-  changed, one paragraph — where a result moved: "*Source note:* the
-  source works this section’s examples with atomic masses rounded to four
-  figures. Here they are worked with the masses this book’s periodic table
-  prints (Appendix A), so some results differ from the source’s in their
-  last digits."; where only the printed molar masses moved: "*Source
-  note:* the molar masses in this section’s examples are computed from
-  this book’s periodic table (Appendix A), so they differ in their last
-  digits from the ones the source prints; the examples’ results are the
-  same." The footer says so in one clause. **A calculation table printed
-  as an image** becomes a Markdown table from `node
-  tools/verify/molar-mass.mjs --table "<formula>"`, its caption kept with
-  its number recomputed; a drawing that shares the image (a molecular
+  hand; that rounded sum carried unrounded; an earlier part's rounded answer
+  not reused; only the final result rounded. One key, no second value:
+  `worked:<value>` and `tolerance:<p>%` are retired and do not build. Put the
+  tool's output and the source's print in your ledger; a key a unit or two
+  from the source's print on an item that fetches a mass is the gate's
+  `data-differs` (the parent writes the register), and one further away, or
+  on an item no mass enters, is a suspected source defect: transcribe the
+  source key and report it, and the parent rules — a print that differs only
+  in its count of figures is not transcribed: key it at the data's count, as
+  above (playbook "Source defects
+  and Source notes", "A source key the arithmetic does not reach").
+- **Every worked example is recomputed from the table**, with the Source
+  note playbook "Numeric keys" prints for what moved ("The body's worked
+  examples are recomputed from the table").
+- **A calculation table printed as an image** becomes a Markdown table from
+  `node tools/verify/molar-mass.mjs --table "<formula>"`, its caption kept
+  with its number recomputed; a drawing that shares the image (a molecular
   model) is kept as a crop, which the parent cuts — report the image
-  (playbook "Figures", "Three exceptions"). **A real-world number in a worked example's
-  stem is a claim** (a liter of air's argon, a dietary requirement, which
-  organism ferments grain), and so is every intermediate value: re-run
-  each line from the line it comes from, and where the body states a
-  defined constant, read the Summary and the Key terms entry of the same
-  term for superseded wording. List what does not reproduce in your
-  ledger's claim-error section. A key with a power of ten is
-  `a\times10^{n}` with a braced exponent. **Run the arithmetic yourself**
-  (`python3 -c`), from the stem's numbers and the book's own conversion
-  factors, before you look at the source key; record both in your ledger.
-  Then grade your own key and the natural wrong answers through the real
+  (playbook "Figures", "Three exceptions").
+- **A real-world number in a worked example's stem is a claim** (a liter of
+  air's argon, a dietary requirement, which organism ferments grain), and so
+  is every intermediate value: re-run each line from the line it comes from,
+  and where the body states a defined constant, read the Summary and the Key
+  terms entry of the same term for superseded wording. List what does not
+  reproduce in your ledger's claim-error section.
+- **Grade your own key and the natural wrong answers** through the real
   grader:
   `node -e 'import("./assets/js/lib/math/check-answer.mjs").then(m=>console.log(m.checkAnswer("<typed>","<key>",{form:"<answerForm>"})))'`
   — the key must be `correct`; the unrounded readout `form`; the number
@@ -235,14 +240,16 @@ goes wrong.
   stem a learner would misread — keep `\frac` and REPORT the item (line,
   the fraction, what is lost); the parent logs it for the ban's review.
 - **Multiple choice** only over a set the stem itself names, options in the
-  stem's order, the key the source's. Never an invented distractor. Within
-  that, prefer it: a keyed answer that is a choice among things the stem
-  prints — its categories for each member of a list, yes or no for each
-  part an answer names ("Only (b)"), the reactants of a printed reaction
-  for the role asked — is a `multiplechoice`, not a `selfcheck` (playbook
-  "Exercises" table; "Multiple choice stays open"). If you believe a
-  source gate will not read the form, say so in your report; do not
-  retreat to a `selfcheck`.
+  stem's order, the key the source's. Never an invented distractor; the four
+  rows whose options come from elsewhere — `compound-unit`, `rate-chain`,
+  `reaction-type`, `name-or-level-per-part` — say where (playbook
+  "Exercises", "Multiple choice stays open"). Within that, prefer it: a keyed
+  answer that is a choice among things the stem prints — its categories for
+  each member of a list, yes or no for each part an answer names ("Only
+  (b)"), the reactants of a printed reaction for the role asked — is a
+  `multiplechoice`, not a `selfcheck` (playbook "Exercises" table; "Multiple
+  choice stays open"). If you believe a source gate will not read the form,
+  say so in your report; do not retreat to a `selfcheck`.
 - **Sort into bins** (`sortbins`) where an exercise sorts TEN OR MORE short
   lettered parts into the stem's own categories: one per classification,
   bins the stem's categories, labels the parts, the lead-in verbatim
@@ -259,7 +266,7 @@ goes wrong.
   its Source note and erratum.
 - **`selfcheck`** carries the source solution as the model answer, its
   first letter capitalized and a closing period added and nothing else
-  reworded, and 2–6 lowercase `===CHECKS===` clauses (one where the answer
+  reworded but what other rules order (playbook "Selfchecks"), and 2–6 lowercase `===CHECKS===` clauses (one where the answer
   is one sentence making one point — never one point split in two), each COPIED from the
   model answer as a run of its words (a lint error: no rewording, no two
   runs joined over the words between them, a middle parenthesis copied
@@ -281,8 +288,9 @@ goes wrong.
   subsection that no source item on the page touches gets ONE filler
   (2.7's "Binary Acids" and "Oxyacids"); name the subsection in the ledger
   note and the items and the reason in the footer (playbook "Added
-  items"). Never a numeric `textin`. The playbook's four filler rules
-  bind: one answer fits (grade the blank's likely rivals — a synonym, any
+  items"). Never a numeric `textin`. Every rule of the playbook's
+  list binds ("Added items", "Every filler meets these"), those named here
+  and the rest: one answer fits (grade the blank's likely rivals — a synonym, any
   other member of an open list — and drop the sentence if one is as right
   as the key); never a word its own objective heading prints; never one
   half of a contrast pair; a select-the-term multiple choice where no cloze
@@ -294,36 +302,38 @@ goes wrong.
   another objective serves this one at least as well. The leak rules are `chemistry-inherited.md` "Leaks and each thing once":
   nothing directly above a `textin` prints its key; a hint says where to
   look and never states the key or the fact that decides the item.
-- **Hints**: the tool — the equation by its name, the table, the rule or
-  definition to recall, the unit chain of a multi-step conversion — never
-  the arithmetic on the item's own numbers ("Divide the mass by the
-  volume", "Add 273.15"), a remark about THIS number's digits ("Every
-  digit here is significant"), the shape of its result, the observation
-  that settles a judgment, or the construction of a unit. Read the
-  allowed/forbidden table in playbook "Hints" before you write the first
-  one. A hint points only at a table or equation that is on
-  the page and holds what the learner needs — and never at the one row or
-  sentence that prints the whole answer ("Find lithium in the table" under
-  an item that asks for lithium-6's symbol and counts). **A hint shared by
-  several items is read, key covered, against EVERY one of them**, the
-  module's named exceptions first ("ask whether a metal is combined with
-  nonmetals" gave covalent for (NH₄)₂CO₃); on a two-option item a hint
-  never says what one option was replaced by or is "instead". A table the
-  item needs that another section prints is named with its section, in
-  words — a hint holds no link ("the table of common polyatomic ions in Section 2.6 Ionic
-  and Molecular Compounds"); where the module names one substance two
-  ways by its state, the hint names the subsection whose rule decides,
-  never the observation that decides it.
+- **Hints**: every item needs a `hint` (lint), and it names the tool — the
+  equation by its name, the table, the rule or definition to recall, the unit
+  chain of a multi-step conversion — never the result, the arithmetic on the
+  item's own numbers ("Divide the mass by the volume", "Add 273.15"), a
+  remark about THIS number's digits ("Every digit here is significant"), the
+  shape of its result, the observation that settles a judgment, or the
+  construction of a unit. Read the allowed/forbidden table in playbook
+  "Hints" before you write the first one. A hint points only at a table or
+  equation that is on the page and holds what the learner needs — and never
+  at the one row or sentence that prints the whole answer ("Find lithium in
+  the table" under an item that asks for lithium-6's symbol and counts). **A
+  hint shared by several items is read, key covered, against EVERY one of
+  them**, the module's named exceptions first ("ask whether a metal is
+  combined with nonmetals" gave covalent for (NH₄)₂CO₃); on a two-option item
+  a hint never says what one option was replaced by or is "instead". A table
+  the item needs that another section prints is named with its section, in
+  words — a hint holds no link ("the table of common polyatomic ions in
+  Section 2.6 Ionic and Molecular Compounds"); where the module names one
+  substance two ways by its state, the hint names the subsection whose rule
+  decides, never the observation that decides it.
 - **A hint shared by a family of items is read against every member, and a
-  member whose hint differs is a tell** (4.1: the one net-ionic item with
-  no spectator ion had its own wording). Write one sentence true of all:
-  "Compare each species on the two sides of the complete ionic equation,
-  and remove any that appear unchanged on both." A role or "if so"
-  question standing in the open after a yes/no item answers it: it goes in
-  a `followup`, worded to presume nothing of the choice's answer ("Which
+  member whose hint differs is a tell** (4.1: the one net-ionic item with no
+  spectator ion had its own wording) — not a part that is a different kind of
+  ask, nor a clause for a condition only that part's stem states (playbook
+  "Hints", "The parts of one exercise are a family"). Write one sentence true
+  of all: "Compare each species on the two sides of the complete ionic
+  equation, and remove any that appear unchanged on both." A role or "if so"
+  question standing in the open after a yes/no item answers it: it goes in a
+  `followup`, worded to presume nothing of the choice's answer ("Which
   isomers, if any, does it have?"), and a yes/no choice under a stem that
-  asks two questions with opposite answers restates only its own
-  (playbook, the `yes-or-no` row).
+  asks two questions with opposite answers restates only its own (playbook,
+  the `yes-or-no` row).
 - **Order inside a Practice group:** the source's keyed items first, in
   source order, then your added items (an added item goes above a keyed
   `selfcheck` whose model answer prints its key, and re-asks no
@@ -341,25 +351,44 @@ goes wrong.
   own aligned row. A browser test measures every row; you cannot see it in
   the Markdown.
 - **A name, a formula, an equation** (playbook "Exercises" table and
-  "Formulas and equations"): a name is a plain `textin`; a formula or an
-  ion's symbol is a `textin` with `answerForm="formula"`; a balanced
-  equation is a `textin` with `answerForm="equation"`; a condensed structural formula is `answerForm="condensed"` (playbook "Condensed structural formulas"); a nuclear equation is `answerForm="nuclear"`, and the species a "missing species" part asks is a `formula` nuclide item (playbook "Nuclear equations", Shape rows `nuclear` and `nuclide`); an electron configuration is `answerForm="configuration"` and an ordering `answerForm="ordering"`, each stem closing with the sentence the lint names (playbook "Electron configurations and orderings"); a set of quantum numbers for one orbital or electron is `answerForm="quantum-numbers"`, keyed with the source's set (`4 0 0 +1/2`), its stem closing with the lint's sentence and its hint in words never giving the l (playbook "Sets of quantum numbers"). Write the key in the
-  book's Unicode print (`Mn₃(PO₄)₂`, `SO₄²⁻`), state symbols as the source
-  prints them. Grade the key, the natural near-misses, and the stem's own
-  formula or equation through the real grader before you file:
+  "Formulas and equations"), by what is keyed:
+  - a name is a plain `textin`;
+  - a formula or an ion's symbol is a `textin` with `answerForm="formula"`;
+  - a balanced equation is a `textin` with `answerForm="equation"`;
+  - a condensed structural formula is `answerForm="condensed"` (playbook
+    "Condensed structural formulas");
+  - a nuclear equation is `answerForm="nuclear"`, and the species a "missing
+    species" part asks is a `formula` nuclide item (playbook "Nuclear
+    equations", Shape rows `nuclear` and `nuclide`);
+  - an electron configuration is `answerForm="configuration"` and an ordering
+    `answerForm="ordering"`, each stem closing with the sentence the lint
+    names (playbook "Electron configurations and orderings");
+  - a set of quantum numbers for one orbital or electron is
+    `answerForm="quantum-numbers"`, keyed with the source's set
+    (`4 0 0 +1/2`), its stem closing with the lint's sentence and its hint in
+    words never giving the l (playbook "Sets of quantum numbers");
+  - a rate law is `answerForm="rate-law"` (playbook "Rate laws"), an
+    expression of concentrations, pressures, and constants
+    `answerForm="mass-action"` (playbook "Mass-action expressions"), and a
+    cell schematic `answerForm="cell"` (playbook "Cell schematics").
+- Write the key of each of these in the book's Unicode print (`Mn₃(PO₄)₂`,
+  `SO₄²⁻`), state symbols as the source prints them. Grade the key, the
+  natural near-misses, and the stem's own formula or equation through the
+  real grader before you file:
   `node -e 'import("./assets/js/lib/text/check-text.mjs").then(m=>console.log(m.gradeText("<typed>","<key>",{form:"formula"})))'`.
   A key the lint calls unbalanced or unreadable is a suspected source
-  defect: report it, do not repair it silently. An ion's NAME is keyed
-  bare (`selenide`) with the two-word form in `accept` (`selenide ion`);
-  a name the stem itself prints ("ferric nitrate" in "give the IUPAC name
-  of ferric nitrate") is never an `accept` member, and neither is a name
-  the module prints as out of date ("was known as ferrous chloride": the
-  lint refuses it, and the grader answers it "That is an older name" on
-  its own — nothing is authored for that); the grader's message does not
-  say what form the name takes, so the hint of such an item does; a nuclide symbol is
-  keyed in print with every number the source prints (`²³₁₁Na`; the
-  field then asks for both, and its stem ends "Type the mass number,
-  then the atomic number after an underscore, before the symbol:
+  defect: report it, do not repair it silently.
+- **An ion's NAME is keyed bare** (`selenide`) with the two-word form in
+  `accept` (`selenide ion`); a name the stem itself prints ("ferric nitrate"
+  in "give the IUPAC name of ferric nitrate") is never an `accept` member,
+  and neither is a name the module prints as out of date ("was known as
+  ferrous chloride": the lint refuses it, and the grader answers it "That is
+  an older name" on its own — nothing is authored for that); the grader's
+  message does not say what form the name takes, so the hint of such an item
+  does.
+- **A nuclide symbol is keyed in print** with every number the source prints
+  (`²³₁₁Na`; the field then asks for both, and its stem ends "Type the mass
+  number, then the atomic number after an underscore, before the symbol:
   ^14_6C." — with another nuclide where carbon-14 is the answer).
 - **A predicted-products equation has ONE balanced answer, and the stem
   determines it** (playbook "Formulas and equations"): before you
@@ -399,14 +428,10 @@ goes wrong.
 - **A worked example's stated reasons** are checked against the rule the
   page teaches, and a body cross-reference to end-of-section exercises
   names only exercises the page renders.
-- **Every item needs a `hint`** that names the method or the place to look,
-  never the result.
 - **A `textin` question takes no math; a power of ten is Unicode** (playbook
   "Notation").
-- At most 2–3 interactive items in a row in the BODY; a Check Your Learning
-  with more parts than that is split by a sentence of the source's own text
-  or reported to the parent. One source unit's items are not a run; the
-  Practice block is exempt.
+- At most 2–3 interactive items in a row in the BODY; one source unit's
+  items are not a run; the Practice block is exempt.
 
 ## 5. Verify, then report
 

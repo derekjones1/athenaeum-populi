@@ -1,9 +1,9 @@
-/** Five forms proposed at the end of Physics block 2 (physics-forms-b.mjs), and the list of sign claims (physics-sign-claims.mjs). */
+/** Five forms proposed at the end of Physics block 2, and the Greek letter of a self-check (physics-forms-b.mjs), and the list of sign claims (physics-sign-claims.mjs). */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { footerSourceNameHits, frictionSubscriptHits, functionValueHits, lawArticleHits, physicsFormsBHits, picturePronounHits } from './physics-forms-b.mjs';
+import { footerSourceNameHits, frictionSubscriptHits, functionValueHits, lawArticleHits, physicsFormsBHits, picturePronounHits, selfcheckGreekHits } from './physics-forms-b.mjs';
 import { twoLetterEnergyHits } from './physics-ch09.mjs';
 import { signClaims } from './physics-sign-claims.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
@@ -85,6 +85,29 @@ test('the attribution keeps the source’s own name', () => {
   assert.equal(footerSourceNameHits('This library calls it Physics 1.').length, 0);
 });
 
+test('a self-check sets a Greek letter as math in its question, its hint, and its model answer; a clause takes the letter (December 29, 2026)', () => {
+  const selfcheck = (question, model, clause = 'the angle θ grows', hint = 'Look at the angle.') => `Text.\n\n{{< selfcheck question="${question}" hint="${hint}" >}}\n${model}\n===CHECKS===\n${clause}\n{{< /selfcheck >}}\n`;
+  const said = (...parts) => selfcheckGreekHits(selfcheck(...parts)).map(({ message }) => message);
+  const MATH = raw`The angle $\theta$ grows.`;
+  assert.deepEqual(said(MATH, MATH), [], 'as math in both; the clause is not read');
+  assert.deepEqual(said(MATH, MATH, 'the angle θ grows', raw`Look at $\theta$.`), [], 'as math in the hint');
+  assert.equal(said(MATH, MATH, 'the angle θ grows', 'Look at θ.').length, 1, 'the hint is read');
+  assert.match(said(MATH, MATH, 'the angle θ grows', 'Look at θ.')[0], /the Greek letter θ stands outside math in the hint — set it as math, `\$\\theta\$`/);
+  const hinted = selfcheck(MATH, MATH, 'the angle θ grows', 'Look at θ.');
+  assert.equal(hinted.slice(selfcheckGreekHits(hinted)[0].index)[0], 'θ', 'the hit is at the hint’s letter');
+  assert.equal(said('Why does θ grow?', MATH).length, 1);
+  assert.match(said('Why does θ grow?', MATH)[0], /the Greek letter θ stands outside math in the question — set it as math, `\$\\theta\$`/);
+  assert.match(said(MATH, 'The angle θ grows.')[0], /in the model answer/);
+  assert.equal(said('Why do θ and Δx grow?', 'Both μ and ω do.').length, 4);
+  const text = selfcheck(MATH, 'One line.\n\nThe angle θ grows.');
+  assert.equal(text.slice(selfcheckGreekHits(text)[0].index)[0], 'θ', 'the hit is at its letter');
+  const figure = '{{< mediafigure src="p/x" kind="diagram" alt="An arrow at an angle labeled θ." longdesc="The angle θ is small." >}}\n@\n{{< /mediafigure >}}';
+  assert.deepEqual(said(MATH, figure.replace('@', MATH)), [], 'an alt and a longdesc (5.6)');
+  assert.equal(said(MATH, figure.replace('@', 'The angle θ.')).length, 1, 'a caption inside the model answer is text');
+  assert.deepEqual(said('How far does a γ-ray go at 50 µm/s?', 'Through a 5 Ω and a $3$ kΩ resistor.'), [], 'a prefix of a name, a unit');
+  assert.deepEqual(selfcheckGreekHits('The angle θ grows.\n\n{{< textin question="Name θ." answer="phase" hint="θ" >}}\n'), [], 'no self-check');
+});
+
 test('the list of sign claims holds each claim, its line, and its words, and never fails', () => {
   const page = 'Speed is always positive.\n\nThe kinetic energy can never be\nnegative, and a magnitude is always a positive scalar.\n\nIt is never\nnegative. It is positive.\n';
   assert.deepEqual(signClaims(page).map(({ line, claim }) => [line, claim]), [[1, 'always positive'], [3, 'never be negative'], [4, 'always a positive'], [6, 'never negative']]);
@@ -98,7 +121,7 @@ test('the list of sign claims holds each claim, its line, and its words, and nev
   assert.equal(spawnSync(process.execPath, [tool], { encoding: 'utf8' }).status, 2, 'no page named');
 });
 
-test('the five are on for Physics, and for no other book', () => {
+test('the six are on for Physics, and for no other book', () => {
   const page = raw`The friction force is $f_k$, and $x$(1.0 s) is the place.
 
 {{< mediafigure src="p/x" kind="diagram" alt="A player with the ball at his feet." >}}
@@ -106,11 +129,17 @@ test('the five are on for Physics, and for no other book', () => {
 
 {{< fillin question="Find it." answer="2" answerForm="whole-number" answerDisplay="$2$" hint="Write conservation of momentum." >}}
 
+{{< selfcheck question="Why does θ grow?" hint="Look." >}}
+The force grows.
+===CHECKS===
+the force grows
+{{< /selfcheck >}}
+
 <small>Adapted from [Physics 1](https://openstax.org/x). Changes: none.</small>
 `;
-  const ours = /friction's subscript|without its article|argument of a function|takes no pronoun|calls the source "Physics 1"/;
+  const ours = /friction's subscript|without its article|argument of a function|takes no pronoun|calls the source "Physics 1"|the Greek letter θ stands outside math in the question/;
   const run = (file) => lintLeaks(page, file).errors.filter((error) => ours.test(error)).length;
-  assert.equal(run(PAGE), 5);
+  assert.equal(run(PAGE), 6);
   assert.equal(run(CHEMISTRY), 0);
   assert.equal(physicsFormsBHits('Text.', []).length, 0);
 });

@@ -279,6 +279,10 @@ const REPRESENTATIVE_PAGES = [
     path: '/life-health-sciences/anatomy-physiology/knowledge-check-22-26/',
   },
   {
+    name: 'anatomy-physiology unit 6 knowledge check (chapters 27–28)',
+    path: '/life-health-sciences/anatomy-physiology/knowledge-check-27-28/',
+  },
+  {
     name: '404 page',
     path: '/404.html',
     title: 'Page not found – Athenaeum Populi',

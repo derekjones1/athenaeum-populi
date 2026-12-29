@@ -23,8 +23,8 @@
  *      number or formula an item's stem prints is accepted as its answer
  *
  * After the checks, a section page (one with a `## Practice` heading) prints
- * an informational `facts:` panel — figure/selfcheck/practice-item/key-term/
- * cross-link counts — never a failure; compare it against the footer's
+ * an informational `facts:` panel — figure/selfcheck/practice-item/graded-item/
+ * key-term/cross-link counts — never a failure; compare it against the footer's
  * `Changes:` counts before reporting a discrepancy.
  *
  * Steps 1–2 are the pass `npm run lint` makes over the whole corpus, and step
@@ -51,6 +51,8 @@ import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { renderMath } from '../lib/katex.mjs';
 import { hasUnpairedDollar, maskCode, mathSpans, shortcodes } from '../lib/content.mjs';
 import { loadPracticeIndexForBook } from '../lib/practice-index.mjs';
+import { pageExercises } from './answer-ledger.mjs';
+import { SOLVED_KINDS } from './solve-check.mjs';
 import { replayPage } from './verify-replay.mjs';
 
 // Failures go to stderr, like every other verifier in tools/: a caller that
@@ -151,6 +153,13 @@ function factsPanel(src, interactiveSrc) {
   const bodyFillins = [...shortcodes(bodySrc, 'fillin')].length;
   const practiceTotal = multiplechoice + textin + practiceSelfchecks + sortbins + fillin;
 
+  // The items a blind solver is handed, body and Practice together: the kinds
+  // and the identity `solve:emit` reads (two items of one hash are one
+  // packet). A graphplot is graded and never emitted, so it is said beside it.
+  const exercises = pageExercises(src);
+  const graded = new Set(exercises.filter((exercise) => SOLVED_KINDS.includes(exercise.kind)).map((exercise) => exercise.hash)).size;
+  const graphplots = exercises.filter((exercise) => exercise.kind === 'graphplot').length;
+
   const keyTerms = src.match(/\n##[ \t]+Key terms\b([\s\S]*?)(?=\n##[ \t]|$)/);
   const keyTermsCount = keyTerms ? (keyTerms[1].match(/^-\s+\*\*/gm) || []).length : 0;
 
@@ -164,6 +173,8 @@ function factsPanel(src, interactiveSrc) {
     + (bodyFillins ? `body fillins ${bodyFillins}, ` : '')
     + `practice items ${practiceTotal} (multiplechoice ${multiplechoice}, textin ${textin}, `
     + `selfcheck ${practiceSelfchecks}, sortbins ${sortbins}${fillin ? `, fillin ${fillin}` : ''}), `
+    + `graded items ${graded} (what solve:emit writes), `
+    + (graphplots ? `graphplots ${graphplots}, ` : '')
     + `key terms ${keyTermsCount}, `
     + `selfchecks total ${bodySelfchecks + practiceSelfchecks} (each model answer read against its source solution or, where author-written, the module), `
     + `cross-links ${crossLinks}`;

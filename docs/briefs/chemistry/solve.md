@@ -6,17 +6,19 @@ significant-figure count the data do not support, or a form that refuses a
 right answer surfaces before the tree goes green. Read nothing but what this
 brief names.
 
-Repository root: `/Users/derek/athenaeum-populi`. `SP` is the
-scratchpad directory named in your task. **Never run a git command. Do not
-spawn sub-agents. Do not run any `npm` script.** **Do not open the live page
-under `content/`** — it prints the keys. Do not read `data/verification/`,
-`$SP/ledger-*`, `$SP/check-*`, `$SP/keys-*`, `$SP/report-*`, the CNXML, the
-PDF, or any checker report. Outside the packet directory you open two
-things and nothing else: a figure an item is bound to (below), and the
-book's reference pages, `content/physical-sciences/chemistry/appendices/*.md`
-— the one part of `content/` you may read, since nothing on an appendix
-page is graded and none prints a key. Write only the answers file named in
-your task.
+Repository root: `/Users/derek/athenaeum-populi`. `SP` is the scratchpad
+directory named in your task. **Never run a git command. Do not spawn
+sub-agents. Do not run any `npm` script.** **Do not open the live page under
+`content/`** — it prints the keys. Do not read `data/verification/`, the
+CNXML, the PDF, or any checker report. Under `$SP` you open the packet
+directory in your task and nothing else: not `$SP/parent-only/`,
+`$SP/run-facts.md`, `$SP/rulings.md`, `$SP/ledger-*`, `$SP/checker-*`,
+`$SP/keys-*`, `$SP/report-*`, or another reader's report. Outside the packet
+directory you open two things and nothing else: a figure an item is bound to
+(below), and the book's reference pages,
+`content/physical-sciences/chemistry/appendices/*.md` — the one part of
+`content/` you may read, since nothing on an appendix page is graded and none
+prints a key. Write only the answers file named in your task.
 
 ## Input
 
@@ -69,7 +71,11 @@ those places.
   tenths of it, is what this pass is for.
 - If the `answerForm` names `sig-figs:<n>` and your own count of the
   figures the data support is NOT n, answer with your own count and say so
-  in `note` — that disagreement is what this pass exists to find.
+  in `note` — that disagreement is what this pass exists to find. **The
+  same for `decimal-places:<n>`**, the form of a logarithm (a pH, a pOH, a
+  pK): it has as many decimal places as the number it is the logarithm of
+  has significant figures, and at most two where it is worked from pH + pOH =
+  14.00 (14.00 − 3.587 is 10.41).
 - **A molar mass, by the one method the masked pages assume**: take each
   atomic mass from Appendix A exactly as printed, trailing zeros included;
   each element's subtotal (count × mass) keeps the mass's decimal places,

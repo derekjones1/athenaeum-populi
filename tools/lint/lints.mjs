@@ -1501,6 +1501,35 @@ function withoutFigureSpecs(src, blank) {
   return out;
 }
 
+// The params no page prints as text: the grader reads a key, its other
+// writings, and its form, and MathLive reads the placeholder as TeX. Every
+// other param (`question`, `hint`, `answerDisplay`, `alt`, a box's `title`) is
+// printed, or spoken, as text with `$…$` math in it. A multiple choice's
+// `answer` repeats an option line, and the line is read.
+const TEX_READ_PARAMS = Object.freeze(['answer', 'accept', 'answerForm', 'placeholder']);
+
+/** `[{ index, spec }]`: every `10{,}000` that stands outside math and outside a
+ * param nothing prints. `src` has its code and comments masked already. A
+ * figure spec (`spec: true`) is read whole, `$…$` too: each string of it is a
+ * label, or the figure's spoken name, and label-markup.mjs has no digit group
+ * and no math span, so the SVG prints the braces. */
+function digitGroupsOutsideMath(src, blank) {
+  const GROUP = /\d\{,\}\d{3}/g;
+  let out = withoutFigureSpecs(src, blank);
+  // What `withoutFigureSpecs` blanked is the specs, and nothing else.
+  const inSpecs = [...src.matchAll(GROUP)].filter(({ index }) => out[index] === ' ').map(({ index }) => ({ index, spec: true }));
+  const blankAt = (at, length) => { out = out.slice(0, at) + blank(out.slice(at, at + length)) + out.slice(at + length); };
+  for (const { open, openIndex, inner } of shortcodes(src, 'graphplot')) blankAt(openIndex + open.length + 3, inner.length);
+  for (const name of Object.keys(SHORTCODE_PARAMS)) {
+    for (const { open, openIndex } of shortcodes(src, name)) {
+      const spans = shortcodeParamSpans(open);
+      for (const param of TEX_READ_PARAMS) if (spans[param]) blankAt(openIndex + spans[param].index, spans[param].raw.length);
+    }
+  }
+  for (const { index, length } of mathSpans(out, { allowNewlines: true })) blankAt(index, length);
+  return [...inSpecs, ...[...out.matchAll(GROUP)].map(({ index }) => ({ index, spec: false }))].sort((a, b) => a.index - b.index);
+}
+
 // Control words after which the next atom starts a new operand: a bar there
 // OPENS an absolute value even inside another one (`|5 - |x||`, `|a \cdot |b||`).
 const BAR_OPENING_WORDS = new Set([
@@ -2098,6 +2127,13 @@ export function lintHugo(src, filename = '', options = {}) {
     if (at >= 0) {
       err(index + 1 + at, 'an escaped dollar (`\\$`) inside inline math — the production build fails on it (Hugo\'s passthrough closes the span at that `$` and KaTeX throws on the bare backslash) while every fast gate passes it; write `\\text{\\textdollar}` inside the span, or the amount in prose as `\\$10,500`');
     }
+  }
+  // `{,}` is TeX's digit group. Outside math nothing reads it as one, and the
+  // page prints the braces: "$10{,}000" stood on the live Precalculus 4.4.
+  for (const { index, spec } of digitGroupsOutsideMath(mediaSrc, blank)) {
+    err(index, spec
+      ? '`{,}` in a figure spec prints its braces: a label is plain text, not TeX — write the number with an ordinary comma (`10,500`)'
+      : '`{,}` outside math prints its braces — write the number with an ordinary comma (`\\$10,500`)');
   }
   // Unicode superscript minus can't parse as an exponent — in MATH. A figure
   // spec is not math: its labels are plain SVG text with no typesetter behind

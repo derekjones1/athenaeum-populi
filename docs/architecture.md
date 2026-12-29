@@ -11,6 +11,9 @@ the production architecture.
 - Textbook content is plain Markdown with Hugo shortcodes. React, JSX, MDX,
   Nextra metadata, and a server-side application runtime are not part of the
   authoring or delivery path.
+- **The Node gates typeset math through `tools/lib/katex.mjs`**, which loads
+  the mhchem extension that Hugo's KaTeX ships (`\ce{…}`, `\pu{…}`), never by
+  importing `katex` directly (`tools/lib/katex.test.mjs`).
 - Hugo renders passthrough math at build time with its embedded KaTeX engine.
   Dollars are the only delimiters: `$…$` inline, `$$…$$` display. `\[…\]` and
   `\(…\)` print as brackets, and a lint refuses TeX between them.
@@ -159,7 +162,11 @@ advertising, or learner-data store.
 
 ## OpenStax source provenance
 
-Every book is reviewed Markdown, not generated output. A committed lock and
+Every book is reviewed Markdown, not generated output, apart from what a tool
+writes and nobody edits by hand: a Calculus section, or a chapter's block of a
+Knowledge Check, that a lower volume also holds (`node
+tools/source/calculus-shared.mjs`) and the tables of a reference
+page (`node tools/source/appendix-draft.mjs`). A committed lock and
 section map under `data/openstax/` (`source-lock.json`, `source-map.json`)
 connect each page to a stable CNXML module in the official OpenStax source
 repository. The upstream checkout is a sparse, ignored cache under
@@ -340,19 +347,18 @@ ceiling); and `npm run ci` composes them with the replay gate and the
 Playwright suites —
 the GitHub workflow runs exactly that script, so the pipeline is encoded
 once. What each gate contains is `package.json`'s `test`, `check:build`, and
-`ci` scripts, and AGENTS.md §Commands and the playbooks together name every command; this document
+`ci` scripts; this document
 keeps only the two facts that are architectural:
 
-- The one gate that reads the pinned CNXML itself, `verify:source-keys`,
-  skips a bundle whose gitignored checkout is absent and says so. `npm test`
-  itself never fetches upstream and stays offline; CI fetches the pinned
-  checkouts as a step before the pipeline runs (cached on the lock file's
-  hash) and sets `ATHENAEUM_REQUIRE_SOURCES=1`, so there this gate and
-  `verify:fillin-residual` run strict instead of skipping. Without a fetched
-  checkout — a fresh clone, or a local machine that skipped
-  `npm run source:fetch` — the comparison is a no-op (the ledger and replay
-  gates, which run everywhere regardless, still hold every key to its
-  recorded verdict).
+- The gates that read the pinned CNXML (`AGENTS.md` "Commands", under `npm
+  test`, names them) skip a bundle whose gitignored checkout is absent and say
+  so. `npm test` itself never fetches upstream and stays offline; CI fetches
+  the pinned checkouts as a step before the pipeline runs (cached on the lock
+  file's hash) and sets `ATHENAEUM_REQUIRE_SOURCES=1`, so there they run
+  strict instead of skipping. Without a fetched checkout — a fresh clone, or a
+  local machine that skipped `npm run source:fetch` — the comparison is a
+  no-op (the ledger and replay gates, which run everywhere regardless, still
+  hold every key to its recorded verdict).
 - The browser suites never measure a dev server: Playwright builds `public/`
   and serves it through `npm run serve:public` on its own port, 1319 — not
   the 1315 that command defaults to, where a session leaves a server up for

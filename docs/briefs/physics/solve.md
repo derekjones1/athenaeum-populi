@@ -12,7 +12,7 @@ sub-agents. Do not run any `npm` script.** **Open no file under `content/`**
 — the live page prints the keys. A reference page your task names is the one
 exception.
 Do not read `data/verification/`, `$SP/parent-only/`, `$SP/run-facts.md`,
-`$SP/ledger-*`, `$SP/checker-*`, `$SP/keys-*`, `$SP/report-*`, the CNXML,
+`$SP/reading/`, `$SP/ledger-*`, `$SP/checker-*`, `$SP/keys-*`, `$SP/report-*`, the CNXML,
 the PDF, or any checker report. Outside the packet directory you open one
 thing: a figure an item is bound to (below). Write only the answers file
 named in your task, and renders of figures in a folder beside it.
@@ -94,8 +94,14 @@ answer with your best value, name it in `note`, and set `"unsure": true`.
   counts its printed figures (40° is two), a compass word is exact; a
   magnitude from components keeps the last place of the least precise one; an
   angle from an arctangent takes the figures of the ratio on its acute part,
-  and an added 90°, 180°, or 360° is exact (31.0° gives 211.0°). Where you
-  would count otherwise, say so in `note` and answer with your own count.
+  one from an inverse cosine the figures of the cosine on its acute part, and
+  an added 90°, 180°, or 360° is exact (31.0° gives 211.0°). **Two figures at
+  least**: a result that strict counting would leave at one figure keeps two
+  (−1.3 where the components' places give −1), and so does one from a
+  one-figure datum beside two-figure data (a 0.3-m jump gives 0.49 s); but
+  where the data give one figure and the unrounded value is a whole number of
+  one digit, give the bare digit. Where you would count otherwise, say so in
+  `note` and answer with your own count.
 - **A `multiplechoice`:** the option text verbatim. Name a second option in
   `alsoDefensible` whenever the page supports it too.
 - **A `textin`:** the word or phrase the page uses, in the page's spelling.

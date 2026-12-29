@@ -15,7 +15,9 @@ model runs which agent").
   ledger, `package.json`, or anything under `sources/`.
 - Never run git commands that change state (no checkout, stash, restore,
   reset, add, commit). Never run `npm test` or `npm run build`, and never install a browser. Run only `npm run verify-section -- <your page>`,
-  `npm run source:diff -- <your page>`, `npm run lint`, the figure tools
+  `npm run source:diff -- <your page>`, `npm run lint`,
+  `node tools/verify/probe-answer.mjs`, `npm run solve:emit` with both of its
+  output directories under `$SP/`, the figure tools
   named below, and read-only commands.
 - Shell heredocs lose backslashes: write your page with the Write/Edit
   tools, never with `cat <<EOF`.
@@ -206,15 +208,17 @@ element the table does not cover; do not improvise one.
   verdict's hints hold, or "Enter the exact value." missing from the zeros
   alone, gives the answer (rulings 280, 281, 304). Set the class side by
   side before you finish.
-- **A typing sentence** is the last sentence of a hint ("After typing a
-  square root, press the right-arrow key before typing what follows it.";
-  ruling 289). It tells how, never what, and the footer discloses it. **It
-  goes by class, never by key**: the run facts give the sentences and their
-  one wording, and every fill-in of the page keyed an expression, an
-  equation, or a series in the variable carries the same ones, whether or
-  not its own key holds an exponent or a root. A sentence on the keys that
-  need it and no others names them (Volume 3's chapter 7; ruling 308). If
-  the run facts are silent on a notation your keys hold, ask in your
+- **A typing sentence** ends a hint (ruling 308's pair: "Type an exponent of
+  more than one character in parentheses. When the cursor is still inside an
+  exponent, a subscript, a square root, or a fraction and you want to go on,
+  press the right-arrow key until it is back on the main line."). It says what
+  to watch, never how many keys to press. It tells how, never what, and the
+  footer discloses it. **It goes by class, never by key**: the run facts give
+  the sentences and their one wording, and every fill-in of the page keyed an
+  expression, an equation, or a series in the variable carries the same ones,
+  whether or not its own key holds an exponent or a root. A sentence on the
+  keys that need it and no others names them (Volume 3's chapter 7; ruling
+  308). If the run facts are silent on a notation your keys hold, ask in your
   account before you write a sentence of your own.
 - A stem whose sign rests on an orientation states it, a viewpoint by the
   viewer's place (ruling 283).
@@ -234,7 +238,8 @@ ledger; never `smoothCurves`. A letter or expression the source sets at a
 tick on an axis ($a,$ $L,$ $L+\varepsilon$) is an `xMarks`/`yMarks` entry,
 never a `texts` entry beside a bare axis; a label the source prints with no
 tick stays text. A `texts` entry is anchored at its start, not its centre:
-its `at` is where the label begins. Render each spec while you work:
+its `at` is where the label begins, unless the entry sets
+`"anchor": "middle"`. Render each spec while you work:
 `node tools/figures/render-figure.mjs graph '<spec>' > $SP/fig-<n>.svg`
 (an SVG; for a PNG to read beside the PDF page,
 `node tools/figures/render-page-figures.mjs <page> <out dir>`), and compare
@@ -298,17 +303,18 @@ which pages you opened (4.6 had opened four, and its checker had to be told).
 
 1. `npm run verify-section -- <page>` with zero ✗, `npm run lint` with no
    error on your page, `npm run source:diff -- <page>` read line by line.
-   `source:diff` reads a worked example's `<solution>` as source prose
-   (an exercise's or a checkpoint's solution stays out: the page keys it
-   in a widget), so an ADDED sentence inside an example is a real one.
-   Settle every figure against the art (window, axes, every tick the art
-   draws) in the first rounds: the blind solve reads the page after the
-   last fix round, and a hint edit or a figure redrawn after it changes
-   the item's hash and costs a second solve (5.1's and 5.2's five items in
-   Chapter 5).
-   Then `npm run solve:emit -- <page> --out $SP/<dir>/packets --pages-out
-   $SP/<dir>/pages` must emit exactly the page's graded count from
-   `verify-section`: one fewer means that two items have one identity.
+   `source:diff` reads a worked example's `<solution>` as source prose (an
+   exercise's or a checkpoint's solution stays out: the page keys it in a
+   widget), so an ADDED sentence inside an example is a real one. Settle every
+   figure against the art (window, axes, every tick the art draws) in the
+   first rounds: the blind solve reads the page after the last fix round, and
+   a hint edit or a figure redrawn after it changes the item's hash and costs
+   a second solve (5.1's and 5.2's five items in Chapter 5). Then
+   `npm run solve:emit -- <page> --out $SP/<dir>/packets --pages-out $SP/<dir>/pages`
+   must emit one item for each `fillin` and each `multiplechoice` of the page,
+   which `grep -c '{{< *fillin\|{{< *multiplechoice' <page>` counts (a
+   `graphplot` is never emitted): one fewer means that two items have one
+   identity.
 2. Write `$SP/ledger-<N.M>.md`: for every graded item — source exercise or
    checkpoint id and number, component, key, form, your independent
    derivation in one line, probe results; for every figure — source figure
@@ -316,12 +322,12 @@ which pages you opened (4.6 had opened four, and its checker had to be told).
    difference (CNXML vs PDF vs your calculation) with element ids. It ends
    with a heading "For the errata Clerk": confirmed defects with element
    ids and measurements, then "reviewed and not errata".
-3. Close with an account of at most 40 lines IN YOUR FINAL MESSAGE (a
-   subagent cannot write a report file): counts (examples,
-   checkpoints, figures, tables, practice items by type — the graded and
-   self-check counts copied from `verify-section`'s output, never counted
-   by hand), "Rule conflicts",
-   "Suspected source defects" (element id, what, evidence), "Things this
-   brief got wrong or did not cover", "Decisions I made that the parent
-   should rule on" — each with the line of the page it concerns.
+3. Close with an account of at most 40 lines IN YOUR FINAL MESSAGE (a subagent
+   cannot write a report file): counts (examples, checkpoints, figures,
+   tables, practice items by type — the figures, the practice items by type,
+   the graded items, and the self-check count copied from `verify-section`'s
+   `facts:` line, none of these counted by hand), "Rule conflicts", "Suspected source
+   defects" (element id, what, evidence), "Things this brief got wrong or did
+   not cover", "Decisions I made that the parent should rule on" — each with
+   the line of the page it concerns.
 4. Open that final message with ten lines at most summarising it.

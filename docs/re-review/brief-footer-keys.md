@@ -134,7 +134,7 @@ that is not a key, and must not give the key in other words.
   one the second item under the fourth heading asks for".
 - **A reason that needs the word** is rewritten around it, or kept without
   the word if it is still a reason.
-- **What the tool cannot find** (Microbiology's readers, December 24, 2026):
+- **What the tool cannot find**:
   one word of a two-word key ("the trypanosomiasis fever graph"); a key run
   together or shortened in a figure's file name ("the Ctrachomat alt"); a
   disease named after its organism where the organism is the key, in a

@@ -9,10 +9,14 @@ there is changed here too. The rows under "Shape rows", and "Graph readings",
 are not here and are read in `chemistry.md` on demand.
 
 The instances are Chemistry 2e's. A section number in one ("4.2"), a link,
-and an appendix letter are that book's, and a Physics page names and links
-its own; a "Check Your Learning" is a Check Your Understanding. Chemistry's
+and an appendix letter are that book's (but for the appendix specimens of
+"The section page, in order", 9, and a letter called Physics 1's), and a
+Physics page names and links its own; a "Check Your Learning" is a Check Your Understanding. Chemistry's
 conversion factors are its Appendix C and Physics 1's Appendix B; its
-constants are its Appendix D and Physics 1's Appendix C. A section in
+constants are its Appendix D and Physics 1's Appendix C; its periodic table
+is its Appendix A and is in Physics 1's Appendix F. Its Appendices E to M
+(water, acids and bases, thermodynamic data, equilibrium constants, electrode
+potentials, half-lives) have no counterpart in Physics 1. A section in
 quotation marks with no file named is on this page.
 
 ## The section page, in order
@@ -42,7 +46,8 @@ differences:
    characters). A longer row is broken — the result and any "(round to …)"
    parenthetical on their own aligned row, or the parenthetical moved to
    prose (browser test `tests/browser-check.spec.mjs`: at desktop width; at 390
-   px the row scrolls).
+   px the row scrolls). Which rows are broken for a phone is `physics.md`'s,
+   "Stems, closings, and displays".
 4. **Tables.** A table's title is a bold line directly above the table; a
    table footnote is a sentence directly below it, marked `*`, `†`, `‡`, `§`
    in the order the notes first appear (written `\*` for the first). The
@@ -67,73 +72,81 @@ differences:
    printed once at the chapter's end) is each module's own in the CNXML, and
    that is where the page takes it from; what only the chapter has is
    `physics.md`'s, "Decided", 4.
-9. **Small conventions every page follows.** The frontmatter description ends
-   "— adapted from OpenStax University Physics Volume 1, Section N.M." and
-   the page's first figure, and only it, is `eager="true"` (lint
-   `description-ending`; lint `first-figure-not-eager`), the first raster where
-   an `apfigure` stands before it; a reference to a numbered figure or table in
-   running text becomes a describing phrase ("the table of densities of common
-   substances"), and a bare parenthetical one — the source's "(Figure 2.16)" —
-   is "(shown in the figure below)", or "the photograph", "the table". **A
-   reference to another section is a link to that section's page**: the section
-   named by number and title, the absolute site-root path as its target,
-   `[Section 5.1 Energy
-   Basics](/physical-sciences/chemistry/05-thermochemistry/01-energy-basics/)`,
-   in the body, in an example, in a Source note, and in an exercise stem alike,
-   with what is meant there named in words beside it ("the table of specific
-   heats of common substances in [Section 5.1 Energy Basics](…)"). A section
-   whose page is not written yet is named the same way in plain text, and the
-   run that writes that page links it (lint `section-reference-unlinked`: a
-   plain "Section N.M" in a body, a Source note, a caption, or a stem, where
-   that section's page is on disk; the footer's changes-list and a hint are not
-   read). The footer says "each reference to another section of this book linked
-   to that section's page". **A reference to an appendix is a link to the
-   appendix's page** in the same places, `[Appendix
-   G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/)`.
-   The footer says "the references to Appendix G linked to its page in this
-   book". A hint may name an appendix or a section but takes no link
-   ("Hints"). **A hint names the section that teaches what the item needs and
-   this page does not** — a definition as well as a constant or a table
-   (11.1's force-name items need Section 10.1's forces, and the attraction of
-   an ion for a polar molecule, which Section 11.2 defines). **A reference to
-   a whole chapter is resolved to the section meant**: the source's words
-   stay and the section follows in parentheses as a link — "the chapter on
-   thermochemistry ([Section 5.3 Enthalpy](…))" — never a link to the
-   chapter's landing page (lint `chapterLandingLinks`; a link that names the
-   chapter's opening figure, which is only on the landing, is the exception).
-   Where the reference already stands inside a parenthesis, the link follows a
-   comma instead of a second parenthesis ("(an exothermic change, as discussed
-   in the chapter on thermochemistry, [Section 5.1 Energy Basics](…))"). "Later
-   in this chapter" and its like are resolved the same way, and to "(earlier
-   in this section)" where the passage is on the page (lint
-   `in-chapter-reference-without-section`: "earlier" or "later in this chapter";
-   `next-section-reference-without-section`: "the next section"; a plural is
-   read).
+9. **Small conventions every page follows.**
+   - The frontmatter description ends "— adapted from OpenStax University
+     Physics Volume 1, Section N.M." (lint `description-ending`).
+   - The page's first figure, and only it, is `eager="true"` (lint
+     `first-figure-not-eager`), the first raster where an `apfigure` stands
+     before it.
+   - A reference to a numbered figure or table in running text becomes a
+     describing phrase ("the table of densities of common substances"), and a
+     bare parenthetical one — the source's "(Figure 2.16)" — is "(shown in the
+     figure below)", or "the photograph", "the table".
+   - **A reference to another section is a link to that section's page**: the
+     section named by number and title, the absolute site-root path as its
+     target, `[Section 5.1 Energy
+     Basics](/physical-sciences/chemistry/05-thermochemistry/01-energy-basics/)`,
+     in the body, in an example, in a Source note, and in an exercise stem
+     alike, with what is meant there named in words beside it ("the table of
+     specific heats of common substances in [Section 5.1 Energy Basics](…)").
+     The footer says "each reference to another section of this book linked to
+     that section's page".
+   - A section whose page is not written yet is named the same way in plain
+     text, and the run that writes that page links it (lint
+     `section-reference-unlinked`: a plain "Section N.M" in a body, a Source
+     note, a caption, or a stem, where that section's page is on disk; the
+     footer's changes-list and a hint are not read).
+   - **A reference to an appendix is a link to the appendix's page** in the
+     same places, `[Appendix
+     B](/physical-sciences/physics-1/appendices/b-conversion-factors/)`. The
+     footer says "the reference to Appendix B linked to its page in this
+     book".
+   - A hint may name an appendix or a section but takes no link ("Hints").
+     **A hint names the section that teaches what the item needs and this page
+     does not** — a definition as well as a constant or a table (11.1's
+     force-name items need Section 10.1's forces, and the attraction of an ion
+     for a polar molecule, which Section 11.2 defines).
+   - **A reference to a whole chapter is resolved to the section meant**: the
+     source's words stay and the section follows in parentheses as a link —
+     "the chapter on thermochemistry ([Section 5.3 Enthalpy](…))" — never a
+     link to the chapter's landing page (lint `chapterLandingLinks`; a link
+     that names the chapter's opening figure, which is only on the landing, is
+     the exception). Where the reference already stands inside a parenthesis,
+     the link follows a comma instead of a second parenthesis ("(an exothermic
+     change, as discussed in the chapter on thermochemistry, [Section 5.1
+     Energy Basics](…))").
+   - "Later in this chapter" and its like are resolved the same way, and to
+     "(earlier in this section)" where the passage is on the page (lint
+     `in-chapter-reference-without-section`: "earlier" or "later in this
+     chapter"; `next-section-reference-without-section`: "the next section"; a
+     plural is read).
 
    **Where the content asks the learner to consult what an appendix holds,
    the words are linked to that appendix even where the source links
    nothing.** A stem, an example, or a body sentence that sends the learner
    to a table the page itself does not show — a conversion factor or a
    constant the page's own tables lack — links the phrase that names the
-   thing, in the source's words and nothing added: `Using the [periodic
-   table](/physical-sciences/chemistry/appendices/a-the-periodic-table/),
-   predict…`. **Where the stem has no words that name the thing, it takes one
-   linked parenthesis** after the source's stem, before the closing sentence:
-   "(Standard enthalpies of formation are in [Appendix G](…).)". A hint may
-   also name it, never alone. A worked example using an unprinted constant
-   takes the parenthesis too (14.6). Every appendix needs its link on each
-   item that needs it, since each item is answered on its own. **A link to a
-   table appendix opens the table over the page**: the appendices that
-   declare `lookup: true` (`physics.md`, "Decided", 6) open from a body link
-   of a section page in a dialog with a "Filter rows" field. The stem takes
-   the link, in the source's words, and no sentence is added about the dialog
-   or the filter. The footer says where the words were linked: "the words
-   “periodic table” linked to Appendix A …, the source linking nothing
-   there". A link is not a word of the stem: the source gates read the stem
-   without it (test `tools/verify/physics-chapter-7-shapes.test.mjs`).
+   thing, in the source's words and nothing added: `Consult a [table of
+   integrals](/physical-sciences/physics-1/appendices/e-mathematical-formulas/)…`.
+   **Where the stem has no words that name the thing, it takes one linked
+   parenthesis** after the source's stem, before the closing sentence:
+   "(Conversion factors are in [Appendix B](…).)". A hint may also name it,
+   never alone. A worked example using an unprinted constant takes the
+   parenthesis too (14.6). Every appendix needs its link on each item that
+   needs it, since each item is answered on its own. **A link to a table
+   appendix opens the table over the page**: the appendices that declare
+   `lookup: true` (`physics.md`, "Decided", 6) open from a body link of a
+   section page in a dialog with a "Filter rows" field. The stem takes the
+   link, in the source's words, and no sentence is added about the dialog or
+   the filter. The footer says where the words were linked: "the words “table
+   of integrals” linked to Appendix E, the source linking nothing there". A
+   link is not a word of the stem: the source gates read the stem without it
+   (test `tools/verify/physics-chapter-7-shapes.test.mjs`).
 10. **What the page adds to the source's body.** The body is the source's
-    text, and three things only are added to it, each named in the footer:
+    text, and four things only are added to it, each named in the footer:
     - a `*Source note:*` paragraph ("Source defects and Source notes");
+    - the line on how to type a vector or a dimension, above the first item
+      that asks for one (`physics.md`, "Answer shapes");
     - **a sentence the section's own exercises need and nothing on the page
       gives**: a method no example shows, or a datum no table prints (1.6
       keys 161 in.³ to liters and never raises a conversion factor to a
@@ -170,7 +183,10 @@ row under `chemistry.md`, "Shape rows", or the row of that shape under
 `physics.md`, "Answer shapes", **read on demand**: the rows the run facts
 list for the section ("Reading list"), every row they cite, and the row of
 any other shape a keyed answer fits. A row is cited by name: the `number`
-row.
+row. **A Chemistry row other than `number`, `count`, `closed-set`, `yes-or-no`,
+`choice-with-reason`, `name-or-level-per-part`, `two-units`,
+`several-quantities`, `quantities-in-one-sentence`, `explanation`, `drawing`,
+`graph-reading`, and `sortbins` is used only after the parent rules.**
 
 | Row | The keyed answer is |
 |---|---|
@@ -184,7 +200,7 @@ row.
 | `choice-with-reason` | a choice from the stem's set with a reason ("law (states a consistently observed phenomenon…)"; "increased, because…") |
 | `two-categories` | a choice that can name two of the stem's categories ("symbolic, microscopic") |
 | `prefix-factor` | an SI prefix's factor ("× 10⁻²") |
-| `unit-name` | the name of a unit that is one word or a counted word ("meters", "kilograms", "square meters", "cubic meters") or of a prefix ("centi") |
+| `unit-name` | the name of a unit that is one word or a counted word ("meters", "kilograms", "square meters", "cubic meters") or of a prefix ("centi"); its `accept` holds no symbol (`physics.md`, the `prefixed-quantity` row) |
 | `compound-unit` | a unit that is a quotient or a product ("meters/second", "kilograms/cubic meter"), or one whose degree sign is the point ("kelvin", never "°K") |
 | `ordering` | an ordering ("Rb < Li < N < F", "Si⁴⁺ < Al³⁺ < Ca²⁺ < K⁺") |
 | `comma-ordering` | an ordering the source prints with commas ("H, C, N, O, F" for "…in order of increasing electronegativity: C, F, H, N, O") |
@@ -233,7 +249,8 @@ else: `reaction-type` (Chemistry's row; the section's own) and
 an expression takes, its row and "The figures of a measured key".) It is
 **another name or form of the answer that the module itself prints** for the
 same thing — a synonym, a second name for a compound or a group, an
-abbreviation, a unit's symbol: 2.5's "oxygen group" beside the key
+abbreviation (never a unit's or a prefix's symbol: `physics.md`, the
+`prefixed-quantity` row): 2.5's "oxygen group" beside the key
 `chalcogen` — never one the author knows from elsewhere, never one the stem
 prints, and never one the module calls out of date. Or it is **the key's own
 words spelled another way that the grader does not fold**, which no module
@@ -241,16 +258,10 @@ needs to print: a British spelling outside the grader's three element folds
 (`metres`, `metres squared` — the grader reads sulph- as sulf-, aluminium and
 caesium, and nothing else), an irregular plural or singular, the closed or
 open form of a compound word (`oxy acid` beside `oxyacid`), the blank's
-phrase with its head noun ("Added items"), or another form of the key's own
-word that completes the stem's sentence as well (`soy` beside `soybeans`:
-1.1). A spelling the grader already reads — capitals, a hyphen, a regular
-plural, sulph- — is never a member. **A third kind, added on re-review**: a
-correct standard name or phrasing a learner would type that the module does
-not print, when a reference the fixer opened prints it for the same thing
-(IUPAC's "oxoacid" beside `oxyacid`) or the page or a sibling page prints it
-("angular" beside `bent`). The re-review standard
-(`docs/re-review/README.md`, "Accept lists") governs a finished page; an
-author still lists only the first two kinds.
+phrase with its head noun (`physics.md`, "The practice floor and fillers"), or
+another form of the key's own word that completes the stem's sentence as well
+(`soy` beside `soybeans`: 1.1). A spelling the grader already reads — capitals,
+a hyphen, a regular plural, sulph- — is never a member.
 
 ### Stems
 
@@ -310,15 +321,16 @@ author still lists only the first two kinds.
   stem say so: "Enter the cost to the nearest dollar."
 - **A part that leans on an earlier part** ("the cube in part (a)", "the
   nail") restates that part's GIVEN data inline, in its own sentence, never
-  its answer: "If a cube with an edge length of 0.843 cm is copper and has a
-  mass of 5.34 g, …". No parenthetical sentence and no pointer back: a stem
-  that prints the answer of the item above has answered it. A part that
-  points back in the source's own words ("at these times") is `physics.md`'s,
-  "Several questions in one stem". "The value you measured in the previous
-  item" is only for data the learner measured in a simulation. A part that
-  only refers back, with no datum to carry ("This lumber can be used as
-  vertical studs…"), keeps the source's words (gate:
-  `verify:source-coverage`: a part whose words no longer read as the source's).
+  its answer, nor a datum that answers an earlier part ("Source defects and
+  Source notes"): "If a cube with an edge length of 0.843 cm is copper and has
+  a mass of 5.34 g, …". No parenthetical sentence and no pointer back: a stem
+  that prints the answer of the item above has answered it. A part that points
+  back in the source's own words ("at these times") is `physics.md`'s, "Several
+  questions in one stem". "The value you measured in the previous item" is only
+  for data the learner measured in a simulation. A part that only refers back,
+  with no datum to carry ("This lumber can be used as vertical studs…"), keeps
+  the source's words (gate: `verify:source-coverage`: a part whose words no
+  longer read as the source's).
 - **A part named by its letter is named by its position.** The page prints no
   part letters, so "your prediction from (a)", "the molecules drawn in (a)
   and (b)", and a model answer's "the predictions from (a), (b), and (c)"
@@ -343,36 +355,38 @@ author still lists only the first two kinds.
   in the footer; a hint is not where a needed number lives. The fact goes in
   the stem, never in the family's shared hint, where it would tell which
   member needs it ("Hints", "The parts of one exercise are a family"). **An
-  added datum and the appendix parenthesis (page-skeleton rule 9) are one
-  parenthesis, the datum first**: "(The water forms as a gas. Standard
+  added datum and the appendix parenthesis ("The section page, in order", 9)
+  are one parenthesis, the datum first**: "(The water forms as a gas. Standard
   entropies are in Appendix G.)".
 - **A stem that needs an example, an exercise, or a figure the page does not
   print carries into the stem what the key depends on.** One of another
   section keeps the source's words with the reference named by title and
-  section and linked by page-skeleton rule 9 ("the example “Heat Flow in an
-  Instant Ice Pack” in [Section 5.2
+  section and linked by "The section page, in order", 9 ("the example “Heat
+  Flow in an Instant Ice Pack” in [Section 5.2
   Calorimetry](/physical-sciences/chemistry/05-thermochemistry/02-calorimetry/)"),
-  then restates in one parenthesis every GIVEN datum the key depends on —
-  never the example's result or the exercise's answer. A stem that
-  asks about each part of another exercise ("Determine the number of moles
-  and the mass requested for each reaction in [Exercise 4.40]"; "…each cell
-  in the previous exercise") and is answered part by part is one item per
-  answered part: this exercise's lead-in restated for one, then the
-  referenced exercise's part VERBATIM — the reaction, the cell, the complex,
-  with its data (the source gates match that part) — and the footer says the
-  parts were restated from the omitted exercise. A table of another section
-  is named by its describing phrase and section, never by a table number.
-  "Table N.M" and "Figure N.M" are refused everywhere but the footer and the
-  Source notes (lint `sourceNumberReferences`).
+  then restates in one parenthesis every GIVEN datum the key depends on — never
+  the example's result or the exercise's answer. A stem that asks about each
+  part of another exercise ("Determine the number of moles and the mass
+  requested for each reaction in [Exercise 4.40]"; "…each cell in the previous
+  exercise") and is answered part by part is one item per answered part: this
+  exercise's lead-in restated for one, then the referenced exercise's part
+  VERBATIM — the reaction, the cell, the complex, with its data (the source
+  gates match that part) — and the footer says the parts were restated from the
+  omitted exercise. A table of another section is named by its describing
+  phrase and section, never by a table number. "Table N.M" and "Figure N.M" are
+  refused everywhere but the footer and the Source notes (lint
+  `sourceNumberReferences`).
 - **A cross-reference to an exercise** is read against what the page renders.
   A body reference ("see Exercise 1.42 and Exercise 1.43") names only the
   keyed exercises on the page, by describing them ("see the foam-block
   density-simulation exercise at the end of this section"). A stem's
-  reference to an omitted exercise is dropped only after reading that
-  exercise for every datum the key depends on — a value, its exactness, a
-  stated figure count — and restating each in parentheses (1.6's cubit
-  exercise needs "(two significant figures)"). The footer says the reference
-  was dropped.
+  reference to an omitted exercise — where the stem neither says "repeat" nor
+  asks about each part of that exercise, which have their own bullets above —
+  is dropped only after reading that exercise for every datum the key depends
+  on — a value, its exactness, a stated figure count — and restating each, in
+  that exercise's own words where the reference stood, or in parentheses (1.6's
+  cubit exercise needs "(two significant figures)"). The footer says the
+  reference was dropped.
 - **A display equation inside an exercise stem** is set inline in the
   question, with `\frac`, and ends its sentence with a period before the
   part's text begins (lint `lintLeaks`: an inline equation that runs into the
@@ -450,9 +464,9 @@ author still lists only the first two kinds.
   page's figure of electronegativities; a bond energy from its table): where
   the table decides against the source, the page keys the table's answer with
   a Source note and an erratum; where it ties two members, both orders are
-  right (an ordering's `accept`: `chemistry.md`, "Electron configurations and
-  orderings"); where a yes-or-no turns on the tie, the item is a `selfcheck`
-  with a Source note.
+  right (an ordering's `accept`: `chemistry.md`, "Shape rows", the
+  `tied-ordering` row); where a yes-or-no turns on the tie, the item is a
+  `selfcheck` with a Source note.
 - **`last-digit` is decided by where the numbers come from**:
   - `0` when every number in the calculation is printed in the stem or exact
     by definition, however many steps it takes: a rounding drill,
@@ -598,32 +612,37 @@ author still lists only the first two kinds.
 - **A worked example converts to kelvin with 273.15 and prints the carried
   value** where a later step uses it (297.15 K, not the source's 297 K),
   under the Source note for rounded intermediates with one clause added for
-  the 273. A result that moves is a correction (9.2's gas thermometer, −33.3
+  the 273 to each of its two sentences: "the source converts the Celsius
+  temperature of this example to kelvin by adding 273", and "Here the
+  temperature is converted with 273.15 ([Section 1.6 Mathematical Treatment of
+  Measurement Results](…))". A result that moves is a correction (9.2's gas thermometer, −33.3
   °C for the source's −33.4).
 - Where two routes of this book end one unit apart, how the item is keyed is
   `physics.md`'s, "The figures of a measured key" (the other route's value in
-  `accept`). At STP the key is the ideal gas law's: $nRT/P$ with the book's
-  $R$ against the standard molar volume, 22.4 L (9.3: 88.1 against 88.0
-  g/mol). The hint names both routes, and the ledger note records both
-  values. The trials of a stem's own table one unit apart are two such
-  routes, the key the source's (12.3: 6.1 beside 6.2 × 10⁻²), and so are the
-  small-$x$ approximation and the exact root (14.7: 2.50 beside 2.51). More
-  than two units apart, the stem names the approximation: "Assume that the
-  change in concentration is small compared with 0.0325 *M*." Where the
-  approximation fails the 5% test the key is the exact root, no sentence is
-  added, and the hint names the test, never its verdict. **A key from
-  Appendix G is computed by every route its data offer (the free energies of
-  formation, and $\Delta H^\circ - T\Delta S^\circ$) before it is ruled, and
-  where the routes disagree in the key's last figure the source's key stands
-  if either route gives it** (16.4's printed 51: 1.04 and 1.00 × 10⁻⁸ against
-  the source's 1.0 × 10⁻⁸). **The same holds for any two routes a page
-  states**: an equilibrium constant from a standard cell potential is
-  computed with the page's 0.0592 V and with $RT/nF$ (the appendix's $R$ and
-  $F$), is keyed to two significant figures since the routes part at the
-  second, and the source's key stands where either route gives it (17.4's
-  printed 31 (a): 1.8 and 1.7 × 10⁻¹⁰, the source's 1.7 keyed); where neither
-  does, the key is the route of the page's stated constant (17.4's first
-  Check Your Learning: 6.5 × 10⁹).
+  `accept`).
+  - At STP the key is the ideal gas law's: $nRT/P$ with the book's $R$ against
+    the standard molar volume, 22.4 L (9.3: 88.1 against 88.0 g/mol). The hint
+    names both routes, and the ledger note records both values.
+  - The trials of a stem's own table one unit apart are two such routes, the
+    key the source's (12.3: 6.1 beside 6.2 × 10⁻²), and so are the small-$x$
+    approximation and the exact root (14.7: 2.50 beside 2.51). More than two
+    units apart, the stem names the approximation: "Assume that the change in
+    concentration is small compared with 0.0325 *M*." Where the approximation
+    fails the 5% test the key is the exact root, no sentence is added, and the
+    hint names the test, never its verdict.
+  - **A key from Appendix G is computed by every route its data offer (the
+    free energies of formation, and $\Delta H^\circ - T\Delta S^\circ$)
+    before it is ruled, and where the routes disagree in the key's last figure
+    the source's key stands if either route gives it** (16.4's printed 51:
+    1.04 and 1.00 × 10⁻⁸ against the source's 1.0 × 10⁻⁸).
+  - **The same holds for any two routes a page states**: an equilibrium
+    constant from a standard cell potential is computed with the page's 0.0592
+    V and with $RT/nF$ (the appendix's $R$ and $F$), is keyed to two
+    significant figures since the routes part at the second, and the source's
+    key stands where either route gives it (17.4's printed 31 (a): 1.8 and 1.7
+    × 10⁻¹⁰, the source's 1.7 keyed); where neither does, the key is the route
+    of the page's stated constant (17.4's first Check Your Learning: 6.5 ×
+    10⁹).
 - **A key that is a stem number by the law the item tests** (the total mass
   of products, 200.0 g, from 200.0 g of reactant) stands as a `fillin`; the
   ledger says so.
@@ -813,11 +832,16 @@ never states the shape of the result. The line is drawn by pairs:
 ### Selfchecks
 
 - **A `selfcheck`'s model answer is the source solution with its first letter
-  capitalized and a closing period added, and nothing else**; the footer says
-  "capitals and periods added" once. Rubric clauses start lowercase. A
-  one-value answer reaches its two rubric clauses by splitting the source's
-  own words — the quantity named, and its value with its unit. Two
-  exceptions, each said in the footer:
+  capitalized and a closing period added, and nothing else**, but for the two
+  forms below and what other rules order: an answer that is defective or
+  incomplete is completed or corrected (below), a part named by its letter is
+  named by its position ("Stems"), a drawing takes its sentences
+  ("Figures"), and symbols, signs, units, and figures are written as the page
+  writes them ("Notation"; `physics.md`, "Stems, closings, and displays" and
+  "Worked examples and body claims"). The footer says "capitals and periods added" once. Rubric
+  clauses start lowercase. A one-value answer reaches its two rubric clauses
+  by splitting the source's own words — the quantity named, and its value with
+  its unit. The two forms, each said in the footer:
   - **A bare value or bare symbol** ("0.230 g/mL", "d = 3.3 g/mL") has no
     words to split: the model answer names the quantity in the QUESTION's own
     words ("The density of the foam sample is 0.230 g/mL."), and the rubric
@@ -872,7 +896,9 @@ never states the shape of the result. The line is drawn by pairs:
     second clause starting at its verb ("is worthless", 4.4); the subject is
     not supplied again.
 - **A model answer that does not answer what the question asks, stops short
-  of it, or states something false is completed or corrected**. The source's
+  of it, or states something false is completed or corrected**. (An "Explain"
+  with no reason in the source's answer is left out of the stem instead:
+  `physics.md`, "Several questions in one stem".) The source's
   words stay; only what the defect needs is added or changed, in the book's
   voice, and a false statement is corrected, not left beside its correction.
   The rubric clauses are runs of the new model answer, and **a rubric clause
@@ -891,14 +917,14 @@ never states the shape of the result. The line is drawn by pairs:
 ### Source defects and Source notes
 
 - **A Source note beside an item the learner has not yet answered says THAT
-  the source's answer differs, never what the corrected fact is** — it sits
-  above the field, and the corrected value or name answers the item. It may
-  say which part differs, and no more, since the part named is all the
-  learner can take from it: "the ending of the name … does not follow this
-  section's own naming rules" (Section 19.2), "inexact in one count; the
-  model answer says where" (Section 19.3) — never the right ending or the
-  right count. Neither a Source note nor the footer repeats a self-check
-  rubric clause of three or more words (lint `lintLeaks`).
+  the source's answer differs, never what the corrected fact is** — the
+  learner can read it before answering, and the corrected value or name answers
+  the item. It may say which part differs, and no more, since the part named is
+  all the learner can take from it: "the ending of the name … does not follow
+  this section's own naming rules" (Section 19.2), "inexact in one count; the
+  model answer says where" (Section 19.3) — never the right ending or the right
+  count. Neither a Source note nor the footer repeats a self-check rubric
+  clause of three or more words (lint `lintLeaks`).
 - **A Source note for an item inside a `followup` sits after the exercise's
   last item and names no species**: beside the hidden follow-up it would tell
   which choice opens it. A note about a model answer stands inside that
@@ -908,38 +934,45 @@ never states the shape of the result. The line is drawn by pairs:
   product truncated rather than rounded" told the learner to round up). Form:
   "*Source note:* the answer graded here is not the one the source prints for
   the smallest circumference; the source’s value does not follow from the
-  stem’s data." The erratum holds the numbers. No other item of the page
-  prints the source's value either — a self-check's model answer or checks, a
-  hint, a display (lint `corrected-key-source-value`: the entry's
-  `sourcePrint` read as an exact token, except where the key is that value
-  rounded to fewer figures and it stands as an operand of a computation in a
-  math span, a carried digit). This is the ONE opening for a corrected key
-  ("the answer graded here is not the one the source prints"). **After it the
-  note closes with a period, or names one cause after a semicolon in one of
-  six sentences** (lint `corrected-key-note-template`; the sixth, on an
-  equation, is Chemistry's alone): the form's own, where "the stem" is the
-  data's home — the stem, the table, the figure, the example, or an appendix
-  by its link, two joined "the stem’s and [Appendix D](…)’s data" (Physics
-  1's Appendix D) — and "value" is "order" or "unit" where the item asks one;
-  "the source’s value is worked from a rounded intermediate result, not from
-  the stem’s data carried unrounded."; where the rules of Physics 1's Section
-  1.6 round another way, "the source’s printed answer is not rounded by the
-  significant-figure rules of [Section 1.6 Significant Figures](…)."; "the
-  source’s value answers a different quantity than the question’s words ask
-  for."; and "the source’s answer misprints one letter of the name." A cause
-  none of them names is a sentence of its own after the cause-free one. "For
-  this exercise" opens only the fixed sentences this section gives word for
-  word — a key worked with this book's constant, and a key widened. A key
-  that differs from the print only in its figures takes no note
-  (`physics.md`, "The figures of a measured key").
+  stem’s data." The erratum holds the numbers.
+  - No other item of the page prints the source's value either — a
+    self-check's model answer or checks, a hint, a display (lint
+    `corrected-key-source-value`: the entry's `sourcePrint` read as an exact
+    token, except where the key is that value rounded to fewer figures and it
+    stands as an operand of a computation in a math span, a carried digit).
+  - This is the ONE opening for a corrected key ("the answer graded here is
+    not the one the source prints"), but for the fixed sentences: "for this
+    exercise" opens only the three this page gives word for word — a key worked
+    with this book's constant and a key worked with this page's table value
+    ("Numeric keys"), and a key widened (below).
+  - **After it the note closes with a period, or names one cause after a
+    semicolon in one of six sentences** (lint `corrected-key-note-template`;
+    the sixth, on an equation, is Chemistry's alone):
+    - the form's own, where "the stem" is the data's home — the stem, the
+      table, the figure, the example, or an appendix by its link, two joined
+      "the stem’s and [Appendix D](…)’s data" (Physics 1's Appendix D) — and
+      "value" is "order" or "unit" where the item asks one;
+    - "the source’s value is worked from a rounded intermediate result, not
+      from the stem’s data carried unrounded.";
+    - where the rules of Physics 1's Section 1.6 round another way, "the
+      source’s printed answer is not rounded by the significant-figure rules
+      of [Section 1.6 Significant Figures](…).";
+    - "the source’s value answers a different quantity than the question’s
+      words ask for.";
+    - "the source’s answer misprints one letter of the name."
+  - A cause none of them names is a sentence of its own after the cause-free
+    one.
+  - A key that differs from the print only in its figures takes no note
+    (`physics.md`, "The figures of a measured key").
 - **A source key the arithmetic does not reach** is a suspected defect: the
   author transcribes the source key and reports it, and the parent rules.
   Once the CNXML, the PDF, and the computation are compared and the defect is
   confirmed, the page keys the computed value, a Source note follows the
-  item, and the decisions entry, the `DISCLOSED_DEVIATIONS` line, and the
-  erratum follow (core §0 rule 4).
-- Where the factor is a table's, the erratum says "the book's table against
-  the source's factor", not a slip.
+  item, and the parent adds the decisions entry, the `DISCLOSED_DEVIATIONS`
+  line, and the erratum (`docs/authoring-playbook.md` §0, rule 4).
+- Where a key is corrected because the source's working took another value for
+  a factor than this book's table prints, the erratum says "the book's table
+  against the source's factor", and does not call it a slip.
 - **Every disclosed key deviation of this book carries a "the answer graded
   …" Source note** (test `tools/verify/verify-source-keys.test.mjs`: counts
   them, one note for a vector's components, and takes a note that says the
@@ -972,9 +1005,10 @@ never states the shape of the result. The line is drawn by pairs:
   image with an alt that says what is drawn, and one sentence inside the
   model answer that names the flaw; the Source note on it is `physics.md`'s,
   "Worked examples and body claims" and "Answers that are a drawing".
-- A stem's note follows the item, after the self-check under it, and names
-  neither form; a model answer changed to match the stem is a `solution`
-  deviation.
+- The note on a misprint corrected in a stem (`physics.md`, "Stems, closings,
+  and displays") follows the item, after the self-check under it, and names
+  neither the source's form nor the corrected one; a model answer changed to
+  match the corrected stem is a `solution` deviation.
 - **A stem datum whose UNIT is a misprint is corrected**, the key with it:
   9.5's balloon printed liquid propane's density as 0.5005 g/L, lighter than
   air, and both keys came out a thousand times too small. The page prints
@@ -999,17 +1033,18 @@ never states the shape of the result. The line is drawn by pairs:
   the reference is left unlinked and why, without the caption's words. An
   appendix's own Source note or footer that prints the key counts, and the
   appendix reference is then left unlinked with a footer clause (16.4's
-  printed 35(b)). Where the linking page itself prints the key and discloses
-  it, and page-skeleton rule 9 requires the link, the link stands and the
-  footer names the linked section as printing the key (18.2's lithium
-  chloride anode item and Section 17.7) (lint `stem-link-prints-key`: a
-  number with its unit, a name, a formula, or an equation key against the
-  linked page or the section an anchor names; an appendix table's cell is the
-  item's design; cleared by that footer clause). A body link to a table
-  appendix whose row prints a fill-in's key, where the item's own stem does
-  not link that appendix, stands and is disclosed in a footer clause naming
-  the appendix, the row, and the item, no value (21.3's Appendix M radium-226
-  row; lint `body-link-appendix-row-key`).
+  printed 35(b)).
+  - The link stands where the item's own page itself prints the key and
+    discloses it, and "The section page, in order", 9, requires the link: the
+    footer names the linked section as printing the key (18.2's lithium
+    chloride anode item and Section 17.7) (lint `stem-link-prints-key`: a
+    number with its unit, a name, a formula, or an equation key against the
+    linked page or the section an anchor names; an appendix table's cell is
+    the item's design; cleared by that footer clause).
+  - A body link to a table appendix whose row prints a fill-in's key, where the
+    item's own stem does not link that appendix, stands and is disclosed in a
+    footer clause naming the appendix, the row, and the item, no value (21.3's
+    Appendix M radium-226 row; lint `body-link-appendix-row-key`).
 - **On a page that teaches a rule, every "reason" a worked example gives, and
   every intermediate value it prints, is a claim to test against that rule.**
   1.5 states the round-half-to-even rule and then gives "the retained digit
@@ -1018,8 +1053,9 @@ never states the shape of the result. The line is drawn by pairs:
   a wrong key is.
 - **A body fact corrected against an outside source**: whether the page
   corrects it or keeps the source's words is `physics.md`'s, "Worked examples
-  and body claims". Its note is an italic `*Source note:*` paragraph directly
-  after the paragraph that cites the authority — or directly after the figure
+  and body claims". Its note is a `*Source note:*` paragraph, the label alone in italics, that
+  says what the source prints and cites the authority, directly after the
+  corrected paragraph — or directly after the figure
   or table, when the paragraph introduces one (lint `sourceNotesBeforeFigure`: a
   paragraph that points below, the note, then the figure or table; and lint
   `source-note-before-introduced-figure`: a paragraph that says "shown in the
@@ -1102,39 +1138,45 @@ formula inside math is `\ce{…}`.**
 
 **In prose** — body text, table cells, captions, alt text, exercise stems,
 options, hints — formulas and ions are written with Unicode sub- and
-superscripts: `H₂O`, `¹⁴C` (lint `unicodeFormula`: the ASCII spelling, `H2O`). A
-quantity is prose too: `15.00 g`, `75.0 mL`, `128.9 g/mol` — never `$15.00\
-\text{g}$`, which an exercise string speaks as "15.00g". A minus sign is U+2212
-(−) wherever it stands — prose, stems, model answers, table cells — whatever
-dash the source typed. An expression with a symbol on each side is all math,
-never half: `$Q_c = K_c$`; `$\ln k$`, not "ln $k$" (lint
-`function-name-outside-math`: "ln" and "log"; `sign-outside-variable-math`: a
-sign). A symbol given a number in running text is `physics.md`'s, "Decided", 2.
-Arithmetic stays in math — a fraction, a conversion factor, a chain of
-equalities, a relation between two quantities (`$1\ \text{ppm} = 10^{3}\
-\text{ppb}$`) — and so do display math and an `answerDisplay`. **A quotient unit
-in prose, stems, and closing sentences is written with a slash** (m/s, J/mol,
-kJ/mol); only a bare reciprocal keeps its exponent, as its own math span
-(`$\text{s}^{-1}$`, `$\text{m}^{-1}$`). Body display math keeps the source's
-form, and each change from the source's form is a footer clause. The unit of the
-gas constant in prose, hints, stems, and Key terms is J/(mol K), its value the
-one the module prints, and an entropy or molar heat capacity is in J/(mol K) in
-the prose, stems, hints, and table headings of section pages and Knowledge
-Checks (lint `entropy-unit-form`; lint `gas-constant-unit`); the appendices keep
-the source's exponent form, and display math keeps the source's mol⁻¹ K⁻¹.
-**"Wave–particle" takes an en dash**, and a source hyphen that stands for a dash
-("wave-they", "range-wavelengths") is set as the dash the house uses elsewhere
-on the page, with a footer clause (lint `dashHyphens`: a hyphen before a
-clause-opening word — they, it, these, which, but — and one between a range's
-numbers with a unit, "3 kHz-300 GHz"; a dash-hyphen before any other word,
-"range-wavelengths", is the reader's to catch).
+superscripts: `H₂O`, `¹⁴C` (lint `unicodeFormula`: the ASCII spelling, `H2O`).
 
+- A quantity is prose too: `15.00 g`, `75.0 mL`, `128.9 g/mol` — never
+  `$15.00\ \text{g}$`, which an exercise string speaks as "15.00g".
+- A minus sign is U+2212 (−) wherever it stands — prose, stems, model answers,
+  table cells — whatever dash the source typed.
+- An expression with a symbol on each side is all math, never half: `$Q_c =
+  K_c$`; `$\ln k$`, not "ln $k$" (lint `function-name-outside-math`: "ln" and
+  "log"; `sign-outside-variable-math`: a sign). A symbol given a number in
+  running text is `physics.md`'s, "Decided", 2.
+- Arithmetic stays in math — a fraction, a conversion factor, a chain of
+  equalities, a relation between two quantities (`$1\ \text{ppm} = 10^{3}\
+  \text{ppb}$`) — and so do display math and an `answerDisplay`.
+- **A quotient unit in prose, stems, and closing sentences is written with a
+  slash** (m/s, J/mol, kJ/mol); only a bare reciprocal keeps its exponent, as
+  its own math span (`$\text{s}^{-1}$`, `$\text{m}^{-1}$`). Body display math
+  keeps the source's form, and each change from the source's form is a footer
+  clause.
+- The unit of the gas constant in prose, hints, stems, and Key terms is
+  J/(mol K), its value the one the module prints, and an entropy or molar heat
+  capacity is in J/(mol K) in the prose, stems, hints, and table headings of
+  section pages and Knowledge Checks (lint `entropy-unit-form`; lint
+  `gas-constant-unit`); the appendices keep the source's exponent form, and
+  display math keeps the source's mol⁻¹ K⁻¹.
+- **"Wave–particle" takes an en dash**, and a source hyphen that stands for a
+  dash ("wave-they", "range-wavelengths") is set as the dash the house uses
+  elsewhere on the page, with a footer clause (lint `dashHyphens`: a hyphen
+  before a clause-opening word — they, it, these, which, but — and one between
+  a range's numbers with a unit, "3 kHz-300 GHz"; a dash-hyphen before any
+  other word, "range-wavelengths", is the reader's to catch).
 - **In items every Greek letter is written one way**: the letter itself in a
-  `textin`, a `selfcheck`, or a `sortbins` label; math (`$\sigma$`,
-  `$\alpha$`) in a `multiplechoice` or `fillin` question, option, hint, or
-  key, and in a `selfcheck` that shares a `multiplechoice`'s stem (lint
+  `textin`, a `sortbins` label, or a rubric clause (one with a subscript is
+  `physics.md`'s, "Lints"); math (`$\sigma$`, `$\alpha$`) in a
+  `multiplechoice` or `fillin` question, option, hint, or key, and in a
+  `selfcheck`'s question, hint, and model answer, as in the body (lint
   `greekOutsideMathInGradedItems`: a letter outside math in a choice or a
-  fill-in; a hyphenated prefix, "α-amino acid", keeps the letter). A `textin`
+  fill-in; lint `selfcheckGreekHits`: one in a self-check's question, hint, or
+  model answer, its figures' alts aside; a hyphenated prefix, "α-amino acid",
+  keeps the letter). A `textin`
   key takes the letter or its name as the module prints the term: the grader
   reads the two as one, so neither is an `accept` member (lint `lintHugo`).
 - **American spelling and the curly apostrophe** in prose, alts, and item
@@ -1178,11 +1220,12 @@ numbers with a unit, "3 kHz-300 GHz"; a dash-hyphen before any other word,
   comma (the source writes both "1000 mL" and "1,000 mL"). Inside math every
   number of four or more digits is grouped (`$8{,}119$`, an `answerDisplay`
   of `$5{,}371\ \text{°F}$`, `1{,}000\ \text{mL}`), whatever the source
-  prints; only a year stays bare. The lint passes 1000–2099 except before a
-  unit, so a number in that band that is not a year is grouped by hand. A
-  number with a decimal part is grouped too, `6{,}894.8` (lint
-  `lintHugo`, on Physics and Chemistry). The grader reads a typed `5,371`
-  as 5371.
+  prints; only a year stays bare. The lint takes a bare 1000–2099 for a year
+  except before a unit, with a decimal part, in an `answerDisplay`, or where
+  the same item or paragraph prints that value grouped, so any other number in
+  that band that is not a year is grouped by hand. A number with a decimal part
+  is grouped too, `6{,}894.8` (lint `lintHugo`, on Physics and Chemistry). The
+  grader reads a typed `5,371` as 5371.
 - **Rows of an `aligned` display that each hold a fraction are separated by
   `\\[6pt]`** (lint `crowdedFractionRows`).
 - **A proportionality sign is math, `$\propto$`** (lint `bareProportionality`).
@@ -1231,12 +1274,13 @@ grade `0.674`, no item's key, under `last-digit:1`.)
   rounded (1.5); any other stem number typed back is "Not quite" (lint
   `stemValueProblem`; gate `verify:replay`).
 - **`decimal-places:<n>`** (1–6) in place of `sig-figs:<n>` for a logarithm
-  (a pH, a pOH, a pK; its verdicts are in `chemistry.md`, "Measured
-  quantities"), beside its `last-digit:<k>`: the same comparison counted from
-  the decimal point, n the figures of the datum it is the logarithm of. The
-  key is one plain decimal with n places (`4.74`, `-0.40`);
+  (a pH, a pOH, a pK), beside its `last-digit:<k>`: the same comparison counted
+  from the decimal point, n the figures of the datum it is the logarithm of.
+  The key is one plain decimal with n places (`4.74`, `-0.40`);
   `decimal-places:1` takes `last-digit:0` (lint `measuredKeyProblem`). The
-  closing names the quantity, not the count: "Enter the pH."
+  closing names the quantity, not the count: "Enter the pH." A sound level in
+  decibels is not ruled by this bullet: it is open until Chapter 17's values
+  reading.
 
 - **Nothing else changes how a computed value is compared** (a value read off
   a graph has its own form, `chemistry.md`, "Graph readings"; no width and no
@@ -1264,7 +1308,7 @@ last-digit:1`:
 | `0.67` | form | "That agrees with the answer as far as it goes — now give it to 3 significant figures." Said of a response written to fewer figures that EQUALS the key rounded to the response's own count of figures |
 | `6.52/128.9/0.0750` written as a fraction | form | "…now finish the calculation and enter just the result, to 3 significant figures." |
 | `0.674 M`, `0.674 mol/L` | unit | "That value is right — enter it without the unit." |
-| `0.676` | incorrect | "Close, but not within rounding of the answer. If you rounded partway through, carry the extra digits through every step and round only the final result. If you looked up a value, such as an atomic mass, use every digit the table prints." Said of a response written to the right count of figures (or a readout that rounds to one) that misses the allowance by one unit of the last figure of a two-figure key, or by up to two of a longer one; never at one figure |
+| `0.676` | incorrect | "Close, but not within rounding of the answer. If you rounded partway through, carry the extra digits through every step and round only the final result. If you looked up a value, such as an atomic mass, use every digit the table prints." Said of a response written to the right count of figures (or a readout that rounds to one) that misses the allowance by one unit of the last figure of a two-figure key, or by up to two of a longer one, or that is within ten units of a key of five or more figures under `last-digit:1` or `2`; never at one figure |
 | `0.6`, `0.774` | incorrect | |
 | `802` against `-802`; `-265` against `265` | incorrect | "The size is right, but the sign is not. Check whether the value should be positive or negative." Said of a response right but for its sign, inside the item's own allowance (or the readout of such a value); no key or allowance changes, and it names no quantity |
 | `1.31` against `1310`; `1310` against `1.31` | incorrect | "The digits are right, but the value is a thousand times off. Check the unit the question asks for." Exactly 10³ or 10⁻³ times a right value (J typed where kJ is asked); never for 10¹, 10², or 10⁶, nor a value merely near |
@@ -1341,7 +1385,8 @@ which `physics.md` rules ("Decided", 5) — and only a defect of the drawing is
 corrected on it: a wrong, cut-off, or overprinted label, a margin, a line
 moved off a letter, a wide row broken in two. Each correction is one recorded
 step of `tools/source/media-edit.py`, listed in the book's media manifest, so
-that a new download repeats it, and is named in the page's footer; the alt
+that a new download repeats it, and is named in the page's footer; the author
+reports the correction a figure needs, and the parent makes it; the alt
 describes the corrected image. What needs a new drawing gets a Source note
 instead. The rest is under `chemistry-inherited.md` "Figures" — the alt and
 `longdesc` policy, and the rule that every claim comes off the artwork.
@@ -1376,12 +1421,12 @@ An image outside any captioned figure takes the answer for its shape:
 - **A table printed as an image**: a drawing that shares the image is kept as
   a crop (the molecular model beside each of 3.1's calculation tables): a
   manifest entry of its own with a `crop` of the source image (`npm run
-  source:media -- --book physics-1 --crops`), its alt describing the model
-  alone, and the footer saying the table was replaced and the model kept. **A
-  table whose cells are themselves drawings stays the source's image**, with
-  an extended description that transcribes its cells and the footer saying so
-  (the table of functional groups on 20.1: a structure and a ball-and-stick
-  model in every row).
+  source:media -- --book physics-1 --crops`), which the author reports and the
+  parent makes, its alt describing the model alone, and the footer saying the
+  table was replaced and the model kept. **A table whose cells are themselves
+  drawings stays the source's image**, with an extended description that
+  transcribes its cells and the footer saying so (the table of functional
+  groups on 20.1: a structure and a ball-and-stick model in every row).
 
 ```
 {{</* selfcheck question="Write the Lewis structure for arsenic trifluoride, AsF₃." hint="Count the valence electrons first." */>}}

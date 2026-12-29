@@ -34,7 +34,9 @@ of the book, or whatever split the chapter count makes even.
   Review Exercises), graded against the book's official Answer Key. Use only an
   item whose answer is visibly present in the key. OpenStax often prints only
   odd-numbered answers, but parity can change by chapter—inspect the actual key
-  pages rather than assuming.
+  pages rather than assuming. (In a Calculus check, a section these sets do
+  not reach takes a keyed end-of-section exercise:
+  `docs/briefs/calculus/kc-prompts/author.md`, rule 3.)
 - Same shortcodes as sections (`{{</* fillin */>}}`,
   `{{</* multiplechoice */>}}`, `{{</* graphplot */>}}`), just without hints —
   the no-hint lint reads the whole file, so it covers `graphplot`'s `hint=`
@@ -56,12 +58,15 @@ of the book, or whatever split the chapter count makes even.
   do not force a conversion. A multipart source item
   ("standard form, vertex, intercepts, and graph") may contribute its graph
   part as the graphplot; record the split in the ledger like any other
-  part-selection.
+  part-selection. (Not in a Calculus check:
+  `docs/briefs/calculus/kc-prompts/author.md`, rule 5.)
 - **Distribution.** Every section in the range is represented; beyond that
   the count per section follows the source pool — usually two or three
   items, chosen for coverage of the section's skills, never a fixed quota.
   A section whose Review Exercises are all one skill gets one or two items;
-  one whose pool spans several gets more. No count is linted.
+  one whose pool spans several gets more. No count is linted. (A Calculus
+  check uses its whole keyed pool:
+  `docs/briefs/calculus/kc-prompts/author.md`, rule 1.)
 - Remove print-only labels such as `Try It 7.31` and standalone `(a)` markers
   from learner-facing component fields. Preserve every source item number in
   the source ledger. Required figures are recreated semantically (spec-first)

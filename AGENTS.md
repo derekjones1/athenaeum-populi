@@ -1,96 +1,23 @@
 # Athenaeum Populi — Hugo agent notes
 
 This repository is the production Hugo architecture; `docs/architecture.md`
-has the build and deployment design. For content work, follow
-`docs/authoring-playbook.md` — the subject-neutral core — plus the subject
-playbook under `docs/subjects/` for the book you are authoring; for
-knowledge checks, also the subject's edition —
-`docs/knowledge-check-playbook-math.md`,
-`docs/knowledge-check-playbook-life-sciences.md`, or
-`docs/knowledge-check-playbook-chemistry.md`. The five OpenStax math
-books — the three algebra books, Precalculus 2e, and Calculus Volume 1 —
-are `complete`; also
-follow `docs/subjects/math.md` and `docs/source/openstax-source-workflow.md`.
-Biology 2e is `complete` (47 chapters, 208 sections); its rules are
-`docs/subjects/life-sciences.md` (the shelf's baseline) plus
-`docs/subjects/biology.md` (the book's delta), on the same source workflow.
-OpenStax Microbiology is `complete` (26 chapters, 127 sections); its rules
-are in `docs/subjects/microbiology.md`, which records how it differs from
-Biology 2e (unkeyed prose exercises, no per-module glossary, new box and
-item types). Anatomy and Physiology 2e is `complete` (28 chapters in
-six units, 169 sections); its rules are in
-`docs/subjects/anatomy-physiology.md`, which records the scan, its two
-book-specific rules (Interactive Link Questions, References), and that its
-pin postdates its PDF; a chapter is run from
-`docs/briefs/anatomy-physiology/run.md` (the parent's recipe) with the
-agent briefs beside it — versioned there, not re-derived per session.
-Chemistry 2e is `complete` (21 flat chapters, 114 sections, pinned
-November 9, 2026; the first book under `content/physical-sciences/`):
-its cover, `content/physical-sciences/chemistry/_index.md`, lists the
-chapters under `## Chapters`, and its thirteen appendices are the
-library's first
-reference pages (`appendices/<letter>-<slug>.md`, generated from the
-CNXML's tables and held to them cell by cell); `docs/subjects/chemistry.md`
-holds the source, the page skeleton, the exercise rules (only source-keyed
-exercises reach the page), the notation, measured-quantity grading
-(`\ce{…}` formulas in math, `sig-figs:<n> last-digit:<k>` fill-ins,
-`reading:<division>` fill-ins for a value read off a graph, and
-one right answer per item: a key that depends on an atomic mass is what
-the book's own periodic table, `data/chemistry/elements.json`, gives), typed
-formulas, equations, electron configurations, orderings, sets of quantum
-numbers, rate laws, mass-action expressions, and cell schematics (`textin` with `answerForm="formula"`, `"equation"`,
-`"configuration"`, `"ordering"`, `"quantum-numbers"`, `"rate-law"`, `"mass-action"`, or `"cell"`), hybridization
-labels (a plain `textin` keyed `sp³d`) and bond orders (a `fillin` with
-`answerForm="decimal-or-fraction"`),
-the appendix rules, and
-the figure rules, and what the book inherits from the other playbooks is
-`docs/subjects/chemistry-inherited.md`; a chapter is run from `docs/briefs/chemistry/run.md` with
-the agent briefs beside it, and a Knowledge Check (one per block of
-chapters, two to three items per section, its calculation items re-asking
-worked examples) from `docs/briefs/chemistry/kc-run.md` under
-`docs/knowledge-check-playbook-chemistry.md`. Calculus Volume 1 is
-`complete` (six chapters, 45 sections, pinned December 13, 2026, under
-`content/math/calculus-volume-1/`, with two Knowledge Checks), and so are
-Calculus Volume 2 (seven chapters, 43 sections, pinned December 21, 2026,
-under `content/math/calculus-volume-2/`, with two Knowledge Checks; its
-first two chapters are derived from Volume 1's last two) and Calculus
-Volume 3 (seven chapters, 43 sections, pinned December 22, 2026, under
-`content/math/calculus-volume-3/`, with two Knowledge Checks; its first
-chapter is derived from Volume 2's last); the three were audited together
-and closed on December 23, 2026;
-`docs/subjects/calculus.md` holds the volumes' source, how its CNXML maps
-to a page, and its rulings on item shapes (limits, infinite limits, sets
-that offer non-existence, table and graph readings, continuity classes,
-proofs and the $\delta$ a proof chooses, domains and ranges in interval
-notation, closed classes, graphs to draw or recognize) on top of
-`docs/subjects/math.md`; a chapter is run from `docs/briefs/calculus/run.md`
-with the briefs beside it, on `main`, and a Knowledge
-Check from `docs/briefs/calculus/kc-run.md`. University Physics Volume 1
-is `in-progress` (two units, 17 chapters, 99 sections, pinned December 23,
-2026, under `content/physical-sciences/physics-1/`; the site calls the
-three volumes Physics 1, 2, and 3); Chapters 1 to 9 (Chapter 2 the pilot's) are
-authored, with the Knowledge Checks of the first two blocks (Chapters 1 to 4
-and 5 to 8), its seven appendices are reference pages (Appendix C's constants
-and Appendix F's periodic table are the site's own, shared with Chemistry
-2e), and the Chapter Review page type (`chapter-review.md`, one per
-chapter, mapped under `reviews`) is built, and
-`docs/subjects/physics.md` records the scan, the decisions (made December
-23, 2026), the answer shapes ruled on the grader, the authoring rules the
-pilot wrote, and the state of the gates, and what the book takes from
-Chemistry is `docs/subjects/physics-inherited.md`; a chapter is run from
-`docs/briefs/physics/run.md` with the agent briefs beside it. A Knowledge
-Check (one per block of chapters, five in all) is run from
-`docs/briefs/physics/kc-run.md` under Chemistry's edition of the check
-playbook, as `physics.md`, "Knowledge Checks", amends it. A lint
-written for Chemistry is ruled for Physics in
-`tools/lint/physics-rulings.mjs` (a test fails when one has no ruling), and
-a gate takes a book's paths from `tools/lib/books.mjs`, never from a
-literal. Dated
-narrative — retrospectives, per-chapter logs, closed programmes — lives in
-`docs/history/`, one file per playbook; the playbooks keep only what is
-operative. Closed programmes that no run reads any more — the re-review
-campaign, the figure-alt passes, and their kit — are archived under
-`docs/archive/` (its README says what is there and why).
+has the build and deployment design. `CLAUDE.md` names the file to open for
+each task: the run recipes, the playbooks that govern each book, and the
+procedure for a page already finished. Dated narrative — retrospectives,
+per-chapter logs, closed programmes — lives in `docs/history/`, one file per
+playbook; the playbooks keep only what is operative. Closed programmes that
+no run reads any more — the re-review campaign, the figure-alt passes, and
+their kit — are archived under `docs/archive/` (its README says what is there
+and why).
+
+## The books
+
+University Physics Volume 1 (Physics 1 on the site) is the book being
+written. Its cover, `content/physical-sciences/physics-1/_index.md`, lists
+the chapters on the site, and `docs/history/physics.md` names the next run;
+a chapter is run from `docs/briefs/physics/run.md` and a Knowledge Check
+from `docs/briefs/physics/kc-run.md`. `npm run source:verify` prints every
+book's status, chapters, and sections.
 
 ## Stack and constraints
 
@@ -130,19 +57,65 @@ campaign, the figure-alt passes, and their kit — are archived under
   enforced book-wide, and full coverage in `build-map`/`verify-map`. A book
   still being written follows the scaffolded-chapter procedure in
   `docs/source/openstax-source-workflow.md`.
+- A lint written for Chemistry is ruled for Physics in
+  `tools/lint/physics-rulings.mjs` (a test fails when one has no ruling), and
+  a gate takes a book's paths from `tools/lib/books.mjs`, never from a
+  literal.
 
 ## Commands
+
+### Proves your work
+
+- `npm run verify-section -- <page>` — lint, render, and grade one page; run
+  while the page is written, and before handing work back
+  (`docs/authoring-playbook.md` §4, step 4)
+- `npm run source:diff -- <page>` — the page's prose against its pinned
+  module; a report, not a gate (the same step)
+- `npm run lint` / `npm run validate` — the content lint, or the structure
+  check, alone; `npm test` runs both
+- `npm test` — unit tests, content validation, per-page verification, the
+  answer cross-check, the source-key and answer-ledger gates, math lint,
+  figure label readability, the documents' word count; stays offline and never fetches upstream — in
+  CI, the gates that read the pinned CNXML (`verify:source-keys`,
+  `verify:source-coverage`, `verify:source-tables`, `verify:kc-sources`,
+  `verify:fillin-residual`) run strict against the fetched checkouts instead
+  of skipping
+- `npm run ci` — complete local equivalent of CI
+- `npm run baseline:update` — recount the five published baselines and
+  rewrite package.json's `--min-verified`, `--min-confirmed`,
+  `--min-replayed`, `--min-exercises`, and `--min-covered` in place (`-- --allow-decrease`
+  for a deliberate drop, named in the commit)
+
+Every authoring rule in the content lint is an error — the lint has no
+warning level (working rules: `docs/authoring-playbook.md` §5). If a rule
+fires on sound content, narrow the rule and add a test for the case it got
+wrong — do not exempt the page. When authoring moves any published
+baseline (`--min-verified`, `--min-confirmed`, `--min-replayed`,
+`--min-exercises`, `--min-covered`), end the session with `npm run baseline:update` and
+commit the rewrite together with the content.
+
+### Serve and build
 
 - `npm run serve` — local Hugo server (port 1313)
 - `npm run serve:public` — serve the built `public/` with no livereload
   (port 1315; what the screenshot tools read, and where a page is left open
   for review — the browser suite starts its own on port 1319, so a server
   left running on 1315 never blocks it)
-- `npm test` — unit tests, content validation, per-page verification, the
-  answer cross-check, the source-key and answer-ledger gates, math lint,
-  figure label readability, the documents' word count; stays offline and never fetches upstream — in
-  CI, the source gates (`verify:source-keys`, `verify:fillin-residual`) run
-  strict against the fetched checkouts instead of skipping
+- `npm run build` — clean production build plus global Pagefind
+- `npm run check:build` — route, link, search, SEO (composed titles,
+  breadcrumb/entity JSON-LD), and file-count gates
+- `npm run check:external-links` — report-only: follow every external URL in
+  the content tree (`--only-openstax` for the Link to Learning redirects)
+  and list the dead, blocked, and unreachable ones; needs the network, so it
+  is not in `test` or `ci`. `node tools/build/check-external-links.mjs
+  <book root> --register <its register>` rewrites the register the footer
+  lint of a physical-sciences book reads offline — one register per book
+  (`externalLinksRegister`, `tools/lib/books.mjs`), written only from that
+  book's own content root; any other pair, the npm script's `content`
+  included, is refused
+
+### Lists and meters
+
 - `npm run claims:signs -- <page or directory>` — list each sentence of a
   Physics page that says a quantity is "always positive" or "never negative",
   for the claim pass to read; a list, not a gate
@@ -158,6 +131,9 @@ campaign, the figure-alt passes, and their kit — are archived under
   drift, and `-- --record <document>` then records its words; a document
   is consolidated whole only when Derek asks, by the cuts that cannot lose
   a rule: `docs/briefs/consolidate.md`
+
+### Figures
+
 - `npm run check:figures` — build every spec-first figure and fail on any
   label printed across other ink (part of `npm test`)
 - `npm run figures:status -- <dir>` — the figure-engine conversion check:
@@ -168,12 +144,9 @@ campaign, the figure-alt passes, and their kit — are archived under
   <before.json>` — the figure regression check for an engine change: every
   figure renders byte for byte or is listed (`--exclude <path>` skips a page
   being edited; `docs/subjects/math.md`, "Static figures")
-- `npm run figures:numberlines -- [--dry-run] [--gallery out.html] <path>` —
-  the number-line converter (the conversion backlog closed October 2026;
-  `docs/archive/re-review.md`)
-- `npm run figures:convert -- [--dry-run] [--gallery out.html] <path>` —
-  the legacy `data-spec` converter (the conversion backlog closed October
-  2026; `docs/archive/re-review.md`)
+
+### Answer and source gates
+
 - `npm run verify:replay` — replay every printed question span (source and
   MathLive-normalized spellings) through the grader so no exercise is passable
   by retyping its own prompt; holds a `--min-replayed` FLOOR (parallel,
@@ -197,9 +170,10 @@ campaign, the figure-alt passes, and their kit — are archived under
   baseline (part of `npm test`). Needs the pinned bundles (`npm run source:fetch`): an absent
   bundle is skipped by name on stderr with no floor applied, so run it
   locally, with every bundle fetched, before pushing
-- `npm run verify:source-coverage` — refuse a life-sciences page that drops
-  a source end-of-section exercise: every exercise, lettered part, and
-  Matching entry in the pinned CNXML must have a rendered counterpart on its
+- `npm run verify:source-coverage` — refuse a page of the life-sciences
+  or physical-sciences shelf that drops a source end-of-section exercise:
+  every exercise (on Chemistry and Physics, every keyed one), lettered part,
+  and Matching entry in the pinned CNXML must have a rendered counterpart on its
   page (scored stem/option match, one-to-one), a Check Your Understanding
   fold the matcher can see, or a reviewed entry in the tool's
   `LISTED_EXERCISES` (disclosed folds and reworded conversions; an entry
@@ -207,8 +181,7 @@ campaign, the figure-alt passes, and their kit — are archived under
   stale). `--min-covered` is the count of covered source units; for a
   finished book that is the source's own unit total, so covered = total
   means nothing is missing, and it moves only when the source pin moves.
-  It also rises with every chapter of a book still being written
-  (Chemistry's moved 4,372 → 4,501 with chapter 4), and
+  It also rises with every chapter of a book still being written, and
   `npm run baseline:update` rewrites it. Skips absent
   bundles like `verify:source-keys` (part of `npm test`)
 - `npm run verify:source-tables` — hold every table cell of a reference page
@@ -247,6 +220,9 @@ campaign, the figure-alt passes, and their kit — are archived under
   there whose note is only the solve placeholder, or a Knowledge Check
   record whose note does not open with its `KC <n> <N.M> §` tie (the fix
   is `ledger:provenance`)
+
+### Ledger, solve, and Knowledge Check
+
 - `npm run solve:emit -- <root> --out <dir>` / `npm run solve:compare -- <answers.json> content --out <dir>`
   — the orchestrator's pass over a prose book's graded questions, and the
   blind solve of the math fill-ins no mechanical reading reaches: `emit`
@@ -264,9 +240,10 @@ campaign, the figure-alt passes, and their kit — are archived under
   prints every disagreement and "also defensible" flag, refuses to record
   one until it carries an `adjudicated` note settled against the CNXML, and
   writes the ledger records (`solved: { by, result }`) for `ledger:merge`
-- `npm run ledger:provenance -- [root] --out <dir>` — give every
-  life-sciences ledger record whose note is only the solve placeholder a
-  provenance note derived again from the source (the exercise, glossary
+- `npm run ledger:provenance -- [root] --out <dir>` — give every ledger
+  record under the root (default `content/life-health-sciences`; for
+  Chemistry or Physics name the book's directory) whose note is only the
+  solve placeholder a provenance note derived again from the source (the exercise, glossary
   term, or sentence an item came from; a Knowledge Check's `KC <n> <N.M> §`
   tie), never touching a verdict or a solve; weak matches are marked "low
   confidence" and listed. Run at the close-out of any run or sweep, then
@@ -307,23 +284,9 @@ campaign, the figure-alt passes, and their kit — are archived under
   nothing. It also lists each key and `accept` of the page that the added
   words print, and with `--replace` a word diff of the replaced lines. For a
   Chapter Review page that does not exist yet, `--review` with `--module`
-- `npm run build` — clean production build plus global Pagefind
-- `npm run check:build` — route, link, search, SEO (composed titles,
-  breadcrumb/entity JSON-LD), and file-count gates
-- `npm run check:external-links` — report-only: follow every external URL in
-  the content tree (`--only-openstax` for the Link to Learning redirects)
-  and list the dead, blocked, and unreachable ones; needs the network, so it
-  is not in `test` or `ci`. `node tools/build/check-external-links.mjs
-  <book root> --register <its register>` rewrites the register the footer
-  lint of a physical-sciences book reads offline — one register per book
-  (`externalLinksRegister`, `tools/lib/books.mjs`), written only from that
-  book's own content root; any other pair, the npm script's `content`
-  included, is refused
-- `npm run ci` — complete local equivalent of CI
-- `npm run baseline:update` — recount the five published baselines and
-  rewrite package.json's `--min-verified`, `--min-confirmed`,
-  `--min-replayed`, `--min-exercises`, and `--min-covered` in place (`-- --allow-decrease`
-  for a deliberate drop, named in the commit)
+
+### OpenStax source
+
 - `npm run source:fetch` — fetch the ignored, sparse OpenStax source checkout
 - `npm run source:verify` — verify the committed section map offline
 - `node tools/source/openstax-source.mjs build-map` — rewrite the map; run
@@ -334,14 +297,6 @@ campaign, the figure-alt passes, and their kit — are archived under
   figures from the pinned checkout into `static/media/<book>/` as WebP
 
 Every `source:*` command takes `--bundle KEY` to work on one bundle at a time.
-
-Every authoring rule in the content lint is an error — the lint has no
-warning level (working rules: `docs/authoring-playbook.md` §5). If a rule
-fires on sound content, narrow the rule and add a test for the case it got
-wrong — do not exempt the page. When authoring moves any published
-baseline (`--min-verified`, `--min-confirmed`, `--min-replayed`,
-`--min-exercises`, `--min-covered`), end the session with `npm run baseline:update` and
-commit the rewrite together with the content.
 
 ## The answer ledger
 
@@ -356,7 +311,7 @@ reading masked pages) answers every multiplechoice and textin with the keys
 hidden (`solve:emit` / `solve:compare`), the parent settles each
 disagreement against the module's text, and the ledger record carries the
 result; `verify:ledger --require-solved` makes that reading a condition of
-green for the life-sciences shelf. A math fill-in gets its third reading
+green for the life-sciences and physical-sciences shelves. A math fill-in gets its third reading
 from `verify:answers` where the ask is parseable, from `verify:source-keys`
 where it transcribes a printed solution, and otherwise from a blind solve
 with keys hidden, graded by the live math grader, every disagreement
@@ -394,18 +349,24 @@ one between files costs nothing.
 **Re-solving after a sweep**: an edit re-hashes the
 item, but not every re-hash needs a new solve. A record carries to the new
 hash when the stem, options, and key are unchanged and every previously
-graded form still grades correct (so `accept` ADDITIONS carry, and a
-removal carries only when the grader still reads the removed spelling —
-a regular plural, or a hyphenated or closed
-respelling — while a new key does not); a link to a page of this site put
-around a stem's unchanged words, or taken off them, is not a change to the
-stem; a fill-in's `answerForm` change carries
-while the key still grades correct under the new form, since `solve:compare`
-judges a solver on value, not form; an `answerDisplay`
-edit alone carries, since a solve packet masks the display with the key and
-no grader reads it; an item whose `dependency` block — the
-figure or table it names — changed is re-solved, since the solver read
-that block, unless a figure's labels changed only in slant or weight, or a `mediafigure` only gained the `id` a stem's same-page link lands on. The rule is `tools/verify/ledger-carry.mjs`: take
+graded form still grades correct. By what changed:
+
+- **`accept`**: ADDITIONS carry, and a removal carries only when the grader
+  still reads the removed spelling — a regular plural, or a hyphenated or
+  closed respelling — while a new key does not.
+- **A link** to a page of this site put around a stem's unchanged words, or
+  taken off them, is not a change to the stem.
+- **A fill-in's `answerForm`** change carries while the key still grades
+  correct under the new form, since `solve:compare` judges a solver on value,
+  not form.
+- **An `answerDisplay`** edit alone carries, since a solve packet masks the
+  display with the key and no grader reads it.
+- **The `dependency` block** — the figure or table the item names — changed:
+  the item is re-solved, since the solver read that block, unless a figure's
+  labels changed only in slant or weight, or a `mediafigure` only gained the
+  `id` a stem's same-page link lands on.
+
+The rule is `tools/verify/ledger-carry.mjs`: take
 `npm run ledger:carry --silent -- snapshot content > $SP/ledger-before.json` BEFORE
 the sweep edits anything, then `npm run ledger:carry -- plan
 $SP/ledger-before.json content --out $SP/carry` writes a merge-ready
@@ -452,11 +413,8 @@ Commands that drive a re-run:
 - `npm run ledger:list -- --unverified --shard i/n` for anything unrecorded;
 - `npm run ledger:list -- --verdict unverifiable --context 80` for the
   figure-dependent follow-up queue;
-- `npm run ledger:rekey` (`node tools/verify/answer-ledger.mjs rekey
-  content`) is the one-off migration for a changed identity scheme,
-  carrying every verdict forward. It cannot launder a later figure edit:
-  the old key no longer exists, so the edit strands the record under its
-  new key;
+- `npm run ledger:rekey` is the one-off migration for a changed identity
+  scheme (`rekeyLedger`, `tools/lib/ledger.mjs`);
 - `npm run ledger:carry -- snapshot|plan` carries records across a
   sweep's hint, accept-addition, answerForm, and answerDisplay edits ("Re-solving after a sweep"
   above) and lists what it would not carry.
@@ -506,9 +464,7 @@ Three rules decide the border cases:
    can be wrong without any text being mis-copied (a key, an accept
    member, whether an alt matches the drawing, whether a claim is one the
    module makes) runs on Opus. A task that can only be wrong by mis-copying
-   runs on Sonnet. When in doubt, Opus — a Sonnet checker passed about 80
-   defects on Anatomy and Physiology chapters 1–2 that an Opus re-review
-   found; about 70 percent of Sonnet "clean" `longdesc` verdicts were wrong.
+   runs on Sonnet. When in doubt, Opus.
 2. **Images are never Clerk work** (`docs/subjects/life-sciences.md`
    "Figure, alt, and `longdesc` reading and fixing run on Opus"). The one
    exception is viewing a PDF page to confirm a section boundary, which the
@@ -519,16 +475,6 @@ Three rules decide the border cases:
 
 After the first unit of any agent on a task new to its model, the parent
 spot-checks one of its "clean" verdicts itself.
-
-The table was tested on December 21, 2026: Calculus Volume 1, Section 6.9
-was authored three times from one commit — by this table, with a Sonnet 5.6
-section author, and with an Opus 5.6 parent. The three pages agreed on every
-key they share, and no arm wrote a wrong one. At list prices the Sonnet
-author made its run about 15 percent cheaper ($14.77 against $17.34) and the
-Opus parent none ($18.17); the parent session was about half of each run's
-cost. The table stood: one section proves little, and 6.9 has no figure a
-model must read, which is where a Sonnet reader failed before. A test that
-could move the Author row is a figure-heavy section.
 
 ## Reviews and verification protocol
 
@@ -571,11 +517,12 @@ read chapter weights from the tree at landing; `ledger:carry plan` diffs
 all of `content/`, so filter its results and resolve list to your own
 paths and emit with `--only`; hold `/tmp/athenaeum-build.lock` (holder's
 name inside) for build, `check:build`, `serve:public`, and screenshots.
-The first committer commits the ledger and the package.json baselines
-whole and names the other session's deltas. Re-run `git status` before
-listing uncommitted files — the session-start snapshot is stale. To commit
-only your own hunks of a shared file, stage them with `git hash-object -w`
-and `git update-index --cacheinfo` rather than `git add -p`.
+The first to close out verifies and commits from a clean worktree of HEAD
+plus its own files (the other's pages left out), so its baselines count only
+what it commits. Re-run `git status` before listing uncommitted files — the
+session-start snapshot is stale. To commit only your own hunks of a shared
+file, stage them with `git hash-object -w` and `git update-index --cacheinfo`
+rather than `git add -p`.
 
 ## Browsers (never run `npx playwright install`)
 
@@ -616,12 +563,14 @@ the shim's candidate list or an executable path — never an install.
 
 ## Commits
 
-**A run commits its own files at a green close-out, without asking**. A run is anything a recipe here closes out — a chapter, a
-Knowledge Check, a re-review row, a fix pass over finished pages — and green
-means that recipe's own gates (`npm test` at least; `npm run ci` where the
-change reaches the build or the browser). Stage the files the run changed
-and nothing else, by name, never `git add -A`; say in the commit what
-moved a baseline. Do not push unless asked.
+**A run commits its own files on `main` at a green close-out, without
+asking**, and makes no branch for them unless asked. A run is anything a
+recipe here closes out — a chapter, a Knowledge Check, a re-review row, a fix
+pass over finished pages — and green means that recipe's own gates (`npm
+test` at least; `npm run ci` where the change reaches the build or the
+browser). Stage the files the run changed and nothing else, by name, never
+`git add -A`; say in the commit what moved a baseline. Never push unless
+asked: a push to `main` deploys the live site.
 
 Outside a run — an exploratory edit, a change left half done, a red gate —
 do not commit unless the user asks. Preserve unrelated worktree changes:

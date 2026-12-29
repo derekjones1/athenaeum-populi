@@ -15,9 +15,11 @@ or the CNXML. Write only the answers file named in your task.
 ## Input
 
 The packet directory in your task holds one JSON per page, emitted by
-`npm run solve:emit`: each item has its `hash`, `kind`, the `question`,
-the option list for a `multiplechoice` (bins and labels for a `sortbins`),
-and nothing else — key, accept, and hint are stripped. Beside it, the
+`npm run solve:emit`: each item has its `hash`, `kind`, page `path` and
+`line`, the `question`, the option list for a `multiplechoice` (bins and
+labels for a `sortbins`), and, where the item names a figure or table, that
+block, key-masked, under `dependency` — evidence you may use. Key, accept,
+and hint are stripped. Beside it, the
 `pages/` directory holds each page whole with every key masked (`answer="…"`,
 model answers removed): that is your source. The source outranks your
 general knowledge, so answer from what the page's prose, tables, and

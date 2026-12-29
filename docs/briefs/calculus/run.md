@@ -7,9 +7,8 @@ solve. The book's rules are `docs/subjects/calculus.md`; do not paste them,
 or the playbooks, into an agent prompt — each brief names what its agent
 reads. Notes go to `$SP/PARENT-NOTES.md`, long outputs to files.
 
-Work on `main`, with no branch for the volume. Commit each run at green as
-usual; push only when Derek has approved the chapter, because a push to
-`main` deploys the live site.
+Commit each run at green as `AGENTS.md`, "Commits", says: on `main`, with no
+branch for the volume. Push only when Derek has approved the chapter.
 
 **A chapter another volume already holds is not run.** Volume 2's
 Chapters 1 and 2 are Volume 1's 5 and 6, and Volume 3's Chapter 1 is
@@ -55,81 +54,82 @@ until the other session says its files are committed.
    technology), and the keyed exercises that build on an unkeyed one. The
    shape classes are a reading aid: open the CNXML for any class the rulings
    do not cover.
-3. **Rule every new answer shape before the wave, on the grader**:
-   `node tools/verify/probe-answer.mjs --page <a page of the chapter> '[[response,key,form],…]'`
-   (`--page` makes the probe grade by the book's rule in `data/grader.json`,
-   a variable under a radical any real; the first line printed names the
-   rule in force) with the
-   key as typed, a second ordinary writing of it, the stem's expression
-   retyped, and a wrong answer. A shape the grader cannot take is a grader
-   change with its tests, or a ruling for a multiple choice — decided here,
-   never left to an author. **Then every new shape is TYPED, before the
-   wave.** A probe feeds the grader LaTeX the keyboard never produces: the
-   field turns `dx` into `\differentialD x` and `min` into `\min`, so in Volume
-   3's Chapter 4 typed differentials and a typed `in^2/min` failed behind
-   1,300 clean probes, on finished books too. Add the keystrokes, the key, and
-   the verdict to `assets/js/lib/math/keyboard-writings.json` and regenerate
-   (build, then `node tools/build/keyboard-writings.mjs --write`), or type
-   them in the chapter's browser spec (`math.md`, "The field does not emit
-   what was typed"). **"Typed" includes the on-screen keyboard**: for Volume
-   3's Chapter 7 a field agent typed the chapter's shapes before the wave
-   and found that `e^5x` is $e^5x$ (an exponent takes one digit) and that
-   the caret stays in a subscript, and then that a touch device had no
-   subscript key at all and an `e` key on which the exponent key raised
-   nothing. Have a new notation entered on that keyboard alone before the
-   wave. **The typing sentences are ruled once, by class, from that
-   typing table, before the wave** (`calculus.md`, ruling 308): which
-   sentences, their one wording, and which items carry them. In Chapter 7
-   they were ruled in pieces — by key, then by class, then with letter
-   exponents, then with roots — and that cost three rounds of hint edits
-   on four pages. `probe-answer.mjs --file <cases>` needs
-   `--runs <n>` beside it. A line in space keyed as symmetric
-   equations, or as $x,y,z$ equations with no parameter, carries no
-   `answerMode` and no `answerForm` (the grader compares it as a line,
-   `isLineKey`, and the lints know it); one keyed as parametric equations in
-   $t$ carries `answerMode="unordered"` (the lint asks for it), is pinned by
-   its stem to one parameterization, and its members typed with `x=`, `y=`,
-   `z=` match in any order while members typed bare are read in the key's
-   order. A key
-   with many right answers (a bound, "a value
-   of") is given one right answer by a pin, never accepted wholesale. Where
-   a ruling leaves an exercise unasked, compute its key first and say why in
-   the run facts. Write the rulings into `$SP/run-facts.md`.
-   A group in the `shapes` list whose key shapes do not fit its
-   instruction (Volume 2's 5.1: formulas under "find the first six terms")
-   is opened in the preview before it is ruled on: an exercise can carry
-   its own ask inside its problem.
-   **A form a ruling names is looked up before it is probed.** An
-   `answerForm` the grader does not know is graded as no form, so every
-   case passes: Volume 2's Chapter 6 ruled intervals under `interval`, no
-   such token, and 6.1's author found `(1-2,1)` taken. The probe tool now
-   answers `unknown answerForm`; read `math.md`'s table for the token all
-   the same. A legend a ruling puts on every item of a kind ("Enter a
-   number or $\infty$.") is added to the replay's legends in the same
-   step, or the replay refuses every key the legend prints.
-   A probe of a list whose pin names its members passes the item's question,
-   the case's seventh member (`calculus.md`, ruling 268): in Volume 3's
-   Chapter 5 a "grader gap" on exchanged names was the probe's own, run
-   without the question. A gap is reproduced with the
-   question before it goes to the kit agent.
-   **A grader change made by the parent is probed twice and replayed.**
-   After the patch and its tests, run again every probe file of the run
-   (each shape ruled so far), then `npm run verify:replay` on the whole
-   tree, before an author is told of it. In Volume 2's Chapter 5 the
-   parent's patch for a variable exponent refused `(-1)^{n-1}` for
-   `(-1)^{n+1}` — a shape its own first probe file held — and its
-   comparison of infinite series took a finite sum of the same twelve
-   terms; a checker and a re-checker found them. A new comparison is
-   tested in both directions and at its boundary (the finite sum of
-   exactly as many terms as are compared).
-   **A lint that a kit agent builds on a pin is read against the draft
-   rulings' pins before the wave.** Chapter 7's `solutionPin` asked every
-   `general-solution` stem to open "Enter the general solution", and the
-   draft's own rulings 312, 324, and 325 pinned "Enter the solutions",
-   "… in closed form", and "Enter every power series solution"; the
-   parent narrowed it, with tests, to the two clauses the grader holds a
-   response to. Run the new lint over the pins in `$SP/rulings-draft.md`
-   the day it lands.
+3. **Rule every new answer shape before the wave, on the grader**, in the
+   six parts below. Write the rulings into `$SP/run-facts.md`.
+   - **3a. Probe**, with
+     `node tools/verify/probe-answer.mjs --page <a page of the chapter> '[[response,key,form],…]'`
+     (`--page` makes the probe grade by the book's rule in `data/grader.json`,
+     a variable under a radical any real; the first line printed names the
+     rule in force), the key as typed, a second ordinary writing of it, the
+     stem's expression retyped, and a wrong answer. A shape the grader cannot
+     take is a grader change with its tests, or a ruling for a multiple choice
+     — decided here, never left to an author.
+     `probe-answer.mjs --file <cases>` needs `--runs <n>` beside it.
+     **A form a ruling names is looked up before it is probed.** An
+     `answerForm` the grader does not know is graded as no form, so every case
+     passes: Volume 2's Chapter 6 ruled intervals under `interval`, no such
+     token, and 6.1's author found `(1-2,1)` taken. The probe tool now answers
+     `unknown answerForm`; read `math.md`'s table for the token all the same.
+     A legend a ruling puts on every item of a kind ("Enter a number or
+     $\infty$.") is added to the replay's legends in the same step, or the
+     replay refuses every key the legend prints. A probe of a list whose pin
+     names its members passes the item's question, the case's seventh member
+     (`calculus.md`, ruling 268): in Volume 3's Chapter 5 a "grader gap" on
+     exchanged names was the probe's own, run without the question. A gap is
+     reproduced with the question before it goes to the kit agent.
+   - **3b. Type.** **Then every new shape is TYPED, before the wave.** A probe
+     feeds the grader LaTeX the keyboard never produces: the field turns `dx`
+     into `\differentialD x` and `min` into `\min`, so in Volume 3's Chapter 4
+     typed differentials and a typed `in^2/min` failed behind 1,300 clean
+     probes, on finished books too. Add the keystrokes, the key, and the
+     verdict to `assets/js/lib/math/keyboard-writings.json` and regenerate
+     (build, then `node tools/build/keyboard-writings.mjs --write`), or type
+     them in the chapter's browser spec (`math.md`, "The field does not emit
+     what was typed"). **"Typed" includes the on-screen keyboard**: for Volume
+     3's Chapter 7 a field agent typed the chapter's shapes before the wave
+     and found that `e^5x` is $e^5x$ (an exponent takes one digit) and that
+     the caret stays in a subscript, and then that a touch device had no
+     subscript key at all and an `e` key on which the exponent key raised
+     nothing. Have a new notation entered on that keyboard alone before the
+     wave.
+   - **3c. Typing sentences.** **The typing sentences are ruled once, by
+     class, from that typing table, before the wave** (`calculus.md`, ruling
+     308): which sentences, their one wording, and which items carry them. In
+     Chapter 7 they were ruled in pieces — by key, then by class, then with
+     letter exponents, then with roots — and that cost three rounds of hint
+     edits on four pages.
+   - **3d. Lines, pins, and what is not asked.** A line in space keyed as
+     symmetric equations, or as $x,y,z$ equations with no parameter, carries
+     no `answerMode` and no `answerForm` (the grader compares it as a line,
+     `isLineKey`, and the lints know it); one keyed as parametric equations in
+     $t$ carries `answerMode="unordered"` (the lint asks for it), is pinned by
+     its stem to one parameterization, and its members typed with `x=`, `y=`,
+     `z=` match in any order while members typed bare are read in the key's
+     order. A key with many right answers (a bound, "a value of") is given one
+     right answer by a pin, never accepted wholesale. Where a ruling leaves an
+     exercise unasked, compute its key first and say why in the run facts. A
+     group in the `shapes` list whose key shapes do not fit its instruction
+     (Volume 2's 5.1: formulas under "find the first six terms") is opened in
+     the preview before it is ruled on: an exercise can carry its own ask
+     inside its problem.
+   - **3e. A grader change.** **A grader change made by the parent is probed
+     twice and replayed.** After the patch and its tests, run again every
+     probe file of the run (each shape ruled so far), then
+     `npm run verify:replay` on the whole tree, before an author is told of
+     it. In Volume 2's Chapter 5 the parent's patch for a variable exponent
+     refused `(-1)^{n-1}` for `(-1)^{n+1}` — a shape its own first probe file
+     held — and its comparison of infinite series took a finite sum of the
+     same twelve terms; a checker and a re-checker found them. A new
+     comparison is tested in both directions and at its boundary (the finite
+     sum of exactly as many terms as are compared).
+   - **3f. A new lint.** **A lint that a kit agent builds on a pin is read
+     against the draft rulings' pins before the wave.** Chapter 7's
+     `solutionPin` asked every `general-solution` stem to open "Enter the
+     general solution", and the draft's own rulings 312, 324, and 325 pinned
+     "Enter the solutions", "… in closed form", and "Enter every power series
+     solution"; the parent narrowed it, with tests, to the two clauses the
+     grader holds a response to. Run the new lint over the pins in
+     `$SP/rulings-draft.md` the day it lands.
 4. **PDF pages and the section table.**
    `python3 tools/source/calculus-prep.py pages <V> <N> --out $SP/pdf/ch<NN>`
    finds each section's index range from the running heads and the
@@ -217,7 +217,10 @@ option of a graph choice may be `kind: "space"`.
 
 An engine fix asked for during the wave can move figures on finished pages.
 Before it is accepted, the engine agent renders every finished figure of
-every book with the old engine and the new, lists the ones that differ, and
+every book with the old engine and the new, lists the ones that differ
+(`npm run figures:snapshot -- <before.json>` before the change, `npm run
+figures:compare -- <before.json>` after it; `math.md`, "An engine change is
+checked by a snapshot before and a compare after"), and
 puts the pairs on a before/after sheet that the parent VIEWS; green tests are
 not the sweep. In Volume 3's Chapter 5 seven rounds changed 36 finished
 figures of about 3,200 (tick digits set clear of their ticks, a hidden edge
@@ -279,10 +282,12 @@ edited after it changes the item's hash and costs a second solver
 ## 4. The blind solve
 
 **Every key is typed in Chrome before the solve, by following its hint**, and
-once with no hint, as printed: `node tools/build/type-keys.mjs
-math/calculus-volume-<n>/<chapter>` after a build, and the whole volume at its
-end (the completion audit found every `[a,b]` refused as typed, after three
-volumes of keys graded in LaTeX). In
+once with no hint, as printed. The first pass is the chapter's browser spec
+(the model is `tests/second-order-equations.spec.mjs`). The second is
+`node tools/build/type-keys.mjs math/calculus-volume-<n>/<chapter>` after a
+build: it works out the keystrokes from the key and reads no hint. It is run
+on the whole volume too, at the volume's end (the completion audit found every
+`[a,b]` refused as typed, after three volumes of keys graded in LaTeX). In
 Volume 3's Chapter 7 the browser agent ran beside the solve; it typed all 92
 fill-in keys as the hints said and a dozen failed (a fraction in a
 parenthesized exponent, a one-digit exponent in a denominator), so the typing
@@ -301,22 +306,20 @@ ambiguous is reworded even where the key is right, and only that item is
 solved again, by a fresh solver (Volume 3's CP 6.62, the direction of a
 curve; `calculus.md`, ruling 283).
 
-After the last fix round, `node tools/verify/verify-replay.mjs --file
-<page>` on each page (it runs in `baseline:update`, not in
-`verify-section`: a key the stem prints is found at close-out otherwise).
-Where pages go to their solvers one at a time, each page has its replay
-before its own solve, and again after a later fix to it.
-Run `npm run verify:source-keys` here too: a key the gate cannot pair with
-the source's print (6.5: a fraction the source writes with a slash, an
-exact key beside the source's rounded figure in `accept`) is a gate
-reading to add or a disclosed deviation, and either is cheaper before the
-solve than at close-out. A time the source prints in two units ("8 years 11
-months") is confirmed by the gate's own span reading (`calculus.md`, ruling
-115), not by a deviation line.
-A sound coincidence — the key IS a number the stem prints, by the
-mathematics (a limit of 1 at $x=1$; $s(0)=a$ with the position given) —
-is the parent's entry in `SOUND_COINCIDENCES` with its reason; anything
-else is a page fix. Then:
+After the last fix round, `npm run verify-section -- <page>` on each page: it
+replays the page, so a key the stem prints is found here and not at close-out.
+Where pages go to their solvers one at a time, each page has its replay before
+its own solve, and again after a later fix to it. Run
+`npm run verify:source-keys` here too: a key the gate cannot pair with the
+source's print (6.5: a fraction the source writes with a slash, an exact key
+beside the source's rounded figure in `accept`) is a gate reading to add or a
+disclosed deviation, and either is cheaper before the solve than at close-out.
+A time the source prints in two units ("8 years 11 months") is confirmed by
+the gate's own span reading (`calculus.md`, ruling 115), not by a deviation
+line. A sound coincidence — the key IS a number the stem prints, by the
+mathematics (a limit of 1 at $x=1$; $s(0)=a$ with the position given) — is the
+parent's entry in `SOUND_COINCIDENCES` with its reason; anything else is a
+page fix. Then:
 
 ```sh
 npm run solve:emit -- content/math/calculus-volume-<V>/<chapter folder> \
@@ -327,16 +330,19 @@ npm run solve:emit -- content/math/calculus-volume-<V>/<chapter folder> \
 emit each page in turn into the same `--out` and `--pages-out`. `--only`
 takes a FILE of hashes, one a line.
 
-**Count the packets before a solver starts.** `solve:emit` must emit each
-page's graded count from `verify-section`. One fewer is two items with one
-identity, and the solve would call both verified having seen one: in Volume
-3's Chapter 5, 5.3 emitted 41 of 42 because two stems over two graphs were
-the same and neither bound its graph. The stems are reworded to bind
-(`AGENTS.md`, the identity paragraph) before the packets go out. The
-`sameIdentityItems` lint now refuses the pair; the count stays the check for
-whatever else drops an item. An item that reads a figure without binding it
-passes both, so the parent also looks for stems that say "above" with no
-figure in their packet.
+**Count the packets before a solver starts.** `solve:emit` must emit one item
+for each `fillin` and each `multiplechoice` of the page, which
+`grep -c '{{< *fillin\|{{< *multiplechoice' <page>` counts (`verify-section`'s
+`graded items` is the number of packets, two items of one identity counted
+once, so it is not this count; a `graphplot` is never emitted). One
+fewer is two items with one identity, and the solve would call both verified
+having seen one: in Volume 3's Chapter 5, 5.3 emitted 41 of 42 because two
+stems over two graphs were the same and neither bound its graph. The stems are
+reworded to bind (`AGENTS.md`, the identity paragraph) before the packets go
+out. The `sameIdentityItems` lint now refuses the pair; the count stays the
+check for whatever else drops an item. An item that reads a figure without
+binding it passes both, so the parent also looks for stems that say "above"
+with no figure in their packet.
 
 One fresh Blind solver for the chapter (`docs/re-review/solve-math.md`) —
 or several fresh ones at once, each with its own packets and pages
@@ -368,12 +374,23 @@ the new hash, and its note says what changed, that the key did not, and why
 the solver's reading still answers the new wording; then `solve:compare` runs
 again. A change that could alter the answer goes to a fresh solver.
 
+The solver's prompt carries no value that could be a key: an example of an
+answer's shape is written with letters (`\frac{a\pi}{b}`), never with
+numbers — 6.3's prompt gave `\frac{15\pi}{2}` as its example, which was
+Checkpoint 6.12's key, and that item went to a second fresh solver.
+
+An item whose `question=` changed after the solve is found by emitting the
+page again and listing the hashes the answers file lacks; the answers of
+the two solvers are merged into one file (stale hashes dropped) before
+`solve:compare`.
+
 ## 5. Close-out
 
 1. After any fix round that follows the blind solve (a re-checker's, a
    flag's page fix), emit every page again and compare its hashes with the
    answers file before anything is merged; each hash the file lacks goes
-   to a second fresh solver (the note at the end of this section). Then
+   to a second fresh solver or keeps its answer, remapped to the new hash
+   (§4, "An item changed after the solve"). Then
    `npm run ledger:merge -- $SP/solve/results`; each `selfcheck` gets a
    record with a note naming its source solution or, for an author item,
    the section text it rests on (`npm run ledger:list -- --unverified`
@@ -413,16 +430,6 @@ again. A change that could alter the answer goes to a fresh solver.
    Derek, and show what was applied and every decision left to him with
    the heading and item to look at. Commit the run's own files on
    `main` at green; the push waits for his approval.
-
-The solver's prompt carries no value that could be a key: an example of an
-answer's shape is written with letters (`\frac{a\pi}{b}`), never with
-numbers — 6.3's prompt gave `\frac{15\pi}{2}` as its example, which was
-Checkpoint 6.12's key, and that item went to a second fresh solver.
-
-An item whose `question=` changed after the solve is found by emitting the
-page again and listing the hashes the answers file lacks; the answers of
-the two solvers are merged into one file (stale hashes dropped) before
-`solve:compare`.
 
 ## What the pilot cost
 
@@ -530,8 +537,7 @@ two re-checkers 167k each; two blind solvers 141k (143 items) and 115k
 (131 items, two of them reworded); the errata Clerk 218k — about 4.55
 million. The parent made the six grader changes and wrote the close-out
 documentation itself. `probe-answer.mjs --file <cases>` needs `--runs <n>`
-beside it. The printed answer key of a chapter runs onto the next
-chapter's first key page: render one page more.
+beside it.
 
 Volume 2, Chapter 6, four sections in one wave (December 22, 2026), each
 agent's figure as written to `PARENT-NOTES.md`: the prep Clerk 65k; authors

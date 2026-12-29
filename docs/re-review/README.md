@@ -22,6 +22,12 @@ An Opus read at full scope, fixing in place:
   key); no key made true by a reworded stem (dishonest key).
 - **Accept lists:** every correct phrasing a learner would type, within the
   seven-word cap; nothing the grader already folds (plurals, "X (Y)").
+  **A third kind, added on re-review**: a correct standard name or phrasing
+  a learner would type that the module does not print, when a reference the
+  fixer opened prints it for the same thing (IUPAC's "oxoacid" beside
+  `oxyacid`) or the page or a sibling page prints it ("angular" beside
+  `bent`). (The first two are an author's: `docs/subjects/chemistry.md`,
+  "Exercises", "An `accept` member is one of two things".)
 - **Hints** say where to look, never the fact; never "not X" of an
   accepted form. A math hint may name the method, never the value.
 - **Leaks:** no option, stem, hint, body item, figure alt, or `longdesc`
@@ -30,8 +36,10 @@ An Opus read at full scope, fixing in place:
   item's own objective heading is a preference only — not flagged.
 - **Each thing once:** no duplicate asks on the page.
 - **Footers** counted from a tally, never from memory.
-- **Source fidelity:** every source exercise rendered; keys match the
-  pinned CNXML or carry a disclosed deviation.
+- **Source fidelity:** every source exercise the book's playbook puts on
+  the page is rendered (life sciences: every one; Chemistry and Physics:
+  every keyed one; math: a selection, each objective group at the book's
+  floor); keys match the pinned CNXML or carry a disclosed deviation.
 - **Figures,** image-first by inventory (arrow ends, counts, every printed
   label): alt and `longdesc` for life sciences (all three figure passes
   have run — re-read only figures an item depends on); for math, every
@@ -51,21 +59,28 @@ its border rules: `AGENTS.md` "Which model runs which agent".
 
 | Agent | Reads |
 |---|---|
-| Math fixer | `brief-math.md` (parent fills its header; extracts the module images first) |
+| Math fixer | `brief-math.md` (parent extracts the module images first, as its header says) |
 | Math figure checker | `brief-figure-check-math.md`, after the page's fixer |
 | Math knowledge-check fixer | `brief-math.md` + `brief-knowledge-check-math.md` |
 | Math blind solver (fresh Fable) | `solve-math.md` |
+| Calculus fixer | `brief-math.md` + `docs/subjects/calculus.md`, which wins over `math.md`: the sections and rulings that `docs/briefs/calculus/checker.md`, "Read first", lists; for a Knowledge Check also `brief-knowledge-check-math.md` and, of `docs/briefs/calculus/kc-prompts/author.md`, the section "The rules of a calculus check" alone, which wins over `brief-knowledge-check-math.md` |
+| Calculus figure checker | `brief-figure-check-math.md` + `docs/subjects/calculus.md` "Figures" |
+| Calculus blind solver (fresh Fable) | `solve-math.md`, with what `docs/briefs/calculus/run.md` §4 has its solver told about figures, infinite limits, and rounded table values |
 | Life-sciences fixer | `brief-life-sciences.md` |
 | Life-sciences knowledge-check fixer | `brief-life-sciences.md` + `brief-knowledge-check.md` |
 | Life-sciences blind solver (fresh Fable) | `docs/briefs/anatomy-physiology/solve.md` |
 | Footer rewording (a footer that prints a text item's answer) | `brief-footer-keys.md`, with `tools/lint/footer-text-key-report.mjs` for each item's place |
 | Footer second reader, after the rewording agent | `brief-footer-keys-reader.md` |
-| Chemistry fixer | `docs/briefs/chemistry/author.md` and `checker.md` for the rules, with a task brief the parent writes (a fix pass has no standing fixer brief; the November 14, 2026 pass is the model, `docs/history/chemistry.md`) |
+| Chemistry fixer | `docs/briefs/chemistry/author.md` and `checker.md` for the rules, with a task brief the parent writes (a fix pass has no standing fixer brief; the model is `docs/history/chemistry.md`, "Seven decisions and a consistency pass (November 14, 2026)") |
 | Chemistry consistency reader (read-only, Opus) | `docs/briefs/chemistry/pass-reader.md` |
 | Chemistry blind solver (fresh Fable) | `docs/briefs/chemistry/solve.md` |
+| Physics fixer | `docs/briefs/physics/author.md` and `checker.md` for the rules, with a task brief the parent writes, as for Chemistry |
+| Physics blind solver (fresh Fable) | `docs/briefs/physics/solve.md` |
 
 Every brief forbids every git command, read-only ones included (one shared
-worktree), and has its agent append its report as it goes.
+worktree), and has its agent append its report as it goes. The figure
+checker's brief and both knowledge-check briefs end in "Parent duties",
+which the parent reads before it launches their agents.
 
 ## The loop, per request
 
@@ -78,36 +93,52 @@ worktree), and has its agent append its report as it goes.
    half-worked line — so a gap is known before ten fixers each find it.
    Prompts are files (`$SP/prompt-<unit>.md`, generated with
    `str.replace`, never `.format` or an unquoted heredoc, which eat `$`
-   and braces); the launch prompt is three lines naming the file.
+   and braces); the launch prompt is three lines naming the file. The
+   prompt file gives the values — `SP`, the unit, the pages with their
+   module ids — and names the brief by its path; the agent reads the brief
+   itself, and no brief is copied into a prompt.
+   **A derived Calculus page is never edited by hand**
+   (`docs/subjects/calculus.md`, "Source"; test).
+   `node tools/source/calculus-shared.mjs list` names the derived sections:
+   edit the origin page, in the lower volume, then run
+   `node tools/source/calculus-shared.mjs write <N.M> --volume <V>` with the
+   derived section's number and volume. A shared chapter's block of a
+   Knowledge Check is derived too: edit the origin's block, then derive the
+   other with `check-block` and assemble that check again.
 1. **Snapshot** before any edit: `npm run ledger:carry --silent -- snapshot
    content > $SP/ledger-before.json` (without `--silent` npm's script header
    lands in the JSON), in the foreground, never chained after a background
    job (a late job once overwrote it with a post-edit snapshot). One
    snapshot serves every carry plan in the session. If it is lost, rebuild
    it from HEAD: `git archive HEAD content | tar -x -C $SP/headtree`, then
-   snapshot inside `$SP/headtree`.
+   snapshot inside `$SP/headtree`. A footer brief, and step 6's replay
+   comparison, read that tree: where the run uses either, make it here,
+   before any edit (`mkdir -p $SP/headtree` first).
 2. **Fan out.** One Opus fixer per section (life sciences: per two or three
    sections), fixing in place, ten-line reports, the report file appended
-   as it goes. Launch in a rolling window of about ten to twelve live
-   agents (fourteen at once hit the session limit, which any concurrent
-   session shares); tick each section off a launch list as its agent
-   starts and check the list is empty before closing the window (a run
-   once skipped a section until the errata step). Math rows run **one
-   standing grader agent** for the whole run: it alone edits
-   `assets/js/lib/math/check-answer.mjs`, takes the parent's probes and
-   every fixer's relayed gap, and the parent broadcasts each closure to
-   the live fixers (who then strip the pins and conversions the gap had
-   forced). Math rows then launch an Opus figure checker per 15–25
-   figures as the pages' fixers finish (checkers edit only spec and
-   `aria` lines, so the parent reads item diffs meanwhile); a fixer
-   resumed after its checker is told which lines the checker touched.
-   After a session limit (429): check what each killed agent left on disk,
-   do the parent's own work until the reset, then resume each by
-   `SendMessage` to its raw id ("resume; re-read your regions before
-   editing"); respawn only on "No transcript found". A new session cannot
-   resume the old session's ids: relaunch with "a prior run died; treat the
-   page as it stands", pointing at PARENT-NOTES and the appended reports.
-   A leak whose fix lies in another fixer's pages is relayed by the parent.
+   as it goes. A leak whose fix lies in another fixer's pages is relayed by
+   the parent.
+   - **The window.** Launch in a rolling window of about ten to twelve live
+     agents (fourteen at once hit the session limit, which any concurrent
+     session shares); tick each section off a launch list as its agent
+     starts and check the list is empty before closing the window (a run
+     once skipped a section until the errata step).
+   - **After a session limit (429):** check what each killed agent left on
+     disk, do the parent's own work until the reset, then resume each by
+     `SendMessage` to its raw id ("resume; re-read your regions before
+     editing"); respawn only on "No transcript found". A new session cannot
+     resume the old session's ids: relaunch with "a prior run died; treat
+     the page as it stands", pointing at PARENT-NOTES and the appended
+     reports.
+   - **Math, the grader.** Math rows run **one standing grader agent** for
+     the whole run: it alone edits `assets/js/lib/math/check-answer.mjs`,
+     takes the parent's probes and every fixer's relayed gap, and the parent
+     broadcasts each closure to the live fixers (who then strip the pins and
+     conversions the gap had forced).
+   - **Math, the figures.** Math rows then launch an Opus figure checker per
+     15–25 figures as the pages' fixers finish (checkers edit only spec and
+     `aria` lines, so the parent reads item diffs meanwhile); a fixer
+     resumed after its checker is told which lines the checker touched.
 3. **Parent read.** Open every key, claim, and figure change against the
    CNXML or the image before accepting it; reverse what does not hold.
    Read every changed `question=` line and replaced option in the diff —
@@ -121,41 +152,52 @@ worktree), and has its agent append its report as it goes.
 4. **Errata.** One Opus errata compiler-verifier per run: it reads every
    fixer and checker report, drafts each confirmed source defect in the
    format of the latest entries, and verifies each against the CNXML and
-   the image before the parent numbers and inserts the block before the
-   "Reviewed and *not* errata" heading of `docs/openstax-errata.md` (never
-   at the end of the file). Grep the drafts for odd `$` counts first — a
+   the image before the parent numbers and inserts the block directly above
+   the heading of `docs/openstax-errata.md` that reads `## Confirmed` and
+   nothing more (never at the end of the file). The latest entries are the
+   ones that stand there. Grep the drafts for odd `$` counts first — a
    heredoc has eaten `$4x` before. A claim correction also gets a footer
    sentence and, where the tool lists it, a `DISCLOSED_DEVIATIONS` entry.
-5. **Ledger.** `npm run ledger:carry -- plan $SP/ledger-before.json content
-   --out $SP/carry`, then `npm run ledger:merge -- $SP/carry/results`.
-   Blind-solve only the resolve list's graded items in a fresh Fable
-   subagent on masked pages (`npm run solve:emit -- <chapter> --out
-   $SP/solve --pages-out $SP/solve/pages --only $SP/solve-hashes.json`, the
-   hashes pulled from `resolve-list.json`; the solver reads `solve-math.md`
-   or the life-sciences `solve.md`), then `npm run solve:compare`. `solve:emit`
-   emits no `graphplot`: the parent re-derives those and merges a results
-   file by hand. A page edited after its emit re-hashes its items: remap
-   the solver's answer to the new hash with a parent note, or, for a
-   form-only edit, write a one-item answers file. Adjacent answers shifted
-   by one (a hash slip) are realigned from the solver's derivation notes,
-   not re-solved. A compare that hits one unresolved disagreement writes
-   nothing: adjudicate every disagreement and flag against the source — a
-   flag on an item with a `DISCLOSED_DEVIATIONS` entry or a "Reviewed and
-   *not* errata" ruling re-raises a recorded decision — and re-run. Read
-   every answer's `note`, not only the disagreements: solvers report
-   source defects and leaks outside their own item. Life sciences: after
-   merging, `npm run ledger:provenance -- <book dir> --out $SP/prov`, merge
-   it, read its `low-confidence.json`. **Math rows skip `ledger:provenance`**
-   (its sentence matcher cannot read MathML exercises and labels them
-   "author-built"); instead carry each re-solved item's derivation `note`
-   by hand — match by normalized question, compare keys with the grader
-   minus the form, check `ledger:carry` has not already carried it, and
-   drop a note that is stale. Merge, then prune
-   (`node tools/verify/answer-ledger.mjs prune content`). Self-checks on
-   the resolve list are re-read by the parent.
+5. **Ledger**, in this order:
+   - **Carry.** `npm run ledger:carry -- plan $SP/ledger-before.json content
+     --out $SP/carry`, then `npm run ledger:merge -- $SP/carry/results`.
+   - **Solve.** Blind-solve only the resolve list's graded items in a fresh
+     Fable subagent on masked pages (`npm run solve:emit -- <chapter> --out
+     $SP/solve --pages-out $SP/solve/pages --only $SP/solve-hashes.json`, the
+     hashes pulled from `resolve-list.json`; the solver reads the brief "The
+     briefs" gives its book). `solve:emit` emits no `graphplot`: the parent
+     re-derives those and merges a results file by hand. Self-checks on the
+     resolve list are re-read by the parent.
+   - **Compare.** `npm run solve:compare -- $SP/solve/answers.json content
+     --out $SP/solve/results`. A compare that hits one unresolved
+     disagreement writes nothing: adjudicate every disagreement and flag
+     against the source — a flag on an item with a `DISCLOSED_DEVIATIONS`
+     entry or a "Reviewed and *not* errata" ruling re-raises a recorded
+     decision — and re-run. Read every answer's `note`, not only the
+     disagreements: solvers report source defects and leaks outside their
+     own item.
+   - **Merge**: `npm run ledger:merge -- $SP/solve/results`.
+   - **Provenance** (gate: `verify:ledger`, `--require-provenance`, on the
+     life-sciences and physical-sciences shelves). Life sciences, Chemistry,
+     and Physics: after merging, `npm run ledger:provenance -- <book dir>
+     --out $SP/prov`, merge it, read its `low-confidence.json`. **Math rows
+     skip `ledger:provenance`** (its sentence matcher cannot read MathML
+     exercises and labels them "author-built"); instead carry each re-solved
+     item's derivation `note` by hand — match by normalized question,
+     compare keys with the grader minus the form, check `ledger:carry` has
+     not already carried it, and drop a note that is stale — and merge.
+   - **Prune**: `node tools/verify/answer-ledger.mjs prune content`.
+
+   A page edited after its emit re-hashes its items: where the stem, the
+   options, and the key are unchanged (`AGENTS.md`, "Re-solving after a
+   sweep"), remap the solver's
+   answer to the new hash with a parent note, or, for a form-only edit,
+   write a one-item answers file. Adjacent answers shifted by one (a hash
+   slip) are realigned from the solver's derivation notes, not re-solved.
 6. **Gates.** `npm run verify-section -- <page>` for each page, then
-   `npm test`. An `answerForm` change can break a browser spec: grep
-   `tests/*.spec.mjs` for the page (`npm test` runs no Playwright). A
+   `npm test`, `npm run build`, and `npm run check:build`. An `answerForm`
+   change can break a browser spec: grep `tests/*.spec.mjs` for the page
+   (`npm test` runs no Playwright). A
    re-review lowers floors on purpose — a replaced duplicate
    (`--min-exercises`), a mirror-rule conversion (`--min-replayed`,
    `--min-confirmed`), a new deviation (`--min-confirmed`): first confirm

@@ -4,8 +4,8 @@ You are an **independent checker**, not an author. Catch wrong keys,
 unfaithful transcription, mis-set notation, leaky items, dishonest
 conversions, and inaccessible figures on ONE already-written section page
 named in your task prompt. You did not write it and you must not trust it. A
-false "all clean" is worse than a false alarm. `SP` is the directory this
-brief is in.
+false "all clean" is worse than a false alarm. `SP` is the scratchpad
+directory named in your task.
 
 Repository root: `/Users/derek/athenaeum-populi`. **Do not
 edit any file** except your report (`$SP/checker-N.M.md`, or the name your task gives), which you append to as
@@ -50,48 +50,55 @@ catch.
   to report.
 - **A graph reading (`reading:<division>`):** open the figure itself. Read
   the value off it yourself BEFORE looking at the key; then check that the
-  key is what the figure's labeled points or table give at the point asked
-  for, that the division declared is the smallest marked one of the axis
+  key is what the graph as drawn gives at the point asked
+  for (playbook "Graph readings"), that the division declared is the smallest marked one of the axis
   the answer is read from, in the answer's unit, and that your own reading
   and every number of the source's answer fall within two tenths of that
   division of the key. Report a figure too coarse or too small on the page
   to be read that closely.
-- **A numeric fill-in:** solve it from the stem and the book's own
-  conversion factors, running the arithmetic (`python3 -c`), BEFORE reading
-  the page's key or the source's. Then compare all three. Report: a key the
-  source does not print; a key written to other figures than the source's, or
-  than the stem's data give with every printed digit of a whole-number
-  datum counted, trailing zeros included (playbook "Exercises": 180 L is
-  three figures, so a source's 350 bar is keyed 349), and the same for a
-  worked example's result;
-  a `sig-figs` count that is not the key's; a `last-digit` that the
+- **A numeric fill-in:** solve it from the stem and the book's own conversion
+  factors, running the arithmetic (`python3 -c`), BEFORE reading the page's
+  key or the source's. Then compare all three. Report: a key the source does
+  not print, unless an atomic mass enters it and it stands a unit or two of
+  its last place from the print (below); a key written to other figures than
+  the source's, or than the stem's data give with every printed digit of a
+  whole-number datum counted, trailing zeros included (playbook "Exercises":
+  180 L is three figures, so a source's 350 bar is keyed 349), and the same
+  for a worked example's result; a `sig-figs` count that is not the key's, or
+  a `decimal-places` count (a pH's, a pOH's, a pK's form) that is not the
+  figures of the number it is the logarithm of (at most two places where the
+  value is worked from pH + pOH = 14.00: playbook "Numeric keys", "Figure
+  counts of a key"); a `last-digit` that the
   playbook's rule would set the other way (say which numbers in the
   calculation are measured factors); a stem that does not name the unit the
   key is in. **A key that depends on an atomic mass IS this book's table's
   value** (`appendices/a-the-periodic-table.md`, from
   `data/chemistry/elements.json`) by the one method of playbook "Numeric
-  keys" ("A numeric key is what this book's own data give"): every molar
-  mass from `node tools/verify/molar-mass.mjs "<formula>"`, that rounded
-  sum carried unrounded, an earlier part's rounded answer not reused, only
-  the final result rounded. Compute it yourself before you read the key,
-  and report every key that is not that value — whether or not the source
-  prints it. **Report a rounding edge with both values**: where the
-  unrounded molar-mass sum, or an earlier part's rounded answer, would
-  change the final digit, give the key by the method and the other value.
-  A key a unit or two from the source's print is not a defect by itself
-  (the gate's `data-differs`); one further away is. There is one right
-  value per item: `worked:<value>` and `tolerance:<p>%` are retired, and an
-  item that declares either is a defect. Grade through the real grader
-  (`node -e 'import("./assets/js/lib/math/check-answer.mjs").then(m=>console.log(m.checkAnswer("<typed>","<key>",{form:"<form>"})))'`):
-  your own answer, the key, the unrounded readout, the answer with its
-  unit, and every number the stem prints (a power of ten is typed with
-  braces, `1.91\times10^{-23}`: a plain `x 10^-23` string is not what the
-  field sends). Your answer and the key must be
-  `correct`; a number retyped from the stem must never be. A count ("how
-  many significant figures") declares `whole-number`, never `decimal`: type
-  the stem's own numbers with their decimal points against it.
+  keys" ("A numeric key is what this book's own data give"): every molar mass
+  from `node tools/verify/molar-mass.mjs "<formula>"`, that rounded sum
+  carried unrounded, an earlier part's rounded answer not reused, only the
+  final result rounded. Compute it yourself before you read the key, and
+  report every key that is not that value — whether or not the source prints
+  it. **Report a rounding edge with both values**: where the unrounded
+  molar-mass sum, or an earlier part's rounded answer, would change the final
+  digit, give the key by the method and the other value. A key a unit or two
+  from the source's print is not a defect by itself (the gate's
+  `data-differs`); one further away is. There is one right value per item:
+  `worked:<value>` and `tolerance:<p>%` are retired, and an item that
+  declares either is a defect. Grade through the real grader (`node -e
+  'import("./assets/js/lib/math/check-answer.mjs").then(m=>console.log(m.checkAnswer("<typed>","<key>",{form:"<form>"})))'`):
+  your own answer, the key, the unrounded readout, the answer with its unit,
+  and every number the stem prints (a power of ten is typed with braces,
+  `1.91\times10^{-23}`: a plain `x 10^-23` string is not what the field
+  sends). Your answer and the key must be `correct`; a number retyped from
+  the stem must never be. A count ("how many significant figures") declares
+  `whole-number`, never `decimal`: type the stem's own numbers with their
+  decimal points against it.
 - **A multiple choice:** the options are exactly the set the source stem
-  names, in its order; the key is the source's.
+  names, in its order; the key is the source's. The four rows whose options
+  come from elsewhere — `compound-unit`, `rate-chain`, `reaction-type`,
+  `name-or-level-per-part` — are held to what the row says (playbook
+  "Exercises", "Multiple choice stays open").
 - **For every predicted-products equation, ask whether a second balanced
   answer exists** — another product form, another ratio of two reactions,
   another oxide — **and grade it** through `gradeText` with
@@ -157,9 +164,6 @@ catch.
 
 ## 4. Figures
 
-- **Zoom before reporting a missing lone pair** (or bond, or charge) in a
-  Lewis structure: open the image at full size; a pair of dots at the
-  drawing's edge is easy to miss at page scale.
 Open every vendored image the page uses. The alt and any `longdesc` say what
 is drawn — counts, labels, directions read off the image, not the source
 alt — and print no answer of an item beside it. Recount every number an alt
@@ -173,6 +177,9 @@ and the figure's `src` and confirm they are the same image — an item under
 its neighbour's figure is keyed to the wrong structure, and nothing in the
 stem shows it.
 
+- **Zoom before reporting a missing lone pair** (or bond, or charge) in a
+  Lewis structure: open the image at full size; a pair of dots at the
+  drawing's edge is easy to miss at page scale.
 - **Read every caption against its image, and every figure label that
   states a physical value**: a caption stays verbatim, so
   what it says of the drawing — a colour, "the spheres are in contact", a
@@ -208,7 +215,9 @@ stem shows it.
   formula prints no state") decides the item, whatever the run facts say.
   **A member of a family of items whose hint differs from the others' is a
   tell** (4.1: the one net-ionic item with no spectator ion had its own
-  wording); one sentence true of all is "Compare each species on the two
+  wording) — not a part that is a different kind of ask, nor a clause for a
+  condition only that part's stem states (playbook "Hints", "The parts of
+  one exercise are a family"); one sentence true of all is "Compare each species on the two
   sides of the complete ionic equation, and remove any that appear
   unchanged on both." A role or "if so" question standing in the open
   after a yes/no item answers it: it goes in a `followup`, worded to
@@ -248,6 +257,7 @@ stem shows it.
 - **A `textin` with `answerForm="nuclear"`:** add the key's mass numbers and atomic numbers on each side yourself, check each atomic number against the periodic table, and grade another writing (`alpha` for ⁴₂He, the atomic number first: right), the sides exchanged and an atomic number left out (wrong, form), through `gradeText` with the item's form; a series item's closing names its step.
 - **A `textin` with `answerForm="configuration"` or `"ordering"`:** count the key's electrons (or check its members against the stem's list) yourself and grade the near-misses — the core form, the next subshell over, the reverse order, a member without its charge — through `gradeText` with the item's form, as above.
 - **A `textin` with `answerForm="quantum-numbers"`:** check the key against the source's set for the orbital its closing names, and grade another allowed mₗ, the other spin (both right), and a set of the next shell or another subshell (both wrong, with their messages) through `gradeText`; read the hint and every earlier reveal for the item's l.
+- **A `textin` with `answerForm="rate-law"`, `"mass-action"`, or `"cell"`:** derive the law, the expression, or the schematic yourself, and grade another right writing of it and the wrong answers the table of its form section lists (a wrong order, an inverted quotient, the half-cells exchanged) through `gradeText` with the item's form (playbook "Rate laws", "Mass-action expressions", "Cell schematics").
 - **Every other `textin`:** grade the rivals a learner would type: the
   product for a quotient, the degree-marked symbol, the wrong-case symbol,
   each singular/plural and meter/metre crossing of a multi-word unit, an
@@ -326,14 +336,15 @@ stem shows it.
   prints no letters is a defect (playbook "Stems").
 - A selfcheck rubric: is every clause a whole statement in the model
   answer's words that checks something, and can the page's own model
-  answer meet every clause? (Chapter 2: a "Sample answer" that failed two
-  of its three clauses because the rubric dropped "if it was not".)
+  answer meet every clause? (One that could not: a "Sample answer" that failed
+  two of its three clauses because the rubric dropped "if it was not".)
 - A phrase in the stems that appears only on items with one kind of key
   ("with its sign" on the negative answers alone) is a leak by contrast:
   read the stems of like items side by side.
 - Items that stand under only some parts of one exercise leak by being
   there (2.47: ion items under the ionic compounds alone). They belong in a
-  `followup` after the part's first item (playbook "Exercises"); the source
+  `followup` after the part's first item (playbook, the `several-at-once`
+  row); the source
   gate catches the multiple-choice shape, and you read for any other.
 - A source key with more figures than the page's own rules give, or a
   worked line that rounds an exact number: compare with the module's
@@ -348,7 +359,8 @@ stem shows it.
   sentence that sends the learner to something only an appendix holds —
   "using the periodic table" on a page that shows none, a table value the
   item needs and does not print — with no link to that appendix, even
-  where the source links nothing (playbook, page skeleton rule 9). Answer
+  where the source links nothing (playbook "The section page, in order",
+  rule 9). Answer
   each such item with only what the page and its links give you: if you
   had to go looking, the link is missing. **The periodic table is the
   exception**: it is a control on every page of the book, so an item that

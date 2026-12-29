@@ -4675,3 +4675,300 @@ Chapter 10, Fixed-Axis Rotation, with the reading list from
 is Chapters 9 to 11. Its Knowledge Check follows Chapter 11 and the drift
 reading follows that, diffing from this entry's commit, with
 `physics-inherited.md` among the documents read.
+
+## The corpus review: the documents repaired, the reading delivered as files, and the run facts by page (December 29, 2026)
+
+Done before Chapter 10, on the branch `corpus-review`, at Derek's request for
+a review of every playbook, lint, and authoring document. The method, the
+measurements, the experiment on Section 9.7, the gates, and the whole list
+for Derek are in `docs/history/authoring-playbook.md`, "The corpus review
+(December 29, 2026)". This entry is what changed for Physics.
+
+### The documents
+
+Five fixers took `physics.md` in two halves, the two inherited pages, the
+briefs, and the recipes with the check prompts, each with a ledger of one row
+per finding; five second readers, who had not seen the fixers' notes, read
+the old text against the new. 112 findings were applied and 22 more from the
+second readers. What was found was mostly a rule without its deciding
+sentence, a tag that claimed more than its gate holds, a brief that sent no
+reader to a rule it needs, and two documents that disagreed; 1,114 words of
+provenance and superseded text went to this file (below).
+
+The words of each document, before and after: `physics.md` 19,206 to 19,687;
+`physics-inherited.md` 16,365 to 16,809; `chemistry-inherited.md` 2,374 to
+2,497; `run.md` 4,139 to 4,653; `author.md` 5,399 to 5,774; `checker.md` 4,588
+to 5,050; `claim-pass.md` 2,230 to 2,215; `consistency.md` 519 to 524;
+`fix-check.md` 615 to 720; `render-reader.md` 1,190 to 1,212; `solve.md`
+1,323 to 1,400; `kc-run.md` 2,893 to 3,237; `run-facts-template.md` 1,301 to
+1,472; `kc-prompts/author.md` 2,468 to 2,514; `kc-prompts/checker.md`
+1,795 to 1,838; `kc-prompts/second-checker.md` 617 to 645;
+`kc-prompts/sweep.md` 845 to 868; and a new brief, `values.md`, of
+766 words. They grew: the review added more that was missing than it
+found to cut.
+
+### Decided in scope, and applied
+
+The fixers left 23 questions. Those that could be settled without moving a
+bar were decided and applied by a sixth fixer (twenty items, two of them the
+core's), with a second reader after it (six findings, applied); the rest are
+on the list for Derek. What was applied:
+
+- **The sentence on $g$** may be followed by "Give the reason for your
+  answer." on a self-check and by one question on a multiple choice, and by
+  nothing else (lint `gravitySentence`).
+- **The build rules of the appendices** have a section of their own,
+  "Appendices", under "The gates", which no section reader is sent to.
+- **`sorted-times`** is a `sortbins` from four lettered times up.
+- **An estimate's question says "order of magnitude"**, in its stem or its
+  closing (lint `orderOfMagnitudeHits`); Section 1.5's two closings were
+  reworded and both items solved again.
+- **A numeric filler** on data of the author's own stands where a rule the
+  module states settles it and no keyed exercise and no sentence serves the
+  objective.
+- **Two rules moved out of "Source gates"** to the sections an author reads
+  ("Several questions in one stem", "The practice floor and fillers"), three
+  grader verdicts to "A zero component is exact", and four bullets on how the
+  lints were ruled to "Tools". "What `kc sources` holds on a check" moved to
+  `kc-run.md`.
+- **The third kind of `accept` member** moved to `docs/re-review/README.md`,
+  "Accept lists"; a Chemistry shape row that `physics.md` does not name is
+  used only after the parent rules; a sound level in decibels is a row of
+  "Owed, and when", due before Chapter 17.
+- **On a Knowledge Check the errata come first and the ledger second**, in
+  both check recipes and the Chemistry check playbook.
+- **The Chapter Review page** gets a checker and a rendered-page reader, as
+  Chapter 9's did. Whether it gets a reader for claims and consistency too
+  is Derek's.
+- **Round 2's amendments are read by the fix check.** The values reading is
+  one Author-kind agent for each two or three sections, on a brief of its
+  own, `docs/briefs/physics/values.md`; the agent with the last section also
+  reads the Chapter Review page's problems.
+- **Two sessions in one tree** each verify and commit from a clean worktree
+  (`AGENTS.md`), and `CLAUDE.md` sends an edit of any page already on the
+  site to `docs/re-review/README.md`, whether or not its book is finished.
+
+Applied at the end of the review, from the questions on the finished books:
+**the completion audit** is step 12 of `run.md` §5, pointing to Chemistry's
+procedure, so that Physics 1 does not end without one.
+
+### The reading delivered as files
+
+`node tools/source/physics-reading.mjs <chapter> --write $SP/reading
+--run-facts $SP/run-facts.md` writes, for each page and for the author and
+the checker each, numbered files that hold everything that reader is sent
+to: the run facts' common part and the page's own block, then each rule
+section, word for word. An agent reads each file with one call of the Read
+tool. The tool refuses a block that rules a row keyed as a vector, a proof,
+or a graph reading and does not list the rules for it, and it writes no file
+until every block passes. After each wave, `npm run reader:measure --
+<subagents folder> --reading $SP/reading` says from the transcripts whether
+every file reached its agent whole; an agent short of one is told which.
+
+**The run facts are by page.** What every page of the run shares stands
+above the first `# PAGE` heading; each page then has a block with its reading
+list, its module, its shape rows, and its decisions. An agent is handed the
+common part and its own block and no other page's: of Chapter 9's facts
+(15,626 words, read whole by every agent then) Section 9.7's reader gets
+4,543.
+
+**The briefs name the files.** `author.md` §1 and `checker.md` send their
+reader to the reading files, say what the files may lack and when to read it
+(the four sections of `physics.md` read on demand; `chemistry.md`'s shape
+rows; a graph reading; a vector; an `apfigure`; a proof), and forbid reading
+them through the shell. The checker still writes its answers from the masked
+page before it opens any of them, since they open with the keys the parent
+decided, and it opens neither the errata log nor the decisions file until
+its defects are written.
+
+On Section 9.7, authored again from Chapter 9's facts, the author's first
+pass cost 19% less and its checker's 9% more, 8% less together, with every
+file delivered whole; the table is in the core's entry.
+
+### The gates
+
+`gravitySentence` reads the order of the closing sentences; new are
+`orderOfMagnitudeHits` and `selfcheckGreekHits` (a Greek letter outside math
+in a self-check's question, hint, or model answer: none in 204 self-checks),
+and `{,}` set outside math, which is on for every book and reads figure
+specs too. A Knowledge Check's assembly keeps one vector typing line.
+`verify-section` prints the count of graded items. Each new test was
+sabotaged once and failed.
+
+### For Derek
+
+The list is in the core's entry, "For Derek": items 1 and 2 before Chapter
+10 (six vector items that accept a sum left undone, with the
+`whole-number-vector` row; one more reader on the Chapter Review page),
+items 4 to 6 before Knowledge Check 3, and items 7 to 12.
+
+### Text moved from the operative documents
+
+<details>
+<summary>Every passage, verbatim, by the document it stood in (headings set lower)</summary>
+
+#### P1a — text cut from `docs/subjects/physics.md`, verbatim
+
+##### `docs/subjects/physics.md`, "Answers measured on a drawing" (after the lint tag of "The form is …")
+
+> This was set by simulating drawings, every length within 0.5 mm and every angle within 0.5°. Of the seven-leg construction's drawings 7 percent missed the distance and 4 percent the angle under `1`, and under `2` almost none; the angles and two-figure lengths of the shorter ones almost never missed `1`. A construction unlike these is simulated again before it is keyed.
+
+(The two limits stay in the next sentence of the page, in place of "within those same limits". The last sentence is superseded: every construction is simulated.)
+
+##### `docs/subjects/physics.md`, "The figures of a measured key" (after "**A vector key with no `answerForm` gets no sentence on a near miss or a sign slip, and that stands**")
+
+> : the Chapter 9 Review's Problem 106, ball 1, whose components count two figures and one, answers `-1.4i-0.5j` with a bare "Not quite". The cure would be one fill-in per component, which costs the learner more than the sentence gives.
+
+##### `docs/subjects/physics.md`, "The figures of a measured key" ("A worked example keeps the source's figures")
+
+> **A worked example keeps the source's figures**: its numbers are transcription.
+
+(Superseded wording: the page corrects a wrong result and carries digits, under "Worked examples and body claims".)
+
+##### `docs/subjects/physics.md`, "Answer shapes", the `one-figure-percent` row
+
+> , the one place this book says it,
+
+(False: Sections 1.3, 1.5, and 2.3 name a figure count too.)
+
+##### `docs/subjects/physics.md`, "Answer shapes", the `vector` item table, row `<-5.0,-3.1>`
+
+> ; correct under `last-digit:1`, in either writing
+
+(True of the grader, but that form is refused on a vector by the lint `vectorLastDigitHits`.)
+
+#### P1b — text cut from `docs/subjects/physics.md`, verbatim
+
+##### `docs/subjects/physics.md`, "Worked examples and body claims" (the bullet on a Source note about a model answer)
+
+> This replaces `chemistry.md`'s place for it:
+
+(The rest of the sentence stays: "Outside, a note about a model answer is read before the item is answered, or while its `followup` is still hidden.")
+
+##### `docs/subjects/physics.md`, "The practice floor and fillers" (the bullet on a cloze's synonyms)
+
+> A section with no keyed exercise (Section 1.7) is filled this way, one item per objective at least.
+
+(Superseded: Section 1.7 has one keyed exercise, and the lint asks for two items per objective.)
+
+##### `docs/subjects/physics.md`, "The gates", "Lints" (the specimen)
+
+> and nineteen defects planted in it
+
+(A stale count: the test plants 25.)
+
+##### `docs/subjects/physics.md`, "The gates", "Lints" (the bullet on rubric clauses)
+
+> A clause cut short or opened on "which" is `docs/authoring-playbook.md`'s, "Self-check".
+
+(Superseded by the rule itself, now a bullet of its own.)
+
+#### Text cut from the P2 documents, verbatim
+
+##### `docs/subjects/chemistry-inherited.md`, "Text recall and self-checks"
+
+which no repository tool parses, so nothing catches it
+
+##### `docs/subjects/chemistry-inherited.md`, "Leaks and each thing once"
+
+No lint holds this for Chemistry.
+
+##### `docs/subjects/chemistry-inherited.md`, "Notation and shortcode params"
+
+**`alt`, `longdesc`, and `===CHECKS===` render raw**
+
+##### `docs/subjects/physics-inherited.md`, "Notation"
+
+The lint passes 1000–2099 except before a unit, so a number in that band that is not a year is grouped by hand.
+
+#### P3 — provenance and superseded text cut from the Physics briefs, verbatim
+
+##### docs/briefs/physics/author.md, "4. The exercises — what bites"
+
+(7.1: a note naming the paths on which friction changes, above "Can kinetic friction ever be a constant force for all paths?")
+
+##### docs/briefs/physics/author.md, "5. Verify, then report" (superseded folder name)
+
+`$SP/errataN/N.M.txt` (`N.review.txt` for the Chapter Review page; the folder is named `errataN` as written, the N not replaced, unless the run facts name another)
+
+##### docs/briefs/physics/author.md, "4. The exercises — what bites" (superseded command)
+
+`node tools/verify/probe-answer.mjs --page <your page> '[["<response>","<key>","<form or empty>"]]'`
+
+##### docs/briefs/physics/checker.md, "2. Answer every graded item yourself, key covered" (superseded command)
+
+`node tools/verify/probe-answer.mjs --page <page> '[["<response>","<key>","<form or empty>","","<accept or empty>",null,"<the item's question>"]]'` (JSON, each backslash doubled), always with `--page`. **The seventh member is the item's whole question**: without it a right answer typed with its unit (`-6t m/s`, `1s`) prints `incorrect` where the page says `unit`. The fifth is its `accept`, members separated by `;;`.
+
+##### docs/briefs/physics/checker.md, "3. Source fidelity, against the raw CNXML" (superseded)
+
+**Titled boxes** (no gate reads this)
+
+##### docs/briefs/physics/claim-pass.md, opening (superseded)
+
+: the reading of values made before the pages covers the keys, not these.
+
+##### docs/briefs/physics/claim-pass.md, "Do the physics"
+
+Section 2.1 gives the difference of two antiparallel vectors the magnitude |A − B|, which is true of their sum: with +3 and −2 the difference is 5. The sentence reads well, and only the numbers show it.
+
+##### docs/briefs/physics/claim-pass.md, "Re-derive every worked example"
+
+Section 2.1 draws an arrow at about 42° and labels it 35°, and an example that reads its answer off that drawing then misses the answer its data give.
+
+##### docs/briefs/physics/claim-pass.md, "Numbers of the real world"
+
+9.6 gives a salt crystal the bond length of a free NaCl molecule.
+
+##### docs/briefs/physics/render-reader.md, "What to look for" (superseded command)
+
+`node tools/verify/probe-answer.mjs --page <page> '[["<response>","<key>","<form or empty>","","<accept or empty>",null,"<the item's question>"]]'`
+
+#### P4 — text cut from the operative documents, verbatim
+
+##### docs/knowledge-check-playbook-chemistry.md, "Where the items come from", "A usable example"
+
+> , and the rule costs little — 18 of the book's 289 worked examples do (one in chapter 5, five in chapter 16), counted from the CNXML's links and its "Appendix X"
+
+> That count is not in the 18.
+
+> , as Knowledge Check 1's glycine item keys 3.1's 0.3777
+
+> — Knowledge Check 1's chlorine-35 item on 2.3's example and Knowledge Check 2's ozone item on 5.3's
+
+> — Knowledge Check 4's carbon dioxide item on 9.2's example
+
+##### docs/knowledge-check-playbook-chemistry.md, "Where the items come from", "A recall item is written from the module"
+
+> and which the author, the checker, and the blind solver each typed
+
+##### docs/knowledge-check-playbook-chemistry.md, "Which items a section gets"
+
+> (four of block 1's seventeen)
+
+> (block 1: six sections of seventeen)
+
+##### docs/briefs/consolidate.md, "At a block's end"
+
+> Two consolidations of the Physics set cost about 20 M tokens each, the second saved 1.4% of what a section author reads, and what both found was drift
+
+##### docs/briefs/physics/run.md, head
+
+> It is the one document the parent reads; the agents read the briefs beside it.
+
+##### docs/briefs/physics/run.md, "4. The blind solve"
+
+> (`model: "fable"`)
+
+##### docs/briefs/physics/run-facts-template.md, "Parent decisions", line 7
+
+> **Worked examples**: each number that does not reproduce, marked computed (corrected) or read from a drawing (kept, with a note).
+
+##### docs/briefs/physics/kc-prompts/author.md, "The form of a worked-example item"
+
+> "the example above" and any other referent is dropped with its datum restated inline.
+
+##### docs/briefs/physics/kc-prompts/checker.md, "Method — a worked-example item", 2
+
+> and every datum it leans on restated inline
+
+</details>

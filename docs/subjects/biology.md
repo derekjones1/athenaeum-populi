@@ -12,8 +12,7 @@ completion-audit method, and the shared Done checklist). Read all three
 before authoring a biology section. This file records only what is
 Biology 2e's own: the pinned source, the unit structure, the feature-box
 and exercise-set mappings, the Knowledge Check record, and the build
-budgets. The baseline's unit markers (*unit 1*, *unit 2*, *unit 7*) name
-the Biology chapters that settled each rule.
+budgets.
 
 ## Source and authority
 
@@ -52,19 +51,16 @@ data/media/biology.json                                             media manife
 
 `NN` is the upstream chapter number (01–47) and, inside a chapter, the
 upstream section number; `source_chapter` / `source_section` carry the same
-numbers as strings. The cover lists every chapter under `### Unit N: <unit
-title>` headings inside `## Chapters` (the validator collects the bullets
-across those sub-headings).
+numbers as strings.
 
 **The book's structure is the source's structure, for all eight units.**
-Each unit is a `### Unit N: <title>` heading on the cover (`### Unit 1: The
+Each unit is a `### Unit N: <title>` heading on the cover, inside
+`## Chapters` (`### Unit 1: The
 Chemistry of Life`, then *The Study of Life*, *The Chemical Foundation of
 Life*, *Biological Macromolecules*), in source order with the source's
 title, and its chapters are the bullets beneath it, in source order, with
-the source's chapter titles. Chapters are never regrouped, merged, split,
-renamed, or renumbered, and sections keep their upstream `C.S` numbers.
-`node tools/source/openstax-source.mjs verify-map` checks the chapter and
-section numbering against the pinned collection.
+the source's chapter titles (the validator collects the bullets
+across those sub-headings).
 
 The unit is a real level of the site's hierarchy, not only a cover heading.
 `build-map` reads the collection's unit → chapter nesting and records it in
@@ -115,7 +111,7 @@ answers). They map onto components as follows:
 | Visual Connection Questions | `section.visual-exercise` (the `note.visual-connection` in the body carries the same item) | the `mediafigure` first, then `multiplechoice` when the source keys a choice, `selfcheck` when it keys prose |
 | Critical Thinking Questions | `section.critical-thinking` | `selfcheck`, the source solution as the model answer |
 | Key terms | `<glossary>` | `textin` recall items (below) |
-| Comparison tables | `<table>` (CALS; the caption is the spanning `<thead>` row) | `sortbins` when the data columns name categories — the columns become the bins, the rows become items (below) |
+| Comparison tables | `<table>` (CALS; the caption is the spanning `<thead>` row) | `sortbins` when its data columns or its rows name categories — those become the bins, the cells under them the items (life-sciences "Both table orientations qualify") |
 
 **The practice floor is 3 exercises per objective group and 8 per section**,
 published in `BOOK_RULES`, with `distinctItems` on. Every keyed Review

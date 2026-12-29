@@ -34,12 +34,15 @@ re-review found about 80 defects the Sonnet checkers had passed (leaks,
 alt-vs-image errors); on chapter 4 the first Opus authors applied their own
 checker fixes and twice pushed back correctly on a parent ruling. Hence:
 
-- **Parent context stays small.** Every note goes to `$SP/PARENT-NOTES.md`,
-  not to the conversation. Every long command output goes to a file and
+- **Parent context stays small.** Every note goes to
+  `$SP/parent-only/PARENT-NOTES.md`, not to the conversation. Every long
+  command output goes to a file and
   the parent reads its tail (`> $SP/x.log 2>&1; tail -20 $SP/x.log`).
   Agents' final messages are ten lines; their reports are files.
 - **Work from the packet list, not an agent's totals**: reports miscount and skip, so tick each packet line against the
-  report before accepting a unit.
+  report before accepting a unit. The packet list is the source's own list
+  of what the unit had to cover: a section's exercises and figures in
+  `$SP/keys-N.M.txt`, a solve's emitted packets.
 - **Agents sharing `$SP` name their helper files by unit**
   (`$SP/<unit>-*.py`, `$SP/zoom/<unit>-*.png`) — generic names get
   overwritten. Say so in every brief that lets an
@@ -60,12 +63,21 @@ checker fixes and twice pushed back correctly on a parent ruling. Hence:
   errors ("No transcript found"), and never skip a killed pass. Every
   brief has its agent append its report as it goes, so a killed reader
   loses little. A NEW session cannot resume the old session's agent ids:
-  relaunch with "a prior run died; treat the page as it stands" and point
-  the agent at PARENT-NOTES and its predecessor's appended report.
+  relaunch with "a prior run died; treat the page as it stands", point
+  the agent at its predecessor's appended report, and copy into its prompt
+  whatever it needs from the parent's notes: no agent but the errata drafter
+  opens `$SP/parent-only/`.
 - **Prompts are files** (`$SP/prompt-<unit>.md`; the launch prompt names
   the file in three lines), generated with `str.replace`, never `.format`
   or an unquoted heredoc — both eat `$` and braces, and a `$4x` once
   vanished from an erratum draft that way.
+- **Every prompt tells its agent to read its brief, and every document the
+  brief sends it to, with the Read tool and never through the shell**: a
+  long result of a shell command comes back as a two-kilobyte preview with
+  the rest dropped and nothing said, so a `cat` or a `sed -n` of a playbook
+  reads as the whole and is not. After a wave, `npm run reader:measure --
+  <the session's subagents folder> --coverage <document>` says what reached
+  each agent.
 - **Scripts that edit a page or data file** assert that the computed
   target is non-empty and matches exactly once (a `str.replace('')` once
   wrote a 5 MB page), rewrite JSON with `ensure_ascii=False` and the
@@ -454,9 +466,10 @@ masked page and has reported real source defects outside its own item
 contradiction goes to the claim-pass handling. A compare that hits ONE
 unresolved disagreement writes NOTHING for the whole file — re-run it after
 adjudicating. Its results are merged in §4 step 5. A page edited after its solve re-hashes: re-emit that page
-and solve it again — or, for a one-item edit after the solve, remap the
-solver's answer to the new hash with a parent note, and for a form-only
-edit write a one-item answers file. Adjacent answers shifted by one (a hash
+and solve it again — or, for a one-item edit after the solve that leaves
+the stem, the options, and the key unchanged (`AGENTS.md`, "Re-solving
+after a sweep"), remap the solver's answer to the new hash with a parent
+note, and for a form-only edit write a one-item answers file. Adjacent answers shifted by one (a hash
 slip) are realigned from the solver's `note`s, not re-solved. The packets
 hold the auto-graded items only: a `selfcheck` model-answer correction
 re-hashes nothing in the solve, and an option swap re-hashes one item —
@@ -570,12 +583,10 @@ the session.
    $SP/build.log 2>&1 && npm run check:build >> $SP/build.log 2>&1`; read
    the tail — a green `npm test` is not a buildable site (a bare `$4
    billion` once broke the build with every fast gate green), and the
-   build-size cap this book is expected to trip (playbook "Build budgets")
-   is measured only here. The axe suite reads only the routes in
-   `REPRESENTATIVE_PAGES` (`tests/accessibility.spec.mjs`), which holds
-   Biology and Microbiology pages and two Anatomy and Physiology section
-   pages (5.1 and 6.3, every callout and figure shape): add a route only for
-   a shape no listed page has, and each unit Knowledge Check as it lands.
+   build-size caps (playbook "Build budgets")
+   are measured only here. The axe suite reads only the routes in
+   `REPRESENTATIVE_PAGES` (`tests/accessibility.spec.mjs`): add a route
+   only for a shape no listed page has, and each unit Knowledge Check as it lands.
 7. **Lessons and consolidation** (`docs/briefs/consolidate.md`, "At every
    close-out"): each lesson placed on its rung — a lint or test, one rule
    in the playbook section it belongs to, or history only — the narrative

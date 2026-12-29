@@ -132,7 +132,7 @@ For practice estimating relative lengths, areas, and volumes, check out this [Ph
 >}}
 
 {{< fillin
-  question="The average density of the Sun is on the order of $10^{3}$ kg/m³. Estimate the diameter of the Sun. (The mass of the Sun is about $10^{30}$ kg.) Enter the diameter in meters, as a power of ten."
+  question="The average density of the Sun is on the order of $10^{3}$ kg/m³. Estimate the diameter of the Sun. (The mass of the Sun is about $10^{30}$ kg.) Enter the order of magnitude of the diameter in meters, as a power of ten."
   answer="10^{9}"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$10^{9}\ \text{m}$"
@@ -140,7 +140,7 @@ For practice estimating relative lengths, areas, and volumes, check out this [Ph
 >}}
 
 {{< fillin
-  question="The average density of the Sun is on the order of $10^{3}$ kg/m³. Given that the Sun subtends an angle of about half a degree in the sky, estimate its distance from Earth. (The mass of the Sun is about $10^{30}$ kg.) Enter the distance in meters, as a power of ten."
+  question="The average density of the Sun is on the order of $10^{3}$ kg/m³. Given that the Sun subtends an angle of about half a degree in the sky, estimate its distance from Earth. (The mass of the Sun is about $10^{30}$ kg.) Enter the order of magnitude of the distance in meters, as a power of ten."
   answer="10^{11}"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$10^{11}\ \text{m}$"

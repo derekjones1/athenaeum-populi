@@ -266,7 +266,7 @@ She will have walked a total of $11$ miles.
   question="A man earns \$100 in the first week of June. Each week, he earns \$12.50 more than the previous week. After $12$ weeks, how much has he earned in total? Enter the number only, without a dollar sign."
   answer="2025"
   answerForm="decimal"
-  answerDisplay="\$2{,}025"
+  answerDisplay="\$2,025"
   hint="This is an arithmetic series with $a_1=100$ and $d=12.5$; find $a_{12}$, then use $S_n=\tfrac{n(a_1+a_n)}{2}$ with $n=12$."
 >}}
 
@@ -358,7 +358,7 @@ b. Find $a_1$ by substituting $k=1$ into the given explicit formula.
   hint="This is a geometric series with $a_1=3$ and $r=3$; substitute into $S_n=\tfrac{a_1(1-r^n)}{1-r}$ with $n=8$."
 >}}
 
-**Example.** At a new job, an employee's starting salary is \$26{,}750. He receives a $1.6\%$ annual raise. Find his total earnings at the end of $5$ years.
+**Example.** At a new job, an employee's starting salary is \$26,750. He receives a $1.6\%$ annual raise. Find his total earnings at the end of $5$ years.
 
 **Solution.** The problem can be represented by a geometric series with $a_1=26{,}750$; $n=5$; and $r=1.016$. Substitute values for $a_1$, $r$, and $n$ into the formula and simplify to find the total amount earned at the end of 5 years.
 
@@ -369,13 +369,13 @@ $$
 \end{array}
 $$
 
-He will have earned a total of \$138{,}099.03 by the end of 5 years.
+He will have earned a total of \$138,099.03 by the end of 5 years.
 
 {{< fillin
-  question="At a new job, an employee's starting salary is \$32{,}100. She receives a $2\%$ annual raise. How much will she have earned by the end of $8$ years, rounded to the nearest cent? Enter the number only, without a dollar sign."
+  question="At a new job, an employee's starting salary is \$32,100. She receives a $2\%$ annual raise. How much will she have earned by the end of $8$ years, rounded to the nearest cent? Enter the number only, without a dollar sign."
   answer="275513.31"
   answerForm="decimal"
-  answerDisplay="\$275{,}513.31"
+  answerDisplay="\$275,513.31"
   hint="This is a geometric series with $a_1=32{,}100$ and $r=1.02$; substitute into $S_n=\tfrac{a_1(1-r^n)}{1-r}$ with $n=8$."
 >}}
 
@@ -585,7 +585,7 @@ We can find the value of the annuity after $n$ deposits using the formula for th
 
 $$S_{72}=\tfrac{50(1-1.005^{72})}{1-1.005}\approx4{,}320.44$$
 
-After the last deposit, the parent will have a total of \$4{,}320.44 in the account. Notice, the parent made $72$ payments of \$50 each, for a total of $72(50)=3{,}600$ dollars, or \$3{,}600. This means that because of the annuity, the parent earned \$720.44 interest in their college fund.
+After the last deposit, the parent will have a total of \$4,320.44 in the account. Notice, the parent made $72$ payments of \$50 each, for a total of $72(50)=3{,}600$ dollars, or \$3,600. This means that because of the annuity, the parent earned \$720.44 interest in their college fund.
 
 {{< callout type="info" >}}
   **How To:** given an initial deposit and an interest rate, find the value of an annuity.
@@ -607,13 +607,13 @@ Substitute $a_1=100$, $r=1.0075$, and $n=120$ into the formula for the sum of th
 
 $$S_{120}=\tfrac{100(1-1.0075^{120})}{1-1.0075}\approx19{,}351.43$$
 
-So the account has \$19{,}351.43 after the last deposit is made.
+So the account has \$19,351.43 after the last deposit is made.
 
 {{< fillin
   question="At the beginning of each month, \$200 is deposited into a retirement fund. The fund earns $6\%$ annual interest, compounded monthly, and paid into the account at the end of the month. How much is in the account if deposits are made for $10$ years, rounded to the nearest cent? Enter the number only, without a dollar sign."
   answer="32775.87"
   answerForm="decimal"
-  answerDisplay="\$32{,}775.87"
+  answerDisplay="\$32,775.87"
   hint="Find $r=1+\tfrac{0.06}{12}$ and $n=120$, then substitute $a_1=200$, $r$, and $n$ into $S_n=\tfrac{a_1(1-r^n)}{1-r}$."
 >}}
 
@@ -740,12 +740,12 @@ So the account has \$19{,}351.43 after the last deposit is made.
   question="Find the value of an annuity with a monthly deposit of \$150, $24$ total deposits, and an interest rate of $3\%$ compounded monthly, rounded to the nearest cent. Enter the number only, without a dollar sign."
   answer="3705.42"
   answerForm="decimal"
-  answerDisplay="\$3{,}705.42"
+  answerDisplay="\$3,705.42"
   hint="Find $r=1+\tfrac{0.03}{12}$, then substitute $a_1=150$, $r$, and $n=24$ into $S_n=\tfrac{a_1(1-r^n)}{1-r}$."
 >}}
 
 {{< fillin
-  question="Karl has two years to save \$10{,}000 to buy a used car when he graduates. To the nearest dollar, what would his monthly deposits need to be if he invests in an account offering a $4.2\%$ annual interest rate that compounds monthly? Enter the number only, without a dollar sign."
+  question="Karl has two years to save \$10,000 to buy a used car when he graduates. To the nearest dollar, what would his monthly deposits need to be if he invests in an account offering a $4.2\%$ annual interest rate that compounds monthly? Enter the number only, without a dollar sign."
   answer="400"
   answerForm="decimal"
   answerDisplay="\$400"

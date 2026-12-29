@@ -6,6 +6,12 @@ This page states, once, every rule Chemistry 2e takes from
 those playbooks; where it and `docs/subjects/chemistry.md` differ,
 `chemistry.md` wins.
 
+A Physics author or checker reads it too. There `docs/subjects/physics.md`
+wins, then `docs/subjects/physics-inherited.md`, then this page; a section or
+a rule of `chemistry.md` named below is read in `physics-inherited.md` under
+the same name; and the book, the authors, and the addresses of the footer are
+Physics 1's (`tools/fixtures/physics-specimen.md`, its last paragraph).
+
 ## The page
 
 - **The objectives callout opens with the house lead-in
@@ -22,7 +28,7 @@ those playbooks; where it and `docs/subjects/chemistry.md` differ,
   with affiliation superscripts, is disclosed like a one-word correction.**
 - **A Link to Learning keeps its external URL and the source's sentence
   boundaries**: the link text describes the destination, never "click
-  here", and the anchor is not moved onto another phrase.
+  here", and the anchor is `chemistry.md`'s, "The section page, in order", 1.
 - **A feature box keeps a closing reference list as a parenthetical after
   the sentence it supports, a figure it references mid-box at its document
   position inside the callout, and closing discussion questions as plain,
@@ -42,7 +48,8 @@ Originals: life-sciences.md "The section page, in order"; core §3 "Fill-in".
 - **A Source note on a graded item goes directly after it — after the
   whole block for a `selfcheck` — never in the stem**: a noted stem no
   longer matches its source exercise, and `verify-source-keys` stops
-  checking it.
+  checking it. In Physics a note about a `selfcheck`'s model answer stands
+  inside that answer (`physics.md`, "Worked examples and body claims").
 - **Inside an italic Source note a species name is plain**: a nested `*`
   closes the italics.
 - **Text with no source counterpart — a hint, an aria label, an added
@@ -74,9 +81,10 @@ item 9.
   legible**: the site's font draws Unicode super- and subscripts full size.
   Inline HTML is for a name with no Unicode glyph, in prose, options,
   hints, headings, and table cells; a digit that has a glyph takes it.
-- **`alt`, `longdesc`, and `===CHECKS===` render raw**: a no-glyph name is
-  written in plain letters there, and an `alt` or `longdesc` may write a
-  Unicode exponent (`10⁻¹⁸ m`).
+- **`alt`, `longdesc`, and `===CHECKS===` take no HTML tag** (lint): a
+  no-glyph name is written in plain letters there, and an `alt` or `longdesc`
+  may write a Unicode exponent (`10⁻¹⁸ m`). An `alt` renders raw; a
+  `longdesc` and a `===CHECKS===` clause render inline Markdown.
 - **`question`, `hint`, `answerDisplay`, and option lines render inline
   Markdown and raw HTML**: `*italic*`, `**not**`, `<sub>` work there.
 - **A Greek letter used as a hyphenated nomenclature prefix keeps its
@@ -164,9 +172,8 @@ bare-number key".
 
 - **A glossary recall makes the Key-terms meaning the prompt and the term
   the answer.**
-- **`textin` is unpaired**: no closing tag (lint), and never the
-  self-closing `/>}}`, which no repository tool parses, so nothing catches
-  it.
+- **`textin` is unpaired**: no closing tag, and never the self-closing
+  `/>}}` (lint).
 - **The answer is one to four words, an `accept` member at most seven**
   (lint), so the full form of a correct answer is credited.
 - **`accept` members are `|`-separated** (lint). The grader reads a term
@@ -255,8 +262,12 @@ life-sciences.md "Exercises".
   block's Knowledge Check and the sibling pages, where they exist — for the
   old value**: an item, hint, or added item built on it is now wrong.
 - **Every item asks a different thing**: no two share a normalized stem
-  (multiple choices with different options may), and no two clozes rebuild
-  one sentence. No lint holds this for Chemistry. A thin group takes
+  (multiple choices with different options included: each closes with the
+  question it keys; two stems that name a figure may, where each has its
+  own), and no two clozes rebuild
+  one sentence (lint `repeated-stem`: two items of one kind with the same
+  stem word for word; lint `cloze-leak-both-ways`: an added cloze that prints
+  another's key; one thing asked in other words is read). A thin group takes
   another sentence or term, never a second blank in one already asked.
 - **No glossary recall re-asks a term a source item on the page keys or
   asks about**; the term stays a Key-terms bullet. Grep the chapter block's

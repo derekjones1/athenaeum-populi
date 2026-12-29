@@ -84,6 +84,23 @@ const GREEK_NAME = {
   α: 'alpha', β: 'beta', γ: 'gamma', δ: 'delta', ε: 'epsilon', ζ: 'zeta', η: 'eta', θ: 'theta', ι: 'iota', κ: 'kappa', λ: 'lambda', μ: 'mu', ν: 'nu',
   ξ: 'xi', ο: 'o', π: 'pi', ρ: 'rho', σ: 'sigma', ς: 'varsigma', τ: 'tau', υ: 'upsilon', φ: 'phi', χ: 'chi', ψ: 'psi', ω: 'omega',
 };
+/** The Greek letters of `said`, one param or a whole item, that stand outside its math, as `greekOutsideMathInGradedItems` reads them: `[{ index, written, letter, tex }]`, `index` into `said`. */
+export function greekLettersOutsideMath(said, { physics = false } = {}) {
+  const hits = [];
+  // Math is blanked, offsets kept: `$\alpha$` is how the letter is written here.
+  const item = said.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*\$/g, blankPreservingOffsets);
+  for (const match of item.matchAll(/[\u0391-\u03A9\u03B1-\u03C9]/gu)) {
+    const after = item[match.index + 1] ?? '';
+    if (after === '-' || after === '\u2010' || after === '\u2011') continue;
+    if (match[0] === 'μ' && /[A-Za-z]/.test(after)) continue;
+    if (physics && match[0] === 'μ' && after === 'Ω') continue;
+    // Read on the page, not on the blanked item: the number may be math.
+    if (physics && match[0] === 'Ω' && /(?:\d\}?\$?\s*|(?<!\p{L})[kMGTmµμn])$/u.test(said.slice(0, match.index))) continue;
+    hits.push({ index: match.index, written: item.slice(Math.max(0, match.index - 14), match.index + 14).replace(/\s+/g, ' ').trim(), letter: match[0], tex: `$\\${GREEK_NAME[match[0]]}$` });
+  }
+  return hits;
+}
+
 export function greekOutsideMathInGradedItems(text, { physics = false } = {}) {
   const source = body(text);
   const hits = [];
@@ -91,17 +108,7 @@ export function greekOutsideMathInGradedItems(text, { physics = false } = {}) {
     for (const sc of shortcodes(source, name)) {
       const graph = physics && name === 'multiplechoice' && sc.params.mode === 'graph';
       const end = graph ? sc.openIndex + sc.open.length : sc.end ?? sc.index;
-      // Math is blanked, offsets kept: `$\alpha$` is how the letter is written here.
-      const item = source.slice(sc.index, end).replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*\$/g, blankPreservingOffsets);
-      for (const match of item.matchAll(/[\u0391-\u03A9\u03B1-\u03C9]/gu)) {
-        const after = item[match.index + 1] ?? '';
-        if (after === '-' || after === '\u2010' || after === '\u2011') continue;
-        if (match[0] === 'μ' && /[A-Za-z]/.test(after)) continue;
-        if (physics && match[0] === 'μ' && after === 'Ω') continue;
-        // Read on the page, not on the blanked item: the number may be math.
-        if (physics && match[0] === 'Ω' && /(?:\d\}?\$?\s*|(?<!\p{L})[kMGTmµμn])$/u.test(source.slice(sc.index, sc.index + match.index))) continue;
-        hits.push({ index: sc.index + match.index, written: item.slice(Math.max(0, match.index - 14), match.index + 14).replace(/\s+/g, ' ').trim(), letter: match[0], tex: `$\\${GREEK_NAME[match[0]]}$` });
-      }
+      for (const hit of greekLettersOutsideMath(source.slice(sc.index, end), { physics })) hits.push({ ...hit, index: sc.index + hit.index });
     }
   }
   return hits.sort((a, b) => a.index - b.index);

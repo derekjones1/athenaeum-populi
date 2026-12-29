@@ -66,7 +66,8 @@ the solve" (the ledger snapshot first), and no git from an agent.
    section pages (`grep -n '\*Source note' <chapter dirs>`), since an
    example a page corrected is not used (a note that the examples were
    recomputed from the table is not a correction); **every usable example's
-   substance and data grepped in its section's `## Practice` block**, since
+   substance, data, equation, and formulas grepped across the book's
+   section pages, not only in its own section's `## Practice` block**, since
    the source's own exercises sometimes ask a worked example again (block
    1: 2.3's iodine anion, 2.4's glucose) and such an example is not used;
    and every example that needs a conversion factor or constant its stem
@@ -80,17 +81,22 @@ the solve" (the ledger snapshot first), and no git from an agent.
    `source_chapters`, and the callout) and `$SP/kc/foot.md` (the footer),
    in the playbook's wording ("Content rules", first bullet; "The page").
 7. **Gate probe, when the block carries a shape no earlier check did** (a
-   first equation, a first nuclide, a first figure-bound item): one
-   hand-built item of the shape on a scratch page through `verify-section`,
-   `kc sources`, `kc leaks`, `solve:emit`, and `verify-replay`, before any
-   author starts. A gate that cannot read the shape is taught it, with a
-   test.
+   first equation, a first nuclide, a first figure-bound item): one hand-built
+   item of the shape on a scratch page through `verify-section`, `kc sources`,
+   `kc leaks`, `solve:emit`, and `verify-replay`, before any author starts. It
+   is launched after the rulings on the examples, on the shapes they leave in
+   use, and it probes a wrong key for every shape beside the right one — for
+   an equation, the Solution's own earlier lines — and one LETTERED example
+   (§5, blocks 3 and 6). A gate that cannot read the shape is taught it, with
+   a test.
 
 ## 2. The wave
 
 The prompt files live in `kc-prompts/` beside this file (its README names
 the placeholders): copy them to `$SP/kc/prompt-*.md` and substitute with
-`str.replace`.
+`str.replace`. Every launch note says that each command runs under a
+wall-clock limit, and how (§5, "Every agent command runs under a wall-clock
+limit").
 
 - **Authors:** one Author-kind agent per chapter, launched together (a chapter of twelve sections is split between two, each with its own scratch directory and both under the one `## Chapter` heading; the parent joins the halves before the trial assembly). Each
   writes its `## Chapter N: Title` block on its scratch page, plus
@@ -141,12 +147,13 @@ All of this is before the blind solve.
 
 ## 4. Close-out, in this order
 
-1. **Ledger**: `npm run kc -- notes <the page> $SP/kc/ch*/provenance.json
+1. **Errata** and claim findings as in `run.md` §4.
+2. **Ledger**: `npm run kc -- notes <the page> $SP/kc/ch*/provenance.json
    --out $SP/kc/notes`; merge it and the solve results; `npm run
    ledger:provenance -- content/physical-sciences/chemistry --out
    $SP/kc/prov` and merge that; `node tools/verify/answer-ledger.mjs prune
-   content`.
-2. **Errata** and claim findings as in `run.md` §4.
+   content`. An item edited after this step is carried from a snapshot taken
+   after the merge (`run.md`, "Edits after the solve").
 3. `npm run baseline:update`, `npm test`, `npm run verify:replay`,
    `npm run build && npm run check:build` (report the page's size), the
    check's route in `tests/accessibility.spec.mjs`, then the browser suite
@@ -178,7 +185,7 @@ All of this is before the blind solve.
   anion and 2.4's glucose are each asked again by a keyed exercise, same
   substance and same answer. The run facts missed both; the parent's read
   and the chapter 2 checker found them. Before the wave, the parent greps
-  each usable example's substance and data in the section's Practice block
+  each usable example's substance and data across the book's section pages
   and rules the echoes out in the run facts.
 - **Replacements repeat the tells, here too**: 5 of 14 failed the second
   checker — two distractors from one module clause (twice), a rubric clause
@@ -197,11 +204,12 @@ All of this is before the blind solve.
   and flagged 1.6's body-temperature item, whose kelvin line the page
   rewrote and whose Fahrenheit part is untouched. The playbook now says
   which.
-- **A gate limit**: `kc sources` refuses a count the Solution writes as
-  "the number of electrons is 54" when an earlier sentence prints "53
-  electrons" (the judge reads a number before its name). It errs toward
-  refusing; the author keyed another count. Teach the judge the reversed
-  order when a block needs it.
+- **A gate limit**: `kc sources` refuses a count the Solution writes as "the
+  number of electrons is 54" when an earlier sentence prints "53 electrons"
+  (the judge reads a number before its name). It refuses the ion's right
+  count, 54, and confirms the neutral atom's, 53, so a count item on an ion is
+  the checker's to hold; the author keyed another count. Teach the judge the
+  reversed order when a block needs it.
 - **Costs**: three authors about 240–300 thousand tokens each over three
   rounds of fixes, three checkers 140–170, the sweep 195 (22 minutes — the
   slowest single agent), the second checker 150.
@@ -280,7 +288,7 @@ All of this is before the blind solve.
   grep missed, because the echo was in ANOTHER section's page (4.3's
   Mg(OH)₂ equation is a 4.1 Practice key; 4.5's gravimetric stem prints a
   formula of a 4.2 key): grep each usable example's equation and formulas
-  across the chapter's pages, not only its own section's Practice block.
+  across the book's section pages, not only its own section's Practice block.
 - **A calculation section can end with no calculation item.** 5.2
   Calorimetry is written items only, because "no table, no item" covers
   the section's own specific-heat table too. The playbook now says so.

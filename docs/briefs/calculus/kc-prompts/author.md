@@ -46,8 +46,9 @@ another chapter's scratch directory.
 1. **Pool.** Only a Chapter Review Exercise whose answer is printed in the
    Answer Key: a `<solution>` in the CNXML AND visible on the key page. Use
    the whole keyed pool unless the run facts or a rule you cite leaves an
-   item out. A multipart key gives one item per graded part; record the
-   split in the ledger.
+   item out. A multipart key gives one item per graded part, or, where its
+   parts are one skill, as many parts as the run facts say; record the
+   split, and each part left, in the ledger.
 2. **The review set is one mixed list, not grouped by section.** You put
    each exercise under the one section a learner who missed it should
    re-read: where the item needs a rule a later section teaches (a tangent
@@ -75,11 +76,12 @@ another chapter's scratch directory.
    - An exercise whose printed answer is a set of dates, a sketch, or a
      paragraph no ruling gives a graded shape for is left out, with the
      reason in the ledger and a footer clause.
-   - A graph the source asks the learner to draw, keyed with a printed
-     graph: the given graph recreated as an `apfigure` and a recognition
-     multiple choice among graphs, or property fill-ins the printed answer
-     settles. The graphs offered are drawn over the interval where the
-     given graph is drawn.
+   - A graph the source asks the learner to draw, keyed with a printed graph,
+     is not a `graphplot` here (this stands in place of ruling 25's and of the
+     playbook's "Graphing coverage follows the source"): the given graph
+     recreated as an `apfigure` and a recognition multiple choice among
+     graphs, or property fill-ins the printed answer settles. The graphs
+     offered are drawn over the interval where the given graph is drawn.
 6. **Nothing a section page already prints.** An item is not a question
    the section page asks, or a worked example or checkpoint it solves,
    with the same function and numbers: grep the section page for the
@@ -129,15 +131,17 @@ one entry per item on your page (a substitution under rule 3 writes
   from the repository root, until clean. (A failure that exists only
   because the scratch page is one chapter of the range is reported, not
   fixed.)
-- Probe every fill-in key on the real grader, five runs, one verdict a
-  case: `node tools/verify/probe-answer.mjs --page <the check's page> --runs 5 --file __DIR__/cases.json`
-  (a JSON list of `["<response>","<key>","<form>","<mode>","<accept>","<verdict you expect>"]`)
-  — the key as typed, one other ordinary writing, the stem's own
-  expression retyped (must NOT be `correct` when it is not the answer), a
-  half-worked line, one wrong answer, and — where the stem prints a
-  four-digit number the key holds — the key typed with that number's
-  comma. Paste the final table into `ledger.md`.
-- `node tools/verify/verify-replay.mjs --file __SCRATCH__` — a key the stem
+- Probe every fill-in key on the real grader, five runs, one verdict a case:
+  `node tools/verify/probe-answer.mjs --page <the check's page> --runs 5 --file __DIR__/cases.json`
+  (a JSON list of
+  `["<response>","<key>","<form>","<mode>","<accept>","<verdict you expect>","<the item's question>"]`;
+  the grader reads the question, and without it exchanged names of a list
+  print `correct`) — the key as typed, one other ordinary writing, the stem's
+  own expression retyped (must NOT be `correct` when it is not the answer), a
+  half-worked line, one wrong answer, and — where the stem prints a four-digit
+  number the key holds — the key typed with that number's comma. Paste the
+  final table into `ledger.md`.
+- `verify-section` replays the page too: a key the stem
   prints is a page fix unless it is a coincidence of the mathematics, which
   you report with the reason.
 - For any `apfigure`: render and look at it with the figure tools

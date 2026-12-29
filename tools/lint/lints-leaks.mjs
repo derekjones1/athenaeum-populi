@@ -1914,7 +1914,7 @@ export function lintLeaks(src, filename = '') {
       }
     }
     for (const hit of greekOutsideMathInGradedItems(text, { physics })) {
-      err(hit.index, `"${hit.written}": the Greek letter ${hit.letter} stands outside math in a multiple choice or fill-in — set it as math, \`${hit.tex}\`, in the question, the options, the hint, and the key alike (a hyphenated prefix of a name, "α-amino acid", keeps the letter; a text-in, a self-check, and a sort-into-bins label take the letter itself; playbook "Notation")`);
+      err(hit.index, `"${hit.written}": the Greek letter ${hit.letter} stands outside math in a multiple choice or fill-in — set it as math, \`${hit.tex}\`, in the question, the options, the hint, and the key alike (a hyphenated prefix of a name, "α-amino acid", keeps the letter; ${physics ? 'a text-in, a sort-into-bins label, and a rubric clause take the letter itself, and a self-check’s question and model answer set it as math, as the body does' : 'a text-in, a self-check, and a sort-into-bins label take the letter itself'}; playbook "Notation")`);
     }
     if (chemistry) {
       for (const hit of bareSigmaPi(text)) {
@@ -2218,7 +2218,7 @@ export function lintLeaks(src, filename = '') {
   if (physics) for (const hit of physicsCh09Hits(text, items)) err(hit.index, hit.message);
   // …and eleven forms proposed at the end of block 1: keys and closings of a shape, a stem's math, an alt, a Knowledge Check (physics-forms.mjs).
   if (physics) for (const hit of physicsFormHits(text, items, filename)) err(hit.index, hit.message);
-  // …and five forms proposed at the end of block 2: friction's subscript, a law's article, a function's value, a person in a picture, the source's name (physics-forms-b.mjs).
+  // …and six more: friction's subscript, a law's article, a function's value, a person in a picture, the source's name, a self-check's Greek letter (physics-forms-b.mjs).
   if (physics) for (const hit of physicsFormsBHits(text, items)) err(hit.index, hit.message);
   // Every book: a rubric clause is a statement, not cut off, not opened on "which", and not opened on a purpose (physics-page-form.mjs).
   for (const hit of [...cutClauseHits(text), ...purposeClauseHits(text)]) err(hit.index, hit.message);

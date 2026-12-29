@@ -167,6 +167,12 @@ test('a rubric clause is a statement: not cut off before its object, and not ope
     ['which is less than that of the truck'],
     ['in which the net force is zero', 'It is a frame in which the net force is zero.'],
     ['whose mass is 2 kg', 'It is the block whose mass is 2 kg.'],
+    // Any preposition, not a list of eleven (Chapter 10 is rotation: "the axis about which").
+    ['about which the wheel turns', 'It is the axis about which the wheel turns.'],
+    ['along which the force acts', 'It is the line along which the force acts.'],
+    ['over which the force acts', 'It is the distance over which the force acts.'],
+    ['against which the block is pressed', 'It is the wall against which the block is pressed.'],
+    ['after which the block stops', 'It slides 2 m, after which the block stops.'],
   ]) {
     assert.equal(hits(opens, model).length, 1, opens);
     assert.match(hits(opens, model)[0].message, /does not say what it speaks of/, opens);

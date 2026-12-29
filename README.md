@@ -38,10 +38,9 @@ index at `public/pagefind/`.
 ## Content work
 
 Follow [docs/authoring-playbook.md](docs/authoring-playbook.md) — the
-subject-neutral core — plus the subject playbook under
-[docs/subjects/](docs/subjects/) for the book (`math.md`, plus `calculus.md` for the Calculus volumes, or `life-sciences.md`
-plus the book's own `biology.md` / `microbiology.md` / `anatomy-physiology.md`,
-or `chemistry.md`, or `physics.md`) for
+subject-neutral core — plus the playbooks under
+[docs/subjects/](docs/subjects/) that [CLAUDE.md](CLAUDE.md) names for the
+book (for a life-sciences book, `life-sciences.md` and the book's own file) for
 sections, and the subject's knowledge-check playbook —
 [docs/knowledge-check-playbook-math.md](docs/knowledge-check-playbook-math.md),
 [docs/knowledge-check-playbook-life-sciences.md](docs/knowledge-check-playbook-life-sciences.md),

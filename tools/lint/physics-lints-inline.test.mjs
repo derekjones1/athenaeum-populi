@@ -189,6 +189,23 @@ test('the options default to Chemistry\'s reading', () => {
   assert.equal(greekOutsideMathInGradedItems(mc({ question: 'Which graph of θ?', mode: 'graph', answerIndex: '0', hint: 'See.' }, ['{"label":"θ"}']), { physics: true }).length, 1, 'the question of a graph choice is read');
 });
 
+test('the Greek letter message says what each subject does with a self-check, and the lint refuses the same items on both', () => {
+  // Physics sets the letter in math in a self-check (physics-inherited.md, "Notation"); Chemistry writes the letter.
+  const item = fillin({ question: 'Find θ.', answer: '5', hint: 'See.' });
+  const said = (file) => hits(leaks(item, file), /the Greek letter θ stands outside math/);
+  assert.equal(said(PAGE).length, 1);
+  assert.match(said(PAGE)[0], /a rubric clause take the letter itself, and a self-check’s question and model answer set it as math, as the body does; playbook "Notation"/);
+  assert.equal(said(CHEMISTRY).length, 1);
+  assert.match(said(CHEMISTRY)[0], /a text-in, a self-check, and a sort-into-bins label take the letter itself; playbook "Notation"/);
+  // A self-check is not this lint's: on Physics `selfcheckGreekHits` holds its question and model answer (physics-forms-b.mjs).
+  const inSelfcheck = (letter, file) => hits(leaks(selfcheck(`Why does ${letter} grow?`, 'See.', `The angle ${letter} grows with the force.`, ['grows with the force']), file), /the Greek letter/);
+  for (const [letter, file, count] of [['θ', PAGE, 2], ['$\\theta$', PAGE, 0], ['θ', CHEMISTRY, 0], ['$\\theta$', CHEMISTRY, 0]]) {
+    const said = inSelfcheck(letter, file);
+    assert.equal(said.length, count, `a self-check with ${letter} on ${file}`);
+    for (const error of said) assert.match(error, /selfcheck: .*in the (?:question|model answer)/);
+  }
+});
+
 test('a rubric clause reads a unit vector as the model answer prints it', () => {
   const model = 'The sum is $3\\hat{\\mathbf{i}}$ plus $2\\hat{\\mathbf{j}}$ plus $4\\hat{\\mathbf{k}}$.';
   assert.ok(isWordRun('3î plus 2ĵ plus 4k̂', model));

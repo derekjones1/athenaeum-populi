@@ -43,8 +43,9 @@ Search the repository, never the scratchpad.
 - **An exercise the source repeats in two sections** is disclosed in both
   footers, no value printed; the shared quantities' keys agree, or the method
   explains the difference.
-- **Hints of one family alike**, and inside the pairs of `physics-inherited.md`,
-  "Hints". A phrase only on items with one kind of key is a leak.
+- **Hints of one family alike**, and each on the Allowed side of the table in
+  `physics-inherited.md`, "Hints". A phrase only on items with one kind of key
+  is a leak.
 - Self-checks; Source notes (form, placement, no key worked out); footer
   wording, and counts against the inventory; order inside Practice groups.
 - A term defined in two ways; a rule one page teaches that another page's

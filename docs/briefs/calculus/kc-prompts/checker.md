@@ -46,16 +46,18 @@ compare, and you say in the report that you did.
    there, and no print-only label or `(a)` marker survives.
 3. **The grader.** Probe each fill-in, five runs, one verdict a case —
    `node tools/verify/probe-answer.mjs --page <the check's page> --runs 5 --file <your cases.json>`
-   (a JSON list of `["<response>","<key>","<form>","<mode>","<accept>","<verdict you expect>"]`)
-   — with the key as typed, two other ordinary writings a learner would
-   type, the stem's own expression retyped, an unfinished line, a sign
-   error, and — for a key in a variable — an answer wrong only for
+   (a JSON list of
+   `["<response>","<key>","<form>","<mode>","<accept>","<verdict you expect>","<the item's question>"]`;
+   the grader reads the question, and without it exchanged names of a list
+   print `correct`) — with the key as typed, two other ordinary writings a
+   learner would type, the stem's own expression retyped, an unfinished line,
+   a sign error, and — for a key in a variable — an answer wrong only for
    negative values of the variable and one that differs only past a point
    (`+\left|x-7\right|-(7-x)`; with the kink at 1 or 2 where the key grows
    fast — a high power, an exponential — or is real only near zero: past 7
-   such a key has outgrown the tolerance and the case says nothing).
-   Report any case with two verdicts, any
-   right answer refused, any wrong answer taken.
+   such a key has outgrown the tolerance and the case says nothing). Report
+   any case with two verdicts, any right answer refused, any wrong answer
+   taken.
 4. **Source rule.** Every item is a keyed review exercise (or the
    substitution `kc-prompts/author.md` rule 3 allows, which the run facts
    name; verify its point lies on the curve, the printed answer it rests
@@ -78,9 +80,9 @@ compare, and you say in the report that you did.
    source rule, so the parent's footer discloses each without a key.
 8. **No hint** anywhere; shortcode syntax; `answerDisplay` matches `answer`.
 
-Also run `perl -e 'alarm 300; exec @ARGV' npm run verify-section -- __SCRATCH__`
-and `node tools/verify/verify-replay.mjs --file __SCRATCH__` and report
-what they print.
+Also run
+`perl -e 'alarm 300; exec @ARGV' npm run verify-section -- __SCRATCH__`, which
+replays the page too, and report what it prints.
 
 ## The report (`check-ch__CH2__.md`)
 

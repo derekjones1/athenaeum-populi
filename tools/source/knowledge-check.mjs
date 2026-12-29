@@ -22,7 +22,9 @@
  *       `## Chapter N` blocks cut from each author's scratch page, and the
  *       foot (the attribution footer, last). Refuses chapters out of order, a
  *       `### N.M` heading under the wrong chapter, and a head whose
- *       `source_chapters` does not name exactly the chapters assembled.
+ *       `source_chapters` does not name exactly the chapters assembled. The
+ *       line on how a vector is typed, which each Physics scratch page brings
+ *       for itself, is kept where it stands first and dropped after that.
  *   notes <page> <provenance.json>... --out <dir>
  *       Turns the authors' provenance files — `{ "<item stem>": "KC <n>
  *       <N.M> § <subsection>, m<module>", … }` — into a merge-ready ledger
@@ -115,6 +117,7 @@ import { ce, checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
 import { chemCanon } from '../../assets/js/lib/text/check-chem.mjs';
 import { foldedForms, normalizeText } from '../../assets/js/lib/text/check-text.mjs';
 import { equationMemberPrinted } from '../lint/lints-leaks.mjs';
+import { VECTOR_TYPING_LINE_PATTERN } from '../lint/physics-review.mjs';
 
 const CHECK_FILE = /^knowledge-check-(\d+)-(\d+)\.md$/;
 const CHAPTER_DIR = /^(\d+)-/;
@@ -173,6 +176,26 @@ export function chapterBlocks(scratch) {
   return body.trimEnd();
 }
 
+/** The blocks with the vector typing line kept once, where it stands first: a
+ * page says it once (lint `vector-typing-line`), and each scratch page of a
+ * Physics check carries its own so that it passes the lint alone. */
+function oneTypingLine(blocks) {
+  let held = false;
+  return blocks.map((block) => {
+    let out = '';
+    let cursor = 0;
+    for (const line of block.matchAll(VECTOR_TYPING_LINE_PATTERN)) {
+      if (held) {
+        // The line goes with the blank line under it.
+        out += block.slice(cursor, line.index);
+        cursor = line.index + line[0].length + /^\n*/.exec(block.slice(line.index + line[0].length))[0].length;
+      }
+      held = true;
+    }
+    return out + block.slice(cursor);
+  });
+}
+
 export function assemble(head, scratches, foot) {
   const blocks = scratches.map(chapterBlocks);
   const chapters = [];
@@ -199,7 +222,7 @@ export function assemble(head, scratches, foot) {
   if (expected.join(',') !== chapters.join(',')) {
     throw new Error(`source_chapters "${range}" does not match the chapters assembled (${chapters.join(', ')})`);
   }
-  return `${head.trimEnd()}\n\n${blocks.join('\n\n')}\n\n${foot.trim()}\n`;
+  return `${head.trimEnd()}\n\n${oneTypingLine(blocks).join('\n\n')}\n\n${foot.trim()}\n`;
 }
 
 /* ---- notes ----------------------------------------------------------------- */

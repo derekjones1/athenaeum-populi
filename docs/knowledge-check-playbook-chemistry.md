@@ -119,66 +119,66 @@ an item. So:
     the arithmetic does not reach is a suspected defect, reported to the
     parent — and it is a defect of the section page too, which prints the
     same example.
-  - **A usable example** stands alone, or leans only on data that can be
-    restated inline in its own sentence ("Stems", "A part that leans on an
-    earlier part"); has one answer of an auto-gradable shape; prints that
-    answer in the Solution's text, not only in an image, and takes no
-    datum from a picture; **needs no table the check page lacks** — every
-    measured factor is printed in its stem or is in the periodic table
-    (1.6's fuel-economy example needs the section's table of conversion
-    factors, and is not used). That holds for every block, an appendix
-    included: an example that sends the reader to an appendix other than A
-    is not used, and the rule costs little — 18 of the book's 289 worked
-    examples do (one in chapter 5, five in chapter 16), counted from the
-    CNXML's links and its "Appendix X". **A constant
-    or a measured factor the section states in its text or its own table
-    counts the same**: all five worked examples of 5.2 and the
-    first of 5.1 need the specific heat of water, and 4.3's propane example
-    needs Avogadro's number; none prints it in its question, so none is
-    used, and 5.2 is written items only. That count is not in the 18. A
-    set of RULES the section teaches — the solubility guidelines, the
-    guidelines for oxidation numbers — is not such a table: the learner is
-    asked to know them, and 4.2's examples are used. **Neither is the
-    kelvin offset or a metric prefix**: $T_\text{K} =
-    T_{°\text{C}} + 273.15$ and 1 kg = 1000 g are exact definitions the
-    learner is asked to know, so 9.2's Charles's-law example and 11.4's
-    3.0 *m* sodium chloride example are used, while the gas constant, the
-    Faraday constant, the 0.0592 V of the Nernst equation, a
-    $K_\text{f}$ or $K_\text{b}$, a vapor pressure, and the section's
-    table of pressure units are factors like any other (9.1's conversion
-    example is not used; 9.5, 9.6, and most of 11.4 are written items). Is, **in the part the item asks**, as the
-    source prints it — the section page corrected nothing in that part's
-    question, its data, the working that leads to its answer, or the
-    answer, and no Source note is about it (a known defect is not an
-    anchor: 3.4's hydrochloric-acid example, whose working the page
-    corrected, is not used; 1.6's body-temperature example is asked for
-    its Fahrenheit answer, the page having rewritten the kelvin line
-    only; a misspelling the page fixed excludes nothing; and a recomputation
-    from this book's periodic table, with the section's Source note on
-    recomputed examples, is not a correction — the item keys what the
-    page prints, as Knowledge Check 1's glycine item keys 3.1's 0.3777;
-    and neither is a Source note about wording only, or one saying that
-    the example's working carries unrounded digits, where the answer the
-    item keys is the value the section page prints — Knowledge Check 1's
-    chlorine-35 item on 2.3's example and Knowledge Check 2's ozone item
-    on 5.3's; and the same holds for the note that a section's
-    examples convert to kelvin with 273.15 where the source adds 273, where
-    the answer the item keys did not move — Knowledge Check 4's carbon
-    dioxide item on 9.2's example);
-    **is not one
-    a section-page item already asks again** — the same substance or data
-    and the same answer, as the source's own exercises sometimes do (2.4
-    asks glucose's empirical formula in its worked example and again in a
-    keyed exercise; 2.3 asks an iodine anion's particle counts in both),
-    **nor one whose own Check Your Learning asks the reverse process with
-    the same data** (16.3's melting ice, whose check asks freezing: every
-    number and both verdicts are read off the page's item), nor one a page
-    item keys in another form (17.1's copper and nitric acid, balanced in
-    molecular form by a 4.1 exercise);
-    does not answer with a number its own question gives; and
-    does not give, or take, another check item's answer (3.3's vinegar
-    example answers 0.839 *M*, and a later example takes 0.839 *M* as its
-    datum: one of the two, never both).
+  - **A usable example** passes every test of this list:
+    - **It stands alone**, or leans only on data that can be
+      restated inline in its own sentence ("Stems", "A part that leans on an
+      earlier part").
+    - It has one answer of an auto-gradable shape.
+    - It prints that answer in the Solution's text, not only in an image, and
+      takes no datum from a picture.
+    - It **needs no table the check page lacks** — every
+      measured factor is printed in its stem or is in the periodic table
+      (1.6's fuel-economy example needs the section's table of conversion
+      factors, and is not used). That holds for every block, an appendix
+      included: an example that sends the reader to an appendix other than A
+      is not used.
+      - **A constant or a measured factor the section states in its text or
+        its own table counts the same**: all five worked examples of 5.2 and
+        the first of 5.1 need the specific heat of water, and 4.3's propane
+        example needs Avogadro's number; none prints it in its question, so
+        none is used, and 5.2 is written items only.
+      - A set of RULES the section teaches — the solubility guidelines, the
+        guidelines for oxidation numbers — is not such a table: the learner is
+        asked to know them, and 4.2's examples are used.
+      - **Neither is the kelvin offset or a metric prefix**: $T_\text{K} =
+        T_{°\text{C}} + 273.15$ and 1 kg = 1000 g are exact definitions the
+        learner is asked to know, so 9.2's Charles's-law example and 11.4's
+        3.0 *m* sodium chloride example are used, while the gas constant, the
+        Faraday constant, the 0.0592 V of the Nernst equation, a
+        $K_\text{f}$ or $K_\text{b}$, a vapor pressure, and the section's
+        table of pressure units are factors like any other (9.1's conversion
+        example is not used; 9.5, 9.6, and most of 11.4 are written items).
+    - It is, **in the part the item asks**, as the
+      source prints it — the section page corrected nothing in that part's
+      question, its data, the working that leads to its answer, or the
+      answer, and no Source note is about it (a known defect is not an
+      anchor: 3.4's hydrochloric-acid example, whose working the page
+      corrected, is not used; 1.6's body-temperature example is asked for
+      its Fahrenheit answer, the page having rewritten the kelvin line
+      only). Four things are not such a correction:
+      - a misspelling the page fixed, which excludes nothing;
+      - a recomputation from this book's periodic table, with the section's
+        Source note on recomputed examples: the item keys what the page
+        prints;
+      - a Source note about wording only, or one saying that the example's
+        working carries unrounded digits, where the answer the item keys is
+        the value the section page prints;
+      - the note that a section's examples convert to kelvin with 273.15 where
+        the source adds 273, where the answer the item keys did not move.
+    - It **is not one a section-page item already asks again** — the same
+      substance or data
+      and the same answer, as the source's own exercises sometimes do (2.4
+      asks glucose's empirical formula in its worked example and again in a
+      keyed exercise; 2.3 asks an iodine anion's particle counts in both),
+      **nor one whose own Check Your Learning asks the reverse process with
+      the same data** (16.3's melting ice, whose check asks freezing: every
+      number and both verdicts are read off the page's item), nor one a page
+      item keys in another form (17.1's copper and nitric acid, balanced in
+      molecular form by a 4.1 exercise).
+    - It does not answer with a number its own question gives.
+    - It does not give, or take, another check item's answer (3.3's vinegar
+      example answers 0.839 *M*, and a later example takes 0.839 *M* as its
+      datum: one of the two, never both).
   - **A worked example whose answer is a choice or a name** — ionic or
     molecular, a group's name, a compound's name — is a `multiplechoice`
     or a plain `textin` under the same rows ("Shape rows"), and its ledger
@@ -210,8 +210,7 @@ an item. So:
   a `textin` instead). **An `accept` member may be a name another section
   of the same block prints for the same thing**: 8.1's `node`
   takes "nodal plane", which Section 8.4 prints for that plane of a π
-  orbital and which the author, the checker, and the blind solver each
-  typed.
+  orbital.
 - **A `selfcheck`** asks for an explanation the module gives. Its model
   answer is made of the module's own sentences and its `===CHECKS===`
   rubric lists two to six clauses of that answer, or one for a one-point answer (required on a check:
@@ -229,7 +228,7 @@ an item. So:
   items draws on different body subsections instead. An objective with a
   usable worked example takes a worked-example item, so a calculation
   section may carry worked-example items only; a section with no worked
-  example (four of block 1's seventeen) is recall items and at most one
+  example is recall items and at most one
   `selfcheck`.
 - **A check item may not duplicate a section item, in either direction.**
   Before settling a recall item, grep the section page — `description`,
@@ -240,10 +239,9 @@ an item. So:
   glossary recalls and summary clozes as fillers, so the unspent terms
   are fewer than the glossary suggests.
 - **A section stands at two items rather than take a third that leaks.**
-  When a module's unspent sentences run out (block 1: six sections of
-  seventeen), the section keeps two; where both then serve one objective
-  because the other has nothing unspent, the parent rules so and the
-  history records it (2.4).
+  When a module's unspent sentences run out, the section keeps two; where
+  both then serve one objective because the other has nothing unspent, the
+  parent rules so and the history records it (2.4).
 - **The worked example is on the section page, solution and all, by
   design**: that is not a reverse recall. The item tests whether the
   learner can now work it unaided, and the callout says so.
@@ -309,7 +307,7 @@ every ruling comes before the blind solve.
 1. Reconcile the chapter and section headings against the authored book and
    the source ledger. Every section of the block is represented, at the
    quota.
-2. Independent checker (Opus): answers every item with its key covered —
+2. Independent checker (Author kind): answers every item with its key covered —
    **every number by running the arithmetic, from the stem and Appendix A**
    — before comparing; re-reads each item against the raw CNXML; and reads
    each worked-example item against "A usable example".
@@ -329,12 +327,12 @@ every ruling comes before the blind solve.
    value agrees. `npm run solve:compare`; settle every disagreement against
    the module, read every `≈` row against the table, and read every `note`.
 6. Record each verdict and its `solved` block in the **answer ledger**
-   (AGENTS.md §The answer ledger; `npm run ledger:merge` last, after every
-   other edit): every item needs a record, and `npm test` fails at
-   `verify:ledger` until it exists. Then `npm run baseline:update`
-   (`--min-confirmed` and `--min-covered` do not move: the source gates
-   never visit a check), `npm test`, and `npm run build && npm run
-   check:build`.
+   (AGENTS.md §The answer ledger; `npm run ledger:merge` after every other
+   edit, and an item edited later is carried): every item needs a record, and
+   `npm test` fails at `verify:ledger` until it exists. Then
+   `npm run baseline:update` (`--min-confirmed` and `--min-covered` do not
+   move: the source gates never visit a check), `npm test`, and `npm run build
+   && npm run check:build`.
 7. Add the check's route to `REPRESENTATIVE_PAGES` in
    `tests/accessibility.spec.mjs`. In the browser, confirm the check sits
    after its block's last chapter, the grouping, no hint controls, the

@@ -116,8 +116,7 @@ module never states, or other paraphrases.
   an answer the accept list takes. Test each: cover the options and the
   key — if the stem plus hint answers it, it is a defect.
 - **Do not flag** a `textin` whose key its own `###` objective heading or
-  the page title prints — an authoring preference since September 23,
-  2026, not a defect.
+  the page title prints — an authoring preference, not a defect.
 - **Every hint, stem, and option list against every key on the page,
   forwards AND backwards, across groups** — grep for the literal word when
   a group's central vocabulary word is a `textin` key; a filler stem
@@ -194,9 +193,9 @@ and compare claim by claim — an alt read first anchors you to its claims
   upscale with PIL: `python3 -c "from PIL import Image; im=Image.open('<webp>'); im.crop((x0,y0,x1,y1)).resize(((x1-x0)*3,(y1-y0)*3)).save('<png>')"`).
   Then tick each `longdesc` sentence against it, check that every arrow
   carrying the figure's meaning is described, and that every printed
-  label is in the alt, `longdesc`, caption, or an adjacent table
-  *(September 22, 2026)*: image-first reading without an inventory missed
-  wrong arrow ends, dropped panel rows, miscounts, and unlisted labels.
+  label is in the alt, `longdesc`, caption, or an adjacent table:
+  image-first reading without an inventory misses wrong arrow ends, dropped
+  panel rows, miscounts, and unlisted labels.
 - Alt describes what is drawn — counts (count bands, views, panels, and
   items in the image), colours, orientation, left/right as the subject's,
   direction words, the labeled structures where the caption does not name them;
@@ -217,17 +216,19 @@ and compare claim by claim — an alt read first anchors you to its claims
 
 Every `Changes:` claim true of the page (counts of graded items and
 `selfcheck`s, Interactive Link Questions graded vs prompt, fillers, omitted
-items, one-word corrections, reorderings, reworded figure references; a
-correction is named as a correction with no clause about where it is
-logged); **re-derive every count the footer states rather than reading
-it** (`npm run verify:source-coverage -- --verbose` prints the page's
-Interactive Link tally, source vs graded); a Practice order that swaps two source items with no footer line
-is a defect; a cited floor is 3 per
-objective and 8 per section, never 12 or 15; a footer describes the
-shipped page only — a clause about run machinery ("reported to the
-parent") is a defect; license CC BY-NC-SA 4.0; the ten named senior
-authors; the deep link; `title`, `description`, `source_section`, `weight`;
-`npm run verify-section -- <page>` tail.
+items, one-word corrections, reorderings, reworded figure references; an
+added item is named by count, kind, and place, never by its answer
+(life-sciences "The section page, in order", item 9); a correction is named
+as a correction with no clause about where it is logged); **re-derive every
+count the footer states rather than reading it** (`npm run
+verify:source-coverage -- --verbose` prints the page's Interactive Link
+tally, source vs graded); a Practice order that swaps two source items with
+no footer line is a defect; a cited floor is 3 per objective and 8 per
+section, never 12 or 15; a footer describes the shipped page only — a clause
+about run machinery ("reported to the parent") is a defect; license CC
+BY-NC-SA 4.0; the ten named senior authors; the deep link; `title`,
+`description`, `source_section`, `weight`; `npm run verify-section --
+<page>` tail.
 
 ## 7. Report
 

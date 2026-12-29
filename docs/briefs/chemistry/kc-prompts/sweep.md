@@ -7,7 +7,7 @@ You are a sweep over the finished chapter blocks __CHAPTERS__ of the cumulative 
 
 ## Blocks and pages
 __BLOCKS__
-The section pages are under `content/physical-sciences/chemistry/`, one directory per chapter.
+The section pages are under `content/physical-sciences/chemistry/`, one directory per chapter. Each chapter's provenance notes, which name a worked-example item's example, are `$SP/kc/ch*/provenance.json`.
 
 ## Method — every WRITTEN item (recall text-in, multiple choice, sortbins, selfcheck), beside its section page
 Take its key (every multiple-choice key, every text-in key and accept member, every rubric clause) and read the **section page** in this order: frontmatter `description`; objective headings and the objectives callout; Practice stems; options; hints and rubrics; body self-checks and Check Your Learning items. A **hard** flag is a page passage that states the tested fact with the key, singles out the key, prints a rubric clause, or uses the item's own sentence with the blank elsewhere. A **soft** flag is shared vocabulary or a distractor. Then grep **every section page of the book** for the key as an `answer=` or `accept=` member, and read the **other blocks** for the same key keyed again, the same fact asked again, or a stem that prints this key with its fact — hard.

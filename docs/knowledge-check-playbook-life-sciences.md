@@ -16,12 +16,14 @@ here, and so do the life-sciences playbook's component rules
 This edition governs every life-sciences book; the mathematics edition is
 `docs/knowledge-check-playbook-math.md`, and Chemistry 2e has its own,
 `docs/knowledge-check-playbook-chemistry.md`, which takes this edition's
-rules for a written item and adds worked-example items. Both are cumulative, grouped by the
-chapter and section each item comes from, hint-free, and ledgered and
-independently solved. They differ where the source differs: a life-sciences
-book has no chapter Practice Test, Review Exercises, or Answer Key pool —
-every source exercise is already spent on the section pages — so its check
-is **author-written from the module text at a fixed count per section**.
+rules for a written item and adds worked-example items (Physics 1 works from
+it as `docs/subjects/physics.md`, "Knowledge Checks", amends it). All are
+cumulative, grouped by the chapter and section each item comes from,
+hint-free, and ledgered and independently solved. They differ where the
+source differs: a life-sciences book has no chapter Practice Test, Review
+Exercises, or Answer Key pool — every source exercise is already spent on
+the section pages — so its check is **author-written from the module text at
+a fixed count per section**.
 
 ## Placement
 
@@ -63,8 +65,10 @@ What is specific to a unit-level check:
   Land a unit's check and the shift of every chapter after its last
   chapter in the same commit (the unit's own last chapter keeps its
   weight): `npm run validate` requires strictly
-  sequential weights at the book root, so a check without the shift, or a
-  shift without the check, is red.
+  sequential weights at the root of a finished book, so a check without the
+  shift, or a shift without the check, is red. While the cover carries
+  `authoring_status` it requires only strictly increasing weights: a gap
+  passes, and a check that takes a later chapter's weight is still red.
 
   **A flat book (no `units` list) uses blocks instead of units.** OpenStax
   Microbiology has no units, so its checks are one page per block of
@@ -167,7 +171,7 @@ What is specific to a unit-level check:
   a list left open at the tail — "including oxazolidinones and the
   ________" keyed `linezolid` — since any other member of the module's list
   also completes the sentence; blank a named term, not the last item of an
-  open list (Microbiology block 3).
+  open list.
 - **The stem may not repeat the key's own word.** "Two leaves connecting
   *opposite* each other" keyed `opposite`, "which named *bacteriophage*"
   over three options that are not phages: a learner matches the word
@@ -179,36 +183,37 @@ What is specific to a unit-level check:
   "despite its name" clause that spells out the key. The mechanical
   version hits mostly ordinary shared vocabulary, so it is a checker and
   parent duty, not a lint.
-- **Reverse recall is the same item, and a hint counts.** A section page
-  that asks "Frogs belong to which order?" → `Anura` has already tested the
-  fact; a check textin "A tail-less amphibian of the clade Anura is called a
-  ________" → `frog` is the same fact backwards. So is a check item whose
-  key and defining fact a section item's `hint=`, distractor, rubric clause,
-  or body self-check already prints ("in exactly the same location, or
-  locus"). So is a synonym key for the same fact asked in the same
-  direction — an "Actinobacteria" textin is the page's own "actinomycetes"
-  item under a different name (Microbiology block 3). A `selfcheck`'s
+- **Reverse recall is the same item, and a hint counts.** The four cases:
+  (1) the fact backwards — a section page that asks "Frogs belong to which
+  order?" → `Anura` has already tested the fact; a check textin "A tail-less
+  amphibian of the clade Anura is called a ________" → `frog` is the same
+  fact backwards; (2) the sentence a page item already uses, with the blank
+  moved; (3) a check item whose key and defining fact a section item's
+  `hint=`, distractor, rubric clause, or body self-check already prints ("in
+  exactly the same location, or locus"); (4) a synonym key for the same fact
+  asked in the same direction — an "Actinobacteria" textin is the page's own
+  "actinomycetes" item under a different name. Not a case: a `selfcheck`'s
   hidden model answer that prints a key is not a reverse recall unless its
-  rubric or hint prints it too; in a thin module that has run out of
-  unasked sentences, accept the overlap and record it in the ledger note.
-  The duplicate-stem lint cannot see any of this, and per-chapter checkers
-  miss it, so run a **reverse-recall sweep** as its own wave, after the
+  rubric or hint prints it too; in a thin module that has run out of unasked
+  sentences, accept the overlap and record it in the ledger note. The
+  duplicate-stem lint cannot see any of this, and per-chapter checkers miss
+  it, so run a **reverse-recall sweep** as its own wave, after the
   module-fidelity checkers and before the blind solve: one checker per two
   or three chapters reads every check item beside its section page's
   Practice block and body self-checks — and greps the unit's other section
-  pages for each key, since a check item can re-ask a sibling section's
-  item — and the parent adjudicates the flags. It can run on the finished
-  chapter blocks before assembly. Its bar is the four
-  cases above, not a term merely appearing on the page, and not a fact
-  re-asked from a different sentence or with a different keyed emphasis.
-  Each replacement is built from a different sentence of the module, keeps
-  its item's type (a `textin` is replaced by a `textin`), is checked by a
-  second checker against the CNXML and the section page (body self-checks
-  included), and is blind-solved before it is ledgered like any other item.
-  A section-page edit re-opens the reverse-recall read for that section's
-  check items, and a section-page claim correction
-  re-opens them for the corrected value too: a check item built on the old
-  sentence is now wrong.
+  pages for each key, since a check item can re-ask a sibling section's item
+  — and the parent adjudicates the flags. It can run on the finished chapter
+  blocks before assembly. Its bar is the four cases above, not a term merely
+  appearing on the page, and not a fact re-asked from a different sentence,
+  nor, where no page item uses the sentence (case 2), with a different keyed
+  emphasis. Each replacement is built from a
+  different sentence of the module, keeps its item's type (a `textin` is
+  replaced by a `textin`), is checked by a second checker against the CNXML
+  and the section page (body self-checks included), and is blind-solved
+  before it is ledgered like any other item. A section-page edit re-opens
+  the reverse-recall read for that section's check items, and a section-page
+  claim correction re-opens them for the corrected value too: a check item
+  built on the old sentence is now wrong.
 - **Format tells.** The key must sit in the distractors' case, length band,
   and grammatical form: not the only capitalised option (`Kuru` beside
   lowercase diseases), not the only one without a parenthetical, not the
@@ -266,7 +271,7 @@ What is specific to a unit-level check:
   lists the candidates by key and plural fold, and where each sits. A
   candidate is a leak when the other item's text states the fact the item
   tests or singles out its key — a stem asserting it, an abbreviation
-  option beside the spelled-out ask (Microbiology block 2's "OTC"). A term
+  option beside the spelled-out ask ("OTC"). A term
   the other item uses in another context, a distractor, or a hidden rubric
   clause that does not state the fact is shared vocabulary, not a leak:
   all candidates on the shelf's finished checks read that way. In a unit organised by body
@@ -300,26 +305,26 @@ record still without one.
 
 Inspect the pinned CNXML module as the semantic source; the PDF is the
 edition and visual evidence for figures and tables. If the module's summary,
-body, and glossary disagree with each other, stop and document the
-discrepancy in `docs/openstax-errata.md` — do not silently pick one. Before
-logging, grep the errata file for the module id: a defect a section page
-already disclosed may carry an editorial decision the check must follow
-(erratum 150's "guanine diphosphate" page deliberately builds no recall on
-the term). A term whose only source is a known defect is not an anchor.
-Read every distractor against the book's OTHER chapters too: chapter 16
-frames p53 as a transcription factor, chapter 10 as a G1-checkpoint
-regulator, so "a cell-cycle checkpoint protein" is a second key by the
-book's own framing. The same holds for a `textin` descriptor: grep the
-whole unit for a second thing it describes, and pin the stem to the one
-referent ("the carrier derived from riboflavin" keyed FAD, but FMN is
-derived from vitamin B₂ too).
+body, and glossary disagree with each other, do not silently pick one: build
+no item on the disputed sentence and report the discrepancy to the parent,
+which logs it in `docs/openstax-errata.md`. Before reporting it, grep the
+errata file for the module id: a defect a section page already disclosed may
+carry an editorial decision the check must follow (erratum 150's "guanine
+diphosphate" page deliberately builds no recall on the term). A term whose
+only source is a known defect is not an anchor. Read every distractor
+against the book's OTHER chapters too: chapter 16 frames p53 as a
+transcription factor, chapter 10 as a G1-checkpoint regulator, so "a
+cell-cycle checkpoint protein" is a second key by the book's own framing.
+The same holds for a `textin` descriptor: grep the whole unit for a second
+thing it describes, and pin the stem to the one referent ("the carrier
+derived from riboflavin" keyed FAD, but FMN is derived from vitamin B₂ too).
 
 ## Verify
 
 The biology triple check applies unchanged: author, then an independent
 checker (on Opus — the life-sciences
-"Independent checker" rule), then the orchestrator answers every graded
-item with the keys hidden. The checker answers each item with its key
+"Independent checker" rule), then a fresh blind solver (`AGENTS.md`, "Which
+model runs which agent") answers every graded item with the keys hidden. The checker answers each item with its key
 covered before comparing, and runs every natural variant of each `textin`
 key through the grader — double keys and accept gaps survive a Sonnet
 checker and the blind solve. The parent's own read for tells and giveaways
@@ -333,23 +338,19 @@ is not optional either.
    option, textin answer a term the module defines or prints, rubric
    clauses drawn from the model answer, no stem duplicating the section's
    Practice block — and report defects to the parent.
-3. Orchestrator blind solve: `npm run solve:emit` on the page, then
+3. Blind solve, by the fresh solver: `npm run solve:emit` on the page, then
    `npm run solve:compare`; settle every disagreement against the module's
-   text (source outranks general knowledge). Emit the packets from each
-   chapter's scratch block and answer them BEFORE reading the block with
-   its keys (the parent read for tells and giveaways comes after), so the
-   solve is blind in fact and not only in tooling — or, as in a chapter
-   run, give the packets and masked section pages to a fresh Fable
-   subagent, which leaves the parent free to read first; a parent fix re-hashes
-   the item, and so does editing the figure or table the item names, so
-   re-emit and re-answer that one — its solve packet carries the named
-   block as `dependency` regardless of `--context`. Record each verdict and its
-   `solved` block in the **answer ledger** (AGENTS.md §The answer ledger,
-   `npm run ledger:merge` last, after every other edit — hashes depend on
-   the final text; a merge keeps a provenance note and a solve whichever
-   lands first): every item needs a record, and `npm test` fails at
-   `verify:ledger` until it exists, since `--require-solved` covers this
-   book's Knowledge Checks like its sections.
+   text (source outranks general knowledge). Give the packets and masked
+   section pages to a fresh Fable subagent, which leaves the parent free to
+   read first; a parent fix re-hashes the item, and so does editing the
+   figure or table the item names, so re-emit and re-answer that one — its
+   solve packet carries the named block as `dependency` regardless of
+   `--context`. Record each verdict and its `solved` block in the **answer
+   ledger** (AGENTS.md §The answer ledger, `npm run ledger:merge` last,
+   after every other edit — hashes depend on the final text; a merge keeps a
+   provenance note and a solve whichever lands first): every item needs a
+   record, and `npm test` fails at `verify:ledger` until it exists, since
+   `--require-solved` covers this book's Knowledge Checks like its sections.
 4. Run `npm run verify-section -- content/.../knowledge-check-XX-YY.md`; it
    runs the lints (quota, auto-graded floor, rubric, no-hint, duplicate
    stem), self-grades every `textin`, and checks every `mediafigure`

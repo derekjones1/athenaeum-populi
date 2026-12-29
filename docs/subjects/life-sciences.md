@@ -1,8 +1,8 @@
 # Life sciences — subject playbook
 
-The subject-specific rules shared by every life-sciences book: OpenStax
-**Biology 2e** (complete), OpenStax **Microbiology** (complete), OpenStax
-**Anatomy and Physiology**, and any later book on the
+The subject-specific rules shared by every life-sciences book: the three
+finished ones, OpenStax **Biology 2e**, OpenStax **Microbiology**, and
+OpenStax **Anatomy and Physiology**, and any later book on the
 `life-health-sciences` shelf. `docs/authoring-playbook.md` is the shared
 core (source-first workflow, file layout, the component contract, the
 `## Practice` block, the verification loop, the working rules) and governs
@@ -17,8 +17,7 @@ of that book's feature boxes and end matter, and every rule where the book
 differs from this baseline. Read the core, then this file, then the book's
 file before authoring a section; the book's file wins where it differs.
 
-A marker such as *(unit 2)* or *(Sep 6 2026)* names where a rule came
-from. Fold every correction back into a rule here, or the next book
+Fold every correction back into a rule here, or the next book
 repeats it.
 
 ## Source and authority
@@ -137,7 +136,8 @@ restates a count; every other doc says "the committed section map".
    the table was transcribed from the image. A long source alt of cells is
    `longdesc` material; an empty CNXML caption means no caption line.
    (Microbiology's Disease Profile tables, pure text grids, are the one
-   class that is de-vendored — `docs/subjects/microbiology.md` §4.)
+   class that is de-vendored and whose wording is taken from the alt —
+   `docs/subjects/microbiology.md` §4.)
    Matching exercises that the source prints as a two-column table
    (Biology 1.1 has one) become a Markdown table in the body and a
    `multiplechoice` per row in Practice only if the source keys the
@@ -158,45 +158,48 @@ restates a count; every other doc says "the committed section map".
    licensed under [CC BY-NC-SA 4.0]
    (https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the
    original for free at [openstax.org]
-   (https://openstax.org/details/books/<book-slug>). Changes: …* — the
-   `Changes:` clause names every adaptation: figures re-encoded as WebP with
-   the source alt text edited where noted, feature boxes rendered as
-   callouts, the end-of-section exercises adapted into the interactive
-   Practice block, key-term recall items added from the key terms, any
-   reordered multiple-choice options, and anything omitted — every
-   reordering of source items, every one-word correction, every table
-   transcribed from an image, every author-written caption, and every
-   filler item with the sentence it was built from. Every count and claim
-   in it is copied from a tally of the finished page taken after the last
-   `verify-section` (its `facts:` panel gives most counts) — never from
-   memory or from the plan. Write it last, then re-read it against the
-   page with the tally in front of you: every sentence is a claim a reader
-   can check, and no reason ("the module gives nothing to answer it with")
-   stands in for a rendered exercise. **The clause names departures from
-   the source, and only those**: correcting the
-   page's own earlier alt, `longdesc`, hint, or item text is not narrated
-   there. **It states the correction and why, never its bookkeeping**
-  : no "reported as a source defect", "also
-   reported", "reported below", "(erratum N)", or "this book's errata" —
-   the errata file and `DISCLOSED_DEVIATIONS` carry the numbers. A source
-   defect the page keeps as printed is "a source defect, kept as printed".
-   The footer-machinery lint enforces it (it also covers inline Source
-   notes). **It names an added item by count, kind, and place, never by its
-   answer** (December 24, 2026, when the three finished books' footers were
-   reworded: 5,286 places on 492 pages): "three key-term recall items, the
-   first three under the second Practice heading", not the three terms. The
-   place is counted by `node tools/lint/footer-text-key-report.mjs <page>`,
-   never by eye. The sentence a filler is built from is named by where it
-   stands ("the second sentence of the paragraph after the first figure"),
-   and quoted only where the quotation holds no key. An accepted wording is
-   said to exist, with its source, and is not described — "a second
-   wording", never "the plural" or "the British spelling". A multiple-choice
-   key is not stated, and neither is its list of distractors, nor a
-   Matching item's key letters; a one-word correction whose word is a key is
-   named by kind and place. A figure's file name is words like any other.
-   `tools/lint/footer-text-key.mjs` refuses a footer that prints a text
-   item's answer, on every book; the rest is the checker's reading, by
-   `docs/re-review/brief-footer-keys-reader.md`.
+   (https://openstax.org/details/books/<book-slug>). Changes: …*
+   - **What the `Changes:` clause names.** Every adaptation: figures
+     re-encoded as WebP with
+     the source alt text edited where noted, feature boxes rendered as
+     callouts, the end-of-section exercises adapted into the interactive
+     Practice block, key-term recall items added from the key terms, any
+     reordered multiple-choice options, and anything omitted — every
+     reordering of source items, every one-word correction, every table
+     transcribed from an image, every author-written caption, and every
+     filler item, by count, kind, and place, with where the sentence it was
+     built from stands. **The clause names departures
+     from the source, and only those**: correcting the
+     page's own earlier alt, `longdesc`, hint, or item text is not narrated
+     there.
+   - **What it never prints.** **It states the correction and why, never its
+     bookkeeping**: no "reported as a source defect", "also
+     reported", "reported below", "(erratum N)", or "this book's errata" —
+     the errata file and `DISCLOSED_DEVIATIONS` carry the numbers. A source
+     defect the page keeps as printed is "a source defect, kept as printed".
+     The footer-machinery lint enforces it (it also covers inline Source
+     notes). **It names an added item by count, kind, and place, never by its
+     answer**: "three key-term recall items, the
+     first three under the second Practice heading", not the three terms. The
+     place is counted by `node tools/lint/footer-text-key-report.mjs <page>`,
+     never by eye. The sentence a filler is built from is named by where it
+     stands ("the second sentence of the paragraph after the first figure"),
+     and quoted only where the quotation holds no key. An accepted wording is
+     said to exist, with its source, and is not described — "a second
+     wording", never "the plural" or "the British spelling". A multiple-choice
+     key is not stated, and neither is its list of distractors, nor a
+     Matching item's key letters; a one-word correction whose word is a key is
+     named by kind and place. A figure's file name is words like any other.
+     `tools/lint/footer-text-key.mjs` refuses a footer that prints a text
+     item's answer, on every book; the rest is the checker's reading, by
+     `docs/re-review/brief-footer-keys-reader.md`.
+   - **How it is written.** Every count and claim
+     in it is copied from a tally of the finished page taken after the last
+     `verify-section` (its `facts:` panel gives most counts) — never from
+     memory or from the plan. Write it last, then re-read it against the
+     page with the tally in front of you: every sentence is a claim a reader
+     can check, and no reason ("the module gives nothing to answer it with")
+     stands in for a rendered exercise.
 
 ## Notation
 
@@ -236,7 +239,7 @@ subscript `E<sub>A</sub>` renders properly inside a question or an option.
 Aria strings derived from these params are plainified, so markup never
 reaches a screen reader as tag soup.
 
-Three cases Biology 2e's chemistry chapters settled (unit 1):
+Three cases Biology 2e's chemistry chapters settled:
 
 - **Ion charges are Unicode and trailing**: `Cl⁻`, `OH⁻`, `HCO₃⁻`, `COO⁻`,
   `SO₄²⁻`, `Ca²⁺`. The lint's superscript-minus rule allows a minus that
@@ -269,8 +272,7 @@ Three cases Biology 2e's chemistry chapters settled (unit 1):
   O₂`, `HCO₃⁻ + H⁺ ⇌ H₂CO₃` — and the footer says "chemical equations set as
   Unicode text". KaTeX loads only for the numeric-exponent spans above. An
   underbrace label in a reaction scheme becomes a disclosed parenthetical,
-  and a label is never carried from one module's equation into another's
-  *(Microbiology ch. 7)*.
+  and a label is never carried from one module's equation into another's.
 - **Greek nomenclature prefixes are prose.** `α-helix`, `β-pleated sheet`,
   `ω-3 fatty acid`, `α-carbon` keep the printed glyph everywhere, exercise
   strings included: the exercise lint's unicode-math rule exempts a Greek
@@ -287,7 +289,7 @@ Cases later chapters settled:
   Unicode Δ; the one genuine equation, `ΔG = ΔH − TΔS`, is `$…$`. The source
   auditor folds a Unicode sub/superscript digit into its own token so that
   `CO₂` matches a `<sub>2</sub>` heading.
-- **Partial pressures (unit 7, ch. 39).** In prose, options, hints, and
+- **Partial pressures.** In prose, options, hints, and
   selfcheck text a partial pressure is `P<sub>O₂</sub>` / `P<sub>CO₂</sub>`
   (HTML sub around Unicode digits — the source's MathML `P O 2` has no
   glyph form). The source's display equations (`P_atm = P_N₂ + P_O₂ + …`,
@@ -308,17 +310,18 @@ Cases later chapters settled:
   `’`, and `ʹ` (U+02B9), which the normalizers fold.
 - **Names with no glyph keep inline HTML** — `T<sub>H</sub>1`,
   `V<sub>α</sub>`, `fMet-tRNA<sup>fMet</sup>` — in prose, options, hints,
-  headings, and table cells; inside `alt`, `longdesc`, and `===CHECKS===`
-  clauses, which render raw, write `TH1`, `V-alpha`. A subscript digit that
+  headings, and table cells (a Greek letter in a `multiplechoice` excepted:
+  below); inside `alt`, `longdesc`, and `===CHECKS===`
+  clauses, which take no HTML tag (lint), write `TH1`, `V-alpha`. A subscript digit that
   has a glyph takes it (`PGE₂`, `β₂`, `ID₅₀`, `LD₅₀` — never `ID 50` or
-  `<sub>`). A bare Greek letter inside an `answer` or option string fails
-  the unicode-math lint; spell `alpha`/`beta` there *(Microbiology ch.
-  15–18)*.
+  `<sub>`). In a `multiplechoice`, a bare Greek letter in the stem, the
+  hint, or the key, inside a `<sub>` too, fails the unicode-math lint
+  (α β γ θ λ μ π ω): spell `alpha`/`beta` there, and in the item's other
+  options to match.
 - **Genetics notation:** isotopes and plasmid states in Unicode (`³²P`,
   `F⁺`, `F⁻`); an en-dash promoter position (`–10`) is the Unicode minus;
   sequences go in code spans with the source's spacing; a numeric exponent
-  in prose is `$4^3$`, even inside a Source note *(Microbiology ch.
-  10–11)*.
+  in prose is `$4^3$`, even inside a Source note.
 
 ## Media: vendored figures
 
@@ -459,9 +462,7 @@ How a book's source exercise sets map onto components is the book's table
 §2, `docs/subjects/anatomy-physiology.md` "Exercises"), because the sets
 differ — Biology 2e and Anatomy and Physiology key every exercise,
 Microbiology keys some sets and not others. The component rules below are
-shared. A figure question is always a `mediafigure` followed by its item:
-a figure-bound choice component was built and reverted (the sticky figure
-hid the options), and no replacement is planned (October 27, 2026).
+shared. A figure question is always a `mediafigure` followed by its item.
 
 **Multiple choice.** Options are the source's, in the source's order, each
 on its own line of the shortcode body; `answer` is the keyed option verbatim.
@@ -469,9 +470,9 @@ A Source note placed directly under the item (a re-key, a replaced option)
 is read beside it, by the learner and by the blind solver, so it never
 prints the key: it names the source's option by position ("the source keys
 the first option"), says the page keys or prints a different option, and
-leaves the naming clause and the reasoning to the footer; the lint rejects
-a note under a multiple choice that prints the item's key (October 27,
-2026).
+leaves the reasoning to the footer, which names the item by where it is and
+never states the key ("The section page, in order", item 9); the lint rejects
+a note under a multiple choice that prints the item's key.
 Write a hint that says where to look (regular sections only; the hint rules
 under **Text recall** below hold for every item type). The text-mode distractor
 rules are the core's (`docs/authoring-playbook.md` §3). The corpus-wide
@@ -645,9 +646,7 @@ in the core (§3); the rules specific to a term-built item:
   or spaced respelling of a SPACED key (`T-cell` for `T cell`), and never
   the hyphenated or closed respelling of a CLOSED compound (`fore-gut` for
   `foregut`, `semiconservative` for `semi-conservative`): the grader reads
-  a hyphen as a space AND as nothing (since October 27, 2026; before that
-  day the closed respelling had to be listed, and 127 such members were
-  stripped when the fold landed), and `verify-section` rejects either
+  a hyphen as a space AND as nothing, and `verify-section` rejects either
   member as redundant. A SPACED respelling of a closed compound (`fore
   gut`) is not folded and is not listed either — no learner types it. The
   ASCII formula of a compound the page prints
@@ -710,7 +709,8 @@ the footer discloses it like any locally written item. When an objective
 group runs thin, reach for a summary item before inventing anything else.
 
 **Sort into bins** (`sortbins`). Built from a source comparison table whose
-data columns name categories (prokaryote/eukaryote, plant/animal…): the
+data columns or rows name categories (prokaryote/eukaryote, plant/animal…;
+"Both table orientations qualify", below): where they are the columns, the
 column headers become the bins, and each item combines a row label with its
 cell value ("Origin of replication | Single | Multiple" → item "Single
 origin of replication" binned under Prokaryotes). Keep the table itself in
@@ -728,13 +728,11 @@ playbook §3.
 **A module with no comparison table may still carry one `sortbins`**
 when the module's own prose fixes a two-to-four-way classification and
 every item is a label the module prints that falls in exactly one bin
-(Anatomy and Physiology 9.1's structural versus functional joint classes;
-earlier pages from 3.1 to 7.3 use the same form). It counts as an
+(Anatomy and Physiology 9.1's structural versus functional joint classes).
+It counts as an
 author-written item: the footer names the sentences it is built from, and
-it adds no claim the module does not make *(ruled October 17, 2026)*. One
-is the cap, not a floor: a second prose-built sortbins on the same page was
-removed (Anatomy and Physiology 14.2, whose second also hid a root
-giveaway) *(chapter 14)*.
+it adds no claim the module does not make. One
+is the cap, not a floor.
 
 **Both table orientations qualify, and every qualifying table gets its
 sortbins**. The categories may run along
@@ -749,10 +747,11 @@ of specimens are best examined using TEM? SEM?"), convert THAT item into
 the sortbins rather than adding a second item beside it — each thing is
 asked once (`distinctItems`), and the aim is a more deterministic answer
 form, not a longer Practice block. When a SOURCE Review Question on the
-page already keys one row's contrast (8.3's "subpubic angle that is larger
+page already keys one row's contrast (Anatomy and Physiology 8.3's
+"subpubic angle that is larger
 in females"), that row is left out of the sortbins and the footer says so;
-the source item cannot move, and the row would ask the same fact twice
-*(Anatomy and Physiology 8.3, October 16, 2026)*. An older page is retrofitted the same
+the source item cannot move, and the row would ask the same fact twice.
+An older page is retrofitted the same
 way: enumerate its Markdown tables, skip the quantity/unit/step tables,
 and give each remaining one a sortbins under the objective it serves or in
 the self-check it already answers.
@@ -819,8 +818,8 @@ its whole answer, and stays a `selfcheck` otherwise. The four honest forms:
   options, keyed from the image. The checker reads the key from the image
   independently, and the ledger note says `figure-keyed`.
 
-**No source exercise is ever dropped, and "duplicate" is a claim to prove**
-*(chapters 13–14)*. The choice is between graded and `selfcheck`, never
+**No source exercise is ever dropped, and "duplicate" is a claim to prove**.
+The choice is between graded and `selfcheck`, never
 between rendered and absent: a question no module artifact can answer is
 exactly the case the `selfcheck` exists for, and its model answer says what
 the module supports and stops there. (The one listed exception is an item
@@ -930,7 +929,7 @@ assignment.
 
 ### Defect classes the checkers find
 
-The next run checks for them on purpose:
+Check for each of these on purpose:
 
 - **A pre-existing hint becomes a leak the moment a self-check turns
   graded.** A hint on an untouched Practice item that stated "the other
@@ -966,6 +965,8 @@ The next run checks for them on purpose:
   `mc-distribution` test fails the book. Place the key at a different
   position on each new item (source-keyed items and "the question's own
   alternatives" items keep their printed order).
+
+### The Practice block
 
 **The `## Practice` block** follows the core rule — one `### ` group per
 objective in callout order, every item from the source's keyed sets, the
@@ -1100,10 +1101,10 @@ duplicate-stem lint catches an exact collision, not a reworded one).
     word fill a source Fill in the Blank or `textin` blank, add it as an
     `accept` member; an erratum only when the source's own solution is
     wrong.
-  - **Where the retroactive sweep stands.** `docs/source/claim-pass-ledger.md`
-    lists every Microbiology and Anatomy and Physiology chapter with its
-    pass status (Biology's record is its errata headings),
-    date, and errata; update it when a chapter lands.
+  - **The record.** `docs/source/claim-pass-ledger.md` holds one row per
+    chapter with its pass status, date, and errata, written when the
+    chapter lands (Biology's record is its errata headings, and
+    Microbiology's rows are in `docs/history/microbiology.md`).
   - **Who.** One checker per chapter, briefed by the book's kit
     (the live kit, `docs/briefs/anatomy-physiology/claim-pass.md`, is the template for the next book), after the section checkers and
     before the orchestrator's solve; it also reads the chapter landing
@@ -1121,7 +1122,7 @@ duplicate-stem lint catches an exact collision, not a reworded one).
   believing it), `error`, or `dead` (404/410) — confirm a `dead` verdict
   with `curl -sS -L -o /dev/null -w '%{http_code}'` too: a cancer.org PDF
   the checker printed as 404 answered curl with 406, a bot wall, and stayed
-  linked *(Anatomy and Physiology chapter 5)*. A confirmed dead link is not kept as a link: the callout keeps the
+  linked. A confirmed dead link is not kept as a link: the callout keeps the
   sentence and names the resource and its site in plain text ("the 3-D
   animation of an ice lattice structure (*Ice Movie Resources* at
   janewhitney.com)") so a reader can search for it, the footer's
@@ -1132,7 +1133,7 @@ duplicate-stem lint catches an exact collision, not a reworded one).
   does not resolve (curl 6, `ENOTFOUND`) or whose TLS certificate does not
   match (curl 60) is such a chain: it stays linked, the footer clause
   names the target, the failure, and the date, and the erratum records the
-  same *(Anatomy and Physiology 8.2 and 8.4, October 16, 2026)*.
+  same.
 - **Errata.** Confirmed source defects (a keyed answer the section
   contradicts, a distractor that is also true, a caption credit that names
   the wrong image) go in `docs/openstax-errata.md` without asking, with the
@@ -1176,24 +1177,12 @@ or the module. The audit also runs `npm run source:check -- --bundle
 and a book-wide `npm run check:external-links`, every dead destination
 already un-linked and disclosed. Checkers run on Opus.
 
-**Image-first alt pass (archived; not run for a triple-checked book).**
-Biology 2e and Microbiology were authored before the three-reading
-discipline and the per-section Opus figure inventory, so at completion
-each got a book-wide image-first re-read of every `mediafigure` (packets
-of 30–45 figures; the image inventoried BEFORE the alt, caption,
-`longdesc`, or source alt is read, because an alt read first anchors the
-reader to its plausible count, colour, or label). Those passes found about
-one alt defect in ten figures; their records and kit are archived under
-`docs/archive/` (`reverification-biology.md`,
-`reverification-microbiology.md`, `alt-pass/`). **A book authored under
-the triple check does not run the pass** (Derek, November 2, 2026):
-Anatomy and Physiology's section checkers read every figure by inventory
-as the chapters were written, and its completion audit's cold figure
-sample found one `longdesc` detail defect in 32 figures and no alt
-defect, so the completion audit's figure sample is the completion measure
-for such a book. The pass can be re-run from the archived kit
+**A book authored under the triple check does not run a book-wide
+image-first alt pass**: the completion audit's figure sample is the
+completion measure for such a book. The pass can be re-run from the
+archived kit, `docs/archive/alt-pass/`
 (`tools/source/alt-pass-packets.py <book> <out-dir>` still builds its
-packets) if a later measurement calls for it. The inventory method below
+packets), if a later measurement calls for it. The inventory method below
 remains the rule for writing and checking every figure.
 
 **Image-first is not enough for a `longdesc`: read it by inventory.**
@@ -1225,6 +1214,6 @@ image after its first unit.
 - [ ] Practice: every group has an auto-graded item; every source exercise set represented; key-term recall items lint-clean; every comparison table has its `sortbins`; every unkeyed question that ONE module artifact fixes is graded, and every pre-existing hint on the page read against every new key
 - [ ] every hint names a location and, with the options covered, does not answer its item; no `textin` re-asking a source item; footer counts copied from the tally
 - [ ] every `longdesc` checked against an arrow/count/label inventory of the image
-- [ ] prose claim pass run by the checker on every section; every corrected claim carries a source note, a decisions entry, a footer sentence, and an erratum; every dismissed suspicion is in "Reviewed and *not* errata"
+- [ ] prose claim pass run by its own reader over the chapter's sections and landing page; every corrected claim carries a source note, a decisions entry, a footer sentence, and an erratum; every dismissed suspicion is in "Reviewed and *not* errata"
 - [ ] footer: CC BY-NC-SA 4.0, deep link, full `Changes:` clause
 - [ ] `npm run verify-section`, `npm test`, ledger verdicts merged, `node tools/source/openstax-source.mjs build-map` rerun and the map committed

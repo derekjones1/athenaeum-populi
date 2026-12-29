@@ -8,24 +8,8 @@ mechanical rules — author, run the verifier, fix what it reports.
 ## Scope
 
 This playbook is the subject-neutral core that governs every book. Each
-subject has its own playbook under `docs/subjects/`:
-[`math.md`](subjects/math.md) for the OpenStax math books — with
-[`calculus.md`](subjects/calculus.md), the book file for the Calculus
-volumes, on top of it — and
-[`life-sciences.md`](subjects/life-sciences.md) for the
-life-health-sciences shelf, under which each book has a short delta file —
-[`biology.md`](subjects/biology.md),
-[`microbiology.md`](subjects/microbiology.md), and
-[`anatomy-physiology.md`](subjects/anatomy-physiology.md) — recording its
-source, its CNXML-to-page mappings, and where it differs from the baseline.
-[`chemistry.md`](subjects/chemistry.md) is the file for Chemistry 2e, the
-first physical-sciences book: its notation, measured-quantity grading, and
-figure rules are decided there, and its page-level rules are written by its
-pilot.
-[`physics.md`](subjects/physics.md) is the file for University Physics
-Volume 1 (Physics 1 on the site): the decisions, the answer shapes, and the
-gate rulings are there, and its authoring rules were written by its pilot
-(Sections 2.1 and 2.2).
+subject has its own playbook under `docs/subjects/`; `CLAUDE.md` names the
+ones that govern each book.
 A subject playbook adds notation, media, and exercise-type rules on top of
 this core, and wins where it differs; a book file wins over its subject
 playbook. Read this core first, then the subject playbook.
@@ -33,8 +17,9 @@ playbook. Read this core first, then the subject playbook.
 ## 0. Source-first workflow (required for AI agents)
 
 Automated checks prove that syntax renders and an authored answer grades
-against itself. `npm run verify:answers` re-derives roughly half the math
-corpus numerically from the printed question; `npm run verify:source-keys`
+against itself. `npm run verify:answers` re-derives numerically, from the
+printed question, the minority of math fill-ins whose prompt it can parse
+(it prints the count); `npm run verify:source-keys`
 compares a prose book's multiple-choice keys, textin answers, and self-check
 model answers to the pinned module's solutions and glossary, and a math
 fill-in's key to the printed solution of the source exercise it transcribes.
@@ -47,10 +32,13 @@ remains required, and its record is what the gate checks.
 
 Before writing:
 
-1. Read `AGENTS.md`, this playbook, and—when applicable—the subject's
-   Knowledge Check playbook (`docs/knowledge-check-playbook-math.md`,
+1. **An agent launched with a brief reads what the brief names, and leaves
+   `git status` to the parent.** Any other session: read `AGENTS.md`, this
+   playbook, and—when applicable—the subject's Knowledge Check playbook
+   (`docs/knowledge-check-playbook-math.md`,
    `docs/knowledge-check-playbook-life-sciences.md`, or
-   `docs/knowledge-check-playbook-chemistry.md`). Inspect `git status` and preserve unrelated work.
+   `docs/knowledge-check-playbook-chemistry.md`). Inspect `git status` and
+   preserve unrelated work.
 2. For an OpenStax math book listed in
    `data/openstax/source-lock.json`, follow
    `docs/source/openstax-source-workflow.md`: use the pinned CNXML as the
@@ -101,12 +89,9 @@ Before writing:
        asks, never by its answer. The content lint refuses a Source note
        that prints the adjacent item's key and a footer that prints a
        fill-in's key or a multiple-choice key written as mathematics, on
-       every book (December 20, 2026: 59 such clauses
-       in six finished books were reworded). It refuses a footer that
+       every book. It refuses a footer that
        prints a text item's answer on every book too
-       (`tools/lint/footer-text-key.mjs`; December 24, 2026, when the three
-       life-sciences books, which had listed their added items by answer,
-       were reworded and the lint's owed list emptied). A clause names an
+       (`tools/lint/footer-text-key.mjs`). A clause names an
        added item by count, kind, and place, the place counted by
        `tools/lint/footer-text-key-report.mjs`; the rules a rewording
        follows are `docs/re-review/brief-footer-keys.md`.
@@ -114,9 +99,8 @@ Before writing:
        label alone in italics, colon inside, then the sentence in roman.
        Any other form that starts a line (`*Source note: the …*`,
        `**Source note.**`, `*(Source note: …)*`, a bare label) is an error
-       (`tools/lint/source-note-form.mjs`, December 23, 2026) on every page
-       of every book: the math shelf and the three life-sciences books
-       (587 notes) were swept that day. A note never starts inside a line of
+       (`tools/lint/source-note-form.mjs`) on every page
+       of every book. A note never starts inside a line of
        prose, and the same lint refuses one that does. It is a paragraph of
        its own **after the paragraph that holds what it corrects**, so the
        source's paragraph stays whole (indented to the item's text inside a
@@ -512,37 +496,42 @@ member's regular plural or singular is the same retype hazard as one that
 prints the member.
 
 Three neighbour and hint rules are lint errors
-(`tools/lint/lints-leaks.mjs`). In a Practice group or a Knowledge Check
-section, the item directly above a `textin` — its stem, its options, or its
-hint — may not print the textin's key, an accept member, or a plural or
-singular the grader folds onto either; order the group so the recall item
-comes first, never edit a source stem or option to pass. A `textin` hint may
-not print a word built on a one-word key of five letters or more — a word
-containing it (*micronutrients* for `nutrient`) or sharing its first
-max(4, length − 2) letters (*pronation* for `prone`, *lignified* for
-`lignin`). And an acronym `textin` may not have its expansion spelled out
-right before the blank ("…fluorescence-activated cell sorter, or
-________" keyed `FACS`); ask "…known by the four-letter abbreviation
-________" instead. The leak also runs FORWARD out of a `selfcheck`: its
-model answer or a rubric clause may not print the key of the graded item
-that follows it (a Critical Thinking answer naming the condyles and the
-talus above the Review items keyed to them, *Anatomy and Physiology 8.4*);
-`selfcheckForwardLeak` rejects it, and a reveal that prints a distractor
-beside the key is a contrast and exempt. A section page's closing `<small>` footer must be the
-real attribution — the OpenStax link, the licence link, at least 200
-characters — a `FOOTER` placeholder once passed `verify-section`. A hint says where to look — a subsection, figure, or
-table — and a subsection whose title IS the key is named by position ("the
-last of the Heavy Metals subsections"), not by title; it never states the
-fact the correct option asserts. One leak no lint sees yet: a glossary
-`textin` that re-asks a source item on the same page in reverse — pick
-another term. (A `textin` keyed to a term its own `###` objective heading
-prints is avoided when the objective offers another term, but it is a
-preference, not a defect.)
-Fix a leak by reordering or rewording, never by changing the item's type
-(`docs/subjects/life-sciences.md` Exercises). One leak neither fixes: items
-that stand under only SOME parts of an exercise and so answer the question
-asked of every part ("ionic or covalent? If ionic, write the ions") — those
-go in a `followup` (below).
+(`tools/lint/lints-leaks.mjs`):
+
+- In a Practice group or a Knowledge Check section, the item directly above a
+  `textin` — its stem, its options, or its hint — may not print the textin's
+  key, an accept member, or a plural or singular the grader folds onto
+  either; order the group so the recall item comes first, never edit a source
+  stem or option to pass.
+- A `textin` hint may not print a word built on a one-word key of five
+  letters or more — a word containing it (*micronutrients* for `nutrient`) or
+  sharing its first max(4, length − 2) letters (*pronation* for `prone`,
+  *lignified* for `lignin`).
+- An acronym `textin` may not have its expansion spelled out right before the
+  blank ("…fluorescence-activated cell sorter, or ________" keyed `FACS`);
+  ask "…known by the four-letter abbreviation ________" instead.
+
+The other leak and hint rules:
+
+- The leak also runs FORWARD out of a `selfcheck`: its model answer or a
+  rubric clause may not print the key of the graded item that follows it (a
+  Critical Thinking answer naming the condyles and the talus above the Review
+  items keyed to them, *Anatomy and Physiology 8.4*); `selfcheckForwardLeak`
+  rejects it, and a reveal that prints a distractor beside the key is a
+  contrast and exempt.
+- A hint says where to look — a subsection, figure, or table — and a
+  subsection whose title IS the key is named by position ("the last of the
+  Heavy Metals subsections"), not by title; it never states the fact the
+  correct option asserts.
+- One leak no lint sees yet: a glossary `textin` that re-asks a source item
+  on the same page in reverse — pick another term. (A `textin` keyed to a
+  term its own `###` objective heading prints is avoided when the objective
+  offers another term, but it is a preference, not a defect.)
+- Fix a leak by reordering or rewording, never by changing the item's type
+  (`docs/subjects/life-sciences.md` Exercises). One leak neither fixes: items
+  that stand under only SOME parts of an exercise and so answer the question
+  asked of every part ("ionic or covalent? If ionic, write the ions") — those
+  go in a `followup` (below).
 
 **Self-check (`selfcheck`)** — a free-response prompt with a model answer to
 compare against. Nothing is graded or stored: the learner writes, reveals
@@ -577,7 +566,7 @@ each clause to the model answer's own words (in Chemistry, to a run of
 them: `docs/subjects/chemistry.md`, "Selfchecks") — and contain no `$` math
 (they are checkbox labels), one case apart: a clause may hold inline math
 copied exactly from the model answer when Unicode has no letter for its
-subscript (a capital R under a vector, December 27, 2026).
+subscript (a capital R under a vector).
 **A checkpoint is not cut off before the object of its last word ("an
 acceleration of at most"), and does not open, in mid-sentence, on "which",
 "who", "whom", or "whose"**, with or without a preposition before it, **nor on
@@ -771,7 +760,9 @@ The size scales with the section rather than being a flat count: a
 six-objective section cannot cover its objectives in five questions, and a
 multipart source item expands into one exercise per part.
 
-- **Source.** Select from the source textbook's end-of-section exercise sets
+- **Source.** On a science book every exercise its playbook admits is on
+  the page (gate: `verify:source-coverage`). In a math book, select from the
+  source textbook's end-of-section exercise sets
   ("Practice Makes Perfect" / Section Exercises), using only items whose
   answers are visibly present in the official Answer Key. OpenStax often
   prints only odd-numbered answers, but parity can change by chapter —
@@ -788,7 +779,7 @@ multipart source item expands into one exercise per part.
 - **Multipart items.** Expand a multipart source exercise (ⓐ–ⓔ) into one
   component per part, kept adjacent inside its objective's group; every part
   counts toward that group's minimum. Do not reduce a multipart item to a
-  single part. Where one multipart item would satisfy a group on its own and
+  single part. In a math book, where one multipart item would satisfy a group on its own and
   its parts are near-identical drill, prefer two distinct source exercises.
 - **Never merge separate source exercises into one component.** The rule above
   runs both ways: one component per source exercise, or per part of one. Do
@@ -806,6 +797,9 @@ multipart source item expands into one exercise per part.
 - **Cap exemption.** Practice-block questions are exempt from the 2–3
   consecutive-question limit. The limit still governs the in-page practice
   sets that follow worked examples.
+- **Footer.** A section page's closing `<small>` footer must be the real
+  attribution — the OpenStax link, the licence link, at least 200
+  characters (lint).
 - **Attribution.** Update the section's footer "Changes:" note to disclose
   that selected end-of-section exercises were adapted into interactive
   practice; a footer claiming the end-of-section exercises were omitted is
@@ -880,8 +874,9 @@ From the repository root:
    and there is no warning tier to leave for later (§5). For a section page (one
    with a `## Practice` heading), it also prints an informational `facts:`
    panel — figure counts by `kind` and which stems carry a `longdesc`, body vs.
-   Practice selfcheck counts, Practice item counts by type, the Key terms
-   bullet count, and the internal (`/…`) link count. It never fails the run;
+   Practice selfcheck counts, Practice item counts by type, the graded items
+   (the number of packets `solve:emit` writes, two items of one identity
+   counted once), the Key terms bullet count, and the internal (`/…`) link count. It never fails the run;
    compare its counts against the footer's `Changes:` clause before reporting
    a discrepancy — a mismatch usually means the footer's count is stale.
    Then run `npm run source:diff -- content/<subject>/<book>/<ch>/<sec>.md`
@@ -959,7 +954,7 @@ grandfather. The working rules:
   `--min-replayed`, `--min-exercises`, and `--min-covered`, rewrites each in place in
   `package.json`, and refuses to lower any of them without
   `--allow-decrease`. Commit its rewrite with the content. The baselines
-  ratchet differently: `--min-verified` and `--min-confirmed` are exact (a
+  ratchet differently: `--min-verified`, `--min-confirmed`, and `--min-covered` are exact (a
   move either way is news about what the cross-check can read);
   `--min-replayed` and `--min-exercises` are floors (both counts rise with
   ordinary authoring; only a drop means a gate went quiet). A deliberate

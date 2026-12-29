@@ -15,7 +15,9 @@ and its fill-ins follow the math books' answer shapes with the
 measured-quantity tokens described here. **What it takes from those three
 playbooks is stated once in `docs/subjects/chemistry-inherited.md`, which
 an author and a checker read in their place**; where a rule below differs,
-this file wins.
+this file wins. **A rule changed in "The section page, in order", "Exercises",
+"Notation", "Measured quantities", or "Figures" is changed in
+`docs/subjects/physics-inherited.md` too**, which states them for Physics.
 
 ## Source and authority
 
@@ -114,88 +116,85 @@ differences:
 8. **The pooled end matter of the PDF** (Key Terms, Key Equations, Summary,
    and Exercises printed once at the chapter's end) is each module's own in
    the CNXML, and that is where the page takes it from.
-9. **Small conventions every page follows.** The frontmatter description
-   ends "— adapted from OpenStax Chemistry 2e, Section N.M." and the page's
-   first figure, and only it, is `eager="true"` (lint); a reference to
-   a numbered figure or table in running text becomes a describing phrase
-   ("the table of densities of common substances"), and a bare
-   parenthetical one — the source's "(Figure 2.16)" — is "(shown in the
-   figure below)", or "the photograph", "the table".
-   **A reference to another section is a link to that section's page**:
-   the section named by number and title, the absolute site-root path as
-   its target,
-   `[Section 5.1 Energy Basics](/physical-sciences/chemistry/05-thermochemistry/01-energy-basics/)`,
-   in the body, in an example, in a Source note, and in an exercise stem
-   alike, with what is meant there named in words beside it ("the table of
-   specific heats of common substances in [Section 5.1 Energy Basics](…)").
-   A section whose page is not written yet is named the same way in plain
-   text, and the run that writes that page links it (lint
-   `section-reference-unlinked`: a plain "Section N.M" in a body, a Source
-   note, a caption, or a stem, where that section's page is on disk; the
-   footer's changes-list and a hint are not read). The footer says "each reference to another section of this book
-   linked to that section's page". **A reference to an appendix is a link
-   to the appendix's page** in the same places,
-   `[Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/)`.
-   The footer says "the references to Appendix G linked to its page in this
-   book". A hint may name an appendix or a section but takes no link
-   ("Hints").
-   **A hint names the section that teaches what the item needs and this
-   page does not** — a definition as well as a constant or a table
-   (11.1's force-name items need Section 10.1's forces, and the attraction
-   of an ion for a polar molecule, which Section 11.2 defines).
-   **A reference to a whole chapter is resolved to the section meant**:
-   the source's words stay and the section follows in parentheses as a
-   link — "the chapter on thermochemistry ([Section 5.3 Enthalpy](…))" —
-   never a link to the chapter's landing page
-   (lint; a link that names the chapter's opening figure, which is only on
-   the landing, is the exception). Where the reference already stands
-   inside a parenthesis, the link follows a comma instead of a second
-   parenthesis ("(an exothermic change, as discussed in the chapter on
-   thermochemistry, [Section 5.1 Energy Basics](…))"). "Later in this
-   chapter" and its like are resolved the same way, and to "(earlier in
-   this section)" where the passage is on the page (lint).
-
-   **Where the content asks the learner to consult what an appendix
-   holds, the words are linked to that appendix even where the source
-   links nothing.** A stem, an example, or a body sentence that sends the
-   learner to a table the page itself does not show — "Using the periodic
-   table, predict…" on 2.6, which shows none (Appendix A); a formation
-   enthalpy, a solubility product, an ionization constant, a reduction
-   potential, a half-life the item needs and does not print (G, J, H and
-   I, L, M); a conversion factor or a constant the page's own tables lack
-   (C, D) — links the phrase that names the thing, in the source's words
-   and nothing added:
-   `Using the [periodic table](/physical-sciences/chemistry/appendices/a-the-periodic-table/), predict…`.
-   **Where the stem has no words that name the thing, it takes one linked
-   parenthesis** after the source's stem, before the closing sentence:
-   "(Standard enthalpies of formation are in [Appendix G](…).)". A hint may also name
-   it, never alone. A worked example using an unprinted constant takes
-   the parenthesis too (14.6).
-   **The periodic table is on every page of the book, so no sentence is
-   added for it**: the page rail carries a "Periodic table" control that opens the table in
-   the figure viewer without leaving the page, and a link to Appendix A in
-   a section's body or stems opens the same viewer. So where a stem names
-   no table — 2.3's "the ion with 54 electrons, 53 protons, and 74
-   neutrons" needs an element for an atomic number and says nothing of
-   where to find it — the stem stays the source's words, and so does every
-   item whose data are atomic masses (a molar mass, a percent
-   composition), however many there are. An added "Use the periodic
-   table." does not build (lint). **Every other appendix still needs its
-   link on each item that needs it**, since each item is answered on its
-   own and only the periodic table is at hand. A page that shows the table
-   itself (2.5 prints the periodic table) links the words all the same
-   wherever a stem says them.
-   **A link to a table appendix opens the table over the page**:
-   Appendices C–M declare `lookup: true`, and on a section page a body link
-   to one of them opens it in a dialog with a "Filter rows" field
-   ("Appendices" below). The stem takes
-   the link, in the source's words, and no sentence is added about the
-   dialog or the filter. Appendix B is prose and stays a page the reader
-   goes to. The footer says where the words were linked: "the words
-   “periodic table” linked to Appendix A …, the source linking nothing
-   there".
-   A link is not a word of the stem: the source gates read the stem
-   without it (test).
+9. **Small conventions every page follows.**
+   - The frontmatter description ends "— adapted from OpenStax Chemistry 2e,
+     Section N.M." and the page's first figure, and only it, is `eager="true"`
+     (lint); a reference to a numbered figure or table in running text becomes
+     a describing phrase ("the table of densities of common substances"), and
+     a bare parenthetical one — the source's "(Figure 2.16)" — is "(shown in
+     the figure below)", or "the photograph", "the table".
+   - **A reference to another section is a link to that section's page**: the
+     section named by number and title, the absolute site-root path as its
+     target,
+     `[Section 5.1 Energy Basics](/physical-sciences/chemistry/05-thermochemistry/01-energy-basics/)`,
+     in the body, in an example, in a Source note, and in an exercise stem
+     alike, with what is meant there named in words beside it ("the table of
+     specific heats of common substances in [Section 5.1 Energy Basics](…)").
+     A section whose page is not written yet is named the same way in plain
+     text, and the run that writes that page links it (lint
+     `section-reference-unlinked`: a plain "Section N.M" in a body, a Source
+     note, a caption, or a stem, where that section's page is on disk; the
+     footer's changes-list and a hint are not read). The footer says "each
+     reference to another section of this book linked to that section's page".
+   - **A reference to an appendix is a link to the appendix's page** in the
+     same places,
+     `[Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/)`.
+     The footer says "the references to Appendix G linked to its page in this
+     book". A hint may name an appendix or a section but takes no link
+     ("Hints").
+   - **A hint names the section that teaches what the item needs and this page
+     does not** — a definition as well as a constant or a table (11.1's
+     force-name items need Section 10.1's forces, and the attraction of an ion
+     for a polar molecule, which Section 11.2 defines).
+   - **A reference to a whole chapter is resolved to the section meant**: the
+     source's words stay and the section follows in parentheses as a link —
+     "the chapter on thermochemistry ([Section 5.3 Enthalpy](…))" — never a
+     link to the chapter's landing page (lint; a link that names the chapter's
+     opening figure, which is only on the landing, is the exception). Where
+     the reference already stands inside a parenthesis, the link follows a
+     comma instead of a second parenthesis ("(an exothermic change, as
+     discussed in the chapter on thermochemistry, [Section 5.1 Energy
+     Basics](…))"). "Later in this chapter" and its like are resolved the same
+     way, and to "(earlier in this section)" where the passage is on the page
+     (lint).
+   - **Where the content asks the learner to consult what an appendix holds,
+     the words are linked to that appendix even where the source links
+     nothing.** A stem, an example, or a body sentence that sends the learner
+     to a table the page itself does not show — "Using the periodic table,
+     predict…" on 2.6, which shows none (Appendix A); a formation enthalpy, a
+     solubility product, an ionization constant, a reduction potential, a
+     half-life the item needs and does not print (G, J, H and I, L, M); a
+     conversion factor or a constant the page's own tables lack (C, D) — links
+     the phrase that names the thing, in the source's words and nothing added:
+     `Using the [periodic table](/physical-sciences/chemistry/appendices/a-the-periodic-table/), predict…`.
+   - **Where the stem has no words that name the thing, it takes one linked
+     parenthesis** after the source's stem, before the closing sentence:
+     "(Standard enthalpies of formation are in [Appendix G](…).)". A hint may
+     also name it, never alone. A worked example using an unprinted constant
+     takes the parenthesis too (14.6).
+   - **The periodic table is on every page of the book, so no sentence is
+     added for it**: the page rail carries a "Periodic table" control that
+     opens the table in the figure viewer without leaving the page, and a link
+     to Appendix A in a section's body or stems opens the same viewer. So
+     where a stem names no table — 2.3's "the ion with 54 electrons, 53
+     protons, and 74 neutrons" needs an element for an atomic number and says
+     nothing of where to find it — the stem stays the source's words, and so
+     does every item whose data are atomic masses (a molar mass, a percent
+     composition), however many there are. An added "Use the periodic table."
+     does not build (lint). **Every other appendix still needs its link on
+     each item that needs it**, since each item is answered on its own and
+     only the periodic table is at hand. A page that shows the table itself
+     (2.5 prints the periodic table) links the words all the same wherever a
+     stem says them.
+   - **A link to a table appendix opens the table over the page**: Appendices
+     C–M declare `lookup: true`, and on a section page a body link to one of
+     them opens it in a dialog with a "Filter rows" field ("Appendices"
+     below). The stem takes the link, in the source's words, and no sentence
+     is added about the dialog or the filter. Appendix B is prose and stays a
+     page the reader goes to. The footer says where the words were linked:
+     "the words “periodic table” linked to Appendix A …, the source linking
+     nothing there". A link is not a word of the stem: the source gates read
+     the stem without it (test).
 10. **What the page adds to the source's body.** The body is the source's
     text, and three things only are added to it, each named in the footer:
     - a `*Source note:*` paragraph ("Source defects and Source notes");
@@ -235,7 +234,9 @@ Hess's-law check prints its reactions as equations).
 The component follows the SHAPE of the source's keyed answer. The table
 names each shape the book has met; what to build for it is its row under
 "Shape rows", **read on demand**: the rows the run facts list for the
-section ("Reading list"), every row they cite, and the row of any other
+section ("Reading list") — or, on a re-review, which has no run facts, the
+rows `node tools/source/chemistry-shapes.mjs <chapter> --rows <N.M>` prints
+for it — every row they cite, and the row of any other
 shape a keyed answer fits. A row is cited by name: the `name` row.
 
 | Row | The keyed answer is |
@@ -333,7 +334,10 @@ come from, and no author takes a set from anywhere else: `reaction-type`
 (the section's own) and `name-or-level-per-part` (the exercise's own
 answers).
 
-**An `accept` member is one of two things.** It is **another name or form
+**An `accept` member is one of two things.** (This is a text answer's. A
+number's, an ordering's, and an equation's `accept` have their own rules:
+"Numeric keys", "Electron configurations and orderings", "Formulas and
+equations".) It is **another name or form
 of the answer that the module itself prints** for the same thing — a
 synonym, a second name for a compound or a group, an abbreviation, a unit's
 symbol: 2.5's "oxygen group" beside the key
@@ -361,26 +365,26 @@ finished page; an author still lists only the first two kinds.
 
 ### Stems
 
-- **The source stem stays verbatim.** What an item adds goes after it:
-  "Enter the volume in liters." A lettered part's stem is the exercise's
-  lead-in followed by that part, the letter dropped, and a lead-in that
-  addresses the parts together is restated for the one part and nothing
+- **The source stem stays verbatim.** What an item adds goes after it: "Enter
+  the volume in liters." (One exception: the phrase that opens a cell
+  schematic's stem, "Cell schematics".) A lettered part's stem is the
+  exercise's lead-in followed by that part, the letter dropped, and a lead-in
+  that addresses the parts together is restated for the one part and nothing
   else changed: "Classify each of the following changes as physical or
-  chemical:" becomes "Classify the following change as physical or
-  chemical: condensation of steam". The footer says the lead-ins were
-  restated in the singular. **A lead-in with a second sentence ("You may
-  wish to review the chapter on …") takes the part in one of two places.**
-  Where its first sentence, restated for the one part, ends in "the
-  following" or "the following molecule", the part follows that sentence
-  after a colon, before the second sentence (18.3: "Write a Lewis
-  structure for the following molecule: H₃BPH₃. You may wish to review
-  …"). Where "the following" stands inside the first sentence, the part
-  follows the whole lead-in (18.7: "For the following, draw the Lewis
-  structure, … and give the hybridization of the nitrogen. You may wish
-  to review … NO₂"). A first sentence that names the part's kind in
-  mid-sentence ("the following molecule is …") also takes the part after
-  a colon at that sentence's end (18.12: "Indicate whether the following
-  molecule is polar or nonpolar: XeF₂. You may wish to review …").
+  chemical:" becomes "Classify the following change as physical or chemical:
+  condensation of steam". The footer says the lead-ins were restated in the
+  singular. **A lead-in with a second sentence ("You may wish to review the
+  chapter on …") takes the part in one of two places.** Where its first
+  sentence, restated for the one part, ends in "the following" or "the
+  following molecule", the part follows that sentence after a colon, before
+  the second sentence (18.3: "Write a Lewis structure for the following
+  molecule: H₃BPH₃. You may wish to review …"). Where "the following" stands
+  inside the first sentence, the part follows the whole lead-in (18.7: "For
+  the following, draw the Lewis structure, … and give the hybridization of the
+  nitrogen. You may wish to review … NO₂"). A first sentence that names the
+  part's kind in mid-sentence ("the following molecule is …") also takes the
+  part after a colon at that sentence's end (18.12: "Indicate whether the
+  following molecule is polar or nonpolar: XeF₂. You may wish to review …").
 - **"Enter the … in …" is added only where the source stem leaves the unit
   open**; a unitless constant closes "Enter the value of $K_\text{sp}$."
   **A closing that carries a unit names its quantity in words, as the page
@@ -474,13 +478,13 @@ finished page; an author still lists only the first two kinds.
   that *aurum* is Latin for “gold”)". The fact goes in the stem, never in
   the family's shared hint, where it would tell which member needs it
   ("Hints", "The parts of one exercise are a family"). **An
-  added datum and the appendix parenthesis (page-skeleton rule 9) are one
+  added datum and the appendix parenthesis ("The section page, in order", 9) are one
   parenthesis, the datum first**: "(The water forms as a gas. Standard
   entropies are in Appendix G.)".
 - **A stem that needs an example, an exercise, or a figure the page does
   not print carries into the stem what the key depends on.** One of
   another section keeps the source's words with the reference named by
-  title and section and linked by page-skeleton rule 9 ("the example “Heat Flow in an
+  title and section and linked by "The section page, in order", 9 ("the example “Heat Flow in an
   Instant Ice Pack” in [Section 5.2 Calorimetry](/physical-sciences/chemistry/05-thermochemistry/02-calorimetry/)"),
   then restates in one parenthesis every GIVEN datum the key depends on —
   never the example's result or the exercise's answer (gate). A stem that
@@ -502,11 +506,15 @@ finished page; an author still lists only the first two kinds.
   renders. A body reference ("see Exercise 1.42 and Exercise 1.43") names
   only the keyed exercises on the page, by describing them ("see the
   foam-block density-simulation exercise at the end of this section"). A
-  stem's reference to an omitted exercise is dropped only after reading
-  that exercise for every datum the key depends on — a value, its
-  exactness, a stated figure count — and restating each in parentheses
-  (1.6's cubit exercise needs "(two significant figures)"). The footer
-  says the reference was dropped.
+  stem's reference to an omitted exercise it only borrows data from is
+  dropped, and only after reading that exercise for every datum the key
+  depends on — a value, its exactness, a stated figure count — and restating
+  each in parentheses (1.6's cubit exercise needs "(two significant
+  figures)"). The footer says the reference was dropped. A stem that says to
+  repeat the exercise, one that asks about each of its parts, and one that
+  names an exercise of another section follow the rules above (**A keyed
+  exercise that says "repeat [another exercise]"**; **A stem that needs an
+  example, an exercise, or a figure the page does not print**).
 - **A display equation inside an exercise stem** is set inline in the
   question, with `\frac`, and ends its sentence with a period before the
   part's text begins (lint).
@@ -593,7 +601,14 @@ finished page; an author still lists only the first two kinds.
   are right (an ordering's `accept`, "Electron configurations and
   orderings"); where a yes-or-no turns on the tie, the item is a `selfcheck`
   with a Source note.
-- **`last-digit` is decided by where the numbers come from**:
+- **`last-digit` is decided by where the numbers come from**, and two kinds
+  of route are decided first, whether or not every number is in the stem: two
+  routes of the book's own data, and, inside a stem, the trials of its table
+  or an approximation beside the exact root. They take `1` one unit apart
+  ("Where two routes of this book end one unit apart", below), `2` as its
+  bullet says. A value reached without the stem's data (4.5), or from a
+  second datum that does not state the same quantity (9.1), is no such route:
+  it is `0`, by the last two of the four cases below.
   - `0` when every number in the calculation is printed in the stem or
     exact by definition, however many steps it takes: a rounding drill,
     significant-figure arithmetic, a metric-prefix conversion, a
@@ -681,11 +696,13 @@ finished page; an author still lists only the first two kinds.
     derivation takes a `solution` entry and a Source note after the item
     (gate: verify:source-keys; 11.4's HgCl₂, 271.49 for 271.496).
   - **A row is not an attribution, and a correction is something else.**
-    A unit or two of the last figure on an item that fetches a mass is a
-    row, whatever mix of older masses and a step rounded on the way
-    produced the source's print. A key is a CORRECTION — a `DISCLOSED_DEVIATIONS`
-    key entry, an erratum, an item-level Source note ("Source defects") —
-    when it is more than two units from the source's print, or when no
+    A unit or two of the last figure, inside the gate's bound above, on an
+    item that fetches a mass is a row, whatever mix of older masses and a step
+    rounded on the way produced the source's print. A key is a CORRECTION — a
+    `DISCLOSED_DEVIATIONS` key entry, an erratum, an item-level Source note
+    ("Source defects") — when it is outside that bound (more than two units
+    from the source's print, or further than 0.1 percent of it plus one unit),
+    or when no
     atomic mass enters the item at all (3.3's dilution, below). **A
     difference no atomic mass causes, a value fetched from any other table
     included, is a correction, never a row** (`verify:source-keys` refuses
@@ -759,7 +776,8 @@ finished page; an author still lists only the first two kinds.
     changes for it, and no hint needs a sentence about rounding.
   - **A key the source's own rounded stem misses is a corrected key.**
     Printed 3.59 dilutes 0.1718 L of 0.3556 M propanol to 0.1222 M and
-    answers 0.5000 L; the stem's numbers return 0.4999. The page keys 0.4999, `sig-figs:4
+    answers 0.5000 L; the stem's numbers return 0.4999. The page keys 0.4999
+    with `accept="0.5000"` (the next rule), `sig-figs:4
     last-digit:0` (every number is in the stem), with an item-level Source
     note, an erratum, and a `DISCLOSED_DEVIATIONS` entry. A tie rounded the
     other way is decided by the book's own rounding rule, Section 1.5's
@@ -778,8 +796,7 @@ finished page; an author still lists only the first two kinds.
     printed value is still right (gate: verify:source-keys,
     `correctedAcceptFault`: a `sig-figs` or `decimal-places` key; a print
     that is the key at other figures, 350 for 349, is `form` as typed and
-    takes no `accept`). Never `last-digit:1` for this (Physics'
-    form, `physics.md`, "The figures of a measured key"): it also passes
+    takes no `accept`). Never `last-digit:1` for this: it also passes
     the neighbour on the far side, 0.2646, which nothing vouches for. A print two or more units away has no
     `accept` (15.3's pH of 7.63, printed 7.66). **This is the form of every
     corrected key whose numbers are all in the stem**; a corrected key that
@@ -811,32 +828,31 @@ finished page; an author still lists only the first two kinds.
   wherever a stem gives none (5.2's TNT exercise reaches the source's key
   only with 4.18). A value Appendices E through M print is the key's datum
   as printed, also where an outside table now gives another: a stale value
-  there is not a defect ("Appendices"). $K_\text{w}$ is the exception: the
-  chapters’ 1.0 × 10⁻¹⁴ at 25 °C (p$K_\text{w}$ = 14.00) stands over
-  Appendix E’s 0.991 × 10⁻¹⁴, with no note, and a key worked from it takes
-  `last-digit:1`. **Where a section's table and an appendix print one
-  datum to different figures** (17.3's table gives Cu²⁺/Cu as +0.34 V,
-  Appendix L and the section's own body +0.337): a stem that names a table
-  is worked with that table's value; a stem that names none takes the
-  table on its own page, and where the page has none, the appendix. Each
-  item that uses such a datum names its table in the stem's parenthesis
-  ("(Standard reduction potentials are in the table of selected standard
-  reduction potentials above.)"), so the other print is not a second
-  right answer, and a source key worked from the other table is a
-  corrected key, its item note reading "*Source note:* the answer graded
-  for this exercise is worked with this page’s table value of $E^\circ$
-  for the copper half-reaction; the source’s answer was worked with
-  another value." — it names the half-reaction, never a value. A section
-  table that reprints appendix rows carries the appendix's corrections
-  (lint `section-potential-agrees-with-appendix`: 17.3's table printed
-  +0.558 where Appendix L had been corrected to +0.595), and so does a
-  body display that prints a couple's potential (the same lint: 17.6's
-  rusting display printed −0.44 V beside stems that use −0.447 V) — the
-  appendix's values, the cell potential computed from them, one Source
-  note after the display. **A corrected key's Source note names a cause
-  only where the arithmetic shows it**: a source key that E°cell rounded
-  first reproduces with either table's value takes the
-  rounded-intermediate note, not the table sentence (17.5's printed 33).
+  there is not a defect ("Appendices").
+  - $K_\text{w}$ is the exception: the chapters’ 1.0 × 10⁻¹⁴ at 25 °C
+    (p$K_\text{w}$ = 14.00) stands over Appendix E’s 0.991 × 10⁻¹⁴, with no
+    note, and a key worked from it takes `last-digit:1`.
+  - **Where a section's table and an appendix print one datum to different
+    figures** (17.3's table gives Cu²⁺/Cu as +0.34 V, Appendix L and the
+    section's own body +0.337): a stem that names a table is worked with that
+    table's value; a stem that names none takes the table on its own page, and
+    where the page has none, the appendix. Each item that uses such a datum
+    names its table in the stem's parenthesis ("(Standard reduction potentials
+    are in the table of selected standard reduction potentials above.)"), so
+    the other print is not a second right answer, and a source key worked from
+    the other table is a corrected key, its item note reading "*Source note:*
+    the answer graded for this exercise is worked with this page’s table value
+    of $E^\circ$ for the copper half-reaction; the source’s answer was worked
+    with another value." — it names the half-reaction, never a value.
+  - A section table that reprints appendix rows carries the appendix's
+    corrections (lint `section-potential-agrees-with-appendix`), and so does a
+    body display that prints a couple's potential (the same lint) — the
+    appendix's values, the cell potential computed from them, one Source note
+    after the display.
+  - **A corrected key's Source note names a cause only where the arithmetic
+    shows it**: a source key that E°cell rounded first reproduces with either
+    table's value takes the rounded-intermediate note, not the table sentence
+    (17.5's printed 33).
 - **A constant is data like an atomic mass.** A constant the page states
   that Appendix D's value does not round to is replaced on the page by
   Appendix D's value at the page's figures, with one Source note where it
@@ -853,18 +869,20 @@ finished page; an author still lists only the first two kinds.
   has the figures its last place gives (110 °C − 100 °C is 10 °C, two
   figures; 0.010 *M* − 0.0028 *M* is 0.007 *M*, one), also where the two enter as 1/T₁ − 1/T₂ (12.5:
   37 °C − 30 °C, one figure), and a result worked through a logarithm keeps
-  the fewest figures of its data (12.4: 17 days from 90%). The 14.00 of
-  pH + pOH = 14.00 has two decimal places, and a pH or pOH worked from it
-  has at most two (14.2: 14.00 − 3.587 is 10.41). A concentration worked
-  from a pH, a pOH, or a pK has as many significant figures as that
-  logarithm has decimal places. **ΔG° = −RT ln K is read the same way**
-  (16.4): K has as many figures as ΔG°/RT has decimal
-  places (13.679 kJ from 81.68 kJ and 248.95 J/K gives 2.42 × 10⁻³;
-  −107.3 kJ gives 6.3 × 10¹⁸), and −RT ln K, worked from a K of one
-  figure, is known to one decimal place in the logarithm, so 285.9 kJ less
-  the other values is 92, not 90. The rule of the fewest figures stays for
-  a time, a rate constant, or an energy worked from a ratio (12.4, 12.5,
-  10.3).
+  the fewest figures of its data (12.4: 17 days from 90%), but for the
+  logarithms the next sentences name. The 14.00 of pH + pOH = 14.00 has two
+  decimal places, and a pH or pOH worked from it has at most two (14.2: 14.00
+  − 3.587 is 10.41). A concentration worked from a pH, a pOH, or a pK has as
+  many significant figures as that logarithm has decimal places. **ΔG° = −RT
+  ln K is read the same way** (16.4): K has as many figures as ΔG°/RT has
+  decimal places (13.679 kJ from 81.68 kJ and 248.95 J/K gives 2.42 × 10⁻³;
+  −107.3 kJ gives 6.3 × 10¹⁸), and −RT ln K, worked from a K of one figure, is
+  known to one decimal place in the logarithm, so 285.9 kJ less the other
+  values is 92, not 90. The rule of the fewest figures stays for a time, a
+  rate constant, or an energy worked from a ratio (12.4, 12.5, 10.3). **A cell
+  potential from the Nernst equation is a sum**: it keeps the decimal places
+  of its standard potential (17.4: 1.4996 V, known to two places, less
+  0.0652 V is 1.43 V, from concentrations of two figures).
 - **Water's normal freezing and boiling points are exact**: 0 °C and
   100 °C add no uncertainty, so a boiling or freezing point of an aqueous
   solution keeps the decimal places of its temperature change (0.512
@@ -903,7 +921,11 @@ finished page; an author still lists only the first two kinds.
 - **A worked example converts to kelvin with 273.15 and prints the carried
   value** where a later step uses it (297.15 K, not the source's 297 K),
   under the Source note for rounded intermediates with one clause added
-  for the 273. A result that moves is a correction (9.2's gas thermometer,
+  for the 273 to each of its two sentences: "the source converts the Celsius
+  temperature of this example to kelvin by adding 273", and "Here the
+  temperature is converted with 273.15 ([Section 1.6 Mathematical Treatment of
+  Measurement Results](…))". A result that moves is a correction (9.2's gas
+  thermometer,
   −33.3 °C for the source's −33.4).
 - **A worked example's result with more figures than its data give, or
   FEWER, is corrected as a key is** — a constant the body computes too —
@@ -914,28 +936,28 @@ finished page; an author still lists only the first two kinds.
   gas law's and `last-digit:1` takes the other**: at STP, $nRT/P$ with the
   book's $R$ against the standard molar volume, 22.4 L (9.3: 88.1 against
   88.0 g/mol). The hint names both routes, and the ledger note records both
-  values. The trials of a stem's own table one unit apart are two such
-  routes, the key the source's (12.3: 6.1 beside 6.2 × 10⁻²), and so are
-  the small-$x$ approximation and the exact root (14.7: 2.50 beside 2.51).
-  More than two units apart, the stem names the approximation: "Assume
-  that the change in concentration is small compared with 0.0325 *M*."
-  Where the approximation fails the 5% test the key is the exact root, no
-  sentence is added, and the hint names the test, never its verdict.
-  **A key from Appendix G is computed by every route its data offer (the
-  free energies of formation, and $\Delta H^\circ - T\Delta S^\circ$)
-  before it is ruled, and where the routes disagree in the key's last
-  figure the source's key stands if either route gives it** (16.4's
-  printed 51: 1.04 and 1.00 × 10⁻⁸ against the source's 1.0 × 10⁻⁸).
-  **The same holds for any two routes a page states**: an equilibrium
-  constant from a standard cell potential is computed with the page's
-  0.0592 V and with $RT/nF$ (Appendix D's $R$ and $F$), is keyed to two
-  significant figures since the routes part at the second, and the
-  source's key stands where either route gives it (17.4's printed 31 (a):
-  1.8 and 1.7 × 10⁻¹⁰, the source's 1.7 keyed, `last-digit:1`); where
-  neither does, the key is the route of the page's stated constant (17.4's
-  first Check Your Learning: 6.5 × 10⁹). At another temperature the route
-  is $RT/nF$ alone, the stem says that the potentials are taken as
-  unchanged, and it links Appendix D.
+  values.
+  - The trials of a stem's own table one unit apart are two such routes, the
+    key the source's (12.3: 6.1 beside 6.2 × 10⁻²), and so are the small-$x$
+    approximation and the exact root (14.7: 2.50 beside 2.51). More than two
+    units apart, the stem names the approximation: "Assume that the change in
+    concentration is small compared with 0.0325 *M*." Where the approximation
+    fails the 5% test the key is the exact root, no sentence is added, and the
+    hint names the test, never its verdict.
+  - **A key from Appendix G is computed by every route its data offer (the
+    free energies of formation, and $\Delta H^\circ - T\Delta S^\circ$) before
+    it is ruled, and where the routes disagree in the key's last figure the
+    source's key stands if either route gives it** (16.4's printed 51: 1.04
+    and 1.00 × 10⁻⁸ against the source's 1.0 × 10⁻⁸).
+  - **The same holds for any two routes a page states**: an equilibrium
+    constant from a standard cell potential is computed with the page's 0.0592
+    V and with $RT/nF$ (Appendix D's $R$ and $F$), is keyed to two significant
+    figures since the routes part at the second, and the source's key stands
+    where either route gives it (17.4's printed 31 (a): 1.8 and 1.7 × 10⁻¹⁰,
+    the source's 1.7 keyed, `last-digit:1`); where neither does, the key is
+    the route of the page's stated constant (17.4's first Check Your Learning:
+    6.5 × 10⁹). At another temperature the route is $RT/nF$ alone, the stem
+    says that the potentials are taken as unchanged, and it links Appendix D.
 - **A key that is a stem number by the law the item tests** (the total mass
   of products, 200.0 g, from 200.0 g of reactant) stands as a `fillin`; the
   ledger says so.
@@ -1125,7 +1147,8 @@ digits, never states the shape of the result. The line is drawn by pairs:
   thing another way, as "the energy needed to remove an atom’s outermost
   electron" on a page that keys "first ionization energy", or "the alcohol"
   where another item keys "methanol". A closed list of one-word working words
-  is exempt (`physics.md`, "The gates"), so a one-word key in a hint is the
+  is exempt (`WORKING_WORDS` in the same file: force, mass, energy, unit,
+  constant, line, …), so a one-word key in a hint is the
   checker's to find. **An `answerDisplay` contains no key of a later part of
   its exercise** (lint, the same file).
 - Several items may share one hint — and **a shared hint is read, key
@@ -1163,12 +1186,15 @@ digits, never states the shape of the result. The line is drawn by pairs:
 
 - **A `selfcheck`'s model answer is the source solution with its first
   letter capitalized and a closing period added, and nothing else**; the
-  footer says "capitals and periods added" once. A reaction the source
-  sets as math in a solution is `$\ce{…}$` in the model answer (14.6),
-  and its rubric clauses are its Unicode reading. Rubric clauses start
-  lowercase. A one-value answer reaches its two rubric clauses by splitting
-  the source's own words — the quantity named, and its value with its
-  unit. Two exceptions, each said in the footer:
+  footer says "capitals and periods added" once. The changes other rules name
+  are made here too: a part letter ("Stems"), a mass replaced in a derivation
+  ("Numeric keys"), a writing ("Notation"), and a defect (the last rule of
+  this section, and "Source defects and Source notes"). A reaction the source
+  sets as math in a solution is `$\ce{…}$` in the model answer (14.6), and its
+  rubric clauses are its Unicode reading. Rubric clauses start lowercase. A
+  one-value answer reaches its two rubric clauses by splitting the source's
+  own words — the quantity named, and its value with its unit. Two forms
+  besides, each said in the footer:
   - **A bare value or bare symbol** ("0.230 g/mL", "d = 3.3 g/mL") has no
     words to split: the model
     answer names the quantity in the QUESTION's own words ("The density of
@@ -1263,8 +1289,8 @@ digits, never states the shape of the result. The line is drawn by pairs:
 
 - **A Source note beside an item the learner has not yet answered says
   THAT the source's answer differs, never what the corrected fact is** —
-  it sits above the field, and the corrected value or name answers the
-  item. It may say which part differs, and no more, since the part named
+  the learner can read it before answering, and the corrected value or name
+  answers the item. It may say which part differs, and no more, since the part named
   is all the learner can take from it: "the ending of the name … does not
   follow this section's own naming rules" (Section 19.2), "inexact in one
   count; the model answer says where" (Section 19.3) — never the right
@@ -1300,8 +1326,9 @@ digits, never states the shape of the result. The line is drawn by pairs:
   equation does not balance."; and "the source’s answer misprints one
   letter of an element symbol." ("of the name", for a name). A cause none
   of them names is a sentence of its own after the cause-free one.
-  "For this exercise" opens only the fixed sentences this
-  section gives word for word — a key worked with this book's constant, a
+  "For this exercise" opens only the fixed sentences given word for word here
+  and in "Numeric keys" — there, a key worked with this book's constant or
+  with this page's table value; here, a
   key widened, and a key written to its data's figures, which is always
   "*Source note:* the answer graded for this exercise is written to the
   number of significant figures its data give, which is not the number
@@ -1320,8 +1347,9 @@ digits, never states the shape of the result. The line is drawn by pairs:
   that follow the rule is a defect, a module that rounds the same way
   throughout is a convention.
 - **A key with FEWER figures than the data give** (4.3: 6.8 × 10² g beside
-  the same part's 8.00 mol) is keyed at the data's count with the source's
-  value, an erratum, and the "figures its data give" Source note above.
+  the same part's 8.00 mol) is keyed with the computed value at the data's
+  count (6.80 × 10² g), with an erratum and the "figures its data give" Source
+  note above.
 - **Every disclosed key deviation of this book carries a "the answer
   graded …" Source note** — a misprinted letter in a formula included
   (2.7's "AIF₃") (test: `verify-source-keys.test.mjs`
@@ -1407,23 +1435,24 @@ digits, never states the shape of the result. The line is drawn by pairs:
   balloon: parts (d)–(f) restate the cool air's density and the hot air's
   temperature, and do not state the balloon's pressure, which part (a)
   asks).
-- **A stem's link never leads to a page that prints the item's key**: 9.5's
-  "the hot-air balloon shown at the opening of this chapter" is left
-  unlinked, because the landing's caption answers part (b); the footer says
-  the reference is left unlinked and why, without the caption's words. An
-  appendix's own Source note or footer that prints the key counts, and the
-  appendix reference is then left unlinked with a footer clause (16.4's
-  printed 35(b)). Where the linking page itself prints the key and
-  discloses it, and page-skeleton rule 9 requires the link, the link
-  stands and the footer names the linked section as printing the key
-  (18.2's lithium chloride anode item and Section 17.7) (lint `stem-link-prints-key`: a number with its
-  unit, a name, a formula, or an equation key against the linked page or
-  the section an anchor names; an appendix table's cell is the item's
-  design; cleared by that footer clause). A body link to a table appendix
-  whose row prints a fill-in's key, where the item's own stem does not
-  link that appendix, stands and is disclosed in a footer clause naming the
-  appendix, the row, and the item, no value (21.3's Appendix M radium-226
-  row; lint `body-link-appendix-row-key`).
+- **A stem's link never leads to a page that prints the item's key**:
+  - 9.5's "the hot-air balloon shown at the opening of this chapter" is left
+    unlinked, because the landing's caption answers part (b); the footer says
+    the reference is left unlinked and why, without the caption's words.
+  - An appendix's own Source note or footer that prints the key counts, and
+    the appendix reference is then left unlinked with a footer clause (16.4's
+    printed 35(b)).
+  - Where the item's own page itself prints the key and discloses it, the link
+    "The section page, in order", 9, requires stands and the footer names the linked
+    section as printing the key (18.2's lithium chloride anode item and
+    Section 17.7) (lint `stem-link-prints-key`: a number with its unit, a
+    name, a formula, or an equation key against the linked page or the section
+    an anchor names; an appendix table's cell is the item's design; cleared by
+    that footer clause).
+  - A body link to a table appendix whose row prints a fill-in's key, where
+    the item's own stem does not link that appendix, stands and is disclosed
+    in a footer clause naming the appendix, the row, and the item, no value
+    (21.3's Appendix M radium-226 row; lint `body-link-appendix-row-key`).
 - **On a page that teaches a rule, every "reason" a worked example gives,
   and every intermediate value it prints, is a claim to test against that
   rule.** 1.5 states the round-half-to-even rule and then gives "the
@@ -1435,8 +1464,9 @@ digits, never states the shape of the result. The line is drawn by pairs:
   notation slip corrected in the display**, with one Source note and a
   footer clause.
 - **A body fact corrected against an outside source** is printed corrected,
-  with an italic `*Source note:*` paragraph directly after the corrected
-  paragraph that says what the source prints and cites the authority — or
+  with a `*Source note:*` paragraph, the label alone in italics, that says
+  what the source prints and cites the authority, directly after the
+  corrected paragraph — or
   directly after the figure or table, when the paragraph introduces one
   (lint; and lint `source-note-before-introduced-figure`: a paragraph that
   says "shown in the figure below" or "shown below", the note, then the
@@ -1475,13 +1505,14 @@ digits, never states the shape of the result. The line is drawn by pairs:
 
 - It states the census: "N exercises the source keys … carried as M items
   (breakdown)", and how many unkeyed exercises are omitted.
-- **It never prints or contains an item's key** (lint), a corrected one
-  included. A corrected value is named, not given ("the source's key for
-  the smallest circumference is corrected"; "the value the source's answer
-  prints for copper(II) oxide"). An added item is named by where its
-  sentence is ("a cloze on the Summary sentence that defines weight"),
-  never "(blank: gravity)" and never a quoted sentence that contains the
-  answer.
+- **It never prints or contains an item's key** (lint; a `textin`'s word key
+  and every member of its `accept` too, `tools/lint/footer-text-key.mjs`: the
+  clause names its item by place or subject), a corrected one included. A
+  corrected value is named, not given ("the source's key for the smallest
+  circumference is corrected"; "the value the source's answer prints for
+  copper(II) oxide"). An added item is named by where its sentence is ("a
+  cloze on the Summary sentence that defines weight"), never "(blank:
+  gravity)" and never a quoted sentence that contains the answer.
 - **One phrase per kind of item** (lint): "multiple-choice items",
   "fill-ins", "text-recall items", "formula text-recall items",
   "sort-into-bins items", "self-checks" — never "multiple choices",
@@ -1524,7 +1555,9 @@ digits, never states the shape of the result. The line is drawn by pairs:
 - **Not a departure, and no clause**: identical source keys; which
   objective a keyed exercise is placed under (the page's structure).
 - **A body table, figure, or worked example that prints the key of an
-  item the page cannot move, above it or below** (lint: a rate law)
+  item the page cannot move, above it or below** (lints: a rate law;
+  `list-members-key-in-body`, the yes members of a list in one body sentence;
+  any other is read)
   is disclosed in ONE clause that names the items and prints no value: "the
   table of configurations and bond orders above the Practice block prints
   the keys of the bond-order fill-ins of the printed-41 exercise, which
@@ -1542,45 +1575,48 @@ formula inside math is `\ce{…}`.**
 **In prose** — body text, table cells, captions, alt text, exercise stems,
 options, hints — formulas and ions are written with Unicode sub- and
 superscripts: `H₂O`, `SO₄²⁻`, `Fe³⁺`, `CuSO₄·5H₂O`, `¹⁴C`, `1s²2s²2p⁶`
-(lint: the ASCII spelling, `H2O`, `Fe3+`, with the whole periodic table). A
-quantity is prose too: `15.00 g`, `75.0 mL`, `128.9 g/mol` — never
-`$15.00\ \text{g}$`, which an exercise string speaks as "15.00g". A minus
-sign, and the sign of a negative charge, is U+2212 (−) wherever it stands —
-prose, stems, model answers, table cells — whatever dash the source typed.
-An expression with
-a symbol on each side is all math, never half: `$Q_c = K_c$`; `$\ln k$`, not "ln $k$" (lint).
-**A symbol given a number in running text is the symbol in math and
-the relation, number, and unit in prose** — `$q$ = −2.9 kJ`, `$K_c$ = 17`,
-`$n$ = 3`, `$\Delta H$ < 0`, `$K_P$ = $4.50 \times 10^{-5}$` — in a body
-sentence, a solution, a model answer, and an exercise stem alike (lint).
-A concentration `[X]`, pH, pOH, and pK are such symbols — `$\text{pH}$ = 7`,
-`$[\ce{OH-}]$ = 0.0125 *M*`, a relation between them all math
-(`$\text{pH} + \text{pOH} = 14.00$`) — and “pH 7.3” in a sentence is prose.
-Stems and model answers may keep the source's `[OH⁻] = 0.0125 *M*` (no
-lint).
-Arithmetic stays in math — a fraction, a conversion factor, a chain of
-equalities, a relation between two quantities
-(`$1\ \text{ppm} = 10^{3}\ \text{ppb}$`) — and so do display math and an
-`answerDisplay`.
-**A quotient unit in prose, stems, and closing sentences is written with a
-slash** (m/s, J/mol, kJ/mol); a reaction rate's unit is mol/L/s (mol/L/h,
-mol/L/min), in a table heading and a self-check's model answer as well,
-where the source prints mol L⁻¹ s⁻¹; only a bare reciprocal keeps its
-exponent, as its own math span (`$\text{s}^{-1}$`, `$\text{m}^{-1}$`). Body
-display math keeps the source's form, and each change from the source's
-form is a footer clause. The gas constant in prose, hints, stems, and Key
-terms is `$R$` = 0.08206 L atm/(mol K), 8.314 kPa L/(mol K), and 8.314 J/(mol K),
-and an entropy or molar heat capacity is in J/(mol K) in the prose, stems,
-hints, and table headings of section pages and Knowledge Checks (lint);
-the appendices keep the source's exponent form, and display math keeps the
-source's mol⁻¹ K⁻¹. **A subshell label with a variable shell
-number is one upright Unicode token**, n included: "ns", "(n − 1)d",
-"ns²np³" (lint). **"Wave–particle" takes an en dash**, and a source hyphen
-that stands for a dash ("wave-they", "range-wavelengths") is set as the
-dash the house uses elsewhere on the page, with a footer clause (lint: a
-hyphen before a clause-opening word — they, it, these, which, but — and one
-between a range's numbers with a unit, "3 kHz-300 GHz"; a dash-hyphen
-before any other word, "range-wavelengths", is the reader's to catch).
+(lint: the ASCII spelling, `H2O`, `Fe3+`, with the whole periodic table).
+
+- A quantity is prose too: `15.00 g`, `75.0 mL`, `128.9 g/mol` — never
+  `$15.00\ \text{g}$`, which an exercise string speaks as "15.00g".
+- A minus sign, and the sign of a negative charge, is U+2212 (−) wherever it
+  stands — prose, stems, model answers, table cells — whatever dash the source
+  typed.
+- An expression with a symbol on each side is all math, never half:
+  `$Q_c = K_c$`; `$\ln k$`, not "ln $k$" (lint).
+- **A symbol given a number in running text is the symbol in math and the
+  relation, number, and unit in prose** — `$q$ = −2.9 kJ`, `$K_c$ = 17`,
+  `$n$ = 3`, `$\Delta H$ < 0`, `$K_P$ = $4.50 \times 10^{-5}$` — in a body
+  sentence, a solution, a model answer, and an exercise stem alike (lint). A
+  concentration `[X]`, pH, pOH, and pK are such symbols — `$\text{pH}$ = 7`,
+  `$[\ce{OH-}]$ = 0.0125 *M*`, a relation between them all math
+  (`$\text{pH} + \text{pOH} = 14.00$`) — and “pH 7.3” in a sentence is prose.
+  Stems and model answers may keep the source's `[OH⁻] = 0.0125 *M*` (no
+  lint): a concentration's form alone, not pH, pOH, or pK.
+- Arithmetic stays in math — a fraction, a conversion factor, a chain of
+  equalities, a relation between two quantities
+  (`$1\ \text{ppm} = 10^{3}\ \text{ppb}$`) — and so do display math and an
+  `answerDisplay`.
+- **A quotient unit in prose, stems, and closing sentences is written with a
+  slash** (m/s, J/mol, kJ/mol); a reaction rate's unit is mol/L/s (mol/L/h,
+  mol/L/min), in a table heading and a self-check's model answer as well,
+  where the source prints mol L⁻¹ s⁻¹; only a bare reciprocal keeps its
+  exponent, as its own math span (`$\text{s}^{-1}$`, `$\text{m}^{-1}$`). Body
+  display math keeps the source's form, and each change from the source's form
+  is a footer clause.
+- The gas constant in prose, hints, stems, and Key terms is `$R$` = 0.08206 L
+  atm/(mol K), 8.314 kPa L/(mol K), and 8.314 J/(mol K), and an entropy or
+  molar heat capacity is in J/(mol K) in the prose, stems, hints, and table
+  headings of section pages and Knowledge Checks (lint); the appendices keep
+  the source's exponent form, and display math keeps the source's mol⁻¹ K⁻¹.
+- **A subshell label with a variable shell number is one upright Unicode
+  token**, n included: "ns", "(n − 1)d", "ns²np³" (lint).
+- **"Wave–particle" takes an en dash**, and a source hyphen that stands for a
+  dash ("wave-they", "range-wavelengths") is set as the dash the house uses
+  elsewhere on the page, with a footer clause (lint: a hyphen before a
+  clause-opening word — they, it, these, which, but — and one between a
+  range's numbers with a unit, "3 kHz-300 GHz"; a dash-hyphen before any other
+  word, "range-wavelengths", is the reader's to catch).
 
 **In math** — every source `<equation>` that is mathematics, and any
 inline span that is — a formula is `\ce{…}`. (A source `<equation>` that
@@ -1682,7 +1718,9 @@ one line each, "name, formula", in Unicode.) KaTeX's mhchem is built in:
   every number of four or more digits is grouped (`$8{,}119$`, an
   `answerDisplay` of `$5{,}371\ \text{°F}$`, `1{,}000\ \text{mL}`), whatever
   the source prints; only a year stays bare. The lint passes 1000–2099
-  except before a unit, so a number in that band that is not a year is
+  except before a unit, in an `answerDisplay` that is no year, and where the
+  same item or paragraph prints the number grouped, so any other number in
+  that band that is not a year is
   grouped by hand. A number with a decimal part is grouped too, `6{,}894.8`
   (lint, on Physics and Chemistry). The grader reads a
   typed `5,371` as 5371.
@@ -1709,9 +1747,6 @@ one line each, "name, formula", in Unicode.) KaTeX's mhchem is built in:
   `$$4.7\ \cancel{\text{g K}} \times \frac{1\ \text{mol K}}{39.098\ \cancel{\text{g K}}} = 0.12\ \text{mol K}$$`.
   The footer of a page that uses it says "unit cancellation set with a
   diagonal strike".
-- **The Node gates render with the same extension**: a gate typesets math
-  through `tools/lib/katex.mjs`, never by importing `katex` directly
-  (`tools/lib/katex.test.mjs`).
 - **Accessible names.** `assets/js/lib/shared/speakable-label.mjs` spells
   each `\ce{…}` in the prose Unicode for MathLive, so a compound sounds the
   same in a sentence and in a label.
@@ -1756,7 +1791,8 @@ sound coincidence, recorded in `SOUND_COINCIDENCES` (17.4 exercise 27 (a)).
 
 ### `named-notation`
 
-`fillin` adding `scientific-notation`.
+The `number` row, with `scientific-notation` after its two tokens
+(`answerForm="sig-figs:3 last-digit:0 scientific-notation"`).
 
 ### `closed-set`
 
@@ -2246,7 +2282,8 @@ One formula `textin` keyed with the first, the others in `accept`
 ### `formula-and-quantity`
 
 The element: a `multiplechoice` over the stem's list where the stem prints
-one (a `multiplechoice` takes no closing sentence), otherwise a formula
+one (a `multiplechoice` takes no added "Enter …" sentence), otherwise a
+formula
 `textin` (`O`, "Enter the element’s symbol."); then a plain `textin` for the
 quantity's NAME as the module spells it out beside the symbol ("first
 ionization energy (IE₁)"), the symbol in `accept` (`accept="IE1"`): "Enter
@@ -2432,13 +2469,20 @@ where +2 or −1 is a key of a whole-number fill-in there, the pair changes
 and nothing else does (18.11, whose ICl₃ item keys −1, closes "as +2 or
 −2."; lint; "oxidation number" is the same closing)
 
+- **The example pair of a signed closing is the author's to choose** — one
+  positive number and one negative, "as +3 or −3." — **and neither is a key
+  of a whole-number fill-in on the page** (lint, every signed closing: the
+  formal-charge default "+2 or −2" beside an oxidation state keyed −2 prints
+  that key).
+
 ### `formal-charge`
 
 The `oxidation-state` row: one `fillin` `whole-number` per element, keyed as a
 signed number, `answerDisplay` signed, the stem closing
 word for word "Enter the formal charge of Cl as a signed number, the sign
 first, as +2 or −2." — the element's SYMBOL, one the stem prints in a
-formula or names ("the carbon monoxide molecule"; lint)
+formula or names ("the carbon monoxide molecule"; lint), and the example pair
+chosen as the `oxidation-state` row says
 
 - A figure the answer adds after the numbers is required by no gate; a
   `selfcheck` that shows it carries the numbers whole, after the fill-ins.
@@ -2449,12 +2493,6 @@ The `oxidation-state` and `formal-charge` rows, one `fillin` per whole
 number asked, each closing with its own row's sentence: the gate holds each
 item to its own list, so O's −1 under its oxidation state is refused, and so
 is a symbol its list gives no whole number for (S −1⅓)
-
-- **The example pair of a signed closing is the author's to choose** — one
-  positive number and one negative, "as +3 or −3." — **and neither is a key
-  of a whole-number fill-in on the page** (lint, every signed closing: the
-  formal-charge default "+2 or −2" beside an oxidation state keyed −2 prints
-  that key).
 
 ### `several-equations`
 
@@ -2611,7 +2649,7 @@ the table, then one `selfcheck` whose stem is the lead-in and the reaction.
 A `fillin` with `answerForm="reading:<division>"` ("Graph readings"), the
 figure named in the stem, the stem closing "Enter the volume you read from
 the graph, in milliliters.", and the source's answer as the `answerDisplay`
-(`$\text{about }17\text{–}18\ \text{mL}$`)
+(`$\text{about }18\ \text{mL}$`; for a corrected key, "Graph readings")
 
 - Where one part of the same question is calculated (9.2's syringe: "(c)
   17.7 mL"), that part is a measured `fillin` placed FIRST, so the readings'
@@ -2680,7 +2718,10 @@ geometry about the P atoms."
 - An angle or a count of lone pairs printed after the name is no part of the
   key (`bent`), and the grader takes either typed after the name — "bent
   (109°)", "bent, with two lone pairs", "bent with 2 lone pairs" — while a
-  different name stays wrong.
+  different name stays wrong. The noun the stem's closing asks for may be
+  typed after the name ("tetrahedral geometry", "linear molecular structure"),
+  and the noun of the other geometry may not; two of the item's own names
+  typed as a pair ("bent/angular") are right.
 - **Where a drawing `selfcheck` closes each part of an exercise whose parts
   key the same words** (8.2's printed 15: "Each S has a bent (109°)
   geometry, sp³", then "Bent (120°), sp²"), the fields of every part come
@@ -2693,17 +2734,20 @@ the shape's other form**: a key that is the adjective takes the solid's noun
 and a key that is the noun takes the adjective — `tetrahedron` beside
 `tetrahedral`, `octahedron` beside `octahedral`, `trigonal pyramid`,
 `trigonal bipyramid`, `square pyramid` beside theirs, `t-shape` (written
-lower-case) beside `T-shaped` — and `seesaw` takes its open form, `see saw`. The noun the stem's closing asks for may be
-typed after the name ("tetrahedral geometry", "linear molecular
-structure"), and the noun of the other geometry may not; two of the item's
-own names typed as a pair ("bent/angular") are right. So a name with a word
-after it is never a member (lint `geometry-accept-set`, the one rule for
-both: the pair is required on every page and every check, on any plain
-`textin` keyed with a paired name). So are `sawhorse` and its open form beside `seesaw`, and `angular` and
-`v-shaped` beside `bent`, which Sections 7.6 and 8.2 print and Section 20.4's module does not;
-where the source's answer prints the noun, the noun is the key. The grader
-already folds the hyphen (`see-saw`), capitals, and an angle typed after the
-name ("bent (109°)"), and those are never members.
+lower-case) beside `T-shaped` — and `seesaw` takes its open form, `see saw`
+(lint `geometry-accept-set`: the pair is required on every page and every
+check, on any plain `textin` keyed with a paired name).
+
+- **Members too, though not required**: `sawhorse` and its open form
+  `saw horse`, and `seesaw shaped`, beside `seesaw`; `angular` and `v-shaped`
+  beside `bent`, which Sections 7.6 and 8.2 print and Section 20.4's module
+  does not; the module's figure label that joins two of the names (`bent or
+  angular`, `sawhorse or seesaw`); and a second name the answer's own image
+  prints beside the key (20.4: `nonlinear`).
+- **Never members**: a name with "geometry" or "structure" after it, and a
+  plural (the same lint); the hyphen (`see-saw`), capitals, and an angle typed
+  after the name ("bent (109°)"), which the grader already folds.
+- Where the source's answer prints the noun, the noun is the key.
 
 ### `two-geometries`
 
@@ -2740,7 +2784,7 @@ charge, hydrate, coefficients — where a plain `textin` reads words:
 */>}}
 
 {{</* textin
-  question="Balance the following equation: Na(s) + H₂O(l) ⟶ NaOH(aq) + H₂(g)."
+  question="Balance the following equation: Na(*s*) + H₂O(*l*) ⟶ NaOH(*aq*) + H₂(*g*)."
   answer="2Na(s) + 2H₂O(l) ⟶ 2NaOH(aq) + H₂(g)"
   answerForm="equation"
   hint="Balance the element that appears in the fewest substances first."
@@ -2748,26 +2792,29 @@ charge, hydrate, coefficients — where a plain `textin` reads words:
 ```
 
 **The field carries its own typing guide, so no stem spends a sentence on
-it** ("Type subscripts as plain numbers and a charge after ^: Ca3(PO4)2,
-TeO3^2-."; a formula key that holds a complex's square brackets gets
-"Type subscripts as plain numbers, a complex in square brackets, and its
-charge after ^: Na3[CrF6], [Ni(H2O)6]^2+." (Section 19.2), and one printed
-with a ligand's abbreviation "Type subscripts as plain numbers, a complex
-in square brackets with a ligand’s abbreviation as printed, and its charge
-after ^: [Ni(en)3]^2+."; a key that is a nuclide or a particle gets the
-line its stem's closing agrees with (test) — "Type the mass number after
-^ and the atomic number after _, before the symbol: ^14_6C." where it
-prints both numbers, "Type the mass number before the symbol: 14C." where
-it prints the mass number alone, and with a charge "…, and the charge
-after ^ following the symbol: ^24_12Mg^2+." / "Type the mass number
-before the symbol and the charge after ^ following the symbol:
-24Mg^2+." — shown only where the stem does not already say it: under the
-closing of the `nuclide` row the field has no guide, or "Type the charge
-after ^ following the symbol: 24Mg^2+." where the key carries a charge; an equation
-field's adds the arrow, an example with charges and states, and "The
-state symbols (s), (l), (g), and (aq) are optional."),
-and it shows what it has read in the book's print as the learner types
-("Read as: SO₄²⁻"). The guide's examples are no item's key (test).
+it** but the four closings after this list, and it shows what it has read in
+the book's print as the learner types ("Read as: SO₄²⁻"). The guide's examples
+are no item's key (test). What the guide says, by what is keyed:
+
+- a formula: "Type subscripts as plain numbers and a charge after ^:
+  Ca3(PO4)2, TeO3^2-.";
+- a formula that holds a complex's square brackets: "Type subscripts as plain
+  numbers, a complex in square brackets, and its charge after ^: Na3[CrF6],
+  [Ni(H2O)6]^2+." (Section 19.2), and one printed with a ligand's abbreviation
+  "Type subscripts as plain numbers, a complex in square brackets with a
+  ligand’s abbreviation as printed, and its charge after ^: [Ni(en)3]^2+.";
+- a nuclide or a particle: the line its stem's closing agrees with (test) —
+  "Type the mass number after ^ and the atomic number after _, before the
+  symbol: ^14_6C." where it prints both numbers, "Type the mass number before
+  the symbol: 14C." where it prints the mass number alone, and with a charge
+  "…, and the charge after ^ following the symbol: ^24_12Mg^2+." / "Type the
+  mass number before the symbol and the charge after ^ following the symbol:
+  24Mg^2+." — shown only where the stem does not already say it: under the
+  closing of the `nuclide` row the field has no guide, or "Type the charge
+  after ^ following the symbol: 24Mg^2+." where the key carries a charge;
+- an equation: the arrow, an example with charges and states, and "The state
+  symbols (s), (l), (g), and (aq) are optional."
+
 **Two shapes take a typing sentence the guide does not replace**: a
 nuclide or particle, whose closing the `nuclide` row gives and the
 nuclide line of the guide repeats; and a hydrate — an item keyed
@@ -2801,7 +2848,7 @@ half-reaction item closes "Type an electron as e-."** (lint).
 | `2Na + 2H2O <=> 2NaOH + H2`, or `⇌` typed | the equation above | form | "Those are the right substances and coefficients — now write the equation with a single arrow (->), as the answer does." The arrow is part of the equation: a `⇌` key answered with `->` or `=` is told "…now write the equation with the equilibrium arrow (<=>): this reaction does not go to completion." |
 | `P4 + 5O2 -> 2P2O5` | `P₄(s) + 5O₂(g) ⟶ P₄O₁₀(s)` | form | "That balances, but one formula is an empirical formula — the simplest ratio of its atoms. Write that substance’s molecular formula, a whole-number multiple of it." Only for a response that balances and has the key's species, side for side, with one or more divided through by a whole number; it names no substance |
 | `4P + 5O2 -> P4O10` | the same key | form | "That balances, but one element is written as separate atoms. Write it as the molecule it exists as." |
-| `Cu -> Cu2+ + 2e` | `Cu(s) ⟶ Cu²⁺(aq) + 2e⁻` | incorrect | "An electron carries its charge: type it as e-, as in 2e-." (it was told the line was no equation, and sent to the arrow) |
+| `Cu -> Cu2+ + 2e` | `Cu(s) ⟶ Cu²⁺(aq) + 2e⁻` | incorrect | "An electron carries its charge: type it as e-, as in 2e-." |
 | `Cu -> Cu2+` | the same half-reaction | incorrect | "Those are the right substances, but a half-reaction also shows the electrons transferred: add e- to the side that balances the charge." |
 | `8H+ + MnO4- + 5e- -> Mn2+ + 4H2O` | the half-reaction | correct | |
 | `6H2O -> O2 + 4H3O+ + 4e-`, `2H2O -> O2 + 4H+ + 4e-` | `2H₂O(l) ⟶ O₂(g) + 4H⁺(aq) + 4e⁻` | correct | H₃O⁺ is read as H⁺ + H₂O and water on both sides cancels, either way round |
@@ -2817,7 +2864,7 @@ half-reaction item closes "Type an electron as e-."** (lint).
 | `[Zn(OH)4^2-]` | `[Zn(OH)₄]²⁻` | form | "That is the right complex — now write its charge after the closing square bracket, outside it." A charge inside that is not the key's (`[Zn(OH)4^3-]`): incorrect, "A complex’s charge goes after its closing square bracket, outside it." |
 | `[Co(H2O)6]^2+` | `[Co(H₂O)₆]Cl₂` | form | "That is the complex ion alone. The answer is the whole compound: add the ions outside the square brackets that balance its charge." Only with the charge the counter-ions give it; another complex or charge is incorrect |
 | `[Co(en)3]^3+`, `[Pt(en)2Cl2]Cl2` | `[Co(en)₃]³⁺`, `[Pt(en)₂Cl₂]Cl₂` | correct | A ligand's abbreviation — en, ox, EDTA (either case) — is read inside a complex's square brackets as one unit with its ligand's atoms, and matched as printed |
-| `[Co(C2H8N2)3]^3+` | `[Co(en)₃]³⁺` | form | "That has the right atoms — now write the ligand by its abbreviation, as the question prints it." The capitals wrong (`[Co(En)3]^3+`): "Those are the right letters — now fix the capitals: an element’s symbol is one capital letter, or a capital and a small letter, and a ligand’s abbreviation is typed as the question prints it." The brackets left out (`Co(en)3^3+`): the bracket sentence of the row above |
+| `[Co(C2H8N2)3]^3+` | `[Co(en)₃]³⁺` | form | "That has the right atoms — now write the ligand by its abbreviation, as the question prints it." The capitals wrong (`[Co(En)3]^3+`): "Those are the right letters — now fix the capitals: an element’s symbol is one capital letter, or a capital and a small letter, and a ligand’s abbreviation is typed as the question prints it." The brackets left out (`Co(en)3^3+`): the bracket sentence given for `KAg(CN)2` |
 | `[Cr(NH3)6][Co(CN)6]`, `[Co(NH3)5Cl]Br` | `[Co(NH₃)₆][Cr(CN)₆]`, `[Co(NH₃)₅Br]Cl` | incorrect | A coordination or ionization isomer is another compound. Ligands reordered inside a bracket (`[PtCl2(NH3)2]` for `[Pt(NH₃)₂Cl₂]`), or the ions in another order, keep the "usual order and grouping" sentence |
 | `4C + 5H2 + 1/2O2 -> C2H5OC2H5`, `4C + 5H2 + 0.5O2 -> C2H5OC2H5`, `2Na + C + 3/2O2 -> Na2CO3`, `2Na + C + 1.5O2 -> Na2CO3` | `4C(s, graphite) + 5H₂(g) + ½O₂(g) ⟶ C₂H₅OC₂H₅(l)`, `2Na(s) + C(s, graphite) + 3⁄2O₂(g) ⟶ Na₂CO₃(s)` | correct | A fraction is read typed as 1/2, ½, 0.5, 3/2, 1.5, or 1½, and "Read as:" prints it as the key does |
 | `8C + 10H2 + O2 -> 2C2H5OC2H5`, `4Na + 2C + 3O2 -> 2Na2CO3` | the same keys | form | "That balances, but the question asks for the equation written for one mole, so a coefficient may be a fraction. Type a fraction as 1/2." A key with a fractional coefficient is graded at its own scale; the message names no substance and never says "smallest whole-number coefficients" |
@@ -2867,6 +2914,11 @@ Rules for the key and the stem:
   (4.2's calcium with water keys Ca(OH)₂(aq), the source's, and accepts
   (s)). Each member is checked against the chemistry before it is listed,
   and a Source note says only that the answer also takes another state.
+  **One exception**: where a sentence of the page's body calls the substance a
+  solid, a liquid, or a gas and the source writes another of the three, no
+  key, `accept` member, display, or rubric clause carries that species' state
+  symbol; a model answer drops it or names the flaw in a sentence (lint
+  `contradicted-state-symbol`).
   A key that carries no state for one species (18.6's Ca(OH)₂ with CO₂)
   still stands: it grades every state typed there correct. A stem that
   prints the states itself keeps them (4.1's HI(*s*)), with a Source note.
@@ -2908,10 +2960,9 @@ Rules for the key and the stem:
   stem so that none does.
   - **A closing that fixes an equation's form fixes the form of both
     sides**, the reactants and each product, dissolved or not: 19.1's
-    FeCl₃ + NaOH item graded `3NaCl(aq)` incorrect with no message until
-    its closing said "each dissolved product as its separate ions", and
-    its Mn₂O₃ + HCl item keyed MnCl₃(s) under a closing that asked for a
-    complete ionic equation until the closing named the salt "written
+    FeCl₃ + NaOH item, where `3NaCl(aq)` is incorrect with no message, closes
+    "each dissolved product as its separate ions", and its Mn₂O₃ + HCl item,
+    keyed MnCl₃(s) in a complete ionic equation, names the salt "written
     whole, as a solid".
   - **Where two independent reactions can be summed in any ratio, the
     closing fixes the ratio by an amount of a reactant**, never by naming
@@ -2948,7 +2999,8 @@ Rules for the key and the stem:
   alone is read by the formula form (the `nuclide` row). A condensed structural formula has its own
   form ("Condensed structural formulas"), and a species written so inside
   an equation is read there. An electron configuration and an ordering have their
-  own forms (next section), and so does a cell schematic ("Cell
+  own forms ("Electron configurations and orderings"), and so does a cell
+  schematic ("Cell
   schematics"). **A schematic in the body is math**,
   `$\ce{Mg(s) \mid\ Mg^2+(aq) \parallel\ Ni^2+(aq) \mid\ Ni(s)}$`, a
   `1\ \mathit{M}\ ` before a solute; outside math — a `textin` stem, a
@@ -3026,24 +3078,28 @@ triple bond as #: CH3CH(CH3)CH=CH2."), and shows what it has read in print
   neutral, holds carbon, names an element twice or draws a bond, and reads
   as exactly one structure — CH₃CH₂OH, CH₃COOH, CH₂=CH₂, CH₃NH₂ — and
   every other species as before: H₂O, CO₂, CaCO₃, a charged species
-  (CH₃NH₃⁺), a salt ((CH₃CH₂COO)₂Ca, whose ionic bond the reader does not
-  draw: a carboxylic acid's salt written whole is read as its metal, its
-  two counts, and its acid's structure, so a learner's Ca(CH₃CH₂COO)₂ or
-  (CH₃CH₂CO₂)₂Ca is correct, and one written with a carbon count,
-  Ca(C₂H₅COO)₂, is held open with the "same atoms" sentence), and a formula written with a carbon count
-  (C₂H₅OC₂H₅, 5.3). The balance check, coefficients, arrows, and states
-  are as before. An equation key with a bond drawn, or one with no bond
-  whose species reads as a structure and that carries no charge and no
-  state symbol (CH₃CH₂CH₂CH₂CH₃ + 8O₂ ⟶ 5CO₂ + 6H₂O; 14.1's
-  CH₃CO₂H(aq) ⟶ H⁺(aq) + CH₃CO₂⁻(aq) keeps the line that shows a charge,
-  and 18.9's ZnCO₃(s) + 2CH₃COOH(aq) ⟶ … the one with states), gets the guide "Type
-  subscripts as plain numbers, a double bond as = and a triple bond as #,
-  and the arrow as ->: CH3CH=CH2 + Br2 -> CH3CHBrCH2Br. The state symbols
-  (s), (l), (g), and (aq) are optional." Such a key that also carries a
-  charge (20.4's CH₃NH₂ + H₃O⁺ ⟶ CH₃NH₃⁺ + H₂O) gets the one guide that says both, "Type subscripts as plain
-  numbers, a double bond as = and a triple bond as #, a charge after ^, and
-  the arrow as ->: CH3CH2NH2 + H3O^+ -> CH3CH2NH3^+ + H2O. The state
-  symbols (s), (l), (g), and (aq) are optional."
+  (CH₃NH₃⁺), a salt (the next bullet), and a formula written with a carbon
+  count (C₂H₅OC₂H₅, 5.3). The balance check, coefficients, arrows, and
+  states are as before.
+- **A carboxylic acid's salt written whole in an equation**
+  ((CH₃CH₂COO)₂Ca, whose ionic bond the reader does not draw) is read as its
+  metal, its two counts, and its acid's structure, so a learner's
+  Ca(CH₃CH₂COO)₂ or (CH₃CH₂CO₂)₂Ca is correct, and one written with a carbon
+  count, Ca(C₂H₅COO)₂, is held open with the "same atoms" sentence.
+- **The equation field chooses its own guide by the key**:
+  - An equation key with a bond drawn, or one with no bond whose species
+    reads as a structure and that carries no charge and no state symbol
+    (CH₃CH₂CH₂CH₂CH₃ + 8O₂ ⟶ 5CO₂ + 6H₂O), gets the guide "Type
+    subscripts as plain numbers, a double bond as = and a triple bond as #,
+    and the arrow as ->: CH3CH=CH2 + Br2 -> CH3CHBrCH2Br. The state symbols
+    (s), (l), (g), and (aq) are optional."
+  - Such a key that also carries a charge (20.4's CH₃NH₂ + H₃O⁺ ⟶ CH₃NH₃⁺ +
+    H₂O) gets the one guide that says both, "Type subscripts as plain
+    numbers, a double bond as = and a triple bond as #, a charge after ^,
+    and the arrow as ->: CH3CH2NH2 + H3O^+ -> CH3CH2NH3^+ + H2O. The state
+    symbols (s), (l), (g), and (aq) are optional."
+  - 14.1's CH₃CO₂H(aq) ⟶ H⁺(aq) + CH₃CO₂⁻(aq) keeps the line that shows a
+    charge, and 18.9's ZnCO₃(s) + 2CH₃COOH(aq) ⟶ … the one with states.
 - **The key is written in the book's print**, as the source prints it,
   bonds included where it draws them; it must read as exactly one
   structure that closes every atom's bonds (lint: "does not read",
@@ -3209,23 +3265,25 @@ Rules for the key and the stem:
   as the source prints them, each in the book's Unicode, `Si⁴⁺ < Al³⁺ <
   Ca²⁺ < K⁺` (lint). A configuration key over a subshell's capacity or with
   a subshell that does not exist is a lint error — a suspected source
-  defect. Each takes an `accept` list in one shape only (lint), so that a
-  response the source allows is not told "write out every subshell": a
-  configuration, the key's own configuration written with a noble-gas
-  core, in print — the core alone where it is the whole key and the stem
-  does not ask for the full configuration and the exercise keys its other
-  ions with a core (`accept="[He]"` beside `1s²`, 7.1's Be²⁺ and Li⁺); the
-  core and the rest where the source's own answer says the core form is
-  acceptable (`accept="[Xe]4f⁵"` beside Sm³⁺'s full configuration); an
-  ordering, another full ordering of exactly the key's members written in
-  print with ` < `, only where the page's own data tie two members
-  (`accept="P < H < S < O < F"` beside `H < P < S < O < F`, 7.2: H and P,
-  both 2.1 in the electronegativity figure). A response is right when the
-  key or a member grades it right, and otherwise gets the key's own
-  message; `verify:source-keys` still holds `answer` to the source's print.
-  Anything else is already free and takes no member: the order of the
-  subshells, a core beside its expansion, the direction, and each member's
-  writing.
+  defect.
+- **Each takes an `accept` list in one shape only** (lint), so that a
+  response the source allows is not told "write out every subshell":
+  - a configuration, the key's own configuration written with a noble-gas
+    core, in print: the core alone where it is the whole key and the stem
+    does not ask for the full configuration and the exercise keys its other
+    ions with a core (`accept="[He]"` beside `1s²`, 7.1's Be²⁺ and Li⁺);
+  - a configuration, the core and the rest, where the source's own answer
+    says the core form is acceptable (`accept="[Xe]4f⁵"` beside Sm³⁺'s full
+    configuration);
+  - an ordering, another full ordering of exactly the key's members written
+    in print with ` < `, only where the page's own data tie two members
+    (`accept="P < H < S < O < F"` beside `H < P < S < O < F`, 7.2: H and P,
+    both 2.1 in the electronegativity figure).
+- **A response is right when the key or a member grades it right**, and
+  otherwise gets the key's own message; `verify:source-keys` still holds
+  `answer` to the source's print. Anything else is already free and takes no
+  member: the order of the subshells, a core beside its expansion, the
+  direction, and each member's writing.
 - **The key is what the source prints** (`verify:source-keys`): a
   configuration in any order of subshells, but a core the source does not
   print is a different key (refused), as a wrong subshell or count is; an
@@ -3308,13 +3366,14 @@ Rules for the key and the stem:
   charge, and bar.
 - **The stem is prose**: the cell's reaction in Unicode with italic state
   symbols, `Mg(*s*) + Ni²⁺(*aq*) ⟶ Mg²⁺(*aq*) + Ni(*s*)`.
-- **The stem names what the key cannot be read from**: an inert electrode
-  the reaction does not print ("using platinum as an inert electrode as
-  needed"; lint, any element of the key absent from the stem), and, where
-  the reaction is written with whole salts and the key shows only the ions,
-  "Omitting spectator ion identities," — the page's own schematics write
-  whole salts, so without it the salt form is a second right answer.
-- **A cell schematic's "Omitting spectator ion identities," opens its stem instead** — the source's own phrase, and the one named exception to "What an item adds goes after it" ("Stems").
+- **The stem names what the key cannot be read from**: an inert electrode the
+  reaction does not print ("using platinum as an inert electrode as needed";
+  lint, any element of the key absent from the stem), and, where the reaction
+  is written with whole salts and the key shows only the ions, the stem opens
+  with the source's own phrase, "Omitting spectator ion identities," — the
+  page's own schematics write whole salts, so without it the salt form is a
+  second right answer. This is the one named exception to "What an item adds
+  goes after it" ("Stems").
 - **The closing sentence** (lint): "Type | for a single line and || for
   the double line, and leave out concentrations." — "Type | for a single
   line and || for the double line." where the stem already says to omit
@@ -3616,7 +3675,7 @@ What the learner sees, against the key `0.674` under `sig-figs:3 last-digit:1`:
 | `0.67` | form | "That agrees with the answer as far as it goes — now give it to 3 significant figures." Said of a response written to fewer figures that EQUALS the key rounded to the response's own count of figures |
 | `6.52/128.9/0.0750` written as a fraction | form | "…now finish the calculation and enter just the result, to 3 significant figures." |
 | `0.674 M`, `0.674 mol/L` | unit | "That value is right — enter it without the unit." |
-| `0.676` | incorrect | "Close, but not within rounding of the answer. If you rounded partway through, carry the extra digits through every step and round only the final result. If you looked up a value, such as an atomic mass, use every digit the table prints." Said of a response written to the right count of figures (or a readout that rounds to one) that misses the allowance by one unit of the last figure of a two-figure key, or by up to two of a longer one; never at one figure |
+| `0.676` | incorrect | "Close, but not within rounding of the answer. If you rounded partway through, carry the extra digits through every step and round only the final result. If you looked up a value, such as an atomic mass, use every digit the table prints." Said of a response written to the right count of figures (or a readout that rounds to one) that misses the allowance by one unit of the last figure of a two-figure key, or by up to two of a longer one, or that is within ten units of a key of five or more figures under `last-digit:1` or `2`; never at one figure |
 | `0.6`, `0.774` | incorrect | |
 | `802` against `-802`; `-265` against `265` | incorrect | "The size is right, but the sign is not. Check whether the value should be positive or negative." Said of a response right but for its sign, inside the item's own allowance (or the readout of such a value); no key or allowance changes, and it names no quantity |
 | `1.31` against `1310`; `1310` against `1.31` | incorrect | "The digits are right, but the value is a thousand times off. Check the unit the question asks for." Exactly 10³ or 10⁻³ times a right value (J typed where kJ is asked); never for 10¹, 10², or 10⁶, nor a value merely near |
@@ -3680,11 +3739,10 @@ Rules for the key and the stem:
   molarity in mol/L", "Enter the enthalpy change in kJ/mol". A response
   with the unit after the right number — one letter included — is told to
   drop it.
-- **Count n from the stem's data, and say it when zeros hide it**: "Numeric
-  keys", "A whole-number datum in a stem counts every printed digit". The
-  plain response `400` satisfies either count (two figures or three);
-  `4.0 × 10²` shows two
-  figures and `4.00 × 10²` three.
+- **Count n from the stem's data**: "Numeric keys", "A whole-number datum in a
+  stem counts every printed digit". The plain response `400` satisfies either
+  count (two figures or three); `4.0 × 10²` shows two figures and `4.00 × 10²`
+  three.
 - **Either notation is accepted** unless the ask names one: `decimal`
   requires a plain decimal; `scientific-notation` only where the question
   says "scientific" or "exponential", never from how the key is written
@@ -3760,7 +3818,9 @@ A value the question asks the learner to read off a graph is graded in a
   pH to the nearest whole number." (14.2's lime juice).
 - **The token is declared alone**, on a key that is one number (lint). No
   count of significant figures is asked: `17`, `17.5`, and `18` are all
-  readings. The `answerDisplay` is the source's answer in its own words.
+  readings. The `answerDisplay` is the source's answer in its own words;
+  where a Source note says the graph does not give that answer, it is
+  "about" and the key (`$\text{about }18.4\ \text{mL}$`).
 
 Against the key `17.7` under `reading:5`:
 
@@ -3775,14 +3835,15 @@ Against the key `17.7` under `reading:5`:
 ## Figures
 
 **A figure is the source's own: every image ships as the source's raster
-through `mediafigure`**, and
-only a defect of the drawing is corrected on it: a wrong, cut-off, or
-overprinted label, a margin, a line moved off a letter, a wide row broken
-in two. Each correction is one recorded step of `tools/source/media-edit.py`,
-listed in the book's media manifest, so that a new download repeats it, and
-is named in the page's footer; the alt describes the corrected image.
-What needs a new drawing gets a Source note instead. The rest is under `chemistry-inherited.md` "Figures" — the alt and
-`longdesc` policy, and the rule that every claim comes off the artwork.
+through `mediafigure`**, and only a defect of the drawing is corrected on it:
+a wrong, cut-off, or overprinted label, a margin, a line moved off a letter, a
+wide row broken in two. Each correction is one recorded step of
+`tools/source/media-edit.py`, listed in the book's media manifest, so that a
+new download repeats it, and is named in the page's footer; the author reports
+the correction a figure needs, and the parent makes it; the alt describes the
+corrected image. What needs a new drawing gets a Source note instead. The rest
+is under `chemistry-inherited.md` "Figures" — the alt and `longdesc` policy,
+and the rule that every claim comes off the artwork.
 
 **A configuration in a figure description holds its element's electrons**
 (lint): each one a description attaches to an element — "96 Cm 7s²5f⁹",
@@ -3814,29 +3875,30 @@ has replaced:**
   `node tools/verify/molar-mass.mjs --table <formula>`, its caption kept
   with its number recomputed.
 - **An illustration that shares such an image is kept as a crop** (the
-  molecular model beside each of 3.1's calculation tables): a manifest
-  entry of its own with a `crop` of the source image (`npm run
-  source:media -- --book chemistry --crops`), its alt describing the model
-  alone, and the footer saying the table was replaced and the model kept.
+  molecular model beside each of 3.1's calculation tables): a manifest entry
+  of its own with a `crop` of the source image (`npm run source:media --
+  --book chemistry --crops`), which the author reports and the parent makes,
+  its alt describing the model alone, and the footer saying the table was
+  replaced and the model kept.
 
-`npm run source:media -- --book chemistry --chapter N` vendors a chapter.
-The manifest guesses `photo` for every image: **set `kind` on every
-figure** from the picture — a photograph is a `photo`, a drawing, chart,
-structure, or labelled apparatus a `diagram`. A composite with a drawn
-panel that carries information of its own (2.7's photograph beside two
+The parent vendors a chapter's images (`npm run source:media -- --book
+chemistry --chapter N`). The manifest guesses `photo` for every image: **set
+`kind` on every figure** from the picture — a photograph is a `photo`, a
+drawing, chart, structure, or labelled apparatus a `diagram`. A composite with
+a drawn panel that carries information of its own (2.7's photograph beside two
 ball-and-stick models) is a `diagram`; a composite of photographs is a
 `photo`.
 
 **Every alt is written from the artwork; the source's alt is never kept as
 it stands.**
 
-**A figure the source marks `class="scaled-down"` or `scaled-down-30`** —
-on its `<media>` or on the `<figure>` around it — is printed at half, or
-three tenths, of its native size through the manifest's `scale`; nothing is
-written on the page (browser test). **One exception: a table printed as an
-image that carries the class is shown at full size**, since its cells are
-read as text and half size sets them under the body text. Its manifest
-entry takes `"unscaled": "<why>"` in place of `scale`, by hand; a re-run of
+**A figure the source marks `class="scaled-down"` or `scaled-down-30`** — on
+its `<media>` or on the `<figure>` around it — is printed at half, or three
+tenths, of its native size through the manifest's `scale`; nothing is written
+on the page (browser test). **One exception: a table printed as an image that
+carries the class is shown at full size**, since its cells are read as text
+and half size sets them under the body text. In its manifest entry the parent
+writes `"unscaled": "<why>"` in place of `scale`, by hand; a re-run of
 `source:media` keeps it (the table of particles on 21.2).
 
 An image outside any captioned figure takes the answer for its shape:
@@ -3970,7 +4032,9 @@ else except what a rule below adds.
   Source note where the source's print does not; a step of the
   half-reaction method before its charge step balances what its step
   names, and the last row of each sequence and the summed equation balance
-  whole (lint).
+  whole (lint `body-equation-balances`: not a chemical equation split into
+  two math spans, one printed across several `\ce{…}` groups, or one with a
+  species it cannot read, which are balanced by hand).
 - **Every Lewis structure's electrons are counted** against the species'
   valence electrons. A drawing that falls short ships as the source's
   image with an alt that says what is drawn and "as
@@ -4062,16 +4126,16 @@ does not answer is a row of the register.
 - On an appendix's own page a long table's header row scrolls out of view
   (a sticky header needs a table render hook, which would change every
   table on the site); opened from a section, the heading row stays.
-- No gate reads one section item against another: 5.3's Exercise 29 and a
-  Check Your Learning each print part of the other's key (the 66.4 kJ of
-  N₂ + 2O₂ ⟶ 2NO₂); the run facts rule where the two items sit.
+- No gate reads a number that one section item's stem prints against another
+  fill-in's key: 5.3's Exercise 29 and a Check Your Learning each print part
+  of the other's key (the 66.4 kJ of N₂ + 2O₂ ⟶ 2NO₂); the run facts rule
+  where the two items sit. Nor does one read a name or formula keyed in an
+  earlier part against a later part's stem (`stem-prints-sibling-key` is
+  written and is off for this book: 15.1's reagent exercise).
 - A number field answers a flipped exponent sign or a metric-prefix slip
   (nm typed for m) with a bare "incorrect".
 - An uncaptioned inline diagram cannot be set at text scale (the manifest's
   `scale` is the only size control).
-- A footer that prints a text-in's word key, or a member of its `accept`,
-  is a lint error (`tools/lint/footer-text-key.mjs`): the clause names its
-  item by place or subject.
 - No lint reads: a text-in's plain word key repeated in a Source note
   (measured and rejected as a rule; the checker's to catch); a
   hint whose equation gives the wrong sign in a way no pattern shows ("the
@@ -4099,7 +4163,9 @@ does not answer is a row of the register.
   unstruck (9.3's gallium example).
 - No lint compares a symbol's notation between a self-check's question and
   its model answer (`$Z$` against Z).
-- No gate evaluates the numbers of a display chain (9.4's √15.872 = 4).
+- No gate evaluates the numbers of a display chain on a page of this book
+  (9.4's √15.872 = 4); `tools/lint/printed-arithmetic.mjs` does on the
+  Physics pages.
 - `verify:replay` passes a stem number typed back with fewer figures (40
   for the stem's 40.0) as a coincidence.
 - `chemistry-shapes.mjs` reads a keyed answer that opens "Yes," or "No,"

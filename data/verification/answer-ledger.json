@@ -826,10 +826,6 @@
    "verdict": "ok",
    "note": "KC 2 6.5 § body introduction (fs-id1236995), m46342"
   },
-  "0126adff95a31dfc": {
-   "verdict": "ok",
-   "note": "Inverse annuity: goal=10000,r=1+0.042/12,n=24; solved a1=goal*(1-r)/(1-r^n)=400.14 (node), rounds to nearest dollar 400; matches CNXML fs-id1165135191500 solution ($400 per month)."
-  },
   "012748e7d744d087": {
    "verdict": "ok",
    "note": "source exercise fs-idp15085264(a); key 1.2\\times10^{-8} (ruled deviation/row per run-facts decisions and re-rulings; see ledger-15.1.md)",
@@ -32720,6 +32716,14 @@
     "result": "agrees"
    }
   },
+  "2af0c1edbd614457": {
+   "verdict": "ok",
+   "note": "Inverse annuity: goal=10000,r=1+0.042/12,n=24; solved a1=goal*(1-r)/(1-r^n)=400.14 (node), rounds to nearest dollar 400; matches CNXML fs-id1165135191500 solution ($400 per month). | December 28, 2026: a brace-comma in a dollar amount outside math became a plain comma (the corpus review); the numbers and the key unchanged, solved blind again by a fresh solver, agrees",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2af20b81a679e19e": {
    "verdict": "ok",
    "note": "re-read against CNXML m46502 and page: defecation",
@@ -40478,14 +40482,6 @@
     "result": "agrees"
    }
   },
-  "356fc3f020f97822": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1168326860046 part (a): V = 10^30/10^3 = 10^27 m^3, d = 1.24e9 (sphere) or 1.0e9 (cube), order 10^9; source 10^9 m",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "357108dc1ed3fec6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -46820,6 +46816,14 @@
   "3e414940e8c8c89a": {
    "verdict": "ok",
    "note": "source exercise fs-idm1615328 part (b), drawing CNX_Chem_20_04_react2e_img; added sentence on the stray plus sign per ruling 20.2-9"
+  },
+  "3e43602c99320e7f": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "3e43d5cda5b51a5f": {
    "verdict": "ok",
@@ -53234,14 +53238,6 @@
     "result": "agrees"
    }
   },
-  "465f65163ea9aac3": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "4660de33f704de90": {
    "verdict": "ok",
    "note": "author-built from § Indirect Cell Counts: \"Once the calibration curve has been produced, it can be used to estimate cell counts for all samples obtained or cultured under similar con…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
@@ -54034,14 +54030,6 @@
    }
   },
   "4791a788362ef7e5": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "47948f9a113139d7": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -55835,14 +55823,6 @@
    "verdict": "ok",
    "note": "x(t)=-2-2t, y(t)=3+t: solved t=y-3, substituted to get x=4-2y, solved for y=2-x/2=-1/2 x+2 via node -e (verified against 6 sample t values, all match). Matches source solution alt-text 'a line, negative slope' (slope -1/2). Not a retype hazard (eliminate-the-parameter construction); answerForm=slope-intercept-form pins the shape. Replayed alternate spellings (distributed order, decimal coefficient) through check-answer.mjs -- both grade correct."
   },
-  "49f4b002a63ebadb": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "49f8500229aa20e4": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -56568,6 +56548,14 @@
    "note": "Locally written MC, disclosed in footer. Re-derived independently from m66459's own opening sentence before reading the key: \"We define energy as the ability to do work.\" Keyed answer \"do work\" matches verbatim. Distractors (change temperature, release heat, store mass) are not the module's definition of energy and are not asserted anywhere in the section as what energy is the ability to do.",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "4ae6ac5add2d3e20": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -78633,14 +78621,6 @@
     "result": "agrees"
    }
   },
-  "69eab4e1469d48a8": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "69eadd3f230db0fb": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -83559,6 +83539,10 @@
     "result": "agrees"
    }
   },
+  "70b81d6e886129a5": {
+   "verdict": "ok",
+   "note": "parent re-derivation (Aug 28 2026 ch.11 pass): fillin L257 of 04-series-and-their-notations.md — re-hashed by a parent wording/token edit after the author's verdict; value re-derived by script by the parent and confirmed against the CNXML solution | December 28, 2026: a brace-comma in a dollar amount outside math became a plain comma on Precalculus 4.1, 4.4, 4.6, and 11.4 (the corpus review)"
+  },
   "70b8d4793595516a": {
    "verdict": "ok",
    "note": "Review fs-id1378418, source key C chromosome number; fs-id2337833 both haploid",
@@ -87306,14 +87290,6 @@
   "75a4c111d3d720b5": {
    "verdict": "ok",
    "note": "source exercise fs-idp165421856 (printed 55) yes/no",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "75a84c8a1e0bbe73": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -97414,10 +97390,6 @@
     "result": "agrees"
    }
   },
-  "82e337a8e08a3b94": {
-   "verdict": "ok",
-   "note": "Annuity a1=200,r=1+0.06/12=1.005,n=120; Sn=32775.8694 (node), rounds to 32775.87; matches CNXML ti_11_04_15."
-  },
   "82e52ae551c79e91": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -102886,10 +102858,6 @@
   },
   "8aa2fb1e5cd2102d": {
    "verdict": "ok"
-  },
-  "8aa4f08ab7e2b2d4": {
-   "verdict": "ok",
-   "note": "A=6500*e^{0.0725*20}=27710.24 (nearest cent). Computed via node. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
   "8aa8292fcb6bc116": {
    "verdict": "ok",
@@ -123169,6 +123137,14 @@
    "verdict": "ok",
    "note": "sec(π/3)=1/cos(π/3)=1/(1/2)=2; matches CNXML | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "a5713ed486238779": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a571a7aadf454c2c": {
    "verdict": "ok",
    "note": "author-written from § Life Cycle of Viruses with Plant Hosts, opening paragraph (envelope/genome/strandedness sentences); source prints no key for this Check Your Understanding bullet. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -124303,10 +124279,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "a70ba0b748db28f1": {
-   "verdict": "ok",
-   "note": "Annuity a1=150,r=1+0.03/12=1.0025,n=24; Sn=3705.4227 (node), rounds to 3705.42; matches CNXML fs-id1165135205791 solution (3,705.42)."
   },
   "a7131a0bfc3590eb": {
    "verdict": "ok",
@@ -131924,6 +131896,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "b1dc0c6cc5ab20f9": {
+   "verdict": "ok",
+   "note": "Annuity a1=200,r=1+0.06/12=1.005,n=120; Sn=32775.8694 (node), rounds to 32775.87; matches CNXML ti_11_04_15. | December 28, 2026: a brace-comma in a dollar amount outside math became a plain comma on Precalculus 4.1, 4.4, 4.6, and 11.4 (the corpus review)"
   },
   "b1dd4fbf1ba1f4bc": {
    "verdict": "ok",
@@ -140654,10 +140630,6 @@
   "bdc2d42e3071f9f6": {
    "verdict": "ok"
   },
-  "bdcdcddebb223e33": {
-   "verdict": "ok",
-   "note": "parent re-derivation (Aug 28 2026 ch.11 pass): fillin L366 of 04-series-and-their-notations.md — re-hashed by a parent wording/token edit after the author's verdict; value re-derived by script by the parent and confirmed against the CNXML solution"
-  },
   "bdcf24b0ba69425d": {
    "verdict": "ok",
    "note": "key-term recall from the Glossary appendix: Ghon complex (m58950) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -141153,10 +141125,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "be7d08df8fd1f391": {
-   "verdict": "ok",
-   "note": "node: 40000/(1+0.06/4)^(4*18) = 13693.1999... -> 13693; matches CNXML Try It #9 solution. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
   "be800977bc835681": {
    "verdict": "ok",
@@ -151800,6 +151768,10 @@
     "result": "agrees"
    }
   },
+  "cd349289b7344c2a": {
+   "verdict": "ok",
+   "note": "Annuity a1=150,r=1+0.03/12=1.0025,n=24; Sn=3705.4227 (node), rounds to 3705.42; matches CNXML fs-id1165135205791 solution (3,705.42). | December 28, 2026: a brace-comma in a dollar amount outside math became a plain comma on Precalculus 4.1, 4.4, 4.6, and 11.4 (the corpus review)"
+  },
   "cd366c90cb5fa45a": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -154831,6 +154803,14 @@
   "d190bad9b8bfd283": {
    "verdict": "ok"
   },
+  "d19151312e71a17f": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1168326860046 part (a): V = 10^30/10^3 = 10^27 m^3, d = 1.24e9 (sphere) or 1.0e9 (cube), order 10^9; source 10^9 m | December 29, 2026: the closing now asks for \"the order of magnitude of\" the quantity, so that an estimate left unrounded is told to round (the corpus review); stem data and key unchanged, solved blind again by a fresh solver, agrees",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d197f395d17ef2be": {
    "verdict": "ok",
    "note": "author-built from § summary: \"The electrons are passed through a series of redox reactions, with a small amount of free energy used at three points to transport hydrogen…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -157853,10 +157833,6 @@
   "d5d7e24c6487299e": {
    "verdict": "ok",
    "note": "selfcheck model answer is the Live Attenuated Vaccines disadvantages paragraph, quoted near-verbatim. | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged"
-  },
-  "d5dbf5e3bb5f052c": {
-   "verdict": "ok",
-   "note": "parent re-derivation (Aug 28 2026 ch.11 pass): fillin L257 of 04-series-and-their-notations.md — re-hashed by a parent wording/token edit after the author's verdict; value re-derived by script by the parent and confirmed against the CNXML solution"
   },
   "d5df6f7533390287": {
    "verdict": "ok",
@@ -165925,6 +165901,14 @@
     "result": "agrees"
    }
   },
+  "e0e83cdb1cee9153": {
+   "verdict": "ok",
+   "note": "A=6500*e^{0.0725*20}=27710.24 (nearest cent). Computed via node. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | December 28, 2026: a brace-comma in a dollar amount outside math became a plain comma (the corpus review); the numbers and the key unchanged, solved blind again by a fresh solver, agrees",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e0ebb0dcf1e1b692": {
    "verdict": "ok",
    "note": "Practice selfcheck, unkeyed Short Answer fs-id1167663652655 — model answer assembled from the neutralizing-antibody definition sentence and the plaque-reduction-assay/titer sentences, which sit in different paragraphs; rewritten per checker finding so antibody-virus complex formation (removed by phagocytosis) and receptor-blocking read as the module's two parallel outcomes of virion coating, not one causing the other. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -166875,6 +166859,15 @@
     "result": "agrees"
    }
   },
+  "e2244fcc1d3ba147": {
+   "verdict": "ok",
+   "note": "parent re-derivation (Aug 28 2026 ch.11 pass): fillin L366 of 04-series-and-their-notations.md — re-hashed by a parent wording/token edit after the author's verdict; value re-derived by script by the parent and confirmed against the CNXML solution | December 28, 2026: a brace-comma in a dollar amount outside math became a plain comma (the corpus review); the numbers and the key unchanged, solved blind again by a fresh solver, one cent apart on a route the page does not use, adjudicated: the key stands",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The key stands: the pinned CNXML's own solution to this Try It (m49447, solution fs-id1165135526997) prints $275,513.31, which is the sum formula the page's worked example teaches, 32100(1-1.02^8)/(1-1.02) = 275513.3065. 275513.30 is the eight yearly salaries each rounded to the cent and then added, a route the page does not use; the stem asks for the nearest cent of the sum."
+   }
+  },
   "e2249584a88ddfac": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -167214,6 +167207,14 @@
   "e28b2f375c8c30f9": {
    "verdict": "ok",
    "note": "source exercise fs-id1167662680482 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e28c30b347d82e7e": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1168326860046 part (b): d / 0.0087266 rad = 1.15e11 to 1.42e11, order 10^11; source 10^11 m | December 29, 2026: the closing now asks for \"the order of magnitude of\" the quantity, so that an estimate left unrounded is told to round (the corpus review); stem data and key unchanged, solved blind again by a fresh solver, agrees",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -173607,6 +173608,14 @@
     "result": "agrees"
    }
   },
+  "eba26c05f0579763": {
+   "verdict": "ok",
+   "note": "node: 40000/(1+0.06/4)^(4*18) = 13693.1999... -> 13693; matches CNXML Try It #9 solution. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | December 28, 2026: a brace-comma in a dollar amount outside math became a plain comma (the corpus review); the numbers and the key unchanged, solved blind again by a fresh solver, agrees",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "eba559c7a0aec51b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -174475,6 +174484,14 @@
   },
   "ec9490c159a7e2d7": {
    "verdict": "ok"
+  },
+  "ec959167f61136f6": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "ec95eeb2d92df319": {
    "verdict": "ok",
@@ -181821,6 +181838,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "f67f711c91f5cdd9": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f68191bfcd98f46f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs) | prior derivation: from (y-4)^2/4-(x-3)^2/16=1: a^2=4 -> a=2, vertical axis -> vertices (3,6),(3,2); matches source fs-id2272094.",
@@ -188653,14 +188678,6 @@
   "ff4e3f35bc20bcf0": {
    "verdict": "ok",
    "note": "Locally authored substitution (not in source, disclosed in footer): a=-3 is the printed subscript for lim_{x->-3}(2x^2+1)=19."
-  },
-  "ff4f1c2c0d787a27": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1168326860046 part (b): d / 0.0087266 rad = 1.15e11 to 1.42e11, order 10^11; source 10^11 m",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "ff52dadd4a1c4572": {
    "verdict": "ok",

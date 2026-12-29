@@ -5,8 +5,8 @@
 // an overlap so no line is cut on both, are.
 //
 // Usage:
-//   npm run build && npm run serve:public &   (port 1315; set PORT or
-//                                               SHOT_BASE to override)
+//   npm run build
+//   npm run serve:public &   (port 1315; set PORT or SHOT_BASE to override)
 //   node tools/build/screenshot-tiles.mjs [--width 390] <outDir> </built/page/route/> [...]
 //
 // Writes <outDir>/<last route segment>/tile-NN.png (light theme, 1100×1500,

@@ -488,7 +488,7 @@ test('the chemistry subject playbook states the rules its engine enforces', asyn
     'the hand-set-formula lint runs on the Chemistry book');
   assert.match(chem, /A\s+formula\s+set\s+by\s+hand\s+in\s+math\s+is\s+a\s+lint\s+error/);
   assert.match(chem, /`\\cancel\{\\text\{…\}\}`/, 'the unit-cancellation spelling');
-  assert.match(chem, /tools\/lib\/katex\.mjs/, 'names the shared renderer the gates use');
+  assert.match(read('docs/architecture.md'), /tools\/lib\/katex\.mjs/, 'names the shared renderer the gates use');
   assert.ok(exists('tools/lib/katex.mjs'));
   assert.match(chem, /assets\/js\/lib\/shared\/speakable-label\.mjs/, 'names where a \\ce is spelled for a screen reader');
 
@@ -1876,7 +1876,7 @@ test('the Chemistry playbook, its page of inherited rules, and the run recipe ca
 
 test('the Physics playbook, its run recipe, and every Physics brief carry rules, not their history', async () => {
   // The Knowledge Check kit is held by the test above. This one holds the
-  // playbook, the recipe, and the eight briefs a chapter run hands out: the
+  // playbook, the recipe, and the nine briefs a chapter run hands out: the
   // two whole-set consolidations of the Physics documents (December 27 and
   // 28, 2026) each found provenance by reading, and a test finds it sooner.
   // As for Chemistry, the playbook's introduction and "Source and authority"
@@ -1886,13 +1886,19 @@ test('the Physics playbook, its run recipe, and every Physics brief carry rules,
   const source = sectionNamed(playbook, 'Source and authority', 'docs/subjects/physics.md').text;
   const rules = playbook.slice(playbook.indexOf('\n## ')).replace(source, '');
   assert.ok(rules.includes('## Decided') && !rules.includes(source.slice(0, 200)), 'the rules are read, without the source facts');
-  const briefs = ['run.md', 'author.md', 'checker.md', 'claim-pass.md', 'consistency.md', 'fix-check.md', 'render-reader.md', 'run-facts-template.md', 'solve.md'];
+  const briefs = ['run.md', 'author.md', 'checker.md', 'claim-pass.md', 'consistency.md', 'fix-check.md', 'render-reader.md', 'run-facts-template.md', 'solve.md', 'values.md'];
   const onDisk = readdirSync(new URL('docs/briefs/physics/', repositoryRoot)).filter((name) => name.endsWith('.md') && name !== 'kc-run.md');
   assert.deepEqual([...onDisk].sort(), [...briefs].sort(), 'every brief of docs/briefs/physics is read here, or (kc-run.md and kc-prompts/) by the test above');
   for (const [name, text] of [['docs/subjects/physics.md', rules], ['docs/subjects/physics-inherited.md', read('docs/subjects/physics-inherited.md')], ...briefs.map((brief) => [`docs/briefs/physics/${brief}`, read(`docs/briefs/physics/${brief}`)])]) {
     assert.deepEqual(provenanceFound(text).map((mark) => `${mark.what}: ${mark.found}`), [], `${name}: state the rule, and move the story to docs/history/physics.md`);
   }
   assert.equal(provenanceFound('- **A zero is exact** *(chapter 2)*, ruled December 27, 2026 (Derek).').length, 3, 'a date, a chapter tag, and a name are each found');
+});
+
+test('AGENTS.md, CLAUDE.md, the core playbook, and the architecture page carry rules, not their history', () => {
+  for (const name of ['AGENTS.md', 'CLAUDE.md', 'docs/authoring-playbook.md', 'docs/architecture.md']) {
+    assert.deepEqual(provenanceFound(read(name)).map((mark) => `${mark.what}: ${mark.found}`), [], `${name}: state the rule, and move the story to docs/history/authoring-playbook.md`);
+  }
 });
 
 // ---- a tag names a check that exists ------------------------------------------
@@ -2037,7 +2043,7 @@ test('the page of what Physics takes from Chemistry names live originals and kee
   const checker = read('docs/briefs/physics/checker.md');
   const lists = {
     'docs/briefs/physics/author.md §1': author.slice(author.indexOf('## 1. Read'), author.indexOf('\n## ', author.indexOf('## 1. Read') + 5)),
-    'docs/briefs/physics/checker.md "Then read"': checker.slice(checker.indexOf('Then read:'), checker.indexOf('\n## 1. Enumerate')),
+    'docs/briefs/physics/checker.md "Then read"': checker.slice(checker.indexOf('Then read **your reading files**'), checker.indexOf('\n## 1. Enumerate')),
   };
   for (const [name, list] of Object.entries(lists)) {
     assert.ok(list.length > 500, `${name} is read`);

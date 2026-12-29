@@ -6,6 +6,7 @@ import { BOOK_RULES, bookRulesFor, lintHugo, NAMED_FORM_ASKS, rubricCoverageText
 import { normalizeText } from '../lib/openstax-source.mjs';
 import { buildPracticeIndex, practiceItems } from '../lib/practice-index.mjs';
 import { checkAnswer, parseAnswerForm } from '../../assets/js/lib/math/check-answer.mjs';
+import { buildFigure, buildGraph, buildNumberLine, buildSpace, toSvgString } from '../../assets/js/lib/math/graph-core.mjs';
 
 // A whole-page fixture (one with leading frontmatter) on a section, Knowledge
 // Check, or chapter-landing path must close on a real attribution footer.
@@ -3089,6 +3090,53 @@ test('an escaped dollar inside inline math is caught; display math and prose esc
     [],
     'prose escapes with no math delimiter in front stay clean — the corpus is full of them',
   );
+});
+
+test('`{,}` outside math prints its braces; math, code, and a key are not read', () => {
+  // The live Precalculus 4.4 page showed "$10{,}000" (December 28, 2026).
+  const found = (source, file = SECTION) => lintHugo(source, file).errors.filter((e) => e.includes('`{,}` outside math'));
+  assert.equal(found('Text costs \\$10{,}000 now.\n').length, 1);
+  assert.match(found('One.\n\nText costs \\$10{,}000 now.\n')[0], /^L3: .*write the number with an ordinary comma \(`\\\$10,500`\)$/, 'the line is named, and the house spelling');
+  assert.equal(found('Text costs \\$10{,}000 now.\n', 'content/physical-sciences/physics-1/02-vectors/01-scalars-and-vectors.md').length, 1, 'every book');
+  assert.equal(found('It rose from \\$10{,}000 to $P=12{,}000$, then to 13{,}000.\n').length, 2, 'the math between the two is not read');
+  // A question, a hint, a shown answer, and an option line are text with math in it, as the page is.
+  assert.equal(found('{{< fillin question="A loan of \\$10{,}000 at $r$ percent." answer="5" hint="See \\$12{,}000." answerDisplay="\\$13{,}000" >}}\n').length, 3);
+  assert.equal(found('{{< multiplechoice question="Which?" answer="\\$10{,}000" hint="h" >}}\n\\$10{,}000\n$x$\n{{< /multiplechoice >}}\n').length, 1, 'the option line, and not the key that repeats it');
+  for (const sound of [
+    'Text costs \\$10,000 now.\n',
+    '$$P=\\$10{,}000$$\n',
+    'The sum is $10{,}000$ here.\n',
+    'A span $a +\n10{,}000$ over a line break.\n',
+    '{{< fillin question="Find $P$." answer="10{,}000" accept="10{,}000.0;;10{,}001" hint="h" >}}\n',
+    '{{< fillin question="Find $P=10{,}000$." answer="5" hint="As $10{,}000$." answerDisplay="$10{,}000$" >}}\n',
+    'Write `10{,}000` in math.\n\n```\n10{,}000\n```\n',
+    '{{< graphplot question="Plot." hint="h" ariaLabel="A grid." >}}\n{"note":"10{,}000"}\n{{< /graphplot >}}\n',
+  ]) assert.deepEqual(found(sound), [], sound);
+});
+
+test('`{,}` in a figure spec prints its braces, in a label of every kind of figure (December 29, 2026)', () => {
+  const G = { ariaLabel: 'A graph.', xMin: 0, xMax: 8, yMin: 0, yMax: 6, unit: 40, grid: false };
+  const found = (source) => lintHugo(source, SECTION).errors.filter((e) => e.includes('`{,}` in a figure spec prints its braces'));
+  const figure = (kind, spec) => `One.\n\n{{< apfigure kind="${kind}" >}}\n${JSON.stringify(spec)}\n{{< /apfigure >}}\n`;
+  const labels = (group) => [
+    ['graph', buildGraph, { ...G, texts: [{ at: [2, 2], text: group }] }],
+    ['graph', buildGraph, { ...G, xLabel: group }],
+    ['graph', buildGraph, { ...G, xMarks: [{ at: 3, label: group }] }],
+    ['graph', buildGraph, { ...G, points: [{ at: [2, 2], label: group }] }],
+    ['graph', buildGraph, { ...G, texts: [{ at: [2, 2], text: `$${group}$` }] }], // a label has no math span
+    ['figure', buildFigure, { ariaLabel: 'x.', texts: [{ at: [2, 2], text: group }] }],
+    ['space', buildSpace, { ariaLabel: 'x.', texts: [{ at: [1, 1, 1], text: group }] }],
+    ['numberline', buildNumberLine, { ariaLabel: 'x.', min: 0, max: 5, points: [{ at: 2, label: group }] }],
+  ];
+  for (const [kind, builder, spec] of labels('10{,}000')) {
+    assert.match(toSvgString(spec, { builder }), />\$?10\{,\}000\$?</, `the renderer prints the braces: ${JSON.stringify(spec)}`);
+    assert.equal(found(figure(kind, spec)).length, 1, JSON.stringify(spec));
+  }
+  for (const [kind, , spec] of labels('10,000')) assert.deepEqual(found(figure(kind, spec)), [], JSON.stringify(spec));
+  assert.match(found(figure('graph', { ...G, xLabel: '10{,}000' }))[0], /^L4: .*write the number with an ordinary comma \(`10,500`\)$/, 'the line is named');
+  assert.equal(found(figure('graph', { ...G, ariaLabel: 'To 10{,}000.' })).length, 1, 'the spoken name');
+  assert.equal(found(MC_GRAPH([LINE_SPEC.replace('y = 2x', '10{,}000'), LINE_SPEC])).length, 1, 'an option of a graph choice');
+  assert.deepEqual(found('The sum is $10{,}000$, and \\$10{,}000 is the other message.\n'), []);
 });
 
 // ---- closing tag on an unpaired shortcode ----------------------------------

@@ -101,7 +101,7 @@ const filesWarnAt = 0.9;
 // documents): 254.3 MiB of HTML, under the projection; the cap stayed at 350.
 //
 // Tripped October 31, 2026 on the Anatomy and Physiology chapter 24 commit,
-// as docs/subjects/anatomy-physiology.md "Build budgets" predicted: 940 HTML
+// as the book's scan had predicted (docs/history/anatomy-physiology.md): 940 HTML
 // documents, 353.5 MiB. The book's 173 pages (144 sections, 24 landings, 4
 // knowledge checks, cover) hold 51 MiB, ~301 KiB mean. Remaining: 28
 // sections, 4 landings, 2 knowledge checks (~34 documents), each adding

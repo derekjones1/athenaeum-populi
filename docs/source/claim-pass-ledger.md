@@ -8,7 +8,8 @@ prose claim pass, one row per chapter: the Anatomy and Physiology run writes
 a row at close-out (`docs/briefs/anatomy-physiology/run.md` §4 step 3) with
 status, date, errata numbers, and any kept-as-printed calls.
 
-**How to run a chapter.** One Sonnet checker per chapter, read-only, briefed
+**How to run a chapter.** One Author-kind checker per chapter (`AGENTS.md`,
+"Which model runs which agent"), read-only, briefed
 with `docs/briefs/<book>/claim-pass.md` (the rules are the playbook's). The parent
 adjudicates every finding against the cited evidence before editing, then
 handles each accepted finding like a corrected key: visible source note,

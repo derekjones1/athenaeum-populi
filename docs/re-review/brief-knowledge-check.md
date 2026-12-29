@@ -1,8 +1,7 @@
 # Re-review brief — knowledge-check addendum (life sciences)
 
 Hand a knowledge-check fixer BOTH `brief-life-sciences.md` and this file;
-this file wins where they differ. First used on Biology KC 1–3, 4–10, and
-11–17 (September 24, 2026).
+this file wins where they differ.
 
 You review part of a life-sciences Knowledge Check (a unit or block
 page), not a section page.
@@ -54,8 +53,8 @@ format all apply, with these differences:
   whose fix lies in another fixer's chapters is relayed by the parent
   (SendMessage) to the fixer that owns them.
 - Replacement items get one fresh Opus **second checker** over the whole
-  set (the fixers' reports list them) before the blind solve. On
-  September 24 it found two accept gaps and one stem, above an MC keyed
-  "antiporter", that listed "uniporters, symporters, and antiporters".
+  set (the fixers' reports list them) before the blind solve. It looks for
+  accept gaps and for a stem that prints a neighbour's key ("uniporters,
+  symporters, and antiporters" in the stem above an MC keyed "antiporter").
 - The blind solver reads a check item's source from its section page (the
   masked check carries no prose), never the live check page.
