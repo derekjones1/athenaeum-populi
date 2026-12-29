@@ -32,7 +32,7 @@ Search the repository, never the scratchpad.
   `sources/openstax/osbooks-university-physics-bundle/modules/<id>/index.cnxml`.
   The PDF is older: a page that follows the CNXML is right.
 - `docs/subjects/physics.md`, "Decided" and "Answer shapes";
-  `docs/subjects/chemistry.md`, "The section page, in order" and "Notation".
+  `docs/subjects/physics-inherited.md`, "The section page, in order" and "Notation".
 
 ## What to look for
 

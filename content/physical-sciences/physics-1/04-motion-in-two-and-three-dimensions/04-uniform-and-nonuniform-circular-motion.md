@@ -195,7 +195,7 @@ The centripetal acceleration points toward the center of the circle. The tangent
 
 **Example.** *Total Acceleration during Circular Motion.* A particle moves in a circle of radius $r$ = 2.0 m. During the time interval from $t$ = 1.5 s to $t$ = 4.0 s its speed varies with time according to
 
-$$v(t) = c_1 - \frac{c_2}{t^2}, \quad c_1 = 4.0\ \text{m/s}, \quad c_2 = 6.0\ \text{m} \cdot \text{s}$$
+$$\begin{gathered} v(t) = c_1 - \frac{c_2}{t^2}, \\[6pt] c_1 = 4.0\ \text{m/s}, \quad c_2 = 6.0\ \text{m} \cdot \text{s} \end{gathered}$$
 
 What is the total acceleration of the particle at $t$ = 2.0 s?
 

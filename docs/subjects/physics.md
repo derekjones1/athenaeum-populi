@@ -11,7 +11,11 @@ physical-sciences book: its page, feature boxes, key terms, exercises, and
 measured answers are Chemistry 2e's (`docs/subjects/chemistry.md`, which
 calls itself the template for the next physical-sciences book), and its
 symbolic answers, vectors, and graphs are the Calculus volumes'
-(`docs/subjects/calculus.md` on `docs/subjects/math.md`).
+(`docs/subjects/calculus.md` on `docs/subjects/math.md`). What it takes from
+Chemistry's section page, exercises, notation, measured quantities, and
+figures is stated once in `docs/subjects/physics-inherited.md`, which is read
+in place of those sections; `chemistry.md` itself is opened for a row under
+"Shape rows", for "Graph readings", and for a section named here.
 
 ## The name on the site
 
@@ -103,7 +107,7 @@ Acoustics`. The lock's `authoringStatus` is `in-progress`, and the cover's
 
 ## Decided
 
-1. **The page is Chemistry's section page** (`chemistry.md`, "The section
+1. **The page is Chemistry's section page** (`physics-inherited.md`, "The section
    page, in order"): objectives callout; the body with one `##` per CNXML
    `<section>`; feature boxes as callouts; `mediafigure`s; `## Summary`;
    `## Key terms`; `## Practice`; the attribution footer. **Questions are in
@@ -121,24 +125,28 @@ Acoustics`. The lock's `authoringStatus` is `in-progress`, and the cover's
    prints (yes or no, scalar or vector, which of its lettered parts, one of
    the directions it names) or a word a math field cannot take. Its options
    are the stem's own set in the stem's order, never an invented distractor
-   (`chemistry.md`, "Multiple choice stays open"). A `selfcheck` is for what
+   (`physics-inherited.md`, "Multiple choice stays open"). A `selfcheck` is for what
    no grader reads: an explanation, a proof, a drawing, "answers may vary".
    **A yes-or-no question whose source answer prints neither word is a
    `multiplechoice`, then a `selfcheck`, where that answer settles it, and a
    `selfcheck` alone where the answer is hedged** (7.3's jogger: "Unless the
    environment is nearly frictionless …"); `chemistry.md`'s `yes-or-no` row makes
    every such question a `selfcheck` alone, and this book does not.
-   Chemistry's "Exercises" section and its shape rows are taken by name; the
-   rows this book adds are under "Answer shapes" below, and how a stem
-   closes is under "Stems, closings, and displays".
+   What the page takes from Chemistry's "Exercises" is in
+   `physics-inherited.md`, "Exercises", and Chemistry's shape rows
+   (`chemistry.md`, "Shape rows") are taken by name; the rows this book adds
+   are under "Answer shapes" below, and how a stem closes is under "Stems, closings, and displays".
    **The page's typesetting is Chemistry's, not Calculus's**: a sentence's
    comma or period is outside the math span, a display equation ends with
    no period, and one symbol against a nonzero number is math with the
    relation, the number, and the unit in prose, also where it states a
-   condition — "$a$ = −9.8 m/s²", "$\theta$ = 30°", "$x$ < 1". An equation, a
-   bare zero, two symbols, an expression on the left, and a range with two ends
-   are all math: `$\sum F_x = 0$`, `$t = 0$`, `$E > 0$`, `$x = a$`,
-   `$mg = 98\ \text{N}$`, `$0 \le x \le 4.88$ m` (lint
+   condition — "$a$ = −9.8 m/s²", "$\theta$ = 30°", "$x$ < 1". **A product of
+   letters against a number and its unit is set as one symbol is**, "$mg$ =
+   98 N" (lint `symbolValueUnit`: the body; `stemValueUnit`: a question). An
+   equation, a bare zero, two symbols, an expression on the left with no unit
+   after its number, and a range with two ends are all math: `$\sum F_x = 0$`,
+   `$t = 0$`, `$E > 0$`, `$x = a$`, `$\sin\theta = 0.5$`,
+   `$0 \le x \le 4.88$ m` (lint
    `symbol-given-number-in-math`: one symbol and its number in one span; with
    `punctuation-in-inline-math` and `punctuation-in-display-math`, a sentence's
    stop inside the math; an equation set partly in prose is not refused).
@@ -151,7 +159,7 @@ Acoustics`. The lock's `authoringStatus` is `in-progress`, and the cover's
    exercises; the 921 unkeyed exercises are omitted, and each footer says
    how many. A section too thin for the practice floor is filled as
    Chemistry's are, from the module's glossary and summary and never from an
-   answer the author derived (`chemistry.md`, "Added items", and "The
+   answer the author derived (`physics-inherited.md`, "Added items", and "The
    practice floor and fillers" below).
 4. **The chapter-level material is a Chapter Review page, the last page of
    each chapter**, where the book prints it: Key Equations, the keyed
@@ -527,7 +535,15 @@ delivery driver's 134 km and 0.1 km on the castaway's 7.3 km.
   complete is broken into rows**, the result on its own row ("= −44." with
   the rest out of sight): a result without its unit, a denominator without its
   square, a vector without its last component. A row visibly cut in mid-symbol
-  scrolls and stays. **The exception is a model answer's source equation that
+  scrolls and stays. A row whose part in view ends on a relation or an
+  operation sign, or inside a bracket still open, is visibly cut too, and
+  stays, except where its example has a broken display, as said next. A number cut between its
+  digits outside an open bracket ("= 14" for 141.4 m), and a product or sum in
+  view whole with its result out of sight, read as complete. **Where one
+  display of a worked example is broken, every other display of that example
+  whose result is out of sight is broken too, and displays of the same form
+  are broken alike** (`tools/build/wide-displays.mjs` lists the displays to
+  read; no gate rules them). **The exception is a model answer's source equation that
   `verify:source-keys` no longer reads as the source's once it is broken**: it
   stays on one row.
 - **A row of a display never ends inside the side of an equation that stands
@@ -555,7 +571,7 @@ delivery driver's 134 km and 0.1 km on the castaway's 7.3 km.
 ## The figures of a measured key
 
 **The key is what the data give, to the figures the data give**, by
-Chemistry's rules (`chemistry.md`, "Numeric keys"; "Measured quantities"), a
+Chemistry's rules (`physics-inherited.md`, "Numeric keys"; "Measured quantities"), a
 whole-number datum counting every printed digit (40 km is two figures).
 Chemistry has no rule for an angle, a root of squares, or an arctangent, so
 this book adds four:
@@ -604,7 +620,7 @@ this book adds four:
   `accept="21.9"`, since 16.7 − 4.88 taken as 11.8 gives 21.90 (7.1's Problem
   39 (b)).
 - **A scalar whole-number key whose zeros hide its count is plain, `300` under
-  `sig-figs:2`** (`chemistry.md`, "Numeric keys"); a vector's components of
+  `sig-figs:2`** (`physics-inherited.md`, "Numeric keys"); a vector's components of
   that kind are in powers of ten (the `vector` row).
 - **A scalar key of five or more digits is keyed in powers of ten**,
   `1.87\times10^{4}` with the display `$1.87 \times 10^{4}\ \text{N}$`; a
@@ -631,8 +647,15 @@ this book adds four:
   costs the learner more than the sentence gives.
 
 `last-digit` is `0` where every datum is in the stem or the figure, **and where
-the stem's parenthesis names the row of the page's own table that holds it**, in
-place of Chemistry's `1`: the row named is the one value to use. **A key that
+the stem's parenthesis names the table that holds it — a row of the page's own
+table, another section's table, or an appendix**, in place of Chemistry's `1`:
+the value named is the one value to use (**Recommended** for another section's
+table and an appendix, as the finished pages key them: 1.3, 7.4, 9.1). It is
+`1` only where the learner fetches a measured value and the stem names no
+table for it (1.3: 100 km/h in miles per hour), since another table prints one
+more or one fewer digit. **Two routes that end one unit apart are keyed
+`last-digit:0` with the other route's value in `accept`**, as a tie is
+(**Recommended**). **A key that
 corrects the source is `last-digit:0` too, and where the source's print,
 rounded to the key's figures, is ONE unit of the last figure away, that
 rounded print is its `accept`**, so that the source's print is still right,
@@ -660,7 +683,7 @@ all. There are two clauses, word for word (gate `verify:source-keys`):
 | a `drawn` key | "the answers to the exercises that call for a graphical method are given to the place that a careful drawing supports, which each question names, so some differ in their last digits from the source’s printed answers" |
 
 Each stands on a page with such a key and on no other. A key that differs in
-VALUE is a correction, with all three (`chemistry.md`, "Source defects and
+VALUE is a correction, with all three (`physics-inherited.md`, "Source defects and
 Source notes").
 
 **A corrected key whose fault is a wrong sign or direction takes the same
@@ -788,7 +811,7 @@ gets another third digit and is told only that the answer is wrong.
   unit after those words; it does not know the row). **An example
   carries its digits, in every section**: a result is printed rounded where it
   is found, a later step that uses it prints it there with the digits carried
-  (`chemistry.md`, "Numeric keys"), and a result that moves when they are
+  (`physics-inherited.md`, "Numeric keys"), and a result that moves when they are
   carried is corrected, never only reported. Carried digits take their Source
   note; **a printed intermediate that is right at its own figures (29 N for
   28.5 N) takes no erratum**.
@@ -843,7 +866,7 @@ gets another third digit and is told only that the answer is wrong.
   whole.** A note that only comments on that answer (what it leaves out, where
   it holds, what its drawing gets wrong) needs its erratum and no line. **A false
   statement in a model answer is corrected in the answer, never left above a
-  note that denies it** (`chemistry.md`, "Selfchecks"; 9.5's CYU 9.9). A note
+  note that denies it** (`physics-inherited.md`, "Selfchecks"; 9.5's CYU 9.9). A note
   that says the page added to the answer or changed it ("… is added here")
   needs the erratum and a `solution` line in `DISCLOSED_DEVIATIONS` (gate
   `ANSWER_CHANGED_NOTE`: the line; the erratum is not read).
@@ -856,7 +879,7 @@ gets another third digit and is told only that the answer is wrong.
   100 km/h).
 - **A worked order-of-magnitude estimate keeps the source's rounded steps**
   (Example 1.6): rounding at each step is the method the section teaches, so
-  `chemistry.md`'s rule against carrying a rounded value is not applied to it.
+  `physics-inherited.md`'s rule against carrying a rounded value is not applied to it.
   An item on such an estimate pins which route it takes (the
   `order-of-magnitude` row).
 - **A statement about the world that the claim pass finds false or dated is
@@ -870,7 +893,7 @@ gets another third digit and is told only that the answer is wrong.
 
 The floor is the `default` profile of `BOOK_RULES`: two items per objective
 group and five per section, each group with one that is auto-graded. It is
-met with keyed items and fillers under `chemistry.md`, "Added items".
+met with keyed items and fillers under `physics-inherited.md`, "Added items".
 
 - **The keyed items per objective group are counted before any filler is
   written**, and an objective a keyed exercise serves as well as its own is
@@ -881,10 +904,13 @@ met with keyed items and fillers under `chemistry.md`, "Added items".
   equation), never a cloze on one half of the pair.
 - **A cloze's everyday synonyms are tried on the grader before it is
   kept**: a sound one goes in `accept`, whether or not the module prints it,
-  in place of `chemistry.md`'s "An `accept` member is one of two things" ("way"
+  in place of `physics-inherited.md`'s "An `accept` member is one of two things" ("way"
   for "direction"; "guesstimate" where another section prints it for the key), and
   where the stem itself prints the synonym, another sentence is chosen (gate
-  `acceptUnprinted`: a list of the members the module does not print). The key
+  `acceptUnprinted`: a list of the members the module does not print, a
+  leading article folded as the grader folds it). **A term the book teaches
+  as a different thing is no synonym, however near** ("dimensions" for
+  "units"). The key
   and each synonym followed by the noun after the blank are members too
   ("average location") (lint `clozeNounHits`: the key with its noun). A
   section with no keyed exercise (Section 1.7) is filled this way, one item
@@ -905,7 +931,7 @@ met with keyed items and fillers under `chemistry.md`, "Added items".
 
 ## Figures
 
-`chemistry.md`, "Figures", with what vectors add.
+`physics-inherited.md`, "Figures", with what vectors add.
 
 - **In an alt, an arrowed letter is "vector A"; a hat is words ("i hat", "u
   hat")**, since a screen reader takes the accented glyph for another letter;
@@ -966,7 +992,7 @@ met with keyed items and fillers under `chemistry.md`, "Added items".
 
 ## The footer
 
-`chemistry.md`, "The footer", gives the census, the rule that it prints no key,
+`physics-inherited.md`, "The footer", gives the census, the rule that it prints no key,
 and one phrase per kind of item. A footer that prints a text item's answer or a
 member of its `accept` is a lint error (`tools/lint/footer-text-key.mjs`, where
 the item has no `answerForm`); the fix-check reader still reads for a multiple
@@ -987,7 +1013,7 @@ ten and digits from 10** (lint `footerCountHits`: a count from ten up; with
 | a sentence added to a stem to settle its reading | each, by its exercise and what it says, with no value that is a key |
 | a size asked for a printed direction | "the magnitude alone asked for …, where the source’s answers print no direction" |
 | a sort that leaves out a part | the parts joined, and the one left out |
-| divided exercises | one item per question or per quantity, what each stem keeps, and **the words of the lead-in or of a closing sentence that a part leaves out**, since both source gates pass them (gate `unprintedLead`: a list under `verify-source-coverage --verbose`): "the rider’s mass left out of the question on the momentum of the bug, which does not use it" (Chapter 9 Review's Problem 94) |
+| divided exercises | one item per question or per quantity, what each stem keeps, and **the words of the lead-in or of a closing sentence that a part leaves out** (a given or a condition; not the question of another part), since both source gates pass them (gate `unprintedLead`: a list under `verify-source-coverage --verbose`, less a bare "Explain." that a self-check of the exercise prints and a cut-off question that an earlier part prints): "the rider’s mass left out of the question on the momentum of the bug, which does not use it" (Chapter 9 Review's Problem 94) |
 | the vector typing line | ", and a line on how to type a vector above the first item that asks for one" (lint `typingLineFooterHits`: "type a vector" in the footer) |
 | "Explain" left out | the questions whose printed answers give no explanation |
 | a `followup` | the further item appears once the one before it is answered correctly, and any change of source order, naming nothing it hides |
@@ -1015,11 +1041,11 @@ in Chapter 13:
 | 13.7 Einstein’s Theory of Gravity | `openstax.org/l/21galacenter01` | `galacticcenter.astro.ucla.edu/science.html`, 404 |
 | 13.7 Einstein’s Theory of Gravity | `openstax.org/l/21galacenter02` | `eventhorizontelescope.org`, 403 (refuses a script; to be opened in a browser) |
 
-A box is Chemistry's `link-to-learning` row (`chemistry.md`, feature boxes):
+A box is Chemistry's `link-to-learning` row (`physics-inherited.md`, "The section page, in order", 1):
 `**Interactive**`, the link covering the noun phrase that names the
 destination, the source's own address kept; a simulation is linked, never
 embedded (the page loads no third-party frame), and what a learner sees in a
-simulation is not graded (`chemistry.md`, "A keyed exercise whose answer comes
+simulation is not graded (`physics-inherited.md`, "A keyed exercise whose answer comes
 from a linked simulation"). An address that no longer lands is disclosed in the
 footer and logged as an erratum by Chemistry's rule, from the book's own
 register, `data/verification/external-links-physics-1.json`, which `node
@@ -1172,7 +1198,7 @@ with "physics" for "chemistry" and with what follows; a run follows
   Understanding keyed 23 cm starts from other data, asks a length where this
   asks an energy, and reaches 23 only by rounding 22.83, so neither answer is
   read off the other.)
-- **A written item** follows `chemistry.md`, "Added items", and "The practice
+- **A written item** follows `physics-inherited.md`, "Added items", and "The practice
   floor and fillers" above; a `selfcheck` carries its rubric.
 
 **The page.** The head's callout says which chapters the check covers, that
@@ -1482,30 +1508,15 @@ chapters, so each count is a floor. What a later run needs from it:
 
 ## Open, for Derek
 
-- **"Decided", 2 lists `$mg = 98\ \text{N}$` as all math, and the lint
-  refuses it** in the body (`symbolValueUnit`) and in a stem
-  (`stemValueUnit`); no page writes it. **Recommended: keep the lint and
-  correct the example: a product of letters against a number and its unit is
-  set as one symbol is, "$mg$ = 98 N".**
-- **A section author reads 22,400 words of `chemistry.md`** ("The section
-  page, in order", "Exercises", "Notation", "Measured quantities",
-  "Figures"), half of all it reads, passing over what is about formulas.
-  **Recommended: a page of what Physics takes from Chemistry, as
-  `chemistry-inherited.md` is for the three older playbooks, written in its
-  own session with a second reader.**
-- **Four lists nobody has ruled**: 92 of the book's 915 displays are wider
-  than their box at 390 px (`tools/build/wide-displays.mjs`), 26 text items
-  have an `accept` member their module does not print, 13 sentences of a
-  lead-in are printed by no lettered item, and 12 two-figure keys of
-  Knowledge Check 1 stand as numbers in other items (read once: chance).
-  **Recommended: one reader per list before Chapter 10, changing a page
-  only where the rule it reads against is broken.**
-- **Chemistry's corrected keys**: 8 of 196 lack the source's rounded print
-  in `accept`, which `chemistry.md` asks for as this book does
-  (`docs/history/physics.md` lists them). **Recommended: fix the eight by
-  the re-review recipe and turn `correctedAcceptFault` on for Chemistry.**
-- **The tag that names its check is held on the Physics documents only.**
-  **Recommended: leave Chemistry's tags as they are until the page above is
-  written, and name the tags of that page then.**
+- **A value fetched from a table the stem names is `last-digit:0`, whichever
+  table it is.** `chemistry.md` gives `1` to a conversion factor or a constant
+  "whether or not the stem names the table"; this book's six finished keys
+  whose stems name Appendix B, C, or D are `0`. **Recommended: `0` wherever
+  the stem names the table, as "The figures of a measured key" now says.**
+- **Two routes one unit apart.** `chemistry.md` keys them `last-digit:1`;
+  this book keys every other one-unit case (a tie, a double rounding, the
+  source's print) `last-digit:0` with the other value in `accept`, and had no
+  sentence for two routes. **Recommended: `last-digit:0` with the other
+  route's value in `accept`, as "The figures of a measured key" now says.**
 
 A run's new questions are listed here, each with its recommendation.

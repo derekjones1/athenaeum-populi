@@ -54,18 +54,23 @@ export function gravityUnsaid(item, solutions) {
 
 /* ---- accept members ------------------------------------------------------- */
 
+/** A key or a member as the module's text is folded, without the leading article the grader drops (check-text.mjs, LEADING_ARTICLE). */
+const withoutArticle = (value) => normalizeText(value).replace(/^(?:a|an|the) /, '');
+
 /**
  * The members of a text item's `accept` that the module (`text`, padded, as
  * `readModule` folds it) prints nowhere. Set aside: the key with words after
  * it ("average location" for `average`: physics.md, "The practice floor and
- * fillers"), and a piece of the key. A key with an `answerForm` is not read:
- * its members are notation.
+ * fillers"; "a linear function" for `linear`), and a piece of the key. A key
+ * with an `answerForm` is not read: its members are notation. What it cannot
+ * see: a member the module prints in another sense ("idea" for `estimate`,
+ * where 1.7 prints only "The idea is to figure out …").
  */
 export function acceptUnprinted(item, text) {
   if (item.type !== 'textin' || item.form) return [];
-  const key = normalizeText(item.answer);
+  const key = withoutArticle(item.answer);
   return String(item.accept ?? '').split('|').map((member) => member.trim()).filter(Boolean).filter((member) => {
-    const said = normalizeText(member);
+    const said = withoutArticle(member);
     return said && !text.includes(` ${said} `) && !`${said} `.startsWith(`${key} `) && !` ${key} `.includes(` ${said} `);
   });
 }
@@ -141,6 +146,33 @@ function printsSentence(sentence, question, covers) {
   return wanted.filter((word) => page.has(word)).length / wanted.length >= WORD_SHARE;
 }
 
+/** A sentence that only asks for the reason: "Explain.", "Why?", "Justify your answer." */
+const REASON_DEMAND = /^(?:Explain|Discuss|Justify|Describe|Elaborate|Why)(?: your (?:answer|reasoning|response|choice))?\s*[.?!]$/;
+
+/** How a question opens; "If …," and "When …, find" cut off the same way are conditions, and stay listed. */
+const ASKS = /^(?:Find|Determine|Calculate|Compute|Estimate|What|How|Which)\b/;
+/** What a learner may need, in a cut-off question: a number, a unit, or a word that opens a condition or a source of data. Wide on purpose, since a hit only keeps the sentence on the list. */
+const HOLDS_DATUM = new RegExp([
+  '[\\d°%/]',
+  '\\b(?:one|two|three|four|five|six|seven|eight|nine|ten|half|twice|double|zero)\\b',
+  '\\bin (?:SI|[a-zµμ]{1,3}|[A-Z][a-z]?)\\b',
+  '\\b(?:met(?:er|re)|gram|kilogram|second|minute|hour|newton|joule|watt|pascal|hertz|degree|radian|kelvin|horsepower|(?:kilo|centi|milli)met(?:er|re))s?\\b',
+  '\\b(?:if|when|where|while|during|until|unless|before|after|for|from|with|without|under|using|use|given|assum\\w*|suppos\\w*|neglect\\w*|ignor\\w*|tak(?:e|ing)|relative|positive|negative)\\b',
+].join('|'), 'i');
+/** A part that is a sentence of its own, not the end of the lead-in's: "Does the particle turn around …?", not "4.0 m,". */
+const ownSentence = (text) => /^\p{Lu}/u.test(text) && /[.?!]$/.test(text) && text.split(/\s+/).length >= 4;
+
+/**
+ * Whether the last sentence of a lead-in is only the question of the parts
+ * before `unit`: "Find the particle’s speed at x = (a) 2.0 m, … (d) Does the
+ * particle turn around …?" (8.4). It is cut off by the first letter, its first
+ * part ends it, the part of `unit` is a sentence of its own, and it holds no
+ * datum (`HOLDS_DATUM`).
+ */
+const earlierQuestion = (sentence, lettered, unit) => lettered.lead.trim().endsWith(sentence)
+  && !/[.?!:]$/.test(sentence) && ASKS.test(sentence) && !HOLDS_DATUM.test(sentence)
+  && !ownSentence(lettered.parts[0].text.trim()) && ownSentence(unit.partText.trim());
+
 /**
  * For the items of a page that a lettered part of an exercise is matched to
  * (`unitFor`), each sentence of the exercise's lead-in, and of the closing
@@ -151,21 +183,33 @@ function printsSentence(sentence, question, covers) {
  * and a datum of another part is rightly left out. `covers` is the coverage
  * gate's `runCoverage`; `exercises` its `sourceExercises(xml).exercises`.
  *
+ * Two kinds are left out, neither of which was a finding when the first list
+ * was read (Physics 1, Chapters 1 to 9): a bare demand for the reason that a
+ * `selfcheck` of the same exercise prints (`REASON_DEMAND`), and the question
+ * of the parts before that the first letter cuts off (`earlierQuestion`).
+ *
  * Not read: a sentence inside the last part's own paragraph, which may be
  * about every part, and what a figure or its caption prints.
  */
 export function unprintedLead(items, exercises, moduleXml, section, covers) {
   const units = keyedUnits(moduleXml, { linked: linkedModule, scope: pageScope(section) });
   const rows = new Map();
-  for (const item of items) {
-    const unit = item.question ? unitFor(unlinked(item.question), units, item) : null;
+  const matched = items.filter((item) => item.question).map((item) => ({ item, unit: unitFor(unlinked(item.question), units, item) }));
+  // One of the two kinds left out, and another item of the exercise does print it.
+  const printedElsewhere = (sentence, lettered, item, unit) => {
+    const others = matched.filter((other) => other.unit?.group === unit.group);
+    if (REASON_DEMAND.test(sentence)) return item.type !== 'selfcheck' && others.some((other) => other.item.type === 'selfcheck' && other.item.question.includes(sentence));
+    return earlierQuestion(sentence, lettered, unit)
+      && others.some((other) => other.unit.label < unit.label && printsSentence(sentence, unlinked(other.item.question), covers));
+  };
+  for (const { item, unit } of matched) {
     if (!unit || unit.partText === null || unit.partText === undefined) continue;
     const exercise = exercises.find((one) => one.id === unit.group);
     const lettered = exercise ? sharedEnding(sequentialParts(exercise.marked ?? exercise.stem)) : null;
     if (!lettered) continue;
     for (const text of [lettered.lead, lettered.closing].filter(Boolean)) {
       for (const sentence of text.split(/(?<=[.?!])\s+(?=[A-Z(“])/).map((piece) => piece.trim()).filter(Boolean)) {
-        if (printsSentence(sentence, unlinked(item.question), covers)) continue;
+        if (printsSentence(sentence, unlinked(item.question), covers) || printedElsewhere(sentence, lettered, item, unit)) continue;
         const id = `${unit.group}\n${sentence}`;
         if (!rows.has(id)) rows.set(id, { exercise: unit.group, sentence, items: [] });
         rows.get(id).items.push({ line: item.line, part: `(${unit.label})` });

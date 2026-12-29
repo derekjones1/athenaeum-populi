@@ -106,7 +106,7 @@ $$x(t) = 5.0t\ \text{m/s} - \frac{1}{24}t^3\ \text{m/s}^3$$
 
 (d) Since the initial position is taken to be zero, we only have to evaluate the position function at the time when the velocity is zero. This occurs at $t$ = 6.3 s. Therefore, the displacement is
 
-$$\begin{aligned} x(6.3) &= 5.0\ \text{m/s}\ (6.3\ \text{s}) - \frac{1}{24}\ \text{m/s}^3\ (6.3\ \text{s})^3 \\[6pt] &= 21.1\ \text{m} \end{aligned}$$
+$$\begin{aligned} x(6.3) &= 5.0\ \text{m/s}\ (6.3\ \text{s}) \\ &\quad - \frac{1}{24}\ \text{m/s}^3\ (6.3\ \text{s})^3 \\[6pt] &= 21.1\ \text{m} \end{aligned}$$
 
 *Source note:* in this last equation the source leaves the letters $t$ and $t^3$ standing beside the values put in for them, and it prints the exponent in the unit of the second term as a letter. Here the values stand alone and the unit is m/s³; the result is the same.
 

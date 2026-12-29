@@ -119,7 +119,8 @@ solve", and "Edits after the solve" (the ledger snapshot first).
 7. **Head and foot**, once: `$SP/kc/head.md` (frontmatter with
    `source_chapters`, and the callout) and `$SP/kc/foot.md` (the footer), in
    the wording of `physics.md`, "Knowledge Checks", "The page", and the
-   section page's form ("The footer"). Two clauses are held by a lint, each
+   section page's form ("The footer" of `physics.md` and of
+   `physics-inherited.md`). Two clauses are held by a lint, each
    on a page that has the thing: the closing added to each fill-in, and the
    sentence giving $g$, which is refused where no item carries it. So the
    footer is written twice, `foot.md` without the clause on $g$ and

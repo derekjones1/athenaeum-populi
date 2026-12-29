@@ -1,6 +1,7 @@
 /**
  * The lists a reader clears on a Physics page (source-readings.mjs) and the
- * `accept` of a corrected key (`correctedAcceptFault`), December 28, 2026.
+ * `accept` of a corrected key (`correctedAcceptFault`), December 28, 2026,
+ * which Chemistry's pages are held to as well.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -36,6 +37,20 @@ test('a corrected key accepts the source\'s print one unit away, and none two or
   assert.equal(fault('33.4', F3, '', print('-33.3')), null);
   assert.match(fault('33.4', F3, '', print('-33.3'), { unsigned: true }), /accept="33\.3"/);
   assert.equal(fault('-1.5', F2, '', print('1.5'), { unsigned: true }), null);
+  // A logarithm's key is measured at its decimal places, and its print written to them.
+  const P3 = 'decimal-places:3 last-digit:0';
+  assert.match(fault('5.219', P3, '', print('5.220')), /rounded to 3 decimal place\(s\) is one unit.*accept="5\.220"/);
+  assert.equal(fault('5.219', P3, '5.220', print('5.220')), null);
+  assert.equal(fault('1.512', P3, '1.511', print('1.5111')), null);
+  assert.match(fault('1.512', P3, '', print('1.5111')), /accept="1\.511"/);
+  assert.match(fault('-0.40', 'decimal-places:2 last-digit:0', '', print('-0.39')), /accept="-0\.39"/);
+  assert.equal(fault('7.63', 'decimal-places:2 last-digit:0', '', print('7.66')), null);
+  assert.match(fault('7.63', 'decimal-places:2 last-digit:0', '7.66', print('7.66')), /take it out/);
+  // …not a small number beside it in the source's answer, which is 0 at those places.
+  assert.equal(fault('6.5155', 'decimal-places:4 last-digit:0', '6.5156', [...print('3.051\\times10^{-7}'), ...print('6.5156')]), null);
+  // A print at a tie is rounded half up; a `last-digit` allowance holds the print itself.
+  assert.match(fault('1.2', F2, '', print('1.25')), /accept="1\.3"/);
+  assert.equal(fault('8.28', 'decimal-places:2 last-digit:1', '', print('8.29')), null);
   // Not read: no declared figures, no print.
   assert.equal(fault('15', '', '', print('16')), null);
   assert.equal(fault('15', F2, '', undefined), null);
@@ -53,6 +68,23 @@ test('the keys gate fails a filed correction whose `accept` lacks the print, and
   assert.deepEqual(failures('6.09'), []);
   assert.equal(failures('').length, 1);
   assert.match(failures('')[0], /^e1: the key "6\.10" corrects the source.*accept="6\.09"/);
+});
+
+test('a Chemistry correction is held to the same rule, and a figure-count correction is not read', () => {
+  const page = 'content/physical-sciences/chemistry/03-composition-of-substances-and-solutions/03-molarity.md';
+  const stem = 'If 0.1718 L of a 0.3556-*M* C₃H₇OH solution is diluted to a concentration of 0.1222 *M*, what is the volume of the resulting solution?';
+  const failures = (print, answer, form, accept) => {
+    const state = gateState(process.cwd(), [{ page, exercise: 'e1', erratum: 1, kind: 'key', reason: 'r' }]);
+    judgeSectionPage(state, { book: 'chemistry', localPath: page, sourceSection: '3.3', moduleId: 'm1' }, fillin(`${stem} Enter the volume in liters.`, answer, form, accept), module(exercise('e1', stem.replaceAll('*', ''), print)).replace('review-problems', 'exercises'));
+    return state.failures.map(({ detail }) => detail);
+  };
+  const F4 = 'sig-figs:4 last-digit:0';
+  assert.deepEqual(failures('0.5000 L', '0.4999', F4, '0.5000'), []);
+  assert.equal(failures('0.5000 L', '0.4999', F4, '').length, 1);
+  assert.match(failures('0.5000 L', '0.4999', F4, '')[0], /^e1: the key "0\.4999" corrects the source.*accept="0\.5000"/);
+  assert.match(failures('0.5003 L', '0.4999', F4, '0.5003')[0], /take it out of `accept`/);
+  // 350 is 349 at two figures: typed, it is `form`, so the key needs no member.
+  assert.deepEqual(failures('350 L', '349', F3, ''), []);
 });
 
 test('gravityUnsaid lists an item whose solution works with g and whose stem gives none', () => {

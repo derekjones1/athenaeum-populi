@@ -145,7 +145,7 @@ node. As Na⁺ spreads along the inside of the membrane of the axon segment, the
 charge starts to dissipate. If the node were any farther down the axon, that
 depolarization would have fallen off too much for voltage-gated Na⁺ channels
 to be activated at the next node of Ranvier. If the nodes were any closer
-together, the speed of propagation would be slower.
+together, the speed would be slower.
 ===CHECKS===
 there are no voltage-gated Na⁺ channels until the first node of Ranvier
 the distance between nodes is the optimal distance to keep the membrane still depolarized above threshold at the next node
@@ -958,7 +958,7 @@ professional sports organizations in the United States because they impart an
 unfair advantage to athletes who take them. In addition, the drugs can cause
 significant and dangerous side effects. For example, anabolic steroid use can
 increase cholesterol levels, raise blood pressure, and damage the liver.
-Altered testosterone levels (both too low or too high) have been implicated in
+Altered hormone levels (both too low or too high) have been implicated in
 causing structural damage to the heart, and increasing the risk for cardiac
 arrhythmias, heart attacks, congestive heart failure, and sudden death.
 ===CHECKS===

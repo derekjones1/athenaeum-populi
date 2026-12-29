@@ -5,7 +5,8 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { arithmeticValue, assemble, bookSections, chapterBlocks, checkSources, closingCase, exampleTitles, findLeaks, heldToPage, lastBound, optionBound, pageExample, plannedWeights, printedOrderings, restatedLeg, proseConfigurations, proseQuantumSets, provenanceResults, roundsTwice, sharedOptionSets, solutionPrints, withListedParts } from './knowledge-check.mjs';
+import { keyNumeral } from '../verify/verify-source-keys.mjs';
+import { arithmeticValue, assemble, bookSections, chapterBlocks, checkSources, closingCase, exampleTitles, findLeaks, heldToPage, lastBound, optionBound, pageExample, plannedWeights, printedOrderings, restatedLeg, proseConfigurations, proseQuantumSets, provenanceResults, roundsTwice, sharedOptionSets, solutionPrints, unitsApart, withListedParts } from './knowledge-check.mjs';
 import { workedExampleUnits, workedExamples } from '../lib/keyed-units.mjs';
 import { loadElements } from '../lib/elements.mjs';
 
@@ -915,15 +916,61 @@ test('leaks list a two-figure key another item prints, last and marked, on a Phy
   const read = (file) => findLeaks(page, { file }).map((leak) => [leak.key, leak.part, leak.printedLine, Boolean(leak.pair)]);
   assert.deepEqual(read(PHYSICS_CHECK), [
     ['125', 'stem', 3, false],
-    ['6.2', 'stem', 3, true], ['6.2', 'option', 5, true], ['6.2', 'rubric', 10, true], ['6.2', 'display', 16, true],
-  ], 'every part a learner reads; neither the end nor the start of a longer number, nor 12 for −12');
+    ['6.2', 'option', 5, true], ['6.2', 'rubric', 10, true], ['6.2', 'model answer', 10, true], ['6.2', 'display', 16, true],
+  ], 'every part a learner reads, but not the 6.2 N, a force; neither the end nor the start of a longer number, nor 12 for −12');
   assert.deepEqual(read('content/physical-sciences/chemistry/knowledge-check-01-03.md'), [['125', 'stem', 3, false]]);
   const file = path.join(mkdtempSync(path.join(tmpdir(), 'kc-leaks-')), 'content/physical-sciences/physics-1/knowledge-check-01-04.md');
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, page);
   const run = spawnSync(process.execPath, [SCRIPT, 'leaks', file], { encoding: 'utf8' });
   assert.equal(run.status, 0, 'a list, never a failure');
-  assert.match(run.stdout, /key "6\.2" \(line 1\) printed as "6\.2" in the display at line 16 \(two figures\)\n5 candidate leak\(s\) — read each; this is not a verdict \(4 of them a two-figure key/);
+  assert.match(run.stdout, /key "6\.2" \(line 1\) printed as "6\.2" in the display at line 16 \(two figures\)\n5 candidate leak\(s\) — read each; this is not a verdict \(4 of them a two-figure key[^)]*\); 1 two-figure pair\(s\) dropped, /);
+});
+
+test('leaks read a self-check\'s model answer, on every book, apart from its rubric (December 28, 2026)', () => {
+  const page = [
+    '{{< textin question="A frame that turns is ________." answer="noninertial" accept="accelerating" >}}',
+    '{{< selfcheck question="Does the first law apply to your car?" >}}\nIt does: the car is not accelerating.\n===CHECKS===\nthe net force is zero\n{{< /selfcheck >}}',
+    '{{< fillin question="How far does it go?" answer="125" answerForm="whole-number" >}}',
+    '{{< selfcheck question="How far is far?" >}}\nA walk of 125 m.\n{{< /selfcheck >}}',
+  ].join('\n\n');
+  const read = (file) => findLeaks(page, { file }).map((leak) => [leak.key, leak.part, leak.printedLine]).sort();
+  const rows = [['125', 'model answer', 11], ['accelerating', 'model answer', 3]];
+  assert.deepEqual(read(PHYSICS_CHECK), rows, 'and a reveal with no rubric is all model answer');
+  assert.deepEqual(read('content/life-health-sciences/biology/knowledge-check-01-03.md'), rows);
+  // A Physics vector and function are looked for there too.
+  const shaped = ['{{< fillin question="Find it." answer="3.0+1.5t^2" >}}', '{{< fillin question="Find it now." answer="\\langle 4.0,2.9\\rangle" >}}',
+    '{{< selfcheck question="Why?" >}}\nHere $v(t) = 3.0 + 1.5t^2$, from 4.0 m to 2.9 m.\n===CHECKS===\nit rises\n{{< /selfcheck >}}'].join('\n\n');
+  assert.deepEqual(findLeaks(shaped, { file: PHYSICS_CHECK }).map((leak) => [leak.key, leak.part]).sort(), [['3.0+1.5t^2', 'model answer'], ['\\langle 4.0,2.9\\rangle', 'model answer']]);
+});
+
+test('leaks read no word in a TeX command that sets a sign or the type (Knowledge Check 2\'s \\times, December 28, 2026)', () => {
+  const read = (key, text) => findLeaks([`{{< textin question="It is the ________." answer="${key}" >}}`, `{{< selfcheck question="${text}" >}}\nSo.\n===CHECKS===\nso\n{{< /selfcheck >}}`].join('\n\n')).map((leak) => leak.as);
+  assert.deepEqual(read('time', 'It gives $4.2 \\times 10^{23}$ J. Why?'), []);
+  assert.deepEqual(read('right', 'Here $\\left(\\frac{a}{b}\\right)$ is whole. Why?'), []);
+  assert.deepEqual(read('time', 'It gives $4.2 \\times 10^{23}$ J three times. Why?'), ['times'], 'the word beside the sign');
+  assert.deepEqual(read('right', 'It moves $4\\ \\text{m right}$. Why?'), ['right'], 'the words a command sets are print');
+  assert.deepEqual(read('delta', 'Here $\\Delta H$ is negative. Why?'), ['delta'], 'a letter keeps its name');
+});
+
+test('a two-figure pair is dropped only where both units are read and are of two dimensions (December 28, 2026)', () => {
+  const apart = (display, text, key = '4.9') => unitsApart(display, text, keyNumeral(key));
+  const CM = '$4.9\\ \\text{cm}$';
+  for (const text of ['a 4.9 lb bag', 'at 4.9 m/s downward', 'a 4.90-N force', '$F = 4.9\\ \\text{N}$', '$F$ = $4.9$ N', '4.9 minutes later', 'turned by $4.9^\\circ$', '4.9 lb, then 4.9 s']) assert.ok(apart(CM, text), text);
+  // The same quantity, or one a reader must tell apart.
+  for (const text of ['4.9 cm away', 'a 4.9-m rope', '4.9 inches', '4.9 furlongs', 'Week 4.9', '$4.9\\hat{\\mathbf{i}}$ N', '$(1.2, 4.9)$ N', '4.9 and 5.0 N', '4.9 ± 0.3 lb', '$4.9m$', '$4.9\\,s$', '4.9 m^{1/2}', '4.9 N·furlong', '4.9 lb, then 4.9 more']) assert.ok(!apart(CM, text), text);
+  // One dimension in two writings.
+  for (const [display, text] of [['$4.9\\ \\text{J}$', '4.9 N·m'], ['$4.9\\ \\text{N}$', '4.9 lb'], ['$4.9\\ \\text{kg}$', '4.9 lb'], ['$4.9\\ \\text{m/s}^2$', '4.9 N/kg'], ['$4.9\\ \\text{W}$', '4.9 J/s'], ['$4.9\\ \\text{rad/s}$', '4.9 Hz'], ['$4.9\\ \\text{W/(m}^2\\cdot\\text{K)}$', '4.9 W/(m² K)'], ['4.9 W/(m²·K)', '4.9 W/(m² K)']]) assert.ok(!apart(display, text), `${display} | ${text}`);
+  assert.ok(!apart('$4.9$', '4.9 N'), 'a key whose display names no unit');
+  assert.ok(!apart('', '4.9 N'), 'or that has none');
+  // A power of ten is another number, and the key beside it is still read.
+  assert.ok(apart(CM, '$4.9 \\times 10^{3}$ m and 4.9 s'));
+  // On Knowledge Check 1: what is dropped is counted, never lost.
+  const markdown = readFileSync(path.join(ROOT, PHYSICS_CHECK), 'utf8');
+  const dropped = [];
+  const listed = findLeaks(markdown, { file: PHYSICS_CHECK, dropped });
+  assert.ok(dropped.length > 0 && dropped.every((leak) => leak.pair), 'pairs alone are dropped');
+  assert.ok(!listed.some((leak) => dropped.includes(leak)));
 });
 
 test('leaks read a two-figure key in powers of ten, and an expression in another writing (Physics)', () => {

@@ -1889,7 +1889,7 @@ test('the Physics playbook, its run recipe, and every Physics brief carry rules,
   const briefs = ['run.md', 'author.md', 'checker.md', 'claim-pass.md', 'consistency.md', 'fix-check.md', 'render-reader.md', 'run-facts-template.md', 'solve.md'];
   const onDisk = readdirSync(new URL('docs/briefs/physics/', repositoryRoot)).filter((name) => name.endsWith('.md') && name !== 'kc-run.md');
   assert.deepEqual([...onDisk].sort(), [...briefs].sort(), 'every brief of docs/briefs/physics is read here, or (kc-run.md and kc-prompts/) by the test above');
-  for (const [name, text] of [['docs/subjects/physics.md', rules], ...briefs.map((brief) => [`docs/briefs/physics/${brief}`, read(`docs/briefs/physics/${brief}`)])]) {
+  for (const [name, text] of [['docs/subjects/physics.md', rules], ['docs/subjects/physics-inherited.md', read('docs/subjects/physics-inherited.md')], ...briefs.map((brief) => [`docs/briefs/physics/${brief}`, read(`docs/briefs/physics/${brief}`)])]) {
     assert.deepEqual(provenanceFound(text).map((mark) => `${mark.what}: ${mark.found}`), [], `${name}: state the rule, and move the story to docs/history/physics.md`);
   }
   assert.equal(provenanceFound('- **A zero is exact** *(chapter 2)*, ruled December 27, 2026 (Derek).').length, 3, 'a date, a chapter tag, and a name are each found');
@@ -1897,12 +1897,12 @@ test('the Physics playbook, its run recipe, and every Physics brief carry rules,
 
 // ---- a tag names a check that exists ------------------------------------------
 
-/** The Physics documents: the playbook, and every brief and prompt of its kit. */
+/** The Physics documents: the playbook, the page of what it takes from Chemistry, and every brief and prompt of its kit. */
 function physicsDocuments() {
   const kit = new URL('docs/briefs/physics/', repositoryRoot);
   const briefs = readdirSync(kit).filter((name) => name.endsWith('.md')).map((name) => `docs/briefs/physics/${name}`);
   const prompts = readdirSync(new URL('kc-prompts/', kit)).filter((name) => name.endsWith('.md')).map((name) => `docs/briefs/physics/kc-prompts/${name}`);
-  return ['docs/subjects/physics.md', ...briefs, ...prompts];
+  return ['docs/subjects/physics.md', 'docs/subjects/physics-inherited.md', ...briefs, ...prompts];
 }
 
 const TAG_KINDS = 'browser tests?|lints?|gates?|tests?';
@@ -1992,6 +1992,58 @@ test('the page of what Chemistry inherits names live originals, and the author a
     assert.ok(!readFirst.includes(other), `the author's reading list no longer sends an author to ${other}`);
   }
   assert.ok(read('docs/briefs/chemistry/checker.md').includes('docs/subjects/chemistry-inherited.md'), 'the checker brief names the page');
+});
+
+// ---- what Physics takes from Chemistry -----------------------------------------
+
+/** The bold openings of a page's bullets and numbered items: `[{ line, bold }]`. A star inside a code mark does not close one. */
+function boldOpenings(text) {
+  return [...text.matchAll(/^[ \t]*(?:[-*]|\d+\.)[ \t]+\*\*((?:[^*`]|`[^`]*`|\*(?!\*))+?)\*\*/gm)]
+    .map((match) => ({ line: text.slice(0, match.index).split('\n').length, bold: match[1].replace(/\s+/g, ' ') }));
+}
+
+test('the page of what Physics takes from Chemistry names live originals and keeps each rule\'s opening words, and the author and checker are sent to it and not to those sections', async () => {
+  const { sectionNamed } = await import('./corpus-words.mjs');
+  // docs/subjects/physics-inherited.md states once what Physics 1 takes from
+  // five sections of docs/subjects/chemistry.md, which stays the original. A
+  // rule reworded there must be reworded here too, and nothing said so: a
+  // rule's bold opening is the same words in both, so a rule renamed or
+  // removed in chemistry.md fails here. (A change under an unchanged opening
+  // is the drift reader's.)
+  const PAGE = 'docs/subjects/physics-inherited.md';
+  const TAKEN = ['The section page, in order', 'Exercises', 'Notation', 'Measured quantities', 'Figures'];
+  const page = read(PAGE);
+  const chemistry = read('docs/subjects/chemistry.md');
+  const parts = page.split(/^## /m).slice(1);
+  assert.deepEqual(parts.map((part) => part.split('\n', 1)[0]), TAKEN, 'the page has the five sections, in chemistry.md\'s order');
+  for (const part of parts) {
+    const title = part.split('\n', 1)[0];
+    const last = part.trim().split(/\n\s*\n/).pop().replace(/\s+/g, ' ');
+    assert.match(last, /^Originals: chemistry\.md "/, `${PAGE}: "${title}" ends with its "Originals:" line`);
+    const names = [...last.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+    assert.equal(names[0], title, `${PAGE}: "${title}" names its own original first`);
+    // (One heading: that text, or one that goes on after it, "Measured quantities: …".)
+    for (const name of names) assert.doesNotThrow(() => sectionNamed(chemistry, name, 'docs/subjects/chemistry.md'), `chemistry.md still has the heading "${name}", which ${PAGE} names as an original`);
+  }
+  const original = chemistry.replace(/\s+/g, ' ');
+  const openings = boldOpenings(page);
+  assert.ok(openings.length >= 140, `the bold openings are read (${openings.length})`);
+  for (const { line, bold } of openings) {
+    assert.ok(original.includes(bold), `${PAGE}:${line}: "${bold}" is not in chemistry.md — a rule was reworded or removed there: read it and change this page to match`);
+  }
+  assert.deepEqual(boldOpenings('- **A `**bold**` mark\n  here** and\n1. **Two.** x\nplain **three**').map((entry) => entry.bold), ['A `**bold**` mark here', 'Two.'], 'the reader itself');
+  // The two readers: sent to the page, and to none of the five sections in chemistry.md.
+  const author = read('docs/briefs/physics/author.md');
+  const checker = read('docs/briefs/physics/checker.md');
+  const lists = {
+    'docs/briefs/physics/author.md §1': author.slice(author.indexOf('## 1. Read'), author.indexOf('\n## ', author.indexOf('## 1. Read') + 5)),
+    'docs/briefs/physics/checker.md "Then read"': checker.slice(checker.indexOf('Then read:'), checker.indexOf('\n## 1. Enumerate')),
+  };
+  for (const [name, list] of Object.entries(lists)) {
+    assert.ok(list.length > 500, `${name} is read`);
+    assert.ok(list.includes(`\`${PAGE}\`, whole`), `${name} sends the reader to ${PAGE}, whole`);
+    for (const title of TAKEN) assert.ok(!list.replace(/\s+/g, ' ').replace(/`docs\/subjects\/calculus\.md`, "Figures"/, '').includes(`"${title}"`), `${name} sends the reader to "${title}", which ${PAGE} states`);
+  }
 });
 
 // Condensed structural formulas (Chemistry 2e chapter 20, December 10, 2026):

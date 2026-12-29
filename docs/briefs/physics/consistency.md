@@ -18,8 +18,8 @@ Search the repository, never the scratchpad.
 - The run's pages under `content/physical-sciences/physics-1/`, with the
   chapter's `_index.md`, and the earlier pages your task names, for the
   forms to match.
-- `docs/subjects/physics.md`, and the `chemistry.md` sections it takes by
-  name.
+- `docs/subjects/physics.md`, and `docs/subjects/physics-inherited.md`, whole;
+  a shape row they cite is in `docs/subjects/chemistry.md`, "Shape rows".
 - `$SP/run-facts.md` and the inventory your task names.
 - For the source's wording, the CNXML:
   `sources/openstax/osbooks-university-physics-bundle/modules/<id>/index.cnxml`.
@@ -43,7 +43,7 @@ Search the repository, never the scratchpad.
 - **An exercise the source repeats in two sections** is disclosed in both
   footers, no value printed; the shared quantities' keys agree, or the method
   explains the difference.
-- **Hints of one family alike**, and inside the pairs of `chemistry.md`,
+- **Hints of one family alike**, and inside the pairs of `physics-inherited.md`,
   "Hints". A phrase only on items with one kind of key is a leak.
 - Self-checks; Source notes (form, placement, no key worked out); footer
   wording, and counts against the inventory; order inside Practice groups.

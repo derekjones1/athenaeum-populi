@@ -197,6 +197,7 @@ $$\text{density} = \frac{2.662 \times 10^{-22}\ \text{g}}{1.745 \times 10^{-22}\
 {{< fillin
   question="Silver crystallizes in an FCC structure. The edge length of its unit cell is 409 pm. What is the atomic radius of Ag in this structure? Enter the radius in picometers."
   answer="145"
+  accept="144"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$145\ \text{pm}$"
   hint="Ask along which line of the unit cell the atoms touch, and how many radii span it."
@@ -329,6 +330,7 @@ $$
 {{< fillin
   question="The edge length of the unit cell of KCl (NaCl-like structure, FCC) is 6.28 Å. Assuming anion-cation contact along the cell edge, calculate the radius of the potassium ion. The radius of the chloride ion is 1.82 Å. Enter the radius in angstroms."
   answer="1.32"
+  accept="1.33"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$1.32\ \text{Å}$"
   hint="Ask how many ionic radii span one edge of the unit cell."

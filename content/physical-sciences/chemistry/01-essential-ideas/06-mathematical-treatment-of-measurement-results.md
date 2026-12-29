@@ -344,6 +344,7 @@ $$\begin{aligned} \text{K} &= {}^\circ\text{C} + 273.15 = \frac{5}{9}({}^\circ\t
 {{< fillin
   question="Soccer is played with a round ball having a circumference between 27 and 28 in. and a weight between 14 and 16 oz. What are these specifications in units of centimeters and grams? Enter the smallest circumference in centimeters."
   answer="69"
+  accept="68"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$69\ \text{cm}$"
   hint="Find the factor that relates inches and centimeters in the table of conversion factors, and decide which unit must cancel."

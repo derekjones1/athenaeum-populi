@@ -372,6 +372,7 @@ basic
 {{< fillin
   question="A buffer solution is prepared from equal volumes of 0.200 *M* acetic acid and 0.600 *M* sodium acetate. Use $1.80 \times 10^{-5}$ as $K_\text{a}$ for acetic acid. What is the pH of a solution that results when 3.00 mL of 0.034 *M* HCl is added to 0.200 L of the original buffer? Enter the pH."
   answer="5.219"
+  accept="5.220"
   answerForm="decimal-places:3 last-digit:0"
   answerDisplay="$5.219$"
   hint="Use the Henderson-Hasselbalch equation; where acid is added, first let it react with the acetate ion and find the new amounts of the acid and its conjugate base."

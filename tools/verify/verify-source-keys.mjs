@@ -102,7 +102,8 @@
  * reader clears and the gate does not judge (source-readings.mjs): an item
  * whose solution works with g and whose stem gives none, an `accept` member
  * the module does not print, and a key at a tie. None is a failure. The
- * `accept` of a key that corrects the source is one: `correctedAcceptFault`.
+ * `accept` of a key that corrects the source is one, on a Chemistry page as on
+ * a Physics page: `correctedAcceptFault`.
  */
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -5682,6 +5683,13 @@ function roundedTo(numeral, figures) {
   return { ...numeral, mantissa: rounded, exponent: numeral.exponent + Number(drop) };
 }
 
+/** A numeral rounded half up to the place 10^`place`. */
+function roundedToPlace(numeral, place) {
+  if (numeral.exponent >= place) return numeral;
+  const divisor = 10n ** BigInt(place - numeral.exponent);
+  return { ...numeral, mantissa: numeral.mantissa / divisor + (2n * (numeral.mantissa % divisor) >= divisor ? 1n : 0n), exponent: place };
+}
+
 /**
  * A key that is the source's printed number to OTHER figures — the print
  * rounded to the key's fewer figures (1.81 × 10⁸ keyed 1.8 × 10⁸, 5.75 × 10⁴
@@ -5737,8 +5745,9 @@ export function atOtherFigures(printed, key, figures = null) {
 }
 
 /**
- * What is wrong with the `accept` of a Physics key that corrects the source
- * (docs/subjects/physics.md, "The figures of a measured key"), or null. The
+ * What is wrong with the `accept` of a Chemistry or Physics key that corrects
+ * the source (docs/subjects/chemistry.md, "Numeric keys";
+ * docs/subjects/physics.md, "The figures of a measured key"), or null. The
  * source's print, rounded to the key's figures, is still right where it stands
  * ONE unit of the key's last figure away, so it is a member of `accept`; two
  * units away or more it is a wrong answer, and no member. Before this the
@@ -5747,17 +5756,22 @@ export function atOtherFigures(printed, key, figures = null) {
  * `prints` are the source's numbers for what the closing asks, each a list of
  * components (one, for a number). Where the source prints several and one of
  * them stands one unit away, that one is the print. A vector is measured by
- * its component farthest away, and its member is the whole vector. Not read:
- * a key with no `sig-figs:<n>`; a key with a `last-digit` allowance, for what
- * it lacks; and a print of the other sign, except under a closing that asks a
- * size (`unsigned`), where the size printed is what is compared.
+ * its component farthest away, and its member is the whole vector. A logarithm's
+ * key (`decimal-places:<n>`: a pH, a pOH, a pK) is measured at its places. Not
+ * read: a key with neither count; a key with a `last-digit` allowance, for what
+ * it lacks; a print of the other sign, except under a closing that asks a
+ * size (`unsigned`), where the size printed is what is compared; and a key that
+ * is the print at other figures (`figures-differ`, no `prints`), since that
+ * print typed is `form`, never `incorrect` (350 typed for 349).
  */
 export function correctedAcceptFault(item, prints, { unsigned = false } = {}) {
   const figures = declaredFigures(item.form);
+  const places = figures ? null : declaredPlaces(item.form);
   const members = (answer) => keyMembers(answer)?.members.map(keyNumeral) ?? [keyNumeral(answer)];
   const key = members(item.answer);
-  if (!figures || !prints?.length || !key.every(Boolean)) return null;
-  const place = (numeral) => numeral.exponent + numeral.mantissa.toString().length - figures;
+  if (!(figures || places) || !prints?.length || !key.every(Boolean)) return null;
+  const place = (numeral) => (places ? -places : numeral.exponent + numeral.mantissa.toString().length - figures);
+  const atCount = (numeral) => (places ? roundedToPlace(numeral, -places) : roundedTo(numeral, figures));
   const exact = (numeral, exponent) => (numeral.negative ? -1n : 1n) * numeral.mantissa * 10n ** BigInt(numeral.exponent - exponent);
   /** How far a print stands from the key's component, in thousandths of a unit of its last figure; null where the signs differ. */
   const apart = (printed, own) => {
@@ -5769,7 +5783,7 @@ export function correctedAcceptFault(item, prints, { unsigned = false } = {}) {
   };
   const measured = prints.filter((print) => print.length === key.length && print.every(Boolean)).map((print) => {
     const sized = unsigned && key.length === 1 && !key[0].negative ? [{ ...print[0], negative: false }] : print;
-    const rounded = sized.map((numeral) => roundedTo(numeral, figures));
+    const rounded = sized.map(atCount);
     const gaps = rounded.map((numeral, at) => apart(numeral, key[at]));
     return gaps.some((gap) => gap === null) ? null : { rounded, gap: gaps.reduce((a, b) => (a > b ? a : b)) };
   }).filter(Boolean);
@@ -5777,11 +5791,12 @@ export function correctedAcceptFault(item, prints, { unsigned = false } = {}) {
   const accepted = String(item.accept ?? '').split(';;').map((member) => member.trim()).filter(Boolean).map((written) => ({ written, numerals: members(written) }))
     .filter(({ numerals }) => numerals.length === key.length && numerals.every(Boolean));
   const holds = (numerals) => accepted.find((member) => member.numerals.every((numeral, at) => sameNumeral(numeral, numerals[at])));
-  const said = (numerals) => (numerals.length === 1 ? numeralTex(numerals[0], figures) : `\\langle ${numerals.map((numeral) => numeralTex(numeral, figures)).join(',')}\\rangle`);
+  const said = (numerals) => (places ? numerals.map((numeral) => Number(`${numeral.negative ? '-' : ''}${numeral.mantissa}e${numeral.exponent}`).toFixed(places)).join(',')
+    : numerals.length === 1 ? numeralTex(numerals[0], figures) : `\\langle ${numerals.map((numeral) => numeralTex(numeral, figures)).join(',')}\\rangle`);
   const beside = measured.find(({ gap }) => gap === 1000n);
   if (beside) {
     if (holds(beside.rounded) || /(?:^|\s)last-digit:[1-9]/.test(String(item.form))) return null;
-    return `the key ${JSON.stringify(item.answer)} corrects the source, whose print rounded to ${figures} significant figure(s) is one unit of the last figure away, and its \`accept\` lacks that print, so the source's own answer is marked wrong — add \`accept="${said(beside.rounded)}"\` under \`last-digit:0\``;
+    return `the key ${JSON.stringify(item.answer)} corrects the source, whose print rounded to ${places ? `${places} decimal place(s)` : `${figures} significant figure(s)`} is one unit of the last figure away, and its \`accept\` lacks that print, so the source's own answer is marked wrong — add \`accept="${said(beside.rounded)}"\` under \`last-digit:0\``;
   }
   const far = measured.filter(({ gap }) => gap > 1000n).map(({ rounded }) => holds(rounded)).find(Boolean);
   return far ? `the key ${JSON.stringify(item.answer)} corrects the source, and its \`accept\` holds the source's print, ${JSON.stringify(far.written)}, which stands two units of the last figure away or more: that is a wrong answer — take it out of \`accept\`` : null;
@@ -8491,6 +8506,9 @@ export function keyMembers(answer) {
   return members.length >= 2 ? { kind: match[1] === undefined ? 'point' : 'vector', members: members.map((member) => member.trim()) } : null;
 }
 
+/** A logarithm key's declared `decimal-places:<n>`, or null. */
+const declaredPlaces = (form) => Number(/(?:^|\s)decimal-places:(\d)(?:\s|$)/.exec(String(form || ''))?.[1]) || null;
+
 /** The figures a form declares (`sig-figs:3`), or null. */
 export const declaredFigures = (form) => Number(/(?:^|\s)sig-figs:(\d)(?:\s|$)/.exec(String(form || ''))?.[1]) || null;
 
@@ -10038,6 +10056,8 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     if (unit.measured !== undefined && !/(?:^|\s)reading:/.test(String(item.form || ''))) return judgeMeasuredFillin(item, unit, exercise, file);
     const key = keyNumeral(item.answer);
     if (!key) return { status: 'symbolic', exercise };
+    // (`prints`: the source's own numbers for what the closing asks, for `correctedAcceptFault`.)
+    const singly = (numerals) => numerals.map((numeral) => [numeral]);
     // A value read off a graph (`reading:<division>`, 9.2's syringe): the
     // key is what the figure's plotted data give, not the source's print —
     // "about 17–18 mL" is a reading, and so is every response within two
@@ -10109,7 +10129,7 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       const figures = String(item.form || '').match(/(?:^|\s)sig-figs:(\d)(?:\s|$)/);
       const rounded = same.length ? null : constants.find((numeral) => sameToFewerFigures(numeral, key, figures ? Number(figures[1]) : null));
       if (rounded) return { status: 'figures-differ', exercise, detail: `fillin keys the rate constant ${JSON.stringify(item.answer)}, which source ${unit.id} prints as ${JSON.stringify(rounded.printed)} — the same number to other figures` };
-      if (!same.length) return { status: 'key-differs', exercise, detail: `fillin keys the rate constant ${JSON.stringify(item.answer)}, which source ${unit.id} prints as ${constants.map((numeral) => numeral.printed).join(' or ')}` };
+      if (!same.length) return { status: 'key-differs', exercise, prints: singly(constants), detail: `fillin keys the rate constant ${JSON.stringify(item.answer)}, which source ${unit.id} prints as ${constants.map((numeral) => numeral.printed).join(' or ')}` };
       if (figures && !same.some((numeral) => numeral.sigMin <= Number(figures[1]) && Number(figures[1]) <= numeral.sigMax)) {
         return { status: 'figures-differ', exercise, detail: `fillin declares sig-figs:${figures[1]}, but source ${unit.id} prints ${JSON.stringify(same[0].printed)}` };
       }
@@ -10123,7 +10143,7 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     if (rows.length) {
       const asked = askedQuantity(rows, askedClosing(item.question));
       if (!asked) return { status: 'key-differs', exercise, detail: `source ${unit.id} answers with a table of ${rows.length} rows (${JSON.stringify(unit.answer.slice(0, 100))}); the item's closing sentence must name the row it keys by its first column's value` };
-      if (!sameNumeral(asked.numeral, key)) return { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} for the row ${JSON.stringify(asked.printed)}, whose quantity is ${asked.numeral.printed}` };
+      if (!sameNumeral(asked.numeral, key)) return { status: 'key-differs', exercise, prints: singly([asked.numeral]), detail: `fillin keys ${JSON.stringify(item.answer)} for the row ${JSON.stringify(asked.printed)}, whose quantity is ${asked.numeral.printed}` };
       // A pH per listed point (14.7): its count is its decimal places, as
       // any logarithm's below — 7.00 under decimal-places:2 is refused where
       // the source prints 7.
@@ -10179,7 +10199,7 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       }
       const held = lettered.find((entry) => entry.label === asked[0]);
       return sameNumeral(held.numeral, key) ? { status: 'confirmed', exercise }
-        : { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} for (${asked[0]}), which source ${unit.id} gives as ${held.numeral.printed} (${JSON.stringify(said.slice(0, 80))})` };
+        : { status: 'key-differs', exercise, prints: singly([held.numeral]), detail: `fillin keys ${JSON.stringify(item.answer)} for (${asked[0]}), which source ${unit.id} gives as ${held.numeral.printed} (${JSON.stringify(said.slice(0, 80))})` };
     }
     // A charge asked as a signed number ("Enter the charge as a signed
     // number, …") where the answer prints it only on an ion's symbol — "P:
@@ -10242,6 +10262,7 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
         return {
           status: 'key-differs',
           exercise,
+          prints: singly(named.filter((entry) => entry.name === asked[0]).map((entry) => entry.numeral)),
           detail: `fillin keys ${JSON.stringify(item.answer)} for the ${asked[0]}s, which source ${unit.id} gives as ${given} (${JSON.stringify(unit.answer.slice(0, 100))})`,
         };
       }
@@ -10297,6 +10318,7 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       return near && {
         status: 'key-differs',
         exercise,
+        prints: singly(numerals),
         detail: everyMassGiven
           ? `fillin keys ${JSON.stringify(item.answer)}, ${near.units} unit(s) from the ${JSON.stringify(near.numeral.printed)} source ${unit.id} prints, on an item whose stem prints every mass the key uses (a nuclide's mass in amu, and the page's constants): no atomic mass of this book's table enters, so this is a CORRECTION, never a row of ${DATA_REGISTER} and never the atomic-masses paragraph. List the key in DISCLOSED_DEVIATIONS (kind "key") with its erratum and give the item its Source note, or key the source's print`
           : `fillin keys ${JSON.stringify(item.answer)}, ${near.units} unit(s) from the ${JSON.stringify(near.numeral.printed)} source ${unit.id} prints, on an item no atomic mass enters: a key fetched from another table is no row of ${DATA_REGISTER}. Key the source's print, or — where the page's table or a corrected appendix value gives another — list the key in DISCLOSED_DEVIATIONS with its erratum and give the item its Source note`,
@@ -10305,7 +10327,7 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     const dataDiffers = (numerals) => {
       const near = elements && allowance && !logarithmKey && massEnters ? dataDifference(key, numerals) : null;
       if (near && (table || statesNoNumber(item.question) || !declared || (near.numeral.sigMin <= Number(declared[1]) && Number(declared[1]) <= near.numeral.sigMax))) {
-        return { status: 'data-differs', exercise, sourcePrint: near.numeral.printed, units: near.units };
+        return { status: 'data-differs', exercise, sourcePrint: near.numeral.printed, units: near.units, prints: singly(numerals) };
       }
       return null;
     };
@@ -10322,7 +10344,7 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       const under = answerUnits(unit.answer).filter((entry) => entry.unit === asked).map((entry) => entry.numeral);
       if (!under.some((numeral) => sameNumeral(numeral, key))) {
         return dataDiffers(under) ?? nearUnmassed(under)
-          ?? { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} for the value in ${asked}, which source ${unit.id} gives as ${under.map((numeral) => numeral.printed).join(' or ')} (${JSON.stringify(unit.answer.slice(0, 100))})` };
+          ?? { status: 'key-differs', exercise, prints: singly(under), detail: `fillin keys ${JSON.stringify(item.answer)} for the value in ${asked}, which source ${unit.id} gives as ${under.map((numeral) => numeral.printed).join(' or ')} (${JSON.stringify(unit.answer.slice(0, 100))})` };
       }
       const figures = String(item.form || '').match(/(?:^|\s)sig-figs:(\d)(?:\s|$)/);
       const same = under.filter((numeral) => sameNumeral(numeral, key));
@@ -10381,7 +10403,7 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // book's masses is a data difference from that number and no other.
     if (held) {
       return dataDiffers(held.numerals) ?? nearUnmassed(held.numerals)
-        ?? { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} for ${held.what}, which source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 100))}` };
+        ?? { status: 'key-differs', exercise, prints: singly(held.numerals), detail: `fillin keys ${JSON.stringify(item.answer)} for ${held.what}, which source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 100))}` };
     }
     // A number printed with its sign after it ("N = 3−") is the signed number.
     // One such pair alone ("P = 3−", 18.8's printed (e), one part each) is
@@ -10423,6 +10445,7 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       return {
         status: 'key-differs',
         exercise,
+        prints: singly(printed),
         detail: `fillin keys ${JSON.stringify(item.answer)} but source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}`,
       };
     }
@@ -11067,6 +11090,8 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
   const readAs = ({ exercise, status }) => (exercise && (!['prose-key', 'unkeyed', 'figure', 'symbolic'].includes(status) || !units?.some((unit) => (unit.group ?? unit.id) === exercise.id)) ? exercise.id : null);
   const onPage = pageItems(pageMarkdown);
   const physics = subjectOf(section.localPath) === 'physics';
+  // The subjects whose corrected key accepts the source's rounded print (`correctedAcceptFault`).
+  const acceptsPrint = ['chemistry', 'physics'].includes(subjectOf(section.localPath));
   const listing = (units ?? []).filter((unit) => listedReplies(unit));
   /** An item's place among the page's multiple choices that print every question of one stem answered by a list, `{ at, of }`, or null. */
   const placeOf = (item) => {
@@ -11201,7 +11226,7 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
           if (item.type === 'textin') counts.textinDisclosed = (counts.textinDisclosed ?? 0) + 1;
           else counts[item.type].disclosed += 1;
           notes.push(`${where} keys against the source on purpose (erratum ${deviation.erratum})`);
-          const fault = physics && item.type === 'fillin' ? correctedAcceptFault(item, keyedVerdict.prints, { unsigned: UNSIGNED_ASK.test(askedClosing(item.question)) }) : null;
+          const fault = acceptsPrint && item.type === 'fillin' ? correctedAcceptFault(item, keyedVerdict.prints, { unsigned: UNSIGNED_ASK.test(askedClosing(item.question)) }) : null;
           if (fault) failures.push({ page: section.localPath, line: item.line, detail: `${keyedVerdict.exercise.id}: ${fault}` });
         } else {
           failures.push({

@@ -35,12 +35,11 @@ before you solved its item is named at the top of your report.
 
 Then read: `$SP/run-facts.md` (a page that follows a parent decision is not
 defective for it); `docs/subjects/physics.md`, whole but for nine sections
-(the next paragraph); in
-`docs/subjects/chemistry.md`, "The section page, in order", "Exercises" with
-its subsections, "Notation", "Measured quantities", "Graph readings" where
-the page has one, "Figures", and the rows under "Shape rows" that the run
-facts list, plus the row of any other shape the page builds;
-`docs/subjects/chemistry-inherited.md`, whole; and in
+(the next paragraph); `docs/subjects/physics-inherited.md`, whole, in place of
+the sections of `docs/subjects/chemistry.md` it carries; in `chemistry.md`
+itself only "Graph readings" where the page has one, and the rows under "Shape
+rows" that the run facts list, plus the row of any other shape the page
+builds; `docs/subjects/chemistry-inherited.md`, whole; and in
 `docs/subjects/life-sciences.md` only "Defect classes the checkers find".
 Where the page has an `apfigure`, also `docs/subjects/math.md`, "Static
 figures: graph-core rules". Read a long file in consecutive ranges from its
@@ -83,7 +82,7 @@ here is right. A missing part is the defect this pass exists to catch.
   key whose VALUE the source does not print; a key written to other figures
   than the stem's data give, every printed digit of a whole-number datum
   counted; a `sig-figs` count that is not the key's; a `last-digit` that
-  `chemistry.md`, "Numeric keys", would set the other way (say which numbers
+  `physics-inherited.md`, "Numeric keys", would set the other way (say which numbers
   are fetched from a table), but a corrected key and a value from the page's own
   table, whose forms are `physics.md`'s ("The figures of a measured key"); a
   stem that does not name the unit the key is in. A key that differs from the source's print only in its count of
@@ -168,7 +167,7 @@ here is right. A missing part is the defect this pass exists to catch.
   clause is a run of the model answer's words (the lint holds that; read for
   what it cannot — a clause that checks nothing, a clause that is no whole
   statement or has no subject (but for the two halves of a one-value answer,
-  `chemistry.md`, "Selfchecks"), a question of the stem, or a reason it
+  `physics-inherited.md`, "Selfchecks"), a question of the stem, or a reason it
   asks for, with no clause, a "show that … equals X" with none that reaches X,
   and a clause on a thing the stem does not ask or that a note inside the
   answer corrects). **Read the model answer, a "Sample answer:" too, against
@@ -183,7 +182,7 @@ here is right. A missing part is the defect this pass exists to catch.
   `node -e 'import("./assets/js/lib/text/check-text.mjs").then(m=>console.log(m.checkText("<typed>","<answer>",{accept:"a|b"})))'`.
   A filler beyond the floor is not a finding when it is the ONE item of a
   headed body subsection no source item touches and the footer says so
-  (`chemistry.md`, "Added items").
+  (`physics-inherited.md`, "Added items").
 
 ## 3. Source fidelity, against the raw CNXML
 
@@ -216,7 +215,7 @@ The module is
   magnitude, a dropped hat, or a unit moved across a fraction bar is a
   defect.
 - **Notation, on the rendered rule** (`physics.md`, "Decided", 2;
-  `chemistry.md`, "Notation"): a quantity in a sentence is prose; a symbol
+  `physics-inherited.md`, "Notation"): a quantity in a sentence is prose; a symbol
   given its value is math, its value and unit prose, a condition included
   (`$x$ < 1`); an equation, a bare zero, two symbols, or a range with two ends
   is all math; punctuation is outside the math span and a display ends with
@@ -231,7 +230,7 @@ The module is
 - **Titled boxes** (no gate reads this): every `<note>` of the module with no
   class and a `<title>` is a `titledbox` at its source position, its title the
   source's word for word and its body the note's, and the page has no other.
-- **The small conventions** of `chemistry.md`, "The section page, in order",
+- **The small conventions** of `physics-inherited.md`, "The section page, in order",
   9, ticked one by one: a numbered figure or table in running text is a
   describing phrase; a reference to another section is a link to its page
   (plain text only in a hint, or while that page is not written), and the
@@ -239,7 +238,7 @@ The module is
 - **A part takes its period before an added question too**: the lint reads
   only the stem's end and an added "Enter", "Type", or "Sort" sentence.
 - **A Practice group of more than about twenty items is read for seams**
-  ("Added items", "A long group is divided").
+  (`physics-inherited.md`, "Added items", "A long group is divided").
 
 ## 4. Figures
 
@@ -274,7 +273,7 @@ picture. Caption verbatim with its credit.
 ## 4a. Hints, text answers, worked examples
 
 - **Read every hint with the item's key covered**, against the
-  allowed/forbidden table in `chemistry.md`, "Hints": if the hint alone
+  allowed/forbidden table in `physics-inherited.md`, "Hints": if the hint alone
   decides the item — an operation on its numbers, "add the components", a
   remark about this number's digits, the sign or quadrant of the result, the
   observation a judgment turns on — it is a defect. So is a hint that points
@@ -298,7 +297,7 @@ picture. Caption verbatim with its credit.
   `accept` lacks: search the module for "also called", "or", and the
   glossary's "(also, …)". The converse is a defect too: an `accept` member
   the module does NOT print and that is no spelling of the key
-  (`chemistry.md`, "Exercises", "An `accept` member is one of two things"), but
+  (`physics-inherited.md`, "Exercises", "An `accept` member is one of two things"), but
   for a cloze's sound everyday synonym (`physics.md`, "The practice floor and
   fillers") (gate `acceptUnprinted`: a list of the members the module does not
   print).
@@ -327,7 +326,7 @@ picture. Caption verbatim with its credit.
   rounding, reaches that item's key inside its allowance. Where a later step
   reuses a value the example has already rounded, the later step prints the
   value with the digits carried, the result unchanged, with the Source note
-  ("A worked example never reuses a value it has rounded"). Run it. On a
+  (`physics-inherited.md`, "A worked example never reuses a value it has rounded"). Run it. On a
   page that teaches a rule, apply the rule to every reason its examples
   state.
 
@@ -371,7 +370,7 @@ picture. Caption verbatim with its credit.
 - A select-the-term multiple choice under an objective heading that names
   its key: does the heading name at least one other option too? A stem or
   model answer that names a part by its letter on a page that prints no
-  letters is a defect ("Stems").
+  letters is a defect (`physics-inherited.md`, "Stems").
 - A phrase in the stems, or a sentence in the hints, that appears only on
   items with one kind of key ("with its sign" on the negative answers alone)
   is a leak by contrast: read the stems of like items side by side.
@@ -380,7 +379,7 @@ picture. Caption verbatim with its credit.
 - A display row longer than about 60 rendered characters is cut off on the
   page: report it.
 - An inline fraction that is hard to read as set — the `\dfrac` ban is on
-  watch (`chemistry.md`, "Notation"): report the line, the fraction, and
+  watch (`physics-inherited.md`, "Notation"): report the line, the fraction, and
   what a learner loses, as a CONCERN headed `\dfrac`.
 - An item, example, or sentence that sends the learner to a value the page
   does not print: answer each item with only what the page and its links

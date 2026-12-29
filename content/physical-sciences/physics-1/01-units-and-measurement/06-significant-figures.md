@@ -74,7 +74,7 @@ $$\text{Percent uncertainty} = \frac{\delta A}{A} \times 100\%$$
 
 **Solution.** Substitute the values into the equation:
 
-$$\begin{aligned} \text{Percent uncertainty} &= \frac{\delta A}{A} \times 100\% = \frac{0.3\ \text{lb}}{5.1\ \text{lb}} \times 100\% \\[6pt] &= 5.9\% \approx 6\% \end{aligned}$$
+$$\begin{aligned} \text{Percent uncertainty} &= \frac{\delta A}{A} \times 100\% \\[6pt] &= \frac{0.3\ \text{lb}}{5.1\ \text{lb}} \times 100\% \\[6pt] &= 5.9\% \approx 6\% \end{aligned}$$
 
 **Significance.** We can conclude the average weight of a bag of apples from this store is 5.1 lb ± 6%. Notice the percent uncertainty is dimensionless because the units of weight in $\delta A$ = 0.3 lb canceled those in $A$ = 5.1 lb when we took the ratio.
 
@@ -118,7 +118,7 @@ When combining measurements with different degrees of precision with the mathema
 
 1. *For multiplication and division, the result should have the same number of significant figures as the quantity with the least number of significant figures entering into the calculation*. For example, the area of a circle can be calculated from its radius using $A = \pi r^2$. Let’s see how many significant figures the area has if the radius has only two—say, $r$ = 1.2 m. Using a calculator with an eight-digit output, we would calculate
 
-   $$A = \pi r^2 = (3.1415927\ldots) \times (1.2\ \text{m})^2 = 4.5238934\ \text{m}^2$$
+   $$\begin{aligned} A &= \pi r^2 = (3.1415927\ldots) \times (1.2\ \text{m})^2 \\ &= 4.5238934\ \text{m}^2 \end{aligned}$$
 
    But because the radius has only two significant figures, it limits the calculated quantity to two significant figures, or
 
@@ -128,7 +128,7 @@ When combining measurements with different degrees of precision with the mathema
 
 2. *For addition and subtraction, the answer can contain no more decimal places than the least-precise measurement.* Suppose we buy 7.56 kg of potatoes in a grocery store as measured with a scale with precision 0.01 kg, then we drop off 6.052 kg of potatoes at your laboratory as measured by a scale with precision 0.001 kg. Then, we go home and add 13.7 kg of potatoes as measured by a bathroom scale with precision 0.1 kg. How many kilograms of potatoes do we now have and how many significant figures are appropriate in the answer? The mass is found by simple addition and subtraction:
 
-   $$7.56\ \text{kg} - 6.052\ \text{kg} + 13.7\ \text{kg} = 15.208\ \text{kg}$$
+   $$\begin{aligned} &7.56\ \text{kg} - 6.052\ \text{kg} + 13.7\ \text{kg} \\ &\quad = 15.208\ \text{kg} \end{aligned}$$
 
    Next, we identify the least-precise measurement: 13.7 kg. This measurement is expressed to the 0.1 decimal place, so our final answer must also be expressed to the 0.1 decimal place. Thus, the answer is rounded to the tenths place, giving us 15.2 kg.
 

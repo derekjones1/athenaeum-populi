@@ -44,6 +44,8 @@ test('the word count gives both Physics readers the playbook less exactly the se
     const entry = counts.readers[reader]?.reads.find((item) => item.file === PLAYBOOK);
     assert.ok(entry, `${reader} reads ${PLAYBOOK}`);
     assert.deepEqual(entry.except, exceptList(), `${reader}: "except" is the map of physics-reading.mjs, in the playbook's order`);
+    // What Physics takes from Chemistry is read on its own page, whole; chemistry.md itself is opened on demand and is in neither list.
+    assert.deepEqual(counts.readers[reader].reads.filter((item) => /^docs\/subjects\/(?:physics-inherited|chemistry)\.md$/.test(item.file)), [{ file: 'docs/subjects/physics-inherited.md' }], `${reader} reads docs/subjects/physics-inherited.md whole, and no section of chemistry.md`);
   }
 });
 

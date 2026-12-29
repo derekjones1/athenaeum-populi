@@ -151,7 +151,7 @@ $$\vec{\mathbf{D}}_{AD} = \vec{\mathbf{D}}_{AC} + \vec{\mathbf{D}}_{CD}$$
 
 The vector sum of two (or more) vectors is called the **resultant vector** or, for short, the *resultant*. When the vectors on the right-hand-side of this equation are known, we can find the resultant $\vec{\mathbf{D}}_{AD}$ as follows:
 
-$$\begin{aligned} \vec{\mathbf{D}}_{AD} &= \vec{\mathbf{D}}_{AC} + \vec{\mathbf{D}}_{CD} = 0.75\vec{\mathbf{D}}_{AB} - 0.2\vec{\mathbf{D}}_{AB} \\ &= (0.75 - 0.2)\vec{\mathbf{D}}_{AB} = 0.55\vec{\mathbf{D}}_{AB} \end{aligned}$$
+$$\begin{aligned} \vec{\mathbf{D}}_{AD} &= \vec{\mathbf{D}}_{AC} + \vec{\mathbf{D}}_{CD} \\ &= 0.75\vec{\mathbf{D}}_{AB} - 0.2\vec{\mathbf{D}}_{AB} \\ &= (0.75 - 0.2)\vec{\mathbf{D}}_{AB} = 0.55\vec{\mathbf{D}}_{AB} \end{aligned}$$
 
 When your friend finally reaches the pond at $B$, his displacement vector $\vec{\mathbf{D}}_{AB}$ from point $A$ is the vector sum of his displacement vector $\vec{\mathbf{D}}_{AD}$ from point $A$ to point $D$ and his displacement vector $\vec{\mathbf{D}}_{DB}$ from point $D$ to the fishing hole: $\vec{\mathbf{D}}_{AB} = \vec{\mathbf{D}}_{AD} + \vec{\mathbf{D}}_{DB}$ (see panel (c) of the fishing-trip figure above). This means his displacement vector $\vec{\mathbf{D}}_{DB}$ is the **difference of two vectors**:
 

@@ -68,14 +68,16 @@ with the briefs beside it, on `main`, and a Knowledge
 Check from `docs/briefs/calculus/kc-run.md`. University Physics Volume 1
 is `in-progress` (two units, 17 chapters, 99 sections, pinned December 23,
 2026, under `content/physical-sciences/physics-1/`; the site calls the
-three volumes Physics 1, 2, and 3); Chapters 1 to 6 (Chapter 2 the pilot's) are
-authored, with the Knowledge Check of the first block, its seven appendices are reference pages (Appendix C's constants
+three volumes Physics 1, 2, and 3); Chapters 1 to 9 (Chapter 2 the pilot's) are
+authored, with the Knowledge Checks of the first two blocks (Chapters 1 to 4
+and 5 to 8), its seven appendices are reference pages (Appendix C's constants
 and Appendix F's periodic table are the site's own, shared with Chemistry
 2e), and the Chapter Review page type (`chapter-review.md`, one per
 chapter, mapped under `reviews`) is built, and
 `docs/subjects/physics.md` records the scan, the decisions (made December
 23, 2026), the answer shapes ruled on the grader, the authoring rules the
-pilot wrote, and the state of the gates; a chapter is run from
+pilot wrote, and the state of the gates, and what the book takes from
+Chemistry is `docs/subjects/physics-inherited.md`; a chapter is run from
 `docs/briefs/physics/run.md` with the agent briefs beside it. A Knowledge
 Check (one per block of chapters, five in all) is run from
 `docs/briefs/physics/kc-run.md` under Chemistry's edition of the check

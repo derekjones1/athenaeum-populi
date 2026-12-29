@@ -1,5 +1,6 @@
 // The converse of verify-source-keys.test.mjs's "every corrected key of a
-// Chemistry page has its Source note on the page": a note that says a key
+// Chemistry page has its Source note on the page", for Chemistry and, since
+// December 28, 2026 (0 pages over), Physics 1: a note that says a key
 // was corrected ("the answer graded here is not the one the source prints")
 // stands over a corrected key, so a page carries no more such notes than it
 // has DISCLOSED_DEVIATIONS entries (the 14.3–14.7 readings, December 1,
@@ -45,9 +46,12 @@ test('a corrected-key note is counted; a fixed "for this exercise" sentence and 
   assert.deepEqual(notesOverDeviations([{ page: 'p.md', text: page }], [{ page: 'p.md' }, { page: 'p.md' }, { page: 'p.md' }]), [], 'one entry per note');
 });
 
-const pages = () => walkMarkdown(path.join(repositoryRoot, 'content/physical-sciences/chemistry'))
+const pages = (book) => walkMarkdown(path.join(repositoryRoot, 'content/physical-sciences', book))
   .map((file) => ({ page: path.relative(repositoryRoot, file), text: readFileSync(file, 'utf8') }));
 
-test('no Chemistry page says a key was corrected that DISCLOSED_DEVIATIONS does not record', () => {
-  assert.deepEqual(notesOverDeviations(pages(), DISCLOSED_DEVIATIONS), []);
+test('no Chemistry or Physics page says a key was corrected that DISCLOSED_DEVIATIONS does not record', () => {
+  for (const book of ['chemistry', 'physics-1']) {
+    assert.ok(pages(book).some(({ text }) => correctedKeyNotes(text) > 0), `${book}: the notes are read`);
+    assert.deepEqual(notesOverDeviations(pages(book), DISCLOSED_DEVIATIONS), []);
+  }
 });

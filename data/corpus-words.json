@@ -1,7 +1,7 @@
 {
   "//": "The words of the documents agents read (tools/build/corpus-words.mjs; docs/briefs/consolidate.md). A meter, not a gate: no number here is a limit, and nothing fails when a document grows past one. Each number under `documents`, and each reader's `words`, is the count RECORDED at the document's last record; `npm run corpus:words` prints the words now in use beside it. At a block's end the text added to each changed document is read for drift (docs/briefs/consolidate.md, \"At a block's end\"), and `npm run corpus:words -- --record <document>` then records its words and those of every reader of it; a document is consolidated whole only when Derek asks, by the cuts that cannot lose a rule. A new document is added to `documents` at the words it lands with, or to `uncounted` with the reason no agent reads it before working. Built December 1, 2026, when Derek asked that consolidation not be so restrictive that things are missed for its sake; it replaces the word budget of November 26 and its 3% headroom.",
   "documents": {
-    "AGENTS.md": 6061,
+    "AGENTS.md": 6079,
     "CLAUDE.md": 301,
     "docs/architecture.md": 3191,
     "docs/authoring-playbook.md": 7698,
@@ -64,26 +64,27 @@
     "docs/subjects/biology.md": 1239,
     "docs/subjects/calculus.md": 1278,
     "docs/subjects/chemistry-inherited.md": 2374,
-    "docs/subjects/chemistry.md": 45919,
+    "docs/subjects/chemistry.md": 47095,
     "docs/subjects/life-sciences.md": 12273,
     "docs/subjects/math.md": 15364,
     "docs/subjects/microbiology.md": 4610,
-    "docs/subjects/physics.md": 19006,
-    "docs/briefs/physics/author.md": 5404,
-    "docs/briefs/physics/checker.md": 4585,
+    "docs/subjects/physics-inherited.md": 16365,
+    "docs/subjects/physics.md": 19206,
+    "docs/briefs/physics/author.md": 5399,
+    "docs/briefs/physics/checker.md": 4588,
     "docs/briefs/physics/claim-pass.md": 2230,
-    "docs/briefs/physics/consistency.md": 514,
+    "docs/briefs/physics/consistency.md": 519,
     "docs/briefs/physics/fix-check.md": 615,
     "docs/briefs/physics/kc-prompts/README.md": 268,
-    "docs/briefs/physics/kc-prompts/author.md": 2464,
-    "docs/briefs/physics/kc-prompts/checker.md": 1793,
+    "docs/briefs/physics/kc-prompts/author.md": 2468,
+    "docs/briefs/physics/kc-prompts/checker.md": 1795,
     "docs/briefs/physics/kc-prompts/second-checker.md": 617,
     "docs/briefs/physics/kc-prompts/solver.md": 404,
     "docs/briefs/physics/kc-prompts/sweep.md": 845,
-    "docs/briefs/physics/kc-run.md": 2888,
+    "docs/briefs/physics/kc-run.md": 2893,
     "docs/briefs/physics/render-reader.md": 1190,
     "docs/briefs/physics/run-facts-template.md": 1301,
-    "docs/briefs/physics/run.md": 4124,
+    "docs/briefs/physics/run.md": 4139,
     "docs/briefs/physics/solve.md": 1323
   },
   "uncounted": {
@@ -99,7 +100,7 @@
   "readers": {
     "Chemistry section author": {
       "note": "What every Chemistry author reads before writing (docs/briefs/chemistry/author.md §1): the brief, the playbook, and the page of what the book inherits. The rows under \"Shape rows\" and the form sections under \"Graded items\" are read on demand, by the run facts' reading list, and are not counted here: `node tools/source/chemistry-shapes.mjs <chapter>` prints the words each section's list comes to.",
-      "words": 27533,
+      "words": 28149,
       "reads": [
         {
           "file": "docs/briefs/chemistry/author.md"
@@ -132,7 +133,7 @@
     },
     "Chemistry section checker": {
       "note": "docs/briefs/chemistry/checker.md, \"Read first\". Shape rows and form sections on demand, as for the author.",
-      "words": 27708,
+      "words": 28324,
       "reads": [
         {
           "file": "docs/briefs/chemistry/checker.md"
@@ -171,7 +172,7 @@
     },
     "Chemistry parent": {
       "note": "The orchestrating session at the start of a chapter run: the recipe, the run-facts template, the Anatomy and Physiology recipe's §0 that binds here, the consolidation brief, and AGENTS.md.",
-      "words": 17524,
+      "words": 17542,
       "reads": [
         {
           "file": "docs/briefs/chemistry/run.md"
@@ -224,8 +225,8 @@
       ]
     },
     "Physics section author": {
-      "note": "What every Physics section author reads before writing (docs/briefs/physics/author.md §1): the brief, the playbook less the sections another reader or another form owns, the sections of the Chemistry playbook that Physics takes by name, and the page of what the book inherits. The sections listed under \"except\" are opened on demand or are another reader's: `node tools/source/physics-reading.mjs` says which, and `node tools/source/physics-reading.mjs <chapter>` names the ones each page of a chapter opens. The run facts, and the rows of Chemistry's \"Shape rows\" they list, are not counted here.",
-      "words": 45725,
+      "note": "What every Physics section author reads before writing (docs/briefs/physics/author.md §1): the brief, the playbook less the sections another reader or another form owns, the page of what Physics takes from five sections of the Chemistry playbook, and the page of what that book inherits. The sections listed under \"except\" are opened on demand or are another reader's: `node tools/source/physics-reading.mjs` says which, and `node tools/source/physics-reading.mjs <chapter>` names the ones each page of a chapter opens. The run facts, the rows of Chemistry's \"Shape rows\" they list, and its \"Graph readings\" where a page has one are not counted here.",
+      "words": 39864,
       "reads": [
         {
           "file": "docs/briefs/physics/author.md"
@@ -245,14 +246,7 @@
           ]
         },
         {
-          "file": "docs/subjects/chemistry.md",
-          "only": [
-            "The section page, in order",
-            "Exercises",
-            "Notation",
-            "Measured quantities",
-            "Figures"
-          ]
+          "file": "docs/subjects/physics-inherited.md"
         },
         {
           "file": "docs/subjects/chemistry-inherited.md"
@@ -261,7 +255,7 @@
     },
     "Physics section checker": {
       "note": "docs/briefs/physics/checker.md, \"Then read\". The same sections of the playbook as the author, on demand by the same list.",
-      "words": 45761,
+      "words": 39908,
       "reads": [
         {
           "file": "docs/briefs/physics/checker.md"
@@ -281,14 +275,7 @@
           ]
         },
         {
-          "file": "docs/subjects/chemistry.md",
-          "only": [
-            "The section page, in order",
-            "Exercises",
-            "Notation",
-            "Measured quantities",
-            "Figures"
-          ]
+          "file": "docs/subjects/physics-inherited.md"
         },
         {
           "file": "docs/subjects/chemistry-inherited.md"

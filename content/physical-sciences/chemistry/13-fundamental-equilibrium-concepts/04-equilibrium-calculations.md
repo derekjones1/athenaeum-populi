@@ -312,6 +312,7 @@ The last two example exercises of this chapter demonstrate the application of th
 {{< fillin
   question="A 1.00-L flask is filled with 1.00 mole of H₂ and 2.00 moles of I₂. The value of the equilibrium constant for the reaction of hydrogen and iodine reacting to form hydrogen iodide is 50.5 under the given conditions. What are the equilibrium concentrations of H₂, I₂, and HI in moles/L? $\ce{H2(g) + I2(g) <=> 2HI(g)}$. Enter the equilibrium concentration of H₂."
   answer="0.07"
+  accept="0.06"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$0.07\ \text{mol/L}$"
   hint="Set up an ICE table and solve the equilibrium constant expression for the change with the quadratic formula."

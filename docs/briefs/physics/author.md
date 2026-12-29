@@ -47,15 +47,14 @@ Do what it says, and report what it did to your page.
    meets a construction, a drawing, or a rule that cites one of the nine and
    the list does not name it, read that section then, and say so in your
    report.
-3. `docs/subjects/chemistry.md`, for what Physics takes from it by name:
-   "The section page, in order", "Exercises" with all its subsections, and
-   "Notation"; under "Shape rows", the rows the run facts list for your
-   section ("Reading list"); "Measured quantities"; "Graph readings" where
-   you have one; and "Figures". Pass over what is about formulas, `\ce`,
-   state symbols, orbitals, atomic and molar masses, or the periodic table:
-   this book has none of it. The list is a first reading of the answers'
-   shapes: where a keyed answer fits another row, read that row then, and
-   say so in your report.
+3. `docs/subjects/physics-inherited.md`, whole: what this book takes from
+   Chemistry's section page, exercises, notation, measured quantities, and
+   figures, stated once. Do not read those sections in
+   `docs/subjects/chemistry.md`. That file is opened on demand, for two
+   things: under "Shape rows", the rows the run facts list for your section
+   ("Reading list"); and "Graph readings", where you have one. The list is
+   a first reading of the answers' shapes: where a keyed answer fits another
+   row, read that row then, and say so in your report.
 4. `docs/subjects/chemistry-inherited.md`, whole: what the page takes from
    the core, life-sciences, and math playbooks, stated once.
 5. **Only if your section keys a vector:** `docs/subjects/math.md`,
@@ -114,7 +113,7 @@ playbooks'. What follows is what they do not print or what goes wrong.
    printed correctly with no inline note, and named in the footer and your
    ledger; one in a stem or a caption takes a Source note too (`physics.md`,
    "Stems, closings, and displays" and "Figures").
-4. **Notation** (`physics.md`, "Decided", 2; `chemistry.md`, "Notation"): a
+4. **Notation** (`physics.md`, "Decided", 2; `physics-inherited.md`, "Notation"): a
    quantity in a sentence is prose (`6.0 km`, `−5.0 cm`); a symbol given its
    value there — body, solution, model answer, or stem — is the symbol in math
    and the rest prose (`$a$ = −9.8 m/s²`), a condition included (`$x$ < 1`);
@@ -127,7 +126,7 @@ playbooks'. What follows is what they do not print or what goes wrong.
    subscript, and sign.
 5. **Feature boxes** as callouts: `**Interactive**` ("Interactive boxes and
    simulations" of `physics.md`: the link on the noun phrase that names the
-   destination, never an embedded frame), `**Problem-Solving Strategy**` with
+   destination, never an embedded frame), `**Problem-Solving Strategy.**` with
    its title in italics. A titled law or definition is a `titledbox`, never an
    info callout (lint `titledCallout`); a boxed equation (`equation-callout`)
    is an `equationbox`, never an info callout or a bare display (lint
@@ -176,7 +175,7 @@ playbooks'. What follows is what they do not print or what goes wrong.
    is upright; report a figure where that looks wrong.
    Tables are Markdown from the CELLS, checked against the PDF. **A
    reference to another section is a link to that section's page**, named by
-   number and title with what is meant in words beside it (`chemistry.md`,
+   number and title with what is meant in words beside it (`physics-inherited.md`,
    "The section page, in order", 9); a section not written yet is plain
    text, and so is an appendix until its page is on disk (the run facts say
    which are).
@@ -238,7 +237,8 @@ it. Only this differs:
    without a printed answer omitted; then the clauses the page earns. **List in
    your ledger the words of a lead-in or of a closing sentence that each lettered
    part leaves out**, here and on a section page: the footer names them
-   (`physics.md`, "The footer", "divided exercises"), and no gate finds them.
+   (`physics.md`, "The footer", "divided exercises"); `verify-source-coverage
+   --verbose` lists the sentences no part prints (`unprintedLead`), to be read.
 
 `tools/fixtures/physics-review-specimen.md` is a sound page in this form, with
 four problems.
@@ -257,7 +257,7 @@ four problems.
   range's: "Enter the magnitude in meters." One named unit is spelled out, a
   quotient or product unit is its symbol ("m/s", "N·m") (lint
   `closingUnitHits`: a quotient or product unit spelled out).
-  `chemistry.md`, "Stems", has each rule once.
+  `physics-inherited.md`, "Stems", has each rule once.
 - **Every sentence you add** — to a stem, a note, a model answer, the
   footer — is read against every `textin` key and `accept` list of the page
   before you file it, a sentence a ruling gave you word for word included.
@@ -290,7 +290,7 @@ four problems.
   angle by up to 0.5°, the final reading included — and put in your ledger
   the exact value, the range, and the share of drawings the item would
   refuse.
-- **Numeric keys** (`chemistry.md`, "Numeric keys", "Measured quantities").
+- **Numeric keys** (`physics-inherited.md`, "Numeric keys", "Measured quantities").
   The key is a bare number, to the figures the stem's data give — a
   whole-number datum counts every printed digit, trailing zeros included.
   Declare `sig-figs:<n> last-digit:<k>`, k by where the numbers come from; a
@@ -337,7 +337,7 @@ four problems.
   included — each sign, axis, quadrant, and unit derived from the words of
   the problem before you read the source's value. **A worked example never
   reuses a value it has rounded**: where a later step needs an earlier
-  result, print it there with the digits carried (`chemistry.md`, "Numeric
+  result, print it there with the digits carried (`physics-inherited.md`, "Numeric
   keys"), with its Source note, and report whether the source's print
   is right at its own figures (then it has no erratum). A real-world number
   in an example's stem is a claim; list what does not reproduce. A number
@@ -357,7 +357,7 @@ four problems.
   stem's order, the key the source's; never an invented distractor. Within
   that, where the answer is yes or no, scalar or vector, or one of the
   lettered parts, it is a `multiplechoice`, not a `selfcheck`
-  (`chemistry.md`, "Multiple choice stays open"). If you believe a source
+  (`physics-inherited.md`, "Multiple choice stays open"). If you believe a source
   gate will not read the form, say so in your report; do not retreat to a
   `selfcheck`. A stem that also says "Explain" takes the choice, then a
   `selfcheck` (the `yes-or-no` and `choice-with-reason` rows).
@@ -369,7 +369,7 @@ four problems.
   making one point), each COPIED from the model answer as a run of its words
   (lint `isWordRun`), each a whole statement, with its subject, that checks
   something; only a one-value answer is split into the quantity named and its
-  value with its unit (`chemistry.md`, "Selfchecks"). **Before you write the
+  value with its unit (`physics-inherited.md`, "Selfchecks"). **Before you write the
   rubric, read the source's answer against every question of the stem**: one it
   does not reply to is answered in a sentence you add, with a Source note inside
   the model answer, and is reported.
@@ -382,22 +382,22 @@ four problems.
   the source's sample skips half the question, complete it, with a Source note
   inside the model answer. "List the knowns" has a clause for every known,
   those the stem gives in words (from rest) among them. The bare-value and
-  "answers may vary" forms are `chemistry.md`'s ("Selfchecks"). A drawing's
+  "answers may vary" forms are `physics-inherited.md`'s ("Selfchecks"). A drawing's
   model answer shows the source's answer figure with its description; its
   clauses state relationships — tail to head, which way, between which axes —
   never positions on the page (the `drawing` row).
 - **Part letters do not reach the page.** A stem or model answer that names
   another part by letter names it by position ("the previous item"); a keyed
   exercise that leans on an omitted one restates that exercise's text verbatim
-  in its own question ("Stems").
+  in its own question (`physics-inherited.md`, "Stems").
 - **Fillers** (glossary-recall `textin`, summary or body cloze,
   select-the-term multiple choice) only where an objective group is short of
   the floor, each from ONE module sentence or glossary entry you name in
   your ledger, never from an answer you derived. One exception beyond the
   floor: a headed body subsection that no source item touches gets ONE
-  filler ("Added items"). Never a numeric `textin`. The four filler rules
+  filler (`physics-inherited.md`, "Added items"). Never a numeric `textin`. The four filler rules
   bind (what a cloze's `accept` may hold is `physics.md`'s rule, "The practice
-  floor and fillers", not `chemistry.md`'s): one answer fits (grade the blank's
+  floor and fillers", not `physics-inherited.md`'s): one answer fits (grade the blank's
   likely rivals with
   `node -e 'import("./assets/js/lib/text/check-text.mjs").then(m=>console.log(m.checkText("<typed>","<answer>",{accept:"a|b"})))'`);
   never a word its own objective heading prints; never one half of a
@@ -419,7 +419,7 @@ four problems.
   never the arithmetic on the item's own numbers, a remark about this
   number's digits, the sign or quadrant of its result, or the observation
   that settles a judgment. Read the allowed/forbidden table in
-  `chemistry.md`, "Hints", before you write the first one. A hint points
+  `physics-inherited.md`, "Hints", before you write the first one. A hint points
   only at what is on the page and holds what the learner needs; another
   section's table is named with its section, in words, since a hint holds no
   link. A hint to a text-recall item names the subsection, never "the sentence

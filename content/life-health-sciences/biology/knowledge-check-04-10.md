@@ -436,7 +436,7 @@ Its potential energy decreases, and it is reduced.
 >}}
 
 {{< selfcheck question="How does an intermediate complex allow ATP to transfer the energy of its third phosphate group to a substrate during phosphorylation?" >}}
-During an endergonic chemical reaction, ATP forms an intermediate complex with the substrate and enzyme in the reaction. This intermediate complex allows the ATP to transfer its third phosphate group, with its energy, to the substrate. When the intermediate complex breaks apart, the energy is used to modify the substrate and convert it into a product of the reaction, and the ADP molecule and a free phosphate ion are released into the medium.
+During a chemical reaction that requires energy, ATP forms an intermediate complex with the substrate and enzyme in the reaction. This intermediate complex allows the ATP to transfer its third phosphate group, with its energy, to the substrate. When the intermediate complex breaks apart, the energy is used to modify the substrate and convert it into a product of the reaction, and the ADP molecule and a free phosphate ion are released into the medium.
 ===CHECKS===
 ATP forms an intermediate complex with the substrate and enzyme
 the energy is used to modify the substrate and convert it into a product of the reaction
@@ -669,7 +669,7 @@ this flow of hydrogen ions through ATP synthase is called chemiosmosis
 >}}
 
 {{< selfcheck question="Why is carbon dioxide not really a form of 'waste,' even though cellular respiration releases it as a byproduct?" >}}
-Carbon dioxide is no more a form of waste than oxygen is wasteful to photosynthesis; both are byproducts of reactions that move on to other reactions. Photosynthesis absorbs light energy to build carbohydrates in chloroplasts, and aerobic cellular respiration releases energy by using oxygen to metabolize carbohydrates in the cytoplasm and mitochondria. Both processes use electron transport chains to capture the energy necessary to drive other reactions.
+Carbon dioxide is no more a form of waste than oxygen is wasteful to photosynthesis; both are byproducts of reactions that move on to other reactions. Photosynthesis takes place in chloroplasts, and cellular respiration in the cytoplasm and mitochondria. Both processes use electron transport chains to capture the energy necessary to drive other reactions.
 ===CHECKS===
 carbon dioxide is no more a form of waste than oxygen is wasteful to photosynthesis
 both are byproducts of reactions that move on to other reactions
@@ -722,7 +722,7 @@ signal transduction
 {{< /multiplechoice >}}
 
 {{< selfcheck question="Why is the concentration of free calcium ions inside a cell normally kept very low, and how does a cell raise it when signaling occurs?" >}}
-The free concentration of calcium ions (Ca²⁺) within a cell is very low because ion pumps in the plasma membrane continuously remove it using ATP. When signaling occurs, ligand-gated calcium ion channels allow the higher levels of Ca²⁺ that are present outside the cell, or in intracellular storage compartments such as the endoplasmic reticulum, to flow into the cytoplasm, which raises the concentration of cytoplasmic Ca²⁺.
+The free concentration of calcium ions (Ca²⁺) within a cell is very low because ion pumps in the plasma membrane continuously remove it. When signaling occurs, ligand-gated calcium ion channels allow the higher levels of Ca²⁺ that are present outside the cell, or in intracellular storage compartments such as the endoplasmic reticulum, to flow into the cytoplasm, which raises the concentration of cytoplasmic Ca²⁺.
 ===CHECKS===
 the free concentration of calcium ions (Ca²⁺) within a cell is very low because ion pumps in the plasma membrane continuously remove it
 ligand-gated calcium ion channels allow the higher levels of Ca²⁺ that are present outside the cell, or in intracellular storage compartments such as the endoplasmic reticulum, to flow into the cytoplasm

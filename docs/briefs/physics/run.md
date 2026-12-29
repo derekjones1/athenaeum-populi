@@ -3,8 +3,10 @@
 This is the orchestrator's checklist for "author chapter N of Physics 1". It
 is the one document the parent reads; the agents read the briefs beside it.
 Rules live in the playbooks (`docs/subjects/physics.md`, and
-`docs/subjects/chemistry.md` with `docs/subjects/chemistry-inherited.md` for
-what it takes from them); this file says who reads what, in what order, and
+`docs/subjects/physics-inherited.md` with
+`docs/subjects/chemistry-inherited.md` for what it takes from Chemistry and the
+older playbooks, `docs/subjects/chemistry.md` being opened for a shape row or a
+graph reading); this file says who reads what, in what order, and
 restates no rule. The author and checker briefs repeat the hint and leak
 rules on purpose, so a change to one of those is made in the playbook AND in
 both briefs.
@@ -70,7 +72,7 @@ here adds or changes:
 7. **The values reading: ONE Author-kind agent, before the run facts are
    written.** Its prompt: the chapter's modules, `$SP/keys-*.txt`, `$SP/pdf/`,
    `physics.md` "Answer shapes" and "The figures of a measured key", and
-   `chemistry.md` "Numeric keys"; report `$SP/values-N.M.md`, one per section.
+   `physics-inherited.md` "Numeric keys"; report `$SP/values-N.M.md`, one per section.
    **It lists EVERY number of a worked example, saying of each whether it
    reproduces from the example's data and from the intermediate values the
    example prints**, each line evaluated with the numbers printed in it; none

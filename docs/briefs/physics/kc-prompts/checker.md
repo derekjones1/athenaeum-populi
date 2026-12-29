@@ -8,7 +8,7 @@ You are the independent checker for **Chapter __CH__: __TITLE__** of the cumulat
 ## Then read
 1. `docs/subjects/physics.md` — **"Knowledge Checks"**, which wins; "Decided", 2; "Answer shapes" (the rows of the shapes the block's items take), "Several questions in one stem", "Stems, closings, and displays"; "The figures of a measured key" with "The value of $g$"; "The practice floor and fillers".
 2. `docs/knowledge-check-playbook-chemistry.md` — "Content rules" and "Source and answer audit", read with "physics" for "chemistry", what is about atomic masses, formulas, and equations passed over.
-3. `docs/subjects/chemistry.md` — in "Exercises": "Stems", "Numeric keys", "Added items", "Selfchecks", and the "Shape rows" the items take; "Notation".
+3. `docs/subjects/physics-inherited.md` — in "Exercises": "Stems", "Numeric keys", "Added items", "Selfchecks"; "Notation". In `docs/subjects/chemistry.md` only the "Shape rows" the items take.
 4. `docs/knowledge-check-playbook-life-sciences.md` — "Content rules" from "A stem stands alone" to "No item may print another item's key on the same check" (the bar for every WRITTEN item).
 5. The run facts — the parent's rulings on the examples, the errata and Source notes of your modules. An item that follows a ruling is not defective for it; a ruling you find false is a finding.
 

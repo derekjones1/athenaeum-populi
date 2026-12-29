@@ -4438,3 +4438,240 @@ Chapter 10, Fixed-Axis Rotation, with the reading list from
 `node tools/source/physics-reading.mjs 10`. Block 3 is Chapters 9 to 11; its
 Knowledge Check follows Chapter 11, and the block's end follows that
 (`consolidate.md`, "At a block's end").
+
+## The five open questions closed: the inherited page, the four lists ruled, and Chemistry's corrected keys (December 28, 2026)
+
+Derek took all five recommendations of the entry above the same day and asked
+for anything else needed before Chapter 10. Nine Opus agents and two Fable
+solvers worked under the parent.
+
+### Decided
+
+- **The lint on `$mg = 98\ \text{N}$` is kept and the example was wrong.**
+  `physics.md`, "Decided", 2 now says a product of letters against a number and
+  its unit is set as one symbol is, "$mg$ = 98 N".
+- **What Physics takes from Chemistry is one page**,
+  `docs/subjects/physics-inherited.md`, read in place of five sections of
+  `chemistry.md`.
+- **All four unruled lists are ruled**, one reader to a list.
+- **The corrected-key gate is on for Chemistry.**
+- **Chemistry's tags are left as they are**, and the tags of the new page are
+  named.
+
+### 1. The `mg = 98 N` example
+
+The rule's new sentence is tagged `symbolValueUnit` and `stemValueUnit`;
+`$\sin\theta = 0.5$` stands in the list of all-math forms in its place. The
+comment in `tools/lint/chemistry-ch13.mjs` says the same. Four assertions were
+added in `tools/lint/lints-leaks.test.mjs`.
+
+### 2. The inherited page
+
+Five sections of `chemistry.md` (22,421 words) became a page of 16,365 words.
+
+| Ledger rows, 240 | |
+|---|---|
+| Kept whole | 123 |
+| Kept, less a clause | 70 |
+| Cut, chemistry only | 28 |
+| Cut, `physics.md` rules it | 15 |
+| Cut for both reasons | 4 |
+
+A second reader made 22 findings: 9 lost rules or conditions, 6 trims that
+changed a meaning or were false, 2 conflicts with `physics.md`, and 5 on
+pointers and readability. 20 were applied and 2 needed no change. The nine
+lost:
+
+- `last-digit` for a value fetched from an appendix or another section's table.
+- The first line of the Problem-Solving Strategy box, period inside the bold.
+- The run-ins of a worked example.
+- What the erratum says where the factor is a table's.
+- Where the note on a misprint in a stem stands.
+- A statement the calendar has overtaken.
+- The crop command.
+- The `direction` shape row.
+- The approximation that fails its 5% test.
+
+Three of the findings were rulings the parent made:
+
+- A yes-or-no stem about one word of a pair keeps `yes` and `no`
+  (`physics.md` had already decided it).
+- A value fetched from a table the stem names is `last-digit:0`, whichever
+  table (Recommended, open).
+- Two routes one unit apart are `last-digit:0`, with the other value in
+  `accept` (Recommended, open).
+
+**Pointers.** Every pointer in `physics.md`, the briefs, and the kc-prompts
+that named one of the five sections now names the page. What stays in
+`chemistry.md` is the Shape rows, "Graph readings", and "Appendices".
+
+**Readers.**
+
+| Reader | Words before | Words after |
+|---|---|---|
+| Physics section author | 45,725 | 39,864 |
+| Physics section checker | 45,761 | 39,908 |
+
+**The saving is 5,861 words for an author, not the 11,000 a page half the size
+would have given.** Most rules are general and keep their one chemical
+instance, and no sentence was reworded shorter.
+
+**Tags.** 85 were read against the code as it runs on Physics: 36 hold whole,
+37 now name the part they hold, 2 were removed, and 10 were already right. Two
+rules are held by no check on Physics: an omitted exercise's text is restated
+verbatim in the item that repeats it, and every given datum of a linked example
+is restated.
+
+**Tests.** The page is in the tag test and the provenance test. A new test
+holds its `Originals:` lines, its 149 bold openings verbatim in
+`chemistry.md`, and both briefs. The two "answer graded" Source-note tests now
+read Physics (50 notes). That widening found two corrected keys told only in
+the footer, 5.6 Problem 57(b) and 2.2 Problem 37; both now have their Source
+note, and the test has no exemption.
+
+### 3. The four lists
+
+- **Wide displays.** Of 92, 41 were broken into rows on ten pages and 51 stay.
+  The tool now lists 53: the 51, and 2.3 L102 and 2.4 L301, broken but still a
+  little wide. Two of the 41 are in self-check model answers of 1.3. The rule
+  in "Stems, closings, and displays" gained three sentences: a row ending on a
+  relation or operation sign or inside an open bracket is visibly cut and
+  stays; a number cut between its digits, and a product in view whole with its
+  result out of sight, read as complete; where one display of a worked example
+  is broken, the others whose result is out of sight are broken too.
+- **`accept` members the module does not print.** 26 items were read and 24
+  stand. "dimensions" was removed from "units" (6.1); "Kr atoms" and "Cs
+  atoms" were added (1.2). `acceptUnprinted` now folds a leading article, and
+  the list has 24 rows, each ruled. "The practice floor and fillers" gained a
+  sentence: a term the book teaches as a different thing is no synonym.
+  `clozeNounHits` for each synonym was measured and not written, since it has
+  false hits.
+- **Lead-in sentences.** 13 rows were read; no learner lacks anything and no
+  item was edited. Three footers now name the words a part leaves out (6.3,
+  8.4, the Chapter 2 Review). `unprintedLead` was narrowed by two kinds; 11
+  rows remain, each ruled, and it stays a list.
+- **Knowledge Check 1's candidates.** 21 were read: no leak, no edit.
+  `kc leaks` now searches a self-check's model answer, drops a two-figure pair
+  whose units differ in dimension (and counts the dropped), and no longer reads
+  `\times` as the word "times". Physics Check 1 lists 15 rows and Check 2 35,
+  all ruled.
+
+The model-answer search listed 42 new rows on finished books (Chemistry 6,
+life sciences 36). All were read; 8 were leaks, closed by 7 model-answer edits
+on four pages:
+
+| Page and line | Old | New |
+|---|---|---|
+| Chemistry, Check 16–17, line 80 | "may be described by a single microstate" | "may be arranged in only one way" |
+| Anatomy and Physiology, Check 1–4, line 689 | "the transmission of the action potential." | "the transmission of the signal." |
+| Anatomy and Physiology, Check 12–17, line 148 | "the speed of propagation would be slower." | "the speed would be slower." |
+| Anatomy and Physiology, Check 12–17, line 961 | "Altered testosterone levels" | "Altered hormone levels" |
+| Biology, Check 4–10, line 439 | "During an endergonic chemical reaction" | "During a chemical reaction that requires energy" |
+| Biology, Check 4–10, line 672 | "Photosynthesis absorbs light energy to build carbohydrates in chloroplasts, and aerobic cellular respiration releases energy by using oxygen to metabolize carbohydrates in the cytoplasm and mitochondria." | "Photosynthesis takes place in chloroplasts, and cellular respiration in the cytoplasm and mitochondria." |
+| Biology, Check 4–10, line 725 | "continuously remove it using ATP." | "continuously remove it." |
+
+### 4. Chemistry's corrected keys
+
+`correctedAcceptFault` is on for Chemistry. Turning the call on would have
+checked nothing there, since the Chemistry judge returned no source numbers; it
+now does, and the function also reads `decimal-places` keys. The gate refused
+8: seven of the script's eight (not 349 against 350, which is `form` as typed)
+and 14.6 Buffers (5.219, printed 5.220). All eight gained the print in
+`accept`:
+
+| Page | Line | Key | `accept` added |
+|---|---|---|---|
+| 1.6, measurement results | 347 | 69 | 68 |
+| 3.3, molarity | 492 | 0.4999 | 0.5000 |
+| 4.3, reaction stoichiometry | 423 | 1.2 | 1.3 |
+| 10.6, lattice structures | 200 | 145 | 144 |
+| 10.6, lattice structures | 333 | 1.32 | 1.33 |
+| 13.4, equilibrium calculations | 315 | 0.07 | 0.06 |
+| 14.3, relative strengths | 1295 | 0.050 | 0.049 |
+| 14.6, buffers | 375 | 5.219 | 5.220 |
+
+In 4.3 the source prints 1.25, and `accept="1.3"` follows Chemistry's tie rule.
+179 corrected fill-ins reach the check, not the 196 the script counted.
+`chemistry.md`, "Numeric keys", names the gate.
+
+### 5. Left from the last run
+
+6.1's long description now reads "meet a little below the belt", the Chapter 9
+landing's alt "just above the end of the wooden bat", and 7.1's stem "An
+85.0-kg man pushes a crate": the source's stray "who" is dropped with a Source
+note, and erratum 6580 is updated.
+
+### The ledger
+
+19 records were re-read after a carry of 2. Ten graded items were solved blind
+by two fresh Fable solvers (2 Physics, 8 Chemistry), all agreeing with their
+keys. One flag was adjudicated: 13.4's [H₂], where the key 0.07 stands, since a
+difference keeps two decimal places. Nine self-checks were re-read by the
+parent against their diffs. Each record carries its source note forward. 26,693
+exercises, as before.
+
+### What it cost
+
+Subagent tokens in thousands, as the harness reported them; totals only this
+time.
+
+| Work | Tokens |
+|---|---|
+| Wide displays | 196 |
+| `accept` members | 154 |
+| Lead-ins | 127 |
+| Knowledge Check leaks and the finished books' rows | 218 |
+| Chemistry's keys | 183 |
+| The inherited page's writer | 222 |
+| Its second reader | 100 |
+| Tags and tests | 288 |
+| Three wordings | 96 |
+| The two solvers | 94 and 55 |
+
+### Documents
+
+Words before and after, as `corpus:words` records them: `physics.md` 19,006 to
+19,206; `chemistry.md` 45,919 to 47,095; `physics-inherited.md` new, 16,365;
+`AGENTS.md` 6,061 to 6,079; `physics/author.md` 5,404 to 5,399; `checker.md`
+4,585 to 4,588; `run.md` 4,124 to 4,139; `kc-run.md` 2,888 to 2,893;
+`kc-prompts/author.md` 2,464 to 2,468; `kc-prompts/checker.md` 1,793 to 1,795;
+`consistency.md` 514 to 519. `AGENTS.md` now says Physics has Chapters 1 to 9
+and the Knowledge Checks of the first two blocks.
+
+### For Derek
+
+The first two are also in `physics.md`, "Open, for Derek".
+
+- **A value fetched from a table the stem names:** `last-digit:0` whichever
+  table. Recommended as written.
+- **Two routes one unit apart:** `last-digit:0`, the other route in `accept`.
+  Recommended as written.
+- **4.3 of Chemistry** accepts 1.3 beside the key 1.2 (print 1.25).
+  Recommended: keep, it is the tie rule as written.
+- **Biology's Knowledge Check 4–10:** the stem at line 671 says cellular
+  respiration releases CO₂ "as a byproduct", near the choice at line 290;
+  listed and passed when the check was authored. Recommended: leave.
+- **2.3's keys 10.2 and −1.3** carry `last-digit:1` though their data are
+  printed (the writer of the page noticed; not re-read). Recommended: read both
+  at Chapter 10's close-out against the rule Derek decides in the first item.
+- **Two rules of the inherited page are held by no check on Physics.**
+  Recommended: a source gate for a restated datum when a third case appears.
+
+### Verified
+
+`npm test` green at the end (17,750 tests, 17,748 pass, none fail, 2 todo; the
+ledger at 26,693 records, the lint with no error); `verify-section` passes on
+each page an agent edited, and both source gates end with no failure on
+Physics 1 and on Chemistry. The site was built, and `wide-displays` read the
+built routes of 1.3, 2.3, and 2.4 at 390 px: 1.3 lists none, and the 19 it
+lists on 2.3 and 2.4 are rows the reader ruled as staying. The browser suite
+was not run: no layout, script, or style changed.
+
+### The next run
+
+Chapter 10, Fixed-Axis Rotation, with the reading list from
+`node tools/source/physics-reading.mjs 10`; authors and checkers read
+`physics-inherited.md` in place of the five sections of `chemistry.md`. Block 3
+is Chapters 9 to 11. Its Knowledge Check follows Chapter 11 and the drift
+reading follows that, diffing from this entry's commit, with
+`physics-inherited.md` among the documents read.

@@ -599,6 +599,41 @@ test('every corrected key of a Chemistry page has its Source note on the page', 
   }
 });
 
+// Physics 1 takes the rule (docs/subjects/physics-inherited.md, "Source
+// defects and Source notes"), and its pages differ in two ways. One note
+// stands for the components of one vector (the Chapter 4 Review's Problem 87),
+// which are entries of one exercise under one label. And a corrected key whose
+// fault is the source's unit, its letter for a vector, or its two answers
+// printed in the other order has a note that says that. An exercise with a plural note is discharged as
+// above. `shortOfNotes` is the entries a page has beyond its notes.
+const PHYSICS_KEY_NOTE = /^\*Source note:\* (?:the answers? graded |the source prints [^.\n]*?; the answer graded |the source prints the answers to |the source’s answer prints another unit |the source’s answer letters this vector )/gm;
+function shortOfNotes(text, entries) {
+  const labels = new Map();
+  // (Two components of one vector are one.)
+  for (const { exercise, reason = '' } of entries) labels.set(`${exercise} ${/\b[xyz]-component\b/.test(reason) ? 'vector' : reason}`, exercise.replace(/\([a-z]+\)$/, ''));
+  const parts = new Map();
+  for (const exercise of labels.values()) parts.set(exercise, (parts.get(exercise) ?? 0) + 1);
+  const notes = [...text.matchAll(PHYSICS_KEY_NOTE)].map((match) => text.slice(match.index).split('\n', 1)[0]);
+  const plural = notes.filter((note) => /\bthe answers graded |^\*Source note:\* the source prints the answers to /.test(note)).length;
+  const multiPart = [...parts.values()].filter((count) => count > 1).sort((a, b) => b - a).slice(0, plural);
+  return labels.size - multiPart.reduce((sum, count) => sum + count, 0) - (notes.length - multiPart.length);
+}
+test('every corrected key of a Physics page has its Source note on the page', () => {
+  const physics = DISCLOSED_DEVIATIONS.filter((deviation) => deviation.kind === 'key' && deviation.page.startsWith('content/physical-sciences/physics-1/'));
+  assert.ok(physics.length >= 40, `the Physics key deviations are read (${physics.length})`);
+  for (const page of new Set(physics.map((deviation) => deviation.page))) {
+    const text = readFileSync(path.join(repositoryRoot, page), 'utf8');
+    const owed = physics.filter((deviation) => deviation.page === page);
+    assert.ok(shortOfNotes(text, owed) <= 0, `${page}: ${shortOfNotes(text, owed)} corrected key(s) with no "*Source note:* the answer graded …" paragraph`);
+  }
+  const one = '*Source note:* the answer graded here is not the one the source prints for the velocity.';
+  assert.equal(shortOfNotes(one, [{ exercise: 'a', reason: 'prints 2 for the x-component' }, { exercise: 'a', reason: 'prints 3 for the y-component' }]), 0, 'two components, one note');
+  assert.equal(shortOfNotes(one, [{ exercise: 'a(e)', reason: 'at 4.0 s' }, { exercise: 'a(e)', reason: 'at 6.0 s' }]), 1, 'two values of one part owe two');
+  assert.equal(shortOfNotes(one, [{ exercise: 'a(a)' }, { exercise: 'a(b)' }]), 1, 'two parts owe two notes');
+  assert.equal(shortOfNotes('*Source note:* the answers graded for the two items above are not the ones the source prints.', [{ exercise: 'a(a)' }, { exercise: 'a(b)' }]), 0, 'or one plural note');
+  assert.equal(shortOfNotes('*Source note:* the source works the tension from a rounded sine.', [{ exercise: 'a' }]), 1, 'a note on something else is not it');
+});
+
 // The erratum file is a gitignored local scratchpad, so this only has
 // something to resolve against on an authoring machine; in CI it is skipped
 // by name, the same shape as the bundle-absent skip below. Without it, a

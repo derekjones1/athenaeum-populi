@@ -63,7 +63,7 @@ Two position vectors are drawn from the center of Earth, which is the origin of 
 
 In unit vector notation, the position vectors are
 
-$$\begin{aligned} \vec{\mathbf{r}}(t_1) &= 6{,}770\ \text{km}\ \hat{\mathbf{j}} \\ \vec{\mathbf{r}}(t_2) &= 6{,}770\ \text{km}\ (\cos(-45^\circ))\hat{\mathbf{i}} + 6{,}770\ \text{km}\ (\sin(-45^\circ))\hat{\mathbf{j}} \end{aligned}$$
+$$\begin{aligned} \vec{\mathbf{r}}(t_1) &= 6{,}770\ \text{km}\ \hat{\mathbf{j}} \\ \vec{\mathbf{r}}(t_2) &= 6{,}770\ \text{km}\ (\cos(-45^\circ))\hat{\mathbf{i}} \\ &\quad + 6{,}770\ \text{km}\ (\sin(-45^\circ))\hat{\mathbf{j}} \end{aligned}$$
 
 Evaluating the sine and cosine, we have
 

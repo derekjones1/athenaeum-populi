@@ -1239,4 +1239,9 @@ test('a unit inside a fraction or a bracketed sum that holds a variable is part 
 test('an equation between two numbers gives no symbol a value (Physics 1, Example 3.1)', () => {
   for (const tex of [String.raw`\lvert -0.75\rvert\ \text{km} = 0.75\ \text{km}`, String.raw`\left|-0.75\right|\ \text{km} = 0.75\ \text{km}`]) assert.equal(symbolValueUnit(tex), false, tex);
   for (const tex of [String.raw`\lvert x\rvert = 0.75\ \text{km}`, String.raw`\Delta x = 0.75\ \text{km}`, String.raw`\theta = 0.75\ \text{rad}`]) assert.equal(symbolValueUnit(tex), true, tex);
+  // A product of letters against a number and its unit is set as one symbol is: `$mg$ = 98 N` (physics.md, "Decided", 2).
+  assert.equal(symbolValueUnit(String.raw`mg = 98\ \text{N}`), true);
+  assert.equal(stemValueUnit(String.raw`mg = 98\ \text{N}`), true);
+  assert.equal(symbolValueUnit('mg'), false);
+  assert.equal(stemValueUnit('mg'), false);
 });

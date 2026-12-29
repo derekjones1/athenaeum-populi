@@ -75,11 +75,11 @@ Analytical methods for finding the resultant and, in general, for solving vector
 
 **Solution.** We resolve the given vectors to their scalar components:
 
-$$\begin{aligned} A_x &= A\cos\alpha = (10.0\ \text{cm})\cos 35^\circ = 8.19\ \text{cm} \\ A_y &= A\sin\alpha = (10.0\ \text{cm})\sin 35^\circ = 5.74\ \text{cm} \\[6pt] B_x &= B\cos\beta = (7.0\ \text{cm})\cos(-110^\circ) = -2.39\ \text{cm} \\ B_y &= B\sin\beta = (7.0\ \text{cm})\sin(-110^\circ) = -6.58\ \text{cm} \\[6pt] C_x &= C\cos\gamma = (8.0\ \text{cm})\cos 30^\circ = 6.93\ \text{cm} \\ C_y &= C\sin\gamma = (8.0\ \text{cm})\sin 30^\circ = 4.00\ \text{cm} \end{aligned}$$
+$$\begin{aligned} A_x &= A\cos\alpha = (10.0\ \text{cm})\cos 35^\circ \\ &= 8.19\ \text{cm} \\[6pt] A_y &= A\sin\alpha = (10.0\ \text{cm})\sin 35^\circ \\ &= 5.74\ \text{cm} \\[6pt] B_x &= B\cos\beta = (7.0\ \text{cm})\cos(-110^\circ) \\ &= -2.39\ \text{cm} \\[6pt] B_y &= B\sin\beta = (7.0\ \text{cm})\sin(-110^\circ) \\ &= -6.58\ \text{cm} \\[6pt] C_x &= C\cos\gamma = (8.0\ \text{cm})\cos 30^\circ \\ &= 6.93\ \text{cm} \\[6pt] C_y &= C\sin\gamma = (8.0\ \text{cm})\sin 30^\circ \\ &= 4.00\ \text{cm} \end{aligned}$$
 
 For (a) we may substitute directly into the boxed equations above for the scalar components of a resultant to find the scalar components of the resultant:
 
-$$\begin{aligned} R_x &= A_x + B_x + C_x \\ &= 8.192\ \text{cm} - 2.394\ \text{cm} + 6.928\ \text{cm} = 12.73\ \text{cm} \\[6pt] R_y &= A_y + B_y + C_y \\ &= 5.736\ \text{cm} - 6.578\ \text{cm} + 4.000\ \text{cm} = 3.16\ \text{cm} \end{aligned}$$
+$$\begin{aligned} R_x &= A_x + B_x + C_x \\ &= 8.192\ \text{cm} - 2.394\ \text{cm} + 6.928\ \text{cm} \\ &= 12.73\ \text{cm} \\[6pt] R_y &= A_y + B_y + C_y \\ &= 5.736\ \text{cm} - 6.578\ \text{cm} + 4.000\ \text{cm} \\ &= 3.16\ \text{cm} \end{aligned}$$
 
 Therefore, the resultant vector is $\vec{\mathbf{R}} = R_x\hat{\mathbf{i}} + R_y\hat{\mathbf{j}} = (12.7\hat{\mathbf{i}} + 3.2\hat{\mathbf{j}})\ \text{cm}$.
 
@@ -89,7 +89,7 @@ $$\begin{aligned} \vec{\mathbf{D}} &= \vec{\mathbf{A}} - \vec{\mathbf{B}} = (A_x
 
 Then, the scalar components of the vector difference are
 
-$$\begin{aligned} D_x &= A_x - B_x = 8.192\ \text{cm} - (-2.394\ \text{cm}) = 10.59\ \text{cm} \\ D_y &= A_y - B_y = 5.736\ \text{cm} - (-6.578\ \text{cm}) = 12.31\ \text{cm} \end{aligned}$$
+$$\begin{aligned} D_x &= A_x - B_x \\ &= 8.192\ \text{cm} - (-2.394\ \text{cm}) \\ &= 10.59\ \text{cm} \\[6pt] D_y &= A_y - B_y \\ &= 5.736\ \text{cm} - (-6.578\ \text{cm}) \\ &= 12.31\ \text{cm} \end{aligned}$$
 
 Hence, the difference vector is $\vec{\mathbf{D}} = D_x\hat{\mathbf{i}} + D_y\hat{\mathbf{j}} = (10.6\hat{\mathbf{i}} + 12.3\hat{\mathbf{j}})\ \text{cm}$.
 
@@ -99,7 +99,7 @@ $$\begin{aligned} \vec{\mathbf{S}} &= \vec{\mathbf{A}} - 3\vec{\mathbf{B}} + \ve
 
 Then, the scalar components of $\vec{\mathbf{S}}$ are
 
-$$\begin{aligned} S_x &= A_x - 3B_x + C_x \\ &= 8.192\ \text{cm} - 3(-2.394\ \text{cm}) + 6.928\ \text{cm} = 22.30\ \text{cm} \\[6pt] S_y &= A_y - 3B_y + C_y \\ &= 5.736\ \text{cm} - 3(-6.578\ \text{cm}) + 4.000\ \text{cm} = 29.47\ \text{cm} \end{aligned}$$
+$$\begin{aligned} S_x &= A_x - 3B_x + C_x \\ &= 8.192\ \text{cm} - 3(-2.394\ \text{cm}) + 6.928\ \text{cm} \\ &= 22.30\ \text{cm} \\[6pt] S_y &= A_y - 3B_y + C_y \\ &= 5.736\ \text{cm} - 3(-6.578\ \text{cm}) + 4.000\ \text{cm} \\ &= 29.47\ \text{cm} \end{aligned}$$
 
 The vector is $\vec{\mathbf{S}} = S_x\hat{\mathbf{i}} + S_y\hat{\mathbf{j}} = (22.3\hat{\mathbf{i}} + 29.5\hat{\mathbf{j}})\ \text{cm}$.
 
@@ -145,19 +145,19 @@ Four dogs play a tug-of-war game with a toy.
 
 **Solution.** The direction angles are $\theta_A = -\alpha = -55^\circ$, $\theta_B = 90^\circ - \beta = 30^\circ$, and $\theta_C = 90^\circ + \gamma = 145^\circ$, and substituting them into the equations for scalar components in terms of magnitude and direction angle gives the scalar components of the three given forces:
 
-$$\begin{aligned} A_x &= A\cos\theta_A = (160.0\ \text{N})\cos(-55^\circ) = +91.8\ \text{N} \\ A_y &= A\sin\theta_A = (160.0\ \text{N})\sin(-55^\circ) = -131.1\ \text{N} \\[6pt] B_x &= B\cos\theta_B = (200.0\ \text{N})\cos 30^\circ = +173.2\ \text{N} \\ B_y &= B\sin\theta_B = (200.0\ \text{N})\sin 30^\circ = +100.0\ \text{N} \\[6pt] C_x &= C\cos\theta_C = (140.0\ \text{N})\cos 145^\circ = -114.7\ \text{N} \\ C_y &= C\sin\theta_C = (140.0\ \text{N})\sin 145^\circ = +80.3\ \text{N} \end{aligned}$$
+$$\begin{aligned} A_x &= A\cos\theta_A = (160.0\ \text{N})\cos(-55^\circ) \\ &= +91.8\ \text{N} \\[6pt] A_y &= A\sin\theta_A = (160.0\ \text{N})\sin(-55^\circ) \\ &= -131.1\ \text{N} \\[6pt] B_x &= B\cos\theta_B = (200.0\ \text{N})\cos 30^\circ \\ &= +173.2\ \text{N} \\[6pt] B_y &= B\sin\theta_B = (200.0\ \text{N})\sin 30^\circ \\ &= +100.0\ \text{N} \\[6pt] C_x &= C\cos\theta_C = (140.0\ \text{N})\cos 145^\circ \\ &= -114.7\ \text{N} \\[6pt] C_y &= C\sin\theta_C = (140.0\ \text{N})\sin 145^\circ \\ &= +80.3\ \text{N} \end{aligned}$$
 
 Now we compute scalar components of the resultant vector $\vec{\mathbf{R}} = \vec{\mathbf{A}} + \vec{\mathbf{B}} + \vec{\mathbf{C}}$:
 
-$$\begin{aligned} R_x &= A_x + B_x + C_x \\ &= +91.77\ \text{N} + 173.21\ \text{N} - 114.68\ \text{N} = +150.3\ \text{N} \\[6pt] R_y &= A_y + B_y + C_y \\ &= -131.06\ \text{N} + 100.00\ \text{N} + 80.30\ \text{N} = +49.2\ \text{N} \end{aligned}$$
+$$\begin{aligned} R_x &= A_x + B_x + C_x \\ &= +91.77\ \text{N} + 173.21\ \text{N} - 114.68\ \text{N} \\ &= +150.3\ \text{N} \\[6pt] R_y &= A_y + B_y + C_y \\ &= -131.06\ \text{N} + 100.00\ \text{N} + 80.30\ \text{N} \\ &= +49.2\ \text{N} \end{aligned}$$
 
 The antiparallel vector to the resultant $\vec{\mathbf{R}}$ is
 
-$$\vec{\mathbf{D}} = -\vec{\mathbf{R}} = -R_x\hat{\mathbf{i}} - R_y\hat{\mathbf{j}} = (-150.3\hat{\mathbf{i}} - 49.2\hat{\mathbf{j}})\ \text{N}$$
+$$\begin{aligned} \vec{\mathbf{D}} &= -\vec{\mathbf{R}} = -R_x\hat{\mathbf{i}} - R_y\hat{\mathbf{j}} \\ &= (-150.3\hat{\mathbf{i}} - 49.2\hat{\mathbf{j}})\ \text{N} \end{aligned}$$
 
 The magnitude of Dug’s pulling force is
 
-$$\begin{aligned} D &= \sqrt{D_x^2 + D_y^2} \\ &= \sqrt{(-150.30)^2 + (-49.24)^2}\ \text{N} = 158.2\ \text{N} \end{aligned}$$
+$$\begin{aligned} D &= \sqrt{D_x^2 + D_y^2} \\ &= \sqrt{(-150.30)^2 + (-49.24)^2}\ \text{N} \\ &= 158.2\ \text{N} \end{aligned}$$
 
 The direction of Dug’s pulling force is
 
@@ -193,7 +193,7 @@ $$\begin{aligned} 2\vec{\mathbf{A}} - 6\vec{\mathbf{B}} + 3\vec{\mathbf{C}} &= 2
 
 The components are $C_x = -2/3$, $C_y = -4/3$, and $C_z = 7/3$, and substituting into the magnitude equation gives
 
-$$\begin{aligned} C &= \sqrt{C_x^2 + C_y^2 + C_z^2} \\ &= \sqrt{(-2/3)^2 + (-4/3)^2 + (7/3)^2} = \sqrt{23/3} \end{aligned}$$
+$$\begin{aligned} C &= \sqrt{C_x^2 + C_y^2 + C_z^2} \\ &= \sqrt{(-2/3)^2 + (-4/3)^2 + (7/3)^2} \\ &= \sqrt{23/3} \end{aligned}$$
 
 **Example.** *Displacement of a Skier.* Starting at a ski lodge, a cross-country skier goes 5.0 km north, then 3.0 km west, and finally 4.0 km southwest before taking a rest. Find their total displacement vector relative to the lodge when they are at the rest point. How far and in what direction must they ski from the rest point to return directly to the lodge?
 
@@ -201,11 +201,11 @@ $$\begin{aligned} C &= \sqrt{C_x^2 + C_y^2 + C_z^2} \\ &= \sqrt{(-2/3)^2 + (-4/3
 
 **Solution.** Scalar components of the displacement vectors are
 
-$$\begin{aligned} D_{1x} &= D_1\cos\theta_1 = (5.0\ \text{km})\cos 90^\circ = 0 \\ D_{1y} &= D_1\sin\theta_1 = (5.0\ \text{km})\sin 90^\circ = 5.0\ \text{km} \\[6pt] D_{2x} &= D_2\cos\theta_2 = (3.0\ \text{km})\cos 180^\circ = -3.0\ \text{km} \\ D_{2y} &= D_2\sin\theta_2 = (3.0\ \text{km})\sin 180^\circ = 0 \\[6pt] D_{3x} &= D_3\cos\theta_3 = (4.0\ \text{km})\cos 225^\circ = -2.8\ \text{km} \\ D_{3y} &= D_3\sin\theta_3 = (4.0\ \text{km})\sin 225^\circ = -2.8\ \text{km} \end{aligned}$$
+$$\begin{aligned} D_{1x} &= D_1\cos\theta_1 = (5.0\ \text{km})\cos 90^\circ \\ &= 0 \\[6pt] D_{1y} &= D_1\sin\theta_1 = (5.0\ \text{km})\sin 90^\circ \\ &= 5.0\ \text{km} \\[6pt] D_{2x} &= D_2\cos\theta_2 = (3.0\ \text{km})\cos 180^\circ \\ &= -3.0\ \text{km} \\[6pt] D_{2y} &= D_2\sin\theta_2 = (3.0\ \text{km})\sin 180^\circ \\ &= 0 \\[6pt] D_{3x} &= D_3\cos\theta_3 = (4.0\ \text{km})\cos 225^\circ \\ &= -2.8\ \text{km} \\[6pt] D_{3y} &= D_3\sin\theta_3 = (4.0\ \text{km})\sin 225^\circ \\ &= -2.8\ \text{km} \end{aligned}$$
 
 Scalar components of the net displacement vector are
 
-$$\begin{aligned} D_x &= D_{1x} + D_{2x} + D_{3x} = (0 - 3.0 - 2.828)\ \text{km} = -5.8\ \text{km} \\ D_y &= D_{1y} + D_{2y} + D_{3y} = (5.0 + 0 - 2.828)\ \text{km} = +2.2\ \text{km} \end{aligned}$$
+$$\begin{aligned} D_x &= D_{1x} + D_{2x} + D_{3x} \\ &= (0 - 3.0 - 2.828)\ \text{km} \\ &= -5.8\ \text{km} \\[6pt] D_y &= D_{1y} + D_{2y} + D_{3y} \\ &= (5.0 + 0 - 2.828)\ \text{km} \\ &= +2.2\ \text{km} \end{aligned}$$
 
 Hence, the skier’s net displacement vector is $\vec{\mathbf{D}} = D_x\hat{\mathbf{i}} + D_y\hat{\mathbf{j}} = (-5.8\hat{\mathbf{i}} + 2.2\hat{\mathbf{j}})\ \text{km}$. On the way back to the lodge, their displacement is $\vec{\mathbf{B}} = -\vec{\mathbf{D}} = -(-5.8\hat{\mathbf{i}} + 2.2\hat{\mathbf{j}})\ \text{km} = (5.8\hat{\mathbf{i}} - 2.2\hat{\mathbf{j}})\ \text{km}$. Its magnitude is $B = \sqrt{B_x^2 + B_y^2} = \sqrt{(5.828)^2 + (-2.172)^2}\ \text{km} = 6.2\ \text{km}$ and its direction angle is $\theta = \tan^{-1}(-2.172/5.828) = -20.4^\circ$. Therefore, to return to the lodge, they must go 6.2 km in a direction about 20° south of east.
 
@@ -253,7 +253,7 @@ We see from this expression that the unit vector of direction is indeed dimensio
 
 **Solution.** The magnitude of the vector $\vec{\mathbf{v}}$ is
 
-$$\begin{aligned} v &= \sqrt{v_x^2 + v_y^2 + v_z^2} \\ &= \sqrt{4.000^2 + 3.000^2 + 0.100^2}\ \text{km/h} = 5.001\ \text{km/h} \end{aligned}$$
+$$\begin{aligned} v &= \sqrt{v_x^2 + v_y^2 + v_z^2} \\ &= \sqrt{4.000^2 + 3.000^2 + 0.100^2}\ \text{km/h} \\ &= 5.001\ \text{km/h} \end{aligned}$$
 
 To obtain the unit vector $\hat{\mathbf{v}}$, divide $\vec{\mathbf{v}}$ by its magnitude:
 

@@ -686,7 +686,7 @@ the axon
 A long “tail,” the axon, extends from the neuron body and can be wrapped in an
 insulating layer known as myelin, which is formed by accessory cells. Many
 axons are wrapped by a myelin sheath, a lipid derivative that acts as an
-insulator and speeds up the transmission of the action potential.
+insulator and speeds up the transmission of the signal.
 ===CHECKS===
 the axon can be wrapped in an insulating layer known as myelin
 myelin, which is formed by accessory cells

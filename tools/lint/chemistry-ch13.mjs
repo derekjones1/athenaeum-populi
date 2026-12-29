@@ -176,8 +176,10 @@ export function repeatedSentenceInStem(text, items) {
  * side is one symbol by its own grammar: a letter, a Greek letter, or a
  * vector, with its subscript, an optional Δ, an argument (`v(0)`), or bars
  * about it. Anything else on the left is an equation and stays all math —
- * `\sum F_x = 0`, `\int F\,dx = 5\ \text{J}`, `\sin\theta = 0.5`,
- * `mg = 98\ \text{N}` — and so does a bare zero, which states a condition
+ * `\sum F_x = 0`, `\int F\,dx = 5\ \text{J}`, `\sin\theta = 0.5` — as far
+ * as this lint reads: a product of letters against a number and its unit,
+ * `mg = 98\ \text{N}`, passes here and is refused by `symbolValueUnit` and
+ * `stemValueUnit`, so a page writes `$mg$ = 98 N` — and so does a bare zero, which states a condition
  * (`$t = 0$`, `$\vec{\mathbf{F}}_{\text{net}} = 0$`, `$v > 0$`). A condition on
  * any other number is written as a value is, `$x$ < 1`, and so is a pair,
  * `$x = \pm 6\ \text{cm}$` → `$x$ = ±6 cm`; a range with two ends,

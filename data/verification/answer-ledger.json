@@ -8190,6 +8190,14 @@
     "result": "agrees"
    }
   },
+  "0a8462ddb568e67f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm148474576 part (c): HCl 1.02e-4 mol; HA 0.020102, A- 0.059898 mol; pH 5.21890 -> 5.219 (decision 17, erratum 3696); source prints 5.220 After the blind solve the token went from last-digit:1 to last-digit:0 (the source's 5.220 is the unmixed concentrations' reading, not a misround); stem and key unchanged. | December 28, 2026, the open list closed: the source's print added to accept (correctedAcceptFault on for Chemistry); solved blind again by a fresh solver",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0a85e397b47e0f77": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -10494,14 +10502,6 @@
   "0d9ad2aa767421c9": {
    "verdict": "ok",
    "note": "L=19; independently recomputed 2*(-3)^2+1 = 2*9+1 = 19 via node."
-  },
-  "0da17058be676799": {
-   "verdict": "ok",
-   "note": "cloze from the Problem-Solving Strategies subsection, \"Another way to check a solution is to check the units\"",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "0da20e653a653ebf": {
    "verdict": "ok",
@@ -13777,6 +13777,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "11c8397f8d6d822f": {
+   "verdict": "ok",
+   "note": "KC 2 8.3 § body The Energy Flow (fs-idp23524720), m66475 — parent re-read against the module | December 28, 2026, the open list closed: the model answer no longer states another item's keyed fact; question and rubric unchanged; re-read by the parent against the diff"
   },
   "11cb84bd78ee2bb7": {
    "verdict": "ok",
@@ -19565,6 +19569,10 @@
     "result": "agrees"
    }
   },
+  "1932c7c52bc4fac7": {
+   "verdict": "ok",
+   "note": "KC 2 9.2 § body Second Messengers (fs-id2726979), m66379 — parent re-read against the module | December 28, 2026, the open list closed: the model answer no longer states another item's keyed fact; question and rubric unchanged; re-read by the parent against the diff"
+  },
   "1933654a4bbcf84c": {
    "verdict": "ok",
    "note": "KC 4 21.7 § module introduction (untitled, before The Rh Factor), m46583"
@@ -21940,6 +21948,10 @@
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "1c2b17160842b926": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1168328059510 part (b) (33): 3600/1609 = 2.2374; source prints 2.2 mi/h; model answer written for the page | December 28, 2026, the open list closed: the model answer's display is broken into rows for a phone, the result on its own row; every factor and the result as before; re-read by the parent against the diff"
+  },
   "1c2b22d8bccc6a87": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -24041,6 +24053,10 @@
   "1f12a9ba21ee2926": {
    "verdict": "ok",
    "note": "CT fs-id2174205, source solution verbatim; matches fs-id2486952"
+  },
+  "1f19a1d45e40245b": {
+   "verdict": "ok",
+   "note": "KC 2 7.1 § body Phosphorylation (fs-id1560590), m66465 — parent re-read against the module | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte | December 28, 2026, the open list closed: the model answer no longer states another item's keyed fact; question and rubric unchanged; re-read by the parent against the diff"
   },
   "1f1f0b90d1862e3d": {
    "verdict": "ok",
@@ -31365,10 +31381,6 @@
     "result": "adjudicated",
     "note": "Same disk in another writing. The solver gave the key and named the completed square (x-2)^2+(y-1)^2 <= 4 as equally right; probed on the page's grader, that writing is graded correct against the key, and the swapped center (x-1)^2+(y-2)^2 <= 4 incorrect. Nothing changes."
    }
-  },
-  "29092cd4c5a46c43": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1168328059510 part (b) (33): 3600/1609 = 2.2374; source prints 2.2 mi/h; model answer written for the page"
   },
   "2909a9af80b361e0": {
    "verdict": "ok",
@@ -39163,10 +39175,6 @@
     "result": "agrees"
    }
   },
-  "339e01cdde6bf137": {
-   "verdict": "ok",
-   "note": "KC 2 8.3 § body The Energy Flow (fs-idp23524720), m66475 — parent re-read against the module"
-  },
   "33a41593d3c8b763": {
    "verdict": "ok",
    "note": "cloze fs-id1850871 last sentence (closing clause cut), key aquaporins; accept water channel proteins (module equates)",
@@ -45401,6 +45409,10 @@
     "result": "agrees"
    }
   },
+  "3c573f84136dd5ff": {
+   "verdict": "ok",
+   "note": "KC 3 12.4 § Propagation of the Action Potential, m46526 | December 28, 2026, the open list closed: the model answer no longer prints another item's key (a clause dropped or \"hormone\" for the hormone named); question and rubric unchanged; re-read by the parent against the diff"
+  },
   "3c57a0686375f3f9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -48911,14 +48923,6 @@
     "result": "agrees"
    }
   },
-  "40e7d94a4cd16652": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp160437296: 6.28/2 − 1.82 = 1.32 Å (source prints 1.33; parent decision 43, erratum 3298)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "40ea9259b4ef4f14": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -49607,6 +49611,14 @@
   },
   "41c78535145c17e6": {
    "verdict": "ok"
+  },
+  "41c9e635cbe6932b": {
+   "verdict": "ok",
+   "note": "cloze from the subsection \"The second\", sentence \"Cesium atoms can be made to vibrate in a very steady way ...\"; accept: the isotope and the symbol | Chapter 9 close-out, December 28, 2026: a lint asked for the phrase with its head noun in the accept of a cloze (Section 1.2), and a section of Chapter 9 named in a stem of the Chapter 8 Review became a link; key and question text otherwise unchanged | December 28, 2026 close of the open list: accept-only and display-only edits carried",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "41ca4527c16322c8": {
    "verdict": "ok",
@@ -51106,14 +51118,6 @@
    "verdict": "ok",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
-    "result": "agrees"
-   }
-  },
-  "43b32179c7cea87e": {
-   "verdict": "ok",
-   "note": "cloze from the subsection \"The meter\", sentence \"By 1960, it had become possible to define the meter even more accurately ... emitted by krypton atoms.\"; accept: the isotope (BIPM brochure: krypton 86) and the symbol | Chapter 9 close-out, December 28, 2026: a lint asked for the phrase with its head noun in the accept of a cloze (Section 1.2), and a section of Chapter 9 named in a stem of the Chapter 8 Review became a link; key and question text otherwise unchanged",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -59323,6 +59327,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "4e9a1dc744ecdb5b": {
+   "verdict": "ok",
+   "note": "KC 3 17.8 § Anabolic Steroids, m46670 | December 28, 2026, the open list closed: the model answer no longer prints another item's key (a clause dropped or \"hormone\" for the hormone named); question and rubric unchanged; re-read by the parent against the diff"
   },
   "4ea1b9fc7ca80fcc": {
    "verdict": "ok",
@@ -71006,15 +71014,6 @@
     "result": "agrees"
    }
   },
-  "5e7ae79b77650c5b": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm148474576 part (c): HCl 1.02e-4 mol; HA 0.020102, A- 0.059898 mol; pH 5.21890 -> 5.219 (decision 17, erratum 3696); source prints 5.220 After the blind solve the token went from last-digit:1 to last-digit:0 (the source's 5.220 is the unmixed concentrations' reading, not a misround); stem and key unchanged.",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "adjudicated",
-    "note": "the solver's 5.219 is the key; its other reading (the unmixed 0.200 M and 0.600 M taken as the buffer's own) is the source's 5.220 and is not what 'prepared from equal volumes' gives. After the solve the item's token went from last-digit:1 to last-digit:0 (every number is in the stem; stem byte for byte unchanged), so 5.220 is no longer graded right; hash carried from de23232ee4595568."
-   }
-  },
   "5e808774453b604f": {
    "verdict": "ok",
    "note": "author-written body selfcheck, § Evolving Trees of Life (Phylogenies) — traces Linnaeus's two-kingdom tree through Haeckel's Protista/Monera additions to Whittaker's Fungi kingdom and empire level. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -73837,6 +73836,14 @@
     "result": "agrees"
    }
   },
+  "629f5fcb643c562e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp272460112 part (b), moles; source prints 1.25 mol from 2.6 L, corrected to two figures per parent decision (Source note); last-digit:0, every number in the stem | December 28, 2026, the open list closed: the source's print added to accept (correctedAcceptFault on for Chemistry); solved blind again by a fresh solver",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "629fe67f4804ef4c": {
    "verdict": "ok",
    "note": "author-built from § Classification by Carbon and Energy Source: \"Hydrogen-, sulfur-, iron-, nitrogen-, and carbon monoxide-oxidizing bacteria\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -76089,6 +76096,14 @@
   "663510a6934c8019": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "663a8a93afa2b6f7": {
+   "verdict": "ok",
+   "note": "cloze from the subsection \"The meter\", sentence \"By 1960, it had become possible to define the meter even more accurately ... emitted by krypton atoms.\"; accept: the isotope (BIPM brochure: krypton 86) and the symbol | Chapter 9 close-out, December 28, 2026: a lint asked for the phrase with its head noun in the accept of a cloze (Section 1.2), and a section of Chapter 9 named in a stem of the Chapter 8 Review became a link; key and question text otherwise unchanged | December 28, 2026 close of the open list: accept-only and display-only edits carried",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -89033,10 +89048,6 @@
     "result": "agrees"
    }
   },
-  "77f7a1d64e7c8f90": {
-   "verdict": "ok",
-   "note": "KC 2 7.1 § body Phosphorylation (fs-id1560590), m66465 — parent re-read against the module | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
-  },
   "77fb334457447891": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -95117,14 +95128,6 @@
     "result": "agrees"
    }
   },
-  "7fe3a9f3686584be": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp79703472 part (a): sqrt(2)*409/4 = 144.60 pm, keyed 145 (parent decision 42; source prints 144, erratum 3297) | 10.6 silver radius: last-digit:1 → 0 (every number is in the stem); the key is unchanged",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "7fe548ab5bccd215": {
    "verdict": "ok",
    "note": "source exercise fs-idp189641568(e) — Enter the change for HCl; re-derived against the CNXML",
@@ -100112,14 +100115,6 @@
     "result": "agrees"
    }
   },
-  "86beec43047070c6": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm75310368 (decision 9 keys); fillin keyed 0.050; re-derived against the pinned CNXML",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "86c1b0c474698fe6": {
    "verdict": "ok",
    "note": "CT fs-id2610701, source solution verbatim; matches fs-id2336934"
@@ -104280,6 +104275,14 @@
     "by": "orchestrator",
     "result": "adjudicated",
     "note": "key stands: the module says \"both charophytes and the land plants show apical growth—growth from the tips of the plant rather than throughout the plant body\", so option C is a SHARED trait that supports inclusion; lacking vascular tissue (D) is the feature that does not, as the source keys"
+   }
+  },
+  "8ca2f87f7f48d834": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1165035726285; source print: 3.14 kJ; re-derived: 3.1396 (2.000 + 1.1396); reading sentence added, Source note | re-solved Dec 28 2026: a pronoun reworded in the alt of the figure the item depends on; the item itself unchanged | December 28, 2026, the open list closed: the stem's stray \"who\" dropped, disclosed in the Source note (erratum 6580); solved blind again by a fresh solver",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
    }
   },
   "8ca57202d726a03d": {
@@ -111297,14 +111300,6 @@
     "result": "agrees"
    }
   },
-  "95a4b0cf69fed88f": {
-   "verdict": "ok",
-   "note": "cloze from the subsection \"The second\", sentence \"Cesium atoms can be made to vibrate in a very steady way ...\"; accept: the isotope and the symbol | Chapter 9 close-out, December 28, 2026: a lint asked for the phrase with its head noun in the accept of a cloze (Section 1.2), and a section of Chapter 9 named in a stem of the Chapter 8 Review became a link; key and question text otherwise unchanged",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "95a634e017faed17": {
    "verdict": "ok",
    "note": "glossary textin, term 'mortality rate' (fs-idp150183936); prompt paraphrases the glossary meaning, answer is the defined term.; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -112669,6 +112664,14 @@
     "result": "agrees"
    }
   },
+  "976663867f8a77b7": {
+   "verdict": "ok",
+   "note": "27×2.54=68.58→69 cm (Source note reworded, G12) | December 28, 2026, the open list closed: the source's print added to accept (correctedAcceptFault on for Chemistry); solved blind again by a fresh solver",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9767d91e77f42886": {
    "verdict": "ok",
    "note": "Biology 13.1 source visual-connection selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (Sturtevant's recombination-frequency range of 0 to 0.5 and the linkage figure notes)"
@@ -113453,6 +113456,14 @@
   "987a6634d4f0014e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "987de903eac0d462": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm27167936; the stem gives 0.1718 × 0.3556 / 0.1222 = 0.499935 → 0.4999 L; the source prints 0.5000 L. Keyed 0.4999 as a disclosed correction (erratum 2999, DISCLOSED_DEVIATIONS) since November 13, 2026 — until then the source's 0.5000 was the key and 0.4999 a second right answer. No atomic mass enters. | December 28, 2026, the open list closed: the source's print added to accept (correctedAcceptFault on for Chemistry); solved blind again by a fresh solver",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -117341,14 +117352,6 @@
     "result": "agrees"
    }
   },
-  "9dc3d07aae7eac22": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp88215808#check2 — Enter the equilibrium concentration of H₂.; re-derived against the CNXML; rulings round (rulings.md); form sig-figs:1 last-digit:0; corrected key, decision 6, erratum 3652",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "9dc43b1d3d83f182": {
    "verdict": "ok",
    "note": "source exercise fs-id1165038378988 part (a); 1100.0 x 2.40e4 = 2.64e7",
@@ -117575,14 +117578,6 @@
   "9e0ce4244b8ecaa3": {
    "verdict": "ok",
    "note": "KC 2 5.2 § Sweat Glands, m46062",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "9e0f4f5613b7a372": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm27167936; the stem gives 0.1718 × 0.3556 / 0.1222 = 0.499935 → 0.4999 L; the source prints 0.5000 L. Keyed 0.4999 as a disclosed correction (erratum 2999, DISCLOSED_DEVIATIONS) since November 13, 2026 — until then the source's 0.5000 was the key and 0.4999 a second right answer. No atomic mass enters.",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -120735,6 +120730,14 @@
    "verdict": "ok",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
+    "result": "agrees"
+   }
+  },
+  "a2425af128c20098": {
+   "verdict": "ok",
+   "note": "cloze from the Problem-Solving Strategies subsection, \"Another way to check a solution is to check the units\" | December 28, 2026, the open list closed: \"dimensions\" taken out of accept: the book teaches dimensions and units as different things; solved blind again by a fresh solver",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -128236,6 +128239,14 @@
     "result": "agrees"
    }
   },
+  "aca179f1055534e3": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp160437296: 6.28/2 − 1.82 = 1.32 Å (source prints 1.33; parent decision 43, erratum 3298) | December 28, 2026, the open list closed: the source's print added to accept (correctedAcceptFault on for Chemistry); solved blind again by a fresh solver",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "aca491eaa007acd9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -130709,14 +130720,6 @@
   "b01cafb3e9b9853c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "b0224f60b5b37bed": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp272460112 part (b), moles; source prints 1.25 mol from 2.6 L, corrected to two figures per parent decision (Source note); last-digit:0, every number in the stem",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -134286,10 +134289,6 @@
     "result": "agrees"
    }
   },
-  "b51c156b880cb7fd": {
-   "verdict": "ok",
-   "note": "KC 2 9.2 § body Second Messengers (fs-id2726979), m66379 — parent re-read against the module"
-  },
   "b51f07e191ae9069": {
    "verdict": "ok",
    "note": "source exercise fs-idm117401984 (printed 9) part (a), ion configuration: 1s²2s²2p⁶ as printed; electron count re-derived",
@@ -134738,10 +134737,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "b5cd196ac0fc5909": {
-   "verdict": "ok",
-   "note": "KC 3 12.4 § Propagation of the Action Potential, m46526"
   },
   "b5cfdcc9311c3228": {
    "verdict": "ok",
@@ -142889,6 +142884,10 @@
    "verdict": "ok",
    "note": "Try It 1 (ti_09_02_01), CNXML system {2x+y-2z=-1;3x-3y-z=5;x-2y+3z=6}. Independently solved by elimination; substituted (1,-1,1) into all three printed equations via node -e, all true. Matches CNXML solution. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "c0c857d262999d2d": {
+   "verdict": "ok",
+   "note": "source exercise fs-id1168328059510 part (a) (33): 3.6; source prints 3.6 km/h; model answer written for the page | December 28, 2026, the open list closed: the model answer's display is broken into rows for a phone, the result on its own row; every factor and the result as before; re-read by the parent against the diff"
+  },
   "c0ca322cfdf9343c": {
    "verdict": "ok",
    "note": "selfcheck: which groups are vulnerable — model answer assembles each organism subsection's own stated group (Hib 2mo-5yr; N. meningitidis infants/adolescents/young adults; S. pneumoniae 2mo-adulthood; S. agalactiae up to 3mo), all traced to this module."
@@ -144460,14 +144459,6 @@
   "c30fa96cf35032f4": {
    "verdict": "ok",
    "note": "re-read against CNXML m58913; keyed sentence/table checks out | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "c3123e3bf5c5a330": {
-   "verdict": "ok",
-   "note": "27×2.54=68.58→69 cm (Source note reworded, G12)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "c313e270ee4a5200": {
    "verdict": "ok"
@@ -147453,10 +147444,6 @@
    "verdict": "ok",
    "note": "Critical Thinking eip-787 — model answer is the source solution verbatim, decomposed into 2 checkpoints; preamble kept. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
-  "c7526c4b0e591044": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1168328059510 part (a) (33): 3.6; source prints 3.6 km/h; model answer written for the page"
-  },
   "c754261e6280e66c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -149753,14 +149740,6 @@
   "ca6c1661799dc194": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "ca6d44ae5c187474": {
-   "verdict": "ok",
-   "note": "source exercise fs-id1165035726285; source print: 3.14 kJ; re-derived: 3.1396 (2.000 + 1.1396); reading sentence added, Source note | re-solved Dec 28 2026: a pronoun reworded in the alt of the figure the item depends on; the item itself unchanged",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -156897,10 +156876,6 @@
     "result": "agrees"
    }
   },
-  "d47fda616f898530": {
-   "verdict": "ok",
-   "note": "KC 6 16.3 § The Third Law of Thermodynamics, m68818"
-  },
   "d48221e616be5863": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -162269,6 +162244,14 @@
    "verdict": "ok",
    "note": "parent re-read 2026-09-24 (Biology re-review ch46–47 + KC 1–17): model answer from the module's own sentences, rubric clauses decompose it with no new claim, no nearby key printed"
   },
+  "dbd0e5198b2d3d99": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm75310368 (decision 9 keys); fillin keyed 0.050; re-derived against the pinned CNXML | December 28, 2026, the open list closed: the source's print added to accept (correctedAcceptFault on for Chemistry); solved blind again by a fresh solver",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "dbd212855ccca19c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs) | prior derivation (before the Oct 5 2026 re-review edit): Practice: x=4t-1,y=4t+2 -> t=(x+1)/4, y=(x+1)+2=x+3; node-verified residual ~0 over t=-2..5; matches CNXML solution.",
@@ -162340,6 +162323,14 @@
   "dbdf913f2566511c": {
    "verdict": "ok",
    "note": "RQ fs-id1401100 key B; module names cyclosporine A as immunosuppressive and rejection as a cytotoxic T cell response; mechanism itself standard account",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "dbe04da0f062f9d7": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp79703472 part (a): sqrt(2)*409/4 = 144.60 pm, keyed 145 (parent decision 42; source prints 144, erratum 3297) | 10.6 silver radius: last-digit:1 → 0 (every number is in the stem); the key is unchanged | December 28, 2026, the open list closed: the source's print added to accept (correctedAcceptFault on for Chemistry); solved blind again by a fresh solver",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -164391,6 +164382,10 @@
   "def97fc4fdcf3e38": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "defaa1c6162c4f2e": {
+   "verdict": "ok",
+   "note": "KC 6 16.3 § The Third Law of Thermodynamics, m68818 | December 28, 2026, the open list closed: the model answer says \"arranged in only one way\" for \"described by a single microstate\", the key of another item; question and rubric unchanged; re-read by the parent against the diff"
   },
   "defb0fda970c3575": {
    "verdict": "ok",
@@ -169540,6 +169535,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "e5d6edb122043465": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp88215808#check2 — Enter the equilibrium concentration of H₂.; re-derived against the CNXML; rulings round (rulings.md); form sig-figs:1 last-digit:0; corrected key, decision 6, erratum 3652 | December 28, 2026, the open list closed: the source's print added to accept (correctedAcceptFault on for Chemistry); solved blind again by a fresh solver",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The key stands: [H2] = 1.00 - 0.935 is a difference, so it keeps the two decimal places of 1.00 and is 0.07 to one figure (0.0650161 rounds up); the solver counted the figures of x. The source prints 0.06, erratum 3652, now in accept. The solver named 0.07 as also defensible."
    }
   },
   "e5d8370997a558ca": {
@@ -175526,10 +175530,6 @@
    "verdict": "ok",
    "note": "m66457 CT exercise fs-id1287110, solution fs-id1827057: model answer is the source solution verbatim (\"Physical exercise involves both anabolic and catabolic processes...This is anabolism.\"). Both CHECKS clauses (catabolism via ATP for muscle contraction; anabolism via muscle repair) restate the model answer with no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
-  "edeb9c35f71bbc14": {
-   "verdict": "ok",
-   "note": "KC 3 17.8 § Anabolic Steroids, m46670"
-  },
   "edebddd678d49f1d": {
    "verdict": "ok",
    "note": "CT fs-id1163437, model answer = solution fs-id1681701 verbatim."
@@ -181029,10 +181029,6 @@
     "result": "agrees"
    }
   },
-  "f56e6e306f2b2dc1": {
-   "verdict": "ok",
-   "note": "KC 1 4.5 § body neuron morphology paragraph (fs-id1315893) + summary (fs-id1098367), m46057"
-  },
   "f56efc53226f0e35": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -181906,6 +181902,10 @@
     "result": "adjudicated",
     "note": "Chlorine limits (1.80 ÷ 70.90 = 0.025388 mol): 8.60 ÷ 0.025388 = 338.7 → −339; the source's −338 comes from the iron's mass. A register row (source-print-differences); last-digit:1 grades both."
    }
+  },
+  "f69010c0513b43a9": {
+   "verdict": "ok",
+   "note": "KC 1 4.5 § body neuron morphology paragraph (fs-id1315893) + summary (fs-id1098367), m46057 | December 28, 2026, the open list closed: the model answer no longer names the action potential, the key of another item of the check (\"signal\"); question and rubric unchanged; re-read by the parent against the diff"
   },
   "f69341462dad4080": {
    "verdict": "ok",

@@ -77,7 +77,7 @@ at equilibrium
 {{< /multiplechoice >}}
 
 {{< selfcheck question="Consider a pure, perfectly crystalline solid possessing no kinetic energy, at a temperature of absolute zero, 0 K. Why is the entropy of this system zero?" >}}
-This system may be described by a single microstate, as its purity, perfect crystallinity and complete lack of motion means there is but one possible location for each identical atom or molecule comprising the crystal ($W$ = 1). According to the Boltzmann equation, the entropy of this system is zero.
+This system may be arranged in only one way, as its purity, perfect crystallinity and complete lack of motion means there is but one possible location for each identical atom or molecule comprising the crystal ($W$ = 1). According to the Boltzmann equation, the entropy of this system is zero.
 ===CHECKS===
 there is but one possible location for each identical atom or molecule comprising the crystal
 according to the Boltzmann equation

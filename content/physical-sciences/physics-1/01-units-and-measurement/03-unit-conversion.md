@@ -42,7 +42,7 @@ since “kilo-” means $10^{3}$ (see the table of metric prefixes in [Section 1
 
 3. Convert miles per minute to meters per second by multiplying by the conversion factor that cancels miles and leaves meters, and also by the conversion factor that cancels minutes and leaves seconds:
 
-   $$\begin{aligned} 0.50\ \frac{\cancel{\text{mile}}}{\cancel{\text{min}}} \times \frac{1{,}609\ \text{m}}{1\ \cancel{\text{mile}}} \times \frac{1\ \cancel{\text{min}}}{60\ \text{s}} &= \frac{(0.50)(1{,}609)}{60}\ \text{m/s} \\[6pt] &= 13\ \text{m/s} \end{aligned}$$
+   $$\begin{aligned} &0.50\ \frac{\cancel{\text{mile}}}{\cancel{\text{min}}} \times \frac{1{,}609\ \text{m}}{1\ \cancel{\text{mile}}} \times \frac{1\ \cancel{\text{min}}}{60\ \text{s}} \\[6pt] &\quad = \frac{(0.50)(1{,}609)}{60}\ \text{m/s} \\[6pt] &\quad = 13\ \text{m/s} \end{aligned}$$
 
 **Significance.** Check the answer in the following ways:
 
@@ -63,7 +63,7 @@ since “kilo-” means $10^{3}$ (see the table of metric prefixes in [Section 1
 
 **Solution.**
 
-$$\begin{aligned} 7.86\ \frac{\cancel{\text{g}}}{\cancel{\text{cm}}\ ^3} \times \frac{\text{kg}}{10^{3}\ \cancel{\text{g}}} \times \left(\frac{\cancel{\text{cm}}}{10^{-2}\ \text{m}}\right)^3 &= \frac{7.86}{(10^{3})(10^{-6})}\ \text{kg/m}^3 \\[6pt] &= 7.86 \times 10^{3}\ \text{kg/m}^3 \end{aligned}$$
+$$\begin{aligned} &7.86\ \frac{\cancel{\text{g}}}{\cancel{\text{cm}}\ ^3} \times \frac{\text{kg}}{10^{3}\ \cancel{\text{g}}} \times \left(\frac{\cancel{\text{cm}}}{10^{-2}\ \text{m}}\right)^3 \\[6pt] &\quad = \frac{7.86}{(10^{3})(10^{-6})}\ \text{kg/m}^3 \\[6pt] &\quad = 7.86 \times 10^{3}\ \text{kg/m}^3 \end{aligned}$$
 
 **Significance.** Remember, it’s always important to check the answer.
 
@@ -121,7 +121,7 @@ too small
 {{< selfcheck question="In SI units, speeds are measured in meters per second (m/s). But, depending on where you live, you’re probably more comfortable thinking of speeds in terms of either kilometers per hour (km/h) or miles per hour (mi/h). In this problem, you will see that 1 m/s is roughly 4 km/h or 2 mi/h, which is handy to use when developing your physical intuition. More precisely, show that 1.0 m/s = 3.6 km/h." hint="Start from 1.0 m/s, and write out each conversion factor with its units so that you can see which ones cancel." >}}
 Multiply by the conversion factor that cancels meters and leaves kilometers, and by the conversion factor that cancels seconds and leaves hours, with $60 \times 60 = 3{,}600$ s in 1 h:
 
-$$1.0\ \frac{\cancel{\text{m}}}{\cancel{\text{s}}} \times \frac{1\ \text{km}}{1{,}000\ \cancel{\text{m}}} \times \frac{3{,}600\ \cancel{\text{s}}}{1\ \text{h}} = 3.6\ \text{km/h}$$
+$$\begin{aligned} &1.0\ \frac{\cancel{\text{m}}}{\cancel{\text{s}}} \times \frac{1\ \text{km}}{1{,}000\ \cancel{\text{m}}} \times \frac{3{,}600\ \cancel{\text{s}}}{1\ \text{h}} \\[6pt] &\quad = 3.6\ \text{km/h} \end{aligned}$$
 
 So a speed of 1.0 m/s is 3.6 km/h.
 ===CHECKS===
@@ -132,7 +132,7 @@ the conversion factor that cancels seconds and leaves hours
 {{< selfcheck question="In SI units, speeds are measured in meters per second (m/s). But, depending on where you live, you’re probably more comfortable thinking of speeds in terms of either kilometers per hour (km/h) or miles per hour (mi/h). In this problem, you will see that 1 m/s is roughly 4 km/h or 2 mi/h, which is handy to use when developing your physical intuition. More precisely, show that 1.0 m/s = 2.2 mi/h." hint="Start from 1.0 m/s, and write out each conversion factor with its units so that you can see which ones cancel." >}}
 Multiply by the conversion factor that cancels meters and leaves miles, and by the conversion factor that cancels seconds and leaves hours, with 1609 m in 1 mi and 3600 s in 1 h:
 
-$$1.0\ \frac{\cancel{\text{m}}}{\cancel{\text{s}}} \times \frac{1\ \text{mi}}{1{,}609\ \cancel{\text{m}}} \times \frac{3{,}600\ \cancel{\text{s}}}{1\ \text{h}} = 2.2\ \text{mi/h}$$
+$$\begin{aligned} &1.0\ \frac{\cancel{\text{m}}}{\cancel{\text{s}}} \times \frac{1\ \text{mi}}{1{,}609\ \cancel{\text{m}}} \times \frac{3{,}600\ \cancel{\text{s}}}{1\ \text{h}} \\[6pt] &\quad = 2.2\ \text{mi/h} \end{aligned}$$
 
 So a speed of 1.0 m/s is 2.2 mi/h, to two significant figures.
 ===CHECKS===

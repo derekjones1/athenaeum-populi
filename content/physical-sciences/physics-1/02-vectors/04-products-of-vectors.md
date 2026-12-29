@@ -144,7 +144,7 @@ $$\begin{aligned} \vec{\mathbf{F}}_1 \cdot \vec{\mathbf{F}}_2 &= F_{1x}F_{2x} + 
 
 Finally, substituting everything into the equation for the cosine of the angle gives the angle
 
-$$\begin{aligned} \cos\varphi &= \frac{\vec{\mathbf{F}}_1 \cdot \vec{\mathbf{F}}_2}{F_1F_2} = \frac{-162.4\ \text{N}^2}{(22.81\ \text{N})(16.23\ \text{N})} = -0.439 \\[6pt] \Rightarrow \varphi &= \cos^{-1}(-0.4387) = 116.0^\circ \end{aligned}$$
+$$\begin{aligned} \cos\varphi &= \frac{\vec{\mathbf{F}}_1 \cdot \vec{\mathbf{F}}_2}{F_1F_2} = \frac{-162.4\ \text{N}^2}{(22.81\ \text{N})(16.23\ \text{N})} \\[6pt] &= -0.439 \\[6pt] \Rightarrow \varphi &= \cos^{-1}(-0.4387) = 116.0^\circ \end{aligned}$$
 
 *Source note:* the source divides by the magnitudes it has already rounded, 22.8 N and 16.2 N, and takes the inverse cosine of the rounded −0.439. Here those values are printed in the last step with the digits that are carried, and only the result is rounded; the result is the same.
 
@@ -298,7 +298,7 @@ Notice that in these equations, the three unit vectors $\hat{\mathbf{i}}$, $\hat
 
 Suppose we want to find the cross product $\vec{\mathbf{A}} \times \vec{\mathbf{B}}$ for vectors $\vec{\mathbf{A}} = A_x\hat{\mathbf{i}} + A_y\hat{\mathbf{j}} + A_z\hat{\mathbf{k}}$ and $\vec{\mathbf{B}} = B_x\hat{\mathbf{i}} + B_y\hat{\mathbf{j}} + B_z\hat{\mathbf{k}}$. We can use the distributive property, the anticommutative property, and the results above for the cross products of unit vectors to perform the following algebra:
 
-$$\begin{aligned} \vec{\mathbf{A}} \times \vec{\mathbf{B}} &= (A_x\hat{\mathbf{i}} + A_y\hat{\mathbf{j}} + A_z\hat{\mathbf{k}}) \times (B_x\hat{\mathbf{i}} + B_y\hat{\mathbf{j}} + B_z\hat{\mathbf{k}}) \\ &= A_x\hat{\mathbf{i}} \times (B_x\hat{\mathbf{i}} + B_y\hat{\mathbf{j}} + B_z\hat{\mathbf{k}}) \\ &\quad + A_y\hat{\mathbf{j}} \times (B_x\hat{\mathbf{i}} + B_y\hat{\mathbf{j}} + B_z\hat{\mathbf{k}}) \\ &\quad + A_z\hat{\mathbf{k}} \times (B_x\hat{\mathbf{i}} + B_y\hat{\mathbf{j}} + B_z\hat{\mathbf{k}}) \\ &= A_xB_x\hat{\mathbf{i}} \times \hat{\mathbf{i}} + A_xB_y\hat{\mathbf{i}} \times \hat{\mathbf{j}} + A_xB_z\hat{\mathbf{i}} \times \hat{\mathbf{k}} \\ &\quad + A_yB_x\hat{\mathbf{j}} \times \hat{\mathbf{i}} + A_yB_y\hat{\mathbf{j}} \times \hat{\mathbf{j}} + A_yB_z\hat{\mathbf{j}} \times \hat{\mathbf{k}} \\ &\quad + A_zB_x\hat{\mathbf{k}} \times \hat{\mathbf{i}} + A_zB_y\hat{\mathbf{k}} \times \hat{\mathbf{j}} + A_zB_z\hat{\mathbf{k}} \times \hat{\mathbf{k}} \\ &= A_xB_x(0) + A_xB_y(+\hat{\mathbf{k}}) + A_xB_z(-\hat{\mathbf{j}}) \\ &\quad + A_yB_x(-\hat{\mathbf{k}}) + A_yB_y(0) + A_yB_z(+\hat{\mathbf{i}}) \\ &\quad + A_zB_x(+\hat{\mathbf{j}}) + A_zB_y(-\hat{\mathbf{i}}) + A_zB_z(0) \end{aligned}$$
+$$\begin{aligned} &\vec{\mathbf{A}} \times \vec{\mathbf{B}} \\ &= (A_x\hat{\mathbf{i}} + A_y\hat{\mathbf{j}} + A_z\hat{\mathbf{k}}) \times (B_x\hat{\mathbf{i}} + B_y\hat{\mathbf{j}} + B_z\hat{\mathbf{k}}) \\ &= A_x\hat{\mathbf{i}} \times (B_x\hat{\mathbf{i}} + B_y\hat{\mathbf{j}} + B_z\hat{\mathbf{k}}) \\ &\quad + A_y\hat{\mathbf{j}} \times (B_x\hat{\mathbf{i}} + B_y\hat{\mathbf{j}} + B_z\hat{\mathbf{k}}) \\ &\quad + A_z\hat{\mathbf{k}} \times (B_x\hat{\mathbf{i}} + B_y\hat{\mathbf{j}} + B_z\hat{\mathbf{k}}) \\ &= A_xB_x\hat{\mathbf{i}} \times \hat{\mathbf{i}} + A_xB_y\hat{\mathbf{i}} \times \hat{\mathbf{j}} + A_xB_z\hat{\mathbf{i}} \times \hat{\mathbf{k}} \\ &\quad + A_yB_x\hat{\mathbf{j}} \times \hat{\mathbf{i}} + A_yB_y\hat{\mathbf{j}} \times \hat{\mathbf{j}} + A_yB_z\hat{\mathbf{j}} \times \hat{\mathbf{k}} \\ &\quad + A_zB_x\hat{\mathbf{k}} \times \hat{\mathbf{i}} + A_zB_y\hat{\mathbf{k}} \times \hat{\mathbf{j}} + A_zB_z\hat{\mathbf{k}} \times \hat{\mathbf{k}} \\ &= A_xB_x(0) + A_xB_y(+\hat{\mathbf{k}}) + A_xB_z(-\hat{\mathbf{j}}) \\ &\quad + A_yB_x(-\hat{\mathbf{k}}) + A_yB_y(0) + A_yB_z(+\hat{\mathbf{i}}) \\ &\quad + A_zB_x(+\hat{\mathbf{j}}) + A_zB_y(-\hat{\mathbf{i}}) + A_zB_z(0) \end{aligned}$$
 
 When performing algebraic operations involving the cross product, be very careful about keeping the correct order of multiplication because the cross product is anticommutative. The last two steps that we still have to do to complete our task are, first, grouping the terms that contain a common unit vector and, second, factoring. In this way we obtain the following very useful expression for the computation of the cross product:
 
@@ -322,11 +322,11 @@ A particle moving in space with velocity vector $\vec{\mathbf{u}} = -5.0\hat{\ma
 
 (a) The components of the magnetic field vector are $B_x$ = 7.2, $B_y$ = −1.0, and $B_z$ = −2.4. Substituting them into the equations for the scalar components of the cross-product vector gives the scalar components of vector $\vec{\mathbf{F}} = \zeta\vec{\mathbf{u}} \times \vec{\mathbf{B}}$:
 
-$$\begin{cases} F_x = \zeta(u_yB_z - u_zB_y) = \zeta[(-2.0)(-2.4) - (3.5)(-1.0)] = 8.3\zeta \\ F_y = \zeta(u_zB_x - u_xB_z) = \zeta[(3.5)(7.2) - (-5.0)(-2.4)] = 13.2\zeta \\ F_z = \zeta(u_xB_y - u_yB_x) = \zeta[(-5.0)(-1.0) - (-2.0)(7.2)] = 19.4\zeta \end{cases}$$
+$$\begin{cases} \begin{aligned} F_x &= \zeta(u_yB_z - u_zB_y) \\ &= \zeta[(-2.0)(-2.4) - (3.5)(-1.0)] \\ &= 8.3\zeta \\[6pt] F_y &= \zeta(u_zB_x - u_xB_z) \\ &= \zeta[(3.5)(7.2) - (-5.0)(-2.4)] \\ &= 13.2\zeta \\[6pt] F_z &= \zeta(u_xB_y - u_yB_x) \\ &= \zeta[(-5.0)(-1.0) - (-2.0)(7.2)] \\ &= 19.4\zeta \end{aligned} \end{cases}$$
 
 Thus, the magnetic force is $\vec{\mathbf{F}} = \zeta(8.3\hat{\mathbf{i}} + 13.2\hat{\mathbf{j}} + 19.4\hat{\mathbf{k}})$ and its magnitude is
 
-$$\begin{aligned} F &= \sqrt{F_x^2 + F_y^2 + F_z^2} \\ &= \zeta\sqrt{(8.3)^2 + (13.2)^2 + (19.4)^2} = 24.9\zeta \end{aligned}$$
+$$\begin{aligned} F &= \sqrt{F_x^2 + F_y^2 + F_z^2} \\ &= \zeta\sqrt{(8.3)^2 + (13.2)^2 + (19.4)^2} \\ &= 24.9\zeta \end{aligned}$$
 
 To compute angle $\theta$, we may need to find the magnitude of the magnetic field vector,
 
@@ -334,11 +334,11 @@ $$\begin{aligned} B &= \sqrt{B_x^2 + B_y^2 + B_z^2} \\ &= \sqrt{(7.2)^2 + (-1.0)
 
 and the scalar product $\vec{\mathbf{F}} \cdot \vec{\mathbf{B}}$:
 
-$$\begin{aligned} \vec{\mathbf{F}} \cdot \vec{\mathbf{B}} &= F_xB_x + F_yB_y + F_zB_z \\ &= (8.3\zeta)(7.2) + (13.2\zeta)(-1.0) + (19.4\zeta)(-2.4) = 0 \end{aligned}$$
+$$\begin{aligned} \vec{\mathbf{F}} \cdot \vec{\mathbf{B}} &= F_xB_x + F_yB_y + F_zB_z \\ &= (8.3\zeta)(7.2) + (13.2\zeta)(-1.0) \\ &\quad + (19.4\zeta)(-2.4) \\ &= 0 \end{aligned}$$
 
 Now, substituting into the equation for the cosine of the angle between two vectors gives angle $\theta$:
 
-$$\cos\theta = \frac{\vec{\mathbf{F}} \cdot \vec{\mathbf{B}}}{FB} = \frac{0}{(24.9\zeta)(7.7)} = 0 \Rightarrow \theta = 90^\circ$$
+$$\begin{aligned} \cos\theta &= \frac{\vec{\mathbf{F}} \cdot \vec{\mathbf{B}}}{FB} = \frac{0}{(24.9\zeta)(7.7)} = 0 \\[6pt] \Rightarrow \theta &= 90^\circ \end{aligned}$$
 
 *Source note:* the source prints 7.6, twice, for the magnitude of the magnetic field vector; $\sqrt{(7.2)^2 + (-1.0)^2 + (-2.4)^2} = 7.655$, which rounds to 7.7. The angle is the same.
 
@@ -350,11 +350,11 @@ $$\begin{aligned} \vec{\mathbf{F}} &= \zeta\vec{\mathbf{u}} \times \vec{\mathbf{
 
 The magnitude of the magnetic force is
 
-$$\begin{aligned} F &= \sqrt{F_x^2 + F_y^2 + F_z^2} \\ &= \zeta\sqrt{(-9.0)^2 + (22.5)^2 + (0.0)^2} = 24.2\zeta \end{aligned}$$
+$$\begin{aligned} F &= \sqrt{F_x^2 + F_y^2 + F_z^2} \\ &= \zeta\sqrt{(-9.0)^2 + (22.5)^2 + (0.0)^2} \\ &= 24.2\zeta \end{aligned}$$
 
 Because the scalar product is
 
-$$\begin{aligned} \vec{\mathbf{F}} \cdot \vec{\mathbf{B}} &= F_xB_x + F_yB_y + F_zB_z \\ &= (-9.0\zeta)(0) + (22.5\zeta)(0) + (0)(4.5) = 0 \end{aligned}$$
+$$\begin{aligned} \vec{\mathbf{F}} \cdot \vec{\mathbf{B}} &= F_xB_x + F_yB_y + F_zB_z \\ &= (-9.0\zeta)(0) + (22.5\zeta)(0) \\ &\quad + (0)(4.5) \\ &= 0 \end{aligned}$$
 
 the magnetic force vector $\vec{\mathbf{F}}$ is perpendicular to the magnetic field vector $\vec{\mathbf{B}}$.
 

@@ -20866,3 +20866,24 @@ answer changed. The six re-hashed records were carried by `ledger-carry plan`
 (6 carried, none left to re-read), and the ledger holds 26,693 records, as
 before. `npm test` green.
 
+
+## The corrected-key gate on for Chemistry, and one Knowledge Check model answer (December 28, 2026)
+
+Done in a Physics 1 session; the account is in `docs/history/physics.md`, "The
+five open questions closed".
+
+`correctedAcceptFault` is on for Chemistry. Turning the call on would have
+checked nothing, since the Chemistry judge returned no source numbers; it now
+does, and the function also reads `decimal-places` keys. The gate refused 8
+keys, and each gained the source's print in `accept`: 1.6 (69; 68), 3.3
+(0.4999; 0.5000), 4.3 (1.2; 1.3, the print 1.25 taking Chemistry's tie rule),
+10.6 (145; 144, and 1.32; 1.33), 13.4 (0.07; 0.06), 14.3 (0.050; 0.049), and
+14.6 (5.219; 5.220). The ideal gas law page's 349 against a printed 350 needs
+nothing: 350 is `form` as typed. 179 corrected fill-ins reach the check.
+`chemistry.md`, "Numeric keys", names the gate. The eight items were solved
+blind and agreed with their keys.
+
+`kc leaks` now searches a self-check's model answer. On Knowledge Check 16–17,
+line 80, that reveal gave away the key "microstate": "This system may be
+described by a single microstate" now reads "This system may be arranged in
+only one way". The key, stem, and rubric are unchanged.

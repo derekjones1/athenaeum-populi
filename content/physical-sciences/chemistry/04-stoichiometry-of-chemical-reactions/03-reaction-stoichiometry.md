@@ -420,6 +420,7 @@ mol GaCl₃ ⟶ mass GaCl₃
 {{< fillin
   question="Gallium chloride is formed by the reaction of 2.6 L of a 1.44 *M* solution of HCl according to the following equation: $\ce{2Ga + 6HCl -> 2GaCl3 + 3H2}$. Perform the calculations outlined. Enter the number of moles of GaCl₃."
   answer="1.2"
+  accept="1.3"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$1.2\ \text{mol}\ \ce{GaCl3}$"
   hint="Use the definition of molarity for the moles of HCl, then the stoichiometric factor from the equation."

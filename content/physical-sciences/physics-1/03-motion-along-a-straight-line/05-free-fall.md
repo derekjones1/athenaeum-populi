@@ -80,7 +80,7 @@ The positions and velocities at 1-s intervals of a ball thrown downward from a t
 
 $$\begin{aligned}
 y &= y_0 + v_0t - \frac{1}{2}gt^2 \\[6pt]
--98.0\ \text{m} &= 0 - (4.9\ \text{m/s})t - \frac{1}{2}(9.8\ \text{m/s}^2)t^2
+-98.0\ \text{m} &= 0 - (4.9\ \text{m/s})t \\ &\quad - \frac{1}{2}(9.8\ \text{m/s}^2)t^2
 \end{aligned}$$
 
 This simplifies to

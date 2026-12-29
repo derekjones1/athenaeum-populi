@@ -35,7 +35,9 @@
  *   leaks <page>
  *       Report only: every item whose key or accept member (or its regular
  *       plural or singular) is printed in ANOTHER item's stem, options,
- *       rubric, or sortbins labels anywhere on the page. (A root match, which
+ *       rubric, model answer, or sortbins labels anywhere on the page. (A
+ *       self-check's reveal is its model answer and its rubric together: a key
+ *       both print is two rows.) (A root match, which
  *       the textin hint lint uses on a neighbour, drowns a whole page in
  *       "cyclin"/"cycle" hits, so it is left to the reader.) The KC playbook's
  *       whole-page grep, run after every replacement round; a hit is a
@@ -45,15 +47,19 @@
  *       another item's stem or options print (a worked example whose answer
  *       is the next example's given datum). A plain number of two figures
  *       recurs by chance, so it is read on a Physics check alone, and only as
- *       a candidate: found in another item's stem, option, rubric, label, or
- *       `answerDisplay`, it is printed after the rest, marked "two figures",
- *       and counted apart. A key of one figure is NOT read, and a print of
- *       the other sign (15 for −15) is not the key.
+ *       a candidate: found in another item's stem, option, rubric, model
+ *       answer, label, or `answerDisplay`, it is printed after the rest,
+ *       marked "two figures", and counted apart. One whose unit is read in
+ *       both places, and is of another dimension (6.2 km and 6.2 N), is
+ *       dropped, and the last line counts those; a unit not read keeps the
+ *       row. A key of one figure is NOT read, and a print of the other sign
+ *       (15 for −15) is not the key.
  *       On a Physics check two more keys are read: a VECTOR
- *       (`\langle a,b\rangle`) where another item's stem, or one of its
- *       options, prints every nonzero component, signs aside and whatever the
- *       figures; and a FUNCTION or an expression where another item's stem
- *       prints it in its math (spaces, braces, and units aside). Then one line
+ *       (`\langle a,b\rangle`) where another item's stem or model answer, or
+ *       one of its options, prints every nonzero component, signs aside and
+ *       whatever the figures; and a FUNCTION or an expression where another
+ *       item's stem or model answer prints it in its math (spaces, braces, and
+ *       units aside). Then one line
  *       for every multiple choice whose options are the option set of one on a
  *       section or Chapter Review page of the book, or hold all of it but one,
  *       with each such item's file and line; a yes/no or true/false set is
@@ -98,7 +104,7 @@ import path from 'node:path';
 import { parseCliArgs } from '../lib/cli.mjs';
 import { bookKeyOf, parseFrontmatter, shortcodes } from '../lib/content.mjs';
 import { subjectOf } from '../lib/books.mjs';
-import { KEYED_ONLY_BOOKS, alignmentsApart, isMeasuredModule, measuredQuantities, moduleAliases, namesSymbol, plain, printedNumerals, sequentialParts, solutionStart, unitFor, unlinked, vectorComponent, workedExampleUnits, workedExamples } from '../lib/keyed-units.mjs';
+import { KEYED_ONLY_BOOKS, alignmentsApart, isMeasuredModule, leadingUnit, measuredQuantities, moduleAliases, namesSymbol, plain, printedNumerals, sequentialParts, solutionStart, unitFor, unlinked, vectorComponent, workedExampleUnits, workedExamples } from '../lib/keyed-units.mjs';
 import { bundleSourceDirectory, descendants, elementChildren, firstElement, loadSourceLock, localName, parseXml, textContent } from '../lib/openstax-source.mjs';
 import { ELEMENT_DATA_BOOKS, askedConfigurations, judgeKeyedUnit, judgeMeasuredFillin, keyMembers, keyNumeral, pageItems, rateChain, sameNumeral, sourceMassActions } from '../verify/verify-source-keys.mjs';
 import { loadElements } from '../lib/elements.mjs';
@@ -279,8 +285,8 @@ export function shapedKey(answer) {
   return !keyNumeral(answer) && isExpression(expression) ? { written: String(answer), vector: false, pieces: [{ numeral: null, expression }] } : null;
 }
 
-/** The runs of an item's print a shaped key is looked for in: its stem, and, for a vector, each option by itself. */
-const shapedRuns = (item, vector) => [['stem', item.raw.stem], ...(vector ? String(item.raw.option).split('\n').map((line) => ['option', line]) : [])];
+/** The runs of an item's print a shaped key is looked for in: its stem, its model answer, and, for a vector, each option by itself. */
+const shapedRuns = (item, vector) => [['stem', item.raw.stem], ['model answer', item.raw['model answer']], ...(vector ? String(item.raw.option).split('\n').map((line) => ['option', line]) : [])];
 
 /** Whether one run of print holds every piece of a shaped key, a number by its value with its sign aside. */
 export function printsShaped(text, { pieces }) {
@@ -312,6 +318,79 @@ export function printsEqual(text, answer, file) {
     .some((side) => { try { return checkAnswer(side, answer, graderOptionsFor(file)) === 'correct'; } catch { return false; } });
 }
 
+/* A two-figure number's unit, for the pairs that are two quantities (December 28, 2026). */
+const FORCE = { M: 1, L: 1, T: -2 };
+const ENERGY = { M: 1, L: 2, T: -2 };
+const POWER = { M: 1, L: 2, T: -3 };
+const PRESSURE = { M: 1, L: -1, T: -2 };
+/** Each unit's dimension, by `leadingUnit`'s names; a pound or an ounce is a mass or a force, as a stem has it. */
+const UNIT_DIMENSIONS = Object.fromEntries([
+  ['m ft mi nmi yd AU ly', [{ L: 1 }]], ['g lbm', [{ M: 1 }]], ['lb oz', [{ M: 1 }, FORCE]], ['s min h d y My Gy', [{ T: 1 }]], ['L', [{ L: 3 }]],
+  ['N', [FORCE]], ['J eV cal kcal', [ENERGY]], ['W hp', [POWER]], ['Pa atm psi bar torr mmHg', [PRESSURE]], ['Hz', [{ T: -1 }]], ['knot', [{ L: 1, T: -1 }]],
+  ['V', [{ ...POWER, I: -1 }]], ['K °C °F', [{ Θ: 1 }]], ['rad rev ° %', [{}]],
+].flatMap(([names, dimensions]) => names.split(' ').map((name) => [name, dimensions])));
+const PREFIXED_UNIT = /^(?:da|[YZEPTGMkhdcmμnpfazy])(m|g|s|L|N|J|W|Pa|Hz|V|eV)$/;
+
+/** The dimensions a canonical unit ("km1 h-1") can have, each as one string, or null where a part of it is not known. */
+function unitDimensions(unit) {
+  let read = [{}];
+  for (const part of unit.split(' ')) {
+    const [, name, power] = /^(.*?)(-?\d+)$/.exec(part) ?? [];
+    const own = UNIT_DIMENSIONS[name] ?? UNIT_DIMENSIONS[PREFIXED_UNIT.exec(name ?? '')?.[1]];
+    if (!own) return null;
+    read = read.flatMap((sum) => own.map((dimension) => {
+      const next = { ...sum };
+      for (const [base, exponent] of Object.entries(dimension)) next[base] = (next[base] ?? 0) + exponent * Number(power);
+      return next;
+    }));
+  }
+  return read.map((sum) => Object.entries(sum).filter(([, exponent]) => exponent).sort(([a], [b]) => (a < b ? -1 : 1)).map(([base, exponent]) => base + exponent).join(' '));
+}
+
+/**
+ * The dimensions of each print of a number in a text, one entry per print:
+ * null where its unit is not read whole. A letter set in the math beside it is
+ * a symbol ("$4.9m$"), a unit cut short ("m^{1/2}") is none, and a vector's
+ * component has its unit outside the parenthesis; each is null.
+ */
+function printedDimensions(text, numeral) {
+  const run = String(text ?? '').replace(/\{,\}/g, '');
+  return [...run.matchAll(/(?<![\w.^{])[−–-]?\d[\d,]*(?:\.\d+)?/g)].flatMap((match) => {
+    const after = run.slice(match.index + match[0].length);
+    if (/^\s*(?:\\[,;:! ]\s*)*(?:×|\\times)/.test(after)) return [];
+    const [number] = printedNumerals(match[0]);
+    if (!number || !sameNumeral(number, numeral)) return [];
+    const inMath = (run.slice(0, match.index).split('$').length - 1) % 2 === 1;
+    if (inMath && /^(?:\s|~|\\[,;:! ])*[A-Za-z]/.test(after)) return [null];
+    const read = leadingUnit(after.replace(/^-(?=[A-Za-z])/, ''));
+    // (After a bar the reader stops at a space, "W/(m² K)": what follows may be the rest of the unit.)
+    if (!read || /^(?:[\^·/-]|per\b)/.test(read.rest) || (/-\d/.test(read.unit) && leadingUnit(read.rest))) return [null];
+    return [unitDimensions(read.unit)];
+  });
+}
+
+/**
+ * Whether a number a text prints is another quantity than a key of the same
+ * digits: every print of it, and the key in its own `answerDisplay`, has a
+ * unit that is read, and no two are of one dimension. N·m and J, N/kg and
+ * m/s², a pound and a newton, km and cm are kept: only a reader tells those.
+ */
+export function unitsApart(display, text, numeral) {
+  const key = printedDimensions(display, numeral);
+  const prints = printedDimensions(text, numeral);
+  const counted = printedNumerals(numeralText(text)).filter((printed) => sameNumeral(printed, numeral)).length;
+  if (!key.length || !prints.length || prints.length !== counted || [...key, ...prints].includes(null)) return false;
+  return prints.every((print) => key.every((own) => !own.some((dimension) => print.includes(dimension))));
+}
+
+/**
+ * A text without the TeX commands that print a sign or set the type and no
+ * word: `\times` is "×", not the key "time" in its plural, and `\right)` no
+ * "right" (December 28, 2026). A Greek letter or a function (`\Delta`, `\log`)
+ * is read by its name, as the text grader reads the letter.
+ */
+const wordText = (text) => String(text ?? '').replace(/\\(?:times|cdot|left|right|frac|sqrt|text|textbf|textit|mathbf|mathrm|vec|hat|bar|dot|overline|underline|circ|degree|quad|displaystyle|begin|end|to)(?![a-zA-Z])/g, ' ');
+
 /** Each item's keys and the text it prints, in page order. */
 export function checkItems(markdown) {
   const items = [];
@@ -335,9 +414,9 @@ export function checkItems(markdown) {
       // Where each printed run sits, so a reader can weigh the hit: a stem
       // that states the tested fact is the leak; an option or a revealed
       // rubric clause rarely is.
-      const printed = { stem: p.question ?? '', option: '', rubric: '', label: '' };
+      const printed = { stem: p.question ?? '', option: '', rubric: '', 'model answer': '', label: '' };
       if (kind === 'multiplechoice') printed.option = sc.inner ?? '';
-      if (kind === 'selfcheck') printed.rubric = (sc.inner ?? '').split(/^[ \t]*===CHECKS===[ \t]*$/m)[1] ?? '';
+      if (kind === 'selfcheck') [printed['model answer'], printed.rubric = ''] = (sc.inner ?? '').split(/^[ \t]*===CHECKS===[ \t]*$/m);
       if (kind === 'sortbins') {
         try {
           const config = JSON.parse(sc.inner);
@@ -352,10 +431,11 @@ export function checkItems(markdown) {
         shaped: kind === 'fillin' ? shapedKey(p.answer) : null,
         number: number && (power || String(number.mantissa).length >= 2) ? { numeral: number, written: String(p.answer), short: String(number.mantissa).length < 3, pair: !power && String(number.mantissa).length === 2 } : null,
         numerals: Object.fromEntries(Object.entries(printed).map(([part, text]) => [part, printedNumerals(numeralText(text))])),
-        printed: Object.fromEntries(Object.entries(printed).map(([part, text]) => [part, ` ${normalizeText(text)} `])),
+        printed: Object.fromEntries(Object.entries(printed).map(([part, text]) => [part, ` ${normalizeText(wordText(text))} `])),
         raw: printed,
         // What the item shows once it is answered: a two-figure key alone is looked for in it.
         display: printedNumerals(numeralText(p.answerDisplay)),
+        rawDisplay: p.answerDisplay ?? '',
         equationParams: equationField && p.accept ? p : null,
       });
     }
@@ -363,8 +443,12 @@ export function checkItems(markdown) {
   return items.sort((a, b) => a.index - b.index);
 }
 
-/** `file` is the page's path: a vector, an expression, and a two-figure number (`pair`, listed last) are read on a Physics check alone. */
-export function findLeaks(markdown, { file = '' } = {}) {
+/**
+ * `file` is the page's path: a vector, an expression, and a two-figure number
+ * (`pair`, listed last) are read on a Physics check alone. A pair of two
+ * dimensions (`unitsApart`) goes to `dropped`, not to the list.
+ */
+export function findLeaks(markdown, { file = '', dropped = [] } = {}) {
   const items = checkItems(markdown);
   const physics = subjectOf(file) === 'physics';
   const leaks = [];
@@ -381,7 +465,8 @@ export function findLeaks(markdown, { file = '' } = {}) {
         if (other === owner) continue;
         for (const [part, numerals] of [...Object.entries(other.numerals), ...(owner.number.pair ? [['display', other.display]] : [])]) {
           const same = numerals.find((numeral) => sameNumeral(numeral, owner.number.numeral));
-          if (same) leaks.push({ key: owner.number.written, keyLine: owner.line, printedLine: other.line, part, as: same.printed, distance: Math.abs(other.index - owner.index), ...(owner.number.pair ? { pair: true } : {}) });
+          const apart = same && owner.number.pair && unitsApart(owner.rawDisplay, part === 'display' ? other.rawDisplay : other.raw[part], owner.number.numeral);
+          if (same) (apart ? dropped : leaks).push({ key: owner.number.written, keyLine: owner.line, printedLine: other.line, part, as: same.printed, distance: Math.abs(other.index - owner.index), ...(owner.number.pair ? { pair: true } : {}) });
         }
       }
     }
@@ -1516,7 +1601,8 @@ function main() {
     process.exit(missing.length || unused.length ? 1 : 0);
   }
   if (command === 'leaks') {
-    const leaks = findLeaks(readFileSync(positional[0], 'utf8'), { file: positional[0] });
+    const dropped = [];
+    const leaks = findLeaks(readFileSync(positional[0], 'utf8'), { file: positional[0], dropped });
     for (const leak of leaks) console.log(`  key "${leak.key}" (line ${leak.keyLine}) printed as "${leak.as}" in the ${leak.part} at line ${leak.printedLine}${leak.pair ? ' (two figures)' : ''}`);
     const sets = sharedOptionSets(readFileSync(positional[0], 'utf8'), bookPages(positional[0]));
     for (const { line, asked } of sets) {
@@ -1525,7 +1611,7 @@ function main() {
       console.log(`  options at line ${line} are ${first.same ? 'the whole set' : `${first.shared} of the ${first.of}`} of ${asked.length} multiple choice item(s) the book already asks: ${places.join('; ')}`);
     }
     const pairs = leaks.filter((leak) => leak.pair).length;
-    console.log(`${leaks.length} candidate leak(s) — read each; this is not a verdict${pairs ? ` (${pairs} of them a two-figure key, which another item can print by chance)` : ''}`);
+    console.log(`${leaks.length} candidate leak(s) — read each; this is not a verdict${pairs ? ` (${pairs} of them a two-figure key, which another item can print by chance)` : ''}${dropped.length ? `; ${dropped.length} two-figure pair(s) dropped, each number read in a unit of another dimension than the key's` : ''}`);
     if (sets.length) console.log(`${sets.length} item(s) with the option set of a section or Chapter Review item — read each beside the page's`);
   }
   if (command === 'examples') {

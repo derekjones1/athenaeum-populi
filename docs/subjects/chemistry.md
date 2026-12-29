@@ -775,7 +775,10 @@ finished page; an author still lists only the first two kinds.
     under `last-digit:0`, **and the source's print, rounded to the key's
     figures, is the item's `accept` where it stands ONE unit of the last
     figure away** (`answer="0.2647" accept="0.2648"`), so that the source's
-    printed value is still right. Never `last-digit:1` for this (Physics'
+    printed value is still right (gate: verify:source-keys,
+    `correctedAcceptFault`: a `sig-figs` or `decimal-places` key; a print
+    that is the key at other figures, 350 for 349, is `form` as typed and
+    takes no `accept`). Never `last-digit:1` for this (Physics'
     form, `physics.md`, "The figures of a measured key"): it also passes
     the neighbour on the far side, 0.2646, which nothing vouches for. A print two or more units away has no
     `accept` (15.3's pH of 7.63, printed 7.66). **This is the form of every

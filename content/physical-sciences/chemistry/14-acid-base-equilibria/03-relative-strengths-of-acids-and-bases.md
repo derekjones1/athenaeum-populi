@@ -1292,6 +1292,7 @@ the assumption that it can be neglected is valid
 {{< fillin
   question="Nicotine, C₁₀H₁₄N₂, is a base that will accept two protons ($K_\text{b1}$ = $7 \times 10^{-7}$, $K_\text{b2}$ = $1.4 \times 10^{-11}$). What is the concentration of each species present in a 0.050-*M* solution of nicotine? Enter the equilibrium concentration of C₁₀H₁₄N₂ in mol/L."
   answer="0.050"
+  accept="0.049"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$0.050\ \text{mol/L}$"
   hint="Treat the first ionization alone with an ICE table, then use the second ionization constant expression for the doubly protonated ion and the ion product of water for hydronium ion."

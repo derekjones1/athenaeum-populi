@@ -19,7 +19,7 @@ of your report.
 Read first: `docs/briefs/physics/checker.md` (its hint, leak, and
 Source-note checks — do NOT redo the whole pass), the rulings,
 `$SP/run-facts.md`, `docs/subjects/physics.md` "Answer shapes", then in
-`docs/subjects/chemistry.md` "Stems", "Hints", "Selfchecks", "Source defects
+`docs/subjects/physics-inherited.md` "Stems", "Hints", "Selfchecks", "Source defects
 and Source notes", and "The footer".
 
 ## What to read, on every page

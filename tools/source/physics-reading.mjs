@@ -10,6 +10,9 @@
 // briefs send a reader to them. No sentence of the playbook is cut or moved
 // for it (docs/briefs/consolidate.md, "At a block's end").
 //
+// The map is of physics.md alone. docs/subjects/physics-inherited.md, what
+// the book takes from Chemistry, is read whole by both readers.
+//
 // Usage:
 //   node tools/source/physics-reading.mjs             every section of the playbook, its words, and who reads it
 //   node tools/source/physics-reading.mjs <chapter>   each page of the chapter and the sections it opens on demand
